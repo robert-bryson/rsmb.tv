@@ -203,18 +203,26 @@ for (const width of [320, 1280]) {
 
     test(`site search can retry a failed index request at ${width}px`, async ({ page }) => {
         let attempts = 0;
+        let failFirstRequest!: () => void;
+        const firstRequestGate = new Promise<void>(resolve => { failFirstRequest = resolve; });
         await page.route(/\/assets\/.*site-search[^/]*\.js$/, async route => {
             attempts++;
-            if (attempts === 1) await route.abort('failed');
-            else await route.continue();
+            if (attempts === 1) {
+                // Focus starts loading before fill dispatches input, which can otherwise retry immediately.
+                await firstRequestGate;
+                await route.abort('failed');
+            } else await route.continue();
         });
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/posts');
-        await page.getByRole('searchbox', { name: 'Search site' }).fill('quiet harbor');
+        const search = page.getByRole('searchbox', { name: 'Search site' });
+        await search.fill('quiet harbor');
+        failFirstRequest();
         const retry = page.getByRole('button', { name: 'Try again', exact: true });
         await expect(retry).toBeVisible();
         await retry.click();
         await expect(page.getByRole('region', { name: 'Search results' }).locator('a[href="/trips/coastal-test"]')).toBeVisible();
+        await expect(search).toBeFocused();
         expect(attempts).toBe(2);
     });
 
