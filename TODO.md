@@ -181,7 +181,7 @@ Use the [November 10 review](docs/reviews/2026-11-10-project-quality-review.md) 
 
 ## Infrastructure
 
-- [ ] Deploy the two remaining [sync OIDC roles](docs/github-actions-oidc.md). Set the role variables. Verify both sync workflows before removing legacy sync credentials.
+- [ ] Replace the shared AWS key in the local profile and [retire the key](docs/github-actions-oidc.md#retire-the-shared-access-key).
 - [ ] Verify [Gmail signing and external delivery](docs/email-dns.md#enable-and-verify-signing) with the configured Google Admin account.
 
 ## Dashboard checks
