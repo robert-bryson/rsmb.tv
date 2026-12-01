@@ -108,7 +108,10 @@ export function SiteSearch() {
                 {failed ? 'Search is unavailable.' : !documents ? 'Searching…' : `${results.length} ${results.length === 1 ? 'result' : 'results'} across the site`}
             </p>
             {failed ? <div className="px-4 py-4 text-sm text-zinc-400">
-                Couldn’t load search. <button type="button" onClick={() => void loadIndex()} className="min-h-9 text-violet-300 hover:underline">Try again</button>
+                Couldn’t load search. <button type="button"
+                    onMouseDown={event => event.preventDefault()}
+                    onClick={() => { void loadIndex(); input.current?.focus(); }}
+                    className="min-h-9 text-violet-300 hover:underline">Try again</button>
             </div> : documents && (results.length ? <ul aria-label="Search matches" className="max-h-[min(65dvh,32rem)] min-h-0 overflow-y-auto overscroll-contain p-1">
                 {results.map((result, index) => <li key={result.url}>
                     <IntentLink to={result.url} state={{ siteSearchQuery: query }} prefetchMode="none" ref={link => { links.current[index] = link; }}

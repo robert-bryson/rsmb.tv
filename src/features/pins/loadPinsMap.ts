@@ -1,3 +1,3 @@
-import { MAPLIBRE_STYLESHEET, moduleLoader } from '../../navigation/moduleLoader';
+import { moduleLoader } from '../../navigation/moduleLoader';
 
-export const loadPinsMap = moduleLoader(() => import('./PinsExplorer'), MAPLIBRE_STYLESHEET);
+export const loadPinsMap = moduleLoader(() => import('./PinsExplorer'));

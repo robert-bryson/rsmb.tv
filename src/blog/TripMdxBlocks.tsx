@@ -3,10 +3,10 @@ import { TripRoutePreview } from '../features/trips/components/TripRoutePreview'
 import { useTripStory } from '../features/trips/TripStoryContext';
 import { useTripMapDismiss } from '../features/trips/useTripMapDismiss';
 import type { TripMapFocus } from '../features/trips/tripMapView';
-import { MAPLIBRE_STYLESHEET, moduleLoader } from '../navigation/moduleLoader';
+import { moduleLoader } from '../navigation/moduleLoader';
 
 const Gallery = lazy(() => import('../features/trips/components/TripGallery').then(module => ({ default: module.TripGallery })));
-const loadMap = moduleLoader(() => import('../features/trips/components/TripRouteMap').then(module => ({ default: module.TripRouteMap })), MAPLIBRE_STYLESHEET);
+const loadMap = moduleLoader(() => import('../features/trips/components/TripRouteMap').then(module => ({ default: module.TripRouteMap })));
 // Isolate React's lazy state and thenable tracking while sharing the module request.
 const createMap = () => lazy(async () => loadMap());
 

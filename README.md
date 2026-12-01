@@ -151,6 +151,7 @@ Use normal npm peer dependency checks. The MDX build plugin requires the declare
 Keep React and React DOM on the same version.
 Keep Vitest and its coverage package on the same version.
 Dependabot groups Vitest packages so their updates pass the shared-version contract together.
+Dependabot groups the AWS SDK packages because they share lockfile dependencies.
 Do not override the major version of a dependency declared by React Router DOM.
 
 The ESLint adapter requires TypeScript below 6.1.
@@ -158,7 +159,7 @@ The `typescript` package stays on the latest supported 6.0 patch series to meet 
 `npm run typecheck` invokes that package's compiler entry directly.
 This avoids the shared `tsc` command name also supplied by TypeScript 7.
 The separate `@typescript/native` alias supplies TypeScript 7. The lint and typecheck commands do not use it.
-The ESLint adapter is pinned to 8.72.2 because 8.73.0 expects a TypeScript 7.1 prerelease for the native alias.
+The ESLint adapter is pinned to 8.72.2 because 8.73.0 and 8.74.0 expect a TypeScript 7.1 prerelease for the native alias.
 Do not replace the lint compiler with TypeScript 7 until the adapter supports it.
 
 After an update, run these checks:
@@ -191,16 +192,17 @@ Infrastructure CI validates all Terraform files. It tests mail, storage, and wor
 
 ### Lint security override
 
-`package.json` pins minimatch 11.0.8 for ESLint, `@eslint/config-array`, and `@typescript-eslint/typescript-estree`.
+`package.json` pins minimatch 11.0.10 for `@typescript-eslint/typescript-estree`.
 This scoped override fixes [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-It is a tested exception to those consumers' declared minimatch 10 ranges.
+It is a tested exception to the adapter's declared minimatch 10 range.
+ESLint and `@eslint/config-array` now declare minimatch 11 ranges that include the patched release.
 
 Minimatch 11 removes APIs that these consumers do not use.
 They use the retained matching APIs for file discovery, ignored paths, and TypeScript project selection.
 The compatibility suite exercises those workflows and checks the advisory's pattern-expansion limit.
 Excessive optimization-level-two pattern expansion now throws instead of returning truncated patterns.
 It resolves minimatch through each consumer, rather than assuming one shared installation.
-Minimatch 11.0.8 supports all Node.js versions listed in the repository's engine ranges.
+Minimatch 11.0.10 supports all Node.js versions listed in the repository's engine ranges.
 
 Run the focused checks after changing the lint toolchain or these overrides:
 
@@ -210,7 +212,7 @@ npm ls minimatch --all
 npm run audit
 ```
 
-Remove the overrides when all three upstream consumers accept a patched release.
+Remove the remaining override when the adapter accepts a patched release.
 Run the complete dependency checks after removal.
 See the [security fix report](docs/reviews/2026-10-31-minimatch-security-fix.md) for the compatibility evidence and validation results.
 

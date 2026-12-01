@@ -105,12 +105,8 @@ A healthy embedded map retains its component when only a requested stop changes.
 Tornado URL writers stop when browser history leaves the map's original pathname.
 Late camera updates cannot cancel a lazy navigation to the overview.
 
-Vite retains failed CSS preload entries.
-The shared loader restores a failed stylesheet before retrying the module.
-It accepts only same-origin HTTP or HTTPS CSS URLs without credentials.
-The original link remains until its replacement loads.
-Retries preserve its nonce, integrity, cross-origin mode, and referrer policy.
-An unsuccessful retry cannot remove those attributes from later attempts.
+Vite retries a failed CSS preload on the next import that needs the stylesheet.
+The production browser checks cover the original map, a different map that shares the stylesheet, and an embedded map.
 
 ## Validation and measurement
 

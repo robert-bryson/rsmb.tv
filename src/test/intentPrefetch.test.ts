@@ -23,6 +23,13 @@ it('shares module promises across preparation and navigation, and retries an app
     await expect(retry()).resolves.toBe('ok');
 });
 
+it('clears a synchronously thrown or non-Error loader failure', async () => {
+    const load = vi.fn().mockImplementationOnce(() => { throw 'unavailable'; }).mockResolvedValue('recovered');
+    const shared = moduleLoader(load);
+    await expect(shared()).rejects.toBe('unavailable');
+    await expect(shared()).resolves.toBe('recovered');
+});
+
 it('keeps preparation pending until all started resources finish even after an early failure', async () => {
     const resource = deferred(); const completed = vi.fn();
     const preparation = settlePreparation([Promise.reject(new Error('failed')), resource.promise]);
