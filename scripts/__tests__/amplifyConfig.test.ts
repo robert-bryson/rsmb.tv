@@ -189,21 +189,22 @@ describe('dependency installation contracts', () => {
     it.each([
         ['sync-temperatures.yml', 'AWS_TEMPERATURE_SYNC_ROLE_ARN'],
         ['sync-tornadoes.yml', 'AWS_TORNADO_SYNC_ROLE_ARN'],
-    ])('switches %s to OIDC only after its role is configured', (filename, variable) => {
-        const workflow = parse(readRepoFile(`.github/workflows/${filename}`));
+    ])('authenticates %s with its OIDC role', (filename, variable) => {
+        const source = readRepoFile(`.github/workflows/${filename}`);
+        const workflow = parse(source);
         expect(workflow.permissions['id-token']).toBe('write');
-        const steps = workflow.jobs.sync.steps;
-        const oidc = steps.find((step: { name: string }) => step.name === 'Configure AWS with OIDC');
-        const legacy = steps.find((step: { name: string }) => step.name === 'Configure AWS with existing keys during migration');
-        expect(oidc.if).toBe(`vars.${variable} != ''`);
-        expect(legacy.if).toBe(`vars.${variable} == ''`);
+        const credentialSteps = workflow.jobs.sync.steps.filter((step: { uses?: string }) =>
+            step.uses?.startsWith('aws-actions/configure-aws-credentials@'));
+        expect(credentialSteps).toHaveLength(1);
+        const [oidc] = credentialSteps;
+        expect(oidc).not.toHaveProperty('if');
         expect(oidc.uses).toMatch(/^aws-actions\/configure-aws-credentials@[a-f0-9]{40}$/);
         expect(oidc.with['role-to-assume']).toBe(`\${{ vars.${variable} }}`);
         expect(oidc.with['role-duration-seconds']).toBe(filename.includes('temperatures')
             ? '${{ inputs.repair_monthly_archives == true && 10800 || 3600 }}' : 3600);
+        expect(oidc.with).not.toHaveProperty('aws-access-key-id');
         expect(oidc.with).not.toHaveProperty('aws-secret-access-key');
-        expect(legacy.with['aws-secret-access-key']).toBe('${{ secrets.AWS_SECRET_ACCESS_KEY }}');
-        for (const step of steps) expect(step.env ?? {}).not.toHaveProperty('AWS_SECRET_ACCESS_KEY');
+        expect(source).not.toMatch(/\bAWS_(?:ACCESS_KEY_ID|SECRET_ACCESS_KEY)\b/);
     });
 
     it('uses the configured npm version before npm ci in every workflow job', () => {
