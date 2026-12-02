@@ -180,16 +180,57 @@ describe('tornado publication workflow', () => {
     });
 });
 
+describe('AWS data sync configuration', () => {
+    it.each([
+        ['sync-temperatures.yml', 'AWS_TEMPERATURE_SYNC_ROLE_ARN', 'TEMPERATURE_DATA_CDN_ID'],
+        ['sync-tornadoes.yml', 'AWS_TORNADO_SYNC_ROLE_ARN', 'TORNADO_DATA_CDN_ID'],
+    ])('checks required AWS settings before %s starts work', (filename, roleVariable, distributionVariable) => {
+        const { env, steps } = parse(readRepoFile(`.github/workflows/${filename}`)).jobs.sync;
+        const [check] = steps;
+        expect(check.name).toBe('Validate AWS sync configuration');
+        expect(check).not.toHaveProperty('if');
+        expect(env.AWS_SYNC_ROLE_ARN).toBe(`\${{ vars.${roleVariable} }}`);
+        expect(env[distributionVariable]).toBe('${{ secrets.TEMP_DATA_CLOUDFRONT_ID }}');
+
+        const run = (role: string, distribution: string) => execFileSync('bash', ['-e', '-c', check.run], {
+            env: { ...process.env, AWS_SYNC_ROLE_ARN: role, [distributionVariable]: distribution },
+            encoding: 'utf8',
+            stdio: 'pipe',
+        });
+        expect(() => run('', 'EXAMPLEID')).toThrow(`Set the ${roleVariable} repository variable`);
+        expect(() => run('example-role', '')).toThrow('Set the TEMP_DATA_CLOUDFRONT_ID repository secret');
+        expect(run('example-role', 'EXAMPLEID')).toBe('');
+    });
+
+    it.each([
+        ['sync-temperatures.yml', 'recent-only', 'TEMPERATURE_DATA_CDN_ID', ['/stations.json', '/recentRecords.json', '/daily/*']],
+        ['sync-temperatures.yml', 'full', 'TEMPERATURE_DATA_CDN_ID', [
+            '/stations.json', '/recentRecords.json', '/daily/*', '/countyRecords.json', '/stateRecords.json', '/climateTrends.json', '/summary.json',
+        ]],
+        ['sync-tornadoes.yml', 'tornado', 'TORNADO_DATA_CDN_ID', ['/tornadoes/*']],
+    ])('requests the exact CloudFront paths for %s in %s mode', (filename, mode, distributionVariable, paths) => {
+        const { steps } = parse(readRepoFile(`.github/workflows/${filename}`)).jobs.sync;
+        const invalidation = steps.find((step: { name: string }) => step.name === 'Invalidate CloudFront cache');
+        expect(invalidation).not.toHaveProperty('if');
+        const script = [
+            'aws() { printf "aws:%s\\n" "$@"; }',
+            invalidation.run.replaceAll('${{ steps.mode.outputs.label }}', mode),
+        ].join('\n');
+        const output = execFileSync('bash', ['-e', '-c', script], {
+            env: { ...process.env, [distributionVariable]: 'EXAMPLEID' }, encoding: 'utf8',
+        });
+        const argumentsPassed = output.split('\n').filter(line => line.startsWith('aws:')).map(line => line.slice(4));
+        expect(argumentsPassed).toEqual(['cloudfront', 'create-invalidation', '--distribution-id', 'EXAMPLEID', '--paths', ...paths]);
+    });
+});
+
 describe('dependency installation contracts', () => {
     it('runs type checking with the compiler required by the lint adapter', () => {
         const help = execFileSync('npm', ['run', 'typecheck', '--', '--help'], { cwd: repoRoot, encoding: 'utf8' });
         expect(help).toContain(`Version ${ts.version}`);
     });
 
-    it.each([
-        ['sync-temperatures.yml', 'AWS_TEMPERATURE_SYNC_ROLE_ARN'],
-        ['sync-tornadoes.yml', 'AWS_TORNADO_SYNC_ROLE_ARN'],
-    ])('authenticates %s with its OIDC role', (filename, variable) => {
+    it.each(['sync-temperatures.yml', 'sync-tornadoes.yml'])('authenticates %s with its checked OIDC role', filename => {
         const source = readRepoFile(`.github/workflows/${filename}`);
         const workflow = parse(source);
         expect(workflow.permissions['id-token']).toBe('write');
@@ -199,7 +240,7 @@ describe('dependency installation contracts', () => {
         const [oidc] = credentialSteps;
         expect(oidc).not.toHaveProperty('if');
         expect(oidc.uses).toMatch(/^aws-actions\/configure-aws-credentials@[a-f0-9]{40}$/);
-        expect(oidc.with['role-to-assume']).toBe(`\${{ vars.${variable} }}`);
+        expect(oidc.with['role-to-assume']).toBe('${{ env.AWS_SYNC_ROLE_ARN }}');
         expect(oidc.with['role-duration-seconds']).toBe(filename.includes('temperatures')
             ? '${{ inputs.repair_monthly_archives == true && 10800 || 3600 }}' : 3600);
         expect(oidc.with).not.toHaveProperty('aws-access-key-id');

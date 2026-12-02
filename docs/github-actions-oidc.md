@@ -2,8 +2,13 @@
 
 ## Prepared configuration
 
-The account already has the `token.actions.githubusercontent.com` OIDC provider. Terraform reuses its ARN and defines three workflow roles.
-The role trust requires this repository's `main` branch and the `sts.amazonaws.com` audience. Routine sync sessions last one hour. The temperature role permits up to three hours for a full archive repair; the workflow requests that duration only for the repair input. The production release role permits two hours for its preview, validation, and production builds.
+GitHub Actions uses OpenID Connect (OIDC) to request temporary AWS credentials.
+Terraform uses the existing `token.actions.githubusercontent.com` provider and defines three workflow roles.
+Each role has an Amazon Resource Name (ARN).
+Each role's trust policy accepts tokens from this repository's `main` branch with the `sts.amazonaws.com` audience.
+Routine sync sessions last one hour.
+The temperature workflow requests three hours when it repairs the monthly archives.
+The production release role permits two hours for preview, validation, and production builds.
 See the [GitHub AWS OIDC guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws).
 
 | Role | Object permissions |
@@ -16,7 +21,9 @@ The two sync roles can list the necessary bucket prefixes and invalidate the dat
 Neither sync role can write release proofs. The release role cannot modify temperature or tornado datasets, list the data bucket, or invalidate its distribution.
 The private trip source bucket is outside all three policies.
 
-Each sync workflow requires its OIDC role variable.
+Each sync workflow checks its role variable and the CloudFront distribution ID before it checks out the repository.
+The workflow fails if either setting is empty.
+After the uploads succeed, the workflow requests CloudFront invalidation.
 
 ## Deploy and switch
 
@@ -28,11 +35,13 @@ Each sync workflow requires its OIDC role variable.
 6. Set `AWS_TEMPERATURE_SYNC_ROLE_ARN` to the `temperatures` ARN in repository Actions variables.
 7. Set `AWS_TORNADO_SYNC_ROLE_ARN` to the `tornadoes` ARN in repository Actions variables.
 8. Set the `TEMP_DATA_CLOUDFRONT_ID` Actions secret from the `temperature_data_cloudfront_id` Terraform output.
-9. Run each workflow from `main`. Confirm OIDC authentication, S3 uploads, and CloudFront invalidation.
-10. Run both recent and full temperature syncs.
+9. Run **Sync Tornado Tracks** from `main`.
+10. Run **Sync Temperatures** from `main` in recent and full modes.
+11. Confirm OIDC authentication, S3 uploads, and the CloudFront invalidation request in each run.
 
 Activate the production release role separately through the [release guide](release-validation.md#activation).
-Set `AWS_RELEASE_ROLE_ARN` from `github_release_role_arn` and set `AMPLIFY_APP_ID` in repository Actions variables.
+Set `AWS_RELEASE_ROLE_ARN` from the `github_release_role_arn` Terraform output.
+Set `AMPLIFY_APP_ID` in repository Actions variables.
 The release job requires OIDC and has no legacy-key fallback.
 Its `RELEASE_VALIDATION_BUCKET` environment value selects the data bucket for successful validation proofs.
 Each proof is written to `release-validations/{full-commit-sha}/{normalized-preview-job-id}.json`; production reads it through the data CDN.
@@ -45,20 +54,18 @@ Do not remove the existing account OIDC provider. Other repositories can depend 
 
 ## Sync cutover
 
-The two sync roles and their repository variables were activated on 2026-12-01.
-The initial runs uploaded data with OIDC. Cache invalidation was skipped because `TEMP_DATA_CLOUDFRONT_ID` was missing.
-The follow-up runs use the configured distribution. [Tornado sync](https://github.com/robert-bryson/rsmb.tv/actions/runs/46735469966) · [Recent temperatures](https://github.com/robert-bryson/rsmb.tv/actions/runs/46735475700) · [Full temperatures](https://github.com/robert-bryson/rsmb.tv/actions/runs/46750337857)
+The sync workflows switched to OIDC on 2026-12-01. The review records the live sync checks and shared access key deletion. [December 1 review](reviews/2026-12-01-sync-oidc-review.md)
 
 ### Retire the shared access key
 
-1. Replace the shared key in local AWS profiles and other tools that use it.
+1. Replace the shared access key in local AWS profiles and other tools that use it.
 2. Verify that those tools use the replacement credentials.
-3. Deactivate the shared key in IAM.
+3. Deactivate the shared access key in AWS Identity and Access Management (IAM).
 4. Test the updated profiles and tools again.
 5. Delete the deactivated key after those checks pass. [AWS key rotation guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html)
 
 ## Local verification
 
 The mocked Terraform suite verifies trust restrictions and project object permissions without AWS calls.
-The workflow tests verify that each sync has one OIDC authentication step and has no legacy key references.
-These checks do not verify token exchange or production upload permissions. The workflow runs above provide that verification.
+The workflow tests check the OIDC step, required configuration, and invalidation paths.
+Use a live workflow run to verify token exchange and production upload permissions.

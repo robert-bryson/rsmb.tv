@@ -22,9 +22,15 @@ jobs:
     timeout-minutes: 60
     env:
       AWS_REGION: us-east-1
+      AWS_SYNC_ROLE_ARN: ${{ vars.AWS_TORNADO_SYNC_ROLE_ARN }}
       TORNADO_DATA_BUCKET: rsmbtv-temperature-data
       TORNADO_DATA_CDN_ID: ${{ secrets.TEMP_DATA_CLOUDFRONT_ID }}
     steps:
+      - name: Validate AWS sync configuration
+        run: |
+          : "${AWS_SYNC_ROLE_ARN:?Set the AWS_TORNADO_SYNC_ROLE_ARN repository variable}"
+          : "${TORNADO_DATA_CDN_ID:?Set the TEMP_DATA_CLOUDFRONT_ID repository secret}"
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -65,7 +71,7 @@ jobs:
       - name: Configure AWS with OIDC
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
-          role-to-assume: ${{ vars.AWS_TORNADO_SYNC_ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_SYNC_ROLE_ARN }}
           aws-region: us-east-1
           role-duration-seconds: 3600
 
@@ -87,7 +93,6 @@ jobs:
           echo "✅ Uploaded tornado data to S3"
 
       - name: Invalidate CloudFront cache
-        if: env.TORNADO_DATA_CDN_ID != ''
         run: |
           set -euo pipefail
           aws cloudfront create-invalidation \

@@ -93,7 +93,8 @@ After a process interruption during replacement, check for a sibling `.tornadoes
 
 In CI (`sync-tornadoes.yml`), output is uploaded to S3 instead of committed.
 The workflow validates generated annual summaries and aggregates before upload.
-It requests configured CDN invalidation, then validates both files through the public CDN.
+The workflow requires a CloudFront distribution ID. [AWS sync configuration](../../docs/github-actions-oidc.md#deploy-and-switch)
+After upload, it requests CloudFront invalidation. It then validates both files through the public CDN.
 The public check tries at most six times, with ten seconds between attempts, while cached responses expire.
 It fails if public data remains unavailable or incompatible.
 
