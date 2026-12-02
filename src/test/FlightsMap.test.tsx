@@ -156,6 +156,7 @@ beforeEach(() => {
     renderer.readyOnMount = false;
     renderer.failRender = false;
     renderer.assetState = 'ready';
+    renderer.textureState.isLoading = false;
     renderer.textureState.error = null;
     renderer.listeners.clear();
     renderer.controls.autoRotate = false;
@@ -231,6 +232,49 @@ describe('globe lifecycle', () => {
         expect(screen.getByText('Failed to load globe textures')).toBeVisible();
         fireEvent.click(screen.getByRole('button', { name: 'Retry loading globe textures' }));
         expect(renderer.textureState.retry).toHaveBeenCalledOnce();
+    });
+
+    it('offers renderer recovery if readiness stalls after textures load', () => {
+        vi.useFakeTimers();
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        try {
+            renderer.textureState.isLoading = true;
+            const { refresh } = renderMap('?year=2024&lat=10&lng=20&alt=1');
+            act(() => vi.advanceTimersByTime(30_000));
+            expect(screen.getByText('Loading globe...')).toBeVisible();
+
+            renderer.textureState.isLoading = false;
+            refresh();
+            const stalledRenderer = renderer.props.onGlobeReady;
+            act(() => vi.advanceTimersByTime(29_999));
+            expect(screen.getByText('Loading globe...')).toBeVisible();
+            act(() => vi.advanceTimersByTime(1));
+            expect(screen.getByRole('heading', { name: 'Unable to load the globe' })).toBeVisible();
+            expect(screen.getByTestId('flights-map')).toHaveAttribute('data-map-state', 'error');
+
+            fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
+            act(() => stalledRenderer?.());
+            expect(screen.getByText('Loading globe...')).toBeVisible();
+            expect(renderer.listeners.get('start')?.size ?? 0).toBe(0);
+            act(() => renderer.props.onGlobeReady?.());
+            expect(renderer.pointOfView).toHaveBeenCalledWith({ lat: 10, lng: 20, altitude: 1 }, 0);
+            expect(screen.getByTestId('location')).toHaveTextContent('year=2024&lat=10&lng=20&alt=1');
+            act(() => vi.advanceTimersByTime(30_000));
+            expect(screen.getByTestId('flights-map')).toHaveAttribute('data-map-state', 'ready');
+            expect(screen.queryByText('Loading globe...')).not.toBeInTheDocument();
+        } finally {
+            consoleError.mockRestore();
+        }
+    });
+
+    it('saves a direct camera gesture while the initial camera write is suppressed', () => {
+        vi.useFakeTimers();
+        renderMap('?lat=10&lng=20&alt=1');
+        act(() => renderer.props.onGlobeReady?.());
+        emitControl('start');
+        renderer.view = { lat: 10, lng: 20, altitude: 1.2 };
+        emitControl('end');
+        expect(screen.getByTestId('location')).toHaveTextContent('lat=10&lng=20&alt=1.2');
     });
 
     it('waits for delayed flight data before fitting the initial year', () => {

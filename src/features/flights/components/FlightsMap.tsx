@@ -413,12 +413,14 @@ export function FlightsMap() {
   }
 
   const hasNoResults = !loading && flightStats.totalFlights === 0 && (selectedYear !== null || selectedAirline !== null);
+  const globeStatus = globeFailure || textureState.error ? 'error'
+    : textureState.isLoading || readyAttempt !== textureState.attempt ? 'loading' : 'ready';
 
   return (
     <div
       ref={swipeRef}
       data-testid="flights-map"
-      data-map-state={error || textureState.error || globeFailure ? 'error' : loading || textureState.isLoading || readyAttempt !== textureState.attempt ? 'loading' : 'ready'}
+      data-map-state={loading && globeStatus === 'ready' ? 'loading' : globeStatus}
       className="relative w-full h-full bg-[#000011] flex flex-col"
       onPointerDownCapture={handleMapInteraction}
       onTouchStartCapture={handleMapInteraction}
@@ -428,10 +430,10 @@ export function FlightsMap() {
       {/* Skip link for keyboard accessibility */}
       <SkipLink />
 
-      {/* Texture loading overlay */}
-      {(textureState.isLoading || textureState.error) && (
+      {/* Block pointer input until the renderer restores the camera. */}
+      {!globeFailure && globeStatus !== 'ready' && (
         <GlobeLoadingOverlay
-          progress={textureState.progress}
+          progress={textureState.isLoading ? textureState.progress : null}
           error={textureState.error}
           onRetry={textureState.retry}
         />
@@ -527,6 +529,7 @@ export function FlightsMap() {
             key={textureState.attempt}
             globeRef={globeRef}
             onReady={handleRendererReady}
+            texturesReady={!textureState.isLoading && !textureState.error}
             navigationViewRef={navigationViewRef}
             basemap={basemap}
             selectedView={selectedGlobeView}

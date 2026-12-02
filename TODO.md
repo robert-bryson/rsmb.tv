@@ -170,7 +170,9 @@ Use the [November 10 review](docs/reviews/2026-11-10-project-quality-review.md) 
 
 ### Automated checks
 
-- [ ] Reproduce the intermittent flight-control failures. Confirm the cause, then add regressions. See the [unresolved failure report](docs/reviews/2026-11-04-flight-duration-test-review.md#intermittent-controls-failures).
+- [ ] Capture a trace when key `1` leaves `color=frequency`.
+  Use the trace to confirm the cause. Add a regression that fails before the fix and passes after it.
+  See the [keyboard investigation](docs/reviews/2026-12-02-flight-controls-review.md#keyboard-shortcuts).
 
 ## Tornado Tracks
 
