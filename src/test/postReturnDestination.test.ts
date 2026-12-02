@@ -27,12 +27,15 @@ describe('post return destinations', () => {
         });
     });
 
-    it('retains post filters without forwarding an atlas identity', () => {
+    it('keeps the originating Posts visit and its filters through further reading', () => {
         const from = '/posts?type=trips&country=US&region=washington';
-        expect(getPostReturnDestination({ from, returnKey: 'unrelated' }, 'trips')).toEqual({
+        const destination = getPostReturnDestination({ from, returnKey: 'posts-visit' }, 'trips');
+        expect(destination).toEqual({
             to: from, label: 'Back to posts',
-            returnState: { restoreScroll: true }, onwardState: { from },
+            returnState: { restoreScroll: true, returnKey: 'posts-visit' },
+            onwardState: { from, returnKey: 'posts-visit' },
         });
+        expect(getPostReturnDestination(destination.onwardState, 'blog')).toEqual(destination);
     });
 
     it.each([undefined, 12, '', null])('ignores an invalid atlas history key (%j)', returnKey => {

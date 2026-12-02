@@ -1,5 +1,6 @@
 import { IntentLink } from '../components/IntentLink';
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { analyticsResultBucket, trackAnalyticsEvent } from '../utils/analytics';
 import { DevelopmentContentStatus } from '../components/DevelopmentContentStatus';
 import { PostRegionFilters } from '../components/PostRegionFilters';
@@ -22,6 +23,7 @@ const filterClasses = 'rounded-md px-3 py-1.5 text-sm transition-colors';
 
 export function Posts() {
     const allPosts = getAllPosts();
+    const { key: returnKey } = useLocation();
     const { query, clearFilters, searchParams, returnUrl } = useSearchQuery();
     const titleRef = useRef<HTMLHeadingElement>(null);
     const activeType = getPostType(searchParams.get('type'));
@@ -129,14 +131,14 @@ export function Posts() {
             </div>
 
             {posts.length === 0 ? (
-                <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 px-5 py-8 text-center">
+                <div data-post-results className="rounded-lg border border-zinc-800 bg-zinc-900/50 px-5 py-8 text-center">
                     <p className="font-medium text-zinc-200">
                         {hasActiveFilters ? 'No posts match these filters.' : 'No posts yet.'}
                     </p>
                     {hasActiveFilters && <p className="mt-2 text-sm text-zinc-400">Try a different search or clear the filters to see more posts.</p>}
                 </div>
             ) : (
-                <ul className="divide-y divide-zinc-800/70">
+                <ul data-post-results className="divide-y divide-zinc-800/70">
                     {posts.map((post) => {
                         const isTrip = post.format === 'trip';
                         const manifest = isTrip ? getTripSummary(post.tripId) : undefined;
@@ -152,7 +154,7 @@ export function Posts() {
                                 <DevelopmentContentStatus post={post} compact />
                                 <IntentLink
                                     prefetchMode="destination" to={`/${isTrip ? 'trips' : 'blog'}/${post.slug}`}
-                                    state={{ from: returnUrl }}
+                                    state={{ from: returnUrl, returnKey }}
                                     className="group flex items-start gap-5"
                                 >
                                     <div className="min-w-0 flex-1">

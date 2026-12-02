@@ -158,8 +158,11 @@ Generated links use uppercase country codes and lowercase region names with hyph
 
 Previous and next links select adjacent articles within the same collection.
 Previous selects the older article. Next selects the newer article.
-The links retain the original list filter.
-The return link requests restoration of the list scroll position.
+The links retain the original list filters and browser history entry.
+The return link restores the scroll position from that entry.
+If the results load late, restoration waits for them to render.
+If the complete list is shorter, the browser uses the farthest reachable position.
+Pointer, wheel, touch, or keyboard input cancels restoration.
 Collection redirects retain query parameters, heading fragments, and navigation state.
 
 ### Maintain search behavior
@@ -196,11 +199,13 @@ npx vitest run src/test/siteSearch.test.ts src/test/SiteSearch.test.tsx scripts/
 Run browser checks against fixed production content:
 
 ```bash
-PLAYWRIGHT_WEBKIT=1 npm run test:page-recovery -- --grep 'site search|post filters|reading page /posts'
+PLAYWRIGHT_WEBKIT=1 npm run test:page-recovery -- --grep 'site search|post filters|post list restoration|reading page /posts'
 ```
 
 The browser cases check full-body matches, project and page results, lazy index loading, keyboard controls, clearing, and draft exclusion.
-Filter cases retain coverage for history, reload, and article return links. Searching does not load article body modules; opening a result can load its destination.
+Filter cases check history, reload, and article return links.
+Scroll cases check delayed results, short lists, repeated visits, and keyboard cancellation.
+Searching does not load article body modules. Opening a result can load its destination.
 Filter layout cases check short screens, complete region lists, scrollbars, keyboard focus, and viewport changes.
 Chromium checks the focus outline in forced-color mode.
 Both engines scan search results for accessibility errors.

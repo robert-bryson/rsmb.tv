@@ -1,9 +1,149 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type ElementHandle, type Page } from '@playwright/test';
 import { auditAssets } from './fixtures/audit-assets';
 
 test.skip(process.env.PAGE_RECOVERY !== '1', 'Uses the production bundle and fixed article bodies.');
 test.beforeEach(async ({ page }) => { await auditAssets(page); });
+
+async function openPostFromList(page: Page, url = '/posts') {
+    await page.setViewportSize({ width: 900, height: 360 });
+    await page.clock.install();
+    await page.goto(url);
+    const postLink = page.getByRole('link', { name: /Reading test/ });
+    const list = page.getByRole('main').getByRole('list').filter({ has: postLink });
+    const article = page.getByRole('heading', { level: 1, name: 'Reading test' });
+    await postLink.evaluate(link => {
+        link.addEventListener('click', () => {
+            document.documentElement.dataset.departureScroll = String(window.scrollY);
+        }, { once: true });
+    });
+    await postLink.click();
+    const savedScroll = Number(await page.locator('html').getAttribute('data-departure-scroll'));
+    expect(savedScroll).toBeGreaterThan(0);
+    await expect(article).toBeVisible();
+    return { article, list, savedScroll };
+}
+
+const postListSelector = 'main ul:has(> li > a[href="/blog/reading-test"])';
+
+function hidePostList(page: Page) {
+    return page.addStyleTag({ content: `${postListSelector} { display: none; }` });
+}
+
+function removeStyleAndReadScrollAfterResize(style: ElementHandle, selector = 'body') {
+    return style.evaluate((node, selector) => new Promise<number>(resolve => {
+        const resize = new ResizeObserver(() => {
+            resize.disconnect();
+            // Wait for any scroll frame scheduled in response to the resize.
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.scrollY)));
+        });
+        resize.observe(document.querySelector(selector)!);
+        node.parentNode?.removeChild(node);
+    }), selector);
+}
+
+function articleReturnLink(page: Page) {
+    return page.getByRole('navigation', { name: 'Post navigation' }).getByRole('link', { name: 'Back to posts', exact: true });
+}
+
+for (const method of ['browser Back', 'the article return link'] as const) {
+    test(`post list restoration via ${method} waits for delayed results`, async ({ page }) => {
+        const { list, savedScroll } = await openPostFromList(page, '/posts?tag=co%61st');
+        const hiddenListStyle = await hidePostList(page);
+        if (method === 'browser Back') await page.goBack();
+        else await articleReturnLink(page).click();
+        await expect(page).toHaveURL(/\/posts\?tag=co(?:%61|a)st$/);
+        await expect(page.getByRole('heading', { level: 1, name: 'Posts' })).toBeVisible();
+        await expect(list).toBeHidden();
+        expect(await page.evaluate(() => document.scrollingElement!.scrollHeight - window.innerHeight)).toBeLessThan(savedScroll);
+        await page.clock.runFor(3_500);
+
+        const finalScroll = await removeStyleAndReadScrollAfterResize(hiddenListStyle);
+        await expect(list).toBeVisible();
+        expect(finalScroll).toBe(savedScroll);
+    });
+}
+
+test('post list restoration keeps the saved position through Back, Forward, and Back', async ({ page }) => {
+    const { article, list, savedScroll } = await openPostFromList(page);
+    const hiddenListStyle = await hidePostList(page);
+    const posts = page.getByRole('heading', { level: 1, name: 'Posts' });
+    await page.goBack();
+    await expect(posts).toBeVisible();
+    await page.clock.runFor(3_500);
+    await page.goForward();
+    await expect(article).toBeVisible();
+    await page.goBack();
+    await expect(posts).toBeVisible();
+    const finalScroll = await removeStyleAndReadScrollAfterResize(hiddenListStyle);
+    await expect(list).toBeVisible();
+    expect(finalScroll).toBe(savedScroll);
+});
+
+test('post list restoration yields to keyboard input while waiting for results', async ({ page }) => {
+    const { list, savedScroll } = await openPostFromList(page);
+    const hiddenListStyle = await hidePostList(page);
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'Posts' })).toBeVisible();
+    await page.clock.runFor(3_500);
+    await page.keyboard.press('Shift');
+    const currentScroll = await page.evaluate(() => window.scrollY);
+    expect(currentScroll).toBeLessThan(savedScroll);
+    const finalScroll = await removeStyleAndReadScrollAfterResize(hiddenListStyle);
+    await expect(list).toBeVisible();
+    expect(finalScroll).toBe(currentScroll);
+});
+
+test('post list restoration stops after the complete list settles at a shorter height', async ({ page }) => {
+    const { list, savedScroll } = await openPostFromList(page);
+    const shortListStyle = await page.addStyleTag({ content: `${postListSelector} > li { padding-block: 0; }` });
+    await page.goBack();
+    await expect(list).toBeVisible();
+    const shorterPosition = await page.evaluate(() => window.scrollY);
+    expect(shorterPosition).toBeLessThan(savedScroll);
+    await page.clock.runFor(3_500);
+
+    const finalPosition = await removeStyleAndReadScrollAfterResize(shortListStyle);
+    expect(finalPosition).toBe(shorterPosition);
+});
+
+test('post list restoration settles when late results fit without resizing the body', async ({ page }) => {
+    const { list } = await openPostFromList(page);
+    const hiddenListStyle = await hidePostList(page);
+    await page.setViewportSize({ width: 900, height: 1500 });
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'Posts' })).toBeVisible();
+    await expect(list).toBeHidden();
+    await page.clock.runFor(3_500);
+    const height = await page.evaluate(() => document.body.clientHeight);
+
+    await removeStyleAndReadScrollAfterResize(hiddenListStyle, postListSelector);
+    await expect(list).toBeVisible();
+    expect(await page.evaluate(() => document.body.clientHeight)).toBe(height);
+
+    await page.setViewportSize({ width: 900, height: 360 });
+    const offset = await page.evaluate(() => new Promise<number>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.scrollY)));
+    }));
+    expect(offset).toBe(0);
+});
+
+test('post list restoration uses the visit that opened the article when URLs match', async ({ page }) => {
+    const { article, list, savedScroll } = await openPostFromList(page);
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Posts', exact: true })
+        .evaluate((link: HTMLAnchorElement) => link.click());
+    await expect(list).toBeVisible();
+    await page.keyboard.press('Shift');
+    await page.evaluate(() => window.scrollTo(0, 80));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(80);
+    expect(savedScroll).toBeGreaterThan(80);
+    await page.goBack();
+    await expect(article).toBeVisible();
+
+    await articleReturnLink(page).click();
+    await expect(list).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(savedScroll);
+});
 
 for (const width of [320, 1280]) {
     test(`site search landing finds a passage after the trip body loads at ${width}px`, async ({ page }) => {

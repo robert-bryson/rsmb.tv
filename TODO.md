@@ -170,7 +170,6 @@ Use the [November 10 review](docs/reviews/2026-11-10-project-quality-review.md) 
 
 ### Automated checks
 
-- [ ] Test list scroll restoration with content delayed for more than three seconds. Check browser Back and the article return link.
 - [ ] Extend fixed-tile checks to cover stop selection and all three map styles.
 - [ ] Reproduce the intermittent flight-control failures. Confirm the cause, then add regressions. See the [unresolved failure report](docs/reviews/2026-11-04-flight-duration-test-review.md#intermittent-controls-failures).
 
