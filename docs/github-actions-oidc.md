@@ -2,10 +2,14 @@
 
 ## Prepared configuration
 
-Terraform uses the account's `token.actions.githubusercontent.com` OpenID Connect (OIDC) provider.
-Each role trusts this repository's `main` branch and the `sts.amazonaws.com` audience.
-Routine sync sessions last one hour. A full temperature archive repair can use three hours.
-The release role permits two hours for preview, validation, and production builds. [GitHub OIDC setup](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+GitHub Actions uses OpenID Connect (OIDC) to request temporary AWS credentials.
+Terraform uses the existing `token.actions.githubusercontent.com` provider and defines the workflow roles below.
+Each role has an Amazon Resource Name (ARN).
+Each role's trust policy accepts tokens from this repository's `main` branch with the `sts.amazonaws.com` audience.
+Routine sync sessions last one hour.
+The temperature workflow requests three hours when it repairs the monthly archives.
+The production release role permits two hours for preview, validation, and production builds.
+See the [GitHub AWS OIDC guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws).
 
 | Role | Object permissions |
 | --- | --- |
@@ -18,9 +22,9 @@ The release role permits two hours for preview, validation, and production build
 Each sync role can list the bucket prefixes in its policy. The temperature and tornado roles can invalidate the data CloudFront distribution.
 CloudFront serves the data bucket. Both ski manifests use a 60-second cache lifetime.
 
-The temperature and tornado workflows select OIDC when their role variable is non-empty.
-The legacy authentication step runs when that variable is empty. The selected authentication step must succeed before upload.
-The existing IAM user and secrets remain available during the transition.
+The temperature and tornado workflows require a role variable and the CloudFront distribution ID before checkout.
+After their uploads succeed, they request CloudFront invalidation.
+Each ski workflow runs when its role variable is set.
 
 ## Deploy and switch
 
@@ -31,9 +35,10 @@ The existing IAM user and secrets remain available during the transition.
 5. Read the `github_data_sync_role_arns` Terraform output.
 6. Set `AWS_TEMPERATURE_SYNC_ROLE_ARN` to the `temperatures` ARN in repository Actions variables.
 7. Set `AWS_TORNADO_SYNC_ROLE_ARN` to the `tornadoes` ARN in repository Actions variables.
-8. Run the temperature and tornado workflows from `main`.
-9. Confirm that each workflow uses its OIDC step. Verify the data uploads and invalidations. Verify both temperature sync modes.
-10. Remove legacy authentication and credentials only after those checks pass.
+8. Set the `TEMP_DATA_CLOUDFRONT_ID` Actions secret from the `temperature_data_cloudfront_id` Terraform output.
+9. Run **Sync Tornado Tracks** from `main`.
+10. Run **Sync Temperatures** from `main` in recent and full modes.
+11. Confirm OIDC authentication, S3 uploads, and the CloudFront invalidation request in each run.
 
 ### Enable ski-status sync
 
@@ -66,13 +71,25 @@ The job writes each successful proof to `release-validations/{full-commit-sha}/{
 Production reads the proof from the data origin. The proof authorizes one revision and preview job for 24 hours.
 
 The release role and its repository variables became active on November 5, 2026.
-The temperature and tornado workflows still support legacy keys during migration.
+Each successful gated release verifies GitHub token exchange and scoped access to Amplify and S3.
 
-Store role ARNs in repository variables. Keep private access keys in repository secrets during migration.
+Store role ARNs in repository variables.
 Keep the existing account OIDC provider. Other repositories can depend on it.
+
+## Sync cutover
+
+The sync workflows switched to OIDC on 2026-12-01. The review records the live sync checks and shared access key deletion. [December 1 review](reviews/2026-12-01-sync-oidc-review.md)
+
+### Retire the shared access key
+
+1. Replace the shared access key in local AWS profiles and other tools that use it.
+2. Verify that those tools use the replacement credentials.
+3. Deactivate the shared access key in AWS Identity and Access Management (IAM).
+4. Test the updated profiles and tools again.
+5. Delete the deactivated key after those checks pass. [AWS key rotation guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html)
 
 ## Local verification
 
-Run the mocked Terraform suite to check role trust and object permissions.
-Run the workflow tests to check authentication step selection and credential scope.
-Verify token exchange and upload permissions with a run from `main`.
+The mocked Terraform suite verifies trust restrictions and project object permissions without AWS calls.
+The workflow tests check the OIDC step, required configuration, and invalidation paths.
+Use a live workflow run to verify token exchange and production upload permissions.

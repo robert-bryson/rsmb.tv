@@ -171,9 +171,9 @@ Use the [November 10 review](docs/reviews/2026-11-10-project-quality-review.md) 
 
 ### Automated checks
 
-- [ ] Test list scroll restoration with content delayed for more than three seconds. Check browser Back and the article return link.
-- [ ] Extend fixed-tile checks to cover stop selection and all three map styles.
-- [ ] Reproduce the intermittent flight-control failures. Confirm the cause, then add regressions. See the [unresolved failure report](docs/reviews/2026-11-04-flight-duration-test-review.md#intermittent-controls-failures).
+- [ ] Capture a trace when key `1` leaves `color=frequency`.
+  Use the trace to confirm the cause. Add a regression that fails before the fix and passes after it.
+  See the [keyboard investigation](docs/reviews/2026-12-02-flight-controls-review.md#keyboard-shortcuts).
 
 ## Tornado Tracks
 
@@ -182,7 +182,6 @@ Use the [November 10 review](docs/reviews/2026-11-10-project-quality-review.md) 
 
 ## Infrastructure
 
-- [ ] Deploy the temperature and tornado [sync OIDC roles](docs/github-actions-oidc.md). Set the role variables. Verify both workflows before you remove their legacy credentials.
 - [ ] Verify [Gmail signing and external delivery](docs/email-dns.md#enable-and-verify-signing) with the configured Google Admin account.
 
 ## Dashboard checks
@@ -199,7 +198,7 @@ Use fixed provider responses and UTC dates.
 
 Preserve passing publication checks when changing build scripts.
 
-- [ ] Remove scoped minimatch overrides when all three upstream consumers declare a patched compatible range. Run the [compatibility checks](README.md#lint-security-override).
+- [ ] Remove the scoped minimatch override when the ESLint TypeScript adapter declares a patched compatible range. Run the [compatibility checks](README.md#lint-security-override).
 - [ ] Recheck the development-tool [picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) when a patched compatible release is available.
   The [main branch review](docs/reviews/2026-11-17-main-branch-review.md#dependency-audit) records the audit scope and current result.
 - [ ] Extract the remaining temperature-map rendering, interaction, and loading code. Preserve browser behavior and URL contracts. Track tornado-map work in its own section above.

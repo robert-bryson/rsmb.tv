@@ -246,4 +246,4 @@ Three inline cases then passed after correcting a selector that matched the map 
 Earlier concurrent runs encountered severe host contention. Final browser checks used one worker.
 The checks use fixed map tiles and synthetic browser content.
 They do not measure real-device GPU memory, certify source dates, or verify live tile-provider availability.
-Stop marker selection and all three basemap styles remain separate browser follow-up work in `TODO.md`.
+The [December 2 review](2026-12-02-trip-map-fixed-tiles.md) records later checks for stop selection and all three basemap styles.

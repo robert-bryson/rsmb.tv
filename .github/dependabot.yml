@@ -5,6 +5,9 @@ updates:
     schedule:
       interval: "daily"
     groups:
+      aws-sdk:
+        patterns:
+          - "@aws-sdk/*"
       vitest:
         patterns:
           - "vitest"

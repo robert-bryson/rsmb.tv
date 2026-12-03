@@ -22,6 +22,8 @@ const createAirportLabel = (d: object) => {
   return el;
 };
 
+const RENDERER_STARTUP_TIMEOUT_MS = 30_000;
+
 type MapLayers = ReturnType<typeof useFlightMapLayers>;
 type RenderedArc = (GlobeArc & { isStatic: false }) |
   (GlobeStaticArc & { isStatic: true; dashLength: number; dashGap: number; dashInitialGap: number; animateTime: number });
@@ -30,6 +32,7 @@ type GlobeSelection = Pick<ReturnType<typeof useFlightsFilters>,
 
 interface FlightsGlobeProps {
   onReady: () => void;
+  texturesReady: boolean;
   globeRef: RefObject<GlobeMethods | undefined>;
   navigationViewRef: RefObject<GlobeViewState | null>;
   basemap: BasemapConfig;
@@ -54,7 +57,7 @@ interface FlightsGlobeProps {
 
 /** Adapts filtered flight layers and selection to the WebGL renderer. */
 export function FlightsGlobe({
-  globeRef, onReady, navigationViewRef, basemap, selectedView, globeRotationEnabled, prefersReducedMotion,
+  globeRef, onReady, texturesReady, navigationViewRef, basemap, selectedView, globeRotationEnabled, prefersReducedMotion,
   animationEnabled, showFlightPaths, isMetric, selection, arcsData, staticArcsData, layers,
   onViewChange, onStopRotation, onRouteClick, onRouteHover, onPointClick, onPointHover, onBackgroundClick,
 }: FlightsGlobeProps) {
@@ -70,6 +73,14 @@ export function FlightsGlobe({
     tileUrl, onStopRotation, onViewChange,
   });
   const [terrainReady, setTerrainReady] = useState(false);
+  const [startupError, setStartupError] = useState<Error | null>(null);
+  useEffect(() => {
+    if (ready || !texturesReady) return;
+    const timer = setTimeout(() => {
+      setStartupError(new Error('The globe renderer took too long to start.'));
+    }, RENDERER_STARTUP_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [ready, texturesReady]);
   useEffect(() => { if (ready) onReady(); }, [ready, onReady]);
   useEffect(() => {
     if (!ready) return;
@@ -257,6 +268,8 @@ export function FlightsGlobe({
     }
     return point.size;
   }, [selectedRouteAirports, selectedCountry, selectedRegion, flightTypeSelection]);
+
+  if (startupError && !ready) throw startupError;
 
   return (
     <Globe

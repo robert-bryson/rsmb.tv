@@ -79,10 +79,13 @@ Writing an unchanged setting does not add a history entry.
 Camera fitting uses the smallest longitude interval that contains the selected airports.
 Pacific routes can cross the date line without moving the camera to Greenwich.
 
-Texture failures and requests that exceed 30 seconds show an error and a **Try Again** button.
-Retry loads a fresh texture batch and creates a fresh globe renderer.
-It retains the URL filters and camera.
-Changing basemaps also clears errors from the previous texture batch.
+The loading overlay covers the globe until the renderer restores the camera.
+The overlay shows percent complete during texture preload.
+After preload, the renderer has 30 seconds to start.
+If the renderer fails or exceeds this limit, **Try Again** creates a fresh renderer.
+If texture preload fails or exceeds 30 seconds, **Try Again** also starts a fresh texture batch.
+Both retry paths retain the URL filters and camera.
+Changing basemaps clears errors from the previous texture batch.
 Returning to an earlier basemap starts a new batch, even if another batch is still loading.
 
 The share control reports success only after a clipboard operation succeeds.

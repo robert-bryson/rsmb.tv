@@ -32,11 +32,17 @@ jobs:
     timeout-minutes: ${{ inputs.repair_monthly_archives == true && 180 || 45 }}
     env:
       AWS_REGION: us-east-1
+      AWS_SYNC_ROLE_ARN: ${{ vars.AWS_TEMPERATURE_SYNC_ROLE_ARN }}
       TEMPERATURE_DATA_BUCKET: rsmbtv-temperature-data
       TEMPERATURE_DATA_BASE_URL: https://data.rsmb.tv
       TEMPERATURE_DATA_CDN_ID: ${{ secrets.TEMP_DATA_CLOUDFRONT_ID }}
       TEMP_DATA_DIR: .temp/temperatures
     steps:
+      - name: Validate AWS sync configuration
+        run: |
+          : "${AWS_SYNC_ROLE_ARN:?Set the AWS_TEMPERATURE_SYNC_ROLE_ARN repository variable}"
+          : "${TEMPERATURE_DATA_CDN_ID:?Set the TEMP_DATA_CLOUDFRONT_ID repository secret}"
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -61,20 +67,11 @@ jobs:
           fi
 
       - name: Configure AWS with OIDC
-        if: vars.AWS_TEMPERATURE_SYNC_ROLE_ARN != ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
-          role-to-assume: ${{ vars.AWS_TEMPERATURE_SYNC_ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_SYNC_ROLE_ARN }}
           aws-region: us-east-1
           role-duration-seconds: ${{ inputs.repair_monthly_archives == true && 10800 || 3600 }}
-
-      - name: Configure AWS with existing keys during migration
-        if: vars.AWS_TEMPERATURE_SYNC_ROLE_ARN == ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
 
       - name: Regenerate stale monthly archive thresholds
         if: inputs.repair_monthly_archives == true
@@ -108,15 +105,12 @@ jobs:
           fi
 
       - name: Invalidate CloudFront cache
-        if: env.TEMPERATURE_DATA_CDN_ID != '' && env.TEMPERATURE_DATA_BUCKET != ''
         run: |
           set -euo pipefail
+          paths=("/stations.json" "/recentRecords.json" "/daily/*")
           if [[ "${{ steps.mode.outputs.label }}" == "full" ]]; then
-            aws cloudfront create-invalidation \
-              --distribution-id "${TEMPERATURE_DATA_CDN_ID}" \
-              --paths "/stations.json" "/recentRecords.json" "/daily/*" "/countyRecords.json" "/stateRecords.json" "/climateTrends.json" "/summary.json"
-          else
-            aws cloudfront create-invalidation \
-              --distribution-id "${TEMPERATURE_DATA_CDN_ID}" \
-              --paths "/stations.json" "/recentRecords.json" "/daily/*"
+            paths+=("/countyRecords.json" "/stateRecords.json" "/climateTrends.json" "/summary.json")
           fi
+          aws cloudfront create-invalidation \
+            --distribution-id "${TEMPERATURE_DATA_CDN_ID}" \
+            --paths "${paths[@]}"

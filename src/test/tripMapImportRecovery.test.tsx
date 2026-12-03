@@ -6,7 +6,6 @@ import { dayMapManifest } from './fixtures/tripDayMap';
 
 const state = vi.hoisted(() => ({ fail: true, attempts: 0 }));
 vi.mock('../navigation/moduleLoader', () => ({
-    MAPLIBRE_STYLESHEET: /maplibre/,
     moduleLoader: (load: () => Promise<unknown>) => () => {
         state.attempts++;
         return state.fail ? Promise.reject(new Error('Map module download failed')) : load();

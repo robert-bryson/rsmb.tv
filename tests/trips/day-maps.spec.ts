@@ -9,8 +9,12 @@ const routeData = {
     ],
 };
 
+async function solidTile(background: string) {
+    return sharp({ create: { width: 256, height: 256, channels: 3, background } }).png().toBuffer();
+}
+
 async function fixedAssets(page: Page) {
-    const tile = await sharp({ create: { width: 256, height: 256, channels: 3, background: '#999' } }).png().toBuffer();
+    const tile = await solidTile('#999');
     await page.route(/https:\/\/basemaps\.cartocdn\.com\//, route => route.fulfill({ contentType: 'image/png', body: tile }));
     await page.route('https://demotiles.maplibre.org/**', route => route.fulfill({ body: '' }));
     await page.route('**/test-trip/**', route => route.request().url().endsWith('.geojson')
@@ -39,7 +43,7 @@ test('a lost WebGL context shows a route preview and allows retry', async ({ pag
     await expect(map.getByRole('status')).toHaveCount(0);
 });
 
-async function routePixels(map: Locator) {
+async function mapCanvasPixels(map: Locator) {
     const screenshot = await map.locator('canvas').screenshot({
         // Sticky chapter titles can cover the route while the navigation bar
         // slides away. Measure the map, independent of those page overlays.
@@ -50,7 +54,16 @@ async function routePixels(map: Locator) {
             .maplibregl-popup { visibility: hidden !important; }
         `,
     });
-    const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    return sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+}
+
+type CanvasPixels = Awaited<ReturnType<typeof mapCanvasPixels>>;
+
+async function routePixels(map: Locator) {
+    return inspectRoutePixels(await mapCanvasPixels(map));
+}
+
+function inspectRoutePixels({ data, info }: CanvasPixels) {
     let amber = 0;
     let blue = 0;
     const bounds = [info.width, info.height, 0, 0];
@@ -507,6 +520,172 @@ test('stops repaint while replacement basemap tiles are still loading', async ({
     } finally {
         releaseTiles();
     }
+});
+
+type RGB = readonly [number, number, number];
+const unselectedStop: RGB = [250, 250, 250];
+const selectedStop: RGB = [245, 158, 11];
+// Shared camp is southwest of Home in the fixed Homebound route.
+const campArea = [0, 0.5, 0.5, 1] as const;
+const homeArea = [0.5, 0, 1, 0.5] as const;
+
+function pixelsOfColor(
+    { data, info: { width, height, channels } }: CanvasPixels,
+    [red, green, blue]: RGB,
+    [left, top, right, bottom]: readonly [number, number, number, number] = [0, 0, 1, 1],
+) {
+    let count = 0;
+    let sumX = 0;
+    let sumY = 0;
+    for (let y = Math.floor(top * height); y < Math.floor(bottom * height); y++) {
+        for (let x = Math.floor(left * width); x < Math.floor(right * width); x++) {
+            const index = (y * width + x) * channels;
+            if (Math.abs(data[index] - red) < 12 && Math.abs(data[index + 1] - green) < 12 && Math.abs(data[index + 2] - blue) < 12) {
+                count++;
+                sumX += x;
+                sumY += y;
+            }
+        }
+    }
+    return { count, center: count ? { x: (sumX / count + 0.5) / width, y: (sumY / count + 0.5) / height } : undefined };
+}
+
+function bothStopsAreVisible(frame: CanvasPixels) {
+    return pixelsOfColor(frame, unselectedStop, campArea).count > 10
+        && pixelsOfColor(frame, unselectedStop, homeArea).count > 10;
+}
+
+async function openHomeboundMap(page: Page, reducedMotion: 'no-preference' | 'reduce') {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/trips/daily-test');
+    await page.keyboard.press('ArrowDown');
+    await page.getByRole('heading', { name: 'Second day', exact: true }).scrollIntoViewIfNeeded();
+    const day = page.locator('[data-trip-map]').filter({ has: page.getByRole('region', { name: 'Map of Homebound.', exact: true }) });
+    await day.scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await routePixels(day)).blue).toBeGreaterThan(10);
+    return day;
+}
+
+async function expectFocusedStop(day: Locator, stop: 'camp' | 'home') {
+    await expect.poll(async () => {
+        const frame = await mapCanvasPixels(day);
+        const { count, center } = pixelsOfColor(frame, selectedStop);
+        const { blue, bounds: [left, , right] } = inspectRoutePixels(frame);
+        const { width } = frame.info;
+        // The route leaves Camp to the right and enters Home from the left.
+        // A frame from the other stop cannot satisfy the same assertion.
+        const extendsLeft = left < width * 0.47;
+        const extendsRight = right > width * 0.53;
+        return {
+            centered: count > 10 && center !== undefined && Math.abs(center.x - 0.5) < 0.02 && Math.abs(center.y - 0.5) < 0.02,
+            route: blue > 10 && (stop === 'camp' ? extendsRight && !extendsLeft : extendsLeft && !extendsRight),
+        };
+    }, { message: `${stop} marker is selected and centered` }).toEqual({ centered: true, route: true });
+}
+
+for (const input of ['click', 'keyboard', 'touch'] as const) {
+    for (const motion of ['no-preference', 'reduce'] as const) {
+        test(`selecting a stop focuses its marker and updates the stop list (${input}, ${motion})`, async ({ page, isMobile }) => {
+            test.skip(input === 'touch' && !isMobile, 'Touch input requires a phone project.');
+            const day = await openHomeboundMap(page, motion);
+            const canvas = day.locator('canvas');
+            const camp = day.getByRole('button', { name: /Shared camp/ });
+            const home = day.getByRole('button', { name: /^3\.\s*Home$/ });
+            await expect(camp).toHaveAttribute('aria-pressed', 'false');
+            await expect(home).toHaveAttribute('aria-pressed', 'false');
+            const originalBounds = (await settledRoutePixels(day)).bounds;
+            await expect.poll(async () => bothStopsAreVisible(await mapCanvasPixels(day))).toBe(true);
+
+            if (input === 'keyboard') {
+                await camp.press('Enter');
+                await camp.blur();
+            } else {
+                const { center } = pixelsOfColor(await mapCanvasPixels(day), unselectedStop, campArea);
+                const box = await canvas.boundingBox();
+                if (!center || !box) throw new Error('Shared camp marker or map canvas is missing.');
+                const position = { x: center.x * box.width, y: center.y * box.height };
+                if (input === 'touch') await canvas.tap({ position });
+                else await canvas.click({ position });
+            }
+            await page.mouse.move(0, 0);
+            await expect(camp).toHaveAttribute('aria-pressed', 'true');
+            await expect(home).toHaveAttribute('aria-pressed', 'false');
+            await expectFocusedStop(day, 'camp');
+
+            if (input === 'keyboard') {
+                await home.press('Enter');
+                await home.blur();
+                await expect(home).toHaveAttribute('aria-pressed', 'true');
+                await expect(camp).toHaveAttribute('aria-pressed', 'false');
+                await expectFocusedStop(day, 'home');
+            }
+
+            const reset = day.getByRole('button', { name: 'Show whole day' });
+            await reset.click();
+            await page.mouse.move(0, 0);
+            await expect(reset).toBeHidden();
+            await expect(home).toHaveAttribute('aria-pressed', 'false');
+            await expect(camp).toHaveAttribute('aria-pressed', 'false');
+            await expect.poll(async () => {
+                const frame = await mapCanvasPixels(day);
+                return { bounds: inspectRoutePixels(frame).bounds, bothStops: bothStopsAreVisible(frame) };
+            }).toEqual({ bounds: originalBounds, bothStops: true });
+        });
+    }
+}
+
+test('cycling through all three basemaps paints the matching tiles and keeps day overlays', async ({ page }) => {
+    // Expected canvas colors include each basemap's raster paint settings.
+    const styles = [
+        { label: 'Muted', path: 'light_all', tile: '#d9b2e4', painted: [146, 146, 146] },
+        { label: 'Street', path: 'rastertiles/voyager', tile: '#2cb448', painted: [44, 180, 72] },
+        { label: 'Light', path: 'light_nolabels', tile: '#bb36a3', painted: [162, 43, 140] },
+    ] as const;
+    const tiles = new Map<string, Buffer>(await Promise.all(styles.map(async ({ path, tile }) => [path, await solidTile(tile)] as const)));
+    const unexpectedPaths = new Set<string>();
+    await page.route('https://basemaps.cartocdn.com/**', route => {
+        const { pathname } = new URL(route.request().url());
+        const path = /^\/(.+)\/\d+\/\d+\/\d+\.png$/.exec(pathname)?.[1];
+        const tile = path && tiles.get(path);
+        if (!tile) {
+            unexpectedPaths.add(pathname);
+            return route.abort();
+        }
+        return route.fulfill({ contentType: 'image/png', body: tile });
+    });
+    const day = await openHomeboundMap(page, 'reduce');
+    const canvas = day.locator('canvas');
+    const basemap = day.getByRole('button', { name: /^Change basemap/ });
+    await canvas.evaluate(element => { element.dataset.retained = 'yes'; });
+    const originalBounds = (await settledRoutePixels(day)).bounds;
+
+    const expectBasemap = async ({ label, painted }: typeof styles[number]) => {
+        await expect(basemap).toHaveAccessibleName(`Change basemap (current: ${label})`);
+        await expect.poll(async () => {
+            const frame = await mapCanvasPixels(day);
+            const { width, height } = frame.info;
+            const { blue, bounds } = inspectRoutePixels(frame);
+            const { count } = pixelsOfColor(frame, painted);
+            return {
+                currentTiles: count / (width * height) > 0.9,
+                previousTiles: styles.some(style => style.label !== label && pixelsOfColor(frame, style.painted).count > width * height * 0.01),
+                // The background color can change the antialiased edges.
+                route: blue > 10 && bounds.every((value, index) => Math.abs(value - originalBounds[index]) <= 2),
+                bothStops: bothStopsAreVisible(frame),
+            };
+        }, { message: `${label} tiles and day overlays paint together` }).toEqual({
+            currentTiles: true, previousTiles: false, route: true, bothStops: true,
+        });
+        await expect(canvas).toHaveAttribute('data-retained', 'yes');
+    };
+
+    for (const style of styles) {
+        await expectBasemap(style);
+        await basemap.click();
+        await page.mouse.move(0, 0);
+    }
+    await expectBasemap(styles[0]);
+    expect([...unexpectedPaths], 'CARTO tile paths').toEqual([]);
 });
 
 test('distant overview maps release their canvas and restore the selected day without stops', async ({ page }) => {

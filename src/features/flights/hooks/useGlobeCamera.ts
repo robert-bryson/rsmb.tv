@@ -109,6 +109,7 @@ export function useGlobeCamera({
         };
         const startInteraction = () => {
             cancelSync();
+            suppressSync.current = false;
             navigationViewRef.current = null;
             onStopRotation();
         };

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import { makeAirport, makeFlight } from '../../src/test/helpers/flights';
+import { airports, flights } from './fixtures/flight-duration';
 
 test('globe readiness does not update camera state before mount', async ({ page }) => {
     const errors: string[] = [];
@@ -44,32 +45,90 @@ test('keyboard shortcuts update filters, help, color modes, and optional layers'
     await expect(page.getByRole('dialog', { name: 'Keyboard Shortcuts' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    for (const [key, mode] of [['2', 'year'], ['3', 'frequency'], ['4', 'airline'], ['1', null]]) {
-        await page.keyboard.press(key!);
-        await expect.poll(() => new URL(page.url()).searchParams.get('color')).toBe(mode);
+    for (const [key, mode] of [['2', 'year'], ['3', 'frequency'], ['4', 'airline'], ['1', null]] as const) {
+        await test.step(`Key ${key} selects the ${mode ?? 'default'} color mode`, async () => {
+            await page.keyboard.press(key);
+            await expect.poll(() => new URL(page.url()).searchParams.get('color')).toBe(mode);
+        });
     }
-    for (const [key, parameter] of [['Shift+A', 'allAirports'], ['Shift+U', 'usStates']]) {
-        await page.keyboard.press(key!);
-        await expect.poll(() => new URL(page.url()).searchParams.get(parameter!)).toBe('1');
-        await page.keyboard.press(key!);
-        await expect.poll(() => new URL(page.url()).searchParams.get(parameter!)).toBe(null);
+    for (const [key, parameter] of [['Shift+A', 'allAirports'], ['Shift+U', 'usStates']] as const) {
+        await page.keyboard.press(key);
+        await expect.poll(() => new URL(page.url()).searchParams.get(parameter)).toBe('1');
+        await page.keyboard.press(key);
+        await expect.poll(() => new URL(page.url()).searchParams.get(parameter)).toBe(null);
     }
 });
 
 test('a failed globe texture can be retried without losing filters or the camera', async ({ page }) => {
-    let fail = true;
-    await page.route('**/basemaps/earth-night*.webp', route => fail ? route.abort('failed') : route.continue());
+    await page.route('**/data/flights/flights.geojson', route => route.fulfill({ json: flights }));
+    await page.route('**/data/flights/visitedAirports.geojson', route => route.fulfill({ json: airports }));
+    await page.addInitScript(() => {
+        const source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+        Object.defineProperty(HTMLImageElement.prototype, 'src', {
+            ...source,
+            set(this: HTMLImageElement, value: string) {
+                // Give the renderer its own request. Only the preloader sets onload.
+                if (this.onload === null && value.includes('/basemaps/earth-night')) {
+                    const url = new URL(value, document.baseURI);
+                    url.searchParams.set('renderer-fixture', '1');
+                    value = url.href;
+                }
+                source.set!.call(this, value);
+            },
+        });
+    });
+    let releasePreload!: () => void;
+    let releaseRenderer!: () => void;
+    const preload = new Promise<void>(resolve => { releasePreload = resolve; });
+    const renderer = new Promise<void>(resolve => { releaseRenderer = resolve; });
+    let firstAttempt = true;
+    let rendererRequestHeld = false;
+    await page.route(/\/basemaps\/earth-night[^/?]*\.webp(?:\?|$)/, async route => {
+        if (firstAttempt) return route.abort('failed');
+        const rendererRequest = new URL(route.request().url()).searchParams.has('renderer-fixture');
+        if (rendererRequest) rendererRequestHeld = true;
+        await (rendererRequest ? renderer : preload);
+        await route.continue();
+    });
     await page.goto('/projects/flights/map?paths=0&stats=0&year=2024&lat=10&lng=20&alt=1');
     await expect(page.getByRole('alert')).toContainText('Failed to load globe textures');
-    fail = false;
-    await page.getByRole('button', { name: 'Retry loading globe textures' }).click();
+    firstAttempt = false;
+    const canvas = page.locator('.flights-globe canvas');
+    const loading = page.getByRole('status').filter({ hasText: 'Loading globe...' });
+    const textureProgress = page.getByRole('progressbar', { name: 'Globe textures' });
+    try {
+        await page.getByRole('button', { name: 'Retry loading globe textures' }).click();
+        await expect(textureProgress).toBeVisible();
+        await expect.poll(() => rendererRequestHeld).toBe(true);
+        await expect(canvas).toBeVisible();
+        releasePreload();
+        await expect(textureProgress).toHaveCount(0);
+        await expect(loading).toBeVisible();
+        const canvasReceivesPointer = await canvas.evaluate(element => {
+            const bounds = element.getBoundingClientRect();
+            return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2) === element;
+        });
+        expect(canvasReceivesPointer).toBe(false);
+    } finally {
+        releasePreload();
+        releaseRenderer();
+    }
     await expect(page.getByRole('alert')).toHaveCount(0);
-    await expect(page.getByText('Loading globe...', { exact: true })).toHaveCount(0);
-    await expect(page.locator('.flights-globe canvas')).toBeVisible();
-    await expect(page).toHaveURL(/year=2024&lat=10&lng=20&alt=1/);
-    await page.locator('.flights-globe canvas').hover();
+    await expect(loading).toHaveCount(0);
+    const linkedView = { year: '2024', lat: '10', lng: '20', alt: '1' };
+    await expect(page).toHaveURL(url =>
+        Object.entries(linkedView).every(([key, value]) => url.searchParams.get(key) === value));
+    await expect(page.getByRole('application')).toHaveAttribute('aria-label', /showing 6 flights across 6 airports/);
+    await canvas.hover();
     await page.mouse.wheel(0, 300);
-    await expect.poll(() => Number(new URL(page.url()).searchParams.get('alt'))).toBeGreaterThan(1);
+    const query = () => new URL(page.url()).searchParams;
+    await expect.poll(() => Number(query().get('alt'))).toBeGreaterThan(1);
+    const zoomed = query();
+    // The wheel reports the actual camera. The default view starts at altitude 2.
+    expect(Number(zoomed.get('alt'))).toBeLessThan(1.3);
+    expect(Number(zoomed.get('lat'))).toBeCloseTo(10, 0);
+    expect(Number(zoomed.get('lng'))).toBeCloseTo(20, 0);
+    expect(zoomed.get('year')).toBe(linkedView.year);
 });
 
 test('failed clipboard APIs offer manual copying without reporting success', async ({ page }) => {

@@ -69,7 +69,7 @@ export default defineConfig(({ mode, command }) => {
     exclude: ['maplibre-gl'],
   },
   css: {
-    // Tailwind 4.3 reads this option to generate CSS source maps in production.
+    // Tailwind 4.3 reads this option when generating CSS source maps.
     devSourcemap: true,
     transformer: 'lightningcss',
   },

@@ -138,7 +138,13 @@ Both cases use the same overflow guard as the panorama layout checks.
 
 Inline day maps use clicks, keyboard activation, and touch in separate cases.
 Each input runs with normal motion and reduced motion. Touch cases require a phone project.
-The cases check painted markers, stop lists, route colors, and camera bounds.
+The Homebound fixture has two stops at opposite ends of its route.
+The tests compare the highlighted marker, the route direction, and the selected stop button.
+After **Show whole day**, the tests check the original route bounds and both stop markers.
+The basemap test cycles through Muted, Street, and Light, then returns to Muted.
+It checks the tile color, blue route, and both stop markers in the same frame.
+The tile fixture rejects unexpected CARTO paths.
+
 Preview activation checks deliver a real visibility entry while a day button is pressed.
 Each check uses pointer input or the Space key.
 The module loads after the click, during the press, or before the press through another map.

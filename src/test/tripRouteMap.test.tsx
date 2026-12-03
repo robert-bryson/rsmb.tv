@@ -1395,6 +1395,39 @@ describe('TripRouteMap', () => {
         expect(mapMocks.off).toHaveBeenCalledWith('move', move);
     });
 
+    it('waits for the initial camera animation before showing the day reset on movement', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => dayMapRoute }));
+        render(<TripStoryProvider manifest={dayMapManifest}><TripRouteMap dayId="coastbound" /></TripStoryProvider>);
+        await waitFor(() => expect(mapMocks.Map).toHaveBeenCalledOnce());
+
+        const { Evented } = await vi.importActual<typeof import('maplibre-gl')>('maplibre-gl');
+        const events = new class extends Evented {}();
+        const map = mapMocks.Map.mock.results[0].value;
+        let moving = true;
+        const control = mapMocks.addControl.mock.calls.map(([addedControl]) => addedControl)
+            .find(addedControl => addedControl?.constructor.name === 'RouteActionsControl');
+        const element = control.onAdd({
+            ...map,
+            isMoving: () => moving,
+            on: events.on.bind(events),
+            once: events.once.bind(events),
+            off: events.off.bind(events),
+        });
+        const reset = element.querySelector('button');
+        act(() => { events.fire('load'); events.fire('move'); });
+        expect(reset).toHaveAttribute('hidden');
+        expect(events.listens('moveend')).toBe(true);
+
+        moving = false;
+        act(() => events.fire('moveend'));
+        expect(reset).toHaveAttribute('hidden');
+        act(() => events.fire('move'));
+        expect(reset).not.toHaveAttribute('hidden');
+        control.onRemove();
+        expect(events.listens('move')).toBe(false);
+        expect(events.listens('moveend')).toBe(false);
+    });
+
     it('switches basemaps without rebuilding the map', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
             ok: true,

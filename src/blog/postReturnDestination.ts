@@ -12,9 +12,9 @@ export function getPostReturnDestination(state: unknown, collection: 'blog' | 't
     const source = state !== null && typeof state === 'object' ? state as Record<string, unknown> : {};
     const from = source.from;
     const atlas = typeof from === 'string' && isTripAtlasLocation(from);
-    const to = typeof from === 'string' && (atlas || /^\/posts(?:\?|$)/.test(from))
-        ? from : `/posts?type=${collection === 'trips' ? 'trips' : 'writing'}`;
-    const identity = atlas && typeof source.returnKey === 'string' && source.returnKey ? { returnKey: source.returnKey } : {};
+    const hasSource = typeof from === 'string' && (atlas || /^\/posts(?:\?|$)/.test(from));
+    const to = hasSource ? from : `/posts?type=${collection === 'trips' ? 'trips' : 'writing'}`;
+    const identity = hasSource && typeof source.returnKey === 'string' && source.returnKey ? { returnKey: source.returnKey } : {};
     return {
         to,
         label: atlas ? 'Back to map' : 'Back to posts',

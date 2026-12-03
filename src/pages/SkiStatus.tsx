@@ -36,12 +36,12 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { useSearchQuery } from '../hooks/useSearchQuery';
-import { MAPLIBRE_STYLESHEET, moduleLoader } from '../navigation/moduleLoader';
+import { moduleLoader } from '../navigation/moduleLoader';
 import { staticPageMetadata } from '../utils/pageMetadata';
 import { SITE_URL } from '../utils/siteMetadata';
 import '../features/ski-status/skiStatus.css';
 
-const SkiStatusMap = lazy(moduleLoader(() => import('../features/ski-status/SkiStatusMap'), MAPLIBRE_STYLESHEET));
+const SkiStatusMap = lazy(moduleLoader(() => import('../features/ski-status/SkiStatusMap')));
 const SkiDrivingDetails = lazy(() => import('../features/ski-status/SkiDrivingDetails'));
 const areaById = new Map(skiAreas.map(area => [area.id, area]));
 const clearable = ['q', ...Object.values(skiLocationParams), 'pass', 'product', 'skiDate', 'homeArea', 'skiing', 'night', 'inView', 'mapArea', 'seasonMonth'];
