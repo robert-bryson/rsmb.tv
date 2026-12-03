@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import type { Plugin } from 'vite';
 
 const reviewedSources = {
-    'three-globe': 'b33b85fa0065a9bfa0e465bc2f773dc1a5a6496981b0818fd8517707a7b92501',
-    'three-render-objects': '1cf1a6d33c2feef92e4fcd7d68083ab30dcc8438547a7aa3892d5a9bbb417e8a',
+    'three-globe': 'c68fef93a3b7052ab75d49c10821bf2eccf4bf265da93021ff45d082d847baa9',
+    'three-render-objects': '9bed4e600fc58248cbbad8212098ca1a0ab50352d403867f6280fda1b27591dc',
 } as const;
 
 export function specializeGlobeSource(code: string, id: string) {

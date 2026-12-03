@@ -34,6 +34,7 @@ export default defineConfig(({ mode, command }) => {
   }
   return ({
   base: '/',
+  cacheDir: process.env.PLAYWRIGHT_VITE_CACHE_DIR,
   define: {
     __BUILD_DATE__: JSON.stringify(buildDate),
     __BUILD_VERSION__: JSON.stringify(packageMetadata.version),
@@ -68,6 +69,7 @@ export default defineConfig(({ mode, command }) => {
     exclude: ['maplibre-gl'],
   },
   css: {
+    // Tailwind 4.3 reads this option to generate CSS source maps in production.
     devSourcemap: true,
     transformer: 'lightningcss',
   },

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import fs from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { specializeGlobeSource } from '../globe-webgl-plugin';
 
 describe('reviewed WebGL build adapter', () => {
@@ -40,17 +40,21 @@ describe('reviewed WebGL build adapter', () => {
         const result = specializeGlobeSource(fs.readFileSync(id, 'utf8'), id)!;
         const setup = result.code.slice(result.code.indexOf('// configure controls'), result.code.indexOf("if (controlType === 'fly')"));
         class OrbitControls {
+            addEventListener = vi.fn();
+
             constructor(public camera: object, public element: object) {}
         }
         const state: { camera: object; renderer: { domElement: object }; controls?: OrbitControls } = {
             camera: {}, renderer: { domElement: {} },
         };
-        const initialize = () => runInNewContext(setup, { state, controlType, OrbitControls });
+        const cancelCameraTweens = vi.fn();
+        const initialize = () => runInNewContext(setup, { state, controlType, OrbitControls, _cancelCameraTweens: cancelCameraTweens });
         if (controlType === 'orbit') {
             initialize();
             expect(state.controls).toBeInstanceOf(OrbitControls);
             expect(state.controls?.camera).toBe(state.camera);
             expect(state.controls?.element).toBe(state.renderer.domElement);
+            expect(state.controls?.addEventListener).toHaveBeenCalledWith('start', cancelCameraTweens);
         } else {
             expect(initialize).toThrow('The Flights renderer supports only orbit controls');
             expect(state.controls).toBeUndefined();

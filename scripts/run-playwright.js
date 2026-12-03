@@ -95,6 +95,7 @@ async function main() {
         stdio: ['ignore', 'pipe', 'pipe'],
         env: {
             ...process.env,
+            PLAYWRIGHT_VITE_CACHE_DIR: 'node_modules/.vite-playwright',
             VITE_CARTO_API_KEY: 'browser-test-key',
             CARTO_API_KEY: '',
             VITE_SKI_CONDITIONS_LOCAL: '0',

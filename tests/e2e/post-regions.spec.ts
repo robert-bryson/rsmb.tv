@@ -17,9 +17,11 @@ test('country and region filters stay available across phone and desktop widths'
         await page.setViewportSize({ width, height: 900 });
         await expect(us.getByRole('link')).toHaveCount(9);
         await expect(us.getByRole('button')).toHaveCount(0);
-        const panel = (await page.getByRole('region', { name: 'Post filters' }).boundingBox())!;
-        expect(panel.x).toBeGreaterThanOrEqual(0);
-        expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+        const panel = page.getByRole('region', { name: 'Post filters' });
+        await expect.poll(async () => {
+            const bounds = await panel.boundingBox();
+            return bounds !== null && bounds.x >= 0 && bounds.x + bounds.width <= width;
+        }).toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }
     await us.getByRole('link', { name: /Alaska/ }).click();
