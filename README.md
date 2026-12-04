@@ -124,9 +124,8 @@ See the [prefetch guide](docs/intent-prefetch.md) for allowed resources, limits,
 | `npm run test:e2e` | Build flight data, start Vite, and run Playwright browser smoke tests |
 | `npm run audit` | Run `npm audit --audit-level=moderate` |
 
-The Amplify `dev` branch uses `build:dev`; other branches retain the published-only production build.
+Use `npm run build:dev` locally to preview drafts. The hosted builds include only published content.
 Production releases validate `release-preview` before starting the main build. Activate the AWS role, branch settings, and repository variables using the [release guide](docs/release-validation.md).
-See Amplify's [branch-specific build commands](https://docs.aws.amazon.com/amplify/latest/userguide/edit-build-settings.html#setting-branch-specific-build-settings-with-scripting).
 Both builds verify tornado publication before content imports or bundling.
 Publish matching `annual-summary.json` and `trend-index.json` before releasing the frontend.
 The check uses `VITE_TORNADO_DATA_BASE_URL` for the selected build mode.
