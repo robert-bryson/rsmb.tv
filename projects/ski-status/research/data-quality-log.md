@@ -1925,3 +1925,24 @@ The local refresh returned 34 area reports and observations, up from 28. Fifteen
 Heavenly’s 2026/27 PDF and the three Vail images are recorded in `.cache/ski-status-nas/assets/manifests/20261209T214423452968Z.json` and `.cache/ski-status-nas/assets/manifests/20261209T214636807478Z.json`. The four downloads match the files served by the local app by SHA-256. The browser verified all six station readings and Heavenly’s summit forecast and map. TypeScript, 338 focused tests, 19 terrain and candidate tests, and the diff check passed. All 211 indexed runtime assets passed SHA-256 verification. The local snapshot is at `.cache/ski-status-nas/data-quality/batch-52-2026-12-09T215111Z`. The NAS copy is pending.
 
 The next checks cover dated operator feeds for large Epic resorts and higher-elevation points at major resorts with only a base forecast. The Northstar, Kirkwood, and Crested Butte sites currently link the previous season’s downhill maps.
+
+## Batch 53 · 2026-12-09 · Missing Indy resort icons
+
+Bundled ten Indy resort icons. Six fill blank rows in the Indy map view. The other four use marks from the local research archive. Bundled coverage rose from 204 to 214 areas. Indy coverage rose from 77 to 87 of 297 areas.
+
+| Resort | Result | Source |
+| --- | --- | --- |
+| Aomori Spring Ski Resort | Archived the operator’s touch icon. | [Source](https://aomorispring.com/) |
+| Bad Kleinkirchheim | Archived the operator’s red touch icon. | [Source](https://www.badkleinkirchheim.com/skigebiet/skigebiet-bad-kleinkirchheim/) |
+| Baqueira Beret | Archived the official app icon published by Baqueira Beret S.A. | [Source](https://apps.apple.com/es/app/baqueira-beret/id573448810) |
+| Bear Basin Nordic Center | Archived the center’s own circular mark from the club page. | [Source](https://payettelakesskiclub.org/pages/bear-basin-nordic-center) |
+| Bear Creek | Archived the operator’s blue BC mark. | [Source](https://www.bcmountainresort.com/) |
+| Bear Valley Adventure Company | Archived the paw mark. Added a light backing to its display variants for contrast. | [Source](https://www.bvadventures.com/) |
+| Les 7 Laux | Verified and bundled the existing 84 px archive icon. | [Source](https://woody.cloudly.space/app/dist/les-sept-laux/favicon/favicon/apple-touch-icon-180x180.7c3f19c7a2.png) |
+| Spirit Mountain | Verified and bundled the existing 84 px archive icon. | [Source](https://spiritmt.com/wp-content/uploads/2022/07/cropped-SpiritMountain-Favicon-192x192.png) |
+| Camden Snow Bowl | Verified and bundled the existing 84 px archive icon. | [Source](https://camdensnowbowl.com/wp-content/uploads/2025/09/Camden-Snow-Bowl-Favicon-300x300.png) |
+| Dartmouth Skiway | Verified and bundled the existing 84 px archive icon. | [Source](https://sites.dartmouth.edu/skiway/files/2022/08/DartmouthSkiway_Logo_Primary_White.png) |
+
+The local archive contains six new originals and 12 size variants. The 25 catalog and asset tests passed. Chromium loaded all ten marks in the map, Results, and resort details from their checksum URLs. The Vite packaging check verified all 221 runtime files.
+
+The local manifest is `.cache/ski-status-nas/assets/manifests/20261209T223559209Z.json`. The snapshot is `.cache/ski-status-nas/data-quality/batch-53-20261209T223840Z`. The NAS copy is pending. The next icon batch can reuse the nine remaining archived Indy marks and verify sources for the other gaps.

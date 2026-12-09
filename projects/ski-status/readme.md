@@ -131,7 +131,7 @@ There were 129 areas with Ikon access and 98 with Epic access.
 There were 297 areas with included Indy access and 34 with Mountain Collective access.
 
 All 588 areas have at least one published statistic. The catalog has 527 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 538 areas.
-There are 336 direct Wikipedia links, 18 verified Google Maps destinations, and 206 bundled resort icons. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md), [Data quality batches](research/data-quality-log.md), [Icon index](data/runtime-icons.json)
+There are 336 direct Wikipedia links and 18 verified Google Maps destinations. Of 588 areas, 214 have a bundled resort icon. The Indy filter includes 297 areas. Of these, 87 have a bundled resort icon. The **Resort icons** map layer uses a mountain symbol when an area has no available icon. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
