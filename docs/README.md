@@ -60,6 +60,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-09 | [Ski-status provider request review](reviews/2026-12-09-ski-status-provider-requests.md) |
+| 2026-12-04 | [Umami board layout and review procedure](reviews/2026-12-04-umami-dashboard-research.md) |
 | 2026-12-02 | [Flight texture retry and keyboard investigation](reviews/2026-12-02-flight-controls-review.md) |
 | 2026-12-02 | [Trip map stop selection and basemap checks](reviews/2026-12-02-trip-map-fixed-tiles.md) |
 | 2026-12-02 | [Delayed post list scroll restoration](reviews/2026-12-02-post-list-scroll-restoration.md) |
