@@ -27,6 +27,8 @@ const openDataHubHeaders = { referer: 'https://rsmb.tv/projects/ski-status/map' 
 const publicDomain = 'https://creativecommons.org/publicdomain/zero/1.0/';
 const openMeteoLicense = 'https://creativecommons.org/licenses/by/4.0/';
 const maxJsonBytes = 4 * 1024 * 1024;
+const maxRequestsPerHost = 4;
+const requestsByHost = new Map<string, { active: number; waiting: (() => void)[] }>();
 const isoDate = z.iso.date();
 const sourceTime = z.iso.datetime({ local: true, offset: true });
 const amount = z.number().nonnegative();
@@ -62,10 +64,39 @@ const meteoForecast = z.object({
 });
 
 async function fetchJson(url: URL, headers: Record<string, string> = {}) {
-    const response = await fetch(url, {
-        signal: AbortSignal.timeout(30_000), headers: { accept: 'application/json', ...headers }, redirect: 'error',
-    });
-    return decodeConditionsJson(await readConditionsBytes(response, maxJsonBytes, url.hostname));
+    const host = url.hostname;
+    let requests = requestsByHost.get(host);
+    if (!requests) {
+        requests = { active: 0, waiting: [] };
+        requestsByHost.set(host, requests);
+    }
+    if (requests.active < maxRequestsPerHost) {
+        requests.active++;
+    } else {
+        await new Promise<void>(resolve => requests.waiting.push(resolve));
+    }
+
+    const controller = new AbortController();
+    try {
+        const response = await fetch(url, {
+            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)]),
+            headers: { accept: 'application/json', ...headers }, redirect: 'error',
+        });
+        return decodeConditionsJson(await readConditionsBytes(response, maxJsonBytes, host));
+    } catch (error) {
+        // Abort the request before reusing its slot, even if body cancellation is pending.
+        controller.abort(error);
+        throw error;
+    } finally {
+        const next = requests.waiting.shift();
+        if (next) {
+            // Pass the active slot directly to the next queued request.
+            next();
+        } else {
+            requests.active--;
+            if (requests.active === 0) requestsByHost.delete(host);
+        }
+    }
 }
 
 function numberOrUnknown(value?: string | null) {

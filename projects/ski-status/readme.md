@@ -626,12 +626,28 @@ Run the collector to refresh local reports and forecasts. It prints the coverage
 Use `--forecasts` to request a new forecast for each covered area.
 A report-only run requests a forecast for each area with a missing or expired forecast.
 
+The collector runs up to four requests at a time per hostname for Open Data Hub and Open-Meteo.
+The Open Data Hub snow reports and terrain records share four slots.
+The 30-second request timeout starts when a slot becomes available.
+Each slot covers the response body.
+If a request fails, the collector aborts the request before it releases the slot.
+Queued requests can extend a refresh beyond the local preview's 35-second wait.
+
 ```bash
 node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --forecasts
 npm run dev
 ```
 
-Use `--directory` to test a different collection path.
+Use a temporary directory to check a full local refresh.
+
+```bash
+validation_dir=$(mktemp -d)
+time node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --directory "$validation_dir" --forecasts
+```
+
+Check the received report and forecast counts.
+Check that `manifest.json` references both snapshots.
+Compare the elapsed time with the workflow's 10-minute limit.
 
 Open Mammoth Mountain in the resort details. Expand **Snow by location**, **Operator forecast**, or **Reported lifts and trails** to see the fields in the report. The bundled summary has the last checked counts, snow readings, and forecast. The named terrain inventory comes from the collector snapshot.
 

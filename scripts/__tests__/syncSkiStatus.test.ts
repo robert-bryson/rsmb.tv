@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { digest, publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
-import { fetchOpenDataHubReport, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
+import { fetchOpenDataHubReport, fetchOpenMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { manifestName, withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../src/features/ski-status/conditions-response';
@@ -191,7 +191,10 @@ describe('ski-status publication', () => {
         expect(second.manifest.reports).not.toBe(first.manifest.reports);
         expect(Date.parse(second.manifest.updatedAt)).toBe(Date.parse(first.manifest.updatedAt) + 1);
         const reportsFile = await readFile(join(directory, second.manifest.reports!), 'utf8');
-        expect(JSON.parse(reportsFile).reports).toMatchObject([{ areaId, status: 'open', terrain }, { areaId: 'snowbird', status: 'limited', terrain }]);
+        expect(JSON.parse(reportsFile).reports).toMatchObject([
+            { areaId, status: 'open', terrain },
+            { areaId: 'snowbird', status: 'limited', terrain, retrievedAt, reportedAt: retrievedAt },
+        ]);
         expect(second.manifest.previousManifest).toBe(`manifest-${digest(previous)}.json`);
         expect(await readFile(join(directory, second.manifest.previousManifest!))).toEqual(previous);
         const history = join(directory, 'history', '2026-12-25');
@@ -467,8 +470,9 @@ describe('ski-status publication', () => {
     });
 });
 
-describe('Open Data Hub source failures', () => {
+describe('ski conditions provider requests', () => {
     const area = pilotAreas[0];
+    const inventoryOnlyArea = pilotAreas.find(candidate => candidate.areaId === 'civetta')!;
     const changedAt = '2020-12-24T09:00:00Z';
     const summary = { Items: [{
         RID: area.sourceId, LastUpdate: changedAt,
@@ -478,6 +482,19 @@ describe('Open Data Hub source failures', () => {
         Id: 'urn:odhactivitypoi:dss:lift:3_296', Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': area.dssRegionId,
         LastChange: changedAt, IsOpen: true, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
     }] };
+    const firstForecastHour = Date.parse(retrievedAt);
+    const weather = {
+        utc_offset_seconds: 0, elevation: 1500,
+        hourly_units: { temperature_2m: '°C', precipitation_probability: '%', snowfall: 'cm' },
+        hourly: {
+            time: Array.from({ length: 25 }, (_, index) => new Date(firstForecastHour + index * 3_600_000).toISOString().slice(0, 16)),
+            temperature_2m: Array(25).fill(-4), precipitation_probability: Array(25).fill(0), snowfall: Array(25).fill(0),
+        },
+    };
+
+    function setForecastTime() {
+        vi.useFakeTimers({ toFake: ['Date'], now: firstForecastHour - 30 * 60_000 });
+    }
 
     function respond(snowReport: unknown, terrainReport: unknown) {
         vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
@@ -486,7 +503,11 @@ describe('Open Data Hub source failures', () => {
         }));
     }
 
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+    });
 
     it('collects named terrain during a summary outage and preserves previous aggregate provenance', async () => {
         respond(null, terrain);
@@ -511,17 +532,16 @@ describe('Open Data Hub source failures', () => {
     });
 
     it('requests only the named inventory when a region has no matching summary feed', async () => {
-        const civetta = pilotAreas.find(candidate => candidate.areaId === 'civetta')!;
         const item = {
             ...terrain.Items[0], Id: 'urn:odhactivitypoi:dss:lift:12_1', Shortname: 'Alleghe/Piani di Pezzè',
-            'Mapping.dss.regionId': civetta.dssRegionId,
+            'Mapping.dss.regionId': inventoryOnlyArea.dssRegionId,
         };
         const fetch = vi.fn(async () => Response.json({ ...terrain, TotalResults: 2, Items: [
             item, { ...item, Id: 'urn:odhactivitypoi:dss:lift:12_2', Shortname: 'Alleghe–Malga Ciapela', TagIds: ['lifts', 'skibus'] },
         ] }));
         vi.stubGlobal('fetch', fetch);
-        const result = await fetchOpenDataHubReport(civetta);
-        expect(result).toMatchObject({ areaId: civetta.areaId, status: 'unknown', terrain: {
+        const result = await fetchOpenDataHubReport(inventoryOnlyArea);
+        expect(result).toMatchObject({ areaId: inventoryOnlyArea.areaId, status: 'unknown', terrain: {
             items: [{ name: 'Alleghe/Piani di Pezzè', status: 'open', updatedAt: changedAt }],
         } });
         expect(result.terrain?.items).toHaveLength(1);
@@ -531,6 +551,11 @@ describe('Open Data Hub source failures', () => {
         }));
     });
 
+    it('rejects a failed inventory request for a region that has no summary feed', async () => {
+        respond(null, null);
+        await expect(fetchOpenDataHubReport(inventoryOnlyArea)).rejects.toThrow('returned HTTP 503');
+    });
+
     it('rejects an oversized provider response and keeps the independent terrain records', async () => {
         respond({ ...summary, padding: ' '.repeat(4 * 1024 * 1024) }, terrain);
         const warn = vi.fn();
@@ -538,5 +563,106 @@ describe('Open Data Hub source failures', () => {
         expect(result).toMatchObject({ status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } });
         expect(result.lifts).toBeUndefined();
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('exceeds the size limit'));
+    });
+
+    it('limits requests per provider through body reads and releases a slot after a body failure', async () => {
+        setForecastTime();
+        const pausedBodies: { finish: () => void; fail: (error: Error) => void }[] = [];
+        let pauseBodies = true;
+        const fetch = vi.fn(async (url: URL) => {
+            if (url.hostname === 'api.open-meteo.com') return Response.json(weather);
+            const payload = url.pathname.endsWith('/SnowReport') ? summary : terrain;
+            if (!pauseBodies) return Response.json(payload);
+            const body = new ReadableStream<Uint8Array>({
+                start(controller) {
+                    pausedBodies.push({
+                        finish: () => {
+                            controller.enqueue(new TextEncoder().encode(JSON.stringify(payload)));
+                            controller.close();
+                        },
+                        fail: error => controller.error(error),
+                    });
+                },
+            });
+            return new Response(body);
+        });
+        vi.stubGlobal('fetch', fetch);
+        const timeout = vi.spyOn(AbortSignal, 'timeout');
+        const warn = vi.fn();
+        const reportResults = Promise.allSettled(Array.from({ length: 3 }, () => fetchOpenDataHubReport(area, undefined, warn)));
+        const forecastResult = Promise.allSettled([fetchOpenMeteoForecast(area)]);
+        const hubCalls = () => fetch.mock.calls.filter(([url]) => url.hostname === 'tourism.api.opendatahub.com');
+
+        try {
+            await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(5));
+            expect(pausedBodies).toHaveLength(4);
+            expect(hubCalls()).toHaveLength(4);
+            expect(timeout).toHaveBeenCalledTimes(5);
+            expect(timeout).toHaveBeenLastCalledWith(30_000);
+            await expect(forecastResult).resolves.toMatchObject([{ status: 'fulfilled', value: { temperatureC: -4 } }]);
+
+            pausedBodies.shift()!.fail(Error('Body was interrupted'));
+            await vi.waitFor(() => expect(hubCalls()).toHaveLength(5));
+            expect(pausedBodies).toHaveLength(4);
+        } finally {
+            pauseBodies = false;
+            for (const body of pausedBodies) body.finish();
+        }
+
+        const [partial, ...complete] = await reportResults;
+        expect(hubCalls()).toHaveLength(6);
+        expect(partial).toMatchObject({ status: 'fulfilled', value: { status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } } });
+        expect(complete.map(result => result.status)).toEqual(['fulfilled', 'fulfilled']);
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('Body was interrupted'));
+    });
+
+    it.each(['HTTP 503', 'timeout'])('releases an Open-Meteo slot after %s', async failure => {
+        setForecastTime();
+        const deadlines: AbortController[] = [];
+        vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => {
+            const deadline = new AbortController();
+            deadlines.push(deadline);
+            return deadline.signal;
+        });
+        const pending: { signal: AbortSignal; respond: (response: Response) => void }[] = [];
+        let pauseRequests = true;
+        const fetch = vi.fn((_url: URL, { signal }: { signal: AbortSignal }) => {
+            if (!pauseRequests) return Promise.resolve(Response.json(weather));
+            return new Promise<Response>((respond, reject) => {
+                signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+                pending.push({ signal, respond });
+            });
+        });
+        vi.stubGlobal('fetch', fetch);
+        const forecasts = Promise.allSettled(Array.from({ length: 5 }, () => fetchOpenMeteoForecast(area)));
+
+        try {
+            expect(pending).toHaveLength(4);
+            expect(deadlines).toHaveLength(4);
+
+            const first = pending.shift()!;
+            const aborted = vi.fn();
+            first.signal.addEventListener('abort', aborted, { once: true });
+            if (failure === 'timeout') deadlines[0].abort(Error('Request timed out'));
+            else first.respond(new Response('Service unavailable', { status: 503 }));
+
+            await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(5));
+            expect(deadlines).toHaveLength(5);
+            expect(pending).toHaveLength(4);
+            expect(aborted.mock.invocationCallOrder[0]).toBeLessThan(fetch.mock.invocationCallOrder[4]);
+        } finally {
+            pauseRequests = false;
+            for (const { respond: finish } of pending) finish(Response.json(weather));
+        }
+
+        const [rejected, ...completed] = await forecasts;
+        expect(rejected).toMatchObject({ status: 'rejected', reason: {
+            message: expect.stringContaining(failure === 'timeout' ? 'Request timed out' : failure),
+        } });
+        expect(completed).toHaveLength(4);
+        for (const outcome of completed) {
+            if (outcome.status === 'rejected') throw outcome.reason;
+            expect(outcome).toMatchObject({ status: 'fulfilled', value: { temperatureC: -4 } });
+        }
     });
 });
