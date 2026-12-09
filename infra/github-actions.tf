@@ -8,7 +8,7 @@ locals {
   ski_driving_objects = [
     "ski-status/driving/manifest.json", "ski-status/driving/reports-*.json", "ski-status/driving/cameras-*.json",
   ]
-  github_sync_jobs = {
+  github_cdn_sync_jobs = {
     temperatures = {
       objects  = ["stateRecords.json", "countyRecords.json", "climateTrends.json", "summary.json", "recentRecords.json", "stations.json", "daily/*", "cache/*"]
       prefixes = ["", "daily/", "daily/*", "cache/", "cache/*"]
@@ -19,6 +19,8 @@ locals {
       prefixes = ["tornadoes/*"]
       actions  = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
     }
+  }
+  github_ski_sync_jobs = {
     ski-status = {
       objects  = local.ski_conditions_objects
       prefixes = local.ski_conditions_objects
@@ -29,6 +31,26 @@ locals {
       prefixes = local.ski_driving_objects
       actions  = ["s3:GetObject", "s3:PutObject"]
     }
+  }
+  github_sync_jobs = merge(local.github_cdn_sync_jobs, local.github_ski_sync_jobs)
+  github_sync_s3_statements = {
+    for key, job in local.github_sync_jobs : key => [
+      {
+        Sid      = "ListProjectData"
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = [aws_s3_bucket.temperature_data.arn]
+        Condition = {
+          StringLike = { "s3:prefix" = job.prefixes }
+        }
+      },
+      {
+        Sid      = "UpdateProjectData"
+        Effect   = "Allow"
+        Action   = job.actions
+        Resource = [for object in job.objects : "${aws_s3_bucket.temperature_data.arn}/${object}"]
+      },
+    ]
   }
 }
 
@@ -55,34 +77,39 @@ resource "aws_iam_role" "github_data_sync" {
 }
 
 resource "aws_iam_role_policy" "github_data_sync" {
-  for_each = local.github_sync_jobs
+  for_each = local.github_cdn_sync_jobs
   name     = "sync-${each.key}"
   role     = aws_iam_role.github_data_sync[each.key].id
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = concat([
-      {
-        Sid      = "ListProjectData"
-        Effect   = "Allow"
-        Action   = ["s3:ListBucket"]
-        Resource = [aws_s3_bucket.temperature_data.arn]
-        Condition = {
-          StringLike = { "s3:prefix" = each.value.prefixes }
-        }
-      },
-      {
-        Sid      = "UpdateProjectData"
-        Effect   = "Allow"
-        Action   = each.value.actions
-        Resource = [for key in each.value.objects : "${aws_s3_bucket.temperature_data.arn}/${key}"]
-      },
-      ], startswith(each.key, "ski-") ? [] : [{
-        Sid      = "InvalidateProjectCDN"
-        Effect   = "Allow"
-        Action   = ["cloudfront:CreateInvalidation"]
-        Resource = [aws_cloudfront_distribution.temperature_data.arn]
+    Statement = concat(local.github_sync_s3_statements[each.key], [{
+      Sid      = "InvalidateProjectCDN"
+      Effect   = "Allow"
+      Action   = ["cloudfront:CreateInvalidation"]
+      Resource = [aws_cloudfront_distribution.temperature_data.arn]
     }])
   })
+}
+
+# Ski manifests expire in the CDN cache. Deploy these roles independently of CloudFront changes.
+resource "aws_iam_role_policy" "github_ski_sync" {
+  for_each = local.github_ski_sync_jobs
+  name     = "sync-${each.key}"
+  role     = aws_iam_role.github_data_sync[each.key].id
+  policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = local.github_sync_s3_statements[each.key]
+  })
+}
+
+moved {
+  from = aws_iam_role_policy.github_data_sync["ski-status"]
+  to   = aws_iam_role_policy.github_ski_sync["ski-status"]
+}
+
+moved {
+  from = aws_iam_role_policy.github_data_sync["ski-driving"]
+  to   = aws_iam_role_policy.github_ski_sync["ski-driving"]
 }
 
 output "github_data_sync_role_arns" {
