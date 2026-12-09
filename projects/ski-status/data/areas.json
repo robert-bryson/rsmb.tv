@@ -1285,11 +1285,12 @@
     "statSources": [
       {
         "source": "https://www.bigbearmountainresort.com/mountain-information/trail-maps",
-        "checkedOn": "2026-11-21",
-        "fields": ["liftCount"],
-        "note": "Bear Mountain’s winter lift count."
+        "checkedOn": "2026-12-09",
+        "fields": ["acres", "baseFt", "summitFt", "verticalFt", "liftCount", "trailCount"],
+        "note": "Bear Mountain winter terrain table. The ski area reports 198 developed acres within its larger permit boundary."
       }
-    ]
+    ],
+    "reportCheckedOn": "2026-12-09"
   },
   {
     "id": "bear-valley-adventure-company",
@@ -2833,7 +2834,7 @@
     "additionalSources": [
       "https://brundage.com/indypassvisitors/"
     ],
-    "reportCheckedOn": "2026-11-21"
+    "reportCheckedOn": "2026-12-09"
   },
   {
     "id": "bruson",
@@ -7751,7 +7752,7 @@
     "statsUrl": "https://jaypeakresort.com/skiing-riding/mountain",
     "acres": 385,
     "liftCount": 9,
-    "trailCount": 81,
+    "trailCount": 82,
     "baseFt": 1750,
     "summitFt": 3862,
     "verticalFt": 2122,
@@ -7761,7 +7762,7 @@
       "https://jaypeakresort.com/resort/partnerships-and-sponsors"
     ],
     "reportUrl": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report",
-    "reportCheckedOn": "2026-11-22",
+    "reportCheckedOn": "2026-12-09",
     "grades": {
       "unit": "percent",
       "values": {
@@ -7771,6 +7772,12 @@
       }
     },
     "statSources": [
+      {
+        "source": "https://jaypeakresort.com/skiing-riding/mountain",
+        "checkedOn": "2026-12-09",
+        "fields": ["acres", "baseFt", "summitFt", "verticalFt", "liftCount", "trailCount"],
+        "note": "The current mountain statistics table lists 82 trails, matching the daily terrain report. The 2,122 ft vertical is the operator's published figure."
+      },
       {
         "source": "https://www.indyskipass.com/our-resorts/jay-peak-resort",
         "checkedOn": "2026-11-21",
@@ -14590,7 +14597,7 @@
         "note": "Main lodge base 7,433 ft and Grizzly Peak summit 9,416 ft. The full published vertical of 2,400 ft extends to the 7,016 ft Palisades Quad base. Eight lifts include six chairs and two surface lifts."
       }
     ],
-    "reportCheckedOn": "2026-11-21"
+    "reportCheckedOn": "2026-12-09"
   },
   {
     "id": "red-mountain-resort",
@@ -15755,14 +15762,15 @@
       "https://silvertonmountain.com/experience/unguided/"
     ],
     "reportUrl": "https://silvertonmountain.com/mountain/snow-report/",
+    "reportCheckedOn": "2026-12-09",
     "verticalFt": 1900,
     "lowestLiftTerminalFt": 10400,
     "statSources": [
       {
         "source": "https://silvertonmountain.com/mountain/stats/",
-        "checkedOn": "2026-11-19",
-        "fields": ["verticalFt", "lowestLiftTerminalFt"],
-        "note": "Vertical is lift-served. The operator lists separate hike-to and helicopter-accessed vertical."
+        "checkedOn": "2026-12-09",
+        "fields": ["acres", "baseFt", "summitFt", "liftCount", "verticalFt", "highestLiftTerminalFt", "lowestLiftTerminalFt"],
+        "note": "The 1,819 acres are accessible from the chairlift and ridge. The 1,900-foot vertical covers the lift. The summit is hike-to."
       }
     ]
   },

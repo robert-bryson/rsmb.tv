@@ -669,6 +669,89 @@
         ]
       }
     ],
+    "bear-mountain": [
+      {
+        "from": "Highland via Running Springs",
+        "to": "Bear Mountain public day parking",
+        "roads": [
+          "CA 330",
+          "CA 18",
+          "Moonridge Road",
+          "Goldmine Drive"
+        ],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/",
+          "https://roads.dot.ca.gov/?roadnumber=18%2C38%2C138%2C215%2C330"
+        ],
+        "source": "https://www.bigbearmountainresort.com/plan-a-trip",
+        "checkedOn": "2026-12-09",
+        "additionalSources": [
+          "https://www.bigbearmountainresort.com/transportation/parking",
+          "https://citybigbearlake.com/images/DOWNLOADS/GUIDES/2020/BBMR_TMP_2019-20_with_traffic_circulation.pdf#page=17"
+        ]
+      },
+      {
+        "from": "San Bernardino via Waterman Canyon and Running Springs",
+        "to": "Bear Mountain public day parking",
+        "roads": [
+          "CA 18",
+          "Moonridge Road",
+          "Goldmine Drive"
+        ],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/",
+          "https://roads.dot.ca.gov/?roadnumber=18%2C38%2C138%2C215%2C330"
+        ],
+        "source": "https://www.bigbearmountainresort.com/plan-a-trip",
+        "checkedOn": "2026-12-09",
+        "additionalSources": [
+          "https://www.bigbearmountainresort.com/transportation/parking",
+          "https://citybigbearlake.com/images/DOWNLOADS/GUIDES/2020/BBMR_TMP_2019-20_with_traffic_circulation.pdf#page=17"
+        ]
+      },
+      {
+        "from": "Lucerne Valley via Big Bear City",
+        "to": "Bear Mountain public day parking",
+        "roads": [
+          "CA 18",
+          "Moonridge Road",
+          "Goldmine Drive"
+        ],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/",
+          "https://roads.dot.ca.gov/?roadnumber=18%2C38%2C138%2C215%2C330"
+        ],
+        "source": "https://www.bigbearmountainresort.com/plan-a-trip",
+        "checkedOn": "2026-12-09",
+        "additionalSources": [
+          "https://www.bigbearmountainresort.com/transportation/parking",
+          "https://citybigbearlake.com/images/DOWNLOADS/GUIDES/2020/BBMR_TMP_2019-20_with_traffic_circulation.pdf#page=17"
+        ]
+      },
+      {
+        "from": "Redlands via Onyx Summit",
+        "to": "Bear Mountain public day parking",
+        "roads": [
+          "CA 38",
+          "CA 18",
+          "Moonridge Road",
+          "Goldmine Drive"
+        ],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/",
+          "https://roads.dot.ca.gov/?roadnumber=18%2C38%2C138%2C215%2C330"
+        ],
+        "source": "https://www.bigbearmountainresort.com/plan-a-trip",
+        "checkedOn": "2026-12-09",
+        "passIds": [
+          "us-ca-onyx-summit"
+        ],
+        "additionalSources": [
+          "https://www.bigbearmountainresort.com/transportation/parking",
+          "https://citybigbearlake.com/images/DOWNLOADS/GUIDES/2020/BBMR_TMP_2019-20_with_traffic_circulation.pdf#page=17"
+        ]
+      }
+    ],
     "bear-valley-mountain-resort": [
       {
         "from": "Arnold (CA 4)",
@@ -8543,6 +8626,49 @@
         "checkedOn": "2026-11-22",
         "additionalSources": [
           "https://www.sipapu.ski/trail-map/"
+        ]
+      }
+    ],
+    "silverton-mountain": [
+      {
+        "from": "Ouray via Red Mountain Pass",
+        "to": "Silverton Mountain base parking",
+        "roads": [
+          "US 550",
+          "State Hwy 110"
+        ],
+        "statusUrls": [
+          "https://www.cotrip.org/"
+        ],
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09",
+        "passIds": [
+          "us-co-red-mountain-pass"
+        ],
+        "additionalSources": [
+          "https://silvertonmountain.com/town/road-conditions/",
+          "https://www.codot.gov/news/2026/july2026news/us550-redmountainpass-opens-july31"
+        ]
+      },
+      {
+        "from": "Durango via Coal Bank Pass and Molas Pass",
+        "to": "Silverton Mountain base parking",
+        "roads": [
+          "US 550",
+          "State Hwy 110"
+        ],
+        "statusUrls": [
+          "https://www.cotrip.org/"
+        ],
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09",
+        "passIds": [
+          "us-co-coal-bank-pass",
+          "us-co-molas-pass"
+        ],
+        "additionalSources": [
+          "https://silvertonmountain.com/town/road-conditions/",
+          "https://www.codot.gov/news/2025/february/closure-us550-silverton-purgatory-tonight"
         ]
       }
     ],

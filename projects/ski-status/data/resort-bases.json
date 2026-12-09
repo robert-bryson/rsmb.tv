@@ -11,6 +11,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=c443cc1044843c9e8087e6c40fe118eb8d8fa18b"
     },
+    "49-north-mountain-resort": {
+      "coordinates": [
+        -117.5636494,
+        48.3013102
+      ],
+      "name": "Northern Spirit Express base at Calispel Creek Lodge",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/51711794"
+    },
     "afton-alps": {
       "coordinates": [
         -92.787798,
@@ -157,12 +166,12 @@
     },
     "bear-mountain": {
       "coordinates": [
-        -116.860062,
-        34.227305
+        -116.8608571,
+        34.2280803
       ],
-      "name": "Midway Chair 5 Bottom Portal",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=78bac1237b378a398d712ba2cc962ddf9d1c6479"
+      "name": "Bear Mountain public ski base",
+      "kind": "entrance",
+      "source": "https://www.bigbearmountainresort.com/transportation"
     },
     "bear-valley-mountain-resort": {
       "coordinates": [
@@ -1154,6 +1163,15 @@
       "kind": "entrance",
       "source": "https://kellycanyonresort.com/ski/"
     },
+    "keystone-resort": {
+      "coordinates": [
+        -105.9413683,
+        39.605838
+      ],
+      "name": "River Run Gondola base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/815987909"
+    },
     "kicking-horse": {
       "coordinates": [
         -117.04912,
@@ -1315,6 +1333,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=5795ddd47e05fd5a3d36ff4d9f8ae27b95c3efe1"
+    },
+    "lost-trail": {
+      "coordinates": [
+        -113.9610289,
+        45.6898285
+      ],
+      "name": "Chair 1 base at Lost Trail lodge",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/2626233024"
     },
     "loveland-ski-area": {
       "coordinates": [
@@ -1594,6 +1621,15 @@
       "name": "Mount St. Louis Base Chalet",
       "kind": "entrance",
       "source": "https://www.mountstlouis.com/directions/"
+    },
+    "mount-washington-alpine-resort": {
+      "coordinates": [
+        -125.30363,
+        49.74117
+      ],
+      "name": "Alpine Lodge",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/way/425070735"
     },
     "mountain-high": {
       "coordinates": [
@@ -2081,6 +2117,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=c67f75462733dca449d070942e082a1c1a7d0689"
     },
+    "red-mountain-resort": {
+      "coordinates": [
+        -117.8200601,
+        49.1023037
+      ],
+      "name": "Silverlode Chair base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/1169420737"
+    },
     "red-river-ski-summer-area": {
       "coordinates": [
         -105.413517,
@@ -2089,6 +2134,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=bf6afe86945513e83720c59303658436be745f18"
+    },
+    "revelstoke": {
+      "coordinates": [
+        -118.1631845,
+        50.9583206
+      ],
+      "name": "Revelation Gondola village base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/11246248095"
     },
     "rio-pusteria-bressanone": {
       "coordinates": [
@@ -2180,6 +2234,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=6ecf3eac97891cee8e38aa2e836e878db6ebe5a3"
     },
+    "schweitzer-mountain-resort": {
+      "coordinates": [
+        -116.62341,
+        48.3683542
+      ],
+      "name": "Basin Express village base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/127183547"
+    },
     "searchmont-resort": {
       "coordinates": [
         -84.046249,
@@ -2233,6 +2296,24 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=0558a46359e12971010ba1ba17046a6bf304e6af"
+    },
+    "silverstar-mountain-resort": {
+      "coordinates": [
+        -119.0571004,
+        50.3604275
+      ],
+      "name": "Des Schumann Summit Express village base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/11626007791"
+    },
+    "silverton-mountain": {
+      "coordinates": [
+        -107.6660558,
+        37.884608
+      ],
+      "name": "Silverton Mountain base tent",
+      "kind": "entrance",
+      "source": "https://silvertonmountain.com/town/directions/"
     },
     "sipapu-ski-summer-resort": {
       "coordinates": [
@@ -2377,6 +2458,15 @@
       "name": "Snowbird Center tram base",
       "source": "https://www.snowbird.com/getting-here/",
       "kind": "entrance"
+    },
+    "snowmass": {
+      "coordinates": [
+        -106.948435,
+        39.2085504
+      ],
+      "name": "Elk Camp Gondola base in Snowmass Base Village",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/1487967263"
     },
     "snowriver-mountain-resort-black-river-basin": {
       "coordinates": [
@@ -2845,6 +2935,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=5a1a80c1675044a1264bf0701081f570067d0251"
+    },
+    "winter-park-resort": {
+      "coordinates": [
+        -105.7630786,
+        39.8859059
+      ],
+      "name": "Winter Park Gondola base",
+      "kind": "entrance",
+      "source": "https://www.openstreetmap.org/node/346447081"
     },
     "wintergreen-resort": {
       "coordinates": [

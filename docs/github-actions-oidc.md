@@ -42,11 +42,11 @@ Each ski workflow runs when its role variable is set.
 
 ### Enable ski-status sync
 
-1. Set `AWS_SKI_STATUS_SYNC_ROLE_ARN` to the `ski-status` ARN from the Terraform output.
-2. Run **Sync Ski Status** from `main`.
-3. Check `manifest.json`, its report and forecast files, and the history entry in the data bucket.
-4. Run the workflow again.
-5. Check the archived manifest in `previousManifest`.
+1. Verify the Terraform deployment. Set `AWS_SKI_STATUS_SYNC_ROLE_ARN` to the `ski-status` ARN from the Terraform output.
+2. Run **Sync Ski Status** from `main`. Leave `dry_run` off to publish the data. Turn it on to test the providers and run the verifier against a temporary HTTP server.
+3. Check the job summary and the `ski-conditions-run` artifact. In the data bucket, check `manifest.json`, the report and forecast files, and the history entry.
+4. Verify the public manifest and snapshots from production and preview origins. Confirm that the separate scheduled verification job succeeds.
+5. Check the archived manifest in `previousManifest` after the next publication.
 
 [Ski-status publication](../projects/ski-status/readme.md#conditions-publication)
 

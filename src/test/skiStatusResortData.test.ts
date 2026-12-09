@@ -50,6 +50,13 @@ describe('ski-status resort data', () => {
         expect(() => readResortPeaks([{ ...sourcedPeak, elevationSource: 'http://example.test/map' }], areas)).toThrow();
     });
 
+    it('requires one geolocated elevation per resort summit forecast', () => {
+        const selected = { ...peak, trailMaps: [{ areaId: 'resort', source, forecast: true }] };
+        expect(readResortPeaks([selected], areas)).toEqual([selected]);
+        expect(() => readResortPeaks([{ ...selected, elevationFt: undefined }], areas)).toThrow('requires a verified elevation');
+        expect(() => readResortPeaks([selected, { ...selected, id: 'duplicate-summit' }], areas)).toThrow('Duplicate summit forecast');
+    });
+
     it('uses the published skiable vertical at Mt. Norquay', () => {
         const norquay = skiAreas.find(area => area.id === 'mt-norquay');
         expect(norquay?.verticalFt).toBe(1650);

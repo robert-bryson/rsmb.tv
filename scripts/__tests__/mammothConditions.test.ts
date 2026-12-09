@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchMammothReport, mammothReport } from '../../projects/ski-status/scripts/mammoth-source';
+import { fetchReportPalReport, mammothReport, reportPalAreas, reportPalReport } from '../../projects/ski-status/scripts/report-pal-source';
 import { mergeResortReports, skiDayStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-21T18:00:00.000Z';
@@ -35,16 +35,93 @@ const xml = `<report name="Mammoth Mountain" units="USC" updated="2026-11-21T09:
     </areas></facilities>
 </report>`;
 
+describe('Report Pal operations and observation dates', () => {
+    const area = {
+        areaId: 'big-sky-resort', feedId: 162, feedName: 'Big Sky', units: 'USC', clock: 'inventory',
+        groups: ['Public lifts', { name: 'Public trails', only: 'trail' }],
+        snowLocation: 'Mountain station', snowClock: 'location',
+    } as const;
+    const reportUrl = 'https://www.bigskyresort.com/current-conditions';
+    const epoch = (day: number) => Date.UTC(2026, 10, day, 15) / 1000;
+    const input = `<report name="Big Sky" units="USC" updated="${epoch(21)}" liftsUpdated="${epoch(21)}" trailsUpdated="${epoch(20)}">
+        <operations resortStatus="Open"/>
+        <currentConditions><resortLocations>
+            <location name="Mountain station" snowUpdateTime="2026-11-21T08:00:00" base="22" snow24Hours="0"/>
+        </resortLocations></currentConditions>
+        <facilities><areas>
+            <area name="Public lifts"><lifts><lift name="Chair" status="Open"/></lifts><trails/></area>
+            <area name="Public trails"><trails><trail name="Run 1" status="Open"/><trail name="Run 2" status=""/></trails></area>
+            <area name="Nordic"><trails><trail name="Nordic Loop" status="Open"/></trails></area>
+        </areas></facilities>
+    </report>`;
+
+    it('uses the older inventory timestamp for status and keeps snow linked to its own measurement day', () => {
+        const report = reportPalReport(input, retrievedAt, area, 'America/Denver', reportUrl);
+        expect(report).toMatchObject({
+            reportedOn: '2026-11-20', reportedAt: '2026-11-20T15:00:00.000Z',
+            status: 'limited', snowReportedOn: '2026-11-21', baseCm: 55.88, snowfallCm: 0,
+            lifts: { open: 1, total: 1 }, trails: { total: 2 }, source: { exportable: false },
+        });
+        expect(report.trails?.open).toBeUndefined();
+        expect(report.terrain?.items.map(({ name, updatedAt }) => [name, updatedAt])).toEqual([
+            ['Chair', '2026-11-21T15:00:00.000Z'], ['Run 1', '2026-11-20T15:00:00.000Z'], ['Run 2', '2026-11-20T15:00:00.000Z'],
+        ]);
+        expect(skiDayStatus(report, Date.parse(retrievedAt))).toBe('unknown');
+    });
+
+    it('omits snow with no verified report day and rejects a missing inventory clock', () => {
+        const undatedSnow = input.replace(' snowUpdateTime="2026-11-21T08:00:00"', '');
+        const report = reportPalReport(undatedSnow, retrievedAt, area, 'America/Denver', reportUrl);
+        expect(report.baseCm).toBeUndefined();
+        expect(report.snowByLocation).toBeUndefined();
+        expect(() => reportPalReport(input.replace(` trailsUpdated="${epoch(20)}"`, ''),
+            retrievedAt, area, 'America/Denver', reportUrl)).toThrow();
+    });
+
+    it('ignores an excluded lift inventory even when the provider supplies it', () => {
+        const source = input.replace('<area name="Public trails"><trails>', '<area name="Public trails">'
+            + '<lifts><lift name="Service lift" status="Open"/></lifts><trails>');
+        const report = reportPalReport(source, retrievedAt, area, 'America/Denver', reportUrl);
+        expect(report.lifts).toEqual({ open: 1, total: 1 });
+        expect(report.terrain?.items.map(item => item.name)).not.toContain('Service lift');
+    });
+
+    it('preserves each location clock and rejects a future local observation', () => {
+        const source = input.replace('</resortLocations>',
+            '<location name="Summit" snowUpdateTime="2026-11-21T09:00:00-07:00" base="41"/>'
+            + '<location name="Future" snowUpdateTime="2026-11-21T23:00:00" base="77"/></resortLocations>');
+        const report = reportPalReport(source, retrievedAt, area, 'America/Denver', reportUrl);
+        expect(report.snowReportedAt).toBe('2026-11-21T15:00:00.000Z');
+        expect(report.snowByLocation).toMatchObject([
+            { location: 'Mountain station', observedAt: '2026-11-21T15:00:00.000Z' },
+            { location: 'Summit', observedAt: '2026-11-21T16:00:00.000Z' },
+        ]);
+    });
+});
+
 describe('Mammoth Mountain operations', () => {
+    const legacyOperations = () => ({ ...mammothReport(xml, retrievedAt), status: 'limited' as const,
+        feedUpdatedAt: undefined, reportedAt: '2026-11-21T09:59:00-08:00', reportedOn: '2026-11-21' });
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.useRealTimers();
     });
 
+    it('keeps Mammoth terrain unverified when only the feed clock advances', () => {
+        const prior = mammothReport(xml, retrievedAt);
+        const later = '2026-11-22T18:00:00Z';
+        const sameTerrain = mammothReport(xml.replace('2026-11-21T09:59', '2026-11-22T09:59'), later);
+        expect(skiDayStatus(sameTerrain, Date.parse(later))).toBe('unknown');
+        expect(sameTerrain.reportedAt).toBeUndefined();
+        expect(sameTerrain.terrain?.items).toEqual(prior.terrain?.items);
+        expect(mergeResortReports(prior, sameTerrain, Date.parse(later))).toBe(sameTerrain);
+        expect(mergeResortReports(legacyOperations(), sameTerrain, Date.parse(later))).toBe(sameTerrain);
+    });
+
     it('derives alpine counts from the lodge inventories and keeps the published item metadata', () => {
         const report = mammothReport(xml, retrievedAt);
         expect(report).toMatchObject({
-            areaId: 'mammoth-mountain', status: 'limited', reportedAt: '2026-11-21T09:59:00-08:00', reportedOn: '2026-11-21',
+            areaId: 'mammoth-mountain', status: 'unknown', feedUpdatedAt: '2026-11-21T09:59:00-08:00',
             lifts: { open: 1, total: 2 }, trails: { open: 1, total: 2 }, source: { exportable: false },
         });
         expect(report.terrain?.items).toMatchObject([
@@ -72,17 +149,12 @@ describe('Mammoth Mountain operations', () => {
         expect(report.snowReportedOn).toBeUndefined();
     });
 
-    it('uses the report ski day for forecasts and skips mismatched day labels and invalid temperature ranges', () => {
-        expect(mammothReport(xml, retrievedAt).forecastDays).toEqual([
-            { date: '2026-11-21', highC: -3.89, lowC: -13.89, description: 'Sunny' },
-            { date: '2026-11-22', lowC: -10.56, description: 'Light snow' },
-            { date: '2026-11-24', highC: -20.56, lowC: -23.33 },
-            { date: '2026-11-25', description: 'Chance of snow' },
-        ]);
+    it('does not date an operator forecast from the feed clock', () => {
+        expect(mammothReport(xml, retrievedAt).forecastDays).toBeUndefined();
     });
 
     it('ends the ski day at local midnight and keeps a newer same-source report with no confirmed opening', () => {
-        const report = mammothReport(xml, retrievedAt);
+        const report = legacyOperations();
         const midnight = Date.parse('2026-11-22T08:00:00Z');
         expect(skiDayStatus(report, midnight - 1, 'America/Los_Angeles')).toBe('limited');
         expect(skiDayStatus(report, midnight, 'America/Los_Angeles')).toBe('unknown');
@@ -97,7 +169,7 @@ describe('Mammoth Mountain operations', () => {
     });
 
     it('keeps a current report when a newer same-source status has already expired', () => {
-        const current = mammothReport(xml, retrievedAt);
+        const current = legacyOperations();
         const expired = { ...current, status: 'unknown' as const, reportedAt: '2026-11-21T18:10:00Z',
             retrievedAt: '2026-11-21T18:15:00Z', validThrough: '2026-11-21T18:20:00Z' };
         const now = Date.parse('2026-11-21T18:30:00Z');
@@ -129,7 +201,7 @@ describe('Mammoth Mountain operations', () => {
         vi.setSystemTime(new Date(retrievedAt));
         const fetch = vi.fn(async () => new Response(xml));
         vi.stubGlobal('fetch', fetch);
-        await expect(fetchMammothReport()).resolves.toMatchObject({ areaId: 'mammoth-mountain', retrievedAt, status: 'limited' });
+        await expect(fetchReportPalReport(reportPalAreas[0], 'America/Los_Angeles', 'https://www.mammothmountain.com/on-the-mountain/mountain-report')).resolves.toMatchObject({ areaId: 'mammoth-mountain', retrievedAt, status: 'unknown' });
         expect(fetch).toHaveBeenCalledWith('https://reportpal-cdn.resorts-interactive.com/mtnxml/525',
             expect.objectContaining({ redirect: 'error' }));
     });

@@ -392,8 +392,8 @@ describe('ski operations and terrain', () => {
         const conditions = { reports: new Map([[resort.id, {
             ...report, opensOn: undefined, source: { ...report.source, exportable: true, license: 'https://example.test/license' },
         }]]), forecasts: new Map(), now };
-        expect(formatSkiStat(resort, 'opensOn', 'imperial', conditions)).toBe('2026-12-05');
-        expect(skiAreaCsv([resort], ['name', 'opensOn'], 'imperial', conditions)).not.toContain('2026-12-05');
+        expect(formatSkiStat(resort, 'opensOn', 'imperial', conditions)).toBe('2026-12-11');
+        expect(skiAreaCsv([resort], ['name', 'opensOn'], 'imperial', conditions)).not.toContain('2026-12-11');
     });
 
     it('uses the same fresh opening date in the table, details, and CSV', () => {
@@ -406,10 +406,10 @@ describe('ski operations and terrain', () => {
         expect(formatSkiStat(resort, 'opensOn', 'imperial', conditions)).toBe('2026-12-07');
         expect(skiAreaCsv([resort], ['name', 'opensOn'], 'imperial', conditions)).toContain('2026-12-07');
         expect(skiSeasonOutlook(resort, '2026-11-20', conditions).opening?.date).toBe('2026-12-07');
-        const closingOfOpeningDay = Date.parse('2026-12-06T06:59:59.999Z');
+        const closingOfOpeningDay = Date.parse('2026-12-12T06:59:59.999Z');
         const stale = { ...conditions, now: closingOfOpeningDay };
-        expect(formatSkiStat(resort, 'opensOn', 'imperial', stale)).toBe('2026-12-05');
-        expect(skiSeasonOutlook(resort, '2026-12-05', stale).opening?.date).toBe('2026-12-05');
+        expect(formatSkiStat(resort, 'opensOn', 'imperial', stale)).toBe('2026-12-11');
+        expect(skiSeasonOutlook(resort, '2026-12-11', stale).opening?.date).toBe('2026-12-11');
         expect(skiAreaCsv([resort], ['name', 'opensOn'], 'imperial', stale)).not.toContain('Planned opening');
         expect(formatSkiStat(resort, 'opensOn', 'imperial', { ...stale, now: closingOfOpeningDay + 1 })).toBeUndefined();
     });

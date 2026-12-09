@@ -128,3 +128,49 @@ it('waits for reports and presents the current ski areas when the feed arrives',
     unmount();
     expect(load.mock.lastCall?.[1].aborted).toBe(true);
 });
+
+it('keeps a named closure accessible and counts it as coverage in Ski today', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T18:00:00Z'));
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=results&q=telluride']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    const results = within(screen.getByRole('region', { name: 'Ski area list' }));
+    expect(results.getByRole('heading', { name: 'Reported closed' })).toBeVisible();
+    expect(results.getByText('Season closed')).toBeVisible();
+    expect(screen.getByText('0 reporting skiing today')).toBeVisible();
+    expect(screen.getByText('1 of 1 area has current operating reports')).toBeVisible();
+    expect(results.getByRole('link', { name: 'Check official conditions' })).toBeVisible();
+});
+
+it('offers the catalog view when a broad search has no confirmed skiing', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-25T20:00:00Z'));
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=results&q=new+hampshire']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    const browse = screen.getByRole('button', { name: /^Browse matching resorts \([2-9]\d*\)|^Browse matching resorts \(1\d+\)/ });
+    expect(browse).toBeVisible();
+    await act(async () => fireEvent.click(browse));
+    expect(screen.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+});
+
+it('sorts verified and unverified matches together in Compare', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const time = '2026-12-25T20:00:00Z';
+    vi.setSystemTime(new Date(time));
+    vi.mocked(loadConditionsFeed).mockResolvedValueOnce({ reports: { file: 'test-reports', data: { version: 1, generatedAt: time, reports: [{
+        areaId: 'whaleback', status: 'open', reportedAt: time, retrievedAt: time,
+        source: { name: 'Test operator', url: 'https://example.org/report', exportable: false },
+    }] } } });
+    await act(async () => {
+        render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=table&sort=verticalFt:desc&q=new+hampshire']}>
+            <SkiStatus />
+        </MemoryRouter>);
+    });
+    const compare = within(screen.getByRole('region', { name: 'Ski area comparison table' }));
+    expect(compare.getByRole('columnheader', { name: 'Vertical' })).toHaveAttribute('aria-sort', 'descending');
+    const names = compare.getAllByRole('rowheader').map(cell => within(cell).getByRole('button').textContent);
+    expect(names.indexOf('Cannon Mountain')).toBeGreaterThanOrEqual(0);
+    expect(names.indexOf('Whaleback Mountain')).toBeGreaterThan(names.indexOf('Cannon Mountain'));
+});

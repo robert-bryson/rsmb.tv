@@ -10,7 +10,7 @@ const bundledAt = '2026-11-21T12:00:00Z';
 const source = { name: 'Test operator', url: 'https://example.test/report', exportable: false };
 const bundled = {
     now: Date.parse(generatedAt), feed: {}, feedStatus: 'checking', reportsLoading: true,
-    reports: new Map(), forecasts: new Map(), reportsGeneratedAt: bundledAt, forecastsGeneratedAt: bundledAt,
+    reports: new Map(), forecasts: new Map(), summitForecasts: new Map(), reportsGeneratedAt: bundledAt, forecastsGeneratedAt: bundledAt,
 } satisfies SkiConditions;
 
 function value(label: string) {
@@ -57,6 +57,7 @@ it('counts reports for the local ski day and labels retained and published snaps
         ...bundled, feedStatus: 'available', reportsLoading: false, reportsGeneratedAt, forecastsGeneratedAt,
         reports: new Map(reports.map(report => [report.areaId, report])),
         forecasts: new Map(forecasts.map(row => [row.areaId, row])),
+        summitForecasts: new Map([[forecast.areaId, { ...forecast, location: 'Summit' }]]),
         feed: {
             manifest,
             reports: { file: reportsFile, data: { version: 1, generatedAt: reportsGeneratedAt, reports } },
@@ -72,6 +73,7 @@ it('counts reports for the local ski day and labels retained and published snaps
     expect(value('Stale or unverified reports')?.querySelector('small')).toHaveTextContent(/^1 stale · 1 unverified$/);
     expect(value('Areas without a report')).toHaveTextContent(String(skiAreas.length - 4));
     expect(value('Current forecasts')).toHaveTextContent(/^1$/);
+    expect(value('Current summit forecasts')).toHaveTextContent(/^1$/);
 
     const downhill = skiAreas.filter(area => !isSpecialtySkiing(area.skiing)).length;
     expect(screen.getByText('All six comparison fields').nextElementSibling).toHaveTextContent(new RegExp(` / ${downhill}$`));

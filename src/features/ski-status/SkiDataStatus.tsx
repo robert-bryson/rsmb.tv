@@ -64,11 +64,13 @@ const visitorCoverage = countCoverage(skiAreas, [
     { label: 'Bundled resort icons', hasRecord: area => skiResortIcon(area.id) !== undefined },
 ]);
 
-function countConditions({ reports, forecasts, now }: SkiConditions) {
-    const counts = { skiing: 0, closed: 0, stale: 0, unverified: 0, missing: 0, forecasts: 0 };
+function countConditions({ reports, forecasts, summitForecasts, now }: SkiConditions) {
+    const counts = { skiing: 0, closed: 0, stale: 0, unverified: 0, missing: 0, forecasts: 0, summits: 0 };
     for (const area of skiAreas) {
         const forecast = forecasts.get(area.id);
         if (forecast && isCurrentForecast(forecast, now)) counts.forecasts++;
+        const summit = summitForecasts.get(area.id);
+        if (summit && isCurrentForecast(summit, now)) counts.summits++;
         const report = reports.get(area.id);
         if (!report) {
             counts.missing++;
@@ -121,6 +123,7 @@ function LiveConditions({ conditions }: { conditions: SkiConditions }) {
             detail: `${number.format(counts.stale)} stale · ${number.format(counts.unverified)} unverified` },
         { label: 'Areas without a report', count: counts.missing },
         { label: 'Current forecasts', count: counts.forecasts },
+        { label: 'Current summit forecasts', count: counts.summits },
     ];
 
     return <section className="ski-admin-section" aria-labelledby="ski-admin-conditions">

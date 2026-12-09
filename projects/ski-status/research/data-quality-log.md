@@ -1737,3 +1737,191 @@ The run manifest lists 54 original trail maps, 37 original marks and 74 icon var
 `N:\projects\ski-status\assets\manifests\2026-11-22T061644Z.json`
 
 Open source issues include blocked Sasquatch and Middlebury print downloads, the Wildcat print PDF, and permission to archive Greek Peak’s alpine map. Resort follow-ups include first lift-served dates, seasonal fare or parking tables, conflicting statistics, planned shuttle service and the precise locations of some summits and entrances. Camera playback and reuse and higher-contrast marks remain open where the batch logs identify them.
+
+## Batch 44 · 2026-12-09
+
+Reviewed Bear Mountain and expanded the base forecast collector. The live refresh returned 330 model forecasts and 14 resort reports. Mammoth Mountain and Lake Louise had verified status for their local ski day.
+
+| Coverage | Before | After |
+| --- | ---: | ---: |
+| Checked conditions links | 374 | 375 |
+| Bundled resort icons | 183 | 184 |
+| Recorded winter entrances | 69 | 70 |
+| Resorts with a 2026/27 plan | 225 | 226 |
+| Areas with annual snowfall | 205 | 205 |
+| Seasonal visitor records | 288 | 289 |
+| Reviewed visitor pins | 78 | 79 |
+| Resorts with official trail maps | 279 | 280 |
+| Resorts with operator cameras | 193 | 194 |
+| Resorts with lodges | 287 | 288 |
+| Resorts with parking | 271 | 272 |
+| Areas with winter road approaches | 235 | 236 |
+| Documented winter road approaches | 552 | 556 |
+| Named road crossings | 48 | 48 |
+| Current model forecasts | 14 | 330 |
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Bear Mountain | Verified six mountain statistics, checked Ikon access and the conditions link, added four winter approaches, recorded the public entrance, lodge, lots, shuttle and cameras, and archived the trail map and official group icon. Recorded the announced opening and the operator’s average snowfall. | Verify the first public ski day, peak coordinates, the adult day fare, and reuse for a dated conditions feed. |
+
+All 268 focused tests, two Chromium checks, and TypeScript passed. The running preview loaded the new marker, the Results and details icons, and the local trail map.
+
+Verified one original map, one original icon and two icon variants against `.cache/ski-status-nas/assets/manifests/20261209T201921421Z.json`.
+The batch snapshot was verified by SHA-256 at `.cache/ski-status-nas/data-quality/batch-44-2026-12-09T202712Z`. The NAS copy is pending.
+
+The next road-coverage case is Silverton Mountain. Its operator publishes a December 31 start for scheduled lift-served operations. [Silverton schedule](https://silvertonmountain.com/mountain/schedule/)
+
+## Batch 45 · 2026-12-09
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Silverton Mountain | Added the official icon, trail map, Storm Peak, base tent and forecast point, winter approaches via Ouray and Durango, parking, private transport, visitor prices, and the published December 31 to April 11 schedule. Confirmed the mountain statistics and direct snowfall source. | Check first lift-served skiing on December 31, a dated snow report, published trail count and webcam coverage. |
+
+Coverage reached 185 bundled resort icons, 281 official trail maps, 76 named summits, 237 resorts with 558 winter approaches, and 331 live model forecasts. The 48 named road crossings include the three already documented on the Silverton routes.
+
+TypeScript, 268 focused tests, 19 terrain tests and the Chromium asset check passed.
+Verified one map, one original icon and two icon variants against `.cache/ski-status-nas/assets/manifests/20261209T202853533Z.json`.
+The batch snapshot was verified by SHA-256 at `.cache/ski-status-nas/data-quality/batch-45-2026-12-09T203226Z`. The NAS copy is pending.
+
+The next batch prioritizes major U.S. and Canadian Ikon, Epic and Indy resorts. Park City and Big Sky have operator confirmations of their first ski day.
+
+## Batch 46 · 2026-12-09 · Major U.S. and Canadian pass resorts
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Park City Mountain (Epic) | Confirmed November 25 skiing from Mountain Village and Canyons Village. Recorded nine lifts and six trails named by the operator. | Check the dated adult fare and Canyons garage opening. |
+| Big Sky (Ikon) | Confirmed November 25 with eight lifts serving skiing and ten trails. Added the official resort icon. | Check the Madison spur parking and adult day fare. |
+| Deer Valley (Ikon) | Confirmed the December 2 passholder preview with three lifts and three runs. Recorded the December 5 public opening in the note and added the official icon. | Sample a dated adult fare and check the newest terrain’s operating scope. |
+| Sun Peaks (Ikon) | Confirmed November 26 with five lifts and four public ski trails. Added the official icon. | Verify a dated adult fare after the early-season discount. |
+| Mt. Bachelor (Ikon) | Updated the plan to December 12–13 for eligible passholders and December 14 for public tickets. Added the official icon. | Confirm where and when lift-served skiing starts. |
+| Castle Mountain (Indy) | Confirmed the December 4–6 public preview, named two lifts, and recorded the December 11 target for daily operations. Added the official icon. | Verify the daily reopening and assess the dated operator snow report. |
+| Big White (Indy) | Confirmed December 3 and recorded the 70 cm alpine snow measurement at 2,025 m. Updated the season plan. | Verify measurement time, scope and terms for regular snow reports. |
+
+Documented 43 first ski days for 2026/27, up from 37. Bundled resort icons increased from 185 to 190. Forecast coverage stayed at 331 named areas.
+
+TypeScript, 268 focused tests and the Chromium icon checks passed. All 197 local runtime files matched their checksums.
+Verified five original marks and ten rendered variants against `.cache/ski-status-nas/assets/manifests/20261209T203508419Z.json`.
+The batch snapshot was verified by SHA-256 at `.cache/ski-status-nas/data-quality/batch-46-2026-12-09T203819Z`. The NAS copy is pending.
+
+Continue with major pass resorts that still lack a sourced base point or current operator report. Red Mountain, Snowmass, SilverStar, Keystone and Revelstoke are candidates for base-point and report checks. Castle Mountain has a dated mid-mountain snow table worth following up after regular operations begin.
+
+## Batch 47 · 2026-12-09 · Major pass resort base points and reports
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Whistler Blackcomb (Epic) | Archived the official two-page 2026/27 downhill map. | Check changes to the printed base-area map. |
+| RED Mountain (Ikon) | Verified the Silverlode visitor base, enrolled its forecast, bundled the archived mark, and recorded the closing date. | Confirm the first ski day after December 12. |
+| Steamboat (Ikon) | Bundled the archived official resort mark. | Confirm the observed opening from a dated on-mountain report. |
+| Snowmass (Ikon) | Verified the Elk Camp Gondola base, added its forecast and icon, and confirmed November 26 skiing. | Verify opening-day lift and trail counts. |
+| SilverStar (Ikon) | Verified the Summit Express village base, added its forecast and icon, and corrected the tentative date to December 11. | Confirm first skiing and look for the 2026/27 alpine map. |
+| Keystone (Epic) | Verified River Run Gondola as the base forecast point and bundled the archived icon. | Check the two base weather readings and a dated ticket fare. |
+| Revelstoke (Ikon) | Verified the Revelation Gondola village base, added its forecast and icon, and removed the postponed opening date. | Check for a confirmed replacement date. |
+| Winter Park (Ikon) | Verified the gondola entrance and added its forecast and icon. | Identify a dated operating report and check the Mary Jane service schedule. |
+| Schweitzer (Ikon) | Verified the Basin Express village base and added its forecast. | Confirm which lifts and trails opened on the first ski day. |
+| 49° North (Indy) | Verified the Northern Spirit base at Calispel Creek Lodge and added its forecast. | Check for a compact mark and the first public ski day. |
+
+Eight verified base points raised this run’s forecast coverage from 331 to 339. Seven bundled marks raised icon coverage from 190 to 197. The current season calendar has 44 verified first ski days.
+
+The collector added eight documented Report Pal feeds covering Big Sky, Brighton, Cypress Mountain, Jackson Hole, Loon, Sugarloaf, Sunday River and the Summit at Snoqualmie. The final live refresh returned 22 area reports. 7 met the app’s ski-day rule at that check. Big Sky supplied a 55.88 cm station depth and Jackson Hole supplied 63.5 cm at mid-mountain. Mammoth, Winter Park and Deer Valley advanced their feed envelope timestamps without a change to the data body. Mammoth still uses the existing feed clock. The other two remain pending an observation clock.
+
+TypeScript, 287 focused tests and 19 terrain tests passed. Chromium loaded the seven marks. All 204 runtime files matched their checksums.
+Verified one new trail map, seven previously archived originals and fourteen variants against `.cache/ski-status-nas/assets/manifests/20261209T204434739Z.json`.
+The batch snapshot was verified by SHA-256 at `.cache/ski-status-nas/data-quality/batch-47-2026-12-09T205140Z`. The NAS copy is pending.
+
+The next conditions checks are an operator observation clock for the Alterra feeds, the Norquay XML response, and the Castle Mountain and Big White report time and snow measurement scope.
+
+## Batch 48 · 2026-12-09 · Five-day weather and major pass resorts
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Kicking Horse (Epic) | Added the operator’s mark and confirmed the December 11 opening target. | Check first public skiing. |
+| Northstar California (Epic) | Bundled the archived official mark and confirmed the operator still links the 2025/26 downhill map. | Look for the 2026/27 downhill map. |
+| Snowbasin (Ikon) | Bundled the archived mark and confirmed skiing on November 27. | Verify opening-day terrain and the next map edition. |
+| Panorama (Ikon) | Bundled the archived mark and confirmed the December 4–April 11 published season. | Find a dated operator or on-site report for first skiing. |
+| Breckenridge (Epic) | Bundled the archived operator mark. | Check opening-day terrain details. |
+| Crystal Mountain, WA (Ikon) | Recorded the November 28 limited opening. | Find a compact official mark and verify opening-day terrain counts. |
+| Kirkwood (Epic) | Bundled the archived mark and confirmed the early November 23 opening. | Check the lineup on opening day and the next map edition. |
+| Telluride (Epic) | Corrected the opening target to December 11. | Confirm first public skiing and look for a compact mark. |
+| Beaver Creek (Epic) | Recorded the November 28 opening and confirmed the current archived trail map edition. | Find a higher-resolution operator mark. |
+| Lost Trail (Indy) | Verified the Chair 1 base, enrolled its forecast, and rechecked the existing map and runtime mark. | Check first public skiing and observation times. |
+
+The live snapshot returned 340 five-day base forecasts and 22 area reports. 7 reports met the current local ski-day rule. All 340 forecasts supplied wind and gusts, and 334 supplied freezing levels. Snowfall, precipitation and gusts include hours ending at the local date boundary. Wind speed and freezing level use the observations at the start of each modeled hour. Missing freezing-level values leave the rest of the forecast available. [Open-Meteo hourly definitions](https://open-meteo.com/en/docs)
+
+Catalog coverage rose from 199 to 205 bundled resort marks, 88 to 89 checked visitor points, and 44 to 48 verified first ski days for 2026/27. The starting icon count comes from the previous batch’s saved registry and corrects the printed count in batch 47.
+
+TypeScript, 323 focused tests, and 19 terrain tests passed. Chromium loaded all seven checked runtime marks and the live Lost Trail forecast. All 210 runtime files and all 21 manifest entries matched their checksums. Archive manifest at `.cache/ski-status-nas/assets/manifests/20261209T210042886Z.json`.
+
+The batch snapshot at `.cache/ski-status-nas/data-quality/batch-48-2026-12-09T210440Z` was verified by SHA-256. The NAS copy is pending. Next checks cover measured snow depths and operator observation times, beginning with Castle Mountain, Big White, and Lost Trail.
+
+## Batch 49 · 2026-12-09 · Dated operator snow measurements
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Big White | 77 cm at the alpine plot, 10 cm in 24 hours, six lifts and 32 trails open in the dated metric report. The resort identifies the current snow plot at 2,025 m. | Check for a timestamp tied to the live temperature and exact totals for the open lift and trail counts. |
+| Castle Mountain (Indy) | 39 cm at 1,915 m and 20 cm in 24 hours in the December 8 evening report. The separate operating table does not carry an observation time. | Find a separate operating clock for lift and trail status. |
+| Lost Trail (Indy) | 11 inches of snow at the bottom and 20 inches at the top. December 9 report announces December 11 opening. The observed zero counts leave operating status unknown. | Check first public skiing on December 11 and verify whether the operator publishes exact feature update times. |
+
+Area reports rose from 22 to 25. Station or location depth reports rose from eight to eleven. Six areas now report location breakdowns. Eight had current operating status at the final check. The 340 five-day base forecasts remained current.
+
+The three operator-page reports are excluded from CSV export. Chromium verified the station labels. TypeScript, 326 focused tests, and 19 terrain tests passed. The live report checksum and batch snapshot at `.cache/ski-status-nas/data-quality/batch-49-2026-12-09T211042Z` matched. The NAS copy is pending.
+
+Next checks cover conditions sources for Epic and Ikon resorts with missing measured snow, independent Alterra timestamps, and peak forecast enrollment for verified summits.
+
+## Batch 50 · 2026-12-09 · Ten five-day summit forecasts
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Whistler Blackcomb (Epic) | Published the Whistler Mountain forecast and replaced the runtime ICO with verified PNG sizes. | Verify an upper Blackcomb point. |
+| Park City (Epic) | Published the Jupiter Peak forecast at 9,998 ft. Archived the current and previous downhill maps and converted the runtime icon to PNG. | Check the distinct 10,026-foot Jupiter point before adding any second location. |
+| Palisades Tahoe (Ikon) | Published the Granite Chief Peak forecast using the operator map’s 9,006 ft. | Check a separate Alpine Meadows upper point. |
+| Big Sky (Ikon) | Published the 11,166-foot Lone Mountain forecast. | Confirm any future split between peak and upper lift weather. |
+| Deer Valley (Ikon) | Published the named Bald Mountain forecast at 9,400 ft. | Verify the Empire summit coordinates for a separate terrain representative. |
+| Mt. Bachelor (Ikon) | Published the 9,065-foot summit forecast. | Find a current measured snow report with a stable observation time. |
+| Mammoth Mountain (Ikon) | Published the 11,053-foot summit forecast. | Verify the operator’s independent measurement clock. |
+| Brundage (Indy) | Published the Sargents forecast at 7,803 ft and bundled the archived operator mark. | Verify the time and scope of the published base and summit snow readings. |
+| Red Lodge Mountain (Indy) | Published the Grizzly Peak forecast at 9,416 ft. | Verify the snow report’s observation clock and operating counts. |
+| Jay Peak (Indy) | Published the Jay Peak forecast at 3,861 ft. | Verify the observation clock and the scope of the digital report. |
+
+All ten new summit forecasts cover five local dates at the requested elevations. The app shows separate 24-hour base and summit snowfall totals and keeps forecasts available independently. The local feed still has 340 base forecasts and 25 area reports. [Open-Meteo forecast API](https://open-meteo.com/en/docs)
+
+The Park City map archive now includes the operator’s 2025/26 and 2026/27 two-page PDFs. The local runtime has 206 resort marks, up from 205. Brundage added a mark. Park City and Whistler replaced legacy runtime ICO entries with PNG variants and retained their originals in the archive. All 211 runtime files and 11 archive entries matched their checksums. The asset manifest is at `.cache/ski-status-nas/assets/manifests/20261209T211942550Z.json`. [Park City trail maps](https://www.parkcitymountain.com/the-mountain/about-the-mountain/trail-map)
+
+Chromium verified ten live summit displays and three resort marks. TypeScript, 332 focused tests, and 19 terrain tests passed. The batch snapshot at `.cache/ski-status-nas/data-quality/batch-50-2026-12-09T212351Z` was verified by SHA-256. The NAS copy is pending.
+
+Next checks cover official measured reports for major resorts outside the current feed, starting with the dated Red Lodge report, the Jay Peak digital report, and Brundage’s snow observations.
+
+## Batch 51 · 2026-12-09 · Three Indy reports and opening dates
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Brundage (Indy) | Added base, Lakeview, and summit snow reports. Verified the November 28 Easy Street preview and December 6 top-to-bottom skiing. | Check the first daily operating date. The snow widget shows zero lift operations and the operator’s dated notice gives a midweek closure. |
+| Jay Peak (Indy) | Added the measured depth and 24-hour snow ranges and nine named lifts. Recorded November 27 preview skiing, the November 28 public opening, and last season’s monthly snowfall. | Check the scope difference between the 82-trail count and the named terrain list before adding trail-level status. |
+| Red Lodge Mountain (Indy) | Added separate base and mid-mountain snow and verified the December 3 opening. The morning snowfall report is timed separately from the dated terrain counts. | Check the next printed map edition and an independent named-lift observation clock. |
+| Big White | Verified the afternoon report after supporting its mixed 24-hour and meridiem format. | Check how the operator dates live temperature and publishes exact totals for the resort’s lifted terrain. |
+
+Area report coverage rose from 25 to 28. Areas reporting snow depth rose from 11 to 14. Nine areas now report snow by location. Ten reports met the current ski-day rule in the live check. Jay Peak’s nine lift records agree with the published lift counts. The 2026/27 season calendar now records 51 verified first ski days.
+
+Red Lodge's official trail map download matched the existing 2025/26 archive by SHA-256. The three new reports identify the operator sources and are excluded from CSV export. TypeScript, 335 focused tests, 19 terrain tests, and the Chromium checks passed. The batch snapshot at `.cache/ski-status-nas/data-quality/batch-51-2026-12-09T213553Z` was verified by SHA-256. The NAS copy is pending.
+
+Next checks cover large Epic resorts with missing operator data, including Whistler Blackcomb, Park City, and Heavenly.
+
+## Batch 52 · 2026-12-09 · Epic snow stations, maps, and Heavenly’s summit forecast
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Whistler Blackcomb | The public WINTERTOM document was generated December 9 and still carries its November 19 observation date. | Verify a current, reusable operator source for lifts, trails, and snow and a separate upper Blackcomb forecast point. |
+| Park City Mountain | Thaynes Canyon SNOTEL station read 66.04 cm at 2026-12-09T21:00:00.000Z. | Verify a current operator source for snowfall and open lift and trail counts. |
+| Heavenly | Heavenly Valley SNOTEL station read 35.56 cm at 2026-12-09T21:00:00.000Z. Published the Monument Peak forecast and archived the 2026/27 PDF. | Verify a current operator source for snowfall and open lift and trail counts. |
+| Vail Mountain | Vail Mountain SNOTEL station read 30.48 cm at 2026-12-09T20:00:00.000Z. Archived three revised official 2026/27 map images and kept the previous originals. | Verify a current operator source for snowfall and open lift and trail counts. |
+| Northstar California | The operator still links the 2025/26 downhill map. | Check for the next downhill print edition and a current, reusable operations feed. |
+| Keystone | Reviewed the official snow and lift pages. | Check a reusable operations feed and a named upper-mountain forecast point. |
+| Breckenridge | Reviewed the official snow and lift pages. | Check a reusable operations feed and a verified upper ski-area forecast point. |
+| Kirkwood | Carson Pass SNOTEL station near Kirkwood read 63.5 cm at 2026-12-09T21:00:00.000Z. The operator still links the 2025/26 downhill map. | Check for the next downhill print edition and an operator report for skiing and resort snow. |
+| Beaver Creek | McCoy Park SNOTEL station read 30.48 cm at 2026-12-09T21:00:00.000Z. The operator’s 2026/27 downhill PDF matches the existing archive by SHA-256. | Verify a current operator source for snowfall and open lift and trail counts. |
+| Crested Butte | Butte SNOTEL station read 35.56 cm at 2026-12-09T21:00:00.000Z. Recorded November 25 as the first lift-served ski day. The operator still links its 2025/26 print map. | Check for the next downhill print edition and a current, reusable operations feed. |
+
+The local refresh returned 34 area reports and observations, up from 28. Fifteen areas now show snow by location, up from nine. The six hourly USDA snow-depth observations show the station name and data time. The collector leaves resort-reported base depth, snowfall, and operations unset for those observations. Ten reports met the current ski-day rule for operations. Forecast coverage reached 340 bases and 11 summits, and 52 areas now have a verified 2026/27 first ski day. Road approach coverage remains 237 areas and 48 named passes.
+
+Heavenly’s 2026/27 PDF and the three Vail images are recorded in `.cache/ski-status-nas/assets/manifests/20261209T214423452968Z.json` and `.cache/ski-status-nas/assets/manifests/20261209T214636807478Z.json`. The four downloads match the files served by the local app by SHA-256. The browser verified all six station readings and Heavenly’s summit forecast and map. TypeScript, 338 focused tests, 19 terrain and candidate tests, and the diff check passed. All 211 indexed runtime assets passed SHA-256 verification. The local snapshot is at `.cache/ski-status-nas/data-quality/batch-52-2026-12-09T215111Z`. The NAS copy is pending.
+
+The next checks cover dated operator feeds for large Epic resorts and higher-elevation points at major resorts with only a base forecast. The Northstar, Kirkwood, and Crested Butte sites currently link the previous season’s downhill maps.

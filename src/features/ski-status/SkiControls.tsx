@@ -70,6 +70,7 @@ interface FilterProps {
     filters: SkiFilters;
     resultCount: number;
     units: SkiUnits;
+    onClose?: () => void;
     onShowResults: () => void;
     onUnitsChange: (units: SkiUnits) => void;
     onChangeLocation: ChangeLocationFilter;
@@ -77,12 +78,12 @@ interface FilterProps {
     updateParams: (update: (params: URLSearchParams) => void) => void;
 }
 
-export function SkiFilterDialog({ dialog, filters, resultCount, units, onShowResults, onUnitsChange, onChangeLocation, setParam, updateParams }: FilterProps) {
+export function SkiFilterDialog({ dialog, filters, resultCount, units, onClose, onShowResults, onUnitsChange, onChangeLocation, setParam, updateParams }: FilterProps) {
     const { locations, passes, product, skiDate, homeArea, skiing, night, seasonMonth, status } = filters;
     const products = [...passProducts.values()].filter(option => !passes.length || passes.includes(option.family));
     const productFamilyHint = product && passes.length > 1 && `Product and ski date apply to ${passFilterOptions[product.family]}.`;
 
-    return <SkiDialog dialog={dialog} id="ski-filters" title="Filters" footer={
+    return <SkiDialog dialog={dialog} id="ski-filters" title="Filters" onClose={onClose} footer={
         <button type="button" className="ski-control ski-primary" onClick={() => {
             dialog.current?.close();
             onShowResults();

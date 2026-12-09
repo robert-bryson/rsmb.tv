@@ -4,25 +4,45 @@ on:
   schedule:
     - cron: '23 0,6,12,18 * * *'
     - cron: '23 1-5,7-11,13-17,19-23 * * *'
+    - cron: '53 * * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Exercise public providers and verify local snapshots without writing to AWS
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   id-token: write
 
 concurrency:
-  group: sync-ski-status
+  group: ${{ github.event.schedule == '53 * * * *' && 'verify-ski-status' || 'sync-ski-status' }}
   cancel-in-progress: false
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' && vars.AWS_SKI_STATUS_SYNC_ROLE_ARN != ''
+    if: >-
+      github.event.schedule != '53 * * * *' && (
+        (github.ref == 'refs/heads/main' && (vars.AWS_SKI_STATUS_SYNC_ROLE_ARN != '' || github.event_name == 'workflow_dispatch')) ||
+        (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       AWS_REGION: us-east-1
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
       REFRESH_FORECASTS: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 0,6,12,18 * * *' }}
     steps:
+      - name: Check job configuration
+        if: env.DRY_RUN != 'true'
+        env:
+          SKI_STATUS_ROLE: ${{ vars.AWS_SKI_STATUS_SYNC_ROLE_ARN }}
+        run: |
+          if [[ -z "$SKI_STATUS_ROLE" ]]; then
+            echo '::error::Set the AWS_SKI_STATUS_SYNC_ROLE_ARN repository variable before publishing ski conditions.'
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -34,11 +54,61 @@ jobs:
         run: npm install --global "$(node -p "require('./package.json').packageManager")"
       - run: npm ci
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        if: env.DRY_RUN != 'true'
         with:
           role-to-assume: ${{ vars.AWS_SKI_STATUS_SYNC_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - name: Refresh pilot conditions
+      - name: Refresh ski conditions
         run: |
-          args=(--bucket rsmbtv-temperature-data --directory "${RUNNER_TEMP}/ski-status")
+          args=(--directory "${RUNNER_TEMP}/ski-status" --diagnostics "${RUNNER_TEMP}/ski-conditions-run.json")
+          if [[ "$DRY_RUN" != 'true' ]]; then args+=(--bucket rsmbtv-temperature-data); fi
           if [[ "$REFRESH_FORECASTS" == 'true' ]]; then args+=(--forecasts); fi
           node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts "${args[@]}"
+      - name: Verify public conditions snapshots
+        if: env.DRY_RUN != 'true'
+        run: |
+          expected=$(node --input-type=module -e 'import { readFileSync } from "node:fs"; console.log(JSON.parse(readFileSync(process.argv[1], "utf8")).publishedAt)' "${RUNNER_TEMP}/ski-conditions-run.json")
+          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --not-before "$expected" --wait-seconds 120
+      - name: Verify dry-run conditions snapshots
+        if: env.DRY_RUN == 'true'
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 --directory "${RUNNER_TEMP}/ski-status" > "${RUNNER_TEMP}/ski-conditions-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --base-url http://127.0.0.1:8123/ --wait-seconds 15
+      - name: Retain collection diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ski-conditions-run
+          path: ${{ runner.temp }}/ski-conditions-run.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  verify:
+    if: github.event.schedule == '53 * * * *' && vars.AWS_SKI_STATUS_SYNC_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install configured npm version
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: npm ci
+      - name: Check the public feed from production and preview origins
+        run: |
+          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --wait-seconds 45 > "${RUNNER_TEMP}/ski-conditions-check.json"
+          node --input-type=module - "${RUNNER_TEMP}/ski-conditions-check.json" <<'JS'
+          import { readFileSync } from 'node:fs';
+          const result = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          console.log(JSON.stringify(result, null, 2));
+          const age = (Date.now() - Date.parse(result.updatedAt)) / 60_000;
+          if (age > 90) console.warn(`::warning::The last conditions publication is ${Math.round(age)} minutes old.`);
+          JS

@@ -15,7 +15,7 @@ import { drivingHit, drivingMapData, mapDrivingLabel, syncDrivingMap, visibleDri
 import { approachLine, drivingMapFeatures } from './drivingView';
 import { SkiDrivingMapCard } from './SkiDrivingMapCard';
 import type { SkiDriving } from './useSkiDriving';
-import type { MarkerMode } from './mapAppearance';
+import { markerLegend, type MarkerMode } from './mapAppearance';
 import { skiMapAttribution } from './mapAttribution';
 import { resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncResortTerrain, visibleTerrainConventions } from './resortTerrain';
 import { resortTerrainGroups, resortTerrainMinZoom, type TerrainConvention } from './resortTerrainData';
@@ -785,11 +785,27 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         }
     }}>
         <div className="ski-map-actions">
-            <SkiMapAreaControl count={areaResultCount}
-                areaSelected={Boolean(searchedArea)} areaApplied={areaApplied} moving={interactive && moving} checkingReports={searchReportsPending}
-                onSearch={searchViewport} onClear={onClearArea} />
+            <div className="ski-map-search-tools">
+                <SkiMapAreaControl count={areaResultCount}
+                    areaSelected={Boolean(searchedArea)} areaApplied={areaApplied} moving={interactive && moving} checkingReports={searchReportsPending}
+                    onSearch={searchViewport} onClear={onClearArea} />
+                {interactive && colors === 'operatingStatus' && <details className="ski-map-status-key" onKeyDown={event => {
+                    if (event.key !== 'Escape' || !event.currentTarget.open) return;
+                    event.stopPropagation();
+                    event.currentTarget.open = false;
+                    event.currentTarget.querySelector('summary')?.focus();
+                }}>
+                    <summary className="ski-control">Status key</summary>
+                    <ul aria-label="Operating status map key" className="ski-layer-key-list">
+                        {markerLegend('operatingStatus', units).map(({ color, glyph, label }) => <li key={label}>
+                            <span aria-hidden="true" style={{ color }}>{glyph}</span> {label}
+                        </li>)}
+                    </ul>
+                </details>}
+            </div>
             <div className="ski-map-utilities" role="group" aria-label="Map controls">
                 <SkiIconButton icon="fit" label="Fit results" showLabel className="ski-fit-button"
+                    aria-description="Move the map to frame the existing results."
                     disabled={!interactive || !fitResults.length} onClick={() => {
                         if (mapRef.current) fitAreas(mapRef.current, fitResults, duration);
                     }} />

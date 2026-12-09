@@ -307,6 +307,10 @@ export function formatElevation(value: number, units: SkiUnits, sourceUnits: Ski
     return `${integer.format(elevation)} ${metric ? 'm' : 'ft'}`;
 }
 
+export function formatWindSpeed(kph: number, units: SkiUnits) {
+    return units === 'metric' ? `${integer.format(kph)} km/h` : `${integer.format(kph / 1.609344)} mph`;
+}
+
 export function snowDepthValue(cm: number, units: SkiUnits) {
     return units === 'metric' ? cm : cm / 2.54;
 }

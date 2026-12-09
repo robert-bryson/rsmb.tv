@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { columns, formatSkiStat, matchesSkiPass, passFilterOptions, selectedSkiPasses,
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { columns, matchesSkiPass, passFilterOptions, selectedSkiPasses,
     type SkiPassSelection, type SkiSort, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
+import { formatSkiDisplayStat, skiResultStatusGroup } from './conditionEvidence';
 import type { Conditions, ResortReport, ResortStatus } from './conditions';
 import { markerModes, passAccessAppearance, type MarkerMode } from './mapAppearance';
 import { skiResortIconCandidates } from './resortDetailsData';
@@ -31,12 +32,16 @@ interface ListProps {
     passSelection?: SkiPassSelection;
     units: SkiUnits;
     sort: SkiSort;
+    groupByStatus?: boolean;
+    officialArea?: string;
+    comparisonControl?: (area: SkiArea) => ReactNode;
     onSort: (key: SkiSort['key']) => void;
     onSelect: (id: string, control: HTMLButtonElement) => void;
     onZoomLocation?: (place: string) => void;
 }
 
-export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, archive, passSelection, units, sort, onSort, onSelect, onZoomLocation }: ListProps) {
+export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, archive, passSelection, units, sort, groupByStatus,
+    officialArea, comparisonControl, onSort, onSelect, onZoomLocation }: ListProps) {
     const [visibleCount, setVisibleCount] = useState(pageSize);
     const list = useRef<HTMLUListElement>(null);
     const nextResult = useRef<number>(undefined);
@@ -47,7 +52,7 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
 
     useLayoutEffect(() => {
         if (nextResult.current === undefined) return;
-        list.current?.querySelector<HTMLButtonElement>(`li:nth-child(${nextResult.current + 1}) button`)?.focus();
+        list.current?.querySelectorAll<HTMLButtonElement>('.ski-result-select').item(nextResult.current)?.focus();
         nextResult.current = undefined;
     }, [visibleCount]);
 
@@ -66,8 +71,10 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
         </div>
         <div className="min-h-0 flex-1 overflow-auto">
             <ul ref={list} className="divide-y divide-slate-700/60">
-                {areas.slice(0, visibleCount).map(area => {
+                {areas.slice(0, visibleCount).map((area, index) => {
                     const status = statuses.get(area.id) ?? 'unknown';
+                    const group = groupByStatus && skiResultStatusGroup(status);
+                    const previous = index > 0 && skiResultStatusGroup(statuses.get(areas[index - 1].id) ?? 'unknown');
                     const report = conditions.reports.get(area.id);
                     const selection = selectedId === area.id;
                     const counts = status === 'unknown' ? [] : [
@@ -80,33 +87,41 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                     const { urls } = skiResortIconCandidates(area.id, archive?.get(area.id));
                     const metaId = `ski-result-${area.id}`;
                     const sortId = `${metaId}-sort`;
-                    return <li key={area.id} className="ski-result" data-selected={selection || undefined}>
-                        <button type="button" aria-describedby={sortField ? `${metaId} ${sortId}` : metaId} aria-pressed={selection}
-                            className="ski-result-select" onClick={event => onSelect(area.id, event.currentTarget)}>
-                            <SkiAssetIcon urls={urls} size={22} className="ski-resort-icon" loading="lazy" />
-                            <span>{area.name}</span>
-                        </button>
-                        <div id={metaId} className="ski-result-meta">
-                            <span className="ski-result-location">
-                                <SkiLocation area={area} onZoom={onZoomLocation} />
-                                {matchingPasses.length > 0 && <span className="ski-result-passes">
-                                    {matchingPasses.map(pass => <span key={pass}>
-                                        {pass !== 'indy-discounts' && <SkiPassIcon family={pass} size={14} />}
-                                        {passFilterOptions[pass]}
-                                    </span>)}
-                                </span>}
-                            </span>
-                            <span className="flex flex-wrap items-baseline gap-x-2"><SkiStatusLabel status={status} report={report} now={conditions.now} />
-                                {counts.map(count => <span key={count}>{count}</span>)}</span>
-                            {mapMetric && <span>{markerModes[mapMetric]} · {formatSkiStat(area, mapMetric, units, conditions) ?? 'Unknown'}</span>}
-                            {access && <span className="flex items-center gap-1.5">
-                                {access.family && <SkiPassIcon family={access.family} />}{access.label}{access.multiple && ' + other passes'}</span>}
-                        </div>
-                        {sortField && <dl id={sortId} className="ski-result-sort-stat">
-                            <dt>{sortField.label}</dt>
-                            <dd>{formatSkiStat(area, sortField.key, units, conditions) ?? 'Unknown'}</dd>
-                        </dl>}
-                    </li>;
+                    const officialConditions = officialArea === area.id ? area.reportUrl : undefined;
+                    return <Fragment key={area.id}>
+                        {group && group !== previous && <li className="ski-result-group"><h3>{group}</h3></li>}
+                        <li className="ski-result" data-selected={selection || undefined}>
+                            <button type="button" aria-describedby={sortField ? `${metaId} ${sortId}` : metaId} aria-pressed={selection}
+                                className="ski-result-select" onClick={event => onSelect(area.id, event.currentTarget)}>
+                                <SkiAssetIcon urls={urls} size={22} className="ski-resort-icon" loading="lazy" />
+                                <span>{area.name}</span>
+                            </button>
+                            <div id={metaId} className="ski-result-meta">
+                                <span className="ski-result-location">
+                                    <SkiLocation area={area} onZoom={onZoomLocation} />
+                                    {matchingPasses.length > 0 && <span className="ski-result-passes">
+                                        {matchingPasses.map(pass => <span key={pass}>
+                                            {pass !== 'indy-discounts' && <SkiPassIcon family={pass} size={14} />}
+                                            {passFilterOptions[pass]}
+                                        </span>)}
+                                    </span>}
+                                </span>
+                                <SkiStatusLabel area={area} status={status} report={report} now={conditions.now} />
+                                {counts.length > 0 && <span className="flex flex-wrap gap-x-2">{counts.map(count => <span key={count}>{count}</span>)}</span>}
+                                {mapMetric && <span>{markerModes[mapMetric]} · {formatSkiDisplayStat(area, mapMetric, units, conditions) ?? 'Unknown'}</span>}
+                                {access && <span className="flex items-center gap-1.5">
+                                    {access.family && <SkiPassIcon family={access.family} />}{access.label}{access.multiple && ' + other passes'}</span>}
+                            </div>
+                            {sortField && <dl id={sortId} className="ski-result-sort-stat">
+                                <dt>{sortField.label}</dt>
+                                <dd>{formatSkiDisplayStat(area, sortField.key, units, conditions) ?? 'Unknown'}</dd>
+                            </dl>}
+                            {(officialConditions || comparisonControl) && <div className="ski-result-actions">
+                                {officialConditions && <a className="ski-status-link" href={officialConditions}>Check official conditions</a>}
+                                {comparisonControl?.(area)}
+                            </div>}
+                        </li>
+                    </Fragment>;
                 })}
             </ul>
             {visibleCount < areas.length && <button type="button" className="ski-control m-3"

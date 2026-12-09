@@ -3,6 +3,17 @@
   "resorts": {
     "49-north-mountain-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Northern Spirit Express base at Calispel Creek Lodge",
+        "coordinates": [
+          -117.5636494,
+          48.3013102
+        ],
+        "result": "updated",
+        "source": "https://www.ski49n.com/mountain-info/trail-map-stats",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/51711794"
+      },
       "lodges": [
         {
           "name": "Calispel Creek Lodge",
@@ -1353,6 +1364,80 @@
         "source": "https://www.skibanff.com/the-mountain/mountain-report/opening-day-early-season-2627",
         "checkedOn": "2026-11-21"
       }
+    },
+    "bear-mountain": {
+      "checkedOn": "2026-12-09",
+      "mapPin": {
+        "base": "Bear Mountain public ski base",
+        "coordinates": [
+          -116.8608571,
+          34.2280803
+        ],
+        "result": "updated",
+        "source": "https://www.bigbearmountainresort.com/transportation",
+        "checkedOn": "2026-12-09"
+      },
+      "lodges": [
+        {
+          "name": "Bear Mountain main lodge",
+          "role": "Public winter base lodge with dining at Silver Mountain Eatery.",
+          "address": "43101 Goldmine Drive, Big Bear Lake, CA",
+          "source": "https://www.bigbearmountainresort.com/things-to-do/dining",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "parking": [
+        {
+          "name": "Bear Mountain Base Lot",
+          "location": "43101 Goldmine Drive",
+          "policy": "Reservations on scheduled dates. Check the day-parking calendar for fees and availability.",
+          "source": "https://www.bigbearmountainresort.com/transportation/parking",
+          "checkedOn": "2026-12-09"
+        },
+        {
+          "name": "Clubhouse Lot",
+          "location": "43092 Goldmine Drive",
+          "policy": "Across the road from Bear Mountain. Walk to the base.",
+          "source": "https://www.bigbearmountainresort.com/transportation/parking",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "shuttle": {
+        "description": "Free resort shuttles serve the remote parking lots and link Bear Mountain with Snow Summit when scheduled.",
+        "source": "https://www.bigbearmountainresort.com/transportation/shuttles",
+        "checkedOn": "2026-12-09"
+      },
+      "webcams": {
+        "cameras": [
+          {
+            "name": "Base Area",
+            "elevationFt": 7140
+          },
+          {
+            "name": "Peak",
+            "elevationFt": 8805
+          },
+          {
+            "name": "Beginner Area",
+            "elevationFt": 7140
+          },
+          {
+            "name": "The Scene",
+            "elevationFt": 7140
+          }
+        ],
+        "reuse": "Use the operator camera page. Independent playback and rebroadcast terms are unverified.",
+        "source": "https://www.bigbearmountainresort.com/webcams/bear-mountain",
+        "checkedOn": "2026-12-09"
+      },
+      "trailMaps": [
+        {
+          "coverage": "Bear Mountain downhill terrain, lifts and base services",
+          "assetUrl": "https://www.bigbearmountainresort.com/-/media/big-bear-mountain-resort-media/brand-assets/maps/winter-trail-maps/bear-mountain-winter-trail-map-2500x1770-v2.jpg?rev=36fddebfdcc24c288a0e1167515dba1f",
+          "source": "https://www.bigbearmountainresort.com/mountain-information/trail-maps",
+          "checkedOn": "2026-12-09"
+        }
+      ]
     },
     "bear-valley-mountain-resort": {
       "checkedOn": "2026-11-21",
@@ -6787,10 +6872,11 @@
       "trailMaps": [
         {
           "coverage": "winter downhill terrain across the California and Nevada sides",
-          "assetUrl": "https://scene7.vailresorts.com/is/image/vailresorts/20241105_HV_winter-trail_map_001?wid=2927&hei=4000&fit=constrain,1&resMode=sharp2",
-          "note": "High-resolution raster linked on the operator trail map page.",
+          "season": "2026/27",
+          "assetUrl": "https://www.skiheavenly.com/-/aemasset/digital-experience-assets-library/regional-west-resorts/heavenly/mountain-operations/winter-2026-2027/20261116_HV_Winter26-27Trail_map_001.pdf",
+          "note": "Current winter print map with terrain on both sides and an inset for the top of the gondola.",
           "source": "https://www.skiheavenly.com/the-mountain/about-the-mountain/trail-map.aspx",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-09"
         }
       ],
       "webcams": {
@@ -7876,6 +7962,17 @@
     },
     "keystone-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "River Run Gondola base",
+        "coordinates": [
+          -105.9413683,
+          39.605838
+        ],
+        "result": "updated",
+        "source": "https://www.keystoneresort.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/815987909"
+      },
       "lodges": [
         {
           "name": "River Run Village",
@@ -9012,6 +9109,17 @@
     },
     "lost-trail": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Chair 1 base at Lost Trail lodge",
+        "coordinates": [
+          -113.9610289,
+          45.6898285
+        ],
+        "result": "updated",
+        "source": "https://losttrail.com/trail-map/",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/2626233024"
+      },
       "lodges": [
         {
           "name": "Lost Trail base lodge",
@@ -13767,6 +13875,13 @@
       },
       "trailMaps": [
         {
+          "coverage": "Winter downhill terrain and directories for Mountain Village and Canyons Village",
+          "assetUrl": "https://www.parkcitymountain.com/-/aemasset/digital-experience-assets-library/destination-resorts/park-city/mountain-operations/winter-2026-2027/20261130_PC_winter-trail_map_001.pdf",
+          "season": "2026/27",
+          "source": "https://www.parkcitymountain.com/the-mountain/about-the-mountain/trail-map",
+          "checkedOn": "2026-12-09"
+        },
+        {
           "coverage": "Winter downhill map for Mountain Village and Canyons Village",
           "assetUrl": "https://www.parkcitymountain.com/-/aemasset/sitecore/park-city/maps/20251114_PC_winter-trail_map_001.pdf",
           "season": "2025/26",
@@ -14733,7 +14848,7 @@
           "assetUrl": "https://www.redlodgemountain.com/wp-content/uploads/RLM-2025-26-Map.pdf",
           "season": "2025/26",
           "source": "https://www.redlodgemountain.com/mountain/the-mountain/",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-09"
         }
       ],
       "webcams": {
@@ -14750,6 +14865,17 @@
     },
     "red-mountain-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Silverlode Chair base",
+        "coordinates": [
+          -117.8200601,
+          49.1023037
+        ],
+        "result": "updated",
+        "source": "https://www.redresort.com/maps-stats/",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/1169420737"
+      },
       "lodges": [
         {
           "name": "RED Mountain Base Lodge",
@@ -14886,6 +15012,17 @@
     },
     "revelstoke": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Revelation Gondola village base",
+        "coordinates": [
+          -118.1631845,
+          50.9583206
+        ],
+        "result": "updated",
+        "source": "https://www.revelstokemountainresort.com/discover/about/trail-maps/",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/11246248095"
+      },
       "lodges": [
         {
           "name": "Revelstoke Village",
@@ -15366,6 +15503,17 @@
     },
     "schweitzer-mountain-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Basin Express village base",
+        "coordinates": [
+          -116.62341,
+          48.3683542
+        ],
+        "result": "updated",
+        "source": "https://www.schweitzer.com/mountain-info/maps",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/127183547"
+      },
       "lodges": [
         {
           "name": "Schweitzer Village",
@@ -15978,6 +16126,17 @@
     },
     "silverstar-mountain-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Des Schumann Summit Express village base",
+        "coordinates": [
+          -119.0571004,
+          50.3604275
+        ],
+        "result": "updated",
+        "source": "https://www.skisilverstar.com/the-mountain/mountain-maps/winter-maps/",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/11626007791"
+      },
       "lodges": [
         {
           "name": "SilverStar Village",
@@ -16108,6 +16267,73 @@
         "note": "2026/27 dynamic lower bound. Purchase online for the selected day and collect RFID media at pickup.",
         "source": "https://www.sipapu.ski/lift-tickets/",
         "checkedOn": "2026-11-22"
+      }
+    },
+    "silverton-mountain": {
+      "checkedOn": "2026-12-09",
+      "mapPin": {
+        "base": "Silverton Mountain base tent",
+        "coordinates": [
+          -107.6660558,
+          37.884608
+        ],
+        "result": "updated",
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09"
+      },
+      "lodges": [
+        {
+          "name": "Base Area Tent",
+          "role": "Check in before boarding the chairlift.",
+          "address": "6226 State Hwy 110, Silverton, CO",
+          "source": "https://silvertonmountain.com/experience/unguided/",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "parking": [
+        {
+          "name": "Silverton Mountain base parking",
+          "location": "6226 State Hwy 110, Silverton, CO",
+          "policy": "Limited spaces. The operator asks visitors to carpool and prohibits camping in the lot.",
+          "source": "https://silvertonmountain.com/experience/unguided/",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "shuttle": {
+        "description": "The operator lists private transport providers serving Silverton. Book directly with the provider.",
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09"
+      },
+      "trailMaps": [
+        {
+          "coverage": "Silverton Mountain east, north and west faces",
+          "assetUrl": "https://silvertonmountain.com/wp-content/uploads/2023/12/silverton-map-scaled.jpg",
+          "source": "https://silvertonmountain.com/mountain/trail-map/",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "liftTickets": {
+        "product": "Full-day lift-served skiing",
+        "currency": "USD",
+        "rates": [
+          {
+            "amount": 99,
+            "appliesTo": "Unguided day from March 17 to April 11",
+            "kind": "minimum"
+          },
+          {
+            "amount": 199,
+            "appliesTo": "Guided early and late season special on published days"
+          },
+          {
+            "amount": 249,
+            "appliesTo": "Guided day",
+            "kind": "minimum"
+          }
+        ],
+        "note": "Published 2026/27 rates. Use the operating calendar for individual dates.",
+        "source": "https://silvertonmountain.com/mountain/pricing/",
+        "checkedOn": "2026-12-09"
       }
     },
     "ski-apache": {
@@ -16919,6 +17145,17 @@
     },
     "snowmass": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Elk Camp Gondola base in Snowmass Base Village",
+        "coordinates": [
+          -106.948435,
+          39.2085504
+        ],
+        "result": "updated",
+        "source": "https://www.aspensnowmass.com/four-mountains/snowmass/trail-maps",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/1487967263"
+      },
       "lodges": [
         {
           "name": "Snowmass Base Village",
@@ -19682,21 +19919,21 @@
           "assetUrl": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_front-side-winter-trail-partners_map_001?fit=constrain%2C1&hei=2467&resMode=sharp2&wid=4000",
           "season": "2026/27",
           "source": "https://www.vail.com/the-mountain/about-the-mountain/trail-map.aspx",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-09"
         },
         {
           "coverage": "Back Bowls",
           "assetUrl": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_back-bowls-winter-trail-partners_map_001-1?fit=constrain%2C1&hei=2000&resMode=sharp2&wid=4000",
           "season": "2026/27",
           "source": "https://www.vail.com/the-mountain/about-the-mountain/trail-map.aspx",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-09"
         },
         {
           "coverage": "Blue Sky Basin",
           "assetUrl": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_blue-sky-winter-trail-partners_map_001-1?fit=constrain%2C1&hei=3111&resMode=sharp2&wid=4000",
           "season": "2026/27",
           "source": "https://www.vail.com/the-mountain/about-the-mountain/trail-map.aspx",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-09"
         }
       ],
       "webcams": {
@@ -20014,6 +20251,13 @@
         "checkedOn": "2026-11-21"
       },
       "trailMaps": [
+        {
+          "coverage": "Whistler and Blackcomb downhill terrain",
+          "assetUrl": "https://www.whistlerblackcomb.com/-/aemasset/digital-experience-assets-library/destination-resorts/whistler-blackcomb/mountain-operations/winter-2026-2027/20261123_WB_winter-trail_map_001.pdf",
+          "season": "2026/27",
+          "source": "https://www.whistlerblackcomb.com/the-mountain/about-the-mountain/trail-maps.aspx",
+          "checkedOn": "2026-12-09"
+        },
         {
           "coverage": "Whistler and Blackcomb downhill terrain",
           "assetUrl": "https://www.whistlerblackcomb.com/-/aemasset/sitecore/whistler-blackcomb/maps/winter-2025-2026/20251023_WB_winter-trail_map_001.pdf",
@@ -20672,6 +20916,17 @@
     },
     "winter-park-resort": {
       "checkedOn": "2026-11-21",
+      "mapPin": {
+        "base": "Winter Park Gondola base",
+        "coordinates": [
+          -105.7630786,
+          39.8859059
+        ],
+        "result": "updated",
+        "source": "https://www.winterparkresort.com/the-mountain/mountain-information/maps",
+        "checkedOn": "2026-12-09",
+        "mapSource": "https://www.openstreetmap.org/node/346447081"
+      },
       "lodges": [
         {
           "name": "Balcony House Guest Services",

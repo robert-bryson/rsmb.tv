@@ -121,13 +121,18 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
                 </select>
             </div> : <p><strong>Approach</strong> · {approach.from}</p>}
         </div>
+        {destinations.length === 1 && <p><strong>Arrival</strong> · {arrival?.name ?? approach.to}</p>}
+        {approach.direction && <p className="ski-driving-note">{drivingDirections[approach.direction]} approach</p>}
+        {provider && <RoadReports data={data} area={area} approach={approach} provider={provider} />}
+        {statusLinks.length > 0 && <div className="ski-driving-actions">
+            {statusLinks.map((url, index) => <DrivingLink key={url} href={url}>Official road source{statusLinks.length > 1 ? ` ${index + 1}` : ''}</DrivingLink>)}
+        </div>}
         <ol className="ski-driving-roads" aria-label="Roads in travel order">
             {approach.roads.map((road, index) => <li key={`${road}-${index}`}>{road}</li>)}
         </ol>
         {approach.passIds?.length ? <ul className="ski-driving-list" aria-label="Mountain passes on this approach">
             {approach.passIds.map(id => <li key={id}><DrivingLink href={data.catalog!.passes[id].source}>{data.catalog!.passes[id].name}</DrivingLink></li>)}
         </ul> : <p className="ski-driving-note">{approach.passIds ? 'No named passes on this approach.' : 'Pass crossings need review.'}</p>}
-        {approach.direction && <p className="ski-driving-note">{drivingDirections[approach.direction]} approach</p>}
         {arrival ? <div>
             <button type="button" className="ski-control" aria-controls="ski-results-map" onClick={() => onFit(approach)}>Show approach on map</button>
             <p className="ski-driving-note">Mapped roads to the entrance include {arrival.connector.roads.join(', ')}.</p>
@@ -138,9 +143,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
                 {rule.description} <DrivingLink href={rule.source}>Agency rules</DrivingLink>
             </li>)}</ul>
         </section> : null}
-        {provider && <RoadReports data={data} area={area} approach={approach} provider={provider} />}
         <div className="ski-driving-actions">
-            {statusLinks.map((url, index) => <DrivingLink key={url} href={url}>Official road source{statusLinks.length > 1 ? ` ${index + 1}` : ''}</DrivingLink>)}
             <DrivingLink href={approach.source}>Approach source</DrivingLink>
         </div>
         <Parking areaId={area.id} arrival={arrival} units={units} />

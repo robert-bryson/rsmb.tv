@@ -29,6 +29,13 @@ const whistler = skiAreas.find(area => area.id === 'whistler-blackcomb')!;
 const stevens = skiAreas.find(area => area.id === 'stevens-pass')!;
 
 describe('driving access details', () => {
+    it('shows the recorded arrival when there is no verified connector', () => {
+        const approach = { ...catalog.approaches[whistler.id][0], arrivalId: undefined, to: 'Recorded base entrance' };
+        const routes = { ...catalog, approaches: { ...catalog.approaches, [whistler.id]: [approach] } };
+        render(<SkiDrivingDetails area={whistler} data={{ ...data, catalog: routes }} units="metric" onApproach={vi.fn()} onFit={vi.fn()} />);
+        expect(screen.getByText('Recorded base entrance', { exact: false })).toBeVisible();
+        expect(screen.getByText('The final connector needs a verified entrance.')).toBeVisible();
+    });
     it('keeps the absence of matching reports scoped to the reviewed route and checks the entered origin', () => {
         const onFit = vi.fn();
         const onApproach = vi.fn();

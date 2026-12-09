@@ -9,7 +9,7 @@ import { SkiResortLinks } from '../features/ski-status/SkiResortLinks';
 import { SkiShareButton } from '../features/ski-status/SkiShareButton';
 import { defaultSkiColumns } from '../features/ski-status/browse';
 import { skiAreas } from '../features/ski-status/catalog';
-import type { ResortReport } from '../features/ski-status/conditions';
+import type { BaseForecast, ResortReport } from '../features/ski-status/conditions';
 import { skiResortIcon, skiSnowHistory } from '../features/ski-status/resortDetailsData';
 
 const listDefaults = {
@@ -49,9 +49,9 @@ it('prevents stale area searches during a move and keeps an empty settled view a
 
     rerender(<SkiMapAreaControl {...control} count={1} areaSelected checkingReports />);
     const update = screen.getByRole('button', { name: 'Update area' });
-    expect(update).toHaveAccessibleDescription('Checking reports…');
+    expect(update).toHaveAccessibleDescription('Checking reports… Applied area stays active');
     rerender(<SkiMapAreaControl {...control} count={1} areaSelected />);
-    expect(update).toHaveAccessibleDescription('1 match in view');
+    expect(update).toHaveAccessibleDescription('1 match in view Applied area stays active');
 });
 
 describe('ski-status results and comparison', () => {
@@ -479,6 +479,66 @@ describe('ski-status area details', () => {
         await waitFor(() => expect(disclosure.querySelector('table')).toBeNull());
     });
 
+    it('shows separate base and summit snow forecasts and expires them independently', () => {
+        const area = skiAreas.find(area => area.id === 'whistler-blackcomb')!;
+        const retrievedAt = '2026-12-09T20:30:00Z';
+        const forecast: BaseForecast = {
+            areaId: area.id, location: 'Village', elevationM: 680, snowfallCm: 0,
+            retrievedAt, startsAt: '2026-12-09T22:00:00Z', endsAt: '2026-12-10T22:00:00Z',
+            source: { name: 'Open-Meteo', url: 'https://example.test/base', exportable: false },
+            days: [{ date: '2026-12-09', hours: 10, snowfallCm: 0 }, { date: '2026-12-10', hours: 24, snowfallCm: 5 }],
+        };
+        const summit: BaseForecast = {
+            ...forecast, location: 'Whistler Mountain', elevationM: 2182, snowfallCm: 42,
+            startsAt: '2026-12-09T21:00:00Z', endsAt: '2026-12-10T21:00:00Z',
+            source: { ...forecast.source, url: 'https://example.test/summit' },
+            days: [{ date: '2026-12-09', hours: 11, snowfallCm: 30, maxGustKph: 85 }, { date: '2026-12-10', hours: 18, snowfallCm: 32 }],
+        };
+        const conditions = { reports: new Map(), forecasts: new Map([[area.id, forecast]]),
+            summitForecasts: new Map([[area.id, summit]]), now: Date.parse('2026-12-09T21:30:00Z') };
+        const props = { area, units: 'metric', onClose: vi.fn() } as const;
+        const { rerender } = render(<SkiAreaDetails {...props} conditions={conditions} />);
+        const basePeriod = within(screen.getByRole('region', { name: 'Base 24-hour forecast' }));
+        const summitPeriod = within(screen.getByRole('region', { name: 'Summit 24-hour forecast' }));
+        expect(basePeriod.getByText('24-hour base snowfall forecast').nextElementSibling).toHaveTextContent('0 cm');
+        expect(summitPeriod.getByText('24-hour summit snowfall forecast').nextElementSibling).toHaveTextContent('42 cm');
+        expect(basePeriod.getByRole('link', { name: 'Open-Meteo forecast' })).toHaveAttribute('href', forecast.source.url);
+        expect(summitPeriod.getByRole('link', { name: 'Open-Meteo forecast' })).toHaveAttribute('href', summit.source.url);
+        const tomorrow = within(screen.getByRole('region', { name: 'Forecasts' }));
+        expect(tomorrow.getByRole('heading', { name: /Tomorrow.*Dec 10/ })).toBeVisible();
+        expect(tomorrow.getByText('Base forecast', { exact: true }).parentElement).toHaveTextContent('Village (680 m)');
+        expect(tomorrow.getByText('Summit forecast', { exact: true }).parentElement).toHaveTextContent(/Whistler Mountain.*18 h of data/);
+        const disclosure = screen.getByText('Summit forecast · Whistler Mountain');
+        fireEvent.click(disclosure);
+        const peak = within(disclosure.closest('details')!);
+        expect(peak.getByRole('row', { name: /Dec 9/ })).toHaveTextContent('85 km/h');
+
+        rerender(<SkiAreaDetails {...props} units="imperial" conditions={conditions} />);
+        expect(peak.getByRole('row', { name: /Dec 9/ })).toHaveTextContent('53 mph');
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, forecasts: new Map(), now: Date.parse('2026-12-10T09:00:00Z') }} />);
+        expect(screen.queryByRole('region', { name: 'Base 24-hour forecast' })).not.toBeInTheDocument();
+        expect(summitPeriod.getByRole('link', { name: 'Open-Meteo forecast' })).toBeVisible();
+        expect(peak.queryByRole('row', { name: /Dec 9/ })).not.toBeInTheDocument();
+        expect(peak.getByRole('row', { name: /Dec 10/ })).toBeVisible();
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: Date.parse(summit.endsAt) }} />);
+        expect(screen.queryByText('Summit forecast · Whistler Mountain')).not.toBeInTheDocument();
+        expect(screen.getByText('24-hour base snowfall forecast').nextElementSibling).toHaveTextContent('0 cm');
+    });
+
+    it('keeps a dated zero snowfall observation separate from a current operating report', () => {
+        const area = skiAreas.find(area => area.id === 'lake-louise')!;
+        const report: ResortReport = {
+            areaId: area.id, status: 'open', reportedAt: '2026-12-09T15:00:00Z', retrievedAt: '2026-12-09T16:00:00Z',
+            source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+            snowfallCm: 0, snowfallHours: 24, snowReportedAt: '2026-12-08T15:00:00Z', snowLocation: 'Upper mountain',
+        };
+        const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(report.retrievedAt) };
+        render(<SkiAreaDetails area={area} units="metric" onClose={vi.fn()} conditions={conditions} />);
+        expect(screen.getByText('Open today')).toBeVisible();
+        expect(screen.getByText('Reported new snow').nextElementSibling).toHaveTextContent(/0 cm · 24 h total · Last reported Dec 8, 2026, \d+:\d+ AM · Upper mountain/);
+        expect(screen.queryByText('Base snow depth')).not.toBeInTheDocument();
+    });
+
     it('shows Mammoth snow, operator forecasts, and named terrain with their source and freshness', async () => {
         const area = skiAreas.find(area => area.id === 'mammoth-mountain')!;
         const report: ResortReport = {
@@ -504,23 +564,26 @@ describe('ski-status area details', () => {
         const summit = within(summary.getByRole('heading', { name: 'Summit' }).closest('li')!);
         expect(summit.getByText('40–42 in')).toBeVisible();
         expect(summit.getByText('11 in')).toBeVisible();
-        expect(summit.queryByText('Past 24 hours')).not.toBeInTheDocument();
+        expect(summit.queryByText('24-hour total')).not.toBeInTheDocument();
 
-        fireEvent.click(summary.getByText('Operator forecast'));
-        const forecast = within(summary.getByRole('table', { name: 'Daily forecast from Mammoth Mountain' }));
+        const forecasts = within(screen.getByRole('region', { name: 'Forecasts' }));
+        expect(forecasts.getByRole('heading', { name: /Tomorrow.*Nov 22/ })).toBeVisible();
+        expect(forecasts.getByText('Forecast from the resort')).toBeVisible();
+        fireEvent.click(forecasts.getByText('Operator forecast'));
+        const forecast = within(forecasts.getByRole('table', { name: 'Daily forecast from Mammoth Mountain' }));
         expect(forecast.getByRole('row', { name: /Nov 21/ })).toHaveTextContent('23 °F');
         fireEvent.click(summary.getByText('Reported lifts and trails (1)'));
         const terrain = within(await summary.findByRole('table', { name: 'Reported lift and trail status' }));
         expect(terrain.getByRole('row', { name: /Main Run/ })).toHaveTextContent('Main Lodge · Difficult · Groomed · Snowmaking');
 
         rerender(<SkiAreaDetails {...props} units="metric" conditions={{ ...conditions, now: Date.parse('2026-11-22T08:00:00Z') }} />);
-        expect(summary.getByText('Snow by location (stale)')).toBeVisible();
+        expect(summary.getByText('Last reported Nov 21, 2026')).toBeVisible();
         expect(summit.getByText('27.9 cm')).toBeVisible();
         expect(forecast.queryByRole('row', { name: /Nov 21/ })).not.toBeInTheDocument();
         expect(forecast.getByRole('row', { name: /Nov 22/ })).toHaveTextContent('-3 °C');
 
         rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: Date.parse('2026-11-23T12:00:00Z') }} />);
-        expect(summary.queryByText('Operator forecast')).not.toBeInTheDocument();
+        expect(forecasts.queryByText('Operator forecast')).not.toBeInTheDocument();
     });
 
     it('shows each source once and retains its pass label', () => {
@@ -535,8 +598,9 @@ describe('ski-status area details', () => {
         const details = screen.getByRole('region', { name: 'Whaleback Mountain' });
         const links = within(details).getAllByRole('link');
         expect(links.map(link => link.getAttribute('href'))).toEqual([
+            area.website,
             'https://www.google.com/maps/search/?api=1&query=43.601503%2C-72.181118', 'https://en.wikipedia.org/wiki/Whaleback_(ski_area)',
-            area.website, area.location.mappedTerrain?.source, more, source,
+            area.location.mappedTerrain?.source, more, source,
         ]);
         expect(within(details).getByRole('link', { name: 'Resort website and conditions' })).toHaveAttribute('href', area.website);
         expect(within(details).getByRole('link', { name: 'OpenSkiMap terrain' })).toHaveAttribute('href', area.location.mappedTerrain?.source);

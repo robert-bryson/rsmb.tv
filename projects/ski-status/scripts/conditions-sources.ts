@@ -3,6 +3,7 @@ import { reportSnapshotSchema, forecastSnapshotSchema, type ResortReport } from 
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
+import { withConditionsResponse } from './conditions-http.ts';
 
 export const pilotAreas = [
     { areaId: 'alta-badia', sourceId: 'SKI04EBE61F5AA0473F871AF0297887D6C2', dssRegionId: '3', location: 'Corvara base', latitude: 46.5547, longitude: 11.8724 },
@@ -21,14 +22,14 @@ export const pilotAreas = [
 ] as const;
 
 type PilotArea = typeof pilotAreas[number];
-type ForecastPoint = { areaId: string; location: string; latitude: number; longitude: number };
+export type ForecastPoint = {
+    areaId: string; location: string; latitude: number; longitude: number; timeZone?: string; elevationM?: number;
+};
 const openDataHubLicense = 'https://databrowser.opendatahub.com/dataset-overview/f15d894a-b77f-43cf-a802-e1590fc38068';
 const openDataHubHeaders = { referer: 'https://rsmb.tv/projects/ski-status/map' };
 const publicDomain = 'https://creativecommons.org/publicdomain/zero/1.0/';
 const openMeteoLicense = 'https://creativecommons.org/licenses/by/4.0/';
 const maxJsonBytes = 4 * 1024 * 1024;
-const maxRequestsPerHost = 4;
-const requestsByHost = new Map<string, { active: number; waiting: (() => void)[] }>();
 const isoDate = z.iso.date();
 const sourceTime = z.iso.datetime({ local: true, offset: true });
 const amount = z.number().nonnegative();
@@ -52,51 +53,27 @@ const dssTerrain = z.object({
     })),
 }).refine(({ TotalResults, Items }) => TotalResults === Items.length, 'Incomplete Dolomiti Superski response');
 const meteoForecast = z.object({
-    utc_offset_seconds: z.literal(0), elevation: z.number(),
-    hourly_units: z.object({ temperature_2m: z.literal('°C'), precipitation_probability: z.literal('%'), snowfall: z.literal('cm') }),
+    utc_offset_seconds: z.literal(0), elevation: z.number(), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180),
+    hourly_units: z.object({
+        temperature_2m: z.literal('°C'), precipitation_probability: z.literal('%'), snowfall: z.literal('cm'),
+        wind_speed_10m: z.string().nullish(), wind_gusts_10m: z.string().nullish(),
+        freezing_level_height: z.string().nullish(),
+    }),
     hourly: z.object({
         time: z.array(z.iso.datetime({ local: true, precision: -1 }).refine(value => !value.endsWith('Z'))),
         temperature_2m: z.array(z.number().nullable()), precipitation_probability: z.array(amount.max(100).nullable()),
         snowfall: z.array(amount.nullable()),
-    }).refine(({ time, temperature_2m, precipitation_probability, snowfall }) =>
-        [temperature_2m, precipitation_probability, snowfall].every(series => series.length === time.length),
+        wind_speed_10m: z.array(amount.nullable()).optional(),
+        wind_gusts_10m: z.array(amount.nullable()).optional(),
+        freezing_level_height: z.array(z.number().nullable()).optional(),
+    }).refine(({ time, ...series }) =>
+        Object.values(series).every(values => !values || values.length === time.length),
     'Open-Meteo hourly values must match the time series'),
 });
 
 async function fetchJson(url: URL, headers: Record<string, string> = {}) {
-    const host = url.hostname;
-    let requests = requestsByHost.get(host);
-    if (!requests) {
-        requests = { active: 0, waiting: [] };
-        requestsByHost.set(host, requests);
-    }
-    if (requests.active < maxRequestsPerHost) {
-        requests.active++;
-    } else {
-        await new Promise<void>(resolve => requests.waiting.push(resolve));
-    }
-
-    const controller = new AbortController();
-    try {
-        const response = await fetch(url, {
-            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)]),
-            headers: { accept: 'application/json', ...headers }, redirect: 'error',
-        });
-        return decodeConditionsJson(await readConditionsBytes(response, maxJsonBytes, host));
-    } catch (error) {
-        // Abort the request before reusing its slot, even if body cancellation is pending.
-        controller.abort(error);
-        throw error;
-    } finally {
-        const next = requests.waiting.shift();
-        if (next) {
-            // Pass the active slot directly to the next queued request.
-            next();
-        } else {
-            requests.active--;
-            if (requests.active === 0) requestsByHost.delete(host);
-        }
-    }
+    return withConditionsResponse(url, { accept: 'application/json', ...headers }, async response =>
+        decodeConditionsJson(await readConditionsBytes(response, maxJsonBytes, url.hostname)));
 }
 
 function numberOrUnknown(value?: string | null) {
@@ -210,36 +187,126 @@ export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortR
 }
 
 const hour = 3_600_000;
+type MeteoHours = z.infer<typeof meteoForecast>['hourly'];
+
+function summarizeHours(hourly: MeteoHours, start: number, end: number) {
+    const complete = (values: (number | null)[] | undefined, from: number, until: number) => {
+        const slice = values?.slice(from, until);
+        return slice?.length === until - from && slice.every(value => value !== null) ? slice : undefined;
+    };
+    const maximum = (series: (number | null)[] | undefined, from: number, until: number) => {
+        const values = complete(series, from, until);
+        return values && Math.max(...values);
+    };
+    // The provider labels hourly accumulations, probabilities and gust maxima with the interval's end.
+    const snow = complete(hourly.snowfall, start + 1, end + 1);
+    return {
+        snowfallCm: snow?.reduce((sum, value) => sum + value, 0),
+        precipitationPct: maximum(hourly.precipitation_probability, start + 1, end + 1),
+        maxWindKph: maximum(hourly.wind_speed_10m, start, end),
+        maxGustKph: maximum(hourly.wind_gusts_10m, start + 1, end + 1),
+        maxFreezingLevelM: maximum(hourly.freezing_level_height, start, end),
+    };
+}
+
+function forecastDays(hourly: MeteoHours, times: number[], start: number, timeZone: string) {
+    const days = [];
+    let from = start;
+    let date = localSkiDate(times[start], timeZone);
+    for (let end = start + 1; end < times.length && times[end] === times[end - 1] + hour; end++) {
+        const nextDate = localSkiDate(times[end], timeZone);
+        if (nextDate === date) continue;
+        // A local midnight between GMT hours cannot bound a complete hourly total.
+        if (localSkiDate(times[end] - 1, timeZone) === nextDate) break;
+        const temperatures = hourly.temperature_2m.slice(from, end);
+        const hasTemperatures = temperatures.every(value => value !== null);
+        days.push({
+            date, hours: end - from,
+            lowC: hasTemperatures ? Math.min(...temperatures) : undefined,
+            highC: hasTemperatures ? Math.max(...temperatures) : undefined,
+            ...summarizeHours(hourly, from, end),
+        });
+        if (days.length === 5) break;
+        from = end;
+        date = nextDate;
+    }
+    return days.length ? days : undefined;
+}
 
 export function openMeteoForecast(payload: unknown, area: ForecastPoint, url: string, retrievedAt: string) {
-    const { hourly, elevation } = meteoForecast.parse(payload);
+    const { hourly: values, hourly_units: units, elevation, latitude, longitude } = meteoForecast.parse(payload);
+    // Open-Meteo returns the selected model cell. Allow coarse grids and longitude wrap near the antimeridian.
+    const longitudeOffset = ((longitude - area.longitude + 540) % 360) - 180;
+    const distanceDegrees = Math.hypot(latitude - area.latitude, longitudeOffset * Math.cos(area.latitude * Math.PI / 180));
+    if (distanceDegrees > 0.35) throw Error(`Open-Meteo returned a different forecast location for ${area.areaId}`);
+    if (area.elevationM !== undefined && Math.abs(elevation - area.elevationM) > 1) {
+        throw Error(`Open-Meteo returned a different forecast elevation for ${area.areaId}`);
+    }
+    const hourly = {
+        ...values,
+        wind_speed_10m: units.wind_speed_10m === 'km/h' ? values.wind_speed_10m : undefined,
+        wind_gusts_10m: units.wind_gusts_10m === 'km/h' ? values.wind_gusts_10m : undefined,
+        freezing_level_height: units.freezing_level_height === 'm' ? values.freezing_level_height : undefined,
+    };
     const times = hourly.time.map(value => Date.parse(`${value}Z`));
     const start = times.findIndex(value => value >= Date.parse(retrievedAt));
     const end = start + 24;
     if (start < 0 || end >= times.length || times.slice(start, end + 1).some((value, index) => value !== times[start] + index * hour)) {
         throw Error(`Open-Meteo lacks 24 consecutive hours for ${area.areaId}`);
     }
-    // The API labels accumulations with the end of each hour.
-    const snow = hourly.snowfall.slice(start + 1, end + 1);
-    const precipitation = hourly.precipitation_probability.slice(start + 1, end + 1);
     const { forecasts: [forecast] } = forecastSnapshotSchema.parse({
         version: 1, generatedAt: retrievedAt,
         forecasts: [{
             areaId: area.areaId, source: { name: 'Open-Meteo', url, license: openMeteoLicense, exportable: true },
             retrievedAt, startsAt: new Date(times[start]).toISOString(), endsAt: new Date(times[end]).toISOString(),
             location: area.location, elevationM: elevation, temperatureC: hourly.temperature_2m[start] ?? undefined,
-            snowfallCm: snow.every(value => value !== null) ? snow.reduce((sum, value) => sum + value, 0) : undefined,
-            precipitationPct: precipitation.every(value => value !== null) ? Math.max(...precipitation) : undefined,
+            ...summarizeHours(hourly, start, end),
+            days: area.timeZone ? forecastDays(hourly, times, start, area.timeZone) : undefined,
         }],
     });
     return forecast;
 }
 
-export async function fetchOpenMeteoForecast(area: ForecastPoint) {
+function openMeteoUrl(areas: readonly ForecastPoint[]) {
     const url = new URL('https://api.open-meteo.com/v1/forecast');
     url.search = new URLSearchParams({
-        latitude: String(area.latitude), longitude: String(area.longitude), timezone: 'GMT', forecast_days: '3',
-        hourly: 'temperature_2m,snowfall,precipitation_probability',
+        latitude: areas.map(area => area.latitude).join(','), longitude: areas.map(area => area.longitude).join(','),
+        timezone: 'GMT', forecast_days: '6',
+        hourly: 'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,freezing_level_height',
     }).toString();
+    if (areas.every(area => area.elevationM !== undefined)) url.searchParams.set('elevation', areas.map(area => area.elevationM).join(','));
+    return url;
+}
+
+export async function fetchOpenMeteoForecast(area: ForecastPoint) {
+    const url = openMeteoUrl([area]);
     return openMeteoForecast(await fetchJson(url), area, url.href, new Date().toISOString());
+}
+
+async function fetchForecastBatch(areas: readonly ForecastPoint[]) {
+    if (areas.length === 1) return Promise.allSettled([fetchOpenMeteoForecast(areas[0])]);
+    try {
+        const data: unknown = await fetchJson(openMeteoUrl(areas));
+        if (!Array.isArray(data) || data.length !== areas.length) throw Error('Open-Meteo omitted forecast locations');
+        const retrievedAt = new Date().toISOString();
+        return Promise.allSettled(areas.map(async (area, index) =>
+            openMeteoForecast(data[index], area, openMeteoUrl([area]).href, retrievedAt)));
+    } catch (reason) {
+        return areas.map((): PromiseRejectedResult => ({ status: 'rejected', reason }));
+    }
+}
+
+export async function fetchOpenMeteoForecasts(areas: readonly ForecastPoint[]) {
+    const batchSize = 25;
+    const batches = [];
+    for (let start = 0; start < areas.length;) {
+        // An elevation list must cover every point in a request.
+        const hasElevation = areas[start].elevationM !== undefined;
+        const limit = Math.min(start + batchSize, areas.length);
+        let end = start + 1;
+        while (end < limit && (areas[end].elevationM !== undefined) === hasElevation) end++;
+        batches.push(fetchForecastBatch(areas.slice(start, end)));
+        start = end;
+    }
+    return (await Promise.all(batches)).flat();
 }

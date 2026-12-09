@@ -38,7 +38,7 @@ export function SkiAreaPopup({ area, mapRef, report, status, now, onZoomLocation
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) onDismiss(); }}>
         <p className="text-sm font-semibold">{area.name}</p>
         <p className="text-slate-300"><SkiLocation area={area} onZoom={onZoomLocation} /></p>
-        <SkiStatusLabel status={status} report={report} now={now} />
+        <SkiStatusLabel area={area} status={status} report={report} now={now} />
         {status === 'unknown' && <div className="space-y-1 border-t border-zinc-700 pt-1.5">
             {!report && <p className="text-slate-300">No verified operating report for today.</p>}
             <a href={area.reportUrl ?? area.website} target="_blank" rel="noreferrer"

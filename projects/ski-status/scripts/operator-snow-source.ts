@@ -1,0 +1,303 @@
+import { createRequire } from 'node:module';
+import { hasSnowDepth, reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
+import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
+import { withConditionsResponse } from './conditions-http.ts';
+import { drivingLocalTime } from './driving-parsers.ts';
+
+const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
+    JSDOM: new (html: string) => { window: { document: Document; close: () => void } };
+};
+
+export const operatorSnowAreas = [
+    { areaId: 'big-white-ski-resort', name: 'Big White Ski Resort' },
+    { areaId: 'castle-mountain-resort', name: 'Castle Mountain Resort' },
+    { areaId: 'lost-trail', name: 'Lost Trail Ski Area' },
+    { areaId: 'brundage-mountain-resort', name: 'Brundage Mountain Resort' },
+    { areaId: 'jay-peak-resort', name: 'Jay Peak Resort', sourceUrl: 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' },
+    { areaId: 'red-lodge-mountain', name: 'Red Lodge Mountain' },
+    { areaId: 'mount-washington-alpine-resort', name: 'Mount Washington Alpine Resort' },
+] as const;
+type OperatorArea = typeof operatorSnowAreas[number];
+type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'status' | 'terrain'>;
+type DatedObservation = { reportedAt?: string | null; reportedOn?: string; snowReportedAt?: string; observation: Observation };
+type SnowLocation = NonNullable<ResortReport['snowByLocation']>[number];
+const months = 'January February March April May June July August September October November December'.split(' ');
+
+function selectAll(root: ParentNode, selector: string) {
+    return Array.from(root.querySelectorAll(selector));
+}
+
+function clean(node: Element | null | undefined) {
+    return node?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+}
+
+function only<T>(items: T[]) {
+    return items.length === 1 ? items[0] : undefined;
+}
+
+function inches(value: string) {
+    const match = /^(\d+(?:\.\d+)?)(?:\s*["”″]?\s*[-–]\s*(\d+(?:\.\d+)?))?\s*["”″]$/.exec(value);
+    if (!match) return;
+    const min = Math.round(Number(match[1]) * 254) / 100;
+    const max = match[2] === undefined ? undefined : Math.round(Number(match[2]) * 254) / 100;
+    return max === undefined ? min : [min, max] as [number, number];
+}
+
+function localClock(value: string, timeZone: string, allowsMixedClock = false) {
+    const match = /^(\w+) (\d{1,2})(?:st|nd|rd|th)?, (\d{4}) (\d{1,2}):([0-5]\d) ([ap]m)$/i.exec(value);
+    if (!match) return;
+    const month = months.findIndex(item => item.toLowerCase() === match[1].toLowerCase()) + 1;
+    const hour = Number(match[4]);
+    const afternoon = match[6].toLowerCase() === 'pm';
+    const clock24 = hour === 0 || hour > 12;
+    if (!month || (clock24 && (!allowsMixedClock || hour > 23 || afternoon !== (hour >= 12)))) return;
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const hour24 = clock24 ? hour : hour % 12 + (afternoon ? 12 : 0);
+    return drivingLocalTime(`${match[3]}-${pad(month)}-${pad(Number(match[2]))}T${pad(hour24)}:${match[5]}`, timeZone);
+}
+
+function fraction(value: string) {
+    const match = /^(\d+)\s*\/\s*(\d+)$/.exec(value);
+    return match ? { open: Number(match[1]), total: Number(match[2]) } : undefined;
+}
+
+function winterStatus(lifts: ResortReport['lifts'], trails: ResortReport['trails']): ResortReport['status'] {
+    if (!lifts?.open || !trails?.open) return 'unknown';
+    return lifts.open === lifts.total && trails.open === trails.total ? 'open' : 'limited';
+}
+
+function shortClock(value: string, timeZone: string) {
+    const match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4}) (\d{1,2})(?::([0-5]\d))?\s*([AP]M)(?: (MST|MDT))?:?$/i.exec(value);
+    if (!match) return;
+    const month = months[Number(match[1]) - 1];
+    const year = match[3].length === 2 ? `20${match[3]}` : match[3];
+    const instant = month && localClock(`${month} ${match[2]}, ${year} ${match[4]}:${match[5] ?? '00'} ${match[6]}`, timeZone);
+    if (!instant || !match[7]) return instant;
+    const zone = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' })
+        .formatToParts(Date.parse(instant)).find(part => part.type === 'timeZoneName')?.value;
+    return zone === match[7].toUpperCase() ? instant : undefined;
+}
+
+function lostTrail(document: Document, timeZone: string) {
+    const headings = selectAll(document, '.elementor-heading-title');
+    const clock = clean(only(headings.filter(node => clean(node).startsWith('Snow Report for '))));
+    const value = (label: string) => clean(only(headings.filter(node => clean(node) === label))
+        ?.closest('.elementor-widget-heading')?.nextElementSibling);
+    const lifts = fraction(value('Number of Lifts Open'));
+    const trails = fraction(value('Trails Open'));
+    const baseCm = inches(value('Snow Depth - Bottom'));
+    const peakCm = inches(value('Snow Depth - Top'));
+    const snowfallCm = inches(value('New Snow, 24 hours'));
+    const snow48HoursCm = inches(value('New Snow, 48 hours'));
+    const snow7DaysCm = inches(value('Week Total Snow'));
+    const seasonTotalCm = inches(value('Season Snowfall'));
+    const snowfallLocation = 'Resort snowfall report';
+    const snowByLocation = [];
+    if (baseCm !== undefined) snowByLocation.push({ location: 'Bottom', baseCm });
+    if (peakCm !== undefined) snowByLocation.push({ location: 'Top', baseCm: peakCm });
+    if ([snowfallCm, snow48HoursCm, snow7DaysCm, seasonTotalCm].some(amount => amount !== undefined)) {
+        snowByLocation.push({ location: snowfallLocation, snow24HoursCm: snowfallCm, snow48HoursCm, snow7DaysCm, seasonTotalCm });
+    }
+    const status = winterStatus(lifts, trails);
+    const observation: Observation = { status, baseCm, snowfallCm, snowByLocation, lifts, trails,
+        snowLocation: baseCm === undefined ? undefined : 'Bottom', snowfallLocation: snowfallCm === undefined ? undefined : snowfallLocation };
+    return { reportedAt: localClock(clock.replace(/^Snow Report for /, ''), timeZone), observation };
+}
+
+function castleMountain(document: Document, timeZone: string) {
+    const table = document.querySelector('.cml-snow');
+    const heading = clean(table?.querySelector('thead th'));
+    const location = clean(table?.querySelector('thead th + th'));
+    const clock = clean(table?.nextElementSibling?.matches('.cml-updated') ? table.nextElementSibling : undefined);
+    const match = /^Last updated: (\d{4}-\d{2}-\d{2}) - (\d{2}:\d{2}) MT$/.exec(clock);
+    const reportedAt = match && drivingLocalTime(`${match[1]}T${match[2]}`, timeZone);
+    const rows = table && selectAll(table, 'tbody tr');
+    if (heading !== 'Snow Fall (cm)' || !location || !rows || !reportedAt) throw Error('Castle Mountain is missing its dated metric snow table');
+    const value = (label: string) => {
+        const row = only(rows.filter(item => clean(item.firstElementChild) === label));
+        const match = /^(\d+(?:\.\d+)?)$/.exec(clean(row?.children[1]));
+        return match ? Number(match[1]) : undefined;
+    };
+    const baseCm = value('Snow Base');
+    const snowfallCm = value('Fresh Snow (24 hrs)');
+    const observation: Observation = { status: 'unknown', baseCm, snowfallCm, snowLocation: location, snowByLocation: [{
+        location, baseCm, snow24HoursCm: snowfallCm, snow48HoursCm: value('Fresh Snow (48 hrs)'),
+        snow72HoursCm: value('Fresh Snow (72 hrs)'), snow7DaysCm: value('Last 7 days'), seasonTotalCm: value('Total Snowfall this season'),
+    }] };
+    return { reportedAt, observation };
+}
+
+function bigWhite(document: Document, timeZone: string) {
+    const metric = document.querySelector('#metric');
+    if (!metric) throw Error('Big White is missing its metric report');
+    const clock = clean(only(selectAll(document, 'strong').filter(node => node.parentElement?.textContent?.trim().startsWith('Last Updated:'))));
+    // The operator labels local UTC−07:00 time as MST. PCT and PDT share that offset.
+    const match = /^(.*) (?:MST|PCT|PDT)$/.exec(clock);
+    const reportedAt = match && localClock(match[1], timeZone, true);
+    const value = (label: string) => {
+        const metricValue = new RegExp(`(?:^| )${label} (\\d+(?:\\.\\d+)?) cm(?:$| )`);
+        const values = selectAll(metric, '.text-left').flatMap(item => {
+            const text = Array.from(item.childNodes, node => node.textContent?.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ');
+            const match = metricValue.exec(text);
+            return match ? [Number(match[1])] : [];
+        });
+        return only(values);
+    };
+    const count = (pattern: RegExp) => {
+        const text = only(selectAll(metric, '.lifts .text-left').map(clean).filter(value => pattern.test(value)));
+        const match = text && pattern.exec(text);
+        return match ? { open: Number(match[1]) } : undefined;
+    };
+    const lifts = count(/^Lift Open (\d+)$/);
+    const trails = count(/^Runs Open (\d+) Runs Groomed \d+$/);
+    const baseCm = value('Alpine snow Base');
+    const snowfallCm = value('New Snow \\(24hrs\\)');
+    const location = 'Alpine snow plot';
+    const observation: Observation = { status: lifts?.open && trails?.open ? 'open' : 'unknown', lifts, trails, baseCm, snowfallCm,
+        snowLocation: location, snowByLocation: [{ location, baseCm, snow24HoursCm: snowfallCm,
+            snow7DaysCm: value('New Snow \\(7 Days\\)'), seasonTotalCm: value('Cumulative snowfall') }] };
+    return { reportedAt, observation };
+}
+
+function brundage(document: Document, timeZone: string): DatedObservation {
+    const panel = only(selectAll(document, '.weather-box-dropdown'));
+    if (!panel) throw Error('Brundage is missing its winter conditions panel');
+    const clock = /^Trail Conditions Report \(Last Updated ([^()]+)\)$/.exec(clean(panel.querySelector('.weather-box-dropdown-top')));
+    const reportedAt = clock && shortClock(clock[1], timeZone);
+    const columns = selectAll(panel, '.weather-box-title');
+    const block = (title: string) => only(columns.filter(node => clean(node) === title))?.nextElementSibling;
+    const count = (title: string) => {
+        const totals = block(title)?.querySelector(':scope > div');
+        return fraction(Array.from(totals?.children ?? [], clean).join('/'));
+    };
+    const value = (items: Element[], label: string) => {
+        const entry = only(items.map(clean).filter(item => item.slice(0, item.indexOf(':')).trim().replace(/\s+\)/g, ')') === label));
+        return entry === undefined ? undefined : inches(entry.slice(entry.indexOf(':') + 1).trim());
+    };
+    const depth = Array.from(block('Snow Depths')?.querySelectorAll('li') ?? []);
+    const recent = selectAll(panel, '.weather-box-winter-new-snow > span');
+    const periods = selectAll(panel, '.weather-box-winter-locations > div');
+    const snowByLocation = ['Base', 'Lakeview', 'Summit'].map((location): SnowLocation => {
+        const site = only(periods.filter(item => clean(item.firstElementChild).startsWith(`${location} (`)));
+        const totals = Array.from(site?.querySelectorAll('li') ?? []);
+        return { location, baseCm: value(depth, location), overnightCm: value(recent, location),
+            snow24HoursCm: value(totals, '24 Hours'), snow48HoursCm: value(totals, '48 Hours'),
+            snow72HoursCm: value(totals, '72 Hours'), snow7DaysCm: value(totals, '1 Week'),
+            seasonTotalCm: value(depth, `Total Season Snowfall (${location})`) };
+    }).filter(hasSnowDepth);
+    const base = snowByLocation.find(location => location.location === 'Base');
+    const lifts = count('Lifts Open');
+    const trails = count('Trails Open');
+    return { reportedAt, observation: { status: winterStatus(lifts, trails), baseCm: base?.baseCm,
+        snowfallCm: base?.snow24HoursCm, snowLocation: base?.location, snowByLocation, lifts, trails } };
+}
+
+function jayPeak(document: Document, timeZone: string, retrievedAt: string): DatedObservation {
+    const now = Date.parse(retrievedAt);
+    const today = localSkiDate(now, timeZone);
+    const clock = /^(\w+ \w+ \d{1,2}) at (\d{1,2}:\d{2} [AP]M)$/.exec(clean(only(selectAll(document, '.update-info dd'))));
+    const heading = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' })
+        .format(now).replace(',', '');
+    // The resort omits the year. Accept its clock on a matching local ski day.
+    const reportedAt = clock?.[1] === heading
+        ? localClock(`${heading.replace(/^\w+ /, '')}, ${today.slice(0, 4)} ${clock[2]}`, timeZone) : undefined;
+    const measures = selectAll(document, '.SnowReport-measure');
+    const value = (label: string) => clean(only(measures.filter(item => clean(item.querySelector('dt')) === label))?.querySelector('dd'));
+    const baseCm = inches(value('Base Depth'));
+    const snowfallCm = inches(value('Last 24 Hours'));
+    const lifts = fraction(value('Open Lifts'));
+    const trails = fraction(value('Open Trails'));
+    const statuses = new Map<string, NonNullable<ResortReport['terrain']>['items'][number]['status']>([
+        ['open', 'open'], ['closed', 'closed'], ['hold', 'on-hold'], ['on hold', 'on-hold'], ['scheduled', 'scheduled'],
+    ]);
+    const named = selectAll(document, '.SnowReport-section--lifts article.SnowReport-Lift').flatMap(item => {
+        const name = clean(item.querySelector('.SnowReport-feature-title'));
+        const status = statuses.get(clean(item.querySelector('.SnowReport-item-status .SnowReport-sr-label')).toLowerCase());
+        const liftType = clean(item.querySelector('.SnowReport-item-type .SnowReport-sr-label')) || undefined;
+        return name && status && reportedAt ? [{ id: `lift:${name}`, name, kind: 'lift' as const, status, updatedAt: reportedAt, liftType }] : [];
+    });
+    const liftListMatches = named.length > 0 && named.length === lifts?.total && new Set(named.map(item => item.id)).size === named.length &&
+        named.filter(item => item.status === 'open').length === lifts.open;
+    const location = 'Jay Peak';
+    const snowByLocation = [{ location, baseCm, snow24HoursCm: snowfallCm, snow48HoursCm: inches(value('Last 48 Hours')),
+        snow7DaysCm: inches(value('Last 7 Days')), seasonTotalCm: inches(value('Season Total')), surface: value('Primary Surface') || undefined }].filter(hasSnowDepth);
+    return { reportedAt, observation: { status: winterStatus(lifts, trails), baseCm, snowfallCm, snowLocation: location, snowByLocation, lifts, trails,
+        terrain: liftListMatches ? { items: named } : undefined } };
+}
+
+function redLodge(document: Document, timeZone: string): DatedObservation {
+    const dateText = clean(only(selectAll(document, '.col-sm-6.left').filter(item => clean(item).startsWith('Daily Report for:'))));
+    const match = /^Daily Report for: \w+, (\w+ \d{1,2}, \d{4})$/.exec(dateText);
+    const date = match && localClock(`${match[1]} 12:00 PM`, timeZone);
+    const reportedOn = date ? localSkiDate(Date.parse(date), timeZone) : undefined;
+    // The dated snow narrative has its own clock. The lift totals have the report day.
+    const snowReportedAt = only(selectAll(document, 'p > strong').map(item => shortClock(clean(item), timeZone))
+        .filter(instant => instant !== undefined && localSkiDate(Date.parse(instant), timeZone) === reportedOn));
+    if (!snowReportedAt) throw Error('Red Lodge snow post does not match the report date');
+    const counts = selectAll(document, '#lift-stats-wrapper .subhead');
+    const count = (label: string) => {
+        const row = only(counts.filter(item => clean(item) === label))?.parentElement;
+        return fraction(`${clean(row?.querySelector('.numerator'))}${clean(row?.querySelector('.denominator'))}`);
+    };
+    const snowByLocation = selectAll(document, '.area-wrapper').map((row): SnowLocation => {
+        const value = (selector: string) => inches(row.querySelector(selector)?.parentElement?.lastChild?.textContent?.trim() ?? '');
+        return { location: clean(row.querySelector('.area-title .sr-head')), baseCm: value('.base-depth'),
+            overnightCm: value('.overnight-snow-total'), snow24HoursCm: value('.snow-24-hr .item-subhead'),
+            snow48HoursCm: value('[class~="48-hour-snow-total"]'), snow7DaysCm: value('[class~="7-day-snow-total"]') };
+    }).filter(location => location.location && hasSnowDepth(location));
+    const base = snowByLocation.find(site => site.location === 'Base');
+    const lifts = count('Lifts Open');
+    const trails = count('Runs Open');
+    return { reportedOn, snowReportedAt, observation: { status: winterStatus(lifts, trails), baseCm: base?.baseCm,
+        snowfallCm: base?.snow24HoursCm, snowLocation: base?.location, snowByLocation, lifts, trails } };
+}
+
+function mountWashington(document: Document, timeZone: string): DatedObservation {
+    const dispatch = only(selectAll(document, '.mw-dispatch-card .pgri-conditions'));
+    const clock = clean(dispatch?.querySelector('.pgri-conditions__updated'));
+    const reportedAt = clock.startsWith('Updated ') ? localClock(clock.slice('Updated '.length), timeZone) : undefined;
+    const base = /^(\d+(?:\.\d+)?) cm$/.exec(clean(dispatch?.querySelector('.pgri-conditions__base > strong')));
+    const baseCm = base ? Number(base[1]) : undefined;
+    const lifts = fraction(clean(dispatch?.querySelector('.pgri-conditions__lifts > strong')));
+    const trails = fraction(clean(dispatch?.querySelector('.pgri-conditions__trails > strong')));
+    const snowLocation = 'Reported resort base';
+    return { reportedAt, observation: { status: winterStatus(lifts, trails), lifts, trails, baseCm, snowLocation,
+        snowByLocation: baseCm === undefined ? undefined : [{ location: snowLocation, baseCm }] } };
+}
+
+const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
+    'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
+    'brundage-mountain-resort': brundage, 'jay-peak-resort': jayPeak, 'red-lodge-mountain': redLodge,
+    'mount-washington-alpine-resort': mountWashington,
+};
+
+export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZone: string, url: string, retrievedAt: string) {
+    const { window } = new JSDOM(html);
+    try {
+        const parsed = parsers[area.areaId](window.document, timeZone, retrievedAt);
+        const { observation, snowReportedAt } = parsed;
+        const reportedAt = parsed.reportedAt ?? undefined;
+        const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
+        const today = localSkiDate(Date.parse(retrievedAt), timeZone);
+        if (!reportedOn || reportedOn > today || !observation.snowByLocation?.length) throw Error(`${area.name} omitted a dated snow report`);
+        const validThrough = !reportedAt && reportedOn === today
+            ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;
+        const source = { name: area.name, url, exportable: false };
+        return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
+            ...observation, areaId: area.areaId, source,
+            retrievedAt, reportedAt, reportedOn, validThrough, snowReportedOn: reportedOn, snowReportedAt,
+            snowfallHours: observation.snowfallCm === undefined ? undefined : 24,
+            terrain: observation.terrain && { ...observation.terrain, source, retrievedAt },
+        }] }).reports[0];
+    } finally {
+        window.close();
+    }
+}
+
+export async function fetchOperatorSnowReport(area: OperatorArea, timeZone: string, url: string) {
+    const reportUrl = 'sourceUrl' in area ? area.sourceUrl : url;
+    const html = await withConditionsResponse(reportUrl, { accept: 'text/html' }, async response =>
+        decodeConditionsText(await readConditionsBytes(response, 1024 * 1024, area.name)));
+    return parseOperatorSnowReport(html, area, timeZone, reportUrl, new Date().toISOString());
+}

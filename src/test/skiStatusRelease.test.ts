@@ -310,6 +310,7 @@ describe('ski-status pilot sources', () => {
     function hourlyForecast() {
         const start = Date.parse('2026-12-26T00:00:00Z');
         return {
+            latitude: pilotAreas[0].latitude, longitude: pilotAreas[0].longitude,
             utc_offset_seconds: 0, elevation: 1500,
             hourly_units: { temperature_2m: '°C', precipitation_probability: '%', snowfall: 'cm' },
             hourly: {

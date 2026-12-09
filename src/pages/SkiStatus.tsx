@@ -9,7 +9,7 @@ import {
     defaultSkiColumns, filterSkiAreas, filterSkiAreasInMapArea, passFilterOptions, readSkiResultsView, readSkiSort, skiingFilterOptions, sortSkiAreas,
     visibleSkiColumns, type ColumnKey, type SkiPassSelection, type SkiResultsView, type SkiSort, type SkiUnits,
 } from '../features/ski-status/browse';
-import { passFamilySchema, passNames, skiAreas } from '../features/ski-status/catalog';
+import { passFamilySchema, passNames, skiAreas, type SkiArea } from '../features/ski-status/catalog';
 import { matchesOperatingStatus, skiDayStatus, statusFilterLabels, type ResortStatus } from '../features/ski-status/conditions';
 import { readMarkerMode } from '../features/ski-status/mapAppearance';
 import { resortTerrainGroups } from '../features/ski-status/resortTerrainData';
@@ -17,6 +17,7 @@ import { SkiAreaDetails } from '../features/ski-status/SkiAreaDetails';
 import { SkiAreaList } from '../features/ski-status/SkiAreaList';
 import { SkiAreaTable } from '../features/ski-status/SkiAreaTable';
 import { SkiColumnSettings } from '../features/ski-status/SkiColumnSettings';
+import { comparisonLimit, SkiComparisonPrototype, SkiComparisonSwitcher } from '../features/ski-status/SkiComparisonPrototype';
 import { SkiDialog, SkiFilterDialog } from '../features/ski-status/SkiControls';
 import { SkiIcon, SkiIconButton } from '../features/ski-status/SkiIcon';
 import { SkiPassIcon } from '../features/ski-status/SkiPassIcon';
@@ -73,6 +74,11 @@ export default function SkiStatus() {
     const wide = useMediaQuery('(min-width: 64rem)');
     const view = readSkiResultsView(searchParams);
     const compare = view === 'table';
+    const requestedVariant = searchParams.get('comparePrototype');
+    const comparisonVariant = import.meta.env.DEV && (requestedVariant === 'table' || requestedVariant === 'metrics' || requestedVariant === 'cards')
+        ? requestedVariant : undefined;
+    const shortlistVariant = comparisonVariant === 'metrics' || comparisonVariant === 'cards' ? comparisonVariant : undefined;
+    const [comparisonIds, setComparisonIds] = useState<string[]>([]);
     const showMap = !compare && (wide || view === 'map');
     const showList = !compare && (wide || view === 'results');
     const [mapOpened, setMapOpened] = useState(showMap);
@@ -81,11 +87,13 @@ export default function SkiStatus() {
     // Keep the filter set stable as the map camera settles.
     const filterParams = new URLSearchParams(searchParams);
     filterParams.delete('camera');
+    filterParams.delete('comparePrototype');
     const filterSearch = filterParams.toString();
     const filters = useMemo(() => readSkiFilters(new URLSearchParams(filterSearch), savedExclusions), [filterSearch, savedExclusions]);
     const { locations, passes, product, skiDate, homeArea, skiing, night, seasonMonth, status } = filters;
     const homeAreaId = homeArea?.id;
     const sort = readSkiSort(searchParams);
+    const catalogLookup = status === 'today' && query.trim().length > 0;
     const selectedArea = areaById.get(searchParams.get('area') ?? '');
     const selected = selectedArea && matchesSkiLocations(selectedArea, locations) ? selectedArea : undefined;
     const colorParam = searchParams.get('color');
@@ -119,8 +127,16 @@ export default function SkiStatus() {
         if (!searchedArea) return searchResults;
         return status === 'all' ? scoped : filterSkiAreasInMapArea(searchResults, searchedArea);
     }, [scoped, searchedArea, searchResults, status]);
-    const sorted = useMemo(() => sortSkiAreas(matching, { key: sort.key, direction: sort.direction }, conditions),
-        [matching, sort.key, sort.direction, conditions]);
+    const candidates = catalogLookup ? scoped : matching;
+    const sorted = useMemo(() => sortSkiAreas(candidates, { key: sort.key, direction: sort.direction }, conditions),
+        [candidates, sort.key, sort.direction, conditions]);
+    const displayed = useMemo(() => {
+        if (!catalogLookup || compare) return sorted;
+        const forStatus = (filter: 'open' | 'closed' | 'unknown') => sorted.filter(area =>
+            matchesOperatingStatus(statuses.get(area.id) ?? 'unknown', filter));
+        return [...forStatus('open'), ...forStatus('closed'), ...forStatus('unknown')];
+    }, [catalogLookup, compare, sorted, statuses]);
+    const officialArea = catalogLookup && scoped.length === 1 ? scoped[0].id : undefined;
     const currentReports = scoped.filter(area => statuses.get(area.id) !== 'unknown').length;
     const [terrainRequest, setTerrainRequest] = useState<SkiTerrainRequest>();
     const [locationRequest, setLocationRequest] = useState<{ place: string }>();
@@ -139,12 +155,14 @@ export default function SkiStatus() {
     const cameraReader = useRef<(() => string | undefined) | null>(null);
     const mapSection = useRef<HTMLElement>(null);
     const detailSection = useRef<HTMLElement>(null);
+    const drivingSection = useRef<HTMLDetailsElement>(null);
+    const resultsSection = useRef<HTMLElement>(null);
     const allResortsButton = useRef<HTMLButtonElement>(null);
     const filterButton = useRef<HTMLButtonElement>(null);
     const filterDialog = useRef<HTMLDialogElement>(null);
     const columnsDialog = useRef<HTMLDialogElement>(null);
     const sourceControl = useRef<HTMLElement | null>(null);
-    const nextFocus = useRef<'details' | 'opener' | 'map' | undefined>(undefined);
+    const nextFocus = useRef<'details' | 'opener' | 'map' | 'results' | undefined>(undefined);
 
     useLayoutEffect(() => {
         const request = nextFocus.current;
@@ -158,9 +176,11 @@ export default function SkiStatus() {
             sourceControl.current = null;
         } else if (request === 'map' && showMap) {
             (mapSection.current?.querySelector<HTMLCanvasElement>('canvas') ?? mapSection.current)?.focus({ preventScroll: true });
+        } else if (request === 'results' && showList) {
+            resultsSection.current?.focus({ preventScroll: true });
         } else return;
         nextFocus.current = undefined;
-    }, [selected, detailsOpen, showMap, terrainRequest, locationRequest, drivingRequest]);
+    }, [selected, detailsOpen, showMap, showList, terrainRequest, locationRequest, drivingRequest]);
 
     function updateSkiParams(update: (params: URLSearchParams) => void, replace = false) {
         updateParams(params => {
@@ -177,11 +197,23 @@ export default function SkiStatus() {
     }
 
     function setView(value: SkiResultsView) {
-        if (view === value) return;
+        const openShortlist = shortlistVariant && value === 'table' && detailsOpen;
+        if (view === value && !openShortlist) return;
         updateSkiParams(params => {
             params.set('view', value);
+            if (openShortlist) params.set('details', '0');
             writeVisibleCamera(params);
         });
+    }
+
+    function comparisonControl(area: SkiArea) {
+        const inComparison = comparisonIds.includes(area.id);
+        const label = inComparison ? 'Remove from comparison' : 'Add to comparison';
+        return <button type="button" className="ski-control" aria-label={inComparison ? `Remove ${area.name} from comparison` : `Add ${area.name} to comparison`}
+            disabled={!inComparison && comparisonIds.length >= comparisonLimit} onClick={() => setComparisonIds(ids => {
+                if (ids.includes(area.id)) return ids.filter(id => id !== area.id);
+                return ids.length < comparisonLimit ? [...ids, area.id] : ids;
+            })}>{label}</button>;
     }
 
     function setSort(key: SkiSort['key']) {
@@ -296,6 +328,7 @@ export default function SkiStatus() {
         };
         const params = new URLSearchParams(searchParams);
         writeView(params);
+        params.delete('comparePrototype');
         url.search = params.toString();
         updateParams(writeView, { replace: true });
         commitQuery();
@@ -371,24 +404,33 @@ export default function SkiStatus() {
         { label: status !== 'all' && status !== 'today' && statusFilterLabels[status], key: 'status' },
     ].filter(chip => Boolean(chip.label));
     const additionalFilters = chips.filter(({ key }) => key !== 'mapArea').length;
-    const checkingReports = status === 'today' && scoped.length > 0 && currentReports === 0 && conditions.reportsLoading;
-    const coverageText = `${currentReports} of ${scoped.length} areas have current operating reports`;
+    const checkingReports = status === 'today' && currentReports < scoped.length && conditions.reportsLoading;
+    const coverageText = `${currentReports} of ${scoped.length} ${scoped.length === 1 ? 'area has' : 'areas have'} current operating reports`;
     const resultText = status === 'today' ? `${matching.length} reporting skiing today` : `${matching.length} ski ${matching.length === 1 ? 'area' : 'areas'}`;
     let emptyMessage = searchedArea ? 'No ski areas match your filters in this map area.' : 'No ski areas match these filters.';
     if (status === 'today' && scoped.length > 0) {
         emptyMessage = currentReports > 0 ? 'No resorts in this search have reported skiing today.'
             : 'No current operating reports are available for this search.';
     }
+    const requestedReports = conditions.feed.manifest?.reports;
+    const reportRefreshUnavailable = status === 'today' && scoped.length > 0 && (conditions.feedStatus === 'unavailable'
+        || Boolean(requestedReports && requestedReports !== conditions.feed.reports?.file));
+    const browseMatchingResorts = status === 'today' && scoped.length > 0 && matching.length === 0 &&
+        <button type="button" className="ski-control" onClick={() => {
+            allResortsButton.current?.focus();
+            setParam('status', 'all');
+        }}>Browse matching resorts ({scoped.length})</button>;
+    const browseCatalogAlternative = catalogLookup && scoped.length > 1 && browseMatchingResorts &&
+        <div className="border-b border-slate-700 px-3 py-2">{browseMatchingResorts}</div>;
     const emptyResults = <div className="ski-empty">
-        <p>{checkingReports ? 'Checking today’s resort reports…' : emptyMessage}</p>
+        <p>{checkingReports && currentReports === 0 ? 'Checking today’s resort reports…' : emptyMessage}</p>
+        {status === 'today' && currentReports > 0 && <p>{currentReports} {currentReports === 1 ? 'resort reports' : 'resorts report'} closed.</p>}
+        {reportRefreshUnavailable && <p>The latest report check failed.</p>}
         {searchedArea && <button type="button" className="ski-control" onClick={event => {
             event.currentTarget.closest<HTMLElement>('#ski-results-pane')?.focus({ preventScroll: true });
             clearMapArea();
         }}>Clear map area</button>}
-        {status === 'today' && <button type="button" className="ski-control" onClick={() => {
-            allResortsButton.current?.focus();
-            setParam('status', 'all');
-        }}>Show all statuses</button>}
+        {browseMatchingResorts}
     </div>;
     const canShowTerrain = selected && resortTerrainGroups([selected]).length > 0;
 
@@ -415,7 +457,7 @@ export default function SkiStatus() {
                             setParam('q');
                         }} />}
                     </div>
-                    <SkiIconButton ref={filterButton} icon="filter" label="Filters" count={additionalFilters}
+                    <SkiIconButton ref={filterButton} icon="filter" label="Filters" showLabel className="ski-filter-button" count={additionalFilters}
                         aria-haspopup="dialog" aria-controls="ski-filters" data-active={additionalFilters > 0 || undefined}
                         aria-description={additionalFilters > 0 ? `${additionalFilters} additional ${additionalFilters === 1 ? 'filter' : 'filters'} active` : undefined}
                         onClick={() => filterDialog.current?.showModal()} />
@@ -446,16 +488,18 @@ export default function SkiStatus() {
                     <button type="button" className="ski-view-results" aria-pressed={!wide && view === 'results'} onClick={() => setView('results')}>
                         <SkiIcon name="results" />Results
                     </button>
-                    <button type="button" aria-pressed={compare} onClick={() => setView('table')}><SkiIcon name="compare" />Compare</button>
+                    <button type="button" aria-pressed={compare} onClick={() => setView('table')}><SkiIcon name="compare" />Compare
+                        {comparisonVariant && comparisonIds.length > 0 && <span className="ski-shortlist-count">{comparisonIds.length}</span>}
+                    </button>
                 </nav>
                 <div className="ski-context">
                     <div className="ski-context-filters">
                         <div className="ski-counts" aria-live="polite" aria-atomic="true">
-                            {!checkingReports && <>
-                                <span>{resultText}</span>
-                                {searchedArea && <span className="sr-only">In the selected map area</span>}
-                                {status !== 'all' && <span className="ski-coverage">{coverageText}</span>}
-                            </>}
+                            <span>{resultText}</span>
+                            {searchedArea && <span className="sr-only">In the selected map area</span>}
+                            {status !== 'all' && scoped.length > 0 && <span className="ski-coverage">{coverageText}</span>}
+                            {checkingReports && <span className="ski-coverage">Checking resort reports…</span>}
+                            {reportRefreshUnavailable && displayed.length > 0 && <span className="ski-coverage">Latest report check failed</span>}
                         </div>
                         {chips.length > 0 && <div aria-label="Applied filters" role="group" className="ski-chips">
                             {chips.map(({ label, key, place }) => <button type="button" key={place ? `${key}:${place}` : key} className="ski-chip"
@@ -474,6 +518,11 @@ export default function SkiStatus() {
                     </div>
                 </div>
             </div>
+            {!wide && showMap && !detailsOpen && catalogLookup && scoped.length === 1 && matching.length === 0 &&
+                <button type="button" className="ski-control ski-search-match" onClick={() => {
+                    nextFocus.current = 'results';
+                    setView('results');
+                }}>View {scoped[0].name} in Results</button>}
             {legacyArea && !showMap && <p className="text-sm text-slate-300">Open Map to set the area for this link.</p>}
         </header>
         <div className="ski-workspace" data-sidebar={wide && (showList || detailsOpen) || undefined}
@@ -489,8 +538,9 @@ export default function SkiStatus() {
                 </div>}
                 <div className="min-h-0 flex-1">
                     {(mapOpened || showMap) && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
-                        <SkiStatusMap areas={status === 'today' ? scoped : matching} fitResults={matching}
-                            searchResults={searchResults} searchReportsPending={status !== 'all' && conditions.reportsLoading}
+                        <SkiStatusMap areas={status === 'today' ? scoped : matching} fitResults={catalogLookup ? scoped : matching}
+                            searchResults={catalogLookup ? catalogMatches : searchResults}
+                            searchReportsPending={status !== 'all' && !catalogLookup && conditions.reportsLoading}
                             cameraAreas={catalogMatches} cameraFitKey={cameraFitKey}
                             selected={selected} colors={colors} units={units} passSelection={passSelection} statuses={statuses} conditions={conditions}
                             archive={archive}
@@ -506,30 +556,50 @@ export default function SkiStatus() {
                     </Suspense></ErrorBoundary>}
                 </div>
             </section>
-            {compare && <section id="ski-results-pane" tabIndex={-1} aria-label="Compare ski areas" hidden={!wide && detailsOpen} className="flex min-h-0 min-w-0 flex-col">
+            {compare && <section ref={resultsSection} id="ski-results-pane" tabIndex={-1} aria-label="Compare ski areas" hidden={!wide && detailsOpen}
+                className="flex min-h-0 min-w-0 flex-col" data-compare-prototype={comparisonVariant}>
                 <div className="ski-pane-heading">
                     <h2 className="text-sm font-semibold">Compare ski areas</h2>
-                    <div className="ski-actions">
+                    {!shortlistVariant && <div className="ski-actions">
                         <button type="button" className="ski-control" aria-haspopup="dialog" aria-controls="ski-columns"
                             onClick={() => columnsDialog.current?.showModal()}><SkiIcon name="columns" />Columns</button>
-                        <button type="button" className="ski-control" disabled={legacyArea || !sorted.length}
-                            onClick={() => downloadSkiAreaCsv(skiAreaCsv(sorted, columnPreference, units, conditions))}><SkiIcon name="download" />Export CSV</button>
-                    </div>
+                        <button type="button" className="ski-control" disabled={legacyArea || !displayed.length}
+                            onClick={() => downloadSkiAreaCsv(skiAreaCsv(displayed, columnPreference, units, conditions))}><SkiIcon name="download" />Export CSV</button>
+                    </div>}
                 </div>
+                {!shortlistVariant && browseCatalogAlternative}
                 <div className="min-h-0 flex-1">
-                    {sorted.length > 0 ? <SkiAreaTable areas={sorted} units={units} sort={sort} selected={selected} conditions={conditions}
-                        columnPreference={columnPreference} reportsFirst={status !== 'all'} onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
+                    {shortlistVariant ? <SkiComparisonPrototype variant={shortlistVariant}
+                        areas={comparisonIds.map(id => areaById.get(id)).filter(area => area !== undefined)}
+                        planning={status === 'all'} units={units} conditions={conditions} passSelection={passSelection}
+                        onBrowse={() => { nextFocus.current = 'results'; setView('results'); }}
+                        onRemove={id => setComparisonIds(ids => ids.filter(value => value !== id))}
+                        onExample={() => setComparisonIds(['alta', 'snowbird'])} /> : displayed.length > 0 ?
+                        <SkiAreaTable areas={displayed} units={units} sort={sort} selected={selected} conditions={conditions}
+                        columnPreference={columnPreference} reportsFirst={status !== 'all'} officialArea={officialArea}
+                        onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
                 </div>
+                {comparisonVariant && !detailsOpen && <SkiComparisonSwitcher variant={comparisonVariant}
+                    onChange={variant => updateSkiParams(params => params.set('comparePrototype', variant), true)} />}
             </section>}
-            {!compare && <aside id="ski-results-pane" tabIndex={-1} aria-label="Resort results" hidden={!showList || detailsOpen} className="ski-sidebar flex min-h-0 min-w-0 flex-col">
-                {sorted.length > 0 ? <SkiAreaList areas={sorted} selectedId={selected?.id} statuses={statuses} conditions={conditions} colors={colors} archive={archive}
-                    units={units} passSelection={passSelection} sort={sort} onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
+            {!compare && <aside ref={resultsSection} id="ski-results-pane" tabIndex={-1} aria-label="Resort results" hidden={!showList || detailsOpen} className="ski-sidebar flex min-h-0 min-w-0 flex-col">
+                {browseCatalogAlternative}
+                {displayed.length > 0 ? <SkiAreaList areas={displayed} selectedId={selected?.id} statuses={statuses} conditions={conditions} colors={colors} archive={archive}
+                    units={units} passSelection={passSelection} sort={sort} groupByStatus={catalogLookup} officialArea={officialArea}
+                    comparisonControl={comparisonVariant ? comparisonControl : undefined}
+                    onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
             </aside>}
             {selected && detailsOpen && <aside key={selected.id} className="ski-sidebar min-h-0 min-w-0 overflow-auto">
                 <SkiAreaDetails area={selected} sectionRef={detailSection} units={units} onClose={closeDetails} conditions={conditions}
                     archive={archive?.get(selected.id)}
-                    product={product} skiDate={skiDate} homeAreaId={homeAreaId} onShowTerrain={canShowTerrain ? () => showTerrain({ id: selected.id }) : undefined}
-                    onZoomLocation={zoomToLocation} driving={<details className="ski-driving-disclosure" open={drivingExpanded} onToggle={event => {
+                    comparisonControl={comparisonVariant ? comparisonControl(selected) : undefined}
+                    product={product} skiDate={skiDate} homeAreaId={homeAreaId} forecastPending={conditions.reportsLoading}
+                    onShowTerrain={canShowTerrain ? () => showTerrain({ id: selected.id }) : undefined}
+                    onZoomLocation={zoomToLocation} onShowDriving={() => {
+                        setDrivingDisclosure({ area: selected.id, open: true });
+                        drivingSection.current?.querySelector('summary')?.focus({ preventScroll: true });
+                        drivingSection.current?.scrollIntoView?.({ block: 'start' });
+                    }} driving={<details id="ski-driving-access" ref={drivingSection} className="ski-driving-disclosure" open={drivingExpanded} onToggle={event => {
                         if (event.target === event.currentTarget) {
                             const open = event.currentTarget.open;
                             if (open !== drivingExpanded) setDrivingDisclosure({ area: selected.id, open });
@@ -545,7 +615,8 @@ export default function SkiStatus() {
                     </details>} />
             </aside>}
         </div>
-        <SkiFilterDialog dialog={filterDialog} filters={filters} resultCount={matching.length} units={units}
+        <SkiFilterDialog dialog={filterDialog} filters={filters} resultCount={displayed.length} units={units}
+            onClose={() => filterButton.current?.focus({ preventScroll: true })}
             onShowResults={() => { if (!wide && view === 'map') setView('results'); }}
             onUnitsChange={setUnits} onChangeLocation={toggleLocationFilter} setParam={setParam} updateParams={updateSkiParams} />
         <SkiDialog dialog={columnsDialog} id="ski-columns" title="Columns">

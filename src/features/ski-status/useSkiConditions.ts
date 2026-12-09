@@ -62,10 +62,11 @@ export function useSkiConditions() {
         return latest;
     }, [reportData, now]);
     const forecasts = useMemo(() => new Map(forecastData.forecasts.map(forecast => [forecast.areaId, forecast])), [forecastData]);
+    const summitForecasts = useMemo(() => new Map(forecastData.summits?.map(forecast => [forecast.areaId, forecast])), [forecastData]);
     return useMemo(() => ({
-        reports, forecasts, now, feed, feedStatus, reportsLoading: feedStatus === 'checking',
+        reports, forecasts, summitForecasts, now, feed, feedStatus, reportsLoading: feedStatus === 'checking',
         reportsGeneratedAt: reportData.generatedAt, forecastsGeneratedAt: forecastData.generatedAt,
-    }), [reports, forecasts, now, feed, feedStatus, reportData.generatedAt, forecastData.generatedAt]);
+    }), [reports, forecasts, summitForecasts, now, feed, feedStatus, reportData.generatedAt, forecastData.generatedAt]);
 }
 
 export type SkiConditions = ReturnType<typeof useSkiConditions>;

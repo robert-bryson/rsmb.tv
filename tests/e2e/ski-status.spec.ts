@@ -685,7 +685,8 @@ test('finds current ski operations, shows reported terrain by name, and expires 
     await expect(page.getByText(`0 of ${locations.locations.length} areas have current operating reports`)).toBeVisible();
 });
 
-test('explains the empty Ski today view when current reports are unavailable', async ({ page }) => {
+test('keeps a known Ski today result and its focus when the report check fails', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-22T18:00:00Z'));
     let finishRequest!: () => void;
@@ -695,11 +696,68 @@ test('explains the empty Ski today view when current reports are unavailable', a
         await route.fulfill({ status: 403, headers: { 'access-control-allow-origin': '*' } });
     });
     await page.goto(`${path}?view=table&status=today&q=lake+louise`);
-    await expect(page.getByText('Checking today’s resort reports…', { exact: true })).toBeVisible();
+    await expect(page.getByText('Checking resort reports…', { exact: true })).toBeVisible();
+    const table = comparison(page);
+    await expect(table.getByRole('cell', { name: /^Stale report Last reported/ })).toBeVisible();
+    const row = table.getByRole('button', { name: 'Lake Louise Ski Resort', exact: true });
+    await row.focus();
     finishRequest();
-    await expect(page.getByText('No current operating reports are available for this search.', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Show all statuses', exact: true }).click();
-    await expect(comparison(page).getByRole('button', { name: 'Lake Louise Ski Resort', exact: true })).toBeVisible();
+    await expect(page.getByText('Latest report check failed', { exact: true })).toBeVisible();
+    await expect(row).toBeFocused();
+    await expect(table.getByRole('link', { name: 'Check official conditions' })).toHaveAttribute('href', /^https:\/\//);
+    await row.press('Enter');
+    const details = resort(page, 'Lake Louise Ski Resort');
+    await expect(details.getByRole('heading', { name: 'Today', exact: true })).toBeInViewport();
+    await expect(details.getByRole('link', { name: 'Official conditions', exact: true })).toBeInViewport();
+    await expect(details.getByRole('heading', { name: 'Last reported conditions' })).toBeVisible();
+    await expect(details.getByText(/0 in · 24 h total · Last reported Nov 20/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
+});
+
+test('opens the known resort from the phone map without changing Ski today', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    await page.clock.setFixedTime(new Date('2026-12-09T20:00:00Z'));
+    await page.goto(`${path}?status=today`);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await page.getByRole('button', { name: 'View Heavenly Mountain Resort in Results' }).press('Enter');
+    await expect(page.getByLabel('Resort results')).toBeFocused();
+    await expect(results(page).getByRole('heading', { name: 'No current operating report' })).toBeVisible();
+    await result(page, 'Heavenly Mountain Resort').press('Enter');
+    const details = resort(page, 'Heavenly Mountain Resort');
+    await expect(details.getByText('Skiing status unknown')).toBeInViewport();
+    await expect(details.getByRole('link', { name: 'Official conditions' })).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
+});
+
+test('compares a phone shortlist while changing the search and switching layouts', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await prepare(page);
+    await page.goto(`${path}?view=results&status=all&comparePrototype=metrics&q=alta+ski+area`);
+    await results(page).getByRole('button', { name: 'Add Alta Ski Area to comparison', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Snowbird');
+    await results(page).getByRole('button', { name: 'Add Snowbird to comparison', exact: true }).click();
+    await page.getByRole('button', { name: /^Compare/ }).click();
+    const shortlist = page.getByRole('region', { name: 'Selected resorts' });
+    const matrix = shortlist.getByRole('table');
+    await expect(matrix.getByRole('columnheader', { name: /^Alta Ski Area/ })).toBeVisible();
+    await expect(matrix.getByRole('columnheader', { name: /^Snowbird/ })).toBeVisible();
+    await expect(matrix.getByRole('rowheader', { name: 'Vertical' })).toBeVisible();
+    expect(await matrix.evaluate(table => table.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.getByRole('button', { name: 'Next comparison variant' }).press('Enter');
+    await expect(shortlist.getByRole('region', { name: 'Alta Ski Area' })).toBeVisible();
+    await page.getByRole('button', { name: 'Next comparison variant' }).press('Enter');
+    await expect(comparison(page).getByRole('button', { name: 'Snowbird', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Export CSV' })).toBeEnabled();
+    await page.getByRole('button', { name: 'Next comparison variant' }).press('Enter');
+    await shortlist.getByRole('button', { name: 'Browse resorts' }).click();
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Brighton Resort');
+    await results(page).getByRole('button', { name: 'Add Brighton Resort to comparison', exact: true }).click();
+    await page.getByRole('button', { name: /^Compare/ }).click();
+    await expect(shortlist.getByRole('region', { name: 'Brighton Resort' })).toBeVisible();
+    await expect(matrix).toHaveCount(0);
+    await shortlist.getByRole('button', { name: 'Remove Brighton Resort from comparison' }).click();
+    await expect(matrix).toBeVisible();
 });
 
 test('uses a fresh daily feed for named terrain and shows when the resort measured temperature', async ({ page }) => {
@@ -1062,7 +1120,7 @@ test('ages a verified report without resetting the camera when local-date result
     await renderer.dispose();
 });
 
-test('opens on the phone globe with individual status markers and a usable resort panel', async ({ page }) => {
+test('opens on the phone globe with individual status markers and a usable resort panel', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
@@ -1077,8 +1135,15 @@ test('opens on the phone globe with individual status markers and a usable resor
     await skipMap.focus();
     await skipMap.press('Enter');
     await expect(page.getByRole('region', { name: 'Map of ski areas', exact: true })).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
     await expect(searchArea(page)).toBeFocused();
+    const statusKey = page.getByText('Status key', { exact: true });
+    await statusKey.press('Enter');
+    const key = page.getByRole('list', { name: 'Operating status map key' });
+    await expect(key.getByText('No current status')).toBeVisible();
+    await statusKey.press('Escape');
+    await expect(key).toBeHidden();
+    await expect(statusKey).toBeFocused();
     await selectView(page, 'Results');
     const lakeLouise = result(page, 'Lake Louise Ski Resort');
     await expect(resultRow(page, 'Lake Louise Ski Resort')).toContainText('Limited today');
@@ -1393,7 +1458,7 @@ test('changes results only when someone searches the new area and restores each 
     await renderer.evaluate((map, center) => { map.panTo(center, { duration: 0 }); }, vail);
     await expect.poll(() => mapCamera(page)?.center[0]).toBeCloseTo(vail[0], 3);
     await expect(page.getByRole('button', { name: 'Update area', exact: true })).toBeEnabled();
-    await expect(searchArea(page)).toHaveAccessibleDescription(/^\d+ matches? in view$/);
+    await expect(searchArea(page)).toHaveAccessibleDescription(/^\d+ matches? in view Applied area stays active$/);
     await expect(result(page, 'Alta Ski Area')).toBeVisible();
     await expect(result(page, 'Vail Mountain')).toHaveCount(0);
     await searchArea(page).click();
@@ -2810,10 +2875,11 @@ test('selects a directional parking approach and opens a driving marker with the
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     const details = resort(page, 'The Summit at Snoqualmie');
     const disclosure = details.getByText('Driving access', { exact: true });
-    await expect(disclosure).toBeVisible();
+    const gettingThere = details.getByRole('button', { name: 'Getting there', exact: true });
+    await expect(gettingThere).toBeInViewport();
     expect(requests).toHaveLength(0);
-    await disclosure.focus();
-    await page.keyboard.press('Enter');
+    await gettingThere.press('Enter');
+    await expect(disclosure).toBeFocused();
     await details.getByLabel('Arrival', { exact: true }).selectOption({ label: 'Summit East upper lot' });
     await details.getByLabel('Approach', { exact: true }).selectOption({ label: 'I-90 westbound Exit 54' });
     await expect(details.getByText('Road status unknown.', { exact: true })).toBeVisible();

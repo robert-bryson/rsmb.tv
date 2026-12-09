@@ -80,10 +80,7 @@ export const drivingManifestSchema = z.strictObject({
 });
 export type DrivingManifest = z.infer<typeof drivingManifestSchema>;
 
-export function drivingTimeZone(zone: string, instant: number) {
-    // Use Pacific Time (UTC−07) on browsers with an older time zone database.
-    return zone === 'America/Vancouver' && instant >= Date.UTC(2026, 10, 1, 9) ? 'Etc/GMT+7' : zone;
-}
+export { skiTimeZone as drivingTimeZone } from './skiTimeZone.ts';
 
 export function normalizeDrivingRoad(value: string) {
     const road = value.trim().toUpperCase();

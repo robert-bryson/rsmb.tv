@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { skiTimeZone } from '../../../shared/skiTimeZone';
 import { skiAreas, type SkiArea } from './catalog';
 import { localSkiDate } from './localSkiDate';
 import { httpsUrl, isoTime, sha256, skiId } from './schemas';
@@ -33,11 +34,23 @@ const terrainReport = z.strictObject({
 });
 const areaTimeZones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
+const snowDepthFields = {
+    baseCm: depth.optional(), overnightCm: depth.optional(), snow24HoursCm: depth.optional(), snow48HoursCm: depth.optional(),
+    snow72HoursCm: depth.optional(), snow7DaysCm: depth.optional(), seasonTotalCm: depth.optional(),
+};
+const snowDepthKeys = Object.keys(snowDepthFields) as (keyof typeof snowDepthFields)[];
+
+export function hasSnowDepth(reading: Partial<Record<keyof typeof snowDepthFields, z.infer<typeof depth>>>) {
+    return snowDepthKeys.some(field => reading[field] !== undefined);
+}
+
 const snowLocation = z.strictObject({
     location: z.string().trim().min(1), surface: z.string().trim().min(1).optional(),
-    baseCm: depth.optional(), overnightCm: depth.optional(), snow24HoursCm: depth.optional(),
-    snow48HoursCm: depth.optional(), snow72HoursCm: depth.optional(), snow7DaysCm: depth.optional(), seasonTotalCm: depth.optional(),
-}).refine(row => Object.entries(row).some(([field, value]) => field !== 'location' && value !== undefined));
+    observedAt: isoTime.optional(), source: source.optional(), retrievedAt: isoTime.optional(),
+    ...snowDepthFields,
+}).refine(({ observedAt, source, retrievedAt, surface, ...readings }) =>
+    (surface !== undefined || hasSnowDepth(readings)) &&
+    (source ? Boolean(observedAt && retrievedAt && Date.parse(observedAt) <= Date.parse(retrievedAt)) : !retrievedAt));
 
 const operatorForecastDay = z.strictObject({
     date: z.iso.date(), highC: z.number().optional(), lowC: z.number().optional(), description: z.string().trim().min(1).optional(),
@@ -46,24 +59,26 @@ const operatorForecastDay = z.strictObject({
 
 const operationSchema = z.strictObject({
     areaId: skiId, source, retrievedAt: isoTime, reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(),
+    feedUpdatedAt: isoTime.optional(),
     status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
     freshHours: z.number().positive().max(168).optional(), validThrough: isoTime.optional(),
     lifts: opening(count).optional(), trails: opening(count).optional(), acres: opening(amount).optional(),
     baseCm: depth.optional(), snowfallCm: depth.optional(), snowfallHours: z.number().positive().optional(),
-    snowfallOn: z.iso.date().optional(), snowReportedOn: z.iso.date().optional(),
-    snowLocation: z.string().min(1).optional(), nightOpen: z.boolean().optional(),
+    snowfallOn: z.iso.date().optional(), snowReportedOn: z.iso.date().optional(), snowReportedAt: isoTime.optional(),
+    snowLocation: z.string().min(1).optional(), snowfallLocation: z.string().min(1).optional(), nightOpen: z.boolean().optional(),
     snowByLocation: z.array(snowLocation).min(1).refine(rows => new Set(rows.map(row => row.location)).size === rows.length).optional(),
     forecastDays: z.array(operatorForecastDay).min(1).refine(rows =>
         rows.every(({ date }, index) => index === 0 || date > rows[index - 1].date)).optional(),
     temperature: z.strictObject({ valueC: z.number(), measuredAt: isoTime, location: z.string().min(1) }).optional(),
     opensOn: z.iso.date().optional(), closedOn: z.iso.date().optional(), hours: z.string().min(1).optional(),
     terrain: terrainReport.optional(),
-}).refine(({ reportedAt, retrievedAt }) => !reportedAt || Date.parse(reportedAt) <= Date.parse(retrievedAt))
-    .refine(({ areaId, reportedAt, reportedOn }) => {
+}).refine(({ reportedAt, feedUpdatedAt, snowReportedAt, snowByLocation, retrievedAt }) =>
+    [reportedAt, feedUpdatedAt, snowReportedAt, ...(snowByLocation ?? []).filter(row => !row.source).map(row => row.observedAt)]
+        .every(time => !time || Date.parse(time) <= Date.parse(retrievedAt)))
+    .refine(({ areaId, reportedAt, reportedOn, snowReportedAt, snowReportedOn }) => {
         const timeZone = areaTimeZones.get(areaId);
-        if (!reportedAt || !reportedOn || !timeZone) return true;
-        const instant = Date.parse(reportedAt);
-        return Number.isFinite(instant) && localSkiDate(instant, timeZone) === reportedOn;
+        return !timeZone || [[reportedAt, reportedOn], [snowReportedAt, snowReportedOn]].every(([time, date]) =>
+            !time || !date || localSkiDate(Date.parse(time), timeZone) === date);
     }, 'Use a report date that matches its timestamp in the resort time zone')
     .refine(({ areaId, validThrough, reportedAt, reportedOn, retrievedAt }) => {
         if (!validThrough) return true;
@@ -83,10 +98,21 @@ const operationSchema = z.strictObject({
     .refine(({ snowfallCm, snowfallHours, snowfallOn }) =>
         (snowfallCm !== undefined) === (snowfallHours !== undefined || snowfallOn !== undefined));
 
+const modelForecastFields = {
+    snowfallCm: amount.optional(), precipitationPct: percentage.optional(), maxWindKph: amount.optional(),
+    maxGustKph: amount.optional(), maxFreezingLevelM: z.number().optional(),
+};
+const modelForecastDay = z.strictObject({
+    date: z.iso.date(), hours: z.int().min(1).max(25), highC: z.number().optional(), lowC: z.number().optional(),
+    ...modelForecastFields,
+}).refine(({ highC, lowC }) => highC === undefined || lowC === undefined || highC >= lowC);
+
 const forecastSchema = z.strictObject({
     areaId: skiId, source, retrievedAt: isoTime, issuedAt: isoTime.optional(),
     startsAt: isoTime, endsAt: isoTime, location: z.string().min(1), elevationM: z.number().optional(),
-    temperatureC: z.number().optional(), snowfallCm: amount.optional(), precipitationPct: percentage.optional(),
+    temperatureC: z.number().optional(), ...modelForecastFields,
+    days: z.array(modelForecastDay).min(1).max(5).refine(days =>
+        days.every(({ date }, index) => index === 0 || date > days[index - 1].date)).optional(),
     description: z.string().min(1).optional(),
 }).refine(({ startsAt, endsAt, issuedAt, retrievedAt }) => Date.parse(startsAt) < Date.parse(endsAt) &&
     Date.parse(retrievedAt) < Date.parse(endsAt) &&
@@ -101,11 +127,14 @@ function uniqueAreas<T extends { areaId: string }>(rows: T[]) {
 export const reportSnapshotSchema = z.strictObject({
     version: z.literal(1), generatedAt: isoTime, reports: z.array(operationSchema).refine(uniqueAreas),
 }).refine(({ generatedAt, reports }) => reports.every(report =>
-    [report.retrievedAt, report.terrain?.retrievedAt].every(time => !time || Date.parse(time) <= Date.parse(generatedAt))),
+    [report.retrievedAt, report.terrain?.retrievedAt, ...(report.snowByLocation ?? []).map(row => row.retrievedAt)]
+        .every(time => !time || Date.parse(time) <= Date.parse(generatedAt))),
     'Report retrieval must precede snapshot publication');
 export const forecastSnapshotSchema = z.strictObject({
     version: z.literal(1), generatedAt: isoTime, forecasts: z.array(forecastSchema).refine(uniqueAreas),
-}).refine(({ generatedAt, forecasts }) => forecasts.every(forecast => Date.parse(forecast.retrievedAt) <= Date.parse(generatedAt)),
+    summits: z.array(forecastSchema).refine(uniqueAreas).optional(),
+}).refine(({ generatedAt, forecasts, summits }) => [forecasts, summits ?? []].every(rows =>
+    rows.every(forecast => Date.parse(forecast.retrievedAt) <= Date.parse(generatedAt))),
     'Forecast retrieval must precede snapshot publication');
 
 export const conditionsManifestSchema = z.strictObject({
@@ -115,7 +144,7 @@ export const conditionsManifestSchema = z.strictObject({
     previousManifest: z.string().regex(/^manifest-[a-f0-9]{64}\.json$/).optional(),
     coverage: z.strictObject({
         areas: count, reports: count, recentReports: count, reportAgesHours: z.record(skiId, amount),
-        reportFields: z.record(z.string(), count), forecasts: count,
+        reportFields: z.record(z.string(), count), forecasts: count, summitForecasts: count.optional(),
     }).optional(),
 }).refine(({ reports, forecasts }) => reports !== undefined || forecasts !== undefined, 'Include at least one conditions snapshot');
 
@@ -124,7 +153,12 @@ export type BaseForecast = z.infer<typeof forecastSchema>;
 export type ReportSnapshot = z.infer<typeof reportSnapshotSchema>;
 export type ForecastSnapshot = z.infer<typeof forecastSnapshotSchema>;
 export type ConditionsManifest = z.infer<typeof conditionsManifestSchema>;
-export type Conditions = { reports: ReadonlyMap<string, ResortReport>; forecasts: ReadonlyMap<string, BaseForecast>; now: number };
+export type Conditions = {
+    reports: ReadonlyMap<string, ResortReport>;
+    forecasts: ReadonlyMap<string, BaseForecast>;
+    summitForecasts?: ReadonlyMap<string, BaseForecast>;
+    now: number;
+};
 export type ResortStatus = ResortReport['status'];
 
 export function conditionsFileDigest(file: string) {
@@ -180,22 +214,25 @@ export function isFreshReport(report: ResortReport, now: number) {
     return !report.reportedAt && Boolean(report.reportedOn && report.validThrough) && Date.parse(report.retrievedAt) <= now;
 }
 
-function operationsTime(report: ResortReport) {
+function reportOrderTime(report: ResortReport) {
     if (report.reportedAt) return Date.parse(report.reportedAt);
     if (report.reportedOn) return Date.parse(report.validThrough ? report.retrievedAt : report.reportedOn);
+    if (report.feedUpdatedAt) return Date.parse(report.feedUpdatedAt);
 }
 
 function selectOperations(previous: ResortReport, next: ResortReport, now: number) {
-    const previousTime = operationsTime(previous) ?? -Infinity;
-    const nextTime = operationsTime(next) ?? -Infinity;
+    const previousTime = reportOrderTime(previous) ?? -Infinity;
+    const nextTime = reportOrderTime(next) ?? -Infinity;
     const newest = nextTime > previousTime ? next : previous;
     const wasCurrent = skiDayStatus(previous, now) !== 'unknown';
     const isCurrent = skiDayStatus(next, now) !== 'unknown';
     if (wasCurrent !== isCurrent) {
-        // A newer report with a current time can withdraw the status from the same operator.
-        const currentUpdate = previous.reportedAt && next.reportedAt && previousTime !== nextTime
-            && previous.source.url === next.source.url && previous.source.license === next.source.license
-            && previous.source.exportable === next.source.exportable && !reportAgeLabel(newest, now);
+        const sameSource = previous.source.url === next.source.url && previous.source.license === next.source.license
+            && previous.source.exportable === next.source.exportable;
+        // A new publication may withdraw operating authority from the same source.
+        const currentUpdate = sameSource && previousTime !== nextTime && Date.parse(newest.retrievedAt) <= now
+            && ((previous.reportedAt && next.reportedAt && !reportAgeLabel(newest, now))
+                || (newest.feedUpdatedAt && !newest.reportedAt && !newest.reportedOn));
         return currentUpdate ? newest : isCurrent ? next : previous;
     }
     // Give the operation time priority over the time of a fetch.
@@ -230,9 +267,42 @@ function mergeTerrain(report: ResortReport, other: ResortReport) {
 }
 
 export function mergeResortReports(previous: ResortReport, next: ResortReport, now: number) {
-    const report = selectOperations(previous, next, now);
-    const terrain = mergeTerrain(report, report === previous ? next : previous);
-    return terrain === report.terrain ? report : { ...report, terrain };
+    const previousStationOnly = previous.snowByLocation?.some(row => row.source?.url === previous.source.url);
+    const nextStationOnly = next.snowByLocation?.some(row => row.source?.url === next.source.url);
+    const report = previousStationOnly && !nextStationOnly ? next
+        : nextStationOnly && !previousStationOnly ? previous : selectOperations(previous, next, now);
+    const other = report === previous ? next : previous;
+    const terrain = mergeTerrain(report, other);
+    const stations = other.snowByLocation?.filter(row => row.source);
+    const merged = terrain === report.terrain ? report : { ...report, terrain };
+    return stations?.length ? mergeSnowStations(merged, stations) : merged;
+}
+
+function mergeSnowStations(report: ResortReport, stations: NonNullable<ResortReport['snowByLocation']>) {
+    const locations = new Map(report.snowByLocation?.map(row => [row.location, row]));
+    let changed = false;
+    for (const station of stations) {
+        const existing = locations.get(station.location);
+        if (existing) {
+            if (existing.source?.url !== station.source?.url || existing.source?.license !== station.source?.license
+                || existing.source?.exportable !== station.source?.exportable) continue;
+            const difference = Date.parse(station.observedAt ?? '') - Date.parse(existing.observedAt ?? '');
+            if (difference < 0 || difference === 0 && (station.baseCm === existing.baseCm ||
+                Date.parse(station.retrievedAt ?? '') <= Date.parse(existing.retrievedAt ?? ''))) continue;
+        }
+        locations.set(station.location, station);
+        changed = true;
+    }
+    return changed ? { ...report, snowByLocation: [...locations.values()] } : report;
+}
+
+export function withSnowStation(report: ResortReport | undefined, station: ResortReport) {
+    const observation = station.snowByLocation?.[0];
+    const observedAt = station.snowReportedAt;
+    if (!observation || !observedAt) throw Error(`Station report for ${station.areaId} lacks a dated reading`);
+    return mergeSnowStations(report ?? { ...station, snowByLocation: undefined }, [{ ...observation,
+        observedAt, source: station.source, retrievedAt: station.retrievedAt,
+    }]);
 }
 
 export function reportAgeLabel(report: ResortReport, now: number, timeZone = areaTimeZones.get(report.areaId)) {
@@ -243,7 +313,7 @@ export function reportAgeLabel(report: ResortReport, now: number, timeZone = are
         return reportSkiDay(report, timeZone) === localSkiDate(now, timeZone) ? undefined : 'stale';
     }
     const hasReportTime = report.reportedAt ? Date.parse(report.reportedAt) <= now
-        : report.reportedOn && report.validThrough;
+        : report.reportedOn && (report.validThrough || (timeZone && report.reportedOn < localSkiDate(now, timeZone)));
     return hasReportTime ? 'stale' : 'age unknown';
 }
 
@@ -283,15 +353,16 @@ export function isCurrentForecast(forecast: BaseForecast, now: number) {
     return Date.parse(forecast.retrievedAt) <= now && now < Date.parse(forecast.endsAt);
 }
 
-export function areaForecast(conditions: Conditions | undefined, areaId: string) {
-    const forecast = conditions?.forecasts.get(areaId);
+export function areaForecast(conditions: Conditions | undefined, areaId: string, level: 'base' | 'summit' = 'base') {
+    const forecast = (level === 'base' ? conditions?.forecasts : conditions?.summitForecasts)?.get(areaId);
     return forecast && conditions && isCurrentForecast(forecast, conditions.now) ? forecast : undefined;
 }
 
 export function localReportTime(value: string, area: SkiArea) {
+    const time = new Date(value);
     return new Intl.DateTimeFormat('en', {
-        timeZone: area.location.timeZone ?? 'UTC', dateStyle: 'medium', timeStyle: 'short',
-    }).format(new Date(value));
+        timeZone: skiTimeZone(area.location.timeZone ?? 'UTC', time.getTime()), dateStyle: 'medium', timeStyle: 'short',
+    }).format(time);
 }
 
 export function openPercent(values: ResortReport['trails']) {

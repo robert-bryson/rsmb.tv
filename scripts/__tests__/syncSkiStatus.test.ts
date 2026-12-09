@@ -3,9 +3,10 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { digest, publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
-import { fetchOpenDataHubReport, fetchOpenMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
+import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { fetchOpenDataHubReport, fetchOpenMeteoForecast, fetchOpenMeteoForecasts, openMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { manifestName, withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
+import { verifyConditions } from '../../projects/ski-status/scripts/verify-conditions';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../src/features/ski-status/conditions-response';
 import { type BaseForecast, type ConditionsManifest, type ResortReport } from '../../src/features/ski-status/conditions';
@@ -31,6 +32,52 @@ function reportFile(generatedAt: string, row = report) {
 function manifest(fields: Omit<ConditionsManifest, 'version' | 'catalogRevision'>): ConditionsManifest {
     return { version: 1, catalogRevision: revision, ...fields };
 }
+
+describe('public ski-status verifier', () => {
+    const origin = 'https://www.rsmb.tv';
+    const reports = reportFile(retrievedAt);
+    const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [forecast] });
+    const config = { baseUrl: 'https://example.test/ski-status/', origins: [origin], now: Date.parse(retrievedAt) };
+    const files = new Map([[manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: forecasts.file }))],
+        [reports.file, reports.body], [forecasts.file, forecasts.body]]);
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    function respond({ allowed = origin, reportBody = reports.body } = {}) {
+        vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
+            const name = url.pathname.split('/').at(-1)!;
+            const body = name === reports.file ? reportBody : files.get(name);
+            return new Response(body, { status: body ? 200 : 404, headers: { 'access-control-allow-origin': allowed } });
+        }));
+    }
+
+    it('checks publication time, CORS, content-addressed snapshots, and live rows', async () => {
+        respond();
+        await expect(verifyConditions({ ...config, notBefore: retrievedAt })).resolves.toMatchObject({ reports: 1, forecasts: 1, currentOperating: 1 });
+        await expect(verifyConditions({ ...config, notBefore: '2026-12-25T12:01:00Z' })).rejects.toThrow('Manifest has not reached');
+        await expect(verifyConditions({ ...config, now: config.now + 4 * 3_600_000 })).rejects.toThrow('outside the expected time window');
+    });
+
+    it('rejects corrupt, private, and CORS-blocked snapshots independently of the manifest', async () => {
+        respond({ reportBody: reports.body.replace('limited', 'open') });
+        await expect(verifyConditions(config)).rejects.toThrow('Invalid checksum');
+        respond({ allowed: 'https://wrong.test' });
+        await expect(verifyConditions(config)).rejects.toThrow('CORS disallows');
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 403 })));
+        await expect(verifyConditions(config)).rejects.toThrow('HTTP 403');
+    });
+
+    it('fails verification when a browser origin receives a different manifest', async () => {
+        const preview = 'https://preview.example.test';
+        vi.stubGlobal('fetch', vi.fn(async (url: URL, options: RequestInit) => {
+            const file = url.pathname.split('/').at(-1)!;
+            const body = file === manifestName && new Headers(options.headers).get('Origin') === preview
+                ? JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file })) : files.get(file);
+            return new Response(body, { status: body ? 200 : 404, headers: { 'access-control-allow-origin': '*' } });
+        }));
+        await expect(verifyConditions({ ...config, origins: [origin, preview] })).rejects.toThrow('Manifest differs between browser origins');
+    });
+});
 
 describe('ski-status client feed', () => {
     let files: Map<string, BodyInit>;
@@ -150,15 +197,24 @@ describe('ski-status publication', () => {
     let directory: string;
     const offline = async () => { throw Error('Provider unavailable'); };
 
-    const options = () => ({
-        areas: [{ areaId }, { areaId: 'snowbird' }],
-        catalogRevision: revision,
-        refreshForecasts: true,
-        fetchReport: vi.fn(async ({ areaId }: { areaId: string }) => ({ ...report, areaId })),
-        fetchForecast: vi.fn(async ({ areaId }: { areaId: string }) => ({ ...forecast, areaId })),
-        warn: vi.fn(),
-        now: () => Date.parse(retrievedAt),
-    });
+    const options = () => {
+        const areas = [{ areaId }, { areaId: 'snowbird' }];
+        const fetchForecast = vi.fn<(area: { areaId: string; summit?: boolean }, previous?: BaseForecast) => Promise<BaseForecast>>(
+            async ({ areaId }) => ({ ...forecast, areaId }));
+        return {
+            areas, forecastAreas: areas, summitForecastAreas: [] as { areaId: string; summit?: boolean }[],
+            catalogRevision: revision,
+            refreshForecasts: true,
+            onRun: vi.fn<(run: ConditionsRun) => void>(),
+            stationReports: undefined as { areaIds: string[]; fetch: (areaId: string) => Promise<ResortReport> } | undefined,
+            fetchReport: vi.fn(async ({ areaId }: { areaId: string }) => ({ ...report, areaId })),
+            fetchForecast,
+            fetchForecasts: (requested: readonly { areaId: string; summit?: boolean }[], cached: ReadonlyMap<string, BaseForecast>) =>
+                Promise.allSettled(requested.map(area => fetchForecast(area, cached.get(area.areaId)))),
+            warn: vi.fn(),
+            now: () => Date.parse(retrievedAt),
+        };
+    };
 
     beforeEach(async () => { directory = await mkdtemp(join(tmpdir(), 'ski-conditions-test-')); });
     afterEach(async () => { await rm(directory, { recursive: true, force: true }); });
@@ -166,6 +222,104 @@ describe('ski-status publication', () => {
     function publish(parameters = options()) {
         return withConditionsStore(directory, undefined, store => publishConditions(store, parameters));
     }
+
+    it('collects forecasts for areas without an operator feed', async () => {
+        const inputs = options();
+        inputs.forecastAreas = [...inputs.areas, { areaId: 'mammoth-mountain' }];
+        const result = await publish(inputs);
+        expect(result.coverage).toMatchObject({ areas: 3, reports: 2, forecasts: 3 });
+        expect(inputs.fetchReport).toHaveBeenCalledTimes(2);
+    });
+
+    it('records successful repeat polls without changing the report and forecast digests or observation times', async () => {
+        const input = options();
+        const first = await publish(input);
+        const later = '2026-12-25T13:00:00Z';
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockImplementation(async ({ areaId }) => ({ ...report, areaId, retrievedAt: later, feedUpdatedAt: later }));
+        input.fetchForecast.mockImplementation(async ({ areaId }) => ({ ...forecast, areaId, retrievedAt: later }));
+        const next = await publish(input);
+        expect(next.manifest).toMatchObject({ updatedAt: '2026-12-25T13:00:00.000Z', reports: first.manifest.reports, forecasts: first.manifest.forecasts });
+        expect(next.run.reports.Operator).toEqual({ attempted: 2, accepted: 2, rejected: 0, changed: 0, retained: 2, current: 2 });
+        expect(next.run.forecasts).toMatchObject({ accepted: 2, changed: 0, retained: 2, current: 2 });
+        expect(input.onRun).toHaveBeenLastCalledWith(next.run);
+        const snapshot = JSON.parse(await readFile(join(directory, next.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0].retrievedAt).toBe(retrievedAt);
+    });
+
+    it('retains independent station snow and operator status when either source fails', async () => {
+        const input = options();
+        const stationSource = { name: 'USDA NRCS SNOTEL', url: 'https://example.test/station', exportable: false };
+        const reportAt = '2026-12-25T13:00:00.000Z';
+        const stationAt = '2026-12-25T12:55:00.000Z';
+        input.now = () => Date.parse(reportAt);
+        input.stationReports = { areaIds: [areaId], fetch: async (areaId) => ({ areaId, status: 'unknown', source: stationSource,
+            retrievedAt: reportAt, reportedAt: stationAt, snowReportedAt: stationAt, snowByLocation: [{ location: 'Nearby snow station', baseCm: 0 }] }) };
+        await publish(input);
+
+        const newStationAt = '2026-12-25T14:00:00.000Z';
+        input.now = () => Date.parse(newStationAt);
+        input.fetchReport.mockImplementation(offline);
+        const getStation = input.stationReports.fetch;
+        input.stationReports.fetch = async id => ({ ...await getStation(id), retrievedAt: newStationAt,
+            reportedAt: newStationAt, snowReportedAt: newStationAt, snowByLocation: [{ location: 'Nearby snow station', baseCm: 4 }] });
+        const stationOnly = await publish(input);
+        expect(stationOnly.run.reports.Operator).toMatchObject({ accepted: 0, retained: 2 });
+        expect(stationOnly.run.reports['USDA NRCS SNOTEL']).toMatchObject({ accepted: 1, changed: 1, current: 0 });
+        const snapshot = JSON.parse(await readFile(join(directory, stationOnly.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0]).toMatchObject({ retrievedAt, reportedAt: retrievedAt, source, status: 'limited',
+            snowByLocation: [{ source: stationSource, observedAt: newStationAt, baseCm: 4 }] });
+        expect(snapshot.reports[0].baseCm).toBeUndefined();
+
+        input.stationReports.fetch = offline;
+        input.fetchReport.mockImplementation(async ({ areaId }) => ({ ...report, areaId, status: 'open',
+            reportedAt: newStationAt, retrievedAt: newStationAt }));
+        const operatorOnly = await publish(input);
+        expect(operatorOnly.run.reports['USDA NRCS SNOTEL']).toMatchObject({ rejected: 1, retained: 1 });
+        const recovered = JSON.parse(await readFile(join(directory, operatorOnly.manifest.reports!), 'utf8'));
+        expect(recovered.reports[0]).toMatchObject({ status: 'open', source, snowByLocation: snapshot.reports[0].snowByLocation });
+    });
+
+    it('preserves the last summit forecast when a refresh succeeds only at the base', async () => {
+        const inputs = options();
+        inputs.summitForecastAreas = [{ areaId, summit: true }];
+        inputs.fetchForecast.mockImplementation(async ({ areaId, summit }) => ({ ...forecast, areaId,
+            location: summit ? 'Summit' : 'Main base', snowfallCm: summit ? 20 : 4 }));
+        const first = await publish(inputs);
+        expect(first.received).toEqual({ forecasts: 2, summitForecasts: 1, reports: 2 });
+        inputs.fetchForecast.mockImplementation(async ({ areaId, summit }) => {
+            if (summit) return offline();
+            return { ...forecast, areaId, snowfallCm: 8 };
+        });
+        const next = await publish(inputs);
+        expect(next.received).toMatchObject({ forecasts: 2, summitForecasts: 0 });
+        expect(next.coverage).toMatchObject({ forecasts: 2, summitForecasts: 1 });
+        const snapshot = JSON.parse(await readFile(join(directory, next.manifest.forecasts!), 'utf8'));
+        expect(snapshot.forecasts[0]).toMatchObject({ areaId, location: 'Main base', snowfallCm: 8 });
+        expect(snapshot.summits).toMatchObject([{ areaId, location: 'Summit', snowfallCm: 20 }]);
+        expect(inputs.warn).toHaveBeenCalledWith(expect.stringContaining('Summit alta'));
+    });
+
+    it('retries a failed forecast for a new catalog revision on the next report-only run', async () => {
+        await publish();
+        const next = options();
+        next.catalogRevision = 'b'.repeat(64);
+        next.refreshForecasts = false;
+        next.fetchForecast.mockImplementation(async ({ areaId }) => {
+            if (areaId === 'snowbird') return offline();
+            return { ...forecast, areaId };
+        });
+        const changed = await publish(next);
+        expect(changed.coverage.forecasts).toBe(1);
+        const recovered = options();
+        recovered.catalogRevision = next.catalogRevision;
+        recovered.refreshForecasts = false;
+        recovered.fetchForecast.mockImplementation(async ({ areaId }) => ({ ...forecast, areaId, location: 'Revised base' }));
+        const published = await publish(recovered);
+        expect(published.received.forecasts).toBe(1);
+        const snapshot = JSON.parse(await readFile(join(directory, published.manifest.forecasts!), 'utf8'));
+        expect(snapshot.forecasts).toMatchObject([{ areaId, location: forecast.location }, { areaId: 'snowbird', location: 'Revised base' }]);
+    });
 
     it('retains failed resort rows and unchanged streams and archives the exact previous manifest', async () => {
         const initial = options();
@@ -252,6 +406,7 @@ describe('ski-status publication', () => {
         const first = await publish();
         const next = options();
         next.areas = [{ areaId }];
+        next.forecastAreas = next.areas;
         next.refreshForecasts = false;
         const second = await publish(next);
         expect(second.manifest.forecasts).not.toBe(first.manifest.forecasts);
@@ -260,6 +415,7 @@ describe('ski-status publication', () => {
         expect(JSON.parse(await readFile(join(directory, second.manifest.forecasts!), 'utf8')).forecasts).toEqual([forecast]);
         const refresh = options();
         refresh.areas = [{ areaId: 'snowbird' }];
+        refresh.forecastAreas = refresh.areas;
         refresh.fetchReport.mockImplementation(offline);
         const third = await publish(refresh);
         expect(JSON.parse(await readFile(join(directory, third.manifest.reports!), 'utf8')).reports).toEqual([]);
@@ -302,6 +458,17 @@ describe('ski-status publication', () => {
         expect(inputs.fetchForecast).toHaveBeenCalledTimes(2);
     });
 
+    it('refreshes a valid but nine-hour-old forecast on a report-only run', async () => {
+        await publish();
+        const input = options();
+        const later = '2026-12-25T21:00:00.000Z';
+        input.now = () => Date.parse(later);
+        input.refreshForecasts = false;
+        input.fetchForecast.mockImplementation(async ({ areaId }) => ({ ...forecast, areaId, startsAt: later, retrievedAt: later }));
+        const result = await publish(input);
+        expect(result.run.forecasts).toMatchObject({ attempted: 2, accepted: 2, changed: 2, current: 2 });
+    });
+
     it.each(['missing', 'expired'])('retries a %s forecast while another area still has a current forecast', async state => {
         const nextTime = '2026-12-25T14:00:00Z';
         const initial = options();
@@ -335,6 +502,9 @@ describe('ski-status publication', () => {
         failed.fetchReport.mockImplementation(offline);
         failed.fetchForecast.mockImplementation(offline);
         await expect(publish(failed)).rejects.toThrow('No valid ski conditions updates');
+        expect(failed.onRun).toHaveBeenCalledWith(expect.objectContaining({
+            reports: { Operator: { attempted: 2, accepted: 0, rejected: 2, changed: 0, retained: 2, current: 2 } },
+        }));
         expect(await readFile(join(directory, manifestName))).toEqual(previous);
         expect(await readdir(join(directory, 'history', '2026-12-25'))).toHaveLength(1);
     });
@@ -484,7 +654,7 @@ describe('ski conditions provider requests', () => {
     }] };
     const firstForecastHour = Date.parse(retrievedAt);
     const weather = {
-        utc_offset_seconds: 0, elevation: 1500,
+        utc_offset_seconds: 0, elevation: 1500, latitude: area.latitude, longitude: area.longitude,
         hourly_units: { temperature_2m: '°C', precipitation_probability: '%', snowfall: 'cm' },
         hourly: {
             time: Array.from({ length: 25 }, (_, index) => new Date(firstForecastHour + index * 3_600_000).toISOString().slice(0, 16)),
@@ -495,6 +665,109 @@ describe('ski conditions provider requests', () => {
     function setForecastTime() {
         vi.useFakeTimers({ toFake: ['Date'], now: firstForecastHour - 30 * 60_000 });
     }
+
+    it('requests several base forecasts together while preserving individual attribution and failures', async () => {
+        setForecastTime();
+        const points = pilotAreas.slice(0, 3);
+        const fetch = vi.fn<(url: URL) => Promise<Response>>(async () => Response.json([weather, null, {
+            ...weather, latitude: points[2].latitude, longitude: points[2].longitude, elevation: 2200,
+        }]));
+        vi.stubGlobal('fetch', fetch);
+        const [first, missing, third] = await fetchOpenMeteoForecasts(points);
+        const [url] = fetch.mock.calls[0];
+        expect(fetch).toHaveBeenCalledOnce();
+        expect(url.searchParams.get('latitude')).toBe(points.map(point => point.latitude).join(','));
+        expect(first).toMatchObject({ status: 'fulfilled', value: { areaId: points[0].areaId, source: {
+            url: expect.stringContaining(`latitude=${points[0].latitude}&`),
+        } } });
+        expect(missing.status).toBe('rejected');
+        expect(third).toMatchObject({ status: 'fulfilled', value: { areaId: points[2].areaId, elevationM: 2200 } });
+    });
+
+    it('requests the published elevation for each summit and rejects a mismatched provider response', async () => {
+        setForecastTime();
+        const points = [{ ...pilotAreas[0], elevationM: 2200 }, { ...pilotAreas[1], elevationM: 2300 }];
+        const fetch = vi.fn<(url: URL) => Promise<Response>>(async () => Response.json([{ ...weather, elevation: 2200 }, {
+            ...weather, latitude: points[1].latitude, longitude: points[1].longitude,
+        }]));
+        vi.stubGlobal('fetch', fetch);
+        const [first, second] = await fetchOpenMeteoForecasts(points);
+        expect(fetch.mock.calls[0][0].searchParams.get('elevation')).toBe('2200,2300');
+        expect(first).toMatchObject({ status: 'fulfilled', value: { elevationM: 2200, source: { url: expect.stringContaining('elevation=2200') } } });
+        expect(second).toMatchObject({ status: 'rejected', reason: expect.objectContaining({ message: expect.stringContaining('different forecast elevation') }) });
+    });
+
+    it('keeps an explicit elevation when a batch contains model-selected elevations', async () => {
+        setForecastTime();
+        const points = [pilotAreas[0], { ...pilotAreas[1], elevationM: 2700 }];
+        const fetch = vi.fn(async (url: URL) => {
+            const [latitude, longitude] = ['latitude', 'longitude'].map(key => Number(url.searchParams.get(key)));
+            const elevation = Number(url.searchParams.get('elevation') ?? weather.elevation);
+            return Response.json({ ...weather, latitude, longitude, elevation });
+        });
+        vi.stubGlobal('fetch', fetch);
+
+        const forecasts = await fetchOpenMeteoForecasts(points);
+
+        expect(fetch.mock.calls.map(([url]) => url.searchParams.get('elevation'))).toEqual([null, '2700']);
+        expect(forecasts).toMatchObject(points.map((point, index) => ({ status: 'fulfilled', value: {
+            areaId: point.areaId, elevationM: index === 0 ? weather.elevation : 2700,
+        } })));
+    });
+
+    it('rejects a response for a different forecast location and accepts a grid cell across the antimeridian', () => {
+        expect(() => openMeteoForecast({ ...weather, latitude: area.latitude + 1 }, area, source.url, retrievedAt))
+            .toThrow('different forecast location');
+        expect(openMeteoForecast({ ...weather, longitude: -179.95 }, { ...area, longitude: 179.95 }, source.url, retrievedAt).areaId)
+            .toBe(area.areaId);
+    });
+
+    it('retries one transient provider response and honors a short Retry-After value', async () => {
+        setForecastTime();
+        const fetch = vi.fn().mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '0' } }))
+            .mockResolvedValueOnce(Response.json(weather));
+        vi.stubGlobal('fetch', fetch);
+        await expect(fetchOpenMeteoForecast(area)).resolves.toMatchObject({ temperatureC: -4 });
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps base forecasts when the provider gives an unavailable freezing level', () => {
+        const payload = {
+            ...weather,
+            hourly_units: { ...weather.hourly_units, freezing_level_height: 'undefined', wind_speed_10m: 'km/h' },
+            hourly: { ...weather.hourly, freezing_level_height: Array(25).fill(null), wind_speed_10m: Array(25).fill(0) },
+        };
+        const result = openMeteoForecast(payload, { ...area, timeZone: 'Europe/Rome' }, source.url, retrievedAt);
+        expect(result).toMatchObject({ snowfallCm: 0, maxWindKph: 0, days: [{ date: '2026-12-25', hours: 11, maxWindKph: 0 }] });
+        expect(result.maxFreezingLevelM).toBeUndefined();
+        expect(result.days?.[0].maxFreezingLevelM).toBeUndefined();
+    });
+
+    it('keeps the rolling forecast and omits daily totals when hourly data cannot cover local midnight', () => {
+        const forecast = openMeteoForecast(weather, { ...area, areaId: 'marble-mountain', timeZone: 'America/St_Johns' }, source.url, retrievedAt);
+        expect(forecast.snowfallCm).toBe(0);
+        expect(forecast.days).toBeUndefined();
+    });
+
+    it('includes snowfall and gusts through the end of each local day across a clock change', () => {
+        const start = '2026-03-28T23:00:00Z';
+        const hours = (value: number, boundaryValue: number) => Array.from({ length: 144 }, (_, index) =>
+            index === 0 || index === 23 ? boundaryValue : value);
+        const payload = {
+            ...weather,
+            hourly_units: { ...weather.hourly_units, wind_gusts_10m: 'km/h' },
+            hourly: {
+                time: Array.from({ length: 144 }, (_, index) => new Date(Date.parse(start) + index * 3_600_000).toISOString().slice(0, 16)),
+                temperature_2m: hours(0, -4), precipitation_probability: hours(0, 100), snowfall: hours(1, 4),
+                wind_gusts_10m: hours(0, 50),
+            },
+        };
+        const result = openMeteoForecast(payload, { ...area, timeZone: 'Europe/Rome' }, source.url, start);
+        expect(result).toMatchObject({ snowfallCm: 27, precipitationPct: 100, maxGustKph: 50 });
+        expect(result.days).toHaveLength(5);
+        expect(result.days?.[0]).toMatchObject({ date: '2026-03-29', hours: 23, lowC: -4, highC: 0, snowfallCm: 26, maxGustKph: 50 });
+        expect(result.days?.[1]).toMatchObject({ date: '2026-03-30', hours: 24, snowfallCm: 24, maxGustKph: 0 });
+    });
 
     function respond(snowReport: unknown, terrainReport: unknown) {
         vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
@@ -644,7 +917,7 @@ describe('ski conditions provider requests', () => {
             const aborted = vi.fn();
             first.signal.addEventListener('abort', aborted, { once: true });
             if (failure === 'timeout') deadlines[0].abort(Error('Request timed out'));
-            else first.respond(new Response('Service unavailable', { status: 503 }));
+            else first.respond(new Response('Service unavailable', { status: 503, headers: { 'Retry-After': '120' } }));
 
             await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(5));
             expect(deadlines).toHaveLength(5);

@@ -302,12 +302,12 @@
         "11": 8.7,
         "12": 28.1
       },
-      "annualCm": 148.84,
+      "annualCm": 254,
       "annualSource": {
-        "label": "NOAA National Centers for Environmental Information",
-        "source": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00040741.csv",
-        "period": "1991–2020 reference period",
-        "location": "Big Bear Lake, CA weather station, 2058.3 m, 5.51 km from the ski area"
+        "label": "Big Bear Mountain Resort",
+        "source": "https://www.bigbearmountainresort.com/faq",
+        "location": "Bear Mountain",
+        "period": "Approximate operating-season average. The operator gives no baseline years."
       }
     }
   },
@@ -1601,7 +1601,19 @@
     "snowfall": {
       "label": "Jay Peak Resort",
       "source": "https://jaypeakresort.com/skiing-riding/mountain",
-      "annualCm": 952.5
+      "period": "2025/26 monthly snowfall",
+      "monthlyCm": {
+        "1": 111.76,
+        "2": 233.68,
+        "3": 111.76,
+        "11": 302.26,
+        "12": 281.94
+      },
+      "annualCm": 952.5,
+      "annualSource": {
+        "label": "Jay Peak Resort published natural snowfall average",
+        "source": "https://jaypeakresort.com/skiing-riding/mountain"
+      }
     }
   },
   "jigatake": {
@@ -2881,8 +2893,10 @@
   },
   "silverton-mountain": {
     "snowfall": {
-      "label": "Colorado Ski Country USA",
-      "source": "https://www.coloradoski.com/resorts/silverton/",
+      "label": "Silverton Mountain",
+      "source": "https://silvertonmountain.com/mountain/stats/",
+      "period": "Operator lists more than 400 inches annually. Calendar years are unpublished.",
+      "location": "Silverton Mountain",
       "annualCm": 1016
     }
   },

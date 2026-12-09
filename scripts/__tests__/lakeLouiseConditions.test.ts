@@ -130,10 +130,29 @@ describe('Lake Louise feed download', () => {
         await expect(fetchLakeLouiseReport()).rejects.toThrow('exceeds the size limit');
     });
 
-    it('cancels the response stream on an HTTP error', async () => {
+    it('cancels both response streams when a transient error persists', async () => {
         const cancel = vi.fn();
-        vi.stubGlobal('fetch', async () => new Response(new ReadableStream({ cancel }), { status: 503 }));
+        vi.stubGlobal('fetch', async () => new Response(new ReadableStream({ cancel }), {
+            status: 503, headers: { 'retry-after': '0' },
+        }));
         await expect(fetchLakeLouiseReport()).rejects.toThrow('Lake Louise returned HTTP 503');
+        expect(cancel).toHaveBeenCalledTimes(2);
+    });
+
+    it('retries when the first error response never finishes cancellation', async () => {
+        const cancel = vi.fn(() => new Promise<void>(() => {}));
+        const fetch = vi.fn()
+            .mockResolvedValueOnce(new Response(new ReadableStream({ cancel }), {
+                status: 503, headers: { 'retry-after': '0' },
+            }))
+            .mockResolvedValueOnce(new Response(xml));
+        vi.stubGlobal('fetch', fetch);
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(retrievedAt));
+
+        await expect(fetchLakeLouiseReport()).resolves.toMatchObject({ status: 'limited' });
         expect(cancel).toHaveBeenCalledOnce();
+        expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+        expect(fetch.mock.calls[1][1].signal.aborted).toBe(false);
     });
 });
