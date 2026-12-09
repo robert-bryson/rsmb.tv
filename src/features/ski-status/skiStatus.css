@@ -1,3 +1,11 @@
+/* Keep the document at the map's dynamic viewport height. */
+html:has(.ski-status) {
+    overflow: hidden;
+    overscroll-behavior-y: none;
+}
+
+html:has(.ski-status) :is(body, #root) { min-height: 0; }
+
 .ski-status {
     --ski-background: #0c151e;
     --ski-header: #121e2a;

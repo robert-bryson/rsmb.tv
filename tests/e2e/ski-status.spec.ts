@@ -1842,6 +1842,26 @@ test('previews a resort on hover and opens one docked details panel', async ({ p
     await renderer.dispose();
 });
 
+test('contains scrolling at the end of resort details', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    await page.goto(`${path}?status=all&area=snowbird`);
+    const details = resort(page, 'Snowbird');
+    const sidebar = page.locator('aside').filter({ has: details });
+    const bounds = (await sidebar.boundingBox())!;
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(() => sidebar.evaluate(panel => panel.scrollTop)).toBeGreaterThan(0);
+    await sidebar.evaluate(panel => { panel.scrollTop = panel.scrollHeight; });
+    await page.mouse.wheel(0, 1_000);
+
+    await expect(page.getByRole('heading', { name: 'ski-status' })).toBeInViewport();
+    await expect(page.getByRole('main')).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('html')).toHaveCSS('overscroll-behavior-y', 'none');
+    await expect(sidebar).toHaveCSS('overscroll-behavior-y', 'contain');
+});
+
 test.describe('ski-status on touch screens', () => {
     test.use({ hasTouch: true, viewport: { width: 360, height: 740 } });
 
