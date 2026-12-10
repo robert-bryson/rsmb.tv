@@ -11,7 +11,7 @@ import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
 import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-source.ts';
 import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
 import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
-import { fetchSnotelReport, snotelAreas } from './snotel-source.ts';
+import { fetchSnotelReport, snotelAreas, snotelProvider } from './snotel-source.ts';
 
 const { values: options } = parseArgs({ options: {
     directory: { type: 'string' },
@@ -43,10 +43,9 @@ const catalogFiles = await Promise.all(['areas.json', 'locations.json', 'resort-
 const forecastLocations = Buffer.from(JSON.stringify(forecastPoints));
 const catalogRevision = digest(Buffer.concat([...catalogFiles, forecastLocations]));
 
-function reportProvider(area: ReportArea) {
+function resortReportProviderName(area: Exclude<ReportArea, typeof snotelAreas[number]>) {
     if ('sourceId' in area) return 'Open Data Hub';
     if ('feed' in area) return 'SkiBig3';
-    if ('station' in area) return 'USDA NRCS SNOTEL';
     if ('location' in area) return 'Lake Louise';
     return 'feedId' in area ? 'Report Pal' : 'Operator pages';
 }
@@ -56,8 +55,9 @@ let publishedAt: string | undefined;
 try {
     const { manifest, coverage, received } = await withConditionsStore(resolve(directory), options.bucket, store => publishConditions(store, {
         areas, forecastAreas, summitForecastAreas, catalogRevision, refreshForecasts: options.forecasts,
-        reportProvider,
+        reportProvider: area => 'station' in area ? snotelProvider : { name: resortReportProviderName(area), kind: 'resort' },
         stationReports: rockiesPilot ? undefined : {
+            provider: snotelProvider.name,
             areaIds: [...supplementalStations.keys()],
             fetch: areaId => {
                 const station = supplementalStations.get(areaId);

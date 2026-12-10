@@ -697,19 +697,32 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         if (mapRef.current) syncResortIcons(mapRef.current);
     }, [ready, basemap, colors, archive]);
 
-    useEffect(() => {
-        if (!layersOpen) return;
-        const dismissOutsideMap = (event: PointerEvent) => {
-            if (event.target instanceof Node && !mapRegion.current?.contains(event.target)) setLayersOpen(false);
-        };
-        document.addEventListener('pointerdown', dismissOutsideMap);
-        return () => document.removeEventListener('pointerdown', dismissOutsideMap);
-    }, [layersOpen, mapRegion]);
-
-    function closeLayers() {
+    const closeLayers = useCallback(() => {
         setLayersOpen(false);
         layersButton.current?.focus({ preventScroll: true });
-    }
+    }, []);
+
+    useEffect(() => {
+        const region = mapRegion.current;
+        if (!layersOpen || !region) return;
+        const dismissOutsideMap = (event: Event) => {
+            if (event.target instanceof Node && !region.contains(event.target)) setLayersOpen(false);
+        };
+        // WebKit can move focus to the enclosing map region when a layer is clicked.
+        const dismissFromRegion = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape' || event.target !== region) return;
+            event.preventDefault();
+            closeLayers();
+        };
+        region.addEventListener('keydown', dismissFromRegion);
+        document.addEventListener('pointerdown', dismissOutsideMap);
+        document.addEventListener('focusin', dismissOutsideMap);
+        return () => {
+            region.removeEventListener('keydown', dismissFromRegion);
+            document.removeEventListener('pointerdown', dismissOutsideMap);
+            document.removeEventListener('focusin', dismissOutsideMap);
+        };
+    }, [closeLayers, layersOpen, mapRegion]);
 
     function retryMap() {
         container.current?.focus({ preventScroll: true });
@@ -759,9 +772,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         restoreDrivingFocus();
     }
 
-    return <div className="ski-map" onBlur={event => {
-        if (layersOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setLayersOpen(false);
-    }} onKeyDown={event => {
+    return <div className="ski-map" onKeyDown={event => {
         if (event.key !== 'Escape') return;
         if (selectedDrivingItem) {
             event.preventDefault();

@@ -11,9 +11,11 @@ type PilotArea = { areaId: string };
 type CollectRows<T, Row> = (areas: readonly T[], previous: ReadonlyMap<string, Row>) => Promise<PromiseSettledResult<Row>[]>;
 type Poll = 'accepted' | 'rejected';
 type PollCounts = { attempted: number; accepted: number; rejected: number; changed: number; retained: number; current: number };
+type ReportProvider = { name: string; kind: 'resort' | 'station' };
 export type ConditionsRun = {
     checkedAt: string;
     reports: Record<string, PollCounts>;
+    resortReportPolls: Pick<PollCounts, 'attempted' | 'accepted'>;
     forecasts: PollCounts;
     summitForecasts: PollCounts;
 };
@@ -25,8 +27,8 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     refreshForecasts: boolean;
     fetchReport: (area: T, previous: ResortReport | undefined) => Promise<ResortReport>;
     fetchForecasts: CollectRows<F, BaseForecast>;
-    stationReports?: { areaIds: readonly string[]; fetch: (areaId: string) => Promise<ResortReport> };
-    reportProvider?: (area: T) => string;
+    stationReports?: { provider: string; areaIds: readonly string[]; fetch: (areaId: string) => Promise<ResortReport> };
+    reportProvider?: (area: T) => ReportProvider;
     onRun?: (run: ConditionsRun) => void;
     warn: (message: string) => void;
     now?: () => number;
@@ -137,7 +139,7 @@ const reportFields: (keyof ResortReport)[] = [
 
 export async function publishConditions<T extends PilotArea, F extends PilotArea>(store: ConditionsStore, {
     areas, forecastAreas, summitForecastAreas = [], catalogRevision, refreshForecasts, fetchReport, fetchForecasts, stationReports,
-    reportProvider = () => 'Operator', onRun, warn, now = Date.now,
+    reportProvider = () => ({ name: 'Operator', kind: 'resort' }), onRun, warn, now = Date.now,
 }: PublicationOptions<T, F>) {
     const previousObject = await store.read(manifestName, maxConditionsManifestBytes);
     if (previousObject && previousObject.body.length > maxConditionsManifestBytes) throw Error('Ski conditions manifest exceeds the size limit');
@@ -159,7 +161,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn, needsForecast),
         updateRows(summitForecastAreas, sameCatalog ? previousSummits : [], fetchForecasts, message => warn(`Summit ${message}`), needsForecast),
         stationReports && updateRows(stationReports.areaIds.map(areaId => ({ areaId })), [] as ResortReport[],
-            requested => Promise.allSettled(requested.map(({ areaId }) => stationReports.fetch(areaId))), message => warn(`SNOTEL ${message}`)),
+            requested => Promise.allSettled(requested.map(({ areaId }) => stationReports.fetch(areaId))), message => warn(`${stationReports.provider} ${message}`)),
     ]);
     const observedAt = now();
     const reportsByArea = new Map(previousReports.map(report => [report.areaId, report]));
@@ -169,16 +171,22 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const baseRows = retainedRows(forecasts.rows, baseByArea, (_prior, next) => next);
     const summitRows = retainedRows(summits.rows, summitByArea, (_prior, next) => next);
     const reportsByProvider = new Map<string, PollCounts>();
+    const resortReportPolls = { attempted: 0, accepted: 0 };
     const currentReportsByArea = new Map(operatorRows.map(report => [report.areaId, report]));
     for (const area of areas) {
-        const provider = reportProvider(area);
-        const counts = reportsByProvider.get(provider) ?? pollCounts();
+        const { name, kind } = reportProvider(area);
+        const poll = reports.polls.get(area.areaId);
+        const counts = reportsByProvider.get(name) ?? pollCounts();
         const row = currentReportsByArea.get(area.areaId);
-        countPoll(counts, reports.polls.get(area.areaId), row, reportsByArea.get(area.areaId), skiDayStatus(row, observedAt) !== 'unknown');
-        reportsByProvider.set(provider, counts);
+        countPoll(counts, poll, row, reportsByArea.get(area.areaId), skiDayStatus(row, observedAt) !== 'unknown');
+        reportsByProvider.set(name, counts);
+        if (kind === 'resort' && poll) {
+            resortReportPolls.attempted++;
+            if (poll === 'accepted') resortReportPolls.accepted++;
+        }
     }
     if (stations && stationReports) {
-        const counts = reportsByProvider.get('USDA NRCS SNOTEL') ?? pollCounts();
+        const counts = reportsByProvider.get(stationReports.provider) ?? pollCounts();
         const byArea = new Map(stations.rows.map(station => [station.areaId, station]));
         for (const areaId of stationReports.areaIds) {
             const station = byArea.get(areaId);
@@ -188,11 +196,11 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             countPoll(counts, station ? 'accepted' : 'rejected', station || hadStation ? next : undefined, hadStation ? prior : undefined, false);
             if (next) currentReportsByArea.set(areaId, next);
         }
-        reportsByProvider.set('USDA NRCS SNOTEL', counts);
+        reportsByProvider.set(stationReports.provider, counts);
     }
     const reportRows = [...currentReportsByArea.values()].sort((a, b) => a.areaId.localeCompare(b.areaId));
     const run: ConditionsRun = {
-        checkedAt: new Date(observedAt).toISOString(), reports: Object.fromEntries(reportsByProvider),
+        checkedAt: new Date(observedAt).toISOString(), reports: Object.fromEntries(reportsByProvider), resortReportPolls,
         forecasts: forecastCounts(baseRows, baseByArea, forecasts.polls, observedAt),
         summitForecasts: forecastCounts(summitRows, summitByArea, summits.polls, observedAt),
     };

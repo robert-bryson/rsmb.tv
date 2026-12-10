@@ -8,21 +8,34 @@ import { drivingApproachReports, drivingDirections, drivingProviderZones, neares
 import { skiResortAccess } from './resortAccessData';
 import type { SkiDriving } from './useSkiDriving';
 
+const roadReportMessages = {
+    checking: 'Checking road reports…',
+    current: undefined,
+    stale: 'Live road reports are out of date. Check the agency for current conditions.',
+    unavailable: 'Live road reports unavailable. Check the agency for current conditions.',
+    unconfigured: 'This corridor has official road links only.',
+};
+
+function AgencyRoadLink({ provider }: { provider: DrivingProvider }) {
+    return <DrivingLink href={drivingProviderSources[provider]}>{drivingProviderNames[provider]} road information</DrivingLink>;
+}
+
 function RoadReports({ data, area, approach, provider }: { data: SkiDriving; area: SkiArea; approach: DrivingApproach; provider: DrivingProvider }) {
     const { exact, nearby } = drivingApproachReports(data, area.id, skiAreaMapPoint(area), approach);
     const feedState = roadReportState(data, provider);
     const checkedAt = data.feed.providers[provider]?.reports?.data.checkedAt;
-    const message = feedState === 'checking' ? 'Checking road reports…'
-        : feedState === 'unconfigured' ? 'Live reports are unavailable for this corridor.' : 'Road status unknown.';
+    let message = roadReportMessages[feedState];
+    if (feedState === 'current') {
+        if (provider === 'wsdot') message = 'Check WSDOT for current closures and restrictions.';
+        else if (!exact.length) message = approach.segments?.length
+            ? 'No matching reports for the mapped section and direction.'
+            : 'Use the agency to check this approach.';
+    }
     return <section aria-label="Road reports" className="ski-driving-reports">
         <h3>Road reports</h3>
-        {feedState === 'current' && provider === 'wsdot' && <p>Check WSDOT for current closures and restrictions.</p>}
-        {feedState === 'current' && provider !== 'wsdot' && !exact.length && <p>{approach.segments?.length
-            ? 'No matching reports for the mapped section and direction.'
-            : 'Use the agency to check this approach.'}</p>}
-        {feedState !== 'current' && <p role="status">{message}</p>}
+        <p role="status" className={message ? undefined : 'sr-only'}>{message}</p>
         <p className="ski-driving-note">{checkedAt && <>Last successful check <DrivingTime value={checkedAt} zone={drivingProviderZones[provider]} /> · </>}
-            <DrivingLink href={drivingProviderSources[provider]}>{drivingProviderNames[provider]} road information</DrivingLink></p>
+            <AgencyRoadLink provider={provider} /></p>
         {exact.map(report => <DrivingReport key={report.entry.id} report={report} />)}
         {nearby.length > 0 && <details className="ski-driving-group">
             <summary>Nearby reports ({nearby.length})</summary>
@@ -81,22 +94,27 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
 }) {
     const arrivalSelect = useId();
     const approachSelect = useId();
-    if (!data.catalog) return <p role="status" className="ski-driving-note">
-        {data.catalogFailed ? 'Driving information unavailable.' : 'Loading driving information…'}
-    </p>;
-    const routes = data.catalog.approaches[area.id] ?? [];
+    const { catalog } = data;
+    const provider = drivingAreaProviders[area.id];
+    if (!catalog) return <>
+        <p role="status" className="ski-driving-note">
+            {data.catalogFailed ? 'Driving information unavailable.' : 'Loading driving information…'}
+        </p>
+        {provider && <p className="ski-driving-note"><AgencyRoadLink provider={provider} /></p>}
+    </>;
+    const routes = catalog.approaches[area.id] ?? [];
     const approach = routes.find(route => route.id === approachId) ?? routes[0];
     if (!approach) return <div className="ski-driving-body">
         <p>Approach records unavailable.</p>
+        {provider && <p className="ski-driving-note"><AgencyRoadLink provider={provider} /></p>}
         <Parking areaId={area.id} units={units} />
     </div>;
 
-    const arrivals = data.catalog.arrivals;
+    const { arrivals } = catalog;
     const arrival = approach.arrivalId ? arrivals[approach.arrivalId] : undefined;
     const destinationKey = (route: DrivingApproach) => route.arrivalId ?? route.to;
     const destinations = [...new Map(routes.map(route => [destinationKey(route), route])).values()];
     const routesToArrival = routes.filter(route => destinationKey(route) === destinationKey(approach));
-    const provider = drivingAreaProviders[area.id];
     const cameras = nearestDrivingCameras(data, area.id, arrival?.point ?? skiAreaMapPoint(area), approach);
     const statusLinks = [...new Set(approach.statusUrls)].filter(url => !provider || url !== drivingProviderSources[provider]);
 
@@ -124,6 +142,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
         {destinations.length === 1 && <p><strong>Arrival</strong> · {arrival?.name ?? approach.to}</p>}
         {approach.direction && <p className="ski-driving-note">{drivingDirections[approach.direction]} approach</p>}
         {provider && <RoadReports data={data} area={area} approach={approach} provider={provider} />}
+        {!provider && <p className="ski-driving-note">No live road reports for this approach.</p>}
         {statusLinks.length > 0 && <div className="ski-driving-actions">
             {statusLinks.map((url, index) => <DrivingLink key={url} href={url}>Official road source{statusLinks.length > 1 ? ` ${index + 1}` : ''}</DrivingLink>)}
         </div>}
@@ -131,7 +150,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
             {approach.roads.map((road, index) => <li key={`${road}-${index}`}>{road}</li>)}
         </ol>
         {approach.passIds?.length ? <ul className="ski-driving-list" aria-label="Mountain passes on this approach">
-            {approach.passIds.map(id => <li key={id}><DrivingLink href={data.catalog!.passes[id].source}>{data.catalog!.passes[id].name}</DrivingLink></li>)}
+            {approach.passIds.map(id => <li key={id}><DrivingLink href={catalog.passes[id].source}>{catalog.passes[id].name}</DrivingLink></li>)}
         </ul> : <p className="ski-driving-note">{approach.passIds ? 'No named passes on this approach.' : 'Pass crossings need review.'}</p>}
         {arrival ? <div>
             <button type="button" className="ski-control" aria-controls="ski-results-map" onClick={() => onFit(approach)}>Show approach on map</button>

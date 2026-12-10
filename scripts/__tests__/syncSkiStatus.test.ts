@@ -1,8 +1,10 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
 import { conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
 import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
 import { fetchOpenDataHubReport, fetchOpenMeteoForecast, fetchOpenMeteoForecasts, openMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
@@ -227,7 +229,7 @@ describe('ski-status publication', () => {
             catalogRevision: revision,
             refreshForecasts: true,
             onRun: vi.fn<(run: ConditionsRun) => void>(),
-            stationReports: undefined as { areaIds: string[]; fetch: (areaId: string) => Promise<ResortReport> } | undefined,
+            stationReports: undefined as { provider: string; areaIds: string[]; fetch: (areaId: string) => Promise<ResortReport> } | undefined,
             fetchReport: vi.fn(async ({ areaId }: { areaId: string }) => ({ ...report, areaId })),
             fetchForecast,
             fetchForecasts: (requested: readonly { areaId: string; summit?: boolean }[], cached: ReadonlyMap<string, BaseForecast>) =>
@@ -243,6 +245,43 @@ describe('ski-status publication', () => {
     function publish(parameters = options()) {
         return withConditionsStore(directory, undefined, store => publishConditions(store, parameters));
     }
+
+    async function checkReportPolls(run: unknown) {
+        const workflow = parse(await readFile(new URL('../../.github/workflows/sync-ski-status.yml', import.meta.url), 'utf8'));
+        const step = workflow.jobs.sync.steps.find((step: { name?: string }) => step.name === 'Check resort report polling');
+        await writeFile(join(directory, 'ski-conditions-run.json'), JSON.stringify({ run }));
+        return spawnSync('bash', ['-ec', step.run], { encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: directory } });
+    }
+
+    it('fails the workflow check when only forecasts and a station succeed', async () => {
+        const input = {
+            ...options(),
+            reportProvider: ({ areaId: id }: { areaId: string }) => id === 'snowbird'
+                ? { name: 'Renamed snow station', kind: 'station' } as const
+                : { name: 'Resort operator', kind: 'resort' } as const,
+        };
+        input.fetchReport.mockImplementation(async ({ areaId: id }) => {
+            if (id === areaId) return offline();
+            return { areaId: id, status: 'unknown', source, retrievedAt, reportedAt: retrievedAt, baseCm: 4 };
+        });
+        const published = await publish(input);
+        expect(published.received).toMatchObject({ reports: 1, forecasts: 2 });
+        const check = await checkReportPolls(published.run);
+        expect(check.status).toBe(1);
+        expect(check.stdout).toContain('Accepted 0 of 1 resort report polls.');
+        expect(check.stderr).toContain('No resort report source supplied an accepted response.');
+    });
+
+    it.each([
+        [undefined, 'Invalid resort report polling diagnostics.'],
+        [{ attempted: 1, accepted: '1' }, 'Invalid resort report polling diagnostics.'],
+        [{ attempted: 1, accepted: 2 }, 'Accepted resort report polls exceed attempts.'],
+        [{ attempted: 0, accepted: 0 }, 'The collector did not attempt any resort report polls.'],
+    ])('rejects unusable polling diagnostics (%j)', async (resortReportPolls, message) => {
+        const check = await checkReportPolls({ resortReportPolls });
+        expect(check.status).toBe(1);
+        expect(check.stderr).toContain(message);
+    });
 
     it('collects forecasts for areas without an operator feed', async () => {
         const inputs = options();
@@ -264,6 +303,9 @@ describe('ski-status publication', () => {
         expect(next.run.reports.Operator).toEqual({ attempted: 2, accepted: 2, rejected: 0, changed: 0, retained: 2, current: 2 });
         expect(next.run.forecasts).toMatchObject({ accepted: 2, changed: 0, retained: 2, current: 2 });
         expect(input.onRun).toHaveBeenLastCalledWith(next.run);
+        const check = await checkReportPolls(next.run);
+        expect(check.status).toBe(0);
+        expect(check.stdout).toContain('Accepted 2 of 2 resort report polls.');
         const snapshot = JSON.parse(await readFile(join(directory, next.manifest.reports!), 'utf8'));
         expect(snapshot.reports[0].retrievedAt).toBe(retrievedAt);
     });
@@ -274,7 +316,7 @@ describe('ski-status publication', () => {
         const reportAt = '2026-12-25T13:00:00.000Z';
         const stationAt = '2026-12-25T12:55:00.000Z';
         input.now = () => Date.parse(reportAt);
-        input.stationReports = { areaIds: [areaId], fetch: async (areaId) => ({ areaId, status: 'unknown', source: stationSource,
+        input.stationReports = { provider: stationSource.name, areaIds: [areaId], fetch: async (areaId) => ({ areaId, status: 'unknown', source: stationSource,
             retrievedAt: reportAt, reportedAt: stationAt, snowReportedAt: stationAt, snowByLocation: [{ location: 'Nearby snow station', baseCm: 0 }] }) };
         await publish(input);
 
@@ -287,6 +329,7 @@ describe('ski-status publication', () => {
         const stationOnly = await publish(input);
         expect(stationOnly.run.reports.Operator).toMatchObject({ accepted: 0, retained: 2 });
         expect(stationOnly.run.reports['USDA NRCS SNOTEL']).toMatchObject({ accepted: 1, changed: 1, current: 0 });
+        expect((await checkReportPolls(stationOnly.run)).status).toBe(1);
         const snapshot = JSON.parse(await readFile(join(directory, stationOnly.manifest.reports!), 'utf8'));
         expect(snapshot.reports[0]).toMatchObject({ retrievedAt, reportedAt: retrievedAt, source, status: 'limited',
             snowByLocation: [{ source: stationSource, observedAt: newStationAt, baseCm: 4 }] });

@@ -134,6 +134,9 @@ jobs:
           tests/e2e/trip-headings.spec.ts tests/e2e/trip-galleries.spec.ts
           tests/e2e/post-rendering.spec.ts --project=webkit
 
+      - name: Ski-status smoke tests in WebKit
+        run: PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=webkit --grep @ski-webkit
+
       - name: Production accessibility, navigation, intent prefetch, and page recovery
         run: PLAYWRIGHT_WEBKIT=1 npm run test:page-recovery
 

@@ -4,17 +4,24 @@ Use the project guide for procedures. Read the dated reviews for test results. [
 
 ## Release checks
 
+Describe the first release as a resort catalog with terrain and forecasts.
+In **Ski today**, show how many resorts in the current search have a report.
+Keep official conditions links available for named resorts.
+
 ### Hosted preview
 
-- [ ] Copy the versioned runtime files to the release HTTPS mirror. Set `SKI_ASSETS_BASE_URL` in Amplify. [Release assets](readme.md#release-assets)
-- [ ] Apply the updated Amplify rewrite. Build the candidate revision. [Preview setup](../../docs/release-validation.md#ski-status-build-assets)
-- [ ] Run the validator on the hosted preview. Match the report to the candidate revision and Amplify job. Check the terrain byte ranges and Heavenly tooltips. [Release checks](readme.md#release-checks)
+- [ ] Copy the versioned runtime files to the HTTPS mirror. Set `SKI_ASSETS_BASE_URL` in Amplify. [Release assets](readme.md#release-assets)
+- [ ] Apply the PMTiles rewrite in Amplify. Build the candidate revision. [Preview setup](../../docs/release-validation.md#ski-status-build-assets)
+- [ ] Confirm that the ski-status tests pass in Chromium and WebKit.
+- [ ] Run the validator on the hosted preview. Match the report to the candidate revision and Amplify job. Check the terrain byte ranges and the Heavenly tooltips. [Release checks](readme.md#release-checks)
+- [ ] On a phone, search for a resort with a missing or expired report. Check **All resorts**, **Official conditions**, and **Getting there**.
 
 ### Hosted data feeds
 
-- [ ] Run **Sync Ski Status** on `main` with the deployed role. Check the active and previous manifests. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-status-sync)
-- [ ] Run **Sync Ski Driving** on `main` with the deployed role. Verify the public manifest and its snapshots. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-driving-sync)
-- [ ] Check the provider status in **Driving coverage**. During an outage, confirm that the resort panel shows **Last reported**. Check both views after a successful refresh. [Rollout checks](driving-map-plan.md#implementation-order-and-acceptance-checks)
+- [ ] Run **Sync Ski Status** on `main`. Check the resort poll counts and the active and previous manifests. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-status-sync)
+- [ ] With no verified road report, check that **Getting there** shows the status. Check the official road link where available.
+- [ ] After a successful road sync, check the provider status in **Driving coverage**. Simulate a failed refresh. Check that retained bulletins show **Last reported**. [Rollout checks](driving-map-plan.md#implementation-order-and-acceptance-checks)
+- [ ] Before you announce live road reports, run **Sync Ski Driving** on `main`. Verify the public manifest and snapshots. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-driving-sync)
 
 ## Driving map
 

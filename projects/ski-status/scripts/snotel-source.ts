@@ -3,6 +3,8 @@ import { reportSnapshotSchema } from '../../../src/features/ski-status/condition
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 
+export const snotelProvider = { name: 'USDA NRCS SNOTEL', kind: 'station' } as const;
+
 export const snotelAreas = [
     { areaId: 'park-city-mountain', station: '814:UT:SNTL', snowLocation: 'Thaynes Canyon SNOTEL station' },
     { areaId: 'heavenly', station: '518:CA:SNTL', snowLocation: 'Heavenly Valley SNOTEL station' },
@@ -51,7 +53,7 @@ export function parseSnotelReport(payload: unknown, area: SnotelArea, retrievedA
         reports: [{
             areaId: area.areaId, status: 'unknown',
             source: {
-                name: 'USDA NRCS SNOTEL', url: `https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=${stationId}`, exportable: false,
+                name: snotelProvider.name, url: `https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=${stationId}`, exportable: false,
             },
             retrievedAt, reportedAt, snowReportedAt: reportedAt,
             snowByLocation: [{ location: area.snowLocation, baseCm: Math.round(latest.value * 254) / 100 }],

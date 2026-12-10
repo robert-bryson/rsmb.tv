@@ -27,6 +27,7 @@ function feed(provider: DrivingProvider): DrivingFeed {
 const data: SkiDriving = { catalog, now, catalogFailed: false, feedStatus: 'available', feed: feed('drivebc') };
 const whistler = skiAreas.find(area => area.id === 'whistler-blackcomb')!;
 const stevens = skiAreas.find(area => area.id === 'stevens-pass')!;
+const zao = skiAreas.find(area => area.id === 'zao-onsen-ski-resort')!;
 
 describe('driving access details', () => {
     it('shows the recorded arrival when there is no verified connector', () => {
@@ -63,6 +64,45 @@ describe('driving access details', () => {
         expect(within(reports).getByText('Check WSDOT for current closures and restrictions.')).toBeVisible();
         expect(within(reports).getByText('Last successful check', { exact: false })).toBeVisible();
         expect(within(reports).queryByText(/No matching reports/)).toBeNull();
+    });
+
+    it('keeps the report status live region when a current feed becomes stale and fails', () => {
+        const props = { area: whistler, units: 'imperial', approachId: 'whistler-village-northbound',
+            onApproach: vi.fn(), onFit: vi.fn() } as const;
+        const { rerender } = render(<SkiDrivingDetails {...props} data={data} />);
+        const reports = within(screen.getByRole('region', { name: 'Road reports' }));
+        const status = reports.getByRole('status');
+        expect(status).toHaveTextContent('No matching reports for the mapped section and direction.');
+
+        rerender(<SkiDrivingDetails {...props} data={{ ...data, now: now + 15 * 60_000 }} />);
+        expect(reports.getByRole('status')).toBe(status);
+        expect(status).toHaveTextContent('Live road reports are out of date.');
+
+        rerender(<SkiDrivingDetails {...props} data={{ ...data, feedStatus: 'unavailable' }} />);
+        expect(reports.getByRole('status')).toBe(status);
+        expect(status).toHaveTextContent('Live road reports unavailable.');
+        expect(reports.queryByText(/No matching reports/)).not.toBeInTheDocument();
+        expect(reports.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
+    });
+
+    it('shows the agency link when the driving catalog fails to load', () => {
+        render(<SkiDrivingDetails area={whistler} data={{ ...data, catalog: undefined, catalogFailed: true }}
+            units="imperial" onApproach={vi.fn()} onFit={vi.fn()} />);
+        expect(screen.getByRole('status')).toHaveTextContent('Driving information unavailable.');
+        expect(screen.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
+    });
+
+    it('shows the agency link when the catalog has no approach for a supported area', () => {
+        render(<SkiDrivingDetails area={whistler} data={{ ...data, catalog: { ...catalog, approaches: {} } }}
+            units="imperial" onApproach={vi.fn()} onFit={vi.fn()} />);
+        expect(screen.getByText('Approach records unavailable.')).toBeVisible();
+        expect(screen.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
+    });
+
+    it('labels an approach without live reports or an official road link', () => {
+        render(<SkiDrivingDetails area={zao} data={data} units="metric" onApproach={vi.fn()} onFit={vi.fn()} />);
+        expect(screen.getByText('No live road reports for this approach.')).toBeVisible();
+        expect(screen.queryByRole('link', { name: /Official road source/ })).not.toBeInTheDocument();
     });
 
     it('labels the Caltrans estimate as a planned end while the closure is active', () => {

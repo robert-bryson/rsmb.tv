@@ -9,7 +9,7 @@ Use the comparison table for mountain statistics. Open an operator link to check
 
 Open `/projects/ski-status/map`. The map opens in **Ski today**.
 Use **Ski today** to find areas that report open or limited skiing for the local ski day.
-The report count also includes areas that report closures.
+The report count covers the current search and filters. It includes areas with a current closure report.
 The app keeps the latest verified results during a report check. If the check fails, the app shows a failure message.
 Select **All resorts** to include all areas that match the other filters.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
@@ -342,7 +342,8 @@ Run the project tests with V8 coverage. Use the same test filters and source pat
 npm run test:coverage -- src/test/ski scripts/__tests__/ski \
   src/test/useSkiDriving.test.ts scripts/ski-driving.test.ts scripts/ski-driving-feed.test.ts \
   scripts/__tests__/syncSkiStatus.test.ts scripts/__tests__/lakeLouiseConditions.test.ts \
-  scripts/__tests__/mammothConditions.test.ts scripts/__tests__/releaseSkiTerrain.test.ts \
+  scripts/__tests__/mammothConditions.test.ts scripts/__tests__/operatorSnowConditions.test.ts \
+  scripts/__tests__/snotelConditions.test.ts scripts/__tests__/releaseSkiTerrain.test.ts \
   --coverage.include='src/features/ski-status/**' \
   --coverage.include='src/pages/SkiStatus.tsx' \
   --coverage.include='projects/ski-status/scripts/*.ts' \
@@ -363,6 +364,12 @@ The tests check downloads, terrain byte ranges, and report age.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
+```
+
+Run the WebKit smoke tests. These tests cover map controls, sharing, downloads, and report failures.
+
+```bash
+PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=webkit --grep @ski-webkit
 ```
 
 ### Terrain fixture
@@ -725,10 +732,17 @@ The collector locks the local directory during a write. If a job leaves `conditi
 
 The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
 
-The job summary and the `ski-conditions-run` artifact show attempted, accepted, rejected, changed, retained, and current counts. An unchanged observation keeps its original retrieval time and snapshot checksum. The manifest and diagnostics record the new poll separately.
+The job summary and the `ski-conditions-run` artifact show the poll counts for each provider.
+An unchanged observation keeps its retrieval time and snapshot checksum.
+The collector counts an accepted response even when the observation is unchanged.
+
+The workflow checks resort polls after the collector publishes the snapshots.
+The resort poll count excludes forecasts and snow stations.
+The check fails if no resort poll succeeds.
+The workflow can report both a poll failure and a failure to verify the published files.
 
 The hosted verifier requires a fresh forecast for more than half of the configured base locations.
-Missing locations count against coverage. Use the job summary to check report polls by provider.
+Missing locations count against coverage.
 A separate check runs at minute 53 UTC. It warns after 90 minutes without publication.
 It fails when the manifest is more than three hours old or base forecast coverage falls below the required level.
 Run the same command from a monitor outside GitHub Actions to detect a missed schedule.
@@ -816,11 +830,18 @@ Enter origin coordinates under **Straight-line distance**. The app measures the 
 | ODOT TripCheck | Official road and camera links. Live collection requires a TripCheck subscription and a feed check. [TripCheck API](https://tripcheck.com/Pages/API) |
 | Caltrans | Read chain controls, closures, and camera links for I-80 and CA 89. The app uses the agency's start and end flags for current work. [Closure fields](https://cwwp2.dot.ca.gov/documentation/lcs/lcs-field-description.html), [QuickMap](https://quickmap.dot.ca.gov/) |
 
-The app matches reports by road, direction, and affected section. **No matching reports** applies to the reviewed section and direction.
-Open **Nearby reports** to read other agency bulletins. Use the official road link to check the whole route.
-The panel shows **Checking** when you reopen driving access or change provider scope. The app keeps the last verified snapshot during the check.
-The app labels reports **Last reported** when a check fails or when the snapshot is at least 15 minutes old.
-Pass and chain-control observations expire after six hours. **Last successful check** shows when the collector obtained the report snapshot.
+The app matches reports by road, direction, and affected section.
+**No matching reports** applies to the reviewed section and direction.
+Open **Nearby reports** to read other bulletins.
+Use the official road link to check the full route when the link is available.
+
+The panel shows **Checking road reports…** when you reopen **Driving access** or change providers.
+The app keeps the last verified snapshot during the check.
+If the feed fails, the panel shows that live reports are unavailable.
+If the snapshot is at least 15 minutes old, the panel shows that live reports are out of date.
+The app labels retained bulletins **Last reported** if the check fails or the snapshot is out of date.
+Pass and chain-control observations expire after six hours.
+**Last successful check** shows when the collector obtained the snapshot.
 Open the admin panel from **About**. Use **Driving coverage** to check provider status, report age, and mapped sections.
 
 ### Publish driving feeds

@@ -27,7 +27,7 @@
   },
   "/projects/ski-status/map": {
     "title": "ski-status",
-    "description": "Compare North American ski areas by skiable terrain, vertical, lifts, trails, night skiing, and pass access.",
+    "description": "Explore ski areas, terrain, and forecasts. Compare mountain stats and pass access, see available operating reports, and check official resort conditions.",
     "image": "/og/projects.png",
     "operatingSystem": "Web"
   },

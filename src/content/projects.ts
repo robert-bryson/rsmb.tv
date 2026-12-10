@@ -38,7 +38,7 @@ export const projects: Project[] = [
     slug: 'ski-status',
     title: 'ski-status',
     category: 'maps',
-    description: 'Compare North American ski areas and worldwide Ikon, Epic, and Indy destinations. Filter the map and table by location, pass, and night skiing. Open official resort reports.',
+    description: 'Explore terrain and forecasts for North American ski areas and worldwide pass destinations. Compare by location and pass, see where today’s operating status is available, and open official resort reports.',
     tech: ['React', 'TypeScript', 'MapLibre GL', 'GeoJSON'],
     applicationCategory: 'TravelApplication',
     demoUrl: '/projects/ski-status/map',
