@@ -158,6 +158,7 @@
     "mcintyre-ski-area-2026-schedule": "https://www.skinh.com/resorts/mcintyre-ski-area",
     "mission-ridge-2026-schedule": "https://www.missionridge.com/news/11-20-26-conditions-report/",
     "mona-yongpyong-2026-observed": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",
+    "mont-blanc-quebec-2026-schedule": "https://skimontblanc.com/evenement/ouverture-de-la-saison-2026-2027/",
     "mont-orford-2023-observed": "https://montorford.com/en-ca/winter/technical-sheet/",
     "mont-orford-2024-observed": "https://montorford.com/en-ca/winter/technical-sheet/",
     "mont-orford-2025-observed": "https://montorford.com/en-ca/winter/technical-sheet/",
@@ -2913,6 +2914,16 @@
             "trails": 1
           },
           "source": "mona-yongpyong-2026-observed"
+        }
+      ]
+    },
+    {
+      "areaId": "mont-blanc-quebec",
+      "planned": [
+        {
+          "season": "2026/27",
+          "opensOn": "2026-12-11",
+          "source": "mont-blanc-quebec-2026-schedule"
         }
       ]
     },

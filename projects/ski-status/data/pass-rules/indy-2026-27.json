@@ -961,6 +961,21 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "mont-blanc-quebec",
+      "products": [
+        "indy-base",
+        "indy-plus",
+        "indy-base-addon",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates. Check with the resort for current redemption details.",
+      "source": "https://www.indyskipass.com/our-resorts/mont-blanc",
+      "checkedOn": "2026-12-09"
+    },
+    {
       "areaId": "mont-edouard",
       "products": [
         "indy-base",

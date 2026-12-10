@@ -70,11 +70,11 @@ describe('ski-status results and comparison', () => {
 
     it('shows resort icons in sorted results and falls back through the available files', () => {
         const alta = skiAreas.find(area => area.id === 'alta')!;
-        const hurricane = skiAreas.find(area => area.id === 'hurricane-ridge')!;
+        const unbranded = { ...alta, id: 'unlisted-example-area', name: 'Example Ski Area' };
         const mapIcon = '/archive/alta/map-40.png';
         const detailsIcon = '/archive/alta/details-84.png';
         const archive = new Map([[alta.id, { mapIcon, detailsIcon }]]);
-        render(<SkiAreaList {...listDefaults} areas={[hurricane, alta]} archive={archive} colors="pass"
+        render(<SkiAreaList {...listDefaults} areas={[unbranded, alta]} archive={archive} colors="pass"
             sort={{ key: 'typicalClosing', direction: 'asc' }} />);
 
         const button = screen.getByRole('button', { name: alta.name });
@@ -82,7 +82,7 @@ describe('ski-status results and comparison', () => {
         expect(icon()).toHaveAttribute('src', mapIcon);
         expect(icon()).toHaveAttribute('alt', '');
         expect(icon()).toHaveAttribute('loading', 'lazy');
-        expect(screen.getByRole('button', { name: hurricane.name }).querySelector('img')).toBeNull();
+        expect(screen.getByRole('button', { name: unbranded.name }).querySelector('img')).toBeNull();
 
         fireEvent.error(icon()!);
         expect(icon()).toHaveAttribute('src', detailsIcon);

@@ -407,13 +407,13 @@ describe('2026/27 Epic destination coverage', () => {
 describe('2026/27 Indy destination coverage', () => {
     it('retains every roster profile and its source', () => {
         const indy = skiAreas.flatMap(area => area.passes.filter(pass => pass.family === 'indy').map(pass => ({ area, pass })));
-        expect(indy).toHaveLength(303);
-        expect(new Set(indy.map(({ pass }) => pass.source)).size).toBe(303);
-        expect(indy.filter(({ pass }) => new URL(pass.source).pathname.startsWith('/our-resorts/'))).toHaveLength(302);
+        expect(indy).toHaveLength(304);
+        expect(new Set(indy.map(({ pass }) => pass.source)).size).toBe(304);
+        expect(indy.filter(({ pass }) => new URL(pass.source).pathname.startsWith('/our-resorts/'))).toHaveLength(303);
         const countries = new Map<string, number>();
         for (const { area } of indy) countries.set(area.country, (countries.get(area.country) ?? 0) + 1);
         expect(Object.fromEntries(countries)).toEqual({
-            AT: 13, CA: 43, CH: 5, CL: 1, CZ: 1, ES: 1, FI: 3, FR: 4, GB: 2, IT: 1, JP: 28, NO: 6, SE: 3, SI: 1, US: 191,
+            AT: 13, CA: 44, CH: 5, CL: 1, CZ: 1, ES: 1, FI: 3, FR: 4, GB: 2, IT: 1, JP: 28, NO: 6, SE: 3, SI: 1, US: 191,
         });
         expect(indy.every(({ area }) => area.statsUrl && area.nightSkiing !== undefined)).toBe(true);
     });
@@ -452,6 +452,10 @@ describe('2026/27 Indy destination coverage', () => {
             .toEqual(['belleayre-mountain', 'gore-mountain', 'mont-ripley-ski-area', 'north-cascade-heli', 'whiteface']);
         expect(filterSkiAreas(skiAreas, { passes: ['indy'] })).toHaveLength(297);
         expect(filterSkiAreas(skiAreas, { query: 'eagle point', passes: ['indy'] })).toEqual([]);
+        expect(filterSkiAreas(skiAreas, { query: 'snowstar', passes: ['indy'] })).toEqual([]);
+        expect(filterSkiAreas(skiAreas, { query: 'mont blanc', region: 'QC', passes: ['indy'] })).toMatchObject([
+            { id: 'mont-blanc-quebec', liftCount: 7, trailCount: 50, acres: 118, nightSkiing: true },
+        ]);
         expect(filterSkiAreas(skiAreas, { query: 'gore mountain', passes: ['indy'] }).map(area => area.id)).toEqual(['gore-mountain-nordic-center']);
         expect(filterSkiAreas(skiAreas, { query: 'stoke mountain', passes: ['indy'] })[0]?.skiing).toBe('indoor');
     });

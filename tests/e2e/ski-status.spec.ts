@@ -9,11 +9,12 @@ import areas from '../../projects/ski-status/data/areas.json' with { type: 'json
 import locations from '../../projects/ski-status/data/locations.json' with { type: 'json' };
 import resortBases from '../../projects/ski-status/data/resort-bases.json' with { type: 'json' };
 import resortPeaks from '../../projects/ski-status/data/resort-peaks.json' with { type: 'json' };
+import runtimeIcons from '../../projects/ski-status/data/runtime-icons.json' with { type: 'json' };
 import snowHistory from '../../projects/ski-status/data/snow-history.json' with { type: 'json' };
 import { SKI_TERRAIN_ROUTE, skiTerrainArchivePath, verifyRenderedSkiTerrain, verifySkiTerrainResponse } from '../../scripts/release-ski-terrain.ts';
 import { hasSkiAsset, readSkiAsset, skiAssetsRoot, skiTerrainAsset } from '../../scripts/ski-asset-files.ts';
 import { skiArchiveAssetUrl, skiArchiveIndexUrl, type SkiArchiveAsset } from '../../shared/skiArchive.ts';
-import { skiAssetUrl } from '../../shared/skiAssets.ts';
+import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
 import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
@@ -1048,12 +1049,20 @@ test('uses NAS icon previews in results and details and opens archived trail map
     const mapUrl = new URL(skiArchiveAssetUrl(mapIcon), 'http://example.test');
     await page.route(url => url.pathname === mapUrl.pathname, route => route.abort());
     await page.reload();
-    await expect(logo).toHaveCount(0);
+    const runtimeFile = 'resort-icons/big-moose.png';
+    const bundledIcon = skiAssetUrl(skiRuntimeIconFile(runtimeFile, runtimeIcons[runtimeFile]));
+    await expect(logo).toHaveAttribute('src', bundledIcon);
 
     online = false;
     await page.reload();
+    await expect(logo).toHaveAttribute('src', bundledIcon);
     await visitor.getByText('Trail maps', { exact: true }).click();
     await expect(map).toHaveAttribute('href', trailMap.source);
+
+    await page.route(url => url.pathname === bundledIcon, route => route.abort());
+    await page.reload();
+    await expect(details).toBeVisible();
+    await expect(logo).toHaveCount(0);
 });
 
 test('applies the Indy Add-On home area across reloads and clears it when the product changes', async ({ page }) => {

@@ -10411,6 +10411,52 @@
     "reportCheckedOn": "2026-11-21"
   },
   {
+    "id": "mont-blanc-quebec",
+    "name": "Ski Mont Blanc",
+    "aliases": [
+      "Mont Blanc",
+      "Saint-Faustin–Lac-Carré",
+      "Mont Faustin"
+    ],
+    "country": "CA",
+    "region": "QC",
+    "locality": "Mont-Blanc",
+    "website": "https://skimontblanc.com/",
+    "statsUrl": "https://skimontblanc.com/en/info-montagne/",
+    "reportUrl": "https://skimontblanc.com/infos-et-conditions-montagne/",
+    "reportCheckedOn": "2026-12-09",
+    "acres": 118,
+    "liftCount": 7,
+    "trailCount": 50,
+    "summitFt": 1781,
+    "verticalFt": 689,
+    "nightSkiing": true,
+    "terrainParks": true,
+    "statSources": [
+      {
+        "source": "https://skimontblanc.com/en/info-montagne/",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "acres",
+          "liftCount",
+          "trailCount",
+          "summitFt",
+          "verticalFt",
+          "terrainParks"
+        ],
+        "note": "The operator lists 50 trails across three faces and seven lifts, including two conveyors. It gives a summit elevation of 543 m and a vertical rise of 210 m."
+      },
+      {
+        "source": "https://skimontblanc.com/",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "nightSkiing"
+        ],
+        "note": "The operator lists ski trails under lights and an evening skiing schedule."
+      }
+    ]
+  },
+  {
     "id": "mont-edouard",
     "name": "Mont Edouard",
     "skiing": "both",

@@ -21,7 +21,7 @@ describe('ski-status resort data', () => {
         const archive = { mapIcon: runtime, detailsIcon };
         expect(skiResortIconCandidates('alta', archive)).toEqual({ urls: [runtime, detailsIcon], runtime });
         expect(skiResortIconCandidates('alta', archive, 'detailsIcon')).toEqual({ urls: [detailsIcon, runtime], runtime });
-        expect(skiResortIconCandidates('hurricane-ridge')).toEqual({ urls: [], runtime: undefined });
+        expect(skiResortIconCandidates('unlisted-example-area')).toEqual({ urls: [], runtime: undefined });
     });
 
     it('keeps one summit for multiple resorts with their own maps', () => {

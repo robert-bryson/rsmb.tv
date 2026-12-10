@@ -6365,6 +6365,27 @@
       "timeZone": "America/Denver"
     },
     {
+      "id": "mont-blanc-quebec",
+      "coordinates": [
+        -74.488403,
+        46.103292
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/relation/5853609",
+        "https://www.skimap.org/SkiAreas/view/98"
+      ],
+      "mappedTerrain": {
+        "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78",
+        "lifts": 7,
+        "downhillKm": 22,
+        "elevationM": [
+          343,
+          543
+        ]
+      },
+      "timeZone": "America/Toronto"
+    },
+    {
       "id": "mont-edouard",
       "coordinates": [
         -70.290264,

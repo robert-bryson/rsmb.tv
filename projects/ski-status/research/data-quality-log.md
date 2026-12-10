@@ -1946,3 +1946,254 @@ Bundled ten Indy resort icons. Six fill blank rows in the Indy map view. The oth
 The local archive contains six new originals and 12 size variants. The 25 catalog and asset tests passed. Chromium loaded all ten marks in the map, Results, and resort details from their checksum URLs. The Vite packaging check verified all 221 runtime files.
 
 The local manifest is `.cache/ski-status-nas/assets/manifests/20261209T223559209Z.json`. The snapshot is `.cache/ski-status-nas/data-quality/batch-53-20261209T223840Z`. The NAS copy is pending. The next icon batch can reuse the nine remaining archived Indy marks and verify sources for the other gaps.
+
+## Batch 54 · 2026-12-09 · Indy icon sweep and Ski Mont Blanc
+
+Bundled 231 official resort icons. The sweep covered all 210 existing Indy icon gaps, the new Ski Mont Blanc entry, and 20 other areas encountered during the research. It reused 24 marks from the local archive. All 297 areas in the Indy filter and all 304 Indy catalog records now have bundled icons. Catalog coverage rose from 214 of 588 areas to 445 of 589.
+
+The current Indy directory has 302 resort cards. It includes Ski Mont Blanc in Québec and omits Snowstar. The catalog keeps Snowstar’s earlier listing and its new icon. The Indy filter reflects current included access. [Current roster](https://www.indyskipass.com/our-resorts) · [Ski Mont Blanc membership](https://www.indyskipass.com/our-resorts/mont-blanc) · [Snowstar’s 2025/26 page](https://skisnowstar.com/indy-pass-snowstar.html)
+
+Ski Mont Blanc’s record includes its mapped point, the operator’s 50 trails, seven lifts, 118 skiable acres, and its December 11 planned opening. The visitor record includes guest services, three webcams, and the 2026/27 downhill map. [Mountain details](https://skimontblanc.com/en/info-montagne/) · [Planned opening](https://skimontblanc.com/evenement/ouverture-de-la-saison-2026-2027/) · [Winter trail map](https://skimontblanc.com/en/info-montagne/carte-des-pistes/)
+
+<details>
+<summary>Verified marks by area</summary>
+
+| Resort | Result | Source |
+| --- | --- | --- |
+| 49° North Mountain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/49-degrees-north-logo.svg>) |
+| Amihari Onsen Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-06/AmihariSkiResort-logo-black.png>) |
+| Andes Tower Hills | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Andes%20Tower%20Hill%20Logo%20LR%20w%20Glow2%5B15418%5D%20-%20Shaylee%20Anderson.jpg>) |
+| Beito Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/Beito_Resort_logo_sort.jpg>) |
+| Belleayre Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/belleayre%20logo.png>) |
+| Bergbahnen Hohsaas | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/Saas-Grund_Bergbahnen_Logo_Rot_CMYK.jpg>) |
+| Berkshire East Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/BE_Logo_white_transparent%20background%20-%20NATHAN%20MARR.png>) |
+| Bethel Village Trails | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-24%20at%203.39.33%E2%80%AFPM.png>) |
+| Big Moose | Verified and bundled the archived mark. | [Source](<https://www.indyskipass.com/sites/default/files/2024-04/Big-Moose-Mountain.jpg>) |
+| Big Rock Mountain | Verified and bundled the archived mark. | [Source](<https://bigrockmaine.com/wp-content/uploads/2026/09/Big-Rock-Favicon-200x200.png>) |
+| Björkliden | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Bjorkliden%20%281%29.svg>) |
+| Black Jack Cross Country Ski Club | Bundled the verified operator mark. | [Source](<https://images.squarespace-cdn.com/content/v1/57aa2ab13e00bec4dc948284/1546903285381-ECI6J627CKGL8CJYCBYR/favicon.ico?format=100w>) |
+| Black Mountain Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-04/Black%20Mt%20Main%20Logo%20with%20Date.png>) |
+| Bottineau Winter Park | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/bwplogo_color%20-%20MTNstandard%2092.png>) |
+| Bruce Mound Winter Sports Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Bruce%20Mound%20logo.png>) |
+| Bryce Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Logo_Full_Black_no%20resort-01%20-%20Paul%20Lepler.svg>) |
+| Calabogie Peaks Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Calabogie_Peaks_Resort_Logo%20-%20Myla%20McCormick.svg>) |
+| Caledonia Nordic Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/CNSC-Logo-clr-PRINT%20-%20John%20Bowes.jpg>) |
+| Camp 10 Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/Screenshot%202026-03-31%20at%209.22.33%E2%80%AFAM.png>) |
+| Camp Fortune | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/Camp%20Fortune%20logo.png>) |
+| Canaan Valley | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/CVR%20State%20Park%20-%20new%20logo%202023%20Final%20-%20Samantha%20Haverty.png>) |
+| Canmore Ski Village | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/canmore%20logo.jpeg>) |
+| Carters XC Ski Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/carters.png>) |
+| Cataloochee Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Cat_Logo_Hi%20-%20Chandler%20Ooms.jpg>) |
+| Catamount Mountain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Catmount-logo.svg>) |
+| Catamount Outdoor Family Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Big%20Logo%20-%20John%20Atkinson.jpg>) |
+| Cazenovia Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Cazenovia%20Ski%20Club%20logo%202.png>) |
+| Centre Vorlage | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/centre%20vorlage.png>) |
+| Chestnut Mountain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Chestnut-logo.svg>) |
+| Christie Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Christie%20Mountain%20logo.png>) |
+| Coffee Mill Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/logo-transp-1-pw41sxu6euhdaws52k3qaaffabjl0ttug9xc1uh900.png>) |
+| Cooper Spur Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/CooperSpurMtResort_logo%20-%20Max%20Power.jpg>) |
+| Corralco Resort de Montaña | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-02/corralco.png>) |
+| Crosscut Mountain Sports Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/CMSC_PrimaryLogo_rgb%20-%20Ryan%20Krueger.png>) |
+| Crystal Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Crystal-logo.svg>) |
+| Cuchara | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/cuchara.png>) |
+| Cupid Valley | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/Cupid%20Valley%20logo%20%28eng%29.png>) |
+| Destination Owls Head | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/owls%20head%20logo.png>) |
+| Detroit Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/detroit-mountain-logo%20-%20Chandler%20Ooms.png>) |
+| Devil's Thumb Ranch | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/1_2.png>) |
+| Dog Creek Lodge & Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Dog%20Creek_XC-Logo.png>) |
+| Domaine skiable des Contamines | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/Logo-Cont_Domaine-Noir.png>) |
+| Dry Hill Ski Area | Verified and bundled the archived mark. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/DRY%20HILL%20LOGO.png>) |
+| Dryden Ski Club Nordic Trails | Verified and bundled the archived mark. | [Source](<https://static.wixstatic.com/media/730782_f8546a3641074c64b0c9bf26779c9347.png>) |
+| Dynaland | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/Dynaland%20Logo.png>) |
+| Eastman Cross Country | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/eastman%20cross%20country%20logo.jpg>) |
+| Echo Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/ECHO-Primary_Logo%20%2810%29%20-%20Luke%20Martin.png>) |
+| Elm Creek Park Reserve | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Elm%20Creek%20Logo.png>) |
+| Enchanted Forest XC | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Enchanted-Forest-Logo.png>) |
+| Engstligenalp | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Engstligenalp_Logo_RGB_Schwarz.png>) |
+| Fairmont Hot Springs | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/fairmonthotspringslogo.png>) |
+| Fort Kent Outdoor Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/fort%20kent.jpg>) |
+| Franconia Village XC Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-23%20at%2012.42.06%E2%80%AFPM.png>) |
+| Frost Fire Park | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo%20Frost%20Fire%2C%20ND.png>) |
+| Garnet Hill XC | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/New%20retouched%20logo-October%202016%20-%20Kathleen%20Rollinson.jpg>) |
+| Geto Kogen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/getokogenlogo.png>) |
+| Glencoe Mountain Resort | Bundled the verified operator mark. | [Source](<https://www.glencoemountain.co.uk/wp-content/uploads/2026/12/cropped-android-chrome-512x512-1-192x192.png>) |
+| Glenshee Ski Centre | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-07/glenshee.png>) |
+| Gore Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-11/GoreMountain_Logo_VerticalFull_green.png>) |
+| Gore Mountain Nordic Center | Bundled the Gore Mountain operator mark for its Nordic Center. | [Source](<https://www.indyskipass.com/sites/default/files/2026-11/GoreMountain_Logo_VerticalFull_green.png>) |
+| Great Bear Ski Valley | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/greatbear-logo.png>) |
+| Great Glen Trails Outdoor Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-23%20at%203.43.47%E2%80%AFPM.png>) |
+| Hafjell | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/01_logo_horisontal_farger_RGB.jpg>) |
+| Hakuba 47 Winter Sports Park | Verified and bundled the archived mark. | [Source](<https://hakuba47.co.jp/ja/wp-content/uploads/sites/2/2026/10/cropped-favicon-192x192.png>) |
+| Hakuba Cortina Snow Resort | Verified and bundled the archived mark. | [Source](<https://www.nori-cor.com/wp-content/themes/noricor/assets/svg/logo_cortina.svg>) |
+| Hakuba Norikura Onsen Snow Resort | Verified and bundled the archived mark. | [Source](<https://www.hakunori.com/cms/wp-content/uploads/2025/06/cropped-favicon-192x192.png>) |
+| White Resort Hakuba Sanosaka | Verified and bundled the archived mark. | [Source](<https://sanosaka.jp/wp/wp-content/uploads/2026/02/cropped-favicon-192x192.png>) |
+| Hardwood Ski and Bike | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/HW%20Master%20Logo%20-%20Christine%20Sharpe.svg>) |
+| Hatley Pointe | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-06/HP_Horizontal_PineGreen.png>) |
+| Haymaker Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-24%20at%204.26.27%E2%80%AFPM.png>) |
+| High Point XC Ski Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/High-Point-XC-Logo.png>) |
+| Hilltop Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Hilltop%20Full%20Color%20Knockout%20copy.png>) |
+| Hirugano Kogen Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/hirugano%20logo.png>) |
+| Hochzeiger Bergbahnen Pitztal AG | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Hochzeiger%2BBergbahnen%2BPitztal_lo1_300.jpg>) |
+| Hockley Valley Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/hockey%20valley.jpg>) |
+| Hodaigi Mountain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-11/hodaigi%20logo.jpg>) |
+| Homestake Lodge | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Zach%20Logo%20Homestake%20Lodge%20-%20Mark%20Thieszen.JPG>) |
+| Howelsen Hill | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/HH%20LOGO%20-%20Horizontal%20V3-01%20-%20Hayley%20Powell.png>) |
+| Huff Hills Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Huff-Hills-logo.svg>) |
+| Hunt Hollow Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Hunt%20Hollow%20logo.png>) |
+| Hurricane Ridge | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/HRWSC_Logo-481338_transparent2-1%20-%20frank%20crippen.png>) |
+| Hyland Hills | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/hyland%20hills%20ski.png>) |
+| Innsbruck Region | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-04/innsbruck-region_logo_red_4c.jpg>) |
+| Jackson XC | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/jacksonxclogo.jpg>) |
+| Jigatake Snow Resort | Verified and bundled the archived mark. | [Source](<https://jiigatake.com/wp/wp-content/uploads/2021/12/jigatake-favicon2122-02.png>) |
+| Kamui Ski Links | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/kamuiskilinkslogo.jpg>) |
+| Kashimayari Snow Resort | Verified and bundled the archived mark. | [Source](<https://www.kashimayari.net/snow/wp-content/themes/kashimayari/assets/img/common/logo.webp>) |
+| Kendall Mountain Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-09/Kendall%20Mountain%20Logo.png>) |
+| Kenora Nordic & Biathlon Club | Verified and bundled the archived mark. | [Source](<https://www.skikenora.ca/wp-content/themes/Avada-Child/imgs/kenora-nordic-logo.jpg>) |
+| Kimberley Nordic Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/KNC%20Logo%20-%20KNC%20Manager.png>) |
+| King Pine | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/King-Pine-Logo.png>) |
+| Krvavec Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/krvavec.png>) |
+| Kvitfjell | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/01_logo_horisontal_farger_RGB.png>) |
+| Le Relais | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/REL_logo_NOIR-e1787754130428.png>) |
+| Leavenworth Winter Sports Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/LWSC%20logo%20-%20CMYK%20final%20-%20Callie%20Baker.png>) |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Screenshot%202025-08-27%20at%207.22.36%E2%80%AFPM_0.png>) |
+| Levi Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-09/levi.jpg>) |
+| Little Ski Hill | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/PLSC%20Logo_FULL%20COLOR%20jpg.jpg>) |
+| Loch Lomond | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Loch_Logo_Final-White%20-%20Jason%20Gerry.jpg>) |
+| Lost Valley | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Lost%20Valley%20logo.png>) |
+| Magic Mountain Resort (Idaho) | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-09/logo.png>) |
+| Maiko Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-06/MaikoResort-logo-black.png>) |
+| Malá Úpa | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Mala%20Upa%20logo.png>) |
+| Manning Park Nordic Centre | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Brand-elements-logo.svg>) |
+| Maple Ski Ridge | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/60yearslogo%20-%20Kirsten%20Ford.png>) |
+| Maplelag Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Maplelag-Logo.png>) |
+| Marmot Basin | Verified and bundled the archived mark. | [Source](<https://www.skimarmot.com/static/favicon/apple-touch-icon.49a025f9ac47.png>) |
+| Marquette Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/MARQUETTE%20MTN%20LOGO%20BLACK%20-%20Kaet%20Johnson.png>) |
+| Massanutten Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Massanutten-Banner-logo.svg>) |
+| McIntyre Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/logo%20png%20-%20Office.png>) |
+| Minocqua Winter Park | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Minocqua-Winter-Park-Logo_4a45e13b752a76c6e1705160570be920%20-%20Erin%20Blow.png>) |
+| Mohawk Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/mohawk%20logo.svg>) |
+| Ski Mont Blanc | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-11/mont%20blanc%20logo%20real%20.png>) |
+| Mont-Kanasuta | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Kanasuta%20Logo.png>) |
+| Mont Rigaud | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Mont%20Rigaud%20logo.png>) |
+| Mont Ripley Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/2016%20RIPLEY%20MTU%20LOGO%20-%20COLOR%20-%20CLEAR%20-%20Nicholas%20Sirdenis.png>) |
+| Montage Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/montage-logo-big-white%20revision1%20-%20Jeff%20Slivinski.png>) |
+| Montana Snowbowl | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Snowbowl-logo.svg>) |
+| Mount Kato | Verified and bundled the archived mark. | [Source](<https://mountkato.com/assets/image/icon/mk/favicon.ico>) |
+| Mount Racey Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Yubari-Mt-Racey-Logo.png>) |
+| Mount St. Louis Moonstone | Verified and bundled the archived mark. | [Source](<https://www.mountstlouis.com/wp-content/themes/MSLM/assets/images/favicon/favicon-196x196.png>) |
+| Mt Eyak | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-07/MTEyak-logo.png>) |
+| Mt. Holiday | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Mt.%20Holiday%20logo.png>) |
+| Mt La Crosse | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/images.png>) |
+| Mt. Pisgah | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-09/Mt.%20Pisgah%20Logo.png>) |
+| Mt Van Hoevenberg | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-11/RS20281_MtVanHo_Vert_CMYK%20%282%29.png>) |
+| Murray Ridge Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Copy%2Bof%2BMurray%2BRidge%2B-%2BSocial%2BMedia%2BTemplate%2B%281%29.jpeg>) |
+| Nayoro Piyashiri Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-06/NayoroPiyashiriSnowPark-logo.png>) |
+| Nelson Nordic Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/NNSC_logo_transparent-01%20%281%29%20-%20Karen%20Redfern.png>) |
+| Nickel Plate Cross Country Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/LOCKUP%20-%20COLOR%20%283%29%20-%20Kevin%20Dyck.png>) |
+| Ninox Snow Park | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/Ninox%20Snow%20Resort%20logo.png>) |
+| Norefjell Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Norefjell_Skisenter_Logo_Hor_Farger_RGB.png>) |
+| North Cascade Heli | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/North_Cascade_Heli_Logo_png.png>) |
+| Northern Maine Community Trails | Bundled the verified operator mark. | [Source](<https://static.wixstatic.com/media/535020_938e61f924f24b8d8ba040b5ce19700b%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/535020_938e61f924f24b8d8ba040b5ce19700b%7Emv2.png>) |
+| Norway Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Norway%20Mountain%20logo.png>) |
+| Nutt Hill | Verified and bundled the archived mark. | [Source](<https://nutthillwinterpark.com/cdn/shop/files/FavIcon_NuttHill.png?v=1731078493>) |
+| Oak Hill Outdoor Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/oak%20hill%20logo.png>) |
+| Ober Mountain | Bundled the verified operator mark. | [Source](<https://a-us.storyblok.com/f/1021658/3064x1301/4cd57dc4ab/oberlogowideyellow.jpg/m/2048x0/smart/filters:quality(90)>) |
+| Oberstdorf Kleinwalsertal Bergbahnen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Screenshot%202025-08-28%20at%204.03.10%E2%80%AFPM.png>) |
+| Obertauern | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo_LGO_Rot.png>) |
+| Okunakayama Kogen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/okkogenlogo.png>) |
+| Onikoube Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/Screenshot%202026-03-30%20at%204.51.26%E2%80%AFPM.png>) |
+| Oppdal | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/Oppdal-Black.jpg>) |
+| Orcières Merlette 1850 | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Orcie%CC%80res%20Merlette%201850%20-%20logo.png>) |
+| Osceola Tug Hill XC Ski Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-09/Osceola%20Tug%20Hill%20Logo.jpg>) |
+| Palcall Tsumagoi Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-06/PalcallTsumagoiResort-logo.png>) |
+| Pass Powderkeg | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/passpowderkeg-logo.png>) |
+| Pats Peak | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/PatsPeak_floating_BY%20-%20Pats%20Peak.png>) |
+| Paul Bunyan Ski Hill | Cropped the title mark from the issuer’s trail map. | [Source](<https://www.indyskipass.com/sites/default/files/2026-04/0ec616c0-ce26-4d17-9689-4b6b9ce2ce04_961x542.jpg>) |
+| Paul Smith's College Visitor Interpretive Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/Paul%20Smiths%20College%20VIC%20XC%20Logo.png>) |
+| Peek ‘n Peak | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/peeknpeeklogo.png>) |
+| Perisher | Verified and bundled the archived mark. | [Source](<https://www.perisher.com.au/apple-touch-icon.png>) |
+| Petzen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/LOGO_HERBST%202018.png>) |
+| Phoenix Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Phoenix_SS_2b%20profile%20-%20Phoenix%20Mountain.jpg>) |
+| Pila | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-02/pila%20it.png>) |
+| Pine Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/PM%20LOGO%20-%20brock%20verdegan.png>) |
+| Pippu Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Pippu%20Ski%20Resort%20Logo.png>) |
+| Pizol | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-03/Screenshot%202026-03-31%20at%207.36.34%E2%80%AFAM.png>) |
+| Plain Valley Ski Trails | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/PV%20Ski%202.jpg>) |
+| Portes du Soleil | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Logo_PDS_S%26B_noir_rvb.png>) |
+| Powder Mountain | Verified and bundled the archived mark. | [Source](<https://powdermountain.cdn.prismic.io/powdermountain/ZdXbPy9dUKvm9Qbr_logo.svg>) |
+| Powder Ridge | Verified and bundled the archived mark. | [Source](<https://powderridge.com/wp-content/uploads/2021/08/cropped-Powder-Ridge-Icon_512x512-192x192.png>) |
+| Powder Ridge Mountain Park (Connecticut) | Verified and bundled the archived mark. | [Source](<https://powderridgepark.com/wp-content/uploads/sites/7/2026/08/cropped-powder-ridge-icon-101-2-192x192.webp>) |
+| Pyhä Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Pyha_Ski_Resort_rgb.png>) |
+| Quarry Road Trails | Verified and bundled the archived mark. | [Source](<https://images.squarespace-cdn.com/content/v1/558b558de4b0adbb054fc841/007d55bf-3e14-4b37-a3be-b612bddc1f37/favicon.ico?format=100w>) |
+| Rangeley Lakes Trail Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/RLTC%20color%20logo%20-%20E%20Flynn.jpg>) |
+| Rauriser-Hochalmbahnen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-03/HABAG%20Logo%20CMYK%20positiv%200514.jpg>) |
+| Rikert Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Rickert-XC-Logo.png>) |
+| Riksgränsen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/riksgransen-RGB.png>) |
+| Ruka Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Ruka_SkiResort_rgb.png>) |
+| Saskadena Six Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/saskadenalogo.png>) |
+| Sasquatch Mountain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Sasquatch%20-%20aishah%20khan.jpg>) |
+| Schuss Mountain at Shanty Creek | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/SCR-logo.svg>) |
+| Scotts Cobble Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/10.png>) |
+| Searchmont Resort | Verified and bundled the archived mark. | [Source](<https://searchmont.com/wp-content/uploads/2025/12/cropped-Searchont_icon-192x192.png>) |
+| Shawnee Mountain Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/shawnee-logo.jpg>) |
+| Shimokura | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Shimokura-Logo.png%20.png>) |
+| Sierra-at-Tahoe Ski Resort | Verified and bundled the archived mark. | [Source](<https://sierraattahoe.com/wp-content/uploads/2025/10/cropped-site-icon-180x180.png>) |
+| Skaneateles Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/better%20logo%20-%20J.%20Justin%20Woods.jpg>) |
+| Skeetawk | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo%20Skeetawk%20AK.png>) |
+| Ski Big Bear | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Big-Bear-logo.svg>) |
+| Ski Saint-Bruno | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo%20Ski%20Saint-Bruno%2C%20QC.png>) |
+| Ski Sawmill | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/IMG_9302%20-%20Group%20Sales.jpg>) |
+| Ski Vallée Bleue | Bundled the verified operator mark. | [Source](<https://www.valleebleue.com/wp-content/uploads/2019/08/cropped-icone-512px2-300x300.png>) |
+| Skigebiet Heiligenblut-Großglockner | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo.jpg>) |
+| SkiWelt | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/skiweltlogo.png>) |
+| Sleepy Hollow | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/SH-Logo-24-large_0.jpg>) |
+| Smokey Mountain Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/smokey%20mountain%20ski%20club.jpg>) |
+| Snow Resort The Cupid of Romance | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-09/Snow%20Resort%20The%20Cupid%20of%20Romance%20Logo.png>) |
+| Snow Ridge | Bundled the verified operator mark. | [Source](<https://snowridge.com/wp/wp-content/themes/snowridge-v2/assets/img/snowridge-logo-white.svg>) |
+| Snowstar | Bundled the verified operator mark. | [Source](<https://www.skisnowstar.com/img/snowstar-logo.webp>) |
+| Sovereign Lake Nordic Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/logo.Sovereignlake%20-%20Wendy%20Shannon.png>) |
+| Spring Mountain Adventures | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/spring%20mountain%20logo.jpg>) |
+| St Johann in Tirol | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/Logo_BB.St_.Johann_rgb_rz.jpg>) |
+| Steamboat Ski Touring Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-24%20at%204.51.22%E2%80%AFPM.png>) |
+| Steinplatte | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/LOGOSteinplatte_winklmoos_4c.png>) |
+| Stoke Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-11/stoke%20mountain%20logo.png>) |
+| Stöten i Sälen | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-24%20at%206.48.13%E2%80%AFPM.png>) |
+| Stranda Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-24%20at%2011.15.04%E2%80%AFAM.png>) |
+| Sunburst Ski Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/SUNB_RGB_Main_Color.jpg>) |
+| Sundown Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/sundown%20logo.svg>) |
+| Swain Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Swain-logo.svg>) |
+| Tazawako | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Tazawako%20Trail%20map.jpg>) |
+| Telemark Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/telemarknordiclogo.png>) |
+| Tenney Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-02/Tenney%20CMYK_Primary%20Blue.png>) |
+| The Loppet | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/download.jpeg>) |
+| Thrill Hills | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-02/Screenshot%202026-02-23%20at%204.58.07%E2%80%AFPM.png>) |
+| Togakushi Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Togakushi-Logo.png>) |
+| Trapp Family Lodge | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-06/NEW%20VTFL_Badge_Logo_Color-01_CMYK.jpg>) |
+| Treetops Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/FullLogo-Color%20-%20Treetops%20Resort.jpg>) |
+| Trollhaugen Ski Area | Verified and bundled the archived mark. | [Source](<https://trollhaugen.com/wp-content/uploads/2025/08/Troll_logo.png>) |
+| Tschiertschen - Chur | Bundled the verified operator mark. | [Source](<https://www.tschiertschen.ch/themes/tonic/sites/tschiertschen/loader.svg>) |
+| Turpin Meadow Ranch | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/TMR-Stacked_LogoBlack%20%284%29%20-%20Hillary%20Dahl.png>) |
+| Tussey Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/logo-winter%20-%20Aaron%20Weyman.png>) |
+| Tyrol Basin Ski and Snowboard | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/TB_BlackBlueLogo%20-%20Eric%20DeVos.png>) |
+| Val d'Irène | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2025-08/Valdirene%20Logo.svg>) |
+| Veterans Memorial Recreation Area | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-09/Veterans%20Memorial%20Recreation%20Area%20Logo.png>) |
+| Washigatake Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/Washigatake%20Ski%20Resort%20logo%201.png>) |
+| West Mountain Ski Resort | Bundled the verified operator mark. | [Source](<https://westmountain.com/wp-content/uploads/2021/08/cropped-cropped-WM_512x512_Favicon-01-180x180.png>) |
+| White Grass Ski Touring | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/wg%20leon%20logo%20-%20Chip%20Chase.jpg>) |
+| White Pine Touring Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/whitepinetouringlogo.svg>) |
+| Whiteface Mountain | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-10/whiteface%20logo.png>) |
+| Whitehorse Nordic Centre | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-10/Whitehorse%20Nordic%20Centre%20logo.png>) |
+| WhitePIA Takasu | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-09/WhitePIA%20Takasu%20logo.png>) |
+| Whitewater Mountain Resort | Verified and bundled the archived mark. | [Source](<https://whitewatermountainresort.com/_apple-touch-icon.png>) |
+| Williams Lake Cross Country Ski Club | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/WLCCSC%20logo%20-%20Williams%20Lake%20Cross%20Country%20Ski%20Club.svg>) |
+| Winter4Kids | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2026-08/W4K%20Logo%20Horizontal_0.png>) |
+| Wintergreen Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-03/Wintergreen-logo.png>) |
+| Winterplace Ski Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/Winterplace%20Black%20Logo%20Transparent%20Background%20-%20lisacalfee%40winterplace.com.png>) |
+| Wisp Resort | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2024-03/wispLogo.png>) |
+| Woodstock Nordic Center | Bundled the mark from the issuer’s logo field. | [Source](<https://www.indyskipass.com/sites/default/files/2023-11/woodstocknordiclogo.png>) |
+
+</details>
+
+The local archive contains 207 new originals, 414 icon variants, and one new trail map. The package check verified all 452 indexed runtime files. The archive check verified all 622 new files. Chromium registered all 231 new map images and verified the resort panels for eight areas. The existing local server served all 231 new icons and the Mont Blanc trail map at the correct checksums.
+
+The local manifest is `.cache/ski-status-nas/assets/manifests/20261210T042150987Z.json`. The batch snapshot is `.cache/ski-status-nas/data-quality/batch-54-20261210T042620Z`. The NAS copy is pending.

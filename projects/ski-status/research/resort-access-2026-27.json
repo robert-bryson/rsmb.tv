@@ -10296,6 +10296,47 @@
         "checkedOn": "2026-11-21"
       }
     },
+    "mont-blanc-quebec": {
+      "checkedOn": "2026-12-09",
+      "lodges": [
+        {
+          "name": "Versant Blanc Service Centre",
+          "role": "Main ski ticket office and guest services at 1006 Route 117.",
+          "source": "https://skimontblanc.com/en/faq/",
+          "checkedOn": "2026-12-09"
+        }
+      ],
+      "webcams": {
+        "cameras": [
+          {
+            "name": "Mountain base",
+            "embedUrl": "https://www.skaping.com/ski-mont-blanc/base",
+            "format": "Skaping player"
+          },
+          {
+            "name": "Summit",
+            "embedUrl": "https://www.skaping.com/ski-mont-blanc/sommet",
+            "format": "Skaping player"
+          },
+          {
+            "name": "Versant Faustin",
+            "embedUrl": "https://www.skaping.com/ski-mont-blanc/zone-ete",
+            "format": "Skaping player"
+          }
+        ],
+        "source": "https://skimontblanc.com/",
+        "checkedOn": "2026-12-09"
+      },
+      "trailMaps": [
+        {
+          "coverage": "Downhill trails and lifts on the Blanc, Faustin, and Nord faces",
+          "season": "2026/27",
+          "assetUrl": "https://skimontblanc.com/wp-content/uploads/2026/12/Ski-Mont-Blanc-carte-des-pistes-2026-2027.avif",
+          "source": "https://skimontblanc.com/en/info-montagne/carte-des-pistes/",
+          "checkedOn": "2026-12-09"
+        }
+      ]
+    },
     "mont-edouard": {
       "checkedOn": "2026-11-21",
       "lodges": [

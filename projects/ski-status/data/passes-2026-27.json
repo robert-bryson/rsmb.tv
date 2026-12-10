@@ -1743,6 +1743,12 @@
       "source": "https://www.ikonpass.com/en/compare-benefits"
     },
     {
+      "areaId": "mont-blanc-quebec",
+      "family": "indy",
+      "access": "included",
+      "source": "https://www.indyskipass.com/our-resorts/mont-blanc"
+    },
+    {
       "areaId": "mont-edouard",
       "family": "indy",
       "access": "included",
@@ -2723,7 +2729,7 @@
     {
       "areaId": "snowstar",
       "family": "indy",
-      "access": "included",
+      "access": "listed",
       "source": "https://www.indyskipass.com/our-resorts/snowstar"
     },
     {
