@@ -473,8 +473,11 @@ describe('ski-status area details', () => {
         expect(disclosure.querySelector('table')).toBeNull();
         fireEvent.click(summary);
         const table = within(await screen.findByRole('table', { name: 'Reported lift and trail status' }));
-        expect(table.getByRole('row', { name: 'First chair Lift Open (stale)' })).toBeVisible();
-        expect(table.getByRole('row', { name: 'First trail Trail Open (record stale)' })).toBeVisible();
+        expect(table.getByRole('columnheader', { name: 'Record time' })).toBeVisible();
+        const chair = table.getByRole('row', { name: /First chair Lift Open \(stale\)/ });
+        expect(within(chair).getByRole('cell', { name: 'Unknown' })).toBeVisible();
+        const trail = table.getByRole('row', { name: /First trail Trail Open \(record stale\)/ });
+        expect(trail.querySelector('time')).toHaveAttribute('datetime', '2026-11-21T06:20:00Z');
         fireEvent.click(summary);
         await waitFor(() => expect(disclosure.querySelector('table')).toBeNull());
     });
@@ -536,7 +539,8 @@ describe('ski-status area details', () => {
         render(<SkiAreaDetails area={area} units="metric" onClose={vi.fn()} conditions={conditions} />);
         expect(screen.getByText('Open today')).toBeVisible();
         expect(screen.getByText('Reported new snow').nextElementSibling).toHaveTextContent(/0 cm · 24 h total · Last reported Dec 8, 2026, \d+:\d+ AM · Upper mountain/);
-        expect(screen.queryByText('Base snow depth')).not.toBeInTheDocument();
+        expect(screen.getByText('Base snow depth').nextElementSibling).toHaveTextContent('Unavailable');
+        expect(screen.getByText('Lifts open / total').nextElementSibling).toHaveTextContent('Unavailable');
     });
 
     it('shows Mammoth snow, operator forecasts, and named terrain with their source and freshness', async () => {

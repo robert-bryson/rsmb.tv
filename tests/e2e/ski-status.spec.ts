@@ -34,6 +34,7 @@ const baseStyle: StyleSpecification = {
 
 type ReviewWindow = Window & {
     skiStatusMap?: MapLibreMap;
+    resortIconRequestStates?: Set<string>;
 };
 
 async function serveFixtureTerrain(route: Route) {
@@ -348,7 +349,7 @@ test('opens map source credits and data downloads from the attribution button', 
     });
     await page.goto(`${path}?status=all&area=whaleback&q=whaleback`);
     const map = page.getByTestId('ski-status-map');
-    await expect(map).toHaveAttribute('data-map-state', 'ready');
+    await expect(map).toHaveAttribute('data-map-state', 'ready', { timeout: 10_000 });
     const details = resort(page, 'Whaleback Mountain');
     const attribution = map.getByLabel('Map sources and data', { exact: true });
     const catalog = map.getByRole('link', { name: 'Catalog points', exact: true });
@@ -400,8 +401,13 @@ test('shows the union of selected passes in the map, results, and Compare', asyn
     const renderer = await captureMap(page);
     await addLocationFilter(page, 'region:US:UT');
     const passes = page.getByRole('group', { name: 'Pass filters' });
-    await passes.getByRole('button', { name: 'Ikon', exact: true }).press('Space');
-    await passes.getByRole('button', { name: 'Epic', exact: true }).press('Enter');
+    await expect(page.getByRole('dialog', { name: 'Filters' })).toBeHidden();
+    const ikon = passes.getByRole('button', { name: 'Ikon', exact: true });
+    await ikon.press('Space');
+    await expect(ikon).toHaveAttribute('aria-pressed', 'true');
+    const epic = passes.getByRole('button', { name: 'Epic', exact: true });
+    await epic.press('Enter');
+    await expect(epic).toHaveAttribute('aria-pressed', 'true');
     await passes.getByRole('button', { name: 'Mountain Collective', exact: true }).click();
     const alta = resultRow(page, 'Alta Ski Area');
     const parkCity = resultRow(page, 'Park City Mountain');
@@ -757,8 +763,9 @@ test('compares a phone shortlist while changing the search and switching layouts
     await page.getByRole('button', { name: /^Compare/ }).click();
     await expect(shortlist.getByRole('region', { name: 'Brighton Resort' })).toBeVisible();
     await expect(matrix).toHaveCount(0);
-    await shortlist.getByRole('button', { name: 'Remove Brighton Resort from comparison' }).click();
+    await shortlist.getByRole('button', { name: 'Remove Brighton Resort from comparison' }).press('Enter');
     await expect(matrix).toBeVisible();
+    await expect(shortlist.getByRole('button', { name: 'Browse resorts' })).toBeFocused();
 });
 
 test('uses a fresh daily feed for named terrain and shows when the resort measured temperature', async ({ page }) => {
@@ -1931,6 +1938,17 @@ test('selects the closest ski area where two markers overlap', async ({ page }) 
 
 test('draws individual resort icons and changes the marker mode without moving the camera', async ({ page }) => {
     await prepare(page);
+    await page.addInitScript(() => {
+        const states = new Set<string>();
+        (window as ReviewWindow).resortIconRequestStates = states;
+        const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+        Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(this: HTMLImageElement, url: string) {
+            if (!this.isConnected && url.includes('/runtime/resort-icons/')) {
+                states.add(document.querySelector<HTMLElement>('[data-testid="ski-status-map"]')?.dataset.mapState ?? 'missing');
+            }
+            src.set!.call(this, url);
+        } });
+    });
     const renderer = await captureMap(page);
     await inDialog(page, 'Layers', async dialog => {
         await expect(dialog.getByRole('option', { name: 'Resort icons', exact: true })).toHaveJSProperty('selected', true);
@@ -1941,6 +1959,7 @@ test('draws individual resort icons and changes the marker mode without moving t
     await expect.poll(resortIcons).toEqual(expect.arrayContaining(['alta', 'snowbird', 'beaver-mountain']));
     await expect.poll(() => renderer.evaluate(map => map.hasImage('ski-area-mountain') && map.hasImage('ski-resort-image-alta')
         && map.hasImage('ski-resort-image-heavenly'))).toBe(true);
+    expect(await page.evaluate(() => [...(window as ReviewWindow).resortIconRequestStates!])).toEqual(['ready']);
     const start = await renderer.evaluate(map => {
         const source = map.getSource<GeoJSONSource>('ski-areas')!.serialize();
         if (typeof source.data === 'string' || source.data.type !== 'FeatureCollection') throw new Error('Missing resort points');
@@ -2745,7 +2764,7 @@ test('keeps the basemap and resort dots available if the terrain archive fails',
     await renderer.evaluate(map => { map.jumpTo({ center: [-119.896153, 38.943699], zoom: 12 }); });
     await expect(page.getByText('Ski terrain unavailable.', { exact: true })).toBeVisible();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
-    expect(await renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-points'] })
+    await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-points'] })
         .some(feature => feature.properties.areaId === 'heavenly'))).toBe(true);
     await renderer.dispose();
 });

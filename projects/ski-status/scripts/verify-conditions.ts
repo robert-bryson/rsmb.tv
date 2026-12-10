@@ -10,6 +10,7 @@ import {
     decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes, readConditionsBytes,
 } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
+import { conditionsForecastPoints } from './conditions-forecast-points.ts';
 
 const minute = 60_000;
 const publicFeed = 'https://data.rsmb.tv/ski-status/';
@@ -21,12 +22,14 @@ type VerificationOptions = {
     notBefore?: string;
     maxPublicationAgeMinutes?: number;
     maxForecastAgeMinutes?: number;
+    expectedBaseAreas?: readonly string[];
     now?: number;
 };
 
 export async function verifyConditions({
     baseUrl = publicFeed, origins = defaultOrigins, notBefore, maxPublicationAgeMinutes = 180,
-    maxForecastAgeMinutes = skiForecastMaxRefreshAgeMinutes, now = Date.now(),
+    maxForecastAgeMinutes = skiForecastMaxRefreshAgeMinutes,
+    expectedBaseAreas = baseUrl === publicFeed ? catalogBaseAreas() : undefined, now = Date.now(),
 }: VerificationOptions = {}) {
     const base = new URL(baseUrl);
     if (base.username || base.password || base.search || base.hash || !base.pathname.endsWith('/') ||
@@ -70,18 +73,24 @@ export async function verifyConditions({
         throw Error('A snapshot is newer than its manifest');
     }
     if (!reports.reports.length || !forecasts.forecasts.length) throw Error('The public conditions feed has an empty snapshot');
-    const freshBaseForecasts = forecasts.forecasts.filter(row => isCurrentForecast(row, now) &&
+    const expected = new Set(expectedBaseAreas ?? forecasts.forecasts.map(row => row.areaId));
+    const freshBaseForecasts = forecasts.forecasts.filter(row => expected.has(row.areaId) && isCurrentForecast(row, now) &&
         now - Date.parse(row.retrievedAt) <= maxForecastAgeMinutes * minute).length;
-    if (freshBaseForecasts * 2 <= forecasts.forecasts.length) {
-        throw Error(`Most base forecasts are outside the ${maxForecastAgeMinutes}-minute refresh window`);
+    if (freshBaseForecasts * 2 <= expected.size) {
+        throw Error(`${freshBaseForecasts} of ${expected.size} expected base forecasts are within the ${maxForecastAgeMinutes}-minute refresh window`);
     }
 
     return {
         updatedAt: manifest.updatedAt, reportsGeneratedAt: reports.generatedAt, forecastsGeneratedAt: forecasts.generatedAt,
         reports: reports.reports.length, currentOperating: reports.reports.filter(report => skiDayStatus(report, now) !== 'unknown').length,
-        forecasts: freshBaseForecasts, summitForecasts: forecasts.summits?.filter(forecast => isCurrentForecast(forecast, now)).length ?? 0,
+        forecasts: freshBaseForecasts, expectedBaseForecasts: expected.size,
+        summitForecasts: forecasts.summits?.filter(forecast => isCurrentForecast(forecast, now)).length ?? 0,
         browserOrigins: origins,
     };
+}
+
+function catalogBaseAreas() {
+    return conditionsForecastPoints().bases.map(point => point.areaId);
 }
 
 function minutes(value: string, option: string) {
@@ -93,6 +102,7 @@ function minutes(value: string, option: string) {
 async function main() {
     const { values } = parseArgs({ options: {
         'base-url': { type: 'string' }, origin: { type: 'string', multiple: true }, 'not-before': { type: 'string' },
+        'catalog-scope': { type: 'boolean', default: false },
         'publication-max-age-minutes': { type: 'string', default: '180' },
         'forecast-max-age-minutes': { type: 'string', default: String(skiForecastMaxRefreshAgeMinutes) }, 'wait-seconds': { type: 'string', default: '0' },
     } });
@@ -102,6 +112,7 @@ async function main() {
         baseUrl: values['base-url'], origins: values.origin ?? (values['base-url'] ? [] : undefined), notBefore: values['not-before'],
         maxPublicationAgeMinutes: minutes(values['publication-max-age-minutes'], 'publication-max-age-minutes'),
         maxForecastAgeMinutes: minutes(values['forecast-max-age-minutes'], 'forecast-max-age-minutes'),
+        expectedBaseAreas: values['catalog-scope'] ? catalogBaseAreas() : undefined,
     };
     const deadline = Date.now() + waitSeconds * 1000;
     for (;;) {

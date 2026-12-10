@@ -10,6 +10,7 @@ Use the comparison table for mountain statistics. Open an operator link to check
 Open `/projects/ski-status/map`. The map opens in **Ski today**.
 Use **Ski today** to find areas that report open or limited skiing for the local ski day.
 The report count also includes areas that report closures.
+The app keeps the latest verified results during a report check. If the check fails, the app shows a failure message.
 Select **All resorts** to include all areas that match the other filters.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
 Open **Check official conditions** to verify a named match with the resort.
@@ -30,7 +31,9 @@ If a broad search finds no confirmed skiing, select **Browse matching resorts** 
 ### Inspect and compare areas
 
 - Select a marker, result, or table row to open the area details. Open **Official conditions** for the operator's report. Some areas show **Resort website and conditions**. Select **Show runs and lifts** to see the mapped terrain.
-- Check **Today** for the operating status and report time. Check **Tomorrow** for the forecast date in the resort time zone. Each 24-hour forecast shows its source, location, and time range. Select **Getting there** to check the arrival point and road reports.
+- Check **Today** for operating status, report time, and reported counts. **Unavailable** marks a count or snow reading that the report omits.
+- Check **Tomorrow** for the forecast date in the resort time zone. Each 24-hour forecast shows its source, location, and time range.
+- Select **Getting there** to check the arrival point and road reports.
 - Open **Visitor information** for trail maps, day-ticket prices, lodges, parking, shuttles, and webcams. Check the recorded season and date. Prices use local currencies. Use the source links to check current prices and access.
 - Select a state, province, or country in a resort location to focus the map on that place. The view switches to the map when necessary. The search and filters stay in effect.
 - Open Google Maps for a verified resort listing or visitor entrance. The map search uses the area's name, location, and ski activity. A Wikipedia link opens a verified article or ski area section.
@@ -41,7 +44,8 @@ If a broad search finds no confirmed skiing, select **Browse matching resorts** 
 - In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas. **All resorts** shows mountain statistics first. The status views show report columns first. Select **Columns** to change the fields. Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
 
 To test the shortlist in development, open `/projects/ski-status/map?view=table&status=all&comparePrototype=metrics`.
-Select **Browse resorts** to add up to three resorts. Use the switcher to compare the matrix, resort cards, and catalog table. [UX plan](../../docs/reviews/2026-12-09-ski-status-ux-improvement-plan.md)
+Select **Browse resorts** to add up to three resorts. Use the switcher to compare the matrix, resort cards, and catalog table.
+When you remove a resort, focus moves to **Browse resorts**. [UX plan](../../docs/reviews/2026-12-09-ski-status-ux-improvement-plan.md)
 
 Select **Share current view** beside the result count. Use the system share menu when it opens. The app can copy the link or show it in a dialog.
 The link saves the search, filters, sort order, selected area, view, map position, and layers.
@@ -124,33 +128,35 @@ If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retr
 
 ## Catalog
 
-On November 22, 2026, the catalog had 588 map points in 21 primary countries.
-The United States had 334 points. Canada had 77. Other countries had 177.
+On December 10, 2026, the catalog had 598 map points in 21 primary countries.
+The United States had 334 points. Canada had 80. Other countries had 184.
 The country filter also includes Germany through shared areas.
 There are 136 areas with included Ikon access and 98 with Epic access. There are 297 areas with included Indy access and 34 with Mountain Collective access.
 
 All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 539 areas.
-There are 336 direct Wikipedia links and 18 verified Google Maps destinations. Of 598 areas, 578 have a bundled resort icon. Every area in the Ikon, Epic, and Indy filters has an icon. The **Resort icons** map layer uses a mountain symbol when an area has no available icon. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
+There are 336 direct Wikipedia links and 18 verified Google Maps destinations.
+There are 578 areas with a bundled resort icon. This includes all areas in the four included-access pass filters.
+The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
-| Skiable acreage | 385 |
-| Vertical drop | 467 |
-| Lift count | 497 |
-| Trail count | 509 |
+| Skiable acreage | 386 |
+| Vertical drop | 468 |
+| Lift count | 503 |
+| Trail count | 515 |
 | Base elevation | 425 |
-| Summit elevation | 435 |
+| Summit elevation | 436 |
 | Downhill trail length | 91 |
-| Nordic trail length | 67 |
-| Highest lift terminal | 56 |
-| Lowest lift terminal | 25 |
+| Nordic trail length | 68 |
+| Highest lift terminal | 57 |
+| Lowest lift terminal | 26 |
 | Night skiable acreage | 10 |
 | Difficulty breakdown | 294 |
 | Season window | 68 |
-| Official conditions link | 553 |
-| Planned season dates | 229 |
+| Official conditions link | 560 |
+| Planned season dates | 231 |
 | Average annual snowfall | 205 |
-| Average monthly snowfall | 65 |
+| Average monthly snowfall | 66 |
 | Monthly snow depth series | 81 |
 
 Indy Pass profiles give acreage, elevations, and difficulty figures for individual areas. Use the operator or tourism authority when it gives a more precise area boundary. [Arctic Valley profile](https://www.indyskipass.com/our-resorts/arctic-valley), [Hohsaas area elevations](https://www.valais.ch/book/en/service-providers/saastal-ski-tickets)
@@ -546,7 +552,8 @@ Each checked report expires at the end of its local ski day. Alberta uses UTC−
 
 ### Opening and closing dates
 
-The season file has 223 records of actual dates for 85 areas. It has plans for 230 areas. For 2026/27, 52 areas have recorded first ski days and 226 have at least one scheduled date. [Season dates and sources](data/seasons.json)
+The season file has 223 records of actual dates for 85 areas. It has plans for 231 areas.
+For 2026/27, 52 areas have a recorded first ski day and 227 have at least one scheduled date. [Season dates and sources](data/seasons.json)
 
 Use operator records or reports to confirm the first and last lift-served ski days. Record the confirmed dates. Leave an unconfirmed date empty. Record passholder previews and breaks in daily operation. [Blue Mountain Ontario records](https://www.bluemountain.ca/mountain/opening-day), [SkiBig3 season recap](https://www.skibig3.com/blog/23-24-ski-big3-season-recap-shredding-through-the-highlights/), [Killington records](https://killington.com/hours), [Loveland records](https://skiloveland.com/openingclosingdates/), [Alta recap](https://www.alta.com/stories/2024-25-season-recap), [Peak Resorts 2019 filing](https://www.sec.gov/Archives/edgar/data/1517401/000155837019005982/skis-20190430x10k.htm)
 
@@ -595,7 +602,8 @@ Use the resort website for Mammoth's current conditions and operator forecast. W
 
 The other Report Pal feeds cover Big Sky, Brighton, Cypress Mountain, Jackson Hole, Loon, Sugarloaf, Sunday River, and the Summit at Snoqualmie.
 When the report supplies verified lift and trail times, the collector uses the earliest time among the feed and both inventories.
-The app shows each measurement site and time when the feed supplies them. It excludes Report Pal data from CSV export. [Report Pal syndication](https://resorts-interactive.com/reportpal) · [Big Sky conditions](https://www.bigskyresort.com/current-conditions) · [Jackson Hole report](https://www.jacksonhole.com/mountain-report)
+The app shows the source and time for each dated lift and trail record.
+Snow keeps its measurement date when the feed updates after midnight. The app excludes Report Pal data from CSV export. [Report Pal syndication](https://resorts-interactive.com/reportpal) · [Big Sky conditions](https://www.bigskyresort.com/current-conditions) · [Jackson Hole report](https://www.jacksonhole.com/mountain-report)
 
 The Lake Louise XML lists daily operations and named terrain. The collector compares the open counts with the named records. It uses the verified local ski day for the operations report. Snow and temperature keep their measurement dates. The XML generation time changes on each request. The report has a ski date with no exact report age. The app marks Lake Louise data as display-only. [Lake Louise feed](https://api.skilouise.com/docs/MTN-XML.php), [Snow report method](https://www.skilouise.com/things-to-do/how-we-report-snowfall-mountain-conditions/)
 
@@ -686,7 +694,8 @@ Check that `manifest.json` references both snapshots.
 Compare the elapsed time with the workflow's 10-minute limit.
 
 Set `--diagnostics` to write the run counts by provider. Compare successful polls with changes to observations. An unchanged poll keeps the earlier snapshot and retrieval time.
-Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age, and browser access from each configured origin.
+Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age, and access from each browser origin.
+Use `--catalog-scope` with `--base-url` to check a full-catalog mirror against the collector's location list.
 
 ```bash
 node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
@@ -718,7 +727,11 @@ The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. I
 
 The job summary and the `ski-conditions-run` artifact show attempted, accepted, rejected, changed, retained, and current counts. An unchanged observation keeps its original retrieval time and snapshot checksum. The manifest and diagnostics record the new poll separately.
 
-The hosted verifier checks both browser origins, snapshot checksums, and freshness after publication. A separate check runs at minute 53 UTC. It warns after 90 minutes without publication and fails when the manifest is more than three hours old or most base forecasts exceed the eight-hour refresh window. Run the same command from an independent monitor to detect interruptions in GitHub Actions scheduling.
+The hosted verifier requires a fresh forecast for more than half of the configured base locations.
+Missing locations count against coverage. Use the job summary to check report polls by provider.
+A separate check runs at minute 53 UTC. It warns after 90 minutes without publication.
+It fails when the manifest is more than three hours old or base forecast coverage falls below the required level.
+Run the same command from a monitor outside GitHub Actions to detect a missed schedule.
 
 ```bash
 node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
@@ -734,7 +747,8 @@ An oversized active manifest stops the collector. An oversized snapshot triggers
 The app rejects a manifest older than its last verified publication. A changed snapshot requires a new publication time.
 If a file check fails, the app uses its last verified snapshot. It uses bundled data before the first valid download.
 
-The collector uses the previous data when a provider request fails. A valid current operations report takes priority over an expired or unverified update. A newer timed update from the same operator can withdraw a status during the same ski day.
+The collector keeps the previous data when a provider request fails. A current operations report takes priority over an expired update.
+A newer update from the same operator can withdraw a status. It needs a verified time or updated counts for the same verified ski day.
 The app marks a report stale after the local ski day. Named terrain can update separately.
 For timed terrain from the same source and license, the last retrieval sets the list of lifts and runs.
 Each item in that list uses its latest timed observation across the two reports.

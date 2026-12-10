@@ -48,6 +48,20 @@ it('returns focus to the comparing row after closing an area', async () => {
     expect(row).toHaveFocus();
 });
 
+it('restores filter focus only when the dialog closes without a focused control', async () => {
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=results&status=all&q=whaleback']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    const dialog = document.querySelector<HTMLDialogElement>('#ski-filters')!;
+    const row = screen.getByRole('button', { name: 'Whaleback Mountain' });
+    row.focus();
+    fireEvent(dialog, new Event('close'));
+    expect(row).toHaveFocus();
+    row.blur();
+    fireEvent(dialog, new Event('close'));
+    expect(screen.getByRole('button', { name: 'Filters' })).toHaveFocus();
+});
+
 it.each([
     { view: 'map', expected: 'Results' },
     { view: 'table', expected: 'Compare' },
@@ -127,6 +141,34 @@ it('waits for reports and presents the current ski areas when the feed arrives',
     expect(screen.getByRole('button', { name: 'Whaleback Mountain' })).toBeVisible();
     unmount();
     expect(load.mock.lastCall?.[1].aborted).toBe(true);
+});
+
+it('shows a retry in progress and keeps the previous result and keyboard focus', async () => {
+    const time = '2026-12-25T20:00:00Z';
+    vi.useFakeTimers({ now: new Date(time) });
+    let resolve!: (result: ConditionsFeed) => void;
+    const pending = new Promise<ConditionsFeed>(complete => { resolve = complete; });
+    const feed: ConditionsFeed = { reports: { file: 'test-reports', data: { version: 1, generatedAt: time, reports: [{
+        areaId: 'whaleback', status: 'limited', reportedAt: time, retrievedAt: time, lifts: { open: 1 },
+        source: { name: 'Test operator', url: 'https://example.org/report', exportable: false },
+    }] } } };
+    vi.mocked(loadConditionsFeed).mockResolvedValueOnce(feed)
+        .mockRejectedValueOnce(Error('Feed offline')).mockReturnValueOnce(pending);
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=results&q=new+hampshire']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    const row = screen.getByRole('button', { name: 'Whaleback Mountain' });
+    row.focus();
+    await act(() => vi.advanceTimersByTimeAsync(300_000));
+    expect(screen.getByText('Latest report check failed')).toBeVisible();
+    await act(() => vi.advanceTimersByTimeAsync(300_000));
+    expect(screen.getByText('Checking resort reports…')).toBeVisible();
+    expect(screen.queryByText('Latest report check failed')).toBeNull();
+    expect(row).toHaveFocus();
+    expect(screen.getByText('1 reporting skiing today')).toBeVisible();
+    await act(async () => resolve(feed));
+    expect(screen.queryByText('Checking resort reports…')).toBeNull();
+    expect(row).toHaveFocus();
 });
 
 it('keeps a named closure accessible and counts it as coverage in Ski today', async () => {

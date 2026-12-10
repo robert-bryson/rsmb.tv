@@ -413,7 +413,7 @@ export default function SkiStatus() {
             : 'No current operating reports are available for this search.';
     }
     const requestedReports = conditions.feed.manifest?.reports;
-    const reportRefreshUnavailable = status === 'today' && scoped.length > 0 && (conditions.feedStatus === 'unavailable'
+    const reportRefreshUnavailable = status === 'today' && scoped.length > 0 && !conditions.reportsLoading && (conditions.feedStatus === 'unavailable'
         || Boolean(requestedReports && requestedReports !== conditions.feed.reports?.file));
     const browseMatchingResorts = status === 'today' && scoped.length > 0 && matching.length === 0 &&
         <button type="button" className="ski-control" onClick={() => {
@@ -616,7 +616,11 @@ export default function SkiStatus() {
             </aside>}
         </div>
         <SkiFilterDialog dialog={filterDialog} filters={filters} resultCount={displayed.length} units={units}
-            onClose={() => filterButton.current?.focus({ preventScroll: true })}
+            onClose={() => {
+                if (document.activeElement === document.body || filterDialog.current?.contains(document.activeElement)) {
+                    filterButton.current?.focus({ preventScroll: true });
+                }
+            }}
             onShowResults={() => { if (!wide && view === 'map') setView('results'); }}
             onUnitsChange={setUnits} onChangeLocation={toggleLocationFilter} setParam={setParam} updateParams={updateSkiParams} />
         <SkiDialog dialog={columnsDialog} id="ski-columns" title="Columns">

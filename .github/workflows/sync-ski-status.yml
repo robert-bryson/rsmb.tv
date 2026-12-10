@@ -75,7 +75,7 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 --directory "${RUNNER_TEMP}/ski-status" > "${RUNNER_TEMP}/ski-conditions-http.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --base-url http://127.0.0.1:8123/ --wait-seconds 15
+          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --base-url http://127.0.0.1:8123/ --catalog-scope --wait-seconds 15
       - name: Retain collection diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

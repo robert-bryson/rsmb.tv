@@ -97,6 +97,19 @@ describe('Report Pal operations and observation dates', () => {
             { location: 'Summit', observedAt: '2026-11-21T16:00:00.000Z' },
         ]);
     });
+
+    it('keeps dated snow when the feed generation crosses midnight', () => {
+        const generated = Date.parse('2026-11-22T07:10:00Z') / 1000;
+        const nextDay = input.replace(`updated="${epoch(21)}"`, `updated="${generated}"`);
+        const report = reportPalReport(nextDay, '2026-11-22T07:11:00Z', area, 'America/Denver', reportUrl);
+        expect(report).toMatchObject({
+            reportedOn: '2026-11-20', snowReportedOn: '2026-11-21',
+            snowReportedAt: '2026-11-21T15:00:00.000Z', baseCm: 55.88, snowfallCm: 0,
+        });
+        expect(report.snowByLocation?.[0]).toMatchObject({
+            location: 'Mountain station', observedAt: '2026-11-21T15:00:00.000Z',
+        });
+    });
 });
 
 describe('Mammoth Mountain operations', () => {

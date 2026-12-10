@@ -313,7 +313,8 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         });
     });
     const syncResortIcons = useEffectEvent((map: maplibre.Map) => {
-        if (colors !== 'default' || !map.getLayer(resortIconLayer)) return;
+        // Load the map and fallback markers before requesting the catalog artwork.
+        if (!ready || basemap === 'loading' || colors !== 'default' || !map.getLayer(resortIconLayer)) return;
         if (!resortImages.current || resortImages.current.archive !== archive) {
             resortImages.current = { archive, loading: loadResortImages(archive) };
         }
@@ -694,7 +695,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
 
     useEffect(() => {
         if (mapRef.current) syncResortIcons(mapRef.current);
-    }, [colors, archive]);
+    }, [ready, basemap, colors, archive]);
 
     useEffect(() => {
         if (!layersOpen) return;

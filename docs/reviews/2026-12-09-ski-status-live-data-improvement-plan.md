@@ -26,7 +26,14 @@ Use a fixed priority list for the first rollout and report the denominator with 
 
 ## Changes after the local check
 
-The collector records poll results by provider. An unchanged observation keeps its original retrieval time and snapshot file. When an area has both an operator report and a station reading, the station reading keeps its own source and time. The collector checks forecast coordinates and retries transient HTTP errors within the request time limit. The workflow checks public snapshots after publication and retains the run counts as a job artifact. Hosted activation, a monitor outside GitHub Actions, and per-provider alert thresholds remain open. [Publication code](../../projects/ski-status/scripts/conditions-publication.ts) · [Conditions workflow](../../.github/workflows/sync-ski-status.yml)
+The collector records poll results by provider. An unchanged observation keeps its retrieval time and snapshot file.
+A station reading keeps its source and time when the area also has an operator report.
+The collector checks forecast coordinates and retries transient HTTP errors within the request time limit.
+The workflow verifies public snapshots after publication. It saves the run counts as a job artifact.
+Hosted activation, an external monitor, and provider alert thresholds remain open. [Publication code](../../projects/ski-status/scripts/conditions-publication.ts) · [Conditions workflow](../../.github/workflows/sync-ski-status.yml)
+
+The verifier counts fresh forecasts against the collector's base locations. Missing locations reduce coverage.
+Check the run artifact for successful report polls. A fresh manifest proves that the publisher wrote a manifest. [Forecast verification](../../projects/ski-status/readme.md#conditions-publication)
 
 The implementation refresh verified 35 area records, 341 base forecasts, and 16 upper forecasts. Mount Washington contributes a dated operator snow depth and lift and run counts, plus an Alpine Lodge base forecast. The upper points added in this rollout are Peak 8 at Breckenridge, Whitehorn Mountain at Lake Louise, Mount Washington, Mount Pluto at Northstar, and the Mountaintop Express upper terminal at Vail. Big Sky now shows the provisional Lone Mountain station reading beside its operator report. A repeated poll with identical observations reused both snapshot hashes. The local build verified all 211 packaged runtime asset checksums. [Mount Washington report](https://www.mountwashington.ca/the-mountain/snow-report/) · [Lone Mountain station](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=590) · [Forecast point data](../../projects/ski-status/data/resort-peaks.json)
 

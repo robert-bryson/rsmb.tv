@@ -55,14 +55,14 @@ const dssTerrain = z.object({
 const meteoForecast = z.object({
     utc_offset_seconds: z.literal(0), elevation: z.number(), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180),
     hourly_units: z.object({
-        temperature_2m: z.literal('°C'), precipitation_probability: z.literal('%'), snowfall: z.literal('cm'),
+        temperature_2m: z.string().nullish(), precipitation_probability: z.string().nullish(), snowfall: z.string().nullish(),
         wind_speed_10m: z.string().nullish(), wind_gusts_10m: z.string().nullish(),
         freezing_level_height: z.string().nullish(),
     }),
     hourly: z.object({
         time: z.array(z.iso.datetime({ local: true, precision: -1 }).refine(value => !value.endsWith('Z'))),
-        temperature_2m: z.array(z.number().nullable()), precipitation_probability: z.array(amount.max(100).nullable()),
-        snowfall: z.array(amount.nullable()),
+        temperature_2m: z.array(z.number().nullable()).optional(), precipitation_probability: z.array(amount.max(100).nullable()).optional(),
+        snowfall: z.array(amount.nullable()).optional(),
         wind_speed_10m: z.array(amount.nullable()).optional(),
         wind_gusts_10m: z.array(amount.nullable()).optional(),
         freezing_level_height: z.array(z.number().nullable()).optional(),
@@ -189,17 +189,18 @@ export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortR
 const hour = 3_600_000;
 type MeteoHours = z.infer<typeof meteoForecast>['hourly'];
 
+function completeHours(values: (number | null)[] | undefined, from: number, until: number) {
+    const slice = values?.slice(from, until);
+    return slice?.length === until - from && slice.every(value => value !== null) ? slice : undefined;
+}
+
 function summarizeHours(hourly: MeteoHours, start: number, end: number) {
-    const complete = (values: (number | null)[] | undefined, from: number, until: number) => {
-        const slice = values?.slice(from, until);
-        return slice?.length === until - from && slice.every(value => value !== null) ? slice : undefined;
-    };
     const maximum = (series: (number | null)[] | undefined, from: number, until: number) => {
-        const values = complete(series, from, until);
+        const values = completeHours(series, from, until);
         return values && Math.max(...values);
     };
     // The provider labels hourly accumulations, probabilities and gust maxima with the interval's end.
-    const snow = complete(hourly.snowfall, start + 1, end + 1);
+    const snow = completeHours(hourly.snowfall, start + 1, end + 1);
     return {
         snowfallCm: snow?.reduce((sum, value) => sum + value, 0),
         precipitationPct: maximum(hourly.precipitation_probability, start + 1, end + 1),
@@ -218,12 +219,11 @@ function forecastDays(hourly: MeteoHours, times: number[], start: number, timeZo
         if (nextDate === date) continue;
         // A local midnight between GMT hours cannot bound a complete hourly total.
         if (localSkiDate(times[end] - 1, timeZone) === nextDate) break;
-        const temperatures = hourly.temperature_2m.slice(from, end);
-        const hasTemperatures = temperatures.every(value => value !== null);
+        const temperatures = completeHours(hourly.temperature_2m, from, end);
         days.push({
             date, hours: end - from,
-            lowC: hasTemperatures ? Math.min(...temperatures) : undefined,
-            highC: hasTemperatures ? Math.max(...temperatures) : undefined,
+            lowC: temperatures && Math.min(...temperatures),
+            highC: temperatures && Math.max(...temperatures),
             ...summarizeHours(hourly, from, end),
         });
         if (days.length === 5) break;
@@ -244,6 +244,9 @@ export function openMeteoForecast(payload: unknown, area: ForecastPoint, url: st
     }
     const hourly = {
         ...values,
+        temperature_2m: units.temperature_2m === '°C' ? values.temperature_2m : undefined,
+        precipitation_probability: units.precipitation_probability === '%' ? values.precipitation_probability : undefined,
+        snowfall: units.snowfall === 'cm' ? values.snowfall : undefined,
         wind_speed_10m: units.wind_speed_10m === 'km/h' ? values.wind_speed_10m : undefined,
         wind_gusts_10m: units.wind_gusts_10m === 'km/h' ? values.wind_gusts_10m : undefined,
         freezing_level_height: units.freezing_level_height === 'm' ? values.freezing_level_height : undefined,
@@ -259,7 +262,7 @@ export function openMeteoForecast(payload: unknown, area: ForecastPoint, url: st
         forecasts: [{
             areaId: area.areaId, source: { name: 'Open-Meteo', url, license: openMeteoLicense, exportable: true },
             retrievedAt, startsAt: new Date(times[start]).toISOString(), endsAt: new Date(times[end]).toISOString(),
-            location: area.location, elevationM: elevation, temperatureC: hourly.temperature_2m[start] ?? undefined,
+            location: area.location, elevationM: elevation, temperatureC: hourly.temperature_2m?.[start] ?? undefined,
             ...summarizeHours(hourly, start, end),
             days: area.timeZone ? forecastDays(hourly, times, start, area.timeZone) : undefined,
         }],

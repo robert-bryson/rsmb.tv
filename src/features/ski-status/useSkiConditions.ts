@@ -35,7 +35,10 @@ export function useSkiConditions() {
                 if (!signal.aborted) setFeedStatus('unavailable');
             } finally {
                 if (!signal.aborted) {
-                    refresh = setTimeout(() => { void load(); }, 5 * minute);
+                    refresh = setTimeout(() => {
+                        setFeedStatus('checking');
+                        void load();
+                    }, 5 * minute);
                 }
             }
         }

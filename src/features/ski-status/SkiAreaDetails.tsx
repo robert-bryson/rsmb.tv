@@ -31,6 +31,7 @@ const snowFields = [
 ] as const;
 const forecastDayLabel = new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const reportedColumns = conditionColumns.filter(({ key }) => key !== 'operatingStatus' && !key.startsWith('forecast'));
+const coreReportColumns = new Set<string>(['reportLifts', 'reportTrails', 'baseSnow', 'measuredSnow']);
 const forecastColumns = conditionColumns.filter(({ key }) => key.startsWith('forecast'));
 const statisticLabels = new Map<string, string>([
     ...detailColumns.map(({ key, label }) => [key, label] as const),
@@ -86,6 +87,7 @@ function ReportedTerrain({ report, area, now }: { report: ResortReport; area: Sk
     if (!report.terrain) return null;
     const { items, source } = report.terrain;
     const sortedItems = expanded ? [...items].sort((a, b) => Number(b.status === 'open') - Number(a.status === 'open')) : [];
+    const showRecordTime = source || sortedItems.some(item => item.updatedAt);
     return <details className="mt-2 border-t border-zinc-800" onToggle={event => setExpanded(event.currentTarget.open)}>
         <summary className={reportDisclosureClass}>Reported lifts and trails ({items.length})</summary>
         {expanded && <>
@@ -98,7 +100,7 @@ function ReportedTerrain({ report, area, now }: { report: ResortReport; area: Sk
                         <th scope="col" className="py-1 font-medium">Name</th>
                         <th scope="col" className="py-1 font-medium">Type</th>
                         <th scope="col" className="py-1 font-medium">Status</th>
-                        {source && <th scope="col" className="py-1 font-medium">Record time</th>}
+                        {showRecordTime && <th scope="col" className="py-1 font-medium">Record time</th>}
                     </tr></thead>
                     <tbody>{sortedItems.map(item => <tr key={item.id} className="border-t border-zinc-800">
                         <th className="py-1 pr-2 font-medium" scope="row">
@@ -110,7 +112,7 @@ function ReportedTerrain({ report, area, now }: { report: ResortReport; area: Sk
                         </th>
                         <td className="py-1 pr-2">{item.kind === 'lift' ? 'Lift' : 'Trail'}</td>
                         <td className="py-1 pr-2">{terrainStatusText(item, report, now)}</td>
-                        {source && <td className="py-1">{item.updatedAt
+                        {showRecordTime && <td className="py-1">{item.updatedAt
                             ? <time dateTime={item.updatedAt}>{localReportTime(item.updatedAt, area)}</time> : 'Unknown'}</td>}
                     </tr>)}</tbody>
                 </table>
@@ -333,8 +335,9 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
                 <dl className="ski-conditions-grid">
                     {reportedColumns.map(({ key, label }) => {
                         const value = formatSkiDisplayStat(area, key, units, conditions);
-                        return value !== undefined && <div key={key} data-snow={key === 'baseSnow' || key === 'measuredSnow' || undefined}>
-                            <dt>{label}</dt><dd>{value}</dd>
+                        return (value !== undefined || coreReportColumns.has(key)) &&
+                            <div key={key} data-snow={key === 'baseSnow' || key === 'measuredSnow' || undefined}>
+                                <dt>{label}</dt><dd>{value ?? 'Unavailable'}</dd>
                         </div>;
                     })}
                 </dl>

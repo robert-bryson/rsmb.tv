@@ -3,6 +3,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
 import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
 import { fetchOpenDataHubReport, fetchOpenMeteoForecast, fetchOpenMeteoForecasts, openMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { manifestName, withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
@@ -56,6 +57,26 @@ describe('public ski-status verifier', () => {
         await expect(verifyConditions({ ...config, notBefore: retrievedAt })).resolves.toMatchObject({ reports: 1, forecasts: 1, currentOperating: 1 });
         await expect(verifyConditions({ ...config, notBefore: '2026-12-25T12:01:00Z' })).rejects.toThrow('Manifest has not reached');
         await expect(verifyConditions({ ...config, now: config.now + 4 * 3_600_000 })).rejects.toThrow('outside the expected time window');
+    });
+
+    it('checks fresh base coverage against the configured locations', async () => {
+        respond();
+        await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId] })).resolves.toMatchObject({
+            forecasts: 1, expectedBaseForecasts: 1,
+        });
+        await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId, 'snowbird', 'brighton-resort'] }))
+            .rejects.toThrow('1 of 3 expected base forecasts');
+        await expect(verifyConditions({ ...config, expectedBaseAreas: ['snowbird'] }))
+            .rejects.toThrow('0 of 1 expected base forecasts');
+    });
+
+    it('uses the collector scope by default for the public feed', async () => {
+        respond();
+        const { bases } = conditionsForecastPoints();
+        expect(new Set(bases.map(point => point.areaId)).size).toBe(bases.length);
+        expect(bases).toContainEqual(expect.objectContaining({ areaId, timeZone: 'America/Denver' }));
+        await expect(verifyConditions({ origins: [origin], now: config.now }))
+            .rejects.toThrow(`1 of ${bases.length} expected base forecasts`);
     });
 
     it('rejects corrupt, private, and CORS-blocked snapshots independently of the manifest', async () => {
@@ -434,6 +455,30 @@ describe('ski-status publication', () => {
         expect((await publish(input)).coverage).toMatchObject({ reports: 2, recentReports: 0, reportFields: { status: 2 } });
     });
 
+    it.each([true, false])('handles a date-only status withdrawal with observed counts = %s', async hasCounts => {
+        const areaId = 'red-lodge-mountain';
+        const input = options();
+        input.areas = [{ areaId }];
+        input.forecastAreas = [];
+        const sameDay: ResortReport = { ...report, areaId, reportedAt: undefined, reportedOn: '2026-12-25',
+            validThrough: '2026-12-26T06:59:59Z', lifts: { open: 3, total: 6 }, trails: { open: 12, total: 72 } };
+        input.fetchReport.mockResolvedValueOnce(sameDay);
+        await publish(input);
+
+        const later = '2026-12-25T13:00:00Z';
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockResolvedValueOnce({ ...sameDay, retrievedAt: later, status: 'unknown',
+            lifts: hasCounts ? { open: 0, total: 6 } : { total: 6 },
+            trails: hasCounts ? { open: 0, total: 72 } : { total: 72 },
+        });
+        const next = await publish(input);
+        const { reports: [row] } = JSON.parse(await readFile(join(directory, next.manifest.reports!), 'utf8'));
+        expect(row).toMatchObject(hasCounts
+            ? { status: 'unknown', lifts: { open: 0, total: 6 }, retrievedAt: later }
+            : { status: 'limited', lifts: { open: 3, total: 6 }, retrievedAt });
+        expect(next.coverage.recentReports).toBe(hasCounts ? 0 : 1);
+    });
+
     it('excludes forecasts retrieved after the collection clock from coverage', async () => {
         await publish();
         const next = options();
@@ -741,6 +786,19 @@ describe('ski conditions provider requests', () => {
         expect(result).toMatchObject({ snowfallCm: 0, maxWindKph: 0, days: [{ date: '2026-12-25', hours: 11, maxWindKph: 0 }] });
         expect(result.maxFreezingLevelM).toBeUndefined();
         expect(result.days?.[0].maxFreezingLevelM).toBeUndefined();
+    });
+
+    it('keeps the available forecast metrics when another series or unit is missing', () => {
+        const result = openMeteoForecast({
+            ...weather,
+            hourly_units: { temperature_2m: '°C' },
+            hourly: { ...weather.hourly, snowfall: undefined },
+        }, { ...area, timeZone: 'Europe/Rome' }, source.url, retrievedAt);
+        expect(result.temperatureC).toBe(-4);
+        expect(result.days?.[0]).toMatchObject({ lowC: -4, highC: -4 });
+        expect(result.snowfallCm).toBeUndefined();
+        expect(result.precipitationPct).toBeUndefined();
+        expect(result.days?.[0].snowfallCm).toBeUndefined();
     });
 
     it('keeps the rolling forecast and omits daily totals when hourly data cannot cover local midnight', () => {

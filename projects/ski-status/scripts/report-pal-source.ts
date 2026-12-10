@@ -127,7 +127,7 @@ function snowDepth(element: Element, name: string, units: ReportPalArea['units']
     return second === undefined ? toCm(first) : [toCm(first), toCm(second)];
 }
 
-function locationSnow(root: Element, resort: ReportPalArea, skiDay: string, timeZone: string, retrievedAt: string) {
+function locationSnow(root: Element, resort: ReportPalArea, timeZone: string, retrievedAt: string) {
     const [conditions] = children(root, 'currentConditions');
     const [locations] = children(conditions, 'resortLocations');
     return children(locations, 'location').flatMap(element => {
@@ -138,7 +138,7 @@ function locationSnow(root: Element, resort: ReportPalArea, skiDay: string, time
         if (resort.snowClock === 'location') {
             const measured = snowTime.safeParse(attribute(element, 'snowUpdateTime')).data;
             observedAt = measured ? drivingLocalTime(measured, timeZone) : undefined;
-            if (!observedAt || Date.parse(observedAt) > Date.parse(retrievedAt) || localSkiDate(Date.parse(observedAt), timeZone) !== skiDay) return [];
+            if (!observedAt || Date.parse(observedAt) > Date.parse(retrievedAt)) return [];
         }
         const units = resort.units;
         const values = {
@@ -193,11 +193,13 @@ export function reportPalReport(xml: string, retrievedAt: string, resort: Report
     const lifts = openCounts(items, 'lift', resort.feedName);
     const trails = openCounts(items, 'trail', resort.feedName);
     const status = feedOnly ? 'unknown' : operatingStatus(root, items, lifts, trails);
-    const feedSkiDay = localSkiDate(Date.parse(feedUpdated), timeZone);
-    const snow = locationSnow(root, resort, feedSkiDay, timeZone, retrievedAt);
+    const snow = locationSnow(root, resort, timeZone, retrievedAt);
     const base = snow.find(row => row.location === resort.snowLocation);
     const baseCm = base?.baseCm;
     const snowfallCm = base?.snow24HoursCm;
+    const summarySnowTime = base?.observedAt ?? (feedOnly ? undefined : feedUpdated);
+    const snowReportedOn = summarySnowTime && (baseCm !== undefined || snowfallCm !== undefined)
+        ? localSkiDate(Date.parse(summarySnowTime), timeZone) : undefined;
     const { reports: [report] } = reportSnapshotSchema.parse({
         version: 1, generatedAt: retrievedAt,
         reports: [{
@@ -206,7 +208,7 @@ export function reportPalReport(xml: string, retrievedAt: string, resort: Report
             baseCm, snowfallCm, snowfallHours: snowfallCm === undefined ? undefined : 24,
             snowLocation: baseCm !== undefined || snowfallCm !== undefined ? base?.location : undefined,
             snowReportedAt: base?.observedAt,
-            snowReportedOn: !feedOnly && (baseCm !== undefined || snowfallCm !== undefined) ? feedSkiDay : undefined,
+            snowReportedOn,
             snowByLocation: snow.length ? snow : undefined,
         }],
     });

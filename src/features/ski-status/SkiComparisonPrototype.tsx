@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { formatSkiStat, type SkiPassSelection, type SkiUnits } from './browse';
 import { passNames, type SkiArea } from './catalog';
 import { skiDayStatus, type Conditions } from './conditions';
@@ -41,6 +41,7 @@ interface ShortlistProps {
 }
 
 export function SkiComparisonPrototype({ areas, units, conditions, passSelection, planning, variant, onRemove, onBrowse, onExample }: ShortlistProps) {
+    const browseButton = useRef<HTMLButtonElement>(null);
     const access = (area: SkiArea) => {
         const selection = passSelection.product;
         if (selection) {
@@ -63,12 +64,15 @@ export function SkiComparisonPrototype({ areas, units, conditions, passSelection
         { label: 'Trails open / total', value: area => reportedCount(area, 'reportTrails') },
     ];
     const remove = (area: SkiArea) => <button type="button" className="ski-control" aria-label={`Remove ${area.name} from comparison`}
-        onClick={() => onRemove(area.id)}>Remove</button>;
+        onClick={() => {
+            browseButton.current?.focus({ preventScroll: true });
+            onRemove(area.id);
+        }}>Remove</button>;
 
     return <section aria-label="Selected resorts" className="ski-shortlist">
         <div className="ski-shortlist-heading">
             <h3>Selected resorts <span aria-live="polite">({areas.length}/{comparisonLimit})</span></h3>
-            <button type="button" className="ski-control" onClick={onBrowse}>Browse resorts</button>
+            <button ref={browseButton} type="button" className="ski-control" onClick={onBrowse}>Browse resorts</button>
         </div>
         {!areas.length && <div className="ski-empty">
             <p>Add resorts from Results or resort details.</p>

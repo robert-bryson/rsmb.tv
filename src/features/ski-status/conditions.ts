@@ -229,9 +229,13 @@ function selectOperations(previous: ResortReport, next: ResortReport, now: numbe
     if (wasCurrent !== isCurrent) {
         const sameSource = previous.source.url === next.source.url && previous.source.license === next.source.license
             && previous.source.exportable === next.source.exportable;
+        const sameDatedSkiDay = previous.reportedOn && previous.reportedOn === next.reportedOn &&
+            !previous.reportedAt && !next.reportedAt && previous.validThrough && next.validThrough;
+        const hasOperatingCounts = [newest.lifts, newest.trails, newest.acres].some(counts => counts?.open !== undefined);
+        const checkedOperations = (previous.reportedAt && next.reportedAt) || (sameDatedSkiDay && hasOperatingCounts);
         // A new publication may withdraw operating authority from the same source.
         const currentUpdate = sameSource && previousTime !== nextTime && Date.parse(newest.retrievedAt) <= now
-            && ((previous.reportedAt && next.reportedAt && !reportAgeLabel(newest, now))
+            && ((checkedOperations && !reportAgeLabel(newest, now))
                 || (newest.feedUpdatedAt && !newest.reportedAt && !newest.reportedOn));
         return currentUpdate ? newest : isCurrent ? next : previous;
     }
