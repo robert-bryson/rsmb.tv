@@ -3868,6 +3868,33 @@
     "lowestLiftTerminalFt": 3225
   },
   {
+    "id": "cmh-purcell",
+    "name": "CMH Purcell",
+    "aliases": [
+      "Purcell Heli-Skiing"
+    ],
+    "country": "CA",
+    "region": "BC",
+    "locality": "Golden",
+    "skiing": "heli-skiing",
+    "website": "https://www.cmhheli.com/destinations/purcell",
+    "statsUrl": "https://www.cmhheli.com/destinations/purcell",
+    "guidedTerrainAcres": 495000,
+    "trailCount": 250,
+    "trailCountQualifier": "lower-bound",
+    "statSources": [
+      {
+        "source": "https://www.cmhheli.com/destinations/purcell",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "guidedTerrainAcres",
+          "trailCount"
+        ],
+        "note": "Purcell backcountry tenure and available guided runs."
+      }
+    ]
+  },
+  {
     "id": "coffee-mill-ski-area",
     "name": "Coffee Mill Ski Area",
     "aliases": [
@@ -8652,6 +8679,30 @@
     }
   },
   {
+    "id": "la-punt-muesella",
+    "name": "Müsella – La Punt",
+    "country": "CH",
+    "locality": "La Punt Chamues-ch",
+    "website": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/muesella-childrens-ski-lift-la-punt-chamues-ch",
+    "statsUrl": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/muesella-childrens-ski-lift-la-punt-chamues-ch",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "trailCount": 2,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/muesella-childrens-ski-lift-la-punt-chamues-ch",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "trailCount"
+        ],
+        "note": "Counts the two ski slopes served by the button lift."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
+    ]
+  },
+  {
     "id": "la-thuile-espace-san-bernardo",
     "name": "La Thuile – Espace San Bernardo",
     "aliases": [
@@ -9742,6 +9793,30 @@
     "reportCheckedOn": "2026-11-21"
   },
   {
+    "id": "maloja",
+    "name": "Maloja",
+    "country": "CH",
+    "locality": "Maloja",
+    "website": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/aela-ski-lift-in-maloja",
+    "statsUrl": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "liftCount": 2,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "liftCount"
+        ],
+        "note": "The report lists Aela and the pony lift. Aela is closed for winter 2026/27."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
+    ]
+  },
+  {
     "id": "mammoth-mountain",
     "name": "Mammoth Mountain",
     "aliases": [
@@ -10240,6 +10315,36 @@
         "fields": ["acres", "baseFt", "summitFt", "verticalFt", "liftCount"],
         "note": "New issuer profile confirms 200 acres, 1,700–2,720 ft and 1,020 ft vertical and four lifts."
       }
+    ]
+  },
+  {
+    "id": "mike-wiegele-heli",
+    "name": "Mike Wiegele Helicopter Skiing",
+    "aliases": [
+      "Mike Wiegele Heli-Skiing",
+      "Blue River Heli Village"
+    ],
+    "country": "CA",
+    "region": "BC",
+    "locality": "Blue River",
+    "skiing": "heli-skiing",
+    "website": "https://www.wiegele.com/",
+    "statsUrl": "https://www.wiegele.com/sites/default/files/inline-files/MWHS%20Fact%20Sheet.pdf",
+    "guidedTerrainAcres": 1120000,
+    "trailCount": 553,
+    "statSources": [
+      {
+        "source": "https://www.wiegele.com/sites/default/files/inline-files/MWHS%20Fact%20Sheet.pdf",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "guidedTerrainAcres",
+          "trailCount"
+        ],
+        "note": "Operator fact sheet lists 1,750 square miles and 553 named runs."
+      }
+    ],
+    "additionalSources": [
+      "https://www.wiegele.com/plan-your-trip/getting-here"
     ]
   },
   {
@@ -14175,6 +14280,32 @@
     "downhillKm": 100
   },
   {
+    "id": "pontresina-languard",
+    "name": "Languard – Pontresina",
+    "country": "CH",
+    "locality": "Pontresina",
+    "website": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina",
+    "statsUrl": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "liftCount": 2,
+    "terrainParks": true,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "liftCount",
+          "terrainParks"
+        ],
+        "note": "Counts the drag and disc lifts. The operator lists a children’s snowpark."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
+    ]
+  },
+  {
     "id": "portes-du-soleil",
     "name": "Portes du Soleil",
     "aliases": [
@@ -14971,6 +15102,32 @@
     "verticalFt": 1949
   },
   {
+    "id": "s-chanf-buegls",
+    "name": "Bügls – S-chanf",
+    "country": "CH",
+    "locality": "S-chanf",
+    "website": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/buegls-ski-lift-in-s-chanf",
+    "statsUrl": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "liftCount": 1,
+    "trailCount": 1,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "liftCount",
+          "trailCount"
+        ],
+        "note": "The report lists one tow lift and one slope."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
+    ]
+  },
+  {
     "id": "saddleback",
     "name": "Saddleback",
     "aliases": [
@@ -15032,6 +15189,32 @@
         "fields": ["baseFt"],
         "note": "The ski village at the foot of the Saint Martin lifts."
       }
+    ]
+  },
+  {
+    "id": "samedan-survih",
+    "name": "Survih – Samedan",
+    "country": "CH",
+    "locality": "Samedan",
+    "website": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan",
+    "statsUrl": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "liftCount": 3,
+    "nightSkiing": true,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "liftCount",
+          "nightSkiing"
+        ],
+        "note": "Counts the main lift, pony lift, and magic carpet. The operator publishes selected night skiing dates."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
     ]
   },
   {
@@ -16343,6 +16526,36 @@
         "Advanced": 18
       }
     }
+  },
+  {
+    "id": "skyway-monte-bianco",
+    "name": "Skyway Monte Bianco",
+    "aliases": [
+      "Funivie Monte Bianco",
+      "Punta Helbronner"
+    ],
+    "country": "IT",
+    "locality": "Entrèves, Courmayeur",
+    "skiing": "freeride",
+    "website": "https://www.montebianco.com/en",
+    "statsUrl": "https://www.montebianco.com/en",
+    "lowestLiftTerminalFt": 4265,
+    "highestLiftTerminalFt": 11371,
+    "statSources": [
+      {
+        "source": "https://www.montebianco.com/en",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "lowestLiftTerminalFt",
+          "highestLiftTerminalFt"
+        ],
+        "note": "Operator gives the terminals at 1,300 m and 3,466 m."
+      }
+    ],
+    "additionalSources": [
+      "https://www.montebianco.com/en/useful-information/frequently-asked-questions",
+      "https://www.ikonpass.com/en/destinations/valle-daosta"
+    ]
   },
   {
     "id": "sleepy-hollow",
@@ -20507,6 +20720,32 @@
         "fields": ["baseFt"],
         "note": "Published elevation of the Zürs ski village."
       }
+    ]
+  },
+  {
+    "id": "zuoz-pizzet",
+    "name": "Zuoz / Pizzet",
+    "country": "CH",
+    "locality": "Zuoz",
+    "website": "https://www.engadin.ch/en/guide/holiday-resorts/zuoz/winter-bucket-list",
+    "statsUrl": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+    "reportUrl": "https://www.engadin.ch/en/reports/snowsports-report",
+    "reportCheckedOn": "2026-12-09",
+    "liftCount": 5,
+    "trailCount": 11,
+    "statSources": [
+      {
+        "source": "https://www.engadin.ch/en/reports/snowsports-report?tab=slopes",
+        "checkedOn": "2026-12-09",
+        "fields": [
+          "liftCount",
+          "trailCount"
+        ],
+        "note": "Counts five operating lift installations and the 11 entries in the official slope report."
+      }
+    ],
+    "additionalSources": [
+      "https://www.engadin.ch/en/guide/mountains-railways/operating-times-timetables/mountain-railways-operating-times-in-winter"
     ]
   }
 ]

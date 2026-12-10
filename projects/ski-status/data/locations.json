@@ -2342,6 +2342,18 @@
       "timeZone": "Europe/Rome"
     },
     {
+      "id": "cmh-purcell",
+      "coordinates": [
+        -116.93991,
+        51.30236
+      ],
+      "upstream": [
+        "https://ourairports.com/airports/CA-0767/",
+        "https://www.cmhheli.com/destinations/purcell"
+      ],
+      "timeZone": "America/Edmonton"
+    },
+    {
       "id": "coffee-mill-ski-area",
       "coordinates": [
         -92.042599,
@@ -5246,6 +5258,18 @@
       "timeZone": "Europe/Oslo"
     },
     {
+      "id": "la-punt-muesella",
+      "coordinates": [
+        9.930234,
+        46.571709
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/way/1227351076",
+        "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/muesella-childrens-ski-lift-la-punt-chamues-ch"
+      ],
+      "timeZone": "Europe/Zurich"
+    },
+    {
       "id": "la-thuile-espace-san-bernardo",
       "coordinates": [
         6.924521,
@@ -5940,6 +5964,18 @@
       "timeZone": "Europe/Warsaw"
     },
     {
+      "id": "maloja",
+      "coordinates": [
+        9.706107,
+        46.39798
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/relation/9061195",
+        "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/aela-ski-lift-in-maloja"
+      ],
+      "timeZone": "Europe/Zurich"
+    },
+    {
       "id": "mammoth-mountain",
       "coordinates": [
         -119.008844,
@@ -6255,6 +6291,18 @@
         ]
       },
       "timeZone": "America/New_York"
+    },
+    {
+      "id": "mike-wiegele-heli",
+      "coordinates": [
+        -119.30056,
+        52.11419
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/way/510233691",
+        "https://www.wiegele.com/"
+      ],
+      "timeZone": "America/Vancouver"
     },
     {
       "id": "minocqua-winter-park",
@@ -8514,6 +8562,18 @@
       "timeZone": "Europe/Rome"
     },
     {
+      "id": "pontresina-languard",
+      "coordinates": [
+        9.90876,
+        46.491292
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/relation/9061194",
+        "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina"
+      ],
+      "timeZone": "Europe/Zurich"
+    },
+    {
       "id": "portes-du-soleil",
       "coordinates": [
         6.763919,
@@ -8997,6 +9057,18 @@
       "timeZone": "Asia/Tokyo"
     },
     {
+      "id": "s-chanf-buegls",
+      "coordinates": [
+        10.001256,
+        46.615398
+      ],
+      "upstream": [
+        "https://www.skiresort.com/en/ski-resort/buegls-s-chanf/arrival-car/",
+        "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/buegls-ski-lift-in-s-chanf"
+      ],
+      "timeZone": "Europe/Zurich"
+    },
+    {
       "id": "saddleback",
       "coordinates": [
         -70.524375,
@@ -9029,6 +9101,18 @@
         "https://www.openstreetmap.org/way/24877621"
       ],
       "timeZone": "Europe/Paris"
+    },
+    {
+      "id": "samedan-survih",
+      "coordinates": [
+        9.86545,
+        46.53388
+      ],
+      "upstream": [
+        "https://www.bergbahnen.org/de/datenbank/seilbahn/3350/",
+        "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan"
+      ],
+      "timeZone": "Europe/Zurich"
     },
     {
       "id": "san-martino-rolle-pass",
@@ -9774,6 +9858,18 @@
         ]
       },
       "timeZone": "Europe/Vienna"
+    },
+    {
+      "id": "skyway-monte-bianco",
+      "coordinates": [
+        6.956237,
+        45.8158431
+      ],
+      "upstream": [
+        "https://italea.com/en/attivita/photograph-mont-blanc-from-the-skyway-cable-car/",
+        "https://www.montebianco.com/en"
+      ],
+      "timeZone": "Europe/Rome"
     },
     {
       "id": "sleepy-hollow",
@@ -12386,6 +12482,18 @@
         "https://www.openstreetmap.org/way/458106193"
       ],
       "timeZone": "Europe/Vienna"
+    },
+    {
+      "id": "zuoz-pizzet",
+      "coordinates": [
+        9.947191,
+        46.607006
+      ],
+      "upstream": [
+        "https://www.openstreetmap.org/relation/8905224",
+        "https://www.engadin.ch/en/guide/holiday-resorts/zuoz/winter-bucket-list"
+      ],
+      "timeZone": "Europe/Zurich"
     }
   ]
 }

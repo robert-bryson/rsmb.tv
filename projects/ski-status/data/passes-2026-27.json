@@ -639,6 +639,12 @@
       "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski"
     },
     {
+      "areaId": "cmh-purcell",
+      "family": "ikon",
+      "access": "discount",
+      "source": "https://www.cmhheli.com/planning/booking/ikon-passholders"
+    },
+    {
       "areaId": "coffee-mill-ski-area",
       "family": "indy",
       "access": "included",
@@ -1425,6 +1431,12 @@
       "source": "https://www.indyskipass.com/our-resorts/kvitfjell"
     },
     {
+      "areaId": "la-punt-muesella",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
+    },
+    {
       "areaId": "la-thuile-espace-san-bernardo",
       "family": "ikon",
       "access": "included",
@@ -1629,6 +1641,12 @@
       "source": "https://www.indyskipass.com/our-resorts/mala-upa"
     },
     {
+      "areaId": "maloja",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
+    },
+    {
       "areaId": "mammoth-mountain",
       "family": "ikon",
       "access": "included",
@@ -1723,6 +1741,12 @@
       "family": "indy",
       "access": "included",
       "source": "https://www.indyskipass.com/our-resorts/middlebury-snowbowl"
+    },
+    {
+      "areaId": "mike-wiegele-heli",
+      "family": "ikon",
+      "access": "discount",
+      "source": "https://www.wiegele.com/Ikon-Pass-Holders"
     },
     {
       "areaId": "minocqua-winter-park",
@@ -2319,6 +2343,12 @@
       "source": "https://www.epicpass.com/regions/europe/italy/skirama-dolomiti.aspx"
     },
     {
+      "areaId": "pontresina-languard",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
+    },
+    {
       "areaId": "portes-du-soleil",
       "family": "indy",
       "access": "included",
@@ -2433,6 +2463,12 @@
       "source": "https://www.epicpass.com/regions/japan/rusutsu-resort.aspx"
     },
     {
+      "areaId": "s-chanf-buegls",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
+    },
+    {
       "areaId": "saddleback",
       "family": "indy",
       "access": "included",
@@ -2443,6 +2479,12 @@
       "family": "epic",
       "access": "included",
       "source": "https://www.epicpass.com/regions/europe/france/les-3-vallees.aspx"
+    },
+    {
+      "areaId": "samedan-survih",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
     },
     {
       "areaId": "san-martino-rolle-pass",
@@ -2617,6 +2659,12 @@
       "family": "indy",
       "access": "included",
       "source": "https://www.indyskipass.com/our-resorts/skiwelt"
+    },
+    {
+      "areaId": "skyway-monte-bianco",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
     },
     {
       "areaId": "sleepy-hollow",
@@ -3391,6 +3439,12 @@
       "family": "epic",
       "access": "included",
       "source": "https://www.epicpass.com/regions/europe/austria/ski-arlberg.aspx"
+    },
+    {
+      "areaId": "zuoz-pizzet",
+      "family": "ikon",
+      "access": "included",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks"
     }
   ]
 }

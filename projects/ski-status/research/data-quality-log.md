@@ -2197,3 +2197,166 @@ Ski Mont Blanc’s record includes its mapped point, the operator’s 50 trails,
 The local archive contains 207 new originals, 414 icon variants, and one new trail map. The package check verified all 452 indexed runtime files. The archive check verified all 622 new files. Chromium registered all 231 new map images and verified the resort panels for eight areas. The existing local server served all 231 new icons and the Mont Blanc trail map at the correct checksums.
 
 The local manifest is `.cache/ski-status-nas/assets/manifests/20261210T042150987Z.json`. The batch snapshot is `.cache/ski-status-nas/data-quality/batch-54-20261210T042620Z`. The NAS copy is pending.
+
+## Batch 55 · 2026-12-09 · Ikon and Epic icons and roster additions
+
+Bundled 133 icons. This fills 56 Ikon gaps and 68 Epic gaps and adds icons for nine ski areas found during the roster check. The catalog now has 578 bundled area icons across 598 areas. Every included Ikon and Epic area has an icon.
+
+| Area group | Bundled before | Bundled after |
+| --- | ---: | ---: |
+| Ikon with included access | 73 of 129 | 136 of 136 |
+| Epic with included access | 30 of 98 | 98 of 98 |
+| Full catalog | 445 of 589 | 578 of 598 |
+
+Added six St. Moritz areas with their shared Ikon allowance. They are Bügls, Languard, Maloja, Müsella, Survih, and Zuoz. The Aela lift at Maloja is closed for 2026/27. The pony lift has planned operating dates. [Ikon access FAQ](https://www.ikonpass.com/en/faq/) · [Engadin winter report](https://www.engadin.ch/en/reports/snowsports-report)
+
+Added Skyway Monte Bianco as a freeride cableway. It uses the Valle d’Aosta Ikon allowance. A Skyway ride and a visit to another participating area on the same day use one day from that allowance. [Ikon access FAQ](https://www.ikonpass.com/en/faq/) · [Skyway terrain](https://www.montebianco.com/en/useful-information/frequently-asked-questions)
+
+Added CMH Purcell and Mike Wiegele Helicopter Skiing. A qualifying booking can earn credits with Ikon Pass or Ikon Base Pass. These entries use the discount access type. [Purcell booking terms](https://www.cmhheli.com/planning/booking/ikon-passholders) · [Mike Wiegele booking terms](https://www.wiegele.com/Ikon-Pass-Holders)
+
+The published Epic additions in Zillertal already have catalog points. Hochfügen and Hochzillertal share one entry. Zillertal Arena and Spieljoch have separate entries. All 14 Ikon Bonus Mountains also had catalog entries before this batch. [Epic roster](https://www.epicpass.com/) · [Epic Europe](https://www.epicpass.com/regions/europe.aspx) · [Ikon Bonus Mountains](https://www.ikonpass.com/en/bonus-mountain-program)
+
+<details>
+<summary>Verified artwork for 133 areas</summary>
+
+| Ski area | Pass | Result | Source |
+| --- | --- | --- | --- |
+| 3 Zinnen Dolomites | Ikon | Bundled the verified resort mark. | [Source](<https://www.dreizinnen.com/assets/favicons/apple-touch-icon-fe1e454cc6229affe07dfe16a4ec3133.png>) |
+| Afton Alps | Epic | Bundled the verified resort mark. | [Source](<https://www.aftonalps.com/Assets/images/sites/aftonalps/favicon.ico>) |
+| Alpe Cimbra – Folgaria / Lavarone | Epic | Bundled the verified resort mark. | [Source](<https://www.alpecimbra.it/images/1796824080/t/favicons/apple-touch-icon-76x76.png>) |
+| Alpe Lusia / San Pellegrino | Ikon | Bundled the verified resort mark. | [Source](<https://www.alpelusia.it/images/sfondo/logo_i.svg>) |
+| Alpine Valley | Epic | Bundled the verified resort mark. | [Source](<https://www.alpinevalleyohio.com/Assets/images/sites/alpinevalley/favicon.ico>) |
+| Alta Badia | Ikon | Bundled the verified resort mark. | [Source](<https://www.altabadia.org/typo3conf/ext/zeppelin_default_template/Resources/Public/Icons/apple-touch-icon-72x72-v2.png>) |
+| Alyeska Resort | Ikon | Bundled the verified resort mark. | [Source](<https://www.alyeskaresort.com/favicon.ico>) |
+| Andermatt – Gemsstock | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.andermatt-sedrun-disentis.ch/themes/andermatt/assets/iOS/Apple_Touch_Icon.png>) |
+| Andermatt – Sedrun | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.andermatt-sedrun-disentis.ch/themes/andermatt/assets/iOS/Apple_Touch_Icon.png>) |
+| APPI Resort | Ikon | Bundled the verified resort mark. | [Source](<https://www.appi.co.jp/wp-content/uploads/2023/02/cropped-appi-site-icon-usagi-1-180x180.png>) |
+| Arabba / Marmolada | Ikon | Bundled the verified resort mark. | [Source](<https://www.arabba.it/images/favicons/apple-touch-icon-76x76.png>) |
+| Arai Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://www.atpress.ne.jp/releases/419498/LL_img_419498_3.png?format=webp&ts=1736348861>) |
+| Attitash Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.attitash.com/Assets/images/sites/attitashmountain/favicon.ico>) |
+| Balme – Le Tour / Vallorcine | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.datocms-assets.com/144591/1730198391-web-app-manifest-192x192.png>) |
+| Beaver Creek Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.beavercreek.com/Assets/images/sites/beavercreek/favicon.ico>) |
+| Beidahu Ski Resort | Ikon | Bundled the verified resort mark. | [Source](<https://en.beidahu.com/favicon.ico>) |
+| Big Boulder | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.jfbb.com/Assets/images/sites/jackfrostbigboulder/favicon.ico>) |
+| Blue Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://www.skibluemt.com/wp-content/uploads/2022/08/cropped-android-chrome-512x512-1-180x180.png>) |
+| Boston Mills | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.bmbw.com/Assets/images/sites/bostonmillsbrandywine/favicon.ico>) |
+| Brandywine | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.bmbw.com/Assets/images/sites/bostonmillsbrandywine/favicon.ico>) |
+| Brévent / Flégère | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.datocms-assets.com/144591/1730198391-web-app-manifest-192x192.png>) |
+| Brides-les-Bains | Epic | Bundled the verified resort mark. | [Source](<https://www.brides-les-bains.com/wp-content/uploads/fbrfg/favicon-32x32.png?v=GvbXe7rAvM>) |
+| Bruson | Epic | Bundled the verified resort mark. | [Source](<https://woody.cloudly.space/app/dist/ot-verbier/favicon/favicon/apple-touch-icon-76x76.6bfd1de448.png>) |
+| Buck Hill | Ikon | Bundled the verified resort mark. | [Source](<https://i0.wp.com/buckhill.com/wp-content/uploads/2018/06/cropped-BH_OY_Stacked.jpg?fit=180%2C180&ssl=1>) |
+| Bügls – S-chanf | Ikon | Used the Engadin St. Moritz Mountain Pool symbol. Its terms list this ski area. | [Source](<https://booking.engadin.ch/storage/12371/2022-AGB_inkl_ENGADINcard365_PIZcard365_EN.pdf>) |
+| Caberfae Peaks | Ikon | Bundled the verified resort mark. | [Source](<https://caberfaepeaks.com/wp-content/uploads/2024/07/caberfae-logo-340x156-1-copy.png>) |
+| Camelback Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://assets.milestoneinternet.com/peregrine-hospitality-parent/392939-camelback-resort/logos/apple-touch-icon.png>) |
+| Cervino Ski Paradise | Ikon | Bundled the verified resort mark. | [Source](<https://cervinia.it/assets/img/logo-vert.svg>) |
+| Civetta | Ikon | Bundled the verified resort mark. | [Source](<https://skicivetta.com/icone/apple-touch-icon.png>) |
+| CMH Purcell | Ikon | Used the operator’s official CMH mark for its Purcell location. | [Source](<https://stories.cmhheli.com/wp-content/uploads/2025/10/cropped-cropped-CMH-HeliSki-AlternateLogo-Colour-180x180.png>) |
+| Cortina d’Ampezzo | Ikon | Bundled the verified resort mark. | [Source](<https://cortina.dolomiti.org/wp-content/uploads/2024/05/logo-cortina.png>) |
+| Courchevel | Epic | Used the symbol from the official wordmark. | [Source](<https://courchevel.com/_next/image/?url=https%3A%2F%2Fa.storyblok.com%2Ff%2F206670%2F339x96%2Fe2e061218b%2Fcourchevel-logo.png&w=375&q=75>) |
+| Courmayeur Mont Blanc | Ikon | Bundled the verified resort mark. | [Source](<https://www.courmayeur-montblanc.com/app/uploads/fbrfg/apple-touch-icon.png>) |
+| Cranmore Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://cranmore.com//local/CMRfavicon.png>) |
+| Crans-Montana Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.crans-montana.ch/FavIconSite3.svg>) |
+| Crested Butte Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.skicb.com/Assets/images/sites/crestedbutte/favicon.ico>) |
+| Crotched Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.crotchedmtn.com/Assets/images/sites/crotchedmountain/favicon.ico>) |
+| Crystal Mountain | Ikon | Bundled the verified resort mark. | [Source](<https://cdn.sanity.io/images/tk10onam/production-2025/b38894929ace0310ca093a4aa33169253b236cd3-113x110.svg>) |
+| Crystal Ridge | Ikon | Bundled the verified resort mark. | [Source](<https://crystalridge.com/themes/custom/crystal/images/favicon/apple-touch-icon.png>) |
+| Disentis 3000 | Epic | Bundled the verified resort mark. | [Source](<https://images.contenthub.dev/u5sjtnkypgsp/ae800a28e1ff2df1f91a3fc2c1111981/Design%20ohne%20Titel.png?fm=jpg&fl=progressive&fit=fill&q=45&w=220>) |
+| Folgarida-Marilleva | Epic | Used the symbol from the official wordmark. | [Source](<https://www.ski.it/ski/immagini/aree-istituzionali/logo-funiv1.png>) |
+| Galtür | Ikon | Bundled the verified resort mark. | [Source](<https://www.galtuer.com/dist/build/apple-touch-icon-180x180-leeDGRD3.png>) |
+| Giants Ridge | Ikon | Cropped the resort mark from page 1 of the Minnesota facility datasheet. | [Source](<https://mn.gov/irrrb/assets/Facility%20Datasheet%20-%20FINAL%20%28Accessible%20Version%29_tcm1047-767842.pdf>) |
+| Grands Montets | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.datocms-assets.com/144591/1730198391-web-app-manifest-192x192.png>) |
+| Grandvalira | Ikon | Bundled the verified resort mark. | [Source](<https://www.grandvalira.com/themes/custom/grandvalira/favicon/apple-touch-icon.png>) |
+| Grouse Mountain | Ikon | Bundled the verified resort mark. | [Source](<https://www.grousemountain.com/assets/grouse-logo-5c126db2d5e04c7c7ffccfede2e6dbb5cf30c3b478561a7afb3657c21b76e532.svg>) |
+| Hidden Valley Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.hiddenvalleyresort.com/Assets/images/sites/hiddenvalleypa/favicon.ico>) |
+| Hidden Valley Ski Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.hiddenvalleyski.com/Assets/images/sites/hiddenvalley/favicon.ico>) |
+| Hintertux Glacier | Epic | Bundled the verified resort mark. | [Source](<https://www.hintertuxergletscher.at/apple-touch-icon.png?v=1673956812>) |
+| Hochfügen-Hochzillertal | Epic | Bundled the verified resort mark. | [Source](<https://www.hochzillertal.com/_assets/e223a5440efb4c8eff3a2ae0e9e2a4f0/Favicon/favicon.png>) |
+| Hunter Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.huntermtn.com/Assets/images/sites/hunter/favicon.ico>) |
+| Jack Frost Mountain | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.jfbb.com/Assets/images/sites/jackfrostbigboulder/favicon.ico>) |
+| Jiminy Peak Mountain Resort | Ikon | Used the Massachusetts tourism office’s resort mark. | [Source](<https://www.visitma.com/wp-content/uploads/2025/12/skima2021-jiminy-peak-logo%402x.png>) |
+| Kappl | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.kappl-see.com/dist/build/apple-touch-icon-180x180-DQgLByjF.png>) |
+| Kitzsteinhorn / Maiskogel | Epic | Bundled the verified resort mark. | [Source](<https://www.kitzsteinhorn.at/build/images/site-icons/apple-icon-76x76.312f7cec.png>) |
+| Kronplatz / Plan de Corones | Ikon | Bundled the verified resort mark. | [Source](<https://www.kronplatz.com/build/img/fav/apple-touch-icon.png>) |
+| La Thuile – Espace San Bernardo | Ikon | Cropped the La Thuile mark from the 2026/27 Espace San Bernardo trail map. | [Source](<https://www.datocms-assets.com/212247/1793030812-larosiere-plan_des_pistes-hiver-2026_2027.pdf>) |
+| La Tzoumaz | Epic | Used the official mark shared by these ski areas. | [Source](<https://verbier4vallees.ch/static/img/favicons/apple-touch-icon-180x180.png>) |
+| Lake Songhua Resort | Ikon | Cropped the VSKI Lake Songhua mark from the operator’s trail map. | [Source](<https://www.princehotels.co.jp/syoukako/images_static/ski/coursemap.pdf>) |
+| Languard – Pontresina | Ikon | Used the Engadin St. Moritz Mountain Pool symbol. Its terms list this ski area. | [Source](<https://booking.engadin.ch/storage/12371/2022-AGB_inkl_ENGADINcard365_PIZcard365_EN.pdf>) |
+| Laurel Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.laurelmountainski.com/Assets/images/sites/laurelmountain/favicon.ico>) |
+| Lech am Arlberg | Epic | Bundled the verified resort mark. | [Source](<https://www.lechzuers.com/lechzuers/images/logos/logo.svg>) |
+| Les Houches – Saint-Gervais | Ikon | Bundled the verified resort mark. | [Source](<https://www.chamonix.com/themes/chamonix/images/icons/apple-icon-76x76.png>) |
+| Les Menuires | Epic | Bundled the verified resort mark. | [Source](<https://lesmenuires.com/apple-touch-icon.png>) |
+| Liberty Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.libertymountainresort.com/Assets/images/sites/libertymountain/favicon.ico>) |
+| Little Switzerland | Ikon | Bundled the verified resort mark. | [Source](<https://www.littleswitz.com/themes/custom/switz/images/favicon/apple-touch-icon.png>) |
+| Mad River Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.skimadriver.com/Assets/images/sites/madrivermountain/favicon.ico>) |
+| Madarao Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://www.madarao.jp/apple-touch-icon.png>) |
+| Madonna di Campiglio | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.ski.it/imgfiles/apple-touch-icon.png>) |
+| Maloja | Ikon | Used the Engadin St. Moritz Mountain Pool symbol. Its terms list this ski area. | [Source](<https://booking.engadin.ch/storage/12371/2022-AGB_inkl_ENGADINcard365_PIZcard365_EN.pdf>) |
+| Mayrhofen / Hippach | Epic | Bundled the verified resort mark. | [Source](<https://www.mayrhofner-bergbahnen.com/favicons/apple-touch-icon.png>) |
+| Megève Ski Area | Ikon | Bundled the verified resort mark. | [Source](<https://www.megeve-tourisme.fr/app/uploads/2022/03/cropped-favicon-180x180.png>) |
+| Méribel | Epic | Bundled the verified resort mark. | [Source](<https://www.meribel.net/content/uploads/cropped-cropped-FAVICON-MERIBEL_32x32-1-180x180.png>) |
+| Mike Wiegele Helicopter Skiing | Ikon | Used the heli-ski operator’s mark. | [Source](<https://www.wiegele.com/themes/custom/wiegele/images/favicon/apple-touch-icon.png>) |
+| Monte Bondone | Epic | Bundled the verified resort mark. | [Source](<https://www.skimontebondone.it/wp-content/uploads/2023/11/cropped-F-180x180.jpg>) |
+| Monterosa Ski | Ikon | Used the symbol from the official wordmark. | [Source](<https://monterosaski.eu/sites/default/files/styles/logo_testata/public/homepage/logo/18630/35813/logo_monterosa_ski_orizzontale.png?itok=FHxY5JaT>) |
+| Mount Snow | Epic | Bundled the verified resort mark. | [Source](<https://www.mountsnow.com/Assets/images/sites/mtsnow/favicon.ico>) |
+| Mt. Brighton | Epic | Bundled the verified resort mark. | [Source](<https://www.mtbrighton.com/Assets/images/sites/mtbrighton/favicon.ico>) |
+| Mt.T by Hoshino Resorts | Ikon | Bundled the verified resort mark. | [Source](<https://tanigawadake-joch.com/cms/wp-content/themes/joch/common/icon/t/apple-touch-icon.png>) |
+| Müsella – La Punt | Ikon | Used the Engadin St. Moritz Mountain Pool symbol. Its terms list this ski area. | [Source](<https://booking.engadin.ch/storage/12371/2022-AGB_inkl_ENGADINcard365_PIZcard365_EN.pdf>) |
+| Nendaz | Epic | Cropped the Nendaz mark from page 2 of the joint tourism-office document. | [Source](<https://static.mycity.travel/manage/uploads/9/66/284658/1/general-conditions-ski-safari.pdf>) |
+| Nordic Mountain | Ikon | Bundled the verified resort mark. | [Source](<https://www.nordicmountain.com/themes/custom/nordic/images/favicon/apple-touch-icon.png>) |
+| Okemo Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.okemo.com/Assets/images/sites/okemo/favicon.ico>) |
+| Orelle | Epic | Bundled the verified resort mark. | [Source](<https://www.orelle.net/build/images/logo/logo-orelle-mobile.5baa5a76.png>) |
+| Paganella Ski | Epic | Bundled the verified resort mark. | [Source](<https://www.paganella.net/files/getbyname/apple-touch-icon.png>) |
+| Paoli Peaks | Epic | Bundled the verified resort mark. | [Source](<https://www.paolipeaks.com/Assets/images/sites/paolipeaks/favicon.ico>) |
+| Pejo 3000 | Epic | Bundled the verified resort mark. | [Source](<https://www.skipejo.it/wp-content/themes/skipejo/assets/favicons/apple-icon-120x120.png>) |
+| Pinzolo | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.ski.it/imgfiles/apple-touch-icon.png>) |
+| Pontedilegno-Tonale | Epic | Bundled the verified resort mark. | [Source](<https://www.pontedilegnotonale.com/assets/favicon/Ponte%20di%20Legno%20Tonale/apple-touch-icon.png>) |
+| Rio Pusteria / Bressanone | Ikon | Bundled the verified resort mark. | [Source](<https://www.gitschberg-jochtal.com/apple-touch-icon.png>) |
+| Roundtop Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.skiroundtop.com/Assets/images/sites/roundtopmountain/favicon.ico>) |
+| Rusutsu Resort | Epic | Bundled the verified resort mark. | [Source](<https://rusutsu.com/assets/img/common/apple-touch-icon_wh.jpg>) |
+| Saint-Martin-de-Belleville | Epic | Bundled the verified resort mark. | [Source](<https://st-martin-belleville.com/stuff/img/logo.svg?v=1>) |
+| San Martino di Castrozza / Rolle Pass | Ikon | Bundled the verified resort mark. | [Source](<https://www.sanmartino.com/imgfiles/seo/apple-touch-icon.png>) |
+| Schmittenhöhe | Epic | Bundled the verified resort mark. | [Source](<https://www.schmitten.at/apple-touch-icon-180x180.png>) |
+| See | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.kappl-see.com/dist/build/apple-touch-icon-180x180-DQgLByjF.png>) |
+| Seven Springs Mountain Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.7springs.com/Assets/images/sites/sevensprings/favicon.ico>) |
+| Silvretta Montafon | Epic | Bundled the verified resort mark. | [Source](<https://www.silvretta-montafon.at/static/img/favicons/apple-touch-icon-180x180.png>) |
+| Ski Butternut | Ikon | Bundled the verified resort mark. | [Source](<https://skibutternut.com/favicon/apple-touch-icon.png?v=0.03>) |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Epic | Bundled the verified resort mark. | [Source](<https://www.saalbach.com/apple-touch-icon-152x152.png>) |
+| Skyway Monte Bianco | Ikon | Used the cableway operator’s mark. | [Source](<https://www.montebianco.com/static/img/logo.svg?1793092532>) |
+| Snow Creek | Epic | Bundled the verified resort mark. | [Source](<https://www.skisnowcreek.com/Assets/images/sites/snowcreek/favicon.ico>) |
+| Snowriver Mountain Resort – Black River Basin | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.snowriver.com/themes/custom/snowriver/images/favicon/apple-touch-icon.png>) |
+| Snowriver Mountain Resort – Jackson Creek Summit | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.snowriver.com/themes/custom/snowriver/images/favicon/apple-touch-icon.png>) |
+| Snowshoe Mountain | Ikon | Bundled the verified resort mark. | [Source](<https://blog.snowshoemtn.com/wp-content/uploads/2021/02/cropped-Snowshoe-WP-loo-180x180.jpg>) |
+| Sölden | Epic | Bundled the verified resort mark. | [Source](<https://www.soelden.com/bundles/nui/static/soelden/assets/apple-touch-icon-180x180-OiU4WzHV.png>) |
+| Spieljoch | Epic | Bundled the verified resort mark. | [Source](<https://www.spieljochbahn.at/favicons/apple-touch-icon.png>) |
+| St. Anton am Arlberg | Epic | Bundled the verified resort mark. | [Source](<https://www.stantonamarlberg.com/files/upload/c3b_b865e08afd.svg>) |
+| St. Christoph am Arlberg | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.skiarlberg.at/static/img/favicons/apple-touch-icon-180x180.png>) |
+| St. Moritz – Corvatsch | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.corvatsch-diavolezza.ch/fileadmin/assets/img/favicon/apple-touch-icon.png>) |
+| St. Moritz – Corviglia | Ikon | Used the symbol from the official wordmark. | [Source](<https://www.mountains.ch/assets/logos/header/logo_mountains_dark.svg?dpl=dpl_9CHGgp6LYcuK6SsiQhvSU2QMYWHc>) |
+| St. Moritz – Diavolezza / Lagalb | Ikon | Used the official mark shared by these ski areas. | [Source](<https://www.corvatsch-diavolezza.ch/fileadmin/assets/img/favicon/apple-touch-icon.png>) |
+| Stratton Mountain Resort | Ikon | Bundled the verified resort mark. | [Source](<https://blog.stratton.com/wp-content/uploads/2017/08/cropped-170818_favicon_512x512-270x270.jpg>) |
+| Stuben am Arlberg | Epic | Bundled the verified resort mark. | [Source](<https://www.stuben-arlberg.at/sites/default/files/favicons/favicon.svg>) |
+| Survih – Samedan | Ikon | Used the Engadin St. Moritz Mountain Pool symbol. Its terms list this ski area. | [Source](<https://booking.engadin.ch/storage/12371/2022-AGB_inkl_ENGADINcard365_PIZcard365_EN.pdf>) |
+| Telluride Ski Resort | Epic | Bundled the verified resort mark. | [Source](<https://tellurideskiresort.com/wp-content/uploads/pick_axe.png>) |
+| Thyon | Epic | Bundled the verified resort mark. | [Source](<https://woody.cloudly.space/app/dist/thyon/favicon/favicon/apple-touch-icon-76x76.d6ea94a95b.png>) |
+| Val di Fassa / Carezza | Ikon | Bundled the verified resort mark. | [Source](<https://www.fassa.com/imgfiles/apple-touch-icon.png>) |
+| Val di Fiemme / Obereggen | Ikon | Bundled the verified resort mark. | [Source](<https://www.latemar.it/wp-content/uploads/2024/10/latemar_dolomites.svg>) |
+| Val Gardena / Alpe di Siusi | Ikon | Bundled the verified resort mark. | [Source](<https://www.valgardena.it/_assets/dbd72494ce661da673f276522ca3c07e/Images/favicon/apple-touch-icon.png>) |
+| Val Thorens | Epic | Cropped the Val Thorens symbol from page 1 of the resort’s press kit. | [Source](<https://cdn.uc.assets.prezly.com/0d34168f-39ce-4603-a372-84407d6827e6/-/inline/no/Val%20Thorens%20-%20Press%20Kit%20-%202025%202026%20-%20HD.pdf>) |
+| Valle Nevado | Ikon | Bundled the verified resort mark. | [Source](<https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-6-180x180.png>) |
+| Verbier | Epic | Used the official mark shared by these ski areas. | [Source](<https://verbier4vallees.ch/static/img/favicons/apple-touch-icon-180x180.png>) |
+| Veysonnaz | Epic | Cropped the Veysonnaz mark from page 2 of the joint tourism-office document. | [Source](<https://static.mycity.travel/manage/uploads/9/66/284658/1/general-conditions-ski-safari.pdf>) |
+| Whitetail Resort | Epic | Bundled the verified resort mark. | [Source](<https://www.skiwhitetail.com/Assets/images/sites/whitetail/favicon.ico>) |
+| Wild Mountain | Ikon | Bundled the verified resort mark. | [Source](<https://wildmountain.com/images/Wild-Mountain_Logo-v2.png>) |
+| Wildcat Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.skiwildcat.com/Assets/images/sites/wildcatmountain/favicon.ico>) |
+| Wilmot Mountain | Epic | Bundled the verified resort mark. | [Source](<https://www.wilmotmountain.com/Assets/images/sites/wilmotmountain/favicon.ico>) |
+| Yunding Snow Park | Ikon | Bundled the verified resort mark. | [Source](<https://www.secretgardenresorts.com/favicon.ico>) |
+| Zermatt Matterhorn | Ikon | Bundled the verified resort mark. | [Source](<https://www.matterhornparadise.ch/static/img/favicons/apple-touch-icon-180x180.png>) |
+| Zillertal Arena | Epic | Bundled the verified resort mark. | [Source](<https://www.zillertalarena.com/favicons/apple-touch-icon.png>) |
+| Zuoz / Pizzet | Ikon | Used the official Zuoz mark from the municipality. | [Source](<https://www.zuoz.ch/typo3conf/ext/spot_website/Resources/Public/Assets/Images/Icons/apple-touch-icon.png>) |
+| Zürs am Arlberg | Epic | Used the official mark shared by these ski areas. | [Source](<https://www.skiarlberg.at/static/img/favicons/apple-touch-icon-180x180.png>) |
+
+</details>
+
+Staged 133 original files and 266 PNG variants. The archive check verified all 399 files. The release asset check verified 585 files. Chromium registered all 133 new map images and checked the Results and details icons for 15 areas. The existing app served all 133 new images at the expected checksums.
+
+The local manifests are `.cache/ski-status-nas/assets/manifests/20261210T071814876Z.json` and `.cache/ski-status-nas/assets/manifests/20261210T072618923Z.json`. The batch snapshot is `.cache/ski-status-nas/data-quality/batch-55-20261210T072933Z`. The NAS copy is pending.

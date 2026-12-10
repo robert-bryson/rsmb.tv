@@ -78,6 +78,37 @@ describe('ski-status pass products', () => {
         expect(evaluatePass(product('ikon-session-4'), kappl, now, '2026-12-11').status).toBe('excluded');
     });
 
+    it('applies the shared Ikon allowances to Skyway and the smaller Engadin ski areas', () => {
+        const full = product('ikon-pass');
+        const date = '2026-12-27';
+        const skyway = area('skyway-monte-bianco');
+        const stMoritz = ['la-punt-muesella', 'maloja', 'pontresina-languard', 's-chanf-buegls', 'samedan-survih', 'zuoz-pizzet'];
+        expect(skyway.skiing).toBe('freeride');
+        expect(evaluatePass(full, skyway, now, date)).toMatchObject({
+            status: 'included', rule: { shared: 'Valle d’Aosta', days: 7 },
+        });
+        for (const id of stMoritz) {
+            expect(evaluatePass(full, area(id), now, date)).toMatchObject({
+                status: 'included', rule: { shared: 'St. Moritz', days: 7 },
+            });
+            expect(evaluatePass(product('ikon-session-4'), area(id), now, date).status).toBe('excluded');
+        }
+    });
+
+    it('shows the heli-ski offers as booking credits and keeps them out of included Ikon access', () => {
+        const purcell = area('cmh-purcell');
+        const wiegele = area('mike-wiegele-heli');
+        const date = '2027-03-27';
+        expect(filterSkiAreas([purcell, wiegele], { passes: ['ikon'] })).toEqual([]);
+        for (const resort of [purcell, wiegele]) {
+            expect(evaluatePass(product('ikon-base'), resort, now, date)).toMatchObject({
+                status: 'discount', rule: { note: expect.stringContaining('CAD 200 per day') },
+            });
+        }
+        expect(evaluatePass(product('ikon-pass'), wiegele, now, '2027-02-25').status).toBe('outside-dates');
+        expect(evaluatePass(product('ikon-session-4'), purcell, now, date).status).toBe('excluded');
+    });
+
     it('applies the Aspen Snowmass reservation and access terms to each mountain', () => {
         const full = product('ikon-pass');
         const base = product('ikon-base');

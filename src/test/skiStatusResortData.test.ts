@@ -24,6 +24,19 @@ describe('ski-status resort data', () => {
         expect(skiResortIconCandidates('unlisted-example-area')).toEqual({ urls: [], runtime: undefined });
     });
 
+    it.each([
+        ['ikon', 'jiminy-peak-mountain-resort'],
+        ['ikon', 'lake-songhua-resort'],
+        ['epic', 'telluride-ski-resort'],
+        ['epic', 'veysonnaz'],
+    ])('provides a bundled %s icon for %s without the local archive', (family, id) => {
+        expect(skiAreas.find(area => area.id === id)?.passes).toContainEqual(expect.objectContaining({ family }));
+        const { runtime, urls } = skiResortIconCandidates(id);
+        expect(runtime).toMatch(/\/runtime\/resort-icons\/[a-f0-9]{64}\//);
+        expect(runtime).toMatch(new RegExp(`/${id}\\.png$`));
+        expect(urls).toEqual([runtime]);
+    });
+
     it('keeps one summit for multiple resorts with their own maps', () => {
         const shared = { ...peak, trailMaps: [...peak.trailMaps, { areaId: 'other-resort', source }] };
         expect(readResortPeaks([shared], [...areas, { id: 'other-resort' }])).toEqual([shared]);

@@ -127,11 +127,10 @@ If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retr
 On November 22, 2026, the catalog had 588 map points in 21 primary countries.
 The United States had 334 points. Canada had 77. Other countries had 177.
 The country filter also includes Germany through shared areas.
-There were 129 areas with Ikon access and 98 with Epic access.
-There were 297 areas with included Indy access and 34 with Mountain Collective access.
+There are 136 areas with included Ikon access and 98 with Epic access. There are 297 areas with included Indy access and 34 with Mountain Collective access.
 
-All 589 areas have at least one published statistic. The catalog has 528 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 539 areas.
-There are 336 direct Wikipedia links and 18 verified Google Maps destinations. Of 589 areas, 445 have a bundled resort icon. All 297 areas in the Indy filter have a bundled icon. The **Resort icons** map layer uses a mountain symbol when an area has no available icon. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
+All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 539 areas.
+There are 336 direct Wikipedia links and 18 verified Google Maps destinations. Of 598 areas, 578 have a bundled resort icon. Every area in the Ikon, Epic, and Indy filters has an icon. The **Resort icons** map layer uses a mountain symbol when an area has no available icon. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
@@ -302,7 +301,9 @@ A missing file, a file that exceeds its limit, or a checksum error stops the bui
 
 ### Ikon destinations
 
-The catalog covers the 26/27 Ikon destination list, including Europe, Asia, Oceania, and Chile. It uses separate points for the three NZSki areas, the three Grandvalira areas, and the five Valle d’Aosta areas. Each of the 12 Dolomiti Superski regions has one point. Search by group name, such as **Dolomiti Superski** or **SkiBig3**, to find its areas. The pass links give shared limits and product rules. [Ikon destination map](https://www.ikonpass.com/en/destinations), [Ikon access comparison](https://www.ikonpass.com/en/compare-benefits)
+The catalog covers the 26/27 Ikon destination list, including Europe, Asia, Oceania, and Chile. It uses separate points for the three NZSki areas, the three Grandvalira areas, and the nine St. Moritz areas. Each of the 12 Dolomiti Superski regions has one point. Search by group name, such as **Dolomiti Superski** or **SkiBig3**, to find its areas. The pass links give shared limits and product rules. [Ikon destination map](https://www.ikonpass.com/en/destinations), [Ikon access comparison](https://www.ikonpass.com/en/compare-benefits)
+
+The five Valle d’Aosta ski areas share their Ikon allowance with the Skyway Monte Bianco cableway. Using Skyway and another participating area on the same day uses one day from that allowance. Skyway serves unmarked, unpatrolled freeride terrain. CMH Purcell and Mike Wiegele offer credits on qualifying heli-ski trips. Their operator pages give the booking terms. [Ikon access FAQ](https://www.ikonpass.com/en/faq/), [Skyway terrain](https://www.montebianco.com/en/useful-information/frequently-asked-questions), [CMH credits](https://www.cmhheli.com/planning/booking/ikon-passholders), [Mike Wiegele credits](https://www.wiegele.com/Ikon-Pass-Holders)
 
 Ischgl / Samnaun, Galtür, Kappl, and See share seven Ikon Pass days. They share five Ikon Base days. The date filter uses each area's published winter schedule. [Ikon access at Ischgl](https://www.ikonpass.com/en/destinations/ischgl), [Ischgl / Samnaun schedule](https://www.ischgl.com/en/winter/operating-times-prices/ski-network-tickets/ikon-pass), [Galtür schedule](https://www.galtuer.com/en/bergbahnen-galtuer/winter/ski-pass-prices-silvapark), [Kappl and See schedule](https://www.see.at/en/winter/operating-times-prices/skipass-prices-see-kappl)
 

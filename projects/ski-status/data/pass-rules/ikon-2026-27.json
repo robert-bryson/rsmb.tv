@@ -1827,6 +1827,37 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "cmh-purcell",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "discount",
+      "note": "CAD 400 per day in booking credit, up to CAD 2,000. Applies to one qualifying new winter trip. Offer ends April 30, 2027.",
+      "source": "https://www.cmhheli.com/planning/booking/ikon-passholders",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "cmh-purcell",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "discount",
+      "note": "CAD 200 per day in booking credit, up to CAD 1,000. Applies to one qualifying new winter trip. Offer ends April 30, 2027.",
+      "source": "https://www.cmhheli.com/planning/booking/ikon-passholders",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "cmh-purcell",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.cmhheli.com/planning/booking/ikon-passholders",
+      "checkedOn": "2026-12-09"
+    },
+    {
       "areaId": "copper-mountain",
       "products": [
         "ikon-base"
@@ -3620,6 +3651,67 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "la-punt-muesella",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "la-punt-muesella",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "la-punt-muesella",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
       "areaId": "la-thuile-espace-san-bernardo",
       "products": [
         "ikon-base"
@@ -4226,6 +4318,67 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "maloja",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "maloja",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "maloja",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
       "areaId": "mammoth-mountain",
       "products": [
         "ikon-base"
@@ -4363,6 +4516,46 @@
       "access": "excluded",
       "source": "https://www.ikonpass.com/en/shop-passes/ikon-session-pass",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "mike-wiegele-heli",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "discount",
+      "validDates": [
+        [
+          "2026-12-05",
+          "2027-01-16"
+        ],
+        [
+          "2027-03-27",
+          "2027-04-03"
+        ]
+      ],
+      "note": "CAD 400 per day in booking credit, up to CAD 2,000. The first date range applies to new guests on select packages. The March date range also applies to returning guests.",
+      "source": "https://www.wiegele.com/Ikon-Pass-Holders",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "mike-wiegele-heli",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "discount",
+      "validDates": [
+        [
+          "2026-12-05",
+          "2027-01-16"
+        ],
+        [
+          "2027-03-27",
+          "2027-04-03"
+        ]
+      ],
+      "note": "CAD 200 per day in booking credit, up to CAD 1,000. The first date range applies to new guests on select packages. The March date range also applies to returning guests.",
+      "source": "https://www.wiegele.com/Ikon-Pass-Holders",
+      "checkedOn": "2026-12-09"
     },
     {
       "areaId": "mona-yongpyong",
@@ -5535,6 +5728,67 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "pontresina-languard",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "pontresina-languard",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "pontresina-languard",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
       "areaId": "red-mountain-resort",
       "products": [
         "ikon-base"
@@ -5754,6 +6008,128 @@
       "access": "excluded",
       "source": "https://www.ikonpass.com/en/shop-passes/ikon-session-pass",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "s-chanf-buegls",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "s-chanf-buegls",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "s-chanf-buegls",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "samedan-survih",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "samedan-survih",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "samedan-survih",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
     },
     {
       "areaId": "san-martino-rolle-pass",
@@ -6219,6 +6595,58 @@
       "note": "Show your Ikon Pass at the ticket window.",
       "source": "https://www.ikonpass.com/en/bonus-mountain-program",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "skyway-monte-bianco",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-11-01",
+          "2027-05-31"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "Valle d’Aosta",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09",
+      "note": "Skyway uses the shared Valle d’Aosta allowance. Visiting another participating area on the same day uses one day in total. The cableway serves unpatrolled off-piste terrain."
+    },
+    {
+      "areaId": "skyway-monte-bianco",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-11-01",
+          "2027-05-31"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "Valle d’Aosta",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09",
+      "note": "Skyway uses the shared Valle d’Aosta allowance. Visiting another participating area on the same day uses one day in total. The cableway serves unpatrolled off-piste terrain."
     },
     {
       "areaId": "snow-summit",
@@ -8539,6 +8967,67 @@
       "access": "excluded",
       "source": "https://www.ikonpass.com/en/shop-passes/ikon-session-pass",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "zuoz-pizzet",
+      "products": [
+        "ikon-base"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 5,
+      "shared": "St. Moritz",
+      "blackouts": [
+        [
+          "2026-12-26",
+          "2026-12-30"
+        ],
+        [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        [
+          "2027-02-13",
+          "2027-02-14"
+        ]
+      ],
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "zuoz-pizzet",
+      "products": [
+        "ikon-pass"
+      ],
+      "access": "included",
+      "validDates": [
+        [
+          "2026-09-01",
+          "2027-06-30"
+        ]
+      ],
+      "reservation": "check",
+      "days": 7,
+      "shared": "St. Moritz",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "areaId": "zuoz-pizzet",
+      "products": [
+        "ikon-session-2",
+        "ikon-session-3",
+        "ikon-session-4"
+      ],
+      "access": "excluded",
+      "source": "https://www.ikonpass.com/en/faq?faq_category=discounts%20%26%20perks",
+      "checkedOn": "2026-12-09"
     }
   ]
 }
