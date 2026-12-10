@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { expect, test, type JSHandle, type Locator, type Page, type Response, type Route } from '@playwright/test';
+import { expect, test, type JSHandle, type Locator, type Page, type Response } from '@playwright/test';
 import type { GeoJSONSource, Map as MapLibreMap, MapGeoJSONFeature, MapSourceDataEvent, StyleSpecification } from 'maplibre-gl';
 import sharp from 'sharp';
 import packageMetadata from '../../package.json' with { type: 'json' };
@@ -27,7 +27,6 @@ const hasIcons = hasSkiAsset('runtime/pass-icons/ikon.png');
 const trailMapPeakLayer = 'ski-trail-map-peaks';
 const nearbyPeakLayer = 'ski-nearby-peaks';
 let fixtureIcon: Promise<Buffer> | undefined;
-let fixtureTerrain: Promise<Buffer> | undefined;
 const baseStyle: StyleSpecification = {
     version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#171b24' } }],
 };
@@ -37,28 +36,9 @@ type ReviewWindow = Window & {
     resortIconRequestStates?: Set<string>;
 };
 
-async function serveFixtureTerrain(route: Route) {
-    fixtureTerrain ??= readFile(new URL('../fixtures/ski-status/terrain.pmtiles', import.meta.url));
-    const archive = await fixtureTerrain;
-    const contentType = 'application/octet-stream';
-    const range = route.request().headers().range;
-    if (!range) return route.fulfill({ body: archive, contentType });
-    const match = /^bytes=(\d+)-(\d+)$/.exec(range);
-    if (!match || Number(match[1]) >= archive.length || Number(match[1]) > Number(match[2])) {
-        return route.fulfill({ status: 416, headers: { 'content-range': `bytes */${archive.length}` } });
-    }
-    const start = Number(match[1]);
-    const end = Math.min(Number(match[2]), archive.length - 1);
-    return route.fulfill({
-        status: 206, contentType, body: archive.subarray(start, end + 1),
-        headers: { 'content-range': `bytes ${start}-${end}/${archive.length}` },
-    });
-}
-
 async function prepare(page: Page, style: StyleSpecification | null = baseStyle) {
     await page.route('https://**/*', route => route.abort());
     await page.route(url => url.pathname === skiArchiveIndexUrl, route => route.fulfill({ json: [] }));
-    if (!hasTerrain) await page.route(url => url.pathname === skiAssetUrl(skiTerrainAsset), serveFixtureTerrain);
     if (!hasIcons) {
         // Keep the UI tests independent of the NAS in CI.
         await page.route(/\/data\/ski-status\/assets\/runtime\/(?:resort-icons|pass-icons)\//, async route => {
@@ -375,7 +355,14 @@ test('opens map source credits and data downloads from the attribution button', 
         }
         const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
         expect(download.suggestedFilename()).toBe(filename);
-        expect(await download.failure()).toBeNull();
+        expect(await download.failure(), `${filename} download`).toBeNull();
+        if (label === 'Terrain data') {
+            const expected = hasTerrain
+                ? await readSkiAsset(skiAssetsRoot(), skiTerrainAsset)
+                : await readFile(new URL('../fixtures/ski-status/terrain.pmtiles', import.meta.url));
+            const archive = await readFile(await download.path());
+            expect(expected?.equals(archive), 'Downloaded PMTiles bytes match the archive').toBe(true);
+        }
     }
     await catalog.press('Escape');
     await expect(catalog).toBeHidden();

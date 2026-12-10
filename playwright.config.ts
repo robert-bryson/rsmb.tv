@@ -42,7 +42,7 @@ export default defineConfig({
             VITE_SKI_CONDITIONS_LOCAL: '0',
             VITE_SKI_DRIVING_LOCAL: '0',
         },
-        command: `npm run build-flights && npx vite --host 127.0.0.1 --port ${port} --strictPort`,
+        command: `npm run build-flights && npx vite --config scripts/playwright-vite.config.ts --host 127.0.0.1 --port ${port} --strictPort`,
         url: baseURL,
         reuseExistingServer: false,
         timeout: 120_000,

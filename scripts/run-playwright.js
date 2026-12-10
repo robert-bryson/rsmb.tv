@@ -91,7 +91,9 @@ async function main() {
         return;
     }
 
-    const vite = spawn(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+    const vite = spawn(process.execPath, [
+        viteBin, '--config', 'scripts/playwright-vite.config.ts', '--host', '127.0.0.1', '--port', String(port), '--strictPort',
+    ], {
         stdio: ['ignore', 'pipe', 'pipe'],
         env: {
             ...process.env,
