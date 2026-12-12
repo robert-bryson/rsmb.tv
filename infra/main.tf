@@ -74,14 +74,7 @@ resource "aws_amplify_branch" "release_preview" {
   enable_auto_build = false
 }
 
-# Dev branch
-resource "aws_amplify_branch" "dev" {
-  app_id      = aws_amplify_app.rsmbtv.id
-  branch_name = "dev"
-  stage       = "DEVELOPMENT"
-}
-
-# Custom domain (www + dev only; apex redirect handled by CloudFront)
+# Custom domain (www only; apex redirect handled by CloudFront)
 resource "aws_amplify_domain_association" "rsmbtv" {
   app_id      = aws_amplify_app.rsmbtv.id
   domain_name = var.domain_name
@@ -94,12 +87,6 @@ resource "aws_amplify_domain_association" "rsmbtv" {
   sub_domain {
     branch_name = aws_amplify_branch.main.branch_name
     prefix      = "www"
-  }
-
-  # dev.rsmb.tv → dev branch
-  sub_domain {
-    branch_name = aws_amplify_branch.dev.branch_name
-    prefix      = "dev"
   }
 }
 
