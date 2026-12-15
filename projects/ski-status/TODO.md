@@ -4,24 +4,61 @@ Use the project guide for procedures. Read the dated reviews for test results. [
 
 ## Release checks
 
-Describe the first release as a resort catalog with terrain and forecasts.
-In **Ski today**, show how many resorts in the current search have a report.
-Keep official conditions links available for named resorts.
+**Hold production until the remaining release checks pass.** Release the resort catalog, terrain and forecasts first.
+Show the scope of current operating reports in **Ski today**. Keep official conditions links available for named resorts.
+[December 15 review and reproductions](../../docs/reviews/2026-12-15-ski-status-release-readiness.md)
+
+| Order | Work | Decision |
+| --- | --- | --- |
+| 1 | [Local fixes](#local-fixes) | Local regressions passed. Repeat the affected checks if the candidate changes. |
+| 2 | [Candidate checks](#candidate-checks) | Test one candidate with its final assets. Complete the phone check before merge. |
+| 3 | [Hosted preview](#hosted-preview) | A push to `main` can start production automatically after validation. The workflow has no manual pause. |
+| 4 | [Hosted data feeds](#hosted-data-feeds) | Verify the deployed site and conditions publication. Keep live driving coverage separate. |
+
+### Local fixes
+
+The [December 15 candidate checks](../../docs/reviews/2026-12-15-ski-status-candidate.md) cover navigation, site search, report monitoring and catalog corrections.
+The release build passed with local files and an isolated HTTPS mirror. Keep the verified NAS copy in local staging.
+
+### Candidate checks
+
+- [ ] **Verify the public mirror.** Copy the 20 new icons and terrain archive to the [HTTPS mirror](readme.md#release-assets).
+  Keep previous checksum folders. Build with an empty asset directory and the public `SKI_ASSETS_BASE_URL`.
+  Verify all 605 checksums. Retain the staged files until the NAS copy is available and verified.
+- [ ] **Verify the branch revision.** Match the [Sync Ski Status](../../.github/workflows/sync-ski-status.yml) dry run to the candidate commit.
+  Check `ski-conditions-run` for accepted resort summaries and fresh forecasts. Repeat this check after any revision change.
+- [ ] **Check a physical phone.** Serve the production bundle from the candidate. Find a resort with a missing or expired report.
+  Open **All resorts**, **Official conditions** and **Getting there**. Close details and return to the map.
+  Confirm that the controls remain reachable. Record the device, browser, revision and result with the [discovery checks](readme.md#release-checks).
 
 ### Hosted preview
 
-- [ ] Copy the versioned runtime files to the HTTPS mirror. Set `SKI_ASSETS_BASE_URL` in Amplify. [Release assets](readme.md#release-assets)
-- [ ] Apply the PMTiles rewrite in Amplify. Build the candidate revision. [Preview setup](../../docs/release-validation.md#ski-status-build-assets)
-- [ ] Confirm that the ski-status tests pass in Chromium and WebKit.
-- [ ] Run the validator on the hosted preview. Match the report to the candidate revision and Amplify job. Check the terrain byte ranges and the Heavenly tooltips. [Release checks](readme.md#release-checks)
-- [ ] On a phone, search for a resort with a missing or expired report. Check **All resorts**, **Official conditions**, and **Getting there**.
+- [ ] **Before merge**, confirm that the [pull request checks](../../.github/workflows/ci.yml) pass, including `ci` and `mail-dns`.
+  Repeat affected checks if the candidate changes. Record the current production revision for recovery.
+- [ ] **On the push to main**, follow the [automated release](../../scripts/release-amplify.js).
+  Verify the `release-validation` report against the resulting `main` commit and Amplify `previewJobId`.
+  Require a matching archive checksum and valid HTTP 206 byte ranges. Confirm that `skiTerrainRanges` exceeds zero.
+  Check the Heavenly Gondola and Cloud 9 tooltips.
+  The [release proof](../../docs/release-validation.md#release-proof) must match that revision and job and be at most 24 hours old.
+  If validation fails, keep the previous deployment. Correct the failure and rerun the gated workflow.
 
 ### Hosted data feeds
 
-- [ ] Run **Sync Ski Status** on `main`. Check the resort poll counts and the active and previous manifests. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-status-sync)
-- [ ] With no verified road report, check that **Getting there** shows the status. Check the official road link where available.
-- [ ] After a successful road sync, check the provider status in **Driving coverage**. Simulate a failed refresh. Check that retained bulletins show **Last reported**. [Rollout checks](driving-map-plan.md#implementation-order-and-acceptance-checks)
-- [ ] Before you announce live road reports, run **Sync Ski Driving** on `main`. Verify the public manifest and snapshots. [OIDC procedure](../../docs/github-actions-oidc.md#enable-ski-driving-sync)
+- [ ] **Confirm the catalog release.** Match production `deployment.json` to the released commit and production job.
+  Repeat the named search and terrain checks. Run [**Sync Ski Status** on main](../../docs/github-actions-oidc.md#enable-ski-status-sync) with publication enabled.
+  Compare the public `catalogRevision` with the candidate digest. Check the summary counts, current reports and fresh forecasts against configured locations.
+  At least one resort summary must succeed. More than half of the configured bases must have fresh forecasts.
+  Run `node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts`. Verify the previous manifest and the next scheduled check.
+  Record both job IDs, validation evidence and coverage in a dated review before announcing availability.
+- [ ] **Enable live driving separately.** Deploy the scoped role for the [driving jobs](../../.github/workflows/sync-ski-driving.yml).
+  Set `AWS_SKI_DRIVING_SYNC_ROLE_ARN` to the deployed role. Run [**Sync Ski Driving** on main](../../docs/github-actions-oidc.md#enable-ski-driving-sync).
+  If the manifest still fails, check publication in storage and delivery through the public origin separately.
+  Verify the public manifest and each report and camera checksum. Confirm provider times in **Driving coverage**.
+  Simulate a failed refresh with fixtures. Retained bulletins must show **Last reported**. Verify [recovery on the next refresh](driving-map-plan.md#implementation-order-and-acceptance-checks).
+
+**Recovery.** For a bad conditions publication, use the [previous manifest procedure](readme.md#restore-a-previous-manifest) and repeat verification.
+For a site regression, revert the faulty change through the same release workflow. Keep the old asset paths available.
+The catalog can launch with unavailable road reports after the fallback passes. Announce live coverage only for verified providers.
 
 ## Driving map
 
@@ -41,14 +78,13 @@ Lake Louise and Banff Sunshine matched the operator reports in the last spot che
 
 ## Catalog and visitor data
 
-Start with the latest batch checkpoint. Check the recorded retry dates. [Coverage counts](readme.md#catalog), [Data quality log](research/data-quality-log.md)
+Start with the latest batch checkpoint. Check the recorded retry dates. [Coverage counts](readme.md#catalog), [Acreage review queue](research/data-quality-queue.md), [Data quality log](research/data-quality-log.md)
 
 ### Area records
 
 - [ ] Complete the largest downhill areas first. Fill the six comparison fields. Record units, scope, source, and check date. [Batch order](.agents/skills/ski-status-data-quality/SKILL.md#choose-a-batch), [Catalog coverage](readme.md#catalog)
 - [ ] Verify official conditions links for areas without a report. Check that each link covers the area. [Catalog](readme.md#catalog)
 - [ ] Verify the remaining Indy product rules. Record exceptions, blackout dates, and reservation rules. [Pass rules](readme.md#pass-access-by-product-and-date), [Batch log](research/data-quality-log.md)
-- [ ] Verify the endpoints of a lift-served descent at Amihari Onsen. Use them to record vertical. [Measurement rules](readme.md#comparable-mountain-statistics)
 - [ ] Review North American candidates by region. Record each decision and source. Update the regional counts. [Candidate log](research/north-america-2026-11-16.csv), [Regional counts](research/north-america-2026-11-16-summary.csv)
 - [ ] Verify Wikipedia articles for the exact ski area. [Catalog](readme.md#catalog)
 

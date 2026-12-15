@@ -708,17 +708,18 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         const dismissOutsideMap = (event: Event) => {
             if (event.target instanceof Node && !region.contains(event.target)) setLayersOpen(false);
         };
-        // WebKit can move focus to the enclosing map region when a layer is clicked.
+        // Let the map's own controls handle Escape first. Focus can also move
+        // to the enclosing region in WebKit or to its Resort details button.
         const dismissFromRegion = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape' || event.target !== region) return;
+            if (event.key !== 'Escape' || event.defaultPrevented || !(event.target instanceof Node) || !region.contains(event.target)) return;
             event.preventDefault();
             closeLayers();
         };
-        region.addEventListener('keydown', dismissFromRegion);
+        document.addEventListener('keydown', dismissFromRegion);
         document.addEventListener('pointerdown', dismissOutsideMap);
         document.addEventListener('focusin', dismissOutsideMap);
         return () => {
-            region.removeEventListener('keydown', dismissFromRegion);
+            document.removeEventListener('keydown', dismissFromRegion);
             document.removeEventListener('pointerdown', dismissOutsideMap);
             document.removeEventListener('focusin', dismissOutsideMap);
         };

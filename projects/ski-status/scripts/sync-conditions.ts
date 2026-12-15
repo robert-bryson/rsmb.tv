@@ -66,8 +66,8 @@ try {
             },
         },
         onRun: details => { run = details; },
-        fetchReport: (area, previous) => {
-            if ('sourceId' in area) return fetchOpenDataHubReport(area, previous);
+        fetchReport: (area, previous, record) => {
+            if ('sourceId' in area) return fetchOpenDataHubReport(area, previous, console.warn, record);
             if ('feed' in area) return fetchSkiBig3Report(area);
             if ('station' in area) return fetchSnotelReport(area);
             if ('location' in area) return fetchLakeLouiseReport();

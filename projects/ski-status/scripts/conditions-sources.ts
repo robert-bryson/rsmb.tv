@@ -157,7 +157,11 @@ export function dolomitiTerrainReport(payload: unknown, regionId: string, url: s
     };
 }
 
-export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortReport, warn = console.warn): Promise<ResortReport> {
+export type TerrainPolls = { summary?: 'accepted' | 'rejected'; terrain: 'accepted' | 'rejected' };
+
+export async function fetchOpenDataHubReport(
+    area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void,
+): Promise<ResortReport> {
     const url = new URL('https://tourism.api.opendatahub.com/v1/Weather/SnowReport');
     if (area.sourceId) url.search = new URLSearchParams({ lang: 'de', skiareaid: area.sourceId, pagesize: '5' }).toString();
     const details = new URL('https://tourism.api.opendatahub.com/v1/ODHActivityPoi');
@@ -169,6 +173,10 @@ export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortR
         area.sourceId ? fetchJson(url, openDataHubHeaders).then(payload => openDataHubReport(payload, area, url.href, new Date().toISOString())) : undefined,
         fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())),
     ]);
+    record?.({
+        summary: area.sourceId ? (summary.status === 'fulfilled' && summary.value ? 'accepted' : 'rejected') : undefined,
+        terrain: inventory.status === 'fulfilled' ? 'accepted' : 'rejected',
+    });
     if (summary.status === 'fulfilled' && summary.value) {
         if (inventory.status === 'fulfilled') return { ...summary.value, terrain: inventory.value };
         warn(`Terrain source for ${area.areaId}: ${String(inventory.reason)}`);

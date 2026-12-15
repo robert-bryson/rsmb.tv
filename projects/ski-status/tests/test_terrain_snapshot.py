@@ -3,15 +3,79 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import sqlite3
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, Mock, patch
 
 
 script = Path(__file__).resolve().parents[1] / 'scripts' / 'build-resort-terrain.py'
 spec = spec_from_file_location('build_resort_terrain', script)
 terrain = module_from_spec(spec)
 spec.loader.exec_module(terrain)
+
+
+class TerrainAreaMatchingTest(unittest.TestCase):
+    def test_matches_explicit_cross_border_sectors_with_a_shared_directory_id(self):
+        def feature(identifier, relation):
+            fields = {
+                'feature_id': identifier, 'status': 'operating', 'country_codes': 'FR;IT',
+                'activities': 'downhill', 'sources': json.dumps([
+                    {'type': 'openstreetmap', 'id': f'relation/{relation}'},
+                    {'type': 'skimap.org', 'id': '762'},
+                ]),
+            }
+            point = MagicMock()
+            point.__getitem__.side_effect = fields.__getitem__
+            return point
+
+        db = Mock()
+        db.GetLayerByName.side_effect = {
+            terrain.AREA_POINTS: [feature('italian-sector', 5752851), feature('french-sector', 5752780)],
+            terrain.AREA_FOOTPRINTS: Mock(),
+        }.__getitem__
+        areas = {'network': {'id': 'network', 'country': 'IT', 'otherCountries': ['FR']}}
+        location = {
+            'id': 'network', 'coordinates': [6.924521, 45.694979],
+            'upstream': ['https://www.skimap.org/SkiAreas/view/762'],
+            'terrainSources': ['https://www.openstreetmap.org/relation/5752851',
+                               'https://www.openstreetmap.org/relation/5752780'],
+        }
+        with patch.dict(sys.modules, {'osgeo': SimpleNamespace(ogr=Mock())}):
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {
+                'italian-sector': {'network'}, 'french-sector': {'network'},
+            })
+            location['terrainSources'][1] = 'https://www.openstreetmap.org/relation/12'
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {})
+
+    def test_matches_an_explicit_openskimap_object_only_in_its_activity_and_country(self):
+        object_id = '4df3a223-96ea-5f69-bc2c-57fc1ad9c65c'
+        fields = {
+            'feature_id': object_id, 'status': 'operating', 'country_codes': 'CA',
+            'activities': 'nordic', 'sources': '[]',
+        }
+        point = MagicMock()
+        point.__getitem__.side_effect = fields.__getitem__
+        db = Mock()
+        db.GetLayerByName.side_effect = {
+            terrain.AREA_POINTS: [point], terrain.AREA_FOOTPRINTS: Mock(),
+        }.__getitem__
+        area = {'id': 'nordic-club', 'country': 'CA', 'skiing': 'cross-country'}
+        areas = {area['id']: area}
+        location = {
+            'id': area['id'], 'coordinates': [-116.00693, 49.6823], 'upstream': [],
+            'terrainSources': [f'https://openskimap.org/?obj={object_id}'],
+        }
+        with patch.dict(sys.modules, {'osgeo': SimpleNamespace(ogr=Mock())}):
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {object_id: {'nordic-club'}})
+            area['skiing'] = 'downhill'
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {})
+            area.update(skiing='cross-country', country='US')
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {})
+            area['country'] = 'CA'
+            location['terrainSources'] = ['https://openskimap.org/?obj=missing']
+            self.assertEqual(terrain.find_areas(db, areas, [location]), {})
 
 
 class TerrainSnapshotTest(unittest.TestCase):
@@ -34,6 +98,10 @@ class TerrainSnapshotTest(unittest.TestCase):
 
     def test_accepts_matching_snapshot(self):
         terrain.validate_snapshot(self.path, self.metadata)
+
+    def test_parses_cross_border_country_codes_and_activity_lists(self):
+        self.assertEqual(terrain.values('FR; IT'), {'FR', 'IT'})
+        self.assertEqual(terrain.values('downhill,nordic'), {'downhill', 'nordic'})
 
     def test_rejects_incomplete_download(self):
         self.metadata['files']['geoPackage'] += 1024
@@ -72,6 +140,7 @@ class TerrainSnapshotTest(unittest.TestCase):
 
     def test_counts_unique_operating_trail_names_in_the_matching_area_and_snapshot(self):
         area_id, neighboring_id = '1' * 40, '2' * 40
+        nordic_id = '4df3a223-96ea-5f69-bc2c-57fc1ad9c65c'
         with closing(sqlite3.connect(self.path)) as db, db:
             for layer in terrain.FEATURE_LAYERS['runs']:
                 db.execute(f'DROP TABLE "{layer}"')
@@ -81,6 +150,7 @@ class TerrainSnapshotTest(unittest.TestCase):
                 ('East Run Extension', 'downhill', neighboring_id, 'operating'),
                 ('  east   run  ', 'downhill', area_id, 'operating'),
                 ('Forêt Loop', 'nordic', area_id, 'operating'),
+                ('Club Loop', 'nordic', nordic_id, 'operating'),
                 ('Old Run', 'downhill', area_id, 'abandoned'),
             ])
             db.executemany('INSERT INTO runs_multipolygon VALUES (?, ?, ?, ?)', [
@@ -90,13 +160,16 @@ class TerrainSnapshotTest(unittest.TestCase):
 
         build_time = self.metadata['run']['finishedAt']
         mapped = {'source': f'https://openskimap.org/?obj={area_id}', 'downhillKm': 2, 'nordicKm': 3}
-        locations = {'buildTime': build_time, 'locations': [{'mappedTerrain': mapped}]}
+        nordic = {'source': f'https://openskimap.org/?obj={nordic_id}', 'nordicKm': 5, 'namedNordicTrails': 2}
+        locations = {'buildTime': build_time, 'locations': [{'mappedTerrain': mapped}, {'mappedTerrain': nordic}]}
 
         self.assertFalse(terrain.add_mapped_trail_counts(self.path, locations, '2026-11-15T02:00:00Z'))
         self.assertNotIn('namedDownhillRuns', mapped)
+        self.assertEqual(nordic['namedNordicTrails'], 2)
         self.assertTrue(terrain.add_mapped_trail_counts(self.path, locations, build_time))
         self.assertEqual(mapped['namedDownhillRuns'], 1)
         self.assertEqual(mapped['namedNordicTrails'], 1)
+        self.assertEqual(nordic['namedNordicTrails'], 1)
         self.assertFalse(terrain.add_mapped_trail_counts(self.path, locations, build_time))
 
 

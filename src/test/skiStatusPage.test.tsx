@@ -185,13 +185,51 @@ it('keeps a named closure accessible and counts it as coverage in Ski today', as
     expect(results.getByRole('link', { name: 'Check official conditions' })).toBeVisible();
 });
 
+it('shows the seasonal exception and the verified basis for difficulty percentages', async () => {
+    const renderDetails = (area: string) => render(<MemoryRouter initialEntries={[`/projects/ski-status/map?status=all&view=results&area=${area}`]}>
+        <SkiStatus />
+    </MemoryRouter>);
+    const snowstar = renderDetails('snowstar');
+    expect(await within(screen.getByRole('region', { name: 'Conditions summary' })).findByText('Tubing only · 2026/27')).toBeVisible();
+    snowstar.unmount();
+    renderDetails('mont-sainte-anne');
+    expect(await screen.findByText(/difficulty.*by trails/i)).toBeVisible();
+    for (const percentage of ['21%', '46%', '20%', '13%']) expect(screen.getByText(percentage)).toBeVisible();
+});
+
+it('explains missing Indy Base evidence without offering unverified access', async () => {
+    const show = (query: string) => render(<MemoryRouter initialEntries={[
+        `/projects/ski-status/map?view=results&status=all&pass=indy&product=indy-base&skiDate=2026-12-25&q=${query}`,
+    ]}><SkiStatus /></MemoryRouter>);
+    const whitePass = show('White+Pass');
+    expect(await screen.findByText('0 ski areas')).toBeVisible();
+    expect(screen.getByText(/Access unverified for 1 resort/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Check White Pass Ski Area' }))
+        .toHaveAttribute('href', 'https://www.indyskipass.com/our-resorts/white-pass');
+    whitePass.unmount();
+    show('Eagle+Point');
+    expect(await screen.findByText('0 ski areas')).toBeVisible();
+    expect(screen.queryByText(/Access unverified/)).toBeNull();
+});
+
+it('offers all matching resorts on the phone map when California has no reports', async () => {
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=map&q=California']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    expect(screen.getByText('0 of 20 areas have current operating reports')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Browse all 20 resorts' }));
+    expect(screen.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+    expect(screen.getByText('20 ski areas')).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Ski area list' })).toBeVisible();
+});
+
 it('offers the catalog view when a broad search has no confirmed skiing', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-12-25T20:00:00Z'));
     await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=results&q=new+hampshire']}>
         <SkiStatus />
     </MemoryRouter>); });
-    const browse = screen.getByRole('button', { name: /^Browse matching resorts \([2-9]\d*\)|^Browse matching resorts \(1\d+\)/ });
+    const browse = screen.getByRole('button', { name: /^Browse all \d+ resorts$/ });
     expect(browse).toBeVisible();
     await act(async () => fireEvent.click(browse));
     expect(screen.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();

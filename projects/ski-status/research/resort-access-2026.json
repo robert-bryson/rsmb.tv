@@ -511,6 +511,18 @@
         "source": "https://www.thredbo.com.au/weather/snow-cams/",
         "checkedOn": "2026-11-21"
       }
+    },
+    "valle-nevado": {
+      "checkedOn": "2026-12-14",
+      "trailMaps": [
+        {
+          "coverage": "Valle Nevado runs, lifts, ski-area boundary and visitor facilities",
+          "assetUrl": "https://www.vallenevado.com/wp-content/uploads/2026/05/3MAPA_compressed.pdf",
+          "season": "2026",
+          "source": "https://www.vallenevado.com/es/montana/mapas/invierno/",
+          "checkedOn": "2026-12-14"
+        }
+      ]
     }
   }
 }

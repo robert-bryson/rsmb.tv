@@ -1,9 +1,10 @@
 import { useId, useState } from 'react';
-import { drivingDistanceMeters, drivingPoint, drivingProviderNames, type DrivingPoint, type DrivingProvider } from '../../../shared/skiDriving';
+import { drivingDistanceMeters, drivingPoint, type DrivingPoint, type DrivingProvider } from '../../../shared/skiDriving';
 import { drivingAreaProviders, drivingProviderSources, type DrivingApproach, type DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import type { SkiUnits } from './browse';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
 import { DrivingArrivalDetails, DrivingCameraDetails, DrivingLink, DrivingReport, DrivingTime } from './SkiDrivingContent';
+import { AgencyRoadLink, SkiDrivingNotice } from './SkiDrivingNotice';
 import { drivingApproachReports, drivingDirections, drivingProviderZones, nearestDrivingCameras, roadReportState } from './drivingView';
 import { skiResortAccess } from './resortAccessData';
 import type { SkiDriving } from './useSkiDriving';
@@ -15,10 +16,6 @@ const roadReportMessages = {
     unavailable: 'Live road reports unavailable. Check the agency for current conditions.',
     unconfigured: 'This corridor has official road links only.',
 };
-
-function AgencyRoadLink({ provider }: { provider: DrivingProvider }) {
-    return <DrivingLink href={drivingProviderSources[provider]}>{drivingProviderNames[provider]} road information</DrivingLink>;
-}
 
 function RoadReports({ data, area, approach, provider }: { data: SkiDriving; area: SkiArea; approach: DrivingApproach; provider: DrivingProvider }) {
     const { exact, nearby } = drivingApproachReports(data, area.id, skiAreaMapPoint(area), approach);
@@ -96,12 +93,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
     const approachSelect = useId();
     const { catalog } = data;
     const provider = drivingAreaProviders[area.id];
-    if (!catalog) return <>
-        <p role="status" className="ski-driving-note">
-            {data.catalogFailed ? 'Driving information unavailable.' : 'Loading driving information…'}
-        </p>
-        {provider && <p className="ski-driving-note"><AgencyRoadLink provider={provider} /></p>}
-    </>;
+    if (!catalog) return <SkiDrivingNotice provider={provider} failed={data.catalogFailed} />;
     const routes = catalog.approaches[area.id] ?? [];
     const approach = routes.find(route => route.id === approachId) ?? routes[0];
     if (!approach) return <div className="ski-driving-body">

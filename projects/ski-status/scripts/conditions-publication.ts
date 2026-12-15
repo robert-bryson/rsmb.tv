@@ -6,6 +6,7 @@ import {
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
+import type { TerrainPolls } from './conditions-sources.ts';
 
 type PilotArea = { areaId: string };
 type CollectRows<T, Row> = (areas: readonly T[], previous: ReadonlyMap<string, Row>) => Promise<PromiseSettledResult<Row>[]>;
@@ -25,7 +26,7 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     summitForecastAreas?: readonly F[];
     catalogRevision: string;
     refreshForecasts: boolean;
-    fetchReport: (area: T, previous: ResortReport | undefined) => Promise<ResortReport>;
+    fetchReport: (area: T, previous: ResortReport | undefined, record: (polls: TerrainPolls) => void) => Promise<ResortReport>;
     fetchForecasts: CollectRows<F, BaseForecast>;
     stationReports?: { provider: string; areaIds: readonly string[]; fetch: (areaId: string) => Promise<ResortReport> };
     reportProvider?: (area: T) => ReportProvider;
@@ -155,9 +156,11 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const sameCatalog = previous?.catalogRevision === catalogRevision;
     const needsForecast = (prior: BaseForecast | undefined) => refreshForecasts || !prior || !isCurrentForecast(prior, collectionStartedAt)
         || collectionStartedAt - Date.parse(prior.retrievedAt) > skiForecastMaxRefreshAgeMinutes * 60_000;
+    // A collector can publish named terrain even if the separate resort summary failed.
+    const terrainPolls = new Map<string, TerrainPolls>();
     const [reports, forecasts, summits, stations] = await Promise.all([
         updateRows(areas, previousReports, (requested, cached) => Promise.allSettled(
-            requested.map(async area => fetchReport(area, cached.get(area.areaId)))), warn),
+            requested.map(async area => fetchReport(area, cached.get(area.areaId), polls => terrainPolls.set(area.areaId, polls)))), warn),
         updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn, needsForecast),
         updateRows(summitForecastAreas, sameCatalog ? previousSummits : [], fetchForecasts, message => warn(`Summit ${message}`), needsForecast),
         stationReports && updateRows(stationReports.areaIds.map(areaId => ({ areaId })), [] as ResortReport[],
@@ -175,10 +178,20 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const currentReportsByArea = new Map(operatorRows.map(report => [report.areaId, report]));
     for (const area of areas) {
         const { name, kind } = reportProvider(area);
-        const poll = reports.polls.get(area.areaId);
-        const counts = reportsByProvider.get(name) ?? pollCounts();
+        const parts = terrainPolls.get(area.areaId);
+        const prior = reportsByArea.get(area.areaId);
         const row = currentReportsByArea.get(area.areaId);
-        countPoll(counts, poll, row, reportsByArea.get(area.areaId), skiDayStatus(row, observedAt) !== 'unknown');
+        if (parts) {
+            const terrainName = `${name} terrain`;
+            const terrainCounts = reportsByProvider.get(terrainName) ?? pollCounts();
+            countPoll(terrainCounts, parts.terrain, row?.terrain, prior?.terrain, false);
+            reportsByProvider.set(terrainName, terrainCounts);
+            if (!parts.summary) continue;
+        }
+        const poll = parts ? parts.summary : reports.polls.get(area.areaId);
+        const counts = reportsByProvider.get(name) ?? pollCounts();
+        const summary = parts && poll === 'rejected' ? prior : row;
+        countPoll(counts, poll, summary, prior, skiDayStatus(summary, observedAt) !== 'unknown');
         reportsByProvider.set(name, counts);
         if (kind === 'resort' && poll) {
             resortReportPolls.attempted++;

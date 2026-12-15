@@ -1,15 +1,15 @@
 {
-  "buildTime": "2026-11-16T01:43:51.452Z",
+  "buildTime": "2026-12-13T23:51:35.493Z",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "bases": {
     "3-zinnen-dolomites": {
       "coordinates": [
-        12.35396,
-        46.696292
+        12.3297751,
+        46.7316366
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=c443cc1044843c9e8087e6c40fe118eb8d8fa18b"
+      "name": "Versciaco Helmissimo public gondola at the Punka Center",
+      "kind": "entrance",
+      "source": "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971"
     },
     "49-north-mountain-resort": {
       "coordinates": [
@@ -31,21 +31,21 @@
     },
     "alpe-cimbra": {
       "coordinates": [
-        11.200203,
-        45.881001
+        11.1913842,
+        45.8922706
       ],
-      "name": "Fondo Piccolo",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=712f8e147bed9e60894d62fb3dad2619ac81966a"
+      "name": "Fondo Grande Sommo Alto chairlift",
+      "kind": "entrance",
+      "source": "https://www.consiglio.provincia.tn.it/doc/IDAP_1341171.pdf#page=4"
     },
     "alpe-lusia-san-pellegrino": {
       "coordinates": [
-        11.68515,
-        46.35609
+        11.6877826,
+        46.3680939
       ],
-      "name": "Piavac",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=4984dcad2a0d405ed69fa07204fa4e4398f3bdaa"
+      "name": "Ronchi–Valbona gondola at Moena",
+      "kind": "entrance",
+      "source": "https://www.alpelusia.it/en/winter/faq"
     },
     "alpental": {
       "coordinates": [
@@ -67,12 +67,12 @@
     },
     "alta-badia": {
       "coordinates": [
-        11.899041,
-        46.556183
+        11.8715103,
+        46.5487447
       ],
-      "name": "Pre dai Corf",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=04d84a3789b94eba19ce3c951fece8117d931c03"
+      "name": "Boé gondola at Corvara",
+      "kind": "entrance",
+      "source": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe"
     },
     "amihari-onsen-ski-resort": {
       "coordinates": [
@@ -83,14 +83,32 @@
       "kind": "entrance",
       "source": "https://www.qkamura.or.jp/iwate/ski/"
     },
+    "andermatt-gemsstock": {
+      "coordinates": [
+        8.5918279,
+        46.6324261
+      ],
+      "name": "Gemsstockbahn public valley station",
+      "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/pages/skiing",
+      "kind": "entrance"
+    },
+    "andermatt-sedrun": {
+      "coordinates": [
+        8.5954215,
+        46.6378096
+      ],
+      "name": "Gütsch-Express public valley station, Andermatt",
+      "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/pages/skiing",
+      "kind": "entrance"
+    },
     "aomori-spring-ski-resort": {
       "coordinates": [
-        140.282214,
-        40.695136
+        140.2822135,
+        40.6951359
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=e0494e78dbf7a68f9f2df5e72370b0797b4f282c"
+      "name": "Aomori Spring gondola and ticket office",
+      "kind": "entrance",
+      "source": "https://aomorispring.com/ski/lift-passes/"
     },
     "arabba-marmolada": {
       "coordinates": [
@@ -137,6 +155,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=b0a93ffd62df6dae4750a71875f77e24250d4169"
     },
+    "balme-vallorcine": {
+      "coordinates": [
+        6.952687,
+        46.021947
+      ],
+      "name": "Plan des Reines",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=3f17bde187966cb8ca14255520bda39eb25e5baa"
+    },
     "banff-sunshine": {
       "coordinates": [
         -115.763609,
@@ -155,6 +182,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=125d02338620dc079d5d635595a099370161bf83"
     },
+    "bear-basin-nordic-center": {
+      "coordinates": [
+        -116.153037,
+        44.934688
+      ],
+      "name": "Bear Basin winter trailhead and parking",
+      "source": "https://www.openstreetmap.org/way/882092894",
+      "kind": "entrance"
+    },
     "bear-creek": {
       "coordinates": [
         -75.626504,
@@ -172,6 +208,15 @@
       "name": "Bear Mountain public ski base",
       "kind": "entrance",
       "source": "https://www.bigbearmountainresort.com/transportation"
+    },
+    "bear-valley-adventure-company": {
+      "coordinates": [
+        -120.04229,
+        38.4621
+      ],
+      "name": "Bear Valley Adventure Company store and rentals",
+      "source": "https://www.bvadventures.com/directions",
+      "kind": "entrance"
     },
     "bear-valley-mountain-resort": {
       "coordinates": [
@@ -211,12 +256,12 @@
     },
     "beito-resort": {
       "coordinates": [
-        8.904747,
-        61.249504
+        8.9047517,
+        61.2494732
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=63a16704ef88cc64ec56bf3c96af61911ababfff"
+      "name": "Ola Expressen and Beitostølen ski base",
+      "kind": "entrance",
+      "source": "https://beito.com/beitostolen-skisenter/"
     },
     "belleayre-mountain": {
       "coordinates": [
@@ -229,12 +274,30 @@
     },
     "bergbahnen-hohsaas": {
       "coordinates": [
-        7.964599,
-        46.138703
+        7.9385582,
+        46.128121
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=8556f7c962b73f8cca10ac4ef41b9e40a5d5ae23"
+      "name": "Saas-Grund–Kreuzboden public valley station",
+      "source": "https://www.saas-fee.ch/de/bergbahnen-hohsaas-ag",
+      "kind": "entrance"
+    },
+    "bethel-village-trails": {
+      "coordinates": [
+        -70.7904762,
+        44.4024409
+      ],
+      "name": "Bethel Village Winter Trail Center",
+      "source": "https://woodsandtrails.org/winter-trails-center-2/",
+      "kind": "entrance"
+    },
+    "big-moose": {
+      "coordinates": [
+        -69.700893,
+        45.5064742
+      ],
+      "name": "Big Moose base lodge and Donaher Triple",
+      "kind": "entrance",
+      "source": "https://skibigmoose.com/contact-us"
     },
     "big-powderhorn": {
       "coordinates": [
@@ -262,6 +325,24 @@
       "name": "Happy Valley Day Lodge",
       "source": "https://www.openstreetmap.org/way/171474883",
       "kind": "entrance"
+    },
+    "bjorkliden": {
+      "coordinates": [
+        18.6784777,
+        68.4017317
+      ],
+      "name": "Kåppasliften and Björkliden ski-pass centre",
+      "kind": "entrance",
+      "source": "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/pister-langdspar/"
+    },
+    "black-jack-cross-country-ski-club": {
+      "coordinates": [
+        -117.8140997,
+        49.1132687
+      ],
+      "name": "Black Jack main trailhead and lodge",
+      "kind": "entrance",
+      "source": "https://www.skiblackjack.ca/"
     },
     "black-mountain-of-maine": {
       "coordinates": [
@@ -382,12 +463,12 @@
     },
     "brevent-flegere": {
       "coordinates": [
-        6.861469,
-        45.944111
+        6.8631901,
+        45.9240381
       ],
-      "name": "Parsa",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=c2fba992cc1711880d5f8d8ffa661f71eab950cf"
+      "name": "Brévent Planpraz gondola at Chamonix",
+      "kind": "entrance",
+      "source": "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/brevent"
     },
     "brian-head-resort": {
       "coordinates": [
@@ -397,6 +478,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=d17554e2aaa5a02bbc98023dd1f5cf4e17c6107e"
+    },
+    "brides-les-bains": {
+      "coordinates": [
+        6.5657205,
+        45.4504866
+      ],
+      "name": "Olympe gondola at Brides-les-Bains",
+      "kind": "entrance",
+      "source": "https://www.brides-les-bains.com/hiver/ski/le-domaine-des-3-vallees/"
     },
     "bridger-bowl": {
       "coordinates": [
@@ -441,7 +531,16 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=9173efad0a9aad95e9b478bb91a640ea237d284f"
+      "source": "https://openskimap.org/?obj=599ab4e38467e64159f25ffe13e0716a485d7cca"
+    },
+    "bruson": {
+      "coordinates": [
+        7.2145355,
+        46.0785184
+      ],
+      "name": "Le Châble–Mayens de Bruson public valley station",
+      "source": "https://www.verbier.ch/en/discover/explore-activities/sports-activities/walks-and-hikes/all-hiking-routes-and-walks/les-mayens-de-bruson-bruson-en-2794066/",
+      "kind": "entrance"
     },
     "bryce-resort": {
       "coordinates": [
@@ -469,6 +568,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=f6950418728474f314474e4a9f083b8928636181"
+    },
+    "caledonia-nordic-ski-club": {
+      "coordinates": [
+        -122.8740075,
+        53.9700244
+      ],
+      "name": "Otway Nordic Centre day lodge",
+      "kind": "entrance",
+      "source": "https://caledonianordic.com/our-club/hours-contact/"
     },
     "camden-snow-bowl": {
       "coordinates": [
@@ -499,12 +607,12 @@
     },
     "canmore-ski-village": {
       "coordinates": [
-        142.534802,
-        43.72916
+        142.5348433,
+        43.7287013
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=5c741ffb667ae43a6d26d369c3d276872fdeaf69"
+      "name": "Canmore Ski Center",
+      "kind": "entrance",
+      "source": "https://www.canmore-ski.jp/access/"
     },
     "cannon-mountain": {
       "coordinates": [
@@ -515,6 +623,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=fc60aa0866f0d633caaf1891d089663d53d43ab4"
     },
+    "carters-xc-ski-center": {
+      "coordinates": [
+        -70.786116,
+        44.466429
+      ],
+      "name": "Willowbrook Lodge",
+      "source": "https://www.cartersxcski.com/location",
+      "kind": "entrance"
+    },
     "castle-mountain-resort": {
       "coordinates": [
         -114.415591,
@@ -523,6 +640,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=578c669494c02e675c7ad8d418a14acc5d7d6f68"
+    },
+    "cat-ski-mount-bailey": {
+      "coordinates": [
+        -122.1387049,
+        43.1774253
+      ],
+      "name": "Diamond Lake Lodge visitor entrance",
+      "kind": "entrance",
+      "source": "https://diamondlake.net/the-resort/getting-here/"
     },
     "cataloochee-ski-area": {
       "coordinates": [
@@ -533,6 +659,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=652698804287694a17b8250681e7a5080e4f4f4d"
     },
+    "catamount-outdoor-family-center": {
+      "coordinates": [
+        -73.0487347,
+        44.4480027
+      ],
+      "name": "The Hub",
+      "source": "https://catamountoutdoor.org/contact/",
+      "kind": "entrance"
+    },
     "centre-vorlage": {
       "coordinates": [
         -75.936466,
@@ -541,6 +676,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=fe2866748ad2d4d5363fc65ebf6d1a0f5395cd53"
+    },
+    "cervino-ski-paradise": {
+      "coordinates": [
+        7.6336586,
+        45.9342756
+      ],
+      "name": "Breuil-Cervinia Plan Maison gondola",
+      "kind": "entrance",
+      "source": "https://www.cervinia.it/en/parcheggio-cervino-ski-paradise"
     },
     "cherry-peak": {
       "coordinates": [
@@ -585,16 +729,16 @@
       ],
       "name": "Lacedel",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=02196b1e0dd473176e265318bc9c06e22df53ace"
+      "source": "https://openskimap.org/?obj=135482104ba771c344b711ce9c334f15b626c99b"
     },
     "corvatsch": {
       "coordinates": [
-        9.800715,
-        46.426089
+        9.8138333,
+        46.4548101
       ],
-      "name": "Rabgiusa",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=13756027a3c85c2f3e1b8742865baa4f2469a277"
+      "name": "Corvatsch Surlej public valley station",
+      "source": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+      "kind": "entrance"
     },
     "corviglia": {
       "coordinates": [
@@ -616,21 +760,21 @@
     },
     "courmayeur-mont-blanc": {
       "coordinates": [
-        6.943455,
-        45.790427
+        6.9638262,
+        45.7925873
       ],
-      "name": "Checrouit",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=f93e740601821a663803ec50529854339b744b27"
+      "name": "Dolonne gondola valley station",
+      "kind": "entrance",
+      "source": "https://www.courmayeur-montblanc.com/en/useful-info/access-opening-times-and-parking-3/"
     },
     "crans-montana": {
       "coordinates": [
-        7.4953,
-        46.325786
+        7.4673134,
+        46.3085835
       ],
-      "name": "Les Marolires",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=7764d597cda909bb1bc7fd66a07bbfa6bb8ab695"
+      "name": "Crans–Merbé–Cry d’Er public valley station",
+      "source": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en",
+      "kind": "entrance"
     },
     "crested-butte-mountain-resort": {
       "coordinates": [
@@ -641,6 +785,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=c7ba44969ddc615ea94968125fc96d9b584c388f"
     },
+    "crosscut-mountain-sports-center": {
+      "coordinates": [
+        -110.8841031,
+        45.8279093
+      ],
+      "name": "Nordic & Trail Center",
+      "source": "https://www.crosscutmt.org/hours-parking",
+      "kind": "entrance"
+    },
     "crystal-mountain": {
       "coordinates": [
         -121.47528,
@@ -649,6 +802,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=89f555b5b8a62c0c002adaa796997b635f38e6da"
+    },
+    "crystal-ridge": {
+      "coordinates": [
+        -88.0159185,
+        42.9199154
+      ],
+      "name": "Crystal Ridge main lodge and ski entrance",
+      "kind": "entrance",
+      "source": "https://crystalridge.com/directions"
     },
     "cuchara": {
       "coordinates": [
@@ -713,14 +875,41 @@
       "source": "https://www.openstreetmap.org/way/681729993",
       "kind": "entrance"
     },
+    "devils-thumb-ranch": {
+      "coordinates": [
+        -105.7836014,
+        39.967427
+      ],
+      "name": "Zach’s Mercantile & Nordic Center",
+      "source": "https://www.devilsthumbranch.com/directions-resort-information/",
+      "kind": "entrance"
+    },
     "diavolezza-lagalb": {
       "coordinates": [
-        9.983451,
-        46.440987
+        9.9834511,
+        46.4409867
       ],
-      "name": "Bernina Diavolezza (Talstat.)",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=b46b8286189d83f14e1d35e75381a2f4ac231f9b"
+      "name": "Bernina Diavolezza public valley station",
+      "source": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+      "kind": "entrance"
+    },
+    "discovery-ski-area": {
+      "coordinates": [
+        -113.238451,
+        46.249615
+      ],
+      "name": "Discovery Day Lodge arrival",
+      "source": "https://www.skidiscovery.com/the-mountain/",
+      "kind": "entrance"
+    },
+    "disentis": {
+      "coordinates": [
+        8.841013,
+        46.7009501
+      ],
+      "name": "Disentis–Caischavedra public valley station",
+      "source": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/en/pages/arrival-parking",
+      "kind": "entrance"
     },
     "dodge-ridge": {
       "coordinates": [
@@ -730,6 +919,24 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=162525ff9a2a65810a602b74f338303d1bb9ea38"
+    },
+    "domaine-skiable-des-contamines": {
+      "coordinates": [
+        6.7198467,
+        45.8009628
+      ],
+      "name": "La Gorge gondola at Le Pontet",
+      "kind": "entrance",
+      "source": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf"
+    },
+    "dryden-ski-club-nordic": {
+      "coordinates": [
+        -92.786548,
+        49.90255
+      ],
+      "name": "Dryden Ski Club chalet and main Nordic entrance",
+      "source": "https://www.openstreetmap.org/way/307452471",
+      "kind": "entrance"
     },
     "dynaland": {
       "coordinates": [
@@ -760,12 +967,12 @@
     },
     "engstligenalp": {
       "coordinates": [
-        7.568854,
-        46.437745
+        7.5664293,
+        46.4591658
       ],
-      "name": "Skilift Dossen",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=74b11097056348d4cf78c158c5ecec65a67ed4c6"
+      "name": "Unter dem Birg public cable-car station",
+      "source": "https://engstligenalp.ch/anreise/",
+      "kind": "entrance"
     },
     "fairmont-hot-springs": {
       "coordinates": [
@@ -796,12 +1003,12 @@
     },
     "folgarida-marilleva": {
       "coordinates": [
-        10.847103,
-        46.289147
+        10.8362018,
+        46.3191792
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=29b30f99e12f6399919a7bbd34ab3ad948bf6ede"
+      "name": "Daolasa–Val Mastellina gondola",
+      "kind": "entrance",
+      "source": "https://www.visitvaldisole.it/it/ski-train"
     },
     "frost-fire-park": {
       "coordinates": [
@@ -859,12 +1066,12 @@
     },
     "grands-montets": {
       "coordinates": [
-        6.942052,
-        45.967433
+        6.9282173,
+        45.9790112
       ],
-      "name": "Grand Marmotton",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=529fcab6ce37f59505fcbd53b7904688bc4b635f"
+      "name": "Plan Joran gondola at Argentière",
+      "kind": "entrance",
+      "source": "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/grands-montets"
     },
     "great-bear-ski-valley": {
       "coordinates": [
@@ -902,6 +1109,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=cefd1da1b8fdb384a00984e693f0726d403ddbf1"
     },
+    "hafjell": {
+      "coordinates": [
+        10.4471719,
+        61.235134
+      ],
+      "name": "Hafjell Skitorget gondola base",
+      "kind": "entrance",
+      "source": "https://www.alpinco.com/en/hafjell/travel"
+    },
     "hakuba-47": {
       "coordinates": [
         137.8293073,
@@ -936,7 +1152,7 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=2badaaea50fcf2640ddea5311798bbd7e2c17b7c"
+      "source": "https://openskimap.org/?obj=071cfb8584ae4280b20fce6e0f9a4cabe8e00165"
     },
     "hakuba-iwatake": {
       "coordinates": [
@@ -965,6 +1181,15 @@
       "source": "https://sanosaka.jp/access/",
       "kind": "entrance"
     },
+    "hardwood-ski-and-bike": {
+      "coordinates": [
+        -79.591836,
+        44.51781
+      ],
+      "name": "Hardwood Ski and Bike main chalet",
+      "source": "https://www.openstreetmap.org/way/195234526",
+      "kind": "entrance"
+    },
     "heavenly": {
       "coordinates": [
         -119.939702,
@@ -985,10 +1210,10 @@
     },
     "hintertux-glacier": {
       "coordinates": [
-        11.663459,
-        47.096945
+        11.663223,
+        47.096855
       ],
-      "name": "Gletscherbus 2",
+      "name": "10er Tuxer Ferner",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=fd2502303c53c45c2a6c5dd332f5105bb3c95179"
     },
@@ -1027,6 +1252,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=e68137ff7e6ad28d28c8260d2a455171182224b1"
+    },
+    "homewood-mountain-resort": {
+      "coordinates": [
+        -120.161278,
+        39.084521
+      ],
+      "name": "Mapped lift base",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=f3545b1a07aba1aff23c5cb645c24225d9eea12a"
     },
     "hoodoo-ski-area": {
       "coordinates": [
@@ -1091,6 +1325,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=99f28adeace732787655c845a53fcce7ab4b8129"
     },
+    "ischgl-samnaun": {
+      "coordinates": [
+        10.3191,
+        46.982448
+      ],
+      "name": "Velillbahn",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5"
+    },
     "jackson-hole-mountain-resort": {
       "coordinates": [
         -110.82789,
@@ -1154,6 +1397,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=351e73f443295e581a711c45d697a82006f24352"
     },
+    "kaunertal-glacier": {
+      "coordinates": [
+        10.712974,
+        46.863103
+      ],
+      "name": "Talstation Karlesjochbahn",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=1bba0722fca7212bd8f83bb2be93a17087299287"
+    },
     "kelly-canyon": {
       "coordinates": [
         -111.629733,
@@ -1162,6 +1414,15 @@
       "name": "Kelly Canyon Ski Lodge",
       "kind": "entrance",
       "source": "https://kellycanyonresort.com/ski/"
+    },
+    "kenora-nordic-biathlon-club": {
+      "coordinates": [
+        -94.4137991,
+        49.7932447
+      ],
+      "name": "Mount Evergreen Road winter arrival for Kenora Nordic",
+      "source": "https://www.openstreetmap.org/way/127377006",
+      "kind": "entrance"
     },
     "keystone-resort": {
       "coordinates": [
@@ -1197,6 +1458,15 @@
       ],
       "name": "Village Core ski school at the North Star base",
       "source": "https://www.openstreetmap.org/way/172527193",
+      "kind": "entrance"
+    },
+    "kimberley-nordic-club": {
+      "coordinates": [
+        -116.007283,
+        49.682352
+      ],
+      "name": "Kimberley Nordic Welcome Centre",
+      "source": "https://www.openstreetmap.org/way/272213365",
       "kind": "entrance"
     },
     "kirkwood-mountain-resort": {
@@ -1244,6 +1514,42 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=1c25cf660c84f21364c1905e7eb788e3789ccfbd"
     },
+    "kvitfjell": {
+      "coordinates": [
+        10.1072333,
+        61.4504142
+      ],
+      "name": "Kvitfjell Vestsiden Skitorget",
+      "kind": "entrance",
+      "source": "https://www.alpinco.com/en/kvitfjell/travel"
+    },
+    "la-punt-muesella": {
+      "coordinates": [
+        9.9298375,
+        46.5732805
+      ],
+      "name": "Müsella public T-bar base and ticket office",
+      "source": "https://www.engadin.ch/de/guide/berge-bahnen/kleine-skigebiete/skilift-muesella-in-la-punt-chamues-ch",
+      "kind": "entrance"
+    },
+    "la-thuile-espace-san-bernardo": {
+      "coordinates": [
+        6.926031,
+        45.693966
+      ],
+      "name": "Stazione Intermedia",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=064c258440982ec02bbffeb24ad3acffc7fa5ef0"
+    },
+    "la-tzoumaz": {
+      "coordinates": [
+        7.2331108,
+        46.144813
+      ],
+      "name": "La Tzoumaz–Savoleyres public gondola station",
+      "source": "https://www.latzoumaz.ch/move-se-deplacer-transport-et-mobilite/",
+      "kind": "entrance"
+    },
     "lake-louise": {
       "coordinates": [
         -116.160997,
@@ -1271,6 +1577,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=ef6c8dc160b9330d799cf95bf76ae29b58d33c5c"
     },
+    "lech-am-arlberg": {
+      "name": "Rüfikopfbahn valley station, Lech",
+      "coordinates": [
+        10.14243,
+        47.20798
+      ],
+      "kind": "entrance",
+      "source": "https://www.lechzuers.com/en/winter/skiing"
+    },
     "les-7-laux": {
       "coordinates": [
         6.016722,
@@ -1282,39 +1597,39 @@
     },
     "les-houches": {
       "coordinates": [
-        6.762623,
-        45.878018
+        6.7816415,
+        45.8946008
       ],
-      "name": "Col de Voza",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=ea9dfe26da36c33e8cf007b22b628c153ac69ab4"
+      "name": "Prarion gondola at Les Chavants",
+      "kind": "entrance",
+      "source": "https://leshouches.montblancnaturalresort.com/fr/access-and-maps"
     },
     "les-menuires": {
       "coordinates": [
-        6.538988,
-        45.322502
+        6.5389369,
+        45.3224768
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=075db540453d13b0e660135085f40523940b95ba"
+      "name": "La Croisette public base at Roc 1",
+      "kind": "entrance",
+      "source": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf"
     },
     "leukerbad-torrent-ski-resort-gemmi-resort": {
       "coordinates": [
-        7.649671,
-        46.370771
+        7.6291162,
+        46.373873
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=cecc6336ead1c4d3fd9e805c04004885f10e32f2"
+      "name": "Leukerbad–Rinderhütte Torrent public valley station",
+      "source": "https://leukerbad.ch/en/skiing",
+      "kind": "entrance"
     },
     "levi-ski-resort": {
       "coordinates": [
-        24.824502,
-        67.791831
+        24.8143083,
+        67.8041893
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=6ff3d800655f463f2ea8d24980630b01000c8c49"
+      "name": "Levi Zero Point Glacier Express public base",
+      "source": "https://www.levi.fi/en/ski/slopes-and-lifts/",
+      "kind": "entrance"
     },
     "little-ski-hill": {
       "coordinates": [
@@ -1342,6 +1657,15 @@
       "name": "Chair 1 base at Lost Trail lodge",
       "kind": "entrance",
       "source": "https://www.openstreetmap.org/node/2626233024"
+    },
+    "loup-loup-ski-bowl": {
+      "coordinates": [
+        -119.910983,
+        48.394417
+      ],
+      "name": "Wolf Den Day Lodge winter arrival",
+      "source": "https://skitheloup.org/plan-your-visit/getting-here/",
+      "kind": "entrance"
     },
     "loveland-ski-area": {
       "coordinates": [
@@ -1381,12 +1705,12 @@
     },
     "madonna-di-campiglio": {
       "coordinates": [
-        10.836308,
-        46.235789
+        10.8361424,
+        46.2367332
       ],
-      "name": "Fortini express",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=fd830ae87b04dcc7ab252d9b7f21cb21029dd61f"
+      "name": "Grostè Express at Fortini",
+      "kind": "entrance",
+      "source": "https://www.campigliodolomiti.it/en/status/infrastrutture/parking-areas-in-madonna-di-campiglio"
     },
     "magic-mountain-idaho": {
       "coordinates": [
@@ -1417,12 +1741,21 @@
     },
     "mala-upa": {
       "coordinates": [
-        15.817614,
-        50.728373
+        15.8205955,
+        50.7457527
       ],
-      "name": "U Kostela",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=08d4ac312d1e23ecbec6df4238207d4fe15f4ce3"
+      "name": "Malá Úpa Pomezky public ski-lift base",
+      "source": "https://www.skimu.cz/en/zima/vleky-a-sjezdovky",
+      "kind": "entrance"
+    },
+    "maloja": {
+      "coordinates": [
+        9.6982728,
+        46.3956689
+      ],
+      "name": "Maloja Orden Pony ski-lift entrance",
+      "source": "https://www.bregaglia.ch/de/sci-alpino",
+      "kind": "entrance"
     },
     "mammoth-mountain": {
       "coordinates": [
@@ -1431,6 +1764,15 @@
       ],
       "name": "Mammoth Main Lodge public entrance",
       "source": "https://www.mammothmountain.com/discover-mammoth/getting-around/parking",
+      "kind": "entrance"
+    },
+    "manning-park-xc": {
+      "coordinates": [
+        -120.787472,
+        49.063134
+      ],
+      "name": "Manning Park Nordic Centre behind the Main Lodge",
+      "source": "https://www.openstreetmap.org/way/270636128",
       "kind": "entrance"
     },
     "marble-mountain": {
@@ -1461,13 +1803,13 @@
       "source": "https://openskimap.org/?obj=08bcd7a173c04efe03440e2dde2cb71e48c06bf8"
     },
     "mayrhofen": {
+      "name": "Horbergbahn public valley entrance",
       "coordinates": [
-        11.808271,
-        47.183447
+        11.85778,
+        47.19056
       ],
-      "name": "Talstation 8er Tappenalmbahn",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=0e7ba1fd10a2afbc6e188d1f9936f843cc665583"
+      "kind": "entrance",
+      "source": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei"
     },
     "mcintyre-ski-area": {
       "coordinates": [
@@ -1494,7 +1836,7 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=eeba070400ae4c5176b1736be9d42afb9457068e"
+      "source": "https://openskimap.org/?obj=a41ce0437ee1f189337fe833c125de6e0d30c15c"
     },
     "monarch-mountain": {
       "coordinates": [
@@ -1504,6 +1846,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=cbf5bcc5f265cec9368d353e2ab6ecb6c9e41a4c"
+    },
+    "mont-blanc-quebec": {
+      "coordinates": [
+        -74.483239,
+        46.108566
+      ],
+      "name": "Mapped lift base",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=9ba1da0fcaef1c5a5d1ced87bfe780e1a4c6cc78"
     },
     "mont-kanasuta": {
       "coordinates": [
@@ -1541,6 +1892,15 @@
       "source": "https://www.openstreetmap.org/way/186239150",
       "kind": "entrance"
     },
+    "mont-sutton": {
+      "coordinates": [
+        -72.5579461,
+        45.1040466
+      ],
+      "name": "Chalet Alt. 400 m",
+      "source": "https://montsutton.com/en/contact-us/",
+      "kind": "entrance"
+    },
     "montage-mountain": {
       "coordinates": [
         -75.661941,
@@ -1561,12 +1921,12 @@
     },
     "monterosa-ski": {
       "coordinates": [
-        7.802605,
-        45.855152
+        7.9351294,
+        45.8532948
       ],
-      "name": "Sant'Anna",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=5ffd86e2374dc98261a846de36bfc510ab758dfc"
+      "name": "Alagna–Pianalunga gondola",
+      "kind": "entrance",
+      "source": "https://www.monterosa2000.it/alagna.php"
     },
     "moose-mountain-ski-resort": {
       "coordinates": [
@@ -1768,12 +2128,12 @@
     },
     "murray-ridge-ski-area": {
       "coordinates": [
-        -124.210038,
+        -124.2100383,
         54.517667
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=0bc4ad9d89288c5016a8912a92c174ec7a079800"
+      "name": "Murray Ridge public day lodge and T-bar base",
+      "source": "https://www.murrayridge.com",
+      "kind": "entrance"
     },
     "nakiska-ski-area": {
       "coordinates": [
@@ -1802,6 +2162,33 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=e8cdffc42141b9eb5c6721dc02e895c9aad3df7f"
     },
+    "nelson-nordic-ski-club": {
+      "coordinates": [
+        -117.21138,
+        49.4091087
+      ],
+      "name": "Apex day lodge and winter trailhead",
+      "source": "https://www.openstreetmap.org/node/8410373909",
+      "kind": "entrance"
+    },
+    "nendaz": {
+      "coordinates": [
+        7.2911752,
+        46.1798229
+      ],
+      "name": "Haute-Nendaz–Tracouet public gondola station",
+      "source": "https://www.nendaz.ch/fr/P76425/telecabine-de-tracouet",
+      "kind": "entrance"
+    },
+    "nickel-plate-cross-country-ski-club": {
+      "coordinates": [
+        -119.953185,
+        49.383668
+      ],
+      "name": "Nickel Plate Daylodge and winter entrance",
+      "source": "https://www.openstreetmap.org/way/171556713",
+      "kind": "entrance"
+    },
     "ninox-snow-park": {
       "coordinates": [
         139.4757,
@@ -1819,6 +2206,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=7467b4b92b34f135e5a3258eee64b992f39c95f0"
+    },
+    "norefjell-ski-resort": {
+      "coordinates": [
+        9.5694713,
+        60.2178906
+      ],
+      "name": "Skistua public ski base",
+      "kind": "entrance",
+      "source": "https://fnugg.no/norefjell/"
     },
     "northstar-california-resort": {
       "coordinates": [
@@ -1838,6 +2234,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=0c5660d4eef0f04e94747339f8514016002ef02f"
     },
+    "oberstdorf-kleinwalsertal-bergbahnen": {
+      "name": "Nebelhornbahn public valley station",
+      "coordinates": [
+        10.28576,
+        47.40479
+      ],
+      "kind": "entrance",
+      "source": "https://www.ok-bergbahnen.com/en/info-service/anreise-parken/"
+    },
     "obertauern": {
       "coordinates": [
         13.546545,
@@ -1846,6 +2251,15 @@
       "name": "Sonnenlift Talstation",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=b28af962323890eb2dc4f2705ed7b6893d894add"
+    },
+    "okunakayama-kogen": {
+      "coordinates": [
+        141.1912942,
+        40.083147
+      ],
+      "name": "Okunakayama Kogen Center House",
+      "kind": "entrance",
+      "source": "https://www.okunakayamakogen.jp/winter-season/course-guide/"
     },
     "onikoube-ski-resort": {
       "coordinates": [
@@ -1863,7 +2277,7 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=d3f67900a5233a1437babd4f804a78820fb839ba"
+      "source": "https://openskimap.org/?obj=290900246f080b8a494d14c645c06175710b1003"
     },
     "orcieres-merlette-1850": {
       "coordinates": [
@@ -1894,12 +2308,12 @@
     },
     "paganella-ski": {
       "coordinates": [
-        11.050414,
-        46.163361
+        11.0055995,
+        46.1635736
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=64aee63c9ac051c8e37df33f4bc3e5549876880d"
+      "name": "Andalo–Doss Pelà gondola",
+      "kind": "entrance",
+      "source": "https://www.paganella.net/it/info-e-contatti/prima-volta-in-paganella"
     },
     "pajarito-mountain": {
       "coordinates": [
@@ -1910,14 +2324,23 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=6113e90989ba3b057fdba6366e2e48ada9428ecc"
     },
+    "pal-arinsal": {
+      "coordinates": [
+        1.491468,
+        42.536382
+      ],
+      "name": "Pal sector, La Caubella visitor approach",
+      "source": "https://visitandorra.com/en/nature--sports/pal-arinsal-summer/",
+      "kind": "entrance"
+    },
     "palcall-tsumagoi-resort": {
       "coordinates": [
-        138.463795,
-        36.557157
+        138.4639659,
+        36.5571682
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=e42b445d142573e50e0a6d90d696cfe7d9fa7f33"
+      "name": "Palcall Tsumagoi Center House and gondola",
+      "kind": "entrance",
+      "source": "https://palcallresort.com/course-guide/"
     },
     "palisades-tahoe": {
       "coordinates": [
@@ -1975,12 +2398,30 @@
     },
     "pejo-3000": {
       "coordinates": [
-        10.66302,
-        46.370399
+        10.6624695,
+        46.3560387
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=d2e1e84c6527c29dc0f4fbd22c9f7fd34bd61480"
+      "name": "Peio Fonti–Tarlenta gondola",
+      "kind": "entrance",
+      "source": "https://www.visitvaldisole.it/it/activity/peiopaese_areafaunistica-27933"
+    },
+    "petzen": {
+      "name": "Petzen Bergbahnen public valley station",
+      "coordinates": [
+        14.77396,
+        46.54045
+      ],
+      "kind": "entrance",
+      "source": "https://www.petzen.net/service/kontakt"
+    },
+    "phoenix-mountain": {
+      "coordinates": [
+        -118.5870904,
+        49.1087387
+      ],
+      "name": "Phoenix Mountain public day lodge and T-bar base",
+      "source": "https://skiphoenix.ca/index.php/about-us/",
+      "kind": "entrance"
     },
     "pico-mountain": {
       "coordinates": [
@@ -2011,12 +2452,12 @@
     },
     "pinzolo": {
       "coordinates": [
-        10.785375,
-        46.167432
+        10.7657124,
+        46.1635157
       ],
-      "name": "Pra Rodont",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=6bce0c5b4378d80172a8f1e44252244e65530be2"
+      "name": "Pinzolo–Prà Rodont gondola",
+      "kind": "entrance",
+      "source": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
     },
     "pitztal-glacier": {
       "coordinates": [
@@ -2035,6 +2476,33 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=14ec9ceb98c4ce0cdc13b6fc73ab12fe20c95a1f"
+    },
+    "pontedilegno-tonale": {
+      "coordinates": [
+        10.5111151,
+        46.2545503
+      ],
+      "name": "Ponte di Legno–Tonale gondola at Piazzale Cida",
+      "kind": "entrance",
+      "source": "https://www.pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/skibus/"
+    },
+    "pontresina-languard": {
+      "coordinates": [
+        9.9068336,
+        46.4910159
+      ],
+      "name": "Languard public T-bar entrance in Pontresina",
+      "source": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina",
+      "kind": "entrance"
+    },
+    "portes-du-soleil": {
+      "coordinates": [
+        6.7019377,
+        46.1799048
+      ],
+      "name": "Morzine Pléney gondola",
+      "kind": "entrance",
+      "source": "https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/"
     },
     "powder-king-mountain-resort": {
       "coordinates": [
@@ -2079,16 +2547,25 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=66ebd7d72089d0697f49126b4fe6bfadbb08f9e0"
+      "source": "https://openskimap.org/?obj=d49fdfd2f5342d1e1eab66865e90d86f5c620763"
     },
     "pyha-ski-resort": {
       "coordinates": [
-        27.239716,
-        67.018152
+        27.2496321,
+        67.0225288
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=cebc149497e19ddc3d8c80e732466fe3bfd43cc6"
+      "name": "PyhäExpress public chairlift at the Front Slopes",
+      "source": "https://www.pyha.fi/en/skiresort/slopes",
+      "kind": "entrance"
+    },
+    "quarry-road-trails": {
+      "coordinates": [
+        -69.6567575,
+        44.5818014
+      ],
+      "name": "Quarry Road rope-tow entrance",
+      "kind": "entrance",
+      "source": "https://quarryroad.org/winter-trails"
     },
     "ragged-mountain-resort": {
       "coordinates": [
@@ -2100,13 +2577,13 @@
       "source": "https://openskimap.org/?obj=79a1940e13ccae5bf38fb38169f1a70236b06eec"
     },
     "rauriser-hochalmbahnen": {
+      "name": "Rauris Hochalmbahn public valley station",
       "coordinates": [
-        12.991169,
-        47.223864
+        12.99117,
+        47.22386
       ],
-      "name": "Hochalmbahn Talstation",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=1586f10a5ae9a8f4707455ef38cb72a1bee343e6"
+      "kind": "entrance",
+      "source": "https://www.hochalmbahnen.at/de/winter/skigebiet"
     },
     "red-lodge-mountain": {
       "coordinates": [
@@ -2144,14 +2621,23 @@
       "kind": "entrance",
       "source": "https://www.openstreetmap.org/node/11246248095"
     },
+    "riksgransen": {
+      "coordinates": [
+        18.1188338,
+        68.4268661
+      ],
+      "name": "Riksgränsen Nedre stolliften ski entrance",
+      "kind": "entrance",
+      "source": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/"
+    },
     "rio-pusteria-bressanone": {
       "coordinates": [
-        11.669231,
-        46.834927
+        11.6829609,
+        46.698143
       ],
-      "name": "Gaisjoch",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=6ff57b9fc9073c238cb59e44b5b24b6b0aba269d"
+      "name": "Plose gondola at Sant’Andrea",
+      "kind": "entrance",
+      "source": "https://www.plose.org/it/come-arrivare.html"
     },
     "roundtop-mountain-resort": {
       "coordinates": [
@@ -2164,12 +2650,12 @@
     },
     "ruka-ski-resort": {
       "coordinates": [
-        29.169255,
-        66.170455
+        29.1425827,
+        66.1671549
       ],
-      "name": "Ruka Valley",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=9ebf3503311da1c2e8d04a89c04e678a0d347367"
+      "name": "Ruka Village Express public chairlift base",
+      "source": "https://www.ruka.fi/en/rinteet",
+      "kind": "entrance"
     },
     "rusutsu-resort": {
       "coordinates": [
@@ -2189,14 +2675,32 @@
       "kind": "entrance",
       "source": "https://www.saddlebackmaine.com/getting-here/"
     },
+    "saint-martin-de-belleville": {
+      "coordinates": [
+        6.5045641,
+        45.3767064
+      ],
+      "name": "Saint-Martin 1 gondola at Les Grangeraies",
+      "kind": "entrance",
+      "source": "https://st-martin-belleville.com/fr/wi-fi"
+    },
+    "samedan-survih": {
+      "coordinates": [
+        9.8654492,
+        46.5339108
+      ],
+      "name": "Survih public T-bar ski-lift entrance",
+      "source": "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan",
+      "kind": "entrance"
+    },
     "san-martino-rolle-pass": {
       "coordinates": [
-        11.77864,
-        46.268215
+        11.7988176,
+        46.2549718
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=11b4273361f22eb084db41a3270d66fe1db2e7c1"
+      "name": "Tognola gondola valley station",
+      "kind": "entrance",
+      "source": "https://www.sanmartino.com/it/cosa-fare/skiarea/skipass"
     },
     "sandia-peak-ski-area": {
       "coordinates": [
@@ -2252,6 +2756,15 @@
       "source": "https://www.openstreetmap.org/way/266674805",
       "kind": "entrance"
     },
+    "see": {
+      "name": "Medrigjochbahn public valley station",
+      "coordinates": [
+        10.46383,
+        47.0824
+      ],
+      "kind": "entrance",
+      "source": "https://www.kappl-see.com/en/tickets-prices/operating-times-prices"
+    },
     "seven-springs-mountain-resort": {
       "coordinates": [
         -79.297664,
@@ -2278,6 +2791,15 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=355c556419de6098b79e1a9f6b714c000068a8fe"
+    },
+    "shiga-kogen-mountain-resort": {
+      "coordinates": [
+        138.50722,
+        36.724602
+      ],
+      "name": "発哺温泉山麓",
+      "kind": "lift-base",
+      "source": "https://openskimap.org/?obj=490be64d20f03ec50f2f274129ae0509349213bf"
     },
     "showdown-montana": {
       "coordinates": [
@@ -2371,12 +2893,12 @@
     },
     "skiwelt": {
       "coordinates": [
-        12.228148,
-        47.462188
+        12.1625195,
+        47.4468818
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=37ee9c6ba5b44864ba844f804938a8b815f8b717"
+      "name": "Salvenbahn I public valley station, Hopfgarten",
+      "source": "https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html",
+      "kind": "entrance"
     },
     "smokey-mountain-ski-club": {
       "coordinates": [
@@ -2470,12 +2992,21 @@
     },
     "snowriver-mountain-resort-black-river-basin": {
       "coordinates": [
-        -89.998723,
-        46.504205
+        -89.997931,
+        46.504294
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=459353fc5b6623087d5b8d3b7025fbbf270644f9"
+      "name": "Black River Chalet public ski entrance",
+      "kind": "entrance",
+      "source": "https://www.snowriver.com/mountain-info/first-timers-guide"
+    },
+    "snowriver-mountain-resort-jackson-creek-summit": {
+      "coordinates": [
+        -89.9710206,
+        46.5003232
+      ],
+      "name": "Sugar Maple Chalet public ski entrance",
+      "kind": "entrance",
+      "source": "https://www.snowriver.com/mountain-info/first-timers-guide"
     },
     "snowshoe-mountain": {
       "coordinates": [
@@ -2522,14 +3053,23 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=b40e925163e2330550f940711b8571409fafb3a4"
     },
+    "sovereign-lake-nordic-club": {
+      "coordinates": [
+        -119.105224,
+        50.362533
+      ],
+      "name": "Sovereign Lake Nordic Day Lodge",
+      "source": "https://www.openstreetmap.org/way/908289486",
+      "kind": "entrance"
+    },
     "spieljoch": {
       "coordinates": [
-        11.797054,
-        47.33104
+        11.8431077,
+        47.3389412
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=69931ad5166c6a605bdbc8cb48fde87b78117576"
+      "name": "Spieljochbahn public valley station, Fügen",
+      "source": "https://www.spieljochbahn.at/service/kontakt-anreise/",
+      "kind": "entrance"
     },
     "spirit-mountain": {
       "coordinates": [
@@ -2540,6 +3080,33 @@
       "source": "https://www.openstreetmap.org/way/146915066",
       "kind": "entrance"
     },
+    "st-anton-am-arlberg": {
+      "coordinates": [
+        10.2629731,
+        47.128138
+      ],
+      "name": "Galzigbahn public valley station, St. Anton",
+      "source": "https://www.skiarlberg.at/en/st-anton",
+      "kind": "entrance"
+    },
+    "st-christoph-am-arlberg": {
+      "coordinates": [
+        10.2142547,
+        47.1277909
+      ],
+      "name": "St. Christophbahn public valley station",
+      "source": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+      "kind": "entrance"
+    },
+    "st-johann-in-tirol": {
+      "coordinates": [
+        12.4269301,
+        47.5168406
+      ],
+      "name": "Harschbichlbahn public valley station",
+      "source": "https://www.bergbahnen-stjohann.at/de/anreise-und-parkplaetze.html",
+      "kind": "entrance"
+    },
     "station-touristique-stoneham": {
       "coordinates": [
         -71.384916,
@@ -2547,7 +3114,7 @@
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=baa17f751db10c008667bd32ac5a284689e8e857"
+      "source": "https://openskimap.org/?obj=be5907f3a0e595753c3c944ee9f9957d9a2cd11d"
     },
     "steamboat-ski-resort": {
       "coordinates": [
@@ -2558,14 +3125,23 @@
       "source": "https://www.steamboat.com/winter-parking/faqs",
       "kind": "entrance"
     },
+    "steinplatte": {
+      "coordinates": [
+        12.5836364,
+        47.6234546
+      ],
+      "name": "Steinplattenbahn public valley station, Waidring",
+      "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
+      "kind": "entrance"
+    },
     "stoten-i-salen": {
       "coordinates": [
-        12.895645,
-        61.265853
+        12.8901792,
+        61.2657188
       ],
-      "name": "Mapped lift base",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=7b9ebd11b0f34b0ff27595dacf4573ef0e1dfec4"
+      "name": "Stötentorget and World Cup Express",
+      "kind": "entrance",
+      "source": "https://www.stoten.se/resa-till-stoten/sa-reser-du-till-stoten/"
     },
     "stowe": {
       "coordinates": [
@@ -2576,6 +3152,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=1688ce1f44c0112805d9755f31a8e82283162cfb"
     },
+    "stranda-ski-resort": {
+      "coordinates": [
+        6.8402815,
+        62.2901086
+      ],
+      "name": "Stova 1957 and Fursetheisa base",
+      "kind": "entrance",
+      "source": "https://www.strandafjellet.no/no/parkering"
+    },
     "stratton-mountain-resort": {
       "coordinates": [
         -72.907546,
@@ -2584,6 +3169,15 @@
       "name": "South American Drive Terminal",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=29d4f3257670a7a1101c27d7df60cb103d5dcd6c"
+    },
+    "stuben-am-arlberg": {
+      "coordinates": [
+        10.1599886,
+        47.1377399
+      ],
+      "name": "Albonabahn I public valley station, Stuben",
+      "source": "https://www.stuben-arlberg.at/skigebiet-ski-arlberg",
+      "kind": "entrance"
     },
     "sugar-bowl-resort": {
       "coordinates": [
@@ -2675,6 +3269,24 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=4ee3f352a5b853868ea8270abd9c5f9643f15b5a"
     },
+    "tamarack-resort": {
+      "coordinates": [
+        -116.123557,
+        44.6697174
+      ],
+      "name": "Tamarack Village public arrival",
+      "source": "https://tamarackidaho.com/getting-here",
+      "kind": "entrance"
+    },
+    "telemark-nordic-center": {
+      "coordinates": [
+        -119.714894,
+        49.863176
+      ],
+      "name": "Telemark Nordic Centre Chalet",
+      "source": "https://telemarknordic.com/how-to-find-us/",
+      "kind": "entrance"
+    },
     "telluride-ski-resort": {
       "coordinates": [
         -107.836165,
@@ -2729,6 +3341,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=d02b7dc18ab40ddd76c8e4d9882f8451121e479f"
     },
+    "thyon": {
+      "coordinates": [
+        7.3947436,
+        46.1776759
+      ],
+      "name": "Les Masses public chairlift entrance",
+      "source": "https://www.thyon.ch/hiver/",
+      "kind": "entrance"
+    },
     "togakushi-ski-resort": {
       "coordinates": [
         138.093313,
@@ -2749,10 +3370,10 @@
     },
     "tremblant": {
       "coordinates": [
-        -74.584478,
-        46.213962
+        -74.583909,
+        46.213113
       ],
-      "name": "Mapped lift base",
+      "name": "Télécabine Express",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=b7cad93e857de92335debf15f4d0bfe9a04f4d1b"
     },
@@ -2763,6 +3384,15 @@
       ],
       "name": "Trollhaugen Main Lodge",
       "source": "https://www.openstreetmap.org/way/769061050",
+      "kind": "entrance"
+    },
+    "tschiertschen-chur": {
+      "coordinates": [
+        9.607232,
+        46.815204
+      ],
+      "name": "Tschiertschen Waldstafel public chairlift station",
+      "source": "https://www.tschiertschen.ch/de/service/information/anreise",
       "kind": "entrance"
     },
     "tsugaike-mountain-resort": {
@@ -2794,21 +3424,21 @@
     },
     "val-di-fassa-carezza": {
       "coordinates": [
-        11.733992,
-        46.439832
+        11.7747887,
+        46.4743643
       ],
-      "name": "Pala del Gheiger",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=e615b3d384f0063fb20af785b477a97fdce907bc"
+      "name": "Canazei–Pecol gondola",
+      "kind": "entrance",
+      "source": "https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella"
     },
     "val-di-fiemme-obereggen": {
       "coordinates": [
-        11.543301,
-        46.349427
+        11.4715753,
+        46.2831699
       ],
-      "name": "Campanil",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=748fee00e468b5d11016d8f9dab6e2e214ea78f5"
+      "name": "Alpe Cermis gondola at Fondovalle",
+      "kind": "entrance",
+      "source": "https://www.alpecermis.it/ticket/"
     },
     "val-direne": {
       "coordinates": [
@@ -2821,12 +3451,12 @@
     },
     "val-gardena-alpe-di-siusi": {
       "coordinates": [
-        11.762583,
-        46.557918
+        11.5637402,
+        46.540206
       ],
-      "name": "Mickey Mouse",
-      "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b"
+      "name": "Siusi–Alpe di Siusi gondola",
+      "kind": "entrance",
+      "source": "https://www.seiseralm.it/en/info-service/mobility/seiser-alm-aerial-cableway-winter.html"
     },
     "val-thorens": {
       "coordinates": [
@@ -2845,6 +3475,24 @@
       "name": "Mapped lift base",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=5599f5c55105bf3996fec9a4e6f309e1a79e421d"
+    },
+    "verbier": {
+      "coordinates": [
+        7.2337866,
+        46.0934749
+      ],
+      "name": "Médran public gondola entrance in Verbier",
+      "source": "https://verbier4vallees.ch/fr/domaine-skiable/verbier",
+      "kind": "entrance"
+    },
+    "veysonnaz": {
+      "coordinates": [
+        7.3429929,
+        46.1955269
+      ],
+      "name": "Veysonnaz public gondola entrance",
+      "source": "https://www.veysonnaz.ch/fr/P77256/telecabine-de-veysonnaz",
+      "kind": "entrance"
     },
     "washigatake-ski-resort": {
       "coordinates": [
@@ -2891,6 +3539,15 @@
       "source": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/getting-here",
       "kind": "entrance"
     },
+    "white-pass-ski-area": {
+      "coordinates": [
+        -121.3915844,
+        46.6370506
+      ],
+      "name": "White Pass Day Lodge and downhill parking",
+      "source": "https://skiwhitepass.com/the-mountain/getting-here-around",
+      "kind": "entrance"
+    },
     "white-pine-resort": {
       "name": "White Pine Resort base lodge",
       "coordinates": [
@@ -2909,6 +3566,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=b7094d426187b8c49a991c61e46248870ad31d1c"
     },
+    "whitehorse-nordic-centre": {
+      "coordinates": [
+        -135.101177,
+        60.730489
+      ],
+      "name": "Whitehorse Nordic Chalet at Mount McIntyre Recreation Centre",
+      "source": "https://www.openstreetmap.org/way/368108836",
+      "kind": "entrance"
+    },
     "whitepia-takasu": {
       "coordinates": [
         136.934576,
@@ -2926,6 +3592,15 @@
       "name": "EZ Rider",
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=97655053adc3665312bf8601a0a73ac25fc9bb38"
+    },
+    "williams-lake-cross-country-ski-club": {
+      "coordinates": [
+        -122.1316824730313,
+        52.241235411958684
+      ],
+      "name": "Bull Mountain Day Lodge and winter entrance",
+      "source": "https://www.openstreetmap.org/way/910646540",
+      "kind": "entrance"
     },
     "wilmot-mountain": {
       "coordinates": [
@@ -2952,7 +3627,7 @@
       ],
       "name": "Big Acorn Chair Lift",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=f5682086c3b44e006c6a9e21c553a662f538add8"
+      "source": "https://openskimap.org/?obj=a00ec8c55ed346d773c504320a2b707dbfb97b24"
     },
     "winterplace-ski-resort": {
       "coordinates": [
@@ -2974,8 +3649,8 @@
     },
     "wolf-creek-ski-area": {
       "coordinates": [
-        -106.794271,
-        37.471908
+        -106.794292,
+        37.471924
       ],
       "name": "Mapped lift base",
       "kind": "lift-base",
@@ -2999,6 +3674,15 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=7cfdd8ccb96dd792c0ee2357d28a9fd44c7d19c9"
     },
+    "zermatt-matterhorn": {
+      "coordinates": [
+        7.7426639,
+        46.0146424
+      ],
+      "name": "Matterhorn Express public valley station in Zermatt",
+      "source": "https://zermatt.swiss/news/abschluss-bauarbeiten-talstation-matterhorn-express",
+      "kind": "entrance"
+    },
     "zillertal-arena": {
       "coordinates": [
         12.05244,
@@ -3008,58 +3692,22 @@
       "kind": "lift-base",
       "source": "https://openskimap.org/?obj=bbbfaa27816f58cfdfecc5b692b0ee59dde891f5"
     },
-    "discovery-ski-area": {
+    "zuers-am-arlberg": {
       "coordinates": [
-        -113.238451,
-        46.249615
+        10.1645554,
+        47.1681046
       ],
-      "name": "Discovery Day Lodge arrival",
-      "source": "https://www.skidiscovery.com/the-mountain/",
+      "name": "Trittkopfbahn I public valley station, Zürs",
+      "source": "https://www.lechzuers.com/en/arriving/car",
       "kind": "entrance"
     },
-    "pal-arinsal": {
+    "zuoz-pizzet": {
       "coordinates": [
-        1.491468,
-        42.536382
+        9.9552957,
+        46.5979587
       ],
-      "name": "Pal sector, La Caubella visitor approach",
-      "source": "https://visitandorra.com/en/nature--sports/pal-arinsal-summer/",
-      "kind": "entrance"
-    },
-    "tamarack-resort": {
-      "coordinates": [
-        -116.123557,
-        44.6697174
-      ],
-      "name": "Tamarack Village public arrival",
-      "source": "https://tamarackidaho.com/getting-here",
-      "kind": "entrance"
-    },
-    "white-pass-ski-area": {
-      "coordinates": [
-        -121.3915844,
-        46.6370506
-      ],
-      "name": "White Pass Day Lodge and downhill parking",
-      "source": "https://skiwhitepass.com/the-mountain/getting-here-around",
-      "kind": "entrance"
-    },
-    "loup-loup-ski-bowl": {
-      "coordinates": [
-        -119.910983,
-        48.394417
-      ],
-      "name": "Wolf Den Day Lodge winter arrival",
-      "source": "https://skitheloup.org/plan-your-visit/getting-here/",
-      "kind": "entrance"
-    },
-    "mont-sutton": {
-      "coordinates": [
-        -72.5579461,
-        45.1040466
-      ],
-      "name": "Chalet Alt. 400 m",
-      "source": "https://montsutton.com/en/contact-us/",
+      "name": "Chastlatsch public chairlift base in Zuoz",
+      "source": "https://www.ssszuoz.ch/skigebiete/zuoz/skigebiet/",
       "kind": "entrance"
     }
   }

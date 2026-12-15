@@ -12,6 +12,7 @@ import {
 import { passFamilySchema, passNames, skiAreas, type SkiArea } from '../features/ski-status/catalog';
 import { matchesOperatingStatus, skiDayStatus, statusFilterLabels, type ResortStatus } from '../features/ski-status/conditions';
 import { readMarkerMode } from '../features/ski-status/mapAppearance';
+import { evaluatePass } from '../features/ski-status/passRules';
 import { resortTerrainGroups } from '../features/ski-status/resortTerrainData';
 import { SkiAreaDetails } from '../features/ski-status/SkiAreaDetails';
 import { SkiAreaList } from '../features/ski-status/SkiAreaList';
@@ -19,6 +20,7 @@ import { SkiAreaTable } from '../features/ski-status/SkiAreaTable';
 import { SkiColumnSettings } from '../features/ski-status/SkiColumnSettings';
 import { comparisonLimit, SkiComparisonPrototype, SkiComparisonSwitcher } from '../features/ski-status/SkiComparisonPrototype';
 import { SkiDialog, SkiFilterDialog } from '../features/ski-status/SkiControls';
+import { SkiDrivingNotice } from '../features/ski-status/SkiDrivingNotice';
 import { SkiIcon, SkiIconButton } from '../features/ski-status/SkiIcon';
 import { SkiPassIcon } from '../features/ski-status/SkiPassIcon';
 import { SkiProjectInfo } from '../features/ski-status/SkiProjectInfo';
@@ -121,6 +123,17 @@ export default function SkiStatus() {
         [catalogMatches, searchedArea]);
     const statuses = useMemo(() => new Map(skiAreas.map(area => [area.id,
         skiDayStatus(conditions.reports.get(area.id), conditions.now, area.location.timeZone)])), [conditions.reports, conditions.now]);
+    const unverifiedAccess = useMemo(() => {
+        if (!product) return [];
+        const included = new Set(catalogMatches);
+        const partners = filterSkiAreas(skiAreas, { ...discoveryFilters, passes: [product.family] });
+        const nearby = searchedArea ? filterSkiAreasInMapArea(partners, searchedArea) : partners;
+        return nearby.filter(area => !included.has(area)
+            && (catalogLookup || matchesStatus(status, statuses.get(area.id) ?? 'unknown'))
+            && evaluatePass(product, area, passNow, skiDate, homeAreaId).status === 'unknown');
+    }, [product, catalogMatches, discoveryFilters, searchedArea, catalogLookup, status, statuses, passNow, skiDate, homeAreaId]);
+    const unverifiedPartner = unverifiedAccess.length === 1 ? unverifiedAccess[0] : undefined;
+    const partnerSource = unverifiedPartner?.passes.find(membership => membership.family === product?.family)?.source;
     const searchResults = useMemo(() => status === 'all' ? catalogMatches
         : catalogMatches.filter(area => matchesStatus(status, statuses.get(area.id) ?? 'unknown')), [catalogMatches, status, statuses]);
     const matching = useMemo(() => {
@@ -408,6 +421,7 @@ export default function SkiStatus() {
     const coverageText = `${currentReports} of ${scoped.length} ${scoped.length === 1 ? 'area has' : 'areas have'} current operating reports`;
     const resultText = status === 'today' ? `${matching.length} reporting skiing today` : `${matching.length} ski ${matching.length === 1 ? 'area' : 'areas'}`;
     let emptyMessage = searchedArea ? 'No ski areas match your filters in this map area.' : 'No ski areas match these filters.';
+    if (unverifiedAccess.length) emptyMessage = 'No verified matches for this pass product.';
     if (status === 'today' && scoped.length > 0) {
         emptyMessage = currentReports > 0 ? 'No resorts in this search have reported skiing today.'
             : 'No current operating reports are available for this search.';
@@ -416,10 +430,18 @@ export default function SkiStatus() {
     const reportRefreshUnavailable = status === 'today' && scoped.length > 0 && !conditions.reportsLoading && (conditions.feedStatus === 'unavailable'
         || Boolean(requestedReports && requestedReports !== conditions.feed.reports?.file));
     const browseMatchingResorts = status === 'today' && scoped.length > 0 && matching.length === 0 &&
-        <button type="button" className="ski-control" onClick={() => {
-            allResortsButton.current?.focus();
-            setParam('status', 'all');
-        }}>Browse matching resorts ({scoped.length})</button>;
+        <button type="button" className="ski-control ski-search-match" onClick={() => {
+            const openResults = !wide && showMap;
+            if (openResults) nextFocus.current = 'results';
+            else allResortsButton.current?.focus();
+            updateSkiParams(params => {
+                params.set('status', 'all');
+                if (openResults) {
+                    params.set('view', 'results');
+                    writeVisibleCamera(params);
+                }
+            });
+        }}>Browse all {scoped.length} {scoped.length === 1 ? 'resort' : 'resorts'}</button>;
     const browseCatalogAlternative = catalogLookup && scoped.length > 1 && browseMatchingResorts &&
         <div className="border-b border-slate-700 px-3 py-2">{browseMatchingResorts}</div>;
     const emptyResults = <div className="ski-empty">
@@ -518,6 +540,14 @@ export default function SkiStatus() {
                     </div>
                 </div>
             </div>
+            {!detailsOpen && product && unverifiedAccess.length > 0 && <div role="status" className="text-sm text-slate-300">
+                Access unverified for {unverifiedAccess.length} {unverifiedPartner ? 'resort' : 'resorts'} on {product.name}.{' '}
+                {unverifiedPartner && partnerSource
+                    ? <a className="ski-status-link" href={partnerSource}>Check {unverifiedPartner.name}</a>
+                    : <button type="button" className="ski-status-link" onClick={() => removeFilter('product')}>Browse without product filter</button>}
+            </div>}
+            {!wide && showMap && !detailsOpen && scoped.length > 1 && !checkingReports &&
+                (catalogLookup || chips.length > 0 || passes.length > 0) && browseMatchingResorts}
             {!wide && showMap && !detailsOpen && catalogLookup && scoped.length === 1 && matching.length === 0 &&
                 <button type="button" className="ski-control ski-search-match" onClick={() => {
                     nextFocus.current = 'results';
@@ -597,8 +627,13 @@ export default function SkiStatus() {
                     onShowTerrain={canShowTerrain ? () => showTerrain({ id: selected.id }) : undefined}
                     onZoomLocation={zoomToLocation} onShowDriving={() => {
                         setDrivingDisclosure({ area: selected.id, open: true });
-                        drivingSection.current?.querySelector('summary')?.focus({ preventScroll: true });
-                        drivingSection.current?.scrollIntoView?.({ block: 'start' });
+                        const section = drivingSection.current;
+                        const panel = section?.closest('aside');
+                        if (!section || !panel) return;
+                        section.querySelector('summary')?.focus({ preventScroll: true });
+                        // scrollIntoView would also move the fixed-height document.
+                        const padding = parseFloat(getComputedStyle(panel).scrollPaddingTop) || 0;
+                        panel.scrollTop += section.getBoundingClientRect().top - panel.getBoundingClientRect().top - padding;
                     }} driving={<details id="ski-driving-access" ref={drivingSection} className="ski-driving-disclosure" open={drivingExpanded} onToggle={event => {
                         if (event.target === event.currentTarget) {
                             const open = event.currentTarget.open;
@@ -606,8 +641,8 @@ export default function SkiStatus() {
                         }
                     }}>
                         <summary>Driving access</summary>
-                        {drivingExpanded && <ErrorBoundary fallback={<p>Driving information unavailable.</p>}>
-                            <Suspense fallback={<p role="status">Loading driving information…</p>}>
+                        {drivingExpanded && <ErrorBoundary fallback={<SkiDrivingNotice provider={drivingAreaProviders[selected.id]} failed />}>
+                            <Suspense fallback={<SkiDrivingNotice provider={drivingAreaProviders[selected.id]} failed={false} />}>
                                 <SkiDrivingDetails area={selected} units={units} data={drivingData} approachId={approachId}
                                     onApproach={id => { setDrivingRequest(undefined); setParam('approach', id); }} onFit={showDrivingApproach} />
                             </Suspense>

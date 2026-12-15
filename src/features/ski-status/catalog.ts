@@ -75,6 +75,9 @@ const areaSchema = z.strictObject({
     otherCountries: z.array(countryCode).min(1).optional(),
     locality: label,
     skiing: skiingSchema.default('downhill'),
+    skiingSuspension: z.strictObject({
+        season: passSeasonId, reason: label, source: httpsUrl, checkedOn: z.iso.date(),
+    }).optional(),
     website: httpsUrl,
     statsUrl: httpsUrl.optional(),
     reportUrl: httpsUrl.optional(),
@@ -104,6 +107,7 @@ const locationsSchema = z.strictObject({
         id: skiId,
         coordinates: skiCoordinates,
         upstream: z.array(httpsUrl).min(1),
+        terrainSources: z.array(httpsUrl).min(1).optional(),
         mappedTerrain: mappedTerrainSchema.optional(),
         timeZone: skiTimeZone.optional(),
     })),
@@ -223,3 +227,8 @@ export function skiAreaMapPoint(area: SkiArea) {
 }
 
 export const { areas: skiAreas, passSeason, locationAttribution, locationLicense } = readSkiCatalog(areaData, locationData, passData, baseData);
+
+export function skiingSuspension(area: SkiArea) {
+    const notice = area.skiingSuspension;
+    return notice?.season === passSeason ? `${notice.reason} · ${notice.season}` : undefined;
+}

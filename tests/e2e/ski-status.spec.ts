@@ -502,6 +502,22 @@ test('keeps map controls within the phone viewport and gives the landscape map r
     }
 });
 
+test('dismisses Layers from the sibling Resort details button', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?view=map&area=heavenly&details=0`);
+    const layers = page.getByRole('button', { name: 'Layers', exact: true });
+    await layers.click();
+    const panel = page.getByRole('dialog', { name: 'Map layers' });
+    await expect(panel.getByLabel('Map markers')).toBeFocused();
+    const details = page.getByRole('button', { name: 'Resort details', exact: true });
+    await details.focus();
+    await expect(panel).toBeVisible();
+    await details.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(layers).toBeFocused();
+    await expect(details).toBeVisible();
+});
+
 test('applies a map layer by pointer without dismissing the panel', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
@@ -2939,6 +2955,42 @@ test('keeps phone results and comparisons usable when the basemap fails', async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect(await comparison(page).evaluate(region => region.scrollWidth)).toBeGreaterThan(320);
     await renderer!.dispose();
+});
+
+for (const [width, height] of [[320, 780], [390, 844], [1366, 900]]) {
+    test(`Getting there scrolls only the details panel at ${width}px`, { tag: '@ski-webkit' }, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await prepare(page);
+        await page.route('**/ski-status/driving/manifest.json', route =>
+            route.fulfill({ status: 403, headers: { 'access-control-allow-origin': '*' } }));
+        for (const view of ['map', 'results']) {
+            await page.goto(`${path}?view=${view}&status=all&area=whistler-blackcomb`);
+            const details = resort(page, 'Whistler Blackcomb');
+            const disclosure = details.getByText('Driving access', { exact: true });
+            await details.getByRole('button', { name: 'Getting there' }).click();
+            await expect(details.getByText(/Live road reports unavailable/)).toBeVisible();
+            await expect(details.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
+            await expect(disclosure).toBeFocused();
+            expect(await page.evaluate(() => window.scrollY)).toBe(0);
+            await expect(page.getByRole('searchbox', { name: 'Search areas' })).toBeInViewport();
+            const close = details.getByRole('button', { name: 'Close details' });
+            await expect(close).toBeInViewport();
+            await expect(disclosure).toBeInViewport();
+            expect((await disclosure.boundingBox())!.y).toBeGreaterThan((await close.boundingBox())!.y);
+            await close.click();
+            await expect(details).toBeHidden();
+        }
+    });
+}
+
+test('retains the agency link if the driving module fails to load', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.route('**/SkiDrivingDetails.tsx*', route => route.abort());
+    await page.goto(`${path}?view=results&status=all&area=whistler-blackcomb`);
+    const details = resort(page, 'Whistler Blackcomb');
+    await details.getByRole('button', { name: 'Getting there' }).click();
+    await expect(details.getByText('Driving information unavailable.')).toBeVisible();
+    await expect(details.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
 });
 
 test('selects a directional parking approach and opens a driving marker with the keyboard on mobile', { tag: '@ski-webkit' }, async ({ page }) => {

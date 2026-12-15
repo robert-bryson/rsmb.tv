@@ -1,10 +1,12 @@
-import type { SkiArea } from './catalog';
+import { skiingSuspension, type SkiArea } from './catalog';
 import { formatObservationDate } from './conditionEvidence';
 import { localReportTime, reportAgeLabel, skiDayStatusText, type ResortReport, type ResortStatus } from './conditions';
 import { localSkiDate } from './localSkiDate';
 import { statusMarkers } from './mapAppearance';
 
 export function SkiStatusLabel({ area, status, report, now }: { area: SkiArea; status: ResortStatus; report?: ResortReport; now: number }) {
+    const suspension = skiingSuspension(area);
+    if (suspension) return <span className="ski-status-label">{suspension}</span>;
     const { glyph, color } = statusMarkers[status];
     const zone = area.location.timeZone;
     const age = report && reportAgeLabel(report, now, zone);

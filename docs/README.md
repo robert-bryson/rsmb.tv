@@ -60,6 +60,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-15 | [Ski-status candidate checks](reviews/2026-12-15-ski-status-candidate.md) |
+| 2026-12-15 | [Ski-status release readiness](reviews/2026-12-15-ski-status-release-readiness.md) |
 | 2026-12-09 | [Ski-status provider request review](reviews/2026-12-09-ski-status-provider-requests.md) |
 | 2026-12-09 | [Ski-status live data improvement plan](reviews/2026-12-09-ski-status-live-data-improvement-plan.md) |
 | 2026-12-09 | [Ski-status UX improvement plan](reviews/2026-12-09-ski-status-ux-improvement-plan.md) |

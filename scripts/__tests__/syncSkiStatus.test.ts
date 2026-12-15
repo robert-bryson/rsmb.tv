@@ -253,6 +253,41 @@ describe('ski-status publication', () => {
         return spawnSync('bash', ['-ec', step.run], { encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: directory } });
     }
 
+    it('rejects a summary outage even when terrain succeeds or an older summary survives', async () => {
+        const hub = pilotAreas[0];
+        const inventory = pilotAreas.find(candidate => !candidate.sourceId)!;
+        const attempts = [hub, inventory, { areaId: 'snowbird' }];
+        const input = options();
+        const run = () => withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, areas: attempts,
+            fetchReport: async (area, previous, record) => {
+                if (!('sourceId' in area)) return offline();
+                return fetchOpenDataHubReport(area, previous, input.warn, record);
+            },
+        }));
+        vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
+            if (url.pathname.endsWith('/SnowReport')) return new Response(null, { status: 503 });
+            const region = url.searchParams.get('rawfilter')!.includes(`,'${hub.dssRegionId}'`) ? hub.dssRegionId : inventory.dssRegionId;
+            return Response.json({ TotalResults: 1, TotalPages: 1, Items: [{
+                Id: `urn:odhactivitypoi:dss:lift:${region}_1`, Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': region,
+                LastChange: '2020-12-24T09:00:00Z', IsOpen: true, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
+            }] });
+        }));
+        try {
+            const fresh = await run();
+            expect(fresh.coverage.reportFields.terrain).toBe(2);
+            expect(fresh.run.resortReportPolls).toEqual({ attempted: 2, accepted: 0 });
+            expect(fresh.run.reports['Operator terrain']).toMatchObject({ attempted: 2, accepted: 2 });
+            expect((await checkReportPolls(fresh.run)).status).toBe(1);
+            await publish({ ...input, areas: [{ areaId: hub.areaId }] });
+            const retained = await run();
+            expect(retained.run.reports.Operator).toMatchObject({ attempted: 2, rejected: 2, accepted: 0, current: 1 });
+            expect((await checkReportPolls(retained.run)).status).toBe(1);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('fails the workflow check when only forecasts and a station succeed', async () => {
         const input = {
             ...options(),

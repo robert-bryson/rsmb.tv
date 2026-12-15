@@ -1,5 +1,5 @@
 import { normalizeSearch } from '../../utils/search';
-import { isSpecialtySkiing, passNames, skiAreaMapPoint, skiingSchema, type PassFamily, type SkiArea, type Skiing } from './catalog';
+import { isSpecialtySkiing, passNames, skiAreaMapPoint, skiingSchema, skiingSuspension, type PassFamily, type SkiArea, type Skiing } from './catalog';
 import {
     areaForecast, matchesOperatingStatus, openPercent, reportAgeLabel, reportStatusText, skiDayStatus, statusLabels,
     type Conditions, type ResortReport, type StatusFilter,
@@ -185,6 +185,8 @@ export function filterSkiAreas(areas: readonly SkiArea[], {
         if (region && !matchesSkiLocation(area, region)) return false;
         if (locations && !matchesSkiLocations(area, locations)) return false;
         if (selectedPasses.length && !selectedPasses.some(pass => matchesSkiPass(area, pass, product))) return false;
+        const suspension = skiingSuspension(area);
+        if (suspension && (night || skiing)) return false;
         if (night && area.nightSkiing !== true) return false;
         if (skiing && !matchesSkiingFilter(area.skiing, skiing)) return false;
         if (operations) {
@@ -196,7 +198,7 @@ export function filterSkiAreas(areas: readonly SkiArea[], {
         const { regions, countries } = skiLocationParts(area);
         const searchable = normalizeSearch([
             area.name, area.locality, area.region, ...regions.map(place => place.label), ...skiAreaCountries(area),
-            ...countries.map(place => place.label), skiingLabels[area.skiing], ...(area.aliases ?? []),
+            ...countries.map(place => place.label), suspension ?? skiingLabels[area.skiing], ...(area.aliases ?? []),
         ].join(' '));
         return words.every(word => searchable.includes(word));
     });
@@ -238,7 +240,8 @@ export function plannedOpening(area: SkiArea, conditions?: Conditions) {
 
 function skiStat(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
     if (key === 'region') return regionName(area);
-    if (key === 'skiing') return skiingLabels[area.skiing];
+    if (key === 'skiing') return skiingSuspension(area) ?? skiingLabels[area.skiing];
+    if (key === 'nightSkiing' && skiingSuspension(area)) return false;
     const mapped = area.location.mappedTerrain;
     if (key === 'mappedLifts') return mapped?.lifts;
     if (key === 'mappedDownhillKm') return mapped?.downhillKm;

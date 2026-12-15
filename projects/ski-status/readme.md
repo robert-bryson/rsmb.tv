@@ -14,7 +14,9 @@ The app keeps the latest verified results during a report check. If the check fa
 Select **All resorts** to include all areas that match the other filters.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
 Open **Check official conditions** to verify a named match with the resort.
-If a broad search finds no confirmed skiing, select **Browse matching resorts** to open the catalog view.
+If a broad search finds no confirmed skiing, select **Browse all** with the result count. On phones this opens **Results**.
+A pass product filter lists matches with verified terms. The access notice counts unverified partners separately.
+For one unverified partner, follow its pass link. For several, remove the product filter to browse the family.
 
 ### Find an area
 
@@ -128,36 +130,37 @@ If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retr
 
 ## Catalog
 
-On December 10, 2026, the catalog had 598 map points in 21 primary countries.
+On December 15, 2026, the catalog had 598 map points in 21 primary countries.
 The United States had 334 points. Canada had 80. Other countries had 184.
 The country filter also includes Germany through shared areas.
 There are 136 areas with included Ikon access and 98 with Epic access. There are 297 areas with included Indy access and 34 with Mountain Collective access.
 
-All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 539 areas.
-There are 336 direct Wikipedia links and 18 verified Google Maps destinations.
-There are 578 areas with a bundled resort icon. This includes all areas in the four included-access pass filters.
+All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 449 have all six main comparison fields. Mapped terrain values cover 539 areas.
+These totals include historical downhill data for Snowstar. The seasonal exception removes it from the downhill and night skiing filters.
+There are 336 direct Wikipedia links and 26 verified Google Maps destinations.
+All 598 areas have a bundled resort icon.
 The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
-| Skiable acreage | 386 |
-| Vertical drop | 468 |
-| Lift count | 503 |
-| Trail count | 515 |
-| Base elevation | 425 |
-| Summit elevation | 436 |
-| Downhill trail length | 91 |
-| Nordic trail length | 68 |
-| Highest lift terminal | 57 |
-| Lowest lift terminal | 26 |
+| Skiable acreage | 455 |
+| Vertical drop | 551 |
+| Lift count | 555 |
+| Trail count | 577 |
+| Base elevation | 552 |
+| Summit elevation | 536 |
+| Downhill trail length | 134 |
+| Nordic trail length | 100 |
+| Highest lift terminal | 185 |
+| Lowest lift terminal | 145 |
 | Night skiable acreage | 10 |
-| Difficulty breakdown | 294 |
-| Season window | 68 |
-| Official conditions link | 560 |
-| Planned season dates | 231 |
-| Average annual snowfall | 205 |
-| Average monthly snowfall | 66 |
-| Monthly snow depth series | 81 |
+| Difficulty breakdown | 398 |
+| Season window | 70 |
+| Official conditions link | 566 |
+| Planned season dates | 272 |
+| Average annual snowfall | 247 |
+| Average monthly snowfall | 78 |
+| Monthly snow depth series | 96 |
 
 Indy Pass profiles give acreage, elevations, and difficulty figures for individual areas. Use the operator or tourism authority when it gives a more precise area boundary. [Arctic Valley profile](https://www.indyskipass.com/our-resorts/arctic-valley), [Hohsaas area elevations](https://www.valais.ch/book/en/service-providers/saastal-ski-tickets)
 
@@ -166,7 +169,7 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Area statistics](data/areas.json) | Resort sites, published mountain statistics, and official report links. Empty fields display as unknown. |
 | [Locations and mapped terrain](data/locations.json) | Terrain points, local time zones, and mapped values from the November 16 OpenSkiData build. Each point has source links. |
 | [Resort bases](data/resort-bases.json) | Visitor entrances verified against operator directions and lower lift stations matched from OpenSkiData. |
-| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 552 areas. The index records source and archive checksums and shared terrain groups. |
+| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 574 areas. The index records source and archive checksums and shared terrain groups. |
 | [Resort peaks](data/resort-peaks.json) | Summit locations and evidence from official trail maps. |
 | [Runtime icon index](data/runtime-icons.json) | File paths and SHA-256 checksums for the icons in the app. |
 | [Pass memberships](data/passes-2026-27.json) | Family access for the 2026/27 season. The details show discounts and listings with unconfirmed access. Each entry links to a source. |
@@ -189,7 +192,7 @@ Use `statsUrl` for published fields without a field-specific citation. Use absol
 Panorama's summit elevation covers Goldie Plateau. Its highest lift terminal covers the Summit Quad. Lutsen reports 825 feet of lift-served vertical. [Panorama mountain stats](https://www.panoramaresort.com/public/while-you-are-here/mountain-stats), [Lutsen mountain stats](https://www.lutsen.com/mountain-info/trail-map-mountain-stats)
 
 The **Mapped** columns use OpenSkiData. **Mapped elevation span** subtracts the mapped low point from the mapped high point.
-It covers 536 areas. The **Base**, **Summit**, and lift terminal columns show published elevations for those locations.
+It covers 537 areas. The **Base**, **Summit**, and lift terminal columns show published elevations or documented ground estimates for those locations.
 The catalog has counts for named mapped downhill runs at 484 areas and for Nordic trails at 45.
 Each count uses operating routes of the given activity. Segments with the same name count once. Routes without names can contribute to the mapped distance. [OpenSkiData dataset and license](https://www.openskidata.org/#license)
 
@@ -221,16 +224,19 @@ Use `survey` for snow depth surveys. Use `station` for averages of daily station
 
 - Copper Mountain averages October through April totals from its 2005/06 through 2024/25 seasons. Mt. Baker averages November through April totals from 11 seasons, 2015/16 through 2025/26. [Copper Mountain snowfall history](https://www.coppercolorado.com/the-mountain/mountain-safety-stats/winter-mountain-stats/), [Mt. Baker snowfall archive](https://www.mtbaker.us/the-mountain/snowfall-statistics/)
 - The 28 USDA station series use at least five consecutive winters from 2015/16 through 2024/25. Each month from November through April needs at least 90% of its daily depth readings. Each winter has equal weight. The Sunshine Village snow course uses early-month measurements. [USDA Snow Survey station index](https://wcc.sc.egov.usda.gov/nwcc/yearcount?counttype=statelist), [Alberta snow survey](https://rivers.alberta.ca/Contents/SnowPack/2016/4/aprmsc.pdf)
-- The NOAA daily series use 35 U.S. stations and one station near Beito, Norway. The stations are within 4.8 km of each area. Each series uses at least five consecutive winters from November through April. Use only readings that pass NOAA quality checks. Monthly snowfall needs all daily readings. Monthly depth needs at least 90% of daily readings. Each winter has equal weight. [NOAA daily data](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
+- The NOAA daily series use U.S., Canadian and Norwegian stations. Historical series for Dryden Airport, Shanty Bay, Kenora Airport, and Allison Pass identify the station and its distance from the winter entrance. The Diamond Lake SNOTEL record gives recent measured depth. Each series uses at least five consecutive winters from November through April. Use only readings that pass NOAA quality checks. Monthly snowfall needs all daily readings. Monthly depth needs at least 90% of daily readings. Each winter has equal weight. [NOAA daily data](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
+- The Swedish SMHI depth series use quality-checked daily readings at Abisko and Katterjåkk A. Each series covers five consecutive winters. Each month from November through April has at least 90% of its daily readings. Monthly means give each winter equal weight. [SMHI snow-depth observations](https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8.json)
 - U.S. snowfall normals use the 1991–2020 period. Each month shown uses at least 20 years of readings. Match stations within 7.5 km and 200 m of the resort base or mapped low point. [U.S. Climate Normals](https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals)
-- The Canadian series use 1991–2020 normals from federal and Québec weather stations. New matches use a distance of up to 7.5 km and an elevation difference of up to 200 m. [Canadian Climate Normals](https://climate.weather.gc.ca/climate_normals/index_e.html), [Québec monthly normals](https://www.donneesquebec.ca/recherche/dataset/normales-climatiques-mensuelles)
+- The Canadian climate normals use 1991–2020 data from federal and Québec weather stations. New matches use a distance of up to 7.5 km and an elevation difference of up to 200 m. [Canadian Climate Normals](https://climate.weather.gc.ca/climate_normals/index_e.html), [Québec monthly normals](https://www.donneesquebec.ca/recherche/dataset/normales-climatiques-mensuelles)
+- The Silver Star Mountain snow course near Sovereign Lake uses BC River Forecast Centre surveys from 1991 to 2020. Each monthly value averages accepted depth readings within seven days of the first. The five winter months use 9 to 27 surveys each. [BC manual snow survey archive](https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_archive.csv)
+- The Bloods Creek snow course near Bear Valley Adventure Company uses California DWR measurements from 1991 to 2020. Each monthly mean uses one unflagged depth measurement per winter within seven days of the first. The February, March and April means use 30, 30 and 29 surveys respectively. [Bloods Creek station and survey data](https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BLD)
 - The Japan Meteorological Agency series use 1991–2020 normals for monthly snowfall totals and maximum snow depth. Each depth value is the average of that month's maxima. [Hakuba climate normals](https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=48&block_no=0396&year=&month=&day=&view=)
 
 ### Runs and lifts at resort zoom
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
 
-The November 16, 2026 snapshot covers 552 catalog areas. It contains 422 footprints, 41,895 run features, 5,680 lift features, and 7,286 lift stations. A run feature can be one trail segment. Catalog entries for a shared ski area can use the same geometry. Use the operator report to check current openings. [OpenSkiData datasets](https://www.openskidata.org/#whats-in-the-data)
+The December 13, 2026 snapshot covers 574 catalog areas. It contains 457 footprints, 49,748 run features, 6,413 lift features, and 8,663 lift stations. A run feature can be one trail segment. Catalog entries for a shared ski area can use the same geometry. Use the operator report to check current openings. [OpenSkiData datasets](https://www.openskidata.org/#whats-in-the-data)
 
 1. Download the GeoPackage and its `metadata.json` from the same build. [OpenSkiData downloads](https://www.openskidata.org/#downloads)
 2. Install the Python bindings for GDAL and the Tippecanoe command. [Tippecanoe](https://github.com/felt/tippecanoe)
@@ -245,11 +251,13 @@ The November 16, 2026 snapshot covers 552 catalog areas. It contains 422 footpri
 6. Keep the full PMTiles file on the NAS. Commit the index, bases, and any changes to `locations.json` together.
 
 The importer checks the file size, layer names, feature counts, and build times. It matches each area by source ID or by a footprint that fits its location and activity.
+When separate upstream records cover a single catalog area, list the verified sector links in `terrainSources`. Each link must resolve to one operating sector with the area's country and activity. An explicit OpenSkiMap object link can identify a verified trail group without a named source record. The same country and activity checks apply.
 The tiles assign only Nordic trails to cross-country areas. They assign only ski touring routes to ski touring areas.
 The importer keeps verified entrances for areas in the current catalog. It considers mapped bottom stations near operating lifts.
 It counts only the lower terminal when the two elevations differ by at least 5 m. It can consider both ends of a flat lift.
 The inferred base requires a lift cluster, or one qualifying lift at a single-lift area.
-The importer updates named route counts when the location file uses the same build.
+The importer updates named route counts when the location file uses the same build. It accepts hexadecimal IDs and UUIDs.
+Kimberley Nordic Club has an interactive terrain group from December 13. Its mapped comparison fields await a matching location snapshot.
 
 The importer builds files in a temporary directory. It verifies the archive before it updates the index.
 It saves each archive in a NAS folder with its checksum as the folder name.
@@ -321,9 +329,11 @@ The three Australian resorts have access in the 2027 winter season. Select **Epi
 
 ### Indy destinations
 
-The catalog covers all 302 cards from the December 9 roster. It also includes Gore Mountain Nordic Center from the issuer announcement and keeps the earlier Snowstar listing. The 304 records include 297 memberships with ski access and five discounts. Eagle Point is closed for 2026/27. The current roster omits Snowstar. Ski Mont Blanc in Québec is a new entry. [Indy resort roster](https://www.indyskipass.com/our-resorts) · [Indy November additions](https://www.indyskipass.com/this-is-indy/news/whiteface-gore-and-belleayre-join-allied-program-as-indy-pass-announces-15-additional-resorts-for) · [Ski Mont Blanc profile](https://www.indyskipass.com/our-resorts/mont-blanc) · [Eagle Point season closure](https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/)
+The catalog covers all 302 cards from the December 9 roster. It also includes Gore Mountain Nordic Center from the issuer announcement and keeps the earlier Snowstar listing. The 304 records include 297 memberships with ski access and five discounts. Eagle Point is closed for 2026/27. The current roster omits Snowstar. [Snowstar](https://www.skisnowstar.com/) offers tubing only for 2026/27. Ski Mont Blanc in Québec is a new entry. [Indy resort roster](https://www.indyskipass.com/our-resorts) · [Indy November additions](https://www.indyskipass.com/this-is-indy/news/whiteface-gore-and-belleayre-join-allied-program-as-indy-pass-announces-15-additional-resorts-for) · [Ski Mont Blanc profile](https://www.indyskipass.com/our-resorts/mont-blanc) · [Eagle Point season closure](https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/)
 
 Gore has a pin for downhill discounts and a separate pin for included Nordic access. Manning Park also has separate downhill and Nordic pins. Use the group link for shared day limits and redemption rules. Portes du Soleil appears under France and Switzerland. Oberstdorf Kleinwalsertal and Steinplatte appear under Austria and Germany. Each group has one representative pin. [Innsbruck access](https://www.indyskipass.com/our-resorts/innsbruck-region), [Portes du Soleil access](https://www.indyskipass.com/our-resorts/portes-du-soleil), [Oberstdorf and Kleinwalsertal ski areas](https://www.ok-bergbahnen.com/en/skigebiete/), [Steinplatte ski area](https://www.steinplatte.tirol/en/steinplatte-winklmoosalm-ski-area-in-winter.html)
+
+The Indy XC Pass gives two trail days and a 25% third-day discount at participating Nordic venues. Product rules cover 16 venues in Canada and the U.S., including Bear Basin Nordic Center. [Indy XC terms](https://www.indyskipass.com/shop/indy-xc-pass)
 
 The catalog uses the published roster figures for vertical drop, lifts, trail count, night skiing, and terrain parks. Use the operator's figures when the operator gives a more precise value for the same area. Leave fields empty when the source gives no comparable figure. The **Skiing** and **Night skiing** columns describe the venue. Open the pass link to check which activities and sessions it covers. [Indy access rules](https://www.indyskipass.com/this-is-indy/how-it-works), [North Cascade Heli discount](https://www.indyskipass.com/our-resorts/north-cascade-heli), [Stoke Mountain profile](https://www.indyskipass.com/our-resorts/stoke-mountain)
 
@@ -444,7 +454,8 @@ Pizol publishes a 1,718 m vertical between Pizolhütte and Wangs. The connecting
 
 Hohsaas uses the published 1,640 m descent from 3,200 m at Hohsaas to 1,560 m at Saas-Grund. Ober Mountain uses the operator's 500 ft ski-area figure and the 2,682 ft base and 3,208 ft ski slope elevations on its map. [Hohsaas descent](https://www.myswitzerland.com/en-gb/experiences/hohsaas-ski-run/), [Ober slope report](https://www.obergatlinburg.com/slope-report), [Ober mountain map](https://www.obermountain.com/wp-content/uploads/2024/01/23Winter_brochure_web.pdf)
 
-Amihari Onsen's current course description places the Todomatsu start at 1,234 m. That point is 484 m above the catalog's published base. The earlier 600 m vertical had unverified endpoints. The vertical field is pending confirmation of a lift-served descent. [Amihari course descriptions](https://www.qkamura.or.jp/iwate/ski/)
+Amihari Onsen's lift-served descent drops about 558 m (1,831 ft) from the upper Lift 3 terminal to the Karamatsu finish.
+The calculation uses the operator map and terminal elevations from Japan's 1 m lidar survey. [Descent and source notes](data/areas.json#L710)
 
 ## Inventory and data quality
 
@@ -458,10 +469,10 @@ Use a separate access file for each local ski season. Vite checks the files and 
 The site includes the fields that **Visitor information** displays. Research notes stay in the repository.
 The panel shows map editions when the source gives them. Camera links open the published image, player, or operator page. [2026/27 resort access](research/resort-access-2026-27.json), [2026 resort access](research/resort-access-2026.json)
 
-On December 9, 2026, seasonal access records included lodge or day facility details for 289 resorts.
-There are 89 checked resort map points. These points include both entrances and lift bases.
-There are 273 resorts with parking records and 281 with official trail maps.
-There are 143 resorts with adult day prices or price bounds. There are 194 with operator cameras. [Batch coverage](research/data-quality-log.md)
+On December 15, 2026, seasonal access records included lodge or day facility details for 396 resorts.
+There are 195 checked resort map points. These points include both entrances and lift bases.
+There are 379 resorts with parking records and 400 with official trail maps.
+There are 238 resorts with adult day prices or price bounds and 287 with visitor camera records. [Batch coverage](research/data-quality-log.md)
 
 ```text
 Follow projects/ski-status/.agents/skills/ski-status-data-quality/SKILL.md.
@@ -536,7 +547,8 @@ The 2026/27 Ikon Pass shares seven days across the four Aspen Snowmass mountains
 
 Indy Add-On access requires verification of an unrestricted home season pass. Select a home area to apply the exclusion. The app shows the requirement in the pass terms. [Indy Add-On rules](https://www.indyskipass.com/this-is-indy/how-it-works)
 
-92 Indy areas have verified product rules, including 87 with rules for all four products. Cannon, Pats Peak, and Red Lodge publish dated Base blackouts. Cannon recommends advance reservations. Pats Peak requires advance reservations. Mt. Hood Meadows, Ragged Mountain, and St. Johann have verified Indy+ terms. [2026/27 Indy rules](data/pass-rules/indy-2026-27.json), [Cannon Indy terms](https://www.cannonmt.com/indy-pass), [Pats Peak Indy terms](https://www.patspeak.com/plan-your-visit/planning-tools/indy-pass/), [Red Lodge pass terms](https://www.redlodgemountain.com/season-passes/), [Mt. Hood Meadows Indy terms](https://www.skihood.com/explore/indy-pass), [Ragged tickets](https://www.raggedmountainresort.com/all-tickets/), [St. Johann Indy terms](https://www.bergbahnen-stjohann.at/en/indy-pass-skiing-in-st-johann-in-tirol.html)
+113 Indy areas have verified product rules. Of these, 108 have rules for all four general products.
+Of 297 included partners, 111 have at least one product rule. The other two areas with rules have a discount or exclusion. Cannon, Pats Peak, and Red Lodge publish dated Base blackouts. Cannon recommends advance reservations. Pats Peak requires advance reservations. Mt. Hood Meadows, Ragged Mountain, and St. Johann have verified Indy+ terms. [2026/27 Indy rules](data/pass-rules/indy-2026-27.json), [Cannon Indy terms](https://www.cannonmt.com/indy-pass), [Pats Peak Indy terms](https://www.patspeak.com/plan-your-visit/planning-tools/indy-pass/), [Red Lodge pass terms](https://www.redlodgemountain.com/season-passes/), [Mt. Hood Meadows Indy terms](https://www.skihood.com/explore/indy-pass), [Ragged tickets](https://www.raggedmountainresort.com/all-tickets/), [St. Johann Indy terms](https://www.bergbahnen-stjohann.at/en/indy-pass-skiing-in-st-johann-in-tirol.html)
 
 Ski Arlberg requires a direct booking with a lodging partner. The app shows this requirement with the shared three-day allowance. [Ski Arlberg pass terms](https://www.epicpass.com/regions/europe/austria/ski-arlberg.aspx)
 
@@ -559,8 +571,8 @@ Each checked report expires at the end of its local ski day. Alberta uses UTC−
 
 ### Opening and closing dates
 
-The season file has 223 records of actual dates for 85 areas. It has plans for 231 areas.
-For 2026/27, 52 areas have a recorded first ski day and 227 have at least one scheduled date. [Season dates and sources](data/seasons.json)
+The season file has 240 records of actual dates for 102 areas. It has plans for 272 areas.
+For 2026/27, 67 areas have a recorded first ski day and 268 have at least one scheduled date. [Season dates and sources](data/seasons.json)
 
 Use operator records or reports to confirm the first and last lift-served ski days. Record the confirmed dates. Leave an unconfirmed date empty. Record passholder previews and breaks in daily operation. [Blue Mountain Ontario records](https://www.bluemountain.ca/mountain/opening-day), [SkiBig3 season recap](https://www.skibig3.com/blog/23-24-ski-big3-season-recap-shredding-through-the-highlights/), [Killington records](https://killington.com/hours), [Loveland records](https://skiloveland.com/openingclosingdates/), [Alta recap](https://www.alta.com/stories/2024-25-season-recap), [Peak Resorts 2019 filing](https://www.sec.gov/Archives/edgar/data/1517401/000155837019005982/skis-20190430x10k.htm)
 
@@ -737,7 +749,9 @@ An unchanged observation keeps its retrieval time and snapshot checksum.
 The collector counts an accepted response even when the observation is unchanged.
 
 The workflow checks resort polls after the collector publishes the snapshots.
-The resort poll count excludes forecasts and snow stations.
+The resort poll count excludes forecasts, snow stations and terrain inventories.
+Open Data Hub has separate rows for resort summaries and named terrain. A terrain update cannot count as a successful summary.
+An earlier summary can stay current during a failed poll. Check the accepted count and the current count separately.
 The check fails if no resort poll succeeds.
 The workflow can report both a poll failure and a failure to verify the published files.
 
@@ -808,7 +822,7 @@ Collect winter road approaches during each resort review. Put the roads and name
 Record the winter entrance, parking rules, and official road status links. [Road approach procedure](.agents/skills/ski-status-data-quality/SKILL.md#road-approaches)
 
 Run `npx --no-install vitest run src/test/skiStatusRoadApproaches.test.ts` after a road data change. The test checks catalog IDs, route records, sources, and pass references. [Road data checks](../../src/test/skiStatusRoadApproaches.test.ts)
-The research file has 558 approaches for 237 areas and 48 named passes. [Road approach records](research/road-approaches.json)
+The research file has 716 approaches for 349 areas and 55 named passes. [Road approach records](research/road-approaches.json)
 
 Use the rollout plan for the next corridor checks. [Driving access rollout](driving-map-plan.md)
 
