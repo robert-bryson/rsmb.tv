@@ -62,6 +62,13 @@ describe('public ski-status verifier', () => {
         await expect(verifyConditions({ ...config, now: config.now + 4 * 3_600_000 })).rejects.toThrow('outside the expected time window');
     });
 
+    it('rejects an otherwise healthy feed from a different catalog during release verification', async () => {
+        respond();
+        await expect(verifyConditions({ ...config, expectedCatalogRevision: 'f'.repeat(64) })).rejects.toThrow('Catalog revision mismatch');
+        await expect(verifyConditions({ ...config, expectedCatalogRevision: revision })).resolves.toMatchObject({ catalogRevision: revision });
+        await expect(verifyConditions(config)).resolves.toMatchObject({ catalogRevision: revision });
+    });
+
     it('checks fresh base coverage against the configured locations', async () => {
         respond();
         await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId] })).resolves.toMatchObject({
@@ -117,6 +124,20 @@ describe('ski-status client feed', () => {
         read.mockClear();
     });
     afterEach(() => vi.unstubAllGlobals());
+
+    it('removes link-only observations from an older snapshot without losing other reports or forecasts', async () => {
+        const linkOnly = 'red-lodge-mountain';
+        const reports = fixtureFile('reports', { version: 1, generatedAt: retrievedAt, reports: [report, { ...report, areaId: linkOnly }] });
+        const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [{ ...forecast, areaId: linkOnly }] });
+        files.set(reports.file, reports.body);
+        files.set(forecasts.file, forecasts.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: forecasts.file })));
+        const feed = await loadConditionsFeed({}, signal);
+        expect(feed.reports?.data.reports).toEqual([report]);
+        expect(feed.forecasts?.data.forecasts[0].areaId).toBe(linkOnly);
+        await expect(verifyConditions({ baseUrl: 'https://example.test/', origins: [], now: Date.parse(retrievedAt),
+            expectedCatalogRevision: revision })).rejects.toThrow('Link-only report');
+    });
 
     it('verifies each file independently and retries only the failed file on an unchanged manifest', async () => {
         const reports = reportFile(retrievedAt);
@@ -832,7 +853,8 @@ describe('ski conditions provider requests', () => {
         const providers = new Map(areas.map(area => [area.areaId, area.provider]));
         expect(providers.size).toBe(areas.length);
         expect(providers.get('alta-badia')).toEqual({ name: 'Open Data Hub', kind: 'resort' });
-        expect(providers.get('red-lodge-mountain')).toEqual({ name: 'Operator pages', kind: 'resort' });
+        expect(providers.has('red-lodge-mountain')).toBe(false);
+        expect(providers.get('lost-trail')).toEqual({ name: 'Operator pages', kind: 'resort' });
         expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
         expect(providers.get('heavenly')).toEqual({ name: 'USDA NRCS SNOTEL', kind: 'station' });
         expect(stationReports?.areaIds).toEqual(['big-sky-resort']);
@@ -853,14 +875,14 @@ describe('ski conditions provider requests', () => {
         const pilot = conditionsReportSources(true);
         const report = (id: string) => [...areas, ...pilot.areas].find(area => area.areaId === id)!;
         const record = vi.fn();
-        for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'red-lodge-mountain', 'big-sky-resort', 'heavenly']) {
+        for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'lost-trail', 'big-sky-resort', 'heavenly']) {
             await expect(report(id).fetch(undefined, record)).rejects.toThrow();
         }
         await expect(stationReports!.fetch('big-sky-resort')).rejects.toThrow();
         expect(record).toHaveBeenCalledWith({ summary: 'rejected', terrain: 'rejected' });
         expect(requests.map(url => url.hostname + url.pathname)).toEqual([
             'tourism.api.opendatahub.com/v1/Weather/SnowReport', 'tourism.api.opendatahub.com/v1/ODHActivityPoi',
-            'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'www.redlodgemountain.com/mountain/snow-report/',
+            'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'losttrail.com/snow-report/',
             'reportpal-cdn.resorts-interactive.com/mtnxml/162',
             'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data', 'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
         ]);

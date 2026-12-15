@@ -432,8 +432,10 @@ export default function SkiStatus() {
         { label: status !== 'all' && status !== 'today' && statusFilterLabels[status], key: 'status' },
     ].filter(chip => Boolean(chip.label));
     const additionalFilters = chips.filter(({ key }) => key !== 'mapArea').length;
-    const checkingReports = status === 'today' && currentReports < scoped.length && conditions.reportsLoading;
-    const coverageText = `${currentReports} of ${scoped.length} ${scoped.length === 1 ? 'area has' : 'areas have'} current operating reports`;
+    const checkingReports = scoped.length > 0 && conditions.reportsLoading;
+    const coverageText = status === 'all'
+        ? `${currentReports} current ${currentReports === 1 ? 'report' : 'reports'}`
+        : `${currentReports} of ${scoped.length} ${scoped.length === 1 ? 'area has' : 'areas have'} current operating reports`;
     const resultText = status === 'today' ? `${matching.length} reporting skiing today` : `${matching.length} ski ${matching.length === 1 ? 'area' : 'areas'}`;
     let emptyMessage = searchedArea ? 'No ski areas match your filters in this map area.' : 'No ski areas match these filters.';
     if (unverifiedAccess.length) emptyMessage = 'No verified matches for this pass product.';
@@ -442,8 +444,10 @@ export default function SkiStatus() {
             : 'No current operating reports are available for this search.';
     }
     const requestedReports = conditions.feed.manifest?.reports;
-    const reportRefreshUnavailable = status === 'today' && scoped.length > 0 && !conditions.reportsLoading && (conditions.feedStatus === 'unavailable'
-        || Boolean(requestedReports && requestedReports !== conditions.feed.reports?.file));
+    const reportRefreshUnavailable = scoped.length > 0 && !checkingReports && (conditions.feedStatus === 'unavailable'
+        || Boolean(conditions.feed.manifest && (!requestedReports || requestedReports !== conditions.feed.reports?.file)));
+    const awaitingFirstReport = currentReports === 0 && (checkingReports || (status === 'all' && reportRefreshUnavailable));
+    const showCoverage = scoped.length > 0 && !awaitingFirstReport;
     const browseMatchingResorts = status === 'today' && scoped.length > 0 && matching.length === 0 &&
         <button type="button" className="ski-control ski-search-match" onClick={() => {
             const openResults = !wide && showMap;
@@ -460,7 +464,7 @@ export default function SkiStatus() {
     const browseCatalogAlternative = catalogLookup && scoped.length > 1 && browseMatchingResorts &&
         <div className="border-b border-slate-700 px-3 py-2">{browseMatchingResorts}</div>;
     const emptyResults = <div className="ski-empty">
-        <p>{checkingReports && currentReports === 0 ? 'Checking today’s resort reports…' : emptyMessage}</p>
+        <p>{status === 'today' && checkingReports && currentReports === 0 ? 'Checking today’s resort reports…' : emptyMessage}</p>
         {status === 'today' && currentReports > 0 && <p>{currentReports} {currentReports === 1 ? 'resort reports' : 'resorts report'} closed.</p>}
         {searchedArea && <button type="button" className="ski-control" onClick={event => {
             event.currentTarget.closest<HTMLElement>('#ski-results-pane')?.focus({ preventScroll: true });
@@ -516,8 +520,8 @@ export default function SkiStatus() {
             </div>
             <div className="ski-toolbar">
                 <div className="ski-segments ski-mode-switch" role="group" aria-label="Operating status shortcuts">
-                    <button type="button" aria-pressed={status === 'today'} onClick={() => setParam('status', 'today')}>Ski today</button>
                     <button ref={allResortsButton} type="button" aria-pressed={status === 'all'} onClick={() => setParam('status', 'all')}>All resorts</button>
+                    <button type="button" aria-pressed={status === 'today'} onClick={() => setParam('status', 'today')}>Ski today</button>
                 </div>
                 <nav aria-label="View" className="ski-segments ski-view-switch">
                     <button type="button" aria-pressed={showMap} onClick={() => setView('map')}><SkiIcon name="map" />Map</button>
@@ -533,9 +537,9 @@ export default function SkiStatus() {
                         <div className="ski-counts" aria-live="polite" aria-atomic="true">
                             <span>{resultText}</span>
                             {searchedArea && <span className="sr-only">In the selected map area</span>}
-                            {status !== 'all' && scoped.length > 0 && <span className="ski-coverage">{coverageText}</span>}
-                            {checkingReports && <span className="ski-coverage">Checking resort reports…</span>}
-                            {reportRefreshUnavailable && <span className="ski-coverage">Latest report check failed</span>}
+                            {showCoverage && <span>{coverageText}</span>}
+                            {checkingReports && <span>Checking resort reports…</span>}
+                            {reportRefreshUnavailable && <span>Latest report check failed</span>}
                         </div>
                         {chips.length > 0 && <div aria-label="Applied filters" role="group" className="ski-chips">
                             {chips.map(({ label, key, place }) => <button type="button" key={place ? `${key}:${place}` : key} className="ski-chip"

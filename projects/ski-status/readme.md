@@ -7,12 +7,14 @@ Use the comparison table for mountain statistics. Open an operator link to check
 
 ## Use ski-status
 
-Open `/projects/ski-status/map`. The map opens in **Ski today**.
+Open `/projects/ski-status/map`. The map opens in **All resorts**.
+This view shows all areas that match your filters, even when the report service is unavailable.
+The first count gives the number of matching areas. The second gives the number with current operating reports.
 Use **Ski today** to find areas that report open or limited skiing for the local ski day.
-The report count covers the current search and filters. It includes areas with a current closure report.
+Both counts use your search, pass filters and applied map area. A current closure counts as a report.
 The app keeps the latest verified results during a report check.
-If the check fails, the report count shows a warning, even on an empty phone map.
-Select **All resorts** to include all areas that match the other filters.
+If the check fails, the app shows a warning. A missing or stale report cannot confirm a closure.
+Shared links keep the selected status. A missing or invalid status opens **All resorts**.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
 Open **Check official conditions** to verify a named match with the resort.
 If a broad search finds no confirmed skiing, select **Browse all** with the result count. On phones this opens **Results**.
@@ -622,14 +624,21 @@ Opening-day figures apply to the day in the record. Use daily records to compare
 On November 19, the SnoCountry demo returned Bolton Valley, Bromley, and Burke. Each report had a time and an opening status. Base depth, recent snowfall, and open lift, trail, and acre counts were empty. Measure field coverage and report age during winter operation. [SnoCountry public example and field definitions](https://feeds.snocountry.net/)
 
 The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records. Nine records met the ski-day rule for operations at that check.
-The collector covers Lake Louise, 12 Dolomiti Superski regions, nine Report Pal feeds, and seven operator pages.
+The collector covers Lake Louise, 12 Dolomiti Superski regions, nine Report Pal feeds and six operator pages.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
 
 The seven USDA stations cover Park City, Heavenly, Vail, Kirkwood, Beaver Creek, Crested Butte, and Big Sky. The collector checks station identity, a measured `SNWD` series in inches, and the observation time in Pacific Standard Time year-round. The app displays these dated readings under **Snow by location**. Big Sky keeps its operator report alongside the independently timed Lone Mountain reading and links both sources. [Thaynes Canyon](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=814), [Heavenly Valley](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=518), [Vail Mountain](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=842), [Carson Pass](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1067), [McCoy Park](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1040), [Butte](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=380), [Lone Mountain](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=590)
 
 Big White supplies its alpine snow depth and dated open lift and trail counts. Castle Mountain supplies dated mid-mountain readings at 1,915 m. Its separate lift and trail tables lack an observation time. Lost Trail supplies separate upper and lower snow depths, snowfall totals, and lift and trail counts. A zero count alone cannot confirm a day-long closure. The operator-page reports are excluded from CSV export. [Big White report](https://www.bigwhite.com/daily-snow-report), [Castle Mountain report](https://www.skicastle.ca/snowreport/), [Lost Trail report](https://losttrail.com/snow-report/)
 
-Brundage supplies separate snow depths for the base, Lakeview, and summit. Jay Peak reports a snow-depth range and named lifts. Its timestamp omits the year, so the collector accepts it on a matching local ski day. Red Lodge supplies a dated snow report and separate ski-day lift and trail counts. The app expires those counts at the end of the resort’s local day. [Brundage report](https://brundage.com/on-the-mountain/snow-report/), [Jay Peak report](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/), [Red Lodge report](https://www.redlodgemountain.com/mountain/snow-report/)
+Brundage supplies separate snow depths for the base, Lakeview and summit. Jay Peak reports a snow-depth range and named lifts.
+Its timestamp omits the year. The collector accepts it on a matching local ski day.
+[Brundage report](https://brundage.com/on-the-mountain/snow-report/), [Jay Peak report](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/)
+
+For Red Lodge, use [Official conditions](https://www.redlodgemountain.com/mountain/snow-report/).
+The [operator's terms](https://www.redlodgemountain.com/terms-conditions/) limit use of the site data.
+The collector skips this report. The reader also omits its observations from older snapshots.
+The independent weather forecast remains available. Confirm permission for storage and public display before you enable the report.
 
 Mammoth Mountain publishes its report through Report Pal. The collector uses the feed for Main, Canyon, and Eagle lodges. It counts the alpine lift and trail records and stores their names and status. When available, it also stores lift type, trail difficulty, grooming, and snowmaking. The feed can list trail segments separately. The fact sheet counts named trails. [Report Pal feed directory](https://postman.resorts-interactive.com/), [Mammoth Mountain report](https://www.mammothmountain.com/on-the-mountain/mountain-report#lifts-and-trails), [Mammoth fact sheet](https://www.mammothmountain.com/-/media/project/mammoth/library/pdfs/Fact-Sheets/26-27_Marketing_MMSA_Fact-Sheets_85x11)
 
@@ -731,12 +740,17 @@ Check the received report and forecast counts.
 Check that `manifest.json` references both snapshots.
 Compare the elapsed time with the workflow's 10-minute limit.
 
-Set `--diagnostics` to write the run counts by provider. Compare successful polls with changes to observations. An unchanged poll keeps the earlier snapshot and retrieval time.
-Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age, and access from each browser origin.
-Use `--catalog-scope` with `--base-url` to check a full-catalog mirror against the collector's location list.
+Set `--diagnostics` to record the catalog checksum, publication time and counts by provider.
+Compare successful polls with changes to observations. An unchanged poll keeps the earlier snapshot and retrieval time.
+Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age and access from each browser origin.
+For a release, run the verifier from the published revision with `--catalog-scope`.
+It checks the catalog checksum, the configured base locations and the exclusion of reports restricted to official links.
+The checksum covers areas, locations, resort bases, peaks and forecast points. It differs from the Git commit ID.
+The workflow uses this option for dry runs and publication. The independent health check reports the checksum without requiring a match.
+Add `--base-url` to test a full mirror. Use a trailing slash.
 
 ```bash
-node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
+node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --catalog-scope
 ```
 
 Use the workflow's `dry_run` input to test public providers with local output. A dry run leaves AWS output untouched.

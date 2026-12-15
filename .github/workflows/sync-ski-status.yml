@@ -69,7 +69,7 @@ jobs:
         if: env.DRY_RUN != 'true'
         run: |
           expected=$(node --input-type=module -e 'import { readFileSync } from "node:fs"; console.log(JSON.parse(readFileSync(process.argv[1], "utf8")).publishedAt)' "${RUNNER_TEMP}/ski-conditions-run.json")
-          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --not-before "$expected" --wait-seconds 120
+          node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --not-before "$expected" --catalog-scope --wait-seconds 120
       - name: Verify dry-run conditions snapshots
         if: env.DRY_RUN == 'true'
         run: |

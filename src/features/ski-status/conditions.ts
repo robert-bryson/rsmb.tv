@@ -161,6 +161,12 @@ export type Conditions = {
 };
 export type ResortStatus = ResortReport['status'];
 
+// The site's terms limit downloads to personal use. Keep the official link and independent forecasts.
+// https://www.redlodgemountain.com/terms-conditions/
+export function isLinkOnlyReport({ areaId }: { areaId: string }) {
+    return areaId === 'red-lodge-mountain';
+}
+
 export function conditionsFileDigest(file: string) {
     return /-([a-f0-9]{64})\.json$/.exec(file)?.[1];
 }

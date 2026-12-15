@@ -226,15 +226,30 @@ function jayPeak(document: Document, timeZone: string, retrievedAt: string): Dat
         terrain: liftListMatches ? { items: named } : undefined } };
 }
 
+function redLodgePostTime(label: Element, timeZone: string) {
+    const text = clean(label);
+    if (!/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(text)) return shortClock(text, timeZone);
+
+    // The operator sometimes puts the date alone and starts the next paragraph with a bold clock.
+    const paragraph = label.parentElement;
+    const next = paragraph?.nextElementSibling;
+    const clock = next?.firstElementChild;
+    if (clean(paragraph) !== text || !next?.matches('p') || !clock?.matches('strong') ||
+        !clean(next).startsWith(`${clean(clock)}:`)) return;
+    return shortClock(`${text} ${clean(clock)}`, timeZone);
+}
+
 function redLodge(document: Document, timeZone: string): DatedObservation {
     const dateText = clean(only(selectAll(document, '.col-sm-6.left').filter(item => clean(item).startsWith('Daily Report for:'))));
     const match = /^Daily Report for: \w+, (\w+ \d{1,2}, \d{4})$/.exec(dateText);
     const date = match && localClock(`${match[1]} 12:00 PM`, timeZone);
     const reportedOn = date ? localSkiDate(Date.parse(date), timeZone) : undefined;
     // The dated snow narrative has its own clock. The lift totals have the report day.
-    const snowReportedAt = only(selectAll(document, 'p > strong').map(item => shortClock(clean(item), timeZone))
-        .filter(instant => instant !== undefined && localSkiDate(Date.parse(instant), timeZone) === reportedOn));
-    if (!snowReportedAt) throw Error('Red Lodge snow post does not match the report date');
+    const snowReportedAt = only(selectAll(document, 'p > strong').map(item => redLodgePostTime(item, timeZone))
+        .filter(instant => instant !== undefined));
+    if (!snowReportedAt || localSkiDate(Date.parse(snowReportedAt), timeZone) !== reportedOn) {
+        throw Error('Red Lodge snow post does not match the report date');
+    }
     const counts = selectAll(document, '#lift-stats-wrapper .subhead');
     const count = (label: string) => {
         const row = only(counts.filter(item => clean(item) === label))?.parentElement;

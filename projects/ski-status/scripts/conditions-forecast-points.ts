@@ -1,11 +1,20 @@
+import { readFile } from 'node:fs/promises';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { resortPeaks } from '../../../src/features/ski-status/resortPeaks.ts';
+import { digest } from './conditions-publication.ts';
 import { pilotAreas, type ForecastPoint } from './conditions-sources.ts';
 import { lakeLouiseBase } from './lake-louise-source.ts';
 import { mammothBase } from './report-pal-source.ts';
 import { skiBig3Areas } from './ski-big3-source.ts';
 
 const timeZones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
+
+export async function conditionsCatalogRevision(points: ReturnType<typeof conditionsForecastPoints>) {
+    const root = new URL('../data/', import.meta.url);
+    const files = await Promise.all(['areas.json', 'locations.json', 'resort-bases.json', 'resort-peaks.json']
+        .map(file => readFile(new URL(file, root))));
+    return digest(Buffer.concat([...files, Buffer.from(JSON.stringify(points))]));
+}
 
 export function conditionsForecastPoints(rockiesPilot = false) {
     const pilotBases = rockiesPilot ? [lakeLouiseBase, ...skiBig3Areas] : [...pilotAreas, lakeLouiseBase, mammothBase];

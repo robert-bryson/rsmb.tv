@@ -3841,3 +3841,16 @@ This batch added no map originals, icon originals or icon variants. It needed no
 Lint and type checks passed. All 4,150 Vitest tests and 41 Python tests passed.
 The [checkpoint](data-quality-log.jsonl) gives the local snapshot path. The NAS copy remains pending.
 The next unranked case is Dog Creek Lodge & Nordic Center. [Review queue](data-quality-queue.md)
+
+## Batch 130 · 2026-12-15 · Red Lodge report access
+
+We verified the [official report](https://www.redlodgemountain.com/mountain/snow-report/) and updated the link check date.
+The report date and time appeared in adjacent paragraphs. The local date matched the heading.
+The parser tests reject conflicting dates, duplicate timestamps and unrelated paragraphs.
+
+The [site terms](https://www.redlodgemountain.com/terms-conditions/) limit use of downloaded data.
+The collector now skips this report. The app omits the operator observations from older snapshots.
+The official link and independent forecast remain available.
+Both local runs accepted all 20 enabled resort summaries.
+
+The [checkpoint](data-quality-log.jsonl) records the checks and local snapshot path. The NAS copy remains pending.

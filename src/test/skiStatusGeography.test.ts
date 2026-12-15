@@ -42,6 +42,16 @@ describe('ski area geography', () => {
         expect(administrativeBounds({ country: 'US', region: ' ' })).toEqual(administrativeBounds({ country: 'US' }));
     });
 
+    it.each(['today', 'all', 'open', 'closed', 'unknown'])('preserves an explicit status of %s', status => {
+        expect(readSkiFilters(new URLSearchParams({ status })).status).toBe(status);
+    });
+
+    it('opens the catalog for an invalid status and keeps saved exclusions', () => {
+        expect(readSkiFilters(new URLSearchParams('status=invalid'), ['country:JP'])).toMatchObject({
+            status: 'all', locations: { exclude: ['country:JP'] },
+        });
+    });
+
     it('reads legacy filters and distinguishes saved preferences from explicit shared exclusions', () => {
         const params = new URLSearchParams('region=CA&region=country:JP&region=invalid&region=region:US:CA');
         const saved = ['continent:Europe', 'bad', false, 'continent:Europe'];

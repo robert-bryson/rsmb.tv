@@ -1,5 +1,5 @@
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
-import type { ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import { isLinkOnlyReport, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import type { ReportProvider } from './conditions-publication.ts';
 import { fetchOpenDataHubReport, pilotAreas, type TerrainPolls } from './conditions-sources.ts';
 import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
@@ -37,7 +37,7 @@ export function conditionsReportSources(rockiesPilot = false) {
         louise,
         ...reportPalAreas.map(area => resort(area.areaId, 'Report Pal',
             () => fetchReportPalReport(area, ...operatorSettings(area.areaId)))),
-        ...operatorSnowAreas.map(area => resort(area.areaId, 'Operator pages',
+        ...operatorSnowAreas.filter(area => !isLinkOnlyReport(area)).map(area => resort(area.areaId, 'Operator pages',
             () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId)))),
     ];
     // A station can add snow to an operator report, but must never replace it.

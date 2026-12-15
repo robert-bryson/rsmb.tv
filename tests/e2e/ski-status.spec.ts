@@ -15,6 +15,7 @@ import { SKI_TERRAIN_ROUTE, skiTerrainArchivePath, verifyRenderedSkiTerrain, ver
 import { hasSkiAsset, readSkiAsset, skiAssetsRoot, skiTerrainAsset } from '../../scripts/ski-asset-files.ts';
 import { skiArchiveAssetUrl, skiArchiveIndexUrl, type SkiArchiveAsset } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
+import type { ResortReport } from '../../src/features/ski-status/conditions.ts';
 import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
 import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
@@ -53,6 +54,17 @@ async function prepare(page: Page, style: StyleSpecification | null = baseStyle)
     await page.emulateMedia({ reducedMotion: 'reduce' });
 }
 
+async function serveReports(page: Page, generatedAt: string, reports: ResortReport[]) {
+    const body = JSON.stringify({ version: 1, generatedAt, reports });
+    const file = `reports-${createHash('sha256').update(body).digest('hex')}.json`;
+    const headers = { 'access-control-allow-origin': '*' };
+    const base = 'https://data.rsmb.tv/ski-status/';
+    await page.route(base + file, route => route.fulfill({ body, headers, contentType: 'application/json' }));
+    await page.route(base + 'manifest.json', route => route.fulfill({
+        json: { version: 1, updatedAt: generatedAt, catalogRevision: 'a'.repeat(64), reports: file }, headers,
+    }));
+}
+
 async function captureNextMap(page: Page) {
     // Capture the renderer by its public method. Restore the method after one call.
     await page.evaluate(async () => {
@@ -73,7 +85,8 @@ async function captureMap(page: Page, { today = false, state = 'ready' }: { toda
     await page.goto('/projects');
     await captureNextMap(page);
     await page.getByRole('link', { name: 'Open map: ski-status', exact: true }).click();
-    if (!today) await page.getByRole('button', { name: 'All resorts', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+    if (today) await page.getByRole('button', { name: 'Ski today', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', state, { timeout: 10_000 });
     const renderer = await page.evaluateHandle(() => (window as ReviewWindow).skiStatusMap!);
     await expect.poll(() => renderer.evaluate(map => map.loaded() && !map.isMoving())).toBe(true);
@@ -728,6 +741,102 @@ test('finds current ski operations, shows reported terrain by name, and expires 
     await expect(page.getByText(`0 of ${locations.locations.length} areas have current operating reports`)).toBeVisible();
 });
 
+test('opens the resort catalog with markers during an outage and offers a way out of an empty Ski today search',
+    { tag: '@ski-webkit' }, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await prepare(page);
+        await page.clock.setFixedTime(new Date('2026-12-25T20:00:00Z'));
+        const renderer = await captureMap(page);
+        expect(new URL(page.url()).searchParams.has('status')).toBe(false);
+        await expect(page.getByText('Latest report check failed')).toBeVisible();
+        await expect(page.getByText(`${locations.locations.length} ski areas`, { exact: true })).toBeVisible();
+        await expect.poll(() => renderer.evaluate(async map => {
+            const data = await map.getSource<GeoJSONSource>('ski-areas')?.getData();
+            return data?.type === 'FeatureCollection' && data.features.length;
+        })).toBe(locations.locations.length);
+        await renderer.dispose();
+        await selectView(page, 'Results');
+        await expect(results(page).getByRole('listitem').first()).toBeVisible();
+        await addLocationFilter(page, 'region:US:CA');
+        await page.getByRole('button', { name: 'Ski today' }).click();
+        await expect(page.getByText('0 of 20 areas have current operating reports')).toBeVisible();
+        await page.getByRole('button', { name: 'Browse all 20 resorts' }).click();
+        await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+        await expect(results(page).getByRole('listitem')).toHaveCount(20);
+        await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+        await result(page, 'Heavenly Mountain Resort').click();
+        await expect(resort(page, 'Heavenly Mountain Resort').getByRole('link', { name: 'Official conditions' }))
+            .toHaveAttribute('href', /^https:\/\//);
+    });
+
+test('distinguishes report coverage from skiing and retains the selected mode in history', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    const now = '2026-07-22T01:00:00Z';
+    await page.clock.setFixedTime(new Date(now));
+    const observation = { retrievedAt: now, reportedAt: now, source: {
+        name: 'Test operator', url: 'https://example.test/conditions', exportable: false,
+    } };
+    await serveReports(page, now, [
+        { ...observation, areaId: 'falls-creek', status: 'open' },
+        { ...observation, areaId: 'hotham', status: 'limited' },
+        { ...observation, areaId: 'mt-buller', status: 'temporarily-closed' },
+        { ...observation, areaId: 'perisher', status: 'open', reportedAt: '2026-07-21T01:00:00Z' },
+    ]);
+    await page.goto(`${path}?view=results&region=country:AU`);
+    await expect(page.getByText('3 current reports', { exact: true })).toBeVisible();
+    await expect(results(page).getByRole('listitem')).toHaveCount(5);
+    for (const [name, status] of [['Falls Creek', 'Open today'], ['Hotham Alpine Resort', 'Limited today'],
+        ['Mt Buller', 'Temporarily closed'], ['Perisher', 'Stale report'], ['Thredbo', 'Skiing status unknown']]) {
+        await expect(resultRow(page, name)).toContainText(status);
+    }
+    await page.getByRole('button', { name: 'Ski today' }).click();
+    await expect(page.getByText('2 reporting skiing today', { exact: true })).toBeVisible();
+    await expect(page.getByText('3 of 5 areas have current operating reports')).toBeVisible();
+    await expect(results(page).getByRole('listitem')).toHaveCount(2);
+    await page.goBack();
+    await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+    await page.goForward();
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
+    await expect(results(page).getByRole('listitem')).toHaveCount(2);
+});
+
+test('keeps the official Red Lodge link without displaying observations from an older feed', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    const now = '2026-12-15T19:00:00Z';
+    const url = 'https://www.redlodgemountain.com/mountain/snow-report/';
+    await page.clock.setFixedTime(new Date(now));
+    await serveReports(page, now, [{
+        areaId: 'red-lodge-mountain', status: 'open', reportedAt: now, retrievedAt: now,
+        source: { name: 'Red Lodge Mountain', url, exportable: false },
+    }]);
+    await page.goto(`${path}?view=results&q=red+lodge`);
+    await expect(page.getByText('0 current reports', { exact: true })).toBeVisible();
+    await expect(resultRow(page, 'Red Lodge Mountain')).toContainText('Skiing status unknown');
+    await result(page, 'Red Lodge Mountain').click();
+    await expect(resort(page, 'Red Lodge Mountain').getByRole('link', { name: 'Official conditions' })).toHaveAttribute('href', url);
+});
+
+test('keeps unverified Indy access, home areas and seasonal closures out of verified matches', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    await page.clock.setFixedTime(new Date('2026-12-15T19:00:00Z'));
+    await page.goto(`${path}?view=results&q=white+pass&product=indy-base&skiDate=2026-12-25`);
+    const partner = page.getByRole('link', { name: 'Check White Pass Ski Area' });
+    await expect(partner).toHaveAttribute('href', 'https://www.indyskipass.com/our-resorts/white-pass');
+    await expect(page.getByText('0 ski areas', { exact: true })).toBeVisible();
+    await setFilter(page, 'Pass product', 'indy-base-addon');
+    await setFilter(page, 'Home ski area', 'white-pass-ski-area');
+    await expect(partner).toHaveCount(0);
+    await expect(page.getByText('0 ski areas', { exact: true })).toBeVisible();
+    for (const name of ['Eagle Point', 'Snowstar']) {
+        await page.goto(`${path}?view=results&skiing=downhill&q=${encodeURIComponent(name)}`);
+        await expect(page.getByText('No ski areas match these filters.')).toBeVisible();
+    }
+});
+
 test('keeps a known Ski today result and its focus when the report check fails', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
@@ -809,7 +918,7 @@ test('uses a fresh daily feed for named terrain and shows when the resort measur
     await prepare(page);
     const generatedAt = '2026-11-20T17:45:00Z';
     const measuredAt = '2026-11-20T11:20:44-06:00';
-    const body = JSON.stringify({ version: 1, generatedAt, reports: [{
+    await serveReports(page, generatedAt, [{
         areaId: 'lake-louise', status: 'limited', retrievedAt: generatedAt, reportedOn: '2026-11-20',
         validThrough: '2026-11-20T23:59:59.999-06:00',
         source: { name: 'Lake Louise Ski Resort', url: 'https://www.skilouise.com/snow-conditions/', exportable: false },
@@ -819,13 +928,7 @@ test('uses a fresh daily feed for named terrain and shows when the resort measur
             { id: 'lift:1', name: 'Summit Chair', kind: 'lift', status: 'closed' },
             { id: 'trail:1', name: 'Wiwaxy', kind: 'trail', status: 'open' },
         ] },
-    }] });
-    const file = `reports-${createHash('sha256').update(body).digest('hex')}.json`;
-    await page.route('https://data.rsmb.tv/ski-status/**', route => {
-        const headers = { 'access-control-allow-origin': '*' };
-        if (route.request().url().endsWith(file)) return route.fulfill({ body, headers });
-        return route.fulfill({ json: { version: 1, updatedAt: generatedAt, catalogRevision: 'a'.repeat(64), reports: file }, headers });
-    });
+    }]);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
     await page.goto(`${path}?view=table&status=open&q=lake%20louise`);
     const table = page.getByRole('region', { name: 'Ski area comparison table' });
@@ -1135,17 +1238,10 @@ test('ages a verified report without resetting the camera when local-date result
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     const generatedAt = '2026-12-25T06:55:00Z';
-    const body = JSON.stringify({ version: 1, generatedAt, reports: [{
+    await serveReports(page, generatedAt, [{
         areaId: 'snowbird', status: 'limited', retrievedAt: generatedAt, reportedAt: generatedAt,
         source: { name: 'Test operator', url: 'https://example.test/conditions', license: 'https://example.test/license', exportable: true },
-    }] });
-    const file = `reports-${createHash('sha256').update(body).digest('hex')}.json`;
-    await page.route('https://data.rsmb.tv/ski-status/**', route => {
-        const name = new URL(route.request().url()).pathname.split('/').at(-1);
-        const headers = { 'access-control-allow-origin': '*' };
-        if (name === file) return route.fulfill({ body, headers, contentType: 'application/json' });
-        return route.fulfill({ json: { version: 1, updatedAt: generatedAt, catalogRevision: 'a'.repeat(64), reports: file }, headers });
-    });
+    }]);
     await page.clock.install({ time: new Date('2026-12-25T06:59:15Z') });
     const renderer = await captureMap(page);
     const query = page.getByRole('searchbox', { name: 'Search areas' });
@@ -1620,6 +1716,7 @@ test('shares the visible map without changing the searched area', { tag: '@ski-w
     await expect(page.getByText('Link copied', { exact: true })).toBeAttached();
     const sharedUrl = new URL(await page.evaluate(() => navigator.clipboard.readText()));
     expect(sharedUrl.searchParams.get('view')).toBe('map');
+    expect(sharedUrl.searchParams.get('status')).toBe('all');
     expect(sharedUrl.searchParams.getAll('excludeRegion')).toEqual(['continent:Europe']);
     expect(sharedUrl.searchParams.get('mapArea')).toBe(area);
     expect(readSkiMapCamera(sharedUrl.searchParams.get('camera'))).toEqual(mapCamera(page));
@@ -1657,6 +1754,7 @@ test('shares the committed geography across devices and keeps it when filtering 
     await page.setViewportSize({ width: 320, height: 780 });
     await page.reload();
     await expect(comparison(page).locator('tbody th button')).toHaveText(names);
+    await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
     await expect(page.getByTestId('ski-status-map')).toHaveCount(0);
     await page.getByRole('group', { name: 'Pass filters' }).getByRole('button', { name: 'Mountain Collective', exact: true }).click();
     await expect(comparison(page).getByRole('button', { name: 'Brighton Resort', exact: true })).toBeVisible();

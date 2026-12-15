@@ -139,4 +139,19 @@ describe('operator snow reports', () => {
         expect(() => parseOperatorSnowReport(html.replace('12/9/26 6AM', '12/8/26 6AM'), redLodge, 'America/Denver', url, retrievedAt))
             .toThrow('does not match the report date');
     });
+
+    it('accepts a separate Red Lodge clock only immediately after its unambiguous matching date', () => {
+        const date = '<p><strong>12/9/26&nbsp;</strong></p>';
+        const time = '<p><strong>6AM</strong>: Snow report</p>';
+        const parse = (post: string) => parseOperatorSnowReport(`
+            <div class="col-sm-6 left"><strong>Daily Report for:</strong> Wed, December 09, 2026</div>
+            ${post}<div class="area-wrapper"><div class="area-title"><div class="sr-head">Base</div></div>
+            <div><div class="base-depth">Base Depth</div>11″</div></div>`, redLodge, 'America/Denver', url, retrievedAt);
+        expect(parse(date + time)).toMatchObject({ snowReportedAt: '2026-12-09T13:00:00.000Z', status: 'unknown',
+            source: { exportable: false } });
+        for (const post of [date, time, date.replace('12/9', '12/8') + time, date + '<h3>Other news</h3>' + time,
+            date + time + date + time, date + time + '<p><strong>12/8/26 6AM:</strong></p>']) {
+            expect(() => parse(post)).toThrow('does not match the report date');
+        }
+    });
 });

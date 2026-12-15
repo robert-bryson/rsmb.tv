@@ -1,5 +1,5 @@
 import {
-    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, reportSnapshotSchema,
+    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isLinkOnlyReport, reportSnapshotSchema,
     type ConditionsManifest, type ForecastSnapshot, type ReportSnapshot,
 } from './conditions';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes, readConditionsBytes } from './conditions-response';
@@ -53,7 +53,11 @@ export async function loadConditionsFeed(previous: ConditionsFeed, signal: Abort
     }
 
     const [reportResult, forecastResult] = await Promise.allSettled([
-        loadSnapshot(manifest.reports, previous.reports, updatedAt, signal, reportSnapshotSchema.parse),
+        loadSnapshot(manifest.reports, previous.reports, updatedAt, signal, value => {
+            // Older publications and recovery manifests can still contain withdrawn reports.
+            const snapshot = reportSnapshotSchema.parse(value);
+            return { ...snapshot, reports: snapshot.reports.filter(report => !isLinkOnlyReport(report)) };
+        }),
         loadSnapshot(manifest.forecasts, previous.forecasts, updatedAt, signal, forecastSnapshotSchema.parse),
     ]);
     const reports = reportResult.status === 'fulfilled' ? reportResult.value : previous.reports;

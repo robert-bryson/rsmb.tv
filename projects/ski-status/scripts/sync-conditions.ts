@@ -1,9 +1,9 @@
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { skiConditionsDirectory } from '../../../shared/skiConditionsCache.ts';
-import { conditionsForecastPoints } from './conditions-forecast-points.ts';
-import { digest, publishConditions, type ConditionsRun } from './conditions-publication.ts';
+import { conditionsCatalogRevision, conditionsForecastPoints } from './conditions-forecast-points.ts';
+import { publishConditions, type ConditionsRun } from './conditions-publication.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
 import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import { withConditionsStore } from './conditions-store.ts';
@@ -22,11 +22,7 @@ const directory = options.directory ?? skiConditionsDirectory(rockiesPilot ?? fa
 const { areas, stationReports } = conditionsReportSources(rockiesPilot);
 const forecastPoints = conditionsForecastPoints(rockiesPilot);
 const { bases: forecastAreas, summits: summitForecastAreas } = forecastPoints;
-const root = new URL('../data/', import.meta.url);
-const catalogFiles = await Promise.all(['areas.json', 'locations.json', 'resort-bases.json', 'resort-peaks.json']
-    .map(file => readFile(new URL(file, root))));
-const forecastLocations = Buffer.from(JSON.stringify(forecastPoints));
-const catalogRevision = digest(Buffer.concat([...catalogFiles, forecastLocations]));
+const catalogRevision = await conditionsCatalogRevision(forecastPoints);
 
 let run: ConditionsRun | undefined;
 let publishedAt: string | undefined;
@@ -40,9 +36,9 @@ try {
         fetchForecasts: fetchOpenMeteoForecasts, warn: console.error,
     }));
     publishedAt = manifest.updatedAt;
-    console.log(JSON.stringify({ publishedAt, coverage, received, run }, null, 2));
+    console.log(JSON.stringify({ publishedAt, catalogRevision, coverage, received, run }, null, 2));
 } finally {
-    if (options.diagnostics) await writeFile(options.diagnostics, `${JSON.stringify({ publishedAt, run }, null, 2)}\n`);
+    if (options.diagnostics) await writeFile(options.diagnostics, `${JSON.stringify({ publishedAt, catalogRevision, run }, null, 2)}\n`);
     if (process.env.GITHUB_STEP_SUMMARY) {
         const rows = run && [...Object.entries(run.reports), ['Open-Meteo base', run.forecasts] as const,
             ['Open-Meteo summit', run.summitForecasts] as const];
