@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import { drivingDistanceMeters, drivingPoint, type DrivingPoint, type DrivingProvider } from '../../../shared/skiDriving';
-import { drivingAreaProviders, drivingProviderSources, type DrivingApproach, type DrivingArrival } from '../../../shared/skiDrivingCatalog';
+import { drivingAreaProviders, type DrivingApproach, type DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import type { SkiUnits } from './browse';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
-import { DrivingArrivalDetails, DrivingCameraDetails, DrivingLink, DrivingReport, DrivingTime } from './SkiDrivingContent';
-import { AgencyRoadLink, SkiDrivingNotice } from './SkiDrivingNotice';
-import { drivingApproachReports, drivingDirections, drivingProviderZones, nearestDrivingCameras, roadReportState } from './drivingView';
+import { DrivingArrivalDetails, DrivingCameraDetails, DrivingReport, DrivingTime } from './SkiDrivingContent';
+import { AgencyRoadLink, ApproachRoadLinks, DrivingLink, SkiDrivingNotice } from './SkiDrivingNotice';
+import { drivingApproachReports, drivingDirections, drivingProviderZones, nearestDrivingCameras, roadReportState, selectedApproach } from './drivingView';
 import { skiResortAccess } from './resortAccessData';
 import type { SkiDriving } from './useSkiDriving';
 
@@ -95,7 +95,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
     const provider = drivingAreaProviders[area.id];
     if (!catalog) return <SkiDrivingNotice provider={provider} failed={data.catalogFailed} />;
     const routes = catalog.approaches[area.id] ?? [];
-    const approach = routes.find(route => route.id === approachId) ?? routes[0];
+    const approach = selectedApproach(routes, approachId);
     if (!approach) return <div className="ski-driving-body">
         <p>Approach records unavailable.</p>
         {provider && <p className="ski-driving-note"><AgencyRoadLink provider={provider} /></p>}
@@ -108,7 +108,6 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
     const destinations = [...new Map(routes.map(route => [destinationKey(route), route])).values()];
     const routesToArrival = routes.filter(route => destinationKey(route) === destinationKey(approach));
     const cameras = nearestDrivingCameras(data, area.id, arrival?.point ?? skiAreaMapPoint(area), approach);
-    const statusLinks = [...new Set(approach.statusUrls)].filter(url => !provider || url !== drivingProviderSources[provider]);
 
     return <div className="ski-driving-body">
         <div className="ski-driving-fields">
@@ -135,9 +134,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
         {approach.direction && <p className="ski-driving-note">{drivingDirections[approach.direction]} approach</p>}
         {provider && <RoadReports data={data} area={area} approach={approach} provider={provider} />}
         {!provider && <p className="ski-driving-note">No live road reports for this approach.</p>}
-        {statusLinks.length > 0 && <div className="ski-driving-actions">
-            {statusLinks.map((url, index) => <DrivingLink key={url} href={url}>Official road source{statusLinks.length > 1 ? ` ${index + 1}` : ''}</DrivingLink>)}
-        </div>}
+        <ApproachRoadLinks provider={provider} approach={approach} />
         <ol className="ski-driving-roads" aria-label="Roads in travel order">
             {approach.roads.map((road, index) => <li key={`${road}-${index}`}>{road}</li>)}
         </ol>

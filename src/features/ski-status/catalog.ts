@@ -53,7 +53,7 @@ const mountainStats = {
     seasonWindow: label.optional(),
     grades: z.strictObject({
         unit: z.enum(['count', 'percent']),
-        of: z.enum(['terrain', 'trails']).optional(),
+        of: z.enum(['terrain', 'trails', 'length']).optional(),
         values: z.record(label, amount),
     }).refine(grades => Object.values(grades.values).every(value =>
         grades.unit === 'percent' ? value <= 100 : Number.isInteger(value)), 'Use whole trail counts or percentages from 0 to 100').optional(),

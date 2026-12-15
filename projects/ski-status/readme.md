@@ -10,7 +10,8 @@ Use the comparison table for mountain statistics. Open an operator link to check
 Open `/projects/ski-status/map`. The map opens in **Ski today**.
 Use **Ski today** to find areas that report open or limited skiing for the local ski day.
 The report count covers the current search and filters. It includes areas with a current closure report.
-The app keeps the latest verified results during a report check. If the check fails, the app shows a failure message.
+The app keeps the latest verified results during a report check.
+If the check fails, the report count shows a warning, even on an empty phone map.
 Select **All resorts** to include all areas that match the other filters.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
 Open **Check official conditions** to verify a named match with the resort.
@@ -26,7 +27,9 @@ For one unverified partner, follow its pass link. For several, remove the produc
 - Remove a location from the dialog or the header. The browser saves each exclusion you add or remove. A shared link applies its own list during that visit. Edits from a shared view save only the places you change.
 - Check **Filters** for the number of active filters. Select **Show results** to close the dialog. On a phone, this opens **Results** from the map.
 - Select **Indy discounts** for Alpine Allied discounts and the North Cascade Heli offer. Remove other active filters from the header.
-- Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family. A blank date uses the local date at each area. For Indy Add-On, select your **Home ski area** to exclude it.
+- Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family.
+  A blank date uses the local date at each area.
+- For Indy Add-On, select your **Home ski area**. The product excludes that area even when the resort has no published product rule.
 - Select a month under **Typical season in**. Open an area to see its season dates and sources.
 - Select **Conventional downhill** for outdoor areas with ski lifts. This filter also includes areas that have Nordic trails. Select **Cross-country only** for Nordic centers. Select **Specialty skiing** for Nordic-only and indoor areas, among other types.
 
@@ -43,7 +46,10 @@ For one unverified partner, follow its pass link. For several, remove the produc
 - Select **Close details**. If the control that opened the panel is visible, the app returns focus to it. Press Escape on the map or select empty space to clear the selection. Use skip links to reach search, the map, or results.
 - On a wide screen, the map and results appear side by side. On a phone, switch between **Map** and **Results**. Select **Compare** for the full table.
 - **Results** shows each available resort icon next to its name. Choose a field to change the sort order. Each result shows its value for that field. If the value is missing, the result shows **Unknown**.
-- In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas. **All resorts** shows mountain statistics first. The status views show report columns first. Select **Columns** to change the fields. Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
+- In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas.
+  A new search, filter or search boundary returns you to the first page.
+- Select **Columns** to change the fields. **All resorts** shows mountain statistics first. The status views show report columns first.
+- Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
 
 To test the shortlist in development, open `/projects/ski-status/map?view=table&status=all&comparePrototype=metrics`.
 Select **Browse resorts** to add up to three resorts. Use the switcher to compare the matrix, resort cards, and catalog table.
@@ -84,7 +90,10 @@ The map uses a verified visitor entrance when available. It can use an inferred 
 Double-click a resort marker or select **Show runs and lifts** to zoom to its terrain. Select **Previous view** to restore the map position, zoom, and angle. On a phone, the map appears above the open details. The map receives keyboard focus when it loads.
 The map fits countries, states, and provinces using shared geographic bounds. The continent filter matches the `CONTINENT` and `ISO_A2_EH` fields in Natural Earth v5.1.2. [Natural Earth country data](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), [Terms of use](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls. Layer changes apply immediately. You can pan or zoom the map while the panel is open. Press Escape or select **Close** to return focus to **Layers**.
+Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls.
+Layer changes apply immediately. You can pan or zoom the map while the panel is open.
+Press Escape or select **Close** to return focus to **Layers**.
+If a driving card and **Layers** are open together, Escape closes the card first.
 Use **Map markers** to show resort icons, operating status, pass access, or a mountain statistic. The results show the selected metric and operating status. A gray marker in a metric layer means that the value is unknown.
 
 Turn on **Driving** in **Layers** to show mountain passes and road reports. Zoom in to see cameras and parking entrances.
@@ -136,7 +145,10 @@ The country filter also includes Germany through shared areas.
 There are 136 areas with included Ikon access and 98 with Epic access. There are 297 areas with included Indy access and 34 with Mountain Collective access.
 
 All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 449 have all six main comparison fields. Mapped terrain values cover 539 areas.
-These totals include historical downhill data for Snowstar. The seasonal exception removes it from the downhill and night skiing filters.
+These totals include historical downhill data for Eagle Point and Snowstar.
+For 2026/27, Eagle Point is closed and Snowstar offers tubing only. [Season notices](#indy-destinations)
+The downhill and night skiing filters exclude both areas. The downhill filter returns 532 areas, including 447 with all six fields.
+Both areas remain available in a name search without these filters.
 There are 336 direct Wikipedia links and 26 verified Google Maps destinations.
 All 598 areas have a bundled resort icon.
 The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
@@ -255,7 +267,10 @@ When separate upstream records cover a single catalog area, list the verified se
 The tiles assign only Nordic trails to cross-country areas. They assign only ski touring routes to ski touring areas.
 The importer keeps verified entrances for areas in the current catalog. It considers mapped bottom stations near operating lifts.
 It counts only the lower terminal when the two elevations differ by at least 5 m. It can consider both ends of a flat lift.
+The importer groups all sectors of each resort before it selects a base.
+It counts a shared lift or station once per resort.
 The inferred base requires a lift cluster, or one qualifying lift at a single-lift area.
+An inferred base is a map and forecast point. Use a verified entrance for directions.
 The importer updates named route counts when the location file uses the same build. It accepts hexadecimal IDs and UUIDs.
 Kimberley Nordic Club has an interactive terrain group from December 13. Its mapped comparison fields await a matching location snapshot.
 
@@ -302,12 +317,13 @@ Vite reuses the checksum check while the file's size, identity, and timestamps s
 Vite packages the runtime files in the icon and terrain indexes.
 Each URL includes the file's SHA-256 checksum. The browser loads the files from the same origin as the site.
 
-1. Build the candidate revision on a machine with the NAS. Use `npm run build`.
-2. Copy the files from `dist/data/ski-status/assets/runtime/` to the mirror's `runtime/` folder.
-   Keep earlier checksum folders so you can rebuild earlier revisions.
+1. Set `SKI_ASSETS_ROOT` to the verified asset directory on the NAS or in local staging. Run `npm run build`.
+2. Copy missing files from `dist/data/ski-status/assets/runtime/` to the mirror's `runtime/` folder.
+   Keep earlier checksum folders. Stop if an existing file has different bytes.
 3. Set `SKI_ASSETS_BASE_URL` to the HTTPS folder that contains `runtime/`. Use a URL without credentials, a query, or a fragment.
    Set this variable in the Amplify app environment. [Preview validation](../../docs/release-validation.md#ski-status-build-assets)
-4. Run the release checks on the preview. Confirm its revision and Amplify job. [Release checks](#release-checks)
+4. Set `SKI_ASSETS_ROOT` to an empty directory. Run a clean build. Compare the packaged files with the verified checksums.
+5. Run the release checks on the preview. Confirm its revision and Amplify job. [Release checks](#release-checks)
 
 Vite reads the local files first. It reads missing files from the mirror.
 The build reads up to 1 MiB per icon and 64 MiB for the terrain archive. These limits apply to both sources.
@@ -428,7 +444,9 @@ Pass product and ski date filters use the area's local date. Current operating s
 Keep measured snow and forecast snow in separate columns. Compare each field in common units. Put unknown values last in both sort directions.
 Group columns by mountain statistics, conditions, and season dates. Save column settings on the device.
 CSV uses the current comparison filters, sort order, units, and column choices. The file includes report times, source links, and license credits.
-Export includes area identity, OpenSkiData values, and fields with verified export permission. A field can appear for some areas and be blank for others. [Release tasks](TODO.md)
+Export includes area identity, OpenSkiData values, and fields with verified export permission.
+A field can appear for some areas and be blank for others.
+When a seasonal notice replaces the skiing type or night skiing value, the CSV leaves that field blank. [Release tasks](TODO.md)
 
 ### Comparable mountain statistics
 
@@ -439,7 +457,8 @@ Export includes area identity, OpenSkiData values, and fields with verified expo
 | Guided terrain | Use the published area of the terrain that the heli-ski or cat-ski operator serves. Record it in **Guided terrain**. |
 | Lifts | Use the operator's total for the same area. Include surface lifts. |
 | Elevation and vertical | Store lift terminal elevations in their own fields. Use the operator's published skiable vertical. If you calculate vertical, use elevations from the same skiable descent. Give the calculation in the source note. |
-| Trails | Store the total and the number for each published grade. Keep the original basis for percentages such as trail count or terrain area. |
+| Trails | Store the total and the number for each published grade. |
+| Difficulty | Set `grades.of` to `trails` for trail count, `length` for trail length or `terrain` for terrain area. Keep the published percentages. Do not assign a missing share to a grade. |
 | Trail length | Record downhill and Nordic trail lengths in separate fields. Use `nordicKmQualifier` for a published minimum. The app shows that minimum with `+`. |
 | Night skiing | Store yes, no, or unknown. Show night skiable acres when the operator publishes them. Keep a published lower bound, such as `200+` acres. Track scheduled night operations in the conditions report. |
 | Season window | Use the operator's published season window. Use **Year-round** for areas with lift access in all seasons. |
@@ -745,12 +764,15 @@ The collector locks the local directory during a write. If a job leaves `conditi
 The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
 
 The job summary and the `ski-conditions-run` artifact show the poll counts for each provider.
-An unchanged observation keeps its retrieval time and snapshot checksum.
-The collector counts an accepted response even when the observation is unchanged.
+An unchanged observation keeps its retrieval time. The collector still counts the accepted response.
+The snapshot keeps its checksum only when all its records stay unchanged.
 
 The workflow checks resort polls after the collector publishes the snapshots.
 The resort poll count excludes forecasts, snow stations and terrain inventories.
-Open Data Hub has separate rows for resort summaries and named terrain. A terrain update cannot count as a successful summary.
+Open Data Hub has separate rows for resort summaries and named terrain.
+A lift change updates the terrain record. It does not refresh the summary time.
+A summary change leaves the time of an unchanged inventory intact.
+A saved inventory or station reading alone does not count as a retained resort summary.
 An earlier summary can stay current during a failed poll. Check the accepted count and the current count separately.
 The check fails if no resort poll succeeds.
 The workflow can report both a poll failure and a failure to verify the published files.
@@ -848,6 +870,8 @@ The app matches reports by road, direction, and affected section.
 **No matching reports** applies to the reviewed section and direction.
 Open **Nearby reports** to read other bulletins.
 Use the official road link to check the full route when the link is available.
+If the driving panel fails to load, the app still shows known agency and route links.
+Route links require a loaded road catalog. The agency link can appear without that catalog.
 
 The panel shows **Checking road reports…** when you reopen **Driving access** or change providers.
 The app keeps the last verified snapshot during the check.

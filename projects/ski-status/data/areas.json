@@ -520,7 +520,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Blue": 56.9,
         "Red": 36.2,
@@ -6958,7 +6958,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Blue": 27.1,
         "Red": 51,
@@ -7205,7 +7205,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Blue": 12,
         "Red": 75,
@@ -8189,7 +8189,7 @@
     "highestLiftTerminalFt": 9869,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Red": 88.9,
         "Black": 11.1
@@ -8758,6 +8758,12 @@
     "reportUrl": "https://www.eaglepointresort.com/mountain-conditions/",
     "reportCheckedOn": "2026-11-22",
     "seasonWindow": "Closed for 2026/27 (Cottonwood Fire recovery)",
+    "skiingSuspension": {
+      "season": "2026/27",
+      "reason": "Closed for the season",
+      "source": "https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/",
+      "checkedOn": "2026-12-15"
+    },
     "statSources": [
       {
         "source": "https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/",
@@ -9655,7 +9661,7 @@
     "nightSkiing": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 12,
         "Medium": 60,
@@ -11678,7 +11684,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 35,
         "Medium": 48,
@@ -12433,7 +12439,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Blue": 21.3,
         "Red": 66.7,
@@ -12950,7 +12956,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Blue": 26.7,
         "Red": 55.6,
@@ -16497,7 +16503,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 31,
         "Medium": 49,
@@ -22363,7 +22369,7 @@
     ],
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 33,
         "Medium": 51,
@@ -24810,7 +24816,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 22,
         "Medium": 59,
@@ -26126,7 +26132,7 @@
     "downhillKm": 55,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 36.4,
         "Intermediate": 61.8,
@@ -27254,7 +27260,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 49,
         "Medium": 32,
@@ -32917,7 +32923,7 @@
     "terrainParks": true,
     "grades": {
       "unit": "percent",
-      "of": "terrain",
+      "of": "length",
       "values": {
         "Easy": 33,
         "Medium": 59,

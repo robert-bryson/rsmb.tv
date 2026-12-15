@@ -270,9 +270,13 @@ function mergeTerrain(report: ResortReport, other: ResortReport) {
     return changed ? { ...inventory, items, retrievedAt: useIncoming ? incomingTime : retainedTime } : retained;
 }
 
+export function isStationOnlyReport(report: ResortReport) {
+    return report.snowByLocation?.some(row => row.source?.url === report.source.url) ?? false;
+}
+
 export function mergeResortReports(previous: ResortReport, next: ResortReport, now: number) {
-    const previousStationOnly = previous.snowByLocation?.some(row => row.source?.url === previous.source.url);
-    const nextStationOnly = next.snowByLocation?.some(row => row.source?.url === next.source.url);
+    const previousStationOnly = isStationOnlyReport(previous);
+    const nextStationOnly = isStationOnlyReport(next);
     const report = previousStationOnly && !nextStationOnly ? next
         : nextStationOnly && !previousStationOnly ? previous : selectOperations(previous, next, now);
     const other = report === previous ? next : previous;

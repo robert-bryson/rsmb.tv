@@ -234,6 +234,41 @@ class TerrainPublicationTest(unittest.TestCase):
 
 
 class ResortBaseTest(unittest.TestCase):
+    def test_selects_one_base_across_sectors_without_counting_a_shared_lift_twice(self):
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(patch.object(terrain, 'DATA', directory))
+        locations = {'license': 'https://example.test/license', 'locations': [{'id': 'network', 'coordinates': [7, 45]}]}
+
+        def feature(x, sectors, **fields):
+            row = MagicMock()
+            row.__getitem__.side_effect = dict(ski_area_ids=sectors, **fields).__getitem__
+            geometry = row.GetGeometryRef.return_value
+            geometry.IsEmpty.return_value = False
+            geometry.GetX.return_value, geometry.GetY.return_value = x, 45
+            geometry.GetPointCount.return_value = 2
+            geometry.GetPoint.side_effect = [(x, 45, 1000), (x, 45.01, 1250)].__getitem__
+            return row
+
+        def bases(order, second_lift):
+            lift = dict(status='operating', access='yes', lift_type='chair_lift')
+            bottom = dict(spot_type='lift_station', position='bottom')
+            db = Mock()
+            db.GetLayerByName.side_effect = {
+                terrain.FEATURE_LAYERS['lifts'][0]: [feature(7.001, 'a;b', **lift), feature(second_lift, 'b', **lift)],
+                terrain.FEATURE_LAYERS['stations'][0]: [feature(7.001, 'a;b', name='Base', **bottom),
+                                                       feature(7.012, 'b', name='Remote', **bottom)],
+            }.__getitem__
+            matched = {sector: {'network'} for sector in order}
+            output = terrain.write_resort_bases(db, matched, {'network': {}}, locations, '2026-12-13T00:00:00Z', directory)
+            return terrain.read_json(output)['bases']
+
+        for order in ('ab', 'ba'):
+            with self.subTest(order=order):
+                self.assertEqual(bases(order, 7.012), {})
+                self.assertEqual(bases(order, 7.002)['network'], {
+                    'name': 'Base', 'coordinates': [7.001, 45], 'kind': 'lift-base', 'source': 'https://openskimap.org/?obj=a',
+                })
+
     def test_counts_only_lower_lift_terminals_when_the_elevations_differ(self):
         base = (-120.005, 39, 1800)
         transfer = (-120.001, 39, 2100)

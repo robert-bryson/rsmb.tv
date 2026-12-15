@@ -1,8 +1,11 @@
 # Ski-status acreage review queue
 
-December 14, 2026
+December 15, 2026
 
 Use the catalog and latest batch checkpoints to pick due cases. Re-rank an area when a verified source supplies its acreage. Record completed checks and any remaining evidence in the batch log. [Catalog](../data/areas.json) · [Batch checkpoints](data-quality-log.jsonl)
+
+This queue uses historical downhill classifications. Seasonal closures affect the app filters only.
+The release corrections did not change acreage or the next case. [Review log](data-quality-log.md)
 
 ## 4 ranked downhill areas with deferred core fields
 

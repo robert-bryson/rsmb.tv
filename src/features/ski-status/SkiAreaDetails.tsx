@@ -23,6 +23,7 @@ const detailColumns = mountainColumns.slice(2);
 
 const seasonLabel = 'Published season window';
 const difficultyLabel = 'Published difficulty';
+const difficultyBasis = { terrain: 'terrain', trails: 'trails', length: 'trail length' };
 const reportDisclosureClass = 'min-h-11 cursor-pointer py-3 text-zinc-200 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-300';
 const snowFields = [
     ['baseCm', 'Snow depth'], ['overnightCm', 'Overnight total'], ['snow24HoursCm', '24-hour total'],
@@ -410,7 +411,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             </div>
         </dl>
         {area.grades && <div className="mt-4 border-t border-zinc-800 pt-3">
-            <h3 className="text-sm font-medium text-zinc-200">{difficultyLabel}{area.grades.of ? ` by ${area.grades.of}` : ''}</h3>
+            <h3 className="text-sm font-medium text-zinc-200">{difficultyLabel}{area.grades.of ? ` by ${difficultyBasis[area.grades.of]}` : ''}</h3>
             <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">{Object.entries(area.grades.values).map(([label, value]) => <div key={label}>
                 <dt className="text-zinc-400">{label}</dt><dd className="tabular-nums text-zinc-100">{value}{area.grades?.unit === 'percent' ? '%' : ''}</dd>
             </div>)}</dl>

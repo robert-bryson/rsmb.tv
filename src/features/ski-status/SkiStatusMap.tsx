@@ -578,6 +578,11 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 canvas.style.cursor = '';
                 dismissHover();
             });
+            instance.on('mousedown', event => {
+                // The browser identifies the second press before it sends dblclick on release.
+                // Docking the panel in between moves the canvas out from under the pointer.
+                if (event.originalEvent.detail === 2 && clickedMarker) window.clearTimeout(markerClickTimer);
+            });
             instance.on('click', event => {
                 if (event.originalEvent.detail > 1) return;
                 window.clearTimeout(markerClickTimer);
@@ -702,18 +707,24 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         layersButton.current?.focus({ preventScroll: true });
     }, []);
 
+    const closeDrivingInfo = useCallback(() => {
+        setDrivingItem(undefined);
+        restoreDrivingFocus();
+    }, [restoreDrivingFocus]);
+    const dismissOverlay = selectedDrivingItem ? closeDrivingInfo : layersOpen ? closeLayers : undefined;
+
     useEffect(() => {
         const region = mapRegion.current;
-        if (!layersOpen || !region) return;
+        if (!dismissOverlay || !region) return;
         const dismissOutsideMap = (event: Event) => {
-            if (event.target instanceof Node && !region.contains(event.target)) setLayersOpen(false);
+            if (layersOpen && event.target instanceof Node && !region.contains(event.target)) setLayersOpen(false);
         };
         // Let the map's own controls handle Escape first. Focus can also move
         // to the enclosing region in WebKit or to its Resort details button.
         const dismissFromRegion = (event: KeyboardEvent) => {
             if (event.key !== 'Escape' || event.defaultPrevented || !(event.target instanceof Node) || !region.contains(event.target)) return;
             event.preventDefault();
-            closeLayers();
+            dismissOverlay();
         };
         document.addEventListener('keydown', dismissFromRegion);
         document.addEventListener('pointerdown', dismissOutsideMap);
@@ -723,7 +734,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             document.removeEventListener('pointerdown', dismissOutsideMap);
             document.removeEventListener('focusin', dismissOutsideMap);
         };
-    }, [closeLayers, layersOpen, mapRegion]);
+    }, [dismissOverlay, layersOpen, mapRegion]);
 
     function retryMap() {
         container.current?.focus({ preventScroll: true });
@@ -768,23 +779,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const drivingItems = containsDrivingPoint ? drivingFeatures
         .filter(feature => mapZoom >= visibleDrivingZoom(feature) && containsDrivingPoint(feature.point))
         .map(feature => ({ id: feature.id, label: `${mapDrivingLabel(feature)} · ${feature.label}` })) : [];
-    function closeDrivingInfo() {
-        setDrivingItem(undefined);
-        restoreDrivingFocus();
-    }
-
     return <div className="ski-map" onKeyDown={event => {
         if (event.key !== 'Escape') return;
-        if (selectedDrivingItem) {
+        if (dismissOverlay) {
             event.preventDefault();
             event.stopPropagation();
-            closeDrivingInfo();
-            return;
-        }
-        if (layersOpen) {
-            event.preventDefault();
-            event.stopPropagation();
-            closeLayers();
+            dismissOverlay();
             return;
         }
         if (!selected && !hovered && !terrainPopupRef.current?.isOpen()) return;

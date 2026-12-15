@@ -3301,7 +3301,7 @@ The verified snapshot is `.cache/ski-status-nas/data-quality/batch-101-20261214T
 
 Bundled ten official marks. Resort icon coverage rose from 578 to 588 catalog areas. Downhill coverage rose from 521 to 531 areas.
 
-All 227 focused tests passed. The local server returned all ten runtime files with the registered checksums, and Chromium displayed the Whitefish mark on the map, in Results and in resort details.
+All 227 focused tests passed. The local server returned all ten runtime files with the registered checksums. Chromium displayed the Whitefish mark on the map, in Results and in resort details.
 
 The asset manifest is `.cache/ski-status-nas/assets/manifests/2026-12-14T161826Z.json`. The source files and both preview sizes are staged locally pending the NAS transfer.
 
@@ -3324,7 +3324,7 @@ The verified snapshot is `.cache/ski-status-nas/data-quality/batch-102-20261214T
 
 Bundled the ten remaining resort marks. All 598 catalog areas and all 534 conventional downhill areas now have an indexed icon and a matching local runtime file.
 
-All 227 focused tests passed. The local server returned all ten new runtime files with the expected checksums, and Chromium displayed the Sugar Mountain icon on the map, in Results and in resort details.
+All 227 focused tests passed. The local server returned all ten new runtime files with the expected checksums. Chromium displayed the Sugar Mountain icon on the map, in Results and in resort details.
 
 The asset manifest is `.cache/ski-status-nas/assets/manifests/2026-12-14T162427Z.json`. The source files and both preview sizes are staged locally pending the NAS transfer.
 
@@ -3374,7 +3374,7 @@ Recorded three published skiable verticals. Complete comparison coverage rose fr
 
 Official trail-map coverage rose from 302 to 305 areas. Webcam coverage rose from 195 to 197 areas. The three maps passed archive verification and all 224 focused tests passed.
 
-Across batches 100–105, official trail-map coverage rose from 282 to 305, bundled resort icon coverage from 578 to 598, and interactive terrain coverage from 552 to 572. The remaining ranked check starts with the summit elevation at The Remarkables. [Acreage review queue](data-quality-queue.md)
+Across batches 100–105, official trail-map coverage rose from 282 to 305 areas. Bundled icon coverage rose from 578 to 598. Interactive terrain coverage rose from 552 to 572. The remaining ranked check starts with the summit elevation at The Remarkables. [Acreage review queue](data-quality-queue.md)
 
 | Ski area | Result |
 | --- | --- |
@@ -3462,8 +3462,8 @@ All 235 focused tests passed. Four trail-map entries were verified in local stag
 | --- | --- |
 | St Johann in Tirol | Added the 40 km published length, official conditions, Harschbichl entrance, three parking lots, winter approaches, fares, schedule and the available official panorama. That panorama shows the older Jodlalm lift. |
 | Steinplatte | Verified 21 graded pistes and two separately marked ski routes. Added the 2026/27 cross-border panorama, Waidring public entrance, both approaches and Masererpass. |
-| Stuben am Arlberg | Added seven local lifts, at least eight graded piste references, an estimated 2,387 m summit and roughly 979 m of continuous descent, plus winter access and the current map. |
-| Zürs am Arlberg | Added at least 22 graded pistes, a 2,440 m ski summit, the published 720 m Zürser Täli descent, 924 cm average annual snowfall and the winter approaches through two named passes. |
+| Stuben am Arlberg | Added seven local lifts, at least eight graded piste references and the current map. Recorded the estimated 2,387 m summit, about 979 m of continuous descent and winter access. |
+| Zürs am Arlberg | Added at least 22 graded pistes, a 2,440 m ski summit, the published 720 m Zürser Täli descent. Recorded 924 cm average annual snowfall and the winter approaches through two named passes. |
 
 The verified snapshot is `.cache/ski-status-nas/data-quality/batch-110-20261214T182639Z`. The NAS copy is pending.
 
@@ -3490,7 +3490,7 @@ The batch still leaves 89 conventional downhill areas awaiting published skiable
 
 | Ski area | Result |
 | --- | --- |
-| Bergbahnen Hohsaas | Recorded the 3,142 m terminal, verified the valley entrance, linked the official interactive piste map and 2026/27 winter panorama, and added the snowfall average and two summits. |
+| Bergbahnen Hohsaas | Recorded the 3,142 m terminal, verified the valley entrance and linked the official interactive piste map. Linked the 2026/27 winter panorama and added the snowfall average and two summits. |
 | Bruson | Recorded six graded pistes, 35.4 km, and 1,407 m of descent including the named yellow itinerary. Verified Curala access and replaced the superseded December 12 opening plan with the operator’s delay notice. |
 | St. Moritz – Corvatsch | Verified 26 Corvatsch and Furtschellas pistes, both valley bases, the map, winter parking, and Piz Corvatsch. A current printable edition and day-price sample are pending. |
 | Crans-Montana Mountain Resort | Confirmed daily partial skiing began November 28. Added three named peaks, day prices, and visitor access, and identified the dated 2025/26 printable map. |
@@ -3600,7 +3600,7 @@ The verified snapshot is `.cache/ski-status-nas/data-quality/batch-118-20261214T
 
 Published acreage reached 451 catalog areas and 449 conventional downhill areas. Verified skiable vertical rose from 550 to 552 catalog areas. Of 534 conventional downhill areas, 445 have all six core comparison fields.
 
-Official map coverage rose from 356 to 361 areas, verified entrances from 136 to 143, winter road approaches from 639 to 649, and adult day price coverage from 194 to 201. The batch added seven named peaks and two historical snowfall station averages. Six map assets were verified in local staging. All 237 focused application tests and 21 terrain tests passed. Pontedilegno-Tonale is next in the acreage queue.
+Official map coverage rose from 356 to 361 areas. Verified entrances rose from 136 to 143. Winter road approaches rose from 639 to 649. Adult day price coverage rose from 194 to 201 areas. The batch added seven named peaks and two historical snowfall station averages. Six map assets were verified in local staging. All 237 focused application tests and 21 terrain tests passed. Pontedilegno-Tonale is next in the acreage queue.
 
 | Ski area | Result |
 | --- | --- |
@@ -3618,7 +3618,7 @@ The verified snapshot is `.cache/ski-status-nas/data-quality/batch-119-20261214T
 
 Published acreage coverage rose from 451 to 452 areas catalog-wide and from 449 to 450 conventional downhill areas. Of 534 downhill areas, 446 now have all six core fields. Vertical, summit, downhill length, terrain grades and high lift terminal coverage each increased by one area.
 
-Official maps rose from 361 to 367, verified entrances from 143 to 149, adult day prices from 201 to 207, and winter road approaches from 649 to 660. The batch added five named peaks, five historical snowfall averages and three named road passes. The terrain archive now has 456 footprints, 49,653 run features, 6,412 lift features and 8,663 lift stations. The six new maps and the terrain archive were verified in local staging. All 240 focused application and archive tests and 21 terrain tests passed. Aomori Spring Ski Resort is next.
+Official maps rose from 361 to 367. Verified entrances rose from 143 to 149. Adult day price coverage rose from 201 to 207 areas. Winter road approaches rose from 649 to 660. The batch added five named peaks, five historical snowfall averages and three named road passes. The terrain archive now has 456 footprints, 49,653 run features, 6,412 lift features and 8,663 lift stations. The six new maps and the terrain archive were verified in local staging. All 240 focused application and archive tests and 21 terrain tests passed. Aomori Spring Ski Resort is next.
 
 | Ski area | Result |
 | --- | --- |
@@ -3705,7 +3705,7 @@ The downhill queue’s first pass reached both Snowriver entries. Published acre
 | Island Lake Catskiing | Verified the 7,000-acre published minimum, 4,600 ft lodge and guided starts up to 7,000 ft. Added the public terrain viewer, schedule, parking guidance and winter snowcat transfer. |
 | Cat Ski Mt. Bailey | Verified the operator’s Diamond Lake lodging access and the association’s guided terrain statistics. Added 11 winters of nearby measured snow depth. The association lists the operation as closed and a current reopening date is unavailable. |
 | Black Jack Ski Club | Added the three operator maps, 1,155 m main trailhead, 50 km minimum, Nordic trail grades, November 28 soft opening and historical Rossland snowfall. Verified two Indy days with no blackouts listed. |
-| Caledonia Nordic Ski Club | Added the Nordic map, Otway day lodge coordinates and 611 m trailhead sample, CAD 25 adult fee, three webcams and two Indy days with no blackouts listed. |
+| Caledonia Nordic Ski Club | Added the Nordic map, Otway day lodge coordinates and 611 m trailhead sample. Recorded the CAD 25 adult fee, three webcams and two Indy days with no blackouts listed. |
 | Chapleau Ski Club Nordic Trails | Verified the Martel Road access and more than 11 km of groomed Nordic terrain. Added historical Chapleau snowfall and depth. A current Nordic map and exact winter entrance point remain open. |
 
 The verified snapshot is `.cache/ski-status-nas/data-quality/batch-124-20261214T232751Z`. The NAS copy is pending.
@@ -3716,14 +3716,14 @@ Official trail-map coverage rose from 384 to 388 areas. Adult day prices rose fr
 
 | Area | Verified update | Main remaining check |
 | --- | --- | --- |
-| Dryden Ski Club Nordic Trails | Confirmed about 20 km, at least four main circuits, CAD 15 plus HST, both winter approaches, a shared chalet pin and historical Airport snowfall and depth. | Check active grooming for the exact route count and observed season dates. |
-| Hardwood Ski and Bike | Matched the chalet to the operator’s directions, verified six circuits over 40 km, CAD 48 online or CAD 53 at the window plus HST, two cameras and required advance Indy reservations. | Check the first dated ski report and confirm unique groomed distance and annual snowfall. |
+| Dryden Ski Club Nordic Trails | Confirmed about 20 km, at least four main circuits, CAD 15 plus HST, and both winter approaches. Confirmed the shared chalet pin and historical airport snowfall and depth. | Check active grooming for the exact route count and observed season dates. |
+| Hardwood Ski and Bike | Matched the chalet to the operator’s directions. Verified six circuits over 40 km, two cameras and required advance Indy reservations. The price was CAD 48 online or CAD 53 at the window, plus HST. | Check the first dated ski report and confirm unique groomed distance and annual snowfall. |
 | Kenora Nordic & Biathlon Club | Confirmed more than 20 km, at least 11 named routes, CAD 20, the shared Mount Evergreen visitor entrance and nearby historic Kenora Airport measurements. | Check the separately scoped biathlon map and dated Nordic opening report. |
 | Kimberley Nordic Club | Verified 36.5 km, a 1,306 m stadium, CAD 20, two public camera views and the 2026/27 free shuttle. Integrated the matched Nordic trail group in the interactive map. | Check the first public opening report and seek a representative station series. |
 | Manning Park Nordic Centre | Verified 64 km, the 3,950 ft Nordic Centre, named Blackwall Peak, the lodge shuttle and its December 19 opening plan. | Check the booking calendar and observed opening after December 19. |
 | Nelson Nordic Ski Club | Confirmed the December 13 Clearwater soft opening, CAD 20 adult day rate and the Apex and Busk entrances. Archived the overview and four sector maps. | Check full-network opening and a Hall Creek station archive. |
 
-The application and archive suite passed all 351 tests. The terrain and candidate suite passed all 22 tests. The staged manifest verifies nine new operator map originals, two shared Manning editions, two previously staged originals, the Manning shuttle timetable and the rebuilt terrain archive. The archive and checkpoint await the NAS transfer.
+The application and archive suite passed all 351 tests. The terrain and candidate suite passed all 22 tests. The staged manifest verifies nine new operator map originals, two shared Manning editions and two previously staged originals. It also verifies the Manning shuttle timetable and the rebuilt terrain archive. The archive and checkpoint await the NAS transfer.
 
 Resume with Nickel Plate Cross Country Ski Club. [Detailed checkpoints](data-quality-log.jsonl)
 
@@ -3805,3 +3805,39 @@ Mapped elevation now covers 537 areas. Named Nordic trail counts cover 45.
 
 Lint and type checks passed. All 4,138 Vitest tests and 40 Python tests passed.
 The snapshot remains in local staging. The next unranked case is Dog Creek Lodge Nordic Center.
+
+## Batch 129 · 2026-12-15 · Seasonal access, lift bases and difficulty labels
+
+This release check covered 16 records. It did not advance the acreage queue.
+The catalog still has 534 downhill areas, including 449 with all six comparison fields.
+The 2026/27 downhill filter now returns 532 areas, down from 533. Complete records in that view fell from 448 to 447.
+Fourteen records now identify trail length as the basis for difficulty. Their percentages did not change.
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Eagle Point | Confirmed the 2026/27 closure. Kept the historical mountain statistics. | Check the next season notice. |
+| Shiga Kogen Mountain Resort | Updated the inferred base from all mapped sectors. The two sector orders gave identical results. | Use a verified entrance for directions. |
+| Alta Badia | Confirmed percentages by trail length. | None for this field. |
+| St. Moritz – Corviglia | Confirmed percentages by trail length. | None for this field. |
+| Crans-Montana Mountain Resort | Confirmed percentages by trail length. The published values total 96%. | None for this field. |
+| St. Moritz – Diavolezza / Lagalb | Confirmed percentages by trail length. | None for this field. |
+| Galtür | Confirmed percentages by trail length. | None for this field. |
+| Hochfügen-Hochzillertal | Confirmed percentages by trail length. | None for this field. |
+| Ischgl / Samnaun | Confirmed percentages by trail length. | None for this field. |
+| Kappl | Confirmed percentages by trail length. | None for this field. |
+| Mayrhofen / Hippach | Confirmed percentages by trail length. | None for this field. |
+| Pitztal Glacier / Rifflsee | Confirmed percentages by trail length. | None for this field. |
+| See | Confirmed percentages by trail length. | None for this field. |
+| Skigebiet Heiligenblut-Großglockner | Confirmed percentages by trail length. | None for this field. |
+| Sölden | Confirmed percentages by trail length. | None for this field. |
+| Zillertal Arena | Confirmed percentages by trail length. | None for this field. |
+
+### Batch 129 summary
+
+All 412 base points matched when we reversed the sector order. The 187 verified entrances did not change.
+Road coverage remains at 349 areas, 716 approaches and 55 named mountain passes.
+This batch added no map originals, icon originals or icon variants. It needed no new asset manifest.
+
+Lint and type checks passed. All 4,150 Vitest tests and 41 Python tests passed.
+The [checkpoint](data-quality-log.jsonl) gives the local snapshot path. The NAS copy remains pending.
+The next unranked case is Dog Creek Lodge & Nordic Center. [Review queue](data-quality-queue.md)

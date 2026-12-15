@@ -38,6 +38,25 @@ it('commits a searched area and applies the same matches in Compare', async () =
     expect(await screen.findByRole('button', { name: 'Whaleback Mountain' })).toBeVisible();
 });
 
+it('starts a new comparison at the first row after a search or pass change', async () => {
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=table&status=all']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    const pages = () => within(screen.getByRole('navigation', { name: 'Comparison pages' }));
+    const next = () => fireEvent.click(pages().getByRole('button', { name: 'Next' }));
+    next();
+    expect(pages().getByRole('status')).toHaveTextContent(/^51–100 of /);
+    screen.getByRole('region', { name: 'Ski area comparison table' }).scrollTop = 240;
+    const search = screen.getByRole('searchbox', { name: 'Search areas' });
+    fireEvent.change(search, { target: { value: 'Canada' } });
+    expect(pages().getByRole('status')).toHaveTextContent('1–50 of 80 areas');
+    expect(screen.getByRole('region', { name: 'Ski area comparison table' }).scrollTop).toBe(0);
+    fireEvent.change(search, { target: { value: '' } });
+    next();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Pass filters' })).getByRole('button', { name: 'Indy' }));
+    expect(pages().getByRole('status')).toHaveTextContent(/^1–50 of /);
+});
+
 it('returns focus to the comparing row after closing an area', async () => {
     render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=table&q=whaleback']}><SkiStatus /></MemoryRouter>);
     const row = screen.getByRole('button', { name: 'Whaleback Mountain' });
@@ -143,6 +162,19 @@ it('waits for reports and presents the current ski areas when the feed arrives',
     expect(load.mock.lastCall?.[1].aborted).toBe(true);
 });
 
+it('announces a failed check on the phone map with no current reports or search text', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-25T20:00:00Z') });
+    vi.mocked(loadConditionsFeed).mockRejectedValueOnce(Error('Feed offline'));
+    await act(async () => { render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=today&view=map&region=CA']}>
+        <SkiStatus />
+    </MemoryRouter>); });
+    expect(screen.getByText('0 reporting skiing today')).toBeVisible();
+    expect(screen.getByText(/latest report check failed/i)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Browse all 20 resorts' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    expect(screen.getByText(/latest report check failed/i)).toBeVisible();
+});
+
 it('shows a retry in progress and keeps the previous result and keyboard focus', async () => {
     const time = '2026-12-25T20:00:00Z';
     vi.useFakeTimers({ now: new Date(time) });
@@ -195,6 +227,15 @@ it('shows the seasonal exception and the verified basis for difficulty percentag
     renderDetails('mont-sainte-anne');
     expect(await screen.findByText(/difficulty.*by trails/i)).toBeVisible();
     for (const percentage of ['21%', '46%', '20%', '13%']) expect(screen.getByText(percentage)).toBeVisible();
+});
+
+it('identifies grades based on trail length and preserves unclassified distance', async () => {
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?status=all&view=results&area=crans-montana']}>
+        <SkiStatus />
+    </MemoryRouter>);
+    const details = within(await screen.findByRole('region', { name: 'Crans-Montana Mountain Resort' }));
+    expect(details.getByRole('heading', { name: 'Published difficulty by trail length' })).toBeVisible();
+    for (const percentage of ['12%', '75%', '9%']) expect(details.getByText(percentage)).toBeVisible();
 });
 
 it('explains missing Indy Base evidence without offering unverified access', async () => {

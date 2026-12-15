@@ -1830,7 +1830,8 @@ test('accepts both clicks on a narrow map before the resort details dock', async
     const canvas = page.getByTestId('ski-status-map').locator('canvas');
     expect(position.y).toBeGreaterThan((await canvas.boundingBox())!.height * 0.65);
 
-    await canvas.dblclick({ position, delay: 100 });
+    // The second press starts before the single-click timer, but its release comes later.
+    await canvas.dblclick({ position, delay: 190 });
     await expect.poll(() => mapCamera(page)).toMatchObject({ center: terrainPoint('whaleback'), zoom: 13 });
     await expect(resort(page, 'Whaleback Mountain')).toBeVisible();
     const previous = page.getByRole('button', { name: 'Previous view', exact: true });
@@ -2983,6 +2984,20 @@ for (const [width, height] of [[320, 780], [390, 844], [1366, 900]]) {
     });
 }
 
+test('keeps Driving access below a wrapped sticky resort heading', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await prepare(page);
+    await page.goto(`${path}?view=results&status=all&area=snowriver-mountain-resort-jackson-creek-summit`);
+    const details = resort(page, 'Snowriver Mountain Resort – Jackson Creek Summit');
+    await details.getByRole('button', { name: 'Getting there' }).click();
+    const disclosure = details.getByText('Driving access', { exact: true });
+    await expect(disclosure).toBeFocused();
+    await expect(disclosure).toBeInViewport({ ratio: 1 });
+    const heading = await details.locator('.ski-details-heading').boundingBox();
+    expect((await disclosure.boundingBox())!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height - 1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('retains the agency link if the driving module fails to load', { tag: '@ski-webkit' }, async ({ page }) => {
     await prepare(page);
     await page.route('**/SkiDrivingDetails.tsx*', route => route.abort());
@@ -2991,6 +3006,17 @@ test('retains the agency link if the driving module fails to load', { tag: '@ski
     await details.getByRole('button', { name: 'Getting there' }).click();
     await expect(details.getByText('Driving information unavailable.')).toBeVisible();
     await expect(details.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
+});
+
+test('retains a reviewed route link without a live provider when the driving module fails', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.route('**/SkiDrivingDetails.tsx*', route => route.abort());
+    await page.goto(`${path}?view=results&status=all&area=white-pass-ski-area`);
+    const details = resort(page, 'White Pass Ski Area');
+    await details.getByRole('button', { name: 'Getting there' }).click();
+    await expect(details.getByText('Driving information unavailable.')).toBeVisible();
+    await expect(details.getByRole('link', { name: 'Official road source' }))
+        .toHaveAttribute('href', 'https://wsdot.com/travel/real-time/mountainpasses/WhitePass');
 });
 
 test('selects a directional parking approach and opens a driving marker with the keyboard on mobile', { tag: '@ski-webkit' }, async ({ page }) => {
@@ -3032,9 +3058,18 @@ test('selects a directional parking approach and opens a driving marker with the
     const card = page.getByRole('dialog', { name: 'Summit East upper lot', exact: true });
     await expect(card.getByRole('link', { name: 'Get directions' })).toBeVisible();
     await expect(card.getByRole('button', { name: 'Close driving information' })).toBeFocused();
+    const layerButton = page.getByRole('button', { name: 'Layers', exact: true });
+    await layerButton.click();
+    await expect(layers).toBeVisible();
+    const region = page.getByRole('region', { name: 'Map of ski areas' });
+    await region.focus();
     await page.keyboard.press('Escape');
     await expect(card).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Layers', exact: true })).toBeFocused();
+    await expect(layers).toBeVisible();
+    await expect(layerButton).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(layers).toBeHidden();
+    await expect(layerButton).toBeFocused();
     const shared = page.url();
     await page.goto(shared);
     await expect(resort(page, 'The Summit at Snoqualmie').getByLabel('Approach', { exact: true })).toHaveValue('summit-east-westbound');

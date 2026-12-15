@@ -215,6 +215,15 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
         owner, = owners
         if owner in eligible and areas[owner].get('skiing', 'downhill') in ('downhill', 'both'):
             access_areas[feature] = owner
+
+    def owner_sources(feature):
+        # A single lift or station can list several sectors of the same resort.
+        # Pick a stable source link for each owner and count the feature once.
+        sources = {}
+        for sector in sorted(values(feature['ski_area_ids']) & access_areas.keys()):
+            sources.setdefault(access_areas[sector], sector)
+        return sources
+
     lifts = defaultdict(list)
     stations = defaultdict(list)
     for feature in db.GetLayerByName(FEATURE_LAYERS['lifts'][0]):
@@ -224,8 +233,8 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
         if not geometry or geometry.GetPointCount() < 2:
             continue
         entries = lift_entry_points(geometry.GetPoint(0), geometry.GetPoint(geometry.GetPointCount() - 1))
-        for feature_id in values(feature['ski_area_ids']) & access_areas.keys():
-            lifts[feature_id].append(entries)
+        for area in owner_sources(feature):
+            lifts[area].append(entries)
     for feature in db.GetLayerByName(FEATURE_LAYERS['stations'][0]):
         if feature['spot_type'] != 'lift_station' or feature['position'] != 'bottom':
             continue
@@ -233,10 +242,10 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
         if not geometry or geometry.IsEmpty():
             continue
         coordinates = (round(geometry.GetX(), 6), round(geometry.GetY(), 6))
-        for feature_id in values(feature['ski_area_ids']) & access_areas.keys():
-            stations[feature_id].append((coordinates, feature['name'], f'https://openskimap.org/?obj={feature_id}'))
-    for feature_id, area in access_areas.items():
-        result = select_lift_base(origins[area], stations[feature_id], lifts[feature_id])
+        for area, sector in owner_sources(feature).items():
+            stations[area].append((coordinates, feature['name'], f'https://openskimap.org/?obj={sector}'))
+    for area, candidates in stations.items():
+        result = select_lift_base(origins[area], candidates, lifts[area])
         if result:
             bases[area] = result
     output = work / 'resort-bases.json'

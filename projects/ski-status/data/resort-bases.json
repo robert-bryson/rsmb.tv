@@ -2794,12 +2794,12 @@
     },
     "shiga-kogen-mountain-resort": {
       "coordinates": [
-        138.50722,
-        36.724602
+        138.51355,
+        36.738513
       ],
-      "name": "発哺温泉山麓",
+      "name": "Mapped lift base",
       "kind": "lift-base",
-      "source": "https://openskimap.org/?obj=490be64d20f03ec50f2f274129ae0509349213bf"
+      "source": "https://openskimap.org/?obj=973e1ccde21c849f93f2019d4c62499cc22bbcc6"
     },
     "showdown-montana": {
       "coordinates": [

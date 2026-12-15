@@ -17,16 +17,16 @@ Show the scope of current operating reports in **Ski today**. Keep official cond
 
 ### Local fixes
 
-The [December 15 candidate checks](../../docs/reviews/2026-12-15-ski-status-candidate.md) cover navigation, site search, report monitoring and catalog corrections.
-The release build passed with local files and an isolated HTTPS mirror. Keep the verified NAS copy in local staging.
+The [candidate checks](../../docs/reviews/2026-12-15-ski-status-candidate.md) cover navigation, site search, report monitoring and catalog corrections.
+The [engineering review](../../docs/reviews/2026-12-15-ski-status-engineering.md) records the follow-up fixes and verification.
+The public mirror contains all 605 runtime files. Keep the verified archive in local staging until the NAS is available.
 
 ### Candidate checks
 
-- [ ] **Verify the public mirror.** Copy the 20 new icons and terrain archive to the [HTTPS mirror](readme.md#release-assets).
-  Keep previous checksum folders. Build with an empty asset directory and the public `SKI_ASSETS_BASE_URL`.
-  Verify all 605 checksums. Retain the staged files until the NAS copy is available and verified.
 - [ ] **Verify the branch revision.** Match the [Sync Ski Status](../../.github/workflows/sync-ski-status.yml) dry run to the candidate commit.
   Check `ski-conditions-run` for accepted resort summaries and fresh forecasts. Repeat this check after any revision change.
+  The [previous dry run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49613555923) covers only `45eab71`.
+  If the runtime assets change, repeat the [mirror checks](readme.md#release-assets) with an empty asset directory.
 - [ ] **Check a physical phone.** Serve the production bundle from the candidate. Find a resort with a missing or expired report.
   Open **All resorts**, **Official conditions** and **Getting there**. Close details and return to the map.
   Confirm that the controls remain reachable. Record the device, browser, revision and result with the [discovery checks](readme.md#release-checks).

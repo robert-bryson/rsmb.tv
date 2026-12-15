@@ -240,6 +240,16 @@ describe('ski-status catalog and browse', () => {
         });
     });
 
+    it('keeps Eagle Point searchable with a seasonal closure and restores downhill eligibility when it expires', () => {
+        const [eagle] = filterSkiAreas(skiAreas, { query: 'Eagle Point' });
+        expect(eagle.id).toBe('eagle-point');
+        expect(filterSkiAreas([eagle], { skiing: 'downhill' })).toEqual([]);
+        expect(formatSkiStat(eagle, 'skiing', 'imperial')).toBe('Closed for the season · 2026/27');
+        const previous = { ...eagle, skiingSuspension: { ...eagle.skiingSuspension!, season: '2025/26' } };
+        expect(filterSkiAreas([previous], { skiing: 'downhill' })).toEqual([previous]);
+        expect(formatSkiStat(previous, 'skiing', 'imperial')).toBe('Downhill');
+    });
+
     it('keeps the tubing-only season discoverable without advertising downhill or night skiing', () => {
         const [snowstar] = filterSkiAreas(skiAreas, { query: 'Snowstar' });
         expect(snowstar.id).toBe('snowstar');

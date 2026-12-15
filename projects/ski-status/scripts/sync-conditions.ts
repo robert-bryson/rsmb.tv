@@ -2,16 +2,11 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { skiConditionsDirectory } from '../../../shared/skiConditionsCache.ts';
-import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { conditionsForecastPoints } from './conditions-forecast-points.ts';
 import { digest, publishConditions, type ConditionsRun } from './conditions-publication.ts';
-import { fetchOpenDataHubReport, fetchOpenMeteoForecasts, pilotAreas } from './conditions-sources.ts';
+import { conditionsReportSources } from './conditions-report-sources.ts';
+import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import { withConditionsStore } from './conditions-store.ts';
-import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
-import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-source.ts';
-import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
-import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
-import { fetchSnotelReport, snotelAreas, snotelProvider } from './snotel-source.ts';
 
 const { values: options } = parseArgs({ options: {
     directory: { type: 'string' },
@@ -24,60 +19,24 @@ const { values: options } = parseArgs({ options: {
 const rockiesPilot = options['rockies-pilot'];
 if (rockiesPilot && options.bucket) throw Error('The Rockies pilot is local pending feed reuse confirmation.');
 const directory = options.directory ?? skiConditionsDirectory(rockiesPilot ?? false);
-type ReportArea = typeof pilotAreas[number] | typeof skiBig3Areas[number] | typeof lakeLouiseBase
-    | typeof reportPalAreas[number] | typeof operatorSnowAreas[number] | typeof snotelAreas[number];
-const regularReports = [...pilotAreas, lakeLouiseBase, ...reportPalAreas, ...operatorSnowAreas];
-const regularIds = new Set<string>(regularReports.map(area => area.areaId));
-const supplementalStations = new Map(snotelAreas.filter(area => regularIds.has(area.areaId)).map(area => [String(area.areaId), area]));
-const areas: readonly ReportArea[] = rockiesPilot ? [lakeLouiseBase, ...skiBig3Areas]
-    : [...regularReports, ...snotelAreas.filter(area => !regularIds.has(area.areaId))];
-const catalogById = new Map(skiAreas.map(area => [area.id, area]));
+const { areas, stationReports } = conditionsReportSources(rockiesPilot);
 const forecastPoints = conditionsForecastPoints(rockiesPilot);
 const { bases: forecastAreas, summits: summitForecastAreas } = forecastPoints;
-for (const { areaId } of areas) {
-    if (!catalogById.has(areaId)) throw Error(`Unknown ski area for conditions: ${areaId}`);
-}
 const root = new URL('../data/', import.meta.url);
 const catalogFiles = await Promise.all(['areas.json', 'locations.json', 'resort-bases.json', 'resort-peaks.json']
     .map(file => readFile(new URL(file, root))));
 const forecastLocations = Buffer.from(JSON.stringify(forecastPoints));
 const catalogRevision = digest(Buffer.concat([...catalogFiles, forecastLocations]));
 
-function resortReportProviderName(area: Exclude<ReportArea, typeof snotelAreas[number]>) {
-    if ('sourceId' in area) return 'Open Data Hub';
-    if ('feed' in area) return 'SkiBig3';
-    if ('location' in area) return 'Lake Louise';
-    return 'feedId' in area ? 'Report Pal' : 'Operator pages';
-}
-
 let run: ConditionsRun | undefined;
 let publishedAt: string | undefined;
 try {
     const { manifest, coverage, received } = await withConditionsStore(resolve(directory), options.bucket, store => publishConditions(store, {
         areas, forecastAreas, summitForecastAreas, catalogRevision, refreshForecasts: options.forecasts,
-        reportProvider: area => 'station' in area ? snotelProvider : { name: resortReportProviderName(area), kind: 'resort' },
-        stationReports: rockiesPilot ? undefined : {
-            provider: snotelProvider.name,
-            areaIds: [...supplementalStations.keys()],
-            fetch: areaId => {
-                const station = supplementalStations.get(areaId);
-                if (!station) throw Error(`Missing SNOTEL station for ${areaId}`);
-                return fetchSnotelReport(station);
-            },
-        },
+        stationReports,
+        reportProvider: area => area.provider,
+        fetchReport: (area, previous, record) => area.fetch(previous, record),
         onRun: details => { run = details; },
-        fetchReport: (area, previous, record) => {
-            if ('sourceId' in area) return fetchOpenDataHubReport(area, previous, console.warn, record);
-            if ('feed' in area) return fetchSkiBig3Report(area);
-            if ('station' in area) return fetchSnotelReport(area);
-            if ('location' in area) return fetchLakeLouiseReport();
-            const resort = catalogById.get(area.areaId);
-            if (!resort?.reportUrl) throw Error(`Missing operator report URL for ${area.areaId}`);
-            const { timeZone } = resort.location;
-            if (!timeZone) throw Error(`Missing local ski time zone for ${area.areaId}`);
-            return 'feedId' in area ? fetchReportPalReport(area, timeZone, resort.reportUrl)
-                : fetchOperatorSnowReport(area, timeZone, resort.reportUrl);
-        },
         fetchForecasts: fetchOpenMeteoForecasts, warn: console.error,
     }));
     publishedAt = manifest.updatedAt;

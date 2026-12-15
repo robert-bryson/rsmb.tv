@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
 import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { fetchOpenDataHubReport, fetchOpenMeteoForecast, fetchOpenMeteoForecasts, openMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { manifestName, withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { verifyConditions } from '../../projects/ski-status/scripts/verify-conditions';
@@ -253,6 +254,51 @@ describe('ski-status publication', () => {
         return spawnSync('bash', ['-ec', step.run], { encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: directory } });
     }
 
+    it('retains unchanged summary and terrain observations independently across polls', async () => {
+        const hub = pilotAreas[0];
+        const input = options();
+        const poll = async (time: string, summaryTime: string, liftTime: string, liftOpen: boolean) => {
+            vi.setSystemTime(new Date(time));
+            vi.stubGlobal('fetch', async (url: URL) => url.pathname.endsWith('/SnowReport')
+                ? Response.json({ Items: [{
+                    RID: hub.sourceId, LastUpdate: summaryTime,
+                    openskilift: '2', totalskilift: '3', openskislopes: '3', totalskislopes: '4',
+                }] })
+                : Response.json({ TotalResults: 1, TotalPages: 1, Items: [{
+                    Id: 'urn:odhactivitypoi:dss:lift:3_1', Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': hub.dssRegionId,
+                    LastChange: liftTime, IsOpen: liftOpen, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
+                }] }));
+            const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+                ...input, areas: [hub], now: Date.now,
+                fetchReport: (area, previous, record) => fetchOpenDataHubReport(area, previous, input.warn, record),
+            }));
+            const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+            return { counts: result.run.reports, row: snapshot.reports[0], file: result.manifest.reports };
+        };
+        vi.useFakeTimers({ toFake: ['Date'] });
+        try {
+            const initial = '2026-12-25T12:00:00.000Z';
+            const liftUpdate = '2026-12-25T13:00:00.000Z';
+            const summaryUpdate = '2026-12-25T14:00:00.000Z';
+            const first = await poll(initial, initial, initial, true);
+            const lift = await poll(liftUpdate, initial, liftUpdate, false);
+            expect(lift.counts.Operator).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+            expect(lift.counts['Operator terrain']).toMatchObject({ accepted: 1, changed: 1, retained: 0 });
+            expect(lift.row).toMatchObject({ retrievedAt: initial, terrain: { retrievedAt: liftUpdate, items: [{ status: 'closed' }] } });
+            expect(lift.file).not.toBe(first.file);
+            const summary = await poll(summaryUpdate, summaryUpdate, liftUpdate, false);
+            expect(summary.counts.Operator).toMatchObject({ accepted: 1, changed: 1, retained: 0 });
+            expect(summary.counts['Operator terrain']).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+            expect(summary.row).toMatchObject({ retrievedAt: summaryUpdate, terrain: { retrievedAt: liftUpdate } });
+            expect(summary.file).not.toBe(lift.file);
+            const repeat = await poll('2026-12-25T15:00:00.000Z', summaryUpdate, liftUpdate, false);
+            expect(repeat.file).toBe(summary.file);
+        } finally {
+            vi.useRealTimers();
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('rejects a summary outage even when terrain succeeds or an older summary survives', async () => {
         const hub = pilotAreas[0];
         const inventory = pilotAreas.find(candidate => !candidate.sourceId)!;
@@ -279,6 +325,9 @@ describe('ski-status publication', () => {
             expect(fresh.run.resortReportPolls).toEqual({ attempted: 2, accepted: 0 });
             expect(fresh.run.reports['Operator terrain']).toMatchObject({ attempted: 2, accepted: 2 });
             expect((await checkReportPolls(fresh.run)).status).toBe(1);
+            const repeated = await run();
+            expect(repeated.run.reports.Operator).toMatchObject({ rejected: 2, changed: 0, retained: 0 });
+            expect(repeated.run.reports['Operator terrain']).toMatchObject({ accepted: 2, changed: 0, retained: 2 });
             await publish({ ...input, areas: [{ areaId: hub.areaId }] });
             const retained = await run();
             expect(retained.run.reports.Operator).toMatchObject({ attempted: 2, rejected: 2, accepted: 0, current: 1 });
@@ -343,6 +392,20 @@ describe('ski-status publication', () => {
         expect(check.stdout).toContain('Accepted 2 of 2 resort report polls.');
         const snapshot = JSON.parse(await readFile(join(directory, next.manifest.reports!), 'utf8'));
         expect(snapshot.reports[0].retrievedAt).toBe(retrievedAt);
+    });
+
+    it('does not count a station-only snapshot as a retained operator report', async () => {
+        const input = options();
+        input.fetchReport.mockImplementation(offline);
+        input.stationReports = { provider: 'Station', areaIds: [areaId], fetch: async areaId => ({
+            areaId, status: 'unknown', retrievedAt, snowReportedAt: retrievedAt, source,
+            snowByLocation: [{ location: 'Station', baseCm: 3 }],
+        }) };
+        const first = await publish(input);
+        const again = await publish(input);
+        expect(again.manifest.reports).toBe(first.manifest.reports);
+        expect(again.run.reports.Operator).toMatchObject({ rejected: 2, changed: 0, retained: 0 });
+        expect(again.run.reports.Station).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
     });
 
     it('retains independent station snow and operator status when either source fails', async () => {
@@ -764,6 +827,47 @@ describe('ski-status publication', () => {
 });
 
 describe('ski conditions provider requests', () => {
+    it('pairs each report with one primary provider and separates supplemental stations from the pilot', () => {
+        const { areas, stationReports } = conditionsReportSources();
+        const providers = new Map(areas.map(area => [area.areaId, area.provider]));
+        expect(providers.size).toBe(areas.length);
+        expect(providers.get('alta-badia')).toEqual({ name: 'Open Data Hub', kind: 'resort' });
+        expect(providers.get('red-lodge-mountain')).toEqual({ name: 'Operator pages', kind: 'resort' });
+        expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
+        expect(providers.get('heavenly')).toEqual({ name: 'USDA NRCS SNOTEL', kind: 'station' });
+        expect(stationReports?.areaIds).toEqual(['big-sky-resort']);
+        const pilot = conditionsReportSources(true);
+        expect(pilot.stationReports).toBeUndefined();
+        expect(pilot.areas.map(area => [area.areaId, area.provider.name])).toEqual([
+            ['lake-louise', 'Lake Louise'], ['banff-sunshine', 'SkiBig3'], ['mt-norquay', 'SkiBig3'],
+        ]);
+    });
+
+    it('routes failed requests to the configured operator, inventory and station endpoints', async () => {
+        const requests: URL[] = [];
+        vi.stubGlobal('fetch', async (input: string | URL) => {
+            requests.push(new URL(input));
+            return new Response(null, { status: 404 });
+        });
+        const { areas, stationReports } = conditionsReportSources();
+        const pilot = conditionsReportSources(true);
+        const report = (id: string) => [...areas, ...pilot.areas].find(area => area.areaId === id)!;
+        const record = vi.fn();
+        for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'red-lodge-mountain', 'big-sky-resort', 'heavenly']) {
+            await expect(report(id).fetch(undefined, record)).rejects.toThrow();
+        }
+        await expect(stationReports!.fetch('big-sky-resort')).rejects.toThrow();
+        expect(record).toHaveBeenCalledWith({ summary: 'rejected', terrain: 'rejected' });
+        expect(requests.map(url => url.hostname + url.pathname)).toEqual([
+            'tourism.api.opendatahub.com/v1/Weather/SnowReport', 'tourism.api.opendatahub.com/v1/ODHActivityPoi',
+            'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'www.redlodgemountain.com/mountain/snow-report/',
+            'reportpal-cdn.resorts-interactive.com/mtnxml/162',
+            'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data', 'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
+        ]);
+        expect(requests.slice(-2).map(url => url.searchParams.get('stationTriplets'))).toEqual(['518:CA:SNTL', '590:MT:SNTL']);
+        expect(() => stationReports!.fetch('heavenly')).toThrow('Missing SNOTEL station');
+    });
+
     const area = pilotAreas[0];
     const inventoryOnlyArea = pilotAreas.find(candidate => candidate.areaId === 'civetta')!;
     const changedAt = '2020-12-24T09:00:00Z';

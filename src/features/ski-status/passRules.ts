@@ -134,14 +134,15 @@ export function evaluatePass(product: PassProduct, area: SkiArea, now: number, s
     }) ?? seasons[0];
     const rule = season?.rules.get(area.id);
     if (!season) return { date: day, status: 'outside-dates' };
-    if (!rule) return { date: day, status: 'unknown' };
+    const excludedHome = product.requiresHomeArea && homeAreaId === area.id;
+    if (!rule) return { date: day, status: excludedHome ? 'home-area' : 'unknown' };
     const details = { date: day, rule, totalDays: season.totalDays };
     if (rule.validDates && !rule.validDates.some(range => includesDate(range, day))) return { ...details, status: 'outside-dates' };
     if (rule.blackouts?.some(range => includesDate(range, day)) ||
         (rule.weekdays && !rule.weekdays.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))) return { ...details, status: 'blackout' };
     if (product.requiresHomeArea && rule.access !== 'excluded') {
         if (!homeAreaId) return { ...details, status: 'home-area-required' };
-        if (homeAreaId === area.id) return { ...details, status: 'home-area' };
+        if (excludedHome) return { ...details, status: 'home-area' };
     }
     return { ...details, status: rule.lodgingRequired ? 'lodging-required' : rule.access };
 }
