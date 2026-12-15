@@ -486,6 +486,25 @@ test('keeps map controls within the phone viewport and gives the landscape map r
     await page.keyboard.press(nextControl);
     await expect(page.getByRole('button', { name: 'Ikon', exact: true })).toBeFocused();
 
+    // Linux WebKit's wider fallback font previously pushed the view controls to a second row.
+    const segments = page.locator('.ski-toolbar .ski-segments button');
+    const wideText = await page.addStyleTag({ content: '.ski-segments button { letter-spacing: 0.08em; }' });
+    for (const size of sizes) {
+        await page.setViewportSize(size);
+        const controls = await segments.evaluateAll(buttons => buttons.map(button => {
+            const { top, width, height } = button.getBoundingClientRect();
+            return { label: button.textContent, top, width, height, fits: button.scrollWidth <= button.clientWidth };
+        }));
+        expect(controls).toHaveLength(5);
+        for (const { label, top, width, height, fits } of controls) {
+            const context = `${label} at ${size.width}px`;
+            expect(Math.abs(top - controls[0].top), context).toBeLessThan(4);
+            expect(Math.min(width, height), context).toBeGreaterThanOrEqual(44);
+            expect(fits, context).toBe(true);
+        }
+    }
+    await wideText.evaluate(style => { style.parentNode?.removeChild(style); });
+
     for (const size of sizes) {
         await page.setViewportSize(size);
         const status = (await page.getByRole('button', { name: 'All resorts', exact: true }).boundingBox())!;

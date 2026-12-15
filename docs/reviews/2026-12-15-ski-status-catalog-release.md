@@ -88,6 +88,18 @@ They covered official conditions, DriveBC, closing details, map movement, area s
 Chromium found no automated accessibility violations on the catalog, California and White Pass screens.
 A physical phone check remains open.
 
+### Linux WebKit follow-up
+
+The [first pull request run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49630630683) found a 50-pixel offset at 320 pixels.
+The wider fallback font moved the view buttons below the status buttons.
+The toolbar now reserves a column for each group. The two status labels can wrap inside their buttons.
+The browser test increases letter spacing at 320, 390 and 640 pixels.
+It checks alignment, label width and a minimum 44-pixel target for each of the five controls.
+
+The [first dry run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49630548143) verified commit `914344b`.
+Its archive matched GitHub's SHA-256. The collector accepted all 20 resort summaries and all 429 forecasts.
+Repeat the dry run on the new head before sign-off.
+
 ## Recovery baseline
 
 At 19:37 UTC, [production](https://www.rsmb.tv/deployment.json) reported `e97a43b499a6ef5dffe6f6c5723608b09da911d7`, job 450.
