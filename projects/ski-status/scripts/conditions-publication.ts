@@ -60,8 +60,8 @@ function serialize(data: unknown, limit = Infinity) {
 }
 export const digest = (body: Buffer) => createHash('sha256').update(body).digest('hex');
 
-async function readSnapshot<T extends { generatedAt: string }>(
-    store: ConditionsStore, file: string | undefined, updatedAt: string | undefined, parse: (value: unknown) => T, warn: (message: string) => void,
+export async function readSnapshot<T extends { generatedAt: string }>(
+    store: Pick<ConditionsStore, 'read'>, file: string | undefined, updatedAt: string | undefined, parse: (value: unknown) => T, warn: (message: string) => void,
 ) {
     if (!file || !updatedAt) return;
     const object = await store.read(file, maxConditionsSnapshotBytes);

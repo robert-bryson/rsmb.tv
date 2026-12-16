@@ -8,6 +8,7 @@ import { isSkiingStatus, matchesOperatingStatus, reportAgeLabel, statusLabels } 
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import { nordicEvidence } from './conditions-diagnostics.ts';
+import { dependencyReport, independentBackup, providerFamily } from './provider-dependency.ts';
 import { warnCoverage } from './daily-coverage.ts';
 import {
     catalogTable, catalogWindow, coverageById, coverageHours, cutoff, hostedConfigured, latestCompletedDay, middayTarget,
@@ -15,18 +16,22 @@ import {
 } from './coverage-registry.ts';
 
 const minute = 60_000;
-const point = z.object({
-    nordic: nordicEvidence.optional(),
-    areaId: skiId, status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
+const dated = z.object({
+    status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
     reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
-    receivedAt: isoTime.optional(), freshHours: z.number().positive().max(168).optional(),
+    freshHours: z.number().positive().max(168).optional(),
+});
+const point = dated.extend({
+    areaId: skiId, receivedAt: isoTime.optional(), nordic: nordicEvidence.optional(), family: z.string().optional(),
+    alternate: dated.extend({ family: z.string(), retrievedAt: isoTime }).optional(),
     freshness: z.enum(['current', 'stale', 'undated', 'missing', 'inconclusive', 'unconfigured']).optional(),
     provider: z.string().optional(), asOf: isoTime.optional(), liftObservedAt: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
     held: z.int().nonnegative().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
 });
 const record = z.object({
+    scope: z.enum(['hosted', 'local', 'rockies']).optional(), shared: z.boolean().optional(),
     hostedConfigured: z.int().min(0).max(priorityIds.length).optional(),
-    startedAt: isoTime, checkedAt: isoTime.optional(), publishedAt: isoTime.optional(), elapsedMs: z.number().nonnegative(),
+    scheduledAt: z.number().optional(), startedAt: isoTime, checkedAt: isoTime.optional(), publishedAt: isoTime.optional(), elapsedMs: z.number().nonnegative(),
     reportsReadyMs: z.number().nonnegative().optional(), changes: z.number().nonnegative().optional(), requests: z.object({
         requests: z.int(), units: z.int(), bytes: z.int(), failed: z.int(), denied: z.int(), limited: z.int(), deferred: z.int(),
     }), priority: z.array(point).optional(), catalog: z.array(point).optional(),
@@ -49,7 +54,9 @@ function atCutoff(row: Point | undefined, instant: number) {
     const state = status !== 'unknown' ? 'current' : row.poll === 'rejected' ? 'failed'
         : row.freshness === 'unconfigured' || row.freshness === 'missing' ? row.freshness
         : age === 'stale' ? 'stale' : age ? 'undated' : 'inconclusive';
-    return { state, status };
+    const family = providerFamily(row.family ?? row.provider);
+    const backup = independentBackup(row.areaId, family, status, row.alternate, instant);
+    return { state, status, family, backup };
 }
 
 function recentLiftTime(timestamp: string | undefined, instant: number, zone: string) {
@@ -69,10 +76,10 @@ function hourlySample(samples: Sample[], instant: number) {
 }
 
 function compareService(row: Point | undefined, prior: Point | undefined, instant: number, zone: string) {
-    const { status, state } = atCutoff(row, instant);
+    const { status, state, family, backup } = atCutoff(row, instant);
     const hourly = atCutoff(prior, instant).status;
     const timed = recentLiftTime(row?.asOf, instant, zone);
-    return { status, state, hourly, recentOpen: timed ? row?.recentOpen : undefined,
+    return { status, state, family, backup, hourly, recentOpen: timed ? row?.recentOpen : undefined,
         missedClosure: Boolean(hourly && status && matchesOperatingStatus(status, 'closed') && !matchesOperatingStatus(hourly, 'closed')),
         missedHold: Boolean(prior && timed && row?.held && !(prior.held && recentLiftTime(prior.asOf, instant, zone))) };
 }
@@ -114,6 +121,9 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
     z.int().min(1).max(7).parse(days);
     const dates = Array.from({ length: days }, (_, i) =>
         new Date(Date.parse(endDay) - (days - 1 - i) * 86_400_000).toISOString().slice(0, 10));
+    const scopes = new Set(ticks.map(row => row.scope ?? (row.hostedConfigured === undefined ? 'local' : 'hosted')));
+    if (scopes.size > 1) throw Error('Mixed trial scopes');
+    const scope = scopes.values().next().value;
     const sampled: Sample[] = [];
     for (const tick of ticks) {
         const { priority, checkedAt, publishedAt } = tick;
@@ -140,7 +150,7 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
         const known = (status?: string) => Boolean(status && status !== 'unknown');
         const confirmed = rows.filter(row => known(row.status)).length;
         const skiing = rows.filter(row => row.status && isSkiingStatus(row.status)).length;
-        return { day, hour, confirmed, skiing, closed: confirmed - skiing,
+        return { day, hour, confirmed, skiing, closed: confirmed - skiing, dependency: dependencyReport(rows),
             gaps: rows.filter(row => !row.status).length, timed: rows.filter(row => row.recentOpen !== undefined).length,
             comparable: rows.filter(row => row.hourly && row.status).length,
             hourlyConfirmed: rows.filter(row => known(row.hourly)).length, rows };
@@ -171,10 +181,21 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
     const incidents = missedIncidents(sampled, dates);
     const latest = inWindow.filter(tick => tick.hostedConfigured !== undefined && tick.publishedAt)
         .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
-    return { dates, ticks: inWindow.length, ...totals, target: middayTarget, hostedConfigured: latest?.hostedConfigured ?? hostedConfigured,
+    // The hosted reader starts after its paired collector finishes. Include
+    // this delay in latency metrics while keeping publication instants exact.
+    const waitMs = (tick: Tick) => tick.shared && tick.scheduledAt !== undefined
+        ? Math.max(0, Date.parse(tick.startedAt) - tick.scheduledAt) : 0;
+    const configured = latest?.hostedConfigured ?? hostedConfigured;
+    const complete = dates.filter(day => windows.every(row => row.day !== day || !row.gaps) &&
+        catalog.every(row => row.day !== day || !row.gaps));
+    const passing = windows.filter(row => row.hour === 11 && complete.includes(row.day) && row.confirmed >= middayTarget);
+    const readiness = { completeDays: complete.length, passingDays: passing.length, requiredDays: 7,
+        coveragePassed: scope === 'hosted' && configured >= middayTarget && passing.length === 7 };
+    return { dates, scope, readiness, shared: inWindow.some(tick => tick.shared), ticks: inWindow.length,
+        ...totals, target: middayTarget, hostedConfigured: configured,
         changesPer100Requests: totals.requests ? Math.round(changes * 10000 / totals.requests) / 100 : null,
-        collectionSeconds: percentiles(inWindow.map(tick => tick.elapsedMs / 1000)),
-        reportsReadySeconds: percentiles(inWindow.flatMap(tick => tick.reportsReadyMs === undefined ? [] : [tick.reportsReadyMs / 1000])),
+        collectionSeconds: percentiles(inWindow.map(tick => (tick.elapsedMs + waitMs(tick)) / 1000)),
+        reportsReadySeconds: percentiles(inWindow.flatMap(tick => tick.reportsReadyMs === undefined ? [] : [(tick.reportsReadyMs + waitMs(tick)) / 1000])),
         sourceAgeMinutes: percentiles(ages), gaps: rows.filter(row => !row.status).length,
         conflicts: rows.filter(row => row.conflict).length, hourlyMissedClosures: incidents.filter(row => row.closure).length,
         hourlyMissedHolds: incidents.filter(row => row.hold).length, incidents, windows, catalog, catalogGaps: catalog.reduce((n, row) => n + row.gaps, 0) };
@@ -183,6 +204,7 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
 export async function writeTrialSummary(path: string, report: ReturnType<typeof trialSummary>) {
     await appendFile(path, [
         '## Scheduled ski coverage', '',
+        `Scope ${report.scope ?? 'unknown'}. ${report.readiness.passingDays} of 7 days met the target with complete samples. Hosted coverage gate ${report.readiness.coveragePassed ? 'passed' : 'open'}.`, '',
         '| Date | Local hour | Current | Skiing | Closed | Timed lift counts | Gaps |',
         '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
         ...report.windows.map(row =>

@@ -5,7 +5,14 @@ import { liftService, reportStatusText, skiDayStatus } from '../../src/features/
 
 const retrievedAt = '2026-12-09T21:10:00Z';
 const url = 'https://example.test/report';
-const [bigWhite, castleMountain, lostTrail, brundage, jayPeak, redLodge, mountWashington] = operatorSnowAreas;
+const operator = (id: typeof operatorSnowAreas[number]['areaId']) => operatorSnowAreas.find(row => row.areaId === id)!;
+const bigWhite = operator('big-white-ski-resort');
+const castleMountain = operator('castle-mountain-resort');
+const lostTrail = operator('lost-trail');
+const brundage = operator('brundage-mountain-resort');
+const jayPeak = operator('jay-peak-resort');
+const redLodge = operator('red-lodge-mountain');
+const mountWashington = operator('mount-washington-alpine-resort');
 
 describe('operator snow reports', () => {
     it('reads Mount Washington’s dated dispatch and leaves zero operations unverified', () => {

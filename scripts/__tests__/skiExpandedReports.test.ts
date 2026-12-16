@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
+import { fetchFernieReport, fernieLifts } from '../../projects/ski-status/scripts/fernie-source';
 import { bachelorReport } from '../../projects/ski-status/scripts/bachelor-source';
 import { chamonixAreas, chamonixReport } from '../../projects/ski-status/scripts/chamonix-source';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
@@ -99,6 +100,62 @@ describe('operator-specific downhill evidence', () => {
         expect(liftService(row, at)?.recentOpen).toBeUndefined();
         expect(recentLiftEvidence(check(named.replace('true', 'false')), at)).toBeUndefined();
         expect(formatOperatingStatus([row], new Date(at).toISOString(), {})).toContain('1 lift updated');
+    });
+
+    it('accepts only the mapped Les Houches sector and keeps its scoped lift inventory', () => {
+        const area = chamonixAreas.find(row => row.areaId === 'les-houches')!;
+        const sample = sectorPage('CHAIRLIFT', 'DOWNHILL_SKIING', true, 'Bellevue').replace('984', '81');
+        const row = chamonixReport(sample, area, url, retrievedAt);
+        expect(row.terrain?.items[0]).toMatchObject({ name: 'Bellevue', area: 'Les Houches' });
+        expect(() => chamonixReport(sectorPage(), area, url, retrievedAt)).toThrow(/wrong resort/);
+    });
+
+    it('reads the Fernie inventory on its own clock and treats automatic operating hours as scheduled', async () => {
+        const keys = ['TimberBowl', 'WhitePass', 'PolarPeak', 'DeerTriple', 'GreatBear', 'ElkQuad', 'Boomerang',
+            'HaulBack', 'MightyMoose', 'MiniMoose'];
+        const sample = { ...Object.fromEntries(keys.map(key => ['liftStatus' + key, 'Closed'])),
+            liftStatusTimberBowl: 'Open', liftStatusWhitePass: 'OpenCloseAuto', liftStatusPolarPeak: 'On Hold',
+            resortName: 'Fernie Alpine Resort', formNameEditor: 'liftFormReport', saveDate: 'Wed Dec 16 2026 09:44:17 GMT-0600' };
+        const zone = 'America/Edmonton';
+        const items = fernieLifts(sample, retrievedAt, zone).items;
+        expect(items).toHaveLength(10);
+        expect(items.slice(0, 3).map(row => row.status)).toEqual(['open', 'scheduled', 'on-hold']);
+        expect(() => fernieLifts({ ...sample, resortName: 'Another resort' }, retrievedAt, zone)).toThrow();
+        expect(() => fernieLifts({ ...sample, liftStatusDeerTriple: undefined }, retrievedAt, zone)).toThrow();
+        expect(() => fernieLifts(sample, '2026-12-16T15:35:00Z', zone)).toThrow(/Future/);
+        vi.useFakeTimers({ now: Date.parse(retrievedAt), toFake: ['Date'] });
+        try {
+            vi.stubGlobal('fetch', vi.fn(async (input: URL) => String(input).endsWith('/liftReport.json')
+                ? Response.json(sample) : new Response('', { status: 404 })));
+            const record = vi.fn();
+            const row = await fetchFernieReport(zone, url, undefined, record);
+            expect(record).toHaveBeenCalledWith({ summary: { poll: 'rejected', failure: 'HTTP 404' }, terrain: { poll: 'accepted' } });
+            expect(row.status).toBe('unknown');
+            expect(row.reportedAt).toBeUndefined();
+            expect(recentLiftEvidence(row, Date.now())).toMatchObject({ count: 10, open: 1, scheduled: 1, held: 1 });
+            expect(liftService(row, Date.now())?.recentOpen).toBeUndefined();
+            expect(recentLiftEvidence(row, Date.now() + 3_600_000)).toBeUndefined();
+        } finally {
+            vi.unstubAllGlobals();
+            vi.useRealTimers();
+        }
+    });
+
+    it('requires explicit Montana lift and trail service and never treats all closed lifts as a closure', () => {
+        const area = operatorSnowAreas.find(row => row.areaId === 'montana-snowbowl')!;
+        const read = (status: string, run: string) => parseOperatorSnowReport(`<div class="hero">
+            <h4 class="updated">UPDATED: December 16, 2026 at 9:40 am</h4></div>
+            <table><thead><tr><th>Lift</th><th>Status / Hours</th></tr></thead>
+            <tbody><tr><td>GRIZZLY Double Chair</td><td>${status}</td></tr></tbody></table>
+            <table><thead><tr><th>Run</th><th>Status</th><th>Condition</th><th>Comments</th></tr></thead>
+            <tbody><tr><td>Run</td><td>${run}</td><td>-</td><td>-</td></tr></tbody></table>`, area, 'America/Denver', url, '2026-12-16T17:00:00Z');
+        expect(read('Open', 'Open').status).toBe('limited');
+        expect(read('Closed', 'Closed').status).toBe('unknown');
+        expect(read('Open', 'Closed').status).toBe('unknown');
+        const scheduled = read('9:30 am - 4 pm', 'Open');
+        expect(scheduled.terrain?.items[0].status).toBe('scheduled');
+        expect(scheduled.status).toBe('unknown');
+        expect(liftService(scheduled, Date.parse('2026-12-16T17:00:00Z'))?.recentOpen).toBeUndefined();
     });
 
     it('keeps dated Swiss sector lifts separate from resort totals and excludes village transport', () => {

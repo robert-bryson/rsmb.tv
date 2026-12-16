@@ -5,6 +5,7 @@ import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { includesSeasonMonth, seasonCalendar, typicalSkiSeason } from '../../../src/features/ski-status/seasons.ts';
 import type { NordicEvidence } from './conditions-diagnostics.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
+import { dependencyReport } from './provider-dependency.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 // Freeze the December 15 review cohort across acreage and pass changes.
@@ -119,7 +120,7 @@ export function auditAreaIds(now: number) {
 }
 
 type Evidence = {
-    nordic?: NordicEvidence; state: string; status?: ResortStatus; configured: boolean; provider?: string;
+    nordic?: NordicEvidence; state: string; status?: ResortStatus; configured: boolean; provider?: string; family?: string; backup?: string;
     poll?: string; failure?: string; reportedAt?: string; reportedOn?: string; recentOpen?: number; liftObservedAt?: string;
 };
 
@@ -162,7 +163,7 @@ export function catalogWindow(day: string, hour: number, read: (areaId: string, 
     const inSeason = totals(downhill.filter(row => row.inSeason));
     const byService = Object.fromEntries([...new Set(rows.map(row => row.service))]
         .map(name => [name, totals(rows.filter(row => row.service === name))]));
-    return { day, hour, ...totals(rows), byService, inSeason: { ...inSeason,
+    return { day, hour, ...totals(rows), dependency: dependencyReport(rows), byService, inSeason: { ...inSeason,
         unknownSeason: downhill.filter(row => row.inSeason === null).length,
         target: hour === 11 && inSeason.total ? Math.ceil(seasonTarget * inSeason.total) : null }, rows };
 }
@@ -182,6 +183,14 @@ export function catalogTable(windows: CatalogWindow[]) {
         ...windows.map(({ day, hour, stale, current, byProvider, namedLifts, timed }) =>
             `| ${day} | ${hour} | ${stale} | ${current ? (byProvider.OnTheSnow ?? 0) + '/' + current : '—'} | ${namedLifts} | ${timed} |`),
         '', 'Count only confirmed reports in the provider share. Lift updates include partial lists from the last hour. Verified totals require a complete list.',
+        '', '### Largest potential loss by provider', '',
+        '| Date | Local hour | Provider family | Selected | Independent backups | Lost | Remaining |',
+        '| --- | ---: | --- | ---: | ---: | ---: | ---: |',
+        ...windows.map(({ day, hour, dependency }) => {
+            const risk = dependency.outages[0];
+            return `| ${day} | ${hour} | ${risk?.family ?? '—'} | ${risk?.selected ?? 0} | ${risk?.backed ?? 0} | ${risk?.exposed ?? 0} | ${risk?.remaining ?? 0} |`;
+        }),
+        '', 'A backup must confirm the same daily decision at the cutoff. Older records without backup evidence count as exposed.',
         '', `The 11 a.m. goal is ${seasonTarget * 100}% of downhill areas in season. Use dated windows first, then typical months. Exclude unknown seasons.`, '',
     ];
 }

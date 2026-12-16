@@ -13,6 +13,7 @@ export const operatorSnowAreas = [
     { areaId: 'big-white-ski-resort', name: 'Big White Ski Resort' },
     { areaId: 'castle-mountain-resort', name: 'Castle Mountain Resort', snowOnly: true },
     { areaId: 'lost-trail', name: 'Lost Trail Ski Area' },
+    { areaId: 'montana-snowbowl', name: 'Montana Snowbowl' },
     // Stop on all writers, including those with no prior HTTP state. Keep the parser for offline verification.
     { areaId: 'brundage-mountain-resort', name: 'Brundage Mountain Resort', suspended: 'HTTP 403' },
     { areaId: 'jay-peak-resort', name: 'Jay Peak Resort', sourceUrl: 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' },
@@ -84,6 +85,30 @@ function shortClock(value: string, timeZone: string) {
     const zone = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' })
         .formatToParts(Date.parse(instant)).find(part => part.type === 'timeZoneName')?.value;
     return zone === match[7].toUpperCase() ? instant : undefined;
+}
+
+function snowbowl(document: Document, zone: string): DatedObservation {
+    const heading = clean(only(selectAll(document, '.hero h4.updated')));
+    const reportedAt = localClock(heading.replace(/^UPDATED: /i, '').replace(' at ', ' '), zone);
+    const tables = selectAll(document, 'table');
+    const title = (table: Element) => selectAll(table, 'thead th').map(clean).join('|');
+    const inventory = only(tables.filter(table => title(table) === 'Lift|Status / Hours'));
+    const trails = tables.filter(table => title(table) === 'Run|Status|Condition|Comments');
+    if (!reportedAt || !inventory || !trails.length) throw Error('Missing Snowbowl inventory or report time');
+    const items = selectAll(inventory, 'tbody tr').map(row => {
+        const cells = selectAll(row, 'td');
+        const name = clean(cells[0]);
+        if (cells.length !== 2 || !name) throw Error('Invalid Snowbowl lift');
+        const label = clean(cells[1]).toLowerCase();
+        const status = liftStates.get(label) ?? (/^\d{1,2}:\d\d\s*(?:am|pm)\s*[-–]/.test(label) ? 'scheduled' : 'unknown');
+        return { id: 'lift:' + name, name, kind: 'lift' as const, status, updatedAt: reportedAt };
+    });
+    if (!items.some(item => item.name === 'GRIZZLY Double Chair')) throw Error('Wrong Snowbowl lift inventory');
+    const skiing = items.some(item => item.status === 'open' && /chair|t-bar/i.test(item.name)) &&
+        trails.some(table => selectAll(table, 'tbody tr').some(row => clean(row.children[1]).toLowerCase() === 'open'));
+    // A list of closed lifts is not a whole-day closure. There is no published
+    // total against which to verify that this inventory is complete.
+    return { reportedAt, observation: { status: skiing ? 'limited' : 'unknown', terrain: { items } } };
 }
 
 function lostTrail(document: Document, timeZone: string) {
@@ -476,6 +501,7 @@ function garnetHill(document: Document): DatedObservation {
 }
 
 const parsers: Record<Exclude<OperatorArea, { sector: string }>['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
+    'montana-snowbowl': snowbowl,
     'great-glen-trails-outdoor-center': greatGlen, 'garnet-hill-xc': garnetHill,
     'loveland-ski-area': loveland, 'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
     'brundage-mountain-resort': brundage, 'jay-peak-resort': jayPeak, 'red-lodge-mountain': redLodge,
@@ -492,7 +518,7 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
         const hasSnow = Boolean(observation.snowByLocation?.length);
-        const hasOperations = parsed.nordic || 'sector' in area || area.areaId === 'loveland-ski-area' ||
+        const hasOperations = parsed.nordic || observation.terrain || 'sector' in area || area.areaId === 'loveland-ski-area' ||
             (area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown');
         if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
         const validThrough = !reportedAt && reportedOn === today

@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { dependencyReport, providerFamily } from '../../projects/ski-status/scripts/provider-dependency';
 import { localJournal } from '../../projects/ski-status/scripts/collector-store';
 import { priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
 import { monitorTrial, trialSummary, writeTrialSummary } from '../../projects/ski-status/scripts/monitor-trial';
@@ -53,6 +54,40 @@ describe('scheduled collection audit', () => {
         });
     });
 
+    it('groups related providers, simulates outages, and rechecks each backup at the local cutoff', () => {
+        expect(providerFamily('Ski NH')).toBe('SnoCountry');
+        const combined = dependencyReport([{ status: 'open', provider: 'OnTheSnow', backup: 'Mountain News' },
+            { status: 'limited', provider: 'Mountain News', backup: 'Report Pal' },
+            { status: 'temporarily-closed', provider: 'Operator' }, { status: 'unknown', provider: 'OnTheSnow' }]);
+        expect(combined.current).toBe(3);
+        expect(combined.outages[0]).toEqual({ family: 'Mountain News', selected: 2, backed: 1, exposed: 1, remaining: 2, sharePercent: 66.7 });
+        const evaluate = (changes: Record<string, unknown>) => trialSummary([tick('17:55', {
+            provider: 'OnTheSnow', alternate: { family: 'Report Pal', status: 'limited', reportedAt: stamp('17:01'),
+                retrievedAt: stamp('17:54'), freshHours: 1, ...changes },
+        })], day, 1).catalog[1].dependency.outages[0];
+        expect(evaluate({})).toMatchObject({ backed: 1, exposed: 0, remaining: 1 });
+        for (const change of [{ reportedAt: stamp('16:58') }, { status: 'temporarily-closed' }, { family: 'Mountain News' },
+            { status: 'unknown' }, { retrievedAt: stamp('18:01') }]) {
+            expect(evaluate(change)).toMatchObject({ backed: 0, exposed: 1, remaining: 0 });
+        }
+    });
+
+    it('includes acquisition time in paired latency without shifting the publication past its cutoff', () => {
+        const hosted = { ...tick('17:59'), scope: 'hosted', shared: true, hostedConfigured: 15, scheduledAt: Date.parse(stamp('17:57')) };
+        const report = trialSummary([hosted], day, 1);
+        expect(report.collectionSeconds?.median).toBe(122);
+        expect(report.reportsReadySeconds?.median).toBe(121);
+        expect(report.windows[1].confirmed).toBe(1);
+    });
+
+    it('keeps personal and unpublished samples out of hosted sign-off', () => {
+        const hosted = { ...tick('17:55'), scope: 'hosted', shared: true, hostedConfigured: 15 };
+        expect(() => trialSummary([hosted, tick('17:50')], day, 1)).toThrow(/Mixed/);
+        const report = trialSummary([{ ...hosted, publishedAt: undefined }], day, 1);
+        expect(report.readiness).toMatchObject({ completeDays: 0, passingDays: 0, coveragePassed: false });
+        expect(report.windows[1].confirmed).toBe(0);
+    });
+
     it('expires short-lived and future evidence at the local cutoff and excludes late publications', () => {
         const result = trialSummary([tick('17:54', { reportedAt: stamp('16:55'), freshHours: 1 }),
             { ...tick('17:59'), reportsReadyMs: 61_000 }], day, 1);
@@ -85,12 +120,12 @@ describe('scheduled collection audit', () => {
             expect(result.catalogGaps).toBe(568 * 3);
             expect(result.windows[1]).toMatchObject({ confirmed: 2, skiing: 1, closed: 1, gaps: 0 });
             expect(result.windows[1].rows[2]).toMatchObject({ state: 'failed', failure: 'HTTP 503' });
-            expect(result.hostedConfigured).toBe(10);
+            expect(result.hostedConfigured).toBe(13);
             expect(result.target).toBe(15);
             const path = join(root, 'summary.md');
             await writeTrialSummary(path, result);
             expect(warnings).toHaveBeenCalledWith(expect.stringContaining('2/30'));
-            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('10/30'));
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('13/30'));
             expect(await readFile(path, 'utf8')).toContain('| 11 | 2/30 | 1 | 1 |');
         } finally {
             warnings.mockRestore();

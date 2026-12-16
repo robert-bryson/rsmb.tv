@@ -125,8 +125,14 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [x] Separate daily reports, timed lift service, scheduled lifts, holds and explicit closures. Record individual poll failures and freshness.
 - [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
 - [x] Check all 598 areas at three [local reporting times](readme.md#daily-coverage). Keep the original 30 resorts for comparison.
-- [x] Add [direct reports](readme.md#direct-operating-reports) for three Chamonix areas, two 4 Vallées sectors, Mt. Bachelor and two Nordic areas.
-- [ ] **Keep the hosted scheduler on hold.** Only 10 of the 30 priority resorts have a hosted operating source by default.
+- [x] Add [direct reports](readme.md#direct-operating-reports) for four Chamonix areas, two 4 Vallées sectors, Mt. Bachelor, Montana Snowbowl and two Nordic areas.
+- [x] Check named lifts at Fernie on a separate operator clock. Keep automatic transitions separate from verified operation.
+- [x] Add Colorado Ski Country and Ski Utah. Compare each provider family with independent, current alternatives.
+- [x] Adjust morning checks from three or more distinct days. Keep the per-source request limits.
+- [x] Start a [separate hosted coverage trial](readme.md#scheduled-collection-and-private-trial) with one shared collection.
+- [ ] Review seven complete paired dates. Compare the timing of closures, disagreements, failed polls, source age and provider losses.
+- [ ] Obtain a representative SnoCountry sample before considering a subscription. The three-resort demo added no confirmations.
+- [ ] **Keep the hosted scheduler on hold.** Only 13 of the 30 priority resorts have a hosted operating source by default.
   Add eligible sources. Verify at least 15 current hosted statuses at 11 a.m. on seven complete local days. [Collector review](../../docs/reviews/2026-12-15-ski-status-collector-review.md)
 - [ ] Check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages.
 - [x] Suspend the Brundage page after HTTP 403. Keep its regional report in personal mode. Review access before you resume requests.
@@ -135,12 +141,13 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [x] Separate recent lift updates from verified resort totals. Track expired reports and provider share at each cutoff.
 - [x] Add [regional reports](readme.md#regional-operating-reports) for 405 areas locally. Use separate daily reports at the eight Vail resorts.
 - [ ] Compare the regional reports with operator bulletins at 11 a.m. for seven complete local days. Check lift service separately.
-- [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 20 missing benchmark areas first.
-- [ ] Use `npm run ski:sources` to track the 500 personal and 450 hosted source goals. The default configuration covers 434 and 102 areas.
-  With all 331 partner candidates verified, hosted coverage could reach 433. Find at least 17 more hosted sources.
-- [ ] Verify the operating evidence for the 102 remaining downhill areas, 50 Nordic areas and 12 other services. Keep access and departure checks separate.
+- [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 17 missing benchmark areas first.
+- [ ] Use `npm run ski:sources` to track the 500 personal and 450 hosted source goals. The default configuration covers 441 and 133 areas.
+  With all 307 partner candidates verified, hosted coverage could reach 440. Find at least 10 more hosted sources.
+  Prioritize direct operator reports. Mountain News and OnTheSnow have the same upstream dependency.
+- [ ] Verify the operating evidence for the 95 remaining downhill areas, 50 Nordic areas and 12 other services. Keep access and departure checks separate.
 - [ ] Compare current reports with the 85% midday goal for in-season downhill areas. Record how many season windows are unknown.
-- [ ] Find individual reports for shared domains such as Aspen Snowmass. Check weekday closures and Nordic-only openings before adding a match.
+- [ ] Check the four Aspen Snowmass operator feeds for reliable lift times. Check weekday closures and Nordic-only openings before adding a match.
 - [ ] Replace the 181 mapped forecast estimates with verified or inferred bases as evidence becomes available. Start with Loon and Snoqualmie.
 
 ## Separate rollouts

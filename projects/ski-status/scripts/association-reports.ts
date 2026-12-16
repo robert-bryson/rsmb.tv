@@ -3,6 +3,7 @@ import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { readConditionsPage } from './conditions-http.ts';
+import { mountainAssociations } from './mountain-associations.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
@@ -115,26 +116,35 @@ function parsePage(page: Association, html: string, retrievedAt: string) {
     }
 }
 
-export const associationNames = new Set<string>(associations.map(page => page.name));
+const feeds = [
+    ...associations.map(page => ({
+        name: page.name, region: page.region, zone, ids: Object.entries(page.members),
+        collect: () => readConditionsPage(page.url, page.name, 512 * 1024, html => parsePage(page, html, new Date().toISOString())),
+    })),
+    ...mountainAssociations,
+];
+export const associationNames = new Set<string>(feeds.map(feed => feed.name));
 
 // Each collection owns its page promises. Only parsed rows survive the DOM.
 export function associationSources() {
-    return associations.flatMap(page => {
-        let batch: Promise<ReturnType<typeof parsePage>> | undefined;
-        const slugs = new Set<string>();
-        return Object.entries(page.members).map(([areaId, slug]) => {
+    const assigned = new Set<string>();
+    return feeds.flatMap(({ name, region, zone, ids, collect }) => {
+        let batch: Promise<Map<string, ResortReport | Error>> | undefined;
+        const partners = new Set<string>();
+        return ids.map(([areaId, id]) => {
             const area = catalog.get(areaId);
-            if (area?.country !== 'US' || area.region !== page.region || area.location.timeZone !== zone || slugs.has(slug)) {
+            if (area?.country !== 'US' || area.region !== region || area.location.timeZone !== zone || partners.has(id) || assigned.has(areaId)) {
                 throw Error('Invalid association mapping for ' + areaId);
             }
-            slugs.add(slug);
+            partners.add(id);
+            assigned.add(areaId);
             return {
-                areaId, provider: { name: page.name, kind: 'association' as const, shared: true },
+                areaId, provider: { name, kind: 'association' as const, shared: true },
                 fetch: async () => {
-                    batch ??= readConditionsPage(page.url, page.name, 512 * 1024, html => parsePage(page, html, new Date().toISOString()));
-                    const result = (await batch).get(areaId)!;
-                    if (result instanceof Error) throw result;
-                    return result;
+                    const row = (await (batch ??= collect())).get(areaId);
+                    if (!row) throw new ProviderResponseError('missing resort');
+                    if (row instanceof Error) throw row;
+                    return row;
                 },
             };
         });

@@ -16,7 +16,7 @@ export type ConditionsStore = {
 const exec = promisify(execFile);
 const runAws = async (args: string[]) => (await exec('aws', ['--no-cli-pager', ...args])).stdout;
 
-async function readBounded(path: string, limit: number) {
+export async function readBounded(path: string, limit: number) {
     const chunks: Buffer[] = [];
     for await (const chunk of createReadStream(path, { end: limit })) chunks.push(chunk);
     return Buffer.concat(chunks);

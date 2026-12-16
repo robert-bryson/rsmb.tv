@@ -1,5 +1,5 @@
 import { liftService, recentLiftEvidence, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { forecastEpoch, hubSummary, releaseDeferredSlots, selectWork, tickMs, type CollectorState } from './collection-schedule.ts';
+import { forecastEpoch, hubSummary, releaseDeferredSlots, rememberMorning, selectWork, tickMs, type CollectorState } from './collection-schedule.ts';
 import type { Journal } from './collector-store.ts';
 import { deferredRequest, suspendedRequest } from './conditions-diagnostics.ts';
 import { conditionsForecastPoints } from './conditions-forecast-points.ts';
@@ -8,6 +8,8 @@ import { conditionsReportSources } from './conditions-report-sources.ts';
 import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import type { ConditionsStore } from './conditions-store.ts';
 import { auditAreaIds, coverageById, priorityIds } from './coverage-registry.ts';
+import type { TrialWindow } from './trial-window.ts';
+import { alternateReport, dependencyReport, independentBackup, providerFamily } from './provider-dependency.ts';
 import { RequestPolicy } from './request-policy.ts';
 
 type Scope = 'hosted' | 'local' | 'rockies';
@@ -15,6 +17,7 @@ type TickOptions = {
     scope: Scope; catalogRevision: string; scheduledAt: number; manual?: boolean; forceForecasts?: boolean;
     deadline?: number; now?: () => number; warn?: (message: string) => void;
     onRun?: (run: ConditionsRun) => void;
+    trial?: TrialWindow;
 };
 type Result = Awaited<ReturnType<typeof publishConditions>>;
 
@@ -34,6 +37,9 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
             const key = `${poll.provider}/${areaId}/${kind}`;
             const previous = state.checks[key];
             const success = poll.poll === 'accepted';
+            if (kind === 'operations' && success && !poll.retained && !poll.sameClockConflict) {
+                rememberMorning(state, poll.provider, areaId, now);
+            }
             const row = state.observations[`${poll.provider}/${areaId}`] ?? state.observations[`direct/${areaId}`];
             const value = kind === 'operations' && row ? { ...row, terrain: diagnostics.terrain ? undefined : row.terrain, snowByLocation: undefined, nordic: poll.nordic } :
                 kind === 'terrain' ? row?.terrain : { ...poll, poll: undefined, retained: undefined, freshness: undefined };
@@ -50,16 +56,25 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
     return { changes, polls };
 }
 
-export function coverageSample(reports: ResortReport[], run: ConditionsRun, scope: Scope) {
+export function coverageSample(reports: ResortReport[], run: ConditionsRun, scope: Scope, observations: CollectorState['observations'] = {}) {
     const now = Date.parse(run.checkedAt);
     const byId = new Map(reports.map(row => [row.areaId, row]));
+    const evidence = (areaId: string) => {
+        const report = byId.get(areaId);
+        const diagnostics = run.byArea[areaId];
+        const family = providerFamily(diagnostics?.resort?.provider, report?.source.name);
+        const status = skiDayStatus(report, now);
+        const alternate = diagnostics?.resort?.sameClockConflict ? undefined : alternateReport(areaId, diagnostics, observations, now);
+        const backup = independentBackup(areaId, family, status, alternate, now);
+        return { family, status, alternate, backup };
+    };
     const point = (areaId: string) => {
         const report = byId.get(areaId);
         const poll = run.byArea[areaId]?.resort;
         const service = report && liftService(report, now);
         const configured = Boolean(poll || (scope !== 'rockies' && coverageById.get(areaId)?.[scope === 'local' ? 'personal' : 'hosted'].length));
         return {
-            areaId, status: skiDayStatus(report, now), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
+            areaId, ...evidence(areaId), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
             nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
@@ -69,7 +84,8 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
     };
     const priority = priorityIds.map(point);
     const hostedConfigured = scope === 'hosted' ? priority.filter(row => row.freshness !== 'unconfigured').length : undefined;
-    return { priority, hostedConfigured, catalog: auditAreaIds(now).map(point) };
+    const dependency = { catalog: dependencyReport(reports.map(row => evidence(row.areaId))), benchmark: dependencyReport(priority) };
+    return { priority, hostedConfigured, dependency, catalog: auditAreaIds(now).map(point) };
 }
 
 function joinRuns(reports: ConditionsRun, weather: ConditionsRun): ConditionsRun {
@@ -101,12 +117,14 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
     const policy = new RequestPolicy(state.http, deadline);
     let observed: ConditionsRun | undefined;
     const publish = async (selection: ReturnType<typeof selectWork>, reports?: Result) => {
-        const sources = conditionsReportSources(scope, id => selection.due(hubSummary, id));
+        const sources = conditionsReportSources(scope, id => selection.due(hubSummary, id), options.trial ? {} : process.env);
+        const inputs = options.trial?.inputs(sources, selection, fetchOpenMeteoForecasts, scope === 'hosted', !reports, points)
+            ?? { ...sources, selection, fetchForecasts: fetchOpenMeteoForecasts };
         const update = await policy.run(() => publishConditions(store, {
-            ...sources, forecastAreas: points.bases, summitForecastAreas: points.summits, catalogRevision,
-            refreshForecasts: false, selection, hosted: scope === 'hosted', privateHistory: true, now, warn,
+            ...inputs, forecastAreas: points.bases, summitForecastAreas: points.summits, catalogRevision,
+            refreshForecasts: false, hosted: scope === 'hosted', privateHistory: true, now, warn,
             fetchReport: (area, prior, record) => area.fetch(prior, record), reportProvider: area => area.provider,
-            fetchForecasts: fetchOpenMeteoForecasts, onRun: run => {
+            onRun: run => {
                 releaseDeferredSlots(state, scheduledAt, run.byArea);
                 observed = reports ? joinRuns(reports.run, run) : run;
                 // A failed manifest write or an empty cold start must still produce diagnostics.
@@ -118,6 +136,7 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
     };
     let result: Result | undefined;
     let operationsVisibleAt: number | undefined;
+    let sample: ReturnType<typeof coverageSample> | undefined;
     try {
         // Commit operating data before reserving any forecast work.
         const operations = await publish(selectWork(state, scheduledAt, 'reports', manual));
@@ -126,13 +145,15 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
         const epoch = forecastEpoch(scheduledAt);
         const needed = options.forceForecasts || points.bases.some(area => state.slots['forecast/' + area.areaId] !== epoch) ||
             points.summits.some(area => state.slots['summit/' + area.areaId] !== epoch);
-        if (needed && now() + 15_000 < deadline && (state.http.groups.forecast ?? 0) <= now()) {
+        const sharedWeather = !options.trial || scope !== 'hosted' || options.trial.hasWeather;
+        if (needed && sharedWeather && now() + 15_000 < deadline && (state.http.groups.forecast ?? 0) <= now()) {
             await journal.save(state);
             // Forecast observations live only in their snapshot. Do not consume their
             // slots if the second publication fails. Keep the charged request budget.
             const priorSlots = { ...state.slots };
             try {
-                result = await publish(selectWork(state, scheduledAt, 'forecasts', manual, options.forceForecasts), operations);
+                const replay = scope === 'hosted' && Boolean(options.trial);
+                result = await publish(selectWork(state, scheduledAt, 'forecasts', manual || replay, options.forceForecasts), operations);
                 if (!state.pending) operationsVisibleAt ??= now();
             } catch (error) {
                 state.slots = priorSlots;
@@ -140,7 +161,8 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
             }
         }
         if (manual && state.pending) throw Error('Insufficient coverage to activate the new hosted catalog');
-        return { ...result, stats: policy.stats, pending: Boolean(state.pending) };
+        sample = coverageSample(result.reports, result.run, scope, state.observations);
+        return { ...result, stats: policy.stats, pending: Boolean(state.pending), dependency: sample.dependency };
     } finally {
         const run = observed ?? result?.run;
         const audit = run && updateChecks(state, run);
@@ -148,10 +170,11 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
         await journal.save(state);
         const at = new Date(start).toISOString();
         await journal.record(`days/${at.slice(0, 10)}/${at.slice(11, 23).replaceAll(':', '-')}.json.gz`, {
-            startedAt: at, scheduledAt, publishedAt: state.pending ? undefined : result?.manifest.updatedAt, checkedAt: run?.checkedAt,
+            scope, shared: Boolean(options.trial && scope === 'hosted'), startedAt: at, scheduledAt,
+            publishedAt: state.pending ? undefined : result?.manifest.updatedAt, checkedAt: run?.checkedAt,
             elapsedMs: now() - start, reportsReadyMs: operationsVisibleAt === undefined ? undefined : operationsVisibleAt - start,
             requests: policy.stats, ...audit,
-            ...result && run && coverageSample(result.reports, run, scope),
+            ...sample ?? (result && run && coverageSample(result.reports, run, scope, state.observations)),
         });
     }
 }

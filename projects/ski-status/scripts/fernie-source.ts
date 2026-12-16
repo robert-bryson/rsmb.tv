@@ -1,12 +1,13 @@
 import { z } from 'zod';
-import { reportSnapshotSchema } from '../../../src/features/ski-status/conditions.ts';
+import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
+import { pollResult, ProviderResponseError, type TerrainPolls } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 export const fernieId = 'fernie-alpine-resort';
-const endpoint = 'https://skifernie.com/wp-content/themes/kallyas-child/reportData/snowReport.json';
+const endpoint = 'https://skifernie.com/wp-content/themes/kallyas-child/reportData/';
 const field = z.string().transform(value => decodeURIComponent(value).trim());
 const count = field.pipe(z.string().regex(/^\d{1,4}$/)).transform(Number);
 const bulletin = z.object({
@@ -44,8 +45,48 @@ export function fernieReport(payload: unknown, retrievedAt: string, zone: string
     }] }).reports[0];
 }
 
-export async function fetchFernieReport(zone: string, url: string) {
-    const payload = await withConditionsResponse(endpoint, { accept: 'application/json' }, async response =>
-        decodeConditionsJson(await readConditionsBytes(response, 256 * 1024, 'Fernie')));
-    return fernieReport(payload, new Date().toISOString(), zone, url);
+const names = {
+    TimberBowl: 'Timber Bowl', WhitePass: 'White Pass', PolarPeak: 'Polar Peak', DeerTriple: 'Deer Triple',
+    GreatBear: 'Great Bear', ElkQuad: 'Elk Quad', Boomerang: 'Boomerang', HaulBack: 'Haul Back',
+    MightyMoose: 'Mighty Moose', MiniMoose: 'Mini Moose',
+};
+const liftFeed = bulletin.pick({ resortName: true, saveDate: true }).extend({ formNameEditor: z.literal('liftFormReport') })
+    .catchall(z.unknown());
+
+export function fernieLifts(payload: unknown, retrievedAt: string, zone: string) {
+    const data = liftFeed.parse(payload);
+    const updatedAt = saveTime(data.saveDate, zone);
+    if (Date.parse(updatedAt) > Date.parse(retrievedAt)) throw Error('Future report time');
+    const items = Object.entries(names).map(([key, name]) => {
+        const value = field.parse(data['liftStatus' + key]);
+        // Automatic opening follows a timetable and does not establish motion.
+        const status = value === 'Open' ? 'open' : value === 'Closed' ? 'closed' : value === 'On Hold' ? 'on-hold' :
+            value === 'OpenCloseAuto' ? 'scheduled' : 'unknown';
+        return { id: 'lift:' + key, kind: 'lift', name, status, updatedAt } as const;
+    });
+    if (items.every(item => item.status === 'unknown')) throw new ProviderResponseError('missing terrain data');
+    return { items, source: { name: data.resortName, url: endpoint + 'liftReport.json', exportable: false }, retrievedAt };
+}
+
+function read<T>(file: string, parse: (payload: unknown, retrievedAt: string) => T) {
+    return withConditionsResponse(endpoint + file, { accept: 'application/json' }, async response => {
+        const payload = decodeConditionsJson(await readConditionsBytes(response, 256 * 1024, 'Fernie'));
+        return parse(payload, new Date().toISOString());
+    });
+}
+
+export async function fetchFernieReport(zone: string, url: string, previous?: ResortReport, record?: (parts: TerrainPolls) => void): Promise<ResortReport> {
+    const [summary, terrain] = await Promise.allSettled([
+        read('snowReport.json', (data, at) => fernieReport(data, at, zone, url)),
+        read('liftReport.json', (data, at) => fernieLifts(data, at, zone)),
+    ]);
+    record?.({ summary: pollResult(summary), terrain: pollResult(terrain) });
+    if (terrain.status === 'rejected') {
+        if (summary.status === 'rejected') throw summary.reason;
+        return summary.value;
+    }
+    const report = summary.status === 'fulfilled' ? summary.value : previous ?? {
+        areaId: fernieId, status: 'unknown' as const, source: terrain.value.source, retrievedAt: terrain.value.retrievedAt,
+    };
+    return { ...report, terrain: terrain.value };
 }

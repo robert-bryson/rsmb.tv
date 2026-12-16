@@ -10,6 +10,7 @@ export const chamonixAreas = [
     { areaId: 'balme-vallorcine', sector: '984', name: 'Domaine de Balme' },
     { areaId: 'grands-montets', sector: '990', name: 'Grands Montets' },
     { areaId: 'brevent-flegere', sector: '981', name: 'Brévent' },
+    { areaId: 'les-houches', sector: '81', name: 'Les Houches' },
 ] as const;
 type Area = typeof chamonixAreas[number];
 const ref = z.string().regex(/^\$[0-9a-f]+$/);

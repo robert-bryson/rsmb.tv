@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import { coverageAreas, priorityIds } from './coverage-registry.ts';
+import { conditionsReportSources } from './conditions-report-sources.ts';
 import { operatorSnowAreas } from './operator-snow-source.ts';
 import { regionalAreas } from './regional-reports.ts';
 
@@ -19,6 +20,7 @@ const requirements = {
 };
 
 export function sourceInventory() {
+    const direct = new Set(conditionsReportSources('local').areas.filter(area => area.provider.kind === 'resort').map(area => area.areaId));
     const shared = new Map<string, string[]>();
     for (const { areaId, service, personal, reportUrl } of coverageAreas) {
         if (personal.length || service !== 'downhill' || !reportUrl) continue;
@@ -26,14 +28,14 @@ export function sourceInventory() {
         shared.set(host, [...shared.get(host) ?? [], areaId]);
     }
     const rows = coverageAreas.map(area => {
-        const { areaId, personal, hosted, service, reportUrl } = area;
+        const { areaId, hosted, service, reportUrl } = area;
         const partnerId = regionalIds.get(areaId);
         const eligible = partnerId && !isLinkOnlyReport(area) && !hosted.length;
         const count = reportUrl && shared.get(new URL(reportUrl).hostname)?.length;
-        const next = hosted.length ? 'measure reliability' : eligible ? 'validate partner ID'
-            : personal.length ? 'personal only' : service !== 'downhill' ? 'check activity report'
+        const next = suspensions.has(areaId) ? 'keep suspended' : direct.has(areaId) ? 'measure reliability'
+            : service !== 'downhill' ? 'check activity report'
             : !reportUrl ? 'find report' : count && count > 1 ? 'check shared site' : 'check operator';
-        return { ...area, next, suspended: suspensions.get(areaId), evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
+        return { ...area, direct: direct.has(areaId), next, suspended: suspensions.get(areaId), evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
     });
     function counts(group: typeof rows) {
         return { total: group.length, personal: group.filter(r => r.personal.length).length,
@@ -46,7 +48,11 @@ export function sourceInventory() {
         ...Object.fromEntries(Object.keys(requirements).map(key => [key, counts(rows.filter(row => row.service === key))])) };
     const goals = { personal: 500, hosted: 450 };
     const pilot = priorityIds.filter(id => rows.some(row => row.areaId === id && row.partnerCandidate));
-    return { summary, goals, pilot, sharedSites: Object.fromEntries(sites), rows };
+    const operators = rows.filter(row => row.service === 'downhill' && !row.direct && !row.suspended && row.reportUrl)
+        .sort((a, b) => Number(Boolean(b.pass)) - Number(Boolean(a.pass)) || Number(Boolean(a.hosted.length)) - Number(Boolean(b.hosted.length)) ||
+            Number(Boolean(a.personal.length)) - Number(Boolean(b.personal.length)) || a.areaId.localeCompare(b.areaId))
+        .map(row => row.areaId);
+    return { summary, goals, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -61,6 +67,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         console.log(`After verification, the partner candidates could bring hosted coverage to ${hosted + partnerCandidates} areas.`);
         console.log('Shared sites to review for missing downhill reports');
         console.table(Object.entries(result.sharedSites).map(([website, ids]) => ({ website, areas: ids.length })));
-        console.log('Benchmark areas to verify with Mountain News', result.pilot.join(', '));
+        console.log('Priority operator reports to verify', result.operators.filter(id => result.rows.some(row => row.areaId === id && row.pass)).join(', '));
+        console.log('Optional Mountain News candidates in the benchmark', result.pilot.join(', '));
     }
 }

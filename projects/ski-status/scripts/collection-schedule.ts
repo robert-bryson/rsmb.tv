@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { conditionsManifestSchema, reportSnapshotSchema, skiDayStatus } from '../../../src/features/ski-status/conditions.ts';
-import { localSkiDate, tomorrowSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
+import { tomorrowSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { sha256 } from '../../../src/features/ski-status/schemas.ts';
 import { deferredRequest, nordicEvidence, type AreaDiagnostics } from './conditions-diagnostics.ts';
 import { associationNames } from './association-reports.ts';
@@ -31,6 +31,9 @@ export const collectorState = z.object({
     leaseUntil: z.number().optional(),
     slots: z.record(z.string(), z.string()).default({}),
     nordic: z.record(z.string(), z.object({ reportedOn: z.iso.date(), data: nordicEvidence })).default({}),
+    mornings: z.record(z.string(), z.array(z.object({
+        day: z.iso.date(), time: z.int().min(0).max(1439),
+    })).max(8)).default({}),
     observations: z.record(z.string(), observation).default({}),
     checks: z.record(z.string(), z.object({
         attempted: z.number(), succeeded: z.number().optional(), changed: z.number().optional(),
@@ -73,11 +76,40 @@ const operatorWindows = new Map<string, number[]>([
     ['loveland-ski-area', [375, 510, 640, 975]],
     ['great-glen-trails-outdoor-center', [465, 625, 910]],
     ['garnet-hill-xc', [470, 630, 915]],
+    ['montana-snowbowl', [420, 510, 640, 735, 825, 915]],
     ['jay-peak-resort', [420, 510, 640, 735, 825, 915]],
 ]);
 
+const adaptive = new Set(['Operator pages', 'Mt. Bachelor', 'Chamonix', regionalProvider]);
+const morningKey = (provider: string, id: string) => provider + '/' + id;
+
+// Keep the first confirmed bulletin per resort-local day. A repeat fetch,
+// a failed poll and a date-only report cannot train the schedule.
+export function rememberMorning(state: CollectorState, provider: string, areaId: string, now: number) {
+    if (!adaptive.has(provider)) return;
+    const zone = zones.get(areaId);
+    const key = morningKey(provider, areaId);
+    const row = state.observations[provider === regionalProvider ? key : 'direct/' + areaId];
+    if (!zone || !row?.reportedAt || skiDayStatus(row, now, zone) === 'unknown') return;
+    const stamp = localClock(Date.parse(row.reportedAt), zone);
+    if (stamp.time < 240 || stamp.time > 630) return;
+    const history = state.mornings[key] ?? [];
+    if (history.some(sample => sample.day === stamp.day)) return;
+    state.mornings[key] = [...history, stamp].slice(-8);
+}
+
+// Exclude today so a newly learned time cannot move an already reserved slot.
+// A gap of a week resets the estimate, including at the start of a new season.
+function expectedMorning(state: CollectorState, provider: string, areaId: string, day: string) {
+    const start = new Date(Date.parse(day) - 7 * 86_400_000).toISOString().slice(0, 10);
+    const times = state.mornings[morningKey(provider, areaId)]?.filter(item => item.day >= start && item.day < day)
+        .map(item => item.time).sort((a, b) => a - b);
+    if (!times || times.length < 3) return;
+    return Math.ceil(times[Math.floor(times.length / 2)] / 5) * 5 + 10;
+}
+
 export const hubSummary = 'Open Data Hub summary';
-export function scheduledSlot(provider: string, areaId: string, now: number) {
+export function scheduledSlot(provider: string, areaId: string, now: number, state?: CollectorState) {
     if (provider === snotelProvider.name) return { key: 'station', slot: String(Math.floor(now / 3_600_000)) };
     const page = provider === regionalProvider && regions.get(areaId);
     const anchor = page ? anchors.get(page)! : areaId;
@@ -103,6 +135,9 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
         slots = [400, 505, 610, 730, 850, 970, 1060, 1180, 1315];
     } else if (associationNames.has(provider)) {
         slots = [450, 530, 630, 960];
+    } else if (provider === 'Fernie') {
+        // Seven pairs of independent bulletins fit the former 14-request budget.
+        slots = [405, 465, 555, 645, 720, 810, 930];
     } else if (provider === 'Mt. Bachelor') {
         slots = [465, 600, 735, 915];
     } else if (provider === '4 Vallées' || provider === 'Chamonix') {
@@ -118,6 +153,14 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
         const morning = areaId === 'lake-louise' ? [305, 370] : [360, 405];
         slots = [...morning, 435, 465, 495, 525, 555, 600, 645, 705, 780, 855, 930, 1020];
     }
+    if (state && adaptive.has(provider) && !page) {
+        const learned = expectedMorning(state, provider, areaId, day);
+        if (learned !== undefined) {
+            // Move one existing check. Keep the pre-08:00 audit and leave at
+            // least 45 minutes before the next check. Never add a poll.
+            slots = [Math.max(330, Math.min(470, slots[1] - 45, learned)), ...slots.slice(1)];
+        }
+    }
     return { key, slot: localSlot(day, time, slots) };
 }
 
@@ -130,7 +173,7 @@ function regionalSlot(state: CollectorState, page: string, slot: string, now: nu
     const start = Number(slot.split('/')[1]);
     if (start !== regionalMorning + (pages.indexOf(page) % 8) * 5) return slot;
     const elapsed = localClock(now, zones.get(anchors.get(page)!)!).time - start;
-    if (elapsed < 85 || elapsed > 150) return slot;
+    if (elapsed < 60 || elapsed > 150) return slot;
     const stale = pageMembers.get(page)!.some(id => {
         const key = regionalProvider + '/' + id;
         const row = state.observations[key];
@@ -139,7 +182,12 @@ function regionalSlot(state: CollectorState, page: string, slot: string, now: nu
         const age = (now - check.succeeded) / minute;
         if (age < 60 || age > 150 || skiDayStatus(state.observations['direct/' + id], now) !== 'unknown') return false;
         const zone = zones.get(id)!;
-        return tomorrowSkiDate(Date.parse(row.reportedAt), zone) === localSkiDate(now, zone);
+        const local = localClock(now, zone);
+        if (tomorrowSkiDate(Date.parse(row.reportedAt), zone) !== local.day) return false;
+        const expected = expectedMorning(state, regionalProvider, id, local.day);
+        // One shared follow-up for all stale members. Keep the existing delay
+        // until the source has three distinct reporting days.
+        return expected === undefined ? elapsed >= 85 : local.time >= expected || elapsed >= 125;
     });
     return stale ? followup : slot;
 }
@@ -156,7 +204,10 @@ export function releaseDeferredSlots(state: CollectorState, now: number, byArea:
                 delete state.slots[`${channel}/${areaId}`];
                 continue;
             }
-            // Vail has one slot for two pages. Do not re-fetch a successful sibling.
+            // Vail and Fernie each reserve one slot for two requests. Do not
+            // repeat a successful sibling when the other endpoint is deferred.
+            if (poll.provider === 'Fernie' && (details.terrain?.poll === 'accepted' ||
+                [details.resort, details.operator].some(part => part?.provider === 'Fernie' && part.poll === 'accepted'))) continue;
             if (details.snow && (details.snow.poll === 'accepted' || details.terrain?.poll === 'accepted') &&
                 (channel === 'terrain' || channel === 'snow')) continue;
             if (poll.provider === 'Open Data Hub' && channel === 'resort') {
@@ -193,7 +244,7 @@ export function selectWork(state: CollectorState, now: number, phase: 'reports' 
         reuseCurrentForecasts: eager && !force,
         due(provider, areaId) {
             if (phase !== 'reports') return false;
-            const { key, slot: base } = scheduledSlot(provider, areaId, now);
+            const { key, slot: base } = scheduledSlot(provider, areaId, now, state);
             if (decisions.has(key)) return decisions.get(key)!;
             const slot = provider === regionalProvider ? regionalSlot(state, key, base, now) : base;
             const previous = state.observations['direct/' + areaId];

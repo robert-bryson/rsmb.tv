@@ -3,7 +3,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { collectorState, hubSummary, releaseDeferredSlots, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { collectorState, hubSummary, releaseDeferredSlots, rememberMorning, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
 import { memoryStore } from './skiCollectorFixtures';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
 import { localJournal, s3ConditionsStore, s3Journal } from '../../projects/ski-status/scripts/collector-store';
@@ -46,9 +46,10 @@ describe('per-source collection calendar', () => {
         ['Open Data Hub summary', 'alta-badia', 14], ['OnTheSnow', 'vail-mountain', 3],
         ['SNOLIO', 'hakuba-47', 9], ['Operator pages', 'loveland-ski-area', 4],
         ['Vail Resorts', 'vail-mountain', 3], ['USDA NRCS SNOTEL', 'heavenly', 24],
-        ['Fernie', 'fernie-alpine-resort', 14], ['Chamonix', 'grands-montets', 6],
+        ['Fernie', 'fernie-alpine-resort', 7], ['Chamonix', 'grands-montets', 6],
         ['4 Vallées', 'verbier', 6], ['Ski Vermont', 'killington', 4], ['Ski NH', 'bretton-woods', 4],
         ['Operator pages', 'garnet-hill-xc', 3], ['Operator pages', 'great-glen-trails-outdoor-center', 3],
+        ['Colorado Ski Country', 'aspen-highlands', 4], ['Ski Utah', 'alta', 4], ['Operator pages', 'montana-snowbowl', 6],
         ['Mt. Bachelor', 'mt-bachelor', 4], ['Mountain News', 'vail-mountain', 3],
     ] as const)('uses the local reporting slots for %s at %s', (provider, id, count) => {
         const state = collectorState.parse({});
@@ -98,6 +99,11 @@ describe('per-source collection calendar', () => {
         const covered = start();
         covered.observations['direct/' + id] = { ...report, areaId: id, reportedAt: new Date(previous).toISOString(), retrievedAt: new Date(previous).toISOString() };
         expect(due(covered)).toBe(false);
+        const learned = start();
+        learned.mornings[provider + '/' + id] = ['13', '14', '15'].map(day => ({ day: '2026-12-' + day, time: 600 }));
+        expect(due(learned)).toBe(false);
+        expect(due(learned, at + tickMs)).toBe(true);
+        expect(due(learned, at + 45 * 60_000)).toBe(false);
         const state = start();
         const work = selectWork(state, at, 'reports');
         expect(work.due(provider, 'breckenridge-ski-resort')).toBe(true);
@@ -105,6 +111,37 @@ describe('per-source collection calendar', () => {
         expect(due(state, at + tickMs)).toBe(false);
         expect(due(state, at + 45 * 60_000)).toBe(false);
         expect(due(state, at + 60 * 60_000)).toBe(true);
+    });
+
+    it('moves one morning check using prior local bulletins without retraining on the same day or adding requests', () => {
+        const areaId = 'jay-peak-resort';
+        const provider = 'Operator pages';
+        const state = collectorState.parse({});
+        const morning = (day: string, clock: string) => Date.parse('2026-12-' + day + 'T' + clock + ':00Z');
+        const save = (day: string, clock: string, status: ResortReport['status'] = 'limited') => {
+            const now = morning(day, clock);
+            const stamp = new Date(now).toISOString();
+            state.observations['direct/' + areaId] = { ...report, areaId, status, retrievedAt: stamp, reportedAt: stamp };
+            rememberMorning(state, provider, areaId, now);
+        };
+        const first = (day = '15') => scheduledSlot(provider, areaId, morning(day, '12:00'), state).slot;
+        save('12', '11:02');
+        save('12', '14:30');
+        save('13', '11:05');
+        save('14', '11:00', 'unknown');
+        expect(first()).toBe('2026-12-15/420');
+        save('14', '14:00');
+        expect(first()).toBe('2026-12-15/375');
+        save('15', '10:00');
+        expect(first()).toBe('2026-12-15/375');
+        expect(first('24')).toBe('2026-12-24/420');
+        const persisted = collectorState.parse(JSON.parse(JSON.stringify(state)));
+        let calls = 0;
+        for (let i = -1; i < 288; i++) {
+            if (selectWork(persisted, morning('15', '05:00') + i * tickMs, 'reports').due(provider, areaId) && i >= 0) calls++;
+        }
+        expect(calls).toBe(6);
+        expect(Object.values(persisted.mornings)[0]).toHaveLength(4);
     });
 
     it('divides base and summit forecast work across ticks with one budget', () => {
@@ -125,17 +162,20 @@ describe('per-source collection calendar', () => {
         work.due('Open Data Hub', hub);
         work.due(hubSummary, hub);
         work.due('Vail Resorts', vail);
+        work.due('Fernie', 'fernie-alpine-resort');
         work.due('Report Pal', report.areaId);
         const skipped = { poll: 'rejected', failure: 'Provider request deferred', freshness: 'missing', retained: false } as const;
         const ok = { poll: 'accepted', freshness: 'current', retained: false } as const;
         releaseDeferredSlots(state, at, {
             [hub]: { resort: { provider: 'Open Data Hub', ...skipped }, terrain: { provider: 'Open Data Hub', ...ok } },
+            'fernie-alpine-resort': { operator: { provider: 'Fernie', ...ok }, terrain: { provider: 'Fernie', ...skipped } },
             [vail]: { snow: { provider: 'Vail Resorts', ...ok }, terrain: { provider: 'Vail Resorts', ...skipped } },
             [report.areaId]: { resort: { provider: 'Report Pal', ...skipped } },
         });
         const next = selectWork(state, at + tickMs, 'reports');
         expect(next.due('Report Pal', report.areaId)).toBe(true);
         expect(next.due('Vail Resorts', vail)).toBe(false);
+        expect(next.due('Fernie', 'fernie-alpine-resort')).toBe(false);
         expect(next.due('Open Data Hub', hub)).toBe(false);
         expect(next.due(hubSummary, hub)).toBe(true);
     });

@@ -9,6 +9,7 @@ import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import { nordicEvidence, reportFreshness } from './conditions-diagnostics.ts';
 import { partnerProvider } from './regional-reports.ts';
 import { digest } from './conditions-publication.ts';
+import { providerFamily } from './provider-dependency.ts';
 import { catalogWindow, coverageAreas, coverageById, coverageHours, cutoff, hostedConfigured, middayTarget, priorityIds, priorityResorts } from './coverage-registry.ts';
 export { coverageHours, cutoff, hostedConfigured, latestCompletedDay, middayTarget, priorityIds, priorityResorts } from './coverage-registry.ts';
 
@@ -115,7 +116,8 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
         const status = skiDayStatus(report, instant, zone);
         const state = gap ? 'gap' : status !== 'unknown' ? 'current' : poll?.poll === 'rejected' ? 'failed'
             : !configured ? 'unconfigured' : reportFreshness(report, instant);
-        const evidence = { state, status, configured, nordic: poll?.nordic, provider: report?.source.name ?? poll?.provider,
+        const evidence = { state, status, configured, family: providerFamily(poll?.provider, report?.source.name),
+            nordic: poll?.nordic, provider: report?.source.name ?? poll?.provider,
             poll: poll?.poll, failure: poll?.failure, reportedAt: report?.reportedAt, reportedOn: report?.reportedOn,
             liftObservedAt: report && recentLiftEvidence(report, instant)?.latest, recentOpen: report && liftService(report, instant)?.recentOpen };
         if (!pass) return evidence;

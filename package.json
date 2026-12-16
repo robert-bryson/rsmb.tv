@@ -54,6 +54,7 @@
     "ski:tick": "node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --status --tick",
     "ski:trial:run": "node --import tsx/esm projects/ski-status/scripts/run-trial.ts",
     "ski:coverage": "node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts",
+    "ski:snocountry": "node --import tsx/esm projects/ski-status/scripts/evaluate-snocountry.ts",
     "ski:sources": "node --import tsx/esm projects/ski-status/scripts/source-inventory.ts",
     "ski:trial": "node --import tsx/esm projects/ski-status/scripts/monitor-trial.ts",
     "ski:bundle": "node --import tsx/esm projects/ski-status/scripts/build-collector.ts",

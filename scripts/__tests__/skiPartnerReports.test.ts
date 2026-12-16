@@ -43,8 +43,8 @@ describe('Mountain News opt-in and identity checks', () => {
             expect(() => providers('hosted')).toThrow(/ineligible/);
         }
         vi.stubEnv('SKI_MOUNTAIN_NEWS_AREAS', 'all');
-        expect(providers('hosted').size).toBe(433);
-        expect(providers('local').size).toBe(434);
+        expect(providers('hosted').size).toBe(440);
+        expect(providers('local').size).toBe(441);
     });
 
     it('matches resort IDs, validates both published clock names and rejects bad totals', () => {

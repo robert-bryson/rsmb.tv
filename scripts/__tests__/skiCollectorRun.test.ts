@@ -5,13 +5,14 @@ import { join } from 'node:path';
 import { GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
-import { collectorState, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { collectorState, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
 import { withConditionsResponse } from '../../projects/ski-status/scripts/conditions-http';
 import { memoryStore } from './skiCollectorFixtures';
 import * as sources from '../../projects/ski-status/scripts/conditions-report-sources';
 import * as points from '../../projects/ski-status/scripts/conditions-forecast-points';
 import type { ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
 import { s3Journal } from '../../projects/ski-status/scripts/collector-store';
+import { TrialWindow } from '../../projects/ski-status/scripts/trial-window';
 import { handler } from '../../projects/ski-status/scripts/collector-lambda';
 
 const start = Date.parse('2026-12-15T12:00:00Z');
@@ -62,6 +63,79 @@ afterEach(() => {
 });
 
 describe('collector recovery across scheduled windows', () => {
+    it('shares station and batch outcomes without importing personal summaries into hosted terrain', async () => {
+        const trial = new TrialWindow();
+        const retrievedAt = time(start);
+        const source = { name: 'Operator', url, exportable: false };
+        const report = { areaId, source, status: 'limited' as const, reportedAt: retrievedAt, retrievedAt };
+        const terrain = { source, retrievedAt, items: [{ kind: 'lift' as const, id: 'chair', name: 'Chair', status: 'open' as const, updatedAt: retrievedAt }] };
+        const parts = { summary: { poll: 'rejected', failure: 'timeout' }, terrain: { poll: 'accepted' } } as const;
+        const collect = vi.fn(() => Promise.allSettled([Promise.resolve(report), Promise.reject(Error('Missing second area'))]));
+        const stationFetch = vi.fn(async () => report);
+        const direct = vi.fn(async () => ({ ...report, terrain }));
+        const targets: ReturnType<typeof sources.conditionsReportSources> = {
+            areas: [{ areaId, provider: { name: 'Fernie', kind: 'resort' }, fetch: (_prior, record) => {
+                record(parts);
+                return direct();
+            } }],
+            regionalReports: [{ provider: 'SNOLIO', areas: [{ areaId, id: '1' }, { areaId: 'other', id: '2' }], collect }],
+            stationReports: { areaIds: [areaId], provider: 'USDA NRCS SNOTEL', fetch: stationFetch },
+        };
+        const inputs = (hosted: boolean) => trial.inputs(targets, selectWork(collectorState.parse({}), start, 'reports'),
+            async () => [], hosted, true, { bases: [], summits: [] });
+        const run = async (hosted: boolean) => {
+            const reader = inputs(hosted);
+            const record = vi.fn();
+            const result = await reader.areas[0].fetch(undefined, record);
+            expect(record).toHaveBeenCalledWith(parts);
+            expect(await reader.stationReports!.fetch(areaId)).toEqual(report);
+            const batch = reader.regionalReports[0];
+            const rows = await batch.collect(batch.areas);
+            expect(rows[0]).toMatchObject({ status: 'fulfilled', value: report });
+            expect(rows[1]).toMatchObject({ status: 'rejected' });
+            return result;
+        };
+        expect(trial.hasReports).toBe(false);
+        expect((await run(false)).status).toBe('limited');
+        expect(trial.hasReports).toBe(true);
+        expect(inputs(true).selection.due('SNOLIO', 'uncaptured')).toBe(false);
+        const hosted = await run(true);
+        expect(hosted).toMatchObject({ status: 'unknown', terrain });
+        expect(hosted.reportedAt).toBeUndefined();
+        for (const fn of [direct, collect, stationFetch]) expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it('runs isolated publishers with a single set of upstream requests and independent cutoffs', async () => {
+        const { store, journal, fetch, files } = fixture();
+        const second = memoryStore();
+        const hosted = { load: async () => hostedState, save: vi.fn(), record: vi.fn() };
+        const hostedState = collectorState.parse({});
+        const trial = new TrialWindow();
+        const options = { scheduledAt: start, catalogRevision, trial, warn: vi.fn() };
+        const local = await collectTick(store, journal, { ...options, scope: 'local' });
+        const requests = fetch.mock.calls.length;
+        expect(requests).toBeGreaterThan(0);
+        const old = new TrialWindow();
+        await old.warmForecasts(store, local!.manifest, catalogRevision, start + 6 * 3_600_000);
+        expect(old.hasWeather).toBe(false);
+        await expect(old.warmForecasts(store, local!.manifest, 'b'.repeat(64))).rejects.toThrow(/catalog mismatch/);
+        await trial.warmForecasts(store, local!.manifest, catalogRevision);
+        const result = await collectTick(second.store, hosted, { ...options, scope: 'hosted' });
+        expect(result).toMatchObject({ pending: false, stats: { requests: 0 }, coverage: { recentReports: 1 } });
+        expect(fetch).toHaveBeenCalledTimes(requests);
+        expect(hostedState.scope).toBe('hosted');
+        expect(second.files.has('manifest.json')).toBe(true);
+        expect(hosted.record.mock.calls[0][1]).toMatchObject({ scope: 'hosted', shared: true, hostedConfigured: expect.any(Number),
+            dependency: { catalog: { current: 1, outages: [{ family: 'Report Pal', selected: 1, exposed: 1, remaining: 0 }] } } });
+        files.set(local!.manifest.forecasts!, Buffer.from('bad checksum'));
+        await expect(trial.warmForecasts(store, local!.manifest, catalogRevision)).rejects.toThrow(/checksum/);
+        const at = start + tickMs;
+        vi.setSystemTime(at);
+        const cached = await collectTick(second.store, hosted, { ...options, scope: 'hosted', scheduledAt: at, trial: new TrialWindow() });
+        expect(cached?.run.resortReportPolls.attempted).toBe(0);
+        expect(fetch).toHaveBeenCalledTimes(requests);
+    });
+
     it('preserves sanitized poll diagnostics on a cold outage and releases the claim', async () => {
         const { run, fetch, diagnostics, state, files, journal } = fixture();
         fetch.mockRejectedValueOnce(Error('fetch failed https://private.test/?token=secret'));

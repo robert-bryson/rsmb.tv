@@ -58,7 +58,9 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
         louise, ...rockies, ...associationSources(),
         resort(bachelorId, 'Mt. Bachelor', fetchBachelorReport),
         ...chamonixAreas.map(area => resort(area.areaId, 'Chamonix', () => fetchChamonixReport(area, operatorSettings(area.areaId)[1]))),
-        resort(fernieId, 'Fernie', () => fetchFernieReport(...operatorSettings(fernieId))),
+        { areaId: fernieId, provider: { name: 'Fernie', kind: 'resort' as const, shared: true },
+            fetch: (previous: ResortReport | undefined, record: (parts: TerrainPolls) => void) =>
+                fetchFernieReport(...operatorSettings(fernieId), previous, record) },
         ...(hosted ? [] : vailAreas).map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Vail Resorts', kind: 'observations' },
             fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId)),

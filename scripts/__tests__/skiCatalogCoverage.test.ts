@@ -10,7 +10,8 @@ import type { ConditionsRun } from '../../projects/ski-status/scripts/conditions
 import {
     auditAreaIds, catalogWindow, coverageAreas, coverageHours, cutoff, priorityIds,
 } from '../../projects/ski-status/scripts/coverage-registry';
-import { monitorTrial } from '../../projects/ski-status/scripts/monitor-trial';
+import { monitorTrial, trialSummary } from '../../projects/ski-status/scripts/monitor-trial';
+import { evaluateSnoCountry } from '../../projects/ski-status/scripts/evaluate-snocountry';
 import { sourceInventory } from '../../projects/ski-status/scripts/source-inventory';
 
 const day = '2026-12-15';
@@ -24,13 +25,17 @@ describe('catalog monitoring', () => {
     it('audits the catalog offline and keeps link, terrain and station coverage out of operating totals', () => {
         const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(Error('unexpected network request'));
         try {
-            const { rows, summary, pilot, sharedSites } = sourceInventory();
+            const { rows, summary, pilot, sharedSites, operators } = sourceInventory();
             expect(rows.map(row => row.areaId)).toEqual(skiAreas.map(area => area.id));
-            expect(summary.catalog).toEqual({ total: 598, personal: 434, hosted: 102, partnerCandidates: 331, withoutSource: 164 });
-            expect(summary.benchmark).toMatchObject({ total: 30, personal: 30, hosted: 10, partnerCandidates: 20 });
+            expect(summary.catalog).toEqual({ total: 598, personal: 441, hosted: 133, partnerCandidates: 307, withoutSource: 157 });
+            expect(summary.benchmark).toMatchObject({ total: 30, personal: 30, hosted: 13, partnerCandidates: 17 });
             expect(pilot).toEqual(expect.arrayContaining(['vail-mountain', 'mammoth-mountain', 'castle-mountain-resort']));
             expect(pilot).not.toContain('mt-bachelor');
-            expect(sharedSites['www.aspensnowmass.com']).toHaveLength(4);
+            expect(operators).toContain('steamboat-ski-resort');
+            expect(operators).not.toContain('brundage-mountain-resort');
+            expect(operators).not.toContain('montana-snowbowl');
+            expect(sharedSites['www.aspensnowmass.com']).toBeUndefined();
+            expect(rows.find(area => area.areaId === 'aspen-highlands')?.hosted).toEqual(['Colorado Ski Country']);
             expect(rows.find(area => area.areaId === 'vail-mountain')).toMatchObject({
                 personal: ['OnTheSnow'], hosted: [], partnerCandidate: '482',
             });
@@ -43,6 +48,46 @@ describe('catalog monitoring', () => {
         } finally {
             fetch.mockRestore();
         }
+    });
+
+    it('credits the secondary observation only when an independent poll agrees with the selected service', () => {
+        const areaId = 'big-sky-resort';
+        const checkedAt = '2026-12-16T17:00:00Z';
+        const run = runAt(checkedAt);
+        const poll = { poll: 'cached' as const, retained: true, freshness: 'current' as const };
+        run.byArea[areaId] = { resort: { ...poll, provider: 'Report Pal' }, regional: { ...poll, provider: 'OnTheSnow' } };
+        const source = { name: 'Big Sky', url: 'https://example.org', exportable: false };
+        const row = { areaId, reportedAt: checkedAt, retrievedAt: checkedAt, status: 'limited' as const, source };
+        const regional = { ...row, source: { ...source, name: 'OnTheSnow' } };
+        const sample = coverageSample([row], run, 'local', { ['OnTheSnow/' + areaId]: regional });
+        expect(sample.dependency.catalog.outages[0]).toMatchObject({ family: 'Report Pal', selected: 1, backed: 1, remaining: 1 });
+        expect(sample.priority.find(item => item.areaId === areaId)?.alternate?.family).toBe('Mountain News');
+        run.byArea[areaId].regional!.sameClockConflict = true;
+        expect(coverageSample([row], run, 'local', { ['OnTheSnow/' + areaId]: regional }).dependency.catalog.outages[0].exposed).toBe(1);
+    });
+
+    it('scores only unique, verified SnoCountry identities with confirmed clocks and valid service', () => {
+        const now = Date.parse('2026-12-16T17:00:00Z');
+        const example = { id: '802002', resortName: 'Bolton Valley Resort', country: 'USA', state: 'VT', reportDateTime: '2026-12-16 06:30:00',
+            resortStatus: '1', openDownHillLifts: '3', openDownHillTrails: '4', maxOpenDownHillLifts: '5' };
+        const sample = (changes: Record<string, unknown> = {}) => ({ totalItems: 1, items: [{ ...example, ...changes }] });
+        const zone = 'America/New_York';
+        const score = (changes = {}) => evaluateSnoCountry(sample(changes), [], now, { zone });
+        expect(evaluateSnoCountry(sample(), [], now).rows[0].reason).toBe('unverified time zone');
+        expect(score().summary).toMatchObject({ current: 1, matched: 1, noSource: { coveredBySample: 0 }, unconfirmed: { coveredBySample: 1 } });
+        expect(score({ resortStatus: '7', openDownHillLifts: '0', openDownHillTrails: '0' }).summary.current).toBe(1);
+        for (const change of [{ id: '802003' }, { state: 'NH' }, { resortName: 'Another resort' }, { resortStatus: '2' },
+            { resortStatus: '7' }, { openDownHillLifts: '6' }, { openDownHillTrails: '' }, { reportDateTime: '2026-12-15 17:10:00' },
+            { reportDateTime: '2026-12-16 12:05:00' }]) expect(score(change).summary.current).toBe(0);
+        expect(() => evaluateSnoCountry({ totalItems: 2, items: [example, example] }, [], now)).toThrow(/Duplicate/);
+        expect(() => evaluateSnoCountry(sample(), [], now, { mappings: [
+            { id: '802002', areaId: 'alta', resortName: 'Alta' },
+        ] })).toThrow(/mapping/);
+        const extra = { id: '901001', areaId: 'vail-mountain', resortName: 'Vail' };
+        const report = evaluateSnoCountry(sample({ id: extra.id, resortName: 'Vail', state: 'CO' }), [], now,
+            { zone: 'America/Denver', mappings: [extra] });
+        expect(report.summary.missingBenchmark.coveredBySample).toBe(1);
+        expect(report.summary.mountainNewsOnly.coveredBySample).toBe(1);
     });
 
     it('retains unknown season dates and never treats a calendar as an operating report', () => {
@@ -58,6 +103,30 @@ describe('catalog monitoring', () => {
         expect(result.inSeason.target).toBe(Math.ceil(result.inSeason.total * 0.85));
         expect(result.current).toBe(0);
         expect(result.failedPolls).toBeNull();
+    });
+
+    it('requires seven complete hosted dates at target and rejects a single missing worldwide cutoff', () => {
+        const instants = new Map<number, string[]>();
+        for (let d = 9; d <= 15; d++) {
+            const date = '2026-12-' + String(d).padStart(2, '0');
+            for (const hour of coverageHours) {
+                for (const area of coverageAreas) {
+                    const instant = cutoff(date, hour, area.zone);
+                    if (!instants.has(instant)) instants.set(instant, []);
+                    instants.get(instant)!.push(area.areaId);
+                }
+            }
+        }
+        const benchmark = new Set<string>(priorityIds.slice(0, 15));
+        const ticks = Array.from(instants, ([instant, ids]) => {
+            const at = new Date(instant - 60_000).toISOString();
+            const points = ids.map(areaId => ({ areaId, reportedAt: at, status: benchmark.has(areaId) ? 'limited' : 'unknown' }));
+            return { scope: 'hosted', hostedConfigured: 15, startedAt: at, publishedAt: at, checkedAt: at,
+                elapsedMs: 0, requests, priority: [], catalog: points };
+        });
+        expect(trialSummary(ticks, day).readiness).toMatchObject({ completeDays: 7, passingDays: 7, coveragePassed: true });
+        expect(trialSummary(ticks.slice(1), day).readiness).toMatchObject({ completeDays: 6, passingDays: 6, coveragePassed: false });
+        expect(trialSummary(ticks.map(t => ({ ...t, scope: 'local', hostedConfigured: undefined })), day).readiness.coveragePassed).toBe(false);
     });
 
     it('stores extra areas only inside a cutoff window and retains the continuous benchmark', () => {
@@ -84,10 +153,10 @@ describe('catalog monitoring', () => {
                 });
             }
             const result = await monitorTrial(join(root, 'days'), day, 1);
-            expect(result).toMatchObject({ catalogGaps: 0, gaps: 0, requests: 0, hostedConfigured: 10 });
+            expect(result).toMatchObject({ catalogGaps: 0, gaps: 0, requests: 0, hostedConfigured: 13 });
             expect(result.catalog.flatMap(window => window.rows)).toHaveLength(1794);
             for (const window of result.catalog) {
-                expect(window).toMatchObject({ configured: 102, current: 0, closed: 0, skiing: 0, gaps: 0 });
+                expect(window).toMatchObject({ configured: 133, current: 0, closed: 0, skiing: 0, gaps: 0 });
                 expect(new Set(window.rows.map(row => row.areaId)).size).toBe(598);
             }
             expect(result.catalog[0].rows.find(row => row.areaId === 'coronet-peak')).toMatchObject({
