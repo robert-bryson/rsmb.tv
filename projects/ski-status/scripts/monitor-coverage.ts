@@ -4,9 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { withConditionsResponse } from './conditions-http.ts';
+import { catalogTable } from './coverage-registry.ts';
 import { coverageDiagnostics, dailyCoverage, latestCompletedDay, warnCoverage } from './daily-coverage.ts';
 
-type MonitorOptions = { date?: string; directory?: string; diagnostics?: string; output?: string; summary?: string };
+type MonitorOptions = { personal?: boolean; date?: string; directory?: string; diagnostics?: string; output?: string; summary?: string };
 type Coverage = Awaited<ReturnType<typeof dailyCoverage>>;
 
 async function local(path: string, limit: number) {
@@ -54,7 +55,8 @@ async function writeSummary(path: string, result: Coverage) {
         '| Local hour | Current | Skiing | Closed | Epic | Ikon | Indy | Publication gaps | Failed / matched polls |',
         '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
         ...result.windows.map(row => `| ${row.hour} | ${row.current}/${row.total} | ${row.skiing} | ${row.closed} | ${row.byPass.epic} | ${row.byPass.ikon} | ${row.byPass.indy} | ${row.gaps} | ${row.failedPolls === null ? 'Unknown' : `${row.failedPolls}/${row.matchedPolls}`} |`),
-        '', `Matched ${joined} resort polls to published snapshots across all windows. Missing diagnostics cannot establish a failed poll.`, '',
+        '', ...catalogTable(result.catalog),
+        `Matched ${joined} resort polls to published snapshots across all windows. Missing diagnostics cannot establish a failed poll.`, '',
         '| Resort | Morning | 11 a.m. | Evening |', '| --- | --- | --- | --- |',
         ...result.samples.filter(row => row.hour === 11).map(({ areaId }) => {
             const states = result.samples.filter(row => row.areaId === areaId).map(row =>
@@ -62,24 +64,25 @@ async function writeSummary(path: string, result: Coverage) {
             return `| ${areaId} | ${states.join(' | ')} |`;
         }), '',
     ].join('\n'));
-    warnCoverage(result.day, midday.current);
+    warnCoverage(result.day, midday.current, result.hostedConfigured);
     if (!joined) console.warn('::warning::No matching per-resort diagnostics. Poll failures are unknown.');
 }
 
-export async function monitorCoverage({ date, directory, diagnostics, output, summary }: MonitorOptions, now = Date.now()) {
+export async function monitorCoverage({ date, directory, diagnostics, output, summary, personal }: MonitorOptions, now = Date.now()) {
+    if (personal && !directory) throw Error('Use --personal with a local snapshot directory');
     const read = directory ? (file: string, limit: number) => local(join(directory, file), limit) : readPublic;
     const runs = diagnostics ? await readDiagnostics(diagnostics) : [];
-    const result = await dailyCoverage(date ?? latestCompletedDay(now), read, now, runs);
+    const result = await dailyCoverage(date ?? latestCompletedDay(now), read, now, runs, personal ? 'personal' : 'hosted');
     const json = `${JSON.stringify(result, null, 2)}\n`;
-    if (output) await writeFile(output, json);
+    if (output) await writeFile(output, json, { mode: 0o600 });
     else process.stdout.write(json);
     if (summary) await writeSummary(summary, result);
-    if (result.windows.some(row => row.gaps)) throw Error('One or more local windows lack a timely publication');
+    if (result.catalog.some(row => row.gaps)) throw Error('One or more local windows lack a timely publication');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
     const { values } = parseArgs({ options: {
-        date: { type: 'string' }, directory: { type: 'string' }, diagnostics: { type: 'string' }, output: { type: 'string' },
+        personal: { type: 'boolean' }, date: { type: 'string' }, directory: { type: 'string' }, diagnostics: { type: 'string' }, output: { type: 'string' },
     } });
     await monitorCoverage({ ...values, summary: process.env.GITHUB_STEP_SUMMARY });
 }

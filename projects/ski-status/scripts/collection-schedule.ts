@@ -3,8 +3,8 @@ import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { conditionsManifestSchema, reportSnapshotSchema } from '../../../src/features/ski-status/conditions.ts';
 import { sha256 } from '../../../src/features/ski-status/schemas.ts';
-import { deferredRequest, type AreaDiagnostics } from './conditions-diagnostics.ts';
-import { regionalAreas, regionalProvider } from './regional-reports.ts';
+import { deferredRequest, nordicEvidence, type AreaDiagnostics } from './conditions-diagnostics.ts';
+import { partnerProvider, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { japanProvider } from './japan-reports.ts';
 import { snotelProvider } from './snotel-source.ts';
 import { forecastMinuteLimit, requestState } from './request-policy.ts';
@@ -14,6 +14,7 @@ export const tickMs = 5 * minute;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 const fast = new Set(['big-sky-resort', 'sugarloaf', 'sunday-river']);
 const regions = new Map(regionalAreas.map(area => [area.areaId, area.url]));
+const partnerOffsets = new Map(regionalAreas.map(({ areaId, uuid }) => [areaId, Number(uuid) % 9 * 5]));
 const pages = [...new Set(regions.values())];
 const anchors = new Map(regionalAreas.map(area => [area.url, area.areaId]));
 const observation = reportSnapshotSchema.shape.reports.element;
@@ -25,6 +26,7 @@ export const collectorState = z.object({
     scope: z.string().optional(),
     leaseUntil: z.number().optional(),
     slots: z.record(z.string(), z.string()).default({}),
+    nordic: z.record(z.string(), z.object({ reportedOn: z.iso.date(), data: nordicEvidence })).default({}),
     observations: z.record(z.string(), observation).default({}),
     checks: z.record(z.string(), z.object({
         attempted: z.number(), succeeded: z.number().optional(), changed: z.number().optional(),
@@ -66,6 +68,8 @@ const operatorWindows = new Map<string, number[]>([
     ['brundage-mountain-resort', [325, 380, 640, 975]],
     ['lost-trail', [370, 510, 640, 975]],
     ['loveland-ski-area', [375, 510, 640, 975]],
+    ['great-glen-trails-outdoor-center', [465, 625, 910]],
+    ['garnet-hill-xc', [470, 630, 915]],
     ['jay-peak-resort', [420, 510, 640, 915]],
 ]);
 
@@ -94,6 +98,14 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
     if (provider === japanProvider) {
         // Ten minutes after each published SNOLIO slot in JST.
         slots = [400, 505, 610, 730, 850, 970, 1060, 1180, 1315];
+    } else if (provider === 'Mt. Bachelor') {
+        slots = [465, 600, 735, 915];
+    } else if (provider === '4 Vallées') {
+        slots = [465, 585, 765, 940];
+    } else if (provider === 'Chamonix') {
+        slots = [465, 570, 750, 935];
+    } else if (provider === partnerProvider) {
+        slots = [420, 600, 945].map(value => value + (partnerOffsets.get(areaId) ?? 0));
     } else if (page || provider === 'Vail Resorts') {
         const offset = page ? (pages.indexOf(page) % 8) * 5 : 0;
         slots = [425, 605, 945].map(value => value + offset);
@@ -140,6 +152,7 @@ export type Selection = {
 export function selectWork(state: CollectorState, now: number, phase: 'reports' | 'forecasts', eager = false, force = false): Selection {
     const decisions = new Map<string, boolean>();
     let remaining = eager ? Infinity : forecastMinuteLimit;
+    let partnerLeft = 24;
     let pagesLeft = eager ? Infinity : 5;
     function choose(key: string, slot: string) {
         if (!decisions.has(key)) {
@@ -156,11 +169,15 @@ export function selectWork(state: CollectorState, now: number, phase: 'reports' 
             if (phase !== 'reports') return false;
             const { key, slot } = scheduledSlot(provider, areaId, now);
             const previous = state.observations['direct/' + areaId];
-            if (previous?.status === 'season-closed' && provider !== regionalProvider && provider !== japanProvider &&
+            if (previous?.status === 'season-closed' && provider !== regionalProvider && provider !== japanProvider && provider !== partnerProvider &&
                 provider !== snotelProvider.name && provider !== hubSummary) {
                 const zone = zones.get(areaId)!;
                 const local = localClock(now, zone);
                 if (!previous.opensOn || local.day < previous.opensOn) return choose(key, localSlot(local.day, local.time, [480]));
+            }
+            if (provider === partnerProvider && !decisions.has(key) && (force || state.slots[key] !== slot)) {
+                if (!partnerLeft) return false;
+                partnerLeft--;
             }
             if (provider === regionalProvider && !decisions.has(key) && (force || state.slots[key] !== slot)) {
                 if (!pagesLeft) return false;

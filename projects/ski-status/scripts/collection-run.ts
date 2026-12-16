@@ -7,7 +7,7 @@ import { digest, evidence, publishConditions, type ConditionsRun } from './condi
 import { conditionsReportSources } from './conditions-report-sources.ts';
 import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import type { ConditionsStore } from './conditions-store.ts';
-import { priorityIds } from './daily-coverage.ts';
+import { auditAreaIds, coverageById, priorityIds } from './coverage-registry.ts';
 import { RequestPolicy } from './request-policy.ts';
 
 type Scope = 'hosted' | 'local' | 'rockies';
@@ -35,7 +35,7 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
             const previous = state.checks[key];
             const success = poll.poll === 'accepted';
             const row = state.observations[`${poll.provider}/${areaId}`] ?? state.observations[`direct/${areaId}`];
-            const value = kind === 'operations' && row ? { ...row, terrain: diagnostics.terrain ? undefined : row.terrain, snowByLocation: undefined } :
+            const value = kind === 'operations' && row ? { ...row, terrain: diagnostics.terrain ? undefined : row.terrain, snowByLocation: undefined, nordic: poll.nordic } :
                 kind === 'terrain' ? row?.terrain : { ...poll, poll: undefined, retained: undefined, freshness: undefined };
             const fingerprint = success ? digest(Buffer.from(evidence(value ?? null))) : previous?.fingerprint;
             const changed = success && previous?.fingerprint !== fingerprint;
@@ -50,21 +50,25 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
     return { changes, polls };
 }
 
-export function prioritySample(reports: ResortReport[], run: ConditionsRun) {
+export function coverageSample(reports: ResortReport[], run: ConditionsRun, scope: Scope) {
     const now = Date.parse(run.checkedAt);
     const byId = new Map(reports.map(row => [row.areaId, row]));
-    return priorityIds.map(areaId => {
+    const point = (areaId: string) => {
         const report = byId.get(areaId);
         const poll = run.byArea[areaId]?.resort;
         const service = report && liftService(report, now);
+        const configured = Boolean(poll || (scope !== 'rockies' && coverageById.get(areaId)?.[scope === 'local' ? 'personal' : 'hosted'].length));
         return {
-            areaId, status: skiDayStatus(report, now), provider: report?.source.name, reportedAt: report?.reportedAt,
+            areaId, status: skiDayStatus(report, now), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
-            freshHours: report?.freshHours, freshness: poll?.freshness ?? 'unconfigured',
-            recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
+            freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
+            nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
             conflict: poll?.sameClockConflict || undefined, failure: poll?.failure, poll: poll?.poll,
         };
-    });
+    };
+    const priority = priorityIds.map(point);
+    const hostedConfigured = scope === 'hosted' ? priority.filter(row => row.freshness !== 'unconfigured').length : undefined;
+    return { priority, hostedConfigured, catalog: auditAreaIds(now).map(point) };
 }
 
 function joinRuns(reports: ConditionsRun, weather: ConditionsRun): ConditionsRun {
@@ -146,7 +150,7 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
             startedAt: at, scheduledAt, publishedAt: state.pending ? undefined : result?.manifest.updatedAt, checkedAt: run?.checkedAt,
             elapsedMs: now() - start, reportsReadyMs: operationsVisibleAt === undefined ? undefined : operationsVisibleAt - start,
             requests: policy.stats, ...audit,
-            priority: result && run ? prioritySample(result.reports, run) : undefined,
+            ...result && run && coverageSample(result.reports, run, scope),
         });
     }
 }

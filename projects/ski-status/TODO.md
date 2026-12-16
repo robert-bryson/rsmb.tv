@@ -124,13 +124,19 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [x] Test the Red Lodge report date, including split timestamps and conflicts. Keep the [official link](https://www.redlodgemountain.com/mountain/snow-report/) available.
 - [x] Separate daily reports, timed lift service, scheduled lifts, holds and explicit closures. Record individual poll failures and freshness.
 - [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
-- [x] Add [daily monitoring](readme.md#daily-coverage) for the same 30 resorts and local windows.
-- [ ] **Keep the hosted scheduler on hold.** Only 12 of the 30 priority resorts have a hosted source. Some sources supply only snow or terrain.
+- [x] Check all 598 areas at three [local reporting times](readme.md#daily-coverage). Keep the original 30 resorts for comparison.
+- [x] Add [direct reports](readme.md#direct-operating-reports) for three Chamonix areas, two 4 Vallées sectors, Mt. Bachelor and two Nordic areas.
+- [ ] **Keep the hosted scheduler on hold.** Only 11 of the 30 priority resorts have a hosted operating source by default.
   Add eligible sources. Verify at least 15 current hosted statuses at 11 a.m. on seven complete local days. [Collector review](../../docs/reviews/2026-12-15-ski-status-collector-review.md)
 - [ ] Check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages.
   Review the Brundage access denial before you resume requests.
 - [x] Add [regional reports](readme.md#regional-operating-reports) for 405 areas locally. Use separate daily reports at the eight Vail resorts.
 - [ ] Compare the regional reports with operator bulletins at 11 a.m. for seven complete local days. Check lift service separately.
+- [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 19 missing benchmark areas first.
+- [ ] Use `npm run ski:sources` to track the 500 personal and 450 hosted source goals. The default configuration covers 432 and 73 areas.
+  With all 358 partner candidates verified, hosted coverage could reach 431. Find at least 19 more hosted sources.
+- [ ] Verify the operating evidence for the 104 remaining downhill areas, 50 Nordic areas and 12 other services. Keep access and departure checks separate.
+- [ ] Compare current reports with the 85% midday goal for in-season downhill areas. Record how many season windows are unknown.
 - [ ] Find individual reports for shared domains such as Aspen Snowmass. Check weekday closures and Nordic-only openings before adding a match.
 - [ ] Replace the 181 mapped forecast estimates with verified or inferred bases as evidence becomes available. Start with Loon and Snoqualmie.
 

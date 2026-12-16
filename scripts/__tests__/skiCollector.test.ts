@@ -45,7 +45,9 @@ describe('per-source collection calendar', () => {
         ['Open Data Hub summary', 'alta-badia', 14], ['OnTheSnow', 'vail-mountain', 3],
         ['SNOLIO', 'hakuba-47', 9], ['Operator pages', 'loveland-ski-area', 4],
         ['Vail Resorts', 'vail-mountain', 3], ['USDA NRCS SNOTEL', 'heavenly', 24],
-        ['Fernie', 'fernie-alpine-resort', 14],
+        ['Fernie', 'fernie-alpine-resort', 14], ['Chamonix', 'grands-montets', 4],
+        ['Operator pages', 'garnet-hill-xc', 3], ['Operator pages', 'great-glen-trails-outdoor-center', 3],
+        ['Mt. Bachelor', 'mt-bachelor', 4], ['Mountain News', 'vail-mountain', 3],
     ] as const)('uses the local reporting slots for %s at %s', (provider, id, count) => {
         const state = collectorState.parse({});
         const calls = [];

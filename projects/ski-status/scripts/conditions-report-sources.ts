@@ -3,12 +3,14 @@ import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import type { ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import type { ReportProvider } from './conditions-publication.ts';
 import type { TerrainPolls } from './conditions-diagnostics.ts';
+import { bachelorId, fetchBachelorReport } from './bachelor-source.ts';
+import { chamonixAreas, fetchChamonixReport } from './chamonix-source.ts';
 import { fetchOpenDataHubReport, pilotAreas } from './conditions-sources.ts';
 import { fernieId, fetchFernieReport } from './fernie-source.ts';
 import { collectJapanReports, japanAreas, japanProvider } from './japan-reports.ts';
 import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
-import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-source.ts';
-import { collectRegionalReports, regionalAreas, regionalProvider } from './regional-reports.ts';
+import { fetchOperatorSnowReport, operatorSnowAreas, sharedSectorReports } from './operator-snow-source.ts';
+import { collectRegionalReports, partnerGroup, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
 import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
 import { fetchStationBatch, snotelAreas, snotelProvider } from './snotel-source.ts';
@@ -35,6 +37,7 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
 
 export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' | 'hosted' = 'hosted',
     summaryDue: (areaId: string) => boolean = () => true,
+    environment: NodeJS.ProcessEnv = process.env,
 ) {
     const hosted = scope === 'hosted' || scope === 'release';
     const rockiesPilot = scope === 'rockies';
@@ -42,28 +45,45 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
     const louise = resort(lakeLouiseBase.areaId, 'Lake Louise', () => fetchLakeLouiseReport());
     const rockies = skiBig3Areas.filter(area => rockiesPilot || area.areaId === 'banff-sunshine')
         .map(area => resort(area.areaId, 'SkiBig3', () => fetchSkiBig3Report(area)));
+    const fetchSector = sharedSectorReports();
     const areas = rockiesPilot ? [
         louise, ...rockies,
     ] : [
-        ...pilotAreas.map(area => resort(area.areaId, 'Open Data Hub',
-            (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record, summaryDue(area.areaId)))),
+        ...pilotAreas.map((area): ReportTarget => ({
+            areaId: area.areaId, provider: { name: 'Open Data Hub', kind: area.sourceId ? 'resort' : 'observations' },
+            fetch: (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record,
+                Boolean(area.sourceId && summaryDue(area.areaId))),
+        })),
         louise, ...rockies,
+        resort(bachelorId, 'Mt. Bachelor', fetchBachelorReport),
+        ...chamonixAreas.map(area => resort(area.areaId, 'Chamonix', () => fetchChamonixReport(area, operatorSettings(area.areaId)[1]))),
         resort(fernieId, 'Fernie', () => fetchFernieReport(...operatorSettings(fernieId))),
         ...(hosted ? [] : vailAreas).map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Vail Resorts', kind: 'observations' },
             fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId)),
         })),
-        ...reportPalAreas.map(area => resort(area.areaId, 'Report Pal',
-            () => fetchReportPalReport(area, ...operatorSettings(area.areaId)))),
-        ...operatorSnowAreas.filter(included).map(area => resort(area.areaId, 'Operator pages',
-            () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId)))),
+        ...reportPalAreas.map((area): ReportTarget => ({
+            areaId: area.areaId, provider: { name: 'Report Pal', kind: area.clock === 'feed-only' ? 'observations' : 'resort' },
+            fetch: () => fetchReportPalReport(area, ...operatorSettings(area.areaId)),
+        })),
+        ...operatorSnowAreas.filter(included).map((area): ReportTarget => 'sector' in area ? {
+            areaId: area.areaId, provider: { name: '4 Vallées', kind: 'resort', shared: true },
+            fetch: () => fetchSector(area, ...operatorSettings(area.areaId)),
+        } : {
+            areaId: area.areaId, provider: { name: 'Operator pages', kind: 'snowOnly' in area ? 'observations' : 'resort' },
+            fetch: () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId)),
+        }),
     ];
     const regions = hosted ? [] : regionalAreas.filter(included);
+    const partnerIds = hosted && environment.SKI_MOUNTAIN_NEWS_AREAS?.trim();
+    const direct = new Set(areas.filter(area => area.provider.kind === 'resort').map(area => area.areaId));
     const regionalReports = rockiesPilot ? [] : [
         ...regions.length ? [{ provider: regionalProvider, areas: regions, collect: (requested: readonly { areaId: string }[]) => {
             const ids = new Set(requested.map(area => area.areaId));
             return collectRegionalReports(regions.filter(area => ids.has(area.areaId)));
         } }] : [],
+        ...partnerIds ? [partnerGroup(regionalAreas.filter(area => included(area) && !direct.has(area.areaId)),
+            partnerIds, environment.SKI_MOUNTAIN_NEWS_API_KEY)] : [],
         { provider: japanProvider, areas: japanAreas, collect: () => collectJapanReports(japanAreas) },
     ];
     const regionalIds = regionalReports.flatMap(group => group.areas.map(area => area.areaId));

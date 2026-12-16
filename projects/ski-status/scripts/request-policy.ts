@@ -5,6 +5,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { z } from 'zod';
 import { deferredRequest, ProviderResponseError, suspendedRequest } from './conditions-diagnostics.ts';
 
+const partnerHost = 'partner-api.onthesnow.com';
+export const partnerDayLimit = 1200;
 const minute = 60_000;
 const day = 1440 * minute;
 export const forecastMinuteLimit = 250;
@@ -19,6 +21,7 @@ export const requestState = z.object({
     endpoints: z.record(z.string(), endpoint).default({}),
     suspendedBatches: z.record(z.string(), time).default({}),
     groups: z.record(z.string(), time).default({}),
+    partnerUsage: z.array(time).default([]),
     usage: z.array(z.object({ at: time, units: z.int().positive() })).default([]),
 });
 export type RequestState = z.infer<typeof requestState>;
@@ -54,6 +57,7 @@ export function requestGroup(url: URL, html: boolean) {
 // A different set of coordinates or date range still uses the same service.
 // Individual report URLs, validators and transient failures stay query-specific.
 function batchEndpoint(url: URL) {
+    if (url.hostname === partnerHost) return url.origin;
     if (url.hostname === 'api.open-meteo.com' || url.hostname === 'wcc.sc.egov.usda.gov') return url.origin + url.pathname;
 }
 
@@ -95,6 +99,7 @@ export class RequestPolicy {
         this.state = state;
         this.deadline = deadline;
         this.clock = clock;
+        state.partnerUsage = state.partnerUsage.filter(at => at > clock.now() - day);
         state.usage = state.usage.filter(row => row.at > clock.now() - day);
         for (const [key, row] of Object.entries(state.endpoints)) {
             if (!row.denied && row.until <= clock.now() && row.attempted < clock.now() - 7 * day) delete state.endpoints[key];
@@ -122,7 +127,8 @@ export class RequestPolicy {
             // A long provider cooldown is deferred to the next run, never slept through in Lambda.
             const batch = batchEndpoint(url);
             const suspended = prior?.denied || (batch && this.state.suspendedBatches[batch] !== undefined);
-            if (suspended || prior?.until > now || delay > 65_000 || now + delay + 1000 >= this.deadline) {
+            const partner = group === partnerHost;
+            if (suspended || (partner && this.state.partnerUsage.length >= partnerDayLimit) || prior?.until > now || delay > 65_000 || now + delay + 1000 >= this.deadline) {
                 this.stats.deferred++;
                 throw Error(suspended ? suspendedRequest : deferredRequest);
             }
@@ -134,6 +140,7 @@ export class RequestPolicy {
             }
             const gap = html ? 5000 : group === 'forecast' ? 100 : 200;
             this.state.groups[group] = started + gap + Math.floor(Math.random() * 150);
+            if (partner) this.state.partnerUsage.push(started);
             if (units) this.state.usage.push({ at: started, units });
             this.stats.units += units;
             this.stats.requests++;

@@ -95,3 +95,15 @@ export async function withConditionsResponse<T>(url: string | URL, headers: Reco
         }
     }
 }
+
+// Parse only serialized string chunks. Never execute page scripts or import modules.
+export function nextDataLines(html: string) {
+    const chunks: string[] = [];
+    for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+        const match = /^\s*self\.__next_f\.push\((\[1,[\s\S]*\])\);?\s*$/.exec(script[1]);
+        if (!match) continue;
+        const chunk = JSON.parse(match[1]);
+        if (typeof chunk[1] === 'string') chunks.push(chunk[1]);
+    }
+    return chunks.join('').split('\n');
+}

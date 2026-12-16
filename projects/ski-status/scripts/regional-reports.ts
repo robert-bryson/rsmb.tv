@@ -1,11 +1,14 @@
 import { z } from 'zod';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
+import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import regions from '../data/conditions/regional-reports.json' with { type: 'json' };
 import { ProviderResponseError } from './conditions-diagnostics.ts';
-import { readConditionsPage } from './conditions-http.ts';
+import { nextDataLines, readConditionsPage } from './conditions-http.ts';
+import { activePolicy } from './request-policy.ts';
 
+export const partnerProvider = 'Mountain News';
 export const regionalProvider = 'OnTheSnow';
 const americanSite = new Set(['US', 'CA', 'JP', 'AU', 'NZ', 'CL']);
 const mapping = z.array(z.strictObject({
@@ -50,14 +53,7 @@ const resortRow = z.object({
 // The page splits its JSON over several script tags. Read only string chunks,
 // then the regional table. Never evaluate scripts or follow component references.
 function readTable(html: string, regionId: number) {
-    const chunks: string[] = [];
-    for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
-        const match = /^\s*self\.__next_f\.push\((\[1,[\s\S]*\])\);?\s*$/.exec(script[1]);
-        if (!match) continue;
-        const chunk = JSON.parse(match[1]);
-        if (typeof chunk[1] === 'string') chunks.push(chunk[1]);
-    }
-    const tables = chunks.join('').split('\n').filter(line => /^[\da-f]+:\[/.test(line) &&
+    const tables = nextDataLines(html).filter(line => /^[\da-f]+:\[/.test(line) &&
         line.includes('"route":"skireport"') && line.includes('"resorts":'));
     if (tables.length !== 1) throw new ProviderResponseError('missing regional table');
     const page = regionPage.parse(JSON.parse(tables[0].slice(tables[0].indexOf(':') + 1)))[3];
@@ -77,7 +73,8 @@ async function fetchTable({ url, regionId }: Target) {
         ({ rows: readTable(html, regionId), retrievedAt: new Date().toISOString() }), 'en');
 }
 
-function operatingStatus({ status, lifts, runs, km }: z.infer<typeof resortRow>): ResortReport['status'] {
+type OperatingCounts = Pick<z.infer<typeof resortRow>, 'status' | 'lifts' | 'runs' | 'km'>;
+function operatingStatus({ status, lifts, runs, km }: OperatingCounts): ResortReport['status'] {
     // The "Closed" table includes pre-season closures. It cannot establish a season end.
     if (status.openFlag === 2 || status.openFlag === 3) {
         return lifts.open || runs.open || runs.openPercent || km.open ? 'unknown' : 'temporarily-closed';
@@ -96,13 +93,17 @@ function reportFor(target: Target, table: Awaited<ReturnType<typeof fetchTable>>
     const row = resortRow.parse(entry.value);
     if (row.country_code !== target.countryCode || `${row.region}/${row.slug}` !== target.path) throw new ProviderResponseError('wrong resort');
     if (String(row.status.openFlag) !== entry.group) throw new ProviderResponseError('inconsistent regional status');
-    if (Date.parse(row.updatedAt) > Date.parse(table.retrievedAt)) throw Error('Future regional report time');
+    return regionalReport(target, row, row.updatedAt, table.retrievedAt, regionalProvider);
+}
+
+function regionalReport(target: Target, row: OperatingCounts, reportedAt: string, retrievedAt: string, provider: string) {
+    if (Date.parse(reportedAt) > Date.parse(retrievedAt)) throw Error('Future regional report time');
     const { lifts, runs } = row;
     const status = operatingStatus(row);
     const available = ({ open, total }: z.infer<typeof counts>) => open === null && !total ? undefined : { open: open ?? undefined, total };
-    return reportSnapshotSchema.parse({ version: 1, generatedAt: table.retrievedAt, reports: [{
-        areaId: target.areaId, status, reportedAt: row.updatedAt, retrievedAt: table.retrievedAt,
-        source: { name: regionalProvider, url: target.source, exportable: false },
+    return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
+        areaId: target.areaId, status, reportedAt, retrievedAt,
+        source: { name: provider, url: target.source, exportable: false },
         lifts: available(lifts), trails: available(runs),
     }] }).reports[0];
 }
@@ -114,4 +115,52 @@ export async function collectRegionalReports(areas: readonly Target[]) {
         tables.set(area.url, table);
         return reportFor(area, await table);
     }));
+}
+
+// The partner API uses resort IDs and operating flags from the regional directory.
+// Authenticate only on the fixed API origin. Public rows link to the resort's readable report.
+const partnerCounts = z.object({ total: z.int().nonnegative(), open: z.int().nonnegative().nullish() });
+const partnerRow = z.object({
+    resort: z.int().positive(), updatedAt: isoTime.optional(), updatedDt: isoTime.optional(),
+    status: z.object({ openFlag: z.int().min(1).max(6) }),
+    lifts: partnerCounts.optional(),
+    terrain: z.object({
+        runs: partnerCounts.extend({ openPercent: z.number().min(0).max(100).nullish() }).optional(),
+        km: z.object({ open: z.number().nonnegative().nullish(), total: z.number().nonnegative() }).optional(),
+    }).optional(),
+});
+
+export function partnerReport(target: Target, payload: unknown, retrievedAt: string) {
+    const row = partnerRow.parse(payload);
+    if (String(row.resort) !== target.uuid) throw new ProviderResponseError('wrong resort');
+    const reportedAt = row.updatedAt ?? row.updatedDt;
+    if (!reportedAt || (row.updatedDt && Date.parse(row.updatedDt) !== Date.parse(reportedAt))) throw Error('Invalid report time');
+    const { runs, km } = row.terrain ?? {};
+    if (km?.open && km.open > km.total) throw new ProviderResponseError('inconsistent regional status');
+    const normalize = (value?: z.infer<typeof partnerCounts>) => ({ open: value?.open ?? null, total: value?.total ?? 0 });
+    return regionalReport(target, {
+        status: row.status, lifts: normalize(row.lifts), runs: { ...normalize(runs), openPercent: runs?.openPercent },
+        km: { open: km?.open ?? null, total: km?.total },
+    }, reportedAt, retrievedAt, partnerProvider);
+}
+
+export function partnerGroup(eligible: readonly Target[], ids: string, key: string | undefined) {
+    if (!key || !/^[\x21-\x7e]{1,512}$/.test(key)) throw Error('Configure a server-side Mountain News API key');
+    const requested = new Set(ids.split(',').map(id => id.trim()));
+    const areas = eligible.filter(area => ids === 'all' || requested.has(area.areaId));
+    if (!areas.length || (ids !== 'all' && requested.size !== areas.length)) throw Error('Unknown or ineligible Mountain News area');
+    const targets = new Map(areas.map(area => [area.areaId, area]));
+    return { provider: partnerProvider, areas, collect: (batch: readonly { areaId: string }[]) =>
+        Promise.allSettled(batch.map(async ({ areaId }) => {
+            const target = targets.get(areaId);
+            if (!target) throw Error('Unconfigured Mountain News area');
+            const url = `https://partner-api.onthesnow.com/resort/${target.uuid}/snowreport`;
+            const policy = activePolicy();
+            if (!policy) throw Error('Mountain News requires a metered collector');
+            return policy.request(new URL(url), { accept: 'application/json', 'x-api-key': key }, async response => {
+                const payload = decodeConditionsJson(await readConditionsBytes(response, 512 * 1024, partnerProvider));
+                return partnerReport(target, payload, new Date().toISOString());
+            });
+        })),
+    };
 }

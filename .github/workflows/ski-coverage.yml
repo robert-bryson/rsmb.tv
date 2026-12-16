@@ -1,7 +1,7 @@
 name: Daily Ski Coverage
 
 on:
-  # All three local windows have ended, including 17:00 Pacific in winter.
+  # All three local windows have ended, including 17:00 in Alaska in winter.
   schedule:
     - cron: '43 2 * * *'
   workflow_dispatch:
@@ -56,11 +56,11 @@ jobs:
         env:
           PRIVATE_BUCKET: ${{ vars.SKI_STATUS_STATE_BUCKET }}
         run: |
-          for day in $(date -u -d yesterday +%F) $(date -u +%F); do
+          for day in $(date -u -d '2 days ago' +%F) $(date -u -d yesterday +%F) $(date -u +%F); do
             aws s3 sync "s3://$PRIVATE_BUCKET/collector/hosted/days/$day/" "$RUNNER_TEMP/days/$day/" --only-show-errors
           done
           npm run ski:trial -- --days 1 --directory "$RUNNER_TEMP/days" --output "$RUNNER_TEMP/ski-coverage.json"
-      - name: Compare the fixed cohort at local reporting times
+      - name: Compare the catalog and benchmark at local reporting times
         if: vars.SKI_STATUS_SCHEDULER != 'lambda'
         run: |
           node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts \

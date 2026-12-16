@@ -34,7 +34,7 @@ let priorDay = latestCompletedDay(start);
 async function summarize(day: string) {
     const report = await monitorTrial(resolve(root, 'days'), day);
     await writeFile(resolve(root, 'trial.json'), JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });
-    console.log(JSON.stringify({ day, ticks: report.ticks, gaps: report.gaps, requests: report.requests }));
+    console.log(JSON.stringify({ day, ticks: report.ticks, gaps: report.gaps, catalogGaps: report.catalogGaps, requests: report.requests }));
 }
 
 while (!stop && Date.now() < finish) {

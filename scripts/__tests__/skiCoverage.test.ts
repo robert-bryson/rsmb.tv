@@ -39,7 +39,8 @@ describe('fixed daily ski coverage', () => {
         expect(lists.map(list => list.length)).toEqual([10, 10, 10]);
         expect(new Set(lists.flat()).size).toBe(30);
         expect(latestCompletedDay(now)).toBe(day);
-        expect(latestCompletedDay(Date.parse('2026-12-16T00:59:59Z'))).toBe('2026-12-14');
+        expect(latestCompletedDay(Date.parse('2026-12-16T01:59:59Z'))).toBe('2026-12-14');
+        expect(latestCompletedDay(Date.parse('2026-12-16T02:00:00Z'))).toBe(day);
     });
 
     it('uses the last published report at or before each local cutoff and counts closures separately', async () => {
@@ -64,7 +65,16 @@ describe('fixed daily ski coverage', () => {
         expect(midday.find(row => row.areaId === 'mt-hood-meadows')).toMatchObject({ state: 'failed', failure: 'timeout' });
         expect(result.windows[1]).toMatchObject({ hour: 11, total: 30, skiing: 0, closed: 2, current: 2 });
         expect(result.windows[2].gaps).toBe(30);
-        expect(read.mock.calls.filter(([key]) => key.startsWith('reports-'))).toHaveLength(2);
+        // Later zones also use the third snapshot. Read each file once across all windows.
+        const reads = read.mock.calls.filter(([key]) => key.startsWith('reports-'));
+        expect(reads).toHaveLength(3);
+        expect(new Set(reads.map(([file]) => file)).size).toBe(3);
+        expect(result.catalog.map(view => view.rows.length)).toEqual([598, 598, 598]);
+        expect(result.catalog[1].byService.downhill).toMatchObject({ total: 534, current: 2 });
+        expect(result.catalog[1].byService.nordic).toMatchObject({ total: 52, current: 0 });
+        expect(result.catalog[1].rows.find(row => row.areaId === sunshine)).toMatchObject({
+            state: 'current', poll: 'rejected', status: 'temporarily-closed',
+        });
     });
 
     it('distinguishes stale, undated, inconclusive and unconfigured resorts and tracks later withdrawals', async () => {
@@ -74,6 +84,7 @@ describe('fixed daily ski coverage', () => {
         add(early, [closure('big-sky-resort', early)]);
         add(time, [
             closure('big-sky-resort', '2026-12-14T16:00:00Z'),
+            { ...closure('lost-trail', time), status: 'unknown', reportedAt: undefined, feedUpdatedAt: time },
             { ...closure('mammoth-mountain', time), status: 'unknown', reportedAt: undefined, feedUpdatedAt: time },
             { ...closure('big-white-ski-resort', time), status: 'unknown' },
         ]);
@@ -81,11 +92,12 @@ describe('fixed daily ski coverage', () => {
         const result = await dailyCoverage(day, read, now);
         const rows = new Map(result.samples.filter(row => row.hour === 11).map(row => [row.areaId, row.state]));
         expect(rows.get('big-sky-resort')).toBe('stale');
-        expect(rows.get('mammoth-mountain')).toBe('undated');
+        expect(rows.get('lost-trail')).toBe('undated');
+        expect(rows.get('mammoth-mountain')).toBe('unconfigured');
         expect(rows.get('big-white-ski-resort')).toBe('inconclusive');
         expect(rows.get('loveland-ski-area')).toBe('missing');
         expect(rows.get('palisades-tahoe')).toBe('unconfigured');
-        expect(rows.get('mt-bachelor')).toBe('unconfigured');
+        expect(rows.get('mt-bachelor')).toBe('missing');
         expect(result.windows[1].failedPolls).toBeNull();
         expect(result.changes).toEqual(expect.arrayContaining([
             { areaId: 'big-sky-resort', late: false, withdrawn: true },
@@ -150,8 +162,11 @@ describe('fixed daily ski coverage', () => {
         const time = '2026-12-15T17:00:00Z';
         try {
             const { add, files } = archive();
-            add('2026-12-15T14:00:00Z', []);
+            for (const hour of [-5, -2, 1, 4, 7, 10, 13, 14]) {
+                add(new Date(Date.parse(day) + hour * 3_600_000).toISOString(), []);
+            }
             add(time, [closure(id, time)]);
+            add('2026-12-15T20:00:00Z', []);
             add('2026-12-15T23:00:00Z', []);
             for (const [file, body] of files) await writeFile(join(directory, file), body);
             await mkdir(diagnostics);

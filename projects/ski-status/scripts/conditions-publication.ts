@@ -7,7 +7,7 @@ import {
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import {
-    failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type Poll, type TerrainPolls,
+    failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type NordicEvidence, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
 import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
 import { forecastEpoch, type CollectorState, type Selection } from './collection-schedule.ts';
@@ -18,7 +18,7 @@ import { manifestName, type ConditionsStore } from './conditions-store.ts';
 type PilotArea = { areaId: string };
 type CollectRows<T, Row> = (areas: readonly T[], previous: ReadonlyMap<string, Row>) => Promise<PromiseSettledResult<Row>[]>;
 type PollCounts = { attempted: number; accepted: number; rejected: number; changed: number; retained: number; current: number };
-export type ReportProvider = { name: string; kind: 'resort' | 'station' | 'observations' };
+export type ReportProvider = { name: string; kind: 'resort' | 'station' | 'observations'; shared?: boolean };
 export type ConditionsRun = {
     checkedAt: string;
     forecastsCheckedAt?: string;
@@ -42,7 +42,7 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     selection?: Selection;
     hosted?: boolean;
     privateHistory?: boolean;
-    fetchReport: (area: T, previous: ResortReport | undefined, record: (polls: TerrainPolls) => void) => Promise<ResortReport>;
+    fetchReport: (area: T, previous: ResortReport | undefined, record: (polls: TerrainPolls) => void) => Promise<ResortReport & { nordic?: NordicEvidence }>;
     fetchForecasts: CollectRows<F, BaseForecast>;
     regionalReports?: readonly RegionalSource[];
     stationReports?: { provider: string; areaIds: readonly string[]; fetch: (areaId: string) => Promise<ResortReport> };
@@ -257,6 +257,7 @@ function alignObservations(state: CollectorState, baseHash: string | undefined, 
     if (!replaced) return false;
     state.manifestHash = baseHash;
     state.observations = {};
+    state.nordic = {};
     for (const entry of Object.values(state.http.endpoints)) {
         delete entry.etag;
         delete entry.modified;
@@ -322,14 +323,23 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         }
     }
     // A collector can publish named terrain even if the separate resort summary failed.
+    // Nordic distances are private diagnostics. Keep the v1 snapshot compatible with existing readers.
+    const nordic = new Map<string, NordicEvidence>();
     const terrainPolls = new Map<string, TerrainPolls>();
     const [reports, forecasts, summits, stations, groups] = await Promise.all([
         updateRows(areas, [...directByArea.values()], (requested, cached) => Promise.allSettled(
             requested.map(async area => {
                 const prior = cached.get(area.areaId);
-                const read = () => fetchReport(area, prior, polls => terrainPolls.set(area.areaId, polls));
+                const read = async () => {
+                    const result = await fetchReport(area, prior, polls => terrainPolls.set(area.areaId, polls));
+                    if (!result.nordic) return result;
+                    const { nordic: distances, ...report } = result;
+                    nordic.set(area.areaId, distances);
+                    return report;
+                };
                 const provider = reportProvider(area);
-                return provider.kind === 'resort' && provider.name !== 'Open Data Hub'
+                // A shared response cannot use a validator for only one member of the batch.
+                return !provider.shared && provider.kind === 'resort' && provider.name !== 'Open Data Hub'
                     ? revalidate(prior && !isStationOnlyReport(prior) ? prior : undefined, read) : read();
             })), warn, (_, area) => due(reportProvider(area).name, area.areaId)),
         updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn,
@@ -400,8 +410,19 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             retained: Boolean(observation && observation === prior) };
         if (kind === 'station') {
             details.station = { ...outcome, ...snowEvidence(area.areaId, observation?.snowReportedAt, observation?.retrievedAt, observedAt) };
+        } else if (kind === 'observations' && !parts) {
+            // Feed-only inventories and snow measurements have no operating authority.
+            if (row?.terrain) details.terrain = { ...outcome, ...terrainEvidence(row, observedAt) };
+            else details.snow = { ...outcome, ...snowEvidence(area.areaId, row?.snowReportedAt ?? row?.reportedAt, row?.retrievedAt, observedAt) };
         } else if (kind === 'resort') {
-            details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt) };
+            const data = nordic.get(area.areaId);
+            const reportedOn = observation?.reportedOn;
+            const cached = selection?.state.nordic[area.areaId];
+            const accepted = data && poll === 'accepted' && reportedOn && reportedOn === incoming?.reportedOn &&
+                observation.status === incoming.status;
+            if (accepted && selection) selection.state.nordic[area.areaId] = { reportedOn, data };
+            details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt),
+                nordic: accepted ? data : cached?.reportedOn === reportedOn ? cached?.data : undefined };
         }
         if (kind === 'resort' && poll) {
             resortReportPolls.attempted++;

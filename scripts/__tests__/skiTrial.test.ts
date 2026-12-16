@@ -68,14 +68,16 @@ describe('scheduled collection audit', () => {
             }
             const result = await monitorTrial(join(root, 'days'), day, 1);
             expect(result.gaps).toBe(0);
+            // Old 30-area journal entries cannot reconstruct the other 568 areas.
+            expect(result.catalogGaps).toBe(568 * 3);
             expect(result.windows[1]).toMatchObject({ confirmed: 2, skiing: 1, closed: 1, gaps: 0 });
             expect(result.windows[1].rows[2]).toMatchObject({ state: 'failed', failure: 'HTTP 503' });
-            expect(result.hostedConfigured).toBe(12);
+            expect(result.hostedConfigured).toBe(11);
             expect(result.target).toBe(15);
             const path = join(root, 'summary.md');
             await writeTrialSummary(path, result);
             expect(warnings).toHaveBeenCalledWith(expect.stringContaining('2/30'));
-            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('12/30'));
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('11/30'));
             expect(await readFile(path, 'utf8')).toContain('| 11 | 2/30 | 1 | 1 |');
         } finally {
             warnings.mockRestore();

@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { hasSnowDepth, reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
+import type { NordicEvidence } from './conditions-diagnostics.ts';
 import { readConditionsPage } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
@@ -10,18 +11,22 @@ const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
 
 export const operatorSnowAreas = [
     { areaId: 'big-white-ski-resort', name: 'Big White Ski Resort' },
-    { areaId: 'castle-mountain-resort', name: 'Castle Mountain Resort' },
+    { areaId: 'castle-mountain-resort', name: 'Castle Mountain Resort', snowOnly: true },
     { areaId: 'lost-trail', name: 'Lost Trail Ski Area' },
     { areaId: 'brundage-mountain-resort', name: 'Brundage Mountain Resort' },
     { areaId: 'jay-peak-resort', name: 'Jay Peak Resort', sourceUrl: 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' },
     { areaId: 'red-lodge-mountain', name: 'Red Lodge Mountain' },
     { areaId: 'mount-washington-alpine-resort', name: 'Mount Washington Alpine Resort' },
     { areaId: '49-north-mountain-resort', name: '49° North Mountain Resort' },
+    { areaId: 'verbier', name: 'Verbier 4Vallées', sector: 'Verbier' },
+    { areaId: 'la-tzoumaz', name: 'La Tzoumaz 4Vallées', sector: 'La Tzoumaz' },
+    { areaId: 'great-glen-trails-outdoor-center', name: 'Great Glen Trails' },
+    { areaId: 'garnet-hill-xc', name: 'Garnet Hill' },
     { areaId: 'loveland-ski-area', name: 'Loveland Ski Area' },
 ] as const;
 type OperatorArea = typeof operatorSnowAreas[number];
 type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'acres' | 'status' | 'terrain'>;
-type DatedObservation = { reportedAt?: string | null; reportedOn?: string; snowReportedAt?: string; observation: Observation };
+type DatedObservation = { nordic?: NordicEvidence; reportedAt?: string | null; reportedOn?: string; snowReportedAt?: string; observation: Observation };
 type SnowLocation = NonNullable<ResortReport['snowByLocation']>[number];
 const months = 'January February March April May June July August September October November December'.split(' ');
 
@@ -363,7 +368,80 @@ function loveland(document: Document, timeZone: string): DatedObservation {
         observation: { lifts, trails, acres, status: winterStatus(lifts, trails) } };
 }
 
-const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
+// This page also lists facilities in other villages. A valley total cannot
+// establish service in any one of them. Exclude the village transport gondola.
+function fourVallees(document: Document, zone: string, sector: string): DatedObservation {
+    function section(title: string, lift: boolean) {
+        const header = only(selectAll(document, 'h2.facility-item__title').filter(el => clean(el) === title));
+        const panel = header?.closest('button')?.nextElementSibling;
+        if (!panel || panel.id !== header?.closest('button')?.getAttribute('aria-controls')) throw Error('Missing 4 Vallées sector');
+        const match = /^Mise à jour (\d\d)\.(\d\d)\.(\d{4}) (\d\d:\d\d)$/.exec(clean(only(selectAll(panel, '.text-grey.text-end.small'))));
+        const time = match && drivingLocalTime(`${match[3]}-${match[2]}-${match[1]}T${match[4]}`, zone);
+        if (!time) throw Error('Invalid 4 Vallées report time');
+        const rows = selectAll(panel, 'section.facility-item');
+        if (!rows.length) throw Error('Missing 4 Vallées facilities');
+        const open = rows.filter(el => {
+            const status = clean(only(selectAll(el, '.facility-item__status-text')));
+            if (!status) throw Error('Missing 4 Vallées facility state');
+            const kind = clean(el.querySelector('.facility-item__subtitle'));
+            return status === 'ouvert' && (!lift || /^(?:Télésiège|Téléski|Télémixte)\b/u.test(kind));
+        });
+        return { time, active: open.length > 0 };
+    }
+    const lifts = section('Installations ' + sector, true);
+    const trails = section('Pistes ' + sector, false);
+    if (lifts.time !== trails.time) throw Error('Inconsistent 4 Vallées report time');
+    return { reportedAt: lifts.time, observation: { status: lifts.active && trails.active ? 'limited' : 'unknown' } };
+}
+
+// Classic and skate distances can overlap. Never add them or count snowshoe paths.
+function greatGlen(document: Document): DatedObservation {
+    const title = only(selectAll(document, 'h1').filter(node => clean(node) === 'SNOW REPORT'));
+    const text = clean(title?.parentElement?.nextElementSibling?.querySelector('p'));
+    const date = /^(\w+) (\d{1,2}), (\d{4})$/.exec(text);
+    const block = only(selectAll(document, 'h3').filter(el => clean(el) === 'TRAILS STATUS'))?.closest('table');
+    if (!date || !block) throw Error('Missing Great Glen report date or table');
+    const values = selectAll(block, 'td').map(clean);
+    const value = (pattern: RegExp) => only(values.flatMap(row => pattern.exec(row)?.[1] ?? []));
+    const openPercent = Number(value(/^Total Open (\d+)%$/));
+    const trackedKm = Number(value(/^Tracked (\d+(?:\.\d+)?) km$/i));
+    const skateKm = Number(value(/^Skate (\d+(?:\.\d+)?) km$/i));
+    const grooming = value(/^Grooming \(24 hrs\) (Yes|No)$/i);
+    if (!grooming || ![openPercent, trackedKm, skateKm].every(Number.isFinite) || openPercent > 100) {
+        throw Error('Invalid Great Glen trail report');
+    }
+    const month = months.indexOf(date[1]) + 1;
+    return {
+        reportedOn: `${date[3]}-${String(month).padStart(2, '0')}-${date[2].padStart(2, '0')}`,
+        nordic: { openPercent, trackedKm, skateKm, groomedLast24h: grooming.toLowerCase() === 'yes' },
+        observation: { status: openPercent && (trackedKm || skateKm) ? 'limited' : 'unknown' },
+    };
+}
+
+function garnetHill(document: Document): DatedObservation {
+    const block = only(selectAll(document, '.conditionswrap'));
+    if (!block || clean(document.querySelector('h1')) !== 'Current Garnet Hill Ski Conditions') throw Error('Missing Garnet Hill report');
+    const values = selectAll(block, '.conditionstext, .conditionsboxbottom').map(clean);
+    const match = (pattern: RegExp) => only(values.flatMap(text => pattern.exec(text)?.[1] ?? []));
+    const day = match(/^Updated (\d{1,2}\/\d{1,2}\/\d\d)$/);
+    const openKm = Number(match(/^(\d+(?:\.\d+)?) KM\s*Total KM Open$/));
+    const trackedKm = Number(match(/^(\d+(?:\.\d+)?) KM\s*Classic KM Open$/));
+    const skateKm = Number(match(/^KM Skating Open (\d+(?:\.\d+)?)$/));
+    const trails = Number(match(/^Trails Open (\d+)$/));
+    if (!day || ![openKm, trackedKm, skateKm, trails].every(Number.isFinite)) throw Error('Missing Nordic report date or distance');
+    const [month, date, year] = day.split('/');
+    const closed = clean(block.nextElementSibling?.querySelector('p')) === 'Ski trails are closed for the season.';
+    const skiing = openKm && trails && (trackedKm || skateKm);
+    return {
+        reportedOn: `20${year}-${month.padStart(2, '0')}-${date.padStart(2, '0')}`,
+        nordic: { openKm, trackedKm, skateKm },
+        observation: { trails: { open: trails }, status: closed && !openKm && !trails && !trackedKm && !skateKm
+            ? 'season-closed' : !closed && skiing ? 'limited' : 'unknown' },
+    };
+}
+
+const parsers: Record<Exclude<OperatorArea, { sector: string }>['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
+    'great-glen-trails-outdoor-center': greatGlen, 'garnet-hill-xc': garnetHill,
     'loveland-ski-area': loveland, 'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
     'brundage-mountain-resort': brundage, 'jay-peak-resort': jayPeak, 'red-lodge-mountain': redLodge,
     'mount-washington-alpine-resort': mountWashington, '49-north-mountain-resort': fortyNineNorth,
@@ -372,28 +450,42 @@ const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: str
 export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZone: string, url: string, retrievedAt: string) {
     const { window } = new JSDOM(html);
     try {
-        const parsed = parsers[area.areaId](window.document, timeZone, retrievedAt);
+        const parsed = 'sector' in area ? fourVallees(window.document, timeZone, area.sector)
+            : parsers[area.areaId](window.document, timeZone, retrievedAt);
         const { observation, snowReportedAt } = parsed;
         const reportedAt = parsed.reportedAt ?? undefined;
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
         const hasSnow = Boolean(observation.snowByLocation?.length);
-        const hasOperations = area.areaId === 'loveland-ski-area' ||
+        const hasOperations = parsed.nordic || 'sector' in area || area.areaId === 'loveland-ski-area' ||
             (area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown');
         if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
         const validThrough = !reportedAt && reportedOn === today
             ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;
         const source = { name: area.name, url, exportable: false };
-        return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
+        const report = reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
             ...observation, areaId: area.areaId, source,
             retrievedAt, reportedAt, reportedOn, validThrough, snowReportedOn: hasSnow ? reportedOn : undefined, snowReportedAt,
             snowByLocation: hasSnow ? observation.snowByLocation : undefined,
             snowfallHours: observation.snowfallCm === undefined ? undefined : 24,
             terrain: observation.terrain && { ...observation.terrain, source, retrievedAt },
         }] }).reports[0];
+        return parsed.nordic ? { ...report, nordic: parsed.nordic } : report;
     } finally {
         window.close();
     }
+}
+
+// Both areas use the same operator page. A malformed panel must not discard its sibling.
+export function sharedSectorReports() {
+    const pages = new Map<string, Promise<{ html: string; retrievedAt: string }>>();
+    return async (area: Extract<OperatorArea, { sector: string }>, zone: string, url: string) => {
+        const page = pages.get(url) ?? readConditionsPage(url, '4 Vallées', 1024 * 1024, html =>
+            ({ html, retrievedAt: new Date().toISOString() }), 'fr');
+        pages.set(url, page);
+        const { html, retrievedAt } = await page;
+        return parseOperatorSnowReport(html, area, zone, url, retrievedAt);
+    };
 }
 
 export async function fetchOperatorSnowReport(area: OperatorArea, timeZone: string, url: string) {

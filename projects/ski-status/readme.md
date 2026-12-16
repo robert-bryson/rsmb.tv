@@ -749,21 +749,47 @@ Verify each feed's terms for storage, display, and export. Limit automatic OpenS
 [Daily Ski Coverage](../../.github/workflows/ski-coverage.yml) runs at 02:43 UTC after all three local windows.
 The hourly job reads published snapshots and collection artifacts. The Lambda job reads private, dated audit files.
 Neither check can publish reports.
-The [fixed cohort](scripts/daily-coverage.ts) has ten Epic, ten Ikon and ten Indy resorts from the [December 15 review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md).
+Both jobs check all 598 areas at 08:00, 11:00 and 17:00 local time. This gives 1,794 checks per complete day.
+The checks use existing data. They do not send requests to ski areas.
+The first window can fall on the previous UTC date in New Zealand. The last window can fall on the next UTC date in Alaska.
 
-**The hosted collector cannot yet meet the target.** It has a direct or regional source for at most 12 of the 30 resorts.
-Some sources supply only snow or terrain. A source can also return a stale or incomplete report.
-Both jobs count skiing and confirmed closures separately. They warn if fewer than 15 resorts have a current status at 11 a.m.
-They also warn if the configured hosted sources cannot reach 15. Check hosted results separately from the [personal trial](#scheduled-collection-and-private-trial).
+Keep the [fixed benchmark](scripts/coverage-registry.ts) of ten Epic, ten Ikon and ten Indy resorts from the [December 15 review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md).
+Both jobs count skiing and confirmed closures separately. They warn if fewer than 15 of these 30 resorts have a current status at 11:00.
+**Keep the hosted switch on hold.** Only 11 benchmark resorts have a hosted operating source by default.
+A report can be stale, incomplete or inconclusive. Snow measurements, undated terrain and links cannot confirm skiing.
+
+Run the [source inventory](scripts/source-inventory.ts) offline. The output includes provider names, shared report sites, candidate IDs and the next check for each area.
+
+```bash
+npm run ski:sources -- --output .cache/ski-sources.json
+```
+
+| Service | Areas | Personal sources | Default hosted sources | No operating source |
+| --- | ---: | ---: | ---: | ---: |
+| Downhill | 534 | 430 | 71 | 104 |
+| Nordic | 52 | 2 | 2 | 50 |
+| Indoor and dry slopes | 4 | 0 | 0 | 4 |
+| Heli and cat departures | 5 | 0 | 0 | 5 |
+| Area access | 3 | 0 | 0 | 3 |
+| **Catalog** | **598** | **432** | **73** | **166** |
+
+These counts show configured areas. Use `catalog[].current` for confirmed statuses at a cutoff.
+Each `catalog` window includes a row per area, totals by service and an `inSeason` group for downhill areas.
+Use recorded opening and closing dates first. Fill missing boundaries with dates from the same season plan.
+If a complete date range is unavailable, use the typical opening and closing months.
+A calendar can place an area in the comparison group. It cannot set an operating status.
+The 11:00 goal is 85% of that group. Check `unknownSeason` before you interpret the result.
+For December 15, 143 downhill areas qualified, 28 were outside their window and 363 lacked a complete window.
+Keep the full downhill count visible. Compare hosted results separately from the [personal trial](#scheduled-collection-and-private-trial).
 
 Run the hourly comparison for the latest completed local day.
 
 ```bash
-node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts --output .cache/ski-coverage.json
+npm run ski:coverage -- --output .cache/ski-coverage.json
 ```
 
 For a replay, add `--date YYYY-MM-DD`. To read a local archive, add `--directory PATH` with the manifest chain and its report snapshots.
-Use `--diagnostics PATH` for a directory of collection JSON files.
+For personal snapshots, use `--personal --directory .cache/ski-status`. Use `--diagnostics PATH` for a directory of collection JSON files.
 Match each file to an exact publication time in the verified manifest history.
 Ignore older files that contain only provider totals. An unreadable file produces a warning.
 The reader verifies each linked manifest and each report snapshot it uses. It follows up to 2,432 publications. The five-minute monitor uses date folders to avoid walking this chain.
@@ -776,6 +802,41 @@ A failed poll can coexist with a current retained report. Missing diagnostics le
 Check `lastAcceptedAt` for the last successful poll. Check `lastVerifiedDay` and `lastVerifiedCounts` for the last confirmed status.
 These values can come from different polls. Use `reason` to check why a fresh report is inconclusive.
 Compare seven complete days before drawing conclusions about a new provider.
+
+### Direct operating reports
+
+- The [Chamonix reader](scripts/chamonix-source.ts) checks Balme, Grands Montets and Brévent.
+  Match the sector ID. Require an open sector, a running ski lift and an open downhill run with local-day timestamps.
+  The older of the two confirmations sets the report time. Brévent alone can confirm limited skiing for Brévent–Flégère.
+- The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
+  Match the lift and trail panels and their update times for each sector. Exclude transport gondolas.
+- The [Mt. Bachelor reader](scripts/bachelor-source.ts) requires matching bulletin times and an explicit statement about alpine service or a full-day closure.
+  Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
+- For Great Glen and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
+  A grooming update alone cannot confirm skiing. Only an explicit closure can confirm a season end.
+  Keep the distances separate because the routes can overlap. The private audit and personal status command show the distances.
+  The public v1 report includes the daily status. A date-only confirmation expires at local midnight.
+
+### Optional Mountain News reports
+
+The [partner reader](scripts/regional-reports.ts) is off by default. The [API](https://partner.docs.onthesnow.com/api-reference/ski-resort-snowreport-api) requires a server-side key.
+The inventory lists 358 candidate IDs, including 19 benchmark resorts without a hosted operating source.
+Check the account coverage and resort IDs before a rollout. A candidate match does not guarantee a usable report.
+
+1. Set `SKI_MOUNTAIN_NEWS_API_KEY` through the collector's secret configuration. Keep it out of browser variables, files and command arguments.
+2. Set `SKI_MOUNTAIN_NEWS_AREAS` to a comma-separated list of catalog IDs. Start with one verified resort such as `vail-mountain` after you confirm the provider ID.
+3. Test the hosted configuration in a separate local directory. Keep the same private journal between runs.
+   Use `node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --tick --directory .cache/ski-hosted-pilot`.
+   For S3 publication, supply a separate `--state-bucket`. Use one writer per account.
+4. Compare timestamps, service and closures with the operator for seven complete days. Expand the list only after these checks.
+   The value `all` selects all eligible candidates. It excludes direct operating sources and link-only areas.
+   Remove the area list to stop partner requests. Personal collection uses the existing regional pages.
+
+The reader checks the returned resort ID and report time. It rejects conflicting clocks and impossible totals.
+An open flag requires both working lifts and open terrain. Weekend schedules and missing reports stay unknown.
+The collector staggers three checks per resort per local day. It selects at most 24 partner requests per tick.
+The 358 candidates would use 1,074 scheduled requests per day before retries. The private journal limits attempts to 1,200 per rolling 24 hours.
+HTTP 401 or 403 suspends all partner paths. HTTP 429 delays the group. Check the [account limits](https://partner.docs.onthesnow.com/faqs) before activation.
 
 ### Regional operating reports
 
@@ -833,7 +894,9 @@ The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-r
 | Other Report Pal feeds and Open Data Hub terrain | Every 30 minutes | Every two hours |
 | Open Data Hub snow reports | Hourly | Every six hours |
 | Lake Louise, Banff Sunshine and Fernie | 14 local windows | Wait for the next window |
-| HTML bulletins, including Loveland | Four daily windows | Wait for the next window |
+| Downhill operator pages, Chamonix and Mt. Bachelor | Four daily windows | Wait for the next window |
+| Great Glen and Garnet Hill | Three daily windows | Wait for the next window |
+| Mountain News, if enabled | Three staggered local windows | Wait for the next window |
 | OnTheSnow and Vail in personal mode | Three daily windows | Wait for the next window |
 | SNOLIO | One bulk check ten minutes after each of its nine JST slots | Wait for the next window |
 | SNOTEL | One hourly request for seven stations | Same |
@@ -845,19 +908,23 @@ The trial and `npm run ski:status` use the same lock, private state and local ma
 Keep the private directory `.cache/ski-status/.collector/local/` out of public hosting. It contains compressed state, UTC day folders and the daily `trial.json` report.
 
 Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-status/.collector/local/audit.json` to audit one completed day.
-Omit `--days` for seven days. The audit checks 30 resorts at 08:00, 11:00 and 17:00 local time.
+Omit `--days` for seven days. The audit uses the [catalog windows](#daily-coverage).
+The collector saves all 30 benchmark areas on every tick. It saves the other areas during the 15 minutes before each local cutoff.
+Older journals retain their benchmark results. They show gaps for areas that the old collector did not record.
 Use the last sample available at each cutoff. A sample more than 15 minutes old leaves a gap.
 An on-time sample can still have an unknown status. Check `state`, `poll` and `failure` for each resort.
 The command saves the result before it reports a gap.
 
 | Field | Meaning |
 | --- | --- |
-| `hostedConfigured` | Number of priority resorts with a configured hosted source. This is an upper limit. |
+| `hostedConfigured` | Number of benchmark resorts with a configured hosted source. Personal runs use the default hosted count. |
+| `gaps` and `catalogGaps` | Missing benchmark observations and missing catalog observations. The catalog count includes the benchmark. |
+| `catalog[].byService` | Counts for downhill, Nordic, facility, departure and access reports. |
 | `reportsReadySeconds` | Time from the start of collection until the operating reports are available. |
 | `sourceAgeMinutes` | Age of a timed, confirmed report at the local cutoff. |
 | `incidents` | First observation of each closure or hold absent from the hourly comparison. Repeated samples count once. |
 
-The audit compares **every** sample with the last sample available at minute 23 of the hour.
+For the 30 benchmark resorts, the audit compares **every** sample with the last sample available at minute 23 of the hour.
 It skips the comparison if the hourly sample is missing or more than 15 minutes old at minute 23.
 An hourly check can detect an interruption later. Neither schedule can detect a change that the source omitted.
 Compare slower feeds with earlier hourly records. Check incidents against dated operator bulletins before you change the schedule.

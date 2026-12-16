@@ -28,6 +28,9 @@ const directory = options.directory ?? skiConditionsDirectory(rockiesPilot ?? fa
 const scope = rockiesPilot ? 'rockies' : options.status ? 'local' : 'hosted';
 const privateBucket = options['state-bucket'];
 if (privateBucket && (!options.bucket || options.bucket === privateBucket)) throw Error('Use a separate private state bucket');
+if (options.bucket && !privateBucket && process.env.SKI_MOUNTAIN_NEWS_AREAS?.trim()) {
+    throw Error('Use --state-bucket to persist Mountain News request limits across hosted runs');
+}
 const forecastPoints = conditionsForecastPoints(rockiesPilot);
 const catalogRevision = await conditionsCatalogRevision(forecastPoints);
 

@@ -34,6 +34,7 @@ const terrainReport = z.strictObject({
     retrievedAt: isoTime.optional(),
     items: z.array(terrainItem).min(1).refine(items => new Set(items.map(({ id }) => id)).size === items.length, 'Use unique terrain IDs'),
 });
+const nordicAreas = new Set(skiAreas.filter(area => area.skiing === 'cross-country').map(area => area.id));
 const areaTimeZones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
 const snowDepthFields = {
@@ -260,7 +261,9 @@ function selectOperations(previous: ResortReport, next: ResortReport, now: numbe
         const sameDatedSkiDay = previous.reportedOn && previous.reportedOn === next.reportedOn &&
             !previous.reportedAt && !next.reportedAt && previous.validThrough && next.validThrough;
         const hasOperatingCounts = [newest.lifts, newest.trails, newest.acres].some(counts => counts?.open !== undefined);
-        const checkedOperations = (previous.reportedAt && next.reportedAt) || (sameDatedSkiDay && hasOperatingCounts);
+        // A Nordic bulletin can withdraw ski service using open distance or a percentage alone.
+        const checkedOperations = (previous.reportedAt && next.reportedAt) ||
+            (sameDatedSkiDay && (hasOperatingCounts || nordicAreas.has(newest.areaId)));
         // A new publication may withdraw operating authority from the same source.
         const correction = tied && Date.parse(previous.retrievedAt) !== Date.parse(next.retrievedAt)
             && withdrawsService(newest);

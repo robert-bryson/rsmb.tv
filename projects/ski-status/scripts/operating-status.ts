@@ -17,9 +17,12 @@ export function formatOperatingStatus(reports: readonly ResortReport[], checkedA
         const time = report.reportedAt ? localReportTime(report.reportedAt, area) : report.reportedOn;
         const location = [area.country, area.region].filter(Boolean).join('-');
         const service = liftService(report, now);
-        const lifts = service?.recentOpen === undefined ? 'Lift service unverified'
+        const nordic = poll?.nordic;
+        const detail = area.skiing === 'cross-country'
+            ? nordic ? `Nordic · ${nordic.trackedKm} km classic · ${nordic.skateKm} km skating` : 'Nordic trails'
+            : service?.recentOpen === undefined ? 'Lift service unverified'
             : `${service.recentOpen} open, ${service.scheduled} scheduled, ${service.held} on hold at ${localReportTime(service.asOf, area)}`;
-        return [{ skiing: isSkiingStatus(status), location, name: area.name, status: statusLabels[status], time, source, lifts }];
+        return [{ skiing: isSkiingStatus(status), location, name: area.name, status: statusLabels[status], time, source, detail }];
     });
     current.sort((a, b) => Number(b.skiing) - Number(a.skiing) || a.location.localeCompare(b.location) || a.name.localeCompare(b.name));
     const skiing = current.filter(row => row.skiing).length;
@@ -27,7 +30,7 @@ export function formatOperatingStatus(reports: readonly ResortReport[], checkedA
         `${current.length} of ${skiAreas.length} ski areas with a current report at ${checkedAt}`,
         `${skiing} skiing today · ${current.length - skiing} closed · ${skiAreas.length - current.length} unconfirmed`,
         'Status covers the local ski day. Individual lifts can be idle or on hold.',
-        '', 'Status\tRegion\tSki area\tReported (local)\tSource\tLift report (last hour)',
-        ...current.map(row => [row.status, row.location, row.name, row.time, row.source, row.lifts].join('\t')),
+        '', 'Status\tRegion\tSki area\tReported (local)\tSource\tLift report (last hour) or Nordic distances',
+        ...current.map(row => [row.status, row.location, row.name, row.time, row.source, row.detail].join('\t')),
     ].join('\n');
 }

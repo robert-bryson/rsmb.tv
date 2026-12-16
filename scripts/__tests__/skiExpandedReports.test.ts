@@ -1,0 +1,156 @@
+// @vitest-environment node
+import { describe, expect, it, vi } from 'vitest';
+import { bachelorReport } from '../../projects/ski-status/scripts/bachelor-source';
+import { chamonixAreas, chamonixReport } from '../../projects/ski-status/scripts/chamonix-source';
+import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
+import { coverageSample } from '../../projects/ski-status/scripts/collection-run';
+import { collectorState, selectWork } from '../../projects/ski-status/scripts/collection-schedule';
+import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
+import { formatOperatingStatus } from '../../projects/ski-status/scripts/operating-status';
+import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
+import { mergeResortReports, reportSnapshotSchema, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { memoryStore } from './skiCollectorFixtures';
+
+const retrievedAt = '2026-12-16T15:56:00Z';
+const url = 'https://example.com/conditions';
+const greatGlen = 'great-glen-trails-outdoor-center';
+const garnet = 'garnet-hill-xc';
+
+function operator(areaId: string, html: string, at = retrievedAt) {
+    const target = operatorSnowAreas.find(row => row.areaId === areaId)!;
+    return parseOperatorSnowReport(html, target, areaId === 'verbier' ? 'Europe/Zurich' : 'America/New_York', url, at);
+}
+
+function bachelor(bulletin: string) {
+    return "Mt. Bachelor's most recent snow report\nReport title: Snow Report 2026-12-16 07:30:00\n" +
+        'Published Date: 2026-12-16 07:30:00\nWritten Report Information:\n' + bulletin;
+}
+
+function sectorPage(liftType = 'CHAIRLIFT', trailType = 'DOWNHILL_SKIING', operating = true) {
+    const keys = [
+        { sectors: '$1', availability: '$2', generatedAt: '2026-12-16T09:05:00' },
+        { type: 'SectorsQuery', sector: '$3' }, { openingStatus: 'OPEN' },
+        { id: '984', lifts: '$4', trails: '$5' }, ['$6'], ['$7'],
+        { type: 'SKI_LIFT', id: 'chair', liftType, operating, openingStatus: 'OPEN', lastModified: '2026-12-16T08:55:00+01:00' },
+        { type: 'TRAIL', id: 'run', trailType, operating: true, countInTotals: true, openingStatus: 'OPEN',
+            lastModified: '2026-12-16T08:45:00+01:00' },
+    ];
+    const lines = keys.map((data, index) => index + ':' + JSON.stringify(data)).join('\n') + '\n';
+    return [lines.slice(0, 25), lines.slice(25)].map(chunk =>
+        '<script>self.__next_f.push(' + JSON.stringify([1, chunk]) + ')</script>').join('');
+}
+
+function panel(name: string, kind: string, status = 'ouvert', time = '09:00') {
+    return `<button aria-controls="${kind}"><h2 class="facility-item__title">${name}</h2></button>
+        <section id="${kind}"><span class="text-grey text-end small">Mise à jour 16.12.2026 ${time}</span>
+        <section class="facility-item"><div class="facility-item__subtitle">${kind}</div>
+        <span class="facility-item__status-text">${status}</span></section></section>`;
+}
+
+function glen(percent = 50, tracked = 7.5, skate = 10) {
+    return `<div><h1>SNOW REPORT</h1></div><div><p>December 16, 2026</p></div>
+        <table><tr><td><h3>TRAILS STATUS</h3></td><td>Total Open ${percent}%</td>
+        <td>Tracked ${tracked} km</td><td>Skate ${skate} km</td><td>Grooming (24 hrs) Yes</td></tr></table>`;
+}
+
+function hill(open = 0, trails = 0, note = '') {
+    const rows = ['Updated 12/16/26', `${open} KM Total KM Open`, `${open} KM Classic KM Open`,
+        `KM Skating Open ${open}`, `Trails Open ${trails}`];
+    return '<h1>Current Garnet Hill Ski Conditions</h1><div class="conditionswrap">' +
+        rows.map(row => '<p class="conditionstext">' + row + '</p>').join('') + '</div><div><p>' + note + '</p></div>';
+}
+
+describe('operator-specific downhill evidence', () => {
+    it('requires a matching dated alpine bulletin at Mt. Bachelor', () => {
+        const open = bachelor('Mt. Bachelor is open for downhill skiing today.');
+        expect(bachelorReport(open, retrievedAt)).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T15:30:00.000Z' });
+        expect(bachelorReport(bachelor('The mountain is closed for the day.'), retrievedAt).status).toBe('temporarily-closed');
+        for (const line of ['The Nordic center is open today.', 'Alpine skiing is scheduled to open tomorrow.',
+            'Alpine skiing is open today. Operations are suspended.', '“Downhill skiing is open.”', 'Only the school lift is open.']) {
+            expect(bachelorReport(bachelor(line), retrievedAt).status).toBe('unknown');
+        }
+        expect(() => bachelorReport(open.replace('07:30', '06:30'), retrievedAt)).toThrow(/date/);
+        expect(() => bachelorReport(open, '2026-12-16T15:00:00Z')).toThrow();
+    });
+
+    it('resolves only the specified Chamonix sector and dates both parts of the confirmation', () => {
+        const parse = (html: string) => chamonixReport(html, chamonixAreas[0], url, retrievedAt);
+        const row = parse(sectorPage());
+        expect(row).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T07:45:00.000Z' });
+        expect(row.lifts).toBeUndefined();
+        for (const page of [sectorPage('GONDOLA'), sectorPage('CHAIRLIFT', 'HIKING'), sectorPage('CHAIRLIFT', undefined, false),
+            sectorPage().replace('2026-12-16T08:55', '2026-12-15T08:55'), sectorPage().replace('OPEN', 'CLOSED')]) {
+            expect(parse(page).status).toBe('unknown');
+        }
+        expect(() => chamonixReport(sectorPage(), chamonixAreas[1], url, retrievedAt)).toThrow(/wrong resort/);
+        expect(() => parse(sectorPage() + sectorPage())).toThrow(/ambiguous/);
+        expect(() => parse(sectorPage().replace('08:55:', '19:55:'))).toThrow(/Future/);
+        expect(() => parse('<script>alert(1)</script>')).toThrow(/missing/);
+    });
+
+    it('shares the 4 Vallées page and isolates a missing sector without a second request', async () => {
+        const html = panel('Installations La Tzoumaz', 'Télésiège') + panel('Pistes La Tzoumaz', 'Piste');
+        const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(html));
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.parse(retrievedAt) });
+        try {
+            const { areas } = conditionsReportSources('hosted');
+            const sectors = areas.filter(row => row.provider.name === '4 Vallées');
+            const result = await Promise.allSettled(sectors.map(row => row.fetch(undefined, () => {})));
+            expect(fetch).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject([{ status: 'rejected' }, { status: 'fulfilled', value: { areaId: 'la-tzoumaz', status: 'limited' } }]);
+        } finally {
+            fetch.mockRestore();
+            vi.useRealTimers();
+        }
+    });
+
+    it('does not transfer village transport, other sectors or mismatched updates to Verbier', () => {
+        const lifts = panel('Installations Verbier', 'Télésiège');
+        const runs = panel('Pistes Verbier', 'Piste');
+        expect(operator('verbier', lifts + runs)).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T08:00:00.000Z' });
+        expect(operator('verbier', panel('Installations Verbier', 'Télécabine') + runs).status).toBe('unknown');
+        expect(operator('verbier', lifts + panel('Pistes Verbier', 'Piste', 'fermé') + panel('Pistes Val', 'Piste 2')).status).toBe('unknown');
+        expect(() => operator('verbier', lifts + runs.replace('09:00', '10:00'))).toThrow(/Inconsistent/);
+        expect(() => operator('verbier', lifts + runs + runs)).toThrow(/sector/);
+    });
+});
+
+describe('Nordic evidence', () => {
+    it('separates grooming, open distances and explicit closures, including local midnight expiry', () => {
+        expect(operator(greatGlen, glen(0)).status).toBe('unknown');
+        expect(operator(greatGlen, glen(60, 0, 0)).status).toBe('unknown');
+        expect(() => operator(greatGlen, glen(101))).toThrow();
+        expect(() => operator(greatGlen, glen().replace('Skate', 'Snowshoe'))).toThrow();
+        expect(operator(garnet, hill(5, 2))).toMatchObject({ status: 'limited', trails: { open: 2 } });
+        expect(operator(garnet, hill()).status).toBe('unknown');
+        const note = 'Ski trails are closed for the season.';
+        expect(operator(garnet, hill(5, 1, note)).status).toBe('unknown');
+        const row = operator(garnet, hill(0, 0, note));
+        expect(skiDayStatus(row, Date.parse(retrievedAt))).toBe('season-closed');
+        expect(skiDayStatus(row, Date.parse('2026-12-17T05:00:00Z'))).toBe('unknown');
+        const next = operator(greatGlen, glen(0, 0, 0), '2026-12-16T16:00:00Z');
+        expect(mergeResortReports(operator(greatGlen, glen()), next, Date.parse(next.retrievedAt)).status).toBe('unknown');
+    });
+
+    it('keeps distances in private diagnostics on cached ticks without changing the public v1 snapshot', async () => {
+        const { store, files } = memoryStore();
+        const state = collectorState.parse({});
+        const run = (now: number) => publishConditions(store, {
+            areas: [{ areaId: greatGlen }], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+            selection: selectWork(state, now, 'reports'), fetchReport: async () => operator(greatGlen, glen()),
+            reportProvider: () => ({ kind: 'resort', name: 'Operator pages' }), fetchForecasts: async () => [],
+            now: () => now, warn: () => {},
+        });
+        const first = await run(Date.parse(retrievedAt));
+        const body = files.get(first.manifest.reports!)!.toString();
+        expect(body).not.toContain('trackedKm');
+        expect(reportSnapshotSchema.parse(JSON.parse(body)).reports[0].status).toBe('limited');
+        const cached = await run(Date.parse(retrievedAt) + 60_000);
+        const nordic = { openPercent: 50, trackedKm: 7.5, skateKm: 10, groomedLast24h: true };
+        expect(cached.run.byArea[greatGlen]?.resort).toMatchObject({ poll: 'cached', nordic });
+        expect(coverageSample(cached.reports, cached.run, 'local').catalog.find(row => row.areaId === greatGlen)?.nordic).toEqual(nordic);
+        const text = formatOperatingStatus(cached.reports, cached.run.checkedAt, cached.run.byArea);
+        expect(text).toContain('Nordic · 7.5 km classic · 10 km skating');
+        expect(text).not.toContain('Lift service unverified');
+    });
+});
