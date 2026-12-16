@@ -282,14 +282,31 @@ function mountWashington(document: Document, timeZone: string): DatedObservation
         snowByLocation: baseCm === undefined ? undefined : [{ location: snowLocation, baseCm }] } };
 }
 
-function closedOnReportDay(notes: string, day: string) {
-    const gap = /\b(?:we (?:will be|are)|mountain (?:will be|is)) closed\b[^.!?()]{0,60}\(\s*(\d{1,2})\/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*\)/i.exec(notes);
-    if (!gap || /\b(?:open today|reopened|now open)\b/i.test(notes)) return false;
+function northStatus(notes: string, day: string, lifts: { open: number }, trails: { open: number }): ResortReport['status'] {
+    const closures = [...notes.matchAll(/\b(?:we (?:will be|are)|mountain (?:will be|is)) closed\b/gi)];
+    if (!closures.length) return winterStatus(lifts, trails);
+    if (closures.length !== 1 || /\b(?:open today|reopened|now open|we are open)\b/i.test(notes)) return 'unknown';
+
+    // Only the operator's full-day wording can confirm a closure. A date beside
+    // "closed for night skiing" or "closed for tubing" has a different scope.
+    const [closure] = closures;
+    if (!/(?:^|[.!?]\s+)(?:the )?$/i.test(notes.slice(0, closure.index))) return 'unknown';
+    const suffix = notes.slice(closure.index + closure[0].length);
+    const range = /^\s*(?:([a-z]+day) through ([a-z]+day)(?: this week)?\s*)?\(\s*(\d{1,2})\/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*\)(?=$|[,!.])/i.exec(suffix);
+    if (!range) return 'unknown';
+    const [, startDay, endDay, startMonth, startDate, endMonth, endDate] = range;
     const date = (month: string, date: string) => `${day.slice(0, 4)}-${month.padStart(2, '0')}-${date.padStart(2, '0')}`;
-    const from = date(gap[1], gap[2]);
-    const until = date(gap[3], gap[4]);
+    const from = date(startMonth, startDate);
+    const until = date(endMonth, endDate);
     const valid = (value: string) => Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
-    return valid(from) && valid(until) && from <= day && day <= until;
+    if (!valid(from) || !valid(until) || from > until) return 'unknown';
+    if (startDay) {
+        const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' });
+        if (weekday.format(Date.parse(from)).toLowerCase() !== startDay.toLowerCase() ||
+            weekday.format(Date.parse(until)).toLowerCase() !== endDay.toLowerCase()) return 'unknown';
+    }
+    if (day < from || day > until) return winterStatus(lifts, trails);
+    return lifts.open || trails.open ? 'unknown' : 'temporarily-closed';
 }
 
 function fortyNineNorth(document: Document, timeZone: string): DatedObservation {
@@ -308,8 +325,7 @@ function fortyNineNorth(document: Document, timeZone: string): DatedObservation 
     const lifts = count('Chairs Operating');
     const trails = count('No. Trails Open');
     const notes = value(stats, 'Special Notes');
-    const closed = closedOnReportDay(notes, localSkiDate(Date.parse(reportedAt), timeZone));
-    const status = closed ? lifts.open || trails.open ? 'unknown' : 'temporarily-closed' : winterStatus(lifts, trails);
+    const status = northStatus(notes, localSkiDate(Date.parse(reportedAt), timeZone), lifts, trails);
     const snowByLocation = ['Base', 'Summit'].flatMap(location => {
         const row = only(selectAll(stats, '.row').filter(section =>
             clean(section.querySelector('.box > h3')) === location && value(section, '24 Hours')));
@@ -337,13 +353,16 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
         const reportedAt = parsed.reportedAt ?? undefined;
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
-        if (!reportedOn || reportedOn > today || !observation.snowByLocation?.length) throw Error(`${area.name} omitted a dated snow report`);
+        const hasSnow = Boolean(observation.snowByLocation?.length);
+        const hasOperations = area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown';
+        if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
         const validThrough = !reportedAt && reportedOn === today
             ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;
         const source = { name: area.name, url, exportable: false };
         return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
             ...observation, areaId: area.areaId, source,
-            retrievedAt, reportedAt, reportedOn, validThrough, snowReportedOn: reportedOn, snowReportedAt,
+            retrievedAt, reportedAt, reportedOn, validThrough, snowReportedOn: hasSnow ? reportedOn : undefined, snowReportedAt,
+            snowByLocation: hasSnow ? observation.snowByLocation : undefined,
             snowfallHours: observation.snowfallCm === undefined ? undefined : 24,
             terrain: observation.terrain && { ...observation.terrain, source, retrievedAt },
         }] }).reports[0];

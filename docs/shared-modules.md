@@ -68,6 +68,10 @@ Its reader tracking and cancellation rules differ from this cache.
 
 ## Published data contracts
 
+Use [`shared/skiConditionsScope.ts`](../shared/skiConditionsScope.ts) to identify link-only ski reports and mapped forecast locations.
+The collector, the release verifier and the app use the same rules.
+Keep the location label stable. Version 1 readers use the label to distinguish an area estimate from a base forecast.
+
 Use [`shared/temperatureSchemas.ts`](../shared/temperatureSchemas.ts) for temperature payload validation in browser and Node callers.
 It owns record, summary, station-history, and climate-trend schemas and `parseTemperaturePayload`.
 The old feature path re-exports these definitions for compatibility.

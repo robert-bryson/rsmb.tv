@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
+import { mappedForecastLocation } from '../../../shared/skiConditionsScope.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
-import { mappedForecastLocation } from '../../../src/features/ski-status/conditions.ts';
 import { resortPeaks } from '../../../src/features/ski-status/resortPeaks.ts';
 import { digest } from './conditions-publication.ts';
 import { pilotAreas, type ForecastPoint } from './conditions-sources.ts';

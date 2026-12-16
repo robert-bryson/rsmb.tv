@@ -2,7 +2,8 @@
 
 December 15, 2026 · [Candidate `f2f020c`](https://github.com/robert-bryson/rsmb.tv/commit/f2f020c9597f56f4e19d6bb486dd0b262b291de2) · [Draft PR 439](https://github.com/robert-bryson/rsmb.tv/pull/439)
 
-This review describes the baseline before the collector changes. See the [implementation check](#implementation-check) for the later local run.
+The first sections describe the baseline before the collector changes.
+See the [implementation check](#implementation-check) for the first candidate and the [collector review](#collector-review) for the corrections and test results.
 
 **Only six of the 30 priority resorts could produce a current operating status at the baseline revision.**
 Five did so on all five mornings. Lost Trail contributed on three. That gives **28 of 150 resort-days (18.7%)** at 11 a.m. local time.
@@ -231,7 +232,73 @@ The evening candidate check cannot establish an improvement at 11 a.m.
 The [first branch dry run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49715278260) verified 594 forecasts and 16 summits.
 It accepted the same 22 of 23 summaries. Both Vail requests failed at all eight resorts on that runner.
 Vail Mountain returned HTTP 403. The first diagnostics could not classify the other seven responses.
-Review snow and terrain failures in the job summary before you claim hosted Vail coverage.
+The [second dry run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49716237188) tested `212352e`.
+It accepted all eight Vail snow reports and all eight terrain inventories. Northstar's snow was a day old.
+The inventory pages gave no lift observation times. All eight operating statuses stayed unknown.
+That run predates the corrections below. Repeat it on the final branch revision.
+
+## Collector review
+
+The review compared `feature/ski-status` at `212352e` with `origin/main` at `a8e6083`.
+The working tree was clean at the start. The two lists cover different review questions. Some findings overlap.
+
+### Standards
+
+1. The app could show a current lift count from a partial inventory. The [reader](../../src/features/ski-status/conditions.ts) now checks the named count, number open, individual states and observation times.
+2. The [49° North parser](../../projects/ski-status/scripts/operator-snow-source.ts) could treat a closure for one activity as a full closure. It now checks the scope, dates, weekdays and both counts.
+3. A station-only report could keep an old timestamp after a newer reading. The [merge](../../src/features/ski-status/conditions.ts) now advances the station report only when it accepts the new reading.
+4. A terrain change could give old Vail snow a new retrieval time. The [collector](../../projects/ski-status/scripts/vail-source.ts) now keeps the weather source and both snow times together.
+5. A gap in one reporting window hid changes in the other two. The [monitor](../../projects/ski-status/scripts/daily-coverage.ts) now compares each adjacent pair with valid publications.
+6. Retention could hide contradictory counts. The [publisher](../../projects/ski-status/scripts/conditions-publication.ts) now compares incoming counts with the prior report before retention.
+7. The app owned rules that the collector and verifier also needed. All three now use the [shared report and forecast rules](../../shared/skiConditionsScope.ts).
+8. Separate result and failure fields allowed inconsistent combinations. The [poll result type](../../projects/ski-status/scripts/conditions-diagnostics.ts) now requires a failure category for a rejected request.
+
+### Spec
+
+1. **Daily skiing and lift service.** A correction with the same report time could leave an old opening in **Ski today**. A complete timed inventory with only scheduled and unknown lifts now withdraws the earlier confirmation. A partial list cannot confirm current service.
+2. **Dated closures.** Night skiing, tubing, conditional notices and contradictory dates cannot confirm a full closure at 49° North. A missing snow table no longer discards valid operating counts.
+3. **Daily history.** Repeated failures after an early successful poll lost the last confirmed counts. The monitor now checks matched publications before the first window and reports the last accepted poll and verified ski day separately.
+4. **Snow freshness.** Unchanged weather and failed weather requests now preserve the prior snow retrieval time when terrain changes.
+5. **Downhill terrain.** The filter removed two tubing records at Heavenly and 20 records from Kirkwood's cross-country center. It kept downhill runs named **Tube** and **Ricky's Tube**.
+6. **Failure diagnostics.** Schema errors now identify the field when possible. A bad response or cached snapshot no longer puts raw provider text in the warning.
+
+The [monitor command](../../projects/ski-status/scripts/monitor-coverage.ts) also handles a corrupt optional diagnostic file.
+It warns and uses the remaining files. A bad snapshot checksum still stops the check.
+A missing publication window causes a failure after the command saves the report.
+
+### Test coverage
+
+Both runs used Node 24.23.0, npm 12.2.3 and the [same 37 test files](../../projects/ski-status/readme.md#local-checks).
+Both omitted the optional archive test. The full repository run below includes it.
+
+| Measure | `212352e` | After corrections |
+| --- | ---: | ---: |
+| Passing ski-status tests | 560 | 576 |
+| Statements | 75.57% | 76.44% |
+| Branches | 74.32% | 75.16% |
+| Functions | 78.13% | 78.87% |
+| Lines | 77.29% | 78.02% |
+
+With the locally staged assets, all 4,205 Vitest tests and 41 Python tests passed.
+All 202 ski-status browser tests passed in Chromium and WebKit.
+Lint, type checks and the production build passed. The build included 605 runtime files.
+Vite warned about the CSS source map setting and chunks larger than 1,400 kB.
+Browser tests leave physical phone verification open.
+
+### Collection and replay
+
+The local check at 04:31 UTC on December 16 used an empty directory, then reused the cache.
+Both collections accepted 22 of 23 resort summaries. Brundage returned HTTP 403.
+Ten of 598 areas had a current status. The Vail pages supplied 1,781 named records after the exclusions above.
+All eight terrain inventories and snow reports kept their retrieval times on the second poll.
+
+The verifier found 413 current base or pilot forecasts, 181 area estimates and 16 summits.
+The repeat run made no forecast requests. The `origin/main` schemas accepted both manifests and the report and forecast snapshots.
+The catalog checksum was `ba2c8676e41ed9dab00e659bfdcb008b3c5fd3b787550a641a6e6cc0d5db4f46`.
+
+The December 11–15 replay matched all 450 previous checks for resort, window, publication time, status and state.
+The public December 15 check returned 5 of 30 current statuses at 11 a.m. local time. The target is 15.
+These publications used the old collector. Measure seven complete local days after rollout before you assess the new coverage.
 
 ## Evidence and limits
 

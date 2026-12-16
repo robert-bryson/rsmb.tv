@@ -7,10 +7,9 @@ import {
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import {
-    failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type Poll,
+    failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
-import type { TerrainPolls } from './conditions-sources.ts';
 
 type PilotArea = { areaId: string };
 type CollectRows<T, Row> = (areas: readonly T[], previous: ReadonlyMap<string, Row>) => Promise<PromiseSettledResult<Row>[]>;
@@ -51,15 +50,20 @@ async function readSnapshot<T extends { generatedAt: string }>(
 ) {
     if (!file || !updatedAt) return;
     const object = await store.read(file, maxConditionsSnapshotBytes);
+    const invalid = (reason: string) => {
+        warn(`${file}: ${reason}`);
+        return undefined;
+    };
+    if (object && object.body.length > maxConditionsSnapshotBytes) return invalid('Snapshot exceeds the size limit');
+    if (!object || digest(object.body) !== conditionsFileDigest(file)) return invalid('Invalid checksum or missing snapshot');
+    let data: T;
     try {
-        if (object && object.body.length > maxConditionsSnapshotBytes) throw Error('Snapshot exceeds the size limit');
-        if (!object || digest(object.body) !== conditionsFileDigest(file)) throw Error('Invalid checksum or missing snapshot');
-        const data = parse(decodeConditionsJson(object.body));
-        if (Date.parse(data.generatedAt) > Date.parse(updatedAt)) throw Error('Snapshot is newer than its manifest');
-        return { file, data };
+        data = parse(decodeConditionsJson(object.body));
     } catch (error) {
-        warn(`${file}: ${String(error)}`);
+        return invalid(failureCode(error));
     }
+    if (Date.parse(data.generatedAt) > Date.parse(updatedAt)) return invalid('Snapshot is newer than its manifest');
+    return { file, data };
 }
 
 async function updateRows<T extends PilotArea, Row extends PilotArea>(
@@ -89,7 +93,7 @@ async function updateRows<T extends PilotArea, Row extends PilotArea>(
         } else {
             polls.set(areaId, 'rejected');
             reasons.set(areaId, 'wrong area');
-            warn(`${areaId}: Provider returned ${result.value.areaId}`);
+            warn(`${areaId}: Provider returned the wrong area`);
         }
     }
     for (const [reason, affected] of failures) warn(`${affected.join(', ')}: ${reason}`);
@@ -214,14 +218,15 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const details: AreaDiagnostics = byArea[area.areaId] = {};
         const failure = reports.reasons.get(area.areaId);
         const prior = reportsByArea.get(area.areaId);
-        const { summary, row } = retainReport(prior, currentReportsByArea.get(area.areaId), observedAt, Boolean(parts && !parts.snow));
+        const incoming = currentReportsByArea.get(area.areaId);
+        const { summary, row } = retainReport(prior, incoming, observedAt, Boolean(parts && !parts.snow));
         if (row) currentReportsByArea.set(area.areaId, row);
         if (parts) {
             const terrainName = `${name} terrain`;
             const terrainCounts = reportsByProvider.get(terrainName) ?? pollCounts();
-            countPoll(terrainCounts, parts.terrain, row?.terrain, prior?.terrain, false);
+            countPoll(terrainCounts, parts.terrain.poll, row?.terrain, prior?.terrain, false);
             reportsByProvider.set(terrainName, terrainCounts);
-            details.terrain = { provider: name, poll: parts.terrain, failure: parts.terrainFailure,
+            details.terrain = { provider: name, ...parts.terrain,
                 retained: Boolean(row?.terrain && row.terrain === prior?.terrain), ...terrainEvidence(row, observedAt) };
             if (parts.snow) {
                 const snowName = `${name} snow`;
@@ -230,14 +235,16 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
                 const previous = prior?.snowReportedAt && !isStationOnlyReport(prior) ? prior : undefined;
                 const retained = Boolean(snow && previous && snow.snowReportedAt === previous.snowReportedAt &&
                     evidence(snow.baseCm) === evidence(previous.baseCm) && evidence(snow.snowfallCm) === evidence(previous.snowfallCm));
-                countPoll(counts, parts.snow, retained ? previous : snow, previous, false);
+                countPoll(counts, parts.snow.poll, retained ? previous : snow, previous, false);
                 reportsByProvider.set(snowName, counts);
-                details.snow = { provider: name, poll: parts.snow, failure: parts.snowFailure, retained,
-                    ...snowEvidence(area.areaId, snow?.snowReportedAt, snow?.retrievedAt, observedAt) };
+                const receipt = snow?.snowByLocation?.find(reading => reading.location === snow.snowLocation &&
+                    reading.observedAt === snow.snowReportedAt)?.retrievedAt;
+                details.snow = { provider: name, ...parts.snow, retained,
+                    ...snowEvidence(area.areaId, snow?.snowReportedAt, receipt ?? snow?.retrievedAt, observedAt) };
             }
             if (!parts.summary) continue;
         }
-        const poll = parts ? parts.summary : reports.polls.get(area.areaId);
+        const poll = parts?.summary?.poll ?? reports.polls.get(area.areaId);
         const counts = reportsByProvider.get(name) ?? pollCounts();
         // A snapshot can exist solely to carry a station reading or a separate inventory.
         const fallbackOnly = prior && kind === 'resort' && (isStationOnlyReport(prior)
@@ -245,12 +252,12 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const observation = poll === 'rejected' ? (fallbackOnly ? undefined : prior) : summary;
         countPoll(counts, poll, observation, prior, skiDayStatus(observation, observedAt) !== 'unknown');
         reportsByProvider.set(name, counts);
-        const outcome = { provider: name, poll: poll ?? 'rejected', failure: parts?.summaryFailure ?? failure,
+        const outcome = { provider: name, poll: poll ?? 'rejected', failure: parts?.summary?.failure ?? failure,
             retained: Boolean(observation && observation === prior) };
         if (kind === 'station') {
             details.station = { ...outcome, ...snowEvidence(area.areaId, observation?.snowReportedAt, observation?.retrievedAt, observedAt) };
         } else if (kind === 'resort') {
-            details.resort = { ...outcome, ...resortEvidence(observation, prior, observedAt) };
+            details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt) };
         }
         if (kind === 'resort' && poll) {
             resortReportPolls.attempted++;
@@ -264,12 +271,15 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             const station = stationRows.get(areaId);
             const prior = currentReportsByArea.get(areaId);
             const next = station ? withSnowStation(prior, station) : prior;
-            const hadStation = prior?.snowByLocation?.some(row => row.source);
-            countPoll(counts, station ? 'accepted' : 'rejected', station || hadStation ? next : undefined, hadStation ? prior : undefined, false);
-            const reading = next?.snowByLocation?.find(value => value.source?.name === stationReports.provider);
+            const stationReading = (report?: ResortReport) => report?.snowByLocation?.find(row => station
+                ? row.source?.url === station.source.url : row.source?.name === stationReports.provider);
+            const previousReading = stationReading(prior);
+            const reading = stationReading(next);
+            const poll = station ? 'accepted' : 'rejected';
+            countPoll(counts, poll, reading, previousReading, false);
             (byArea[areaId] ??= {}).station = {
-                provider: stationReports.provider, poll: station ? 'accepted' : 'rejected', failure: stations.reasons.get(areaId),
-                retained: Boolean(reading && prior?.snowByLocation?.includes(reading)),
+                provider: stationReports.provider, poll, failure: stations.reasons.get(areaId),
+                retained: Boolean(reading && reading === previousReading),
                 ...snowEvidence(areaId, reading?.observedAt, reading?.retrievedAt, observedAt),
             };
             if (next) currentReportsByArea.set(areaId, next);

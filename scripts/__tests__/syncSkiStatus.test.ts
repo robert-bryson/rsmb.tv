@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { forecastLevel } from '../../shared/skiConditionsScope';
 import { conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
 import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
@@ -14,7 +15,7 @@ import { verifyConditions } from '../../projects/ski-status/scripts/verify-condi
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../src/features/ski-status/conditions-response';
 import { skiAreas } from '../../src/features/ski-status/catalog';
-import { forecastLevel, type BaseForecast, type ConditionsManifest, type ResortReport } from '../../src/features/ski-status/conditions';
+import type { BaseForecast, ConditionsManifest, ResortReport } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-25T12:00:00Z';
 const revision = 'a'.repeat(64);
@@ -346,7 +347,7 @@ describe('ski-status publication', () => {
             ...input, reportProvider: () => ({ name: 'Observations', kind: 'observations' }),
             stationReports: { provider: 'Station', areaIds: [areaId], fetch: offline },
             fetchReport: async (_, __, record) => {
-                record({ snow: 'accepted', terrain: 'rejected', terrainFailure: 'HTTP 503' });
+                record({ snow: { poll: 'accepted' }, terrain: { poll: 'rejected', failure: 'HTTP 503' } });
                 return { areaId, source, retrievedAt, status: 'unknown', baseCm: 80, snowReportedAt: '2026-12-25T11:00:00Z' };
             },
         }));
@@ -372,6 +373,45 @@ describe('ski-status publication', () => {
             lastConfirmed: { reportedAt: retrievedAt, status: 'limited', lifts: { open: 2, total: 4 } },
         });
         expect(result.coverage.recentReports).toBe(0);
+    });
+
+    it('withdraws live service when a same-time correction lists only scheduled and unknown lifts', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const later = '2026-12-25T12:15:00Z';
+        function inventory(time: string, first: 'scheduled' | 'open', second: 'unknown' | 'closed'): ResortReport {
+            return { ...report, retrievedAt: time, status: first === 'open' ? 'limited' : 'unknown',
+                lifts: { open: first === 'open' ? 1 : undefined, total: 2 }, trails: { open: 1 },
+                terrain: { items: [
+                    { id: 'one', name: 'One', kind: 'lift', status: first, updatedAt: retrievedAt },
+                    { id: 'two', name: 'Two', kind: 'lift', status: second, updatedAt: retrievedAt },
+                ] } };
+        }
+        input.fetchReport.mockResolvedValueOnce(inventory(retrievedAt, 'open', 'closed'));
+        await publish(input);
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockResolvedValueOnce(inventory(later, 'scheduled', 'unknown'));
+        const result = await publish(input);
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', status: 'unknown', sameClockConflict: true, reason: 'scheduled only',
+            lifts: { open: 0, scheduled: 1, unknown: 1 }, lastConfirmed: { status: 'limited' },
+        });
+        const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0]).toMatchObject({ status: 'unknown', retrievedAt: later,
+            terrain: { items: [{ status: 'scheduled' }, { status: 'unknown' }] } });
+    });
+
+    it('records contradictory incoming counts even when the last confirmed report is retained', async () => {
+        const input = options();
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockResolvedValueOnce({ ...report, status: 'unknown', retrievedAt: later, lifts: { total: 5 } });
+        const result = await publish(input);
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', retained: true, sameClockConflict: true, status: 'limited',
+            lastConfirmed: { status: 'limited', lifts: { open: 2, total: 4 } },
+        });
     });
 
     it('returns missing and rejected results on a failed first collection', async () => {
@@ -537,6 +577,30 @@ describe('ski-status publication', () => {
         expect(again.manifest.reports).toBe(first.manifest.reports);
         expect(again.run.reports.Operator).toMatchObject({ rejected: 2, changed: 0, retained: 0 });
         expect(again.run.reports.Station).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+    });
+
+    it('advances a station-only fallback to the latest reading without moving the clock backward', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        input.fetchReport.mockImplementation(offline);
+        const stationAt = async (at: string, depth: number) => {
+            input.stationReports = { provider: 'Station', areaIds: [areaId], fetch: async () => ({
+                areaId, status: 'unknown', reportedAt: at, snowReportedAt: at, retrievedAt: at,
+                source: { ...source, name: 'Station' }, snowByLocation: [{ location: 'Station', baseCm: depth }],
+            }) };
+            const result = await publish(input);
+            const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+            return { result, row: snapshot.reports[0] };
+        };
+        await stationAt(retrievedAt, 3);
+        const later = '2026-12-25T14:00:00Z';
+        input.now = () => Date.parse(later);
+        const { result, row } = await stationAt(later, 7);
+        expect(row).toMatchObject({ reportedAt: later, snowReportedAt: later, retrievedAt: later,
+            snowByLocation: [{ observedAt: later, baseCm: 7 }] });
+        expect(result.coverage.reportAgesHours[areaId]).toBe(0);
+        expect(result.run.byArea[areaId].resort?.freshness).toBe('missing');
+        expect((await stationAt(retrievedAt, 3)).row).toEqual(row);
     });
 
     it('retains independent station snow and operator status when either source fails', async () => {
@@ -859,6 +923,18 @@ describe('ski-status publication', () => {
         expect(await readFile(join(directory, manifestName), 'utf8')).toBe(oversized);
     });
 
+    it('reports a bad cached snapshot without copying its contents to the job log', async () => {
+        const body = 'private provider response';
+        const file = `reports-${digest(Buffer.from(body))}.json`;
+        await writeFile(join(directory, manifestName), JSON.stringify(manifest({ updatedAt: retrievedAt, reports: file })));
+        await writeFile(join(directory, file), body);
+        const next = options();
+        const recovered = await publish(next);
+        expect(recovered.received.reports).toBe(2);
+        expect(next.warn).toHaveBeenCalledWith(`${file}: malformed response`);
+        expect(JSON.stringify(next.warn.mock.calls)).not.toContain('private');
+    });
+
     it.each(['bad checksum', 'too large'])('refreshes a forecast snapshot with %s outside its normal schedule', async fault => {
         const first = await publish();
         const file = first.manifest.forecasts!;
@@ -991,7 +1067,9 @@ describe('ski conditions provider requests', () => {
         }
         await expect(stationReports!.fetch('heavenly')).rejects.toThrow();
         await expect(stationReports!.fetch('big-sky-resort')).rejects.toThrow();
-        expect(record).toHaveBeenCalledWith({ summary: 'rejected', terrain: 'rejected', summaryFailure: 'HTTP 404', terrainFailure: 'HTTP 404' });
+        expect(record).toHaveBeenCalledWith({
+            summary: { poll: 'rejected', failure: 'HTTP 404' }, terrain: { poll: 'rejected', failure: 'HTTP 404' },
+        });
         expect(requests.map(url => url.hostname + url.pathname)).toEqual([
             'tourism.api.opendatahub.com/v1/Weather/SnowReport', 'tourism.api.opendatahub.com/v1/ODHActivityPoi',
             'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'losttrail.com/snow-report/',
@@ -1158,6 +1236,19 @@ describe('ski conditions provider requests', () => {
         vi.unstubAllGlobals();
     });
 
+    it('keeps a useful schema path and removes provider data from partial failure warnings', async () => {
+        const warn = vi.fn();
+        const record = vi.fn();
+        respond({ Items: [{ ...summary.Items[0], openskilift: '6' }] }, terrain);
+        await fetchOpenDataHubReport(area, undefined, warn, record);
+        expect(warn).toHaveBeenCalledWith('Resort report for alta-badia: invalid field reports.0.lifts');
+        respond(summary, { ...terrain, Items: [{ ...terrain.Items[0], 'Mapping.dss.regionId': 'wrong',
+            Id: 'private-token\n::warning::untrusted text' }] });
+        await fetchOpenDataHubReport(area, undefined, warn, record);
+        expect(JSON.stringify([warn.mock.calls, record.mock.calls])).not.toMatch(/private-token|::warning::/);
+        expect(warn).toHaveBeenLastCalledWith('Terrain source for alta-badia: invalid response');
+    });
+
     it('collects named terrain during a summary outage and preserves previous aggregate provenance', async () => {
         respond(null, terrain);
         const warn = vi.fn();
@@ -1211,7 +1302,7 @@ describe('ski conditions provider requests', () => {
         const result = await fetchOpenDataHubReport(area, undefined, warn);
         expect(result).toMatchObject({ status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } });
         expect(result.lifts).toBeUndefined();
-        expect(warn).toHaveBeenCalledWith(expect.stringContaining('exceeds the size limit'));
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('too large'));
     });
 
     it('limits requests per provider through body reads and releases a slot after a body failure', async () => {
@@ -1262,7 +1353,7 @@ describe('ski conditions provider requests', () => {
         expect(hubCalls()).toHaveLength(6);
         expect(partial).toMatchObject({ status: 'fulfilled', value: { status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } } });
         expect(complete.map(result => result.status)).toEqual(['fulfilled', 'fulfilled']);
-        expect(warn).toHaveBeenCalledWith(expect.stringContaining('Body was interrupted'));
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('network'));
     });
 
     it.each(['HTTP 503', 'timeout'])('releases an Open-Meteo slot after %s', async failure => {

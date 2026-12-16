@@ -2,9 +2,8 @@ import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
-import { failureCode, ProviderResponseError } from './conditions-diagnostics.ts';
+import { pollResult, ProviderResponseError, type TerrainPolls } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
-import type { TerrainPolls } from './conditions-sources.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 // Each ID belongs to one mountain. Shared resort feeds require a mountain-level mapping first.
@@ -68,14 +67,16 @@ export function vailTerrain(html: string, resortId: number, retrievedAt: string)
     }
     for (const lift of feed.Lifts) {
         const id = unique('lift', lift.Id);
-        if (/\b(tubing|parking|transport|highlands gondola|cabriolet)\b/i.test(lift.Name)) continue;
+        if (/\b(tubing|tube lift|parking|transport|highlands gondola|cabriolet)\b/i.test(lift.Name)) continue;
         items.push({ id, kind: 'lift', name: lift.Name, area: lift.Mountain, liftType: lift.Type,
             status: liftStates.get(lift.Status.toLowerCase().replace(/[- ]/g, '')) ?? 'unknown' });
     }
     for (const group of feed.GroomingAreas) {
         for (const trail of group.Trails) {
             const id = unique('trail', trail.Id);
-            if (trail.TrailType !== 'Skiing' || /\b(summer|nordic|uphill|tubing)\b/i.test(group.Name)) continue;
+            // Kirkwood marks the cross-country center as Skiing. "Tube" is also a downhill run at Park City.
+            if (trail.TrailType !== 'Skiing' || /\b(summer|nordic|cross[ -]country|uphill|tubing)\b/i.test(group.Name)
+                || /^(tubing run|uphill access)$/i.test(trail.Name)) continue;
             items.push({ id, kind: 'trail', name: trail.Name, area: group.Name, difficulty: trail.Difficulty,
                 status: trail.IsOpen ? 'open' : 'closed', groomed: trail.IsGroomed ?? undefined });
         }
@@ -130,25 +131,34 @@ export async function fetchVailReport(area: typeof vailAreas[number], previous: 
         page(weatherUrl).then(html => vailSnow(html, weatherUrl, zone, new Date().toISOString())),
         page(url).then(html => vailTerrain(html, area.id, new Date().toISOString())),
     ]);
-    record({
-        snow: weather.status === 'fulfilled' ? 'accepted' : 'rejected',
-        snowFailure: weather.status === 'rejected' ? failureCode(weather.reason) : undefined,
-        terrain: terrain.status === 'fulfilled' ? 'accepted' : 'rejected',
-        terrainFailure: terrain.status === 'rejected' ? failureCode(terrain.reason) : undefined,
-    });
+    record({ snow: pollResult(weather), terrain: pollResult(terrain) });
     if (weather.status === 'rejected' && terrain.status === 'rejected') throw Error('Both Vail sources failed');
     const retrievedAt = new Date().toISOString();
-    const prior = previous?.source.url === weatherUrl ? previous : undefined;
-    const source = { name: 'Vail Resorts', url: weatherUrl, exportable: false };
+    // Older snapshots used the weather page as the source of the entire row.
+    const prior = previous && [url, weatherUrl].includes(previous.source.url) ? previous : undefined;
+    const source = { name: 'Vail Resorts', url, exportable: false };
     const row: ResortReport = { areaId: area.areaId, source, retrievedAt, status: 'unknown' };
     if (weather.status === 'fulfilled' && (!prior?.snowReportedAt || Date.parse(weather.value.snowReportedAt) >= Date.parse(prior.snowReportedAt))) {
         Object.assign(row, weather.value);
     } else if (prior?.snowReportedAt) {
         Object.assign(row, { snowReportedAt: prior.snowReportedAt, baseCm: prior.baseCm, snowfallCm: prior.snowfallCm, snowfallHours: prior.snowfallHours });
     }
+    if (row.snowReportedAt) {
+        // The parent receipt can change with either page. Keep the weather receipt
+        // with its own source so v1 readers can verify it independently.
+        const unchanged = prior && prior.snowReportedAt === row.snowReportedAt &&
+            prior.baseCm === row.baseCm && prior.snowfallCm === row.snowfallCm;
+        const previousSnow = prior?.snowByLocation?.find(reading => reading.source?.url === weatherUrl);
+        row.snowLocation = 'Resort snow report';
+        row.snowByLocation = [{
+            location: row.snowLocation, source: { ...source, url: weatherUrl }, observedAt: row.snowReportedAt,
+            retrievedAt: unchanged ? previousSnow?.retrievedAt ?? prior.retrievedAt : retrievedAt,
+            baseCm: row.baseCm, snow24HoursCm: row.snowfallCm,
+        }];
+    }
     if (terrain.status === 'fulfilled' && (!prior?.feedUpdatedAt || Date.parse(terrain.value.feedUpdatedAt) >= Date.parse(prior.feedUpdatedAt))) {
         row.feedUpdatedAt = terrain.value.feedUpdatedAt;
-        row.terrain = { source: { ...source, url }, retrievedAt, items: terrain.value.items };
+        row.terrain = { source, retrievedAt, items: terrain.value.items };
     } else if (prior?.terrain) {
         row.feedUpdatedAt = prior.feedUpdatedAt;
         row.terrain = prior.terrain;

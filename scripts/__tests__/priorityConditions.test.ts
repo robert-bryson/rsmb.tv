@@ -49,6 +49,30 @@ describe('priority resort reports', () => {
         expect(report(change)).toMatchObject({ status: 'unknown', snowfallCm: 0 });
     });
 
+    it('keeps partial and contradictory closure notices out of the confirmed lists at 49° North', () => {
+        const notes = (text: string) => html.replace(/<h5>.*?<\/h5>/, '<h5>' + text + '</h5>');
+        for (const message of [
+            'We are closed for night skiing (12/14-12/17), but day skiing starts at 9.',
+            'We will be closed for tubing (12/14-12/17).',
+            'We are closed (12/14-12/17). We are open today.',
+            'We are closed (12/14-12/32).',
+            'If we are closed (12/14-12/17), tickets remain valid.',
+            'We are closed (12/14-12/17) for night skiing only.',
+            'We are closed Tuesday through Friday (12/14-12/17).',
+        ]) expect(parse(notes(message)).status).toBe('unknown');
+        expect(parse(notes('We are closed today due to high winds.').replaceAll('>0<', '>1<')).status).toBe('unknown');
+        expect(parse(notes('The mountain is closed (12/14-12/17).')).status).toBe('temporarily-closed');
+        expect(parse(notes('We will be closed (12/18-12/19).').replaceAll('>0<', '>1<')).status).toBe('limited');
+    });
+
+    it('keeps dated operations when the 49° North snow table is blank', () => {
+        const row = parse(html.replace('2"', '--'));
+        expect(row.status).toBe('temporarily-closed');
+        expect(row.snowByLocation).toBeUndefined();
+        expect(row.snowReportedOn).toBeUndefined();
+        expect(row.snowfallCm).toBeUndefined();
+    });
+
     it('uses dated closure notes at 49° North through local midnight only', () => {
         const row = parse(html);
         expect(row).toMatchObject({ reportedAt: '2026-12-15T15:33:00.000Z', status: 'temporarily-closed', snowfallCm: 5.08 });

@@ -1,5 +1,10 @@
 // @vitest-environment node
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
+import { withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { vailSnow, vailTerrain } from '../../projects/ski-status/scripts/vail-source';
 import { liftService, skiDayStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
@@ -39,6 +44,20 @@ describe('Vail mountain pages', () => {
         expect(() => vailTerrain(inventory({ Date: '2026-12-16T04:00:00Z' }), 15, now)).toThrow();
     });
 
+    it('excludes tubing and cross-country groups even when the feed classifies them as skiing', () => {
+        const html = inventory({
+            Lifts: [lift, { ...lift, Id: 2853, Name: 'Tube Lift', Status: 'Scheduled' }],
+            GroomingAreas: [
+                { Name: 'Top of Gondola', Trails: [{ ...trail, Id: 12664, Name: 'Tubing Run' }] },
+                { Name: 'Cross Country Center', Trails: [
+                    { ...trail, Id: 13056, Name: 'Uphill Access' }, { ...trail, Id: 2, Name: 'Schneider-Barn Loop-.5km' },
+                ] },
+                { Name: 'Sun Down Bowl', Trails: [{ ...trail, Name: "Ricky's Tube" }, { ...trail, Id: 3, Name: 'Tube' }] },
+            ],
+        });
+        expect(vailTerrain(html, 15, now).items.map(item => item.name)).toEqual(['Chair', "Ricky's Tube", 'Tube']);
+    });
+
     it('accepts compact script assignments and diagnoses substitute pages without recording their text', async () => {
         const compact = (html: string) => html.replace(/\n\s*/g, '');
         expect(vailTerrain(compact(inventory()), 15, now).items).toHaveLength(3);
@@ -49,7 +68,8 @@ describe('Vail mountain pages', () => {
             ? '<title>Access Denied</title><p>private request id</p>' : '<script>otherContent()</script>'));
         await expect(area.fetch(undefined, record)).rejects.toThrow();
         expect(record).toHaveBeenCalledWith(expect.objectContaining({
-            snowFailure: 'access denied page', terrainFailure: 'missing terrain data (31 bytes)',
+            snow: { poll: 'rejected', failure: 'access denied page' },
+            terrain: { poll: 'rejected', failure: 'missing terrain data (31 bytes)' },
         }));
         expect(JSON.stringify(record.mock.calls)).not.toContain('private');
     });
@@ -66,6 +86,45 @@ describe('Vail mountain pages', () => {
         expect(() => vailSnow(snow().replace('MST', 'PST'), url, 'America/Denver', now)).toThrow();
         expect(() => vailSnow(snow().replace('MST', 'PDT'), url, 'America/Denver', now)).toThrow();
         expect(() => vailSnow(snow().replace('2026', '2027'), url, 'America/Denver', now)).toThrow();
+    });
+
+    it('keeps the first snow receipt across terrain changes, unchanged weather and a weather outage', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        const areaId = 'vail-mountain';
+        const target = conditionsReportSources().areas.find(area => area.areaId === areaId)!;
+        const directory = await mkdtemp(join(tmpdir(), 'vail-test-'));
+        async function poll(at: string, state: string, weather?: string) {
+            vi.setSystemTime(new Date(at));
+            vi.stubGlobal('fetch', async (input: string | URL) => {
+                if (String(input) === url) return new Response(weather, { status: weather ? 200 : 403 });
+                return new Response(inventory({ Date: at, Lifts: [{ ...lift, Status: state }] }));
+            });
+            const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+                areas: [target], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                reportProvider: area => area.provider, fetchReport: (area, previous, record) => area.fetch(previous, record),
+                fetchForecasts: async () => [], warn: vi.fn(),
+            }));
+            const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+            return { row: snapshot.reports[0], details: result.run.byArea[areaId] };
+        }
+        try {
+            await poll(now, 'Open', snow());
+            const outageTime = '2026-12-16T03:45:00.000Z';
+            const { row, details } = await poll(outageTime, 'Delayed');
+            expect(details.snow).toMatchObject({ poll: 'rejected', retained: true, failure: 'HTTP 403', retrievedAt: now });
+            expect(details.terrain).toMatchObject({ poll: 'accepted', retained: false, retrievedAt: outageTime });
+            expect(row).toMatchObject({ status: 'unknown', baseCm: 73, feedUpdatedAt: outageTime,
+                snowByLocation: [{ source: { url }, retrievedAt: now, baseCm: 73, snow24HoursCm: 0 }],
+                terrain: { retrievedAt: outageTime, items: [expect.objectContaining({ status: 'on-hold' }), expect.anything()] } });
+            const same = await poll('2026-12-16T04:00:00.000Z', 'Closed', snow());
+            expect(same.details.snow).toMatchObject({ poll: 'accepted', retained: true, retrievedAt: now });
+            const later = '2026-12-16T04:15:00.000Z';
+            const newer = await poll(later, 'Closed', snow('December 15, 2026 at 6:33 AM MST'));
+            expect(newer.details.snow).toMatchObject({ poll: 'accepted', retained: false, retrievedAt: later });
+            expect(newer.details.terrain?.retrievedAt).toBe('2026-12-16T04:00:00.000Z');
+        } finally {
+            await rm(directory, { recursive: true, force: true });
+        }
     });
 
     it('keeps observations on independent failures and never certifies an operating lift from page time', async () => {
@@ -91,7 +150,9 @@ describe('Vail mountain pages', () => {
         const second = await area.fetch(first, record);
         expect(second.snowReportedAt).toBe(first.snowReportedAt);
         expect(second.terrain?.items[0].status).toBe('on-hold');
-        expect(record).toHaveBeenLastCalledWith(expect.objectContaining({ snow: 'rejected', snowFailure: 'HTTP 403', terrain: 'accepted' }));
+        expect(record).toHaveBeenLastCalledWith({
+            snow: { poll: 'rejected', failure: 'HTTP 403' }, terrain: { poll: 'accepted' },
+        });
         terrain = undefined;
         weather = snow('December 15, 2026 at 7:33 AM MST');
         const third = await area.fetch(second, record);

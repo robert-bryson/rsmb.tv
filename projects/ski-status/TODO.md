@@ -10,8 +10,9 @@ Show current operating reports where available. Keep official resort and road li
 The [catalog release checks](../../docs/reviews/2026-12-15-ski-status-catalog-release.md) found 12 current operating reports for 598 areas.
 The local build verified all 605 runtime files. The collector returned 413 base and 16 summit forecasts.
 Use these figures for comparison. Report coverage changes during the ski day.
-The [live coverage review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md) records the baseline before the collector changes.
-The updated local collector returned 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
+The [collector review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#collector-review) records the later local run.
+It returned 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
+Of 23 resort summaries, 22 passed validation. Ten had a current operating status.
 
 | Priority | Work in order | Decision |
 | --- | --- | --- |
@@ -52,7 +53,8 @@ Use fixed report fixtures for these [browser tests](../../tests/e2e/ski-status.s
   Build from the [HTTPS mirror](readme.md#release-assets) with an empty local asset directory. Verify every path and checksum.
   Run the [collector](readme.md#conditions-publication) in an empty temporary directory with forecasts. Repeat without `--forecasts`.
   Save the manifest's `catalogRevision`, the configured forecast counts and the poll results.
-- [ ] **Check the branch on GitHub.** Push the candidate to `feature/ski-status`. Open a pull request against `main`.
+- [ ] **Check the final revision on GitHub.** Update [PR 439](https://github.com/robert-bryson/rsmb.tv/pull/439) from `feature/ski-status`.
+  The [dry run for `212352e`](https://github.com/robert-bryson/rsmb.tv/actions/runs/49716237188) predates the collector review.
   Record the full commit in the pull request and local staging evidence.
   Run [Sync Ski Status](../../.github/workflows/sync-ski-status.yml) on the branch with `dry_run=true`.
   Match the run to the full commit. Check `ski-conditions-run` and the verifier output against the [poll and forecast criteria](#hosted-data-feeds).
@@ -152,7 +154,6 @@ Announce live coverage only for verified providers.
 
 The main collector includes Lake Louise and Banff Sunshine. The local comparison still includes Mt. Norquay, which returned HTTP 500. [Rockies spot checks](../../docs/reviews/2026-11-21-ski-status-engineering-review.md#rockies-spot-checks)
 
-- [ ] Confirm the storage and display terms for Banff Sunshine and Mt. Norquay. [Report sources](readme.md#sources-and-pilot)
 - [ ] Recheck the Mt. Norquay XML feed. If it responds, compare its counts with the operator's report. [Report sources](readme.md#sources-and-pilot)
 - [ ] Compare **Ski today** with the three operator reports for seven ski days. Verify at least 19 of 21 area days. Record local dates, times, and differences in terrain counts. [Pilot checks](readme.md#conditions-publication)
 
@@ -193,7 +194,7 @@ Start with the latest batch checkpoint. Check the recorded retry dates. [Coverag
 ## Recurring checks
 
 - [ ] Add regression tests for report expiry, shared views, failed map loads and permission checks as those paths change.
-  Repeat the [coverage command](readme.md#local-checks). Compare with [76.42% lines and 73.70% branches](../../docs/reviews/2026-12-15-ski-status-catalog-release.md#verification).
+  Repeat the [coverage command](readme.md#local-checks). Use the [37-file comparison](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#test-coverage) that includes the priority and Vail collectors.
   Report browser results separately. Vitest excludes the browser renderer interactions.
 - [ ] Confirm pass access and discounts at the start of each season. Check the countries in each shared ski area. [Pass rules](readme.md#pass-access-by-product-and-date)
 - [ ] Check missing and shared terrain after each build. Review changes to base points. Update the browser fixture when its terrain groups change. [Terrain importer](readme.md#runs-and-lifts-at-resort-zoom)

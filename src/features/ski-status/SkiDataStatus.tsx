@@ -1,7 +1,8 @@
+import { forecastLevel } from '../../../shared/skiConditionsScope';
 import { drivingProviders, drivingProviderNames } from '../../../shared/skiDriving';
 import { drivingProviderSources } from '../../../shared/skiDrivingCatalog';
 import { isSpecialtySkiing, skiAreas, type SkiArea } from './catalog';
-import { forecastLevel, isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus } from './conditions';
+import { isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus } from './conditions';
 import { skiResortAccess } from './resortAccessData';
 import { drivingCameras, drivingReports, roadReportState } from './drivingView';
 import { skiResortIcon, skiSnowHistory } from './resortDetailsData';

@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import {
     currentTerrainItem, isCurrentForecast, liftService, reportAgeLabel, skiDayStatus,
@@ -5,7 +6,16 @@ import {
 } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 
-export type Poll = 'accepted' | 'rejected';
+type PollResult = { poll: 'accepted'; failure?: never } | { poll: 'rejected'; failure: string };
+export type Poll = PollResult['poll'];
+export type TerrainPolls = { terrain: PollResult } & (
+    { summary?: PollResult; snow?: never } | { snow: PollResult; summary?: never }
+);
+
+export function pollResult(result: PromiseSettledResult<unknown>): PollResult {
+    return result.status === 'fulfilled' ? { poll: 'accepted' } : { poll: 'rejected', failure: failureCode(result.reason) };
+}
+
 type Channel = 'resort' | 'station' | 'snow' | 'terrain' | 'forecast' | 'summit';
 type Freshness = 'current' | 'stale' | 'undated' | 'missing' | 'inconclusive';
 type Diagnostic = {
@@ -19,6 +29,7 @@ type Diagnostic = {
     reportedOn?: string;
     status?: ResortStatus;
     sameClockConflict?: boolean;
+    counts?: Pick<ResortReport, 'lifts' | 'trails'>;
     lastConfirmed?: Pick<ResortReport, 'status' | 'reportedAt' | 'reportedOn' | 'retrievedAt' | 'lifts' | 'trails'>;
     reason?: string;
     lifts?: ReturnType<typeof liftService>;
@@ -41,11 +52,18 @@ export class ProviderResponseError extends Error {
 // Error messages can contain full request URLs, upstream HTML or arbitrary JSON.
 export function failureCode(error: unknown) {
     if (error instanceof ProviderResponseError) return error.message;
+    if (error instanceof z.ZodError) {
+        // Only report field names and array indices. Messages can contain upstream values.
+        const path = error.issues[0]?.path;
+        if (!path?.length || !path.every(key => typeof key === 'number' ||
+            (typeof key === 'string' && /^[a-z][a-z0-9_]*$/i.test(key)))) return 'invalid response';
+        return `invalid field ${path.join('.')}`.slice(0, 60);
+    }
     const message = error instanceof Error ? error.message : '';
     const status = /\bHTTP ([45]\d\d)\b/.exec(message);
     if (status) return `HTTP ${status[1]}`;
     if (/timeout|abort/i.test(`${error instanceof Error ? error.name : ''} ${message}`)) return 'timeout';
-    if (/fetch failed|network|ECONN/i.test(message)) return 'network';
+    if (/fetch failed|network|ECONN|body was interrupted/i.test(message)) return 'network';
     if (/response is empty/i.test(message)) return 'empty response';
     if (/size limit/i.test(message)) return 'too large';
     if (/future|report time|report date|clock|offset/i.test(message)) return 'invalid time';
@@ -60,19 +78,22 @@ export function reportFreshness(report: ResortReport | undefined, now: number): 
     return skiDayStatus(report, now) === 'unknown' ? 'inconclusive' : 'current';
 }
 
-export function resortEvidence(report: ResortReport | undefined, prior: ResortReport | undefined, now: number) {
+export function resortEvidence(report: ResortReport | undefined, prior: ResortReport | undefined, incoming: ResortReport | undefined, now: number) {
     const status = skiDayStatus(report, now);
     const freshness = reportFreshness(report, now);
     const lifts = report && liftService(report, now);
     const reason = freshness !== 'inconclusive' ? undefined : lifts?.scheduled && !lifts.open ? 'scheduled only'
         : lifts?.held && !lifts.open ? 'on hold' : report?.lifts?.open === 0 ? 'no confirmed lift service' : 'unverified operation';
-    const sameClockConflict = Boolean(report?.reportedAt && prior?.reportedAt && report.source.url === prior.source.url &&
-        Date.parse(report.reportedAt) === Date.parse(prior.reportedAt) &&
-        (report.lifts?.open !== prior.lifts?.open || report.trails?.open !== prior.trails?.open));
+    // Retention can hide a contradiction if we compare the published row with itself.
+    const sameClockConflict = Boolean(incoming?.reportedAt && prior?.reportedAt && incoming.source.url === prior.source.url &&
+        Date.parse(incoming.reportedAt) === Date.parse(prior.reportedAt) &&
+        (['lifts', 'trails', 'acres'] as const).some(key => incoming[key]?.open !== prior[key]?.open ||
+            incoming[key]?.total !== prior[key]?.total));
     const lastConfirmed = prior && (sameClockConflict || status === 'unknown') && skiDayStatus(prior, now) !== 'unknown'
         ? { status: prior.status, reportedAt: prior.reportedAt, reportedOn: prior.reportedOn,
             retrievedAt: prior.retrievedAt, lifts: prior.lifts, trails: prior.trails } : undefined;
-    return { status, freshness, reason, lifts, sameClockConflict, lastConfirmed,
+    const counts = report && status !== 'unknown' ? { lifts: report.lifts, trails: report.trails } : undefined;
+    return { status, freshness, reason, lifts, counts, sameClockConflict, lastConfirmed,
         reportedAt: report?.reportedAt, reportedOn: report?.reportedOn, retrievedAt: report?.retrievedAt };
 }
 

@@ -3,7 +3,7 @@ import { reportSnapshotSchema, forecastSnapshotSchema, type ResortReport } from 
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
-import { failureCode, type Poll } from './conditions-diagnostics.ts';
+import { pollResult, type TerrainPolls } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 
 export const pilotAreas = [
@@ -158,11 +158,6 @@ export function dolomitiTerrainReport(payload: unknown, regionId: string, url: s
     };
 }
 
-export type TerrainPolls = {
-    summary?: Poll; snow?: Poll; terrain: Poll;
-    summaryFailure?: string; terrainFailure?: string; snowFailure?: string;
-};
-
 export async function fetchOpenDataHubReport(
     area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void,
 ): Promise<ResortReport> {
@@ -177,22 +172,18 @@ export async function fetchOpenDataHubReport(
         area.sourceId ? fetchJson(url, openDataHubHeaders).then(payload => openDataHubReport(payload, area, url.href, new Date().toISOString())) : undefined,
         fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())),
     ]);
-    record?.({
-        summary: area.sourceId ? (summary.status === 'fulfilled' && summary.value ? 'accepted' : 'rejected') : undefined,
-        terrain: inventory.status === 'fulfilled' ? 'accepted' : 'rejected',
-        summaryFailure: summary.status === 'rejected' ? failureCode(summary.reason) : undefined,
-        terrainFailure: inventory.status === 'rejected' ? failureCode(inventory.reason) : undefined,
-    });
+    const polls = { summary: area.sourceId ? pollResult(summary) : undefined, terrain: pollResult(inventory) };
+    record?.(polls);
     if (summary.status === 'fulfilled' && summary.value) {
         if (inventory.status === 'fulfilled') return { ...summary.value, terrain: inventory.value };
-        warn(`Terrain source for ${area.areaId}: ${String(inventory.reason)}`);
+        warn(`Terrain source for ${area.areaId}: ${polls.terrain.failure}`);
         return summary.value;
     }
     if (inventory.status === 'rejected') {
         if (summary.status === 'fulfilled') throw inventory.reason;
-        throw Error(`Open Data Hub reports failed: ${String(summary.reason)}; ${String(inventory.reason)}`);
+        throw Error(`Open Data Hub reports failed: ${polls.summary?.failure}; ${polls.terrain.failure}`);
     }
-    if (summary.status === 'rejected') warn(`Resort report for ${area.areaId}: ${String(summary.reason)}`);
+    if (summary.status === 'rejected') warn(`Resort report for ${area.areaId}: ${polls.summary?.failure}`);
     const { source, retrievedAt } = inventory.value;
     return {
         ...previous ?? { areaId: area.areaId, source, retrievedAt, status: 'unknown' },

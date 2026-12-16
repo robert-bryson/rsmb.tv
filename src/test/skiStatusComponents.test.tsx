@@ -472,6 +472,27 @@ describe('ski-status area details', () => {
         expect(screen.queryByText(/0 open · 1 scheduled/)).toBeNull();
     });
 
+    it('labels partial lift service as unverified even when skiing is confirmed for the day', () => {
+        const area = skiAreas.find(area => area.id === 'sunday-river')!;
+        const updatedAt = '2026-12-15T18:30:00Z';
+        const view = (total: number) => {
+            const report: ResortReport = {
+                areaId: area.id, status: 'limited', reportedAt: updatedAt, retrievedAt: updatedAt,
+                source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+                lifts: { open: 1, total }, trails: { open: 27 },
+                terrain: { items: [{ id: 'a', name: 'First chair', kind: 'lift', status: 'open', updatedAt }] },
+            };
+            const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(updatedAt) };
+            return <SkiAreaDetails area={area} units="imperial" onClose={vi.fn()} conditions={conditions} />;
+        };
+        const { rerender } = render(view(2));
+        expect(screen.getByText(/Current service unverified/)).toHaveTextContent('1 open');
+        expect(screen.getByText(/Limited today/)).toBeVisible();
+        rerender(view(1));
+        expect(screen.queryByText(/Current service unverified/)).toBeNull();
+        expect(screen.getByText(/1 open · 0 scheduled/)).toBeVisible();
+    });
+
     it('shows stale report details and renders named terrain only while open', async () => {
         const area = skiAreas.find(area => area.id === 'alta')!;
         const report: ResortReport = {

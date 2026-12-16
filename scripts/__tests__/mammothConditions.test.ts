@@ -83,6 +83,27 @@ describe('Report Pal operations and observation dates', () => {
         expect(skiDayStatus(row, Date.parse(retrievedAt))).toBe('limited');
     });
 
+    it('qualifies old and untimed lift rows even when the ski day is still current', () => {
+        const row = parse(today);
+        const chair = row.terrain!.items[0];
+        const at = (time: string) => Date.parse('2026-11-21T' + time + 'Z');
+        const live = { ...row, retrievedAt: '2026-11-21T15:00:00Z' };
+        expect(terrainStatusText(chair, live, at('16:00:00'))).toBe('Open');
+        expect(terrainStatusText(chair, live, at('16:00:01'))).toBe('Open (record stale)');
+        expect(terrainStatusText({ ...chair, updatedAt: undefined }, live, at('15:00:00'))).toBe('Open (age unknown)');
+        expect(terrainStatusText(row.terrain!.items[1], live, at('18:00:00'))).toBe('Open');
+    });
+
+    it('requires a full lift inventory that agrees with the published counts for a current service total', () => {
+        const time = '2026-11-21T15:05:00Z';
+        const row = parse(today, time);
+        for (const lifts of [{ open: 8, total: 10 }, { open: 0, total: 1 }, undefined]) {
+            const service = liftService({ ...row, lifts }, Date.parse(time));
+            expect(service?.open).toBe(1);
+            expect(service?.recentOpen).toBeUndefined();
+        }
+    });
+
     it('withdraws a conflicting count with the same inventory clock, in either merge order', () => {
         const original = parse(today);
         const later = '2026-11-21T18:30:00Z';

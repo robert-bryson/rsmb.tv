@@ -1,7 +1,9 @@
+import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
-import { isLinkOnlyReport, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import type { ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import type { ReportProvider } from './conditions-publication.ts';
-import { fetchOpenDataHubReport, pilotAreas, type TerrainPolls } from './conditions-sources.ts';
+import type { TerrainPolls } from './conditions-diagnostics.ts';
+import { fetchOpenDataHubReport, pilotAreas } from './conditions-sources.ts';
 import { fernieId, fetchFernieReport } from './fernie-source.ts';
 import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
 import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-source.ts';

@@ -1,9 +1,10 @@
 import { lazy, Suspense, useState, type ReactNode, type Ref } from 'react';
+import { forecastLevel } from '../../../shared/skiConditionsScope';
 import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { conditionColumns, mountainColumns, formatElevation, formatSkiStat, formatSnowDepth, formatTemperature, formatWindSpeed, type SkiUnits } from './browse';
 import { passNames, passSeason, type SkiArea } from './catalog';
 import { formatSkiDisplayStat, snowEvidence } from './conditionEvidence';
-import { areaForecast, dailyStatus, forecastLevel, isFreshReport, liftService, localReportTime, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
+import { areaForecast, dailyStatus, isFreshReport, liftService, localReportTime, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
 import { localSkiDate, tomorrowSkiDate } from './localSkiDate';
 import { accessLabels, evaluatePass, type PassProduct } from './passRules';
 import { skiResortIconCandidates } from './resortDetailsData';

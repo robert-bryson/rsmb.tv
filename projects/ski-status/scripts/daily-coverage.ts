@@ -2,11 +2,12 @@ import { z } from 'zod';
 import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import {
-    conditionsFileDigest, conditionsManifestSchema, isSkiingStatus, reportSnapshotSchema, skiDayStatus,
+    conditionsFileDigest, conditionsManifestSchema, isSkiingStatus, reportedCountSchema, reportSnapshotSchema, skiDayStatus, statusLabels,
     type ConditionsManifest, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
+import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import { reportFreshness } from './conditions-diagnostics.ts';
 import { digest } from './conditions-publication.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
@@ -24,18 +25,29 @@ export const priorityResorts = {
 
 const hours = [8, 11, 17];
 const minute = 60_000;
+const replayLimit = 192;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 const summaries = new Set(conditionsReportSources().areas.filter(target => target.provider.kind === 'resort').map(target => target.areaId));
 type Read = (file: string, limit: number) => Promise<Uint8Array>;
-type ResortPoll = { poll: 'accepted' | 'rejected'; failure?: string; status?: string; reportedOn?: string; reportedAt?: string };
+const resortPoll = z.object({
+    poll: z.enum(['accepted', 'rejected']), status: z.enum(Object.keys(statusLabels)).optional(),
+    failure: z.string().max(60).optional(), reason: z.string().max(60).optional(),
+    reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(),
+    counts: z.object({ lifts: reportedCountSchema.optional(), trails: reportedCountSchema.optional() }).optional(),
+});
+export const coverageDiagnostics = z.object({
+    publishedAt: isoTime, run: z.object({ byArea: z.record(skiId, z.object({ resort: resortPoll.optional() })) }),
+});
+type ResortPoll = z.infer<typeof resortPoll>;
+type Run = z.infer<typeof coverageDiagnostics>;
 type Sample = {
     areaId: string; pass: string; zone: string; hour: number; asOf: string; publishedAt?: string; lagMinutes?: number;
     status: ResortReport['status']; state: ReturnType<typeof reportFreshness> | 'gap' | 'failed' | 'unconfigured';
-    poll?: ResortPoll['poll']; failure?: string; lastAcceptedAt?: string; lastVerifiedDay?: string;
+    poll?: ResortPoll['poll']; failure?: string; reason?: string; lastAcceptedAt?: string; lastVerifiedDay?: string;
+    lastVerifiedCounts?: ResortPoll['counts'];
     reportedAt?: string; reportedOn?: string; lifts?: ResortReport['lifts']; trails?: ResortReport['trails'];
     snowReportedAt?: string; namedTerrain?: number;
 };
-type Run = { publishedAt: string; run: { byArea: Record<string, { resort?: ResortPoll }> } };
 
 function cutoff(day: string, hour: number, zone: string) {
     const wall = `${day}T${String(hour).padStart(2, '0')}:00`;
@@ -57,16 +69,19 @@ async function verified(read: Read, file: string, limit: number) {
     return decodeConditionsJson(bytes);
 }
 
-async function publications(read: Read, earliest: number) {
+async function publications(read: Read, earliest: number, historyStart: number) {
     const manifests: ConditionsManifest[] = [];
     let file: string | undefined = 'manifest.json';
     while (file) {
-        if (manifests.length >= 192) throw Error('Coverage date exceeds the 192-publication replay limit');
+        if (manifests.length >= replayLimit) throw Error('Coverage date exceeds the 192-publication replay limit');
         const manifest: ConditionsManifest = conditionsManifestSchema.parse(await verified(read, file, maxConditionsManifestBytes));
         const previous = manifests.at(-1);
         if (previous && Date.parse(previous.updatedAt) <= Date.parse(manifest.updatedAt)) throw Error('Non-decreasing manifest history');
         manifests.push(manifest);
-        if (Date.parse(manifest.updatedAt) <= earliest) break;
+        // Polls before the first window can explain a retained or withdrawn status.
+        // Older diagnostics must never make an otherwise valid 192-manifest replay fail.
+        if (Date.parse(manifest.updatedAt) <= historyStart ||
+            (manifests.length === replayLimit && Date.parse(manifest.updatedAt) <= earliest)) break;
         file = manifest.previousManifest;
     }
     return manifests;
@@ -80,7 +95,9 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
         return { areaId, pass, zone, hour, instant: cutoff(day, hour, zone) };
     })));
     if (targets.some(target => target.instant > now)) throw Error('Local reporting windows are not complete');
-    const manifests = await publications(read, Math.min(...targets.map(target => target.instant)));
+    const earliest = Math.min(...targets.map(target => target.instant));
+    const historyStart = runs.reduce((time, run) => Math.min(time, Date.parse(run.publishedAt)), earliest);
+    const manifests = await publications(read, earliest, historyStart);
     const archive = new Map<string, { generatedAt: string; rows: Map<string, ResortReport> }>();
     const byTime = new Map(runs.map(data => [data.publishedAt, data.run.byArea]));
     const samples: Sample[] = [];
@@ -112,12 +129,14 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             .map(entry => ({ time: entry.updatedAt, result: byTime.get(entry.updatedAt)?.[areaId]?.resort }));
         const lastAcceptedAt = history.find(entry => entry.result?.poll === 'accepted')?.time;
         const lastVerified = history.find(entry => entry.result?.status && entry.result.status !== 'unknown')?.result;
-        const verifiedAt = lastVerified?.reportedAt ?? (status !== 'unknown' ? report?.reportedAt : undefined);
-        const lastVerifiedDay = verifiedAt ? localSkiDate(Date.parse(verifiedAt), zone) :
-            lastVerified?.reportedOn ?? (status !== 'unknown' ? report?.reportedOn : undefined);
+        const confirmation = status !== 'unknown' ? report : lastVerified;
+        const lastVerifiedDay = confirmation?.reportedAt ? localSkiDate(Date.parse(confirmation.reportedAt), zone) : confirmation?.reportedOn;
+        const lastVerifiedCounts = status !== 'unknown' && report
+            ? { lifts: report.lifts, trails: report.trails } : lastVerified?.counts;
         samples.push({ areaId, pass, zone, hour, asOf: new Date(instant).toISOString(), publishedAt,
             lagMinutes: Number.isFinite(age) ? Math.round(age) : undefined, status, state, poll: poll?.poll, failure: poll?.failure,
-            lastAcceptedAt, lastVerifiedDay, reportedAt: report?.reportedAt, reportedOn: report?.reportedOn,
+            reason: poll?.reason, lastAcceptedAt, lastVerifiedDay, lastVerifiedCounts,
+            reportedAt: report?.reportedAt, reportedOn: report?.reportedOn,
             lifts: report?.lifts, trails: report?.trails, snowReportedAt: report?.snowReportedAt, namedTerrain: report?.terrain?.items.length });
     }
     const windows = hours.map(hour => {
@@ -132,9 +151,10 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
     });
     const changes = Object.values(priorityResorts).flat().flatMap(areaId => {
         const [morning, midday, evening] = samples.filter(row => row.areaId === areaId);
-        if ([morning, midday, evening].some(row => row.state === 'gap')) return [];
+        if (midday.state === 'gap') return [];
         const late = midday.status === 'unknown' && evening.status !== 'unknown';
-        const withdrawn = morning.status !== 'unknown' && midday.status === 'unknown' || midday.status !== 'unknown' && evening.status === 'unknown';
+        const withdrawn = (morning.status !== 'unknown' && midday.status === 'unknown') ||
+            (midday.status !== 'unknown' && evening.state !== 'gap' && evening.status === 'unknown');
         return late || withdrawn ? [{ areaId, late, withdrawn }] : [];
     });
     return { day, target: 15, windows, changes, samples };

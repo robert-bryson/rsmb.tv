@@ -374,6 +374,7 @@ npm run test:coverage -- src/test/ski scripts/__tests__/ski \
   scripts/__tests__/syncSkiStatus.test.ts scripts/__tests__/lakeLouiseConditions.test.ts \
   scripts/__tests__/mammothConditions.test.ts scripts/__tests__/operatorSnowConditions.test.ts \
   scripts/__tests__/snotelConditions.test.ts scripts/__tests__/releaseSkiTerrain.test.ts \
+  scripts/__tests__/priorityConditions.test.ts scripts/__tests__/vailConditions.test.ts \
   --coverage.include='src/features/ski-status/**' \
   --coverage.include='src/pages/SkiStatus.tsx' \
   --coverage.include='projects/ski-status/scripts/*.ts' \
@@ -661,15 +662,22 @@ The Lake Louise XML lists daily operations and named terrain. The collector comp
 [Fernie](https://skifernie.com/wp-content/themes/kallyas-child/reportData/snowReport.json) supplies a daily bulletin.
 The collector checks the resort, local time, UTC offset, dated opening text and both counts. It ignores automatic lift transitions.
 [49° North](https://www.ski49n.com/mountain-info/expanded-conditions) publishes a dated report with separate snow and weather rows.
-For a closure, the collector requires a date range in the closure notice that includes the report day and zero chairs and trails open.
-The daily status expires at local midnight.
+Confirm a closure only if the operator gives a full-day date range that includes the report day.
+Check the stated weekdays against the dates. Both the open chair count and the open trail count must be zero.
+Keep the status unknown for a conditional notice, a night-only closure or conflicting counts.
+Missing snow data does not invalidate a dated operating report. The daily status expires at local midnight.
 
 The [Vail collector](scripts/vail-source.ts) checks eight priority resorts. It reads the weather and terrain pages separately.
 It checks the weather URL, measurement units and snow time. Whistler's printed PST is UTC−08 even when the local civil clock uses UTC−07.
 The terrain reader checks the resort ID and uses the single inventory with an ISO timestamp and named states.
-It excludes non-ski routes, unknown trail types and identified transport and tubing lifts.
-A page update cannot verify a lift observation time. Named terrain stays visible with its time marked unknown.
-These pages supply no independent operating confirmation. The collector excludes both from the resort poll count.
+Exclude transport lifts, tubing, uphill access, cross-country areas and unknown trail types.
+Check the area and activity as well as the name. Park City has a downhill run named **Tube**.
+A page update gives no lift observation time. Show named terrain with its time marked unknown.
+Keep operating status unknown until an independent source confirms it. Exclude both pages from the resort poll count.
+
+The weather page and terrain page can change or fail independently.
+Read the snow measurement and retrieval times from **Resort snow report** in `snowByLocation`.
+Use `terrain.retrievedAt` for the inventory. A change to one page must preserve the other page's retrieval time.
 At Park City, Heavenly, Vail and Kirkwood, the station reading also keeps its own time and source.
 
 The local Rockies comparison covers Lake Louise, Banff Sunshine, and Mt. Norquay. Only Norquay remains exclusive to the pilot.
@@ -686,8 +694,10 @@ On December 9, four Icecoast public feeds returned valid XML. Attitash and Killi
 - Store operating status with each report. Use open, limited, temporarily closed, season closed, or unknown. Store hours and planned opening dates when the operator publishes them.
 - Show open and total lifts, trails, and acres when the operator reports them. Calculate percentages from counts with the same scope and time.
 - Keep daily skiing and lift service separate. An open trail and a scheduled or held lift do not confirm skiing. Zero lifts alone cannot confirm closure.
-- Show the time of the lift inventory. A current lift count needs a complete named inventory with known states observed in the past hour on the local ski day. Keep earlier counts as dated evidence.
-- If the source repeats a report time with different counts, record the conflict. A later retrieval with a zero count can withdraw earlier skiing evidence. A failed poll cannot renew the earlier report.
+- Show the lift observation time. To confirm current service, match the number of named lifts and the number open to the operator's totals. Each lift must have a known status and a time within the past hour on the local ski day.
+- Mark service as unverified if the inventory is incomplete. Keep earlier counts with their time. Mark an undated lift **age unknown** even if the daily bulletin is current.
+- Compare incoming counts with the previous report before you retain either report. Flag a change in the open count or the total at the same report time.
+- Withdraw earlier skiing confirmation if the operator corrects the open count to zero or a complete timed inventory no longer shows an open lift or trail. A missing count alone cannot withdraw confirmation. A failed poll cannot renew it.
 - Keep the snow depth unit, range, and measurement location. Keep separate sites for depth and new snow when the sites differ. Show the period for new snow. Show forecast snow in its own column. Show reported zeros as zero.
 - Store the source report time and the retrieval time. Calculate age from the source report time. Check that the report date matches the timestamp in the resort time zone. Collect a date-only report during its local ski day. Set its deadline within that day.
 - Keep an observed temperature with the station and measurement time. Show this reading separately from the forecast.
@@ -744,14 +754,20 @@ node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts --output .
 ```
 
 For a replay, add `--date YYYY-MM-DD`. To read a local archive, add `--directory PATH` with the manifest chain and its report snapshots.
-Use `--diagnostics PATH` for a directory of collection JSON files. Each file must match a publication time.
-The reader checks each historical manifest and report checksum. It follows up to 192 publications.
+Use `--diagnostics PATH` for a directory of collection JSON files.
+Match each file to an exact publication time in the verified manifest history.
+Ignore older files that contain only provider totals. An unreadable file produces a warning.
+The reader verifies each linked manifest and each report snapshot it uses. It follows up to 192 publications.
+This includes earlier polls when available, even if the last successful poll was before 8 a.m.
 
 For each resort, use the last publication at or before 8 a.m., 11 a.m. and 5 p.m. local time.
-A missing publication or a delay over three hours is a gap. The job fails on a gap and keeps its results for inspection.
-An unavailable poll history leaves failures unknown. A failed poll can coexist with a current retained report.
+A missing publication or a delay over three hours is a gap. The command saves the result before it fails on a gap.
+Compare adjacent valid windows for late or withdrawn confirmations. Never infer a change across a gap.
+A failed poll can coexist with a current retained report. Missing diagnostics leave poll failures unknown.
+Check `lastAcceptedAt` for the last successful poll. Check `lastVerifiedDay` and `lastVerifiedCounts` for the last confirmed status.
+These values can come from different polls. Use `reason` to check why a fresh report is inconclusive.
 Count skiing and confirmed closures separately. The 11 a.m. target is 15 current statuses out of 30.
-A shortfall produces a warning. The artifact lists each area, time, status and any late or withdrawn confirmation.
+The job summary warns if coverage falls below the target.
 Compare seven complete days before drawing conclusions about a new provider.
 
 ### Conditions publication
@@ -789,8 +805,6 @@ Check the received report and forecast counts.
 Check that `manifest.json` references both snapshots.
 Compare the elapsed time with the workflow's 10-minute limit.
 
-Set `--diagnostics` to record the catalog checksum, publication time and counts by provider.
-Compare successful polls with changes to observations. An unchanged poll keeps the earlier snapshot and retrieval time.
 Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age and access from each browser origin.
 For a release, run the verifier from the published revision with `--catalog-scope`.
 It checks the catalog checksum, the configured forecast locations and the exclusion of reports restricted to official links.
@@ -829,9 +843,11 @@ The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. I
 The job summary and the `ski-conditions-run` artifact show the poll counts for each provider.
 Read `run.byArea[areaId]` for the resort, station, terrain, snow, forecast and summit checks that apply to that area.
 Each check gives the provider, poll result, retention flag, freshness and available source times.
-A failed request has a failure category. A cached forecast required no request.
-For changed counts with the same source time, check `sameClockConflict` and the prior confirmation in `lastConfirmed`.
-Use `--diagnostics path.json` to save this file locally, including after a complete polling failure.
+A failed request has a failure category. For a schema error, check the field path when available.
+Keep upstream response text and request parameters out of job logs. A cached forecast required no request.
+For changed counts at the same source time, check `sameClockConflict` and the prior confirmation in `lastConfirmed`.
+Use `--diagnostics path.json` to save the catalog checksum, publication time and poll results locally.
+If all polls fail, check the diagnostic file for the cause.
 An unchanged observation keeps its retrieval time. The collector still counts the accepted response.
 The snapshot keeps its checksum only when all its records stay unchanged.
 

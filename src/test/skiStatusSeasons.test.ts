@@ -442,7 +442,7 @@ describe('ski operations and terrain', () => {
             { id: record.Id, name: 'Col Alto', status: 'open', kind: 'lift', updatedAt: record.LastChange },
             { name: 'Run', status: 'unknown', kind: 'trail' },
         ]);
-        expect(terrainStatusText(result.items[0], louise, now)).toBe('Open');
+        expect(terrainStatusText(result.items[0], louise, now)).toBe('Open (record stale)');
         expect(terrainStatusText(result.items[0], louise, now + 86_400_000)).toBe('Open (record stale)');
         expect(() => read([{ ...record, 'Mapping.dss.regionId': '4' }])).toThrow('Invalid or duplicate');
         expect(() => read([record, record])).toThrow('Invalid or duplicate');

@@ -1,6 +1,7 @@
+import { forecastLevel } from '../../../shared/skiConditionsScope';
 import { formatSkiStat, formatSnowDepth, type ColumnKey, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
-import { areaForecast, forecastLevel, isSkiingStatus, localReportTime, reportAgeLabel, type Conditions, type ResortReport, type ResortStatus } from './conditions';
+import { areaForecast, isSkiingStatus, localReportTime, reportAgeLabel, type Conditions, type ResortReport, type ResortStatus } from './conditions';
 import { localSkiDate } from './localSkiDate';
 
 const observationDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });

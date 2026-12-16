@@ -1,9 +1,10 @@
+import { skiConditionsDirectory, skiConditionsRefreshWaitMs } from '../../../shared/skiConditionsCache';
+import { isLinkOnlyReport } from '../../../shared/skiConditionsScope';
 import {
-    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isLinkOnlyReport, reportSnapshotSchema,
+    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, reportSnapshotSchema,
     type ConditionsManifest, type ForecastSnapshot, type ReportSnapshot,
 } from './conditions';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes, readConditionsBytes } from './conditions-response';
-import { skiConditionsDirectory, skiConditionsRefreshWaitMs } from '../../../shared/skiConditionsCache';
 
 const localFeed = import.meta.env.DEV && import.meta.env.VITE_SKI_CONDITIONS_LOCAL;
 const useLocalFeed = localFeed === '1' || localFeed === 'rockies';

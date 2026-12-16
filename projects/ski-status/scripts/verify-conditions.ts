@@ -3,8 +3,9 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
+import { forecastLevel, isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import {
-    conditionsFileDigest, conditionsManifestSchema, forecastLevel, forecastSnapshotSchema, isCurrentForecast, isLinkOnlyReport, reportSnapshotSchema, skiDayStatus,
+    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, reportSnapshotSchema, skiDayStatus,
 } from '../../../src/features/ski-status/conditions.ts';
 import {
     decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes, readConditionsBytes,

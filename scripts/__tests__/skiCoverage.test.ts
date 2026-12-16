@@ -1,5 +1,9 @@
 // @vitest-environment node
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { monitorCoverage } from '../../projects/ski-status/scripts/monitor-coverage';
 import { dailyCoverage, latestCompletedDay, priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
 import { digest } from '../../projects/ski-status/scripts/conditions-publication';
 import type { ResortReport } from '../../src/features/ski-status/conditions';
@@ -85,6 +89,101 @@ describe('fixed daily ski coverage', () => {
             { areaId: 'big-sky-resort', late: false, withdrawn: true },
             { areaId: 'big-white-ski-resort', late: true, withdrawn: false },
         ]));
+    });
+
+    it('follows matched earlier polls for the last verified day and counts after repeated failures', async () => {
+        const { add, read } = archive();
+        const id = 'banff-sunshine';
+        const accepted = '2026-12-15T12:30:00Z';
+        const failed = ['2026-12-15T14:00:00Z', '2026-12-15T17:00:00Z', '2026-12-15T23:00:00Z'];
+        const first = closure(id, accepted);
+        add(accepted, [first]);
+        for (const time of failed) add(time, []);
+        const result = await dailyCoverage(day, read, now, [
+            { publishedAt: accepted, run: { byArea: { [id]: { resort: {
+                poll: 'accepted', status: first.status, reportedAt: accepted, counts: { lifts: first.lifts, trails: first.trails },
+            } } } } },
+            // A diagnostic for a different publication cannot fill a gap in this chain.
+            { publishedAt: '2026-12-15T13:00:00Z', run: { byArea: { [id]: { resort: { poll: 'accepted' } } } } },
+            ...failed.map(publishedAt => ({ publishedAt, run: { byArea: { [id]: { resort: {
+                poll: 'rejected' as const, failure: 'timeout',
+            } } } } })),
+        ]);
+        for (const sample of result.samples.filter(row => row.areaId === id)) {
+            expect(sample).toMatchObject({ state: 'failed', status: 'unknown', lastAcceptedAt: accepted, lastVerifiedDay: day,
+                lastVerifiedCounts: { lifts: { open: 0 }, trails: { open: 0 } } });
+        }
+    });
+
+    it('keeps transitions between adjacent valid windows when the third window is missing', async () => {
+        const id = 'big-sky-resort';
+        const early = '2026-12-15T14:00:00Z';
+        const noon = '2026-12-15T17:00:00Z';
+        const late = '2026-12-15T23:00:00Z';
+        const first = archive();
+        first.add(early, [closure(id, early)]);
+        first.add(noon, []);
+        const withdrawal = await dailyCoverage(day, first.read, now);
+        expect(withdrawal.changes).toEqual([{ areaId: id, late: false, withdrawn: true }]);
+
+        const second = archive();
+        second.add(noon, []);
+        second.add(late, [closure(id, late)]);
+        const confirmation = await dailyCoverage(day, second.read, now);
+        expect(confirmation.changes).toEqual([{ areaId: id, late: true, withdrawn: false }]);
+
+        const third = archive();
+        third.add(early, [closure(id, early)]);
+        third.add(late, []);
+        expect((await dailyCoverage(day, third.read, now)).changes).toEqual([]);
+    });
+
+    it('writes the daily artifact and summary even if an optional poll file is corrupt', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'ski-coverage-'));
+        const diagnostics = join(directory, 'polls');
+        const output = join(directory, 'coverage.json');
+        const summary = join(directory, 'summary.md');
+        const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        const id = 'banff-sunshine';
+        const time = '2026-12-15T17:00:00Z';
+        try {
+            const { add, files } = archive();
+            add('2026-12-15T14:00:00Z', []);
+            add(time, [closure(id, time)]);
+            add('2026-12-15T23:00:00Z', []);
+            for (const [file, body] of files) await writeFile(join(directory, file), body);
+            await mkdir(diagnostics);
+            await writeFile(join(diagnostics, 'broken.json'), 'private invalid provider text');
+            await writeFile(join(diagnostics, 'legacy.json'), '{"run":{"reports":{}}}');
+            await writeFile(join(diagnostics, 'valid.json'), JSON.stringify({
+                publishedAt: time, run: { byArea: { [id]: { resort: { poll: 'rejected', failure: 'HTTP 503' } } } },
+            }));
+            await monitorCoverage({ directory, diagnostics, output, summary }, now);
+            const result = JSON.parse(await readFile(output, 'utf8'));
+            expect(result.windows[1]).toMatchObject({ failedPolls: 1, matchedPolls: 1, closed: 1 });
+            expect(result.windows[0].failedPolls).toBeNull();
+            expect(await readFile(summary, 'utf8')).toContain('temporarily-closed (retained)');
+            expect(JSON.stringify(warnings.mock.calls)).not.toContain('private');
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('1 unreadable'));
+        } finally {
+            warnings.mockRestore();
+            await rm(directory, { recursive: true, force: true });
+        }
+    });
+
+    it('saves the local result before failing a publication gap without a job summary', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'ski-coverage-'));
+        const output = join(directory, 'coverage.json');
+        try {
+            const { add, files } = archive();
+            add('2026-12-15T17:00:00Z', []);
+            for (const [file, body] of files) await writeFile(join(directory, file), body);
+            await expect(monitorCoverage({ date: day, directory, output }, now)).rejects.toThrow('timely publication');
+            const result = JSON.parse(await readFile(output, 'utf8'));
+            expect(result.windows[2]).toMatchObject({ gaps: 30, failedPolls: null });
+        } finally {
+            await rm(directory, { recursive: true, force: true });
+        }
     });
 
     it('rejects checksum failures, missing report objects, impossible days and incomplete windows', async () => {
