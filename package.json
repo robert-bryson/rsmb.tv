@@ -51,6 +51,7 @@
     "preview": "vite preview",
     "test": "vitest run && npm run test:temperature-records && npm run test:ski-terrain",
     "test:temperature-records": "cd projects/temperature-records && python3 -m unittest discover -s tests -v",
+    "ski:status": "node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --status",
     "test:ski-terrain": "python3 -B -m unittest discover -s projects/ski-status/tests -v",
     "test:e2e": "node scripts/run-playwright.js",
     "test:page-recovery": "node scripts/run-page-recovery-tests.js",

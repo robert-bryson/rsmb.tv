@@ -116,7 +116,7 @@ describe('operator snow reports', () => {
             snowfallCm: [2.54, 5.08], terrain: { items: [{ name: 'Jet Triple', status: 'open' }, { name: 'Aerial Tram', status: 'closed' }] } });
         expect(parse(html.replace('Aerial Tram', 'Jet Triple')).terrain).toBeUndefined();
         expect(parse(html.replace('1 / 2', '1 / 3')).terrain).toBeUndefined();
-        expect(() => parse(html, '2026-12-10T05:01:00Z')).toThrow();
+        expect(() => parse(html, '2026-12-10T05:01:00Z')).toThrow('report date');
         expect(() => parse(html.replace('Wednesday', 'Tuesday'))).toThrow();
     });
 

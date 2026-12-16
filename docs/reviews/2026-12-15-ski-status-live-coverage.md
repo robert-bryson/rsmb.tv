@@ -2,6 +2,7 @@
 
 December 15, 2026 · [Candidate `f2f020c`](https://github.com/robert-bryson/rsmb.tv/commit/f2f020c9597f56f4e19d6bb486dd0b262b291de2) · [Draft PR 439](https://github.com/robert-bryson/rsmb.tv/pull/439)
 
+See [regional coverage](#regional-coverage) for the latest local check and the command to repeat it.
 The first sections describe the baseline before the collector changes.
 See the [implementation check](#implementation-check) for the first candidate and the [collector review](#collector-review) for the corrections and test results.
 
@@ -299,6 +300,47 @@ The catalog checksum was `ba2c8676e41ed9dab00e659bfdcb008b3c5fd3b787550a641a6e6c
 The December 11–15 replay matched all 450 previous checks for resort, window, publication time, status and state.
 The public December 15 check returned 5 of 30 current statuses at 11 a.m. local time. The target is 15.
 These publications used the old collector. Measure seven complete local days after rollout before you assess the new coverage.
+
+## Regional coverage
+
+Run [`npm run ski:status`](../../projects/ski-status/readme.md#pull-current-operating-reports) to refresh the local map.
+The personal collector checks 425 distinct areas for operating reports. Five more supply only named terrain.
+A check can return an old report, a failure or no operating decision.
+
+The [OnTheSnow mapping](../../projects/ski-status/data/conditions/regional-reports.json) covers 362 areas on 38 regional pages.
+A national table can stop at 100 rows per status. Use the smaller [regional tables](https://www.onthesnow.com/rocky-mountains/skireport).
+The [Japan mapping](../../projects/ski-status/data/conditions/japan-reports.json) adds 43 areas from [SNOLIO](https://snolio.ski/en/conditions/).
+Use a separate ID for each mountain. An Aspen Snowmass aggregate cannot confirm a specific mountain.
+[Mt. Bachelor](https://api.mtbachelor.com/api/v1/dor/agent-friendly/snow-reports) had a Nordic-only bulletin during the check.
+The regional totals could not establish downhill skiing there.
+
+| December 15, Pacific time | Current | Skiing | Closed | Priority |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier collector at 8:31 p.m. | 10 | 8 | 2 | 6/30 |
+| First regional check at 8:54 p.m. | 255 | 102 | 153 | 24/30 |
+| Same 8:54 p.m. snapshot evaluated at 9:13 p.m. | 140 | 86 | 54 | 24/30 |
+| Earlier 8:31 p.m. snapshot evaluated at 9:13 p.m. | 8 | 6 | 2 | 6/30 |
+| Personal collector with both regional sources at 9:13 p.m. | 164 | 96 | 68 | 24/30 |
+
+The two replays use the saved snapshots and the same cutoff as the last collection.
+East Coast reports expired at 9 p.m. Pacific. The difference between two collection times includes new reports and expirations.
+The 9:13 p.m. check found 223 stale, 22 undated and 16 inconclusive operating reports.
+Another 173 catalog areas lacked an operating source. None of the 164 current reports had a complete lift inventory from the last hour.
+These counts describe one evening. Use seven complete local days to assess the 11 a.m. target.
+
+The personal run accepted 21 of 24 direct polls. Brundage returned HTTP 403.
+[Jay Peak](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/) still showed the previous local day.
+[Red Lodge](https://www.redlodgemountain.com/mountain/snow-report/) showed December 16 in the header and December 15 on its snow post.
+Brundage and Red Lodge had independent regional reports for the local day.
+The release configuration excludes both Red Lodge sources. It returned 163 current reports in a local check at 9:15 p.m.
+The verifier accepted 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
+The `origin/main` reader accepted the manifest and both snapshots.
+
+Chromium and WebKit each showed 96 skiing areas and 68 closures across the comparison table pages.
+Both opened the regional report link for Red Lodge in local mode. Twelve focused browser checks passed.
+The full suite passed 4,259 Vitest tests and 41 Python tests. The production build contained all 605 runtime files.
+With the same coverage filters as the previous review, 630 tests passed across 40 files.
+Statement coverage rose from 76.44% to 77.00%. Branch coverage rose from 75.16% to 75.53%.
 
 ## Evidence and limits
 

@@ -16,7 +16,7 @@ export function pollResult(result: PromiseSettledResult<unknown>): PollResult {
     return result.status === 'fulfilled' ? { poll: 'accepted' } : { poll: 'rejected', failure: failureCode(result.reason) };
 }
 
-type Channel = 'resort' | 'station' | 'snow' | 'terrain' | 'forecast' | 'summit';
+type Channel = 'resort' | 'operator' | 'regional' | 'station' | 'snow' | 'terrain' | 'forecast' | 'summit';
 type Freshness = 'current' | 'stale' | 'undated' | 'missing' | 'inconclusive';
 type Diagnostic = {
     provider: string;
@@ -41,6 +41,7 @@ export type AreaDiagnostics = Partial<Record<Channel, Diagnostic>>;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
 type ResponseProblem = 'access denied page' | 'missing terrain data' | 'missing snow data' | 'weather URL mismatch'
+    | 'missing regional table' | 'wrong region' | 'duplicate resort' | 'missing resort' | 'inconsistent regional status'
     | 'ambiguous snow data' | 'ambiguous terrain data' | 'terrain schema' | 'snow schema' | 'wrong resort' | 'empty terrain';
 
 export class ProviderResponseError extends Error {

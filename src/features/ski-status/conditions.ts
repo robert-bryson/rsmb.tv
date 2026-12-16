@@ -415,6 +415,7 @@ export function terrainStatusText(item: z.infer<typeof terrainItem>, report: Res
         if (!areaTimeZones.get(report.areaId)) return `${label} (age unknown)`;
         return currentTerrainItem(item, report, now) ? label : `${label} (record stale)`;
     }
+    if (report.terrain?.source && report.terrain.source.url !== report.source.url) return `${label} (age unknown)`;
     const age = reportAgeLabel(report, now) ?? (item.kind === 'lift' ? 'age unknown' : undefined);
     return age ? `${label} (${age})` : label;
 }

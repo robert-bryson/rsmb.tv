@@ -83,7 +83,8 @@ describe('fixed daily ski coverage', () => {
         expect(rows.get('big-sky-resort')).toBe('stale');
         expect(rows.get('mammoth-mountain')).toBe('undated');
         expect(rows.get('big-white-ski-resort')).toBe('inconclusive');
-        expect(rows.get('palisades-tahoe')).toBe('unconfigured');
+        expect(rows.get('palisades-tahoe')).toBe('missing');
+        expect(rows.get('mt-bachelor')).toBe('unconfigured');
         expect(result.windows[1].failedPolls).toBeNull();
         expect(result.changes).toEqual(expect.arrayContaining([
             { areaId: 'big-sky-resort', late: false, withdrawn: true },

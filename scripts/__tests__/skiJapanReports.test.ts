@@ -1,0 +1,72 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { collectJapanReports, japanAreas } from '../../projects/ski-status/scripts/japan-reports';
+import { liftService, skiDayStatus } from '../../src/features/ski-status/conditions';
+
+const now = '2026-12-16T04:45:00.000Z';
+const target = japanAreas.find(area => area.areaId === 'hakuba-goryu')!;
+const day = { basis: 'fact', date: '2026-12-16', has_rows: true, overall: 'partial',
+    open_units: 4, open_lifts: 4, total_units: 16, total_lifts: 12 };
+const row = { resort: 'jp-hakuba-goryu', fetched_at: '2026-12-16T01:00:00Z', est_lifts: 0,
+    day_status: day, day_status_next: { ...day, date: '2026-12-17', overall: 'open' } };
+
+function mock(resorts: unknown[]) {
+    const fetch = vi.fn(async () => Response.json({ v: 1, generated_at: now, resorts }));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+}
+
+describe('Japan operating reports', () => {
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(now));
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+    });
+
+    it('checks distinct mountains in one request and keeps the ski day separate from lift service and area counts', async () => {
+        const other = japanAreas.find(area => area.areaId === 'hakuba-47')!;
+        const fetch = mock([row, { ...row, resort: 'jp-hakuba47', day_status: { ...day, overall: 'closed', open_lifts: 0, open_units: 0 } }]);
+        const [first, second] = await collectJapanReports([target, other]);
+        expect(fetch).toHaveBeenCalledTimes(1);
+        if (first.status === 'rejected') throw first.reason;
+        expect(first.value).toMatchObject({ areaId: 'hakuba-goryu', status: 'limited', reportedOn: day.date,
+            retrievedAt: now, validThrough: '2026-12-16T13:00:00.000Z', lifts: { open: 4, total: 12 },
+            source: { name: 'SNOLIO', url: 'https://snolio.ski/en/resorts/jp-hakuba-goryu/', exportable: false } });
+        expect(first.value.reportedAt).toBeUndefined();
+        expect(first.value.trails).toBeUndefined();
+        expect(skiDayStatus(first.value, Date.parse(now))).toBe('limited');
+        expect(skiDayStatus(first.value, Date.parse('2026-12-16T13:01:00Z'))).toBe('unknown');
+        expect(liftService(first.value, Date.parse(now))).toBeUndefined();
+        expect(second).toMatchObject({ status: 'fulfilled', value: { areaId: other.areaId, status: 'temporarily-closed' } });
+    });
+
+    it('expires at midnight in Japan even if the upstream check is recent', async () => {
+        mock([{ ...row, fetched_at: now }]);
+        const [result] = await collectJapanReports([target]);
+        expect(result).toMatchObject({ status: 'fulfilled', value: { validThrough: '2026-12-16T14:59:59.999Z' } });
+    });
+
+    it.each([
+        { day_status: undefined }, { day_status: { ...day, basis: 'inferred' } }, { day_status: { ...day, has_rows: false } },
+        { day_status: { ...day, date: '2026-12-15' }, fetched_at: '2026-12-15T14:30:00Z' },
+        { day_status: { ...day, overall: 'closed' } }, { day_status: { ...day, open_units: 0 } },
+        { day_status: { ...day, open_lifts: 0 } }, { stale: true }, { derived: 'seed' },
+        { closure: {} }, { postponed: {} }, { failed: true }, { est_lifts: 2 }, { fetched_at: '2026-12-15T14:30:00Z' },
+        { fetched_at: '2026-12-15T15:05:00Z' },
+    ])('does not use forecasts, estimates, expired or inconsistent results %j', async change => {
+        mock([{ ...row, ...change }]);
+        const [result] = await collectJapanReports([target]);
+        expect(result).toMatchObject({ status: 'fulfilled', value: { status: 'unknown' } });
+    });
+
+    it('rejects missing, duplicate, future and impossible records', async () => {
+        for (const rows of [[], [row, row], [{ ...row, fetched_at: '2026-12-16T05:30:00Z' }],
+            [{ ...row, day_status: { ...day, date: '2026-12-17' } }], [{ ...row, day_status: { ...day, total_units: 1 } }]]) {
+            mock(rows);
+            expect((await collectJapanReports([target]))[0].status).toBe('rejected');
+        }
+    });
+});

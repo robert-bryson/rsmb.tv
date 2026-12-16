@@ -13,6 +13,8 @@ Use these figures for comparison. Report coverage changes during the ski day.
 The [collector review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#collector-review) records the later local run.
 It returned 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
 Of 23 resort summaries, 22 passed validation. Ten had a current operating status.
+The later [regional check](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#regional-coverage) found 164 current reports locally, including 24 priority resorts.
+Run [the personal command](readme.md#pull-current-operating-reports) for a new count.
 
 | Priority | Work in order | Decision |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ Of 23 resort summaries, 22 passed validation. Ten had a current operating status
   Confirmed closures count as reports. Only open or limited areas count as reporting skiing.
   The catalog remains usable during report checks and outages.
 - [x] **Check the changed data.** [Batch 130](research/data-quality-log.md#batch-130--2026-12-15--red-lodge-report-access) verified the Red Lodge link and report date.
-  Omit the report from collection and display. Keep the independent forecast and official link.
+  Keep the report in the personal collector only. The hosted site keeps the independent forecast and official link.
   The [release review](../../docs/reviews/2026-12-15-ski-status-catalog-release.md#sources-and-permissions) records the source, date and CSV checks.
 - [ ] **Confirm public reuse before launch.** Record any separate grants for storage and display of operator data.
   Follow the [source and reuse rules](readme.md#report-and-forecast-rules). Omit any field without the required permission.
@@ -124,7 +126,9 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
 - [x] Add [daily monitoring](readme.md#daily-coverage) for the same 30 resorts and local windows.
 - [ ] After rollout, check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages. Check the Brundage HTTP 403 again.
-- [ ] Verify ski operations at Vail resorts independently. Check a dated statement or timed ski lifts and downhill trails. Keep the operating status unknown until that evidence is available.
+- [x] Add [regional reports](readme.md#regional-operating-reports) for 405 areas locally. Use separate daily reports at the eight Vail resorts.
+- [ ] Compare the regional reports with operator bulletins at 11 a.m. for seven complete local days. Check lift service separately.
+- [ ] Find individual reports for shared domains such as Aspen Snowmass. Check weekday closures and Nordic-only openings before adding a match.
 - [ ] Replace the 181 mapped forecast estimates with verified or inferred bases as evidence becomes available. Start with Loon and Snoqualmie.
 
 ## Separate rollouts

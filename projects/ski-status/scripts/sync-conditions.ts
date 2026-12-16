@@ -7,19 +7,22 @@ import { publishConditions, type ConditionsRun } from './conditions-publication.
 import { conditionsReportSources } from './conditions-report-sources.ts';
 import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import { withConditionsStore } from './conditions-store.ts';
+import { formatOperatingStatus } from './operating-status.ts';
 
 const { values: options } = parseArgs({ options: {
     directory: { type: 'string' },
     bucket: { type: 'string' },
     diagnostics: { type: 'string' },
     forecasts: { type: 'boolean', default: false },
+    status: { type: 'boolean', default: false },
     'rockies-pilot': { type: 'boolean', default: false },
 } });
 
 const rockiesPilot = options['rockies-pilot'];
+if (options.status && (options.bucket || rockiesPilot)) throw Error('Use --status with the local full catalog only.');
 if (rockiesPilot && options.bucket) throw Error('The Rockies pilot is local pending feed reuse confirmation.');
 const directory = options.directory ?? skiConditionsDirectory(rockiesPilot ?? false);
-const { areas, stationReports } = conditionsReportSources(rockiesPilot);
+const { areas, regionalReports, stationReports } = conditionsReportSources(rockiesPilot ? 'rockies' : options.status ? 'local' : 'release');
 const forecastPoints = conditionsForecastPoints(rockiesPilot);
 const { bases: forecastAreas, summits: summitForecastAreas } = forecastPoints;
 const catalogRevision = await conditionsCatalogRevision(forecastPoints);
@@ -27,16 +30,17 @@ const catalogRevision = await conditionsCatalogRevision(forecastPoints);
 let run: ConditionsRun | undefined;
 let publishedAt: string | undefined;
 try {
-    const { manifest, coverage, received } = await withConditionsStore(resolve(directory), options.bucket, store => publishConditions(store, {
+    const { manifest, coverage, received, reports, run: result } = await withConditionsStore(resolve(directory), options.bucket, store => publishConditions(store, {
         areas, forecastAreas, summitForecastAreas, catalogRevision, refreshForecasts: options.forecasts,
-        stationReports,
+        stationReports, regionalReports,
         reportProvider: area => area.provider,
         fetchReport: (area, previous, record) => area.fetch(previous, record),
         onRun: details => { run = details; },
         fetchForecasts: fetchOpenMeteoForecasts, warn: console.error,
     }));
     publishedAt = manifest.updatedAt;
-    console.log(JSON.stringify({ publishedAt, catalogRevision, coverage, received, run: { ...run, byArea: undefined } }, null, 2));
+    console.log(options.status ? formatOperatingStatus(reports, result.checkedAt, result.byArea)
+        : JSON.stringify({ publishedAt, catalogRevision, coverage, received, run: { ...result, byArea: undefined } }, null, 2));
 } finally {
     if (options.diagnostics) await writeFile(options.diagnostics, `${JSON.stringify({ publishedAt, catalogRevision, run }, null, 2)}\n`);
     if (process.env.GITHUB_STEP_SUMMARY) {

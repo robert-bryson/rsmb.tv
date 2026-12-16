@@ -135,7 +135,8 @@ export async function fetchVailReport(area: typeof vailAreas[number], previous: 
     if (weather.status === 'rejected' && terrain.status === 'rejected') throw Error('Both Vail sources failed');
     const retrievedAt = new Date().toISOString();
     // Older snapshots used the weather page as the source of the entire row.
-    const prior = previous && [url, weatherUrl].includes(previous.source.url) ? previous : undefined;
+    const prior = previous && ([url, weatherUrl].includes(previous.source.url) ||
+        previous.snowByLocation?.some(reading => reading.source?.url === weatherUrl)) ? previous : undefined;
     const source = { name: 'Vail Resorts', url, exportable: false };
     const row: ResortReport = { areaId: area.areaId, source, retrievedAt, status: 'unknown' };
     if (weather.status === 'fulfilled' && (!prior?.snowReportedAt || Date.parse(weather.value.snowReportedAt) >= Date.parse(prior.snowReportedAt))) {

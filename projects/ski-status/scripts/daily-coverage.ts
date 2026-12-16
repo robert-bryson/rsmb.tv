@@ -27,7 +27,11 @@ const hours = [8, 11, 17];
 const minute = 60_000;
 const replayLimit = 192;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
-const summaries = new Set(conditionsReportSources().areas.filter(target => target.provider.kind === 'resort').map(target => target.areaId));
+const { areas, regionalReports } = conditionsReportSources();
+const summaries = new Set([
+    ...areas.filter(target => target.provider.kind === 'resort').map(area => area.areaId),
+    ...regionalReports.flatMap(group => group.areas.map(area => area.areaId)),
+]);
 type Read = (file: string, limit: number) => Promise<Uint8Array>;
 const resortPoll = z.object({
     poll: z.enum(['accepted', 'rejected']), status: z.enum(Object.keys(statusLabels)).optional(),

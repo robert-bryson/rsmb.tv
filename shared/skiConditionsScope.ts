@@ -1,4 +1,4 @@
-// The site's terms limit downloads to personal use. Keep the official link and independent forecasts.
+// The site's terms limit downloads to personal use. Keep only the official link and forecasts in hosted reports.
 // https://www.redlodgemountain.com/terms-conditions/
 export function isLinkOnlyReport({ areaId }: { areaId: string }) {
     return areaId === 'red-lodge-mountain';

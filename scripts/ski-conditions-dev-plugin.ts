@@ -22,7 +22,7 @@ export function skiConditionsDevPlugin(mode: string): Plugin {
     const rockies = mode === 'rockies';
     return skiFeedDevPlugin({
         name: 'conditions', enabled: mode === '1' || rockies, directory: skiConditionsDirectory(rockies),
-        args: rockies ? ['--rockies-pilot'] : [], refreshInterval: 60 * 60_000, waitMs: skiConditionsRefreshWaitMs,
+        args: rockies ? ['--rockies-pilot'] : ['--status'], refreshInterval: 60 * 60_000, waitMs: skiConditionsRefreshWaitMs,
     });
 }
 

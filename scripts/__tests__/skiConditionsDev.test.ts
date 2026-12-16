@@ -67,7 +67,7 @@ describe('local ski conditions', () => {
         const served = vi.fn();
         const first = request().then(served);
         const second = request().then(served);
-        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, collector, { cwd: root }));
+        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, [...collector, '--status'], { cwd: root }));
         expect(collect).toHaveBeenCalledTimes(1);
         expect(served).not.toHaveBeenCalled();
         finish();

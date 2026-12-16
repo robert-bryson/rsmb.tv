@@ -1035,17 +1035,20 @@ describe('ski-status publication', () => {
 
 describe('ski conditions provider requests', () => {
     it('pairs each report with one primary provider and separates supplemental stations from the pilot', () => {
-        const { areas, stationReports } = conditionsReportSources();
+        const { areas, stationReports, regionalReports } = conditionsReportSources();
         const providers = new Map(areas.map(area => [area.areaId, area.provider]));
         expect(providers.size).toBe(areas.length);
         expect(providers.get('alta-badia')).toEqual({ name: 'Open Data Hub', kind: 'resort' });
         expect(providers.has('red-lodge-mountain')).toBe(false);
+        expect(conditionsReportSources('local').areas.some(area => area.areaId === 'red-lodge-mountain')).toBe(true);
         expect(providers.get('lost-trail')).toEqual({ name: 'Operator pages', kind: 'resort' });
         expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
         expect(providers.get('heavenly')).toEqual({ name: 'Vail Resorts', kind: 'observations' });
-        expect(providers.get('beaver-creek-resort')).toEqual({ name: 'USDA NRCS SNOTEL', kind: 'station' });
-        expect(stationReports?.areaIds).toEqual(['park-city-mountain', 'heavenly', 'vail-mountain', 'kirkwood-mountain-resort', 'big-sky-resort']);
-        const pilot = conditionsReportSources(true);
+        expect(providers.has('beaver-creek-resort')).toBe(false);
+        expect(regionalReports.some(group => group.areas.some(row => row.areaId === 'beaver-creek-resort'))).toBe(true);
+        expect(stationReports?.areaIds).toEqual(['park-city-mountain', 'heavenly', 'vail-mountain', 'kirkwood-mountain-resort',
+            'beaver-creek-resort', 'crested-butte-mountain-resort', 'big-sky-resort']);
+        const pilot = conditionsReportSources('rockies');
         expect(pilot.stationReports).toBeUndefined();
         expect(pilot.areas.map(area => [area.areaId, area.provider.name])).toEqual([
             ['lake-louise', 'Lake Louise'], ['banff-sunshine', 'SkiBig3'], ['mt-norquay', 'SkiBig3'],
@@ -1059,7 +1062,7 @@ describe('ski conditions provider requests', () => {
             return new Response(null, { status: 404 });
         });
         const { areas, stationReports } = conditionsReportSources();
-        const pilot = conditionsReportSources(true);
+        const pilot = conditionsReportSources('rockies');
         const report = (id: string) => [...areas, ...pilot.areas].find(area => area.areaId === id)!;
         const record = vi.fn();
         for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'lost-trail', 'big-sky-resort', 'heavenly']) {
@@ -1079,7 +1082,7 @@ describe('ski conditions provider requests', () => {
             'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data', 'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
         ]);
         expect(requests.slice(-2).map(url => url.searchParams.get('stationTriplets'))).toEqual(['518:CA:SNTL', '590:MT:SNTL']);
-        expect(() => stationReports!.fetch('beaver-creek-resort')).toThrow('Missing SNOTEL station');
+        expect(() => stationReports!.fetch('alta')).toThrow('Missing SNOTEL station');
     });
 
     const area = pilotAreas[0];

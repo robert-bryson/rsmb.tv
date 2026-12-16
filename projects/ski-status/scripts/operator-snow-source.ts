@@ -203,6 +203,7 @@ function jayPeak(document: Document, timeZone: string, retrievedAt: string): Dat
     // The resort omits the year. Accept its clock on a matching local ski day.
     const reportedAt = clock?.[1] === heading
         ? localClock(`${heading.replace(/^\w+ /, '')}, ${today.slice(0, 4)} ${clock[2]}`, timeZone) : undefined;
+    if (!reportedAt) throw Error('Jay Peak report date does not match the local ski day');
     const measures = selectAll(document, '.SnowReport-measure');
     const value = (label: string) => clean(only(measures.filter(item => clean(item.querySelector('dt')) === label))?.querySelector('dd'));
     const baseCm = inches(value('Base Depth'));
@@ -216,7 +217,7 @@ function jayPeak(document: Document, timeZone: string, retrievedAt: string): Dat
         const name = clean(item.querySelector('.SnowReport-feature-title'));
         const status = statuses.get(clean(item.querySelector('.SnowReport-item-status .SnowReport-sr-label')).toLowerCase());
         const liftType = clean(item.querySelector('.SnowReport-item-type .SnowReport-sr-label')) || undefined;
-        return name && status && reportedAt ? [{ id: `lift:${name}`, name, kind: 'lift' as const, status, updatedAt: reportedAt, liftType }] : [];
+        return name && status ? [{ id: `lift:${name}`, name, kind: 'lift' as const, status, updatedAt: reportedAt, liftType }] : [];
     });
     const liftListMatches = named.length > 0 && named.length === lifts?.total && new Set(named.map(item => item.id)).size === named.length &&
         named.filter(item => item.status === 'open').length === lifts.open;

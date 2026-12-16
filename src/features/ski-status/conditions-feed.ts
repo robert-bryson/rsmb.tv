@@ -55,8 +55,9 @@ export async function loadConditionsFeed(previous: ConditionsFeed, signal: Abort
 
     const [reportResult, forecastResult] = await Promise.allSettled([
         loadSnapshot(manifest.reports, previous.reports, updatedAt, signal, value => {
-            // Older publications and recovery manifests can still contain withdrawn reports.
             const snapshot = reportSnapshotSchema.parse(value);
+            if (localFeed === '1') return snapshot;
+            // Older hosted publications and recovery manifests can still contain withdrawn reports.
             return { ...snapshot, reports: snapshot.reports.filter(report => !isLinkOnlyReport(report)) };
         }),
         loadSnapshot(manifest.forecasts, previous.forecasts, updatedAt, signal, forecastSnapshotSchema.parse),

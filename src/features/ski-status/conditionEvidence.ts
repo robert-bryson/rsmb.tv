@@ -21,6 +21,9 @@ export function snowEvidence(report: ResortReport, now: number, area: SkiArea, {
 } = {}) {
     const zone = area.location.timeZone;
     const snowTime = observedAt ?? report.snowReportedAt;
+    // A separate inventory can supply undated snow. Its feed clock is not a measurement.
+    if (!snowTime && !report.snowReportedOn && report.feedUpdatedAt && report.terrain?.source &&
+        report.terrain.source.url !== report.source.url) return 'Observation time unknown';
     const reportTime = snowTime ?? (report.snowReportedOn ? undefined : report.reportedAt);
     const observedOn = snowTime ? localSkiDate(Date.parse(snowTime), zone ?? 'UTC') : report.snowReportedOn;
     const measurementDay = snowfall ? report.snowfallOn : undefined;
