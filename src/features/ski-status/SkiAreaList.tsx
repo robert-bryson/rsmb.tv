@@ -19,7 +19,7 @@ const visibleSortFields = new Set<SkiSort['key']>(['name', 'region', 'operatingS
 
 function openCount(label: string, values: ResortReport['lifts']) {
     if (values?.open === undefined) return;
-    return `${values.open.toLocaleString()}${values.total === undefined ? '' : ` / ${values.total.toLocaleString()}`} ${label} open`;
+    return `Reported ${values.open.toLocaleString()}${values.total === undefined ? '' : ` / ${values.total.toLocaleString()}`} ${label} open`;
 }
 
 interface ListProps {

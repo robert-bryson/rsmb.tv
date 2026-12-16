@@ -167,7 +167,7 @@ function operatingStatus(root: Element, items: TerrainItem[], lifts: ReturnType<
         return lifts.open === lifts.total && trails.open === trails.total ? 'open' : 'limited';
     }
     if (declared === 'open' && items.some(item => item.kind === 'trail' && item.status === 'open')
-        && items.some(item => item.kind === 'lift' && (item.status === 'open' || item.status === 'scheduled'))) return 'limited';
+        && items.some(item => item.kind === 'lift' && item.status === 'open')) return 'limited';
     return 'unknown';
 }
 

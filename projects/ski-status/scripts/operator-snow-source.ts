@@ -17,6 +17,7 @@ export const operatorSnowAreas = [
     { areaId: 'jay-peak-resort', name: 'Jay Peak Resort', sourceUrl: 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' },
     { areaId: 'red-lodge-mountain', name: 'Red Lodge Mountain' },
     { areaId: 'mount-washington-alpine-resort', name: 'Mount Washington Alpine Resort' },
+    { areaId: '49-north-mountain-resort', name: '49° North Mountain Resort' },
 ] as const;
 type OperatorArea = typeof operatorSnowAreas[number];
 type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'status' | 'terrain'>;
@@ -281,10 +282,51 @@ function mountWashington(document: Document, timeZone: string): DatedObservation
         snowByLocation: baseCm === undefined ? undefined : [{ location: snowLocation, baseCm }] } };
 }
 
+function closedOnReportDay(notes: string, day: string) {
+    const gap = /\b(?:we (?:will be|are)|mountain (?:will be|is)) closed\b[^.!?()]{0,60}\(\s*(\d{1,2})\/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*\)/i.exec(notes);
+    if (!gap || /\b(?:open today|reopened|now open)\b/i.test(notes)) return false;
+    const date = (month: string, date: string) => `${day.slice(0, 4)}-${month.padStart(2, '0')}-${date.padStart(2, '0')}`;
+    const from = date(gap[1], gap[2]);
+    const until = date(gap[3], gap[4]);
+    const valid = (value: string) => Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
+    return valid(from) && valid(until) && from <= day && day <= until;
+}
+
+function fortyNineNorth(document: Document, timeZone: string): DatedObservation {
+    const stats = only(selectAll(document, '.mountain-stats .stats-box'));
+    if (!stats || !/49(?:°| Degrees)? North/i.test(document.title)) throw Error('Missing 49° North report');
+    const stamp = clean(only(selectAll(stats, '.copy > p').filter(node => clean(node).startsWith('Last updated:'))));
+    const reportedAt = shortClock(stamp.replace('Last updated: ', '').replace(' at ', ' '), timeZone);
+    if (!reportedAt) throw Error('Invalid 49° North report time');
+    const value = (root: Element, label: string) => clean(only(selectAll(root, '.box > h4')
+        .filter(node => clean(node) === label))?.nextElementSibling);
+    const count = (label: string) => {
+        const text = value(stats, label);
+        if (!/^\d{1,3}$/.test(text)) throw Error('Invalid 49° North terrain count');
+        return { open: Number(text) };
+    };
+    const lifts = count('Chairs Operating');
+    const trails = count('No. Trails Open');
+    const notes = value(stats, 'Special Notes');
+    const closed = closedOnReportDay(notes, localSkiDate(Date.parse(reportedAt), timeZone));
+    const status = closed ? lifts.open || trails.open ? 'unknown' : 'temporarily-closed' : winterStatus(lifts, trails);
+    const snowByLocation = ['Base', 'Summit'].flatMap(location => {
+        const row = only(selectAll(stats, '.row').filter(section =>
+            clean(section.querySelector('.box > h3')) === location && value(section, '24 Hours')));
+        if (!row) return [];
+        const snow = { location, baseCm: inches(value(row, 'Snow Depth')), snow24HoursCm: inches(value(row, '24 Hours')),
+            snow48HoursCm: inches(value(row, '48 Hours')), snow72HoursCm: inches(value(row, '72 Hours')) };
+        return hasSnowDepth(snow) ? [snow] : [];
+    });
+    const base = snowByLocation.find(site => site.location === 'Base');
+    return { reportedAt, observation: { status, lifts, trails, snowByLocation, baseCm: base?.baseCm,
+        snowfallCm: base?.snow24HoursCm, snowLocation: base?.location } };
+}
+
 const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
     'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
     'brundage-mountain-resort': brundage, 'jay-peak-resort': jayPeak, 'red-lodge-mountain': redLodge,
-    'mount-washington-alpine-resort': mountWashington,
+    'mount-washington-alpine-resort': mountWashington, '49-north-mountain-resort': fortyNineNorth,
 };
 
 export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZone: string, url: string, retrievedAt: string) {

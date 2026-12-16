@@ -10,6 +10,8 @@ Show current operating reports where available. Keep official resort and road li
 The [catalog release checks](../../docs/reviews/2026-12-15-ski-status-catalog-release.md) found 12 current operating reports for 598 areas.
 The local build verified all 605 runtime files. The collector returned 413 base and 16 summit forecasts.
 Use these figures for comparison. Report coverage changes during the ski day.
+The [live coverage review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md) records the baseline before the collector changes.
+The updated local collector returned 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
 
 | Priority | Work in order | Decision |
 | --- | --- | --- |
@@ -81,12 +83,12 @@ Use fixed report fixtures for these [browser tests](../../tests/e2e/ski-status.s
 | Check | Pass condition |
 | --- | --- |
 | [Automated resort check](scripts/check-report-polls.ts) | At least one resort summary succeeds. Terrain inventories and station readings do not count. |
-| [Automated forecast check](scripts/verify-conditions.ts) | More than half the configured bases have fresh forecasts. The minimum for 413 bases is 207. |
+| [Automated forecast check](scripts/verify-conditions.ts) | Require at least 298 of 594 fresh forecasts, including at least 207 of 413 base or pilot points. |
 | Coverage review | Compare with the clean candidate run. Investigate missing locations and record the cause of each shortfall before sign-off. |
 | Public catalog | Run the verifier with `--catalog-scope` from the released revision. The manifest checksum must match the candidate. The independent health check alone cannot establish a match. |
 
 Report accepted summaries, current operating reports and forecast coverage separately.
-Use the clean run as the coverage target. A run with 207 fresh bases can pass while missing 206 forecasts.
+Use the clean run as the coverage target. Report mapped estimates separately from recorded base points.
 
 - [ ] **Verify production.** Match [deployment.json](https://www.rsmb.tv/deployment.json) to the released `main` commit and production job.
   Repeat the first visit, named search and terrain checks.
@@ -116,9 +118,12 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 ### Operating reports
 
 - [x] Test the Red Lodge report date, including split timestamps and conflicts. Keep the [official link](https://www.redlodgemountain.com/mountain/snow-report/) available.
-- [ ] Rank [provider candidates](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#expand-in-order-of-coverage-gained) by additional resorts with verifiable status.
-  Start with the Epic coverage gap. Check reuse terms and observation times before enabling each source.
-  Test a closure, a stale report and a partial opening. Keep the [Rockies pilot](#rockies-report-pilot) separate.
+- [x] Separate daily reports, timed lift service, scheduled lifts, holds and explicit closures. Record individual poll failures and freshness.
+- [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
+- [x] Add [daily monitoring](readme.md#daily-coverage) for the same 30 resorts and local windows.
+- [ ] After rollout, check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages. Check the Brundage HTTP 403 again.
+- [ ] Verify ski operations at Vail resorts independently. Check a dated statement or timed ski lifts and downhill trails. Keep the operating status unknown until that evidence is available.
+- [ ] Replace the 181 mapped forecast estimates with verified or inferred bases as evidence becomes available. Start with Loon and Snoqualmie.
 
 ## Separate rollouts
 
@@ -145,7 +150,7 @@ Announce live coverage only for verified providers.
 
 ## Rockies report pilot
 
-Lake Louise and Banff Sunshine matched the operator reports in the last spot check. Mt. Norquay returned HTTP 500. [Rockies spot checks](../../docs/reviews/2026-11-21-ski-status-engineering-review.md#rockies-spot-checks)
+The main collector includes Lake Louise and Banff Sunshine. The local comparison still includes Mt. Norquay, which returned HTTP 500. [Rockies spot checks](../../docs/reviews/2026-11-21-ski-status-engineering-review.md#rockies-spot-checks)
 
 - [ ] Confirm the storage and display terms for Banff Sunshine and Mt. Norquay. [Report sources](readme.md#sources-and-pilot)
 - [ ] Recheck the Mt. Norquay XML feed. If it responds, compare its counts with the operator's report. [Report sources](readme.md#sources-and-pilot)

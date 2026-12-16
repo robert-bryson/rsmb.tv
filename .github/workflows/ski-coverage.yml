@@ -1,0 +1,57 @@
+name: Daily Ski Coverage
+
+on:
+  # All three local windows have ended, including 17:00 Pacific in winter.
+  schedule:
+    - cron: '43 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install configured npm version
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: npm ci
+      - name: Read recent scheduled collection diagnostics
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/polls"
+          gh run list --workflow sync-ski-status.yml --branch main --event schedule --limit 60 \
+            --json databaseId --jq '.[].databaseId' > "$RUNNER_TEMP/scheduled"
+          gh api 'repos/{owner}/{repo}/actions/artifacts?name=ski-conditions-run&per_page=40' \
+            --jq '.artifacts[] | select(.expired == false) | .workflow_run.id' > "$RUNNER_TEMP/artifacts"
+          while read -r id; do
+            if ! grep -Fxq "$id" "$RUNNER_TEMP/artifacts"; then continue; fi
+            if gh run download "$id" --name ski-conditions-run --dir "$RUNNER_TEMP/run-$id"; then
+              cp "$RUNNER_TEMP/run-$id/ski-conditions-run.json" "$RUNNER_TEMP/polls/$id.json"
+            else
+              echo "::warning::Missing diagnostics for scheduled run $id"
+            fi
+          done < "$RUNNER_TEMP/scheduled"
+      - name: Compare the fixed cohort at local reporting times
+        run: |
+          node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts \
+            --diagnostics "$RUNNER_TEMP/polls" --output "$RUNNER_TEMP/ski-coverage.json"
+      - name: Retain daily coverage
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ski-coverage
+          path: ${{ runner.temp }}/ski-coverage.json
+          retention-days: 90
+          if-no-files-found: error

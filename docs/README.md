@@ -60,6 +60,7 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-15 | [Ski-status live coverage and provider reliability](reviews/2026-12-15-ski-status-live-coverage.md) |
 | 2026-12-15 | [Ski-status catalog release checks](reviews/2026-12-15-ski-status-catalog-release.md) |
 | 2026-12-15 | [Ski-status engineering review](reviews/2026-12-15-ski-status-engineering.md) |
 | 2026-12-15 | [Ski-status candidate checks](reviews/2026-12-15-ski-status-candidate.md) |

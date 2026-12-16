@@ -1,6 +1,6 @@
 import { formatSkiStat, formatSnowDepth, type ColumnKey, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
-import { isSkiingStatus, localReportTime, reportAgeLabel, type Conditions, type ResortReport, type ResortStatus } from './conditions';
+import { areaForecast, forecastLevel, isSkiingStatus, localReportTime, reportAgeLabel, type Conditions, type ResortReport, type ResortStatus } from './conditions';
 import { localSkiDate } from './localSkiDate';
 
 const observationDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -37,6 +37,10 @@ export function snowEvidence(report: ResortReport, now: number, area: SkiArea, {
 
 /** Keep the export format independent of the labels used in the interface. */
 export function formatSkiDisplayStat(area: SkiArea, key: ColumnKey, units: SkiUnits, conditions?: Conditions) {
+    if (key.startsWith('forecast') && forecastLevel(areaForecast(conditions, area.id)) === 'Area') {
+        const value = formatSkiStat(area, key, units, conditions);
+        return value === undefined ? undefined : `${value} · Area estimate`;
+    }
     const report = conditions?.reports.get(area.id);
     if (!conditions || !report || (key !== 'baseSnow' && key !== 'measuredSnow')) return formatSkiStat(area, key, units, conditions);
     const snowfall = key === 'measuredSnow';

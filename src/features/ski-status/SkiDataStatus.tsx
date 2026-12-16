@@ -1,7 +1,7 @@
 import { drivingProviders, drivingProviderNames } from '../../../shared/skiDriving';
 import { drivingProviderSources } from '../../../shared/skiDrivingCatalog';
 import { isSpecialtySkiing, skiAreas, type SkiArea } from './catalog';
-import { isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus } from './conditions';
+import { forecastLevel, isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus } from './conditions';
 import { skiResortAccess } from './resortAccessData';
 import { drivingCameras, drivingReports, roadReportState } from './drivingView';
 import { skiResortIcon, skiSnowHistory } from './resortDetailsData';
@@ -65,10 +65,13 @@ const visitorCoverage = countCoverage(skiAreas, [
 ]);
 
 function countConditions({ reports, forecasts, summitForecasts, now }: SkiConditions) {
-    const counts = { skiing: 0, closed: 0, stale: 0, unverified: 0, missing: 0, forecasts: 0, summits: 0 };
+    const counts = { skiing: 0, closed: 0, stale: 0, unverified: 0, missing: 0, forecasts: 0, estimates: 0, summits: 0 };
     for (const area of skiAreas) {
         const forecast = forecasts.get(area.id);
-        if (forecast && isCurrentForecast(forecast, now)) counts.forecasts++;
+        if (forecast && isCurrentForecast(forecast, now)) {
+            counts.forecasts++;
+            if (forecastLevel(forecast) === 'Area') counts.estimates++;
+        }
         const summit = summitForecasts.get(area.id);
         if (summit && isCurrentForecast(summit, now)) counts.summits++;
         const report = reports.get(area.id);
@@ -122,7 +125,8 @@ function LiveConditions({ conditions }: { conditions: SkiConditions }) {
         { label: 'Stale or unverified reports', count: counts.stale + counts.unverified,
             detail: `${number.format(counts.stale)} stale · ${number.format(counts.unverified)} unverified` },
         { label: 'Areas without a report', count: counts.missing },
-        { label: 'Current forecasts', count: counts.forecasts },
+        { label: 'Current forecasts', count: counts.forecasts,
+            detail: `${number.format(counts.forecasts - counts.estimates)} base · ${number.format(counts.estimates)} area estimate${counts.estimates === 1 ? '' : 's'}` },
         { label: 'Current summit forecasts', count: counts.summits },
     ];
 

@@ -2,11 +2,13 @@ import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { isLinkOnlyReport, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import type { ReportProvider } from './conditions-publication.ts';
 import { fetchOpenDataHubReport, pilotAreas, type TerrainPolls } from './conditions-sources.ts';
+import { fernieId, fetchFernieReport } from './fernie-source.ts';
 import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
 import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-source.ts';
 import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
 import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
 import { fetchSnotelReport, snotelAreas, snotelProvider } from './snotel-source.ts';
+import { fetchVailReport, vailAreas } from './vail-source.ts';
 
 type ReportTarget = {
     areaId: string;
@@ -29,12 +31,19 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
 
 export function conditionsReportSources(rockiesPilot = false) {
     const louise = resort(lakeLouiseBase.areaId, 'Lake Louise', () => fetchLakeLouiseReport());
+    const rockies = skiBig3Areas.filter(area => rockiesPilot || area.areaId === 'banff-sunshine')
+        .map(area => resort(area.areaId, 'SkiBig3', () => fetchSkiBig3Report(area)));
     const areas = rockiesPilot ? [
-        louise, ...skiBig3Areas.map(area => resort(area.areaId, 'SkiBig3', () => fetchSkiBig3Report(area))),
+        louise, ...rockies,
     ] : [
         ...pilotAreas.map(area => resort(area.areaId, 'Open Data Hub',
             (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record))),
-        louise,
+        louise, ...rockies,
+        resort(fernieId, 'Fernie', () => fetchFernieReport(...operatorSettings(fernieId))),
+        ...vailAreas.map((area): ReportTarget => ({
+            areaId: area.areaId, provider: { name: 'Vail Resorts', kind: 'observations' },
+            fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId)),
+        })),
         ...reportPalAreas.map(area => resort(area.areaId, 'Report Pal',
             () => fetchReportPalReport(area, ...operatorSettings(area.areaId)))),
         ...operatorSnowAreas.filter(area => !isLinkOnlyReport(area)).map(area => resort(area.areaId, 'Operator pages',

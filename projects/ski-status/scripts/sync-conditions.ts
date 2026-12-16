@@ -36,11 +36,11 @@ try {
         fetchForecasts: fetchOpenMeteoForecasts, warn: console.error,
     }));
     publishedAt = manifest.updatedAt;
-    console.log(JSON.stringify({ publishedAt, catalogRevision, coverage, received, run }, null, 2));
+    console.log(JSON.stringify({ publishedAt, catalogRevision, coverage, received, run: { ...run, byArea: undefined } }, null, 2));
 } finally {
     if (options.diagnostics) await writeFile(options.diagnostics, `${JSON.stringify({ publishedAt, catalogRevision, run }, null, 2)}\n`);
     if (process.env.GITHUB_STEP_SUMMARY) {
-        const rows = run && [...Object.entries(run.reports), ['Open-Meteo base', run.forecasts] as const,
+        const rows = run && [...Object.entries(run.reports), ['Open-Meteo base and area', run.forecasts] as const,
             ['Open-Meteo summit', run.summitForecasts] as const];
         for (const [provider, { attempted, accepted }] of rows ?? []) {
             if (attempted && !accepted) console.warn(`::warning title=Ski conditions provider unavailable::${provider} rejected all ${attempted} requested updates.`);

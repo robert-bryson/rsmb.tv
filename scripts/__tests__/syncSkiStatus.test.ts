@@ -13,7 +13,8 @@ import { manifestName, withConditionsStore } from '../../projects/ski-status/scr
 import { verifyConditions } from '../../projects/ski-status/scripts/verify-conditions';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../src/features/ski-status/conditions-response';
-import { type BaseForecast, type ConditionsManifest, type ResortReport } from '../../src/features/ski-status/conditions';
+import { skiAreas } from '../../src/features/ski-status/catalog';
+import { forecastLevel, type BaseForecast, type ConditionsManifest, type ResortReport } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-25T12:00:00Z';
 const revision = 'a'.repeat(64);
@@ -80,13 +81,50 @@ describe('public ski-status verifier', () => {
             .rejects.toThrow('0 of 1 expected base forecasts');
     });
 
+    it('cannot satisfy the original base threshold with area estimates', async () => {
+        respond();
+        const file = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [
+            forecast, { ...forecast, areaId: 'loon-mountain-resort', location: 'Mapped ski area estimate' },
+        ] });
+        const original = files.get(manifestName)!;
+        files.set(file.file, file.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: file.file })));
+        try {
+            const expectedEstimateAreas = ['loon-mountain-resort'];
+            await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId, 'snowbird'], expectedEstimateAreas }))
+                .rejects.toThrow('1 of 2 expected base forecasts');
+            await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId], expectedEstimateAreas }))
+                .resolves.toMatchObject({ baseForecasts: 1, areaEstimates: 1, forecasts: 2 });
+        } finally {
+            files.set(manifestName, original);
+            files.delete(file.file);
+        }
+    });
+
+    it('uses existing forecast points first and labels mapped estimates without changing access points', () => {
+        const { bases, summits } = conditionsForecastPoints();
+        const mapped = bases.filter(point => forecastLevel(point) === 'Area');
+        expect(bases).toHaveLength(594);
+        expect(mapped).toHaveLength(181);
+        expect(mapped.filter(point => point.elevationM !== undefined)).toHaveLength(143);
+        expect(summits).toHaveLength(16);
+        expect(bases.find(point => point.areaId === 'loon-mountain-resort')).toMatchObject({
+            longitude: -71.63661, latitude: 44.049027, elevationM: 262, timeZone: 'America/New_York',
+        });
+        expect(bases.find(point => point.areaId === 'the-summit-at-snoqualmie')?.elevationM).toBe(796);
+        expect(mapped.every(point => !skiAreas.find(area => area.id === point.areaId)?.location.base)).toBe(true);
+        expect(skiAreas.filter(area => !bases.some(point => point.areaId === area.id)).map(area => area.skiing).sort())
+            .toEqual(['dry-slope', 'dry-slope', 'indoor', 'indoor']);
+        expect(conditionsForecastPoints(true).bases).toHaveLength(3);
+    });
+
     it('uses the collector scope by default for the public feed', async () => {
         respond();
         const { bases } = conditionsForecastPoints();
         expect(new Set(bases.map(point => point.areaId)).size).toBe(bases.length);
         expect(bases).toContainEqual(expect.objectContaining({ areaId, timeZone: 'America/Denver' }));
         await expect(verifyConditions({ origins: [origin], now: config.now }))
-            .rejects.toThrow(`1 of ${bases.length} expected base forecasts`);
+            .rejects.toThrow(`1 of ${bases.length} expected forecasts`);
     });
 
     it('rejects corrupt, private, and CORS-blocked snapshots independently of the manifest', async () => {
@@ -274,6 +312,78 @@ describe('ski-status publication', () => {
         await writeFile(join(directory, 'ski-conditions-run.json'), JSON.stringify({ run }));
         return spawnSync('bash', ['-ec', step.run], { encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: directory } });
     }
+
+    it('keeps per-area failure details apart from retained freshness and forecast cache hits', async () => {
+        const input = options();
+        await publish(input);
+        input.refreshForecasts = false;
+        input.fetchReport.mockRejectedValueOnce(Error('Upstream returned HTTP 503 https://example.test/?secret=private'));
+        const result = await publish(input);
+        expect(result.run.byArea[areaId]).toMatchObject({
+            resort: { provider: 'Operator', poll: 'rejected', failure: 'HTTP 503', retained: true,
+                status: 'limited', freshness: 'current', reportedAt: retrievedAt },
+            forecast: { poll: 'cached', freshness: 'current' },
+        });
+        expect(result.run.byArea.snowbird.resort).toMatchObject({ poll: 'accepted', retained: true, freshness: 'current' });
+        expect(JSON.stringify(result.run)).not.toContain('private');
+        expect(JSON.stringify(input.warn.mock.calls)).not.toContain('private');
+        input.now = () => Date.parse('2026-12-26T13:00:00Z');
+        input.fetchReport.mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError'));
+        const stale = await publish(input);
+        expect(stale.run.byArea[areaId].resort).toMatchObject({ failure: 'timeout', status: 'unknown', freshness: 'stale' });
+        expect(stale.run.byArea[areaId].forecast).toMatchObject({ poll: 'accepted', freshness: 'stale' });
+    });
+
+    it('upgrades a standalone station to a supplemental observation without granting resort coverage', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const station = { ...report, source: { ...source, name: 'Station', url: 'https://example.test/station' }, status: 'unknown' as const, lifts: undefined,
+            snowReportedAt: retrievedAt, snowByLocation: [{ location: 'Station', baseCm: 15 }] };
+        await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, reportProvider: () => ({ name: 'Station', kind: 'station' }), fetchReport: async () => station,
+        }));
+        const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, reportProvider: () => ({ name: 'Observations', kind: 'observations' }),
+            stationReports: { provider: 'Station', areaIds: [areaId], fetch: offline },
+            fetchReport: async (_, __, record) => {
+                record({ snow: 'accepted', terrain: 'rejected', terrainFailure: 'HTTP 503' });
+                return { areaId, source, retrievedAt, status: 'unknown', baseCm: 80, snowReportedAt: '2026-12-25T11:00:00Z' };
+            },
+        }));
+        const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0]).toMatchObject({ baseCm: 80, source, snowByLocation: [{ baseCm: 15, source: station.source }] });
+        expect(result.run.resortReportPolls).toEqual({ attempted: 0, accepted: 0 });
+        expect(result.run.byArea[areaId]).toMatchObject({
+            terrain: { poll: 'rejected', failure: 'HTTP 503', freshness: 'missing' },
+            snow: { poll: 'accepted', freshness: 'current' }, station: { poll: 'rejected', retained: true },
+        });
+    });
+
+    it('records the last confirmation and flags a same-clock withdrawal independently of the new count', async () => {
+        await publish();
+        const next = options();
+        const later = '2026-12-25T12:15:00Z';
+        const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...next, now: () => Date.parse(later),
+            fetchReport: async ({ areaId }) => ({ ...report, areaId, status: 'unknown', retrievedAt: later, lifts: { open: 0, total: 4 } }),
+        }));
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', status: 'unknown', freshness: 'inconclusive', sameClockConflict: true,
+            lastConfirmed: { reportedAt: retrievedAt, status: 'limited', lifts: { open: 2, total: 4 } },
+        });
+        expect(result.coverage.recentReports).toBe(0);
+    });
+
+    it('returns missing and rejected results on a failed first collection', async () => {
+        const input = options();
+        input.fetchReport.mockRejectedValue(Error('Unexpected resort'));
+        input.fetchForecast.mockRejectedValue(Error('upstream returned HTTP 429'));
+        await expect(publish(input)).rejects.toThrow('No valid');
+        expect(input.onRun.mock.calls[0][0].byArea.snowbird).toMatchObject({
+            resort: { poll: 'rejected', freshness: 'missing', retained: false },
+            forecast: { poll: 'rejected', failure: 'HTTP 429', freshness: 'missing' },
+        });
+    });
 
     it('retains unchanged summary and terrain observations independently across polls', async () => {
         const hub = pilotAreas[0];
@@ -856,8 +966,9 @@ describe('ski conditions provider requests', () => {
         expect(providers.has('red-lodge-mountain')).toBe(false);
         expect(providers.get('lost-trail')).toEqual({ name: 'Operator pages', kind: 'resort' });
         expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
-        expect(providers.get('heavenly')).toEqual({ name: 'USDA NRCS SNOTEL', kind: 'station' });
-        expect(stationReports?.areaIds).toEqual(['big-sky-resort']);
+        expect(providers.get('heavenly')).toEqual({ name: 'Vail Resorts', kind: 'observations' });
+        expect(providers.get('beaver-creek-resort')).toEqual({ name: 'USDA NRCS SNOTEL', kind: 'station' });
+        expect(stationReports?.areaIds).toEqual(['park-city-mountain', 'heavenly', 'vail-mountain', 'kirkwood-mountain-resort', 'big-sky-resort']);
         const pilot = conditionsReportSources(true);
         expect(pilot.stationReports).toBeUndefined();
         expect(pilot.areas.map(area => [area.areaId, area.provider.name])).toEqual([
@@ -878,16 +989,19 @@ describe('ski conditions provider requests', () => {
         for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'lost-trail', 'big-sky-resort', 'heavenly']) {
             await expect(report(id).fetch(undefined, record)).rejects.toThrow();
         }
+        await expect(stationReports!.fetch('heavenly')).rejects.toThrow();
         await expect(stationReports!.fetch('big-sky-resort')).rejects.toThrow();
-        expect(record).toHaveBeenCalledWith({ summary: 'rejected', terrain: 'rejected' });
+        expect(record).toHaveBeenCalledWith({ summary: 'rejected', terrain: 'rejected', summaryFailure: 'HTTP 404', terrainFailure: 'HTTP 404' });
         expect(requests.map(url => url.hostname + url.pathname)).toEqual([
             'tourism.api.opendatahub.com/v1/Weather/SnowReport', 'tourism.api.opendatahub.com/v1/ODHActivityPoi',
             'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'losttrail.com/snow-report/',
             'reportpal-cdn.resorts-interactive.com/mtnxml/162',
+            'www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+            'www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status',
             'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data', 'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
         ]);
         expect(requests.slice(-2).map(url => url.searchParams.get('stationTriplets'))).toEqual(['518:CA:SNTL', '590:MT:SNTL']);
-        expect(() => stationReports!.fetch('heavenly')).toThrow('Missing SNOTEL station');
+        expect(() => stationReports!.fetch('beaver-creek-resort')).toThrow('Missing SNOTEL station');
     });
 
     const area = pilotAreas[0];

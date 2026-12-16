@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchReportPalReport, mammothReport, reportPalAreas, reportPalReport } from '../../projects/ski-status/scripts/report-pal-source';
-import { mergeResortReports, skiDayStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
+import { liftService, mergeResortReports, skiDayStatus, skiDayStatusText, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-21T18:00:00.000Z';
 const xml = `<report name="Mammoth Mountain" units="USC" updated="2026-11-21T09:59:00-0800">
@@ -54,6 +54,52 @@ describe('Report Pal operations and observation dates', () => {
             <area name="Nordic"><trails><trail name="Nordic Loop" status="Open"/></trails></area>
         </areas></facilities>
     </report>`;
+
+    const today = input.replace(String(epoch(20)), String(epoch(21)));
+    const parse = (text: string, time = retrievedAt) => reportPalReport(text, time, area, 'America/Denver', reportUrl);
+
+    it('separates scheduled lifts and holds from skiing, including legacy snapshots', () => {
+        const report = parse(today.replace('status="Open"', 'status="Scheduled"'));
+        const now = Date.parse(retrievedAt);
+        expect(report.status).toBe('unknown');
+        expect(skiDayStatus({ ...report, status: 'limited' }, now)).toBe('unknown');
+        // An independently verified daily bulletin can outlast lift hours.
+        expect(skiDayStatus({ ...report, status: 'limited', terrain: undefined }, now)).toBe('limited');
+        expect(liftService(report, now)).toMatchObject({ open: 0, scheduled: 1, held: 0 });
+        expect(liftService(report, now)?.recentOpen).toBeUndefined();
+        expect(skiDayStatusText('unknown', report, now)).toContain('scheduled');
+        expect(liftService(report, now + 86_400_000)).toBeUndefined();
+        const hold = parse(today.replace('status="Open"', 'status="On Hold"'));
+        expect(liftService(hold, now)).toMatchObject({ open: 0, scheduled: 0, held: 1 });
+        expect(hold.status).toBe('unknown');
+        expect(liftService({ ...hold, reportedAt: undefined, terrain: undefined }, now)).toBeUndefined();
+    });
+
+    it('expires current lift service separately from skiing today', () => {
+        const time = '2026-11-21T15:05:00Z';
+        const row = parse(today, time);
+        expect(liftService(row, Date.parse(time))?.recentOpen).toBe(1);
+        expect(liftService(row, Date.parse(retrievedAt))?.recentOpen).toBeUndefined();
+        expect(skiDayStatus(row, Date.parse(retrievedAt))).toBe('limited');
+    });
+
+    it('withdraws a conflicting count with the same inventory clock, in either merge order', () => {
+        const original = parse(today);
+        const later = '2026-11-21T18:30:00Z';
+        const correction = parse(today.replace('status="Open"', 'status="Closed"'), later);
+        for (const [first, second] of [[original, correction], [correction, original]]) {
+            expect(mergeResortReports(first, second, Date.parse(later))).toBe(correction);
+        }
+        expect(mergeResortReports(original, correction, Date.parse(retrievedAt))).toBe(original);
+        expect(mergeResortReports(original, { ...correction, lifts: undefined }, Date.parse(later))).toBe(original);
+    });
+
+    it('requires explicit closure and consistent counts, and excludes Nordic-only terrain', () => {
+        const zero = today.replaceAll('status="Open"', 'status="Closed"').replace('status=""', 'status="Closed"');
+        expect(parse(zero).status).toBe('unknown');
+        expect(parse(zero.replace('resortStatus="Open"', 'resortStatus="Closed"')).status).toBe('temporarily-closed');
+        expect(parse(today.replace('resortStatus="Open"', 'resortStatus="Closed"')).status).toBe('unknown');
+    });
 
     it('uses the older inventory timestamp for status and keeps snow linked to its own measurement day', () => {
         const report = reportPalReport(input, retrievedAt, area, 'America/Denver', reportUrl);

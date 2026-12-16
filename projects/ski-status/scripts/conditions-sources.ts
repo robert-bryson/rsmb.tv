@@ -3,6 +3,7 @@ import { reportSnapshotSchema, forecastSnapshotSchema, type ResortReport } from 
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
+import { failureCode, type Poll } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 
 export const pilotAreas = [
@@ -157,7 +158,10 @@ export function dolomitiTerrainReport(payload: unknown, regionId: string, url: s
     };
 }
 
-export type TerrainPolls = { summary?: 'accepted' | 'rejected'; terrain: 'accepted' | 'rejected' };
+export type TerrainPolls = {
+    summary?: Poll; snow?: Poll; terrain: Poll;
+    summaryFailure?: string; terrainFailure?: string; snowFailure?: string;
+};
 
 export async function fetchOpenDataHubReport(
     area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void,
@@ -176,6 +180,8 @@ export async function fetchOpenDataHubReport(
     record?.({
         summary: area.sourceId ? (summary.status === 'fulfilled' && summary.value ? 'accepted' : 'rejected') : undefined,
         terrain: inventory.status === 'fulfilled' ? 'accepted' : 'rejected',
+        summaryFailure: summary.status === 'rejected' ? failureCode(summary.reason) : undefined,
+        terrainFailure: inventory.status === 'rejected' ? failureCode(inventory.reason) : undefined,
     });
     if (summary.status === 'fulfilled' && summary.value) {
         if (inventory.status === 'fulfilled') return { ...summary.value, terrain: inventory.value };

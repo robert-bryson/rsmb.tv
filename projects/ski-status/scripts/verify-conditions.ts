@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
 import {
-    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isLinkOnlyReport, reportSnapshotSchema, skiDayStatus,
+    conditionsFileDigest, conditionsManifestSchema, forecastLevel, forecastSnapshotSchema, isCurrentForecast, isLinkOnlyReport, reportSnapshotSchema, skiDayStatus,
 } from '../../../src/features/ski-status/conditions.ts';
 import {
     decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes, readConditionsBytes,
@@ -23,6 +23,7 @@ type VerificationOptions = {
     maxPublicationAgeMinutes?: number;
     maxForecastAgeMinutes?: number;
     expectedBaseAreas?: readonly string[];
+    expectedEstimateAreas?: readonly string[];
     expectedCatalogRevision?: string;
     now?: number;
 };
@@ -30,7 +31,7 @@ type VerificationOptions = {
 export async function verifyConditions({
     baseUrl = publicFeed, origins = defaultOrigins, notBefore, maxPublicationAgeMinutes = 180,
     maxForecastAgeMinutes = skiForecastMaxRefreshAgeMinutes,
-    expectedBaseAreas = baseUrl === publicFeed ? catalogBaseAreas() : undefined, expectedCatalogRevision, now = Date.now(),
+    expectedBaseAreas, expectedEstimateAreas, expectedCatalogRevision, now = Date.now(),
 }: VerificationOptions = {}) {
     const base = new URL(baseUrl);
     if (base.username || base.password || base.search || base.hash || !base.pathname.endsWith('/') ||
@@ -79,25 +80,39 @@ export async function verifyConditions({
     if (!reports.reports.length || !forecasts.forecasts.length) throw Error('The public conditions feed has an empty snapshot');
     const linkOnly = reports.reports.find(isLinkOnlyReport);
     if (expectedCatalogRevision && linkOnly) throw Error(`Link-only report in release snapshot for ${linkOnly.areaId}`);
-    const expected = new Set(expectedBaseAreas ?? forecasts.forecasts.map(row => row.areaId));
-    const freshBaseForecasts = forecasts.forecasts.filter(row => expected.has(row.areaId) && isCurrentForecast(row, now) &&
-        now - Date.parse(row.retrievedAt) <= maxForecastAgeMinutes * minute).length;
-    if (freshBaseForecasts * 2 <= expected.size) {
-        throw Error(`${freshBaseForecasts} of ${expected.size} expected base forecasts are within the ${maxForecastAgeMinutes}-minute refresh window`);
+    const scope = expectedBaseAreas ? { expectedBaseAreas, expectedEstimateAreas } :
+        forecastScope(baseUrl === publicFeed ? conditionsForecastPoints().bases : forecasts.forecasts);
+    const bases = new Set(scope.expectedBaseAreas);
+    const estimates = new Set(scope.expectedEstimateAreas);
+    const fresh = forecasts.forecasts.filter(row => isCurrentForecast(row, now) &&
+        now - Date.parse(row.retrievedAt) <= maxForecastAgeMinutes * minute);
+    const baseForecasts = fresh.filter(row => bases.has(row.areaId) && forecastLevel(row) === 'Base').length;
+    const areaEstimates = fresh.filter(row => estimates.has(row.areaId) && forecastLevel(row) === 'Area').length;
+    const total = baseForecasts + areaEstimates;
+    const expected = bases.size + estimates.size;
+    const window = `within the ${maxForecastAgeMinutes}-minute refresh window`;
+    if (estimates.size && total * 2 <= expected) throw Error(`${total} of ${expected} expected forecasts are ${window}`);
+    // Area estimates must not hide an outage at the original base points.
+    if (bases.size && baseForecasts * 2 <= bases.size) {
+        throw Error(`${baseForecasts} of ${bases.size} expected base forecasts are ${window}`);
     }
 
     return {
         catalogRevision: manifest.catalogRevision,
         updatedAt: manifest.updatedAt, reportsGeneratedAt: reports.generatedAt, forecastsGeneratedAt: forecasts.generatedAt,
         reports: reports.reports.length, currentOperating: reports.reports.filter(report => skiDayStatus(report, now) !== 'unknown').length,
-        forecasts: freshBaseForecasts, expectedBaseForecasts: expected.size,
+        forecasts: total, expectedForecasts: expected, baseForecasts, expectedBaseForecasts: bases.size,
+        areaEstimates, expectedAreaEstimates: estimates.size,
         summitForecasts: forecasts.summits?.filter(forecast => isCurrentForecast(forecast, now)).length ?? 0,
         browserOrigins: origins,
     };
 }
 
-function catalogBaseAreas(points = conditionsForecastPoints()) {
-    return points.bases.map(point => point.areaId);
+function forecastScope(points: readonly { areaId: string; location: string }[]) {
+    return {
+        expectedBaseAreas: points.filter(point => forecastLevel(point) === 'Base').map(point => point.areaId),
+        expectedEstimateAreas: points.filter(point => forecastLevel(point) === 'Area').map(point => point.areaId),
+    };
 }
 
 function minutes(value: string, option: string) {
@@ -120,7 +135,7 @@ async function main() {
         baseUrl: values['base-url'], origins: values.origin ?? (values['base-url'] ? [] : undefined), notBefore: values['not-before'],
         maxPublicationAgeMinutes: minutes(values['publication-max-age-minutes'], 'publication-max-age-minutes'),
         maxForecastAgeMinutes: minutes(values['forecast-max-age-minutes'], 'forecast-max-age-minutes'),
-        expectedBaseAreas: points && catalogBaseAreas(points),
+        ...points && forecastScope(points.bases),
         expectedCatalogRevision: points && await conditionsCatalogRevision(points),
     };
     const deadline = Date.now() + waitSeconds * 1000;
