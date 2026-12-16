@@ -40,6 +40,19 @@ describe('scheduled collection audit', () => {
         expect(outside.hourlyMissedHolds).toBe(0);
     });
 
+    it('distinguishes partial coverage, complete lift counts, expired reports and provider share at the cutoff', () => {
+        const sample = (changes: Record<string, unknown>) => trialSummary([
+            tick('17:55', { provider: 'OnTheSnow', liftObservedAt: stamp('17:03'), ...changes }),
+        ], day, 1).catalog.find(window => window.hour === 11)!;
+        expect(sample({})).toMatchObject({ namedLifts: 1, timed: 0, current: 1, byProvider: { OnTheSnow: 1 } });
+        expect(sample({ recentOpen: 0 })).toMatchObject({ namedLifts: 1, timed: 1 });
+        expect(sample({ liftObservedAt: stamp('16:59') }).namedLifts).toBe(0);
+        expect(sample({ liftObservedAt: stamp('18:01') }).namedLifts).toBe(0);
+        expect(sample({ reportedAt: stamp('16:01'), freshHours: 1 })).toMatchObject({
+            stale: 1, current: 0, byProvider: {}, namedLifts: 1,
+        });
+    });
+
     it('expires short-lived and future evidence at the local cutoff and excludes late publications', () => {
         const result = trialSummary([tick('17:54', { reportedAt: stamp('16:55'), freshHours: 1 }),
             { ...tick('17:59'), reportsReadyMs: 61_000 }], day, 1);
@@ -72,12 +85,12 @@ describe('scheduled collection audit', () => {
             expect(result.catalogGaps).toBe(568 * 3);
             expect(result.windows[1]).toMatchObject({ confirmed: 2, skiing: 1, closed: 1, gaps: 0 });
             expect(result.windows[1].rows[2]).toMatchObject({ state: 'failed', failure: 'HTTP 503' });
-            expect(result.hostedConfigured).toBe(11);
+            expect(result.hostedConfigured).toBe(10);
             expect(result.target).toBe(15);
             const path = join(root, 'summary.md');
             await writeTrialSummary(path, result);
             expect(warnings).toHaveBeenCalledWith(expect.stringContaining('2/30'));
-            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('11/30'));
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('10/30'));
             expect(await readFile(path, 'utf8')).toContain('| 11 | 2/30 | 1 | 1 |');
         } finally {
             warnings.mockRestore();

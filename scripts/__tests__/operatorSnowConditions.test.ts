@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { liftService, reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-09T21:10:00Z';
 const url = 'https://example.test/report';
@@ -20,6 +20,33 @@ describe('operator snow reports', () => {
             baseCm: 50, lifts: { open: 0, total: 10 }, trails: { open: 0, total: 97 } });
         expect(report.snowfallCm).toBeUndefined();
         expect(() => parseOperatorSnowReport(html.replace('2026', '2027'), mountWashington, 'America/Vancouver', url, retrievedAt)).toThrow();
+    });
+
+    it('requires a complete Mount Washington list with matching names, states and dispatch totals', () => {
+        const dispatch = `<div class="mw-dispatch-card"><div class="pgri-conditions">
+            <span class="pgri-conditions__base"><strong>50 cm</strong></span>
+            <span class="pgri-conditions__lifts"><strong>1 / 2</strong></span>
+            <span class="pgri-conditions__trails"><strong>3 / 97</strong></span>
+            <p class="pgri-conditions__updated">Updated December 9, 2026 1:45 pm</p></div></div>`;
+        const lift = (name: string, status: string) => `<div class="pgri-clist__row"><span class="pgri-clist__name">${name}</span>
+            <span class="pgri-clist__pill">${status}</span></div>`;
+        const open = lift('Eagle Quad', 'Open');
+        const closed = lift('Sunrise Quad', 'Closed');
+        const read = (rows: string) => parseOperatorSnowReport(dispatch + '<div class="pgri-clist--lifts">' + rows +
+            '</div>', mountWashington, 'America/Vancouver', url, retrievedAt);
+        const row = read(open + closed);
+        expect(row.terrain?.items[0]).toMatchObject({ name: 'Eagle Quad', status: 'open', updatedAt: row.reportedAt });
+        expect(liftService(row, Date.parse(retrievedAt))?.recentOpen).toBe(1);
+        // The published list repeats the Boomerang Quad row, including the status.
+        const repeated = lift('Boomerang Quad', 'Closed');
+        expect(read(open + repeated + repeated).terrain?.items).toHaveLength(2);
+        expect(read(open + repeated + lift('Boomerang Quad', 'Open')).terrain).toBeUndefined();
+        expect(read(lift('Tube Carpet', 'Open') + closed).status).toBe('unknown');
+        expect(liftService(row, Date.parse(retrievedAt) + 36 * 60_000)?.recentOpen).toBeUndefined();
+        for (const list of [open, open + lift('Eagle Quad', 'Closed'), open + lift('Hawk', 'Open'),
+            open + lift('Hawk', 'Pending'), open + closed + lift('Hawk', 'Pending'), lift('Tube Carpet', 'Open') + closed]) {
+            expect(read(list).terrain).toBeUndefined();
+        }
     });
 
     it('reads metric alpine snow and lift counts from Big White’s dated report', () => {

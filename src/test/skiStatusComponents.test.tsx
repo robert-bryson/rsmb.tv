@@ -486,10 +486,10 @@ describe('ski-status area details', () => {
             return <SkiAreaDetails area={area} units="imperial" onClose={vi.fn()} conditions={conditions} />;
         };
         const { rerender } = render(view(2));
-        expect(screen.getByText(/Current service unverified/)).toHaveTextContent('1 open');
+        expect(screen.getByText(/Resort total unverified/)).toHaveTextContent('1 lift updated in the last hour · 1 open');
         expect(screen.getByText(/Limited today/)).toBeVisible();
         rerender(view(1));
-        expect(screen.queryByText(/Current service unverified/)).toBeNull();
+        expect(screen.queryByText(/Resort total unverified/)).toBeNull();
         expect(screen.getByText(/1 open · 0 scheduled/)).toBeVisible();
     });
 

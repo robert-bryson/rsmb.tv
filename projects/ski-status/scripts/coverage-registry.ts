@@ -40,7 +40,7 @@ export function operatingSources(sources: ReturnType<typeof conditionsReportSour
         if (!list.includes(name)) list.push(name);
         providers.set(id, list);
     }
-    for (const { areaId, provider } of sources.areas) if (provider.kind === 'resort') add(areaId, provider.name);
+    for (const { areaId, provider } of sources.areas) if (provider.kind === 'resort' || provider.kind === 'association') add(areaId, provider.name);
     for (const group of sources.regionalReports) for (const { areaId } of group.areas) add(areaId, group.provider);
     return providers;
 }
@@ -120,17 +120,27 @@ export function auditAreaIds(now: number) {
 
 type Evidence = {
     nordic?: NordicEvidence; state: string; status?: ResortStatus; configured: boolean; provider?: string;
-    poll?: string; failure?: string; reportedAt?: string; reportedOn?: string; recentOpen?: number;
+    poll?: string; failure?: string; reportedAt?: string; reportedOn?: string; recentOpen?: number; liftObservedAt?: string;
 };
 
 function totals(rows: Evidence[]) {
     const polls = rows.filter(row => row.poll === 'accepted' || row.poll === 'rejected');
     const current = rows.filter(row => row.status && row.status !== 'unknown');
     const skiing = current.filter(row => isSkiingStatus(row.status!)).length;
+    const byProvider = new Map<string, number>();
+    for (const row of current) {
+        const provider = row.provider ?? 'Unknown';
+        byProvider.set(provider, (byProvider.get(provider) ?? 0) + 1);
+    }
     return { total: rows.length, configured: rows.filter(row => row.configured).length,
-        current: current.length, skiing, closed: current.length - skiing,
+        current: current.length, skiing, closed: current.length - skiing, byProvider: Object.fromEntries(byProvider),
+        stale: rows.filter(row => row.state === 'stale').length,
+        inconclusive: rows.filter(row => row.state === 'inconclusive').length,
+        unconfigured: rows.filter(row => row.state === 'unconfigured').length,
         gaps: rows.filter(row => row.state === 'gap').length, matchedPolls: polls.length,
         failedPolls: polls.length ? polls.filter(row => row.poll === 'rejected').length : null,
+        // Legacy samples recorded complete counts only.
+        namedLifts: rows.filter(row => row.liftObservedAt || row.recentOpen !== undefined).length,
         timed: rows.filter(row => row.recentOpen !== undefined).length };
 }
 
@@ -166,6 +176,12 @@ export function catalogTable(windows: CatalogWindow[]) {
         '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
         ...windows.map(({ day, hour, current, total, configured, byService: { downhill, nordic }, inSeason, gaps, failedPolls }) =>
             `| ${day} | ${hour} | ${current}/${total} | ${configured} | ${downhill.current}/${downhill.total} | ${inSeason.current}/${inSeason.total} | ${inSeason.unknownSeason} | ${nordic.current}/${nordic.total} | ${current - downhill.current - nordic.current}/${total - downhill.total - nordic.total} | ${failedPolls ?? 'Unknown'} | ${gaps} |`),
+        '', '### Report freshness and lift coverage', '',
+        '| Date | Local hour | Expired | OnTheSnow share | Areas with lift updates | Verified totals |',
+        '| --- | ---: | ---: | ---: | ---: | ---: |',
+        ...windows.map(({ day, hour, stale, current, byProvider, namedLifts, timed }) =>
+            `| ${day} | ${hour} | ${stale} | ${current ? (byProvider.OnTheSnow ?? 0) + '/' + current : '—'} | ${namedLifts} | ${timed} |`),
+        '', 'Count only confirmed reports in the provider share. Lift updates include partial lists from the last hour. Verified totals require a complete list.',
         '', `The 11 a.m. goal is ${seasonTarget * 100}% of downhill areas in season. Use dated windows first, then typical months. Exclude unknown seasons.`, '',
     ];
 }

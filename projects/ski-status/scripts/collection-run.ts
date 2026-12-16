@@ -1,4 +1,4 @@
-import { liftService, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import { liftService, recentLiftEvidence, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { forecastEpoch, hubSummary, releaseDeferredSlots, selectWork, tickMs, type CollectorState } from './collection-schedule.ts';
 import type { Journal } from './collector-store.ts';
 import { deferredRequest, suspendedRequest } from './conditions-diagnostics.ts';
@@ -63,6 +63,7 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
             nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
+            liftObservedAt: report && recentLiftEvidence(report, now)?.latest,
             conflict: poll?.sameClockConflict || undefined, failure: poll?.failure, poll: poll?.poll,
         };
     };

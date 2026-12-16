@@ -411,6 +411,25 @@ export function currentTerrainItem(item: z.infer<typeof terrainItem>, report: Re
     return terrainWithinWindow(item, report, now, item.kind === 'lift' ? hour : freshHours * hour);
 }
 
+// A sector or mixed-age list can identify specific lifts without proving a resort total.
+export function recentLiftEvidence(report: ResortReport, now: number) {
+    let count = 0;
+    let latest = -Infinity;
+    const counts = { open: 0, scheduled: 0, held: 0 };
+    for (const item of report.terrain?.items ?? []) {
+        if (item.kind !== 'lift' || item.status === 'unknown' || !item.updatedAt || !currentTerrainItem(item, report, now)) continue;
+        count++;
+        if (item.status === 'on-hold') counts.held++;
+        else if (item.status !== 'closed') counts[item.status]++;
+        latest = Math.max(latest, Date.parse(item.updatedAt));
+    }
+    return count ? { count, ...counts, latest: new Date(latest).toISOString() } : undefined;
+}
+
+export function liftUpdateLabel({ count, open, scheduled, held }: NonNullable<ReturnType<typeof recentLiftEvidence>>) {
+    return `${count} ${count === 1 ? 'lift' : 'lifts'} updated in the last hour · ${open} open · ${scheduled} scheduled · ${held} on hold · Resort total unverified`;
+}
+
 export function terrainStatusText(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
     if (item.status === 'unknown') return 'Unknown';
     const labels = { open: 'Open', closed: 'Closed', 'on-hold': 'On hold', scheduled: 'Scheduled' } as const;

@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
-import { conditionsManifestSchema, reportSnapshotSchema } from '../../../src/features/ski-status/conditions.ts';
+import { conditionsManifestSchema, reportSnapshotSchema, skiDayStatus } from '../../../src/features/ski-status/conditions.ts';
+import { localSkiDate, tomorrowSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { sha256 } from '../../../src/features/ski-status/schemas.ts';
 import { deferredRequest, nordicEvidence, type AreaDiagnostics } from './conditions-diagnostics.ts';
+import { associationNames } from './association-reports.ts';
 import { partnerProvider, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { japanProvider } from './japan-reports.ts';
 import { snotelProvider } from './snotel-source.ts';
@@ -16,7 +18,9 @@ const fast = new Set(['big-sky-resort', 'sugarloaf', 'sunday-river']);
 const regions = new Map(regionalAreas.map(area => [area.areaId, area.url]));
 const partnerOffsets = new Map(regionalAreas.map(({ areaId, uuid }) => [areaId, Number(uuid) % 9 * 5]));
 const pages = [...new Set(regions.values())];
+const pageMembers = new Map(pages.map(page => [page, regionalAreas.filter(area => area.url === page).map(area => area.areaId)]));
 const anchors = new Map(regionalAreas.map(area => [area.url, area.areaId]));
+const regionalMorning = 425;
 const observation = reportSnapshotSchema.shape.reports.element;
 export const collectorState = z.object({
     version: z.literal(1).default(1),
@@ -61,16 +65,15 @@ function interval(time: number, active: number, quiet: number) {
 }
 
 // Local minutes after midnight. Align with morning bulletins and Big White's late
-// withdrawals seen in the December 11–15 replay. Keep four requests per page.
+// withdrawals seen in the December 11–15 replay. Add midday checks for timed lift lists.
 const operatorWindows = new Map<string, number[]>([
     ['big-white-ski-resort', [470, 640, 980, 1340]],
-    ['mount-washington-alpine-resort', [470, 530, 640, 975]],
-    ['brundage-mountain-resort', [325, 380, 640, 975]],
+    ['mount-washington-alpine-resort', [470, 530, 640, 735, 825, 975]],
     ['lost-trail', [370, 510, 640, 975]],
     ['loveland-ski-area', [375, 510, 640, 975]],
     ['great-glen-trails-outdoor-center', [465, 625, 910]],
     ['garnet-hill-xc', [470, 630, 915]],
-    ['jay-peak-resort', [420, 510, 640, 915]],
+    ['jay-peak-resort', [420, 510, 640, 735, 825, 915]],
 ]);
 
 export const hubSummary = 'Open Data Hub summary';
@@ -81,7 +84,7 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
     const zone = zones.get(anchor);
     if (!zone) throw Error(`Missing time zone for ${anchor}`);
     const { day, time } = localClock(now, zone);
-    const key = page || (provider === japanProvider ? provider : `${provider}/${areaId}`);
+    const key = page || (provider === japanProvider || associationNames.has(provider) ? provider : `${provider}/${areaId}`);
     if (provider === 'Report Pal' || provider === 'Open Data Hub' || provider === hubSummary) {
         // Offset the quiet checks for the two early Report Pal inventories.
         // This keeps the same six requests and samples their pre-opening updates.
@@ -98,17 +101,17 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
     if (provider === japanProvider) {
         // Ten minutes after each published SNOLIO slot in JST.
         slots = [400, 505, 610, 730, 850, 970, 1060, 1180, 1315];
+    } else if (associationNames.has(provider)) {
+        slots = [450, 530, 630, 960];
     } else if (provider === 'Mt. Bachelor') {
         slots = [465, 600, 735, 915];
-    } else if (provider === '4 Vallées') {
-        slots = [465, 585, 765, 940];
-    } else if (provider === 'Chamonix') {
-        slots = [465, 570, 750, 935];
+    } else if (provider === '4 Vallées' || provider === 'Chamonix') {
+        slots = [465, 555, 645, 765, 870, 1000];
     } else if (provider === partnerProvider) {
         slots = [420, 600, 945].map(value => value + (partnerOffsets.get(areaId) ?? 0));
     } else if (page || provider === 'Vail Resorts') {
         const offset = page ? (pages.indexOf(page) % 8) * 5 : 0;
-        slots = [425, 605, 945].map(value => value + offset);
+        slots = [regionalMorning, 605, 945].map(value => value + offset);
     } else if (provider === 'Operator pages') {
         slots = operatorWindows.get(areaId) ?? [420, 510, 640, 975];
     } else {
@@ -116,6 +119,29 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
         slots = [...morning, 435, 465, 495, 525, 555, 600, 645, 705, 780, 855, 930, 1020];
     }
     return { key, slot: localSlot(day, time, slots) };
+}
+
+// One extra check per shared page if the morning poll still returned yesterday's
+// decision. Skip older seasons, failed requests and areas with current direct evidence.
+function regionalSlot(state: CollectorState, page: string, slot: string, now: number) {
+    const followup = slot + '/followup';
+    if (state.slots[page] === followup) return followup;
+    if (state.slots[page] !== slot) return slot;
+    const start = Number(slot.split('/')[1]);
+    if (start !== regionalMorning + (pages.indexOf(page) % 8) * 5) return slot;
+    const elapsed = localClock(now, zones.get(anchors.get(page)!)!).time - start;
+    if (elapsed < 85 || elapsed > 150) return slot;
+    const stale = pageMembers.get(page)!.some(id => {
+        const key = regionalProvider + '/' + id;
+        const row = state.observations[key];
+        const check = state.checks[key + '/operations'];
+        if (!row?.reportedAt || row.status === 'unknown' || !check?.succeeded || check.failures) return false;
+        const age = (now - check.succeeded) / minute;
+        if (age < 60 || age > 150 || skiDayStatus(state.observations['direct/' + id], now) !== 'unknown') return false;
+        const zone = zones.get(id)!;
+        return tomorrowSkiDate(Date.parse(row.reportedAt), zone) === localSkiDate(now, zone);
+    });
+    return stale ? followup : slot;
 }
 
 export const forecastEpoch = (time: number) => String(Math.floor(time / (360 * minute)));
@@ -167,19 +193,21 @@ export function selectWork(state: CollectorState, now: number, phase: 'reports' 
         reuseCurrentForecasts: eager && !force,
         due(provider, areaId) {
             if (phase !== 'reports') return false;
-            const { key, slot } = scheduledSlot(provider, areaId, now);
+            const { key, slot: base } = scheduledSlot(provider, areaId, now);
+            if (decisions.has(key)) return decisions.get(key)!;
+            const slot = provider === regionalProvider ? regionalSlot(state, key, base, now) : base;
             const previous = state.observations['direct/' + areaId];
             if (previous?.status === 'season-closed' && provider !== regionalProvider && provider !== japanProvider && provider !== partnerProvider &&
-                provider !== snotelProvider.name && provider !== hubSummary) {
+                provider !== snotelProvider.name && provider !== hubSummary && !associationNames.has(provider) && provider !== '4 Vallées') {
                 const zone = zones.get(areaId)!;
                 const local = localClock(now, zone);
                 if (!previous.opensOn || local.day < previous.opensOn) return choose(key, localSlot(local.day, local.time, [480]));
             }
-            if (provider === partnerProvider && !decisions.has(key) && (force || state.slots[key] !== slot)) {
+            if (provider === partnerProvider && (force || state.slots[key] !== slot)) {
                 if (!partnerLeft) return false;
                 partnerLeft--;
             }
-            if (provider === regionalProvider && !decisions.has(key) && (force || state.slots[key] !== slot)) {
+            if (provider === regionalProvider && (force || state.slots[key] !== slot)) {
                 if (!pagesLeft) return false;
                 pagesLeft--;
             }

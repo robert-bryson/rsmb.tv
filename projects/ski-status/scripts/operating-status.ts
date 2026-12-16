@@ -1,6 +1,6 @@
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import {
-    isSkiingStatus, liftService, localReportTime, skiDayStatus, statusLabels, type ResortReport,
+    isSkiingStatus, liftService, liftUpdateLabel, localReportTime, recentLiftEvidence, skiDayStatus, statusLabels, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import type { ConditionsRun } from './conditions-publication.ts';
 
@@ -17,9 +17,11 @@ export function formatOperatingStatus(reports: readonly ResortReport[], checkedA
         const time = report.reportedAt ? localReportTime(report.reportedAt, area) : report.reportedOn;
         const location = [area.country, area.region].filter(Boolean).join('-');
         const service = liftService(report, now);
+        const partial = service?.recentOpen === undefined && recentLiftEvidence(report, now);
         const nordic = poll?.nordic;
         const detail = area.skiing === 'cross-country'
             ? nordic ? `Nordic · ${nordic.trackedKm} km classic · ${nordic.skateKm} km skating` : 'Nordic trails'
+            : partial ? liftUpdateLabel(partial)
             : service?.recentOpen === undefined ? 'Lift service unverified'
             : `${service.recentOpen} open, ${service.scheduled} scheduled, ${service.held} on hold at ${localReportTime(service.asOf, area)}`;
         return [{ skiing: isSkiingStatus(status), location, name: area.name, status: statusLabels[status], time, source, detail }];

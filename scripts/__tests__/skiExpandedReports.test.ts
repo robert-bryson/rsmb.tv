@@ -8,7 +8,7 @@ import { collectorState, selectWork } from '../../projects/ski-status/scripts/co
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
 import { formatOperatingStatus } from '../../projects/ski-status/scripts/operating-status';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { mergeResortReports, reportSnapshotSchema, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { liftService, recentLiftEvidence, mergeResortReports, reportSnapshotSchema, skiDayStatus } from '../../src/features/ski-status/conditions';
 import { memoryStore } from './skiCollectorFixtures';
 
 const retrievedAt = '2026-12-16T15:56:00Z';
@@ -26,12 +26,12 @@ function bachelor(bulletin: string) {
         'Published Date: 2026-12-16 07:30:00\nWritten Report Information:\n' + bulletin;
 }
 
-function sectorPage(liftType = 'CHAIRLIFT', trailType = 'DOWNHILL_SKIING', operating = true) {
+function sectorPage(liftType = 'CHAIRLIFT', trailType = 'DOWNHILL_SKIING', operating = true, name?: string) {
     const keys = [
         { sectors: '$1', availability: '$2', generatedAt: '2026-12-16T09:05:00' },
         { type: 'SectorsQuery', sector: '$3' }, { openingStatus: 'OPEN' },
         { id: '984', lifts: '$4', trails: '$5' }, ['$6'], ['$7'],
-        { type: 'SKI_LIFT', id: 'chair', liftType, operating, openingStatus: 'OPEN', lastModified: '2026-12-16T08:55:00+01:00' },
+        { type: 'SKI_LIFT', id: 'chair', name, liftType, operating, openingStatus: 'OPEN', lastModified: '2026-12-16T08:55:00+01:00' },
         { type: 'TRAIL', id: 'run', trailType, operating: true, countInTotals: true, openingStatus: 'OPEN',
             lastModified: '2026-12-16T08:45:00+01:00' },
     ];
@@ -86,6 +86,36 @@ describe('operator-specific downhill evidence', () => {
         expect(() => parse(sectorPage() + sectorPage())).toThrow(/ambiguous/);
         expect(() => parse(sectorPage().replace('08:55:', '19:55:'))).toThrow(/Future/);
         expect(() => parse('<script>alert(1)</script>')).toThrow(/missing/);
+    });
+
+    it('keeps Chamonix lift clocks separate from the daily confirmation and excludes uncertain service', () => {
+        const named = sectorPage(undefined, undefined, true, 'Autannes');
+        const check = (page: string) => chamonixReport(page, chamonixAreas[0], url, '2026-12-16T08:00:00Z');
+        const at = Date.parse('2026-12-16T08:00:00Z');
+        const row = check(named);
+        expect(row.terrain?.items).toMatchObject([{ name: 'Autannes', area: 'Domaine de Balme', kind: 'lift', status: 'open' }]);
+        expect(recentLiftEvidence(row, at)).toMatchObject({ count: 1, latest: '2026-12-16T07:55:00.000Z' });
+        expect(recentLiftEvidence(row, at + 56 * 60_000)).toBeUndefined();
+        expect(liftService(row, at)?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(check(named.replace('true', 'false')), at)).toBeUndefined();
+        expect(formatOperatingStatus([row], new Date(at).toISOString(), {})).toContain('1 lift updated');
+    });
+
+    it('keeps dated Swiss sector lifts separate from resort totals and excludes village transport', () => {
+        const runs = panel('Pistes Verbier', 'Piste');
+        const page = (name: string, status = 'ouvert') => panel('Installations Verbier', 'Télésiège', status)
+            .replace('<div class="facility-item__subtitle">', '<h3 class="facility-item__title">' + name + '</h3><div class="facility-item__subtitle">') + runs;
+        const parse = (html: string) => operator('verbier', html, '2026-12-16T08:05:00Z');
+        const at = Date.parse('2026-12-16T08:10:00Z');
+        const row = parse(page('Attelas'));
+        expect(row.terrain?.items).toMatchObject([{ name: 'Attelas', status: 'open', area: 'Verbier', updatedAt: row.reportedAt }]);
+        expect(liftService(row, at)?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(row, at)?.count).toBe(1);
+        expect(recentLiftEvidence(parse(page('Attelas', 'en préparation')), at)).toBeUndefined();
+        expect(parse(page('Le Châble-Verbier')).terrain).toBeUndefined();
+        expect(parse(page('Le Châble-Verbier')).status).toBe('unknown');
+        expect(parse(page('Attelas', 'fermé')).terrain?.items[0].status).toBe('closed');
+        expect(parse(page('')).terrain).toBeUndefined();
     });
 
     it('shares the 4 Vallées page and isolates a missing sector without a second request', async () => {

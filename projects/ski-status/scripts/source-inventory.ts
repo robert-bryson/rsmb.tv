@@ -4,8 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import { coverageAreas, priorityIds } from './coverage-registry.ts';
+import { operatorSnowAreas } from './operator-snow-source.ts';
 import { regionalAreas } from './regional-reports.ts';
 
+const suspensions = new Map<string, string>(operatorSnowAreas.flatMap(row =>
+    'suspended' in row ? [[row.areaId, row.suspended] as const] : []));
 const regionalIds = new Map(regionalAreas.map(area => [area.areaId, area.uuid]));
 const requirements = {
     downhill: 'Dated downhill service with a ski lift and terrain, or an explicit closure',
@@ -30,7 +33,7 @@ export function sourceInventory() {
         const next = hosted.length ? 'measure reliability' : eligible ? 'validate partner ID'
             : personal.length ? 'personal only' : service !== 'downhill' ? 'check activity report'
             : !reportUrl ? 'find report' : count && count > 1 ? 'check shared site' : 'check operator';
-        return { ...area, next, evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
+        return { ...area, next, suspended: suspensions.get(areaId), evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
     });
     function counts(group: typeof rows) {
         return { total: group.length, personal: group.filter(r => r.personal.length).length,

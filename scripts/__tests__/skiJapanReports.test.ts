@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collectJapanReports, japanAreas } from '../../projects/ski-status/scripts/japan-reports';
+import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
+import { memoryStore } from './skiCollectorFixtures';
 import { liftService, skiDayStatus } from '../../src/features/ski-status/conditions';
 
 const now = '2026-12-16T04:45:00.000Z';
@@ -11,7 +13,7 @@ const row = { resort: 'jp-hakuba-goryu', fetched_at: '2026-12-16T01:00:00Z', est
     day_status: day, day_status_next: { ...day, date: '2026-12-17', overall: 'open' } };
 
 function mock(resorts: unknown[]) {
-    const fetch = vi.fn(async () => Response.json({ v: 1, generated_at: now, resorts }));
+    const fetch = vi.fn(async () => Response.json({ v: 1, generated_at: new Date().toISOString(), resorts }));
     vi.stubGlobal('fetch', fetch);
     return fetch;
 }
@@ -72,9 +74,46 @@ describe('Japan operating reports', () => {
         expect(result.value.lifts).toBeUndefined();
     });
 
+    it('accepts next-day decisions without presenting them as current reports or lift counts', async () => {
+        const tomorrow = { ...day, date: '2026-12-17', overall: 'closed', open_lifts: 0, open_units: 0 };
+        for (const decision of [tomorrow, { ...tomorrow, basis: 'inferred', has_rows: false, total_lifts: undefined }]) {
+            mock([{ ...row, day_status: decision, day_status_next: undefined }]);
+            const [result] = await collectJapanReports([target]);
+            expect(result).toMatchObject({ status: 'fulfilled', value: { status: 'unknown', nextDayOnly: true } });
+            if (result.status === 'fulfilled') expect(result.value.lifts).toBeUndefined();
+        }
+        mock([{ ...row, day_status: tomorrow, day_status_next: day }]);
+        expect((await collectJapanReports([target]))[0]).toMatchObject({ value: { status: 'limited', reportedOn: day.date } });
+    });
+
+    it('keeps a verified ski day through a tomorrow-only publication without renewing its lifetime', async () => {
+        const { store } = memoryStore();
+        const run = () => publishConditions(store, {
+            areas: [], forecastAreas: [], catalogRevision: 'a'.repeat(64), refreshForecasts: false,
+            fetchReport: vi.fn(), fetchForecasts: vi.fn(), warn: vi.fn(),
+            regionalReports: [{ provider: 'SNOLIO', areas: [target], collect: () => collectJapanReports([target]) }],
+        });
+        mock([row]);
+        const first = await run();
+        vi.setSystemTime(Date.parse('2026-12-16T10:30:00Z'));
+        mock([{ ...row, fetched_at: '2026-12-16T10:00:00Z', day_status: row.day_status_next, day_status_next: undefined }]);
+        const update = await run();
+        expect(update.reports).toEqual(first.reports);
+        expect(update.run.byArea[target.areaId].resort).toMatchObject({ poll: 'accepted', retained: true, reason: 'next-day bulletin' });
+        expect(skiDayStatus(update.reports[0], Date.parse('2026-12-16T13:01:00Z'))).toBe('unknown');
+    });
+
+    it('omits missing totals without inventing a lift inventory', async () => {
+        mock([{ ...row, day_status: { ...day, total_lifts: undefined } }]);
+        const [result] = await collectJapanReports([target]);
+        expect(result).toMatchObject({ status: 'fulfilled', value: { status: 'limited' } });
+        if (result.status === 'fulfilled') expect(result.value.lifts).toBeUndefined();
+    });
+
     it('rejects missing, duplicate, future and impossible records', async () => {
         for (const rows of [[], [row, row], [{ ...row, fetched_at: '2026-12-16T05:30:00Z' }],
-            [{ ...row, day_status: { ...day, date: '2026-12-17' } }], [{ ...row, day_status: { ...day, total_units: 1 } }]]) {
+            [{ ...row, day_status: { ...day, date: '2026-12-18' } }], [{ ...row, day_status: { ...day, total_units: 1 } }],
+            [{ ...row, day_status: { ...day, total_lifts: 1 } }], [{ ...row, day_status_next: day }]]) {
             mock(rows);
             expect((await collectJapanReports([target]))[0].status).toBe('rejected');
         }

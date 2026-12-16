@@ -3,6 +3,7 @@ import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import type { ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import type { ReportProvider } from './conditions-publication.ts';
 import type { TerrainPolls } from './conditions-diagnostics.ts';
+import { associationSources } from './association-reports.ts';
 import { bachelorId, fetchBachelorReport } from './bachelor-source.ts';
 import { chamonixAreas, fetchChamonixReport } from './chamonix-source.ts';
 import { fetchOpenDataHubReport, pilotAreas } from './conditions-sources.ts';
@@ -54,7 +55,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
             fetch: (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record,
                 Boolean(area.sourceId && summaryDue(area.areaId))),
         })),
-        louise, ...rockies,
+        louise, ...rockies, ...associationSources(),
         resort(bachelorId, 'Mt. Bachelor', fetchBachelorReport),
         ...chamonixAreas.map(area => resort(area.areaId, 'Chamonix', () => fetchChamonixReport(area, operatorSettings(area.areaId)[1]))),
         resort(fernieId, 'Fernie', () => fetchFernieReport(...operatorSettings(fernieId))),
@@ -66,7 +67,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
             areaId: area.areaId, provider: { name: 'Report Pal', kind: area.clock === 'feed-only' ? 'observations' : 'resort' },
             fetch: () => fetchReportPalReport(area, ...operatorSettings(area.areaId)),
         })),
-        ...operatorSnowAreas.filter(included).map((area): ReportTarget => 'sector' in area ? {
+        ...operatorSnowAreas.filter(area => included(area) && !('suspended' in area)).map((area): ReportTarget => 'sector' in area ? {
             areaId: area.areaId, provider: { name: '4 Vallées', kind: 'resort', shared: true },
             fetch: () => fetchSector(area, ...operatorSettings(area.areaId)),
         } : {
@@ -76,13 +77,13 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
     ];
     const regions = hosted ? [] : regionalAreas.filter(included);
     const partnerIds = hosted && environment.SKI_MOUNTAIN_NEWS_AREAS?.trim();
-    const direct = new Set(areas.filter(area => area.provider.kind === 'resort').map(area => area.areaId));
+    const primaryReports = new Set(areas.filter(({ provider }) => provider.kind === 'resort' || provider.kind === 'association').map(area => area.areaId));
     const regionalReports = rockiesPilot ? [] : [
         ...regions.length ? [{ provider: regionalProvider, areas: regions, collect: (requested: readonly { areaId: string }[]) => {
             const ids = new Set(requested.map(area => area.areaId));
             return collectRegionalReports(regions.filter(area => ids.has(area.areaId)));
         } }] : [],
-        ...partnerIds ? [partnerGroup(regionalAreas.filter(area => included(area) && !direct.has(area.areaId)),
+        ...partnerIds ? [partnerGroup(regionalAreas.filter(area => included(area) && !primaryReports.has(area.areaId)),
             partnerIds, environment.SKI_MOUNTAIN_NEWS_API_KEY)] : [],
         { provider: japanProvider, areas: japanAreas, collect: () => collectJapanReports(japanAreas) },
     ];

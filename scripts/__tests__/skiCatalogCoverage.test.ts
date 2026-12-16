@@ -26,8 +26,8 @@ describe('catalog monitoring', () => {
         try {
             const { rows, summary, pilot, sharedSites } = sourceInventory();
             expect(rows.map(row => row.areaId)).toEqual(skiAreas.map(area => area.id));
-            expect(summary.catalog).toEqual({ total: 598, personal: 432, hosted: 73, partnerCandidates: 358, withoutSource: 166 });
-            expect(summary.benchmark).toMatchObject({ total: 30, personal: 30, hosted: 11, partnerCandidates: 19 });
+            expect(summary.catalog).toEqual({ total: 598, personal: 434, hosted: 102, partnerCandidates: 331, withoutSource: 164 });
+            expect(summary.benchmark).toMatchObject({ total: 30, personal: 30, hosted: 10, partnerCandidates: 20 });
             expect(pilot).toEqual(expect.arrayContaining(['vail-mountain', 'mammoth-mountain', 'castle-mountain-resort']));
             expect(pilot).not.toContain('mt-bachelor');
             expect(sharedSites['www.aspensnowmass.com']).toHaveLength(4);
@@ -36,6 +36,9 @@ describe('catalog monitoring', () => {
             });
             expect(rows.find(area => area.areaId === 'civetta')?.hosted).toEqual([]);
             expect(rows.find(area => area.areaId === 'red-lodge-mountain')?.partnerCandidate).toBeUndefined();
+            expect(rows.find(area => area.areaId === 'brundage-mountain-resort')).toMatchObject({
+                suspended: 'HTTP 403', personal: ['OnTheSnow'], hosted: [],
+            });
             expect(fetch).not.toHaveBeenCalled();
         } finally {
             fetch.mockRestore();
@@ -81,10 +84,10 @@ describe('catalog monitoring', () => {
                 });
             }
             const result = await monitorTrial(join(root, 'days'), day, 1);
-            expect(result).toMatchObject({ catalogGaps: 0, gaps: 0, requests: 0, hostedConfigured: 11 });
+            expect(result).toMatchObject({ catalogGaps: 0, gaps: 0, requests: 0, hostedConfigured: 10 });
             expect(result.catalog.flatMap(window => window.rows)).toHaveLength(1794);
             for (const window of result.catalog) {
-                expect(window).toMatchObject({ configured: 73, current: 0, closed: 0, skiing: 0, gaps: 0 });
+                expect(window).toMatchObject({ configured: 102, current: 0, closed: 0, skiing: 0, gaps: 0 });
                 expect(new Set(window.rows.map(row => row.areaId)).size).toBe(598);
             }
             expect(result.catalog[0].rows.find(row => row.areaId === 'coronet-peak')).toMatchObject({

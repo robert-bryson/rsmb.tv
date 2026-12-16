@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-    conditionsFileDigest, conditionsManifestSchema, isSkiingStatus, liftService, reportedCountSchema, reportSnapshotSchema, skiDayStatus, statusLabels,
+    conditionsFileDigest, conditionsManifestSchema, isSkiingStatus, liftService, recentLiftEvidence, reportedCountSchema, reportSnapshotSchema, skiDayStatus, statusLabels,
     type ConditionsManifest, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
@@ -117,7 +117,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             : !configured ? 'unconfigured' : reportFreshness(report, instant);
         const evidence = { state, status, configured, nordic: poll?.nordic, provider: report?.source.name ?? poll?.provider,
             poll: poll?.poll, failure: poll?.failure, reportedAt: report?.reportedAt, reportedOn: report?.reportedOn,
-            recentOpen: report && liftService(report, instant)?.recentOpen };
+            liftObservedAt: report && recentLiftEvidence(report, instant)?.latest, recentOpen: report && liftService(report, instant)?.recentOpen };
         if (!pass) return evidence;
         const history = manifests.filter(entry => Date.parse(entry.updatedAt) <= instant)
             .map(entry => ({ time: entry.updatedAt, result: byTime.get(entry.updatedAt)?.[areaId]?.resort }));

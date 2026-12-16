@@ -4,7 +4,7 @@ import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { conditionColumns, mountainColumns, formatElevation, formatSkiStat, formatSnowDepth, formatTemperature, formatWindSpeed, type SkiUnits } from './browse';
 import { passNames, passSeason, type SkiArea } from './catalog';
 import { formatSkiDisplayStat, snowEvidence } from './conditionEvidence';
-import { areaForecast, dailyStatus, isFreshReport, liftService, localReportTime, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
+import { areaForecast, dailyStatus, isFreshReport, liftService, liftUpdateLabel, localReportTime, recentLiftEvidence, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
 import { localSkiDate, tomorrowSkiDate } from './localSkiDate';
 import { accessLabels, evaluatePass, type PassProduct } from './passRules';
 import { skiResortIconCandidates } from './resortDetailsData';
@@ -285,6 +285,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
     const now = conditions?.now ?? 0;
     const age = reportAgeHours(report, now);
     const service = report && liftService(report, now);
+    const partial = report && service?.recentOpen === undefined && recentLiftEvidence(report, now);
     const ageLabel = report && reportAgeLabel(report, now, area.location.timeZone);
     const operationsAge = ageLabel ? ` (${ageLabel})` : '';
     const status = skiDayStatus(report, now, area.location.timeZone);
@@ -335,11 +336,12 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
                     <time dateTime={temperature.measuredAt}>{localReportTime(temperature.measuredAt, area)}</time>
                 </p>}
                 {report.closedOn && <p>Season closed <time dateTime={report.closedOn}>{report.closedOn}</time></p>}
-                {service && <p>Lift report at <time dateTime={service.asOf}>{localReportTime(service.asOf, area)}</time>
+                {partial && <p>{liftUpdateLabel(partial)}</p>}
+                {service && !partial && <p>Lift report at <time dateTime={service.asOf}>{localReportTime(service.asOf, area)}</time>
                     {' · '}{service.open} open · {service.scheduled} scheduled · {service.held} on hold
                     {service.unknown > 0 && ` · ${service.unknown} unknown`}
                     {service.recentOpen === undefined && ' · Current service unverified'}</p>}
-                {report.lifts && !service && <p>Lift counts are from the report. Current service is unverified.</p>}
+                {report.lifts && !service && !partial && <p>Lift counts are from the report. Current service is unverified.</p>}
                 {report.hours && <p>{report.hours}{operationsAge}</p>}
                 {report.nightOpen !== undefined && <p>Night operations {report.nightOpen ? 'open' : 'closed'}{operationsAge}</p>}
                 <dl className="ski-conditions-grid">

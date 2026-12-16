@@ -41,11 +41,13 @@ describe('per-source collection calendar', () => {
     it.each([
         ['Report Pal', 'big-sky-resort', 78], ['Report Pal', 'sugarloaf', 78],
         ['Report Pal', 'brighton-resort', 30], ['Operator pages', 'big-white-ski-resort', 4],
+        ['Operator pages', 'mount-washington-alpine-resort', 6], ['Operator pages', 'jay-peak-resort', 6],
         ['Report Pal', 'mammoth-mountain', 30], ['Open Data Hub', 'civetta', 30],
         ['Open Data Hub summary', 'alta-badia', 14], ['OnTheSnow', 'vail-mountain', 3],
         ['SNOLIO', 'hakuba-47', 9], ['Operator pages', 'loveland-ski-area', 4],
         ['Vail Resorts', 'vail-mountain', 3], ['USDA NRCS SNOTEL', 'heavenly', 24],
-        ['Fernie', 'fernie-alpine-resort', 14], ['Chamonix', 'grands-montets', 4],
+        ['Fernie', 'fernie-alpine-resort', 14], ['Chamonix', 'grands-montets', 6],
+        ['4 Vallées', 'verbier', 6], ['Ski Vermont', 'killington', 4], ['Ski NH', 'bretton-woods', 4],
         ['Operator pages', 'garnet-hill-xc', 3], ['Operator pages', 'great-glen-trails-outdoor-center', 3],
         ['Mt. Bachelor', 'mt-bachelor', 4], ['Mountain News', 'vail-mountain', 3],
     ] as const)('uses the local reporting slots for %s at %s', (provider, id, count) => {
@@ -75,6 +77,34 @@ describe('per-source collection calendar', () => {
             expect([...decisions.values()].filter(Boolean).length).toBeLessThanOrEqual(5);
         }
         expect(visited.size).toBe(38);
+    });
+
+    it('rechecks one shared page only after a successful morning check still showed yesterday’s decision', () => {
+        const at = Date.parse('2026-12-16T16:05:00Z');
+        const provider = 'OnTheSnow';
+        const id = 'vail-mountain';
+        const { key, slot } = scheduledSlot(provider, id, at);
+        const previous = at - 90 * 60_000;
+        const start = (time = reportedAt, failures = 0, succeeded = previous) => collectorState.parse({
+            slots: { [key]: slot },
+            observations: { [provider + '/' + id]: { ...report, areaId: id, reportedAt: time, retrievedAt: new Date(previous).toISOString() } },
+            checks: { [provider + '/' + id + '/operations']: { attempted: previous, succeeded, failures } },
+        });
+        const due = (state = start(), time = at) => selectWork(state, time, 'reports').due(provider, id);
+        expect(due(start('2026-12-14T13:00:00Z'))).toBe(false);
+        expect(due(start('2026-12-16T13:00:00Z'))).toBe(false);
+        expect(due(start(undefined, 1))).toBe(false);
+        expect(due(start(undefined, 0, at - tickMs))).toBe(false);
+        const covered = start();
+        covered.observations['direct/' + id] = { ...report, areaId: id, reportedAt: new Date(previous).toISOString(), retrievedAt: new Date(previous).toISOString() };
+        expect(due(covered)).toBe(false);
+        const state = start();
+        const work = selectWork(state, at, 'reports');
+        expect(work.due(provider, 'breckenridge-ski-resort')).toBe(true);
+        expect(work.due(provider, id)).toBe(true);
+        expect(due(state, at + tickMs)).toBe(false);
+        expect(due(state, at + 45 * 60_000)).toBe(false);
+        expect(due(state, at + 60 * 60_000)).toBe(true);
     });
 
     it('divides base and summit forecast work across ticks with one budget', () => {

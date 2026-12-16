@@ -21,7 +21,7 @@ const point = z.object({
     reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
     receivedAt: isoTime.optional(), freshHours: z.number().positive().max(168).optional(),
     freshness: z.enum(['current', 'stale', 'undated', 'missing', 'inconclusive', 'unconfigured']).optional(),
-    provider: z.string().optional(), asOf: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
+    provider: z.string().optional(), asOf: isoTime.optional(), liftObservedAt: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
     held: z.int().nonnegative().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
 });
 const record = z.object({
@@ -52,9 +52,9 @@ function atCutoff(row: Point | undefined, instant: number) {
     return { state, status };
 }
 
-function timedLiftReport(row: Point | undefined, instant: number, zone: string) {
-    if (!row?.asOf) return false;
-    const time = Date.parse(row.asOf);
+function recentLiftTime(timestamp: string | undefined, instant: number, zone: string) {
+    if (!timestamp) return false;
+    const time = Date.parse(timestamp);
     return time <= instant && instant - time <= 60 * minute && localSkiDate(time, zone) === localSkiDate(instant, zone);
 }
 
@@ -71,10 +71,10 @@ function hourlySample(samples: Sample[], instant: number) {
 function compareService(row: Point | undefined, prior: Point | undefined, instant: number, zone: string) {
     const { status, state } = atCutoff(row, instant);
     const hourly = atCutoff(prior, instant).status;
-    const timed = timedLiftReport(row, instant, zone);
+    const timed = recentLiftTime(row?.asOf, instant, zone);
     return { status, state, hourly, recentOpen: timed ? row?.recentOpen : undefined,
         missedClosure: Boolean(hourly && status && matchesOperatingStatus(status, 'closed') && !matchesOperatingStatus(hourly, 'closed')),
-        missedHold: Boolean(prior && timed && row?.held && !(prior.held && timedLiftReport(prior, instant, zone))) };
+        missedHold: Boolean(prior && timed && row?.held && !(prior.held && recentLiftTime(prior.asOf, instant, zone))) };
 }
 
 // An interruption can begin and end between two of the three daily coverage checks.
@@ -151,10 +151,13 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
             if (!samples.has(instant)) samples.set(instant, sampleAt(sampled, instant));
             const point = samples.get(instant)?.points.get(id);
             const result = atCutoff(point, instant);
-            const timed = timedLiftReport(point, instant, coverageById.get(id)!.zone);
+            const zone = coverageById.get(id)!.zone;
+            const timed = recentLiftTime(point?.asOf, instant, zone);
+            const stamp = point?.liftObservedAt;
+            const liftObservedAt = recentLiftTime(stamp, instant, zone) ? stamp : undefined;
             return { ...result, configured: !!point && point.freshness !== 'unconfigured',
                 nordic: point?.nordic, poll: point?.poll, failure: point?.failure, provider: point?.provider,
-                reportedAt: point?.reportedAt, reportedOn: point?.reportedOn, recentOpen: timed ? point?.recentOpen : undefined };
+                reportedAt: point?.reportedAt, reportedOn: point?.reportedOn, liftObservedAt, recentOpen: timed ? point?.recentOpen : undefined };
         });
     }));
     const rows = windows.flatMap(window => window.rows);

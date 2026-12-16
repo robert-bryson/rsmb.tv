@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isStationOnlyReport,
-    mergeResortReports, mergeSnowStations, reportAgeHours, reportSnapshotSchema, skiDayStatus, withSnowStation,
+    matchesOperatingStatus, mergeResortReports, mergeSnowStations, reportAgeHours, reportSnapshotSchema, skiDayStatus, withSnowStation,
     type BaseForecast, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
@@ -18,7 +18,7 @@ import { manifestName, type ConditionsStore } from './conditions-store.ts';
 type PilotArea = { areaId: string };
 type CollectRows<T, Row> = (areas: readonly T[], previous: ReadonlyMap<string, Row>) => Promise<PromiseSettledResult<Row>[]>;
 type PollCounts = { attempted: number; accepted: number; rejected: number; changed: number; retained: number; current: number };
-export type ReportProvider = { name: string; kind: 'resort' | 'station' | 'observations'; shared?: boolean };
+export type ReportProvider = { name: string; kind: 'resort' | 'association' | 'station' | 'observations'; shared?: boolean };
 export type ConditionsRun = {
     checkedAt: string;
     forecastsCheckedAt?: string;
@@ -28,10 +28,11 @@ export type ConditionsRun = {
     forecasts: PollCounts;
     summitForecasts: PollCounts;
 };
+type RegionalObservation = ResortReport & { nextDayOnly?: boolean };
 type RegionalSource = {
     provider: string;
     areas: readonly PilotArea[];
-    collect: (requested: readonly PilotArea[]) => Promise<PromiseSettledResult<ResortReport>[]>;
+    collect: (requested: readonly PilotArea[]) => Promise<PromiseSettledResult<RegionalObservation>[]>;
 };
 type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     areas: readonly T[];
@@ -350,7 +351,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             requested => Promise.allSettled(requested.map(({ areaId }) => stationReports.fetch(areaId))), message => warn(`${stationReports.provider} ${message}`),
             (_, area) => due(stationReports.provider, area.areaId)),
         Promise.all(regionalReports.map(async ({ provider, areas, collect }) => ({
-            provider, areas, ...await updateRows(areas, [] as ResortReport[], collect, message => warn(provider + ' ' + message),
+            provider, areas, ...await updateRows(areas, [] as RegionalObservation[], collect, message => warn(provider + ' ' + message),
                 (_, area) => due(provider, area.areaId)),
         }))),
     ]);
@@ -362,9 +363,11 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const byArea: Record<string, AreaDiagnostics> = Object.create(null);
     const reportsByProvider = new Map<string, PollCounts>();
     const resortReportPolls = { attempted: 0, accepted: 0 };
+    const associationIds = new Set<string>();
     const currentReportsByArea = new Map(reports.rows.map(report => [report.areaId, report]));
     for (const area of areas) {
         const { name, kind } = reportProvider(area);
+        if (kind === 'association') associationIds.add(area.areaId);
         const parts = terrainPolls.get(area.areaId);
         const details: AreaDiagnostics = byArea[area.areaId] = {};
         const failure = reports.reasons.get(area.areaId);
@@ -401,7 +404,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const poll = parts ? parts.summary?.poll : reports.polls.get(area.areaId);
         const counts = reportsByProvider.get(name) ?? pollCounts();
         // A snapshot can exist solely to carry a station reading or a separate inventory.
-        const fallbackOnly = prior && kind === 'resort' && (isStationOnlyReport(prior)
+        const operations = kind === 'resort' || kind === 'association';
+        const fallbackOnly = prior && operations && (isStationOnlyReport(prior)
             || (parts && prior.terrain?.source?.url === prior.source.url));
         const observation = poll === 'rejected' ? (fallbackOnly ? undefined : prior) : summary;
         countPoll(counts, poll, observation, prior, skiDayStatus(observation, observedAt) !== 'unknown');
@@ -414,7 +418,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             // Feed-only inventories and snow measurements have no operating authority.
             if (row?.terrain) details.terrain = { ...outcome, ...terrainEvidence(row, observedAt) };
             else details.snow = { ...outcome, ...snowEvidence(area.areaId, row?.snowReportedAt ?? row?.reportedAt, row?.retrievedAt, observedAt) };
-        } else if (kind === 'resort') {
+        } else if (operations) {
             const data = nordic.get(area.areaId);
             const reportedOn = observation?.reportedOn;
             const cached = selection?.state.nordic[area.areaId];
@@ -439,17 +443,23 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             const prior = observations?.[cacheKey] ?? (stored?.source.name === regional.provider ? regionalSummary(stored) : undefined);
             const next = incoming.get(areaId);
             const older = prior?.reportedAt && next?.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt);
-            const summary = next && !older ? retainObservation(prior, regionalSummary(next)) : prior;
+            const keepToday = next?.nextDayOnly && skiDayStatus(prior, observedAt) !== 'unknown';
+            const summary = next && !older && !keepToday ? retainObservation(prior, regionalSummary(next)) : prior;
             if (summary && observations) observations[cacheKey] = summary;
             const poll = regional.polls.get(areaId);
-            countPoll(counts, poll, summary, prior, skiDayStatus(summary, observedAt) !== 'unknown');
+            const regionalStatus = skiDayStatus(summary, observedAt);
+            countPoll(counts, poll, summary, prior, regionalStatus !== 'unknown');
             const diagnostic = { provider: regional.provider, poll: poll ?? 'cached' as const, failure: regional.reasons.get(areaId),
-                retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt) };
+                retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt),
+                ...next?.nextDayOnly && { reason: 'next-day bulletin' } };
             const direct = currentReportsByArea.get(areaId);
             const directBulletin = direct && (direct.reportedAt || direct.reportedOn) &&
                 !isStationOnlyReport(direct) && !snowBulletin(direct);
-            // A same-day operator bulletin takes priority, including an explicit withdrawal.
-            if (directBulletin && (details.resort?.freshness !== 'stale' || skiDayStatus(summary, observedAt) === 'unknown')) {
+            // Preserve an operator withdrawal. An association's earlier lift counts
+            // must not hide a subsequent confirmed closure from a regional report.
+            const newerClosure = associationIds.has(areaId) && matchesOperatingStatus(regionalStatus, 'closed') &&
+                direct?.reportedAt && summary?.reportedAt && Date.parse(summary.reportedAt) > Date.parse(direct.reportedAt);
+            if (directBulletin && !newerClosure && (details.resort?.freshness !== 'stale' || regionalStatus === 'unknown')) {
                 details.regional = diagnostic;
                 continue;
             }

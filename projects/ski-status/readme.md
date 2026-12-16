@@ -630,7 +630,8 @@ Opening-day figures apply to the day in the record. Use daily records to compare
 On November 19, the SnoCountry demo returned Bolton Valley, Bromley, and Burke. Each report had a time and an opening status. Base depth, recent snowfall, and open lift, trail, and acre counts were empty. Measure field coverage and report age during winter operation. [SnoCountry public example and field definitions](https://feeds.snocountry.net/)
 
 The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records. Nine records met the ski-day rule for operations at that check.
-The release collector checks 23 direct resort summaries. They cover Lake Louise, Banff Sunshine, Fernie, four Dolomiti Superski regions, nine Report Pal feeds and seven operator pages.
+The default release collector checks 29 direct resort summaries and 30 ski association reports. It also checks the 43 Japanese areas in one request.
+Only a successful direct resort poll can pass the initial publication check.
 Eight more Dolomiti regions supply only named terrain.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
 
@@ -638,8 +639,14 @@ The seven USDA stations cover Park City, Heavenly, Vail, Kirkwood, Beaver Creek,
 
 Big White supplies its alpine snow depth and dated open lift and trail counts. Castle Mountain supplies dated mid-mountain readings at 1,915 m. Its separate lift and trail tables lack an observation time. Lost Trail supplies separate upper and lower snow depths, snowfall totals, and lift and trail counts. A zero count alone cannot confirm a day-long closure. The operator-page reports are excluded from CSV export. [Big White report](https://www.bigwhite.com/daily-snow-report), [Castle Mountain report](https://www.skicastle.ca/snowreport/), [Lost Trail report](https://losttrail.com/snow-report/)
 
-Brundage supplies separate snow depths for the base, Lakeview and summit. Jay Peak reports a snow-depth range and named lifts.
+Brundage returned HTTP 403. The collector skips that page on all installations, including those with an empty journal.
+The personal map uses the independent regional report. The default hosted collector has no Brundage operating source.
+Keep the link for manual checks. Review access before you enable the adapter again.
+
+Jay Peak reports a snow-depth range and named lifts.
 Its timestamp omits the year. The collector accepts it on a matching local ski day.
+At Jay Peak and [Mount Washington](https://www.mountwashington.ca/the-mountain/snow-report/), check every lift name and state against the dated report.
+At Mount Washington, remove exact duplicate rows first. Require unique names and matching open and total counts. If the tubing carpet is open, omit the Mount Washington ski lift count from live service.
 [Brundage report](https://brundage.com/on-the-mountain/snow-report/), [Jay Peak report](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/)
 
 The personal command and local development map also check [Red Lodge](https://www.redlodgemountain.com/mountain/snow-report/).
@@ -755,7 +762,7 @@ The first window can fall on the previous UTC date in New Zealand. The last wind
 
 Keep the [fixed benchmark](scripts/coverage-registry.ts) of ten Epic, ten Ikon and ten Indy resorts from the [December 15 review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md).
 Both jobs count skiing and confirmed closures separately. They warn if fewer than 15 of these 30 resorts have a current status at 11:00.
-**Keep the hosted switch on hold.** Only 11 benchmark resorts have a hosted operating source by default.
+**Keep the hosted switch on hold.** Only 10 benchmark resorts have a hosted operating source by default.
 A report can be stale, incomplete or inconclusive. Snow measurements, undated terrain and links cannot confirm skiing.
 
 Run the [source inventory](scripts/source-inventory.ts) offline. The output includes provider names, shared report sites, candidate IDs and the next check for each area.
@@ -766,14 +773,20 @@ npm run ski:sources -- --output .cache/ski-sources.json
 
 | Service | Areas | Personal sources | Default hosted sources | No operating source |
 | --- | ---: | ---: | ---: | ---: |
-| Downhill | 534 | 430 | 71 | 104 |
+| Downhill | 534 | 432 | 100 | 102 |
 | Nordic | 52 | 2 | 2 | 50 |
 | Indoor and dry slopes | 4 | 0 | 0 | 4 |
 | Heli and cat departures | 5 | 0 | 0 | 5 |
 | Area access | 3 | 0 | 0 | 3 |
-| **Catalog** | **598** | **432** | **73** | **166** |
+| **Catalog** | **598** | **434** | **102** | **164** |
 
 These counts show configured areas. Use `catalog[].current` for confirmed statuses at a cutoff.
+Use `byProvider` to see which source supplied each group of current reports. Divide the OnTheSnow count by `current` to measure its share.
+Check `stale`, `inconclusive`, `unconfigured` and `gaps` separately. A gap means the monitor lacks a usable sample.
+The `namedLifts` count includes areas with at least one named lift update in the last hour.
+The `timed` count includes only complete lists that agree with the reported totals. Both checks use the local date and the cutoff time.
+Older trial records can identify only complete counts.
+
 Each `catalog` window includes a row per area, totals by service and an `inSeason` group for downhill areas.
 Use recorded opening and closing dates first. Fill missing boundaries with dates from the same season plan.
 If a complete date range is unavailable, use the typical opening and closing months.
@@ -808,8 +821,10 @@ Compare seven complete days before drawing conclusions about a new provider.
 - The [Chamonix reader](scripts/chamonix-source.ts) checks Balme, Grands Montets and Brévent.
   Match the sector ID. Require an open sector, a running ski lift and an open downhill run with local-day timestamps.
   The older of the two confirmations sets the report time. Brévent alone can confirm limited skiing for Brévent–Flégère.
+  Use each lift’s own update time. A page build time cannot date a lift.
 - The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
-  Match the lift and trail panels and their update times for each sector. Exclude transport gondolas.
+  Match the lift and trail panels and their update times for each sector. Exclude the Le Châble–Verbier village gondola.
+  Keep the lift panel time on each named lift. Neither Alpine reader uses a sector list to set a resort total.
 - The [Mt. Bachelor reader](scripts/bachelor-source.ts) requires matching bulletin times and an explicit statement about alpine service or a full-day closure.
   Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
 - For Great Glen and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
@@ -820,7 +835,7 @@ Compare seven complete days before drawing conclusions about a new provider.
 ### Optional Mountain News reports
 
 The [partner reader](scripts/regional-reports.ts) is off by default. The [API](https://partner.docs.onthesnow.com/api-reference/ski-resort-snowreport-api) requires a server-side key.
-The inventory lists 358 candidate IDs, including 19 benchmark resorts without a hosted operating source.
+The inventory lists 331 candidate IDs, including 20 benchmark resorts without a hosted operating source.
 Check the account coverage and resort IDs before a rollout. A candidate match does not guarantee a usable report.
 
 1. Set `SKI_MOUNTAIN_NEWS_API_KEY` through the collector's secret configuration. Keep it out of browser variables, files and command arguments.
@@ -835,15 +850,22 @@ Check the account coverage and resort IDs before a rollout. A candidate match do
 The reader checks the returned resort ID and report time. It rejects conflicting clocks and impossible totals.
 An open flag requires both working lifts and open terrain. Weekend schedules and missing reports stay unknown.
 The collector staggers three checks per resort per local day. It selects at most 24 partner requests per tick.
-The 358 candidates would use 1,074 scheduled requests per day before retries. The private journal limits attempts to 1,200 per rolling 24 hours.
+The 331 candidates would use 993 scheduled requests per day before retries. The private journal limits attempts to 1,200 per rolling 24 hours.
 HTTP 401 or 403 suspends all partner paths. HTTP 429 delays the group. Check the [account limits](https://partner.docs.onthesnow.com/faqs) before activation.
 
 ### Regional operating reports
 
+The [state association reader](scripts/association-reports.ts) uses one page each for [Ski Vermont](https://skivermont.com/conditions) and [Ski NH](https://www.skinh.com/conditions?resortType=AL).
+Match 14 Vermont areas and 16 New Hampshire areas by their exact resort links. Use local time for each row.
+Require positive lift and trail counts. A schedule, a zero count or a link alone cannot confirm skiing or a closure.
+The counts describe the ski day. They do not establish live lift service.
+These sources cover Middlebury Snowbowl and McIntyre Ski Area and give 28 other areas a second source.
+Use the current association report unless a later regional report confirms a closure. Keep both poll results in the private journal.
+
 The [OnTheSnow reader](scripts/regional-reports.ts) checks 38 regional tables in 17 countries.
 The [mapping](data/conditions/regional-reports.json) pairs each catalog ID with the provider ID and report path.
 The [Japan reader](scripts/japan-reports.ts) checks [43 more areas](data/conditions/japan-reports.json) in one request.
-Together the readers check 405 areas locally. The hosted job checks the 43 SNOLIO areas. A match can have no current status.
+Together OnTheSnow and SNOLIO check 405 areas locally. The hosted job checks the 43 SNOLIO areas. A match can have no current status.
 
 - Match the country, region, resort ID and path. Reject duplicate entries. Never assign a group report to each member mountain.
 - For OnTheSnow, require an open report, a positive lift count and open downhill terrain.
@@ -852,7 +874,10 @@ Together the readers check 405 areas locally. The hosted job checks the 43 SNOLI
 - Accept an explicit closure only when no field reports open lifts or terrain. A closure can precede opening day.
   A weekend schedule, a planned date and zero open lifts alone cannot confirm a closure.
 - For [SNOLIO](https://snolio.ski/en/conditions/), require a factual report for the local day with actual rows.
-  Exclude estimates, forecasts and inferred status. Keep after-hours closures unknown. Omit contradictory lift totals. A reported unit can cover several trails.
+  Match the Tokyo date in both decision fields. [SNOLIO can publish the next day’s decision before midnight](https://snolio.ski/llms.txt).
+  If only tomorrow’s decision is available, keep a valid report for today until its original expiry. Never move the check time forward.
+  Reject future check times, conflicting same-day decisions and impossible counts. Exclude estimates, forecasts and inferred status.
+  Keep after-hours closures unknown. Omit missing or contradictory lift totals. A reported unit can cover several trails.
   Expire the report at local midnight or 12 hours after the source check, whichever comes first.
 - Use a dated operator bulletin first. Keep a same-day withdrawal even when a regional page reports skiing.
   A separate snow reading or terrain inventory has its own source and time.
@@ -894,13 +919,20 @@ The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-r
 | Other Report Pal feeds and Open Data Hub terrain | Every 30 minutes | Every two hours |
 | Open Data Hub snow reports | Hourly | Every six hours |
 | Lake Louise, Banff Sunshine and Fernie | 14 local windows | Wait for the next window |
-| Downhill operator pages, Chamonix and Mt. Bachelor | Four daily windows | Wait for the next window |
+| Mount Washington and Jay Peak | Six daily windows, including two midday checks | Wait for the next window |
+| Other downhill operator pages, Mt. Bachelor, Ski Vermont and Ski NH | Four daily windows | Wait for the next window |
+| Chamonix and 4 Vallées | 07:45, 09:15, 10:45, 12:45, 14:30 and 16:40 local time | Wait for the next window |
 | Great Glen and Garnet Hill | Three daily windows | Wait for the next window |
 | Mountain News, if enabled | Three staggered local windows | Wait for the next window |
-| OnTheSnow and Vail in personal mode | Three daily windows | Wait for the next window |
+| Vail in personal mode | Three daily windows | Wait for the next window |
+| OnTheSnow in personal mode | Three daily windows and at most one morning follow-up per regional page | Wait for the next window |
 | SNOLIO | One bulk check ten minutes after each of its nine JST slots | Wait for the next window |
 | SNOTEL | One hourly request for seven stations | Same |
 | Open-Meteo | Every six hours across multiple ticks | Same |
+
+Check a regional page again only if the morning poll succeeded and still showed yesterday’s decision for an area without a current primary report.
+Wait at least one hour after the successful check. Select the follow-up 85 to 150 minutes after the scheduled morning slot.
+Skip older reports and failed polls. Keep the limit of five regional pages per tick. The extra check does not extend report validity.
 
 Run `npm run ski:tick` for one personal collection window. Run `npm run ski:trial:run` for seven days in the foreground.
 Use `Ctrl+C` to stop after the current tick. Keep the computer awake and connected. A missed window remains a gap.
@@ -1024,7 +1056,7 @@ An unchanged observation keeps its retrieval time. The collector still counts th
 The snapshot keeps its checksum only when all its records stay unchanged.
 
 The workflow checks resort polls after the collector publishes the snapshots.
-The direct resort poll count excludes regional reports, forecasts, snow stations and terrain inventories.
+The direct resort poll count excludes state association reports, regional reports, forecasts, snow stations and terrain inventories.
 Check the SNOLIO row and, in personal mode, the OnTheSnow row for regional failures. An accepted row can be stale or inconclusive.
 Open Data Hub has separate rows for resort summaries and named terrain.
 A lift change updates the terrain record. It does not refresh the summary time.
