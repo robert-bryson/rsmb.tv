@@ -1,0 +1,154 @@
+import { z } from 'zod';
+import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
+import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
+import { conditionsManifestSchema, reportSnapshotSchema } from '../../../src/features/ski-status/conditions.ts';
+import { regionalAreas, regionalProvider } from './regional-reports.ts';
+import { japanProvider } from './japan-reports.ts';
+import { snotelProvider } from './snotel-source.ts';
+import { forecastMinuteLimit, requestState } from './request-policy.ts';
+
+const minute = 60_000;
+export const tickMs = 5 * minute;
+const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
+const fast = new Set(['big-sky-resort', 'sugarloaf', 'sunday-river']);
+const regions = new Map(regionalAreas.map(area => [area.areaId, area.url]));
+const pages = [...new Set(regions.values())];
+const anchors = new Map(regionalAreas.map(area => [area.url, area.areaId]));
+const observation = reportSnapshotSchema.shape.reports.element;
+export const collectorState = z.object({
+    version: z.literal(1).default(1),
+    lastWindow: z.number().optional(),
+    pending: z.object({ baseHash: z.string().optional(), manifest: conditionsManifestSchema }).optional(),
+    revision: z.string().optional(),
+    scope: z.string().optional(),
+    leaseUntil: z.number().optional(),
+    slots: z.record(z.string(), z.string()).default({}),
+    observations: z.record(z.string(), observation).default({}),
+    checks: z.record(z.string(), z.object({
+        attempted: z.number(), succeeded: z.number().optional(), changed: z.number().optional(),
+        fingerprint: z.string().optional(), failures: z.int().nonnegative(), failure: z.string().optional(),
+    })).default({}),
+    http: requestState.prefault({}),
+});
+export type CollectorState = z.infer<typeof collectorState>;
+
+const clocks = new Map<string, Intl.DateTimeFormat>();
+function localClock(now: number, zone: string) {
+    const timeZone = skiTimeZone(zone, now);
+    if (!clocks.has(timeZone)) clocks.set(timeZone, new Intl.DateTimeFormat('sv-SE', {
+        timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }));
+    const [day, clock] = clocks.get(timeZone)!.format(now).split(' ');
+    const [hour, minutes] = clock.split(':').map(Number);
+    return { day, time: hour * 60 + minutes };
+}
+
+function localSlot(day: string, time: number, slots: number[]) {
+    const start = slots.filter(value => value <= time).at(-1);
+    if (start !== undefined) return `${day}/${start}`;
+    return `${new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)}/${slots.at(-1)}`;
+}
+
+// Anchor quiet and active intervals separately to avoid extra polls at both boundaries.
+function interval(time: number, active: number, quiet: number) {
+    const start = time >= 1080 ? 1080 : time >= 360 ? 360 : 0;
+    const width = start === 360 ? active : quiet;
+    return start + Math.floor((time - start) / width) * width;
+}
+
+// Local minutes after midnight. Align with morning bulletins and Big White's late
+// withdrawals seen in the December 11–15 replay. Keep four requests per page.
+const operatorWindows = new Map<string, number[]>([
+    ['big-white-ski-resort', [470, 640, 980, 1340]],
+    ['mount-washington-alpine-resort', [470, 530, 640, 975]],
+    ['brundage-mountain-resort', [325, 380, 640, 975]],
+    ['lost-trail', [370, 510, 640, 975]],
+    ['loveland-ski-area', [375, 510, 640, 975]],
+    ['jay-peak-resort', [420, 510, 640, 915]],
+]);
+
+export const hubSummary = 'Open Data Hub summary';
+export function scheduledSlot(provider: string, areaId: string, now: number) {
+    if (provider === snotelProvider.name) return { key: 'station', slot: String(Math.floor(now / 3_600_000)) };
+    const page = provider === regionalProvider && regions.get(areaId);
+    const anchor = page ? anchors.get(page)! : areaId;
+    const zone = zones.get(anchor);
+    if (!zone) throw Error(`Missing time zone for ${anchor}`);
+    const { day, time } = localClock(now, zone);
+    const key = page || (provider === japanProvider ? provider : `${provider}/${areaId}`);
+    if (provider === 'Report Pal' || provider === 'Open Data Hub' || provider === hubSummary) {
+        // Offset the quiet checks for the two early Report Pal inventories.
+        // This keeps the same six requests and samples their pre-opening updates.
+        if (provider === 'Report Pal' && ['brighton-resort', 'big-sky-resort'].includes(areaId) &&
+            (time < 360 || time >= 1080)) {
+            const lastActive = 1080 - (fast.has(areaId) ? 10 : 30);
+            return { key, slot: localSlot(day, time, [75, 195, 315, lastActive, 1155, 1275, 1395]) };
+        }
+        const start = provider === hubSummary ? interval(time, 60, 360) :
+            interval(time, provider === 'Report Pal' && fast.has(areaId) ? 10 : 30, 120);
+        return { key, slot: `${day}/${start}` };
+    }
+    let slots: number[];
+    if (provider === japanProvider) {
+        // Ten minutes after each published SNOLIO slot in JST.
+        slots = [400, 505, 610, 730, 850, 970, 1060, 1180, 1315];
+    } else if (page || provider === 'Vail Resorts') {
+        const offset = page ? (pages.indexOf(page) % 8) * 5 : 0;
+        slots = [425, 605, 945].map(value => value + offset);
+    } else if (provider === 'Operator pages') {
+        slots = operatorWindows.get(areaId) ?? [420, 510, 640, 975];
+    } else {
+        const morning = areaId === 'lake-louise' ? [305, 370] : [360, 405];
+        slots = [...morning, 435, 465, 495, 525, 555, 600, 645, 705, 780, 855, 930, 1020];
+    }
+    return { key, slot: localSlot(day, time, slots) };
+}
+
+export const forecastEpoch = (time: number) => String(Math.floor(time / (360 * minute)));
+
+export type Selection = {
+    due: (provider: string, areaId: string) => boolean;
+    forecast: (level: 'forecast' | 'summit', areaId: string) => boolean;
+    state: CollectorState;
+    reuseCurrentForecasts?: boolean;
+};
+
+export function selectWork(state: CollectorState, now: number, phase: 'reports' | 'forecasts', eager = false, force = false): Selection {
+    const decisions = new Map<string, boolean>();
+    let remaining = eager ? Infinity : forecastMinuteLimit;
+    let pagesLeft = eager ? Infinity : 5;
+    function choose(key: string, slot: string) {
+        if (!decisions.has(key)) {
+            const due = force || state.slots[key] !== slot;
+            decisions.set(key, due);
+            if (due) state.slots[key] = slot;
+        }
+        return decisions.get(key)!;
+    }
+    return {
+        state,
+        reuseCurrentForecasts: eager && !force,
+        due(provider, areaId) {
+            if (phase !== 'reports') return false;
+            const { key, slot } = scheduledSlot(provider, areaId, now);
+            const previous = state.observations['direct/' + areaId];
+            if (previous?.status === 'season-closed' && provider !== regionalProvider && provider !== japanProvider &&
+                provider !== snotelProvider.name && provider !== hubSummary) {
+                const zone = zones.get(areaId)!;
+                const local = localClock(now, zone);
+                if (!previous.opensOn || local.day < previous.opensOn) return choose(key, localSlot(local.day, local.time, [480]));
+            }
+            if (provider === regionalProvider && !decisions.has(key) && (force || state.slots[key] !== slot)) {
+                if (!pagesLeft) return false;
+                pagesLeft--;
+            }
+            return choose(key, slot);
+        },
+        forecast(level, areaId) {
+            if (phase !== 'forecasts' || !remaining) return false;
+            if (!choose(`${level}/${areaId}`, forecastEpoch(now))) return false;
+            remaining--;
+            return true;
+        },
+    };
+}

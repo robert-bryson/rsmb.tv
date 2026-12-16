@@ -1,5 +1,5 @@
-import { skiConditionsDirectory, skiConditionsRefreshWaitMs } from '../../../shared/skiConditionsCache';
-import { isLinkOnlyReport } from '../../../shared/skiConditionsScope';
+import { skiConditionsDirectory } from '../../../shared/skiConditionsCache';
+import { hostedRows } from './hostedReport';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, reportSnapshotSchema,
     type ConditionsManifest, type ForecastSnapshot, type ReportSnapshot,
@@ -12,7 +12,7 @@ const baseUrl = useLocalFeed
     ? new URL(`/${skiConditionsDirectory(localFeed === 'rockies')}/`, window.location.origin).href
     : 'https://data.rsmb.tv/ski-status/';
 
-type Snapshot<T> = { file: string; data: T };
+type Snapshot<T> = { file: string; data: T; overview?: boolean };
 export type ConditionsFeed = {
     manifest?: ConditionsManifest;
     reports?: Snapshot<ReportSnapshot>;
@@ -20,9 +20,8 @@ export type ConditionsFeed = {
 };
 
 async function getFile(file: string, signal: AbortSignal, limit: number) {
-    const timeout = useLocalFeed && file === 'manifest.json' ? skiConditionsRefreshWaitMs + 5_000 : 12_000;
     const response = await fetch(new URL(file, baseUrl), {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
         credentials: 'omit',
         redirect: 'error',
     });
@@ -43,7 +42,31 @@ async function loadSnapshot<T extends { generatedAt: string }>(
     return { file, data };
 }
 
-export async function loadConditionsFeed(previous: ConditionsFeed, signal: AbortSignal): Promise<ConditionsFeed> {
+async function loadReports(file: string | undefined, previous: Snapshot<ReportSnapshot> | undefined, updatedAt: number,
+    signal: AbortSignal, overview: boolean) {
+    if (file && previous?.file === file && (!previous.overview || overview)) return previous;
+    const parse = (value: unknown) => {
+        const snapshot = reportSnapshotSchema.parse(value);
+        if (localFeed === '1') return snapshot;
+        return { ...snapshot, reports: hostedRows(snapshot.reports) };
+    };
+    if (overview && file) {
+        try {
+            const index = decodeConditionsJson(await getFile(file.replace('.json', '.overview.json'), signal, 512));
+            if (index && typeof index === 'object' && 'reports' in index && index.reports === file &&
+                'file' in index && typeof index.file === 'string' && /^reports-[a-f0-9]{64}\.json$/.test(index.file)) {
+                const snapshot = await loadSnapshot(index.file, undefined, updatedAt, signal, parse);
+                if (snapshot) return { ...snapshot, file, overview: true };
+            }
+        } catch {
+            // Older publications and incomplete indexes fall back to the full, verified snapshot.
+            signal.throwIfAborted();
+        }
+    }
+    return loadSnapshot(file, undefined, updatedAt, signal, parse);
+}
+
+export async function loadConditionsFeed(previous: ConditionsFeed, signal: AbortSignal, overview = false): Promise<ConditionsFeed> {
     const manifest = conditionsManifestSchema.parse(decodeConditionsJson(await getFile('manifest.json', signal, maxConditionsManifestBytes)));
     const updatedAt = Date.parse(manifest.updatedAt);
     const lastUpdate = previous.manifest ? Date.parse(previous.manifest.updatedAt) : -Infinity;
@@ -54,12 +77,7 @@ export async function loadConditionsFeed(previous: ConditionsFeed, signal: Abort
     }
 
     const [reportResult, forecastResult] = await Promise.allSettled([
-        loadSnapshot(manifest.reports, previous.reports, updatedAt, signal, value => {
-            const snapshot = reportSnapshotSchema.parse(value);
-            if (localFeed === '1') return snapshot;
-            // Older hosted publications and recovery manifests can still contain withdrawn reports.
-            return { ...snapshot, reports: snapshot.reports.filter(report => !isLinkOnlyReport(report)) };
-        }),
+        loadReports(manifest.reports, previous.reports, updatedAt, signal, overview),
         loadSnapshot(manifest.forecasts, previous.forecasts, updatedAt, signal, forecastSnapshotSchema.parse),
     ]);
     const reports = reportResult.status === 'fulfilled' ? reportResult.value : previous.reports;

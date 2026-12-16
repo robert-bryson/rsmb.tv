@@ -69,7 +69,7 @@ export default function SkiStatus() {
     const [storedUnits, setUnits] = usePersistedState<SkiUnits>('ski-status-units', 'imperial');
     const [storedColumns, setColumns] = usePersistedState<ColumnKey[]>('ski-status-columns', defaultSkiColumns);
     const [savedExclusions, setExclusions] = usePersistedState<unknown>('ski-status-excluded-locations', []);
-    const conditions = useSkiConditions();
+    const conditions = useSkiConditions(searchParams.has('area'));
     const archive = useSkiArchive();
     const units = storedUnits === 'metric' ? 'metric' : 'imperial';
     const columnPreference = visibleSkiColumns(storedColumns).map(({ key }) => key);

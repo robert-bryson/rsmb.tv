@@ -9,6 +9,10 @@ import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshot
 import {
     failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
+import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
+import { forecastEpoch, type Selection } from './collection-schedule.ts';
+import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
+import { revalidate } from './request-policy.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
 
 type PilotArea = { areaId: string };
@@ -26,7 +30,7 @@ export type ConditionsRun = {
 type RegionalSource = {
     provider: string;
     areas: readonly PilotArea[];
-    collect: () => Promise<PromiseSettledResult<ResortReport>[]>;
+    collect: (requested: readonly PilotArea[]) => Promise<PromiseSettledResult<ResortReport>[]>;
 };
 type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     areas: readonly T[];
@@ -34,6 +38,9 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     summitForecastAreas?: readonly F[];
     catalogRevision: string;
     refreshForecasts: boolean;
+    selection?: Selection;
+    hosted?: boolean;
+    privateHistory?: boolean;
     fetchReport: (area: T, previous: ResortReport | undefined, record: (polls: TerrainPolls) => void) => Promise<ResortReport>;
     fetchForecasts: CollectRows<F, BaseForecast>;
     regionalReports?: readonly RegionalSource[];
@@ -45,7 +52,7 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
 };
 
 function serialize(data: unknown, limit = Infinity) {
-    const body = Buffer.from(`${JSON.stringify(data, null, 2)}\n`);
+    const body = Buffer.from(`${JSON.stringify(data)}\n`);
     if (body.length > limit) throw Error('Ski conditions publication exceeds the size limit');
     return body;
 }
@@ -74,11 +81,11 @@ async function readSnapshot<T extends { generatedAt: string }>(
 
 async function updateRows<T extends PilotArea, Row extends PilotArea>(
     areas: readonly T[], previous: Row[], collect: CollectRows<T, Row>, warn: (message: string) => void,
-    needsUpdate?: (previous: Row | undefined) => boolean,
+    needsUpdate?: (previous: Row | undefined, area: T) => boolean,
 ) {
     const lookup = new Set(areas.map(area => area.areaId));
     const rows = new Map(previous.filter(row => lookup.has(row.areaId)).map(row => [row.areaId, row]));
-    const requested = needsUpdate ? areas.filter(area => needsUpdate(rows.get(area.areaId))) : areas;
+    const requested = needsUpdate ? areas.filter(area => needsUpdate(rows.get(area.areaId), area)) : areas;
     const results = requested.length ? await collect(requested, rows) : [];
     if (results.length !== requested.length) throw Error('Ski conditions collector returned a different number of results');
     const polls = new Map<string, Poll>();
@@ -106,7 +113,7 @@ async function updateRows<T extends PilotArea, Row extends PilotArea>(
     return { rows: [...rows.values()].sort((first, second) => first.areaId.localeCompare(second.areaId)), polls, reasons };
 }
 
-function evidence(row: unknown) {
+export function evidence(row: unknown) {
     return JSON.stringify(row, (key, value: unknown) => {
         if (key === 'retrievedAt' || key === 'feedUpdatedAt') return;
         if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
@@ -215,6 +222,22 @@ async function writeVersion(store: ConditionsStore, prefix: string, body: Buffer
     return file;
 }
 
+// A small immutable index ties a v1 report file to its content-addressed overview.
+// Keep lift observations and all source clocks. Only the details panel uses named trails.
+export function reportOverview(snapshot: ReturnType<typeof reportSnapshotSchema.parse>) {
+    return reportSnapshotSchema.parse({ ...snapshot, reports: snapshot.reports.map(row => {
+        if (!row.terrain) return row;
+        const lifts = row.terrain.items.filter(item => item.kind === 'lift');
+        return { ...row, terrain: lifts.length ? { ...row.terrain, items: lifts } : undefined };
+    }) });
+}
+
+async function writeOverview(store: ConditionsStore, reports: string, data: ReturnType<typeof reportSnapshotSchema.parse>) {
+    const body = serialize(reportOverview(data), maxConditionsSnapshotBytes);
+    const file = await writeVersion(store, 'reports', body);
+    await store.write(reports.replace('.json', '.overview.json'), serialize({ reports, file }));
+}
+
 const reportFields: (keyof ResortReport)[] = [
     'status', 'lifts', 'trails', 'acres', 'baseCm', 'snowfallCm', 'temperature', 'nightOpen', 'opensOn', 'terrain',
     'snowByLocation', 'forecastDays',
@@ -222,41 +245,78 @@ const reportFields: (keyof ResortReport)[] = [
 
 export async function publishConditions<T extends PilotArea, F extends PilotArea>(store: ConditionsStore, {
     areas, forecastAreas, summitForecastAreas = [], catalogRevision, refreshForecasts, fetchReport, fetchForecasts, stationReports, regionalReports = [],
+    selection, hosted = false, privateHistory = false,
     reportProvider = () => ({ name: 'Operator', kind: 'resort' }), onRun, warn, now = Date.now,
 }: PublicationOptions<T, F>) {
     const previousObject = await store.read(manifestName, maxConditionsManifestBytes);
     if (previousObject && previousObject.body.length > maxConditionsManifestBytes) throw Error('Ski conditions manifest exceeds the size limit');
-    const previous = previousObject && conditionsManifestSchema.parse(decodeConditionsJson(previousObject.body));
+    const active = previousObject && conditionsManifestSchema.parse(decodeConditionsJson(previousObject.body));
+    const baseHash = previousObject && digest(previousObject.body);
+    // A new catalog can require three forecast ticks. Keep a private draft until the
+    // forecast coverage gate passes, with the live manifest as the only rollback point.
+    const journal = hosted ? selection?.state : undefined;
+    if (journal?.pending && (journal.pending.baseHash !== baseHash || journal.pending.manifest.catalogRevision !== catalogRevision)) {
+        journal.pending = undefined;
+    }
+    const previous = journal?.pending?.manifest ?? active;
     const [oldReports, oldForecasts] = await Promise.all([
         readSnapshot(store, previous?.reports, previous?.updatedAt, reportSnapshotSchema.parse, warn),
         readSnapshot(store, previous?.forecasts, previous?.updatedAt, forecastSnapshotSchema.parse, warn),
     ]);
+    if (selection && ((previous?.reports && !oldReports) || (previous?.forecasts && !oldForecasts))) {
+        throw Error('Cannot perform a partial refresh with an invalid prior snapshot');
+    }
     const storedReports = oldReports?.data.reports ?? [];
+    const eligible = hosted ? hostedRows(storedReports) : storedReports;
+    const observations = selection?.state.observations;
+    const due = (provider: string, id: string) => !selection || selection.due(provider, id);
     // A newly configured operator may inherit a standalone station from an older snapshot.
-    const previousReports = storedReports.map(row => stationReports?.areaIds.includes(row.areaId) &&
+    const previousReports = eligible.map(row => stationReports?.areaIds.includes(row.areaId) &&
         row.source.name === stationReports.provider && !isStationOnlyReport(row) ? withSnowStation(undefined, row) : row);
     const previousByArea = new Map(previousReports.map(report => [report.areaId, report]));
     const regionalProviders = new Set(regionalReports.map(group => group.provider));
     const directReports = previousReports.flatMap(row =>
         regionalProviders.has(row.source.name) ? independentObservations(row) : [row]);
     const directByArea = new Map(directReports.map(report => [report.areaId, report]));
+    for (const area of areas) {
+        const cached = observations?.[`direct/${area.areaId}`];
+        if (cached) directByArea.set(area.areaId, cached);
+    }
     const previousForecasts = oldForecasts?.data.forecasts ?? [];
     const previousSummits = oldForecasts?.data.summits ?? [];
     const collectionStartedAt = now();
     const sameCatalog = previous?.catalogRevision === catalogRevision;
     const needsForecast = (prior: BaseForecast | undefined) => refreshForecasts || !prior || !isCurrentForecast(prior, collectionStartedAt)
         || collectionStartedAt - Date.parse(prior.retrievedAt) > skiForecastMaxRefreshAgeMinutes * 60_000;
+    if (sameCatalog && selection?.reuseCurrentForecasts) {
+        for (const [level, rows] of [['forecast', previousForecasts], ['summit', previousSummits]] as const) {
+            for (const row of rows) {
+                const key = `${level}/${row.areaId}`;
+                if (!needsForecast(row)) selection.state.slots[key] ??= forecastEpoch(collectionStartedAt);
+            }
+        }
+    }
     // A collector can publish named terrain even if the separate resort summary failed.
     const terrainPolls = new Map<string, TerrainPolls>();
     const [reports, forecasts, summits, stations, groups] = await Promise.all([
-        updateRows(areas, directReports, (requested, cached) => Promise.allSettled(
-            requested.map(async area => fetchReport(area, cached.get(area.areaId), polls => terrainPolls.set(area.areaId, polls)))), warn),
-        updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn, needsForecast),
-        updateRows(summitForecastAreas, sameCatalog ? previousSummits : [], fetchForecasts, message => warn(`Summit ${message}`), needsForecast),
+        updateRows(areas, [...directByArea.values()], (requested, cached) => Promise.allSettled(
+            requested.map(async area => {
+                const prior = cached.get(area.areaId);
+                const read = () => fetchReport(area, prior, polls => terrainPolls.set(area.areaId, polls));
+                const provider = reportProvider(area);
+                return provider.kind === 'resort' && provider.name !== 'Open Data Hub'
+                    ? revalidate(prior && !isStationOnlyReport(prior) ? prior : undefined, read) : read();
+            })), warn, (_, area) => due(reportProvider(area).name, area.areaId)),
+        updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn,
+            (prior, area) => selection ? selection.forecast('forecast', area.areaId) : needsForecast(prior)),
+        updateRows(summitForecastAreas, sameCatalog ? previousSummits : [], fetchForecasts, message => warn(`Summit ${message}`),
+            (prior, area) => selection ? selection.forecast('summit', area.areaId) : needsForecast(prior)),
         stationReports && updateRows(stationReports.areaIds.map(areaId => ({ areaId })), [] as ResortReport[],
-            requested => Promise.allSettled(requested.map(({ areaId }) => stationReports.fetch(areaId))), message => warn(`${stationReports.provider} ${message}`)),
+            requested => Promise.allSettled(requested.map(({ areaId }) => stationReports.fetch(areaId))), message => warn(`${stationReports.provider} ${message}`),
+            (_, area) => due(stationReports.provider, area.areaId)),
         Promise.all(regionalReports.map(async ({ provider, areas, collect }) => ({
-            provider, areas, ...await updateRows(areas, [] as ResortReport[], collect, message => warn(provider + ' ' + message)),
+            provider, areas, ...await updateRows(areas, [] as ResortReport[], collect, message => warn(provider + ' ' + message),
+                (_, area) => due(provider, area.areaId)),
         }))),
     ]);
     const observedAt = now();
@@ -276,7 +336,10 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const prior = directByArea.get(area.areaId);
         const incoming = currentReportsByArea.get(area.areaId);
         const { summary, row } = retainReport(prior, incoming, observedAt, Boolean(parts && !parts.snow));
-        if (row) currentReportsByArea.set(area.areaId, row);
+        if (row) {
+            currentReportsByArea.set(area.areaId, row);
+            if (observations) observations[`direct/${area.areaId}`] = row;
+        }
         if (parts) {
             const terrainName = `${name} terrain`;
             const terrainCounts = reportsByProvider.get(terrainName) ?? pollCounts();
@@ -298,9 +361,9 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
                 details.snow = { provider: name, ...parts.snow, retained,
                     ...snowEvidence(area.areaId, snow?.snowReportedAt, receipt ?? snow?.retrievedAt, observedAt) };
             }
-            if (!parts.summary) continue;
+            if (!parts.summary && (!selection || !prior?.reportedAt && !prior?.reportedOn)) continue;
         }
-        const poll = parts?.summary?.poll ?? reports.polls.get(area.areaId);
+        const poll = parts ? parts.summary?.poll : reports.polls.get(area.areaId);
         const counts = reportsByProvider.get(name) ?? pollCounts();
         // A snapshot can exist solely to carry a station reading or a separate inventory.
         const fallbackOnly = prior && kind === 'resort' && (isStationOnlyReport(prior)
@@ -308,7 +371,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const observation = poll === 'rejected' ? (fallbackOnly ? undefined : prior) : summary;
         countPoll(counts, poll, observation, prior, skiDayStatus(observation, observedAt) !== 'unknown');
         reportsByProvider.set(name, counts);
-        const outcome = { provider: name, poll: poll ?? 'rejected', failure: parts?.summary?.failure ?? failure,
+        const outcome = { provider: name, poll: poll ?? 'cached' as const, failure: parts?.summary?.failure ?? failure,
             retained: Boolean(observation && observation === prior) };
         if (kind === 'station') {
             details.station = { ...outcome, ...snowEvidence(area.areaId, observation?.snowReportedAt, observation?.retrievedAt, observedAt) };
@@ -326,13 +389,15 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         for (const { areaId } of regional.areas) {
             const details = byArea[areaId] ??= {};
             const stored = previousByArea.get(areaId);
-            const prior = stored?.source.name === regional.provider ? regionalSummary(stored) : undefined;
+            const cacheKey = `${regional.provider}/${areaId}`;
+            const prior = observations?.[cacheKey] ?? (stored?.source.name === regional.provider ? regionalSummary(stored) : undefined);
             const next = incoming.get(areaId);
             const older = prior?.reportedAt && next?.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt);
             const summary = next && !older ? retainObservation(prior, regionalSummary(next)) : prior;
-            const poll = regional.polls.get(areaId)!;
+            if (summary && observations) observations[cacheKey] = summary;
+            const poll = regional.polls.get(areaId);
             countPoll(counts, poll, summary, prior, skiDayStatus(summary, observedAt) !== 'unknown');
-            const diagnostic = { provider: regional.provider, poll, failure: regional.reasons.get(areaId),
+            const diagnostic = { provider: regional.provider, poll: poll ?? 'cached' as const, failure: regional.reasons.get(areaId),
                 retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt) };
             const direct = currentReportsByArea.get(areaId);
             const directBulletin = direct && (direct.reportedAt || direct.reportedOn) &&
@@ -362,17 +427,19 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const counts = reportsByProvider.get(stationReports.provider) ?? pollCounts();
         const stationRows = new Map(stations.rows.map(station => [station.areaId, station]));
         for (const areaId of stationReports.areaIds) {
-            const station = stationRows.get(areaId);
+            const cacheKey = `station/${areaId}`;
+            const station = stationRows.get(areaId) ?? observations?.[cacheKey];
+            if (station && observations) observations[cacheKey] = station;
             const prior = currentReportsByArea.get(areaId);
             const next = station ? withSnowStation(prior, station) : prior;
             const stationReading = (report?: ResortReport) => report?.snowByLocation?.find(row => station
                 ? row.source?.url === station.source.url : row.source?.name === stationReports.provider);
             const previousReading = stationReading(prior);
             const reading = stationReading(next);
-            const poll = station ? 'accepted' : 'rejected';
+            const poll = stations.polls.get(areaId);
             countPoll(counts, poll, reading, previousReading, false);
             (byArea[areaId] ??= {}).station = {
-                provider: stationReports.provider, poll, failure: stations.reasons.get(areaId),
+                provider: stationReports.provider, poll: poll ?? 'cached', failure: stations.reasons.get(areaId),
                 retained: Boolean(reading && reading === previousReading),
                 ...snowEvidence(areaId, reading?.observedAt, reading?.retrievedAt, observedAt),
             };
@@ -380,7 +447,10 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         }
         reportsByProvider.set(stationReports.provider, counts);
     }
-    const reportRows = [...currentReportsByArea.values()].sort((a, b) => a.areaId.localeCompare(b.areaId));
+    const merged = [...currentReportsByArea.values()];
+    const reportRows = (hosted ? hostedRows(merged) : merged)
+        .map(row => retainObservation(previousByArea.get(row.areaId), row))
+        .sort((a, b) => a.areaId.localeCompare(b.areaId));
     const run: ConditionsRun = {
         checkedAt: new Date(observedAt).toISOString(), byArea, reports: Object.fromEntries(reportsByProvider), resortReportPolls,
         forecasts: forecastCounts(baseRows, baseByArea, forecasts, observedAt, byArea, 'forecast'),
@@ -391,7 +461,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         reports: new Set([...reports.polls, ...groups.flatMap(group => [...group.polls]), ...(stations?.polls ?? [])].filter(([, poll]) => poll === 'accepted').map(([areaId]) => areaId)).size,
         forecasts: run.forecasts.accepted, ...summitForecastAreas.length ? { summitForecasts: run.summitForecasts.accepted } : {},
     };
-    if (!received.reports && !received.forecasts && !received.summitForecasts) throw Error('No valid ski conditions updates received');
+    const accepted = Boolean(received.reports || received.forecasts || received.summitForecasts);
+    if (!accepted && (!selection || !previous)) throw Error('No valid ski conditions updates received');
     const manifestTime = previous ? Math.max(observedAt, Date.parse(previous.updatedAt) + 1) : observedAt;
     const updatedAt = new Date(manifestTime).toISOString();
     const reportAges = reportRows.flatMap(report => {
@@ -415,17 +486,29 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const reportsChanged = reportRows.length !== storedReports.length || reportRows.some((row, i) => row !== storedReports[i]);
     const forecastsChanged = run.forecasts.changed || run.summitForecasts.changed || baseRows.length !== previousForecasts.length ||
         summitRows.length !== previousSummits.length;
+    if (selection && previous && !journal?.pending && sameCatalog && !reportsChanged && !forecastsChanged &&
+        (!accepted || observedAt - Date.parse(previous.updatedAt) < 60 * 60_000)) {
+        return { manifest: previous, coverage, received, run, reports: reportRows };
+    }
     const reportsBody = reportsChanged ? serialize(reportsData, maxConditionsSnapshotBytes) : undefined;
     const forecastsBody = forecastsChanged ? serialize(forecastsData, maxConditionsSnapshotBytes) : undefined;
     const manifest = conditionsManifestSchema.parse({
         version: 1, updatedAt, catalogRevision, coverage,
         reports: reportsBody ? await writeVersion(store, 'reports', reportsBody) : oldReports?.file,
         forecasts: forecastsBody ? await writeVersion(store, 'forecasts', forecastsBody) : oldForecasts?.file,
-        previousManifest: previousObject && await writeVersion(store, 'manifest', previousObject.body),
+        previousManifest: journal?.pending?.manifest.previousManifest ?? (previousObject && await writeVersion(store, 'manifest', previousObject.body)),
     });
+    if (selection && reportsBody && manifest.reports) await writeOverview(store, manifest.reports, reportsData);
     const manifestBody = serialize(manifest, maxConditionsManifestBytes);
+    if (journal && active?.catalogRevision !== catalogRevision &&
+        (!manifest.reports || !reportRows.length || !manifest.forecasts ||
+            forecastCoverage(baseRows, forecastScope(forecastAreas), observedAt).failure)) {
+        journal.pending = { baseHash, manifest };
+        return { manifest, coverage, received, run, reports: reportsData.reports };
+    }
     const historyPrefix = `history/${updatedAt.slice(0, 10)}/${updatedAt.replaceAll(':', '-')}`;
-    await writeVersion(store, historyPrefix, serialize({ ...manifest, received, run }));
+    if (!privateHistory && !hosted) await writeVersion(store, historyPrefix, serialize({ ...manifest, received, run }));
     await store.commit(manifestBody, previousObject);
+    if (journal) journal.pending = undefined;
     return { manifest, coverage, received, run, reports: reportsData.reports };
 }

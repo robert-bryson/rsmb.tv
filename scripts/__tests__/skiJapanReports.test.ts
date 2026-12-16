@@ -62,6 +62,16 @@ describe('Japan operating reports', () => {
         expect(result).toMatchObject({ status: 'fulfilled', value: { status: 'unknown' } });
     });
 
+    it('keeps after-hours closures unknown and suppresses conflicting lift totals', async () => {
+        mock([{ ...row, after_hours: true, day_status: { ...day, overall: 'closed', open_lifts: 0, open_units: 0 } }]);
+        expect((await collectJapanReports([target]))[0]).toMatchObject({ value: { status: 'unknown' } });
+        mock([{ ...row, counted_lifts: 15 }]);
+        const [result] = await collectJapanReports([target]);
+        if (result.status === 'rejected') throw result.reason;
+        expect(result.value.status).toBe('limited');
+        expect(result.value.lifts).toBeUndefined();
+    });
+
     it('rejects missing, duplicate, future and impossible records', async () => {
         for (const rows of [[], [row, row], [{ ...row, fetched_at: '2026-12-16T05:30:00Z' }],
             [{ ...row, day_status: { ...day, date: '2026-12-17' } }], [{ ...row, day_status: { ...day, total_units: 1 } }]]) {

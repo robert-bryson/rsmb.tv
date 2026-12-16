@@ -18,9 +18,10 @@ export const operatorSnowAreas = [
     { areaId: 'red-lodge-mountain', name: 'Red Lodge Mountain' },
     { areaId: 'mount-washington-alpine-resort', name: 'Mount Washington Alpine Resort' },
     { areaId: '49-north-mountain-resort', name: '49° North Mountain Resort' },
+    { areaId: 'loveland-ski-area', name: 'Loveland Ski Area' },
 ] as const;
 type OperatorArea = typeof operatorSnowAreas[number];
-type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'status' | 'terrain'>;
+type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'acres' | 'status' | 'terrain'>;
 type DatedObservation = { reportedAt?: string | null; reportedOn?: string; snowReportedAt?: string; observation: Observation };
 type SnowLocation = NonNullable<ResortReport['snowByLocation']>[number];
 const months = 'January February March April May June July August September October November December'.split(' ');
@@ -340,8 +341,27 @@ function fortyNineNorth(document: Document, timeZone: string): DatedObservation 
         snowfallCm: base?.snow24HoursCm, snowLocation: base?.location } };
 }
 
+// The snow report dates the available terrain. The operator explicitly excludes
+// short weather and mechanical interruptions from its separate lift page.
+function loveland(document: Document, timeZone: string): DatedObservation {
+    const clock = /^(\d{1,2}:\d\d [AP]M) REPORT [–—-] (\w+ \d{1,2}, \d{4})$/i.exec(clean(only(selectAll(document, 'table.report-8am h2'))));
+    const report = only(selectAll(document, 'table.report-full'));
+    if (!clock || !report || !/Loveland Ski Area/i.test(document.title)) throw Error('Missing Loveland bulletin');
+    function counts(kind: 'lifts' | 'trails' | 'acres') {
+        const value = only(selectAll(report!, `.${kind}-total`));
+        const total = /^of (\d{1,3}(?:,\d{3})*|\d+) (lifts|trails|acres)$/i.exec(clean(value?.closest('td')?.querySelector('h5')));
+        if (!total || total[2].toLowerCase() !== kind || !/^\d{1,4}$/.test(clean(value))) throw Error('Invalid Loveland count');
+        return { open: Number(clean(value)), total: Number(total[1].replaceAll(',', '')) };
+    }
+    const lifts = counts('lifts');
+    const trails = counts('trails');
+    const acres = counts('acres');
+    return { reportedAt: localClock(`${clock[2]} ${clock[1]}`, timeZone),
+        observation: { lifts, trails, acres, status: acres.open ? winterStatus(lifts, trails) : 'unknown' } };
+}
+
 const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
-    'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
+    'loveland-ski-area': loveland, 'big-white-ski-resort': bigWhite, 'castle-mountain-resort': castleMountain, 'lost-trail': lostTrail,
     'brundage-mountain-resort': brundage, 'jay-peak-resort': jayPeak, 'red-lodge-mountain': redLodge,
     'mount-washington-alpine-resort': mountWashington, '49-north-mountain-resort': fortyNineNorth,
 };
@@ -355,7 +375,8 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
         const hasSnow = Boolean(observation.snowByLocation?.length);
-        const hasOperations = area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown';
+        const hasOperations = (area.areaId === '49-north-mountain-resort' || area.areaId === 'loveland-ski-area') &&
+            observation.status !== 'unknown';
         if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
         const validThrough = !reportedAt && reportedOn === today
             ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;

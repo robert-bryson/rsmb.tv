@@ -760,7 +760,7 @@ For a replay, add `--date YYYY-MM-DD`. To read a local archive, add `--directory
 Use `--diagnostics PATH` for a directory of collection JSON files.
 Match each file to an exact publication time in the verified manifest history.
 Ignore older files that contain only provider totals. An unreadable file produces a warning.
-The reader verifies each linked manifest and each report snapshot it uses. It follows up to 192 publications.
+The reader verifies each linked manifest and each report snapshot it uses. It follows up to 2,432 publications. The five-minute monitor uses date folders to avoid walking this chain.
 This includes earlier polls when available, even if the last successful poll was before 8 a.m.
 
 For each resort, use the last publication at or before 8 a.m., 11 a.m. and 5 p.m. local time.
@@ -778,7 +778,7 @@ Compare seven complete days before drawing conclusions about a new provider.
 The [OnTheSnow reader](scripts/regional-reports.ts) checks 38 regional tables in 17 countries.
 The [mapping](data/conditions/regional-reports.json) pairs each catalog ID with the provider ID and report path.
 The [Japan reader](scripts/japan-reports.ts) checks [43 more areas](data/conditions/japan-reports.json) in one request.
-Together the readers check 405 areas locally and 404 in the release job. A match can have no current status.
+Together the readers check 405 areas locally. The hosted job checks the 43 SNOLIO areas. A match can have no current status.
 
 - Match the country, region, resort ID and path. Reject duplicate entries. Never assign a group report to each member mountain.
 - For OnTheSnow, require an open report, a positive lift count and open downhill terrain.
@@ -787,7 +787,7 @@ Together the readers check 405 areas locally and 404 in the release job. A match
 - Accept an explicit closure only when no field reports open lifts or terrain. A closure can precede opening day.
   A weekend schedule, a planned date and zero open lifts alone cannot confirm a closure.
 - For [SNOLIO](https://snolio.ski/en/conditions/), require a factual report for the local day with actual rows.
-  Exclude estimates, forecasts and inferred status. A reported unit can cover several trails.
+  Exclude estimates, forecasts and inferred status. Keep after-hours closures unknown. Omit contradictory lift totals. A reported unit can cover several trails.
   Expire the report at local midnight or 12 hours after the source check, whichever comes first.
 - Use a dated operator bulletin first. Keep a same-day withdrawal even when a regional page reports skiing.
   A separate snow reading or terrain inventory has its own source and time.
@@ -806,7 +806,7 @@ Run this command from the repository root.
 npm run ski:status
 ```
 
-The command refreshes `.cache/ski-status/` and lists current reports by status, region and name.
+The command refreshes due sources in `.cache/ski-status/` and lists current reports by status, region and name.
 It shows the source and local date or time. A cached label means that the latest poll failed.
 An earlier report can still apply until its deadline. The unconfirmed total includes areas without a source.
 The lift column needs a complete inventory with matching counts and times within the last hour.
@@ -816,27 +816,59 @@ To inspect a failure, run `npm run ski:status -- --diagnostics .cache/ski-status
 Look up the catalog ID in `run.byArea`. The local command cannot write to a bucket.
 Use the regular collector below for release checks.
 
+### Scheduled collection and private trial
+
+Use one collector for a cache. The map reads files only. A browser refresh never starts a resort request.
+The [scheduler](scripts/collection-schedule.ts) selects due work on five-minute ticks. It uses the resort clock.
+The 06:00 to 18:00 active period is an initial polling policy. It gives no evidence of operating hours.
+The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-refresh-architecture.md) describe the original candidate, before the direct Loveland reader.
+
+| Source | Active checks | Other checks |
+| --- | --- | --- |
+| Big Sky, Sugarloaf, Sunday River | Every 10 minutes | Every two hours |
+| Other Report Pal feeds and Open Data Hub terrain | Every 30 minutes | Every two hours |
+| Open Data Hub snow reports | Hourly | Every six hours |
+| Lake Louise, Banff Sunshine and Fernie | 14 local windows | Wait for the next window |
+| HTML bulletins, including Loveland | Four daily windows | Wait for the next window |
+| OnTheSnow and Vail in personal mode | Three daily windows | Wait for the next window |
+| SNOLIO | One bulk check ten minutes after each of its nine JST slots | Wait for the next window |
+| SNOTEL | One hourly request for seven stations | Same |
+| Open-Meteo | Every six hours across multiple ticks | Same |
+
+Run `npm run ski:tick` for one personal collection window. Run `npm run ski:trial:run` for seven days in the foreground.
+Use `Ctrl+C` to stop after the current tick. Keep the computer awake and connected. A missed window remains a gap.
+The trial and `npm run ski:status` use the same lock, private state and local map. A second scheduled invocation for the same window exits without polling.
+Keep the private directory `.cache/ski-status/.collector/local/` out of public hosting. It contains compressed state, UTC day folders and the daily `trial.json` report.
+
+Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-trial.json` to audit one completed day.
+Omit `--days` for seven days. The audit checks 30 resorts at 08:00, 11:00 and 17:00 local time.
+A sample must precede its cutoff by at most 15 minutes. The command writes the result before it reports a gap.
+Check `reportsReadySeconds` separately from `sourceAgeMinutes`. The first measures collection and publication latency. The second measures the age of a timed report at the cutoff.
+The hourly comparison uses the last sample before minute 23 of each hour. It cannot detect a change the upstream collector missed.
+Review the slower sources against earlier hourly records. Check closures, holds and discrepancies against dated operator bulletins before increasing polling frequency.
+The trial estimates coverage and timing. It cannot establish accuracy without those independent checks.
+
+The [request policy](scripts/request-policy.ts) serializes requests within each provider group.
+HTML requests start at least five seconds apart. The collector stores rate limits and failures between runs.
+HTTP 401 or 403 suspends that endpoint. Check the source and its access rules before clearing a suspension.
+HTTP 429 or a `Retry-After` response delays the provider group. A 304 response can confirm a cached observation without changing its age.
+The collector stores validated measurements and validators. It does not retain HTML responses.
+The [forecast limit](https://open-meteo.com/en/pricing) applies to [individual locations](https://github.com/open-meteo/open-meteo/issues/1295).
+Budget 250 locations per rolling minute, 5,000 per hour and 10,000 per day, including failed requests.
+A scheduled cold start splits the 610 points across at least three ticks. A manual full refresh can take several minutes.
+
 ### Conditions publication
 
-The local preview reads reports from `.cache/ski-status/`. A manifest request starts one collector when the cache is missing or at least one hour old. Later requests share that job. Each request waits up to 35 seconds. The collector can finish after the request returns.
-**Ski today** uses verified operating status for each resort's local ski day. Use `VITE_SKI_CONDITIONS_LOCAL=0` to check the hosted feed from a local preview.
-
-Run the collector to refresh local reports and forecasts. It prints the coverage counts.
-Use `--forecasts` to request a new forecast for each covered area.
-A report-only run requests missing or expired forecasts. It also refreshes forecasts retrieved more than eight hours ago.
-If the catalog revision changes, the collector requests every forecast point. It publishes the successful responses for the new revision. Failed points remain missing and the next run retries them.
-Within the same revision, a failed refresh keeps the previous forecast until it expires.
-
-The collector runs up to four requests at a time per hostname for the conditions and forecast sources.
-An Open-Meteo request carries up to 25 locations. The provider counts each location toward its quota. [Open-Meteo request accounting](https://github.com/open-meteo/open-meteo/issues/1295)
-The Open Data Hub snow reports and terrain records share four slots.
-The 30-second request timeout starts when a slot becomes available.
-Each slot covers the response body.
-If a request fails, the collector aborts the request before it releases the slot.
-Queued requests can extend a refresh beyond the local preview's 35-second wait.
+The local preview reads `.cache/ski-status/`. Use `VITE_SKI_CONDITIONS_LOCAL=0` to preview hosted reports.
+Use `npm run ski:status` before opening the personal map. The hosted collector excludes Red Lodge, OnTheSnow and Vail page data.
+Independent station measurements, other eligible providers and forecasts remain available.
+A Loveland daily report needs a dated heading and consistent lift, trail and acreage counts. It cannot time individual lifts.
+The collector commits reports before it processes forecast requests. For a new hosted catalog, it holds the draft manifest in private state until the report and forecast checks pass.
+The active catalog stays available during this transition. A failed update leaves the last valid observation and its original time available.
+Use `--forecasts` for an explicit forecast refresh. The local collector stores the six-hour schedule and request budget on disk.
 
 ```bash
-node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --forecasts
+npm run ski:status
 npm run dev
 ```
 
@@ -884,7 +916,7 @@ Verify that the app counts zero stale or undated reports as current. [SkiBig3 re
 
 The collector locks the local directory during a write. If a job leaves `conditions.pid.lock`, check that the process stopped. Then remove the lock file.
 
-The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
+The fallback workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set and `SKI_STATUS_SCHEDULER` differs from `lambda`. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
 
 The job summary and the `ski-conditions-run` artifact show the poll counts for each provider.
 Read `run.byArea[areaId]` for the resort, station, terrain, snow, forecast and summit checks that apply to that area.
@@ -900,7 +932,7 @@ The snapshot keeps its checksum only when all its records stay unchanged.
 
 The workflow checks resort polls after the collector publishes the snapshots.
 The direct resort poll count excludes regional reports, forecasts, snow stations and terrain inventories.
-Check the separate OnTheSnow and SNOLIO rows for regional failures. An accepted row can be stale or inconclusive.
+Check the SNOLIO row and, in personal mode, the OnTheSnow row for regional failures. An accepted row can be stale or inconclusive.
 Open Data Hub has separate rows for resort summaries and named terrain.
 A lift change updates the terrain record. It does not refresh the summary time.
 A summary change leaves the time of an unchanged inventory intact.
@@ -919,13 +951,13 @@ Run the same command from a monitor outside GitHub Actions to detect a missed sc
 node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
 ```
 
-The collector saves the snapshots and history entry before it replaces `manifest.json`.
+The collector saves immutable snapshots and a copy of the previous manifest before it replaces `manifest.json`.
 The collector uses the S3 entity tag (ETag) to check for a concurrent update. If the ETag changes, retry with the current manifest. [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
 
-Each snapshot file name contains its SHA-256 checksum. The app checks the manifest every five minutes. It verifies each changed file before use.
+Each snapshot file name contains its SHA-256 checksum. A visible tab checks the manifest each minute and on return to the foreground. The map downloads a compact lift overview. Resort details load named trails. The reader verifies each changed file and falls back to the full snapshot if the overview fails.
 The app and collector accept up to 64 KiB for a manifest and 8 MiB for a snapshot.
 The collector reads one extra byte to detect a larger file. It requests that range from S3. [S3 byte ranges](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
-An oversized active manifest stops the collector. An oversized snapshot triggers a refresh of that data.
+An invalid active manifest or snapshot stops a partial refresh. Restore the last verified files before you retry.
 The app rejects a manifest older than its last verified publication. A changed snapshot requires a new publication time.
 If a file check fails, the app uses its last verified snapshot. It uses bundled data before the first valid download.
 
@@ -937,7 +969,33 @@ Each item in that list uses its latest timed observation across the two reports.
 `recentReports` counts reports with a known status for the current ski day. `reports` also counts earlier or unverified reports.
 `forecasts` counts records that the app can show at the time of collection.
 
-Find archive entries under `history/YYYY-MM-DD/`. New entry names contain a UTC timestamp and the SHA-256 checksum. Older names contain only the timestamp. Each entry lists the snapshots from one collection. Concurrent jobs can both write a history entry. The active manifest records the successful publication.
+Older runs can have public entries under `history/YYYY-MM-DD/`. New scheduled runs store diagnostic files in the private journal. The active manifest records the successful publication.
+
+#### AWS collector rollout
+
+The [Terraform module](../../infra/ski-collector.tf) defaults to `ski_collector_mode = "off"`.
+The current GitHub publisher remains available until the switch. Do not run two hosted writers.
+
+1. Build the Node.js 24 archive with `npm run ski:bundle`. The output is `.cache/ski-collector/collector.zip`.
+   Rebuild it after each code or catalog change. Run `terraform -chdir=infra validate` and the mocked Terraform tests.
+2. Use `trial` for a private AWS trial if a local trial is impractical. Stop the local trial first.
+   The Lambda role can read and write the private bucket only. It has one reserved execution slot.
+   The function writes private snapshots under `trial/` and state under `collector/trial/`.
+   Set `ski_collector_paused = true` to pause collection and keep the bucket. Do not destroy a populated bucket to pause a job.
+3. Check trial results and the candidate's **hosted** coverage separately. The personal trial includes more providers.
+   Confirm the 11 a.m. target on seven complete days. Investigate missed closures and holds, denied requests and stale observations.
+4. Before cutover, set the GitHub variable `SKI_STATUS_SCHEDULER` to `lambda` and let any active hourly publication finish.
+   Configure `SKI_STATUS_STATE_BUCKET` and `AWS_SKI_COVERAGE_ROLE_ARN` with the Terraform outputs `ski_private_bucket` and `ski_coverage_role_arn`.
+   The coverage role can read dated diagnostic files only. The separate public verifier continues to run.
+5. Review the Terraform plan for `hosted` before applying it. This mode uses `collector/hosted/` for private state.
+   The public bucket receives only verified snapshots, overview indexes and manifests. Inspect the first publication and run the catalog verifier.
+   Check the heartbeat, failure and current-report alarms. Each private day folder expires after 30 days.
+6. To return to the hourly publisher, pause the Lambda schedule. Wait for the last invocation to finish.
+   Clear `SKI_STATUS_SCHEDULER`. Verify the next hourly publication and the forecast age.
+
+The legacy hourly job uses an ephemeral runner. Its local journal expires with the job.
+Persistent provider cooldowns require the shared scheduled collector or a retained local cache.
+Keep one writer for each request budget. Two independent machines cannot share a local rate limit.
 
 #### Restore a previous manifest
 
@@ -945,7 +1003,7 @@ Find archive entries under `history/YYYY-MM-DD/`. New entry names contain a UTC 
 2. Record its ETag.
 3. Get the file that `previousManifest` names.
 4. Compare its SHA-256 checksum with its file name.
-5. Set the recovered manifest's `updatedAt` to a UTC time after the active value.
+5. Check the restored sources against the hosted policy, including nested terrain and snow. Set the recovered manifest's `updatedAt` to a UTC time after the active value.
 6. Set a cache lifetime of 60 seconds in the upload request.
 7. Upload it to `ski-status/manifest.json` with the recorded ETag in `--if-match`.
 8. Check the restored snapshot links on the data site.

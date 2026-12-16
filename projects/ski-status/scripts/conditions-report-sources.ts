@@ -11,7 +11,7 @@ import { fetchOperatorSnowReport, operatorSnowAreas } from './operator-snow-sour
 import { collectRegionalReports, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
 import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
-import { fetchSnotelReport, snotelAreas, snotelProvider } from './snotel-source.ts';
+import { fetchStationBatch, snotelAreas, snotelProvider } from './snotel-source.ts';
 import { fetchVailReport, vailAreas } from './vail-source.ts';
 
 type ReportTarget = {
@@ -33,7 +33,10 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
     return [area.location.timeZone, area.reportUrl];
 }
 
-export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' = 'release') {
+export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' | 'hosted' = 'hosted',
+    summaryDue: (areaId: string) => boolean = () => true,
+) {
+    const hosted = scope === 'hosted' || scope === 'release';
     const rockiesPilot = scope === 'rockies';
     const included = (area: { areaId: string }) => scope === 'local' || !isLinkOnlyReport(area);
     const louise = resort(lakeLouiseBase.areaId, 'Lake Louise', () => fetchLakeLouiseReport());
@@ -43,10 +46,10 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' =
         louise, ...rockies,
     ] : [
         ...pilotAreas.map(area => resort(area.areaId, 'Open Data Hub',
-            (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record))),
+            (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record, summaryDue(area.areaId)))),
         louise, ...rockies,
         resort(fernieId, 'Fernie', () => fetchFernieReport(...operatorSettings(fernieId))),
-        ...vailAreas.map((area): ReportTarget => ({
+        ...(hosted ? [] : vailAreas).map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Vail Resorts', kind: 'observations' },
             fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId)),
         })),
@@ -55,20 +58,29 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' =
         ...operatorSnowAreas.filter(included).map(area => resort(area.areaId, 'Operator pages',
             () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId)))),
     ];
-    const regions = regionalAreas.filter(included);
+    const regions = hosted ? [] : regionalAreas.filter(included);
     const regionalReports = rockiesPilot ? [] : [
-        { provider: regionalProvider, areas: regions, collect: () => collectRegionalReports(regions) },
+        ...regions.length ? [{ provider: regionalProvider, areas: regions, collect: (requested: readonly { areaId: string }[]) => {
+            const ids = new Set(requested.map(area => area.areaId));
+            return collectRegionalReports(regions.filter(area => ids.has(area.areaId)));
+        } }] : [],
         { provider: japanProvider, areas: japanAreas, collect: () => collectJapanReports(japanAreas) },
     ];
     const regionalIds = regionalReports.flatMap(group => group.areas.map(area => area.areaId));
     if (new Set(regionalIds).size !== regionalIds.length) throw Error('Overlapping regional ski report sources');
     // A station can add snow to a daily report, but must never replace it.
     const primary = new Set([...areas.map(area => area.areaId), ...regionalIds]);
+    // All consumers of this source share one batch within a collection.
+    let batch: ReturnType<typeof fetchStationBatch> | undefined;
+    const stationFor = async (areaId: typeof snotelAreas[number]['areaId']) => {
+        const stations = await (batch ??= fetchStationBatch(snotelAreas));
+        return stations.get(areaId)!();
+    };
     const supplemental = new Map<string, typeof snotelAreas[number]>();
     if (!rockiesPilot) {
         for (const area of snotelAreas) {
             if (primary.has(area.areaId)) supplemental.set(area.areaId, area);
-            else areas.push({ areaId: area.areaId, provider: snotelProvider, fetch: () => fetchSnotelReport(area) });
+            else areas.push({ areaId: area.areaId, provider: snotelProvider, fetch: () => stationFor(area.areaId) });
         }
     }
     for (const { areaId } of areas) {
@@ -80,7 +92,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' =
         fetch: (areaId: string) => {
             const station = supplemental.get(areaId);
             if (!station) throw Error(`Missing SNOTEL station for ${areaId}`);
-            return fetchSnotelReport(station);
+            return stationFor(station.areaId);
         },
     } : undefined;
     return { areas, regionalReports, stationReports };

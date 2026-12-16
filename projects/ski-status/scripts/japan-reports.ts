@@ -31,6 +31,7 @@ const daily = z.object({
 }).refine(day => day.open_lifts <= day.total_lifts && (day.total_units == null || day.open_units <= day.total_units));
 const entry = z.object({
     fetched_at: isoTime, est_lifts: count, day_status: daily.nullish(), stale: z.boolean().optional(),
+    after_hours: z.boolean().nullish(), counted_open_lifts: count.nullish(), counted_lifts: count.nullish(),
     derived: z.unknown().optional(), closure: z.unknown().optional(), postponed: z.unknown().optional(), failed: z.unknown().optional(),
 });
 
@@ -65,7 +66,7 @@ function reportFor({ areaId, id }: Target, { rows, retrievedAt, generatedAt }: A
         if (!midnight) throw Error('Invalid Japan report date');
         const deadline = Math.min(Date.parse(midnight) + 999, checked + 12 * 3_600_000);
         if (Date.parse(retrievedAt) <= deadline) {
-            if (day.overall === 'closed' && !day.open_lifts && !day.open_units) report.status = 'temporarily-closed';
+            if (day.overall === 'closed' && !row.after_hours && !row.counted_open_lifts && !day.open_lifts && !day.open_units) report.status = 'temporarily-closed';
             if (['open', 'partial'].includes(day.overall) && day.open_units && day.open_lifts && !row.closure && !row.postponed) {
                 report.status = day.overall === 'open' && day.open_lifts === day.total_lifts && day.open_units === day.total_units
                     ? 'open' : 'limited';
@@ -73,7 +74,9 @@ function reportFor({ areaId, id }: Target, { rows, retrievedAt, generatedAt }: A
             report.reportedOn = day.date;
             report.validThrough = new Date(deadline).toISOString();
             // A unit can be a sector, a course or a group of runs.
-            if (report.status !== 'unknown') report.lifts = { open: day.open_lifts, total: day.total_lifts };
+            const consistent = (row.counted_open_lifts == null || row.counted_open_lifts === day.open_lifts) &&
+                (row.counted_lifts == null || row.counted_lifts === day.total_lifts);
+            if (report.status !== 'unknown' && consistent) report.lifts = { open: day.open_lifts, total: day.total_lifts };
         }
     }
     return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [report] }).reports[0];

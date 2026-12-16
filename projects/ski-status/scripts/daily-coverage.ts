@@ -25,7 +25,8 @@ export const priorityResorts = {
 
 const hours = [8, 11, 17];
 const minute = 60_000;
-const replayLimit = 192;
+// Eight days at a five-minute cadence, plus an allowance for staggered forecast publications.
+const replayLimit = 8 * (288 + 16);
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 const { areas, regionalReports } = conditionsReportSources();
 const summaries = new Set([
@@ -34,7 +35,7 @@ const summaries = new Set([
 ]);
 type Read = (file: string, limit: number) => Promise<Uint8Array>;
 const resortPoll = z.object({
-    poll: z.enum(['accepted', 'rejected']), status: z.enum(Object.keys(statusLabels)).optional(),
+    poll: z.enum(['accepted', 'rejected', 'cached']), status: z.enum(Object.keys(statusLabels)).optional(),
     failure: z.string().max(60).optional(), reason: z.string().max(60).optional(),
     reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(),
     counts: z.object({ lifts: reportedCountSchema.optional(), trails: reportedCountSchema.optional() }).optional(),
@@ -53,7 +54,7 @@ type Sample = {
     snowReportedAt?: string; namedTerrain?: number;
 };
 
-function cutoff(day: string, hour: number, zone: string) {
+export function cutoff(day: string, hour: number, zone: string) {
     const wall = `${day}T${String(hour).padStart(2, '0')}:00`;
     const time = drivingLocalTime(wall, skiTimeZone(zone, Date.parse(day)));
     if (!time) throw Error(`No unique local time for ${wall} in ${zone}`);
@@ -77,13 +78,13 @@ async function publications(read: Read, earliest: number, historyStart: number) 
     const manifests: ConditionsManifest[] = [];
     let file: string | undefined = 'manifest.json';
     while (file) {
-        if (manifests.length >= replayLimit) throw Error('Coverage date exceeds the 192-publication replay limit');
+        if (manifests.length >= replayLimit) throw Error('Coverage date exceeds the eight-day replay limit');
         const manifest: ConditionsManifest = conditionsManifestSchema.parse(await verified(read, file, maxConditionsManifestBytes));
         const previous = manifests.at(-1);
         if (previous && Date.parse(previous.updatedAt) <= Date.parse(manifest.updatedAt)) throw Error('Non-decreasing manifest history');
         manifests.push(manifest);
         // Polls before the first window can explain a retained or withdrawn status.
-        // Older diagnostics must never make an otherwise valid 192-manifest replay fail.
+        // Older diagnostics must never make an otherwise valid bounded replay fail.
         if (Date.parse(manifest.updatedAt) <= historyStart ||
             (manifests.length === replayLimit && Date.parse(manifest.updatedAt) <= earliest)) break;
         file = manifest.previousManifest;
@@ -147,7 +148,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
         const rows = samples.filter(row => row.hour === hour);
         const current = rows.filter(row => row.status !== 'unknown');
         const skiing = current.filter(row => isSkiingStatus(row.status)).length;
-        const matched = rows.filter(row => row.poll);
+        const matched = rows.filter(row => row.poll && row.poll !== 'cached');
         return { hour, total: rows.length, current: current.length, skiing, closed: current.length - skiing,
             gaps: rows.filter(row => row.state === 'gap').length, matchedPolls: matched.length,
             failedPolls: matched.length ? matched.filter(row => row.poll === 'rejected').length : null,

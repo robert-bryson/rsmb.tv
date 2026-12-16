@@ -43,20 +43,20 @@ afterEach(() => {
 
 describe('regional ski reports', () => {
     it('limits the rollout to distinct reviewed areas and preserves direct operators, stations and the local pilot', () => {
-        const { areas, regionalReports, stationReports } = conditionsReportSources();
+        const { areas, regionalReports, stationReports } = conditionsReportSources('local');
         const regional = regionalReports.flatMap(group => group.areas.map(item => item.areaId));
         expect(new Set(regional).size).toBe(regional.length);
         expect(regional.length).toBeGreaterThanOrEqual(400);
         expect(regional).toEqual(expect.arrayContaining(['vail-mountain', 'hakuba-47', 'castle-mountain-resort', 'steamboat-ski-resort', 'brundage-mountain-resort',
             'palisades-tahoe', 'beaver-creek-resort', 'sun-peaks-resort', 'deer-valley-resort', 'loveland-ski-area']));
-        for (const id of ['aspen-mountain', 'buttermilk', 'red-lodge-mountain', 'shiga-kogen-mountain-resort', 'mt-bachelor', '49-north-mountain-resort']) {
+        for (const id of ['aspen-mountain', 'buttermilk', 'shiga-kogen-mountain-resort', 'mt-bachelor', '49-north-mountain-resort']) {
             expect(regional).not.toContain(id);
         }
         expect(areas.some(item => item.areaId === '49-north-mountain-resort')).toBe(true);
         expect(stationReports?.areaIds).toContain('beaver-creek-resort');
         expect(conditionsReportSources('rockies').regionalReports).toEqual([]);
-        expect(conditionsReportSources('local').regionalReports.some(group => group.areas.some(area =>
-            area.areaId === 'red-lodge-mountain'))).toBe(true);
+        expect(regional).toContain('red-lodge-mountain');
+        expect(conditionsReportSources('release').regionalReports.map(group => group.provider)).toEqual(['SNOLIO']);
     });
 
     it('publishes regional summaries, retains a failed observation without renewing it and honours a correction', async () => {

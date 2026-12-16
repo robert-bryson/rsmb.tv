@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import seedReports from '../../../projects/ski-status/data/conditions/pilot-reports.json';
 import seedForecasts from '../../../projects/ski-status/data/conditions/pilot-forecasts.json';
 import operatorReports from '../../../projects/ski-status/data/conditions/operator-reports.json';
@@ -10,7 +10,8 @@ const initialReports = reportSnapshotSchema.parse(seedReports);
 const initialForecasts = forecastSnapshotSchema.parse(seedForecasts);
 const reviewedReports = reportSnapshotSchema.parse(operatorReports).reports;
 
-export function useSkiConditions() {
+export function useSkiConditions(details = false) {
+    const previous = useRef<ConditionsFeed>({});
     const [now, setNow] = useState(Date.now);
     const [feed, setFeed] = useState<ConditionsFeed>({});
     const [feedStatus, setFeedStatus] = useState<'checking' | 'available' | 'unavailable'>('checking');
@@ -19,14 +20,17 @@ export function useSkiConditions() {
         const controller = new AbortController();
         const { signal } = controller;
         let refresh: ReturnType<typeof setTimeout>;
-        let current: ConditionsFeed = {};
+        let loading = false;
         async function load() {
+            if (signal.aborted || document.hidden || loading) return;
+            loading = true;
+            setFeedStatus(status => status === 'unavailable' ? 'checking' : status);
             try {
-                const next = await loadConditionsFeed(current, signal);
+                const next = await loadConditionsFeed(previous.current, signal, !details);
                 if (signal.aborted) return;
-                setFeedStatus('available');
-                if (next !== current) {
-                    current = next;
+                setFeedStatus(details && next.reports?.overview ? 'unavailable' : 'available');
+                if (next !== previous.current) {
+                    previous.current = next;
                     setFeed(next);
                     setNow(Date.now());
                 }
@@ -34,25 +38,26 @@ export function useSkiConditions() {
                 // Keep the most recent valid snapshots on provider and network failures.
                 if (!signal.aborted) setFeedStatus('unavailable');
             } finally {
-                if (!signal.aborted) {
-                    refresh = setTimeout(() => {
-                        setFeedStatus('checking');
-                        void load();
-                    }, 5 * minute);
-                }
+                loading = false;
+                if (!signal.aborted && !document.hidden) refresh = setTimeout(load, minute);
             }
         }
         void load();
-        const tick = () => setNow(Date.now());
+        const tick = () => { if (!document.hidden) setNow(Date.now()); };
+        const visibility = () => {
+            clearTimeout(refresh);
+            tick();
+            if (!document.hidden) void load();
+        };
         const clock = window.setInterval(tick, minute);
-        document.addEventListener('visibilitychange', tick);
+        document.addEventListener('visibilitychange', visibility);
         return () => {
             controller.abort();
             clearTimeout(refresh);
             window.clearInterval(clock);
-            document.removeEventListener('visibilitychange', tick);
+            document.removeEventListener('visibilitychange', visibility);
         };
-    }, []);
+    }, [details]);
 
     const reportData = feed.reports?.data ?? initialReports;
     const forecastData = feed.forecasts?.data ?? initialForecasts;

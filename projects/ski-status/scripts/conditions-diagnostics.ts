@@ -61,6 +61,7 @@ export function failureCode(error: unknown) {
         return `invalid field ${path.join('.')}`.slice(0, 60);
     }
     const message = error instanceof Error ? error.message : '';
+    if (message === 'Provider access suspended' || message === 'Provider request deferred') return message;
     const status = /\bHTTP ([45]\d\d)\b/.exec(message);
     if (status) return `HTTP ${status[1]}`;
     if (/timeout|abort/i.test(`${error instanceof Error ? error.name : ''} ${message}`)) return 'timeout';

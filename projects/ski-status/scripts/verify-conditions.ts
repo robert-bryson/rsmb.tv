@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
-import { forecastLevel, isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
+import { hostedReport } from '../../../src/features/ski-status/hostedReport.ts';
+import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, reportSnapshotSchema, skiDayStatus,
 } from '../../../src/features/ski-status/conditions.ts';
@@ -79,40 +80,20 @@ export async function verifyConditions({
         throw Error('A snapshot is newer than its manifest');
     }
     if (!reports.reports.length || !forecasts.forecasts.length) throw Error('The public conditions feed has an empty snapshot');
-    const linkOnly = reports.reports.find(isLinkOnlyReport);
+    const linkOnly = reports.reports.find(row => hostedReport(row) !== row);
     if (expectedCatalogRevision && linkOnly) throw Error(`Link-only report in release snapshot for ${linkOnly.areaId}`);
     const scope = expectedBaseAreas ? { expectedBaseAreas, expectedEstimateAreas } :
         forecastScope(baseUrl === publicFeed ? conditionsForecastPoints().bases : forecasts.forecasts);
-    const bases = new Set(scope.expectedBaseAreas);
-    const estimates = new Set(scope.expectedEstimateAreas);
-    const fresh = forecasts.forecasts.filter(row => isCurrentForecast(row, now) &&
-        now - Date.parse(row.retrievedAt) <= maxForecastAgeMinutes * minute);
-    const baseForecasts = fresh.filter(row => bases.has(row.areaId) && forecastLevel(row) === 'Base').length;
-    const areaEstimates = fresh.filter(row => estimates.has(row.areaId) && forecastLevel(row) === 'Area').length;
-    const total = baseForecasts + areaEstimates;
-    const expected = bases.size + estimates.size;
-    const window = `within the ${maxForecastAgeMinutes}-minute refresh window`;
-    if (estimates.size && total * 2 <= expected) throw Error(`${total} of ${expected} expected forecasts are ${window}`);
-    // Area estimates must not hide an outage at the original base points.
-    if (bases.size && baseForecasts * 2 <= bases.size) {
-        throw Error(`${baseForecasts} of ${bases.size} expected base forecasts are ${window}`);
-    }
+    const { failure, totals } = forecastCoverage(forecasts.forecasts, scope, now, maxForecastAgeMinutes);
+    if (failure) throw Error(failure);
 
     return {
         catalogRevision: manifest.catalogRevision,
         updatedAt: manifest.updatedAt, reportsGeneratedAt: reports.generatedAt, forecastsGeneratedAt: forecasts.generatedAt,
         reports: reports.reports.length, currentOperating: reports.reports.filter(report => skiDayStatus(report, now) !== 'unknown').length,
-        forecasts: total, expectedForecasts: expected, baseForecasts, expectedBaseForecasts: bases.size,
-        areaEstimates, expectedAreaEstimates: estimates.size,
+        ...totals,
         summitForecasts: forecasts.summits?.filter(forecast => isCurrentForecast(forecast, now)).length ?? 0,
         browserOrigins: origins,
-    };
-}
-
-function forecastScope(points: readonly { areaId: string; location: string }[]) {
-    return {
-        expectedBaseAreas: points.filter(point => forecastLevel(point) === 'Base').map(point => point.areaId),
-        expectedEstimateAreas: points.filter(point => forecastLevel(point) === 'Area').map(point => point.areaId),
     };
 }
 

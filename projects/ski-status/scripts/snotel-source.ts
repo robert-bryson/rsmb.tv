@@ -62,16 +62,26 @@ export function parseSnotelReport(payload: unknown, area: SnotelArea, retrievedA
     return report;
 }
 
-export async function fetchSnotelReport(area: SnotelArea) {
+export async function fetchStationBatch(areas: readonly SnotelArea[]) {
     const url = new URL('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data');
     const dayMs = 24 * 60 * 60 * 1000;
     const now = Date.now();
     url.search = new URLSearchParams({
-        stationTriplets: area.station, elements: 'SNWD', duration: 'HOURLY',
+        stationTriplets: areas.map(area => area.station).join(','), elements: 'SNWD', duration: 'HOURLY',
         beginDate: new Date(now - 2 * dayMs).toISOString().slice(0, 10),
         endDate: new Date(now + dayMs).toISOString().slice(0, 10),
     }).toString();
     const payload = await withConditionsResponse(url, { accept: 'application/json' }, async response =>
         decodeConditionsJson(await readConditionsBytes(response, 256 * 1024, url.hostname)));
-    return parseSnotelReport(payload, area, new Date().toISOString());
+    const rows = z.array(z.unknown()).parse(payload);
+    const retrievedAt = new Date().toISOString();
+    return new Map(areas.map(area => [area.areaId, () => {
+        const matches = rows.filter(row => row && typeof row === 'object' && 'stationTriplet' in row && row.stationTriplet === area.station);
+        if (matches.length !== 1) throw Error(`Missing or duplicate SNOTEL station for ${area.areaId}`);
+        return parseSnotelReport(matches, area, retrievedAt);
+    }]));
+}
+
+export async function fetchSnotelReport(area: SnotelArea) {
+    return (await fetchStationBatch([area])).get(area.areaId)!();
 }

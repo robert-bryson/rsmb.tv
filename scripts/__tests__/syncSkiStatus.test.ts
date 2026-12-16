@@ -1035,12 +1035,12 @@ describe('ski-status publication', () => {
 
 describe('ski conditions provider requests', () => {
     it('pairs each report with one primary provider and separates supplemental stations from the pilot', () => {
-        const { areas, stationReports, regionalReports } = conditionsReportSources();
+        const { areas, stationReports, regionalReports } = conditionsReportSources('local');
         const providers = new Map(areas.map(area => [area.areaId, area.provider]));
         expect(providers.size).toBe(areas.length);
         expect(providers.get('alta-badia')).toEqual({ name: 'Open Data Hub', kind: 'resort' });
-        expect(providers.has('red-lodge-mountain')).toBe(false);
-        expect(conditionsReportSources('local').areas.some(area => area.areaId === 'red-lodge-mountain')).toBe(true);
+        expect(providers.has('red-lodge-mountain')).toBe(true);
+        expect(conditionsReportSources('release').areas.some(area => area.areaId === 'red-lodge-mountain')).toBe(false);
         expect(providers.get('lost-trail')).toEqual({ name: 'Operator pages', kind: 'resort' });
         expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
         expect(providers.get('heavenly')).toEqual({ name: 'Vail Resorts', kind: 'observations' });
@@ -1061,7 +1061,7 @@ describe('ski conditions provider requests', () => {
             requests.push(new URL(input));
             return new Response(null, { status: 404 });
         });
-        const { areas, stationReports } = conditionsReportSources();
+        const { areas, stationReports } = conditionsReportSources('local');
         const pilot = conditionsReportSources('rockies');
         const report = (id: string) => [...areas, ...pilot.areas].find(area => area.areaId === id)!;
         const record = vi.fn();
@@ -1079,9 +1079,11 @@ describe('ski conditions provider requests', () => {
             'reportpal-cdn.resorts-interactive.com/mtnxml/162',
             'www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
             'www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status',
-            'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data', 'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
+            'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
         ]);
-        expect(requests.slice(-2).map(url => url.searchParams.get('stationTriplets'))).toEqual(['518:CA:SNTL', '590:MT:SNTL']);
+        expect(requests.at(-1)?.searchParams.get('stationTriplets')?.split(',')).toEqual([
+            '814:UT:SNTL', '518:CA:SNTL', '842:CO:SNTL', '1067:CA:SNTL', '1040:CO:SNTL', '380:CO:SNTL', '590:MT:SNTL',
+        ]);
         expect(() => stationReports!.fetch('alta')).toThrow('Missing SNOTEL station');
     });
 

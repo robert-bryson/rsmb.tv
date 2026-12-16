@@ -2,8 +2,7 @@
 import { resolve } from 'node:path';
 import type { Connect, ViteDevServer } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { skiConditionsDevPlugin } from '../ski-conditions-dev-plugin';
-import { skiConditionsRefreshWaitMs } from '../../shared/skiConditionsCache';
+import { skiDrivingDevPlugin } from '../ski-conditions-dev-plugin';
 
 const { collect, stat } = vi.hoisted(() => ({
     collect: vi.fn<(...args: unknown[]) => Promise<void>>(),
@@ -19,13 +18,13 @@ vi.mock('node:child_process', async importOriginal => ({
 
 const root = process.cwd();
 const now = Date.parse('2026-11-21T16:00:00Z');
-const manifest = '/.cache/ski-status/manifest.json';
-const collector = ['--import', 'tsx/esm', 'projects/ski-status/scripts/sync-conditions.ts'];
+const manifest = '/.cache/ski-driving/manifest.json';
+const collector = ['--import', 'tsx/esm', 'projects/ski-status/scripts/sync-driving.ts'];
 
 function configure(mode = '1') {
     const use = vi.fn<(middleware: Connect.NextHandleFunction) => void>();
     const warn = vi.fn();
-    const plugin = skiConditionsDevPlugin(mode);
+    const plugin = skiDrivingDevPlugin(mode === '1');
     const setup = plugin.configureServer;
     if (typeof setup !== 'function') throw Error('Missing ski conditions middleware');
     const server = { config: { root, logger: { warn } }, middlewares: { use } } as unknown as ViteDevServer;
@@ -38,7 +37,7 @@ function configure(mode = '1') {
     return { use, warn, request };
 }
 
-describe('local ski conditions', () => {
+describe('local ski feed middleware', () => {
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['Date'] });
         vi.setSystemTime(now);
@@ -54,7 +53,7 @@ describe('local ski conditions', () => {
         await request(manifest, 'HEAD');
         expect(stat).not.toHaveBeenCalled();
         await request(`${manifest}?version=1`);
-        expect(stat).toHaveBeenCalledWith(resolve(root, '.cache/ski-status/manifest.json'));
+        expect(stat).toHaveBeenCalledWith(resolve(root, '.cache/ski-driving/manifest.json'));
         expect(collect).not.toHaveBeenCalled();
     });
 
@@ -67,7 +66,7 @@ describe('local ski conditions', () => {
         const served = vi.fn();
         const first = request().then(served);
         const second = request().then(served);
-        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, [...collector, '--status'], { cwd: root }));
+        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, collector, expect.objectContaining({ cwd: root })));
         expect(collect).toHaveBeenCalledTimes(1);
         expect(served).not.toHaveBeenCalled();
         finish();
@@ -96,7 +95,7 @@ describe('local ski conditions', () => {
         collect.mockReturnValue(new Promise<void>(resolve => { finish = resolve; }));
         const served = vi.fn();
         const pending = request().then(served);
-        await vi.advanceTimersByTimeAsync(skiConditionsRefreshWaitMs - 1);
+        await vi.advanceTimersByTimeAsync(17_000 - 1);
         expect(served).not.toHaveBeenCalled();
         await vi.advanceTimersByTimeAsync(1);
         await pending;
@@ -111,13 +110,13 @@ describe('local ski conditions', () => {
         expect(vi.getTimerCount()).toBe(0);
     });
 
-    it('selects the Rockies cache explicitly and skips local refreshes in hosted mode', async () => {
+    it('never starts an operator collection from a browser request', async () => {
         expect(configure('0').use).not.toHaveBeenCalled();
-        const { request } = configure('rockies');
-        stat.mockResolvedValue({ mtimeMs: now - 2 * 60 * 60_000 });
-        await request(manifest);
-        expect(collect).not.toHaveBeenCalled();
+        const { request } = configure();
+        stat.mockRejectedValue(Object.assign(Error('No manifest'), { code: 'ENOENT' }));
+        await request('/.cache/ski-status/manifest.json');
         await request('/.cache/ski-status-rockies/manifest.json');
-        expect(collect).toHaveBeenCalledWith(process.execPath, [...collector, '--rockies-pilot'], { cwd: root });
+        expect(collect).not.toHaveBeenCalled();
+        expect(stat).not.toHaveBeenCalled();
     });
 });

@@ -1,3 +1,5 @@
+import { activePolicy } from './request-policy.ts';
+
 const maxRequestsPerHost = 4;
 const requestBudgetMs = 30_000;
 const transientStatuses = new Set([429, 500, 502, 503, 504]);
@@ -29,6 +31,8 @@ function waitForRetry(delay: number, signal: AbortSignal) {
 }
 
 export async function withConditionsResponse<T>(url: string | URL, headers: Record<string, string>, read: (response: Response) => Promise<T>) {
+    const policy = activePolicy();
+    if (policy) return policy.request(new URL(url), headers, read);
     const host = new URL(url).hostname;
     let requests = requestsByHost.get(host);
     if (!requests) {

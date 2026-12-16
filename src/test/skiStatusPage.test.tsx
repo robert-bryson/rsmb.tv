@@ -234,9 +234,9 @@ it('shows a retry in progress and keeps the previous result and keyboard focus',
     </MemoryRouter>); });
     const row = screen.getByRole('button', { name: 'Whaleback Mountain' });
     row.focus();
-    await act(() => vi.advanceTimersByTimeAsync(300_000));
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
     expect(screen.getByText('Latest report check failed')).toBeVisible();
-    await act(() => vi.advanceTimersByTimeAsync(300_000));
+    await act(() => vi.advanceTimersByTimeAsync(60_000));
     expect(screen.getByText('Checking resort reports…')).toBeVisible();
     expect(screen.queryByText('Latest report check failed')).toBeNull();
     expect(row).toHaveFocus();
@@ -337,4 +337,26 @@ it('sorts verified and unverified matches together in Compare', async () => {
     const names = compare.getAllByRole('rowheader').map(cell => within(cell).getByRole('button').textContent);
     expect(names.indexOf('Cannon Mountain')).toBeGreaterThanOrEqual(0);
     expect(names.indexOf('Whaleback Mountain')).toBeGreaterThan(names.indexOf('Cannon Mountain'));
+});
+
+it('suspends status downloads while hidden and checks once when the tab returns', async () => {
+    vi.useFakeTimers();
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    try {
+        vi.mocked(loadConditionsFeed).mockClear().mockResolvedValue({});
+        await act(async () => { render(<MemoryRouter><SkiStatus /></MemoryRouter>); });
+        await act(() => vi.advanceTimersByTimeAsync(180_000));
+        expect(loadConditionsFeed).not.toHaveBeenCalled();
+        hidden.mockReturnValue(false);
+        await act(async () => { document.dispatchEvent(new Event('visibilitychange')); });
+        expect(loadConditionsFeed).toHaveBeenCalledTimes(1);
+        await act(() => vi.advanceTimersByTimeAsync(60_000));
+        expect(loadConditionsFeed).toHaveBeenCalledTimes(2);
+        hidden.mockReturnValue(true);
+        await act(async () => { document.dispatchEvent(new Event('visibilitychange')); });
+        await act(() => vi.advanceTimersByTimeAsync(180_000));
+        expect(loadConditionsFeed).toHaveBeenCalledTimes(2);
+    } finally {
+        hidden.mockRestore();
+    }
 });

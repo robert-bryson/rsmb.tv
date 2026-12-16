@@ -62,7 +62,7 @@ describe('Vail mountain pages', () => {
         const compact = (html: string) => html.replace(/\n\s*/g, '');
         expect(vailTerrain(compact(inventory()), 15, now).items).toHaveLength(3);
         expect(vailSnow(compact(snow()), url, 'America/Denver', now).snowfallCm).toBe(0);
-        const area = conditionsReportSources().areas.find(candidate => candidate.areaId === 'vail-mountain')!;
+        const area = conditionsReportSources('local').areas.find(candidate => candidate.areaId === 'vail-mountain')!;
         const record = vi.fn();
         vi.stubGlobal('fetch', async (input: string | URL) => new Response(String(input) === url
             ? '<title>Access Denied</title><p>private request id</p>' : '<script>otherContent()</script>'));
@@ -91,7 +91,7 @@ describe('Vail mountain pages', () => {
     it('keeps the first snow receipt across terrain changes, unchanged weather and a weather outage', async () => {
         vi.useFakeTimers({ toFake: ['Date'] });
         const areaId = 'vail-mountain';
-        const target = conditionsReportSources().areas.find(area => area.areaId === areaId)!;
+        const target = conditionsReportSources('local').areas.find(area => area.areaId === areaId)!;
         const directory = await mkdtemp(join(tmpdir(), 'vail-test-'));
         async function poll(at: string, state: string, weather?: string) {
             vi.setSystemTime(new Date(at));
@@ -136,7 +136,7 @@ describe('Vail mountain pages', () => {
             const data = String(input) === url ? weather : terrain;
             return data ? new Response(data) : new Response(null, { status: 403 });
         });
-        const area = conditionsReportSources().areas.find(item => item.areaId === 'vail-mountain')!;
+        const area = conditionsReportSources('local').areas.find(item => item.areaId === 'vail-mountain')!;
         const record = vi.fn();
         const first = await area.fetch(undefined, record);
         expect(first).toMatchObject({ status: 'unknown', baseCm: 73, snowfallCm: 0, feedUpdatedAt: feed.Date });
