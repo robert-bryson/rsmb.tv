@@ -47,10 +47,15 @@ try {
         }
         const table = rows?.map(([provider, { attempted, accepted, rejected, changed, retained, current }]) =>
             `| ${provider} | ${attempted} | ${accepted} | ${rejected} | ${changed} | ${retained} | ${current} |`).join('\n');
+        const failures = run ? Object.entries(run.byArea).flatMap(([areaId, channels]) =>
+            Object.entries(channels).flatMap(([channel, result]) => result.poll === 'rejected'
+                ? [`| ${areaId} | ${channel} | ${result.failure ?? 'Unknown'} | ${result.freshness} |`] : [])) : [];
         await appendFile(process.env.GITHUB_STEP_SUMMARY, [
             '## Ski conditions', '', publishedAt ? `Manifest written at ${publishedAt}.` : 'Publication failed.', '',
             ...table ? ['| Provider | Attempted | Accepted | Rejected | Changed | Retained after poll | Current operating or forecast |',
                 '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |', table, ''] : [],
+            ...failures.length ? ['### Failed requests', '', '| Resort | Check | Failure | Available data |',
+                '| --- | --- | --- | --- |', ...failures, ''] : [],
         ].join('\n'));
     }
 }

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
-import { failureCode } from './conditions-diagnostics.ts';
+import { failureCode, ProviderResponseError } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 import type { TerrainPolls } from './conditions-sources.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
@@ -36,15 +36,27 @@ const liftStates = new Map<string, Item['status']>([
 
 // The pages contain a legacy numeric feed and a named JSON feed. Never run page scripts.
 function assignments(html: string, name: 'TerrainStatusFeed' | 'snowReportData') {
-    const pattern = new RegExp(`^[\\t ]*FR\\.${name}[\\t ]*=[\\t ]*(\\{[^\\r\\n]*\\});[\\t ]*\\r?$`, 'gm');
-    return Array.from(html.matchAll(pattern), match => JSON.parse(match[1]) as unknown);
+    const pattern = new RegExp(`(?:^|;)\\s*FR\\.${name}\\s*=\\s*(\\{.*?\\})\\s*(?=;)`, 'gms');
+    const values: unknown[] = [];
+    for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+        for (const match of script[1].matchAll(pattern)) values.push(JSON.parse(match[1]));
+    }
+    if (!values.length) {
+        if (/<title[^>]*>\s*(access denied|forbidden|just a moment|security check|request rejected)/i.test(html)) {
+            throw new ProviderResponseError('access denied page');
+        }
+        throw new ProviderResponseError(name === 'TerrainStatusFeed' ? 'missing terrain data' : 'missing snow data', html);
+    }
+    return values;
 }
 
 export function vailTerrain(html: string, resortId: number, retrievedAt: string) {
     const feeds = assignments(html, 'TerrainStatusFeed').filter(value => z.object({ Date: isoTime }).safeParse(value).success);
-    if (feeds.length !== 1) throw Error('Expected one named terrain feed');
-    const feed = inventory.parse(feeds[0]);
-    if (feed.ResortId !== resortId) throw Error('Unexpected Vail resort ID');
+    if (feeds.length !== 1) throw new ProviderResponseError('ambiguous terrain data');
+    const parsed = inventory.safeParse(feeds[0]);
+    if (!parsed.success) throw new ProviderResponseError('terrain schema');
+    const feed = parsed.data;
+    if (feed.ResortId !== resortId) throw new ProviderResponseError('wrong resort');
     if (Date.parse(feed.Date) > Date.parse(retrievedAt)) throw Error('Future Vail feed time');
     const items: Item[] = [];
     const seen = new Set<string>();
@@ -68,7 +80,7 @@ export function vailTerrain(html: string, resortId: number, retrievedAt: string)
                 status: trail.IsOpen ? 'open' : 'closed', groomed: trail.IsGroomed ?? undefined });
         }
     }
-    if (!items.length) throw Error('Empty Vail inventory');
+    if (!items.length) throw new ProviderResponseError('empty terrain');
     return { feedUpdatedAt: feed.Date, items };
 }
 
@@ -93,16 +105,21 @@ function snowTime(label: string, zone: string) {
 export function vailSnow(html: string, url: string, zone: string, retrievedAt: string) {
     const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html)?.[1];
     const reports = assignments(html, 'snowReportData');
-    if (canonical !== url || reports.length !== 1) throw Error('Unexpected Vail weather page');
-    const data = snow.parse(reports[0]);
+    if (canonical !== url) throw new ProviderResponseError('weather URL mismatch');
+    if (reports.length !== 1) throw new ProviderResponseError('ambiguous snow data');
+    const parsed = snow.safeParse(reports[0]);
+    if (!parsed.success) throw new ProviderResponseError('snow schema');
+    const data = parsed.data;
     const snowReportedAt = snowTime(data.LastUpdatedText, zone);
     if (Date.parse(snowReportedAt) > Date.parse(retrievedAt)) throw Error('Future Vail snow report time');
     return { snowReportedAt, baseCm: data.BaseDepth, snowfallCm: data.TwentyFourHourSnowfall, snowfallHours: 24 };
 }
 
 async function page(url: string) {
-    return withConditionsResponse(url, { accept: 'text/html' }, async response =>
-        decodeConditionsText(await readConditionsBytes(response, 2 * 1024 * 1024, 'Vail')));
+    return withConditionsResponse(url, {
+        accept: 'text/html', 'accept-language': 'en-US,en;q=0.8',
+        'user-agent': 'rsmb.tv-ski-status/1.0 (+https://www.rsmb.tv/projects/ski-status/map)',
+    }, async response => decodeConditionsText(await readConditionsBytes(response, 2 * 1024 * 1024, 'Vail')));
 }
 
 export async function fetchVailReport(area: typeof vailAreas[number], previous: ResortReport | undefined,

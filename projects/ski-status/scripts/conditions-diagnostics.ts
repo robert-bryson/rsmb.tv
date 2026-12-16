@@ -29,13 +29,24 @@ type Diagnostic = {
 export type AreaDiagnostics = Partial<Record<Channel, Diagnostic>>;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
+type ResponseProblem = 'access denied page' | 'missing terrain data' | 'missing snow data' | 'weather URL mismatch'
+    | 'ambiguous snow data' | 'ambiguous terrain data' | 'terrain schema' | 'snow schema' | 'wrong resort' | 'empty terrain';
+
+export class ProviderResponseError extends Error {
+    constructor(problem: ResponseProblem, body?: string) {
+        super(body === undefined ? problem : `${problem} (${new TextEncoder().encode(body).byteLength} bytes)`);
+    }
+}
+
 // Error messages can contain full request URLs, upstream HTML or arbitrary JSON.
 export function failureCode(error: unknown) {
+    if (error instanceof ProviderResponseError) return error.message;
     const message = error instanceof Error ? error.message : '';
     const status = /\bHTTP ([45]\d\d)\b/.exec(message);
     if (status) return `HTTP ${status[1]}`;
     if (/timeout|abort/i.test(`${error instanceof Error ? error.name : ''} ${message}`)) return 'timeout';
     if (/fetch failed|network|ECONN/i.test(message)) return 'network';
+    if (/response is empty/i.test(message)) return 'empty response';
     if (/size limit/i.test(message)) return 'too large';
     if (/future|report time|report date|clock|offset/i.test(message)) return 'invalid time';
     if (error instanceof SyntaxError) return 'malformed response';

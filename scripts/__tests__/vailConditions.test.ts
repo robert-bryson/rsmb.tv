@@ -39,6 +39,21 @@ describe('Vail mountain pages', () => {
         expect(() => vailTerrain(inventory({ Date: '2026-12-16T04:00:00Z' }), 15, now)).toThrow();
     });
 
+    it('accepts compact script assignments and diagnoses substitute pages without recording their text', async () => {
+        const compact = (html: string) => html.replace(/\n\s*/g, '');
+        expect(vailTerrain(compact(inventory()), 15, now).items).toHaveLength(3);
+        expect(vailSnow(compact(snow()), url, 'America/Denver', now).snowfallCm).toBe(0);
+        const area = conditionsReportSources().areas.find(candidate => candidate.areaId === 'vail-mountain')!;
+        const record = vi.fn();
+        vi.stubGlobal('fetch', async (input: string | URL) => new Response(String(input) === url
+            ? '<title>Access Denied</title><p>private request id</p>' : '<script>otherContent()</script>'));
+        await expect(area.fetch(undefined, record)).rejects.toThrow();
+        expect(record).toHaveBeenCalledWith(expect.objectContaining({
+            snowFailure: 'access denied page', terrainFailure: 'missing terrain data (31 bytes)',
+        }));
+        expect(JSON.stringify(record.mock.calls)).not.toContain('private');
+    });
+
     it('checks the weather page, clock and both units, and uses the printed offset for Whistler', () => {
         expect(vailSnow(snow(), url, 'America/Denver', now)).toMatchObject({
             snowReportedAt: '2026-12-15T12:33:00.000Z', baseCm: 73, snowfallCm: 0, snowfallHours: 24,

@@ -228,6 +228,11 @@ The replay uses the original public snapshots. Their provider totals cannot iden
 The new per-area diagnostics apply to subsequent collections. Compare seven complete local days after rollout.
 The evening candidate check cannot establish an improvement at 11 a.m.
 
+The [first branch dry run](https://github.com/robert-bryson/rsmb.tv/actions/runs/49715278260) verified 594 forecasts and 16 summits.
+It accepted the same 22 of 23 summaries. Both Vail requests failed at all eight resorts on that runner.
+Vail Mountain returned HTTP 403. The first diagnostics could not classify the other seven responses.
+Review snow and terrain failures in the job summary before you claim hosted Vail coverage.
+
 ## Evidence and limits
 
 I followed the [public manifest](https://data.rsmb.tv/ski-status/manifest.json) through its predecessor chain from December 16 at 02:28 UTC back to December 10 at 16:19 UTC.
