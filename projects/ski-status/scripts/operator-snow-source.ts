@@ -1,8 +1,7 @@
 import { createRequire } from 'node:module';
 import { hasSnowDepth, reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
-import { withConditionsResponse } from './conditions-http.ts';
+import { readConditionsPage } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
@@ -356,8 +355,12 @@ function loveland(document: Document, timeZone: string): DatedObservation {
     const lifts = counts('lifts');
     const trails = counts('trails');
     const acres = counts('acres');
+    // A complete zero bulletin withdraws skiing. Mixed zeros do not establish a consistent report.
+    if ([lifts, trails, acres].some(row => !row.total || Boolean(row.open) !== Boolean(lifts.open))) {
+        throw Error('Inconsistent Loveland counts');
+    }
     return { reportedAt: localClock(`${clock[2]} ${clock[1]}`, timeZone),
-        observation: { lifts, trails, acres, status: acres.open ? winterStatus(lifts, trails) : 'unknown' } };
+        observation: { lifts, trails, acres, status: winterStatus(lifts, trails) } };
 }
 
 const parsers: Record<OperatorArea['areaId'], (document: Document, timeZone: string, retrievedAt: string) => DatedObservation> = {
@@ -375,8 +378,8 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
         const hasSnow = Boolean(observation.snowByLocation?.length);
-        const hasOperations = (area.areaId === '49-north-mountain-resort' || area.areaId === 'loveland-ski-area') &&
-            observation.status !== 'unknown';
+        const hasOperations = area.areaId === 'loveland-ski-area' ||
+            (area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown');
         if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
         const validThrough = !reportedAt && reportedOn === today
             ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;
@@ -395,7 +398,6 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
 
 export async function fetchOperatorSnowReport(area: OperatorArea, timeZone: string, url: string) {
     const reportUrl = 'sourceUrl' in area ? area.sourceUrl : url;
-    const html = await withConditionsResponse(reportUrl, { accept: 'text/html' }, async response =>
-        decodeConditionsText(await readConditionsBytes(response, 1024 * 1024, area.name)));
-    return parseOperatorSnowReport(html, area, timeZone, reportUrl, new Date().toISOString());
+    return readConditionsPage(reportUrl, area.name, 1024 * 1024, html =>
+        parseOperatorSnowReport(html, area, timeZone, reportUrl, new Date().toISOString()));
 }

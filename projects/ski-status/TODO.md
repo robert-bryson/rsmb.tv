@@ -125,7 +125,10 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [x] Separate daily reports, timed lift service, scheduled lifts, holds and explicit closures. Record individual poll failures and freshness.
 - [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
 - [x] Add [daily monitoring](readme.md#daily-coverage) for the same 30 resorts and local windows.
-- [ ] After rollout, check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages. Check the Brundage HTTP 403 again.
+- [ ] **Keep the hosted scheduler on hold.** Only 12 of the 30 priority resorts have a hosted source. Some sources supply only snow or terrain.
+  Add eligible sources. Verify at least 15 current hosted statuses at 11 a.m. on seven complete local days. [Collector review](../../docs/reviews/2026-12-15-ski-status-collector-review.md)
+- [ ] Check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages.
+  Review the Brundage access denial before you resume requests.
 - [x] Add [regional reports](readme.md#regional-operating-reports) for 405 areas locally. Use separate daily reports at the eight Vail resorts.
 - [ ] Compare the regional reports with operator bulletins at 11 a.m. for seven complete local days. Check lift service separately.
 - [ ] Find individual reports for shared domains such as Aspen Snowmass. Check weekday closures and Nordic-only openings before adding a match.

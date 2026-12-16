@@ -1,9 +1,8 @@
 import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import { pollResult, ProviderResponseError, type TerrainPolls } from './conditions-diagnostics.ts';
-import { withConditionsResponse } from './conditions-http.ts';
+import { readConditionsPage } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 // Each ID belongs to one mountain. Shared resort feeds require a mountain-level mapping first.
@@ -41,9 +40,6 @@ function assignments(html: string, name: 'TerrainStatusFeed' | 'snowReportData')
         for (const match of script[1].matchAll(pattern)) values.push(JSON.parse(match[1]));
     }
     if (!values.length) {
-        if (/<title[^>]*>\s*(access denied|forbidden|just a moment|security check|request rejected)/i.test(html)) {
-            throw new ProviderResponseError('access denied page');
-        }
         throw new ProviderResponseError(name === 'TerrainStatusFeed' ? 'missing terrain data' : 'missing snow data', html);
     }
     return values;
@@ -116,20 +112,13 @@ export function vailSnow(html: string, url: string, zone: string, retrievedAt: s
     return { snowReportedAt, baseCm: data.BaseDepth, snowfallCm: data.TwentyFourHourSnowfall, snowfallHours: 24 };
 }
 
-async function page(url: string) {
-    return withConditionsResponse(url, {
-        accept: 'text/html', 'accept-language': 'en-US,en;q=0.8',
-        'user-agent': 'rsmb.tv-ski-status/1.0 (+https://www.rsmb.tv/projects/ski-status/map)',
-    }, async response => decodeConditionsText(await readConditionsBytes(response, 2 * 1024 * 1024, 'Vail')));
-}
-
 export async function fetchVailReport(area: typeof vailAreas[number], previous: ResortReport | undefined,
     record: (parts: TerrainPolls) => void, zone: string, url: string) {
     const path = area.id === 14 ? 'weather-report.aspx' : 'snow-and-weather-report.aspx';
     const weatherUrl = new URL(path, url).href;
     const [weather, terrain] = await Promise.allSettled([
-        page(weatherUrl).then(html => vailSnow(html, weatherUrl, zone, new Date().toISOString())),
-        page(url).then(html => vailTerrain(html, area.id, new Date().toISOString())),
+        readConditionsPage(weatherUrl, 'Vail', 2 * 1024 * 1024, html => vailSnow(html, weatherUrl, zone, new Date().toISOString())),
+        readConditionsPage(url, 'Vail', 2 * 1024 * 1024, html => vailTerrain(html, area.id, new Date().toISOString())),
     ]);
     record({ snow: pollResult(weather), terrain: pollResult(terrain) });
     if (weather.status === 'rejected' && terrain.status === 'rejected') throw Error('Both Vail sources failed');

@@ -1,0 +1,85 @@
+// @vitest-environment node
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { localJournal } from '../../projects/ski-status/scripts/collector-store';
+import { priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
+import { monitorTrial, trialSummary, writeTrialSummary } from '../../projects/ski-status/scripts/monitor-trial';
+
+const day = '2026-12-15';
+const areaId = 'big-sky-resort';
+const stamp = (clock: string) => day + 'T' + clock + ':00.000Z';
+const requests = { requests: 3, bytes: 300, failed: 0, units: 2, limited: 0, denied: 0, deferred: 0 };
+
+function tick(clock: string, changes: Record<string, unknown> = {}) {
+    const at = stamp(clock);
+    return { startedAt: at, checkedAt: at, publishedAt: at, elapsedMs: 2000, reportsReadyMs: 1000, requests,
+        priority: [{ areaId, status: 'open', reportedAt: at, asOf: at, held: 0, ...changes }] };
+}
+
+describe('scheduled collection audit', () => {
+    it('finds one brief closure and hold between reporting windows without double counting repeated samples', () => {
+        const closed = { status: 'temporarily-closed', held: 3 };
+        const result = trialSummary([tick('18:50'), tick('18:35', closed), tick('18:20'),
+            tick('18:30', closed), tick('19:20')], day, 1);
+        expect(result.hourlyMissedClosures).toBe(1);
+        expect(result.hourlyMissedHolds).toBe(1);
+        expect(result.incidents).toEqual([expect.objectContaining({ areaId, closure: true, hold: true })]);
+        expect(result.windows.every(row => row.confirmed === 0)).toBe(true);
+    });
+
+    it('does not declare a missed incident across a gap, on a stale lift clock or for a different day', () => {
+        const closed = { status: 'temporarily-closed', held: 3 };
+        expect(trialSummary([tick('18:30', closed)], day, 1).hourlyMissedClosures).toBe(0);
+        const stale = trialSummary([tick('18:20'), tick('18:30', { held: 3, asOf: stamp('17:29') }),
+            tick('18:35', { held: 3, asOf: stamp('19:00') })], day, 1);
+        expect(stale.hourlyMissedHolds).toBe(0);
+        const outside = trialSummary([tick('18:20'), tick('18:30', closed)], '2026-12-16', 1);
+        expect(outside.hourlyMissedClosures).toBe(0);
+        expect(outside.hourlyMissedHolds).toBe(0);
+    });
+
+    it('expires short-lived and future evidence at the local cutoff and excludes late publications', () => {
+        const result = trialSummary([tick('17:54', { reportedAt: stamp('16:55'), freshHours: 1 }),
+            { ...tick('17:59'), reportsReadyMs: 61_000 }], day, 1);
+        expect(result.windows[1].rows.find(row => row.areaId === areaId)).toMatchObject({ status: 'unknown', state: 'stale' });
+        expect(result.sourceAgeMinutes).toBeNull();
+        const future = trialSummary([tick('17:55', { receivedAt: stamp('18:01'), asOf: stamp('18:01'), recentOpen: 1 })], day, 1);
+        expect(future.windows[1]).toMatchObject({ confirmed: 0, timed: 0 });
+    });
+
+    it('warns on low coverage even with no gaps, counts closures separately and reads the next UTC partition', async () => {
+        const root = await mkdtemp(join(tmpdir(), 'ski-trial-'));
+        const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+            const journal = localJournal(root);
+            const ids = Object.values(priorityResorts).flat();
+            // All three local time zones in the fixed cohort use one of these UTC hours.
+            for (const hour of [14, 15, 16, 17, 18, 19, 23, 24, 25]) {
+                const at = new Date(Date.parse(day) + hour * 3_600_000 - 60_000).toISOString();
+                const priority = ids.map((areaId, i) => ({
+                    areaId, reportedAt: at, status: i === 0 ? 'limited' : i === 1 ? 'season-closed' : 'unknown',
+                    poll: i === 2 ? 'rejected' : 'accepted', failure: i === 2 ? 'HTTP 503' : undefined,
+                }));
+                await journal.record('days/' + at.slice(0, 10) + '/' + hour + '.json.gz', {
+                    startedAt: at, publishedAt: at, checkedAt: at, elapsedMs: 2000, requests, priority,
+                });
+            }
+            const result = await monitorTrial(join(root, 'days'), day, 1);
+            expect(result.gaps).toBe(0);
+            expect(result.windows[1]).toMatchObject({ confirmed: 2, skiing: 1, closed: 1, gaps: 0 });
+            expect(result.windows[1].rows[2]).toMatchObject({ state: 'failed', failure: 'HTTP 503' });
+            expect(result.hostedConfigured).toBe(12);
+            expect(result.target).toBe(15);
+            const path = join(root, 'summary.md');
+            await writeTrialSummary(path, result);
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('2/30'));
+            expect(warnings).toHaveBeenCalledWith(expect.stringContaining('12/30'));
+            expect(await readFile(path, 'utf8')).toContain('| 11 | 2/30 | 1 | 1 |');
+        } finally {
+            warnings.mockRestore();
+            await rm(root, { recursive: true, force: true });
+        }
+    });
+});

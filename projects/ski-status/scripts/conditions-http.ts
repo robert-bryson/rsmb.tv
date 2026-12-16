@@ -1,4 +1,18 @@
-import { activePolicy } from './request-policy.ts';
+import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
+import { ProviderResponseError } from './conditions-diagnostics.ts';
+import { activePolicy, collectorAgent } from './request-policy.ts';
+
+export function readConditionsPage<T>(url: string, provider: string, maxBytes: number, parse: (html: string) => T,
+    language = 'en-US,en;q=0.8') {
+    return withConditionsResponse(url, { accept: 'text/html', 'accept-language': language, 'user-agent': collectorAgent }, async response => {
+        const html = decodeConditionsText(await readConditionsBytes(response, maxBytes, provider));
+        // Some providers return a denial with HTTP 200. Check before the policy records a success.
+        if (/<title\b[^>]*>\s*(access denied|forbidden|just a moment|security check|request rejected)\b/i.test(html)) {
+            throw new ProviderResponseError('access denied page');
+        }
+        return parse(html);
+    });
+}
 
 const maxRequestsPerHost = 4;
 const requestBudgetMs = 30_000;

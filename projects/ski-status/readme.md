@@ -747,10 +747,16 @@ Verify each feed's terms for storage, display, and export. Limit automatic OpenS
 ### Daily coverage
 
 [Daily Ski Coverage](../../.github/workflows/ski-coverage.yml) runs at 02:43 UTC after all three local windows.
-It reads the published snapshots and the scheduled collection artifacts. It has no publication credentials.
+The hourly job reads published snapshots and collection artifacts. The Lambda job reads private, dated audit files.
+Neither check can publish reports.
 The [fixed cohort](scripts/daily-coverage.ts) has ten Epic, ten Ikon and ten Indy resorts from the [December 15 review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md).
 
-Run the comparison for the latest completed local day.
+**The hosted collector cannot yet meet the target.** It has a direct or regional source for at most 12 of the 30 resorts.
+Some sources supply only snow or terrain. A source can also return a stale or incomplete report.
+Both jobs count skiing and confirmed closures separately. They warn if fewer than 15 resorts have a current status at 11 a.m.
+They also warn if the configured hosted sources cannot reach 15. Check hosted results separately from the [personal trial](#scheduled-collection-and-private-trial).
+
+Run the hourly comparison for the latest completed local day.
 
 ```bash
 node --import tsx/esm projects/ski-status/scripts/monitor-coverage.ts --output .cache/ski-coverage.json
@@ -769,8 +775,6 @@ Compare adjacent valid windows for late or withdrawn confirmations. Never infer 
 A failed poll can coexist with a current retained report. Missing diagnostics leave poll failures unknown.
 Check `lastAcceptedAt` for the last successful poll. Check `lastVerifiedDay` and `lastVerifiedCounts` for the last confirmed status.
 These values can come from different polls. Use `reason` to check why a fresh report is inconclusive.
-Count skiing and confirmed closures separately. The 11 a.m. target is 15 current statuses out of 30.
-The job summary warns if coverage falls below the target.
 Compare seven complete days before drawing conclusions about a new provider.
 
 ### Regional operating reports
@@ -812,7 +816,7 @@ An earlier report can still apply until its deadline. The unconfirmed total incl
 The lift column needs a complete inventory with matching counts and times within the last hour.
 Open `/projects/ski-status/map?view=table&status=open` in the development server for the same **Ski today** filter.
 
-To inspect a failure, run `npm run ski:status -- --diagnostics .cache/ski-status/latest-run.json`.
+To inspect a failure, run `npm run ski:status -- --diagnostics .cache/ski-status/.collector/local/latest-run.json`.
 Look up the catalog ID in `run.byArea`. The local command cannot write to a bucket.
 Use the regular collector below for release checks.
 
@@ -840,18 +844,31 @@ Use `Ctrl+C` to stop after the current tick. Keep the computer awake and connect
 The trial and `npm run ski:status` use the same lock, private state and local map. A second scheduled invocation for the same window exits without polling.
 Keep the private directory `.cache/ski-status/.collector/local/` out of public hosting. It contains compressed state, UTC day folders and the daily `trial.json` report.
 
-Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-trial.json` to audit one completed day.
+Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-status/.collector/local/audit.json` to audit one completed day.
 Omit `--days` for seven days. The audit checks 30 resorts at 08:00, 11:00 and 17:00 local time.
-A sample must precede its cutoff by at most 15 minutes. The command writes the result before it reports a gap.
-Check `reportsReadySeconds` separately from `sourceAgeMinutes`. The first measures collection and publication latency. The second measures the age of a timed report at the cutoff.
-The hourly comparison uses the last sample before minute 23 of each hour. It cannot detect a change the upstream collector missed.
-Review the slower sources against earlier hourly records. Check closures, holds and discrepancies against dated operator bulletins before increasing polling frequency.
-The trial estimates coverage and timing. It cannot establish accuracy without those independent checks.
+Use the last sample available at each cutoff. A sample more than 15 minutes old leaves a gap.
+An on-time sample can still have an unknown status. Check `state`, `poll` and `failure` for each resort.
+The command saves the result before it reports a gap.
+
+| Field | Meaning |
+| --- | --- |
+| `hostedConfigured` | Number of priority resorts with a configured hosted source. This is an upper limit. |
+| `reportsReadySeconds` | Time from the start of collection until the operating reports are available. |
+| `sourceAgeMinutes` | Age of a timed, confirmed report at the local cutoff. |
+| `incidents` | First observation of each closure or hold absent from the hourly comparison. Repeated samples count once. |
+
+The audit compares **every** sample with the last sample available at minute 23 of the hour.
+It skips the comparison if the hourly sample is missing or more than 15 minutes old at minute 23.
+An hourly check can detect an interruption later. Neither schedule can detect a change that the source omitted.
+Compare slower feeds with earlier hourly records. Check incidents against dated operator bulletins before you change the schedule.
 
 The [request policy](scripts/request-policy.ts) serializes requests within each provider group.
 HTML requests start at least five seconds apart. The collector stores rate limits and failures between runs.
-HTTP 401 or 403 suspends that endpoint. Check the source and its access rules before clearing a suspension.
-HTTP 429 or a `Retry-After` response delays the provider group. A 304 response can confirm a cached observation without changing its age.
+HTTP 401, HTTP 403 and recognized access-denial pages suspend the endpoint.
+For Open-Meteo and SNOTEL, the suspension also applies to other coordinates and dates on that endpoint.
+Check the source and its access rules before you clear a suspension.
+HTTP 429 or a `Retry-After` error delays the provider group. The collector keeps deferred requests due until the next permitted check.
+It does not repeat a successful Vail page to retry its companion page. A 304 response preserves the observation time.
 The collector stores validated measurements and validators. It does not retain HTML responses.
 The [forecast limit](https://open-meteo.com/en/pricing) applies to [individual locations](https://github.com/open-meteo/open-meteo/issues/1295).
 Budget 250 locations per rolling minute, 5,000 per hour and 10,000 per day, including failed requests.
@@ -863,8 +880,16 @@ The local preview reads `.cache/ski-status/`. Use `VITE_SKI_CONDITIONS_LOCAL=0` 
 Use `npm run ski:status` before opening the personal map. The hosted collector excludes Red Lodge, OnTheSnow and Vail page data.
 Independent station measurements, other eligible providers and forecasts remain available.
 A Loveland daily report needs a dated heading and consistent lift, trail and acreage counts. It cannot time individual lifts.
-The collector commits reports before it processes forecast requests. For a new hosted catalog, it holds the draft manifest in private state until the report and forecast checks pass.
-The active catalog stays available during this transition. A failed update leaves the last valid observation and its original time available.
+If all three open counts fall to zero, withdraw the previous skiing confirmation. Keep the status unknown until the operator confirms a closure.
+
+The collector processes reports before forecasts. It keeps a new hosted catalog in draft until both checks pass.
+
+1. Accept at least one direct resort summary. Station, terrain and regional results cannot pass this check.
+2. Meet both [forecast coverage thresholds](#forecast-coverage-checks) with current data.
+
+The active catalog stays available during this transition. The draft keeps the summary result across forecast batches.
+If the forecast write fails, the next tick can retry it. Each request still counts against the budget.
+A delayed station reading cannot replace a newer observation. A failed update keeps the last valid reading and its original time.
 Use `--forecasts` for an explicit forecast refresh. The local collector stores the six-hour schedule and request budget on disk.
 
 ```bash
@@ -925,8 +950,9 @@ Each check gives the provider, poll result, retention flag, freshness and availa
 A failed request has a failure category. For a schema error, check the field path when available.
 Keep upstream response text and request parameters out of job logs. A cached forecast required no request.
 For changed counts at the same source time, check `sameClockConflict` and the prior confirmation in `lastConfirmed`.
-Use `--diagnostics path.json` to save the catalog checksum, publication time and poll results locally.
-If all polls fail, check the diagnostic file for the cause.
+Use `--diagnostics path.json` to save the catalog checksum and poll results locally.
+If all polls fail, check `run.byArea` for the cause. A failed publication has no `publishedAt` value.
+Use `run.checkedAt` for reports and `run.forecastsCheckedAt` for a separate forecast pass.
 An unchanged observation keeps its retrieval time. The collector still counts the accepted response.
 The snapshot keeps its checksum only when all its records stay unchanged.
 
@@ -940,6 +966,8 @@ A saved inventory or station reading alone does not count as a retained resort s
 An earlier summary can stay current during a failed poll. Check the accepted count and the current count separately.
 The check fails if no resort poll succeeds.
 The workflow can report both a poll failure and a failure to verify the published files.
+
+#### Forecast coverage checks
 
 The hosted verifier requires fresh forecasts for more than half of all 594 configured locations and more than half of the 413 base and pilot locations.
 Missing locations count against coverage. Area estimates cannot replace missing base forecasts.
@@ -982,8 +1010,9 @@ The current GitHub publisher remains available until the switch. Do not run two 
    The Lambda role can read and write the private bucket only. It has one reserved execution slot.
    The function writes private snapshots under `trial/` and state under `collector/trial/`.
    Set `ski_collector_paused = true` to pause collection and keep the bucket. Do not destroy a populated bucket to pause a job.
-3. Check trial results and the candidate's **hosted** coverage separately. The personal trial includes more providers.
-   Confirm the 11 a.m. target on seven complete days. Investigate missed closures and holds, denied requests and stale observations.
+3. Check the [daily coverage](#daily-coverage) results. Keep the hosted switch on hold while fewer than 15 priority resorts have a source.
+   Confirm at least 15 current hosted statuses at 11 a.m. on seven complete days.
+   Investigate missed closures and holds, denied requests and stale observations.
 4. Before cutover, set the GitHub variable `SKI_STATUS_SCHEDULER` to `lambda` and let any active hourly publication finish.
    Configure `SKI_STATUS_STATE_BUCKET` and `AWS_SKI_COVERAGE_ROLE_ARN` with the Terraform outputs `ski_private_bucket` and `ski_coverage_role_arn`.
    The coverage role can read dated diagnostic files only. The separate public verifier continues to run.
@@ -1010,6 +1039,9 @@ Keep one writer for each request budget. Two independent machines cannot share a
 9. Check the report dates in the app.
 
 If the upload conflicts, start again with the current manifest.
+After a restore or writer change, the collector compares the active manifest checksum with the private journal.
+If they differ, it rebuilds observations and forecast schedules from the verified snapshots and clears old HTTP validators.
+It keeps request limits, cooldowns and access suspensions.
 
 ## Release checks
 

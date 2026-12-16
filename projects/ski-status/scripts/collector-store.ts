@@ -75,6 +75,7 @@ function s3Objects(client: S3Client, Bucket: string, prefix: string) {
 }
 
 export function s3Journal(client: S3Client, bucket: string, scope: 'hosted' | 'trial' = 'hosted'): Journal {
+    if (!bucket || bucket === 'rsmbtv-temperature-data') throw Error('Use a private bucket for the collector journal');
     const objects = s3Objects(client, bucket, 'collector/' + scope + '/');
     let etag: string | undefined;
     const privateCache = 'private, no-store';

@@ -3,10 +3,12 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { z } from 'zod';
+import { deferredRequest, ProviderResponseError, suspendedRequest } from './conditions-diagnostics.ts';
 
 const minute = 60_000;
 const day = 1440 * minute;
 export const forecastMinuteLimit = 250;
+export const collectorAgent = 'rsmb.tv-ski-status/1.0 (+https://www.rsmb.tv/projects/ski-status/map)';
 const time = z.number().finite().nonnegative();
 const endpoint = z.object({
     failures: z.int().nonnegative(), until: time, denied: z.boolean().optional(),
@@ -15,13 +17,14 @@ const endpoint = z.object({
 });
 export const requestState = z.object({
     endpoints: z.record(z.string(), endpoint).default({}),
+    suspendedBatches: z.record(z.string(), time).default({}),
     groups: z.record(z.string(), time).default({}),
     usage: z.array(z.object({ at: time, units: z.int().positive() })).default([]),
 });
 export type RequestState = z.infer<typeof requestState>;
 type Entry = z.infer<typeof endpoint>;
 type Clock = { now: () => number; wait: (ms: number) => Promise<void> };
-const realClock: Clock = { now: Date.now, wait: ms => sleep(ms) };
+const realClock: Clock = { now: () => Date.now(), wait: ms => sleep(ms) };
 const current = new AsyncLocalStorage<RequestPolicy>();
 const conditional = new AsyncLocalStorage<{ stored: boolean; save?: () => void }>();
 class Unchanged extends Error {}
@@ -46,6 +49,12 @@ export function requestGroup(url: URL, html: boolean) {
     if (/^www\.onthesnow\.(com|co\.uk)$/.test(host)) return 'regional';
     if (html && url.pathname.includes('/mountain-conditions/')) return 'vail';
     return host;
+}
+
+// A different set of coordinates or date range still uses the same service.
+// Individual report URLs, validators and transient failures stay query-specific.
+function batchEndpoint(url: URL) {
+    if (url.hostname === 'api.open-meteo.com' || url.hostname === 'wcc.sc.egov.usda.gov') return url.origin + url.pathname;
 }
 
 function cooldown(value: string | null, now: number) {
@@ -111,15 +120,17 @@ export class RequestPolicy {
             const units = group === 'forecast' ? (url.searchParams.get('latitude') ?? '').split(',').length : 0;
             const delay = Math.max(0, (this.state.groups[group] ?? 0) - now, units ? quotaWait(this.state.usage, units, now) : 0);
             // A long provider cooldown is deferred to the next run, never slept through in Lambda.
-            if (prior?.denied || prior?.until > now || delay > 65_000 || now + delay + 1000 >= this.deadline) {
+            const batch = batchEndpoint(url);
+            const suspended = prior?.denied || (batch && this.state.suspendedBatches[batch] !== undefined);
+            if (suspended || prior?.until > now || delay > 65_000 || now + delay + 1000 >= this.deadline) {
                 this.stats.deferred++;
-                throw Error(prior?.denied ? 'Provider access suspended' : 'Provider request deferred');
+                throw Error(suspended ? suspendedRequest : deferredRequest);
             }
             if (delay) await this.clock.wait(delay);
             const started = this.clock.now();
             if (started + 1000 >= this.deadline) {
                 this.stats.deferred++;
-                throw Error('Provider request deferred');
+                throw Error(deferredRequest);
             }
             const gap = html ? 5000 : group === 'forecast' ? 100 : 200;
             this.state.groups[group] = started + gap + Math.floor(Math.random() * 150);
@@ -136,7 +147,7 @@ export class RequestPolicy {
 
     private async send<T>(url: URL, headers: Record<string, string>, group: string, entry: Entry, read: (response: Response) => Promise<T>) {
         const context = conditional.getStore();
-        const outgoing: Record<string, string> = { ...headers, 'user-agent': 'rsmb.tv-ski-status/1.0 (+https://www.rsmb.tv/projects/ski-status/map)' };
+        const outgoing: Record<string, string> = { ...headers, 'user-agent': collectorAgent };
         if (context?.stored && entry.etag) outgoing['if-none-match'] = entry.etag;
         else if (context?.stored && entry.modified) outgoing['if-modified-since'] = entry.modified;
         const controller = new AbortController();
@@ -180,8 +191,12 @@ export class RequestPolicy {
             entry.status = response?.status;
             entry.failures++;
             entry.denied = response?.status === 401 || response?.status === 403 ||
-                (error instanceof Error && error.message.startsWith('access denied page'));
-            if (entry.denied) this.stats.denied++;
+                (error instanceof ProviderResponseError && error.problem === 'access denied page');
+            if (entry.denied) {
+                this.stats.denied++;
+                const batch = batchEndpoint(url);
+                if (batch) this.state.suspendedBatches[batch] = now;
+            }
             if (response?.status === 429) this.stats.limited++;
             const retryAt = cooldown(response?.headers.get('retry-after') ?? null, now);
             entry.until = Math.max(retryAt, now + Math.min(360, 5 * 2 ** (entry.failures - 1)) * minute);

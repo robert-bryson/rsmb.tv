@@ -38,6 +38,8 @@ type Diagnostic = {
 };
 
 export type AreaDiagnostics = Partial<Record<Channel, Diagnostic>>;
+export const deferredRequest = 'Provider request deferred';
+export const suspendedRequest = 'Provider access suspended';
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
 type ResponseProblem = 'access denied page' | 'missing terrain data' | 'missing snow data' | 'weather URL mismatch'
@@ -45,8 +47,10 @@ type ResponseProblem = 'access denied page' | 'missing terrain data' | 'missing 
     | 'ambiguous snow data' | 'ambiguous terrain data' | 'terrain schema' | 'snow schema' | 'wrong resort' | 'empty terrain';
 
 export class ProviderResponseError extends Error {
+    readonly problem: ResponseProblem;
     constructor(problem: ResponseProblem, body?: string) {
         super(body === undefined ? problem : `${problem} (${new TextEncoder().encode(body).byteLength} bytes)`);
+        this.problem = problem;
     }
 }
 
@@ -61,7 +65,7 @@ export function failureCode(error: unknown) {
         return `invalid field ${path.join('.')}`.slice(0, 60);
     }
     const message = error instanceof Error ? error.message : '';
-    if (message === 'Provider access suspended' || message === 'Provider request deferred') return message;
+    if (message === suspendedRequest || message === deferredRequest) return message;
     const status = /\bHTTP ([45]\d\d)\b/.exec(message);
     if (status) return `HTTP ${status[1]}`;
     if (/timeout|abort/i.test(`${error instanceof Error ? error.name : ''} ${message}`)) return 'timeout';

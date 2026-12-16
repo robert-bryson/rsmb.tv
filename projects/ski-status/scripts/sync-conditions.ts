@@ -38,18 +38,19 @@ async function sync() {
         const journal = privateBucket ? s3Journal(new S3Client({}), privateBucket) : localJournal(resolve(directory, '.collector', scope));
         const update = await withConditionsStore(resolve(directory), options.bucket, store => collectTick(store, journal, {
             scope, catalogRevision, scheduledAt: Date.now(), manual: !options.tick, forceForecasts: options.forecasts, warn: console.error,
+            onRun: observed => { run = observed; },
         }));
         if (!update) {
             console.log('This collection window was already claimed.');
             return;
         }
         const { manifest, coverage, received, reports, run: result } = update;
-        run = result;
         publishedAt = manifest.updatedAt;
         console.log(options.status && !options.tick ? formatOperatingStatus(reports, result.checkedAt, result.byArea)
             : JSON.stringify({ publishedAt, catalogRevision, current: coverage.recentReports, received, requests: update.stats }));
     } finally {
-        if (options.diagnostics) await writeFile(options.diagnostics, `${JSON.stringify({ publishedAt, catalogRevision, run }, null, 2)}\n`);
+        if (options.diagnostics) await writeFile(options.diagnostics,
+            `${JSON.stringify({ publishedAt, catalogRevision, run }, null, 2)}\n`, { mode: 0o600 });
         if (process.env.GITHUB_STEP_SUMMARY) {
             const rows = run && [...Object.entries(run.reports), ['Open-Meteo base and area', run.forecasts] as const,
                 ['Open-Meteo summit', run.summitForecasts] as const];

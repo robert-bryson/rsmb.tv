@@ -1,22 +1,24 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import { z } from 'zod';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
+import { isSkiingStatus, matchesOperatingStatus, reportAgeLabel, statusLabels } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
-import { cutoff, latestCompletedDay, priorityResorts } from './daily-coverage.ts';
+import { coverageHours, cutoff, hostedConfigured, latestCompletedDay, middayTarget, priorityIds, warnCoverage } from './daily-coverage.ts';
 
 const minute = 60_000;
 const zones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
-const ids = Object.values(priorityResorts).flat();
 const point = z.object({
-    areaId: skiId, status: z.enum(['open', 'limited', 'temporarily-closed', 'season-closed', 'unknown']),
+    areaId: skiId, status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
     reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
-    provider: z.string().optional(), asOf: isoTime.optional(), recentOpen: z.int().optional(),
-    held: z.int().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
+    receivedAt: isoTime.optional(), freshHours: z.number().positive().max(168).optional(),
+    freshness: z.enum(['current', 'stale', 'undated', 'missing', 'inconclusive', 'unconfigured']).optional(),
+    provider: z.string().optional(), asOf: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
+    held: z.int().nonnegative().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
 });
 const record = z.object({
     startedAt: isoTime, checkedAt: isoTime.optional(), publishedAt: isoTime.optional(), elapsedMs: z.number().nonnegative(),
@@ -25,7 +27,8 @@ const record = z.object({
     }), priority: z.array(point).optional(),
 });
 type Tick = z.infer<typeof record>;
-type Point = z.infer<typeof point>;
+type Point = z.infer<typeof point> & { retrievedAt: string };
+type Sample = { instant: number; points: Map<string, Point> };
 
 function percentiles(samples: number[]) {
     if (!samples.length) return null;
@@ -34,48 +37,105 @@ function percentiles(samples: number[]) {
     return { samples: samples.length, median: value(.5), p95: value(.95) };
 }
 
-function atCutoff(observation: Point | undefined, instant: number, zone: string) {
-    if (!observation) return;
-    const time = observation.reportedAt && Date.parse(observation.reportedAt);
-    if ((time && (time > instant || localSkiDate(time, zone) !== localSkiDate(instant, zone))) ||
-        (!time && observation.reportedOn !== localSkiDate(instant, zone)) ||
-        (observation.validThrough && Date.parse(observation.validThrough) < instant)) return 'unknown';
-    return observation.status;
+function atCutoff(row: Point | undefined, instant: number) {
+    if (!row) return { state: 'gap' as const };
+    const age = reportAgeLabel(row, instant);
+    const status = age ? 'unknown' : row.status;
+    const state = status !== 'unknown' ? 'current' : row.poll === 'rejected' ? 'failed'
+        : row.freshness === 'unconfigured' || row.freshness === 'missing' ? row.freshness
+        : age === 'stale' ? 'stale' : age ? 'undated' : 'inconclusive';
+    return { state, status };
+}
+
+function timedLiftReport(row: Point | undefined, instant: number, zone: string) {
+    if (!row?.asOf) return false;
+    const time = Date.parse(row.asOf);
+    return time <= instant && instant - time <= 60 * minute && localSkiDate(time, zone) === localSkiDate(instant, zone);
+}
+
+function sampleAt(samples: Sample[], instant: number) {
+    const sample = samples.findLast(entry => entry.instant <= instant);
+    return sample && instant - sample.instant <= 15 * minute ? sample : undefined;
+}
+
+function hourlySample(samples: Sample[], instant: number) {
+    const hour = 60 * minute;
+    return sampleAt(samples, Math.floor((instant - 23 * minute) / hour) * hour + 23 * minute);
+}
+
+function compareService(row: Point | undefined, prior: Point | undefined, instant: number, zone: string) {
+    const { status, state } = atCutoff(row, instant);
+    const hourly = atCutoff(prior, instant).status;
+    const timed = timedLiftReport(row, instant, zone);
+    return { status, state, hourly, recentOpen: timed ? row?.recentOpen : undefined,
+        missedClosure: Boolean(hourly && status && matchesOperatingStatus(status, 'closed') && !matchesOperatingStatus(hourly, 'closed')),
+        missedHold: Boolean(prior && timed && row?.held && !(prior.held && timedLiftReport(prior, instant, zone))) };
+}
+
+// An interruption can begin and end between two of the three daily coverage checks.
+// Count the first observation of each difference, rather than every repeated tick.
+function missedIncidents(samples: Sample[], days: string[]) {
+    const active = new Map<string, { missedClosure: boolean; missedHold: boolean }>();
+    const incidents = [];
+    for (const { instant, points } of samples) {
+        const baseline = hourlySample(samples, instant);
+        for (const areaId of priorityIds) {
+            const row = points.get(areaId);
+            if (!row || (!row.held && !matchesOperatingStatus(row.status, 'closed'))) {
+                active.delete(areaId);
+                continue;
+            }
+            const zone = zones.get(areaId)!;
+            if (!days.includes(localSkiDate(instant, zone))) continue;
+            const prior = baseline?.points.get(areaId);
+            if (!prior) continue;
+            const current = compareService(row, prior, instant, zone);
+            const previous = active.get(areaId);
+            const closure = current.missedClosure && !previous?.missedClosure;
+            const hold = current.missedHold && !previous?.missedHold;
+            if (closure || hold) incidents.push({ areaId, at: new Date(instant).toISOString(), closure, hold });
+            active.set(areaId, current);
+        }
+    }
+    return incidents;
 }
 
 export function trialSummary(input: unknown[], endDay: string, days = 7) {
+    return summarize(input.map(value => record.parse(value)), endDay, days);
+}
+
+function summarize(ticks: Tick[], endDay: string, days: number) {
     z.iso.date().parse(endDay);
     z.int().min(1).max(7).parse(days);
     const dates = Array.from({ length: days }, (_, i) =>
         new Date(Date.parse(endDay) - (days - 1 - i) * 86_400_000).toISOString().slice(0, 10));
-    const ticks = input.map(value => record.parse(value)).sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt));
-    const sampled = ticks.flatMap(tick => tick.priority && tick.publishedAt && tick.checkedAt ? [{
-        instant: tick.reportsReadyMs === undefined ? Math.max(Date.parse(tick.checkedAt), Date.parse(tick.publishedAt))
-            : Date.parse(tick.startedAt) + tick.reportsReadyMs,
-        points: new Map(tick.priority.map(row => [row.areaId, row])),
-    }] : []);
+    const sampled: Sample[] = [];
+    for (const tick of ticks) {
+        const { priority, checkedAt, publishedAt } = tick;
+        if (!priority || !checkedAt || !publishedAt) continue;
+        // A forecast publication can follow an already visible operating report.
+        const ready = tick.reportsReadyMs === undefined ? Date.parse(publishedAt) : Date.parse(tick.startedAt) + tick.reportsReadyMs;
+        sampled.push({ instant: Math.max(Date.parse(checkedAt), ready),
+            points: new Map(priority.map(row => [row.areaId, { ...row, retrievedAt: row.receivedAt ?? checkedAt }])) });
+    }
+    sampled.sort((a, b) => a.instant - b.instant);
     // Use one stream. Sample the latest observation before minute 23 of each hour for the old cadence.
     const ages: number[] = [];
-    const windows = dates.flatMap(day => [8, 11, 17].map(hour => {
-        const rows = ids.map(areaId => {
+    const windows = dates.flatMap(day => coverageHours.map(hour => {
+        const rows = priorityIds.map(areaId => {
             const zone = zones.get(areaId)!;
             const instant = cutoff(day, hour, zone);
-            const candidate = sampled.findLast(entry => entry.instant <= instant);
-            const hourlyTime = Math.floor((instant - 23 * minute) / (60 * minute)) * 60 * minute + 23 * minute;
-            const baseline = sampled.findLast(entry => entry.instant <= hourlyTime);
-            const recent = candidate && instant - candidate.instant <= 15 * minute ? candidate.points.get(areaId) : undefined;
-            const prior = baseline && hourlyTime - baseline.instant <= 15 * minute ? baseline.points.get(areaId) : undefined;
-            const status = atCutoff(recent, instant, zone);
-            const hourly = atCutoff(prior, instant, zone);
-            const timed = recent?.asOf && instant - Date.parse(recent.asOf) <= 60 * minute;
-            if (recent?.reportedAt && status && status !== 'unknown') ages.push((instant - Date.parse(recent.reportedAt)) / minute);
-            return { areaId, status, hourly, provider: recent?.provider, conflict: recent?.conflict,
-                missedClosure: Boolean(hourly && status?.endsWith('closed') && !hourly.endsWith('closed')),
-                missedHold: Boolean(prior && timed && recent?.held && !prior.held),
-                recentOpen: timed ? recent?.recentOpen : undefined };
+            const recent = sampleAt(sampled, instant)?.points.get(areaId);
+            const prior = hourlySample(sampled, instant)?.points.get(areaId);
+            const comparison = compareService(recent, prior, instant, zone);
+            if (recent?.reportedAt && comparison.state === 'current') ages.push((instant - Date.parse(recent.reportedAt)) / minute);
+            return { areaId, ...comparison, provider: recent?.provider, conflict: recent?.conflict,
+                poll: recent?.poll, failure: recent?.failure };
         });
         const known = (status?: string) => Boolean(status && status !== 'unknown');
-        return { day, hour, confirmed: rows.filter(row => known(row.status)).length,
+        const confirmed = rows.filter(row => known(row.status)).length;
+        const skiing = rows.filter(row => row.status && isSkiingStatus(row.status)).length;
+        return { day, hour, confirmed, skiing, closed: confirmed - skiing,
             gaps: rows.filter(row => !row.status).length, timed: rows.filter(row => row.recentOpen !== undefined).length,
             comparable: rows.filter(row => row.hourly && row.status).length,
             hourlyConfirmed: rows.filter(row => known(row.hourly)).length, rows };
@@ -88,13 +148,26 @@ export function trialSummary(input: unknown[], endDay: string, days = 7) {
         changes += tick.changes ?? 0;
         for (const key of Object.keys(totals) as (keyof typeof totals)[]) totals[key] += tick.requests[key];
     }
-    return { dates, ticks: inWindow.length, ...totals,
+    const incidents = missedIncidents(sampled, dates);
+    return { dates, ticks: inWindow.length, ...totals, target: middayTarget, hostedConfigured,
         changesPer100Requests: totals.requests ? Math.round(changes * 10000 / totals.requests) / 100 : null,
         collectionSeconds: percentiles(inWindow.map(tick => tick.elapsedMs / 1000)),
         reportsReadySeconds: percentiles(inWindow.flatMap(tick => tick.reportsReadyMs === undefined ? [] : [tick.reportsReadyMs / 1000])),
         sourceAgeMinutes: percentiles(ages), gaps: rows.filter(row => !row.status).length,
-        conflicts: rows.filter(row => row.conflict).length, hourlyMissedClosures: rows.filter(row => row.missedClosure).length,
-        hourlyMissedHolds: rows.filter(row => row.missedHold).length, windows };
+        conflicts: rows.filter(row => row.conflict).length, hourlyMissedClosures: incidents.filter(row => row.closure).length,
+        hourlyMissedHolds: incidents.filter(row => row.hold).length, incidents, windows };
+}
+
+export async function writeTrialSummary(path: string, report: ReturnType<typeof trialSummary>) {
+    await appendFile(path, [
+        '## Scheduled ski coverage', '',
+        '| Date | Local hour | Current | Skiing | Closed | Timed lift counts | Gaps |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+        ...report.windows.map(row =>
+            `| ${row.day} | ${row.hour} | ${row.confirmed}/${row.rows.length} | ${row.skiing} | ${row.closed} | ${row.timed} | ${row.gaps} |`),
+        '', `The hourly comparison missed ${report.hourlyMissedClosures} closures and ${report.hourlyMissedHolds} holds at first observation.`, '',
+    ].join('\n'));
+    for (const row of report.windows) if (row.hour === 11) warnCoverage(row.day, row.confirmed);
 }
 
 export async function monitorTrial(directory: string, day: string, days = 7) {
@@ -113,7 +186,7 @@ export async function monitorTrial(directory: string, day: string, days = 7) {
             records.push(record.parse(JSON.parse(json.toString())));
         }
     }
-    return trialSummary(records, day, days);
+    return summarize(records, day, days);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -124,7 +197,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const day = z.iso.date().parse(values.date ?? latestCompletedDay(Date.now()));
     const days = z.coerce.number().int().min(1).max(7).parse(values.days);
     const report = await monitorTrial(values.directory, day, days);
-    if (values.output) await writeFile(values.output, JSON.stringify(report, null, 2) + '\n');
+    if (values.output) await writeFile(values.output, JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });
+    if (process.env.GITHUB_STEP_SUMMARY) await writeTrialSummary(process.env.GITHUB_STEP_SUMMARY, report);
     console.log(JSON.stringify({ ...report, windows: report.windows.map(({ rows, ...rest }) => ({ ...rest, total: rows.length })) }, null, 2));
     if (report.gaps) process.exitCode = 1;
 }

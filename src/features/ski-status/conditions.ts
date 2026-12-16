@@ -162,6 +162,7 @@ export type Conditions = {
     now: number;
 };
 export type ResortStatus = ResortReport['status'];
+type ReportClock = Pick<ResortReport, 'areaId' | 'reportedAt' | 'reportedOn' | 'retrievedAt' | 'freshHours' | 'validThrough'>;
 
 export function conditionsFileDigest(file: string) {
     return /-([a-f0-9]{64})\.json$/.exec(file)?.[1];
@@ -177,7 +178,7 @@ export function readStatusFilter(value: string | null): StatusFilter | undefined
     return value === 'open' || value === 'closed' || value === 'unknown' ? value : undefined;
 }
 
-export function reportAgeHours(report: ResortReport | undefined, now: number) {
+export function reportAgeHours(report: ReportClock | undefined, now: number) {
     if (!report?.reportedAt || Date.parse(report.retrievedAt) > now) return undefined;
     const age = (now - Date.parse(report.reportedAt)) / hour;
     return age >= 0 ? age : undefined;
@@ -196,7 +197,7 @@ export function reportStatus(report: ResortReport | undefined, now: number): Res
     return report && isFreshReport(report, now) ? dailyStatus(report) : 'unknown';
 }
 
-function reportSkiDay(report: ResortReport, timeZone: string) {
+function reportSkiDay(report: ReportClock, timeZone: string) {
     return report.reportedAt ? localSkiDate(Date.parse(report.reportedAt), timeZone) : report.reportedOn;
 }
 
@@ -220,7 +221,7 @@ export function skiDayStatusText(status: ResortStatus, report: ResortReport | un
     return 'Stale report';
 }
 
-export function isFreshReport(report: ResortReport, now: number) {
+export function isFreshReport(report: ReportClock, now: number) {
     if (report.validThrough && now > Date.parse(report.validThrough)) return false;
     const age = reportAgeHours(report, now);
     if (age !== undefined) return age <= (report.freshHours ?? freshHours);
@@ -315,7 +316,7 @@ export function mergeResortReports(previous: ResortReport, next: ResortReport, n
     return stations?.length ? mergeSnowStations(merged, stations) : merged;
 }
 
-function mergeSnowStations(report: ResortReport, stations: NonNullable<ResortReport['snowByLocation']>) {
+export function mergeSnowStations(report: ResortReport, stations: NonNullable<ResortReport['snowByLocation']>) {
     const locations = new Map(report.snowByLocation?.map(row => [row.location, row]));
     let changed = false;
     for (const station of stations) {
@@ -347,7 +348,7 @@ export function withSnowStation(report: ResortReport | undefined, station: Resor
     return merged;
 }
 
-export function reportAgeLabel(report: ResortReport, now: number, timeZone = areaTimeZones.get(report.areaId)) {
+export function reportAgeLabel(report: ReportClock, now: number, timeZone = areaTimeZones.get(report.areaId)) {
     const retrievedAt = Date.parse(report.retrievedAt);
     if (retrievedAt > now) return 'age unknown';
     if (isFreshReport(report, now)) {

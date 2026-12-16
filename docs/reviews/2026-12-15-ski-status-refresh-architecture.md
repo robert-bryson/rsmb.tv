@@ -2,6 +2,8 @@
 
 December 15, 2026 · Pacific time · Candidate `6572bd9` · [Live coverage review](2026-12-15-ski-status-live-coverage.md#regional-coverage)
 
+This analysis describes the original proposal. See the [collector review](2026-12-15-ski-status-collector-review.md) for recovery tests and the current hosted coverage limit.
+
 **Keep the shared collector and static delivery. Change the polling policy first.**
 A five-minute timer is useful for deciding which work is due. Running the proposed timetable across all providers would more than triple the current request volume.
 Start with a small group of timed feeds and match the other checks to the source's publication pattern.

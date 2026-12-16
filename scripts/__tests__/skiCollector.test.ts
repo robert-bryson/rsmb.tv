@@ -3,13 +3,14 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { collectorState, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { collectorState, hubSummary, releaseDeferredSlots, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { memoryStore } from './skiCollectorFixtures';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
 import { localJournal, s3ConditionsStore, s3Journal } from '../../projects/ski-status/scripts/collector-store';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
-import { withConditionsStore, type ConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
+import { withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { fetchStationBatch, snotelAreas } from '../../projects/ski-status/scripts/snotel-source';
 import { RequestPolicy, requestState, quotaWait, revalidate } from '../../projects/ski-status/scripts/request-policy';
 import { trialSummary } from '../../projects/ski-status/scripts/monitor-trial';
@@ -82,6 +83,30 @@ describe('per-source collection calendar', () => {
         });
         expect(counts).toEqual([250, 250, 110, 0]);
     });
+
+    it('releases deferred feeds without repeating a successful companion page', () => {
+        const state = collectorState.parse({});
+        const at = Date.parse('2026-12-15T17:10:00Z');
+        const work = selectWork(state, at, 'reports');
+        const hub = 'alta-badia';
+        const vail = 'vail-mountain';
+        work.due('Open Data Hub', hub);
+        work.due(hubSummary, hub);
+        work.due('Vail Resorts', vail);
+        work.due('Report Pal', report.areaId);
+        const skipped = { poll: 'rejected', failure: 'Provider request deferred', freshness: 'missing', retained: false } as const;
+        const ok = { poll: 'accepted', freshness: 'current', retained: false } as const;
+        releaseDeferredSlots(state, at, {
+            [hub]: { resort: { provider: 'Open Data Hub', ...skipped }, terrain: { provider: 'Open Data Hub', ...ok } },
+            [vail]: { snow: { provider: 'Vail Resorts', ...ok }, terrain: { provider: 'Vail Resorts', ...skipped } },
+            [report.areaId]: { resort: { provider: 'Report Pal', ...skipped } },
+        });
+        const next = selectWork(state, at + tickMs, 'reports');
+        expect(next.due('Report Pal', report.areaId)).toBe(true);
+        expect(next.due('Vail Resorts', vail)).toBe(false);
+        expect(next.due('Open Data Hub', hub)).toBe(false);
+        expect(next.due(hubSummary, hub)).toBe(true);
+    });
 });
 
 describe('upstream limits and validation', () => {
@@ -140,6 +165,36 @@ describe('upstream limits and validation', () => {
         expect(fetch).toHaveBeenCalledTimes(1);
     });
 
+    it('suspends both Vail pages if a successful HTTP response contains an access denial', async () => {
+        const time = clock();
+        const target = conditionsReportSources('local').areas.find(area => area.areaId === 'vail-mountain')!;
+        const fetch = vi.fn(async () => new Response('<title>Access Denied</title><p>private request ID</p>'));
+        vi.stubGlobal('fetch', fetch);
+        const state = requestState.parse({});
+        const first = new RequestPolicy(state, Infinity, time);
+        await expect(first.run(() => target.fetch(undefined, vi.fn()))).rejects.toThrow();
+        expect(first.stats).toMatchObject({ failed: 2, denied: 2 });
+        await time.wait(86_400_000);
+        const next = new RequestPolicy(requestState.parse(state), Infinity, time);
+        await expect(next.run(() => target.fetch(undefined, vi.fn()))).rejects.toThrow();
+        expect(next.stats).toMatchObject({ requests: 0, deferred: 2 });
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(JSON.stringify(state)).not.toContain('private request ID');
+    });
+
+    it.each(['https://api.open-meteo.com/v1/forecast?latitude=', 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?beginDate='])(
+        'keeps access suspended when a batch query changes at %s', async base => {
+            const time = clock();
+            const state = requestState.parse({});
+            const fetch = vi.fn(async () => new Response(null, { status: 403 }));
+            vi.stubGlobal('fetch', fetch);
+            await expect(new RequestPolicy(state, Infinity, time).run(() => fetchText(base + '1', 'application/json'))).rejects.toThrow('403');
+            await time.wait(86_400_000);
+            const policy = new RequestPolicy(requestState.parse(state), Infinity, time);
+            await expect(policy.run(() => fetchText(base + '2', 'application/json'))).rejects.toThrow('suspended');
+            expect(fetch).toHaveBeenCalledTimes(1);
+        });
+
     it('only validates successfully parsed, cacheable bodies and keeps the observation clock on 304', async () => {
         const time = clock();
         const state = requestState.parse({});
@@ -180,7 +235,7 @@ describe('independent sources', () => {
         expect(fetch).toHaveBeenCalledTimes(1);
     });
 
-    it('uses the Loveland daily table without converting a daily count into live lift service', () => {
+    it('uses the Loveland daily table and honours a dated withdrawal without inferring lift service or closure', async () => {
         const target = operatorSnowAreas.find(area => area.areaId === 'loveland-ski-area')!;
         const html = `<title>Loveland Snow Report | Loveland Ski Area</title>
             <table class="report-8am"><tr><td><h2>6:00 AM REPORT – December 15, 2026</h2></td></tr></table>
@@ -193,6 +248,19 @@ describe('independent sources', () => {
         expect(() => parse(html.replace('>5<', '>0<'))).toThrow();
         expect(() => parse(html.replace('>5<', '>11<'))).toThrow();
         expect(() => parse(html + html)).toThrow();
+        const zero = html.replace('6:00 AM', '9:00 AM').replace(/>(5|13|179)</g, '>0<');
+        const { store } = memoryStore();
+        const publish = (page: string) => publishConditions(store, {
+            areas: [target], forecastAreas: [], catalogRevision, refreshForecasts: false, warn: vi.fn(),
+            fetchReport: async () => parse(page), fetchForecasts: vi.fn(), now: () => now,
+            selection: { state: collectorState.parse({}), due: () => true, forecast: () => false },
+        });
+        expect((await publish(html)).coverage.recentReports).toBe(1);
+        const result = await publish(zero);
+        expect(result.coverage.recentReports).toBe(0);
+        expect(result.run.byArea[target.areaId].resort).toMatchObject({ poll: 'accepted', status: 'unknown' });
+        expect(result.reports[0]).toMatchObject({ status: 'unknown', reportedAt: '2026-12-15T16:00:00.000Z', lifts: { open: 0 } });
+        expect(() => parse(zero.replace('of 10 lifts', 'of 0 lifts'))).toThrow();
     });
 
     it('keeps an independent station during hosted fallback and removes restricted nested data', () => {
@@ -212,18 +280,63 @@ describe('independent sources', () => {
 });
 
 describe('incremental publication', () => {
-    function memoryStore() {
-        const files = new Map<string, Buffer>();
-        const store: ConditionsStore = {
-            async read(file) {
-                const body = files.get(file);
-                return body && { body };
-            },
-            async write(file, body) { files.set(file, body); },
-            async commit(body) { files.set('manifest.json', body); },
+    it('never replays an old private observation over a different writer or an explicit rollback', async () => {
+        const { store, files } = memoryStore();
+        const first = collectorState.parse({});
+        const second = collectorState.parse({});
+        const regionalId = 'vail-mountain';
+        let time = now;
+        const publish = (state: typeof first, status?: ResortReport['status']) => {
+            const stamp = new Date(time).toISOString();
+            const row = { ...report, status: status ?? 'unknown', reportedAt: stamp, retrievedAt: stamp };
+            return publishConditions(store, {
+                areas: [report], forecastAreas: [], catalogRevision, refreshForecasts: false, warn: vi.fn(),
+                now: () => time, fetchReport: async () => row, fetchForecasts: vi.fn(),
+                selection: { state, due: () => Boolean(status), forecast: () => false },
+                regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId: regionalId }],
+                    collect: async () => [{ status: 'fulfilled', value: {
+                        ...row, areaId: regionalId, source: { ...source, name: 'OnTheSnow' },
+                    } }] }],
+            });
         };
-        return { files, store };
-    }
+        await publish(first, 'open');
+        const backup = files.get('manifest.json')!;
+        time += tickMs;
+        const closure = await publish(second, 'temporarily-closed');
+        time += tickMs;
+        const resumed = await publish(first);
+        expect(resumed.reports.map(row => row.status)).toEqual(['temporarily-closed', 'temporarily-closed']);
+        expect(resumed.manifest).toEqual(closure.manifest);
+        files.set('manifest.json', backup);
+        expect((await publish(second)).reports.map(row => row.status)).toEqual(['open', 'open']);
+        expect(files.get('manifest.json')).toEqual(backup);
+    });
+
+    it('retains a newer supplemental station through older readings, failed polls and cache hits', async () => {
+        const { store } = memoryStore();
+        const state = collectorState.parse({});
+        const provider = 'USDA NRCS SNOTEL';
+        const reading = (hour: number) => {
+            const at = new Date(now - (17 - hour) * 3_600_000).toISOString();
+            return { ...report, source: { ...source, name: provider, url: 'https://example.org/station' },
+                status: 'unknown' as const, snowReportedAt: at, reportedAt: at, snowByLocation: [{ location: 'Station', baseCm: hour }] };
+        };
+        const fetch = vi.fn().mockResolvedValueOnce(reading(16)).mockResolvedValueOnce(reading(15))
+            .mockRejectedValueOnce(Error('HTTP 503'));
+        const publish = (due: boolean) => publishConditions(store, {
+            areas: [report], forecastAreas: [], catalogRevision, refreshForecasts: false, warn: vi.fn(),
+            fetchReport: async () => report, fetchForecasts: vi.fn(), now: () => now,
+            stationReports: { provider, areaIds: [report.areaId], fetch },
+            selection: { state, due: () => due, forecast: () => false },
+        });
+        const initial = await publish(true);
+        for (const poll of ['accepted', 'rejected', 'cached']) {
+            const result = await publish(poll !== 'cached');
+            expect(result.reports[0].snowByLocation?.[0]).toMatchObject({ baseCm: 16, observedAt: reading(16).reportedAt });
+            expect(result.run.byArea[report.areaId].station).toMatchObject({ poll, retained: true });
+            expect(result.manifest.reports).toBe(initial.manifest.reports);
+        }
+    });
 
     it('retains non-due direct and regional rows, distinguishes failures from cache hits and skips idle writes', async () => {
         const { files, store } = memoryStore();
@@ -289,6 +402,33 @@ describe('incremental publication', () => {
         expect(JSON.parse(files.get('manifest.json')!.toString()).coverage.forecasts).toBe(2);
     });
 
+    it('requires a successful direct summary before activating a new catalog with station and forecast data', async () => {
+        const { store, files } = memoryStore();
+        let state = collectorState.parse({});
+        const fetchReport = vi.fn().mockRejectedValueOnce(Error('HTTP 503')).mockResolvedValue(report);
+        const publish = (phase: 'reports' | 'forecasts') => publishConditions(store, {
+            areas: [report], forecastAreas: [report], catalogRevision, refreshForecasts: false,
+            hosted: true, warn: vi.fn(), now: () => now, fetchReport,
+            selection: { state, due: () => phase === 'reports', forecast: () => phase === 'forecasts' },
+            stationReports: { provider: 'Station', areaIds: [report.areaId], fetch: async () => ({
+                ...report, source: { ...source, name: 'Station', url: 'https://example.org/station' }, status: 'unknown',
+                snowReportedAt: reportedAt, snowByLocation: [{ location: 'Station', baseCm: 13 }],
+            }) },
+            fetchForecasts: async () => [{ status: 'fulfilled', value: {
+                areaId: report.areaId, source, retrievedAt: reportedAt, startsAt: reportedAt,
+                endsAt: new Date(now + 86_400_000).toISOString(), location: 'Base', temperatureC: 1,
+            } }],
+        });
+        await publish('reports');
+        state = collectorState.parse(state);
+        await publish('forecasts');
+        expect(files.has('manifest.json')).toBe(false);
+        expect(state.pending?.manifest.coverage?.forecasts).toBe(1);
+        await publish('reports');
+        expect(state.pending).toBeUndefined();
+        expect(files.has('manifest.json')).toBe(true);
+    });
+
     it('downloads a checksum-verified lift overview and loads named trails on demand', async () => {
         const { files, store } = memoryStore();
         const row: ResortReport = { ...report, lifts: { open: 1, total: 1 }, terrain: { items: [
@@ -303,7 +443,8 @@ describe('incremental publication', () => {
         vi.stubGlobal('fetch', async (url: URL) => {
             const key = url.pathname.split('/').at(-1)!;
             urls.push(key);
-            return new Response(files.get(key));
+            const body = files.get(key);
+            return body ? new Response(new Uint8Array(body)) : new Response(null, { status: 404 });
         });
         const { signal } = new AbortController();
         const list = await loadConditionsFeed({}, signal, true);

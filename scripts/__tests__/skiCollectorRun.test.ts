@@ -1,0 +1,233 @@
+// @vitest-environment node
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { collectTick } from '../../projects/ski-status/scripts/collection-run';
+import { collectorState, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { withConditionsResponse } from '../../projects/ski-status/scripts/conditions-http';
+import { memoryStore } from './skiCollectorFixtures';
+import * as sources from '../../projects/ski-status/scripts/conditions-report-sources';
+import * as points from '../../projects/ski-status/scripts/conditions-forecast-points';
+import type { ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { s3Journal } from '../../projects/ski-status/scripts/collector-store';
+import { handler } from '../../projects/ski-status/scripts/collector-lambda';
+
+const start = Date.parse('2026-12-15T12:00:00Z');
+const catalogRevision = 'a'.repeat(64);
+const areaId = 'sugarloaf';
+const url = 'https://example.test/report';
+const station = { areaId, latitude: 45, longitude: -70, location: 'Base' };
+const time = (at: number) => new Date(at).toISOString();
+
+function fixture() {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(start);
+    const { files, store } = memoryStore();
+    const state = collectorState.parse({});
+    const journal = { load: async () => state, save: vi.fn(), record: vi.fn() };
+    vi.spyOn(points, 'conditionsForecastPoints').mockReturnValue({ bases: [station], summits: [] });
+    vi.spyOn(sources, 'conditionsReportSources').mockReturnValue({
+        areas: [{
+            areaId, provider: { kind: 'resort', name: 'Report Pal' },
+            fetch: () => withConditionsResponse(url, { accept: 'application/xml' }, async response => {
+                await response.text();
+                return { areaId, source: { name: 'Operator', url, exportable: false },
+                    status: 'limited' as const, retrievedAt: time(Date.now()), reportedAt: time(start) };
+            }),
+        }], regionalReports: [], stationReports: undefined,
+    });
+    const hourly = Array.from({ length: 30 }, (_, i) => time(start + i * 3_600_000).slice(0, 16));
+    const forecast = () => Response.json({
+        ...station, utc_offset_seconds: 0, elevation: 1000, hourly_units: { temperature_2m: '°C' },
+        hourly: { time: hourly, temperature_2m: hourly.map(() => -2) },
+    });
+    const fetch = vi.fn(async (input: URL) => input.href === url ? new Response('ok') : forecast());
+    vi.stubGlobal('fetch', fetch);
+    const diagnostics = vi.fn<(run: ConditionsRun) => void>();
+    const run = (index: number, scope: 'local' | 'hosted' = 'local') => {
+        const scheduledAt = start + index * tickMs;
+        vi.setSystemTime(scheduledAt);
+        return collectTick(store, journal, { scope, scheduledAt, catalogRevision, warn: vi.fn(), onRun: diagnostics });
+    };
+    return { run, files, store, state, journal, fetch, diagnostics };
+}
+
+afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+});
+
+describe('collector recovery across scheduled windows', () => {
+    it('preserves sanitized poll diagnostics on a cold outage and releases the claim', async () => {
+        const { run, fetch, diagnostics, state, files, journal } = fixture();
+        fetch.mockRejectedValueOnce(Error('fetch failed https://private.test/?token=secret'));
+        await expect(run(0)).rejects.toThrow('No valid ski conditions');
+        const audit = diagnostics.mock.calls.at(-1)?.[0];
+        expect(audit?.byArea[areaId].resort).toMatchObject({ poll: 'rejected', failure: 'network' });
+        expect(JSON.stringify(audit)).not.toContain('secret');
+        expect(state.leaseUntil).toBeUndefined();
+        expect(files.has('manifest.json')).toBe(false);
+        expect(journal.record.mock.calls[0][1].publishedAt).toBeUndefined();
+        expect(await run(0)).toBeUndefined();
+        expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('retries throttled forecasts after the group cooldown and preserves successful operations', async () => {
+        const { run, fetch, files, journal, state } = fixture();
+        fetch.mockResolvedValueOnce(new Response('ok'))
+            .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'retry-after': '900' } }));
+        const first = await run(0);
+        expect(first?.stats).toMatchObject({ limited: 1, units: 1 });
+        expect(first?.run.byArea[areaId].forecast?.failure).toBe('HTTP 429');
+        expect(first?.manifest.reports).toBeDefined();
+        expect(first?.manifest.forecasts).toBeUndefined();
+        await run(1);
+        await run(2);
+        const forecasts = () => fetch.mock.calls.filter(([input]) => input.hostname === 'api.open-meteo.com');
+        expect(forecasts()).toHaveLength(1);
+        const recovered = await run(3);
+        expect(forecasts()).toHaveLength(2);
+        expect(recovered?.manifest.reports).toBe(first?.manifest.reports);
+        expect(recovered?.run.forecasts.accepted).toBe(1);
+        expect(state.checks['Open-Meteo/sugarloaf/forecast']).toMatchObject({ failures: 0, succeeded: start + 3 * tickMs });
+        expect(JSON.parse(files.get('manifest.json')!.toString()).forecasts).toBeDefined();
+        expect(journal.record.mock.calls.at(-1)?.[1].priority).toHaveLength(30);
+        await run(4);
+        expect(forecasts()).toHaveLength(2);
+    });
+
+    it('does not spend a six-hour slot or create a poll attempt when quota prevents any request', async () => {
+        const { run, state, fetch } = fixture();
+        state.http.usage = Array.from({ length: 20 }, () => ({ at: start - 3_360_000, units: 250 }));
+        const first = await run(0);
+        expect(first?.stats).toMatchObject({ units: 0, deferred: 1 });
+        expect(state.checks['Open-Meteo/sugarloaf/forecast']).toBeUndefined();
+        expect((await run(1))?.received.forecasts).toBe(1);
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it('recovers an uncommitted forecast on the next tick if the second manifest write fails', async () => {
+        const { run, store, state, diagnostics, files } = fixture();
+        const commit = store.commit;
+        vi.spyOn(store, 'commit').mockImplementationOnce(commit).mockRejectedValueOnce(Error('PreconditionFailed'));
+        await expect(run(0)).rejects.toThrow('PreconditionFailed');
+        expect(diagnostics.mock.calls.at(-1)?.[0].forecasts.accepted).toBe(1);
+        expect(state.leaseUntil).toBeUndefined();
+        expect(JSON.parse(files.get('manifest.json')!.toString()).reports).toBeDefined();
+        const next = await run(1);
+        expect(next?.manifest.forecasts).toBeDefined();
+        expect(next?.run.resortReportPolls.attempted).toBe(0);
+    });
+
+    it('gates a hosted cold start and checkpoints operating observations before collecting weather', async () => {
+        const { run, state, journal, files } = fixture();
+        const saves: boolean[] = [];
+        journal.save.mockImplementation(() => { saves.push(Boolean(state.pending)); });
+        const result = await run(0, 'hosted');
+        expect(saves).toEqual([false, true, false]);
+        expect(result?.pending).toBe(false);
+        expect(result?.received).toMatchObject({ reports: 1, forecasts: 1 });
+        expect(state.checks['Report Pal/sugarloaf/operations'].succeeded).toBe(start);
+        expect(JSON.parse(files.get('manifest.json')!.toString())).toMatchObject({ catalogRevision });
+    });
+
+    it('restores missing forecast work after another writer replaces the manifest, without refetching a current forecast', async () => {
+        const { run, state, files, fetch } = fixture();
+        const first = await run(0);
+        const replace = (forecasts?: string) => files.set('manifest.json', Buffer.from(JSON.stringify({
+            ...first?.manifest, updatedAt: time(start + 60_000), forecasts,
+        })));
+        const endpoint = Object.values(state.http.endpoints)[0];
+        endpoint.etag = '"obsolete"';
+        endpoint.modified = time(start);
+        replace(first?.manifest.forecasts);
+        await run(1);
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(endpoint.etag).toBeUndefined();
+        expect(endpoint.modified).toBeUndefined();
+        expect(state.http.usage).toHaveLength(1);
+        replace();
+        expect((await run(2))?.received.forecasts).toBe(1);
+        expect(state.http.usage).toHaveLength(2);
+    });
+
+    it('rejects a public data bucket as the private journal before any S3 request', () => {
+        const send = vi.fn();
+        expect(() => s3Journal({ send } as never, 'rsmbtv-temperature-data')).toThrow('private');
+        expect(send).not.toHaveBeenCalled();
+    });
+
+    it('writes the CLI diagnostic artifact and workflow summary even when every report fails', async () => {
+        const { fetch } = fixture();
+        const directory = await mkdtemp(join(tmpdir(), 'ski-command-'));
+        const path = join(directory, 'diagnostics.json');
+        const summary = join(directory, 'summary.md');
+        const original = process.argv;
+        try {
+            process.argv = [...original.slice(0, 2), '--directory', directory, '--diagnostics', path];
+            vi.stubEnv('GITHUB_STEP_SUMMARY', summary);
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            vi.spyOn(console, 'warn').mockImplementation(() => {});
+            fetch.mockRejectedValueOnce(Error('HTTP 503 private provider message'));
+            await expect(import('../../projects/ski-status/scripts/sync-conditions')).rejects.toThrow('No valid ski conditions');
+            const output = await readFile(path, 'utf8');
+            const diagnostic = JSON.parse(output);
+            expect(diagnostic.publishedAt).toBeUndefined();
+            expect(diagnostic.run.byArea[areaId].resort).toMatchObject({ failure: 'HTTP 503', poll: 'rejected' });
+            const markdown = await readFile(summary, 'utf8');
+            expect(markdown).toContain('Publication failed');
+            expect(markdown).toContain('| sugarloaf | resort | HTTP 503 |');
+            expect(output + markdown).not.toContain('private provider message');
+        } finally {
+            process.argv = original;
+            await rm(directory, { recursive: true, force: true });
+        }
+    });
+});
+
+describe('scheduled Lambda entry point', () => {
+    const context = { getRemainingTimeInMillis: () => 240_000 };
+    const event = { scheduledAt: time(start) };
+
+    it('rejects overlapping private and public storage', async () => {
+        vi.stubEnv('SKI_PRIVATE_BUCKET', 'shared');
+        vi.stubEnv('SKI_PUBLIC_BUCKET', 'shared');
+        await expect(handler(event, context)).rejects.toThrow('Invalid ski collector buckets');
+    });
+
+    it.each([false, true])('keeps the journal private and skips replayed events in hosted mode %s', async hosted => {
+        const { fetch } = fixture();
+        vi.stubEnv('SKI_PRIVATE_BUCKET', 'private');
+        vi.stubEnv('SKI_PUBLIC_BUCKET', hosted ? 'public' : '');
+        vi.stubGlobal('__SKI_CATALOG_REVISION__', catalogRevision);
+        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+        const objects = new Map<string, Uint8Array>();
+        const send = vi.fn(async (command: GetObjectCommand | ListObjectsV2Command | PutObjectCommand) => {
+            if (command instanceof ListObjectsV2Command) return { Contents: [] };
+            const { Bucket, Key } = command.input;
+            const path = [Bucket, Key].join('/');
+            if (command instanceof PutObjectCommand) {
+                objects.set(path, command.input.Body as Uint8Array);
+                expect(command.input.CacheControl).toMatch(Bucket === 'private' ? /^private, no-store$/ : /^public,/);
+            }
+            const data = objects.get(path);
+            if (!data) throw Object.assign(Error('Missing'), { name: 'NoSuchKey' });
+            return { ETag: '"revision"', Body: { transformToByteArray: async () => data } };
+        });
+        vi.spyOn(S3Client.prototype, 'send').mockImplementation(send as never);
+        const scope = hosted ? 'hosted' : 'trial';
+        expect(await handler(event, context)).toMatchObject({ pending: false, units: 1 });
+        expect(await handler(event, context)).toEqual({ skipped: true });
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(objects.has('private/collector/' + scope + '/state.json.gz')).toBe(true);
+        expect(objects.has(hosted ? 'public/ski-status/manifest.json' : 'private/trial/manifest.json')).toBe(true);
+        expect([...objects.keys()].filter(key => key.endsWith('.gz')).every(key => key.startsWith('private/'))).toBe(true);
+        expect(log).toHaveBeenCalledTimes(1);
+        expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({ Scope: scope, Heartbeat: 1, CurrentReports: 1 });
+        expect(JSON.stringify(log.mock.calls)).not.toContain(areaId);
+    });
+});

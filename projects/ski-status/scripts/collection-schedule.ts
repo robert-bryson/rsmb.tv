@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { conditionsManifestSchema, reportSnapshotSchema } from '../../../src/features/ski-status/conditions.ts';
+import { sha256 } from '../../../src/features/ski-status/schemas.ts';
+import { deferredRequest, type AreaDiagnostics } from './conditions-diagnostics.ts';
 import { regionalAreas, regionalProvider } from './regional-reports.ts';
 import { japanProvider } from './japan-reports.ts';
 import { snotelProvider } from './snotel-source.ts';
@@ -18,8 +20,8 @@ const observation = reportSnapshotSchema.shape.reports.element;
 export const collectorState = z.object({
     version: z.literal(1).default(1),
     lastWindow: z.number().optional(),
-    pending: z.object({ baseHash: z.string().optional(), manifest: conditionsManifestSchema }).optional(),
-    revision: z.string().optional(),
+    manifestHash: sha256.optional(),
+    pending: z.object({ baseHash: sha256.optional(), manifest: conditionsManifestSchema, summaryAccepted: z.boolean().optional() }).optional(),
     scope: z.string().optional(),
     leaseUntil: z.number().optional(),
     slots: z.record(z.string(), z.string()).default({}),
@@ -105,6 +107,28 @@ export function scheduledSlot(provider: string, areaId: string, now: number) {
 }
 
 export const forecastEpoch = (time: number) => String(Math.floor(time / (360 * minute)));
+
+// Selection reserves a slot for all readers of one source. Unsent work and rate-limited
+// requests remain due. The HTTP policy still enforces the provider's retry deadline.
+export function releaseDeferredSlots(state: CollectorState, now: number, byArea: Record<string, AreaDiagnostics>) {
+    for (const [areaId, details] of Object.entries(byArea)) {
+        for (const [channel, poll] of Object.entries(details)) {
+            if (poll.failure !== deferredRequest && poll.failure !== 'HTTP 429') continue;
+            if (channel === 'forecast' || channel === 'summit') {
+                delete state.slots[`${channel}/${areaId}`];
+                continue;
+            }
+            // Vail has one slot for two pages. Do not re-fetch a successful sibling.
+            if (details.snow && (details.snow.poll === 'accepted' || details.terrain?.poll === 'accepted') &&
+                (channel === 'terrain' || channel === 'snow')) continue;
+            if (poll.provider === 'Open Data Hub' && channel === 'resort') {
+                delete state.slots[scheduledSlot(hubSummary, areaId, now).key];
+                if (details.terrain?.poll === 'accepted') continue;
+            }
+            delete state.slots[scheduledSlot(poll.provider, areaId, now).key];
+        }
+    }
+}
 
 export type Selection = {
     due: (provider: string, areaId: string) => boolean;

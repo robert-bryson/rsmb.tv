@@ -23,7 +23,9 @@ export const priorityResorts = {
         'brundage-mountain-resort', 'lost-trail', 'loveland-ski-area', 'mount-washington-alpine-resort', 'bear-valley-mountain-resort'],
 } as const;
 
-const hours = [8, 11, 17];
+export const coverageHours = [8, 11, 17] as const;
+export const priorityIds = Object.values(priorityResorts).flat();
+export const middayTarget = 15;
 const minute = 60_000;
 // Eight days at a five-minute cadence, plus an allowance for staggered forecast publications.
 const replayLimit = 8 * (288 + 16);
@@ -33,6 +35,17 @@ const summaries = new Set([
     ...areas.filter(target => target.provider.kind === 'resort').map(area => area.areaId),
     ...regionalReports.flatMap(group => group.areas.map(area => area.areaId)),
 ]);
+export const hostedConfigured = priorityIds.filter(id => summaries.has(id)).length;
+
+export function warnCoverage(day: string, confirmed: number) {
+    const total = priorityIds.length;
+    if (confirmed < middayTarget) {
+        console.warn(`::warning::On ${day} at 11 a.m. local time, ${confirmed}/${total} resorts had a current status. Target ${middayTarget}/${total}.`);
+    }
+    if (hostedConfigured < middayTarget) {
+        console.warn(`::warning::Only ${hostedConfigured}/${total} priority resorts have a hosted source. The target is ${middayTarget}/${total}.`);
+    }
+}
 type Read = (file: string, limit: number) => Promise<Uint8Array>;
 const resortPoll = z.object({
     poll: z.enum(['accepted', 'rejected', 'cached']), status: z.enum(Object.keys(statusLabels)).optional(),
@@ -94,7 +107,7 @@ async function publications(read: Read, earliest: number, historyStart: number) 
 
 export async function dailyCoverage(day: string, read: Read, now = Date.now(), runs: Run[] = []) {
     z.iso.date().parse(day);
-    const targets = hours.flatMap(hour => Object.entries(priorityResorts).flatMap(([pass, ids]) => ids.map(areaId => {
+    const targets = coverageHours.flatMap(hour => Object.entries(priorityResorts).flatMap(([pass, ids]) => ids.map(areaId => {
         const zone = zones.get(areaId);
         if (!zone) throw Error(`Missing priority resort or zone for ${areaId}`);
         return { areaId, pass, zone, hour, instant: cutoff(day, hour, zone) };
@@ -144,7 +157,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             reportedAt: report?.reportedAt, reportedOn: report?.reportedOn,
             lifts: report?.lifts, trails: report?.trails, snowReportedAt: report?.snowReportedAt, namedTerrain: report?.terrain?.items.length });
     }
-    const windows = hours.map(hour => {
+    const windows = coverageHours.map(hour => {
         const rows = samples.filter(row => row.hour === hour);
         const current = rows.filter(row => row.status !== 'unknown');
         const skiing = current.filter(row => isSkiingStatus(row.status)).length;
@@ -154,7 +167,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             failedPolls: matched.length ? matched.filter(row => row.poll === 'rejected').length : null,
             byPass: Object.fromEntries(Object.keys(priorityResorts).map(pass => [pass, current.filter(row => row.pass === pass).length])) };
     });
-    const changes = Object.values(priorityResorts).flat().flatMap(areaId => {
+    const changes = priorityIds.flatMap(areaId => {
         const [morning, midday, evening] = samples.filter(row => row.areaId === areaId);
         if (midday.state === 'gap') return [];
         const late = midday.status === 'unknown' && evening.status !== 'unknown';
@@ -162,5 +175,5 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             (midday.status !== 'unknown' && evening.state !== 'gap' && evening.status === 'unknown');
         return late || withdrawn ? [{ areaId, late, withdrawn }] : [];
     });
-    return { day, target: 15, windows, changes, samples };
+    return { day, target: middayTarget, hostedConfigured, windows, changes, samples };
 }

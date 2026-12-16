@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { withConditionsResponse } from './conditions-http.ts';
-import { coverageDiagnostics, dailyCoverage, latestCompletedDay } from './daily-coverage.ts';
+import { coverageDiagnostics, dailyCoverage, latestCompletedDay, warnCoverage } from './daily-coverage.ts';
 
 type MonitorOptions = { date?: string; directory?: string; diagnostics?: string; output?: string; summary?: string };
 type Coverage = Awaited<ReturnType<typeof dailyCoverage>>;
@@ -62,7 +62,7 @@ async function writeSummary(path: string, result: Coverage) {
             return `| ${areaId} | ${states.join(' | ')} |`;
         }), '',
     ].join('\n'));
-    if (midday.current < result.target) console.warn(`::warning::At 11 a.m. local time, ${midday.current}/30 resorts had a current status. Target ${result.target}/30.`);
+    warnCoverage(result.day, midday.current);
     if (!joined) console.warn('::warning::No matching per-resort diagnostics. Poll failures are unknown.');
 }
 

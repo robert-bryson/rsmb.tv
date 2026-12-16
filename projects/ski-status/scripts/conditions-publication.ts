@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isStationOnlyReport,
-    mergeResortReports, reportAgeHours, reportSnapshotSchema, skiDayStatus, withSnowStation,
+    mergeResortReports, mergeSnowStations, reportAgeHours, reportSnapshotSchema, skiDayStatus, withSnowStation,
     type BaseForecast, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
@@ -10,7 +10,7 @@ import {
     failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
 import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
-import { forecastEpoch, type Selection } from './collection-schedule.ts';
+import { forecastEpoch, type CollectorState, type Selection } from './collection-schedule.ts';
 import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
 import { revalidate } from './request-policy.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
@@ -21,6 +21,7 @@ type PollCounts = { attempted: number; accepted: number; rejected: number; chang
 export type ReportProvider = { name: string; kind: 'resort' | 'station' | 'observations' };
 export type ConditionsRun = {
     checkedAt: string;
+    forecastsCheckedAt?: string;
     byArea: Record<string, AreaDiagnostics>;
     reports: Record<string, PollCounts>;
     resortReportPolls: Pick<PollCounts, 'attempted' | 'accepted'>;
@@ -243,6 +244,26 @@ const reportFields: (keyof ResortReport)[] = [
     'snowByLocation', 'forecastDays',
 ];
 
+// A writer switch or manual rollback invalidates the private inputs to that publication.
+// Rebuild them from the verified snapshot. Keep request budgets and access suspensions.
+function alignObservations(state: CollectorState, baseHash: string | undefined, sameCatalog: boolean) {
+    const replaced = state.manifestHash !== baseHash;
+    if (replaced || !sameCatalog) {
+        // An old claim cannot prove that a restored manifest includes the forecast.
+        for (const key of Object.keys(state.slots)) {
+            if (/^(forecast|summit)\//.test(key)) delete state.slots[key];
+        }
+    }
+    if (!replaced) return false;
+    state.manifestHash = baseHash;
+    state.observations = {};
+    for (const entry of Object.values(state.http.endpoints)) {
+        delete entry.etag;
+        delete entry.modified;
+    }
+    return true;
+}
+
 export async function publishConditions<T extends PilotArea, F extends PilotArea>(store: ConditionsStore, {
     areas, forecastAreas, summitForecastAreas = [], catalogRevision, refreshForecasts, fetchReport, fetchForecasts, stationReports, regionalReports = [],
     selection, hosted = false, privateHistory = false,
@@ -266,6 +287,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     if (selection && ((previous?.reports && !oldReports) || (previous?.forecasts && !oldForecasts))) {
         throw Error('Cannot perform a partial refresh with an invalid prior snapshot');
     }
+    const sameCatalog = previous?.catalogRevision === catalogRevision;
+    const replaced = selection && alignObservations(selection.state, baseHash, sameCatalog);
     const storedReports = oldReports?.data.reports ?? [];
     const eligible = hosted ? hostedRows(storedReports) : storedReports;
     const observations = selection?.state.observations;
@@ -285,14 +308,16 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const previousForecasts = oldForecasts?.data.forecasts ?? [];
     const previousSummits = oldForecasts?.data.summits ?? [];
     const collectionStartedAt = now();
-    const sameCatalog = previous?.catalogRevision === catalogRevision;
     const needsForecast = (prior: BaseForecast | undefined) => refreshForecasts || !prior || !isCurrentForecast(prior, collectionStartedAt)
         || collectionStartedAt - Date.parse(prior.retrievedAt) > skiForecastMaxRefreshAgeMinutes * 60_000;
-    if (sameCatalog && selection?.reuseCurrentForecasts) {
+    if (sameCatalog && selection && (replaced || selection.reuseCurrentForecasts)) {
         for (const [level, rows] of [['forecast', previousForecasts], ['summit', previousSummits]] as const) {
             for (const row of rows) {
                 const key = `${level}/${row.areaId}`;
-                if (!needsForecast(row)) selection.state.slots[key] ??= forecastEpoch(collectionStartedAt);
+                if (!needsForecast(row)) {
+                    const at = selection.reuseCurrentForecasts ? collectionStartedAt : Date.parse(row.retrievedAt);
+                    selection.state.slots[key] ??= forecastEpoch(at);
+                }
             }
         }
     }
@@ -427,15 +452,17 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const counts = reportsByProvider.get(stationReports.provider) ?? pollCounts();
         const stationRows = new Map(stations.rows.map(station => [station.areaId, station]));
         for (const areaId of stationReports.areaIds) {
-            const cacheKey = `station/${areaId}`;
-            const station = stationRows.get(areaId) ?? observations?.[cacheKey];
-            if (station && observations) observations[cacheKey] = station;
-            const prior = currentReportsByArea.get(areaId);
-            const next = station ? withSnowStation(prior, station) : prior;
+            const station = stationRows.get(areaId);
             const stationReading = (report?: ResortReport) => report?.snowByLocation?.find(row => station
                 ? row.source?.url === station.source.url : row.source?.name === stationReports.provider);
-            const previousReading = stationReading(prior);
-            const reading = stationReading(next);
+            // The direct cache omits supplemental observations. Compare the incoming
+            // station against its last published sample, even on a report-only tick.
+            const stored = previousByArea.get(areaId);
+            const previousReading = stationReading(stored);
+            const current = currentReportsByArea.get(areaId);
+            const prior = current && previousReading ? mergeSnowStations(current, [previousReading]) : current;
+            const next = station ? withSnowStation(prior, station) : prior;
+            const reading = retainObservation(previousReading, stationReading(next));
             const poll = stations.polls.get(areaId);
             countPoll(counts, poll, reading, previousReading, false);
             (byArea[areaId] ??= {}).station = {
@@ -500,15 +527,17 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     });
     if (selection && reportsBody && manifest.reports) await writeOverview(store, manifest.reports, reportsData);
     const manifestBody = serialize(manifest, maxConditionsManifestBytes);
+    const summaryAccepted = Boolean(run.resortReportPolls.accepted || journal?.pending?.summaryAccepted);
     if (journal && active?.catalogRevision !== catalogRevision &&
-        (!manifest.reports || !reportRows.length || !manifest.forecasts ||
+        (!summaryAccepted || !manifest.reports || !reportRows.length || !manifest.forecasts ||
             forecastCoverage(baseRows, forecastScope(forecastAreas), observedAt).failure)) {
-        journal.pending = { baseHash, manifest };
+        journal.pending = { baseHash, manifest, summaryAccepted };
         return { manifest, coverage, received, run, reports: reportsData.reports };
     }
     const historyPrefix = `history/${updatedAt.slice(0, 10)}/${updatedAt.replaceAll(':', '-')}`;
     if (!privateHistory && !hosted) await writeVersion(store, historyPrefix, serialize({ ...manifest, received, run }));
     await store.commit(manifestBody, previousObject);
+    if (selection) selection.state.manifestHash = digest(manifestBody);
     if (journal) journal.pending = undefined;
     return { manifest, coverage, received, run, reports: reportsData.reports };
 }

@@ -1,11 +1,10 @@
 import { z } from 'zod';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { decodeConditionsText, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import regions from '../data/conditions/regional-reports.json' with { type: 'json' };
 import { ProviderResponseError } from './conditions-diagnostics.ts';
-import { withConditionsResponse } from './conditions-http.ts';
+import { readConditionsPage } from './conditions-http.ts';
 
 export const regionalProvider = 'OnTheSnow';
 const americanSite = new Set(['US', 'CA', 'JP', 'AU', 'NZ', 'CL']);
@@ -74,13 +73,8 @@ function readTable(html: string, regionId: number) {
 }
 
 async function fetchTable({ url, regionId }: Target) {
-    return withConditionsResponse(url, {
-        accept: 'text/html', 'accept-language': 'en',
-        'user-agent': 'rsmb.tv-ski-status/1.0 (+https://www.rsmb.tv/projects/ski-status/map)',
-    }, async response => {
-        const html = decodeConditionsText(await readConditionsBytes(response, 3 * 1024 * 1024, regionalProvider));
-        return { rows: readTable(html, regionId), retrievedAt: new Date().toISOString() };
-    });
+    return readConditionsPage(url, regionalProvider, 3 * 1024 * 1024, html =>
+        ({ rows: readTable(html, regionId), retrievedAt: new Date().toISOString() }), 'en');
 }
 
 function operatingStatus({ status, lifts, runs, km }: z.infer<typeof resortRow>): ResortReport['status'] {
