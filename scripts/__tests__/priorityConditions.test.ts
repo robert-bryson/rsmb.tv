@@ -30,6 +30,8 @@ describe('priority resort reports', () => {
     });
 
     it('uses a dated Fernie bulletin without inferring current lift service', () => {
+        expect(report({ editor: 'December 15 - Open for skiing today!' }).status).toBe('limited');
+        expect(report({ editor: 'December 15 - Closed today.', resortOpenFlag: 'Closed', liftsOperating: '0', runsOpen: '0' }).status).toBe('unknown');
         const row = report();
         expect(row).toMatchObject({ status: 'limited', lifts: { open: 3 }, trails: { open: 13 },
             reportedAt: '2026-12-15T17:49:36.000Z', baseCm: 66, snowfallCm: 0, snowfallHours: 24 });

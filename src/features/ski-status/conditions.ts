@@ -237,7 +237,7 @@ function reportOrderTime(report: ResortReport) {
 
 // A complete, timed inventory can withdraw earlier service even if an unknown state
 // prevents the operator from giving an exact count. A missing count alone cannot.
-function withdrawsService(report: ResortReport) {
+export function withdrawsService(report: ResortReport) {
     if (report.lifts?.open === 0 || report.trails?.open === 0) return true;
     return (['lift', 'trail'] as const).some(kind => {
         const counts = kind === 'lift' ? report.lifts : report.trails;

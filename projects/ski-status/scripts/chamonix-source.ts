@@ -1,3 +1,4 @@
+import { chamonixAreas } from '../../../shared/skiReportOrigin.ts';
 import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
@@ -5,13 +6,7 @@ import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { nextDataLines, readConditionsPage } from './conditions-http.ts';
 
-// The Brévent sector can establish limited skiing, never a full-area total or closure.
-export const chamonixAreas = [
-    { areaId: 'balme-vallorcine', sector: '984', name: 'Domaine de Balme' },
-    { areaId: 'grands-montets', sector: '990', name: 'Grands Montets' },
-    { areaId: 'brevent-flegere', sector: '981', name: 'Brévent' },
-    { areaId: 'les-houches', sector: '81', name: 'Les Houches' },
-] as const;
+export { chamonixAreas };
 type Area = typeof chamonixAreas[number];
 const ref = z.string().regex(/^\$[0-9a-f]+$/);
 const root = z.object({ sectors: ref, availability: ref, generatedAt: z.iso.datetime({ local: true }) });

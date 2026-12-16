@@ -12,6 +12,7 @@ import {
 import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
 import { forecastEpoch, pollSchedule, type CollectorState, type Selection } from './collection-schedule.ts';
 import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
+import { observationProvider, sourceObservation } from './provider-dependency.ts';
 import { revalidate } from './request-policy.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
 
@@ -124,11 +125,11 @@ export function evidence(row: unknown) {
     });
 }
 
-function retainObservation<T>(prior: T | undefined, next: T): T {
+export function retainObservation<T>(prior: T | undefined, next: T): T {
     return prior && prior !== next && evidence(prior) === evidence(next) ? prior : next;
 }
 
-function retainReport(prior: ResortReport | undefined, next: ResortReport | undefined, now: number,
+export function retainReport(prior: ResortReport | undefined, next: ResortReport | undefined, now: number,
     kind: ReportProvider['kind'], separateTerrain: boolean) {
     if (!prior || !next || prior === next) return { summary: next, row: next };
     // Association readers distinguish a validated non-operating group or
@@ -270,6 +271,7 @@ function alignObservations(state: CollectorState, baseHash: string | undefined, 
     if (!replaced) return false;
     state.manifestHash = baseHash;
     state.observations = {};
+    state.primaryProviders = {};
     state.disputedAt = {};
     state.nordic = {};
     for (const entry of Object.values(state.http.endpoints)) {
@@ -317,7 +319,28 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         regionalProviders.has(row.source.name) ? independentObservations(row) : [row]);
     const directByArea = new Map(directReports.map(report => [report.areaId, report]));
     for (const area of areas) {
-        const cached = observations?.[`direct/${area.areaId}`];
+        if (!selection) continue;
+        const { state } = selection;
+        const id = area.areaId;
+        const provider = reportProvider(area).name;
+        const legacy = 'direct/' + id;
+        const old = state.observations[legacy];
+        // Migrate only the original reader. Leave unmatched observations and their
+        // disputes intact until that reader returns. Do not trust a restored snapshot
+        // as the new provider's HTTP validator or fallback.
+        if (old?.areaId === id && observationProvider(old) === provider) {
+            const key = provider + '/' + id;
+            if (!state.observations[key]) {
+                state.observations[key] = old;
+                if (state.disputedAt[legacy] !== undefined) state.disputedAt[key] = state.disputedAt[legacy];
+            }
+            delete state.observations[legacy];
+            delete state.disputedAt[legacy];
+        }
+        const snapshot = directByArea.get(id);
+        if (snapshot && !isStationOnlyReport(snapshot) && observationProvider(snapshot) !== provider) directByArea.delete(id);
+        state.primaryProviders[id] = provider;
+        const cached = sourceObservation(state.observations, provider, id);
         if (cached) directByArea.set(area.areaId, cached);
     }
     const previousForecasts = oldForecasts?.data.forecasts ?? [];
@@ -389,7 +412,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const details: AreaDiagnostics = byArea[area.areaId] = {};
         const failure = reports.reasons.get(area.areaId);
         const prior = directByArea.get(area.areaId);
-        const cacheKey = 'direct/' + area.areaId;
+        const cacheKey = name + '/' + area.areaId;
         const incoming = currentReportsByArea.get(area.areaId);
         const { summary, row } = retainReport(prior, incoming, observedAt, kind, Boolean(parts && !parts.snow));
         if (row) {

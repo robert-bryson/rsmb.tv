@@ -11,7 +11,7 @@ import { fetchOpenDataHubReport, pilotAreas } from './conditions-sources.ts';
 import { fernieId, fetchFernieReport } from './fernie-source.ts';
 import { collectJapanReports, japanAreas, japanProvider } from './japan-reports.ts';
 import { fetchLakeLouiseReport, lakeLouiseBase } from './lake-louise-source.ts';
-import { fetchOperatorSnowReport, operatorSnowAreas, sharedSectorReports } from './operator-snow-source.ts';
+import { fetchOperatorSnowReport, operatorSnowAreas, sharedSectorReports, type InspectPage } from './operator-snow-source.ts';
 import { collectRegionalReports, partnerGroup, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { fetchReportPalReport, reportPalAreas } from './report-pal-source.ts';
 import { fetchSkiBig3Report, skiBig3Areas } from './ski-big3-source.ts';
@@ -40,6 +40,7 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
 export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' | 'hosted' = 'hosted',
     due: Selection['due'] = () => true,
     environment: NodeJS.ProcessEnv = process.env,
+    inspect?: InspectPage,
 ) {
     const hosted = scope === 'hosted' || scope === 'release';
     const rockiesPilot = scope === 'rockies';
@@ -47,7 +48,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
     const louise = resort(lakeLouiseBase.areaId, 'Lake Louise', () => fetchLakeLouiseReport());
     const rockies = skiBig3Areas.filter(area => rockiesPilot || area.areaId === 'banff-sunshine')
         .map(area => resort(area.areaId, 'SkiBig3', () => fetchSkiBig3Report(area)));
-    const fetchSector = sharedSectorReports();
+    const fetchSector = sharedSectorReports(inspect);
     const areas = rockiesPilot ? [
         louise, ...rockies,
     ] : [
@@ -75,7 +76,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
             fetch: () => fetchSector(area, ...operatorSettings(area.areaId)),
         } : {
             areaId: area.areaId, provider: { name: 'Operator pages', kind: 'snowOnly' in area ? 'observations' : 'resort' },
-            fetch: () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId)),
+            fetch: () => fetchOperatorSnowReport(area, ...operatorSettings(area.areaId), inspect),
         }),
     ];
     const regions = hosted ? [] : regionalAreas.filter(included);

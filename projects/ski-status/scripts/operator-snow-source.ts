@@ -1,3 +1,4 @@
+import { operatingPages } from '../../../shared/skiReportOrigin.ts';
 import { createRequire } from 'node:module';
 import { hasSnowDepth, reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
@@ -9,22 +10,22 @@ const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
     JSDOM: new (html: string) => { window: { document: Document; close: () => void } };
 };
 
+export type InspectPage = (id: string, document: Document, retrievedAt: string) => void;
+
+export function withOperatorDocument<T>(html: string, read: (document: Document) => T) {
+    const { window } = new JSDOM(html);
+    try {
+        return read(window.document);
+    } finally {
+        window.close();
+    }
+}
+
 export const operatorSnowAreas = [
-    { areaId: 'big-white-ski-resort', name: 'Big White Ski Resort' },
+    ...operatingPages,
     { areaId: 'castle-mountain-resort', name: 'Castle Mountain Resort', snowOnly: true },
-    { areaId: 'lost-trail', name: 'Lost Trail Ski Area' },
-    { areaId: 'montana-snowbowl', name: 'Montana Snowbowl' },
     // Stop on all writers, including those with no prior HTTP state. Keep the parser for offline verification.
     { areaId: 'brundage-mountain-resort', name: 'Brundage Mountain Resort', suspended: 'HTTP 403' },
-    { areaId: 'jay-peak-resort', name: 'Jay Peak Resort', sourceUrl: 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' },
-    { areaId: 'red-lodge-mountain', name: 'Red Lodge Mountain' },
-    { areaId: 'mount-washington-alpine-resort', name: 'Mount Washington Alpine Resort' },
-    { areaId: '49-north-mountain-resort', name: '49° North Mountain Resort' },
-    { areaId: 'verbier', name: 'Verbier 4Vallées', sector: 'Verbier' },
-    { areaId: 'la-tzoumaz', name: 'La Tzoumaz 4Vallées', sector: 'La Tzoumaz' },
-    { areaId: 'great-glen-trails-outdoor-center', name: 'Great Glen Trails' },
-    { areaId: 'garnet-hill-xc', name: 'Garnet Hill' },
-    { areaId: 'loveland-ski-area', name: 'Loveland Ski Area' },
 ] as const;
 type OperatorArea = typeof operatorSnowAreas[number];
 type Observation = Pick<ResortReport, 'baseCm' | 'snowfallCm' | 'snowLocation' | 'snowfallLocation' | 'snowByLocation' | 'lifts' | 'trails' | 'acres' | 'status' | 'terrain'>;
@@ -52,7 +53,7 @@ function inches(value: string) {
     return max === undefined ? min : [min, max] as [number, number];
 }
 
-function localClock(value: string, timeZone: string, allowsMixedClock = false) {
+export function localClock(value: string, timeZone: string, allowsMixedClock = false) {
     const match = /^(\w+) (\d{1,2})(?:st|nd|rd|th)?, (\d{4}) (\d{1,2}):([0-5]\d) ([ap]m)$/i.exec(value);
     if (!match) return;
     const month = months.findIndex(item => item.toLowerCase() === match[1].toLowerCase()) + 1;
@@ -420,7 +421,7 @@ function loveland(document: Document, timeZone: string): DatedObservation {
 
 // This page also lists facilities in other villages. A valley total cannot
 // establish service in any one of them. Exclude the village transport gondola.
-function fourVallees(document: Document, zone: string, sector: string): DatedObservation {
+export function fourVallees(document: Document, zone: string, sector: string, pair?: { lift: string; trail: string }): DatedObservation {
     function section(title: string, lift: boolean) {
         const header = only(selectAll(document, 'h2.facility-item__title').filter(el => clean(el) === title));
         const panel = header?.closest('button')?.nextElementSibling;
@@ -428,7 +429,9 @@ function fourVallees(document: Document, zone: string, sector: string): DatedObs
         const match = /^Mise à jour (\d\d)\.(\d\d)\.(\d{4}) (\d\d:\d\d)$/.exec(clean(only(selectAll(panel, '.text-grey.text-end.small'))));
         const time = match && drivingLocalTime(`${match[3]}-${match[2]}-${match[1]}T${match[4]}`, zone);
         if (!time) throw Error('Invalid 4 Vallées report time');
-        const rows = selectAll(panel, 'section.facility-item');
+        const rows = selectAll(panel, 'section.facility-item').filter(el => !pair ||
+            clean(only(selectAll(el, 'h3.facility-item__title'))).normalize('NFC') === (lift ? pair.lift : pair.trail));
+        if (pair && rows.length !== 1) throw Error('Missing or duplicate 4 Vallées facility');
         if (!rows.length) throw Error('Missing 4 Vallées facilities');
         const items: NonNullable<ResortReport['terrain']>['items'] = [];
         let active = false;
@@ -438,7 +441,9 @@ function fourVallees(document: Document, zone: string, sector: string): DatedObs
             const name = clean(only(selectAll(el, 'h3.facility-item__title'))).normalize('NFC');
             if (lift && /^Le Châble\s*[-–]\s*Verbier$/iu.test(name)) continue;
             const kind = clean(el.querySelector('.facility-item__subtitle'));
-            if (text === 'ouvert' && (!lift || /^(?:Télésiège|Téléski|Télémixte)\b/u.test(kind))) active = true;
+            const skiFacility = lift ? /^(?:Télésiège|Téléski|Télémixte)\b/u.test(kind) :
+                !pair || /^(?:Bleue|Rouge|Noire)$/u.test(kind);
+            if (text === 'ouvert' && skiFacility) active = true;
             if (!lift || !name || !kind) continue;
             const status = text === 'ouvert' ? 'open' : text === 'fermé' ? 'closed' : 'unknown';
             items.push({ id: 'lift:' + name, name, kind: 'lift', liftType: kind, area: sector, updatedAt: time, status });
@@ -508,11 +513,11 @@ const parsers: Record<Exclude<OperatorArea, { sector: string }>['areaId'], (docu
     'mount-washington-alpine-resort': mountWashington, '49-north-mountain-resort': fortyNineNorth,
 };
 
-export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZone: string, url: string, retrievedAt: string) {
-    const { window } = new JSDOM(html);
-    try {
-        const parsed = 'sector' in area ? fourVallees(window.document, timeZone, area.sector)
-            : parsers[area.areaId](window.document, timeZone, retrievedAt);
+export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZone: string, url: string, retrievedAt: string, inspect?: InspectPage) {
+    return withOperatorDocument(html, document => {
+        inspect?.(area.areaId, document, retrievedAt);
+        const parsed = 'sector' in area ? fourVallees(document, timeZone, area.sector)
+            : parsers[area.areaId](document, timeZone, retrievedAt);
         const { observation, snowReportedAt } = parsed;
         const reportedAt = parsed.reportedAt ?? undefined;
         const reportedOn = parsed.reportedOn ?? (reportedAt && localSkiDate(Date.parse(reportedAt), timeZone));
@@ -532,26 +537,25 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
             terrain: observation.terrain && { ...observation.terrain, source, retrievedAt },
         }] }).reports[0];
         return parsed.nordic ? { ...report, nordic: parsed.nordic } : report;
-    } finally {
-        window.close();
-    }
+    });
 }
 
 // Both areas use the same operator page. A malformed panel must not discard its sibling.
-export function sharedSectorReports() {
+export function sharedSectorReports(inspect?: InspectPage) {
     const pages = new Map<string, Promise<{ html: string; retrievedAt: string }>>();
     return async (area: Extract<OperatorArea, { sector: string }>, zone: string, url: string) => {
-        const page = pages.get(url) ?? readConditionsPage(url, '4 Vallées', 1024 * 1024, html =>
+        const cached = pages.get(url);
+        const page = cached ?? readConditionsPage(url, '4 Vallées', 1024 * 1024, html =>
             ({ html, retrievedAt: new Date().toISOString() }), 'fr');
         pages.set(url, page);
         const { html, retrievedAt } = await page;
-        return parseOperatorSnowReport(html, area, zone, url, retrievedAt);
+        return parseOperatorSnowReport(html, area, zone, url, retrievedAt, cached ? undefined : inspect);
     };
 }
 
-export async function fetchOperatorSnowReport(area: OperatorArea, timeZone: string, url: string) {
+export async function fetchOperatorSnowReport(area: OperatorArea, timeZone: string, url: string, inspect?: InspectPage) {
     if ('suspended' in area) throw Error(`Operator collection suspended for ${area.name} (${area.suspended})`);
-    const reportUrl = 'sourceUrl' in area ? area.sourceUrl : url;
+    const reportUrl = area.areaId === 'jay-peak-resort' ? 'https://digital.jaypeakresort.com/conditions/snow-report/snow-report/' : url;
     return readConditionsPage(reportUrl, area.name, 1024 * 1024, html =>
-        parseOperatorSnowReport(html, area, timeZone, reportUrl, new Date().toISOString()));
+        parseOperatorSnowReport(html, area, timeZone, reportUrl, new Date().toISOString(), inspect));
 }

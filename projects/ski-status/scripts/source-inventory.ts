@@ -3,10 +3,14 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
+import { chamonixAreas, reportOrigin } from '../../../shared/skiReportOrigin.ts';
 import { coverageAreas, priorityIds } from './coverage-registry.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
+import { operatorCandidates } from './operator-candidates.ts';
 import { operatorSnowAreas } from './operator-snow-source.ts';
+import { providerFamily } from './provider-dependency.ts';
 import { regionalAreas } from './regional-reports.ts';
+import { reportPalAreas } from './report-pal-source.ts';
 
 const suspensions = new Map<string, string>(operatorSnowAreas.flatMap(row =>
     'suspended' in row ? [[row.areaId, row.suspended] as const] : []));
@@ -19,8 +23,61 @@ const requirements = {
     access: 'Dated area access bulletin or restriction',
 };
 
+type InventoryArea = typeof coverageAreas[number];
+
+function reportClocks({ areaId, service }: InventoryArea, adapter: string): { status: string; lifts?: string } {
+    switch (adapter) {
+        case 'Report Pal':
+            return reportPalAreas.find(row => row.areaId === areaId)?.clock === 'inventory'
+                ? { status: 'oldest feed, lift and trail time', lifts: 'inventory' } : { status: 'feed time' };
+        case 'Open Data Hub': return { status: 'report update', lifts: 'per lift' };
+        case 'Chamonix': return { status: 'lift and trail times', lifts: 'per lift' };
+        case '4 Vallées': return { status: 'lift and trail times', lifts: 'sector panel' };
+        case 'Fernie': return { status: 'daily file', lifts: 'lift file' };
+        case 'Lake Louise': return { status: 'local date' };
+        case 'Operator pages':
+            if (service === 'nordic') return { status: 'local date' };
+            if (['jay-peak-resort', 'mount-washington-alpine-resort', 'montana-snowbowl'].includes(areaId)) {
+                return { status: 'dated report', lifts: 'dispatch' };
+            }
+    }
+    return { status: 'dated report' };
+}
+
+function profile(area: InventoryArea, adapter: string) {
+    const { areaId, hosted, zone, service } = area;
+    const { kind, publisher } = reportOrigin(areaId, adapter);
+    const sector = kind === 'operator' && [...chamonixAreas, ...operatorSnowAreas].find(row => row.areaId === areaId);
+    const family = kind === 'unknown' ? 'Unknown' : providerFamily(adapter, publisher);
+    return { adapter, kind, publisher, family, delivery: kind === 'operator' ? 'operator site' : adapter,
+        areaId, service, zone, sector: sector && 'sector' in sector ? sector.sector : areaId,
+        personal: area.personal.includes(adapter), hosted: hosted.includes(adapter),
+        clocks: reportClocks(area, adapter) };
+}
+
+function supplements({ areas, stationReports }: ReturnType<typeof conditionsReportSources>) {
+    const feeds = areas.flatMap(({ areaId, provider }) => {
+        if (provider.kind !== 'observations' && provider.kind !== 'station') return [];
+        const snow = provider.name !== 'Open Data Hub' ? 'measurement time' : undefined;
+        const terrain = provider.name === 'Open Data Hub' ? 'per item' : provider.name === 'Operator pages' ||
+            provider.kind === 'station' ? undefined : 'undated inventory';
+        return [{ areaId, adapter: provider.name, snow, terrain }];
+    });
+    if (stationReports) {
+        for (const areaId of stationReports.areaIds) {
+            feeds.push({ areaId, adapter: stationReports.provider, snow: 'measurement time', terrain: undefined });
+        }
+    }
+    return feeds;
+}
+
 export function sourceInventory() {
-    const direct = new Set(conditionsReportSources('local').areas.filter(area => area.provider.kind === 'resort').map(area => area.areaId));
+    const local = conditionsReportSources('local', undefined, {});
+    const primaries = local.areas.filter(area => area.provider.kind === 'resort');
+    const direct = new Set(primaries.filter(({ areaId, provider }) => reportOrigin(areaId, provider.name).kind === 'operator')
+        .map(area => area.areaId));
+    const personalFeeds = supplements(local);
+    const hostedFeeds = supplements(conditionsReportSources('hosted', undefined, {}));
     const shared = new Map<string, string[]>();
     for (const { areaId, service, personal, reportUrl } of coverageAreas) {
         if (personal.length || service !== 'downhill' || !reportUrl) continue;
@@ -32,10 +89,16 @@ export function sourceInventory() {
         const partnerId = regionalIds.get(areaId);
         const eligible = partnerId && !isLinkOnlyReport(area) && !hosted.length;
         const count = reportUrl && shared.get(new URL(reportUrl).hostname)?.length;
-        const next = suspensions.has(areaId) ? 'keep suspended' : direct.has(areaId) ? 'measure reliability'
+        const candidate = operatorCandidates.find(row => row.areaId === areaId);
+        const next = suspensions.has(areaId) ? 'keep suspended' : candidate ? 'review private trial' : direct.has(areaId) ? 'measure reliability'
             : service !== 'downhill' ? 'check activity report'
             : !reportUrl ? 'find report' : count && count > 1 ? 'check shared site' : 'check operator';
-        return { ...area, direct: direct.has(areaId), next, suspended: suspensions.get(areaId), evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
+        const sources = [...new Set([...area.personal, ...hosted])].map(name => profile(area, name));
+        const observations = personalFeeds.filter(feed => feed.areaId === areaId).map(feed => ({
+            ...feed, zone: area.zone, personal: true, hosted: hostedFeeds.some(row => row.areaId === areaId && row.adapter === feed.adapter),
+        }));
+        return { ...area, sources, observations, candidate, direct: direct.has(areaId), next, suspended: suspensions.get(areaId),
+            evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
     });
     function counts(group: typeof rows) {
         return { total: group.length, personal: group.filter(r => r.personal.length).length,
@@ -52,7 +115,12 @@ export function sourceInventory() {
         .sort((a, b) => Number(Boolean(b.pass)) - Number(Boolean(a.pass)) || Number(Boolean(a.hosted.length)) - Number(Boolean(b.hosted.length)) ||
             Number(Boolean(a.personal.length)) - Number(Boolean(b.personal.length)) || a.areaId.localeCompare(b.areaId))
         .map(row => row.areaId);
-    return { summary, goals, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
+    const origins = { operator: direct.size, platforms: primaries.filter(a => reportOrigin(a.areaId, a.provider.name).kind === 'platform').length,
+        hostedOperator: rows.filter(row => row.sources.some(source => source.kind === 'operator' && source.hosted)).length };
+    const trials = operatorCandidates.map(area => ({ areaId: area.areaId, provider: area.family, clock: area.clock,
+        request: 'reuse' in area ? 'reuse ' + area.reuse : area.family === 'Kicking Horse' ? 'two files' : 'shared page',
+        coverage: rows.find(row => row.areaId === area.areaId)!.personal.length ? 'backup' : 'new' }));
+    return { summary, goals, origins, trials, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -62,6 +130,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     if (values.json) console.log(JSON.stringify(result, null, 2));
     else {
         console.table(result.summary);
+        console.log('Operating sources by delivery', result.origins);
+        console.log('Private candidates excluded from configured totals');
+        console.table(result.trials);
         const { personal, hosted, partnerCandidates } = result.summary.catalog;
         console.log(`Configured sources against the expansion goals: ${personal}/${result.goals.personal} personal, ${hosted}/${result.goals.hosted} hosted.`);
         console.log(`After verification, the partner candidates could bring hosted coverage to ${hosted + partnerCandidates} areas.`);

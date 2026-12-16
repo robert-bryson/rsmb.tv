@@ -8,6 +8,7 @@ import { deferredRequest, nordicEvidence, type AreaDiagnostics } from './conditi
 import { associationNames } from './association-reports.ts';
 import { partnerProvider, regionalAreas, regionalProvider } from './regional-reports.ts';
 import { japanProvider } from './japan-reports.ts';
+import { sourceObservation } from './provider-dependency.ts';
 import { snotelProvider } from './snotel-source.ts';
 import { forecastMinuteLimit, requestState } from './request-policy.ts';
 
@@ -35,6 +36,7 @@ export const collectorState = z.object({
         day: z.iso.date(), time: z.int().min(0).max(1439),
     })).max(8)).default({}),
     observations: z.record(z.string(), observation).default({}),
+    primaryProviders: z.record(z.string(), z.string()).default({}),
     disputedAt: z.record(z.string(), z.int()).default({}),
     checks: z.record(z.string(), z.object({
         attempted: z.number(), succeeded: z.number().optional(), changed: z.number().optional(),
@@ -43,6 +45,11 @@ export const collectorState = z.object({
     http: requestState.prefault({}),
 });
 export type CollectorState = z.infer<typeof collectorState>;
+
+// Prior journals stored the primary under "direct", including association and platform reports.
+export function primaryObservation(state: CollectorState, id: string) {
+    return state.observations[(state.primaryProviders[id] ?? 'direct') + '/' + id];
+}
 
 const clocks = new Map<string, Intl.DateTimeFormat>();
 function localClock(now: number, zone: string) {
@@ -59,6 +66,13 @@ function localSlot(day: string, time: number, slots: number[]) {
     const start = slots.filter(value => value <= time).at(-1);
     if (start !== undefined) return `${day}/${start}`;
     return `${new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)}/${slots.at(-1)}`;
+}
+
+// Cold starts must not spend today's trial budget on yesterday's final window.
+export function operatorTrialSlot(now: number, zone: string) {
+    const { day, time } = localClock(now, zone);
+    const slots = [460, 555, 640, 990];
+    if (time >= slots[0]) return localSlot(day, time, slots);
 }
 
 // Anchor quiet and active intervals separately to avoid extra polls at both boundaries.
@@ -90,7 +104,7 @@ export function rememberMorning(state: CollectorState, provider: string, areaId:
     if (!adaptive.has(provider)) return;
     const zone = zones.get(areaId);
     const key = morningKey(provider, areaId);
-    const row = state.observations[provider === regionalProvider ? key : 'direct/' + areaId];
+    const row = sourceObservation(state.observations, provider, areaId);
     if (!zone || !row?.reportedAt || skiDayStatus(row, now, zone) === 'unknown') return;
     const stamp = localClock(Date.parse(row.reportedAt), zone);
     if (stamp.time < 240 || stamp.time > 630) return;
@@ -190,7 +204,7 @@ function regionalSlot(state: CollectorState, page: string, slot: string, now: nu
         const check = state.checks[key + '/operations'];
         if (!row?.reportedAt || row.status === 'unknown' || !check?.succeeded || check.failures) return false;
         const age = (now - check.succeeded) / minute;
-        if (age < 60 || age > 150 || skiDayStatus(state.observations['direct/' + id], now) !== 'unknown') return false;
+        if (age < 60 || age > 150 || skiDayStatus(primaryObservation(state, id), now) !== 'unknown') return false;
         const zone = zones.get(id)!;
         const local = localClock(now, zone);
         if (tomorrowSkiDate(Date.parse(row.reportedAt), zone) !== local.day) return false;
@@ -261,7 +275,7 @@ export function selectWork(state: CollectorState, now: number, phase: 'reports' 
             const { key, slot: base } = scheduledSlot(provider, areaId, now, state);
             if (decisions.has(key)) return decisions.get(key)!;
             const slot = provider === regionalProvider ? regionalSlot(state, key, base, now) : base;
-            const previous = state.observations['direct/' + areaId];
+            const previous = sourceObservation(state.observations, provider, areaId);
             if (previous?.status === 'season-closed' && provider !== regionalProvider && provider !== japanProvider && provider !== partnerProvider &&
                 provider !== snotelProvider.name && provider !== hubSummary && !associationNames.has(provider) && provider !== '4 Vallées') {
                 const zone = zones.get(areaId)!;

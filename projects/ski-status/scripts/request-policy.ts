@@ -22,6 +22,7 @@ export const requestState = z.object({
     suspendedBatches: z.record(z.string(), time).default({}),
     groups: z.record(z.string(), time).default({}),
     partnerUsage: z.array(time).default([]),
+    operatorUsage: z.array(z.object({ endpoint: z.string(), attempted: time })).default([]),
     usage: z.array(z.object({ at: time, units: z.int().positive() })).default([]),
 });
 export type RequestState = z.infer<typeof requestState>;
@@ -29,6 +30,7 @@ type Entry = z.infer<typeof endpoint>;
 type Clock = { now: () => number; wait: (ms: number) => Promise<void> };
 const realClock: Clock = { now: () => Date.now(), wait: ms => sleep(ms) };
 const current = new AsyncLocalStorage<RequestPolicy>();
+const pilot = new AsyncLocalStorage<string>();
 const conditional = new AsyncLocalStorage<{ stored: boolean; save?: () => void }>();
 class Unchanged extends Error {}
 
@@ -93,13 +95,18 @@ export class RequestPolicy {
     private readonly clock: Clock;
     private readonly state: RequestState;
     private readonly deadline: number;
+    private readonly savePilotBudget?: () => Promise<void>;
+    private saving = Promise.resolve();
     readonly stats = { requests: 0, bytes: 0, units: 0, unchanged: 0, denied: 0, limited: 0, deferred: 0, failed: 0 };
+    readonly traffic: Record<string, { requests: number; bytes: number; failed: number }> = Object.create(null);
 
-    constructor(state: RequestState, deadline = Infinity, clock = realClock) {
+    constructor(state: RequestState, deadline = Infinity, clock = realClock, savePilotBudget?: () => Promise<void>) {
         this.state = state;
         this.deadline = deadline;
         this.clock = clock;
+        this.savePilotBudget = savePilotBudget;
         state.partnerUsage = state.partnerUsage.filter(at => at > clock.now() - day);
+        state.operatorUsage = state.operatorUsage.filter(row => row.attempted > clock.now() - day);
         state.usage = state.usage.filter(row => row.at > clock.now() - day);
         for (const [key, row] of Object.entries(state.endpoints)) {
             if (!row.denied && row.until <= clock.now() && row.attempted < clock.now() - 7 * day) delete state.endpoints[key];
@@ -108,6 +115,10 @@ export class RequestPolicy {
 
     run<T>(fn: () => Promise<T>) {
         return current.run(this, fn);
+    }
+
+    runPilot<T>(family: string, fn: () => Promise<T>) {
+        return this.run(() => pilot.run(family, fn));
     }
 
     async request<T>(url: URL, headers: Record<string, string>, read: (response: Response) => Promise<T>) {
@@ -134,25 +145,52 @@ export class RequestPolicy {
             }
             if (delay) await this.clock.wait(delay);
             const started = this.clock.now();
-            if (started + 1000 >= this.deadline) {
+            const family = pilot.getStore();
+            const usage = this.state.operatorUsage;
+            // Charge each physical attempt. Check after waiting so concurrent queues
+            // cannot spend the last slot twice.
+            const overLimit = family && (usage.length >= 20 || usage.filter(row => row.endpoint === key).length >= 4);
+            if (overLimit || started + 1000 >= this.deadline) {
                 this.stats.deferred++;
                 throw Error(deferredRequest);
             }
             const gap = html ? 5000 : group === 'forecast' ? 100 : 200;
             this.state.groups[group] = started + gap + Math.floor(Math.random() * 150);
             if (partner) this.state.partnerUsage.push(started);
+            if (family) {
+                usage.push({ endpoint: key, attempted: started });
+                // Reserve before sending. A crash can consume an unused slot but cannot
+                // reset the rolling cap. Concurrent hosts must never reorder journal writes.
+                if (this.savePilotBudget) {
+                    this.saving = this.saving.then(this.savePilotBudget);
+                    try {
+                        await this.saving;
+                    } catch {
+                        this.stats.deferred++;
+                        throw Error(deferredRequest);
+                    }
+                }
+            }
             if (units) this.state.usage.push({ at: started, units });
             this.stats.units += units;
             this.stats.requests++;
             const entry: Entry = this.state.endpoints[key] = { ...prior, attempted: started, until: 0, failures: prior?.failures ?? 0 };
-            return await this.send(url, headers, group, entry, read);
+            const traffic = this.traffic[family ?? group] ??= { requests: 0, bytes: 0, failed: 0 };
+            traffic.requests++;
+            try {
+                return await this.send(url, headers, group, entry, read, traffic);
+            } catch (error) {
+                if (!(error instanceof Unchanged)) traffic.failed++;
+                throw error;
+            }
         } finally {
             release();
             if (this.queues.get(group) === tail) this.queues.delete(group);
         }
     }
 
-    private async send<T>(url: URL, headers: Record<string, string>, group: string, entry: Entry, read: (response: Response) => Promise<T>) {
+    private async send<T>(url: URL, headers: Record<string, string>, group: string, entry: Entry, read: (response: Response) => Promise<T>,
+        traffic: { bytes: number }) {
         const context = conditional.getStore();
         const outgoing: Record<string, string> = { ...headers, 'user-agent': collectorAgent };
         if (context?.stored && entry.etag) outgoing['if-none-match'] = entry.etag;
@@ -180,7 +218,7 @@ export class RequestPolicy {
             const modified = response.headers.get('last-modified');
             const stats = this.stats;
             const body = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
-                transform(chunk, dest) { stats.bytes += chunk.length; dest.enqueue(chunk); },
+                transform(chunk, dest) { stats.bytes += chunk.length; traffic.bytes += chunk.length; dest.enqueue(chunk); },
             }));
             const result = await read(new Response(body, { headers: response.headers, status: response.status }));
             entry.succeeded = this.clock.now();

@@ -8,7 +8,8 @@ import { isSkiingStatus, matchesOperatingStatus, reportAgeLabel, statusLabels } 
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import { nordicEvidence } from './conditions-diagnostics.ts';
-import { compareProviders, dependencyReport, providerFamily } from './provider-dependency.ts';
+import { compareProviders, dependencyReport, independent, providerFamily } from './provider-dependency.ts';
+import { operatorCandidates } from './operator-candidates.ts';
 import { warnCoverage } from './daily-coverage.ts';
 import {
     catalogTable, catalogWindow, coverageById, coverageHours, cutoff, hostedConfigured, latestCompletedDay, middayTarget,
@@ -21,14 +22,24 @@ const dated = z.object({
     reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
     freshHours: z.number().positive().max(168).optional(),
 });
+const candidatePoint = dated.extend({
+    family: z.string(), checkedAt: isoTime, receivedAt: isoTime.optional(), liftObservedAt: isoTime.optional(),
+    withdrawal: z.boolean().optional(),
+    conflict: z.boolean().optional(), poll: z.string(), freshness: z.string(), failure: z.string().optional(), terrainFailure: z.string().optional(),
+});
 const point = dated.extend({
     areaId: skiId, receivedAt: isoTime.optional(), nordic: nordicEvidence.optional(), family: z.string().optional(),
+    origin: z.enum(['operator', 'platform', 'association', 'regional', 'unknown']).optional(),
+    candidate: candidatePoint.optional(),
     alternate: dated.extend({ family: z.string(), retrievedAt: isoTime }).optional(),
     freshness: z.enum(['current', 'stale', 'undated', 'missing', 'inconclusive', 'unconfigured']).optional(),
     provider: z.string().optional(), asOf: isoTime.optional(), liftObservedAt: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
     held: z.int().nonnegative().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
 });
 const record = z.object({
+    operatorAreas: z.array(skiId).optional(),
+    operatorPolls: z.array(candidatePoint.extend({ areaId: skiId })).optional(),
+    traffic: z.record(z.string(), z.object({ requests: z.int().nonnegative(), bytes: z.int().nonnegative(), failed: z.int().nonnegative() })).optional(),
     scope: z.enum(['hosted', 'local', 'rockies']).optional(), shared: z.boolean().optional(),
     hostedConfigured: z.int().min(0).max(priorityIds.length).optional(),
     scheduledAt: z.number().optional(), startedAt: isoTime, checkedAt: isoTime.optional(), publishedAt: isoTime.optional(), elapsedMs: z.number().nonnegative(),
@@ -64,9 +75,120 @@ function recentLiftTime(timestamp: string | undefined, instant: number, zone: st
     return time <= instant && instant - time <= 60 * minute && localSkiDate(time, zone) === localSkiDate(instant, zone);
 }
 
+// Evaluate a private candidate against the exact published sample at the cutoff.
+// A later poll, conflict or missing control cannot improve the baseline.
+type Control = ReturnType<typeof atCutoff>;
+const candidates = new Map<string, typeof operatorCandidates[number]>(operatorCandidates.map(row => [row.areaId, row]));
+function operatorComparison(row: Point, control: Control, instant: number, zone: string) {
+    const candidate = row?.candidate;
+    if (!candidate || Date.parse(candidate.checkedAt) > instant) return;
+    const verified = candidates.get(row.areaId)?.family === candidate.family;
+    const sampled = Boolean(verified && candidate.receivedAt && Date.parse(candidate.receivedAt) <= Date.parse(candidate.checkedAt)
+        && (!candidate.reportedAt || Date.parse(candidate.reportedAt) <= Date.parse(candidate.receivedAt))
+        && candidate.freshness !== 'missing');
+    const fresh = sampled && candidate.receivedAt && !reportAgeLabel({ ...candidate, areaId: row.areaId, retrievedAt: candidate.receivedAt }, instant);
+    const status = fresh ? candidate.status : 'unknown';
+    const current = status !== 'unknown';
+    const known = control.status !== undefined && control.status !== 'unknown';
+    const disagreement = Boolean(control.status && known && current && isSkiingStatus(control.status) !== isSkiingStatus(status));
+    const eligible = !candidate.conflict && !row.conflict && !control.disagreement && !disagreement;
+    const gain = eligible && current && !known;
+    const backup = Boolean(eligible && current && known && control.family && independent(control.family, providerFamily(candidate.family)));
+    // Zero confirmed service withdraws an older regional opening without declaring a closure.
+    const loss = Boolean(eligible && fresh && !current && candidate.withdrawal && candidate.reportedAt && row.reportedAt &&
+        control.status && isSkiingStatus(control.status) && (row.origin === 'regional' || control.family === 'Mountain News') &&
+        Date.parse(candidate.reportedAt) >= Date.parse(row.reportedAt));
+    return { areaId: row.areaId, ...candidate, sampled, status, control: control.status, selected: control.family, disagreement, gain, backup, loss,
+        freshLift: sampled && recentLiftTime(candidate.liftObservedAt, instant, zone) };
+}
+
+type Comparison = NonNullable<ReturnType<typeof operatorComparison>>;
+function operatorSummary(rows: Comparison[], baseline: ReturnType<typeof catalogWindow>, paired: Map<string, Control>) {
+    const controls = baseline.rows.map(row => ({ ...row, ...paired.get(row.areaId) }));
+    const dependency = dependencyReport(controls);
+    const gains = rows.filter(row => row.gain).map(row => row.areaId);
+    const losses = rows.filter(row => row.loss).map(row => row.areaId);
+    const backups = new Set(rows.filter(row => row.backup).map(row => row.areaId));
+    const remainingByFamily = new Map(dependency.outages.map(row => [row.family, row.remaining]));
+    for (const row of rows) {
+        if (row.gain && !remainingByFamily.has(row.family)) remainingByFamily.set(row.family, dependency.current);
+    }
+    const outages = [...remainingByFamily].map(([family, remaining]) => {
+        const exposed = controls.filter(row => row.status && row.status !== 'unknown' &&
+            row.family === family && !row.backup);
+        const recovered = exposed.filter(row => backups.has(row.areaId)).map(row => row.areaId);
+        const lost = exposed.filter(row => !backups.has(row.areaId)).map(row => row.areaId);
+        const additional = rows.filter(row => row.gain && providerFamily(row.family) !== family).length;
+        const withdrawn = rows.filter(row => row.loss && providerFamily(row.family) !== family && !lost.includes(row.areaId)).length;
+        return { family, remaining, withCandidates: remaining + recovered.length + additional - withdrawn, recovered, lost };
+    });
+    return { sampled: rows.filter(row => row.sampled).length, gains, losses, backups: [...backups],
+        disagreements: rows.filter(row => row.disagreement).length, baseline: dependency.current,
+        withCandidates: dependency.current + gains.length - losses.length, outages, rows };
+}
+
+// Only compare a fixed set of candidates on fully sampled local days. Control
+// gaps and missing trial windows do not count as zero gains or as successful days.
+function reviewOperators(catalog: { day: string; hour: number; operators?: ReturnType<typeof operatorSummary> }[],
+    complete: string[], dates: string[], ticks: Tick[]) {
+    const all = catalog.flatMap(window => window.operators?.rows ?? []);
+    const ids = new Set(all.map(row => row.areaId));
+    for (const tick of ticks) {
+        for (const id of tick.operatorAreas ?? []) {
+            const zone = coverageById.get(id)?.zone;
+            if (zone && dates.includes(localSkiDate(Date.parse(tick.startedAt), zone))) ids.add(id);
+        }
+    }
+    if (!ids.size) return;
+    const days = complete.filter(day => catalog.every(window => window.day !== day || window.operators?.sampled === ids.size));
+    const daysAtTarget = catalog.filter(window => days.includes(window.day) && window.hour === 11 &&
+        (window.operators?.gains.length ?? 0) + (window.operators?.backups.length ?? 0) >= 5).length;
+    const midday = catalog.filter(window => window.hour === 11 && days.includes(window.day)).flatMap(window => window.operators?.rows ?? []);
+    const families = new Map(operatorCandidates.filter(area => ids.has(area.areaId)).map(area => [area.family, area.zone]));
+    const suppliers = [...families].map(([family, zone]) => {
+        const rows = midday.filter(row => row.family === family);
+        const gains = rows.filter(row => row.gain).length;
+        const { requests, bytes, failed } = totalTraffic(ticks.filter(tick => tick.traffic?.[family] &&
+            days.includes(localSkiDate(Date.parse(tick.startedAt), zone))))[family] ?? { requests: 0, bytes: 0, failed: 0 };
+        const known = rows.filter(row => row.status !== 'unknown');
+        const skiing = known.filter(row => isSkiingStatus(row.status)).length;
+        return { family, samples: rows.length, gains, backups: rows.filter(row => row.backup).length,
+            losses: rows.filter(row => row.loss).length, skiing, closed: known.length - skiing,
+            namedLifts: rows.filter(row => row.freshLift).length, disagreements: rows.filter(row => row.disagreement).length,
+            requests, bytes, failed,
+            gainsPerRequest: requests ? Math.round(1000 * gains / requests) / 1000 : null };
+    });
+    return { candidates: ids.size, completeDays: days, daysAtTarget, suppliers };
+}
+
+function totalTraffic(ticks: Tick[]) {
+    const traffic: NonNullable<Tick['traffic']> = Object.create(null);
+    for (const tick of ticks) {
+        for (const [name, usage] of Object.entries(tick.traffic ?? {})) {
+            const target = traffic[name] ??= { requests: 0, bytes: 0, failed: 0 };
+            target.requests += usage.requests;
+            target.bytes += usage.bytes;
+            target.failed += usage.failed;
+        }
+    }
+    return traffic;
+}
+
 function sampleAt(samples: Sample[], instant: number) {
     const sample = samples.findLast(entry => entry.instant <= instant);
     return sample && instant - sample.instant <= sampleAgeMs ? sample : undefined;
+}
+
+// The private check can finish after the publisher. Keep both sides of the
+// comparison on the same tick, even when the final check missed the cutoff.
+function readyPair(samples: Sample[], point: Point | undefined, instant: number) {
+    if (!point?.candidate || Date.parse(point.candidate.checkedAt) <= instant) return point;
+    const previous = samples.findLast(sample => {
+        if (sample.instant > instant || instant - sample.instant > sampleAgeMs) return false;
+        const candidate = sample.points.get(point.areaId)?.candidate;
+        return candidate && Date.parse(candidate.checkedAt) <= instant;
+    });
+    return previous?.points.get(point.areaId);
 }
 
 function hourlySample(samples: Sample[], instant: number) {
@@ -157,25 +279,47 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
     }));
     const catalog = dates.flatMap(day => coverageHours.map(hour => {
         const samples = new Map<number, Sample | undefined>();
-        return catalogWindow(day, hour, (id, instant) => {
+        const comparisons: Comparison[] = [];
+        const paired = new Map<string, Control>();
+        const baseline = catalogWindow(day, hour, (id, instant) => {
             if (!samples.has(instant)) samples.set(instant, sampleAt(sampled, instant));
             const point = samples.get(instant)?.points.get(id);
             const result = atCutoff(point, instant);
             const zone = coverageById.get(id)!.zone;
+            const pair = readyPair(sampled, point, instant);
+            if (pair?.candidate) {
+                const control = pair === point ? result : atCutoff(pair, instant);
+                const comparison = operatorComparison(pair, control, instant, zone);
+                if (comparison) {
+                    comparisons.push(comparison);
+                    paired.set(id, control);
+                }
+            }
             const timed = recentLiftTime(point?.asOf, instant, zone);
             const stamp = point?.liftObservedAt;
             const liftObservedAt = recentLiftTime(stamp, instant, zone) ? stamp : undefined;
-            return { ...result, configured: !!point && point.freshness !== 'unconfigured',
+            return { ...result, origin: point?.origin, configured: !!point && point.freshness !== 'unconfigured',
                 nordic: point?.nordic, poll: point?.poll, failure: point?.failure, provider: point?.provider,
                 reportedAt: point?.reportedAt, reportedOn: point?.reportedOn, liftObservedAt, recentOpen: timed ? point?.recentOpen : undefined };
         });
+        return { ...baseline, operators: comparisons.length ? operatorSummary(comparisons, baseline, paired) : undefined };
     }));
     const rows = windows.flatMap(window => window.rows);
     const totals = { requests: 0, bytes: 0, units: 0, failed: 0, limited: 0, denied: 0, deferred: 0 };
     const inWindow = ticks.filter(tick => dates.includes(localSkiDate(Date.parse(tick.startedAt), 'America/Los_Angeles')));
     let changes = 0;
+    const operatorPolls: Record<string, { family: string; polls: number; failures: number; terrainFailures: number;
+        conflicts: number; lastFailure?: string }> = Object.create(null);
     for (const tick of inWindow) {
         changes += tick.changes ?? 0;
+        for (const row of tick.operatorPolls ?? []) {
+            const counts = operatorPolls[row.areaId] ??= { family: row.family, polls: 0, failures: 0, terrainFailures: 0, conflicts: 0 };
+            counts.polls++;
+            if (row.conflict) counts.conflicts++;
+            if (row.failure) counts.failures++;
+            if (row.terrainFailure) counts.terrainFailures++;
+            if (row.failure || row.terrainFailure) counts.lastFailure = row.failure ?? row.terrainFailure;
+        }
         for (const key of Object.keys(totals) as (keyof typeof totals)[]) totals[key] += tick.requests[key];
     }
     const incidents = missedIncidents(sampled, dates);
@@ -191,8 +335,11 @@ function summarize(ticks: Tick[], endDay: string, days: number) {
     const passing = windows.filter(row => row.hour === 11 && complete.includes(row.day) && row.confirmed >= middayTarget);
     const readiness = { completeDays: complete.length, passingDays: passing.length, requiredDays: 7,
         coveragePassed: scope === 'hosted' && configured >= middayTarget && passing.length === 7 };
+    const traffic = totalTraffic(inWindow);
+    const unattributedRequests = totals.requests - Object.values(traffic).reduce((sum, group) => sum + group.requests, 0);
     return { dates, scope, readiness, shared: inWindow.some(tick => tick.shared), ticks: inWindow.length,
-        ...totals, target: middayTarget, hostedConfigured: configured,
+        ...totals, traffic, unattributedRequests, operatorPolls, operatorReview: reviewOperators(catalog, complete, dates, ticks),
+        target: middayTarget, hostedConfigured: configured,
         changesPer100Requests: totals.requests ? Math.round(changes * 10000 / totals.requests) / 100 : null,
         collectionSeconds: percentiles(inWindow.map(tick => (tick.elapsedMs + waitMs(tick)) / 1000)),
         reportsReadySeconds: percentiles(inWindow.flatMap(tick => tick.reportsReadyMs === undefined ? [] : [(tick.reportsReadyMs + waitMs(tick)) / 1000])),

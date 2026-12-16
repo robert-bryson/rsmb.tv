@@ -9,8 +9,9 @@ import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import type { ConditionsStore } from './conditions-store.ts';
 import { auditAreaIds, coverageById, priorityIds } from './coverage-registry.ts';
 import type { TrialWindow } from './trial-window.ts';
-import { alternateReport, compareProviders, dependencyReport, providerFamily } from './provider-dependency.ts';
+import { alternateReport, compareProviders, dependencyReport, sourceObservation, sourceProvenance } from './provider-dependency.ts';
 import { RequestPolicy } from './request-policy.ts';
+import type { OperatorTrial } from './operator-trial.ts';
 
 type Scope = 'hosted' | 'local' | 'rockies';
 type TickOptions = {
@@ -18,6 +19,7 @@ type TickOptions = {
     deadline?: number; now?: () => number; warn?: (message: string) => void;
     onRun?: (run: ConditionsRun) => void;
     trial?: TrialWindow;
+    operators?: OperatorTrial;
 };
 type Result = Awaited<ReturnType<typeof publishConditions>>;
 
@@ -40,7 +42,7 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
             if (kind === 'operations' && success && !poll.retained && !poll.sameClockConflict) {
                 rememberMorning(state, poll.provider, areaId, now);
             }
-            const row = state.observations[`${poll.provider}/${areaId}`] ?? state.observations[`direct/${areaId}`];
+            const row = sourceObservation(state.observations, poll.provider, areaId);
             const value = kind === 'operations' && row ? { ...row, terrain: diagnostics.terrain ? undefined : row.terrain, snowByLocation: undefined, nordic: poll.nordic } :
                 kind === 'terrain' ? row?.terrain : { ...poll, poll: undefined, retained: undefined, freshness: undefined };
             const fingerprint = success ? digest(Buffer.from(evidence(value ?? null))) : previous?.fingerprint;
@@ -56,17 +58,19 @@ function updateChecks(state: CollectorState, run: ConditionsRun) {
     return { changes, polls };
 }
 
-export function coverageSample(reports: ResortReport[], run: ConditionsRun, scope: Scope, observations: CollectorState['observations'] = {}) {
+export function coverageSample(reports: ResortReport[], run: ConditionsRun, scope: Scope, observations: CollectorState['observations'] = {},
+    operators?: OperatorTrial) {
     const now = Date.parse(run.checkedAt);
     const byId = new Map(reports.map(row => [row.areaId, row]));
     const evidence = (areaId: string) => {
         const report = byId.get(areaId);
         const diagnostics = run.byArea[areaId];
-        const family = providerFamily(diagnostics?.resort?.provider, report?.source.name);
+        const adapter = diagnostics?.resort?.provider;
+        const { origin, family } = sourceProvenance(areaId, adapter, report?.source.name);
         const status = skiDayStatus(report, now);
         const alternate = diagnostics?.resort?.sameClockConflict ? undefined : alternateReport(areaId, diagnostics, observations, now);
         const conflict = diagnostics?.resort?.sameClockConflict || diagnostics?.operator?.sameClockConflict || diagnostics?.regional?.sameClockConflict;
-        return { family, status, alternate, conflict: conflict || undefined, ...compareProviders(areaId, family, status, alternate, now) };
+        return { origin, family, status, alternate, conflict: conflict || undefined, ...compareProviders(areaId, family, status, alternate, now) };
     };
     const point = (areaId: string) => {
         const report = byId.get(areaId);
@@ -74,7 +78,7 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
         const service = report && liftService(report, now);
         const configured = Boolean(poll || (scope !== 'rockies' && coverageById.get(areaId)?.[scope === 'local' ? 'personal' : 'hosted'].length));
         return {
-            areaId, ...evidence(areaId), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
+            areaId, ...evidence(areaId), candidate: operators?.get(areaId), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
             nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
@@ -114,10 +118,11 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
     await journal.save(state);
     const deadline = options.deadline ?? (manual ? start + 840_000 : start + 215_000);
     const points = conditionsForecastPoints(scope === 'rockies');
-    const policy = new RequestPolicy(state.http, deadline);
+    const policy = new RequestPolicy(state.http, deadline, undefined, () => journal.save(state));
     let observed: ConditionsRun | undefined;
     const publish = async (selection: ReturnType<typeof selectWork>, reports?: Result) => {
-        const sources = conditionsReportSources(scope, selection.due, options.trial ? {} : process.env);
+        const inspect = scope === 'local' && !reports ? options.operators?.inspect : undefined;
+        const sources = conditionsReportSources(scope, selection.due, options.trial ? {} : process.env, inspect);
         const inputs = options.trial?.inputs(sources, selection, fetchOpenMeteoForecasts, scope === 'hosted', !reports, points)
             ?? { ...sources, selection, fetchForecasts: fetchOpenMeteoForecasts };
         const update = await policy.run(() => publishConditions(store, {
@@ -161,7 +166,10 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
             }
         }
         if (manual && state.pending) throw Error('Insufficient coverage to activate the new hosted catalog');
-        sample = coverageSample(result.reports, result.run, scope, state.observations);
+        if (scope === 'local' && options.operators) {
+            await options.operators.finish(state, policy, scheduledAt, result.run.byArea, now);
+        }
+        sample = coverageSample(result.reports, result.run, scope, state.observations, options.operators);
         return { ...result, stats: policy.stats, pending: Boolean(state.pending), dependency: sample.dependency };
     } finally {
         const run = observed ?? result?.run;
@@ -173,7 +181,9 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
             scope, shared: Boolean(options.trial && scope === 'hosted'), startedAt: at, scheduledAt,
             publishedAt: state.pending ? undefined : result?.manifest.updatedAt, checkedAt: run?.checkedAt,
             elapsedMs: now() - start, reportsReadyMs: operationsVisibleAt === undefined ? undefined : operationsVisibleAt - start,
-            requests: policy.stats, ...audit,
+            requests: policy.stats, traffic: policy.traffic, ...audit,
+            operatorAreas: options.operators?.areaIds(),
+            operatorPolls: scope === 'local' ? options.operators?.polls() : undefined,
             ...sample ?? (result && run && coverageSample(result.reports, run, scope, state.observations)),
         });
     }

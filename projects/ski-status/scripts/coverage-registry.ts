@@ -120,6 +120,7 @@ export function auditAreaIds(now: number) {
 }
 
 type Evidence = {
+    origin?: string;
     nordic?: NordicEvidence; state: string; status?: ResortStatus; configured: boolean; provider?: string; family?: string; backup?: string;
     poll?: string; failure?: string; reportedAt?: string; reportedOn?: string; recentOpen?: number; liftObservedAt?: string;
 };
@@ -135,6 +136,9 @@ function totals(rows: Evidence[]) {
     }
     return { total: rows.length, configured: rows.filter(row => row.configured).length,
         current: current.length, skiing, closed: current.length - skiing, byProvider: Object.fromEntries(byProvider),
+        direct: current.filter(row => row.origin === 'operator').length,
+        platforms: current.filter(row => row.origin === 'platform').length,
+        unattributed: current.filter(row => !row.origin || row.origin === 'unknown').length,
         stale: rows.filter(row => row.state === 'stale').length,
         inconclusive: rows.filter(row => row.state === 'inconclusive').length,
         unconfigured: rows.filter(row => row.state === 'unconfigured').length,

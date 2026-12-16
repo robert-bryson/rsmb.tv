@@ -1,3 +1,4 @@
+import { vermontMembers, newHampshireMembers } from '../../../shared/skiAssociationMembers.ts';
 import { createRequire } from 'node:module';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
@@ -16,27 +17,12 @@ const associations = [
     {
         name: 'Ski Vermont', region: 'VT', url: 'https://skivermont.com/conditions',
         selector: '.card', link: '.name a', prefix: '', parse: vermont,
-        members: {
-            'bolton-valley-resort': 'bolton-valley', 'burke-mountain-resort': 'burke-mountain-resort',
-            killington: 'killington', 'mad-river-glen': 'mad-river-glen', 'magic-mountain-ski-area': 'magic-mountain',
-            'middlebury-snowbowl': 'middlebury-snowbowl', 'mount-snow': 'mount-snow-resort',
-            'okemo-mountain-resort': 'okemo', 'pico-mountain': 'pico-mountain', 'saskadena-six-ski-area': 'saskadena-six',
-            'smugglers-notch-resort': 'smugglers-notch-resort', stowe: 'stowe-mountain-resort',
-            'stratton-mountain-resort': 'stratton', 'sugarbush-resort': 'sugarbush',
-        },
+        members: vermontMembers,
     },
     {
         name: 'Ski NH', region: 'NH', url: 'https://www.skinh.com/conditions?resortType=AL',
         selector: 'section.list-item', link: 'h3.list-heading-primary a', prefix: 'https://www.skinh.com/resorts/', parse: newHampshire,
-        members: {
-            'attitash-mountain-resort': 'attitash-mountain-resort', 'bretton-woods': 'bretton-woods',
-            'cannon-mountain': 'cannon-mountain', 'cranmore-mountain-resort': 'cranmore-mountain-resort',
-            'crotched-mountain': 'crotched-mountain', 'dartmouth-skiway': 'dartmouth-skiway',
-            'gunstock-mountain-resort': 'gunstock-mountain-resort', 'king-pine': 'king-pine',
-            'mcintyre-ski-area': 'mcintyre-ski-area', 'mount-sunapee': 'mount-sunapee-resort', 'pats-peak': 'pats-peak',
-            'ragged-mountain-resort': 'ragged-mountain-resort', 'tenney-mountain': 'tenney-mountain',
-            'waterville-valley-resort': 'waterville-valley-resort', whaleback: 'whaleback-mountain', 'wildcat-mountain': 'wildcat-mountain',
-        },
+        members: newHampshireMembers,
     },
 ] as const;
 

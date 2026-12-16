@@ -1,3 +1,4 @@
+import { coloradoMembers, utahMembers, type Members } from '../../../shared/skiAssociationMembers.ts';
 import { createRequire } from 'node:module';
 import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
@@ -16,28 +17,7 @@ const utah = 'Ski Utah';
 const coloradoPage = 'https://www.coloradoski.com/snow-report/';
 const utahPage = 'https://www.skiutah.com/snowreport/';
 
-// Only count named member areas. Loveland and Brighton already have direct
-// reports. Keep Park City's separate Vail snow and terrain channel intact.
-type Members = Record<string, readonly [id: string, name: string]>;
-export const coloradoMembers: Members = {
-    'arapahoe-basin': ['303001', 'Arapahoe Basin'], 'aspen-highlands': ['303004', 'Aspen Highlands'],
-    'aspen-mountain': ['303003', 'Aspen Mountain'], buttermilk: ['303027', 'Buttermilk'],
-    cooper: ['719003', 'Cooper'], 'copper-mountain': ['303009', 'Copper Mountain'],
-    'eldora-mountain-resort': ['303011', 'Eldora'], 'granby-ranch': ['303018', 'Granby Ranch'],
-    'howelsen-hill': ['303013', 'Howelsen Hill'], 'monarch-mountain': ['719002', 'Monarch'],
-    'powderhorn-mountain-resort': ['303016', 'Powderhorn'], 'purgatory-resort': ['303017', 'Purgatory Resort'],
-    snowmass: ['303020', 'Snowmass'], 'steamboat-ski-resort': ['303021', 'Steamboat'],
-    'telluride-ski-resort': ['303022', 'Telluride'], 'winter-park-resort': ['303024', 'Winter Park'],
-    'echo-mountain': ['720001', 'Echo Mountain'], 'sunlight-mountain-resort': ['303019', 'Sunlight Mountain Resort'],
-};
-const utahMembers: Members = {
-    alta: ['1072139158', 'Alta Ski Area'], 'beaver-mountain': ['1072140701', 'Beaver Mountain'],
-    'brian-head-resort': ['1072141315', 'Brian Head Ski Resort'], 'deer-valley-resort': ['1072139403', 'Deer Valley Resort'],
-    'powder-mountain': ['1072140050', 'Powder Mountain'], 'snowbasin-resort': ['1072140134', 'Snowbasin Resort'],
-    snowbird: ['1072139134', 'Snowbird'], 'solitude-mountain-resort': ['1072139200', 'Solitude Mountain Resort'],
-    'sundance-mountain-resort': ['1072139637', 'Sundance Mountain Resort'], 'cherry-peak': ['1072140845', 'Cherry Peak'],
-    'eagle-point': ['1072139260', 'Eagle Point'],
-};
+export { coloradoMembers };
 
 type Bulletin = Pick<ResortReport, 'status' | 'reportedAt' | 'lifts' | 'trails'>;
 type Batch = Map<string, ResortReport | Error>;

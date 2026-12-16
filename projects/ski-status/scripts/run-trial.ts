@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { localJournal } from './collector-store.ts';
 import { TrialWindow } from './trial-window.ts';
+import { OperatorTrial, selectCandidates } from './operator-trial.ts';
 import { tickMs } from './collection-schedule.ts';
 import { collectTick } from './collection-run.ts';
 import { conditionsCatalogRevision, conditionsForecastPoints } from './conditions-forecast-points.ts';
@@ -14,7 +15,10 @@ import { monitorTrial } from './monitor-trial.ts';
 import { failureCode } from './conditions-diagnostics.ts';
 
 // The paired trial has two isolated publishers and one upstream request budget.
-const { values, positionals } = parseArgs({ options: { 'with-hosted': { type: 'boolean' } }, allowPositionals: true });
+const { values, positionals } = parseArgs({ options: {
+    'with-hosted': { type: 'boolean' }, operators: { type: 'string' },
+}, allowPositionals: true });
+const candidates = values.operators === undefined ? [] : selectCandidates(values.operators);
 if (positionals.length > 1) throw Error('Supply one UTC end time');
 const paired = values['with-hosted'];
 const directory = fileURLToPath(new URL('../../../.cache/ski-status/', import.meta.url));
@@ -31,7 +35,8 @@ const finish = positionals[0] ? Date.parse(positionals[0]) : start + (paired ? 9
 if (!Number.isFinite(finish) || finish <= start || finish - start > 9 * 86_400_000) throw Error('Expected a trial end within nine days');
 await mkdir(root, { recursive: true, mode: 0o700 });
 if (paired) await mkdir(hostedRoot, { recursive: true, mode: 0o700 });
-console.log(JSON.stringify({ start: new Date(start), finish: new Date(finish), catalogRevision, paired }));
+console.log(JSON.stringify({ start: new Date(start), finish: new Date(finish), catalogRevision, paired,
+    operators: candidates.map(area => area.areaId) }));
 let stop = false;
 const signal = new AbortController();
 function shutdown() {
@@ -61,7 +66,8 @@ while (!stop && Date.now() < finish) {
     const scheduledAt = Date.now();
     try {
         const trial = paired ? new TrialWindow() : undefined;
-        const options = { catalogRevision, scheduledAt, trial, warn: () => {} };
+        const operators = candidates.length ? new OperatorTrial(candidates) : undefined;
+        const options = { catalogRevision, scheduledAt, trial, operators, warn: () => {} };
         await withConditionsStore(directory, undefined, async store => {
             const result = await collectTick(store, journal, { ...options, scope: 'local' });
             logTick('local', result);

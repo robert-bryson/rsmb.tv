@@ -1,5 +1,6 @@
 import { isSkiingStatus, reportAgeLabel, skiDayStatus, type ResortReport, type ResortStatus } from '../../../src/features/ski-status/conditions.ts';
 import type { AreaDiagnostics } from './conditions-diagnostics.ts';
+import { reportOrigin } from '../../../shared/skiReportOrigin.ts';
 
 // Providers that redistribute the same upstream reports fail together. A generic
 // adapter, in contrast, serves unrelated resort websites.
@@ -10,20 +11,45 @@ export function providerFamily(adapter?: string, source?: string) {
     return name ?? 'Unknown';
 }
 
+export function sourceProvenance(areaId: string, adapter?: string, publisher?: string) {
+    const source = reportOrigin(areaId, adapter ?? publisher ?? '');
+    if (publisher !== undefined && publisher !== source.publisher) return { origin: 'unknown' as const, family: 'Unknown' };
+    return { origin: source.kind, family: providerFamily(source.adapter, source.publisher) };
+}
+
+// Legacy journals and restored v1 snapshots identify the publisher, not the adapter.
+// A terrain-only row has no operating authority, but still belongs to its own reader.
+export function observationProvider({ areaId, source }: ResortReport) {
+    const origin = reportOrigin(areaId, source.name);
+    if (origin.publisher === source.name) return origin.adapter;
+    if (source.name === 'Dolomiti Superski / Open Data Hub') return 'Open Data Hub';
+    if (areaId === 'castle-mountain-resort' && source.name === 'Castle Mountain Resort') return 'Operator pages';
+    if (areaId === 'mammoth-mountain' && source.name === 'Mammoth Mountain') return 'Report Pal';
+    if (areaId === 'mt-norquay' && source.name === 'Mt. Norquay') return 'SkiBig3';
+    return source.name;
+}
+
+export function sourceObservation(observations: Record<string, ResortReport>, provider: string, id: string) {
+    const stored = observations[provider + '/' + id];
+    if (stored) return stored.areaId === id && observationProvider(stored) === provider ? stored : undefined;
+    const legacy = observations['direct/' + id];
+    if (legacy?.areaId === id && observationProvider(legacy) === provider) return legacy;
+}
+
 type Alternate = Pick<ResortReport, 'reportedAt' | 'reportedOn' | 'validThrough' | 'retrievedAt' | 'freshHours'> &
     { family: string; status: ResortStatus };
 
 export function alternateReport(id: string, diagnostics: AreaDiagnostics | undefined, observations: Record<string, ResortReport>, now: number) {
     const poll = diagnostics?.regional ?? diagnostics?.operator;
     if (!poll || poll.sameClockConflict) return;
-    const row = observations[(diagnostics?.regional ? poll.provider : 'direct') + '/' + id];
+    const row = sourceObservation(observations, poll.provider, id);
     const status = skiDayStatus(row, now);
     if (!row || status === 'unknown') return;
     const { reportedAt, reportedOn, validThrough, retrievedAt, freshHours } = row;
-    return { family: providerFamily(poll.provider, row.source.name), status, reportedAt, reportedOn, validThrough, retrievedAt, freshHours };
+    return { family: sourceProvenance(id, poll.provider, row.source.name).family, status, reportedAt, reportedOn, validThrough, retrievedAt, freshHours };
 }
 
-function independent(family: string, other: string) {
+export function independent(family: string, other: string) {
     return family !== 'Unknown' && other !== 'Unknown' && family !== other;
 }
 

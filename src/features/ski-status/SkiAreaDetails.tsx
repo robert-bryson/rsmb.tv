@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, type ReactNode, type Ref } from 'react';
 import { forecastLevel } from '../../../shared/skiConditionsScope';
+import { reportOrigin } from '../../../shared/skiReportOrigin';
 import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { conditionColumns, mountainColumns, formatElevation, formatSkiStat, formatSnowDepth, formatTemperature, formatWindSpeed, type SkiUnits } from './browse';
 import { passNames, passSeason, type SkiArea } from './catalog';
@@ -289,6 +290,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
     const ageLabel = report && reportAgeLabel(report, now, area.location.timeZone);
     const operationsAge = ageLabel ? ` (${ageLabel})` : '';
     const status = skiDayStatus(report, now, area.location.timeZone);
+    const origin = report && dailyStatus(report) !== 'unknown' && reportOrigin(area.id, report.source.name).label;
     const today = area.location.timeZone && conditions ? localSkiDate(now, area.location.timeZone) : undefined;
     const tomorrow = area.location.timeZone && conditions ? tomorrowSkiDate(now, area.location.timeZone) : undefined;
     const opening = formatSkiStat(area, 'opensOn', units, conditions);
@@ -326,10 +328,12 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             {report && <div>
                 {ageLabel === 'stale' && <h4 className="ski-detail-title">Last reported conditions</h4>}
                 <p className="ski-detail-date">
+                    {origin && `${origin} · `}
                     {report.source.url === officialConditions?.url ? `${report.source.name} report` :
                         <a href={report.source.url} className="ski-status-link">{report.source.name} report</a>}
                     {status === 'unknown' && dailyStatus(report) !== 'unknown' && ` · ${ageLabel === 'stale' ? 'Last status' : 'Unverified status'} ${statusLabels[report.status].toLowerCase()}`}
                     {age !== undefined && !ageLabel && ` · ${age < 1 ? 'Less than an hour old' : `${Math.floor(age)} h old`}`}
+                    {origin && !report.reportedAt && report.reportedOn && ` · ${report.reportedOn} (time unavailable)`}
                 </p>
                 {temperature && <p>
                     Measured temperature {formatTemperature(temperature.valueC, units)} at {temperature.location}{' · '}

@@ -655,9 +655,10 @@ An unverified clock cannot establish freshness. A reopening plan cannot confirm 
 
 The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records.
 Nine records met the ski-day rule at that check.
-The default release collector checks 31 direct resort summaries and 59 ski association reports.
+The default release collector checks 31 resort summaries and 59 ski association reports.
+The summaries include 19 direct operator reports and 12 platform reports.
 It checks 43 Japanese areas in one request. The [source inventory](#daily-coverage) lists all 133 configured areas.
-Only a successful direct resort poll can pass the initial publication check.
+Only a successful resort summary poll can pass the initial publication check.
 Eight more Dolomiti regions supply only named terrain.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
 
@@ -813,6 +814,13 @@ npm run ski:sources -- --output .cache/ski-sources.json
 | **Catalog** | **598** | **441** | **133** | **157** |
 
 These counts show configured areas. Use `catalog[].current` for confirmed statuses at a cutoff.
+Use `rows[].sources` to check the publisher, provider family, collection modes, sector and report clocks.
+Use `rows[].observations` for separate snow and terrain feeds. These feeds cannot confirm daily service.
+The `direct` flag identifies an operator website or its own feed.
+The inventory lists 20 operator areas and 12 areas that use Report Pal or Open Data Hub.
+The `trials` list contains private candidates. These areas receive no credit for the candidate in the configured totals.
+The area details identify the selected report and its age. A date without a time appears as `time unavailable`.
+A regional fallback can replace a resort, platform or association report. It keeps its own clock.
 Use `byProvider` for the selected sources. Use `dependency.outages` for the effect of losing each provider family.
 OnTheSnow and Mountain News share a family. Ski NH identifies SnoCountry as its supplier.
 The audit counts a backup only when an independent report agrees on skiing or closure and remains current at the cutoff.
@@ -1022,6 +1030,62 @@ The paired trial excludes optional partner credentials and writes no public file
 The hosted coverage check requires seven complete local days with at least 15 of 30 current benchmark reports at 11:00 each day.
 All three catalog windows must have samples. Unpublished drafts and personal results cannot pass the check.
 
+#### Private operator comparison
+
+Use one [paired runner](scripts/run-trial.ts) to compare the [operator candidates](scripts/operator-candidates.ts) with the published selection.
+Choose one of the following commands. Stop the existing runner before you start another one.
+
+```bash
+npm run ski:trial:run -- --with-hosted --operators all
+npm run ski:trial:run -- --with-hosted --operators castle-mountain-resort,kicking-horse
+```
+
+The first command tests all eight candidates. The second command tests only the two benchmark candidates.
+Omit `--operators` to stop candidate collection on the next start. Keep the same private directories.
+The collector keeps separate observations for each source and area.
+It moves an old `direct/` record and its dispute only when the publisher matches the reader.
+An inactive reader can retain an old key. A replacement reader cannot inherit that record.
+
+| Reader | Evidence and limits |
+| --- | --- |
+| Castle Mountain | Reuse the snow page. Require today's dated skiing or closure statement. Undated counts can contradict the statement. They cannot confirm it. |
+| Kicking Horse | Check the resort name, local offset, headline date, flag and counts. Keep the newer evidence from each file. Automatic starts are schedules. |
+| Thyon and Veysonnaz | Reuse the 4 Vallées page. Match the Matze and Cheminée lift and run pairs separately. Require matching panel times. |
+| Sun Valley | Check the time on the winter bulletin for Bald Mountain and Dollar Mountain. Exclude uphill restrictions, hours and the snow clock. |
+| Snowriver | Match the local date and the named mountain in the daily statement. Exclude opening plans for the other mountain. |
+
+Kicking Horse uses two JSON files. Sun Valley and Snowriver each use one shared page.
+Check each named mountain separately. An opening and a closure can appear in the same bulletin.
+Check each new endpoint at 07:40, 09:15, 10:40 and 16:30 local time.
+Before 07:40, wait for the first check. Do not repeat yesterday's last check.
+The rolling 24-hour limits are four attempts per new endpoint and 20 attempts for all new endpoints.
+The collector saves each reservation before the request. A restart can leave an unused reservation.
+Failures and conditional requests count. Retry only the deferred file after the provider delay.
+The hosted simulation reuses candidate observations. Neither publisher can select them.
+
+Use `npm run ski:trial` with `--output` to inspect each local window.
+Use `catalog[].operators` to compare the last complete pair in the 15 minutes up to each cutoff.
+The pair contains the selected report and the candidate from one collection.
+If the last candidate arrived late, `baseline` can differ from the published count at the cutoff.
+Check `gains` for newly confirmed areas and `backups` for independent agreement.
+Check `losses` for withdrawals of older regional openings. Zero lifts alone cannot confirm a closure.
+Review `disagreements` and `outages[].lost` before considering a change.
+Compare `remaining` with `withCandidates` for each provider outage.
+Check `operatorPolls` for daily and terrain failures by area.
+Use `traffic` for all attempts, bytes and failures by request group. These totals use Pacific dates.
+Use `unattributedRequests` for earlier requests without group data.
+
+Use `operatorReview` for complete dates and results by supplier.
+Each date needs all three catalog windows and a sample for each selected candidate in every window.
+A valid report with an unknown decision counts as a sample. A missing report leaves a gap.
+The ratios use 11:00 gains and all additional requests on the same complete dates in the supplier's time zone.
+`namedLifts` counts areas with recent lift observations. Only a complete timed inventory can establish a resort total.
+A null ratio means the journal recorded no extra requests for that supplier. Check the personal journal for shared traffic.
+Older journals without source labels count as `unattributed`. Missing samples stay gaps.
+See the [evidence and rollout limits](../../docs/reviews/2026-12-16-ski-status-direct-operator-plan.md#implementation-record).
+
+#### Trial audit
+
 Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-status/.collector/local/audit.json` to audit one completed day.
 Omit `--days` for seven days. The audit uses the [catalog windows](#daily-coverage).
 The collector saves all 30 benchmark areas on every tick. It saves the other areas during the 15 minutes before each local cutoff.
@@ -1070,7 +1134,7 @@ If all three open counts fall to zero, withdraw the previous skiing confirmation
 
 The collector processes reports before forecasts. It keeps a new hosted catalog in draft until both checks pass.
 
-1. Accept at least one direct resort summary. Station, terrain and regional results cannot pass this check.
+1. Accept at least one resort summary. Station, terrain and regional results cannot pass this check.
 2. Meet both [forecast coverage thresholds](#forecast-coverage-checks) with current data.
 
 The active catalog stays available during this transition. The draft keeps the summary result across forecast batches.
@@ -1143,7 +1207,7 @@ An unchanged observation keeps its retrieval time. The collector still counts th
 The snapshot keeps its checksum only when all its records stay unchanged.
 
 The workflow checks resort polls after the collector publishes the snapshots.
-The direct resort poll count excludes state association reports, regional reports, forecasts, snow stations and terrain inventories.
+The resort summary count excludes state association reports, regional reports, forecasts, snow stations and terrain inventories.
 Check the SNOLIO row and, in personal mode, the OnTheSnow row for regional failures. An accepted row can be stale or inconclusive.
 Open Data Hub has separate rows for resort summaries and named terrain.
 A lift change updates the terrain record. It does not refresh the summary time.

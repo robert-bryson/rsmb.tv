@@ -143,7 +143,8 @@ describe('per-source collection calendar', () => {
         const save = (day: string, clock: string, status: ResortReport['status'] = 'limited') => {
             const now = morning(day, clock);
             const stamp = new Date(now).toISOString();
-            state.observations['direct/' + areaId] = { ...report, areaId, status, retrievedAt: stamp, reportedAt: stamp };
+            state.observations['direct/' + areaId] = { ...report, source: { ...source, name: 'Jay Peak Resort' },
+                areaId, status, retrievedAt: stamp, reportedAt: stamp };
             rememberMorning(state, provider, areaId, now);
         };
         const first = (day = '15') => scheduledSlot(provider, areaId, morning(day, '12:00'), state).slot;

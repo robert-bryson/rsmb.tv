@@ -256,6 +256,29 @@ describe('ski-status column settings', () => {
 });
 
 describe('ski-status area details', () => {
+    it('identifies the selected operator and regional fallback with the source age', () => {
+        const time = '2026-12-16T15:00:00Z';
+        const show = (areaId: string, name: string) => {
+            const area = skiAreas.find(row => row.id === areaId)!;
+            const report: ResortReport = { areaId: area.id, status: 'limited', reportedAt: time, retrievedAt: time,
+                source: { name, url: 'https://example.test/report', exportable: false } };
+            return <SkiAreaDetails area={area} units="metric" onClose={vi.fn()}
+                conditions={{ now: Date.parse(time) + 7200000, forecasts: new Map(), reports: new Map([[area.id, report]]) }} />;
+        };
+        const { rerender } = render(show('banff-sunshine', 'Banff Sunshine'));
+        expect(screen.getByText(/Direct from resort/)).toHaveTextContent('Banff Sunshine report · 2 h old');
+        rerender(show('loveland-ski-area', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report · 2 h old');
+        rerender(show('alta', 'Ski Utah'));
+        expect(screen.getByText(/Association report/)).toHaveTextContent('Ski Utah report');
+        rerender(show('alta', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('kicking-horse', 'OnTheSnow'));
+        expect(screen.getByText(/Regional report/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('big-sky-resort', 'Big Sky'));
+        expect(screen.getByText(/Via Report Pal/)).toHaveTextContent('Big Sky report');
+    });
+
     const northernMonths = ['October', 'November', 'December', 'January', 'February', 'March', 'April', 'May'];
 
     function openSnowSources(scope: ReturnType<typeof within> = screen) {

@@ -14,6 +14,7 @@ import * as points from '../../projects/ski-status/scripts/conditions-forecast-p
 import type { ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
 import { s3Journal } from '../../projects/ski-status/scripts/collector-store';
 import { TrialWindow } from '../../projects/ski-status/scripts/trial-window';
+import { OperatorTrial, selectCandidates } from '../../projects/ski-status/scripts/operator-trial';
 import { handler } from '../../projects/ski-status/scripts/collector-lambda';
 
 const start = Date.parse('2026-12-15T12:00:00Z');
@@ -35,7 +36,7 @@ function fixture() {
             areaId, provider: { kind: 'resort', name: 'Report Pal' },
             fetch: () => withConditionsResponse(url, { accept: 'application/xml' }, async response => {
                 await response.text();
-                return { areaId, source: { name: 'Operator', url, exportable: false },
+                return { areaId, source: { name: 'Sugarloaf', url, exportable: false },
                     status: 'limited' as const, retrievedAt: time(Date.now()), reportedAt: time(start) };
             }),
         }], regionalReports: [], stationReports: undefined,
@@ -64,6 +65,30 @@ afterEach(() => {
 });
 
 describe('collector recovery across scheduled windows', () => {
+    it('saves candidate observations only in the personal journal and never in either publication', async () => {
+        const { store, journal, fetch, state } = fixture();
+        const scheduledAt = Date.parse('2026-12-15T14:00:00Z');
+        vi.setSystemTime(scheduledAt);
+        const id = 'snowriver-mountain-resort-jackson-creek-summit';
+        const operators = new OperatorTrial(selectCandidates(id));
+        const upstream = fetch.getMockImplementation()!;
+        fetch.mockImplementation(async (input: URL) => input.hostname === 'www.snowriver.com' ?
+            new Response('<div class="field--name-field-daily-report"><h3>Snowriver | December 15</h3>' +
+                '<p>Today at Snowriver we have skiing and riding at Jackson Creek Summit.</p></div>') : upstream(input));
+        const options = { scheduledAt, catalogRevision, trial: new TrialWindow(), operators, warn: vi.fn() };
+        const personal = await collectTick(store, journal, { ...options, scope: 'local' });
+        const hostedState = collectorState.parse({});
+        const hostedJournal = { load: async () => hostedState, save: vi.fn(), record: vi.fn() };
+        const hosted = await collectTick(memoryStore().store, hostedJournal, { ...options, scope: 'hosted' });
+        expect(operators.get(id)?.status).toBe('limited');
+        expect(state.observations['pilot/Snowriver/' + id].status).toBe('limited');
+        expect(hostedState.observations['pilot/Snowriver/' + id]).toBeUndefined();
+        expect(journal.record.mock.calls[0][1].operatorPolls).toMatchObject([{ areaId: id, poll: 'accepted' }]);
+        for (const result of [personal, hosted]) expect(result?.reports.map(row => row.areaId)).toEqual([areaId]);
+        expect(hosted?.stats.requests).toBe(0);
+        expect(fetch.mock.calls.filter(([url]) => url.hostname === 'www.snowriver.com')).toHaveLength(1);
+    });
+
     it('shares station and batch outcomes without importing personal summaries into hosted terrain', async () => {
         const trial = new TrialWindow();
         const retrievedAt = time(start);
@@ -303,7 +328,7 @@ describe('scheduled Lambda entry point', () => {
         expect(await handler(event, context)).toEqual({ skipped: true });
         expect(fetch).toHaveBeenCalledTimes(2);
         expect(objects.has('private/collector/' + scope + '/state.json.gz')).toBe(true);
-        expect(sources.conditionsReportSources).toHaveBeenCalledWith('hosted', expect.any(Function), expect.any(Object));
+        expect(sources.conditionsReportSources).toHaveBeenCalledWith('hosted', expect.any(Function), expect.any(Object), undefined);
         const record = [...objects.entries()].find(([key]) => key.startsWith('private/collector/' + scope + '/days/'))!;
         const tick = JSON.parse(gunzipSync(record[1]).toString());
         expect(tick).toMatchObject({ scope: 'hosted', hostedConfigured: expect.any(Number) });

@@ -1,5 +1,6 @@
 import type { Element } from '@xmldom/xmldom';
 import { z } from 'zod';
+import { reportPalPublishers } from '../../../shared/skiReportOrigin.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
@@ -30,33 +31,37 @@ const mammothArea: ReportPalArea = {
     groups: ['Main Lodge', 'Canyon Lodge', 'Eagle Lodge'], snowLocation: 'Base', snowClock: 'report', clock: 'feed-only',
 };
 
+function resortIdentity(areaId: keyof typeof reportPalPublishers) {
+    return { areaId, feedName: reportPalPublishers[areaId] };
+}
+
 // Group names are the published downhill inventory for each feed. Nordic, summer,
 // uphill and service groups are outside that inventory.
 export const reportPalAreas: readonly ReportPalArea[] = [
     mammothArea,
-    { areaId: 'big-sky-resort', feedId: 162, feedName: 'Big Sky', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('big-sky-resort'), feedId: 162, units: 'USC', clock: 'inventory',
         snowLocation: 'Big Sky Resort', snowClock: 'location',
         groups: ['Cascade Area', 'Challenger Area', 'Dakota Area', 'Derringer Area', 'Explorer Area', 'Headwaters Area',
             'Iron Horse Area', 'Lone Moose Area', 'Lone Peak Area', 'Lone Tree Area', 'Madison Area',
             { name: 'North Summit Area', only: 'trail' },
             'Pony Express Area', 'Powder Seeker Area', 'Ramcharger Area', 'Shedhorn Area', 'Southern Comfort Area',
             'Spanish Peaks Area', 'Stagecoach Area', 'Swift Current Area', 'Thunder Wolf Area', 'White Otter Area'] },
-    { areaId: 'brighton-resort', feedId: 1924, feedName: 'Brighton', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('brighton-resort'), feedId: 1924, units: 'USC', clock: 'inventory',
         groups: [{ name: 'Caterpillar', only: 'lift' }, 'Crest 6', 'Explorer', 'Great Western Express', 'Majestic', 'Milly Express',
             { name: 'Porcupine', only: 'lift' }, 'Snake Creek Express'] },
-    { areaId: 'cypress-mountain', feedId: 1925, feedName: 'Cypress Mountain', units: 'Metric', clock: 'inventory',
+    { ...resortIdentity('cypress-mountain'), feedId: 1925, units: 'Metric', clock: 'inventory',
         groups: ['Eagle Express', 'Lions Express', 'Raven Ridge', 'Easy Rider', 'Sky Quad', 'Midway Chair'] },
-    { areaId: 'jackson-hole-mountain-resort', feedId: 792, feedName: 'Jackson Hole', units: 'USC',
+    { ...resortIdentity('jackson-hole-mountain-resort'), feedId: 792, units: 'USC',
         groups: ['Jackson Hole'], snowLocation: 'Mid', snowClock: 'report' },
-    { areaId: 'loon-mountain-resort', feedId: 82, feedName: 'Loon Mountain', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('loon-mountain-resort'), feedId: 82, units: 'USC', clock: 'inventory',
         groups: ['North Peak', 'South Peak', 'West Basin', 'Loon Peak'] },
-    { areaId: 'sugarloaf', feedId: 1927, feedName: 'Sugarloaf', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('sugarloaf'), feedId: 1927, units: 'USC', clock: 'inventory',
         groups: ['Base Area', 'Double Runner', 'SuperQuad', 'Skyline', 'Whiffletree', 'King Pine',
             { name: 'Snowfields™ Summit', only: 'trail' }, 'Timberline', 'West Mountain', { name: 'Brackett Basin', only: 'trail' }] },
-    { areaId: 'sunday-river', feedId: 832, feedName: 'Sunday River', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('sunday-river'), feedId: 832, units: 'USC', clock: 'inventory',
         groups: ['WHITE CAP', 'LOCKE MOUNTAIN', 'BARKER MOUNTAIN', 'SOUTH RIDGE', 'MERRILL HILL', 'SPRUCE PEAK',
             'NORTH PEAK', 'AURORA PEAK', 'OZ', 'JORDAN BOWL'] },
-    { areaId: 'the-summit-at-snoqualmie', feedId: 80, feedName: 'Snoqualmie', units: 'USC', clock: 'inventory',
+    { ...resortIdentity('the-summit-at-snoqualmie'), feedId: 80, units: 'USC', clock: 'inventory',
         groups: ['Alpental', 'Summit West', 'Summit Central', 'Summit East'] },
 ];
 
