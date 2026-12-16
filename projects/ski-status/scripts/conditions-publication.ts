@@ -10,7 +10,7 @@ import {
     failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type NordicEvidence, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
 import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
-import { forecastEpoch, type CollectorState, type Selection } from './collection-schedule.ts';
+import { forecastEpoch, pollSchedule, type CollectorState, type Selection } from './collection-schedule.ts';
 import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
 import { revalidate } from './request-policy.ts';
 import { manifestName, type ConditionsStore } from './conditions-store.ts';
@@ -128,8 +128,17 @@ function retainObservation<T>(prior: T | undefined, next: T): T {
     return prior && prior !== next && evidence(prior) === evidence(next) ? prior : next;
 }
 
-function retainReport(prior: ResortReport | undefined, next: ResortReport | undefined, now: number, separateTerrain: boolean) {
+function retainReport(prior: ResortReport | undefined, next: ResortReport | undefined, now: number,
+    kind: ReportProvider['kind'], separateTerrain: boolean) {
     if (!prior || !next || prior === next) return { summary: next, row: next };
+    // Association readers distinguish a validated non-operating group or
+    // schedule from a missing or malformed member. The latter rejects the poll.
+    if (kind === 'association' && prior.source.url === next.source.url) {
+        const older = prior.reportedAt && next.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt);
+        const row = !older && Date.parse(next.retrievedAt) >= Date.parse(prior.retrievedAt)
+            ? retainObservation(prior, next) : prior;
+        return { summary: row, row };
+    }
     const merged = mergeResortReports(prior, next, now);
     if (!separateTerrain) {
         const terrain = merged.terrain?.source && retainObservation(prior.terrain, merged.terrain);
@@ -146,8 +155,8 @@ function retainReport(prior: ResortReport | undefined, next: ResortReport | unde
 // A regional summary owns only daily operations. Keep independently sourced
 // observations separate when replaying the previous snapshot through each collector.
 function regionalSummary(row: ResortReport): ResortReport {
-    const { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, status, lifts, trails } = row;
-    return { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, status, lifts, trails };
+    const { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, freshHours, status, lifts, trails } = row;
+    return { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, freshHours, status, lifts, trails };
 }
 
 function independentObservations(row: ResortReport): ResortReport[] {
@@ -169,7 +178,10 @@ function snowBulletin(row: ResortReport) {
     return row.status === 'unknown' && !row.lifts && !row.trails && !row.terrain && row.reportedAt && row.snowByLocation?.length;
 }
 
-function withRegionalSummary(summary: ResortReport, observations?: ResortReport): ResortReport {
+function withRegionalSummary(regional: ResortReport, observations?: ResortReport): ResortReport {
+    // JSON drops absent fields. Restore every operating field before spreading
+    // a cached row over a snow bulletin, especially its independent local date.
+    const summary = regionalSummary(regional);
     if (!observations) return summary;
     if (isStationOnlyReport(observations)) return { ...summary, snowByLocation: observations.snowByLocation };
     const terrain = observations.terrain && { source: observations.source, retrievedAt: observations.retrievedAt, ...observations.terrain };
@@ -258,6 +270,7 @@ function alignObservations(state: CollectorState, baseHash: string | undefined, 
     if (!replaced) return false;
     state.manifestHash = baseHash;
     state.observations = {};
+    state.disputedAt = {};
     state.nordic = {};
     for (const entry of Object.values(state.http.endpoints)) {
         delete entry.etag;
@@ -342,7 +355,11 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
                 // A shared response cannot use a validator for only one member of the batch.
                 return !provider.shared && provider.kind === 'resort' && provider.name !== 'Open Data Hub'
                     ? revalidate(prior && !isStationOnlyReport(prior) ? prior : undefined, read) : read();
-            })), warn, (_, area) => due(reportProvider(area).name, area.areaId)),
+            })), warn, (_, area) => {
+                const { name, kind } = reportProvider(area);
+                const schedule = pollSchedule(name, kind);
+                return due(name, area.areaId) || schedule !== name && due(schedule, area.areaId);
+            }),
         updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn,
             (prior, area) => selection ? selection.forecast('forecast', area.areaId) : needsForecast(prior)),
         updateRows(summitForecastAreas, sameCatalog ? previousSummits : [], fetchForecasts, message => warn(`Summit ${message}`),
@@ -372,16 +389,17 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const details: AreaDiagnostics = byArea[area.areaId] = {};
         const failure = reports.reasons.get(area.areaId);
         const prior = directByArea.get(area.areaId);
+        const cacheKey = 'direct/' + area.areaId;
         const incoming = currentReportsByArea.get(area.areaId);
-        const { summary, row } = retainReport(prior, incoming, observedAt, Boolean(parts && !parts.snow));
+        const { summary, row } = retainReport(prior, incoming, observedAt, kind, Boolean(parts && !parts.snow));
         if (row) {
             currentReportsByArea.set(area.areaId, row);
-            if (observations) observations[`direct/${area.areaId}`] = row;
+            if (observations) observations[cacheKey] = row;
         }
         if (parts) {
             const terrainName = `${name} terrain`;
             const terrainCounts = reportsByProvider.get(terrainName) ?? pollCounts();
-            countPoll(terrainCounts, parts.terrain.poll, row?.terrain, prior?.terrain, false);
+            if (parts.terrain.poll !== 'cached') countPoll(terrainCounts, parts.terrain.poll, row?.terrain, prior?.terrain, false);
             reportsByProvider.set(terrainName, terrainCounts);
             details.terrain = { provider: name, ...parts.terrain,
                 retained: Boolean(row?.terrain && row.terrain === prior?.terrain), ...terrainEvidence(row, observedAt) };
@@ -425,7 +443,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             const accepted = data && poll === 'accepted' && reportedOn && reportedOn === incoming?.reportedOn &&
                 observation.status === incoming.status;
             if (accepted && selection) selection.state.nordic[area.areaId] = { reportedOn, data };
-            details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt),
+            details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt, cacheKey, selection?.state.disputedAt),
                 nordic: accepted ? data : cached?.reportedOn === reportedOn ? cached?.data : undefined };
         }
         if (kind === 'resort' && poll) {
@@ -450,7 +468,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             const regionalStatus = skiDayStatus(summary, observedAt);
             countPoll(counts, poll, summary, prior, regionalStatus !== 'unknown');
             const diagnostic = { provider: regional.provider, poll: poll ?? 'cached' as const, failure: regional.reasons.get(areaId),
-                retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt),
+                retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt, cacheKey, selection?.state.disputedAt),
                 ...next?.nextDayOnly && { reason: 'next-day bulletin' } };
             const direct = currentReportsByArea.get(areaId);
             const directBulletin = direct && (direct.reportedAt || direct.reportedOn) &&
@@ -468,6 +486,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             if (summary) {
                 const observations = directBulletin ? undefined : direct;
                 const row = withRegionalSummary(summary, observations);
+                // A stale summary does not expire its separately dated inventory.
+                if (directBulletin && direct.terrain?.source && direct.terrain.retrievedAt) row.terrain = direct.terrain;
                 // Stations can be the only locally available evidence during a regional outage.
                 if (!observations && stored?.snowByLocation && (prior || isStationOnlyReport(stored))) {
                     row.snowByLocation = stored.snowByLocation;

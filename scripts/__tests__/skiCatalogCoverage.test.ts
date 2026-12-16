@@ -1,17 +1,20 @@
 // @vitest-environment node
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { skiAreas } from '../../src/features/ski-status/catalog';
 import { coverageSample } from '../../projects/ski-status/scripts/collection-run';
 import { localJournal } from '../../projects/ski-status/scripts/collector-store';
-import type { ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { conditionsCatalogRevision, conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
+import { collectorState } from '../../projects/ski-status/scripts/collection-schedule';
+import { memoryStore } from './skiCollectorFixtures';
 import {
     auditAreaIds, catalogWindow, coverageAreas, coverageHours, cutoff, priorityIds,
 } from '../../projects/ski-status/scripts/coverage-registry';
 import { monitorTrial, trialSummary } from '../../projects/ski-status/scripts/monitor-trial';
-import { evaluateSnoCountry } from '../../projects/ski-status/scripts/evaluate-snocountry';
+import { evaluateSample, evaluateSnoCountry } from '../../projects/ski-status/scripts/evaluate-snocountry';
 import { sourceInventory } from '../../projects/ski-status/scripts/source-inventory';
 
 const day = '2026-12-15';
@@ -66,6 +69,37 @@ describe('catalog monitoring', () => {
         expect(coverageSample([row], run, 'local', { ['OnTheSnow/' + areaId]: regional }).dependency.catalog.outages[0].exposed).toBe(1);
     });
 
+    it.each(['direct', 'regional'])('quarantines a %s correction until a newer bulletin survives a restart', async channel => {
+        const areaId = 'big-sky-resort';
+        const { store } = memoryStore();
+        let state = collectorState.parse({});
+        const start = Date.parse(day + 'T17:30:00Z');
+        const sample = async (tick: number, open?: number, changed = false) => {
+            const now = start + tick * 300_000;
+            const row = (side: string) => ({
+                areaId, source: { name: side === 'direct' ? 'Big Sky' : 'OnTheSnow', url: 'https://example.org/' + side, exportable: false },
+                status: 'limited' as const, lifts: { open: side === channel ? open ?? 1 : 1, total: 6 },
+                reportedAt: new Date(changed && side === channel ? now : start).toISOString(), retrievedAt: new Date(now).toISOString(),
+            });
+            const { reports, run } = await publishConditions(store, {
+                areas: [{ areaId }], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                fetchReport: async () => row('direct'), reportProvider: () => ({ kind: 'resort', name: 'Report Pal' }),
+                regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId }], collect: () => Promise.allSettled([row('regional')]) }],
+                selection: { state, due: () => open !== undefined, forecast: () => false },
+                fetchForecasts: async () => [], now: () => now, warn: vi.fn(),
+            });
+            return coverageSample(reports, run, 'local', state.observations).priority.find(point => point.areaId === areaId)!;
+        };
+        expect((await sample(0, 1)).backup).toBe('Mountain News');
+        expect((await sample(1, 2)).backup).toBeUndefined();
+        state = collectorState.parse(JSON.parse(JSON.stringify(state)));
+        const cached = await sample(2);
+        expect(cached).toMatchObject({ conflict: true, poll: 'cached' });
+        expect(cached.backup).toBeUndefined();
+        expect((await sample(3, 2)).backup).toBeUndefined();
+        expect((await sample(4, 2, true)).backup).toBe('Mountain News');
+    });
+
     it('scores only unique, verified SnoCountry identities with confirmed clocks and valid service', () => {
         const now = Date.parse('2026-12-16T17:00:00Z');
         const example = { id: '802002', resortName: 'Bolton Valley Resort', country: 'USA', state: 'VT', reportDateTime: '2026-12-16 06:30:00',
@@ -88,6 +122,39 @@ describe('catalog monitoring', () => {
             { zone: 'America/Denver', mappings: [extra] });
         expect(report.summary.missingBenchmark.coveredBySample).toBe(1);
         expect(report.summary.mountainNewsOnly.coveredBySample).toBe(1);
+    });
+
+    it('compares saved SnoCountry files at one explicit instant and rejects snapshots from the future', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'ski-evaluation-'));
+        try {
+            const updatedAt = '2026-12-15T16:50:00Z';
+            const reports = Buffer.from(JSON.stringify({ version: 1, generatedAt: updatedAt, reports: [] }));
+            const file = 'reports-' + digest(reports) + '.json';
+            const catalogRevision = await conditionsCatalogRevision(conditionsForecastPoints());
+            await writeFile(join(directory, file), reports);
+            await writeFile(join(directory, 'manifest.json'), JSON.stringify({ version: 1, updatedAt, catalogRevision, reports: file }));
+            const sample = join(directory, 'sample.json');
+            const output = join(directory, 'output.json');
+            await writeFile(sample, JSON.stringify({ totalItems: 1, items: [{
+                id: '802002', resortName: 'Bolton Valley Resort', state: 'VT', country: 'USA', resortStatus: '1',
+                reportDateTime: '2026-12-15 06:45:00', openDownHillLifts: '3', openDownHillTrails: '4',
+            }] }));
+            const compare = (clock: string, at = Date.parse('2026-12-16T18:00:00Z')) =>
+                evaluateSample(['--directory', directory, '--sample', sample, '--zone', 'America/New_York', '--output', output, '--as-of', clock], at);
+            const cutoff = '2026-12-15T17:00:00Z';
+            const first = await compare(cutoff, Date.parse(cutoff));
+            expect(first.summary.current).toBe(1);
+            expect(await compare(cutoff)).toEqual(first);
+            expect(JSON.parse(await readFile(output, 'utf8')).checkedAt).toBe('2026-12-15T17:00:00.000Z');
+            await expect(compare('2026-12-15T16:49:00Z')).rejects.toThrow(/after the cutoff/);
+            await expect(compare('2026-12-17T16:49:00Z')).rejects.toThrow(/future/);
+            await expect(compare('2026-12-15T17:00:00')).rejects.toThrow();
+            await expect(evaluateSample([])).rejects.toThrow(/--sample/);
+            await writeFile(join(directory, file), 'tampered');
+            await expect(compare(cutoff)).rejects.toThrow(/checksum/);
+        } finally {
+            await rm(directory, { recursive: true, force: true });
+        }
     });
 
     it('retains unknown season dates and never treats a calendar as an operating report', () => {

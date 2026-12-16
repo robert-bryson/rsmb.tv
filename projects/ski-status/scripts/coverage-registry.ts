@@ -184,11 +184,11 @@ export function catalogTable(windows: CatalogWindow[]) {
             `| ${day} | ${hour} | ${stale} | ${current ? (byProvider.OnTheSnow ?? 0) + '/' + current : '—'} | ${namedLifts} | ${timed} |`),
         '', 'Count only confirmed reports in the provider share. Lift updates include partial lists from the last hour. Verified totals require a complete list.',
         '', '### Largest potential loss by provider', '',
-        '| Date | Local hour | Provider family | Selected | Independent backups | Lost | Remaining |',
-        '| --- | ---: | --- | ---: | ---: | ---: | ---: |',
+        '| Date | Local hour | Provider family | Selected | Independent backups | Lost | Remaining | All disagreements |',
+        '| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |',
         ...windows.map(({ day, hour, dependency }) => {
             const risk = dependency.outages[0];
-            return `| ${day} | ${hour} | ${risk?.family ?? '—'} | ${risk?.selected ?? 0} | ${risk?.backed ?? 0} | ${risk?.exposed ?? 0} | ${risk?.remaining ?? 0} |`;
+            return `| ${day} | ${hour} | ${risk?.family ?? '—'} | ${risk?.selected ?? 0} | ${risk?.backed ?? 0} | ${risk?.exposed ?? 0} | ${risk?.remaining ?? 0} | ${dependency.disagreements} |`;
         }),
         '', 'A backup must confirm the same daily decision at the cutoff. Older records without backup evidence count as exposed.',
         '', `The 11 a.m. goal is ${seasonTarget * 100}% of downhill areas in season. Use dated windows first, then typical months. Exclude unknown seasons.`, '',

@@ -23,30 +23,39 @@ export function alternateReport(id: string, diagnostics: AreaDiagnostics | undef
     return { family: providerFamily(poll.provider, row.source.name), status, reportedAt, reportedOn, validThrough, retrievedAt, freshHours };
 }
 
-export function independentBackup(areaId: string, family: string, status: ResortStatus, other: Alternate | undefined, now: number) {
-    if (!other || family === 'Unknown' || other.family === 'Unknown' || family === other.family ||
-        status === 'unknown' || other.status === 'unknown' || isSkiingStatus(status) !== isSkiingStatus(other.status) ||
-        reportAgeLabel({ areaId, ...other }, now)) return;
-    return other.family;
+function independent(family: string, other: string) {
+    return family !== 'Unknown' && other !== 'Unknown' && family !== other;
 }
 
-type Evidence = { status?: ResortStatus; provider?: string; family?: string; backup?: string };
+type Comparison = { backup?: string; disagreement?: Pick<Alternate, 'family' | 'status'> };
+
+export function compareProviders(areaId: string, family: string, status: ResortStatus, other: Alternate | undefined, now: number): Comparison {
+    if (!other || status === 'unknown' || other.status === 'unknown' || reportAgeLabel({ areaId, ...other }, now)) return {};
+    const alternate = providerFamily(other.family);
+    if (!independent(family, alternate)) return {};
+    return isSkiingStatus(status) === isSkiingStatus(other.status)
+        ? { backup: alternate } : { disagreement: { family: alternate, status: other.status } };
+}
+
+type Evidence = Comparison & { status?: ResortStatus; provider?: string; family?: string };
 
 export function dependencyReport(rows: readonly Evidence[]) {
     const counts = new Map<string, { selected: number; backed: number }>();
     let current = 0;
+    let disagreements = 0;
     for (const row of rows) {
         if (!row.status || row.status === 'unknown') continue;
         current++;
         const family = providerFamily(row.family ?? row.provider);
         const count = counts.get(family) ?? { selected: 0, backed: 0 };
         count.selected++;
-        if (row.backup && providerFamily(row.backup) !== family) count.backed++;
+        if (row.disagreement) disagreements++;
+        else if (row.backup && independent(family, providerFamily(row.backup))) count.backed++;
         counts.set(family, count);
     }
     const outages = Array.from(counts, ([family, { selected, backed }]) => ({
         family, selected, backed, exposed: selected - backed, remaining: current - selected + backed,
         sharePercent: Math.round(1000 * selected / current) / 10,
     })).sort((a, b) => b.exposed - a.exposed || b.selected - a.selected || a.family.localeCompare(b.family));
-    return { current, outages };
+    return { current, disagreements, outages };
 }

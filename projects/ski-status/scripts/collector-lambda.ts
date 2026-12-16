@@ -13,7 +13,8 @@ export async function handler(event: { scheduledAt: string }, context: { getRema
     const scheduledAt = Date.parse(event.scheduledAt);
     const catalogRevision = sha256.parse(__SKI_CATALOG_REVISION__);
     const result = await collectTick(s3ConditionsStore(client, hosted || bucket, !!hosted), s3Journal(client, bucket, hosted ? 'hosted' : 'trial'), {
-        scope: hosted ? 'hosted' : 'local', scheduledAt, catalogRevision, deadline: Date.now() + context.getRemainingTimeInMillis() - 25_000,
+        // Trial changes the destination only. Exercise the same sources and activation gate.
+        scope: 'hosted', scheduledAt, catalogRevision, deadline: Date.now() + context.getRemainingTimeInMillis() - 25_000,
         // Detailed failure reasons are captured in the private journal.
         warn: () => {},
     });

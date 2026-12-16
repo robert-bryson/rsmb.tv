@@ -8,7 +8,7 @@ import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 
 type PollResult = { poll: 'accepted'; failure?: never } | { poll: 'rejected'; failure: string };
 export type Poll = PollResult['poll'];
-export type TerrainPolls = { terrain: PollResult } & (
+export type TerrainPolls = { terrain: PollResult | { poll: 'cached'; failure?: never } } & (
     { summary?: PollResult; snow?: never } | { snow: PollResult; summary?: never }
 );
 
@@ -90,17 +90,26 @@ export function reportFreshness(report: ResortReport | undefined, now: number): 
     return skiDayStatus(report, now) === 'unknown' ? 'inconclusive' : 'current';
 }
 
-export function resortEvidence(report: ResortReport | undefined, prior: ResortReport | undefined, incoming: ResortReport | undefined, now: number) {
+export function resortEvidence(report: ResortReport | undefined, prior: ResortReport | undefined, incoming: ResortReport | undefined,
+    now: number, key: string, disputedAt?: Record<string, number>) {
     const status = skiDayStatus(report, now);
     const freshness = reportFreshness(report, now);
     const lifts = report && liftService(report, now);
     const reason = freshness !== 'inconclusive' ? undefined : lifts?.scheduled && !lifts.open ? 'scheduled only'
         : lifts?.held && !lifts.open ? 'on hold' : report?.lifts?.open === 0 ? 'no confirmed lift service' : 'unverified operation';
     // Retention can hide a contradiction if we compare the published row with itself.
-    const sameClockConflict = Boolean(incoming?.reportedAt && prior?.reportedAt && incoming.source.url === prior.source.url &&
+    const correction = Boolean(incoming?.reportedAt && prior?.reportedAt && incoming.source.url === prior.source.url &&
         Date.parse(incoming.reportedAt) === Date.parse(prior.reportedAt) &&
-        (['lifts', 'trails', 'acres'] as const).some(key => incoming[key]?.open !== prior[key]?.open ||
-            incoming[key]?.total !== prior[key]?.total));
+        (incoming.status !== prior.status || (['lifts', 'trails', 'acres'] as const).some(field =>
+            incoming[field]?.open !== prior[field]?.open || incoming[field]?.total !== prior[field]?.total)));
+    // A cache hit, failed poll or identical replay cannot settle a disputed clock.
+    const clock = report?.reportedAt && Date.parse(report.reportedAt);
+    const sameClockConflict = correction || Boolean(typeof clock === 'number' && disputedAt?.[key] === clock &&
+        prior?.source.url === report?.source.url);
+    if (disputedAt && report) {
+        if (sameClockConflict && typeof clock === 'number') disputedAt[key] = clock;
+        else delete disputedAt[key];
+    }
     const lastConfirmed = prior && (sameClockConflict || status === 'unknown') && skiDayStatus(prior, now) !== 'unknown'
         ? { status: prior.status, reportedAt: prior.reportedAt, reportedOn: prior.reportedOn,
             retrievedAt: prior.retrievedAt, lifts: prior.lifts, trails: prior.trails } : undefined;

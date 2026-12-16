@@ -1,5 +1,5 @@
 import { liftService, recentLiftEvidence, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { forecastEpoch, hubSummary, releaseDeferredSlots, rememberMorning, selectWork, tickMs, type CollectorState } from './collection-schedule.ts';
+import { forecastEpoch, releaseDeferredSlots, rememberMorning, selectWork, tickMs, type CollectorState } from './collection-schedule.ts';
 import type { Journal } from './collector-store.ts';
 import { deferredRequest, suspendedRequest } from './conditions-diagnostics.ts';
 import { conditionsForecastPoints } from './conditions-forecast-points.ts';
@@ -9,7 +9,7 @@ import { fetchOpenMeteoForecasts } from './conditions-sources.ts';
 import type { ConditionsStore } from './conditions-store.ts';
 import { auditAreaIds, coverageById, priorityIds } from './coverage-registry.ts';
 import type { TrialWindow } from './trial-window.ts';
-import { alternateReport, dependencyReport, independentBackup, providerFamily } from './provider-dependency.ts';
+import { alternateReport, compareProviders, dependencyReport, providerFamily } from './provider-dependency.ts';
 import { RequestPolicy } from './request-policy.ts';
 
 type Scope = 'hosted' | 'local' | 'rockies';
@@ -65,8 +65,8 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
         const family = providerFamily(diagnostics?.resort?.provider, report?.source.name);
         const status = skiDayStatus(report, now);
         const alternate = diagnostics?.resort?.sameClockConflict ? undefined : alternateReport(areaId, diagnostics, observations, now);
-        const backup = independentBackup(areaId, family, status, alternate, now);
-        return { family, status, alternate, backup };
+        const conflict = diagnostics?.resort?.sameClockConflict || diagnostics?.operator?.sameClockConflict || diagnostics?.regional?.sameClockConflict;
+        return { family, status, alternate, conflict: conflict || undefined, ...compareProviders(areaId, family, status, alternate, now) };
     };
     const point = (areaId: string) => {
         const report = byId.get(areaId);
@@ -79,7 +79,7 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
             nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
             liftObservedAt: report && recentLiftEvidence(report, now)?.latest,
-            conflict: poll?.sameClockConflict || undefined, failure: poll?.failure, poll: poll?.poll,
+            failure: poll?.failure, poll: poll?.poll,
         };
     };
     const priority = priorityIds.map(point);
@@ -117,7 +117,7 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
     const policy = new RequestPolicy(state.http, deadline);
     let observed: ConditionsRun | undefined;
     const publish = async (selection: ReturnType<typeof selectWork>, reports?: Result) => {
-        const sources = conditionsReportSources(scope, id => selection.due(hubSummary, id), options.trial ? {} : process.env);
+        const sources = conditionsReportSources(scope, selection.due, options.trial ? {} : process.env);
         const inputs = options.trial?.inputs(sources, selection, fetchOpenMeteoForecasts, scope === 'hosted', !reports, points)
             ?? { ...sources, selection, fetchForecasts: fetchOpenMeteoForecasts };
         const update = await policy.run(() => publishConditions(store, {

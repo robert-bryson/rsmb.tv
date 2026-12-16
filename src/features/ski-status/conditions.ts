@@ -265,8 +265,12 @@ function selectOperations(previous: ResortReport, next: ResortReport, now: numbe
         const checkedOperations = (previous.reportedAt && next.reportedAt) ||
             (sameDatedSkiDay && (hasOperatingCounts || nordicAreas.has(newest.areaId)));
         // A new publication may withdraw operating authority from the same source.
-        const correction = tied && Date.parse(previous.retrievedAt) !== Date.parse(next.retrievedAt)
-            && withdrawsService(newest);
+        const withdrawal = withdrawsService(newest);
+        const confirmed = wasCurrent ? previous : next;
+        const missingCount = newest.status === 'unknown' && !withdrawal &&
+            (['lifts', 'trails', 'acres'] as const).some(key => confirmed[key]?.open !== undefined && newest[key]?.open === undefined);
+        if (sameSource && newest.reportedAt && missingCount) return confirmed;
+        const correction = tied && Date.parse(previous.retrievedAt) !== Date.parse(next.retrievedAt) && withdrawal;
         const currentUpdate = sameSource && (!tied || correction) && Date.parse(newest.retrievedAt) <= now
             && ((checkedOperations && !reportAgeLabel(newest, now))
                 || (newest.feedUpdatedAt && !newest.reportedAt && !newest.reportedOn));
@@ -390,7 +394,9 @@ export function liftService(report: ResortReport, now: number) {
         if (item.status === 'on-hold') counts.held++;
         else if (item.status !== 'closed') counts[item.status]++;
     }
-    const complete = !counts.unknown && report.lifts?.total === lifts.length && report.lifts.open === counts.open;
+    // Matching counts from a different bulletin cannot prove inventory completeness.
+    const sameInventory = !report.terrain?.source || report.terrain.source.url === report.source.url;
+    const complete = sameInventory && !counts.unknown && report.lifts?.total === lifts.length && report.lifts.open === counts.open;
     return {
         asOf: new Date(asOf).toISOString(),
         // A daily report can remain valid long after the hourly lift observation.

@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { z } from 'zod';
 import { conditionsManifestSchema, reportSnapshotSchema, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes } from '../../../src/features/ski-status/conditions-response.ts';
+import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import { conditionsCatalogRevision, conditionsForecastPoints } from './conditions-forecast-points.ts';
 import { readSnapshot } from './conditions-publication.ts';
 import { manifestName, readBounded } from './conditions-store.ts';
@@ -91,17 +92,26 @@ async function json(path: string, limit = 8 * 1024 * 1024) {
     return decodeConditionsJson(data);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-    const { values } = parseArgs({ options: { sample: { type: 'string' }, mappings: { type: 'string' }, zone: { type: 'string' },
+export async function evaluateSample(args: string[], now = Date.now()) {
+    const { values } = parseArgs({ args, options: {
+        sample: { type: 'string' }, mappings: { type: 'string' }, zone: { type: 'string' }, 'as-of': { type: 'string' },
         directory: { type: 'string', default: '.cache/ski-status' }, output: { type: 'string' } } });
     if (!values.sample) throw Error('Supply --sample with a local SnoCountry JSON file');
+    const cutoff = values['as-of'] === undefined ? now : Date.parse(isoTime.parse(values['as-of']));
+    if (cutoff > now) throw Error('The comparison cutoff cannot be in the future');
     const manifest = conditionsManifestSchema.parse(await json(join(values.directory, manifestName), maxConditionsManifestBytes));
+    if (Date.parse(manifest.updatedAt) > cutoff) throw Error('The selected manifest was published after the cutoff');
     if (manifest.catalogRevision !== await conditionsCatalogRevision(conditionsForecastPoints())) throw Error('Catalog mismatch');
     const read = async (file: string, limit: number) => ({ body: await readBounded(join(values.directory, file), limit) });
     const snapshot = await readSnapshot({ read }, manifest.reports, manifest.updatedAt, reportSnapshotSchema.parse, reason => { throw Error(reason); });
     if (!snapshot) throw Error('Missing report snapshot');
-    const result = evaluateSnoCountry(await json(values.sample), snapshot.data.reports, Date.now(),
+    const result = evaluateSnoCountry(await json(values.sample), snapshot.data.reports, cutoff,
         { mappings: values.mappings && await json(values.mappings), zone: values.zone });
     if (values.output) await writeFile(values.output, JSON.stringify(result, null, 2) + '\n', { mode: 0o600 });
+    return result;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+    const result = await evaluateSample(process.argv.slice(2));
     console.log(JSON.stringify(result.summary, null, 2));
 }

@@ -4,6 +4,7 @@ import type { ResortReport } from '../../../src/features/ski-status/conditions.t
 import type { ReportProvider } from './conditions-publication.ts';
 import type { TerrainPolls } from './conditions-diagnostics.ts';
 import { associationSources } from './association-reports.ts';
+import { pollSchedule, type Selection } from './collection-schedule.ts';
 import { bachelorId, fetchBachelorReport } from './bachelor-source.ts';
 import { chamonixAreas, fetchChamonixReport } from './chamonix-source.ts';
 import { fetchOpenDataHubReport, pilotAreas } from './conditions-sources.ts';
@@ -37,7 +38,7 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
 }
 
 export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' | 'hosted' = 'hosted',
-    summaryDue: (areaId: string) => boolean = () => true,
+    due: Selection['due'] = () => true,
     environment: NodeJS.ProcessEnv = process.env,
 ) {
     const hosted = scope === 'hosted' || scope === 'release';
@@ -53,7 +54,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
         ...pilotAreas.map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Open Data Hub', kind: area.sourceId ? 'resort' : 'observations' },
             fetch: (previous, record) => fetchOpenDataHubReport(area, previous, console.warn, record,
-                Boolean(area.sourceId && summaryDue(area.areaId))),
+                Boolean(area.sourceId && due(pollSchedule('Open Data Hub', 'resort'), area.areaId)), due('Open Data Hub', area.areaId)),
         })),
         louise, ...rockies, ...associationSources(),
         resort(bachelorId, 'Mt. Bachelor', fetchBachelorReport),

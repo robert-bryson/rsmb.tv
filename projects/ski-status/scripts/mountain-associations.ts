@@ -72,10 +72,17 @@ const member = z.object({
 });
 const count = z.int().min(0).max(5000);
 
+// An override may leave the previous positive counts in the feed. Only
+// explicit zeroes can corroborate a withdrawal. Neither proves a closure.
+function withdrawal(reportedAt: string | undefined, lifts: unknown, trails?: unknown): Bulletin {
+    return { status: 'unknown', reportedAt,
+        lifts: lifts === 0 ? { open: 0 } : undefined, trails: trails === 0 ? { open: 0 } : undefined };
+}
+
 function coloradoReport(data: z.infer<typeof member>): Bulletin {
     const snow = data.snow_report;
     if (!data.resort.is_open || data.resort.enable_status_override && data.resort.status_override_text?.trim()) {
-        return { status: 'unknown' };
+        return withdrawal(isoTime.nullish().parse(snow.updated) ?? undefined, snow.open_lifts);
     }
     const reportedAt = isoTime.parse(snow.updated);
     const lifts = { open: count.parse(snow.open_lifts), total: count.parse(snow.available_lifts) };
@@ -147,8 +154,11 @@ async function collectUtah() {
             const values = all(row, 'td').map(clean);
             if (values.length !== 6 || !values.every(value => /^\d{1,4}$/.test(value))) throw new ProviderResponseError('missing terrain data');
             const state = clean(one(card, '.resort-status .title'));
-            if (/^(?:\d+ Days? until open for winter|TBA Opening day to be announced|Closed\b.*)$/.test(state)) return { status: 'unknown' };
-            if (!/^Open \d{1,2}:\d\d [AP]M - \d{1,2}:\d\d [AP]M$/.test(state)) throw new ProviderResponseError('inconsistent regional status');
+            if (/^(?:\d+ Days? until open for winter|TBA Opening day to be announced)$/.test(state)) return { status: 'unknown' };
+            const closed = /^Closed\b/.test(state);
+            if (!closed && !/^Open \d{1,2}:\d\d [AP]M - \d{1,2}:\d\d [AP]M$/.test(state)) {
+                throw new ProviderResponseError('inconsistent regional status');
+            }
             const update = one(card, '.snowfall .update');
             const timestamp = clean(one(update, 'span'));
             if (timestamp !== clean(one(update, 'em'))) throw Error('Invalid report time');
@@ -158,6 +168,7 @@ async function collectUtah() {
             if (!facts.includes('base total ' + base + '”') || !facts.includes('24 hours ' + snow + '”')) {
                 throw new ProviderResponseError('inconsistent regional status');
             }
+            if (closed) return withdrawal(reportedAt, Number(lifts), Number(runs));
             // Cross-check published daily service. No lift inventory, dispatch
             // time or whole-mountain totals are available in either view.
             return { reportedAt, status: Number(runs) && Number(lifts) ? 'limited' : 'unknown',

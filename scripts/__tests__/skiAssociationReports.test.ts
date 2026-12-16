@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
 import { fetchOperatorSnowReport, operatorSnowAreas } from '../../projects/ski-status/scripts/operator-snow-source';
+import { collectorState } from '../../projects/ski-status/scripts/collection-schedule';
 import { memoryStore } from './skiCollectorFixtures';
 import { liftService } from '../../src/features/ski-status/conditions';
 
@@ -29,6 +30,67 @@ afterEach(() => {
 });
 
 describe('state ski association reports', () => {
+    const co = (id: string, name: string) => ({
+        resort: { snocountry_resort_id: id, resort_title: name, is_open: true, enable_status_override: false },
+        snow_report: { updated: '2026-12-16T05:27:03.891619-07:00', available_lifts: 7, open_lifts: 3,
+            open_green_trails: '', available_green_trails: 0, open_intermediate_trails: 2, available_intermediate_trails: 5,
+            open_black_trails: 0, available_black_trails: 4, open_expert_trails: 0, available_expert_trails: 1 },
+    });
+    const page = (updated = '2026-12-16 12:40:21+00:00') => `<div class="snowreport-item"><div class="snowreport-title">
+        <a href="https://www.skiutah.com/go/to/service/1072139403?_ct=Snow+Report">Deer Valley Resort</a></div>
+        <div class="resort-status"><div class="title">Open 8:00 AM - 4:00 PM</div></div>
+        <div class="snowfall"><div class="update"><span>${updated}</span><em>${updated}</em></div>
+        <dl><div class="snowfall-item">24 hours 5”</div><div class="snowfall-item">base total 29”</div></dl></div></div>`;
+    const table = (snow: number, lifts: number) => `<table><thead><tr>${['Alpine Ski Areas', 'Base', 'New Snow last 24 hours',
+        'New Snow last 48 hours', 'Runs Open', 'Lifts Open', 'Parks Open'].map(label => '<th>' + label + '</th>').join('')}</tr></thead>
+        <tbody><tr><th>Deer Valley Resort</th><td>29</td><td>${snow}</td><td>5</td><td>48</td><td>${lifts}</td><td>0</td></tr></tbody></table>`;
+
+    function publisher(areaId: string) {
+        const { store } = memoryStore();
+        const state = collectorState.parse({});
+        let clock = now;
+        return async (main?: string, print?: string) => {
+            const { fetch } = fixture(main ?? '');
+            if (print) fetch.mockResolvedValueOnce(new Response(main)).mockResolvedValueOnce(new Response(print));
+            vi.setSystemTime(clock += 60_000);
+            const area = conditionsReportSources('hosted').areas.find(a => a.areaId === areaId)!;
+            const result = await publishConditions(store, {
+                areas: [area], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                fetchReport: row => row.fetch(undefined, () => {}), reportProvider: row => row.provider,
+                selection: { state, due: () => !!main, forecast: () => false }, fetchForecasts: async () => [], warn: vi.fn(),
+            });
+            return result.reports[0];
+        };
+    }
+
+    it.each(['same time', 'later', 'override', 'undated'])('withdraws Colorado service on a validated change (%s)', async change => {
+        const publish = publisher('steamboat-ski-resort');
+        const row = co('303021', 'Steamboat');
+        const feed = () => JSON.stringify({ open_resorts: row.resort.is_open ? [row] : [], closed_resorts: row.resort.is_open ? [] : [row] });
+        expect((await publish(feed())).status).toBe('limited');
+        row.resort.is_open = false;
+        row.snow_report.updated = '2026-12-16T12:00:00Z';
+        expect((await publish(feed())).status).toBe('limited');
+        row.snow_report.updated = change === 'same time' ? '2026-12-16T05:27:03.891619-07:00' : '2026-12-16T14:00:00Z';
+        if (change === 'override') Object.assign(row.resort, { is_open: true, enable_status_override: true, status_override_text: 'Delayed' });
+        else row.snow_report.open_lifts = 0;
+        if (change === 'undated') Reflect.deleteProperty(row.snow_report, 'updated');
+        const withdrawn = await publish(feed());
+        expect(withdrawn.status).toBe('unknown');
+        expect(withdrawn.reportedAt).toBe(row.snow_report.updated);
+        expect(withdrawn.lifts?.open ?? 0).toBe(0);
+        expect((await publish()).status).toBe('unknown');
+    });
+
+    it('withdraws a Utah opening only after the dated card and print row agree', async () => {
+        const publish = publisher('deer-valley-resort');
+        expect((await publish(page(), table(5, 12))).status).toBe('limited');
+        const closed = page().replace('Open 8:00 AM - 4:00 PM', 'Closed');
+        expect((await publish(closed, table(4, 0))).status).toBe('limited');
+        expect(await publish(closed, table(5, 0))).toMatchObject({ status: 'unknown', reportedAt: '2026-12-16T12:40:21+00:00' });
+        expect((await publish()).status).toBe('unknown');
+    });
+
     it('reads one Vermont page for multiple areas and isolates malformed or duplicate cards', async () => {
         const { read, fetch } = fixture(card('killington') + card('mount-snow-resort', undefined, 10) + card('okemo') + card('okemo'));
         const result = await Promise.allSettled(['killington', 'mount-snow', 'okemo-mountain-resort', 'stowe'].map(read));
@@ -80,12 +142,6 @@ describe('state ski association reports', () => {
     });
 
     it('shares one Colorado feed, validates both identifiers and never promotes a closed group or empty trail counts', async () => {
-        const co = (id: string, name: string) => ({
-            resort: { snocountry_resort_id: id, resort_title: name, is_open: true, enable_status_override: false },
-            snow_report: { updated: '2026-12-16T05:27:03.891619-07:00', available_lifts: 7, open_lifts: 3,
-                open_green_trails: '', available_green_trails: 0, open_intermediate_trails: 2, available_intermediate_trails: 5,
-                open_black_trails: 0, available_black_trails: 4, open_expert_trails: 0, available_expert_trails: 1 },
-        });
         const valid = co('303004', 'Aspen Highlands');
         const partial = co('303020', 'Snowmass');
         partial.snow_report.available_green_trails = 3;
@@ -106,14 +162,6 @@ describe('state ski association reports', () => {
     });
 
     it('matches a Utah bulletin to both snow measurements and the named print row before confirming daily skiing', async () => {
-        const page = (updated = '2026-12-16 12:40:21+00:00') => `<div class="snowreport-item"><div class="snowreport-title">
-            <a href="https://www.skiutah.com/go/to/service/1072139403?_ct=Snow+Report">Deer Valley Resort</a></div>
-            <div class="resort-status"><div class="title">Open 8:00 AM - 4:00 PM</div></div>
-            <div class="snowfall"><div class="update"><span>${updated}</span><em>${updated}</em></div>
-            <dl><div class="snowfall-item">24 hours 5”</div><div class="snowfall-item">base total 29”</div></dl></div></div>`;
-        const table = (snow: number, lifts: number) => `<table><thead><tr>${['Alpine Ski Areas', 'Base', 'New Snow last 24 hours',
-            'New Snow last 48 hours', 'Runs Open', 'Lifts Open', 'Parks Open'].map(label => '<th>' + label + '</th>').join('')}</tr></thead>
-            <tbody><tr><th>Deer Valley Resort</th><td>29</td><td>${snow}</td><td>5</td><td>48</td><td>${lifts}</td><td>0</td></tr></tbody></table>`;
         const run = (main: string, print: string) => {
             const { read, fetch } = fixture(main);
             fetch.mockResolvedValueOnce(new Response(main)).mockResolvedValueOnce(new Response(print));

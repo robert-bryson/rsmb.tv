@@ -401,6 +401,18 @@ describe('ski-status publication', () => {
             terrain: { items: [{ status: 'scheduled' }, { status: 'unknown' }] } });
     });
 
+    it('keeps a current report when a later bulletin omits a count, then accepts an explicit zero', async () => {
+        const input = options();
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        const partial = { ...report, status: 'unknown' as const, reportedAt: later, retrievedAt: later, lifts: undefined };
+        input.fetchReport.mockResolvedValueOnce(partial);
+        expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: report.reportedAt, status: 'limited', lifts: report.lifts });
+        input.fetchReport.mockResolvedValueOnce({ ...partial, lifts: { open: 0, total: 4 } });
+        expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: later, status: 'unknown', lifts: { open: 0 } });
+    });
+
     it('records contradictory incoming counts even when the last confirmed report is retained', async () => {
         const input = options();
         await publish(input);

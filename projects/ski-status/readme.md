@@ -627,6 +627,8 @@ Opening-day figures apply to the day in the record. Use daily records to compare
 | SnoCountry | Resort and regional feeds with counts of open lifts, trails, and acres where available. | Evaluate the feed if operator reports leave large gaps. The full feed requires a paid key. Verify coverage and terms before use. [SnoCountry API](https://feeds.snocountry.net/) |
 | Mountain News and Skiresort Service | Paid resort and mountain data feeds. Mountain News includes report times and fields that resorts supply. | Compare the resort list and field coverage before using a paid feed. [Mountain News partner API](https://partner.docs.onthesnow.com/api-reference/ski-resort-snowreport-api), [Skiresort Service product description](https://www.skiresort-service.com/fileadmin/user_upload/skiresort-service/content/engl/Skiresort-access-snow-reports-ski-resort-data-ski-weather.pdf) |
 
+#### Compare a SnoCountry sample
+
 On December 16, 2026, the [SnoCountry demo](https://feeds.snocountry.net/) returned three Vermont areas.
 Bolton Valley and Burke matched the catalog. Bromley was outside the catalog. All three reports gave opening plans and omitted current lift and trail counts.
 The sample added no confirmations. It does not establish the value of the full feed.
@@ -638,14 +640,23 @@ npm run ski:snocountry -- --sample .cache/sno-sample.json --output .cache/sno-co
 ```
 
 The [offline comparison](scripts/evaluate-snocountry.ts) checks the catalog revision and the report checksum. It makes no requests.
+By default, the command uses the current time. For a repeatable comparison, save the sample, manifest and matching report file together.
+Use `--directory` to select the saved manifest directory. Use `--as-of` to set the sample capture time.
+Include the UTC offset, for example `--as-of 2026-12-16T11:00:00-07:00`.
+The tool rejects a future cutoff or a manifest published after the cutoff.
+
 The December 16 inventory identified 54 US and Canadian downhill areas with no operating source and 219 that depend on Mountain News alone.
 The 17 missing benchmark areas overlap these groups. Compare the same areas at the same local time before you consider a subscription.
 Use `--mappings FILE` to add verified identities. Supply an array of objects with `id` as a string, `areaId` and `resortName`.
 The checker also matches the country and state or province. Pass `--zone` with an IANA time zone only if the provider confirms the clock for the sample.
 An unverified clock cannot establish freshness. A reopening plan cannot confirm a closure.
 
-The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records. Nine records met the ski-day rule for operations at that check.
-The default release collector checks 29 direct resort summaries and 30 ski association reports. It also checks the 43 Japanese areas in one request.
+#### Release sources and the local pilot
+
+The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records.
+Nine records met the ski-day rule at that check.
+The default release collector checks 31 direct resort summaries and 59 ski association reports.
+It checks 43 Japanese areas in one request. The [source inventory](#daily-coverage) lists all 133 configured areas.
 Only a successful direct resort poll can pass the initial publication check.
 Eight more Dolomiti regions supply only named terrain.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
@@ -724,7 +735,9 @@ On December 9, four Icecoast public feeds returned valid XML. Attitash and Killi
 - Show the lift observation time. To confirm current service, match the number of named lifts and the number open to the operator's totals. Each lift must have a known status and a time within the past hour on the local ski day.
 - Mark service as unverified if the inventory is incomplete. Keep earlier counts with their time. Mark an undated lift **age unknown** even if the daily bulletin is current.
 - Compare incoming counts with the previous report before you retain either report. Flag a change in the open count or the total at the same report time.
-- Withdraw earlier skiing confirmation if the operator corrects the open count to zero or a complete timed inventory no longer shows an open lift or trail. A missing count alone cannot withdraw confirmation. A failed poll cannot renew it.
+- Withdraw a skiing confirmation when the operator corrects an open count to zero.
+  Also withdraw it when a complete, timed inventory shows no open lifts or no open trails.
+  Keep the last confirmation and its source time if a count disappears. A failed poll cannot renew it.
 - Keep the snow depth unit, range, and measurement location. Keep separate sites for depth and new snow when the sites differ. Show the period for new snow. Show forecast snow in its own column. Show reported zeros as zero.
 - Store the source report time and the retrieval time. Calculate age from the source report time. Check that the report date matches the timestamp in the resort time zone. Collect a date-only report during its local ski day. Set its deadline within that day.
 - Keep an observed temperature with the station and measurement time. Show this reading separately from the forecast.
@@ -804,10 +817,16 @@ Use `byProvider` for the selected sources. Use `dependency.outages` for the effe
 OnTheSnow and Mountain News share a family. Ski NH identifies SnoCountry as its supplier.
 The audit counts a backup only when an independent report agrees on skiing or closure and remains current at the cutoff.
 It excludes conflicting, expired and unverified reports. An older sample without backup evidence counts as exposed.
+If one source changes its status or counts at the same report time, the collector records a conflict.
+The private journal keeps that conflict across restarts. A cached check or identical response cannot restore backup credit.
+Check `dependency.disagreements` for current reports from independent providers that disagree on skiing or closure.
+Each affected row gives the other provider family and its status in `disagreement`.
 The hourly archive has no independent backup history. Use the trial journal for that comparison.
 Check `stale`, `inconclusive`, `unconfigured` and `gaps` separately. A gap means the monitor lacks a usable sample.
 The `namedLifts` count includes areas with at least one named lift update in the last hour.
-The `timed` count includes only complete lists that agree with the reported totals. Both checks use the local date and the cutoff time.
+The `timed` count requires a complete inventory and matching counts from the same source.
+An independent lift update can remain current when a regional summary replaces an expired operator report.
+Both checks use the local date and the cutoff time.
 Older trial records can identify only complete counts.
 
 Each `catalog` window includes a row per area, totals by service and an `inSeason` group for downhill areas.
@@ -886,6 +905,9 @@ Require positive lift and trail counts. A schedule, a zero count or a link alone
 The counts describe the ski day. They do not establish live lift service.
 These sources cover Middlebury Snowbowl and McIntyre Ski Area and give 28 other areas a second source.
 Use the current association report unless a later regional report confirms a closure. Keep both poll results in the private journal.
+A verified change to a closed group, override or reopening schedule cancels the previous association opening.
+Keep the status unknown until a source confirms skiing or closure. Keep any valid report time and explicit zero counts.
+An older bulletin, missing member or failed poll cannot cancel a current report.
 
 The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 areas. One malformed resort cannot invalidate a sibling report.
 
@@ -967,13 +989,16 @@ The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-r
 
 For operator pages, Mt. Bachelor, Chamonix and OnTheSnow, keep the first confirmed morning source time for each area and day.
 Use at least three days from the previous week. Exclude today, failed polls, retained reports and date-only reports.
-Round the median up to a five-minute tick and allow ten minutes for publication.
+For an even number of days, average the two middle times. Round the median up to the next five-minute tick.
+Allow ten more minutes for publication.
 For an eligible operator, move the first check to the estimated time between 05:30 and 07:50. Keep at least 45 minutes before the second check.
 
 Check a regional page again only if the morning poll succeeded and still showed yesterday’s decision for an area without a current primary report.
 Wait at least one hour after the successful check. Without enough history, use the original 85-minute delay.
 With a learned time, wait until that time or 125 minutes after the first slot, whichever comes first. Stop after 150 minutes.
 Skip older reports and failed polls. Keep the limit of five regional pages per tick. The extra check does not extend report validity.
+If the provider delays the extra check, keep the completed morning slot. Apply the same time limit after the delay.
+Open Data Hub has separate schedules for reports and terrain. Retry only the channel that the provider deferred.
 
 Run `npm run ski:tick` for one personal collection window. Run `npm run ski:trial:run` for seven days in the foreground.
 Use `Ctrl+C` to stop after the current tick. Keep the computer awake and connected. A missed window remains a gap.
@@ -1010,6 +1035,8 @@ The command saves the result before it reports a gap.
 | `hostedConfigured` | Number of benchmark resorts with a configured hosted source. Personal runs use the default hosted count. |
 | `readiness` | Complete days, days at target and the result of the hosted coverage check. |
 | `dependency.outages` | Selected reports, independent backups, exposed reports and remaining confirmations for each provider family. |
+| `dependency.disagreements` | Areas with conflicting daily decisions from two current, independent provider families at this cutoff. |
+| `conflicts` | Benchmark samples with a status or count correction at an unchanged source time. Repeated samples can include the same correction. |
 | `gaps` and `catalogGaps` | Missing benchmark observations and missing catalog observations. The catalog count includes the benchmark. |
 | `catalog[].byService` | Counts for downhill, Nordic, facility, departure and access reports. |
 | `reportsReadySeconds` | Time from the start of collection until the operating reports are available. |
@@ -1167,6 +1194,8 @@ The current GitHub publisher remains available until the switch. Do not run two 
    Rebuild it after each code or catalog change. Run `terraform -chdir=infra validate` and the mocked Terraform tests.
 2. Use `trial` for a private AWS trial if a local trial is impractical. Stop the local trial first.
    The Lambda role can read and write the private bucket only. It has one reserved execution slot.
+   Both AWS modes use hosted sources and the same activation checks. The audit records `scope: hosted` in both modes.
+   CloudWatch uses the deployment mode, `trial` or `hosted`, to separate the metrics.
    The function writes private snapshots under `trial/` and state under `collector/trial/`.
    Set `ski_collector_paused = true` to pause collection and keep the bucket. Do not destroy a populated bucket to pause a job.
 3. Check the [daily coverage](#daily-coverage) results. Keep the hosted switch on hold while fewer than 15 priority resorts have a source.

@@ -8,7 +8,7 @@ import { isSkiingStatus, matchesOperatingStatus, reportAgeLabel, statusLabels } 
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime, skiId } from '../../../src/features/ski-status/schemas.ts';
 import { nordicEvidence } from './conditions-diagnostics.ts';
-import { dependencyReport, independentBackup, providerFamily } from './provider-dependency.ts';
+import { compareProviders, dependencyReport, providerFamily } from './provider-dependency.ts';
 import { warnCoverage } from './daily-coverage.ts';
 import {
     catalogTable, catalogWindow, coverageById, coverageHours, cutoff, hostedConfigured, latestCompletedDay, middayTarget,
@@ -48,15 +48,14 @@ function percentiles(samples: number[]) {
 }
 
 function atCutoff(row: Point | undefined, instant: number) {
-    if (!row) return { state: 'gap' as const };
+    if (!row) return { state: 'gap' as const, status: undefined, family: undefined, backup: undefined, disagreement: undefined };
     const age = reportAgeLabel(row, instant);
     const status = age ? 'unknown' : row.status;
     const state = status !== 'unknown' ? 'current' : row.poll === 'rejected' ? 'failed'
         : row.freshness === 'unconfigured' || row.freshness === 'missing' ? row.freshness
         : age === 'stale' ? 'stale' : age ? 'undated' : 'inconclusive';
     const family = providerFamily(row.family ?? row.provider);
-    const backup = independentBackup(row.areaId, family, status, row.alternate, instant);
-    return { state, status, family, backup };
+    return { state, status, family, ...compareProviders(row.areaId, family, status, row.conflict ? undefined : row.alternate, instant) };
 }
 
 function recentLiftTime(timestamp: string | undefined, instant: number, zone: string) {
@@ -76,10 +75,11 @@ function hourlySample(samples: Sample[], instant: number) {
 }
 
 function compareService(row: Point | undefined, prior: Point | undefined, instant: number, zone: string) {
-    const { status, state, family, backup } = atCutoff(row, instant);
+    const decision = atCutoff(row, instant);
+    const { status } = decision;
     const hourly = atCutoff(prior, instant).status;
     const timed = recentLiftTime(row?.asOf, instant, zone);
-    return { status, state, family, backup, hourly, recentOpen: timed ? row?.recentOpen : undefined,
+    return { ...decision, hourly, recentOpen: timed ? row?.recentOpen : undefined,
         missedClosure: Boolean(hourly && status && matchesOperatingStatus(status, 'closed') && !matchesOperatingStatus(hourly, 'closed')),
         missedHold: Boolean(prior && timed && row?.held && !(prior.held && recentLiftTime(prior.asOf, instant, zone))) };
 }

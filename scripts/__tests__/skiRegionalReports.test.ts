@@ -7,9 +7,11 @@ import { collectRegionalReports, regionalAreas } from '../../projects/ski-status
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
 import { withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
+import { collectorState } from '../../projects/ski-status/scripts/collection-schedule';
+import { memoryStore } from './skiCollectorFixtures';
 import { skiAreas } from '../../src/features/ski-status/catalog';
 import { snowEvidence } from '../../src/features/ski-status/conditionEvidence';
-import { liftService, skiDayStatus, terrainStatusText, type ResortReport } from '../../src/features/ski-status/conditions';
+import { liftService, recentLiftEvidence, skiDayStatus, terrainStatusText, type ResortReport } from '../../src/features/ski-status/conditions';
 
 const now = '2026-12-16T04:30:00.000Z';
 const alta = regionalAreas.find(area => area.areaId === 'alta')!;
@@ -125,6 +127,51 @@ describe('regional ski reports', () => {
         } finally {
             await rm(directory, { recursive: true, force: true });
         }
+    });
+
+    it('keeps yesterday’s Castle Mountain snow date out of today’s regional status after a journal restart', async () => {
+        const { store } = memoryStore();
+        const areaId = 'castle-mountain-resort';
+        const retrievedAt = '2026-12-16T17:35:00Z';
+        const snow: ResortReport = { areaId, reportedAt: '2026-12-15T23:11:00Z', reportedOn: '2026-12-15',
+            snowReportedOn: '2026-12-15', retrievedAt, status: 'unknown', baseCm: 50,
+            source: { name: 'Castle Mountain Resort', url: 'https://example.test/snow', exportable: false },
+            snowByLocation: [{ location: 'Base', baseCm: 50 }] };
+        const regional = { areaId, reportedAt: '2026-12-16T16:19:42Z', retrievedAt, status: 'limited' as const,
+            source: { name: 'OnTheSnow', url: 'https://example.test/status', exportable: false } };
+        const state = collectorState.parse({});
+        const publish = (poll: boolean) => publishConditions(store, {
+            areas: [snow], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+            selection: { state: poll ? state : collectorState.parse(JSON.parse(JSON.stringify(state))), due: () => poll, forecast: () => false },
+            fetchReport: async () => snow, reportProvider: () => ({ name: 'Operator pages', kind: 'observations' }),
+            regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId }], collect: () => Promise.allSettled([regional]) }],
+            fetchForecasts: vi.fn(), warn: vi.fn(), now: () => Date.parse(retrievedAt) + (poll ? 0 : 300_000),
+        });
+        const first = await publish(true);
+        const cached = await publish(false);
+        expect(cached.manifest.reports).toBe(first.manifest.reports);
+        expect(cached.reports[0]).toMatchObject({ ...regional, snowReportedOn: '2026-12-15', snowReportedAt: snow.reportedAt });
+        expect(cached.reports[0].reportedOn).toBeUndefined();
+    });
+
+    it('keeps a fresh lift inventory through regional fallback without borrowing its matching total', async () => {
+        const { store } = memoryStore();
+        const areaId = 'fernie-alpine-resort';
+        const at = '2026-12-16T18:00:00Z';
+        const source = { name: 'Fernie Alpine Resort', url: 'https://example.test/snow', exportable: false };
+        const terrain = { source: { ...source, url: 'https://example.test/lifts' }, retrievedAt: at,
+            items: [{ kind: 'lift', id: 'chair', name: 'Chair', status: 'open', updatedAt: at } as const] };
+        const direct: ResortReport = { areaId, source, retrievedAt: at, reportedAt: '2026-12-15T19:00:00Z', status: 'limited', terrain };
+        const regional = { areaId, reportedAt: at, retrievedAt: at, status: 'limited' as const, lifts: { open: 1, total: 1 },
+            source: { name: 'OnTheSnow', url: 'https://example.test/status', exportable: false } };
+        const { reports: [result] } = await publishConditions(store, {
+            areas: [direct], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+            fetchReport: async () => direct, regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId }],
+                collect: () => Promise.allSettled([regional]) }], fetchForecasts: vi.fn(), warn: vi.fn(), now: () => Date.parse(at),
+        });
+        expect(result).toMatchObject({ ...regional, terrain });
+        expect(recentLiftEvidence(result, Date.parse(at))).toMatchObject({ count: 1, open: 1 });
+        expect(liftService(result, Date.parse(at))?.recentOpen).toBeUndefined();
     });
 
     it('retains a snow-only bulletin without treating its time as an operating decision', async () => {

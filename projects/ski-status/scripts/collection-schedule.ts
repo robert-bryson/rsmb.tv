@@ -35,6 +35,7 @@ export const collectorState = z.object({
         day: z.iso.date(), time: z.int().min(0).max(1439),
     })).max(8)).default({}),
     observations: z.record(z.string(), observation).default({}),
+    disputedAt: z.record(z.string(), z.int()).default({}),
     checks: z.record(z.string(), z.object({
         attempted: z.number(), succeeded: z.number().optional(), changed: z.number().optional(),
         fingerprint: z.string().optional(), failures: z.int().nonnegative(), failure: z.string().optional(),
@@ -105,10 +106,19 @@ function expectedMorning(state: CollectorState, provider: string, areaId: string
     const times = state.mornings[morningKey(provider, areaId)]?.filter(item => item.day >= start && item.day < day)
         .map(item => item.time).sort((a, b) => a - b);
     if (!times || times.length < 3) return;
-    return Math.ceil(times[Math.floor(times.length / 2)] / 5) * 5 + 10;
+    const middle = Math.floor(times.length / 2);
+    const median = times.length % 2 ? times[middle] : (times[middle - 1] + times[middle]) / 2;
+    return Math.ceil(median / 5) * 5 + 10;
 }
 
 export const hubSummary = 'Open Data Hub summary';
+
+// Most paired endpoints share a request slot. Only the Hub reserves a
+// separate slot for its resort summary and its higher-frequency inventory.
+export function pollSchedule(provider: string, channel: string) {
+    return provider === 'Open Data Hub' && (channel === 'resort' || channel === 'operator') ? hubSummary : provider;
+}
+
 export function scheduledSlot(provider: string, areaId: string, now: number, state?: CollectorState) {
     if (provider === snotelProvider.name) return { key: 'station', slot: String(Math.floor(now / 3_600_000)) };
     const page = provider === regionalProvider && regions.get(areaId);
@@ -197,6 +207,7 @@ export const forecastEpoch = (time: number) => String(Math.floor(time / (360 * m
 // Selection reserves a slot for all readers of one source. Unsent work and rate-limited
 // requests remain due. The HTTP policy still enforces the provider's retry deadline.
 export function releaseDeferredSlots(state: CollectorState, now: number, byArea: Record<string, AreaDiagnostics>) {
+    const released = new Set<string>();
     for (const [areaId, details] of Object.entries(byArea)) {
         for (const [channel, poll] of Object.entries(details)) {
             if (poll.failure !== deferredRequest && poll.failure !== 'HTTP 429') continue;
@@ -204,17 +215,20 @@ export function releaseDeferredSlots(state: CollectorState, now: number, byArea:
                 delete state.slots[`${channel}/${areaId}`];
                 continue;
             }
-            // Vail and Fernie each reserve one slot for two requests. Do not
-            // repeat a successful sibling when the other endpoint is deferred.
-            if (poll.provider === 'Fernie' && (details.terrain?.poll === 'accepted' ||
-                [details.resort, details.operator].some(part => part?.provider === 'Fernie' && part.poll === 'accepted'))) continue;
-            if (details.snow && (details.snow.poll === 'accepted' || details.terrain?.poll === 'accepted') &&
-                (channel === 'terrain' || channel === 'snow')) continue;
-            if (poll.provider === 'Open Data Hub' && channel === 'resort') {
-                delete state.slots[scheduledSlot(hubSummary, areaId, now).key];
-                if (details.terrain?.poll === 'accepted') continue;
+            const schedule = pollSchedule(poll.provider, channel);
+            const siblingSucceeded = Object.entries(details).some(([other, result]) =>
+                result.poll === 'accepted' && pollSchedule(result.provider, other) === schedule);
+            if (siblingSucceeded) continue;
+            const { key, slot } = scheduledSlot(schedule, areaId, now);
+            if (released.has(key)) continue;
+            released.add(key);
+            // All members share one reservation. A deferred follow-up must not
+            // reopen the completed morning slot, even on a second member's error.
+            if (poll.provider === regionalProvider && state.slots[key] === slot + '/followup') {
+                state.slots[key] = slot;
+            } else {
+                delete state.slots[key];
             }
-            delete state.slots[scheduledSlot(poll.provider, areaId, now).key];
         }
     }
 }

@@ -8,6 +8,7 @@ import { memoryStore } from './skiCollectorFixtures';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
 import { localJournal, s3ConditionsStore, s3Journal } from '../../projects/ski-status/scripts/collector-store';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
+import { pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
 import { withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
@@ -111,6 +112,27 @@ describe('per-source collection calendar', () => {
         expect(due(state, at + tickMs)).toBe(false);
         expect(due(state, at + 45 * 60_000)).toBe(false);
         expect(due(state, at + 60 * 60_000)).toBe(true);
+        for (const failure of ['HTTP 429', 'Provider request deferred']) {
+            const deferred = start();
+            expect(due(deferred)).toBe(true);
+            const regional = { provider, poll: 'rejected', failure, retained: true, freshness: 'stale' } as const;
+            releaseDeferredSlots(deferred, at, { [id]: { regional }, 'breckenridge-ski-resort': { resort: regional } });
+            expect(deferred.slots[key]).toBe(slot);
+            expect(due(deferred, at + 45 * 60_000)).toBe(false);
+            expect(due(deferred, at + 60 * 60_000)).toBe(true);
+        }
+    });
+
+    it.each([
+        [[340, 360, 450, 470], 415],
+        [[330, 340, 361, 450, 470, 485], 420],
+    ] as const)('rounds the median of %j once before adding publication time', (minutes, expected) => {
+        const id = 'jay-peak-resort';
+        const key = 'Operator pages/' + id;
+        const history = minutes.map((time, i) => ({ day: '2026-12-' + (10 + i), time }));
+        const state = collectorState.parse({ mornings: { [key]: history } });
+        const at = Date.parse('2026-12-16T12:00:00Z');
+        expect(scheduledSlot('Operator pages', id, at, state).slot).toBe('2026-12-16/' + expected);
     });
 
     it('moves one morning check using prior local bulletins without retraining on the same day or adding requests', () => {
@@ -151,6 +173,42 @@ describe('per-source collection calendar', () => {
             return Array.from({ length: 610 }, (_, i) => work.forecast(i < 594 ? 'forecast' : 'summit', String(i))).filter(Boolean).length;
         });
         expect(counts).toEqual([250, 250, 110, 0]);
+    });
+
+    it('retries a deferred Open Data Hub summary through the reader without repeating the inventory request', async () => {
+        const state = collectorState.parse({});
+        const { store } = memoryStore();
+        const hub = pilotAreas[0];
+        const name = 'Open Data Hub';
+        vi.useFakeTimers({ now, toFake: ['Date'] });
+        const fetch = vi.fn(async (url: URL) => url.pathname.endsWith('/SnowReport')
+            ? Response.json({ Items: [{ RID: hub.sourceId, LastUpdate: reportedAt, openskilift: '2', totalskilift: '3',
+                openskislopes: '3', totalskislopes: '4' }] })
+            : Response.json({ TotalResults: 1, TotalPages: 1, Items: [{
+                Id: 'urn:odhactivitypoi:dss:lift:3_1', Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': hub.dssRegionId,
+                LastChange: reportedAt, IsOpen: true, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
+            }] }));
+        vi.stubGlobal('fetch', fetch);
+        const collect = async () => {
+            const selection = selectWork(state, Date.now(), 'reports');
+            const area = conditionsReportSources('hosted', selection.due).areas.find(a => a.areaId === hub.areaId)!;
+            return publishConditions(store, {
+                areas: [area], forecastAreas: [], refreshForecasts: false, catalogRevision, selection,
+                reportProvider: a => a.provider, fetchReport: (a, prior, record) => a.fetch(prior, record),
+                fetchForecasts: async () => [], warn: vi.fn(),
+            });
+        };
+        const first = await collect();
+        expect(first.reports[0].terrain?.items).toHaveLength(1);
+        const accepted = { provider: name, poll: 'accepted', freshness: 'current', retained: false } as const;
+        releaseDeferredSlots(state, now, { [hub.areaId]: {
+            resort: { ...accepted, poll: 'rejected', failure: 'HTTP 429' }, terrain: accepted,
+        } });
+        vi.setSystemTime(now + tickMs);
+        const next = await collect();
+        expect(next.run.byArea[hub.areaId]).toMatchObject({ resort: { poll: 'accepted' }, terrain: { poll: 'cached' } });
+        expect(next.reports[0].terrain).toEqual(first.reports[0].terrain);
+        expect(fetch.mock.calls.map(([url]) => url.pathname.split('/').at(-1))).toEqual(['SnowReport', 'ODHActivityPoi', 'SnowReport']);
     });
 
     it('releases deferred feeds without repeating a successful companion page', () => {

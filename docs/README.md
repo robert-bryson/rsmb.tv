@@ -60,6 +60,7 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-16 | [Ski-status trial recovery and provider audit](reviews/2026-12-16-ski-status-trial-review.md) |
 | 2026-12-15 | [Ski-status collector recovery and coverage review](reviews/2026-12-15-ski-status-collector-review.md) |
 | 2026-12-15 | [Ski-status refresh architecture and trial observations](reviews/2026-12-15-ski-status-refresh-architecture.md) |
 | 2026-12-15 | [Ski-status live coverage and provider reliability](reviews/2026-12-15-ski-status-live-coverage.md) |

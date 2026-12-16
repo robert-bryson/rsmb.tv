@@ -72,6 +72,20 @@ describe('scheduled collection audit', () => {
         }
     });
 
+    it.each([['open', 'temporarily-closed'], ['season-closed', 'limited']])('distinguishes %s versus %s from missing evidence', (status, other) => {
+        const compare = (reportedAt: string, family = 'Report Pal') => trialSummary([tick('17:55', {
+            provider: 'OnTheSnow', status, alternate: { family, status: other, reportedAt, retrievedAt: stamp('17:54'), freshHours: 1 },
+        })], day, 1);
+        const report = compare(stamp('17:02'));
+        const decision = report.windows[1].rows.find(row => row.areaId === areaId)!;
+        expect(decision.disagreement).toEqual({ family: 'Report Pal', status: other });
+        expect(decision.backup).toBeUndefined();
+        expect(report.catalog[1].dependency.disagreements).toBe(1);
+        expect(report.conflicts).toBe(0);
+        expect(compare(stamp('16:59')).catalog[1].dependency.disagreements).toBe(0);
+        expect(compare(stamp('17:02'), 'Mountain News').catalog[1].dependency.disagreements).toBe(0);
+    });
+
     it('includes acquisition time in paired latency without shifting the publication past its cutoff', () => {
         const hosted = { ...tick('17:59'), scope: 'hosted', shared: true, hostedConfigured: 15, scheduledAt: Date.parse(stamp('17:57')) };
         const report = trialSummary([hosted], day, 1);

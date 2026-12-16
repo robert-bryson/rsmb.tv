@@ -159,7 +159,7 @@ export function dolomitiTerrainReport(payload: unknown, regionId: string, url: s
 }
 
 export async function fetchOpenDataHubReport(
-    area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void, summaryDue = true,
+    area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void, summaryDue = true, terrainDue = true,
 ): Promise<ResortReport> {
     const url = new URL('https://tourism.api.opendatahub.com/v1/Weather/SnowReport');
     if (area.sourceId) url.search = new URLSearchParams({ lang: 'de', skiareaid: area.sourceId, pagesize: '5' }).toString();
@@ -170,9 +170,10 @@ export async function fetchOpenDataHubReport(
     }).toString();
     const [summary, inventory] = await Promise.allSettled([
         area.sourceId && summaryDue ? fetchJson(url, openDataHubHeaders).then(payload => openDataHubReport(payload, area, url.href, new Date().toISOString())) : undefined,
-        fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())),
+        terrainDue ? fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())) : undefined,
     ]);
-    const polls = { summary: area.sourceId && summaryDue ? pollResult(summary) : undefined, terrain: pollResult(inventory) };
+    const polls: TerrainPolls = { summary: area.sourceId && summaryDue ? pollResult(summary) : undefined,
+        terrain: terrainDue ? pollResult(inventory) : { poll: 'cached' } };
     record?.(polls);
     if (summary.status === 'fulfilled' && summary.value) {
         if (inventory.status === 'fulfilled') return { ...summary.value, terrain: inventory.value };
@@ -184,6 +185,10 @@ export async function fetchOpenDataHubReport(
         throw Error(`Open Data Hub reports failed: ${polls.summary?.failure}; ${polls.terrain.failure}`);
     }
     if (summary.status === 'rejected') warn(`Resort report for ${area.areaId}: ${polls.summary?.failure}`);
+    if (!inventory.value) {
+        if (summary.status === 'rejected') throw summary.reason;
+        throw Error('No Open Data Hub channel selected');
+    }
     const { source, retrievedAt } = inventory.value;
     return {
         ...previous ?? { areaId: area.areaId, source, retrievedAt, status: 'unknown' },

@@ -2,6 +2,7 @@
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
@@ -273,8 +274,12 @@ describe('scheduled Lambda entry point', () => {
         await expect(handler(event, context)).rejects.toThrow('Invalid ski collector buckets');
     });
 
-    it.each([false, true])('keeps the journal private and skips replayed events in hosted mode %s', async hosted => {
+    it.each([
+        { hosted: false, pending: false }, { hosted: false, pending: true },
+        { hosted: true, pending: false }, { hosted: true, pending: true },
+    ])('keeps the journal private and gates activation with public bucket $hosted and pending draft $pending', async ({ hosted, pending }) => {
         const { fetch } = fixture();
+        if (pending) fetch.mockResolvedValueOnce(new Response('ok')).mockResolvedValueOnce(new Response(null, { status: 429 }));
         vi.stubEnv('SKI_PRIVATE_BUCKET', 'private');
         vi.stubEnv('SKI_PUBLIC_BUCKET', hosted ? 'public' : '');
         vi.stubGlobal('__SKI_CATALOG_REVISION__', catalogRevision);
@@ -294,11 +299,17 @@ describe('scheduled Lambda entry point', () => {
         });
         vi.spyOn(S3Client.prototype, 'send').mockImplementation(send as never);
         const scope = hosted ? 'hosted' : 'trial';
-        expect(await handler(event, context)).toMatchObject({ pending: false, units: 1 });
+        expect(await handler(event, context)).toMatchObject({ pending, units: 1 });
         expect(await handler(event, context)).toEqual({ skipped: true });
         expect(fetch).toHaveBeenCalledTimes(2);
         expect(objects.has('private/collector/' + scope + '/state.json.gz')).toBe(true);
-        expect(objects.has(hosted ? 'public/ski-status/manifest.json' : 'private/trial/manifest.json')).toBe(true);
+        expect(sources.conditionsReportSources).toHaveBeenCalledWith('hosted', expect.any(Function), expect.any(Object));
+        const record = [...objects.entries()].find(([key]) => key.startsWith('private/collector/' + scope + '/days/'))!;
+        const tick = JSON.parse(gunzipSync(record[1]).toString());
+        expect(tick).toMatchObject({ scope: 'hosted', hostedConfigured: expect.any(Number) });
+        expect(Boolean(tick.publishedAt)).toBe(!pending);
+        if (!hosted) expect([...objects.keys()].every(key => key.startsWith('private/'))).toBe(true);
+        expect(objects.has(hosted ? 'public/ski-status/manifest.json' : 'private/trial/manifest.json')).toBe(!pending);
         expect([...objects.keys()].filter(key => key.endsWith('.gz')).every(key => key.startsWith('private/'))).toBe(true);
         expect(log).toHaveBeenCalledTimes(1);
         expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({ Scope: scope, Heartbeat: 1, CurrentReports: 1 });

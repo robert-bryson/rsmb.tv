@@ -7,14 +7,9 @@ Use the project guide for procedures. Read the dated reviews for test results. [
 **Hold the merge.** The first release will cover resort discovery, comparison, terrain and forecasts.
 Show current operating reports where available. Keep official resort and road links accessible during outages.
 
-The [catalog release checks](../../docs/reviews/2026-12-15-ski-status-catalog-release.md) found 12 current operating reports for 598 areas.
-The local build verified all 605 runtime files. The collector returned 413 base and 16 summit forecasts.
-Use these figures for comparison. Report coverage changes during the ski day.
-The [collector review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#collector-review) records the later local run.
-It returned 413 base or pilot forecasts, 181 area estimates and 16 summit forecasts.
-Of 23 resort summaries, 22 passed validation. Ten had a current operating status.
-The later [regional check](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#regional-coverage) found 164 current reports locally, including 24 priority resorts.
-Run [the personal command](readme.md#pull-current-operating-reports) for a new count.
+Use the [catalog review](../../docs/reviews/2026-12-15-ski-status-catalog-release.md) for the release baseline.
+The [trial review](../../docs/reviews/2026-12-16-ski-status-trial-review.md) covers provider failures, local recovery and hosted readiness.
+Use the [personal command](readme.md#pull-current-operating-reports) for a new count.
 
 | Priority | Work in order | Decision |
 | --- | --- | --- |
@@ -25,15 +20,9 @@ Run [the personal command](readme.md#pull-current-operating-reports) for a new c
 
 ### Local fixes
 
-- [x] **Start with the catalog.** The [first-visit test](../../src/test/skiStatusPage.test.tsx) covers the [default](../../src/features/ski-status/skiFilters.ts).
-  A missing or invalid status opens **All resorts**. **Ski today** stays one tap away.
-  Explicit status links, older catalog links and saved exclusions still work. [Guide](readme.md#use-ski-status)
-- [x] **Show the limits of live coverage.** The [toolbar](../../src/pages/SkiStatus.tsx) uses the same search, pass filters and map area for both counts.
-  Confirmed closures count as reports. Only open or limited areas count as reporting skiing.
-  The catalog remains usable during report checks and outages.
-- [x] **Check the changed data.** [Batch 130](research/data-quality-log.md#batch-130--2026-12-15--red-lodge-report-access) verified the Red Lodge link and report date.
-  Keep the report in the personal collector only. The hosted site keeps the independent forecast and official link.
-  The [release review](../../docs/reviews/2026-12-15-ski-status-catalog-release.md#sources-and-permissions) records the source, date and CSV checks.
+Check the [first visit](../../src/test/skiStatusPage.test.tsx) and [source rules](readme.md#report-and-forecast-rules) on each release candidate.
+Keep the [Red Lodge report](research/data-quality-log.md#batch-130--2026-12-15--red-lodge-report-access) in the personal collector.
+
 - [ ] **Confirm public reuse before launch.** Record any separate grants for storage and display of operator data.
   Follow the [source and reuse rules](readme.md#report-and-forecast-rules). Omit any field without the required permission.
 
@@ -49,7 +38,7 @@ Use fixed report fixtures for these [browser tests](../../tests/e2e/ski-status.s
 
 ### Candidate checks
 
-- [x] **Build the local candidate.** [Verification results](../../docs/reviews/2026-12-15-ski-status-catalog-release.md#verification)
+- [ ] **Verify the final local build.** Use the [December 15 results](../../docs/reviews/2026-12-15-ski-status-catalog-release.md#verification) for comparison.
   Run lint, type checks and `npm test` before the [browser suites](readme.md#local-checks).
   Run Chromium, WebKit, site search and the release validator. Include the real Heavenly archive.
   Build from the [HTTPS mirror](readme.md#release-assets) with an empty local asset directory. Verify every path and checksum.
@@ -121,26 +110,14 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 
 ### Operating reports
 
-- [x] Test the Red Lodge report date, including split timestamps and conflicts. Keep the [official link](https://www.redlodgemountain.com/mountain/snow-report/) available.
-- [x] Separate daily reports, timed lift service, scheduled lifts, holds and explicit closures. Record individual poll failures and freshness.
-- [x] Add Banff Sunshine, Fernie and 49° North. Collect snow and named terrain independently at eight Vail resorts.
-- [x] Check all 598 areas at three [local reporting times](readme.md#daily-coverage). Keep the original 30 resorts for comparison.
-- [x] Add [direct reports](readme.md#direct-operating-reports) for four Chamonix areas, two 4 Vallées sectors, Mt. Bachelor, Montana Snowbowl and two Nordic areas.
-- [x] Check named lifts at Fernie on a separate operator clock. Keep automatic transitions separate from verified operation.
-- [x] Add Colorado Ski Country and Ski Utah. Compare each provider family with independent, current alternatives.
-- [x] Adjust morning checks from three or more distinct days. Keep the per-source request limits.
-- [x] Start a [separate hosted coverage trial](readme.md#scheduled-collection-and-private-trial) with one shared collection.
-- [ ] Review seven complete paired dates. Compare the timing of closures, disagreements, failed polls, source age and provider losses.
-- [ ] Obtain a representative SnoCountry sample before considering a subscription. The three-resort demo added no confirmations.
-- [ ] **Keep the hosted scheduler on hold.** Only 13 of the 30 priority resorts have a hosted operating source by default.
-  Add eligible sources. Verify at least 15 current hosted statuses at 11 a.m. on seven complete local days. [Collector review](../../docs/reviews/2026-12-15-ski-status-collector-review.md)
-- [ ] Check seven complete local days for the three new summaries. Compare times, counts and closures with the operator pages.
-- [x] Suspend the Brundage page after HTTP 403. Keep its regional report in personal mode. Review access before you resume requests.
-- [x] Match SNOLIO decisions by local date. Preserve the original expiry when the feed rolls forward.
-- [x] Add 30 state association reports and one conditional morning follow-up per regional page.
-- [x] Separate recent lift updates from verified resort totals. Track expired reports and provider share at each cutoff.
-- [x] Add [regional reports](readme.md#regional-operating-reports) for 405 areas locally. Use separate daily reports at the eight Vail resorts.
-- [ ] Compare the regional reports with operator bulletins at 11 a.m. for seven complete local days. Check lift service separately.
+- [ ] **Keep the hosted scheduler on hold.** Only 13 of the 30 benchmark resorts have a hosted source by default.
+  Add eligible sources. Confirm at least 15 current hosted statuses at 11:00 on seven complete local days.
+  Check all three [catalog windows](readme.md#daily-coverage) each day. Exclude any day with a missing sample.
+- [ ] Review seven complete dates from the [paired trial](readme.md#scheduled-collection-and-private-trial).
+  Compare the regional and operator reports at 11:00. Include Banff Sunshine, Fernie and 49° North.
+  Check closure times, disagreements, failed polls, source age and provider losses. Verify lift service separately.
+- [ ] Compare a representative [SnoCountry sample](readme.md#compare-a-snocountry-sample) with the saved snapshot from the same time.
+  Check the additional coverage before considering a subscription.
 - [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 17 missing benchmark areas first.
 - [ ] Use `npm run ski:sources` to track the 500 personal and 450 hosted source goals. The default configuration covers 441 and 133 areas.
   With all 307 partner candidates verified, hosted coverage could reach 440. Find at least 10 more hosted sources.
@@ -217,7 +194,7 @@ Start with the latest batch checkpoint. Check the recorded retry dates. [Coverag
 ## Recurring checks
 
 - [ ] Add regression tests for report expiry, shared views, failed map loads and permission checks as those paths change.
-  Repeat the [coverage command](readme.md#local-checks). Use the [37-file comparison](../../docs/reviews/2026-12-15-ski-status-live-coverage.md#test-coverage) that includes the priority and Vail collectors.
+  Repeat the [coverage command](readme.md#local-checks). Use the [47-file comparison](../../docs/reviews/2026-12-16-ski-status-trial-review.md#verification) as the baseline.
   Report browser results separately. Vitest excludes the browser renderer interactions.
 - [ ] Confirm pass access and discounts at the start of each season. Check the countries in each shared ski area. [Pass rules](readme.md#pass-access-by-product-and-date)
 - [ ] Check missing and shared terrain after each build. Review changes to base points. Update the browser fixture when its terrain groups change. [Terrain importer](readme.md#runs-and-lifts-at-resort-zoom)
