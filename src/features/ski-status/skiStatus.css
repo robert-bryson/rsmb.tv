@@ -536,7 +536,12 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     font-size: 0.75rem;
 }
 .ski-snow-axis span { align-self: start; line-height: 1; transform: translateY(-50%); }
-.ski-snow-columns { position: relative; display: grid; }
+.ski-snow-columns {
+    position: relative;
+    display: grid;
+    /* Keep the depth line and points above the bars but below the sticky resort heading. */
+    isolation: isolate;
+}
 .ski-snow-plot:not([data-season-only]) .ski-snow-columns::before {
     content: '';
     position: absolute;

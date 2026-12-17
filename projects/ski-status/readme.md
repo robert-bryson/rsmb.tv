@@ -437,6 +437,7 @@ npm test
 Run the browser tests for filters, resort reports, and map behavior.
 The tests check downloads, terrain byte ranges and report age.
 They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
+At phone width, they check that the snow chart scrolls behind the resort heading.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium

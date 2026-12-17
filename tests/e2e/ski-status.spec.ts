@@ -1037,6 +1037,28 @@ test('labels past terrain counts and removes an elapsed opening date', async ({ 
 test.describe('snow chart on a phone', () => {
     test.use({ hasTouch: true, viewport: { width: 320, height: 780 } });
 
+    test('keeps the snow depth line and points behind the sticky resort heading', { tag: '@ski-webkit' }, async ({ page }) => {
+        await prepare(page);
+        await page.goto(`${path}?view=results&status=all&area=aspen-mountain`);
+        const details = resort(page, 'Aspen Mountain');
+        const point = details.getByRole('radio', { name: 'February' }).locator('..').locator('.ski-snow-depth-point');
+        await expect(point).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        const heading = (await details.locator('.ski-details-heading').boundingBox())!;
+        await point.evaluate((node, center) => {
+            const box = node.getBoundingClientRect();
+            node.closest('.ski-sidebar')!.scrollBy(0, box.top + box.height / 2 - center);
+        }, heading.y + heading.height / 2);
+        const dot = (await point.boundingBox())!;
+        expect(dot.y).toBeGreaterThan(heading.y);
+        expect(dot.y + dot.height).toBeLessThan(heading.y + heading.height);
+
+        // Hit testing misses the SVG line because it ignores pointer events.
+        const visible = await page.screenshot({ clip: heading });
+        const hidden = await page.screenshot({ clip: heading, style: '.ski-snow-plot { visibility: hidden }' });
+        expect(visible.equals(hidden), 'The chart must not change any pixels in the heading').toBe(true);
+    });
+
     test('plots both snow measures and supports hover, touch, and keyboard month inspection', async ({ page }) => {
         await prepare(page);
         await page.clock.setFixedTime(new Date('2026-11-21T18:00:00Z'));
