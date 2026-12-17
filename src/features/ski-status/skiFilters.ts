@@ -11,8 +11,6 @@ export const skiLocationLabels = new Map(skiLocationGroups.flatMap(group => grou
 export const indyHomeAreas = sortSkiAreas(skiAreas.filter(area => area.skiing !== 'cross-country' && area.passes.some(pass => matchesPassFilter(pass, 'indy'))),
     { key: 'name', direction: 'asc' });
 
-const legacyFilters = ['q', 'region', 'pass', 'product', 'area', 'skiing', 'night', 'seasonMonth', 'inView', 'color', 'sort', 'terrain', 'skiTerrain'];
-
 export const skiLocationParams = { include: 'region', exclude: 'excludeRegion' } as const;
 export const skiLocationActions = { include: 'Include', exclude: 'Exclude' } as const;
 export const skiLocationModes = ['include', 'exclude'] as const;
@@ -84,10 +82,7 @@ export function writeSkiPassProduct(params: URLSearchParams, value: string) {
 export function readSkiFilters(params: URLSearchParams, savedExclusions?: unknown) {
     const product = passProducts.get(params.get('product') ?? '');
     const statusParam = params.get('status');
-    // Catalog links shared before Ski today still open in the catalog. All new edits record the mode explicitly.
-    const legacyView = params.get('view') === 'table' || params.get('view') === 'split';
-    const defaultStatus = legacyView || legacyFilters.some(key => params.has(key)) ? 'all' : 'today';
-    const status: SkiStatusFilter = statusParam === 'today' || statusParam === 'all' ? statusParam : readStatusFilter(statusParam) ?? defaultStatus;
+    const status: SkiStatusFilter = statusParam === 'today' ? 'today' : readStatusFilter(statusParam) ?? 'all';
     return {
         locations: {
             include: readSkiLocations(params.getAll(skiLocationParams.include)),

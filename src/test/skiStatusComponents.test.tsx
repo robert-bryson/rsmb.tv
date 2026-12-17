@@ -141,8 +141,8 @@ describe('ski-status results and comparison', () => {
         const row = within(screen.getByRole('listitem'));
         expect(row.getByText('Lifts open / total')).toBeVisible();
         expect(row.getByText('2 / 6', { exact: true })).toBeVisible();
-        expect(row.queryByText('2 / 6 lifts open')).toBeNull();
-        expect(row.getByText('10 / 120 trails open')).toBeVisible();
+        expect(row.queryByText(/2 \/ 6 lifts open/)).toBeNull();
+        expect(row.getByText('Reported 10 / 120 trails open')).toBeVisible();
     });
 
     it('shows map access labels and logos alongside the resort results', () => {
@@ -256,6 +256,29 @@ describe('ski-status column settings', () => {
 });
 
 describe('ski-status area details', () => {
+    it('identifies the selected operator and regional fallback with the source age', () => {
+        const time = '2026-12-16T15:00:00Z';
+        const show = (areaId: string, name: string) => {
+            const area = skiAreas.find(row => row.id === areaId)!;
+            const report: ResortReport = { areaId: area.id, status: 'limited', reportedAt: time, retrievedAt: time,
+                source: { name, url: 'https://example.test/report', exportable: false } };
+            return <SkiAreaDetails area={area} units="metric" onClose={vi.fn()}
+                conditions={{ now: Date.parse(time) + 7200000, forecasts: new Map(), reports: new Map([[area.id, report]]) }} />;
+        };
+        const { rerender } = render(show('banff-sunshine', 'Banff Sunshine'));
+        expect(screen.getByText(/Direct from resort/)).toHaveTextContent('Banff Sunshine report · 2 h old');
+        rerender(show('loveland-ski-area', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report · 2 h old');
+        rerender(show('alta', 'Ski Utah'));
+        expect(screen.getByText(/Association report/)).toHaveTextContent('Ski Utah report');
+        rerender(show('alta', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('kicking-horse', 'OnTheSnow'));
+        expect(screen.getByText(/Regional report/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('big-sky-resort', 'Big Sky'));
+        expect(screen.getByText(/Via Report Pal/)).toHaveTextContent('Big Sky report');
+    });
+
     const northernMonths = ['October', 'November', 'December', 'January', 'February', 'March', 'April', 'May'];
 
     function openSnowSources(scope: ReturnType<typeof within> = screen) {
@@ -450,6 +473,49 @@ describe('ski-status area details', () => {
         }
     });
 
+    it('keeps scheduled lifts out of current skiing and labels the age of the lift inventory', () => {
+        const area = skiAreas.find(area => area.id === 'sunday-river')!;
+        const updatedAt = '2026-12-15T18:30:00Z';
+        const report: ResortReport = {
+            areaId: area.id, status: 'limited', reportedAt: updatedAt, retrievedAt: updatedAt,
+            source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+            lifts: { open: 0, total: 2 }, trails: { open: 27 },
+            terrain: { items: [
+                { id: 'a', name: 'First chair', kind: 'lift', status: 'scheduled', updatedAt },
+                { id: 'b', name: 'Second chair', kind: 'lift', status: 'on-hold', updatedAt },
+            ] },
+        };
+        const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(updatedAt) };
+        const props = { area, units: 'imperial', onClose: vi.fn() } as const;
+        const { rerender } = render(<SkiAreaDetails {...props} conditions={conditions} />);
+        expect(screen.getByText(/1 lift scheduled · Skiing unverified/)).toBeVisible();
+        expect(screen.getByText(/0 open · 1 scheduled · 1 on hold/)).toHaveTextContent('Lift report');
+        expect(screen.queryByText(/Limited today|Unverified status limited/i)).toBeNull();
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: Date.parse('2026-12-16T06:00:00Z') }} />);
+        expect(screen.queryByText(/0 open · 1 scheduled/)).toBeNull();
+    });
+
+    it('labels partial lift service as unverified even when skiing is confirmed for the day', () => {
+        const area = skiAreas.find(area => area.id === 'sunday-river')!;
+        const updatedAt = '2026-12-15T18:30:00Z';
+        const view = (total: number) => {
+            const report: ResortReport = {
+                areaId: area.id, status: 'limited', reportedAt: updatedAt, retrievedAt: updatedAt,
+                source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+                lifts: { open: 1, total }, trails: { open: 27 },
+                terrain: { items: [{ id: 'a', name: 'First chair', kind: 'lift', status: 'open', updatedAt }] },
+            };
+            const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(updatedAt) };
+            return <SkiAreaDetails area={area} units="imperial" onClose={vi.fn()} conditions={conditions} />;
+        };
+        const { rerender } = render(view(2));
+        expect(screen.getByText(/Resort total unverified/)).toHaveTextContent('1 lift updated in the last hour · 1 open');
+        expect(screen.getByText(/Limited today/)).toBeVisible();
+        rerender(view(1));
+        expect(screen.queryByText(/Resort total unverified/)).toBeNull();
+        expect(screen.getByText(/1 open · 0 scheduled/)).toBeVisible();
+    });
+
     it('shows stale report details and renders named terrain only while open', async () => {
         const area = skiAreas.find(area => area.id === 'alta')!;
         const report: ResortReport = {
@@ -518,6 +584,12 @@ describe('ski-status area details', () => {
 
         rerender(<SkiAreaDetails {...props} units="imperial" conditions={conditions} />);
         expect(peak.getByRole('row', { name: /Dec 9/ })).toHaveTextContent('53 mph');
+        const estimate = { ...forecast, location: 'Mapped ski area estimate at published base elevation' };
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, forecasts: new Map([[area.id, estimate]]) }} />);
+        expect(screen.getByRole('region', { name: 'Area 24-hour forecast' })).toHaveTextContent('exact base location is unknown');
+        expect(screen.getByText('Area forecast')).toBeVisible();
+        expect(screen.getByText('Up to 5 days near the ski area')).toBeVisible();
+        expect(screen.queryByText('Base forecast')).toBeNull();
         rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, forecasts: new Map(), now: Date.parse('2026-12-10T09:00:00Z') }} />);
         expect(screen.queryByRole('region', { name: 'Base 24-hour forecast' })).not.toBeInTheDocument();
         expect(summitPeriod.getByRole('link', { name: 'Open-Meteo forecast' })).toBeVisible();

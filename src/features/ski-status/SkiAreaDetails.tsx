@@ -1,9 +1,11 @@
 import { lazy, Suspense, useState, type ReactNode, type Ref } from 'react';
+import { forecastLevel } from '../../../shared/skiConditionsScope';
+import { reportOrigin } from '../../../shared/skiReportOrigin';
 import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { conditionColumns, mountainColumns, formatElevation, formatSkiStat, formatSnowDepth, formatTemperature, formatWindSpeed, type SkiUnits } from './browse';
 import { passNames, passSeason, type SkiArea } from './catalog';
 import { formatSkiDisplayStat, snowEvidence } from './conditionEvidence';
-import { areaForecast, isFreshReport, localReportTime, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
+import { areaForecast, dailyStatus, isFreshReport, liftService, liftUpdateLabel, localReportTime, recentLiftEvidence, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
 import { localSkiDate, tomorrowSkiDate } from './localSkiDate';
 import { accessLabels, evaluatePass, type PassProduct } from './passRules';
 import { skiResortIconCandidates } from './resortDetailsData';
@@ -23,6 +25,7 @@ const detailColumns = mountainColumns.slice(2);
 
 const seasonLabel = 'Published season window';
 const difficultyLabel = 'Published difficulty';
+const difficultyBasis = { terrain: 'terrain', trails: 'trails', length: 'trail length' };
 const reportDisclosureClass = 'min-h-11 cursor-pointer py-3 text-zinc-200 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-300';
 const snowFields = [
     ['baseCm', 'Snow depth'], ['overnightCm', 'Overnight total'], ['snow24HoursCm', '24-hour total'],
@@ -236,7 +239,7 @@ function ModelForecast({ forecast, units, summary, today }: { forecast: BaseFore
 function TomorrowForecast({ date, base, summit, report, now, units, forecastPending }: {
     date?: string; base?: BaseForecast; summit?: BaseForecast; report?: ResortReport; now: number; units: SkiUnits; forecastPending?: boolean;
 }) {
-    const forecasts = [{ forecast: base, level: 'Base' }, { forecast: summit, level: 'Summit' }].flatMap(({ forecast, level }) => {
+    const forecasts = [{ forecast: base, level: forecastLevel(base) }, { forecast: summit, level: 'Summit' }].flatMap(({ forecast, level }) => {
         const day = forecast?.days?.find(item => item.date === date);
         return forecast && day ? [{ forecast, level, day }] : [];
     });
@@ -278,11 +281,16 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
     const temperature = report?.temperature;
     const forecast = areaForecast(conditions, area.id);
     const summit = areaForecast(conditions, area.id, 'summit');
+    const level = forecastLevel(forecast);
+    const forecastTitle = `${level} 24-hour forecast`;
     const now = conditions?.now ?? 0;
     const age = reportAgeHours(report, now);
+    const service = report && liftService(report, now);
+    const partial = report && service?.recentOpen === undefined && recentLiftEvidence(report, now);
     const ageLabel = report && reportAgeLabel(report, now, area.location.timeZone);
     const operationsAge = ageLabel ? ` (${ageLabel})` : '';
     const status = skiDayStatus(report, now, area.location.timeZone);
+    const origin = report && dailyStatus(report) !== 'unknown' && reportOrigin(area.id, report.source.name).label;
     const today = area.location.timeZone && conditions ? localSkiDate(now, area.location.timeZone) : undefined;
     const tomorrow = area.location.timeZone && conditions ? tomorrowSkiDate(now, area.location.timeZone) : undefined;
     const opening = formatSkiStat(area, 'opensOn', units, conditions);
@@ -320,16 +328,24 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             {report && <div>
                 {ageLabel === 'stale' && <h4 className="ski-detail-title">Last reported conditions</h4>}
                 <p className="ski-detail-date">
+                    {origin && `${origin} · `}
                     {report.source.url === officialConditions?.url ? `${report.source.name} report` :
                         <a href={report.source.url} className="ski-status-link">{report.source.name} report</a>}
-                    {status === 'unknown' && report.status !== 'unknown' && ` · ${ageLabel === 'stale' ? 'Last status' : 'Unverified status'} ${statusLabels[report.status].toLowerCase()}`}
+                    {status === 'unknown' && dailyStatus(report) !== 'unknown' && ` · ${ageLabel === 'stale' ? 'Last status' : 'Unverified status'} ${statusLabels[report.status].toLowerCase()}`}
                     {age !== undefined && !ageLabel && ` · ${age < 1 ? 'Less than an hour old' : `${Math.floor(age)} h old`}`}
+                    {origin && !report.reportedAt && report.reportedOn && ` · ${report.reportedOn} (time unavailable)`}
                 </p>
                 {temperature && <p>
                     Measured temperature {formatTemperature(temperature.valueC, units)} at {temperature.location}{' · '}
                     <time dateTime={temperature.measuredAt}>{localReportTime(temperature.measuredAt, area)}</time>
                 </p>}
                 {report.closedOn && <p>Season closed <time dateTime={report.closedOn}>{report.closedOn}</time></p>}
+                {partial && <p>{liftUpdateLabel(partial)}</p>}
+                {service && !partial && <p>Lift report at <time dateTime={service.asOf}>{localReportTime(service.asOf, area)}</time>
+                    {' · '}{service.open} open · {service.scheduled} scheduled · {service.held} on hold
+                    {service.unknown > 0 && ` · ${service.unknown} unknown`}
+                    {service.recentOpen === undefined && ' · Current service unverified'}</p>}
+                {report.lifts && !service && !partial && <p>Lift counts are from the report. Current service is unverified.</p>}
                 {report.hours && <p>{report.hours}{operationsAge}</p>}
                 {report.nightOpen !== undefined && <p>Night operations {report.nightOpen ? 'open' : 'closed'}{operationsAge}</p>}
                 <dl className="ski-conditions-grid">
@@ -347,20 +363,21 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
         </section>
         {conditions && <section aria-label="Forecasts" className="ski-detail-section">
             <TomorrowForecast date={tomorrow} base={forecast} summit={summit} report={report} now={now} units={units} forecastPending={forecastPending} />
-            {forecast && <section aria-label="Base 24-hour forecast">
-                <h4 className="ski-detail-title">Base 24-hour forecast</h4>
+            {forecast && <section aria-label={forecastTitle}>
+                <h4 className="ski-detail-title">{forecastTitle}</h4>
+                {level === 'Area' && <p>Weather near the mapped ski area. The exact base location is unknown.</p>}
                 <ForecastOrigin forecast={forecast} area={area} units={units} />
                 <dl className="ski-conditions-grid">
                     {forecastColumns.map(({ key, label }) => {
                         const value = formatSkiStat(area, key, units, conditions);
                         return value !== undefined && <div key={key}>
-                            <dt>{key === 'forecastSnow' ? '24-hour base snowfall forecast' : label}</dt><dd>{value}</dd>
+                            <dt>{key === 'forecastSnow' ? `24-hour ${level.toLowerCase()} snowfall forecast` : label}</dt><dd>{value}</dd>
                         </div>;
                     })}
                     <ForecastWindAndFreezing forecast={forecast} units={units} />
                 </dl>
             </section>}
-            {forecast && <ModelForecast forecast={forecast} today={today} units={units} summary="Up to 5 days at the base" />}
+            {forecast && <ModelForecast forecast={forecast} today={today} units={units} summary={level === 'Area' ? 'Up to 5 days near the ski area' : 'Up to 5 days at the base'} />}
             {summit && <section aria-label="Summit 24-hour forecast">
                 <h4 className="ski-detail-title">Summit 24-hour forecast</h4>
                 <ForecastOrigin forecast={summit} area={area} units={units} />
@@ -410,7 +427,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             </div>
         </dl>
         {area.grades && <div className="mt-4 border-t border-zinc-800 pt-3">
-            <h3 className="text-sm font-medium text-zinc-200">{difficultyLabel}{area.grades.of ? ` by ${area.grades.of}` : ''}</h3>
+            <h3 className="text-sm font-medium text-zinc-200">{difficultyLabel}{area.grades.of ? ` by ${difficultyBasis[area.grades.of]}` : ''}</h3>
             <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">{Object.entries(area.grades.values).map(([label, value]) => <div key={label}>
                 <dt className="text-zinc-400">{label}</dt><dd className="tabular-nums text-zinc-100">{value}{area.grades?.unit === 'percent' ? '%' : ''}</dd>
             </div>)}</dl>

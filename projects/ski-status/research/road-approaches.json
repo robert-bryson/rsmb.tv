@@ -1,5 +1,23 @@
 {
   "approachesByArea": {
+    "3-zinnen-dolomites": [
+      {
+        "from": "San Candido / Innichen",
+        "to": "Versciaco Helmissimo and Punka parking",
+        "roads": [
+          "SS49 (Puster Valley highway)"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971",
+          "https://www.dreizinnen.com/en/skiing/skiing/operating-times-cable-cars"
+        ],
+        "source": "https://news.provinz.bz.it/de/news/obervierschach-projekt-fur-dorfzufahrt-wird-angepasst",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "49-north-mountain-resort": [
       {
         "from": "Chewelah (US 395)",
@@ -143,6 +161,72 @@
         ]
       }
     ],
+    "alpe-cimbra": [
+      {
+        "from": "Folgaria via Francolini",
+        "to": "Fondo Grande ski base parking",
+        "roads": [
+          "SP143 dei Francolini"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.consiglio.provincia.tn.it/doc/IDAP_1341171.pdf#page=4",
+          "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/content/view/pdf/143287#page=2",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Carbonare",
+        "to": "Lavarone Bertoldi–Tablat ski entrance",
+        "roads": [
+          "SS349 della Fricca",
+          "Bertoldi local access"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg"
+        ],
+        "source": "https://www.alpecimbra.it/it/homepage/strada-statale-350-ss349-della-fricca/1276-0.html",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "alpe-lusia-san-pellegrino": [
+      {
+        "from": "Moena",
+        "to": "Ronchi–Valbona gondola and parking",
+        "roads": [
+          "SS346 toward Passo San Pellegrino"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.alpelusia.it/en/winter/faq"
+        ],
+        "source": "https://skiworldcup.fassa.com/en/venue/how-to-get-there",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Moena",
+        "to": "Costabella ski access at Passo San Pellegrino",
+        "roads": [
+          "SS346 del Passo San Pellegrino"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf"
+        ],
+        "source": "https://skiworldcup.fassa.com/en/venue/how-to-get-there",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "alpental": [
       {
         "from": "North Bend (eastbound I-90 exit 52)",
@@ -214,6 +298,24 @@
         ]
       }
     ],
+    "alta-badia": [
+      {
+        "from": "Brunico and the Val Pusteria junction",
+        "to": "Corvara Boé gondola parking",
+        "roads": [
+          "SS244 della Val Badia"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe",
+          "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites"
+        ],
+        "source": "https://www.altabadia.org/it/tour/detail/oa/escursione-corvara-colfosco",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "alyeska-resort": [
       {
         "from": "Seward Highway junction at Girdwood",
@@ -252,6 +354,72 @@
           "https://dot.alaska.gov/dmio/scenic/byways-seward.shtml",
           "https://www.alyeskaresort.com/getting-here/"
         ]
+      }
+    ],
+    "andermatt-gemsstock": [
+      {
+        "from": "Göschenen (A2)",
+        "to": "Gemsstockbahn day car park in Andermatt",
+        "roads": [
+          "A2P (Schöllenen)",
+          "Gotthardstrasse in Andermatt (K29)"
+        ],
+        "additionalSources": [
+          "https://rechtsbuch.ur.ch/api/de/versions/674/pdf_file_with_annexes#page=7",
+          "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/gemsstock-parking",
+          "https://www.astra.admin.ch/de/a2p-gotthardpass-und-schoellenen-wintersperre-fuer-strassen-und-langsamverkehr"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/pages/skiing",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "andermatt-sedrun": [
+      {
+        "from": "Göschenen (A2)",
+        "to": "Andermatt station parking and the Gütsch-Express",
+        "roads": [
+          "A2P (Schöllenen)",
+          "Oberalpstrasse in Andermatt"
+        ],
+        "additionalSources": [
+          "https://rechtsbuch.ur.ch/api/de/versions/674/pdf_file_with_annexes#page=7",
+          "https://www.andermatt-sedrun-disentis.ch/en/service-providers/andermatt-center",
+          "https://www.astra.admin.ch/de/a2p-gotthardpass-und-schoellenen-wintersperre-fuer-strassen-und-langsamverkehr"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/stories/parking",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Reichenau (A13)",
+        "to": "Dieni valley-station car park",
+        "roads": [
+          "H19 (Oberalpstrasse)"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/dokumentation/DokumentationBelagshandbuch/213we021-d.pdf#page=2",
+          "https://www.andermatt-sedrun-disentis.ch/andermatt/en/stories/parking"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "Oberalp Pass is closed to road traffic for winter. Reach Dieni via the east-side approach or by rail.",
+            "source": "https://www.ur.ch/mmdirektionen/139684?_display-mode=a11y",
+            "checkedOn": "2026-12-14"
+          }
+        ],
+        "source": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/en/service-providers/parking-talstation-dieni-48",
+        "checkedOn": "2026-12-14"
       }
     ],
     "angel-fire-resort": [
@@ -328,6 +496,33 @@
         "additionalSources": [
           "https://www.wyoroad.info/highway/TruckInfo/US14factsheet.pdf",
           "https://www.wyoroad.info/highway/webcameras/view?site=US14GranitePass"
+        ]
+      }
+    ],
+    "aomori-spring-ski-resort": [
+      {
+        "from": "Ajigasawa Station via the Nagadaira approach",
+        "to": "Aomori Spring gondola and Rockwood Hotel",
+        "roads": [
+          "Prefectural Route 39",
+          "Aomori Spring access road"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://www.pref.aomori.lg.jp/soshiki/kendo/go-kendo/douro.html",
+          "https://d3tm25asqtyj7x.cloudfront.net/documents/2606%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3ENG.pdf"
+        ],
+        "source": "https://aomorispring.com/access",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "The prefecture closes the section of Route 30 between Ashiyachi and Nagadaira from November 30 until the scheduled April 20 reopening. Use the resort approach from the coastal side.",
+            "source": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/files/20261130heisa.pdf#page=2",
+            "checkedOn": "2026-12-14"
+          }
         ]
       }
     ],
@@ -633,6 +828,46 @@
         ]
       }
     ],
+    "balme-vallorcine": [
+      {
+        "from": "Argentière (RD1506)",
+        "to": "Le Tour parking and Charamillon gondola",
+        "roads": [
+          "RD1506",
+          "Route Argentière – Montroc – Le Tour"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes",
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://domaineschamonix.montblancnaturalresort.com/en/acces-et-plans/balme"
+        ],
+        "source": "https://www.chamonix.com/etat-des-routes",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Argentière (RD1506)",
+        "to": "Vallorcine parking and gondola",
+        "roads": [
+          "RD1506",
+          "Route du Tacul"
+        ],
+        "passIds": [
+          "fr-col-des-montets"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes",
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://domaineschamonix.montblancnaturalresort.com/en/acces-et-plans/balme"
+        ],
+        "source": "https://www.chamonix.com/etat-des-routes",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "banff-sunshine": [
       {
         "from": "Banff (Highway 1)",
@@ -666,6 +901,26 @@
         "passIds": [],
         "additionalSources": [
           "https://www.skibanff.com/plan-stay/getting-here/getting-here"
+        ]
+      }
+    ],
+    "bear-basin-nordic-center": [
+      {
+        "from": "McCall via ID 55",
+        "to": "Bear Basin Nordic winter trailhead",
+        "roads": [
+          "ID 55",
+          "North Club Hill Boulevard"
+        ],
+        "passIds": [],
+        "source": "https://www.fs.usda.gov/r04/payette/recreation/bear-basin-trailhead",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511.idaho.gov/"
+        ],
+        "additionalSources": [
+          "https://cdn.shopify.com/s/files/1/0640/2437/9479/files/Bear_Basin_Nordic_Trail_Map.pdf?v=1797121519",
+          "https://www.openstreetmap.org/way/13923436"
         ]
       }
     ],
@@ -750,6 +1005,43 @@
           "https://www.bigbearmountainresort.com/transportation/parking",
           "https://citybigbearlake.com/images/DOWNLOADS/GUIDES/2020/BBMR_TMP_2019-20_with_traffic_circulation.pdf#page=17"
         ]
+      }
+    ],
+    "bear-valley-adventure-company": [
+      {
+        "from": "Arnold (CA 4 eastbound)",
+        "to": "Bear Valley Adventure Company store",
+        "roads": [
+          "CA 4",
+          "Bear Valley Road"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/"
+        ],
+        "additionalSources": [
+          "https://roads.dot.ca.gov/?roadnumber=4",
+          "https://www.bvadventures.com/s/BearValleyWinterMap.pdf"
+        ],
+        "source": "https://www.bvadventures.com/directions",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Bear Valley village junction (CA 4)",
+        "to": "Nordic Meadow Trailhead",
+        "roads": [
+          "CA 4"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://quickmap.dot.ca.gov/"
+        ],
+        "additionalSources": [
+          "https://www.bvadventures.com/s/BearValleyWinterMap.pdf",
+          "https://roads.dot.ca.gov/?roadnumber=4"
+        ],
+        "source": "https://www.bvadventures.com/directions",
+        "checkedOn": "2026-12-14"
       }
     ],
     "bear-valley-mountain-resort": [
@@ -928,6 +1220,87 @@
         "additionalSources": [
           "https://le.utah.gov/xcode/Title72/Chapter4/C72-4-S130_2020051220200512.pdf"
         ]
+      }
+    ],
+    "beito-resort": [
+      {
+        "from": "Fagernes",
+        "to": "Beitostølen ski village",
+        "roads": [
+          "E16",
+          "Fv 51"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk"
+        ],
+        "additionalSources": [],
+        "source": "https://beito.com/hvordan-reise-til-beitostolen/",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "The operator identifies the northern Valdresflye road towards Vågå as winter-closed. The southern approach remains available.",
+            "source": "https://beito.com/hvordan-reise-til-beitostolen/",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "bergbahnen-hohsaas": [
+      {
+        "from": "Stalden",
+        "to": "Bergbahnen Hohsaas valley station in Saas-Grund",
+        "roads": [
+          "Saastalstrasse"
+        ],
+        "additionalSources": [
+          "https://www.vs.ch/de/web/communication/w/tunnel-de-deibfels-dans-le-saastal-premier-coup-de-pioche-pour-am%C3%A9liorer-la-s%C3%A9curit%C3%A9-routi%C3%A8re",
+          "https://www.saas-fee.ch/de/anreise/parkplaetze-saastal"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.saas-fee.ch/en/arrival/arrival-in-the-saas-valley",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "bethel-village-trails": [
+      {
+        "from": "Bethel village center (Main Street)",
+        "to": "Winter Trail Center and the Bethel Resort lot",
+        "roads": [
+          "Broad Street"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://woodsandtrails.org/wp-content/uploads/2024/12/2024-25-Ski-Trails.pdf",
+          "https://woodsandtrails.org/wp-content/uploads/2023/08/Bethel-Village-Trails-Winter-Use-Emergency-Access-Directory-8_23.pdf"
+        ],
+        "source": "https://woodsandtrails.org/winter-trails-center-2/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "big-moose": [
+      {
+        "from": "Greenville Junction",
+        "to": "Big Moose Base Lodge",
+        "roads": [
+          "ME 6 / ME 15",
+          "Ski Resort Road"
+        ],
+        "statusUrls": [
+          "https://www.newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://skibigmoose.com/trail-map"
+        ],
+        "source": "https://skibigmoose.com/contact-us",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "big-powderhorn": [
@@ -1121,6 +1494,45 @@
             "checkedOn": "2026-11-21"
           }
         ]
+      }
+    ],
+    "bjorkliden": [
+      {
+        "from": "Kiruna via Abisko",
+        "to": "Björkliden Kåppasliften",
+        "roads": [
+          "E10",
+          "Björkliden access road"
+        ],
+        "statusUrls": [
+          "https://www.trafikverket.se/trafikinformation/vag/"
+        ],
+        "additionalSources": [
+          "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png"
+        ],
+        "source": "https://bjorkliden.com/en/stay-travel/getting-here/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "black-jack-cross-country-ski-club": [
+      {
+        "from": "Rossland north of the BC 22 junction",
+        "to": "Black Jack main trailhead",
+        "roads": [
+          "BC 3B",
+          "Mann Road",
+          "Campbell Road"
+        ],
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://www.skiblackjack.ca/s/Black-Jack-Ski-Club-Full-Network-2022.pdf"
+        ],
+        "source": "https://www.skiblackjack.ca/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "black-mountain-of-maine": [
@@ -1580,6 +1992,40 @@
         ]
       }
     ],
+    "brevent-flegere": [
+      {
+        "from": "Central Chamonix",
+        "to": "Planpraz gondola and Brévent parking",
+        "roads": [
+          "Route de la Mollard",
+          "Route Henriette d’Angeville"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/brevent"
+        ],
+        "source": "https://www.chamonix.com/a-voir-a-faire/sports-et-outdoor/le-ski-dans-la-vallee-de-chamonix-mont-blanc/domaines-skiables/domaine-skiable-brevent-flegere",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Central Chamonix",
+        "to": "Flégère gondola at Les Praz",
+        "roads": [
+          "D1506",
+          "Route des Tines"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/flegere"
+        ],
+        "source": "https://www.chamonix.com/sites/default/files/media/brochures/BD-PLAN%20CHAMONIX%202023.pdf#page=2",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "brian-head-resort": [
       {
         "from": "Parowan (I-15 exit 75)",
@@ -1633,6 +2079,25 @@
             "checkedOn": "2026-11-22"
           }
         ]
+      }
+    ],
+    "brides-les-bains": [
+      {
+        "from": "Moûtiers and Salins-Fontaine",
+        "to": "Olympe gondola and parking in Brides-les-Bains",
+        "roads": [
+          "D915",
+          "D90F (Rue Émile Machet)"
+        ],
+        "statusUrls": [
+          "https://www.savoie.fr/web/sw_181708/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://www.brides-les-bains.com/hiver/ski/le-domaine-des-3-vallees/",
+          "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3"
+        ],
+        "source": "https://www.savoie.fr/upload/docs/application/pdf/2026-03/2026-03-03-at-0353-brides_les_bains.pdf#page=1",
+        "checkedOn": "2026-12-14"
       }
     ],
     "bridger-bowl": [
@@ -1773,6 +2238,28 @@
         "additionalSources": [
           "https://brundage.com/content/uploads/2023/12/Updated_brundage-parking-map.pdf"
         ]
+      }
+    ],
+    "bruson": [
+      {
+        "from": "Sembrancher (Grand-Saint-Bernard road)",
+        "to": "Curala public parking for the Le Châble gondola",
+        "roads": [
+          "Cantonal road from Sembrancher to Le Châble",
+          "Route de la Gare"
+        ],
+        "additionalSources": [
+          "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/",
+          "https://www.verbier.ch/pratique/move-transport-et-mobilite/comment-se-deplacer-dans-le-val-de-bagnes/",
+          "https://www.valdebagnes.ch/_docn/7072546/VdBMag_14-WEB.pdf#page=13",
+          "https://www.pdg.ch/wp-content/uploads/2026/03/Spectators_Guide_PdG_2026_ANG.pdf#page=9"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.verbier.ch/en/practice/move-transport-and-mobility/getting-to-verbier/",
+        "checkedOn": "2026-12-14"
       }
     ],
     "buffalo-ski-club": [
@@ -1918,6 +2405,44 @@
         ]
       }
     ],
+    "caledonia-nordic-ski-club": [
+      {
+        "from": "Prince George",
+        "to": "Otway Nordic Centre Day Lodge",
+        "roads": [
+          "Otway Road"
+        ],
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://caledonianordic.com/wp-content/uploads/2025/12/A0-North-Skitrails-central-CNSC-Nov25.pdf"
+        ],
+        "source": "https://caledonianordic.com/our-club/hours-contact/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "canmore-ski-village": [
+      {
+        "from": "Asahikawa–Takasu interchange via central Asahikawa and Higashikawa",
+        "to": "Canmore Ski Center and public parking",
+        "roads": [
+          "E5 Dō-Ō Expressway",
+          "Asahikawa 4-jō-dōri",
+          "West 5-go North"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://www.openstreetmap.org/way/443336704"
+        ],
+        "source": "https://www.canmore-ski.jp/access/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
     "cannon-mountain": [
       {
         "from": "Lincoln (south of Franconia Notch)",
@@ -1958,6 +2483,43 @@
         ]
       }
     ],
+    "carters-xc-ski-center": [
+      {
+        "from": "Intervale Road, Bethel",
+        "to": "Willowbrook Lodge and its public parking",
+        "roads": [
+          "Intervale Road"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg"
+        ],
+        "source": "https://www.cartersxcski.com/location",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Intervale Road, Bethel",
+        "to": "Mountain Parking near Wiley Farm Trail",
+        "roads": [
+          "Intervale Road",
+          "Swan Hill Road",
+          "Howling Hole Road"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg",
+          "https://www.cartersxcski.com/"
+        ],
+        "source": "https://www.cartersxcski.com/location",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "castle-mountain-resort": [
       {
         "from": "Pincher Creek",
@@ -1994,6 +2556,97 @@
         "additionalSources": [
           "https://www.transportation.alberta.ca/Content/docType181/Production/HwyServiceClass.pdf"
         ]
+      }
+    ],
+    "cat-ski-mount-bailey": [
+      {
+        "from": "Roseburg to Diamond Lake",
+        "to": "Diamond Lake Lodge",
+        "roads": [
+          "OR 138",
+          "Diamond Lake Loop",
+          "Resort Drive"
+        ],
+        "statusUrls": [
+          "https://tripcheck.com/"
+        ],
+        "additionalSources": [
+          "https://www.openstreetmap.org/way/614077881"
+        ],
+        "source": "https://diamondlake.net/the-resort/getting-here/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "catamount-outdoor-family-center": [
+      {
+        "from": "North Williston Road junction",
+        "to": "Main lot at the Hub",
+        "roads": [
+          "Governor Chittenden Road"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://www.town.williston.vt.us/vertical/sites/%7BF506B13C-605B-4878-8062-87E5927E49F0%7D/uploads/Catamount_Community_Forest_Draft_Plan_For_Selectboard_8-8-2018_REDLINE.pdf",
+          "https://catamountoutdoor.org/wp-content/uploads/2021/09/Catamount-Trail-Map_2021.pdf"
+        ],
+        "source": "https://catamountoutdoor.org/contact/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "cervino-ski-paradise": [
+      {
+        "from": "A5 Châtillon–Saint-Vincent exit via Valtournenche",
+        "to": "Breuil-Cervinia Plan Maison gondola",
+        "roads": [
+          "A5",
+          "SR46 della Valtournenche"
+        ],
+        "statusUrls": [
+          "https://infomobilita.regione.vda.it/sito/index.php?page=infomobilita"
+        ],
+        "additionalSources": [
+          "https://www.cervinia.it/",
+          "https://www.cervinia.it/en/parcheggio-cervino-ski-paradise"
+        ],
+        "source": "https://gestionewww.regione.vda.it/territorio/allegati/progetti_via_2423_1_PRT_QC_RELAZIONE_GENERALE_AGG.PDF#page=49",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Châtillon",
+        "to": "Valtournenche–Salette lift base",
+        "roads": [
+          "SR46 della Valtournenche"
+        ],
+        "statusUrls": [
+          "https://infomobilita.regione.vda.it/sito/index.php?page=infomobilita"
+        ],
+        "additionalSources": [
+          "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=2"
+        ],
+        "source": "https://gestionewww.regione.vda.it/territorio/allegati/progetti_via_2423_1_PRT_QC_RELAZIONE_GENERALE_AGG.PDF#page=49",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "chapleau-ski-club-nordic": [
+      {
+        "from": "Chapleau",
+        "to": "Chapleau Ski Club chalet",
+        "roads": [
+          "Martel Road"
+        ],
+        "statusUrls": [
+          "https://511on.ca/"
+        ],
+        "additionalSources": [
+          "https://chapleau.ca/UploadedFiles/files/Chapleau-Guide-2023Digital.pdf#page=15"
+        ],
+        "source": "https://skiontario.ca/resorts/resort/36/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "cherry-peak": [
@@ -2299,6 +2952,60 @@
         ]
       }
     ],
+    "corvatsch": [
+      {
+        "from": "Silvaplana",
+        "to": "Corvatsch cable-car parking in Surlej",
+        "roads": [
+          "Via da Surlej",
+          "Via dal Corvatsch"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.engadinbus.ch/en/"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Silvaplana",
+        "to": "Furtschellas public base in Sils",
+        "roads": [
+          "H3b (Malojastrasse)"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "crans-montana": [
+      {
+        "from": "Crans village centre",
+        "to": "Cry d’Er gondola car park",
+        "roads": [
+          "Route des Téléphériques"
+        ],
+        "additionalSources": [
+          "https://www.crans-montana.ch/en/?idcmt=Partenaire_InfosPratiques_eb397373103383df022fa4f72d2265c8"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "crested-butte-mountain-resort": [
       {
         "from": "Gunnison (CO 135)",
@@ -2317,6 +3024,43 @@
           "https://dtdapps.codot.gov/otis/HighwayData",
           "https://www.mtnexp.org/"
         ]
+      }
+    ],
+    "crosscut-mountain-sports-center": [
+      {
+        "from": "Bozeman (MT 86 northbound)",
+        "to": "Crosscut Base Area Parking Lot",
+        "roads": [
+          "MT 86"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://www.511mt.net/"
+        ],
+        "additionalSources": [
+          "https://www.crosscutmt.org/s/2026-27-Ski-Trail-Map_Digital.jpg",
+          "https://mdt.mt.gov/pubinvolve/bridger/"
+        ],
+        "source": "https://www.crosscutmt.org/hours-parking",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "US 89 / MT 86 junction (MT 86 southbound)",
+        "to": "Crosscut Base Area Parking Lot",
+        "roads": [
+          "US 89",
+          "MT 86"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://www.511mt.net/"
+        ],
+        "additionalSources": [
+          "https://www.crosscutmt.org/s/2026-27-Ski-Trail-Map_Digital.jpg",
+          "https://mdt.mt.gov/pubinvolve/bridger/"
+        ],
+        "source": "https://www.crosscutmt.org/hours-parking",
+        "checkedOn": "2026-12-14"
       }
     ],
     "crystal-mountain": [
@@ -2343,6 +3087,26 @@
             "checkedOn": "2026-11-21"
           }
         ]
+      }
+    ],
+    "crystal-ridge": [
+      {
+        "from": "I-94 south of Milwaukee via Rawson Avenue",
+        "to": "Crystal Ridge Main Lodge",
+        "roads": [
+          "I-94 / I-43",
+          "W Rawson Avenue",
+          "S Ballpark Drive"
+        ],
+        "statusUrls": [
+          "https://511wi.gov/"
+        ],
+        "additionalSources": [
+          "https://crystalridge.com/sites/default/files/2024-08/Crystal%20Rige%20Trail%20Map%20Build_FINAL.pdf"
+        ],
+        "source": "https://crystalridge.com/directions",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "cypress-mountain": [
@@ -2471,6 +3235,66 @@
         ]
       }
     ],
+    "devils-thumb-ranch": [
+      {
+        "from": "Tabernash (US 40)",
+        "to": "Devil’s Thumb Ranch Nordic Center",
+        "roads": [
+          "US 40",
+          "County Road 83"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://www.cotrip.org/home"
+        ],
+        "additionalSources": [
+          "https://www.co.grand.co.us/867/Devils-Thumb-Route",
+          "https://www.devilsthumbranch.com/wp-content/uploads/2025/10/DTR-WinterTrailMap-2024-25.pdf"
+        ],
+        "source": "https://www.devilsthumbranch.com/directions-resort-information/",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Empire and Berthoud Pass (US 40)",
+        "to": "Devil’s Thumb Ranch Nordic Center",
+        "roads": [
+          "US 40",
+          "County Road 83"
+        ],
+        "passIds": [
+          "us-co-berthoud-pass"
+        ],
+        "statusUrls": [
+          "https://www.cotrip.org/home"
+        ],
+        "additionalSources": [
+          "https://www.co.grand.co.us/867/Devils-Thumb-Route",
+          "https://www.devilsthumbranch.com/wp-content/uploads/2025/10/DTR-WinterTrailMap-2024-25.pdf"
+        ],
+        "source": "https://www.devilsthumbranch.com/directions-resort-information/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "diavolezza-lagalb": [
+      {
+        "from": "Pontresina",
+        "to": "Diavolezza and Lagalb valley car parks",
+        "roads": [
+          "H29 (Berninastrasse)"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.gr.ch/DE/institutionen/verwaltung/djsg/kapo/aktuelles/medien/2026/Seiten/202611222.aspx",
+          "https://www.rhb.ch/en/"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "passIds": [],
+        "source": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "discovery-ski-area": [
       {
         "from": "Anaconda (MT 1)",
@@ -2507,6 +3331,28 @@
         ]
       }
     ],
+    "disentis": [
+      {
+        "from": "Chur via Ilanz",
+        "to": "Disentis–Caischavedra cable-car parking",
+        "roads": [
+          "A13",
+          "H19",
+          "Via Acletta"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/en/pages/arrival-parking",
+          "https://www.andermatt-sedrun-disentis.ch/fr/service-providers/parkhaus-talstation-disentis"
+        ],
+        "passIds": [],
+        "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/stories/arrival",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "dodge-ridge": [
       {
         "from": "Sonora (eastbound CA 108)",
@@ -2522,6 +3368,39 @@
         ],
         "source": "https://dodgeridge.com/how-to-get-here/",
         "checkedOn": "2026-11-22"
+      }
+    ],
+    "domaine-skiable-des-contamines": [
+      {
+        "from": "Saint-Gervais-les-Bains",
+        "to": "Montjoie gondola and Le Lay parking",
+        "roads": [
+          "D902"
+        ],
+        "statusUrls": [
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf"
+        ],
+        "source": "https://hautesavoie.fr/wp-content/uploads/2026/04/IT_RD902_ContaminesMontjoie_200426.pdf",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Saint-Gervais-les-Bains",
+        "to": "La Gorge gondola and Le Pontet parking",
+        "roads": [
+          "D902",
+          "Route de Notre-Dame de la Gorge"
+        ],
+        "statusUrls": [
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf"
+        ],
+        "source": "https://hautesavoie.fr/wp-content/uploads/2026/04/IT_RD902_ContaminesMontjoie_200426.pdf",
+        "checkedOn": "2026-12-14"
       }
     ],
     "donner-ski-ranch": [
@@ -2578,9 +3457,27 @@
           "https://www.ontario.ca/locations/serviceontario/highway-17-and-highway-601-dryden/",
           "https://ero.ontario.ca/public/2023-09/OP_ScheduleC_Map1.pdf"
         ],
-        "checkedOn": "2026-11-21",
+        "checkedOn": "2026-12-14",
         "statusUrls": [
           "https://511on.ca/"
+        ]
+      },
+      {
+        "from": "Highway 17 / Highway 601 junction, Dryden",
+        "to": "Dryden Nordic North Parking Lot",
+        "roads": [
+          "Highway 601",
+          "Dryden Ski Club Road",
+          "North Road"
+        ],
+        "passIds": [],
+        "source": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511on.ca/"
+        ],
+        "additionalSources": [
+          "https://www.skidryden.com/directions"
         ]
       }
     ],
@@ -2630,6 +3527,24 @@
           "https://bouldercounty.gov/transportation/road-maintenance/",
           "https://cms.eldora.com/sites/default/files/2025-11/Eldora_25.26_Alpine%20Map_Web.pdf"
         ]
+      }
+    ],
+    "engstligenalp": [
+      {
+        "from": "Adelboden village entrance roundabout",
+        "to": "Unter dem Birg cable-car parking",
+        "roads": [
+          "Engstligenstrasse"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://engstligenalp.ch/en/arrival/"
+        ],
+        "passIds": [],
+        "source": "https://engstligenalp.ch/anreise/",
+        "checkedOn": "2026-12-14"
       }
     ],
     "falls-creek": [
@@ -2736,6 +3651,24 @@
         ]
       }
     ],
+    "folgarida-marilleva": [
+      {
+        "from": "Malè via the Val di Sole",
+        "to": "Daolasa–Val Mastellina gondola",
+        "roads": [
+          "SS42 del Tonale e della Mendola"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.visitvaldisole.it/it/activity/traillapredan__710-9866",
+          "https://www.visitvaldisole.it/it/ski-train"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/layout/set/print/Comunicati/Val-di-Sole-apre-la-nuova-rotatoria-di-Commezzadura",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "furano-ski-resort": [
       {
         "from": "Furano city regional approach",
@@ -2768,6 +3701,25 @@
           "https://www.furanotourism.com/en/static/pdf/Furano_Map_en.pdf",
           "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg"
         ]
+      }
+    ],
+    "galtuer": [
+      {
+        "from": "Pians (S16 / B188)",
+        "to": "Wirl base parking at Silvretta Galtür",
+        "roads": [
+          "B188 (Paznauntalstraße)"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/",
+          "https://www.tirol.gv.at/verkehr/strassenbau-und-strassenerhaltung/webcams/webcams-bezirk-landeck/b-188-paznauntalstrasse/"
+        ],
+        "passIds": [],
+        "additionalSources": [
+          "https://www.galtuer.com/en/plan-your-trip/galtuer-a-z/parking-lot-bergbahnen-galtuer_infra_100005373"
+        ],
+        "source": "https://www.kappl-see.com/en/plan-your-trip/getting-there",
+        "checkedOn": "2026-12-14"
       }
     ],
     "gore-mountain": [
@@ -2965,6 +3917,24 @@
         "additionalSources": [
           "https://itd.idaho.gov/news/itd-making-changes-to-ensure-detour-routes-for-the-teton-pass-stay-open/"
         ]
+      }
+    ],
+    "grands-montets": [
+      {
+        "from": "Chamonix",
+        "to": "Argentière Plan Joran and Grands Montets parking",
+        "roads": [
+          "D1506",
+          "Chemin de la Glacière"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/grands-montets"
+        ],
+        "source": "https://www.chamonix.com/etat-des-routes",
+        "checkedOn": "2026-12-14"
       }
     ],
     "granite-peak": [
@@ -3169,6 +4139,23 @@
         ]
       }
     ],
+    "hafjell": [
+      {
+        "from": "E6 at Øyer",
+        "to": "Hafjell Skitorget gondola base",
+        "roads": [
+          "E6",
+          "Hundervegen"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk"
+        ],
+        "additionalSources": [],
+        "source": "https://www.alpinco.com/en/hafjell/travel",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
     "hakuba-goryu": [
       {
         "from": "Hakuba Goryu turnoff on National Route 148",
@@ -3296,6 +4283,45 @@
         ],
         "source": "https://iwatake-mountain-resort.com/access",
         "checkedOn": "2026-11-22"
+      }
+    ],
+    "hardwood-ski-and-bike": [
+      {
+        "from": "Toronto via Barrie",
+        "to": "Hardwood Ski and Bike main winter entrance",
+        "roads": [
+          "ON 400",
+          "Forbes Road (Exit 111)",
+          "Old Barrie Road West"
+        ],
+        "passIds": [],
+        "source": "https://hardwoodskiandbike.ca/directions/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511on.ca/"
+        ],
+        "additionalSources": [
+          "https://www.openstreetmap.org/way/198648464"
+        ]
+      },
+      {
+        "from": "Huntsville via Orillia",
+        "to": "Hardwood Ski and Bike main winter entrance",
+        "roads": [
+          "ON 11",
+          "ON 12 (Exit 131)",
+          "Old Barrie Road East",
+          "Old Barrie Road West"
+        ],
+        "passIds": [],
+        "source": "https://hardwoodskiandbike.ca/directions/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511on.ca/"
+        ],
+        "additionalSources": [
+          "https://www.openstreetmap.org/way/130458938"
+        ]
       }
     ],
     "harper-mountain": [
@@ -3705,6 +4731,32 @@
         ]
       }
     ],
+    "island-lake-cat-skiing": [
+      {
+        "from": "BC 3 at Fernie",
+        "to": "Island Lake winter snowcat pickup lot",
+        "roads": [
+          "BC 3",
+          "Mount Fernie Park Road"
+        ],
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://bcparks.ca/mount-fernie-park/"
+        ],
+        "source": "https://www.islandlakelodge.com/directions",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "Winter guests park at the operator’s pickup lot and continue to the lodge by snowcat. Consult the operator for the confirmed pickup and time.",
+            "source": "https://www.islandlakelodge.com/directions",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
     "jackson-hole-mountain-resort": [
       {
         "from": "Jackson (WY 22)",
@@ -3887,6 +4939,26 @@
         "checkedOn": "2026-11-22"
       }
     ],
+    "kappl": [
+      {
+        "from": "Pians (S16 / B188)",
+        "to": "Diasbahn valley station parking",
+        "roads": [
+          "B188 (Paznauntalstraße)"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/",
+          "https://www.tirol.gv.at/verkehr/strassenbau-und-strassenerhaltung/webcams/webcams-bezirk-landeck/b-188-paznauntalstrasse/"
+        ],
+        "passIds": [],
+        "additionalSources": [
+          "https://www.kappl-see.com/en/tickets-prices/operating-times-prices",
+          "https://www.kappl-see.com/en/plan-your-trip/mobility"
+        ],
+        "source": "https://www.kappl-see.com/en/plan-your-trip/getting-there",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "kaunertal-glacier": [
       {
         "from": "Prutz via Feichten",
@@ -3967,6 +5039,26 @@
         "checkedOn": "2026-11-22",
         "additionalSources": [
           "https://kellycanyonresort.com/trail-map.pdf"
+        ]
+      }
+    ],
+    "kenora-nordic-biathlon-club": [
+      {
+        "from": "Airport Road at Mount Evergreen Road, Kenora",
+        "to": "Mount Evergreen Chalet winter parking",
+        "roads": [
+          "Airport Road",
+          "Mount Evergreen Road"
+        ],
+        "passIds": [],
+        "source": "https://www.skikenora.ca/contact-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511on.ca/"
+        ],
+        "additionalSources": [
+          "https://www.openstreetmap.org/way/127376708",
+          "https://www.openstreetmap.org/way/127377006"
         ]
       }
     ],
@@ -4276,6 +5368,34 @@
         ]
       }
     ],
+    "kimberley-nordic-club": [
+      {
+        "from": "Cranbrook or Marysville via Kimberley",
+        "to": "Kimberley Nordic Club winter entrance",
+        "roads": [
+          "BC 95A",
+          "Gerry Sorensen Way",
+          "North Star Drive"
+        ],
+        "passIds": [],
+        "source": "https://www.kimberleynordic.org/gettingtoknc",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://www.kimberleynordic.org/contact",
+          "https://www.openstreetmap.org/way/66817668"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
     "kirkwood-mountain-resort": [
       {
         "from": "Pioneer (CA 88 west approach)",
@@ -4473,6 +5593,114 @@
         ]
       }
     ],
+    "kitzsteinhorn": [
+      {
+        "from": "Fürth (B168 / L215)",
+        "to": "Kaprun Center and Maiskogel parking",
+        "roads": [
+          "L215 (Kapruner Landesstraße)"
+        ],
+        "statusUrls": [
+          "https://service.salzburg.gv.at/strmeld/"
+        ],
+        "passIds": [],
+        "additionalSources": [
+          "https://www.salzburg.gv.at/fileadmin/SP-Dateien/umweltnaturwasser_/Documents/Umwelt/l215.pdf#page=1"
+        ],
+        "source": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Kaprun centre",
+        "to": "Kitzsteinhorn valley station parking",
+        "roads": [
+          "Kesselfallstraße"
+        ],
+        "statusUrls": [
+          "https://service.salzburg.gv.at/strmeld/"
+        ],
+        "passIds": [],
+        "additionalSources": [
+          "https://www.kitzsteinhorn.at/en/winter/information/ski-bus"
+        ],
+        "source": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "kvitfjell": [
+      {
+        "from": "E6 exit at Fåvang",
+        "to": "Kvitfjell Vestsiden Skitorget",
+        "roads": [
+          "E6",
+          "Fåvang bridge",
+          "Svinslåvegen"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk"
+        ],
+        "additionalSources": [],
+        "source": "https://www.alpinco.com/en/kvitfjell/travel",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "E6 exit at Fåvang",
+        "to": "Kvitfjell Mellomstasjonen",
+        "roads": [
+          "E6",
+          "Fåvang bridge",
+          "Kvitfjellvegen"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk"
+        ],
+        "additionalSources": [],
+        "source": "https://www.alpinco.com/en/kvitfjell/travel",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "la-punt-muesella": [
+      {
+        "from": "H27 at La Punt",
+        "to": "Müsella ski-lift ticket office in Chamues-ch",
+        "roads": [
+          "H27",
+          "Chamues-ch village approach"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://gemeinde-lapunt.ch/lebensort-la-punt/freizeit/infrastruktur"
+        ],
+        "passIds": [],
+        "source": "https://api.engadin.ch/fileadmin/user_upload/engadin/PDF_Ortspl%C3%A4ne/Ortsplan_La_Punt.pdf",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "la-tzoumaz": [
+      {
+        "from": "Riddes (A9 exit 24)",
+        "to": "La Tzoumaz–Savoleyres gondola",
+        "roads": [
+          "A9",
+          "Riddes–La Tzoumaz cantonal approach"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.latzoumaz.ch/app/uploads/la-tzoumaz/2024/01/parking_zones_retournement-1.pdf",
+          "https://www.latzoumaz.ch/hiver/parkings/"
+        ],
+        "passIds": [],
+        "source": "https://www.latzoumaz.ch/move-se-deplacer-transport-et-mobilite/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "lake-louise": [
       {
         "from": "Banff (Highway 1)",
@@ -4562,6 +5790,32 @@
         ]
       }
     ],
+    "lech-am-arlberg": [
+      {
+        "from": "Langen am Arlberg (S16)",
+        "to": "Rüfikopf and Schlosskopf public bases in Lech",
+        "roads": [
+          "L197 (Arlbergstraße)",
+          "L198 (Lechtalstraße)"
+        ],
+        "statusUrls": [
+          "https://www.lechzuers.com/en/live-updates",
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/"
+        ],
+        "additionalSources": [
+          "https://pid.volare.vorarlberg.at/o%3A245243"
+        ],
+        "restrictions": [
+          {
+            "description": "Check the winter closure of the Lech–Warth road and approach Lech via the Flexen Pass route when it is closed.",
+            "source": "https://www.lechzuers.com/en/arriving/car",
+            "checkedOn": "2026-12-14"
+          }
+        ],
+        "source": "https://www.lechzuers.com/en/arriving/car",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "les-7-laux": [
       {
         "from": "A41 at Brignoud",
@@ -4616,6 +5870,130 @@
         "additionalSources": [
           "https://www.isere.fr/shield?u=%2Fsites%2Fdefault%2Ffiles%2Fcarte_trafics_isere_2017.pdf&rf="
         ]
+      }
+    ],
+    "les-houches": [
+      {
+        "from": "Le Fayet",
+        "to": "Prarion gondola at Les Chavants",
+        "roads": [
+          "N205",
+          "Place du Prarion"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://leshouches.montblancnaturalresort.com/fr/access-and-maps"
+        ],
+        "source": "https://www.chamonix.com/etat-des-routes",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Le Fayet",
+        "to": "Bellevue cable car in Les Houches",
+        "roads": [
+          "N205",
+          "Place de la Fruitière"
+        ],
+        "statusUrls": [
+          "https://www.chamonix.com/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://leshouches.montblancnaturalresort.com/fr/access-and-maps"
+        ],
+        "source": "https://www.chamonix.com/etat-des-routes",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "les-menuires": [
+      {
+        "from": "Moûtiers",
+        "to": "La Croisette and Les Bruyères public ski bases",
+        "roads": [
+          "D117 through the Vallée des Belleville"
+        ],
+        "statusUrls": [
+          "https://routes.lesmenuires.com/fr/"
+        ],
+        "additionalSources": [
+          "https://www.lesbelleville.fr/map_location/via-ferrata-du-levassay/",
+          "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf"
+        ],
+        "source": "https://lesmenuires.com/fr/acces-transports",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "leukerbad-torrent-ski-resort-gemmi-resort": [
+      {
+        "from": "Leuk via Inden",
+        "to": "Torrent valley station and parking in Leukerbad",
+        "roads": [
+          "Leuk–Leukerbad cantonal road",
+          "Goppenstrasse"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://leukerbad.ch/assets/content/documents-website/Karten/Map-Leukerbad.pdf"
+        ],
+        "passIds": [],
+        "source": "https://www.leukerbad.ch/anreise",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Leukerbad",
+        "to": "Flaschen gondola parking",
+        "roads": [
+          "Albinen–Flaschen approach"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.leukerbad.ch/anreise",
+          "https://leukerbad.ch/assets/content/documents-website/Karten/Map-Leukerbad.pdf"
+        ],
+        "passIds": [],
+        "source": "https://leukerbad.ch/en/tour/63633536",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "levi-ski-resort": [
+      {
+        "from": "Kittilä",
+        "to": "Zero Point at the Front Slopes",
+        "roads": [
+          "Kittilä–Levi main road",
+          "Hissitie"
+        ],
+        "statusUrls": [
+          "https://liikennetilanne.fintraffic.fi/en/"
+        ],
+        "additionalSources": [
+          "https://www.levi.fi/en/ski/slopes-and-lifts/"
+        ],
+        "passIds": [],
+        "source": "https://www.levi.fi/en/info/general/parking/",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Kittilä",
+        "to": "South Point public base",
+        "roads": [
+          "Kittilä–Levi main road",
+          "Tievantie"
+        ],
+        "statusUrls": [
+          "https://liikennetilanne.fintraffic.fi/en/"
+        ],
+        "additionalSources": [
+          "https://www.levi.fi/en/ski/slopes-and-lifts/"
+        ],
+        "passIds": [],
+        "source": "https://www.levi.fi/en/info/general/parking/",
+        "checkedOn": "2026-12-14"
       }
     ],
     "lookout-pass": [
@@ -4998,6 +6376,24 @@
         ]
       }
     ],
+    "madonna-di-campiglio": [
+      {
+        "from": "Pinzolo via Sant’Antonio di Mavignola",
+        "to": "Grostè Express parking at Fortini",
+        "roads": [
+          "SS239 di Campiglio"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.campigliodolomiti.it/en/status/infrastrutture/parking-areas-in-madonna-di-campiglio",
+          "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/layout/set/print/content/view/pdf/7506",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "magic-mountain-ski-area": [
       {
         "from": "Londonderry",
@@ -5032,6 +6428,49 @@
           "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/VT/VT_Londonderry_20240814_TM_geo.pdf",
           "https://www.magicmtn.com/_files/ugd/e2e7b6_045d1aec0e89496ebd8994b5cf1d6f4e.pdf"
         ]
+      }
+    ],
+    "mala-upa": [
+      {
+        "from": "Spálený Mlýn via Dolní Malá Úpa",
+        "to": "Pomezní Boudy public parking for Pomezky",
+        "roads": [
+          "Spálený Mlýn–Pomezní Boudy regional road"
+        ],
+        "statusUrls": [
+          "https://dopravniinfo.gov.cz/"
+        ],
+        "additionalSources": [
+          "https://malaupa.cz/sluzby/parkovani/",
+          "https://www.skimu.cz/zima/ceniky/cenik-parkovani"
+        ],
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "Access to the designated local restricted zone uses the municipality’s entry-permit rules.",
+            "source": "https://malaupa.cz/kontakt/vjezd-do-zony/",
+            "checkedOn": "2026-12-14"
+          }
+        ],
+        "source": "https://malaupa.cz/sluzby/doprava/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "maloja": [
+      {
+        "from": "Sils im Engadin",
+        "to": "Maloja Kulm parking for the Pony lift",
+        "roads": [
+          "H3b (Malojastrasse)"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7"
+        ],
+        "source": "https://www.bregaglia.ch/de/sci-alpino",
+        "checkedOn": "2026-12-14"
       }
     ],
     "mammoth-mountain": [
@@ -5240,6 +6679,75 @@
         ]
       }
     ],
+    "manning-park-xc": [
+      {
+        "from": "Hope",
+        "to": "Manning Park Nordic Centre and Main Lodge",
+        "roads": [
+          "BC 3",
+          "Gibson Pass Road"
+        ],
+        "passIds": [
+          "ca-bc-allison-pass"
+        ],
+        "source": "https://bcparks.ca/ec-manning-park/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf",
+          "https://apps.gov.bc.ca/pub/bcgnws/names/1058.html"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "from": "Princeton",
+        "to": "Manning Park Nordic Centre and Main Lodge",
+        "roads": [
+          "BC 3",
+          "Gibson Pass Road"
+        ],
+        "passIds": [],
+        "source": "https://bcparks.ca/ec-manning-park/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "from": "BC 3 at the Manning Park resort junction",
+        "to": "Strawberry Flats Nordic parking",
+        "roads": [
+          "Gibson Pass Road"
+        ],
+        "passIds": [],
+        "source": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://bcparks.ca/ec-manning-park/"
+        ]
+      }
+    ],
     "marble-mountain": [
       {
         "from": "Corner Brook and Port aux Basques",
@@ -5350,6 +6858,44 @@
         "additionalSources": [
           "https://massifdusud.net/fr/frequently-asked-questions"
         ]
+      }
+    ],
+    "mayrhofen": [
+      {
+        "from": "A12 exit Zillertal",
+        "to": "Horbergbahn parking in Schwendau",
+        "roads": [
+          "B169 (Zillertalstraße)"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/themen/verkehr/verkehrsplanung/Verkehrsmanagement/Downloads/101022_PRL_VLSA-Tirol_V1.1_inkl_Anh01-Anh10.pdf#page=64"
+        ],
+        "passIds": [],
+        "source": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "megeve": [
+      {
+        "from": "A40 exit 20 at Sallanches",
+        "to": "Rochebrune cable car parking",
+        "roads": [
+          "RD1212",
+          "Route de Rochebrune"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://www.megeve-tourisme.fr/app/uploads/2024/08/2408-planvillage-700x400mm-2.pdf",
+          "https://www.megeve-tourisme.fr/commerce-service/parking-souterrain-de-rochebrune/"
+        ],
+        "source": "https://www.megeve-tourisme.fr/informations-pratiques/acces-et-mobilite/en-voiture/",
+        "checkedOn": "2026-12-14"
       }
     ],
     "middlebury-snowbowl": [
@@ -5644,6 +7190,39 @@
         "additionalSources": [
           "https://www.missoulacounty.gov/media/gmwbdlq0/grant-creek-cwpp-2024.pdf"
         ]
+      }
+    ],
+    "monterosa-ski": [
+      {
+        "from": "Varallo via upper Valsesia",
+        "to": "Alagna–Pianalunga gondola and ski shuttle lots",
+        "roads": [
+          "SP299 di Alagna"
+        ],
+        "statusUrls": [
+          "https://www.comune.piode.vc.it/it-it/novita/avvisi"
+        ],
+        "additionalSources": [
+          "https://www.alagna.it/parcheggi/",
+          "https://visitvalsesiavercelli.it/en/partecipa/eventi-e-news/le-ultime-news/ski-bus-free-shuttle-service/"
+        ],
+        "source": "https://servizi.provincia.vercelli.it/L190/atto/download/213946?activePage=5&idSezione=70&search=&sort=#page=77",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Pont-Saint-Martin via Gressoney-La-Trinité",
+        "to": "Stafal lift base",
+        "roads": [
+          "SR44 della Valle del Lys"
+        ],
+        "statusUrls": [
+          "https://infomobilita.regione.vda.it/sito/index.php?page=infomobilita"
+        ],
+        "additionalSources": [
+          "https://www.gressoneymonterosa.it/sites/default/files/field_blocco_redazionale/allegati/9423/paragrafi/52242/Cartella%20stampa.pdf#page=26"
+        ],
+        "source": "https://www.regione.vda.it/territorio/allegati/progetti_via_2452_PROGRAMMA_SVILUPPO_TURISTICO_GRESSONEY-LA-TRINIT%C3%89.PDF.pdf#page=21",
+        "checkedOn": "2026-12-14"
       }
     ],
     "moose-mountain-ski-resort": [
@@ -6602,6 +8181,33 @@
         ]
       }
     ],
+    "mt-t": [
+      {
+        "from": "Minakami interchange via Minakami and Yubiso",
+        "to": "Tanigawadake Joch Base Plaza and lower ropeway parking",
+        "roads": [
+          "E17 Kan-Etsu Expressway",
+          "National Route 291"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://tanigawa-ic.com/access/",
+          "https://www.enjoy-minakami.jp/news/9287/"
+        ],
+        "source": "https://tanigawadake-joch.com/en/mt-t/route/",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "The winter closure of National Route 291 starts beyond the ropeway toward Ichinokurasawa. Base Plaza remains on the Minakami side of the closure.",
+            "source": "https://www.enjoy-minakami.jp/news/9287/",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
     "muica-snow-resort": [
       {
         "from": "Muikamachi interchange",
@@ -6619,6 +8225,27 @@
           "https://www.muikamachi.com/ski/facility.php",
           "https://www.muikamachi.com/cms/wp-content/themes/muica2022/images/course_img01-2027_01.jpg"
         ]
+      }
+    ],
+    "murray-ridge-ski-area": [
+      {
+        "from": "Fort St. James (BC Highway 27)",
+        "to": "Murray Ridge public day lodge",
+        "roads": [
+          "BC Highway 27",
+          "Tachie Road",
+          "Chalet Drive"
+        ],
+        "additionalSources": [
+          "https://www.fortstjames.ca/community/parks-recreation/murray-ridge-ski-area",
+          "https://www.fortstjames.ca/services/utilities-infrastructure/roads-traffic"
+        ],
+        "statusUrls": [
+          "https://www.drivebc.ca/delays"
+        ],
+        "passIds": [],
+        "source": "https://www.murrayridge.com",
+        "checkedOn": "2026-12-14"
       }
     ],
     "myoko-suginohara-ski-resort": [
@@ -6677,6 +8304,25 @@
           "https://skinakiska.com/contact-us/",
           "https://www.albertaparks.ca/parks/kananaskis/kananaskis-country/"
         ]
+      }
+    ],
+    "nayoro-piyashiri-ski-resort": [
+      {
+        "from": "Nayoro Station via Nisshin",
+        "to": "Piyashiri ski lifts and Sunpillar base parking",
+        "roads": [
+          "Nisshin–Piyashiri access road"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://www.meishibus.com/table",
+          "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png"
+        ],
+        "source": "https://www.nayoro.co.jp/piyashiri/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "nekoma-mountain": [
@@ -6744,6 +8390,147 @@
         "checkedOn": "2026-11-22",
         "additionalSources": [
           "https://www.nekoma.co.jp/wp-content/uploads/2023/08/access_map_access_north-en-1.jpg"
+        ]
+      }
+    ],
+    "nelson-nordic-ski-club": [
+      {
+        "from": "Nelson",
+        "to": "Apex trailhead and day lodge",
+        "roads": [
+          "BC 6",
+          "Whitewater Road"
+        ],
+        "passIds": [],
+        "source": "https://nelsonnordicski.ca/trails-facilities",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://api.nordic-pulse.com/static/uploads/2026-10-26T13-22-34-285_Overview_-_digital.png",
+          "https://www.openstreetmap.org/way/905644000"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "from": "Ymir and Salmo",
+        "to": "Busk Camp Nordic parking",
+        "roads": [
+          "BC 6"
+        ],
+        "passIds": [],
+        "source": "https://api.nordic-pulse.com/static/uploads/2026-10-26T13-22-34-285_Overview_-_digital.png",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://nelsonnordicski.ca/trails-facilities",
+          "https://www.openstreetmap.org/way/905644001"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "nendaz": [
+      {
+        "from": "Sion via Basse-Nendaz",
+        "to": "Haute-Nendaz–Tracouet gondola",
+        "roads": [
+          "Sion–Nendaz cantonal road",
+          "Route de la Télécabine"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.nendaz.ch/fr/P74899/parking-des-ecluses"
+        ],
+        "passIds": [],
+        "source": "https://www.nendaz.ch/fr/P76425/telecabine-de-tracouet",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Haute-Nendaz",
+        "to": "Siviez gondola parking",
+        "roads": [
+          "Route de Siviez"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.nendaz.ch/fr/P75606/bus-navette-6-nendaz-siviez",
+          "https://www.nendaz.ch/fr/Z13927/horaires-hiver-remontees-mecaniques"
+        ],
+        "passIds": [],
+        "source": "https://www.nendaz.ch/fr/P75924/parking-de-siviez",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "nickel-plate-cross-country-ski-club": [
+      {
+        "from": "Penticton via Apex Mountain Resort",
+        "to": "Nickel Plate Nordic Daylodge",
+        "roads": [
+          "BC 97",
+          "Green Mountain Road",
+          "Apex Mountain Road",
+          "Hedley–Nickel Plate Road"
+        ],
+        "passIds": [],
+        "source": "https://nickelplatenordic.org/find-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://apexresort.com/getting-here/"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "from": "Keremeos via Apex Mountain Resort",
+        "to": "Nickel Plate Nordic Daylodge",
+        "roads": [
+          "BC 3A",
+          "Green Mountain Road",
+          "Apex Mountain Road",
+          "Hedley–Nickel Plate Road"
+        ],
+        "passIds": [],
+        "source": "https://nickelplatenordic.org/find-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://apexresort.com/getting-here/"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
         ]
       }
     ],
@@ -6832,6 +8619,36 @@
           "https://www.niseko.ne.jp/en/getting-to-niseko2/",
           "https://www.shiribeshi.pref.hokkaido.lg.jp/fs/1/0/0/0/2/0/5/4/_/05-1%E7%9C%9F%E7%8B%A9%E5%87%BA%E5%BC%B5%E6%89%80.pdf",
           "https://northern-road.ceri.go.jp/navi/touge/index_touge.htm"
+        ]
+      }
+    ],
+    "norefjell-ski-resort": [
+      {
+        "from": "Noresund",
+        "to": "Norefjell Skistua",
+        "roads": [
+          "Fv 280",
+          "Fv 2896 via Noresund bru",
+          "Norefjellveien"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk"
+        ],
+        "additionalSources": [
+          "https://www.krodsherad.kommune.no/_f/p12/i97146b0a-bfd9-4dc7-b808-4d37f64579bc/planbeskrivelse-01112021.pdf#page=20",
+          "https://www.norefjell.com/en/transport",
+          "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg",
+          "https://onepark.no/en/parking/buskerud/norefjell-ski-resort/"
+        ],
+        "source": "https://www.krodsherad.kommune.no/_f/i4a7c1f69-9357-4c0a-a0e8-f143c2f3ec71/planbeskrivelse-norefjell-alpingrend-160622.pdf#page=17",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "The fee for a standard vehicle is NOK 75 per passage. The road uses automatic plate recognition.",
+            "source": "https://onepark.no/en/tollroads/norefjell/",
+            "checkedOn": "2026-12-14"
+          }
         ]
       }
     ],
@@ -6942,6 +8759,42 @@
         "checkedOn": "2026-11-22"
       }
     ],
+    "okunakayama-kogen": [
+      {
+        "from": "Takizawa interchange via National Route 4 northbound",
+        "to": "Okunakayama Kogen Center House",
+        "roads": [
+          "E4 Tōhoku Expressway",
+          "National Route 4",
+          "Okunakayama Kogen access road"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [],
+        "source": "https://www.okunakayamakogen.jp/access/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Ichinohe interchange via National Route 4 toward Morioka",
+        "to": "Okunakayama Kogen Center House",
+        "roads": [
+          "E4A Hachinohe Expressway",
+          "National Route 4",
+          "Okunakayama Kogen access road"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://www.e-nexco.co.jp/rest/pressroom/press_release/tohoku/h28/1206/pdfs/pdf.pdf#page=2"
+        ],
+        "source": "https://www.okunakayamakogen.jp/access/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
     "ordino-arcalis": [
       {
         "from": "Ordino",
@@ -6958,6 +8811,40 @@
         "additionalSources": [
           "https://www.ordinoarcalis.com/en/resort/how-to-arrive-park"
         ]
+      }
+    ],
+    "paganella-ski": [
+      {
+        "from": "Mezzolombardo via Fai della Paganella",
+        "to": "Andalo–Doss Pelà ski base",
+        "roads": [
+          "SP64"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.paganella.net/it/info-e-contatti/come-arrivare",
+          "https://www.paganella.net/en/parking-andalo-doss-pela-gondola"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/layout/set/print/Comunicati/Frane-e-disgaggi-sulla-SP-64-e-sulla-SS-421-disagi-contenuti-e-transito-garantito",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Molveno",
+        "to": "Andalo–Doss Pelà ski base",
+        "roads": [
+          "SS421 dei Laghi di Molveno e Tenno"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.ufficiostampa.provincia.tn.it/layout/set/print/Comunicati/Frane-e-disgaggi-sulla-SP-64-e-sulla-SS-421-disagi-contenuti-e-transito-garantito",
+          "https://www.paganella.net/en/parking-andalo-doss-pela-gondola"
+        ],
+        "source": "https://www.consiglio.provincia.tn.it/doc/IDAP_1702875.pdf#page=1",
+        "checkedOn": "2026-12-14"
       }
     ],
     "pajarito-mountain": [
@@ -7102,6 +8989,33 @@
           "https://www.mobilitat.ad/Uploads/llei_18_2016_30_novembre_designacio_3_20200615104226_ca-ES.pdf",
           "https://www.palarinsal.com/en/resort/how-to-get-there",
           "https://www.palarinsal.com/es/estacion/parking"
+        ]
+      }
+    ],
+    "palcall-tsumagoi-resort": [
+      {
+        "from": "Manza–Kazawaguchi via Baragi Kogen",
+        "to": "Palcall Center House public parking",
+        "roads": [
+          "National Route 144",
+          "Gunma Prefectural Route 112",
+          "Palcall access road"
+        ],
+        "statusUrls": [
+          "https://www.jartic.or.jp/"
+        ],
+        "additionalSources": [
+          "https://gunmagurashi.pref.gunma.jp/wp/wp-content/uploads/2023/01/295216c81501255eeaaa9d517648cec6-1.pdf#page=10"
+        ],
+        "source": "https://palcallresort.com/access/",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "The operator reports winter closures on the North and South Panorama Line routes and publishes access directions around those sections.",
+            "source": "https://palcallresort.com/access/",
+            "checkedOn": "2026-12-14"
+          }
         ]
       }
     ],
@@ -7386,6 +9300,25 @@
         ]
       }
     ],
+    "pejo-3000": [
+      {
+        "from": "Cusiano and Fucine via the Val di Peio",
+        "to": "Peio Fonti–Tarlenta gondola",
+        "roads": [
+          "SS42 del Tonale e della Mendola",
+          "SP87 di Peio"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.skipejo.it/wp-content/uploads/2018/11/PF-plastigrafia-impianti-2018.pdf",
+          "https://www.visitvaldisole.it/website_files/trasporti/Peio-Cogolo-Fucine-Mezzana-Mal%C3%A9.pdf#page=1"
+        ],
+        "source": "https://www.visitvaldisole.it/it/activity/peiopaese_areafaunistica-27933",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "perisher": [
       {
         "from": "Jindabyne",
@@ -7479,6 +9412,25 @@
         ]
       }
     ],
+    "phoenix-mountain": [
+      {
+        "from": "Grand Forks on BC Highway 3",
+        "to": "Phoenix Mountain day lodge",
+        "roads": [
+          "BC Highway 3",
+          "Phoenix Ski Hill Road"
+        ],
+        "additionalSources": [
+          "https://skiphoenix.ca/index.php/location-map/",
+          "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/phoenix_master_plan_final_november_2012.pdf#page=37"
+        ],
+        "statusUrls": [
+          "https://www.drivebc.ca/delays"
+        ],
+        "source": "https://skiphoenix.ca/index.php/about-us/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "pico-mountain": [
       {
         "from": "Rutland (eastbound US 4)",
@@ -7514,6 +9466,24 @@
           "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/VT/VT_Pico_Peak_20210414_TM_geo.pdf",
           "https://www.fs.usda.gov/Internet/FSE_MEDIA/stelprdb5315846.pdf"
         ]
+      }
+    ],
+    "pinzolo": [
+      {
+        "from": "Tione di Trento via the Val Rendena",
+        "to": "Pinzolo–Prà Rodont gondola and Tulot lift parking",
+        "roads": [
+          "SS239 di Campiglio"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf",
+          "https://www.campigliodolomiti.it/en/plan/winter-mobility"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/layout/set/print/content/view/pdf/7506",
+        "checkedOn": "2026-12-14"
       }
     ],
     "pitztal-glacier": [
@@ -7617,6 +9587,99 @@
           "https://visitidaho.org/things-to-do/scenic-byways-backcountry-drives/city-of-rocks-backcountry-byway/",
           "https://static.wixstatic.com/media/786061_0a547e7a21ef4a39888abb5349752297~mv2.jpg"
         ]
+      }
+    ],
+    "pontedilegno-tonale": [
+      {
+        "from": "Edolo via Temù",
+        "to": "Ponte di Legno–Tonale gondola and Piazzale Cida parking",
+        "roads": [
+          "SS42"
+        ],
+        "statusUrls": [
+          "https://www.stradeanas.it/it/infotraffico"
+        ],
+        "additionalSources": [
+          "https://www.pontedilegnotonale.com/it/cosa-fare-ponte-di-legno-tonale/mercatini-natale/i-mercatini/",
+          "https://www.pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/skibus/"
+        ],
+        "source": "https://www.pontedilegnotonale.com/it/dormire-e-mangiare/come-arrivare/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Malè and Vermiglio via Passo del Tonale",
+        "to": "Ponte di Legno–Tonale gondola and Piazzale Cida parking",
+        "roads": [
+          "SS42"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.pontedilegnotonale.com/it/cosa-fare-ponte-di-legno-tonale/mercatini-natale/i-mercatini/",
+          "https://www.pontedilegnotonale.com/media/bc0g20e1/skimap_26_27_eng_v2_web.pdf"
+        ],
+        "source": "https://www.pontedilegnotonale.com/it/dormire-e-mangiare/come-arrivare/",
+        "checkedOn": "2026-12-14",
+        "passIds": [
+          "it-passo-del-tonale"
+        ]
+      }
+    ],
+    "pontresina-languard": [
+      {
+        "from": "Samedan via Punt Muragl",
+        "to": "Pontresina village approaches to the Languard ski-lift base",
+        "roads": [
+          "H29",
+          "Via Maistra"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/family-ski-resort-languard-pontresina"
+        ],
+        "passIds": [],
+        "source": "https://api.engadin.ch/fileadmin/user_upload/engadin/PDF_Ortspl%C3%A4ne/Ortsplan_Pontresina.pdf",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "portes-du-soleil": [
+      {
+        "from": "Cluses and Taninges",
+        "to": "Morzine Pléney gondola",
+        "roads": [
+          "D902",
+          "Route du Téléphérique"
+        ],
+        "statusUrls": [
+          "https://www.inforoute74.fr/"
+        ],
+        "additionalSources": [
+          "https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/"
+        ],
+        "source": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Monthey via Troistorrents and Val-d’Illiez",
+        "to": "Grand-Paradis public ski base in Champéry",
+        "roads": [
+          "Route de Champéry",
+          "Route du Grand-Paradis"
+        ],
+        "statusUrls": [
+          "https://www.vs.ch/fr/web/sdm"
+        ],
+        "additionalSources": [
+          "https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/",
+          "https://www.regiondentsdumidi.ch/files/2026_guide-pratique_hiver_fr.pdf#page=51"
+        ],
+        "source": "https://www.regiondentsdumidi.ch/files/CLSO-HORAIRESPDS2026.pdf#page=1",
+        "checkedOn": "2026-12-14"
       }
     ],
     "powder-king-mountain-resort": [
@@ -7821,6 +9884,44 @@
         ]
       }
     ],
+    "pyha-ski-resort": [
+      {
+        "from": "Kemijärvi via the Scenic Fell Road",
+        "to": "Pyhä Front Slopes and Naava public parking",
+        "roads": [
+          "Route 962 (Scenic Fell Road)"
+        ],
+        "statusUrls": [
+          "https://liikennetilanne.fintraffic.fi/en/"
+        ],
+        "additionalSources": [
+          "https://www.pyha.fi/en/skiresort/slopes"
+        ],
+        "passIds": [],
+        "source": "https://www.pyha.fi/en/pyha-by-car",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "quarry-road-trails": [
+      {
+        "from": "North Street in Waterville",
+        "to": "Quarry Road Event Parking and Outdoor Center",
+        "roads": [
+          "North Street",
+          "Quarry Road"
+        ],
+        "statusUrls": [
+          "https://www.newengland511.org/"
+        ],
+        "additionalSources": [
+          "https://quarryroad.org/s/Quarry-Road-Trail-Map-2027-for-Web.pdf",
+          "https://quarryroad.org/rope-tow"
+        ],
+        "source": "https://quarryroad.org/winter-trails",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
     "ragged-mountain-resort": [
       {
         "from": "I-93 Exit 23 via Bristol",
@@ -7857,6 +9958,25 @@
           "https://ftp.granit.unh.edu/NHDOT/Block%20Grant%20Aid%20Town%20Maps/2025/2025_BOOKS/DANBURY_bookmap.pdf",
           "https://www.raggedmountainresort.com/wp-content/uploads/2023/07/23-24-Parking-Map-Greyscale.png"
         ]
+      }
+    ],
+    "rauriser-hochalmbahnen": [
+      {
+        "from": "Taxenbach (B311)",
+        "to": "Hochalmbahn public valley station in Rauris",
+        "roads": [
+          "L112 (Rauriser Landesstraße)"
+        ],
+        "statusUrls": [
+          "https://service.salzburg.gv.at/strmeld/"
+        ],
+        "additionalSources": [
+          "https://www.salzburg.gv.at/fileadmin/SP-Dateien/umweltnaturwasser_/Documents/Umwelt/l112.pdf#page=2",
+          "https://www.hochalmbahnen.at/de/winter/skigebiet/skibus"
+        ],
+        "passIds": [],
+        "source": "https://www.raurisertal.at/en/service/arrival-in-rauris",
+        "checkedOn": "2026-12-14"
       }
     ],
     "red-lodge-mountain": [
@@ -8074,6 +10194,82 @@
         ]
       }
     ],
+    "riksgransen": [
+      {
+        "from": "Kiruna via Abisko and Katterjåkk",
+        "to": "Riksgränsen ski village",
+        "roads": [
+          "E10",
+          "Riksgränsen village access"
+        ],
+        "statusUrls": [
+          "https://www.trafikverket.se/trafikinformation/vag/"
+        ],
+        "additionalSources": [
+          "https://laplandresorts.se/wp-content/uploads/sites/3/2026/03/riksgransen-pistkarta-web-1-scaled.jpg"
+        ],
+        "source": "https://riksgransen.se/en/stay-travel/getting-here/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Narvik via Bjørnfjell",
+        "to": "Riksgränsen ski village",
+        "roads": [
+          "E10",
+          "Riksgränsen village access"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk",
+          "https://www.trafikverket.se/trafikinformation/vag/"
+        ],
+        "additionalSources": [
+          "https://laplandresorts.se/wp-content/uploads/sites/3/2026/03/riksgransen-pistkarta-web-1-scaled.jpg"
+        ],
+        "source": "https://riksgransen.se/en/stay-travel/getting-here/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "rio-pusteria-bressanone": [
+      {
+        "from": "Bressanone via Sant’Andrea",
+        "to": "Plose gondola and public car park",
+        "roads": [
+          "Via Plose",
+          "Strada per Sant’Andrea"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.plose.org/en/winter-plose/skibus.html"
+        ],
+        "source": "https://www.plose.org/it/come-arrivare.html",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "ruka-ski-resort": [
+      {
+        "from": "Kuusamo via Highway 5",
+        "to": "Ruka Village parking hall",
+        "roads": [
+          "Highway 5 (E63)",
+          "Rukatunturintie"
+        ],
+        "statusUrls": [
+          "https://liikennetilanne.fintraffic.fi/en/"
+        ],
+        "additionalSources": [
+          "https://www.ruka.fi/en/rinteet",
+          "https://www.ruka.fi/en/travelling-to-kuusamo/getting-around/ruka-parking-hall"
+        ],
+        "passIds": [],
+        "source": "https://www.ruka.fi/en/travelling-to-kuusamo/getting-here",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "saddleback": [
       {
         "from": "Farmington (ME 4 north)",
@@ -8111,6 +10307,83 @@
         "additionalSources": [
           "https://www.saddlebackmaine.com/wp-content/uploads/2024/12/Trail-map-web-compress.pdf",
           "https://dallasplantation.com/government/roads/"
+        ]
+      }
+    ],
+    "saint-martin-de-belleville": [
+      {
+        "from": "Moûtiers",
+        "to": "Saint-Martin 1 gondola and Cochet parking",
+        "roads": [
+          "D117",
+          "Rue des Grangeraies"
+        ],
+        "statusUrls": [
+          "https://www.savoie.fr/web/sw_181708/etat-des-routes"
+        ],
+        "additionalSources": [
+          "https://www.lesbelleville.fr/map_location/via-ferrata-du-levassay/",
+          "https://st-martin-belleville.com/fr/wi-fi"
+        ],
+        "source": "https://st-martin-belleville.com/fr/acces-transports",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "samedan-survih": [
+      {
+        "from": "H27 at Samedan",
+        "to": "Survih public winter ski-lift entrance",
+        "roads": [
+          "H27",
+          "Samedan village approach"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.engadin.ch/en/guide/mountains-railways/small-ski-resorts/survih-ski-lift-in-samedan",
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7"
+        ],
+        "passIds": [],
+        "source": "https://www.samedan.ch/public/upload/assets/379042/Parkplatz%C3%BCbersicht.pdf?fp=1#page=1",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "san-martino-rolle-pass": [
+      {
+        "from": "Fiera di Primiero via the Cismon valley",
+        "to": "Tognola gondola and covered car park",
+        "roads": [
+          "SS50"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.sanmartino.com/it/cosa-fare/skiarea/skipass",
+          "https://www.tognola.it/inverno/inverno-servizi-e-informazioni-utili/inverno-orari-skibus-e-parcheggi/"
+        ],
+        "source": "https://www.provincia.tn.it/Amministrazione/Documenti/Somma-urgenza-messa-in-sicurezza-SS-50-al-km-83-400",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Predazzo via Passo Rolle",
+        "to": "Tognola gondola and San Martino di Castrozza",
+        "roads": [
+          "SS50"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.provincia.tn.it/Amministrazione/Documenti/Somma-urgenza-messa-in-sicurezza-SS-50-al-km-83-400",
+          "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/content/download/31135/564941/file/Brochure_-_Campionato_Protezione_Civile.pdf#page=18",
+        "checkedOn": "2026-12-14",
+        "passIds": [
+          "it-tn-passo-rolle"
         ]
       }
     ],
@@ -8203,6 +10476,41 @@
         ]
       }
     ],
+    "schmittenhoehe": [
+      {
+        "from": "Zell am See town centre",
+        "to": "Schmittenhöhebahn valley station and parking",
+        "roads": [
+          "Schmittenstraße"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://service.salzburg.gv.at/strmeld/"
+        ],
+        "additionalSources": [
+          "https://www.schmitten.at/de/Service/Anreise"
+        ],
+        "source": "https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren/Skischulen-Skiverleih",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Schüttdorf (B311)",
+        "to": "areitXpress valley station and parking",
+        "roads": [
+          "B311 (Salzachtal-Bundesstraße)"
+        ],
+        "passIds": [],
+        "statusUrls": [
+          "https://service.salzburg.gv.at/strmeld/"
+        ],
+        "additionalSources": [
+          "https://www.schmitten.at/de/Service/Anreise",
+          "https://www.salzburg.gv.at/fileadmin/Dateien/Verkehr/Strassenbau/verkehrsstaerken2025.pdf#page=98"
+        ],
+        "source": "https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren/Skischulen-Skiverleih",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "schweitzer-mountain-resort": [
       {
         "from": "Sandpoint (US 95)",
@@ -8264,6 +10572,25 @@
           "https://apps.itd.idaho.gov/apps/milepointlog/logs/dist/D1_FA_MPLog.pdf",
           "https://www.schweitzer.com/mountain-info/shuttles-parking"
         ]
+      }
+    ],
+    "see": [
+      {
+        "from": "Pians (S16 / B188)",
+        "to": "Medrigjochbahn public valley station in See",
+        "roads": [
+          "B188 (Paznauntalstraße)"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/",
+          "https://www.tirol.gv.at/verkehr/strassenbau-und-strassenerhaltung/webcams/webcams-bezirk-landeck/b-188-paznauntalstrasse/"
+        ],
+        "additionalSources": [
+          "https://www.kappl-see.com/en/plan-your-trip/mobility"
+        ],
+        "passIds": [],
+        "source": "https://www.kappl-see.com/en/plan-your-trip/getting-there",
+        "checkedOn": "2026-12-14"
       }
     ],
     "seven-springs-mountain-resort": [
@@ -8533,6 +10860,49 @@
         ]
       }
     ],
+    "silverton-mountain": [
+      {
+        "from": "Ouray via Red Mountain Pass",
+        "to": "Silverton Mountain base parking",
+        "roads": [
+          "US 550",
+          "State Hwy 110"
+        ],
+        "statusUrls": [
+          "https://www.cotrip.org/"
+        ],
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09",
+        "passIds": [
+          "us-co-red-mountain-pass"
+        ],
+        "additionalSources": [
+          "https://silvertonmountain.com/town/road-conditions/",
+          "https://www.codot.gov/news/2026/july2026news/us550-redmountainpass-opens-july31"
+        ]
+      },
+      {
+        "from": "Durango via Coal Bank Pass and Molas Pass",
+        "to": "Silverton Mountain base parking",
+        "roads": [
+          "US 550",
+          "State Hwy 110"
+        ],
+        "statusUrls": [
+          "https://www.cotrip.org/"
+        ],
+        "source": "https://silvertonmountain.com/town/directions/",
+        "checkedOn": "2026-12-09",
+        "passIds": [
+          "us-co-coal-bank-pass",
+          "us-co-molas-pass"
+        ],
+        "additionalSources": [
+          "https://silvertonmountain.com/town/road-conditions/",
+          "https://www.codot.gov/news/2025/february/closure-us550-silverton-purgatory-tonight"
+        ]
+      }
+    ],
     "sipapu-ski-summer-resort": [
       {
         "from": "Taos",
@@ -8629,49 +10999,6 @@
         ]
       }
     ],
-    "silverton-mountain": [
-      {
-        "from": "Ouray via Red Mountain Pass",
-        "to": "Silverton Mountain base parking",
-        "roads": [
-          "US 550",
-          "State Hwy 110"
-        ],
-        "statusUrls": [
-          "https://www.cotrip.org/"
-        ],
-        "source": "https://silvertonmountain.com/town/directions/",
-        "checkedOn": "2026-12-09",
-        "passIds": [
-          "us-co-red-mountain-pass"
-        ],
-        "additionalSources": [
-          "https://silvertonmountain.com/town/road-conditions/",
-          "https://www.codot.gov/news/2026/july2026news/us550-redmountainpass-opens-july31"
-        ]
-      },
-      {
-        "from": "Durango via Coal Bank Pass and Molas Pass",
-        "to": "Silverton Mountain base parking",
-        "roads": [
-          "US 550",
-          "State Hwy 110"
-        ],
-        "statusUrls": [
-          "https://www.cotrip.org/"
-        ],
-        "source": "https://silvertonmountain.com/town/directions/",
-        "checkedOn": "2026-12-09",
-        "passIds": [
-          "us-co-coal-bank-pass",
-          "us-co-molas-pass"
-        ],
-        "additionalSources": [
-          "https://silvertonmountain.com/town/road-conditions/",
-          "https://www.codot.gov/news/2025/february/closure-us550-silverton-purgatory-tonight"
-        ]
-      }
-    ],
     "ski-apache": [
       {
         "from": "Alto (NM 48)",
@@ -8728,6 +11055,41 @@
           "https://www.dot.nm.gov/blog/2024/10/04/pavement-rehabilitation-project-on-n-m-475-hyde-park-rd-continues/",
           "https://www.skisantafe.com/getting-here/parking"
         ]
+      }
+    ],
+    "skiwelt": [
+      {
+        "from": "Wörgl-Ost (A12)",
+        "to": "Salvenbahn I valley station in Hopfgarten",
+        "roads": [
+          "B170 (Brixentalstraße)"
+        ],
+        "additionalSources": [
+          "https://www.skiwelt.at/en/hopfgarten/info/car-park-p1-bergbahnen-hopfgarten-salvena.html",
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=2"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Söll (B178)",
+        "to": "Hartkaiserbahn valley station in Ellmau",
+        "roads": [
+          "B178 (Loferer Straße)"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/verkehr/baubezirksaemter/bba-kufstein/strm-st-johann/"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.skiwelt.at/en/ellmau/info/car-park-ellmau-hartkaiserbahn.html",
+        "checkedOn": "2026-12-14"
       }
     ],
     "smugglers-notch-resort": [
@@ -9178,6 +11540,46 @@
         ]
       }
     ],
+    "snowriver-mountain-resort-black-river-basin": [
+      {
+        "from": "US 2 at Bessemer",
+        "to": "Black River Chalet",
+        "roads": [
+          "US 2",
+          "Black Jack Road"
+        ],
+        "statusUrls": [
+          "https://mdotjboss.state.mi.us/MiDrive/map"
+        ],
+        "additionalSources": [
+          "https://www.snowriver.com/sites/default/files/2025-11/SNOWRIVER-01.5%2009292025forWEB.pdf",
+          "https://www.openstreetmap.org/way/17796180"
+        ],
+        "source": "https://www.snowriver.com/mountain-info/first-timers-guide",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "snowriver-mountain-resort-jackson-creek-summit": [
+      {
+        "from": "US 2 at Wakefield",
+        "to": "Sugar Maple Chalet",
+        "roads": [
+          "US 2",
+          "Indianhead Road"
+        ],
+        "statusUrls": [
+          "https://mdotjboss.state.mi.us/MiDrive/map"
+        ],
+        "additionalSources": [
+          "https://www.snowriver.com/sites/default/files/2025-11/SNOWRIVER-01.5%2009292025forWEB.pdf",
+          "https://www.openstreetmap.org/way/1479964896"
+        ],
+        "source": "https://www.snowriver.com/mountain-info/first-timers-guide",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
     "snowshoe-mountain": [
       {
         "from": "Elkins via US 219",
@@ -9374,6 +11776,154 @@
         ]
       }
     ],
+    "sovereign-lake-nordic-club": [
+      {
+        "from": "Vernon (Highway 97)",
+        "to": "Sovereign Lake Nordic Club main and lower parking",
+        "roads": [
+          "BC 97",
+          "Silver Star Road",
+          "Sovereign Lake Road"
+        ],
+        "passIds": [],
+        "source": "https://sovereignlake.com/contact-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://bcparks.ca/silver-star-park/"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "from": "SilverStar Mountain Resort village",
+        "to": "Sovereign Lake Nordic Club main and lower parking",
+        "roads": [
+          "Silver Star Road",
+          "Sovereign Lake Road"
+        ],
+        "passIds": [],
+        "source": "https://sovereignlake.com/contact-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://sovereignlake.com/conditions/mobile-slnc-maps/"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "spieljoch": [
+      {
+        "from": "A12 exit Zillertal",
+        "to": "Spieljochbahn valley station in Fügen",
+        "roads": [
+          "B169 (Zillertalstraße)",
+          "Hochfügenerstraße"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=2"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.spieljochbahn.at/service/kontakt-anreise/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "st-anton-am-arlberg": [
+      {
+        "from": "Stanzertal approach (S16)",
+        "to": "Galzigbahn valley station in St. Anton",
+        "roads": [
+          "S16 (Arlberg Schnellstraße)",
+          "B197 (Arlbergstraße)",
+          "Kandaharweg"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=3",
+          "https://tirolatlas.uibk.ac.at/wsgi/data/sports/details?id=170621&lang=de",
+          "https://www.skiarlberg.at/en/st-anton"
+        ],
+        "statusUrls": [
+          "https://www.skiarlberg.at/en/st-anton/live-info/parking-road-conditions",
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/"
+        ],
+        "passIds": [],
+        "source": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "st-christoph-am-arlberg": [
+      {
+        "from": "St. Anton am Arlberg",
+        "to": "St. Christoph Galerie car park",
+        "roads": [
+          "B197 (Arlbergstraße)"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=3",
+          "https://www.tirol.gv.at/verkehr/strassenbau-und-strassenerhaltung/webcams/webcams-bezirk-landeck/b-197-arlbergstrasse/"
+        ],
+        "statusUrls": [
+          "https://www.skiarlberg.at/en/st-anton/live-info/parking-road-conditions",
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "source": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "st-johann-in-tirol": [
+      {
+        "from": "St. Johann in Tirol (B178)",
+        "to": "P1 at the Harschbichlbahn in St. Johann in Tirol",
+        "roads": [
+          "B178 (Loferer Straße)",
+          "Hornweg"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=2"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.bergbahnen-stjohann.at/de/anreise-und-parkplaetze.html",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Kitzbühel (B161)",
+        "to": "P3 at the Bauernalmbahn in Oberndorf",
+        "roads": [
+          "B161 (Pass-Thurn-Straße)",
+          "Penzingweg"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=2"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.bergbahnen-stjohann.at/de/anreise-und-parkplaetze.html",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "station-touristique-stoneham": [
       {
         "from": "Stoneham-et-Tewkesbury",
@@ -9476,6 +12026,45 @@
         ]
       }
     ],
+    "steinplatte": [
+      {
+        "from": "St. Johann in Tirol (B178)",
+        "to": "Waidring gondola car park",
+        "roads": [
+          "B178 (Loferer Straße)",
+          "Alpegg"
+        ],
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=2"
+        ],
+        "statusUrls": [
+          "https://www.tirol.gv.at/verkehr/verkehrsinformation-routenauskunft/"
+        ],
+        "passIds": [],
+        "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "A8 exit Bernau am Chiemsee",
+        "to": "Seegatterl at the Winklmoosalmbahn",
+        "roads": [
+          "B305"
+        ],
+        "additionalSources": [
+          "https://www.steinplatte.tirol/de/snowpark.html",
+          "https://stbats.bayern.de/service/medien/pressemitteilungen/2025/301/index.html",
+          "https://www.openstreetmap.org/way/640920796"
+        ],
+        "statusUrls": [
+          "https://www.bayerninfo.de/"
+        ],
+        "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
+        "checkedOn": "2026-12-14",
+        "passIds": [
+          "de-by-masererpass"
+        ]
+      }
+    ],
     "stevens-pass": [
       {
         "from": "Skykomish (eastbound US 2)",
@@ -9506,6 +12095,26 @@
         "additionalSources": [
           "https://apps.wsdot.wa.gov/travel/operations-services/avalanche-control"
         ]
+      }
+    ],
+    "stoten-i-salen": [
+      {
+        "from": "Sälen to Grundforsen",
+        "to": "Stötentorget and public parking",
+        "roads": [
+          "Road 311",
+          "Stöten access road"
+        ],
+        "statusUrls": [
+          "https://www.trafikverket.se/trafikinformation/vag/"
+        ],
+        "additionalSources": [
+          "https://www.stoten.se/wp-content/uploads/2025/07/Stoten_pistkarta_legend_6.2_web.pdf",
+          "https://nvdbpakarta.trafikverket.se/"
+        ],
+        "source": "https://www.stoten.se/resa-till-stoten/sa-reser-du-till-stoten/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
       }
     ],
     "stowe": [
@@ -9588,6 +12197,40 @@
         ]
       }
     ],
+    "stranda-ski-resort": [
+      {
+        "from": "Stranda",
+        "to": "Strandafjellet Stova 1957",
+        "roads": [
+          "Fv 60"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk/fjelloverganger/1014886533"
+        ],
+        "additionalSources": [
+          "https://www.vegvesen.no/trafikk/fjelloverganger/1014886533",
+          "https://www.strandafjellet.no/no/loypekart"
+        ],
+        "source": "https://www.strandafjellet.no/no/hvordan-komme-seg-til-stranda-0",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Sykkylven",
+        "to": "Strandafjellet Stova 1957",
+        "roads": [
+          "Fv 60"
+        ],
+        "statusUrls": [
+          "https://www.vegvesen.no/trafikk/fjelloverganger/1014886533"
+        ],
+        "additionalSources": [
+          "https://www.vegvesen.no/trafikk/fjelloverganger/1014886533",
+          "https://www.strandafjellet.no/no/loypekart"
+        ],
+        "source": "https://www.strandafjellet.no/no/hvordan-komme-seg-til-stranda-0",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "stratton-mountain-resort": [
       {
         "from": "Bondville (VT 30)",
@@ -9623,6 +12266,49 @@
         "additionalSources": [
           "https://www.stratton.com/plan-your-trip/getting-here/directions-to-stratton-mountain"
         ]
+      }
+    ],
+    "stuben-am-arlberg": [
+      {
+        "from": "Langen am Arlberg (S16)",
+        "to": "Albonabahn I and village day parking in Stuben",
+        "roads": [
+          "L197 (Arlbergstraße)"
+        ],
+        "additionalSources": [
+          "https://vorarlberg.at/documents/302033/472331/Verkehrsdaten%2B2007.pdf/12399e84-8a55-1426-476e-370e3739f48d?t=1616166092891#page=5",
+          "https://www.skiarlberg.at/en/st-anton/getting-here-parking"
+        ],
+        "statusUrls": [
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/",
+          "https://www.skiarlberg.at/en/st-anton/live-info/parking-road-conditions"
+        ],
+        "passIds": [],
+        "source": "https://www.stuben-arlberg.at/anreise-dem-auto",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "St. Anton am Arlberg",
+        "to": "Albonabahn I and village day parking in Stuben",
+        "roads": [
+          "B197 (Arlbergstraße)",
+          "L197 (Arlbergstraße)"
+        ],
+        "additionalSources": [
+          "https://vorarlberg.at/documents/302033/472331/Verkehrsdaten%2B2007.pdf/12399e84-8a55-1426-476e-370e3739f48d?t=1616166092891#page=5",
+          "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=3",
+          "https://www.openstreetmap.org/way/100871965"
+        ],
+        "statusUrls": [
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/",
+          "https://www.skiarlberg.at/en/st-anton/live-info/parking-road-conditions"
+        ],
+        "passIds": [
+          "at-tirol-vorarlberg-arlbergpass"
+        ],
+        "source": "https://www.stuben-arlberg.at/anreise-dem-auto",
+        "checkedOn": "2026-12-14"
       }
     ],
     "sugar-bowl-resort": [
@@ -10153,6 +12839,32 @@
         ]
       }
     ],
+    "telemark-nordic-center": [
+      {
+        "from": "Highway 97 at the Glenrosa Road interchange, West Kelowna",
+        "to": "Telemark Nordic Chalet and ski parking",
+        "roads": [
+          "BC 97",
+          "Glenrosa Road"
+        ],
+        "passIds": [],
+        "source": "https://telemarknordic.com/how-to-find-us/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://telemarknordic.com/trail-maps/"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
     "telluride-ski-resort": [
       {
         "from": "Society Turn (CO 145)",
@@ -10597,6 +13309,44 @@
         ]
       }
     ],
+    "thyon": [
+      {
+        "from": "Vex via Hérémence",
+        "to": "Les Masses public chairlift parking",
+        "roads": [
+          "Route d’Hérémence",
+          "Les Masses approach"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.thyon.ch/app/uploads/thyon/2026/11/flyerskibus-26-27-final-1-1.pdf",
+          "https://www.thyon.ch/hiver/"
+        ],
+        "passIds": [],
+        "source": "https://www.thyon.ch/hiver/preparer-mon-sejour-2/stationner/",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Vex",
+        "to": "Les Collons 1850 and Thyon 2000 public ski entrances",
+        "roads": [
+          "Route des Collons",
+          "Route de Thyon"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.thyon.ch/app/uploads/thyon/2026/11/flyerskibus-26-27-final-1-1.pdf",
+          "https://www.thyon.ch/hiver/"
+        ],
+        "passIds": [],
+        "source": "https://www.thyon.ch/hiver/preparer-mon-sejour-2/stationner/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "timberline-lodge-ski-area": [
       {
         "from": "Sandy (US 26)",
@@ -10760,6 +13510,26 @@
         "passIds": []
       }
     ],
+    "tschiertschen-chur": [
+      {
+        "from": "Chur via Passugg and Praden",
+        "to": "Village day parking for the Waldstafel chairlift",
+        "roads": [
+          "Chur–Passugg approach",
+          "Tschiertscherstrasse"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.tschiertschen.ch/de/aktivitaeten/winter/wintersportgebiet-tschiertschen"
+        ],
+        "passIds": [],
+        "source": "https://www.tschiertschen.ch/de/service/information/anreise",
+        "checkedOn": "2026-12-14"
+      }
+    ],
     "tsugaike-mountain-resort": [
       {
         "from": "Azumino / Hakuba",
@@ -10903,6 +13673,192 @@
             "checkedOn": "2026-11-21"
           }
         ]
+      }
+    ],
+    "val-di-fassa-carezza": [
+      {
+        "from": "Predazzo via Moena and the Val di Fassa",
+        "to": "Canazei–Pecol gondola",
+        "roads": [
+          "SS48"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella",
+          "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Orari-skibus-Val-di-Fassa-inverno-2026-2027.pdf#page=2"
+        ],
+        "source": "https://www.ufficiostampa.provincia.tn.it/layout/set/print/Comunicati/Val-di-Fiemme-76-9-milioni-di-euro-per-22-opere-sul-territorio",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Bolzano via Val d’Ega and Passo di Costalunga",
+        "to": "Vigo di Fassa–Ciampedie ski access",
+        "roads": [
+          "SS241"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Orari-skibus-Val-di-Fassa-inverno-2026-2027.pdf#page=2",
+          "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+        ],
+        "source": "https://astat.provincia.bz.it/downloads/Help_Verkehr-it_2022.pdf#page=5",
+        "checkedOn": "2026-12-14",
+        "passIds": [
+          "it-passo-di-costalunga"
+        ]
+      }
+    ],
+    "val-di-fiemme-obereggen": [
+      {
+        "from": "Castello di Fiemme via the valley floor",
+        "to": "Alpe Cermis Fondovalle gondola and parking",
+        "roads": [
+          "SP232"
+        ],
+        "statusUrls": [
+          "https://www.viaggiareintrentino.it/"
+        ],
+        "additionalSources": [
+          "https://www.alpecermis.it/ticket/",
+          "https://www.visitfiemme.it/website_images/pdf/skibus/libretto%2026-27/SKIBUS_2026_2027.pdf#page=1"
+        ],
+        "source": "https://www.alpecermis.it/funivie-alpe-cermis/area-sosta-camper/",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      }
+    ],
+    "val-gardena-alpe-di-siusi": [
+      {
+        "from": "Ponte Gardena via Val Gardena",
+        "to": "Ortisei–Seceda public ski base",
+        "roads": [
+          "SS242"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.valgardena.it/it/indirizzi/dettaglio/base/poi/ortisei-val-gardena/parcheggio-garage-seceda/4E61AB3556B44454B83666FCD7C00D22/",
+          "https://www.valgardena.it/en/addresses/detail/base/poi/ortisei-val-gardena/skipass-office-ortisei-seiser-alm/EBE69274B6DF6E5AF557CB0E205F9A9A/"
+        ],
+        "source": "https://astat.provincia.bz.it/downloads/Help_Verkehr-it_2022.pdf#page=5",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Ponte Gardena via Castelrotto and Siusi",
+        "to": "Siusi–Alpe di Siusi public gondola and parking",
+        "roads": [
+          "SP24"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.seiseralm.it/media/8ef43124-ac4f-4158-8dfe-7eea60e174a4/seiseralm-mtb-faltkarte-680-x-520mm-2025-screen.pdf#page=1"
+        ],
+        "source": "https://www.seiseralm.it/en/info-service/mobility/seiser-alm-aerial-cableway-winter.html",
+        "checkedOn": "2026-12-14",
+        "passIds": []
+      },
+      {
+        "from": "Siusi and the Alpe di Siusi access road",
+        "to": "Compatsch public parking",
+        "roads": [
+          "Alpe di Siusi access road"
+        ],
+        "statusUrls": [
+          "https://traffico.provincia.bz.it/it/home"
+        ],
+        "additionalSources": [
+          "https://www.seiseralm.it/en/info-service/mobility/seiser-alm-aerial-cableway-winter.html"
+        ],
+        "source": "https://www.seiseralm.it/en/info-service/mobility/access-to-seiser-alm.html",
+        "checkedOn": "2026-12-14",
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "Private vehicle access to the plateau is restricted from 09:00 to 17:00 while the cable car operates. The tourism authority lists the exceptions and parking rules.",
+            "source": "https://www.seiseralm.it/en/info-service/mobility/access-to-seiser-alm.html",
+            "checkedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "verbier": [
+      {
+        "from": "Sembrancher via Le Châble",
+        "to": "Médran ski entrance in Verbier",
+        "roads": [
+          "Sembrancher–Le Châble cantonal road",
+          "Route de Verbier"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.verbier.ch/en/practice/move-transport-and-mobility/getting-around-the-val-de-bagnes/"
+        ],
+        "passIds": [],
+        "source": "https://www.verbier.ch/en/practice/move-transport-and-mobility/getting-to-verbier/",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Sembrancher",
+        "to": "Curala parking at Le Châble for the Médran gondola",
+        "roads": [
+          "Sembrancher–Le Châble cantonal road",
+          "Route de la Gare"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/"
+        ],
+        "passIds": [],
+        "source": "https://www.verbier.ch/en/practice/move-transport-and-mobility/getting-to-verbier/",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "veysonnaz": [
+      {
+        "from": "Sion",
+        "to": "Veysonnaz public gondola parking",
+        "roads": [
+          "Sion–Veysonnaz cantonal road"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.veysonnaz.ch/fr/P77256/telecabine-de-veysonnaz",
+          "https://www.veysonnaz.ch/fr/Z13645/parkings"
+        ],
+        "passIds": [],
+        "source": "https://www.veysonnaz.ch/fr/Z13669/venir-a-veysonnaz",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Sion via Salins",
+        "to": "Mayens de l’Ours public gondola parking",
+        "roads": [
+          "Mayens de l’Ours approach"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.veysonnaz.ch/fr/Z13669/venir-a-veysonnaz"
+        ],
+        "passIds": [],
+        "source": "https://www.veysonnaz.ch/fr/P75350/parking-de-l-ours",
+        "checkedOn": "2026-12-14"
       }
     ],
     "waterville-valley-resort": [
@@ -11223,6 +14179,24 @@
         ]
       }
     ],
+    "whitehorse-nordic-centre": [
+      {
+        "from": "Sumanik Drive, Whitehorse",
+        "to": "Mount McIntyre Recreation Centre Nordic lot",
+        "roads": [
+          "Sumanik Drive"
+        ],
+        "passIds": [],
+        "source": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/mount-mcIntyre-recreation-centre/",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://511yukon.ca/"
+        ],
+        "additionalSources": [
+          "https://www.whitehorsenordiccentre.ca/contact-us"
+        ]
+      }
+    ],
     "whitewater-mountain-resort": [
       {
         "from": "Nelson (Highway 6)",
@@ -11357,6 +14331,33 @@
             "description": "Follow active ODOT chain and traction controls on the pass section.",
             "source": "https://www.tripcheck.com/Pages/Mountain-Passes/willamette-pass",
             "checkedOn": "2026-11-22"
+          }
+        ]
+      }
+    ],
+    "williams-lake-cross-country-ski-club": [
+      {
+        "from": "Williams Lake (northbound Highway 97)",
+        "to": "Bull Mountain Nordic Lodge parking",
+        "roads": [
+          "BC 97",
+          "Bull Mountain Road"
+        ],
+        "passIds": [],
+        "source": "https://wlnordic.ca/about",
+        "checkedOn": "2026-12-14",
+        "statusUrls": [
+          "https://www.drivebc.ca/"
+        ],
+        "additionalSources": [
+          "https://wlnordic.ca/trails",
+          "https://www.openstreetmap.org/way/42470005"
+        ],
+        "restrictions": [
+          {
+            "description": "Vehicles need approved winter tires or chains on signed provincial routes during their posted dates.",
+            "source": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes",
+            "checkedOn": "2026-12-14"
           }
         ]
       }
@@ -11545,9 +14546,138 @@
           "https://zaomountainresort.com/wp-content/uploads/2026/11/2026_2027_ZAO_GUIDE.pdf"
         ]
       }
+    ],
+    "zermatt-matterhorn": [
+      {
+        "from": "Visp via Stalden and St. Niklaus",
+        "to": "Public Matterhorn Terminal parking in Täsch",
+        "roads": [
+          "Visp–Täsch cantonal road"
+        ],
+        "statusUrls": [
+          "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/"
+        ],
+        "additionalSources": [
+          "https://www.matterhorngotthardbahn.ch/en/stories/parking-matterhorn-terminal-taesch"
+        ],
+        "passIds": [],
+        "restrictions": [
+          {
+            "description": "Private vehicles stop at Täsch. Zermatt village is car-free and is reached by train or permitted taxi.",
+            "source": "https://zermatt.swiss/en/plan-book/arrival",
+            "checkedOn": "2026-12-14"
+          }
+        ],
+        "source": "https://zermatt.swiss/en/plan-book/arrival",
+        "checkedOn": "2026-12-14"
+      }
+    ],
+    "zuers-am-arlberg": [
+      {
+        "from": "Langen am Arlberg (S16)",
+        "to": "Trittkopf day car park in Zürs",
+        "roads": [
+          "L197 (Arlbergstraße)",
+          "L198 (Lechtalstraße)"
+        ],
+        "additionalSources": [
+          "https://vorarlberg.at/documents/302033/472331/Verkehrsdaten%2B2007.pdf/12399e84-8a55-1426-476e-370e3739f48d?t=1616166092891#page=5",
+          "https://www.vorarlberg.travel/en/route/zuers-flexenpass/"
+        ],
+        "statusUrls": [
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/",
+          "https://www.lechzuers.com/en/live-updates"
+        ],
+        "passIds": [
+          "at-vorarlberg-flexenpass"
+        ],
+        "source": "https://www.lechzuers.com/en/arriving/car",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "Lech am Arlberg",
+        "to": "Trittkopf day car park in Zürs",
+        "roads": [
+          "L198 (Lechtalstraße)"
+        ],
+        "additionalSources": [
+          "https://www.vorarlberg.travel/en/route/zuers-flexenpass/"
+        ],
+        "statusUrls": [
+          "https://www.lechzuers.com/en/live-updates"
+        ],
+        "passIds": [],
+        "source": "https://www.lechzuers.com/en/arriving/car",
+        "checkedOn": "2026-12-14"
+      },
+      {
+        "from": "St. Anton am Arlberg",
+        "to": "Trittkopf day car park in Zürs",
+        "roads": [
+          "B197 (Arlbergstraße)",
+          "L197 (Arlbergstraße)",
+          "L198 (Lechtalstraße)"
+        ],
+        "passIds": [
+          "at-tirol-vorarlberg-arlbergpass",
+          "at-vorarlberg-flexenpass"
+        ],
+        "source": "https://www.vorarlberg.travel/en/route/zuers-flexenpass/",
+        "checkedOn": "2026-12-14",
+        "additionalSources": [
+          "https://www.tirol.gv.at/fileadmin/buergerservice/landesgesetzblatt/downloads/2002/lgbl232002.pdf#page=3",
+          "https://www.lechzuers.com/en/arriving/car",
+          "https://www.openstreetmap.org/way/100871965",
+          "https://www.openstreetmap.org/way/970052044"
+        ],
+        "statusUrls": [
+          "https://www.asfinag.at/verkehr-sicherheit/verkehrsmeldungen/",
+          "https://www.lechzuers.com/en/live-updates"
+        ]
+      }
+    ],
+    "zuoz-pizzet": [
+      {
+        "from": "Madulain via the H27",
+        "to": "Chastlatsch chairlift and valley parking",
+        "roads": [
+          "H27",
+          "Chastlatsch valley-station access"
+        ],
+        "statusUrls": [
+          "https://www.strassen.gr.ch/"
+        ],
+        "additionalSources": [
+          "https://www.gr.ch/DE/institutionen/verwaltung/diem/tba/projekte/ThemenProjekteDokumente/strassenbezeichnungen%2Bnr%2Bkm_de.pdf#page=7",
+          "https://www.ssszuoz.ch/skigebiete/zuoz/skigebiet/"
+        ],
+        "passIds": [],
+        "source": "https://www.zuoz.ch/fileadmin/user_upload/Zuoz_Foerderverin/Protokoll_20.GV_2023.02.24_V1.0.pdf#page=2",
+        "checkedOn": "2026-12-14"
+      }
     ]
   },
   "mountainPasses": {
+    "at-tirol-vorarlberg-arlbergpass": {
+      "name": "Arlbergpass",
+      "road": "B197 (Arlbergstraße)",
+      "coordinates": [
+        10.2106302,
+        47.129845
+      ],
+      "source": "https://www.openstreetmap.org/node/1523832721",
+      "checkedOn": "2026-12-14"
+    },
+    "at-vorarlberg-flexenpass": {
+      "name": "Flexenpass",
+      "road": "L198 (Lechtalstraße)",
+      "coordinates": [
+        10.164861,
+        47.1583475
+      ],
+      "source": "https://www.openstreetmap.org/node/3041957824",
+      "checkedOn": "2026-12-14"
+    },
     "ca-ab-bc-kicking-horse-pass": {
       "name": "Kicking Horse Pass",
       "road": "Highway 1",
@@ -11597,6 +14727,56 @@
       ],
       "source": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_imagery_and_base_maps/MapServer/6",
       "checkedOn": "2026-11-22"
+    },
+    "de-by-masererpass": {
+      "name": "Masererpass",
+      "road": "B305",
+      "coordinates": [
+        12.4967734,
+        47.6907948
+      ],
+      "source": "https://www.openstreetmap.org/node/4861055426",
+      "checkedOn": "2026-12-14"
+    },
+    "fr-col-des-montets": {
+      "name": "Col des Montets",
+      "road": "RD1506",
+      "coordinates": [
+        6.92348,
+        46.004076
+      ],
+      "source": "https://data.geopf.fr/geocodage/search?q=Col%20des%20Montets&index=poi&limit=4",
+      "checkedOn": "2026-12-14"
+    },
+    "it-passo-del-tonale": {
+      "name": "Passo del Tonale",
+      "road": "SS42",
+      "coordinates": [
+        10.5818471,
+        46.2580068
+      ],
+      "source": "https://www.openstreetmap.org/node/13892171",
+      "checkedOn": "2026-12-14"
+    },
+    "it-passo-di-costalunga": {
+      "name": "Passo di Costalunga / Karerpass",
+      "road": "SS241",
+      "coordinates": [
+        11.6089903,
+        46.4042798
+      ],
+      "source": "https://www.openstreetmap.org/node/29540123",
+      "checkedOn": "2026-12-14"
+    },
+    "it-tn-passo-rolle": {
+      "name": "Passo Rolle",
+      "road": "SS50",
+      "coordinates": [
+        11.786321,
+        46.2963002
+      ],
+      "source": "https://www.openstreetmap.org/node/253773420",
+      "checkedOn": "2026-12-14"
     },
     "jp-jp01-nakayama-pass": {
       "name": "Nakayama Pass (中山峠)",

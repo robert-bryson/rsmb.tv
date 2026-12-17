@@ -28,6 +28,10 @@ const nearbyMeters = 35_000;
 const sortByKind = { closure: 0, restriction: 1, delay: 2, condition: 3 };
 const sortByState = { active: 0, scheduled: 1, advisory: 2, stale: 3 };
 
+export function selectedApproach(routes: readonly DrivingApproach[] | undefined, id?: string) {
+    return routes?.find(route => route.id === id) ?? routes?.[0];
+}
+
 export function roadReportState(data: SkiDriving, provider: DrivingProvider) {
     if (data.feedStatus === 'unavailable') return 'unavailable';
     if (data.feedStatus === 'checking') return 'checking';

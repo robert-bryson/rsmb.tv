@@ -1,12 +1,9 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { drivingProviderNames, drivingTimeZone, type DrivingPoint } from '../../../shared/skiDriving';
 import type { DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import { drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels, type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
 import { skiResortAccess } from './resortAccessData';
-
-export function DrivingLink({ href, children }: { href: string; children: ReactNode }) {
-    return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
-}
+import { DrivingLink } from './SkiDrivingNotice';
 
 export function DrivingTime({ value, zone }: { value: string; zone: string }) {
     const instant = Date.parse(value);

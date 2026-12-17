@@ -3,7 +3,6 @@ import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 import type { Plugin } from 'vite';
-import { skiConditionsDirectory, skiConditionsRefreshWaitMs } from '../shared/skiConditionsCache.ts';
 import { drivingDirectory, drivingRefreshMs } from '../shared/skiDriving.ts';
 
 const exec = promisify(execFile);
@@ -18,33 +17,16 @@ async function waitForManifest(refresh: Promise<void>, waitMs: number) {
     }
 }
 
-export function skiConditionsDevPlugin(mode: string): Plugin {
-    const rockies = mode === 'rockies';
-    return skiFeedDevPlugin({
-        name: 'conditions', enabled: mode === '1' || rockies, directory: skiConditionsDirectory(rockies),
-        args: rockies ? ['--rockies-pilot'] : [], refreshInterval: 60 * 60_000, waitMs: skiConditionsRefreshWaitMs,
-    });
-}
-
 export function skiDrivingDevPlugin(enabled: boolean, udotKey?: string): Plugin {
-    return skiFeedDevPlugin({
-        name: 'driving', enabled, directory: drivingDirectory, args: [], refreshInterval: drivingRefreshMs,
-        waitMs: 17_000, env: udotKey ? { ...process.env, UDOT_API_KEY: udotKey } : process.env,
-    });
-}
-
-function skiFeedDevPlugin({ name, enabled, directory, args, refreshInterval, waitMs, env }: {
-    name: 'conditions' | 'driving'; enabled: boolean; directory: string; args: string[]; refreshInterval: number;
-    waitMs: number; env?: NodeJS.ProcessEnv;
-}): Plugin {
+    const env = udotKey ? { ...process.env, UDOT_API_KEY: udotKey } : process.env;
     return {
-        name: `ski-${name}-dev`,
+        name: 'ski-driving-dev',
         apply: 'serve',
         configureServer(server) {
             if (!enabled) return;
-            const manifestRoute = `/${directory}/manifest.json`;
+            const manifestRoute = `/${drivingDirectory}/manifest.json`;
             const manifestPath = resolve(server.config.root, manifestRoute.slice(1));
-            const command = ['--import', 'tsx/esm', `projects/ski-status/scripts/sync-${name}.ts`, ...args];
+            const command = ['--import', 'tsx/esm', 'projects/ski-status/scripts/sync-driving.ts'];
             let refresh: Promise<void> | undefined;
             let lastAttempt = -Infinity;
 
@@ -54,12 +36,12 @@ function skiFeedDevPlugin({ name, enabled, directory, args, refreshInterval, wai
                     return undefined;
                 });
                 const now = Date.now();
-                if (published && published.mtimeMs <= now && now - published.mtimeMs < refreshInterval) return;
+                if (published && published.mtimeMs <= now && now - published.mtimeMs < drivingRefreshMs) return;
                 if (refresh) return refresh;
                 if (now - lastAttempt < retryInterval) return;
                 lastAttempt = now;
                 refresh = exec(process.execPath, command, { cwd: server.config.root, env }).then(() => undefined, error => {
-                    server.config.logger.warn(`Could not refresh local ski ${name}. ${error.message}`);
+                    server.config.logger.warn(`Could not refresh local ski driving. ${error.message}`);
                 }).finally(() => { refresh = undefined; });
                 return refresh;
             }
@@ -69,7 +51,7 @@ function skiFeedDevPlugin({ name, enabled, directory, args, refreshInterval, wai
                     next();
                     return;
                 }
-                void waitForManifest(refreshIfDue(), waitMs).then(() => next(), next);
+                void waitForManifest(refreshIfDue(), 17_000).then(() => next(), next);
             });
         },
     };

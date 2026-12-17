@@ -116,6 +116,8 @@ export function SiteSearch() {
                 {results.map((result, index) => <li key={result.url}>
                     <IntentLink to={result.url} state={{ siteSearchQuery: query }} prefetchMode="none" ref={link => { links.current[index] = link; }}
                         className="block rounded-md px-3 py-3 hover:bg-zinc-800/60 focus-visible:bg-zinc-800/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-400"
+                        // WebKit can blur the field without focusing the link, unmounting it before click.
+                        onMouseDown={event => { if (event.button === 0) event.preventDefault(); }}
                         onClick={() => { setOpen(false); setQuery(''); }}>
                         <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                             <span className="min-w-0 wrap-anywhere text-sm font-medium text-zinc-200"><Highlight text={result.title} query={query} /></span>

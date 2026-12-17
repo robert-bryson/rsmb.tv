@@ -2360,3 +2360,1497 @@ The published Epic additions in Zillertal already have catalog points. Hochfüge
 Staged 133 original files and 266 PNG variants. The archive check verified all 399 files. The release asset check verified 585 files. Chromium registered all 133 new map images and checked the Results and details icons for 15 areas. The existing app served all 133 new images at the expected checksums.
 
 The local manifests are `.cache/ski-status-nas/assets/manifests/20261210T071814876Z.json` and `.cache/ski-status-nas/assets/manifests/20261210T072618923Z.json`. The batch snapshot is `.cache/ski-status-nas/data-quality/batch-55-20261210T072933Z`. The NAS copy is pending.
+
+## Batch 56 · 2026-12-10 · Trail inventories and summit elevations
+
+Added 7 measurements across 6 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Corralco Resort de Montaña | Added downhill length. |
+| SilverStar Mountain Resort | Added summit elevation. |
+| Perisher | Added trail count, Nordic length. |
+| Timberline Lodge Ski Area | Added trail count. |
+| Thredbo | Added trail count. |
+| Sunday River | Added summit elevation. |
+| Banff Sunshine Village | Verify the full continuous descent from Lookout Mountain to the gondola base, including the connection to the Ski Out. |
+| Crystal Mountain | Check one continuous ski line with documented endpoints. The gondola, Chair 6 and lower Northway have separate elevation references. |
+| Corralco Resort de Montaña | Check the elevation of the highest public in-bounds ski terrain on the current operator map. |
+| Niseko United | Verify the lowest and highest ski points across all four areas. The Grand Hirafu data cover a single sector. The geographic summit is above the ski network. |
+
+## Batch 57 · 2026-12-10 · Terrain inventories and published area elevations
+
+Added 23 measurements across 10 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Powder King Mountain Resort | Added base elevation. |
+| Sundance Mountain Resort | Added lift count, base elevation. |
+| Jiminy Peak Mountain Resort | Added skiable acreage, base elevation, summit elevation, terrain parks. |
+| Elk Mountain | Added lift count, terrain parks, vertical drop. |
+| Blue Mountain Resort | Added base elevation, summit elevation. |
+| Grandvalira | Added base elevation, summit elevation. |
+| Les Houches – Saint-Gervais | Added lift count, trail count, terrain parks, difficulty breakdown. |
+| Grands Montets | Added lift count, trail count, difficulty breakdown. |
+| Kronplatz / Plan de Corones | Added skiable acreage. |
+| Cortina d’Ampezzo | Added downhill length. |
+| Powder King Mountain Resort | Confirm the ski-area summit in original units. The published metre and foot figures differ by about 500 ft. |
+
+## Batch 58 · 2026-12-10 · Skiable acreage and downhill routes
+
+Added 13 measurements across 10 areas.
+
+| Ski area | Result |
+| --- | --- |
+| APPI Resort | Added skiable acreage, highest lift terminal, night skiing. |
+| Giants Ridge | Added skiable acreage. |
+| Grouse Mountain | Added skiable acreage. |
+| Wild Mountain | Added skiable acreage. |
+| Glencoe Mountain Resort | Added skiable acreage. |
+| Maiko Resort | Added skiable acreage. |
+| Shiga Kogen Mountain Resort | Added trail count. |
+| Björkliden | Added trail count. |
+| Kappl | Added vertical drop. |
+| See | Added vertical drop, highest lift terminal. |
+
+## Batch 59 · 2026-12-10 · Alpine descents and lift inventories
+
+Added 29 measurements across 14 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Courchevel | Added summit elevation, vertical drop, lift count, trail count. |
+| Méribel | Added base elevation, summit elevation, vertical drop, highest lift terminal. |
+| Val Thorens | Added vertical drop. |
+| Orelle | Added summit elevation, vertical drop, highest lift terminal. |
+| Pejo 3000 | Added base elevation, vertical drop. |
+| Arabba / Marmolada | Added vertical drop. |
+| Folgarida-Marilleva | Added downhill length. |
+| Madonna di Campiglio | Added downhill length, summit elevation, highest lift terminal, terrain parks. |
+| Alpe Cimbra – Folgaria / Lavarone | Added lift count. |
+| Kronplatz / Plan de Corones | Added vertical drop. |
+| Kitzsteinhorn / Maiskogel | Added base elevation, summit elevation, lowest lift terminal, vertical drop. |
+| Zillertal Arena | Added vertical drop. |
+| Mayrhofen / Hippach | Added vertical drop. |
+| Silvretta Montafon | Added vertical drop. |
+| Brides-les-Bains | Verify the Olympe access gondola scope and confirm whether the village has a downhill inventory of its own. Its status totals mirror Méribel. |
+| Les Menuires | Verify local inventory. The winter report pools the Les Menuires and Saint-Martin sectors. |
+| Val Thorens | Verify local inventory. The winter report pools the Val Thorens and Orelle sectors. |
+
+## Batch 60 · 2026-12-10 · Winter inventories in Japan and North America
+
+Added 12 measurements across 10 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Lake Songhua Resort | Added lift count, terrain parks. |
+| Welch Village | Added base elevation. |
+| Gunstock Mountain Resort | Added terrain parks. |
+| Hakuba Happo-One | Added highest lift terminal. |
+| Hakuba Goryu | Added night skiing. |
+| Hakuba 47 Winter Sports Park | Added terrain parks. |
+| Tsugaike Mountain Resort | Added terrain parks, night skiing. |
+| Rusutsu Resort | Added terrain parks. |
+| Zao Onsen Ski Resort | Added night skiing. |
+| SilverStar Mountain Resort | Added night skiing. |
+| Lake Songhua Resort | Verify the year and opening scope of the reported 240 ha expansion before refreshing the existing 220 ha figure. |
+| Snow Summit | Reconcile the ten lifts in the resort table with the eleven chairlifts in its description. Check which lifts and carpets serve skiing on the current map. |
+
+## Batch 61 · 2026-12-10 · Terrain park and slope coverage
+
+Added 7 measurements across 6 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Thredbo | Added terrain parks. |
+| Solitude Mountain Resort | Added terrain parks. |
+| Val di Fiemme / Obereggen | Added night skiing, terrain parks. |
+| Snowshoe Mountain | Added difficulty breakdown. |
+| Powder Mountain | Added terrain parks. |
+| APPI Resort | Added terrain parks. |
+
+## Batch 62 · 2026-12-10 · Annual snowfall averages
+
+Added 11 measurements across 11 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Sun Valley – Bald Mountain | Added annual snowfall. |
+| Taos Ski Valley | Added annual snowfall. |
+| Crested Butte Mountain Resort | Added annual snowfall. |
+| Tremblant | Added annual snowfall. |
+| Dodge Ridge | Added annual snowfall. |
+| China Peak | Added annual snowfall. |
+| Gore Mountain | Added annual snowfall. |
+| Okemo Mountain Resort | Added annual snowfall. |
+| Mt Hutt | Added annual snowfall. |
+| The Remarkables | Added annual snowfall. |
+| Arai Mountain Resort | Added annual snowfall. |
+| Ski Apache | Find an annual average with a location or measurement period. The operator gives conflicting figures, including a published minimum of 15 feet. |
+
+## Batch 63 · 2026-12-10 · Dolomiti Superski lift and piste records
+
+Added 14 measurements across 7 areas.
+
+| Ski area | Result |
+| --- | --- |
+| 3 Zinnen Dolomites | Added vertical drop. |
+| Alpe Lusia / San Pellegrino | Added vertical drop, summit elevation, terrain parks. |
+| Val Gardena / Alpe di Siusi | Added highest lift terminal, lowest lift terminal, vertical drop. |
+| Val di Fiemme / Obereggen | Added vertical drop. |
+| Rio Pusteria / Bressanone | Added base elevation, summit elevation, vertical drop. |
+| Civetta | Added vertical drop. |
+| San Martino di Castrozza / Rolle Pass | Added vertical drop, lowest lift terminal. |
+| Cortina d’Ampezzo | Verify which winter ski activity the Cima Tofana cable car serves before assigning its upper terminal to the downhill area. |
+| Rio Pusteria / Bressanone | Reconcile the existing Lüsen lower-terminal value with the current feed and check other candidates in the winter inventory. |
+
+## Batch 64 · 2026-12-10 · North American lift terminal elevations
+
+Added 8 measurements across 6 areas.
+
+| Ski area | Result |
+| --- | --- |
+| Big White Ski Resort | Added highest lift terminal, lowest lift terminal. |
+| Revelstoke Mountain Resort | Added highest lift terminal. |
+| Kicking Horse Mountain Resort | Added lowest lift terminal. |
+| Big Sky Resort | Added highest lift terminal. |
+| Jackson Hole Mountain Resort | Added highest lift terminal, lowest lift terminal. |
+| Killington Resort | Added lowest lift terminal. |
+
+### December 10 backfill summary
+
+Added 124 measurements across 75 ski areas. Full coverage of the six comparison fields rose from 317 to 331 downhill areas. Published annual snowfall coverage rose from 205 to 216 areas.
+
+All 26 ski test files passed, with 378 tests passed and one skipped. The diff and source-field checks passed.
+
+The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-64-20261210T202318Z`. The NAS copy is pending. This pass added catalog measurements and annual snowfall records, with zero road approach, mountain pass, trail map, or icon archive additions.
+
+## Batch 65 · 2026-12-10 · Additional regional ski statistics
+
+Added 13 measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Paoli Peaks | Added skiable acreage. |
+| Mt Eyak | Added skiable acreage. |
+| Big Boulder | Added night skiing. |
+| Asessippi Ski Area & Resort | Added vertical drop. |
+| Pajarito Mountain | Added vertical drop. |
+| Riksgränsen | Added trail count. |
+| Tazawako | Added skiable acreage, downhill length. |
+| Geto Kogen | Added skiable acreage, downhill length. |
+| Shimokura | Added skiable acreage, downhill length. |
+| Amihari Onsen Ski Resort | Added downhill length. |
+
+The December 10 backfill added 137 measurements across 85 areas in batches 56–65. Complete downhill comparison records rose from 317 to 337 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-65-20261210T202724Z`. The NAS copy is pending.
+
+## Batch 66 · 2026-12-10 · Lift inventories and ski-area elevations
+
+Added 18 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Snow Summit | Added lift count. |
+| Méribel | Added lift count, trail count. |
+| Andermatt – Gemsstock | Added lift count, trail count. |
+| La Tzoumaz | Added lift count, downhill length, base elevation, summit elevation, highest lift terminal elevation. |
+| Bruson | Added trail count, base elevation. |
+| Disentis 3000 | Added base elevation, summit elevation. |
+| Andermatt – Sedrun | Added lift count, trail count. |
+| Mt Hutt | Added base elevation. |
+| The Remarkables | Added base elevation. |
+
+The December 10 backfill added 155 measurements across 91 areas in batches 56–66. Complete downhill comparison records rose from 317 to 338 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-66-20261210T203728Z`. The NAS copy is pending.
+
+## Batch 67 · 2026-12-10 · Austria ski-area inventories and terrain
+
+Added 24 measurements across 11 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Sölden | Added skiable acreage. |
+| Hochfügen-Hochzillertal | Added skiable acreage, base elevation, summit elevation. |
+| Hintertux Glacier | Added vertical drop, downhill length. |
+| Hochzeiger Bergbahnen Pitztal AG | Added trail count, difficulty breakdown, vertical drop. |
+| Kappl | Added trail count. |
+| Galtür | Added trail count. |
+| Ischgl / Samnaun | Added trail count, highest lift terminal elevation. |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Added trail count, difficulty breakdown, highest lift terminal elevation, summit elevation. |
+| Schmittenhöhe | Added trail count, difficulty breakdown, skiable acreage, base elevation. |
+| Kitzsteinhorn / Maiskogel | Added trail count, difficulty breakdown. |
+| Spieljoch | Added summit elevation. |
+
+The December 10 backfill added 179 measurements across 100 areas in batches 56–67. Complete downhill comparison records rose from 317 to 338 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-67-20261210T204257Z`. The NAS copy is pending.
+
+## Batch 68 · 2026-12-10 · Canadian and Chilean elevation gaps
+
+Added 15 measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Banff Sunshine Village | Added vertical drop. |
+| Bromont, montagne d’expériences | Added base elevation. |
+| Ski Mont Blanc | Added base elevation. |
+| Massif du Sud | Added base elevation. |
+| Pass Powderkeg | Added base elevation. |
+| Phoenix Mountain | Added summit elevation. |
+| Powder King Mountain Resort | Added highest lift terminal elevation. |
+| Smokey Mountain Ski Club | Added base and summit elevations and updated the vertical drop from 960 ft to the operator’s 845 ft. |
+| Corralco Resort de Montaña | Added summit elevation, highest lift terminal elevation. |
+| Valle Nevado | Added summit elevation, highest lift terminal elevation, vertical drop, lowest lift terminal elevation. |
+
+Pass Powderkeg and Phoenix Mountain have published elevations and vertical figures with different scopes. Powder King’s upper T-bar elevation comes from the resort master plan. Its skiable summit remains open.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Valle Nevado map was staged and its checksum verified against `.cache/ski-status-nas/assets/manifests/2026-12-10T204940Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 194 measurements across 108 areas in batches 56–68. Complete downhill comparison records rose from 317 to 345 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-68-20261210T204940Z`. The NAS copy is pending.
+
+## Batch 69 · 2026-12-10 · US trail inventories and lift elevations
+
+Added 22 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Boston Mills | Added trail count, difficulty breakdown. |
+| Brandywine | Added lift count, trail count, difficulty breakdown. |
+| Mt. Baker Ski Area | Added trail count, difficulty breakdown. |
+| Alpental | Added trail count, base elevation, summit elevation, highest lift terminal elevation. |
+| The Summit at Snoqualmie | Added base elevation, vertical drop, summit elevation. |
+| Snowriver Mountain Resort – Jackson Creek Summit | Added base elevation, summit elevation, vertical drop. |
+| Arapahoe Basin | Added highest lift terminal elevation, lowest lift terminal elevation. |
+| Snowmass | Added highest lift terminal elevation, lowest lift terminal elevation. |
+| Hochzeiger Bergbahnen Pitztal AG | Added the highest lift terminal and refined the vertical to 3,445 ft using pistes 1 and 1c. |
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The four trail maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T205658Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 216 measurements across 116 areas in batches 56–69. Complete downhill comparison records rose from 317 to 348 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-69-20261210T205706Z`. The NAS copy is pending.
+
+## Batch 70 · 2026-12-10 · Skiable area from filings and technical records
+
+Added 11 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Big Boulder | Added skiable acreage. |
+| Jack Frost Mountain | Added skiable acreage. |
+| Boston Mills | Added skiable acreage, vertical drop. |
+| Brandywine | Added skiable acreage, vertical drop. |
+| Buck Hill | Added skiable acreage. |
+| Baqueira Beret | Added skiable acreage. |
+| Grandvalira | Added skiable acreage. |
+| Zillertal Arena | Added skiable acreage. |
+| Valle Nevado | Added skiable acreage. |
+
+The December 10 backfill added 227 measurements across 119 areas in batches 56–70. Complete downhill comparison records rose from 317 to 352 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-70-20261210T210012Z`. The NAS copy is pending.
+
+## Batch 71 · 2026-12-10 · Japanese acreage and Chamonix ski area records
+
+Added 11 measurements across 5 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Pippu Ski Resort | Added skiable acreage. |
+| Rusutsu Resort | Added skiable acreage. |
+| Balme – Le Tour / Vallorcine | Added skiable acreage, lift count, base elevation, lowest lift terminal elevation. |
+| Brévent / Flégère | Added trail count, difficulty breakdown, lift count, base elevation. |
+| Courchevel | Added skiable acreage. |
+
+The Balme and Brévent–Flégère trail maps were staged and verified against `.cache/ski-status-nas/assets/manifests/2026-12-10T210623Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 238 measurements across 122 areas in batches 56–71. Complete downhill comparison records rose from 317 to 355 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-71-20261210T210638Z`. The NAS copy is pending.
+
+## Batch 72 · 2026-12-10 · Operator inventories and local elevation references
+
+Added 22 measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Orelle | Added lift count, trail count, difficulty breakdown, lowest lift terminal elevation. |
+| Val Thorens | Added lift count, trail count, difficulty breakdown, lowest lift terminal elevation, highest lift terminal elevation. |
+| Les Menuires | Added lift count, summit elevation. |
+| Saint-Martin-de-Belleville | Added lift count, summit elevation, vertical drop. |
+| Bruson | Added lift count, difficulty breakdown. |
+| Brévent / Flégère | Added lowest lift terminal elevation. |
+| Pyhä Ski Resort | Added difficulty breakdown. |
+| St. Anton am Arlberg | Added base elevation, highest lift terminal elevation. |
+| St. Christoph am Arlberg | Added base elevation. |
+| Stuben am Arlberg | Added base elevation. |
+
+The December 10 backfill added 260 measurements across 128 areas in batches 56–72. Complete downhill comparison records rose from 317 to 355 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-72-20261210T211147Z`. The NAS copy is pending.
+
+## Batch 73 · 2026-12-10 · Engadin lift records and piste measurements
+
+Added 29 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| St. Moritz – Corviglia | Added skiable acreage, base elevation, highest lift terminal elevation. |
+| St. Moritz – Corvatsch | Added difficulty breakdown, base elevation, lowest lift terminal elevation. |
+| St. Moritz – Diavolezza / Lagalb | Added difficulty breakdown, lift count, base elevation, vertical drop, summit elevation, highest lift terminal elevation. |
+| Maloja | Added base elevation, summit elevation, vertical drop, trail count, difficulty breakdown. |
+| Müsella – La Punt | Added lift count. |
+| Bügls – S-chanf | Added downhill length, difficulty breakdown. |
+| Survih – Samedan | Added base elevation, summit elevation, vertical drop, downhill length. |
+| Zuoz / Pizzet | Added base elevation, summit elevation, highest lift terminal elevation, downhill length. |
+| Norefjell Ski Resort | Added highest lift terminal elevation. |
+
+The December 10 backfill added 289 measurements across 137 areas in batches 56–73. Complete downhill comparison records rose from 317 to 355 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-73-20261210T211522Z`. The NAS copy is pending.
+
+## Batch 74 · 2026-12-10 · Four Valleys sector data and current Finnish maps
+
+Added 19 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Hintertux Glacier | Added skiable acreage. |
+| Ruka Ski Resort | Added the difficulty breakdown and updated the counts from 42 slopes and 23 lifts to the operator’s 41 slopes and 22 lifts. |
+| Pyhä Ski Resort | Added the summit elevation and updated the vertical from 768 ft to 919 ft using the winter map. |
+| Verbier | Added lift count, base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| La Tzoumaz | Added difficulty breakdown. |
+| Bruson | Added lowest lift terminal elevation. |
+| Thyon | Added base elevation, summit elevation, lowest lift terminal elevation. |
+| Nendaz | Added base elevation, summit elevation, lift count, vertical drop. |
+| Veysonnaz | Added base elevation, lift count. |
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The two trail maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T211943Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 308 measurements across 142 areas in batches 56–74. Complete downhill comparison records rose from 317 to 355 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-74-20261210T212002Z`. The NAS copy is pending.
+
+## Batch 75 · 2026-12-10 · Skiable area from planning and resort inventories
+
+Added 17 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| La Thuile – Espace San Bernardo | Added skiable acreage, vertical drop, difficulty breakdown. |
+| Glenshee Ski Centre | Added skiable acreage, downhill length, difficulty breakdown. |
+| Togakushi Ski Resort | Added skiable acreage. |
+| Krvavec Ski Resort | Added skiable acreage, downhill length, trail count. |
+| Hochzeiger Bergbahnen Pitztal AG | Added skiable acreage. |
+| Madarao Mountain Resort | Added skiable acreage, difficulty breakdown. |
+| Hodaigi Mountain Resort | Added skiable acreage, downhill length. |
+| Orcières Merlette 1850 | Added downhill length. |
+| Malá Úpa | Added downhill length. |
+
+The December 10 backfill added 325 measurements across 150 areas in batches 56–75. Complete downhill comparison records rose from 317 to 362 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-75-20261210T212602Z`. The NAS copy is pending.
+
+## Batch 76 · 2026-12-10 · Alpine planning acreage and published piste figures
+
+Added 18 measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Added skiable acreage, base elevation, lowest lift terminal elevation. |
+| Megève Ski Area | Added skiable acreage. |
+| Bad Kleinkirchheim | Added skiable acreage, downhill length. |
+| Cortina d’Ampezzo | Added skiable acreage, base elevation, summit elevation, vertical drop. |
+| Civetta | Added skiable acreage, base elevation, summit elevation. |
+| Arabba / Marmolada | Added skiable acreage. |
+| Skigebiet Heiligenblut-Großglockner | Added skiable acreage, difficulty breakdown. |
+| San Martino di Castrozza / Rolle Pass | Added base elevation, summit elevation. |
+| Domaine skiable des Contamines | Corrected the trail count from 120 to 48 using the 2026/27 operator guide. |
+
+The December 10 backfill added 343 measurements across 154 areas in batches 56–76. Complete downhill comparison records rose from 317 to 367 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-76-20261210T213151Z`. The NAS copy is pending.
+
+## Batch 77 · 2026-12-10 · Piste lengths and skiable elevations by network
+
+Added 13 measurements across 6 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Orcières Merlette 1850 | Added 400 acres from the planning survey and updated rated trails from 61 to 52 with the 2026/27 difficulty counts. |
+| Portes du Soleil | Added downhill length, difficulty breakdown. |
+| Val di Fiemme / Obereggen | Added downhill length, base elevation. |
+| Val di Fassa / Carezza | Added downhill length, base elevation, summit elevation, vertical drop, highest lift terminal elevation, lowest lift terminal elevation. |
+| Alpe Lusia / San Pellegrino | Added base elevation. |
+| Levi Ski Resort | Added downhill length. |
+
+The Orcières planning acreage predates the Muande redevelopment. The Val di Fassa/Carezza piste length follows the tourism authority’s map of the named region. The base and terminal figures distinguish the skiable valley return from the lower Tiers access cable car.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 356 measurements across 157 areas in batches 56–77. Complete downhill comparison records rose from 317 to 368 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-77-20261210T213819Z`. The NAS copy is pending.
+
+## Batch 78 · 2026-12-10 · Separate ski networks at the Matterhorn and Monte Rosa
+
+Added 25 measurements across 3 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Zermatt Matterhorn | Added downhill length, lift count, base elevation, summit elevation, trail count, vertical drop, highest lift terminal elevation, lowest lift terminal elevation. |
+| Cervino Ski Paradise | Added downhill length, vertical drop, base elevation, summit elevation, trail count, difficulty breakdown, lift count, highest lift terminal elevation, lowest lift terminal elevation. |
+| Monterosa Ski | Added base elevation, summit elevation, lowest lift terminal elevation, vertical drop, highest lift terminal elevation, trail count, difficulty breakdown, lift count. |
+
+Zermatt and Cervinia–Valtournenche use their own side of the cross-border ski area. The Monterosa trail and lift totals cover the three main sectors. The trail total counts rated pistes. Acreage remains open for all three areas.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The 2026/27 Cervino trail map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T214207Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 381 measurements across 160 areas in batches 56–78. Complete downhill comparison records rose from 317 to 368 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-78-20261210T214244Z`. The NAS copy is pending.
+
+## Batch 79 · 2026-12-10 · Three Valleys operator acreage and local piste ratings
+
+Added 8 measurements across 6 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Méribel | Added skiable acreage, difficulty breakdown. |
+| Orelle | Added skiable acreage. |
+| Val Thorens | Added skiable acreage. |
+| Courchevel | Added the 2026/27 difficulty counts and 29 km of Nordic trails. The operator’s survey gives 423 ha of groomed pistes, replacing the older 528 ha mountain area. |
+| Brides-les-Bains | Added lift count, lowest lift terminal elevation, highest lift terminal elevation. |
+| Domaine skiable des Contamines | Replaced the pass issuer’s difficulty percentages with the 2026/27 operator’s counts for all 48 rated pistes. |
+
+The association reports 244 ha for Les Menuires and Saint-Martin-de-Belleville together. Their separate acreage remains open. Brides-les-Bains has access gondolas to Méribel and the two areas have separate entries.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 389 measurements across 161 areas in batches 56–79. Complete downhill comparison records rose from 317 to 371 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-79-20261210T214617Z`. The NAS copy is pending.
+
+## Batch 80 · 2026-12-10 · Aosta engineering acreage and Hokkaido trail inventories
+
+Added 11 measurements across 6 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Courmayeur Mont Blanc | Added skiable acreage. |
+| Pila | Added acreage, difficulty counts and both terminal elevations. The current roster gives 38 rated runs and 15 lifts. |
+| Kamui Ski Links | Added skiable acreage and 24.7 km from the individual course lengths. The operator’s current map shows 26 courses. |
+| Canmore Ski Village | Added downhill length, difficulty breakdown. |
+| Mount Racey Ski Resort | Added skiable acreage. |
+| Nayoro Piyashiri Ski Resort | Added summit elevation. |
+
+Courmayeur and Pila acreage comes from the operators’ studies filed with Valle d’Aosta. The Mount Racey figure comes from a current Japanese ski tour inventory, corroborated by a second tour provider. The current Kamui operator lists ungroomed routes among its numbered courses.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 400 measurements across 167 areas in batches 56–80. Complete downhill comparison records rose from 317 to 375 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-80-20261210T214928Z`. The NAS copy is pending.
+
+## Batch 81 · 2026-12-10 · US ski hill terrain and operating inventories
+
+Added 10 comparison measurements across 7 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Caberfae Peaks | Added skiable acreage, base elevation, summit elevation. |
+| Little Switzerland | Added skiable acreage, vertical drop, difficulty breakdown. |
+| Crystal Ridge | Added difficulty counts and night skiing. Included the beginner conveyor in the four ski lifts. |
+| Big Moose | Added the difficulty counts and park status and corrected the lift-served count to 22. The report lists Upper Mountain separately as backcountry. |
+| Quarry Road Trails | Added vertical drop. |
+| Snowriver Mountain Resort – Black River Basin | Added the terrain park from the operator’s report. |
+| Snowriver Mountain Resort – Jackson Creek Summit | Added the terrain park from the operator’s report. |
+
+Snowriver publishes conflicting combined acreage figures. Both sector acreage fields remain open. The latest Crystal Ridge ski area acreage also remains open.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 410 measurements across 173 areas in batches 56–81. Complete downhill comparison records rose from 317 to 376 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-81-20261210T215409Z`. The NAS copy is pending.
+
+## Batch 82 · 2026-12-10 · Piste coverage and vertical in Austria and Switzerland
+
+Added 16 comparison measurements across 8 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Pizol | Added skiable acreage. |
+| Silvretta Montafon | Added skiable acreage, base elevation, trail count, difficulty breakdown. |
+| Obertauern | Added skiable acreage. |
+| Spieljoch | Added base elevation, vertical drop. |
+| Petzen | Added 17 km of groomed pistes and updated the summit to 1,920 m and continuous vertical to 1,250 m using the 2026/27 operator brochure. |
+| Kappl | Added difficulty breakdown, highest lift terminal elevation, lowest lift terminal elevation. |
+| See | Added 21 rated trails, the lowest lift station, a snowpark and scheduled night skiing. The Furglerblick piste starts at 2,570 m, the updated ski summit. |
+| Mayrhofen / Hippach | Added base elevation. |
+
+Pizol’s operator gives 75 ha of groomed pistes. Silvretta Montafon’s measured piste surface comes from a 2020 TU Wien study. Obertauern’s 475 ha comes from a ski-in hotel that reports the full 26-lift network. Spieljoch’s acreage is pending confirmation after a new piste opened.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 426 measurements across 176 areas in batches 56–82. Complete downhill comparison records rose from 317 to 379 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-82-20261210T215922Z`. The NAS copy is pending.
+
+## Batch 83 · 2026-12-10 · Surveyed runs and elevations in the United States and Canada
+
+Added 24 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Giants Ridge | Added surveyed trail and terminal elevations, 12.3 km of mapped runs, night skiing and terrain parks. The current lift count is eight with the Placid Rope Tow. |
+| Elk Mountain | Added base elevation, difficulty breakdown, night skiing. |
+| Camelback Mountain Resort | Added the surveyed base and difficulty counts. The numbered map shows 12 ski lifts and two tubing lifts. |
+| Crystal Mountain | Added vertical drop, difficulty breakdown. |
+| Lutsen Mountains | Added base and summit elevations and 32.2 km of trails. The current comparison page gives 84 runs, and the December report names eight downhill lifts. |
+| Gunstock Mountain Resort | Added base elevation. |
+| Silver Mountain Resort | Added base elevation, lowest lift terminal elevation. |
+| Sunday River | Added base elevation, night skiing. |
+| Harper Mountain | Added base elevation, summit elevation. |
+| Blue Mountain Resort | Added base elevation. |
+
+Crystal Mountain’s 2,592 ft figure follows the continuous Chair 6 to main base descent. The lower Northway endpoint and Sunday River’s maximum continuous descent remain open. Lutsen’s trail total follows the operator’s comparison figures, while the live report separates primary and sidecountry terrain.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. Crystal Mountain’s winter trail map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T220553Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 450 measurements across 182 areas in batches 56–83. Complete downhill comparison records rose from 317 to 385 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-83-20261210T220553Z`. The NAS copy is pending.
+
+## Batch 84 · 2026-12-10 · Terrain difficulty and current resort inventories in the western United States
+
+Added 11 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Powder Mountain | Added difficulty breakdown. |
+| Deer Valley Resort | Added difficulty breakdown. |
+| Winter Park Resort | Added the terrain difficulty breakdown and updated the published trail count to 171. |
+| Snowbasin Resort | Added difficulty breakdown. |
+| Schweitzer Mountain Resort | Added difficulty breakdown, night skiing. |
+| Discovery Ski Area | Added difficulty breakdown. |
+| Loveland Ski Area | Added the difficulty breakdown. The 11 installed downhill lifts include a ski-school carpet outside the public daily total of 10. |
+| Brundage Mountain Resort | Added difficulty counts for all 70 runs and 17,912 acres of separate guided snowcat terrain. |
+| Whitefish Mountain Resort | Added difficulty breakdown. |
+| Telluride Ski Resort | Added the trail difficulty breakdown and updated the trail count to 149 from the December report. |
+
+The Deer Valley counts cover the expanded 209-trail area. Discovery lists its Nordic network in partnership with the Echo Lake Trails Association. Whitefish’s event guide and current overview use marked and named trail counts, respectively.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 461 measurements across 191 areas in batches 56–84. Complete downhill comparison records rose from 317 to 385 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-84-20261210T220854Z`. The NAS copy is pending.
+
+## Batch 85 · 2026-12-10 · Canadian trail ratings and Nordic networks
+
+Added 8 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Big White Ski Resort | Added difficulty breakdown, Nordic trail length. |
+| RED Mountain Resort | Added difficulty breakdown, terrain parks. |
+| SilverStar Mountain Resort | Added difficulty breakdown, Nordic trail length, terrain parks. |
+| Nakiska Ski Area | Added difficulty breakdown. |
+| Mont-Sainte-Anne | Added difficulty breakdown, terrain parks. |
+| Mont Orford | Added difficulty breakdown. |
+| Bromont, montagne d’expériences | Counted 123 unique numbered trails by grade on the operator map. |
+| Whitewater Mountain Resort | Added difficulty breakdown, Nordic trail length, terrain parks. |
+| Cypress Mountain | Added terrain parks. |
+| Banff Sunshine Village | Added terrain parks. |
+
+Big White’s Nordic figure is the 14 km groomed daily. SilverStar reports more than 55 km for its own trails. Whitewater’s difficulty figures cover the 119 runs in its published facts table. The inclusion of six new Short Side runs remains open.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Bromont downhill map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T221338Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 469 measurements across 197 areas in batches 56–85. Complete downhill comparison records rose from 317 to 385 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-85-20261210T221404Z`. The NAS copy is pending.
+
+## Batch 86 · 2026-12-10 · Niseko elevations and Japanese course statistics
+
+Added 15 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Niseko United | Added base elevation, summit elevation, vertical drop, highest lift terminal elevation. |
+| Zao Onsen Ski Resort | Added difficulty breakdown, terrain parks. |
+| APPI Resort | Added difficulty breakdown. |
+| Furano Ski Resort | Added difficulty breakdown, night skiing. |
+| Nekoma Mountain | Added vertical drop, downhill length, terrain parks. |
+| Maiko Resort | Added downhill length. |
+| Hakuba Cortina Snow Resort | Added night skiing. |
+| White Resort Hakuba Sanosaka | Added night skiing. |
+| Palcall Tsumagoi Resort | Added highest lift terminal elevation. |
+| Okunakayama Kogen | Added downhill length. |
+
+Niseko United’s 940 m vertical follows a continuous Grand Hirafu descent. Its 1,308 m geographic summit is above the lift-served area. Maiko’s distance sums the 26 numbered courses and excludes the combined route from that sum. Aomori Spring’s English and Japanese course counts remain unresolved.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The 2026/27 Grand Hirafu map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T221828Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 484 measurements across 204 areas in batches 56–86. Complete downhill comparison records rose from 317 to 387 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-86-20261210T221900Z`. The NAS copy is pending.
+
+## Batch 87 · 2026-12-10 · Dolomite trail inventories and night skiing
+
+Added 11 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Ischgl / Samnaun | Added vertical drop, difficulty breakdown. |
+| Kronplatz / Plan de Corones | Counted 52 rated pistes and confirmed 32 lifts on the 2026/27 map. Added the difficulty breakdown, night skiing and terrain parks. |
+| Civetta | Replaced 63 with the current operator’s 47 rated pistes and added their difficulty breakdown. |
+| Schmittenhöhe | Added night skiing. |
+| Monte Bondone | Added base elevation, lowest lift terminal elevation. |
+| 3 Zinnen Dolomites | Added night skiing. |
+| Alta Badia | Added difficulty breakdown, terrain parks. |
+| Val Gardena / Alpe di Siusi | Added terrain parks. |
+| Galtür | Added night skiing. |
+| Alpe Cimbra – Folgaria / Lavarone | Updated downhill length to 104 km across 66 pistes. |
+
+Ischgl’s reported vertical is approximately 1,500 m along the Eleven descent, and its difficulty shares use 225 km of rated pistes. The 239 km total also includes 14 km of freeride routes. Alta Badia’s percentages use its published piste lengths.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The 2026/27 Kronplatz map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T222357Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 495 measurements across 206 areas in batches 56–87. Complete downhill comparison records rose from 317 to 389 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-87-20261210T222437Z`. The NAS copy is pending.
+
+## Batch 88 · 2026-12-10 · U.S. base elevations and terrain statistics
+
+Added 12 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Mt. Bachelor | Added Nordic trail length, terrain parks. |
+| Alta Ski Area | Added difficulty breakdown. |
+| Bogus Basin | Added night skiing, Nordic trail length, terrain parks. |
+| Copper Mountain | Added difficulty breakdown. |
+| Snowbird | Added difficulty breakdown, highest lift terminal elevation, lowest lift terminal elevation, terrain parks. |
+| Snowshoe Mountain | Added base elevation. |
+| Mad River Mountain | Added base elevation. |
+| Buck Hill | Added night skiing, terrain parks. |
+| Hilltop Ski Area | Added summit elevation. |
+| Skeetawk | Added summit elevation, highest lift terminal elevation. |
+
+Snowshoe’s base figure follows the USGS elevation profile at the Cupp Run finish. Skeetawk’s approximately 1,700 ft terminal is for the existing chairlift. Bogus Basin’s named-run counts and grading totals still need reconciliation.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 507 measurements across 214 areas in batches 56–88. Complete downhill comparison records rose from 317 to 393 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-88-20261210T222930Z`. The NAS copy is pending.
+
+## Batch 89 · 2026-12-10 · Nordic trail networks and downhill measurements
+
+Added 6 comparison measurements across 7 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Oppdal | Added skiable acreage, downhill length, highest lift terminal elevation. |
+| Stranda Ski Resort | Added downhill length, highest lift terminal elevation, Nordic trail length. |
+| Stöten i Sälen | Updated the night skiing flag from the 2026/27 floodlit slope hours and added 45 km of Nordic trails. |
+| Kvitfjell | Added Nordic trail length. |
+| Pyhä Ski Resort | Added Nordic trail length. |
+| Beito Resort | Added Nordic trail length. |
+| Homewood Mountain Resort | Added difficulty breakdown. |
+
+Oppdal’s approximately 455 acres come from a 2013 survey of developed ski terrain. The source separates another 246 ha of off-piste terrain. The operator confirms today’s 56 km of downhill trails. Kvitfjell, Pyhä and Beito Nordic figures cover shared trail networks accessible from the resorts.
+
+All 26 ski-status test files passed with 378 passing tests and one skip.
+
+The December 10 backfill added 513 measurements across 220 areas in batches 56–89. Complete downhill comparison records rose from 317 to 394 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-89-20261210T223450Z`. The NAS copy is pending.
+
+## Batch 90 · 2026-12-10 · Swiss lift terminals and ski area terrain
+
+Added 13 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Crans-Montana Mountain Resort | Corrected the map high point to 2,927 m, verified the 2,883 m Funitel terminal, and added published grades, Nordic length, night skiing and the snowpark. |
+| St. Moritz – Corviglia | Added terrain parks. |
+| St. Moritz – Corvatsch | Added terrain parks. |
+| Andermatt – Gemsstock | Added base elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Andermatt – Sedrun | Added summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Disentis 3000 | Added lift count, highest lift terminal elevation, lowest lift terminal elevation, Nordic trail length. |
+| Bruson | Added highest lift terminal elevation. |
+| Maloja | Added highest lift terminal elevation. |
+| Thyon | Added terrain parks. |
+| Verbier | Added terrain parks, Nordic trail length. |
+
+The Crans-Montana operator publishes grade shares totaling 96%. The missing share remains open. Gemsstock and Andermatt–Sedrun keep separate lift statistics from Disentis. Disentis now has a 12-installation count from the cantonal winter inventory.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Crans-Montana trail map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T223940Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 526 measurements across 221 areas in batches 56–90. Complete downhill comparison records rose from 317 to 394 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-90-20261210T224039Z`. The NAS copy is pending.
+
+## Batch 91 · 2026-12-10 · Ski terrain in Jilin, Yongpyong, Victoria and the Pyrenees
+
+Added 14 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Baqueira Beret | Added Nordic trail length. |
+| Beidahu Ski Resort | Added base elevation, summit elevation, night skiing. |
+| Bosques de Monterreal | Added one verified downhill piste as a lower bound. The federal guide identifies a separate sledding course. |
+| Falls Creek | Added difficulty breakdown, Nordic trail length, night skiing, terrain parks. |
+| Grandvalira | Added night skiing, terrain parks. |
+| Lake Songhua Resort | Updated skiable acreage to about 593 acres and added summit elevation, vertical drop and night skiing. |
+| Mona Yongpyong | Added highest lift terminal elevation, night skiing. |
+| Mt Buller | Added night skiing, terrain parks. |
+| Pal Arinsal | Added terrain parks. |
+| Yunding Snow Park | Added difficulty breakdown. |
+
+Lake Songhua’s 2026/27 area figure includes the completed west-sector expansion. The latest full trail count and total length remain open. Yongpyong’s map separates the 1,450 m Dragon Castle gondola terminal from the 1,458 m peak.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Lake Songhua and Beidahu maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T224622Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 540 measurements across 228 areas in batches 56–91. Complete downhill comparison records rose from 317 to 395 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-91-20261210T224659Z`. The NAS copy is pending.
+
+## Batch 92 · 2026-12-10 · Trentino and Tyrol trail inventories and lift elevations
+
+Added 20 comparison measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Alpe Cimbra – Folgaria / Lavarone | Added Nordic trail length, terrain parks. |
+| Folgarida-Marilleva | Verified ski and lift elevations and counted 33 distinct rated pistes in the live inventory. Confirmed the Marilleva snowpark. |
+| Hintertux Glacier | Added lowest lift terminal elevation, terrain parks, Nordic trail length. |
+| Hochfügen-Hochzillertal | Added night skiing, terrain parks. |
+| Madonna di Campiglio | Added difficulty breakdown, highest lift terminal elevation, lowest lift terminal elevation. |
+| Pinzolo | Added ski elevations, 1,248 m of Dolomitica vertical, 21 rated pistes, the 787 m lowest lift terminal and the Brenta Snowpark. |
+| Pontedilegno-Tonale | Added Nordic trail length, night skiing, terrain parks. |
+| Sölden | Added highest lift terminal elevation, night skiing, terrain parks, Nordic trail length. |
+| Zillertal Arena | Added trail count, highest lift terminal elevation, terrain parks. |
+
+Pinzolo’s approach gondola starts below the skiable end of the Dolomitica descent. Zillertal Arena’s count sums the operator’s five sector inventories, including separately reported sections and two designated ski routes. The catalog now includes Nordic lengths for 93 areas.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Dolomiti di Brenta and Hintertux maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T225356Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 560 measurements across 230 areas in batches 56–92. Complete downhill comparison records rose from 317 to 396 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-92-20261210T225450Z`. The NAS copy is pending.
+
+## Batch 93 · 2026-12-10 · USGS surveys of American ski slopes and terminal elevations
+
+Added 38 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Boyne Mountain | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation, night skiing. |
+| Buffalo Ski Club | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Camelback Mountain Resort | Added summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Devil's Head Resort | Added base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation, difficulty breakdown, terrain parks, Nordic trail length, night skiing. |
+| Elk Mountain | Added summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Mount Bohemia | Added base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Ski Butternut | Added base elevation, lowest lift terminal elevation, highest lift terminal elevation, terrain parks. |
+| Ski Land | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Sunday River | Added lowest lift terminal elevation. |
+| Wild Mountain | Added summit elevation, base elevation, highest lift terminal elevation, lowest lift terminal elevation, night skiing, terrain parks. |
+
+The elevation entries use USGS 3DEP ground measurements at named ski points and lift terminals. Mount Bohemia’s summit comes from the county recreation plan. Camelback’s ski high point uses a USGS-backed trail profile. The operator vertical figures keep their original scope.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The elevation responses are stored as `elevation-survey.json` in the checkpoint.
+
+The December 10 backfill added 598 measurements across 236 areas in batches 56–93. Complete downhill comparison records rose from 317 to 405 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-93-20261210T230206Z`. The NAS copy is pending.
+
+## Batch 94 · 2026-12-10 · Ski and lift elevations at Midwest and East Coast areas
+
+Added 40 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Boston Mills | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation, night skiing. |
+| Brandywine | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation, night skiing. |
+| Buck Hill | Added base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Dry Hill Ski Area | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Hidden Valley Ski Resort | Added base elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Little Switzerland | Added base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation, night skiing. |
+| Paul Bunyan Ski Hill | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Powder Ridge | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Powder Ridge Mountain Park (Connecticut) | Set the ski summit to the surveyed Upper 747 trail start of 799 ft and added base and lift terminal elevations. |
+| Thrill Hills | Corrected the base to 1,147 ft and recorded the 1,408 ft high point at the upper T-bar. |
+
+The USGS ground measurements distinguish the skiable trail endpoints and separate lift terminals. Connecticut’s Powder Ridge uses the operator-listed Middlefield chair for its highest terminal. The dated measurements are stored in `elevation-survey.json`.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. Four resort trail maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T230558Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 638 measurements across 242 areas in batches 56–94. Complete downhill comparison records rose from 317 to 415 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-94-20261210T230716Z`. The NAS copy is pending.
+
+## Batch 95 · 2026-12-10 · Canadian and American ground elevation surveys
+
+Added 38 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Asessippi Ski Area & Resort | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Big Moose | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Blue Mountain Resort | Added summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Camp Fortune | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Centre Vorlage | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Crystal Ridge | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation. |
+| Hockley Valley Resort | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Mount St. Louis Moonstone | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation. |
+| Quarry Road Trails | Added base elevation, lowest lift terminal elevation. |
+| Snowriver Mountain Resort – Black River Basin | Added base elevation, summit elevation, lowest lift terminal elevation, highest lift terminal elevation, vertical drop. |
+
+Michigan and Maine elevations use USGS ground measurements. Ontario uses the provincial lidar terrain model. Manitoba and Québec fields use Canada’s federal terrain grid. At Black River Basin, Steiger’s Mill descends 410 ft between its surveyed trail endpoints. The measurement responses are stored in `elevation-survey.json`.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The Snowriver and Mount St. Louis Moonstone trail maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T231225Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 676 measurements across 246 areas in batches 56–95. Complete downhill comparison records rose from 317 to 421 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-95-20261210T231322Z`. The NAS copy is pending.
+
+## Batch 96 · 2026-12-10 · Swisstopo elevations and continuous descents in the Swiss Alps
+
+Added 23 comparison measurements across 9 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Andermatt – Sedrun | Added base elevation. |
+| St. Moritz – Corvatsch | Added vertical drop. |
+| St. Moritz – Corviglia | Added lowest lift terminal elevation, vertical drop. |
+| Engstligenalp | Added base elevation, summit elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Müsella – La Punt | Added base elevation, lowest lift terminal elevation, summit elevation, highest lift terminal elevation, vertical drop. |
+| Maloja | Added lowest lift terminal elevation. |
+| Languard – Pontresina | Added base elevation, summit elevation, highest lift terminal elevation, vertical drop. |
+| Survih – Samedan | Added lowest lift terminal elevation, highest lift terminal elevation, trail count. |
+| Zuoz / Pizzet | Added lowest lift terminal elevation, vertical drop. |
+
+Swisstopo’s ground samples give the endpoints of the traced Fuorcla Grischa–Saluver, Furtschellas–Prasüra and Buera–Chastlatsch descents. The separate Piz Nair and Corvatsch glacier high points keep their published elevations. The measurements are stored in `elevation-survey.json`.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. The 2026/27 Corviglia map was staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T232109Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 699 measurements across 248 areas in batches 56–96. Complete downhill comparison records rose from 317 to 422 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-96-20261210T232157Z`. The NAS copy is pending.
+
+## Batch 97 · 2026-12-10 · Surveyed Australian and Japanese elevations and operator trail inventories
+
+Added 25 comparison measurements across 10 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Falls Creek | Added base elevation, summit elevation, vertical drop, lowest lift terminal elevation. |
+| Mt Buller | Added trail count, difficulty breakdown, base elevation, highest lift terminal elevation, lowest lift terminal elevation, vertical drop. |
+| Hotham Alpine Resort | Added trail count, lowest lift terminal elevation. |
+| The Remarkables | Added lowest lift terminal elevation. |
+| Mt Hutt | Added trail count, lowest lift terminal elevation, night skiing. |
+| Snow Resort The Cupid of Romance | Added summit elevation, lowest lift terminal elevation. |
+| Amihari Onsen Ski Resort | Added highest lift terminal elevation, lowest lift terminal elevation, summit elevation, vertical drop. |
+| Mt.T by Hoshino Resorts | Added base elevation, highest lift terminal elevation, lowest lift terminal elevation. |
+| Canmore Ski Village | Added highest lift terminal elevation, lowest lift terminal elevation. |
+| Okunakayama Kogen | Added vertical drop, highest lift terminal elevation, lowest lift terminal elevation. |
+
+Victoria’s terrain grid and Japan’s national elevation model verify the measured elevations. Mt Buller and Hotham use their own named trail inventories. The village tourism office confirmed the corrected operator link for The Cupid of Romance.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. Five operator maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T233158Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 724 measurements across 251 areas in batches 56–97. Complete downhill comparison records rose from 317 to 428 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-97-20261210T233247Z`. The NAS copy is pending.
+
+## Batch 98 · 2026-12-10 · Verified Austrian piste counts and surveyed valley descents
+
+Added 22 comparison measurements across 8 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Sölden | Added trail count, lowest lift terminal elevation. |
+| Hintertux Glacier | Added trail count, difficulty breakdown. |
+| Hochfügen-Hochzillertal | Added trail count, highest lift terminal elevation, lowest lift terminal elevation, vertical drop. |
+| Spieljoch | Added trail count, highest lift terminal elevation. |
+| Mayrhofen / Hippach | Added trail count, highest lift terminal elevation, lowest lift terminal elevation, night skiing. |
+| Galtür | Added highest lift terminal elevation, lowest lift terminal elevation, vertical drop. |
+| Steinplatte | Added summit elevation, highest lift terminal elevation, base elevation, lowest lift terminal elevation. |
+| St Johann in Tirol | Added highest lift terminal elevation. |
+
+The Hochzillertal descent through the Stephan Eberharter Goldpiste drops about 1,782 m to Kaltenbach. Galtür’s marked return from Breitspitz drops about 664 m. Steinplatte uses both Tyrol and Bavarian terrain models because the lowest ski route and lift are across the border.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. Three operator maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T234157Z.json`. The NAS copy is pending.
+
+The December 10 backfill added 746 measurements across 253 areas in batches 56–98. Complete downhill comparison records rose from 317 to 431 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-98-20261210T234224Z`. The NAS copy is pending.
+
+## Batch 99 · 2026-12-10 · Large North American Ikon, Epic and Indy ski areas
+
+Added 34 comparison measurements across 15 ski areas. The four catalog, release, season and resort data test files passed all 207 tests.
+
+| Ski area | Result |
+| --- | --- |
+| Whistler Blackcomb | Added lowest lift terminal elevation, night skiing. |
+| Park City Mountain | Added highest lift terminal elevation, lowest lift terminal elevation, night skiing. |
+| Palisades Tahoe | Added highest lift terminal elevation, lowest lift terminal elevation, terrain parks. |
+| Big Sky Resort | Added lowest lift terminal elevation. |
+| Vail Mountain | Added highest lift terminal elevation, lowest lift terminal elevation, terrain parks. |
+| Heavenly Mountain Resort | Added highest lift terminal elevation, lowest lift terminal elevation, night skiing. |
+| Deer Valley Resort | Added highest lift terminal elevation, lowest lift terminal elevation. |
+| Mt. Bachelor | Added highest lift terminal elevation, lowest lift terminal elevation, difficulty breakdown. |
+| Lake Louise Ski Resort | Added highest lift terminal elevation, lowest lift terminal elevation, terrain parks. |
+| Castle Mountain Resort | Added highest lift terminal elevation, lowest lift terminal elevation, trail count, difficulty breakdown. |
+| 49° North Mountain Resort | Added highest lift terminal elevation, lowest lift terminal elevation, Nordic trail length. |
+| Brundage Mountain Resort | Added highest lift terminal elevation, lowest lift terminal elevation. |
+| Mt. Hood Meadows | Added lowest lift terminal elevation, Nordic trail length. |
+| Tamarack Resort | Added highest lift terminal elevation, lowest lift terminal elevation, difficulty breakdown, Nordic trail length. |
+| Steamboat Ski Resort | Added highest lift terminal elevation, lowest lift terminal elevation, night skiing, terrain parks. |
+
+The final round ranked North American Ikon, Epic and Indy areas by skiable acreage. The operator reports supply trail ratings, night operations and Nordic lengths. USGS 3DEP and Canada’s national elevation grid supply the surveyed lift endpoints. Castle Mountain’s live inventory verifies 117 graded routes as a lower bound.
+
+All 26 ski-status test files passed with 378 passing tests and one skip. Four winter operator maps were staged and checked against `.cache/ski-status-nas/assets/manifests/2026-12-10T235208Z.json`. The NAS copy is pending.
+
+A final comparison with the baseline found 753 newly populated comparison fields across 247 ski areas. The final round added 41 statistics across 15 areas, including Nordic trails and terrain parks. Catalog or snow history records changed for 264 areas in batches 56–99. Complete downhill comparison records rose from 317 to 431 out of 534. The cumulative snapshot is `.cache/ski-status-nas/data-quality/batch-99-20261210T235209Z`. The NAS copy is pending.
+
+## Batch 100 · 2026-12-14 · Official visitor links from staged trail maps
+
+Added official trail-map links for ten areas. Catalog coverage rose from 282 to 292 areas. Conventional downhill coverage rose from 279 to 289 areas. The two existing visitor records retained their other fields and check dates.
+
+All 224 catalog, release, season, resort, visitor and page tests passed. The ten original files matched their staged checksums.
+
+| Ski area | Result |
+| --- | --- |
+| Valle Nevado | Linked the operator’s 2026 winter panorama. |
+| Kronplatz / Plan de Corones | Linked the 2026/27 Dolomiti Superski sheet. Its footer verifies the edition. |
+| Beidahu Ski Resort | Linked the 2020/21 map on the final page of the Club Med factsheet. A current full-size map remains open. |
+| Hintertux Glacier | Linked the operator’s 2026/27 glacier map. |
+| Hochfügen-Hochzillertal | Linked the 2025/26 two-sector map with the Spieljoch inset. The source page has current interactive information. |
+| Lake Songhua Resort | Linked the operator hotel’s 2024/25 map. A map of the expanded west terrain remains open. |
+| St. Moritz – Corviglia | Linked the operator’s 2026/27 Corviglia winter panorama. |
+| Hochzeiger Bergbahnen Pitztal AG | Linked the operator’s 2026/27 Hochzeiger map. |
+| Balme – Le Tour / Vallorcine | Linked the currently posted undated Le Tour–Vallorcine PDF. |
+| Hidden Valley Ski Resort | Linked the 2025/26 PDF still listed on the Missouri resort’s official trail-map page. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-100-20261214T160941Z`. The NAS copy is pending.
+
+## Batch 101 · 2026-12-14 · Complete visitor links for the twenty staged map cases
+
+Catalog trail-map coverage rose from 292 to 302 areas. Conventional downhill coverage rose from 289 to 299 areas. All twenty staged map cases from the start of the run now have a visitor link.
+
+All 224 focused tests passed. All ten staged files passed checksum verification.
+
+| Ski area | Result |
+| --- | --- |
+| Brandywine | Linked the separate Brandywine downhill and tubing map still posted by the operator. |
+| Boston Mills | Linked the separate Boston Mills downhill map still posted by the operator. |
+| Brévent / Flégère | Linked the 2026/27 two-sector map with its connecting cable car. |
+| Cervino Ski Paradise | Linked the 2026/27 area map with the Zermatt connection. |
+| Crans-Montana Mountain Resort | Linked the operator’s PDF and corrected its staged edition to 2025/26 from the printed November 2025 date. |
+| Folgarida-Marilleva | Linked the 2026/27 panorama with adjacent Madonna di Campiglio and Pinzolo. |
+| Mayrhofen / Hippach | Linked the 2026/27 Mountopolis panorama covering Penken–Horberg and Ahorn. |
+| Pyhä Ski Resort | Linked the 2026/27 Pyhä–Luosto guide, with the downhill maps on page two. |
+| Snowriver Mountain Resort – Black River Basin | Linked the combined Snowriver panorama at the Black River Basin entry. |
+| Verbier | Linked the undated official 4 Vallées panorama. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-101-20261214T161334Z`. The NAS copy is pending.
+
+## Batch 102 · 2026-12-14 · Official marks for ten conventional downhill areas
+
+Bundled ten official marks. Resort icon coverage rose from 578 to 588 catalog areas. Downhill coverage rose from 521 to 531 areas.
+
+All 227 focused tests passed. The local server returned all ten runtime files with the registered checksums. Chromium displayed the Whitefish mark on the map, in Results and in resort details.
+
+The asset manifest is `.cache/ski-status-nas/assets/manifests/2026-12-14T161826Z.json`. The source files and both preview sizes are staged locally pending the NAS transfer.
+
+| Ski area | Result |
+| --- | --- |
+| Whitefish Mountain Resort | Bundled the resort’s mountain-and-fish mark from its website header. |
+| Bogus Basin | Bundled the white BB mark from the official website. |
+| Bridger Bowl | Bundled the snowflake from the resort’s current favicon. |
+| Mt. Hood Skibowl | Bundled the official square Mt. Hood Skibowl site icon. |
+| Mount Bohemia | Bundled the website’s purple mountain mark. |
+| Red River Ski & Summer Area | Bundled the resort’s red-and-white touch icon. |
+| Asessippi Ski Area & Resort | Bundled the resort media room’s gray mark. Check a higher-contrast version if the operator publishes one. |
+| Elk Mountain | Bundled the resort’s green elk favicon. |
+| Welch Village | Bundled the resort’s official web-app symbol. |
+| Bristol Mountain | Bundled the official Bristol B favicon. It is a low-resolution source. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-102-20261214T162105Z`. The NAS copy is pending.
+
+## Batch 103 · 2026-12-14 · Close the remaining resort icon gaps
+
+Bundled the ten remaining resort marks. All 598 catalog areas and all 534 conventional downhill areas now have an indexed icon and a matching local runtime file.
+
+All 227 focused tests passed. The local server returned all ten new runtime files with the expected checksums. Chromium displayed the Sugar Mountain icon on the map, in Results and in resort details.
+
+The asset manifest is `.cache/ski-status-nas/assets/manifests/2026-12-14T162427Z.json`. The source files and both preview sizes are staged locally pending the NAS transfer.
+
+| Ski area | Result |
+| --- | --- |
+| Sugar Mountain Resort | Bundled the resort’s official maple crest. |
+| Tahoe Donner Downhill Ski Resort | Bundled the Tahoe Donner operator mark. |
+| Mad River Glen | Bundled the co-op’s official site-header mark. Its dark snowflake has low contrast against the map. |
+| Big SNOW American Dream | Bundled the resort’s official square character mark. |
+| Bosques de Monterreal | Bundled the resort’s published profile mark. |
+| Cat Ski Mt. Bailey | Cropped the venue’s shield from the operating partner’s published cat-skiing guide. |
+| Chapleau Ski Club Nordic Trails | Bundled the ski club’s published crest. |
+| Dutch Hill Recreation Area | Bundled the managing DHASH association’s header mark. |
+| Island Lake Catskiing | Bundled the Island Lake Lodge bear mark. Its dark lettering has low contrast against the map. |
+| Liberty Mountain Snowflex Centre | Bundled the Liberty University operator mark. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-103-20261214T162608Z`. The NAS copy is pending.
+
+## Batch 104 · 2026-12-14 · Rebuild interactive terrain with the December OpenSkiData snapshot
+
+Interactive terrain coverage rose from 552 to 572 catalog areas and from 510 to 529 conventional downhill areas. All 552 prior area entries have geometry in the new archive. The pinned build completed on December 13, 2026.
+
+The importer now reads semicolon-separated country codes and uses explicit sector sources for previously ambiguous matches. Scope checks cover La Thuile–La Rosière, Shiga Kogen, Cortina, Kitzsteinhorn, Méribel and Val di Fassa–Carezza.
+
+The new archive includes both ski regions at Espace San Bernardo and all 18 sectors of Shiga Kogen. Added the verified Dolonne gondola entrance and three parking records for Courmayeur. Refreshed the Heavenly and Lake Louise fixture.
+
+All 379 ski-status unit tests, 21 Python terrain and candidate tests and three Chromium terrain checks passed. [Acreage review queue](data-quality-queue.md)
+
+| Ski area | Result |
+| --- | --- |
+| La Thuile – Espace San Bernardo | Indexed La Thuile and La Rosière using both piste relations. The snapshot has runs and lifts for each sector. |
+| Grandvalira | Indexed the Grandvalira network. The shared directory ID also identifies a separate Canaro feature. |
+| Pal Arinsal | Indexed the Pal–Arinsal area from its operating cross-border source record. |
+| Ischgl / Samnaun | Indexed the shared Austrian and Swiss Silvretta Arena network. |
+| Shiga Kogen Mountain Resort | Indexed all 18 ski areas listed by the lift association. The parent directory point has no attached geometry. |
+| Kaunertal Glacier | Indexed the operating glacier terrain in the source record. |
+| Balme – Le Tour / Vallorcine | Indexed Le Tour and Vallorcine through the shared mapped area. |
+| Ski Mont Blanc | Indexed the Ski Mont Blanc area in Québec. |
+| Snowstar | Verified the operator’s 2026/27 tubing-only notice. Downhill terrain remains open for a later check. |
+| Elm Creek Park Reserve | Indexed the area after the December snapshot added downhill activity to its source record. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-104-20261214T164707Z`. The NAS copy is pending.
+
+## Batch 105 · 2026-12-14 · Published verticals and visitor maps at major ski areas
+
+Recorded three published skiable verticals. Complete comparison coverage rose from 431 to 434 of 534 downhill areas.
+
+Official trail-map coverage rose from 302 to 305 areas. Webcam coverage rose from 195 to 197 areas. The three maps passed archive verification and all 224 focused tests passed.
+
+Across batches 100–105, official trail-map coverage rose from 282 to 305 areas. Bundled icon coverage rose from 578 to 598. Interactive terrain coverage rose from 552 to 572. The remaining ranked check starts with the summit elevation at The Remarkables. [Acreage review queue](data-quality-queue.md)
+
+| Ski area | Result |
+| --- | --- |
+| La Thuile – Espace San Bernardo | Linked the 2026/27 cross-border trail map and the official operating report for both ski domains. |
+| Grandvalira | Added the published 930 m vertical, the operator’s currently linked undated map, eight webcams and the free inter-sector shuttle. |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Added 1,012 m of continuous vertical on Black Beard, the 2026/27 print map and 14 webcams from the tourism authority. |
+| Kitzbühel | Added the operator’s approximate 1,000 m vertical from Pengelstein II to Kirchberg. The current lift report links successfully. The first public ski day still needs dated confirmation. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-105-20261214T165435Z`. The NAS copy is pending.
+
+## Batch 106 · 2026-12-14 · Remaining acreage-ranked core gaps
+
+Complete downhill records rose from 434 to 439 of 534. Published vertical rose from 533 to 536 overall. Visitor map coverage rose from 305 to 307, webcams from 197 to 201, and shuttle coverage from 109 to 114. The road data adds five routes for three areas and the Col des Montets.
+
+All 235 focused tests passed. The staged map originals matched their SHA-256 checksums. The unranked acreage queue resumes at Galtür. Four ranked areas have specific evidence still due.
+
+| Ski area | Result |
+| --- | --- |
+| The Remarkables | Measured the 2,008 m Elevator entrance and 1,481 m Homeward ski exit at P4 with LINZ. Lift terminal values remain separately sourced. |
+| Powder King Mountain Resort | Matched the 1,518 m surveyed upper T-bar and highest patrolled run entry. Added base parking. The first day of lift operation needs a dated record. |
+| Sunday River | Restored the published 2,340 ft vertical and verified USGS endpoints. Added winter shuttle, three mountain cameras, and the November 25 first ski day. |
+| Megève Ski Area | Verified 27 local lifts plus the 1,113 m base and 2,014 m summit. Added the printed 2026/27 map, access and season records. The local piste total and vertical need more evidence. |
+| Lake Songhua Resort | Recorded the November 20 first day and West Sector Ski Service Center. The full expanded piste inventory and base altitude are pending. |
+| Schmittenhöhe | Added the operator’s 1,147 m Areitabfahrt vertical, official interactive map, visitor access and planned dates. A downloadable map is pending. |
+| Mona Yongpyong | Added the operator’s winter shuttle link. The lowest public piste finish still needs a survey elevation. |
+| Yunding Snow Park | Added the resort hotels. The current official map page has no map payload. Three elevations and a current conditions link remain open. |
+| Balme – Le Tour / Vallorcine | Verified the 990 m Belle Place–Forêt Verte descent, lift terminal, webcam and access records. Added the Col des Montets crossing. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-106-20261214T171734Z`. The NAS copy is pending.
+
+## Batch 107 · 2026-12-14 · First unknown-acreage cases and the Kaprun terrain total
+
+Kitzsteinhorn adds 293 hectares across the glacier, Maiskogel and Lechnerberg. The conventional downhill core count is 440 of 534, with 90 ski areas still awaiting acreage. Interactive map coverage increases from 307 to 311 and webcams from 201 to 205.
+
+The resort files passed all 235 focused tests. The unknown-acreage queue resumes at Lech am Arlberg.
+
+| Ski area | Result |
+| --- | --- |
+| Galtür | Added the six-sector interactive map, webcams, base parking, day fares and ski bus. The B188 approach is documented. Groomed acreage is pending. |
+| Innsbruck Region | Updated the 12-area pass to 108 lifts and 265 km of slopes. Added the official regional map, winter cameras and ski bus links. Four core fields need an itemized inventory. |
+| Kappl | Updated the operator’s Kappl trail length to 45 km and added valley services, the ski bus, four cameras and the shared Kappl & See map. Kappl-only acreage is pending. |
+| Kitzsteinhorn / Maiskogel | Completed the core record with 724.0 acres. Added the October 10 glacier opening, the official interactive map, visitor access and road approaches. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-107-20261214T172731Z`. The NAS copy is pending.
+
+## Batch 108 · 2026-12-14 · Lech mountain figures and visitor access in six unranked ski areas
+
+Official map coverage rose from 311 to 316. Verified entrances rose from 82 to 88. There are four new road approaches and one added snowfall series.
+
+All 235 focused tests passed. The four new map originals were verified against their archive manifest. The unknown-acreage queue resumes at SkiWelt.
+
+| Ski area | Result |
+| --- | --- |
+| Lech am Arlberg | Verified approximately 617 m of continuous descent via Langer Zug, a minimum of 22 graded pistes, the December 2 opening and 730 cm annual snowfall. The lift total and acreage need a sector-specific inventory. |
+| Mayrhofen / Hippach | Verified Horbergbahn as the winter visitor entrance and added parking, webcams, day fares and ski bus. Published acreage needs stronger source evidence. |
+| Oberstdorf Kleinwalsertal Bergbahnen | Added 130 km, the 70+ piste count, the 2,224 m ski summit, the current panorama and the phased season schedule. Acreage needs a six-area inventory. |
+| Petzen | Added the winter brochure link, the 49 euro adult day pass, the Unterort entrance and the planned ski season. The acreage and local brochure copy are pending. |
+| Rauriser Hochalmbahnen | Added 13 graded pistes with difficulty counts, 2026/27 map, valley entrances and parking, fares, webcam, ski bus and the official conditions link. Acreage remains open. |
+| See | Moved the visitor pin to Medrigjochbahn and added the shared interactive map, parking, webcams and ski bus. See-only piste acreage is pending. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-108-20261214T174931Z`. The NAS copy is pending.
+
+## Batch 109 · 2026-12-14 · Current winter maps and local Arlberg statistics
+
+Official map coverage rose from 316 to 320 areas. Verified entrances rose from 88 to 92. Five winter approaches were added, and four more resorts have checked adult day prices.
+
+All 235 focused tests passed. Three resort archive entries reuse two verified PDFs in local staging. The following unranked case is St Johann in Tirol.
+
+| Ski area | Result |
+| --- | --- |
+| SkiWelt | Corrected the lift total to 81 and set the Fleiding summit and terminal at 1,892 m. Added the resort panorama, visitor details, two driving approaches and the observed opening date. |
+| Spieljoch | Linked the official interactive map and added the Fügen entrance, day ticket, parking, webcams, ski bus, winter approach and planned dates. The current print map and measured acreage are pending. |
+| St. Anton am Arlberg | Added at least 36 graded pistes, the Nasserein base and Vallugagrat summit, and an estimated 1,327 m of groomed descent. Added the shared winter panorama and Galzig visitor records. The sector lift total and acreage are pending. |
+| St. Christoph am Arlberg | Added four lifts, two graded pistes, the 2,182 m upper terminal and about 399 m of descent on piste 64. Added the shared panorama and village visitor records. Measured acreage is pending. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-109-20261214T181337Z`. The NAS copy is pending.
+
+## Batch 110 · 2026-12-14 · Current maps, descent figures and winter approaches in four Austrian areas
+
+Official map coverage rose from 320 to 324 areas and verified entrances from 92 to 96. Nine winter approaches and three named passes were added. One station snowfall average was added.
+
+All 235 focused tests passed. Four trail-map entries were verified in local staging. The unranked queue resumes at Murray Ridge Ski Area.
+
+| Ski area | Result |
+| --- | --- |
+| St Johann in Tirol | Added the 40 km published length, official conditions, Harschbichl entrance, three parking lots, winter approaches, fares, schedule and the available official panorama. That panorama shows the older Jodlalm lift. |
+| Steinplatte | Verified 21 graded pistes and two separately marked ski routes. Added the 2026/27 cross-border panorama, Waidring public entrance, both approaches and Masererpass. |
+| Stuben am Arlberg | Added seven local lifts, at least eight graded piste references and the current map. Recorded the estimated 2,387 m summit, about 979 m of continuous descent and winter access. |
+| Zürs am Arlberg | Added at least 22 graded pistes, a 2,440 m ski summit, the published 720 m Zürser Täli descent. Recorded 924 cm average annual snowfall and the winter approaches through two named passes. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-110-20261214T182639Z`. The NAS copy is pending.
+
+## Batch 111 · 2026-12-14 · Murray Ridge, Phoenix Mountain and Andermatt winter data
+
+Phoenix Mountain’s nine published acres increased the complete conventional downhill count to 441 of 534. Official map coverage rose from 324 to 327 areas and verified entrances from 96 to 100.
+
+Five new winter approaches and two annual snowfall averages were added. The focused suite passed all 235 tests. The next unranked case is Bergbahnen Hohsaas.
+
+| Ski area | Result |
+| --- | --- |
+| Murray Ridge Ski Area | Verified the official trail map, 23 runs and difficulty counts, both main-lift elevations, 2026/27 adult lift price and the Chalet Drive entrance. Acreage remains open. |
+| Phoenix Mountain | Added 9 acres from the current Indy Pass profile. Measured roughly 218 m of descent on Lizard, verified terminal elevations, and added the winter approach, lodge entrance and fares. A current downhill map is pending. |
+| Andermatt – Gemsstock | Added the printable winter panorama, lower cable-car entrance, day parking, four webcams, village bus and shared pass prices. Acreage remains open. |
+| Andermatt – Sedrun | Verified about 925 m of continuous descent from Gütsch to Andermatt. Added the winter panorama, parking, cameras, fares and separate driving approaches for the two valley bases. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-111-20261214T184033Z`. The NAS copy is pending.
+
+## Batch 112 · 2026-12-14 · Hohsaas, Bruson, Corvatsch, Crans-Montana and Diavolezza
+
+Official map coverage rose from 327 to 331 areas. Verified entrances rose from 100 to 105. Eight named summits brought the peak catalog to 86. Six winter approaches brought coverage to 596 approaches across 264 areas.
+
+The batch still leaves 89 conventional downhill areas awaiting published skiable acreage. The focused suite passed all 237 tests. Disentis 3000 is next in the unranked queue.
+
+| Ski area | Result |
+| --- | --- |
+| Bergbahnen Hohsaas | Recorded the 3,142 m terminal, verified the valley entrance and linked the official interactive piste map. Linked the 2026/27 winter panorama and added the snowfall average and two summits. |
+| Bruson | Recorded six graded pistes, 35.4 km, and 1,407 m of descent including the named yellow itinerary. Verified Curala access and replaced the superseded December 12 opening plan with the operator’s delay notice. |
+| St. Moritz – Corvatsch | Verified 26 Corvatsch and Furtschellas pistes, both valley bases, the map, winter parking, and Piz Corvatsch. A current printable edition and day-price sample are pending. |
+| Crans-Montana Mountain Resort | Confirmed daily partial skiing began November 28. Added three named peaks, day prices, and visitor access, and identified the dated 2025/26 printable map. |
+| St. Moritz – Diavolezza / Lagalb | Verified ten graded pistes, the interactive map, both winter bases, and Sass Queder. The actual early-season opening and a current printable map are pending. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-112-20261214T190152Z`. The NAS copy is pending.
+
+## Batch 113 · 2026-12-14 · Disentis, Engstligenalp, Müsella, La Tzoumaz, Leukerbad and Maloja
+
+Six areas gained verified public entrances and five gained official trail maps. The catalog now has 336 official maps, 111 verified entrances, and 87 named summits. Seven new approaches brought the road total to 603 across 270 areas.
+
+The pass profiles give acreage leads for Engstligenalp and Leukerbad. The operating boundaries still need verification. The focused suite passed all 237 tests. Nendaz is next in the unranked queue.
+
+| Ski area | Result |
+| --- | --- |
+| Disentis 3000 | Verified 18 graded pistes and eight installations in the operator’s Disentis roster. Published the 2026/27 map, two entrances, visitor services, and the season schedule. |
+| Engstligenalp | Confirmed eight public winter installations, added the valley entrance and interactive map, and recorded the published snowfall average. The pass acreage needs a verified footprint. |
+| Müsella – La Punt | Added 2 km of downhill slopes, verified the T-bar entrance, and recorded the CHF 37 adult day price and the distinct main-lift and carpet schedules. |
+| La Tzoumaz | Verified 725 m of drop from the Saxon piste start to Établons, both terminal figures, the maps, and Savoleyres access. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | Verified 16 groomed Torrent pistes, 50 km, seven Torrent lifts, and about 1,209 m from Schwalbennest to the valley. Added the maps and visitor details. |
+| Maloja | Documented the full-season Aela closure, the limited Pony operation, the CHF 35 ticket, and the official 2026/27 panorama. Verified L’Äla’s summit point. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-113-20261214T191725Z`. The NAS copy is pending.
+
+## Batch 114 · 2026-12-14 · Nendaz, three Engadin ski hills, Thyon and Tschiertschen
+
+Official map coverage increased from 336 to 339 areas. Five public entrances raised the verified total to 116. Seven new winter driving routes brought the approaches to 610 across 275 areas.
+
+Both new trail totals are documented minimums. The nine focused files passed all 237 tests. The next pending unranked case is Verbier.
+
+| Ski area | Result |
+| --- | --- |
+| Nendaz | Added a verified minimum of ten local graded runs, two lift-terminal estimates and the Nendaz and Siviez visitor details. |
+| Languard – Pontresina | Verified the public T-bar entrance, CHF 36.50 adult day price and both lifts’ schedule. Piste roster and lower pony endpoint remain open. |
+| Bügls – S-chanf | Added the public CHF 10 day price and winter schedule. The ski-lift footprint and elevations remain open. |
+| Survih – Samedan | Verified the public T-bar entrance, winter dates and CHF 39 adult day price. The importer terrain association needs review. |
+| Thyon | Verified at least ten local graded pistes and a 907 m continuous descent to Les Masses. Added lifts, maps, parking, ski bus and season times. |
+| Tschiertschen – Chur | Verified 29 km of pistes in the live roster, the print map’s 12 named grades, terminal elevations, public entrance and winter map editions. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-114-20261214T192853Z`. The NAS copy is pending.
+
+## Batch 115 · 2026-12-14 · Verbier, Veysonnaz, Zermatt and Zuoz
+
+Official maps rose from 339 to 342 and verified entrances rose from 116 to 120. The road file now has 616 approaches across 279 areas.
+
+The new maps include the current 2026/27 Zermatt print edition. All 237 focused tests passed. The next unranked case is Malá Úpa.
+
+| Ski area | Result |
+| --- | --- |
+| Verbier | Added 22 verified graded pistes and about 1,134 m of continuous descent to Le Rouge. Verified Médran access and local adult day pricing. |
+| Veysonnaz | Added seven verified graded pistes, the published 800 m Mayens drop, and the 2,612 m upper Chottes terminal and ski access. |
+| Zermatt Matterhorn | Added the official 2026/27 international panorama, Matterhorn Express entrance, Täsch transfer and parking, and the Swiss day ticket from CHF 89. The catalog uses the Swiss 200 km total. |
+| Zuoz / Pizzet | Added the official embedded piste map, Chastlatsch entrance, parking, webcam, winter bus and December 19–March 14 schedule. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-115-20261214T194019Z`. The NAS copy is pending.
+
+## Batch 116 · 2026-12-14 · Levi, Pyhä, Ruka and Malá Úpa winter data
+
+Three published acreage figures raised the complete conventional downhill count from 441 to 444 out of 534. The acreage queue now has 86 downhill areas.
+
+Official maps increased from 342 to 345 and entrance coverage from 120 to 124. Five new winter driving approaches brought the total to 621. All 237 focused tests passed. Brévent / Flégère is next in the unranked queue.
+
+| Ski area | Result |
+| --- | --- |
+| Levi Ski Resort | Added 370 published acres, the 2026/27 panorama, observed October 2 opening, Zero Point access and three adult day prices. |
+| Pyhä Ski Resort | Added 130 published acres, both public ski sectors’ visitor details and the €53 adult day price. Confirmed the current printed map and linked the live one. |
+| Ruka Ski Resort | Added 124 published acres, Ruka Village and Valley access, the €59 adult price, live map and linked 2024/25 print. |
+| Malá Úpa | Added the official map, 13 listed piste entries, Pomezky access, day prices and parking. The 1,680-acre partner figure needs a scope match. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-116-20261214T195202Z`. The NAS copy is pending.
+
+## Batch 117 · 2026-12-14 · Winter access and piste data across six French Alps areas
+
+Trail map coverage rose from 345 to 350. Verified entrances rose from 124 to 130, and nine new approaches brought the winter road inventory to 630. The catalog has 549 published or verified vertical figures, and 444 of 534 conventional downhill areas have all six core fields.
+
+Les Menuires uses a 42-piste lower bound while the sector count is open. A shared Les Menuires and Saint-Martin surface figure needs a local breakdown before use. All 237 focused tests passed. Portes du Soleil is next in the unranked queue.
+
+| Ski area | Result |
+| --- | --- |
+| Brévent / Flégère | Added 4,601 ft of connected vertical, 56 km of pistes, access at Planpraz and Les Praz, and the named Brévent summit. |
+| Brides-les-Bains | Added Olympe access, its winter route map, a verified entrance, parking, shuttle and regional day ticket. Documented the lift-only scope. |
+| Domaine skiable des Contamines | Added the 2026/27 piste map, winter access, season schedule, Aiguille Croche summit and current Indy blackout terms. |
+| Grands Montets | Added the piste map, Plan Joran entrance, 2,765 m operating high point and 5,003 ft of vertical to Plan Joran. |
+| Les Houches – Saint-Gervais | Added the Prarion and Bellevue access details, terminal elevations, winter map and operator season schedule. |
+| Les Menuires | Verified at least 42 named graded pistes and 4,160 ft of vertical to Le Bettex. Added the local piste map, visitor records and Pointe de la Masse. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-117-20261214T201045Z`. The NAS copy is pending.
+
+## Batch 118 · 2026-12-14 · Portes du Soleil and five French and Italian ski areas
+
+Official map coverage rose from 350 to 356, verified entrances from 130 to 136, and winter road approaches from 630 to 639. The terrain rebuild linked Saint-Martin-de-Belleville to the existing shared geometry, bringing coverage to 573 catalog areas and 530 conventional downhill areas.
+
+The catalog has 550 vertical figures and 444 of 534 conventional downhill areas have all six core fields. The batch found no verified area-specific acreage. All 237 focused application tests and 21 terrain tests passed. Cervino Ski Paradise is next in the acreage queue.
+
+| Ski area | Result |
+| --- | --- |
+| Portes du Soleil | Added the cross-border map and public French and Swiss ski access, verified the 307-piste breakdown and recorded the shared two-day Indy allowance. |
+| Saint-Martin-de-Belleville | Added at least 13 named graded pistes, valley entrance, shared terrain and the Roc des Trois Marches summit point. |
+| 3 Zinnen Dolomites | Added the 2026/27 panorama with the new Helmissimo gondola, Punka base details and local adult rates. |
+| Alpe Cimbra – Folgaria / Lavarone | Added 442 m of published drop on Francolini, both base sectors on the official panorama, and the Folgaria adult day fare. |
+| Alpe Lusia / San Pellegrino | Added the joint 2026/27 panorama, Ronchi and other access points, two local fares and the current December 4 consortium schedule. |
+| Alta Badia | Added the Boé base and official map. The published Armentarola descent gives 1,130 m of skiable vertical. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-118-20261214T203050Z`. The NAS copy is pending.
+
+## Batch 119 · 2026-12-14 · Seven Italian ski areas
+
+Published acreage reached 451 catalog areas and 449 conventional downhill areas. Verified skiable vertical rose from 550 to 552 catalog areas. Of 534 conventional downhill areas, 445 have all six core comparison fields.
+
+Official map coverage rose from 356 to 361 areas. Verified entrances rose from 136 to 143. Winter road approaches rose from 639 to 649. Adult day price coverage rose from 194 to 201 areas. The batch added seven named peaks and two historical snowfall station averages. Six map assets were verified in local staging. All 237 focused application tests and 21 terrain tests passed. Pontedilegno-Tonale is next in the acreage queue.
+
+| Ski area | Result |
+| --- | --- |
+| Cervino Ski Paradise | Verified the existing Italian-sector figures and added the Plan Maison entrance, valley parking and bus, local day fare and two road approaches. Published piste acreage remains open. |
+| Folgarida–Marilleva | Added 301.6 skiable acres and 869 m of continuous vertical, verified Daolasa access and confirmed the operator’s April 4 closing plan. |
+| Madonna di Campiglio | Added 862 m of skiable vertical, updated the Spinale and Grostè elevations, and added Fortini access, the 2026/27 map and historical Grostè snowfall. Acreage remains open. |
+| Monterosa Ski | Added the three-valley map and overview, first verified Alagna entrance, regional conditions link and €40–€71 adult day price bounds. Exact linked-area acreage and trail length remain open. |
+| Paganella Ski | Added the official 2026/27 map, verified access from Andalo and Fai, and recorded the historical 275 cm mean at the Paganella gauge. Acreage and the closing plan remain open. |
+| Pejo 3000 | Verified the 1,182 m lower terminal at Biancaneve. Added the operator map, Peio Fonti entrance, adult day prices and published winter dates. Acreage remains open. |
+| Pinzolo | Added the 2026/27 map with Plaza, verified public entrances and parking, and recorded the published March 31 closing plan. Acreage and the local day fare remain open. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-119-20261214T213049Z`. The NAS copy is pending.
+
+## Batch 120 · 2026-12-14 · Six Italian ski areas and Pejo snowfall
+
+Published acreage coverage rose from 451 to 452 areas catalog-wide and from 449 to 450 conventional downhill areas. Of 534 downhill areas, 446 now have all six core fields. Vertical, summit, downhill length, terrain grades and high lift terminal coverage each increased by one area.
+
+Official maps rose from 361 to 367. Verified entrances rose from 143 to 149. Adult day price coverage rose from 201 to 207 areas. Winter road approaches rose from 649 to 660. The batch added five named peaks, five historical snowfall averages and three named road passes. The terrain archive now has 456 footprints, 49,653 run features, 6,412 lift features and 8,663 lift stations. The six new maps and the terrain archive were verified in local staging. All 240 focused application and archive tests and 21 terrain tests passed. Aomori Spring Ski Resort is next.
+
+| Ski area | Result |
+| --- | --- |
+| Pontedilegno–Tonale | Added 1,800 m of published continuous vertical, a 46-piste difficulty breakdown and the observed November 28 opening. The cross-province acreage remains open. |
+| Rio Pusteria–Bressanone | Added 110 km of pistes, the Plose and Funes terrain, and the Plose gondola entrance. Comparable acreage and the exact trail count remain open. |
+| San Martino di Castrozza / Rolle Pass | Added the Rosetta cable car’s 2,609 m upper terminal and Passo Rolle snowfall history. Verified 24 lifts and 60 km of pistes. Acreage and a single count of named trails remain open. |
+| Val di Fassa / Carezza | Confirmed 49 lifts and added the Canazei entrance, joint map, local day fare and historical Pozza snowfall. The published piste-length totals differ and acreage remains open. |
+| Val di Fiemme / Obereggen | Added the 2,400 m marked-piste high point, Pampeago snowfall and four terrain sectors. Published acreage and the deduplicated five-area trail count remain open. |
+| Val Gardena / Alpe di Siusi | Added 1,884.4 acres from the 2010 measured piste inventory, the Alpe di Siusi terrain and the €75–€83 Telepass valley fare. A newer acreage survey and operator direct sale prices remain open. |
+| Pejo 3000 | Reopened the snowfall check and added the measured 304 cm annual mean at Tarlenta from 1981/82 to 2014/15. More recent station coverage remains open. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-120-20261214T220002Z`. The NAS copy is pending.
+
+## Batch 121 · 2026-12-14 · Six Japanese ski areas
+
+Official map coverage rose from 367 to 371 areas and from 364 to 368 downhill areas. Verified entrances rose from 149 to 153. Adult day prices rose from 207 to 210, camera access from 263 to 266 and winter road approaches from 660 to 667. One area gained a trail count, one gained skiable vertical, two gained difficulty counts and two named summits were added.
+
+Nayoro added annual and monthly snowfall and monthly maximum-depth normals. Conventional downhill acreage coverage is 450 of 534 areas. Six original map assets were verified in local staging. All 240 application and archive tests and 21 terrain tests passed. Beito Resort is next.
+
+| Ski area | Result |
+| --- | --- |
+| Aomori Spring | Confirmed 22 courses and published 545 m of vertical. Added the revised opening status, current map, adult day fares and gondola entrance. Comparable acreage remains open. |
+| Canmore Ski Village | Verified eight courses and two lifts. Added the 2025/26 map, public entrance and bus. The current day fare and new map edition remain open. |
+| Mt.T by Hoshino Resorts | Counted ten graded starts and measured roughly 738 m of continuous descent to the Tajirisawa ski-out. Added the ropeway approach and bus. Acreage remains open. |
+| Nayoro Piyashiri | Verified the revised December 12 plan and confirmed skiing by December 13. Added both terminal heights, nine graded piste counts and 829 cm annual snowfall at the Nayoro station. The exact first ski day remains open. |
+| Okunakayama Kogen | Confirmed 11 pistes and 368 m of vertical. Added the Center House access, map, day fares and December 19–March 28 plan. Piste-only acreage remains open. |
+| Palcall Tsumagoi | Confirmed 22 courses and added the map, free parking, bus and day fares. Removed the superseded main-area opening date after the operator postponed lift service. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-121-20261214T222301Z`. The NAS copy is pending.
+
+## Batch 122 · 2026-12-14 · Five Norwegian ski areas
+
+Published acreage coverage rose from 452 to 455 areas and from 450 to 453 conventional downhill areas. The number of downhill areas with all six core fields rose from 446 to 449. There are 81 conventional downhill entries without published acreage.
+
+Official trail map coverage rose from 371 to 376 overall and from 368 to 373 among conventional downhill areas. Verified entrances rose from 153 to 158, webcam coverage from 266 to 271 and winter driving approaches from 667 to 674. Five annual snowfall estimates brought coverage to 241. Three named summits brought the peak list to 108.
+
+The interactive terrain archive now includes Raudalen’s footprint, Beitoheisen and its marked ski descents. Both Beito sectors use the existing resort group. The five original maps and the rebuilt runtime archive were verified in local staging. The NAS transfer is pending.
+
+All 240 application and archive tests and 21 terrain and candidate tests passed. Resume the unranked queue at Björkliden.
+
+| Ski area | Result |
+| --- | --- |
+| Beito Resort | Added 371 acres, the shared trail map and Raudalen interactive terrain. The two sectors run from 700 m to 1,107 m, with a verified 360 m continuous descent in Raudalen. The current roster yields 22 graded ski entries and six ski lifts after excluding the sled route and its lift. |
+| Hafjell | Added 247 acres, the 2026/27 map, Skitorget entrance and ski bus. The operator publishes 29 pistes. Its current status roster splits those runs and also lists 68 graded entries. |
+| Kvitfjell | Added 768 acres, the current map and the 185 m Olympic Express lower terminal. Classified the map’s 36 numbered pistes and park lines. |
+| Norefjell Ski Resort | Added the mapped 178 m base and 1,188 m summit terminal, plus the current official map, Skistua entrance and passenger approach from Noresund. Acreage remains open. |
+| Stranda Ski Resort | Added the two-mountain map, Stova entrance, the adult ticket range of NOK 615–675, and two mapped peaks. Comparable acreage and the exact lower lift-terminal elevation remain open. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-122-20261214T224516Z`. The NAS copy is pending.
+
+## Batch 123 · 2026-12-14 · Six ski areas in Sweden and the United States
+
+Official map coverage rose from 376 to 380 areas and from 373 to 377 conventional downhill areas. Verified entrances rose from 158 to 164. The catalog now has 193 resorts with public transport guidance and 219 with published adult day fares or bounds.
+
+Seven winter road approaches bring the total to 681. Annual snowfall coverage rose from 241 to 244, and the two SMHI gauges brought monthly depth coverage to 84. This review kept 81 downhill entries in the unknown-acreage queue.
+
+Five original maps were verified in local staging. The NAS transfer is pending. All 240 application and archive tests and 21 terrain and candidate tests passed. Resume with Snowriver Mountain Resort’s Black River Basin.
+
+| Ski area | Result |
+| --- | --- |
+| Björkliden | Verified the 23-route inventory across pistes and designated off-piste routes. Added the December 11 early opening, February–May schedule, two operator maps and measured Abisko snow depth. |
+| Riksgränsen | Recorded the map’s 409 m of skiable vertical, 16 rated pistes, the winter schedule and five winters of Katterjåkk depth readings. Confirmed that the interactive map already includes Katterjåkksliften. |
+| Stöten i Sälen | Verified 51 numbered pistes, 24 lift entries and 398 m of published vertical. Added the 2026/27 print map, webcam access, seasonal dates and online day-price bounds. |
+| Big Moose | Confirmed the active lower-mountain scope, existing map and ticket prices. Added the Base Lodge entrance, parking and ME 6/15 approach. |
+| Crystal Ridge | Added the current branded map, lodge entrance, four cameras and the advertised all-day ticket prices. The operator still lists the opening day as pending. |
+| Quarry Road Trails | Verified the rope-tow entrance, parking and the 2027 map. The exact upper terminal of the expanded tow still needs the as-built survey or a current georeferenced map. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-123-20261214T230521Z`. The NAS copy is pending.
+
+## Batch 124 · 2026-12-14 · Snowriver and five specialty ski areas
+
+Official map coverage rose from 380 to 384 areas and from 377 to 378 conventional downhill areas. Five public entrances and seven road approaches brought those counts to 169 and 688. The Jackson Creek additions brought conventional downhill coverage to 183 highest terminals and 143 lowest terminals.
+
+Measured monthly snowfall coverage rose from 67 to 69, monthly depth from 84 to 86, and annual snowfall estimates from 244 to 246. The two Snowriver entries use the operator’s shared annual estimate. Two Nordic Indy rules now record two days without listed blackouts.
+
+Five original asset paths were verified in local staging, including reuse of the Snowriver PDF for Jackson Creek Summit. The NAS transfer is pending. All 240 application and archive tests and 21 terrain and candidate tests passed.
+
+The downhill queue’s first pass reached both Snowriver entries. Published acreage remains open for 81 downhill areas. Resume specialty reviews with Dryden Ski Club Nordic Trails.
+
+| Ski area | Result |
+| --- | --- |
+| Snowriver Black River Basin | Verified the separately reported 19 trails, four lifts and 410 ft descent. Added Black River Chalet arrival, parking, shuttle, cameras and full-day fare range. The township’s older 126-acre figure needs confirmation against today’s ski boundary. |
+| Snowriver Jackson Creek Summit | Added the 1,743 ft Voyageur upper and 1,207 ft Cloudfront lower terrain estimates, Sugar Maple Chalet arrival, current map, shuttle, camera and fares. Sector acreage remains open. |
+| Island Lake Catskiing | Verified the 7,000-acre published minimum, 4,600 ft lodge and guided starts up to 7,000 ft. Added the public terrain viewer, schedule, parking guidance and winter snowcat transfer. |
+| Cat Ski Mt. Bailey | Verified the operator’s Diamond Lake lodging access and the association’s guided terrain statistics. Added 11 winters of nearby measured snow depth. The association lists the operation as closed and a current reopening date is unavailable. |
+| Black Jack Ski Club | Added the three operator maps, 1,155 m main trailhead, 50 km minimum, Nordic trail grades, November 28 soft opening and historical Rossland snowfall. Verified two Indy days with no blackouts listed. |
+| Caledonia Nordic Ski Club | Added the Nordic map, Otway day lodge coordinates and 611 m trailhead sample. Recorded the CAD 25 adult fee, three webcams and two Indy days with no blackouts listed. |
+| Chapleau Ski Club Nordic Trails | Verified the Martel Road access and more than 11 km of groomed Nordic terrain. Added historical Chapleau snowfall and depth. A current Nordic map and exact winter entrance point remain open. |
+
+The verified snapshot is `.cache/ski-status-nas/data-quality/batch-124-20261214T232751Z`. The NAS copy is pending.
+
+## Batch 125 · 2026-12-14 · Six Canadian Nordic areas
+
+Official trail-map coverage rose from 384 to 388 areas. Adult day prices rose from 222 to 227, and visitor cameras rose from 277 to 281. Added six verified entrances, ten driving approaches, four monthly snowfall series and three monthly snow-depth series. Key terrain coverage rose from 573 to 574 areas after adding 83 Kimberley Nordic segments.
+
+| Area | Verified update | Main remaining check |
+| --- | --- | --- |
+| Dryden Ski Club Nordic Trails | Confirmed about 20 km, at least four main circuits, CAD 15 plus HST, and both winter approaches. Confirmed the shared chalet pin and historical airport snowfall and depth. | Check active grooming for the exact route count and observed season dates. |
+| Hardwood Ski and Bike | Matched the chalet to the operator’s directions. Verified six circuits over 40 km, two cameras and required advance Indy reservations. The price was CAD 48 online or CAD 53 at the window, plus HST. | Check the first dated ski report and confirm unique groomed distance and annual snowfall. |
+| Kenora Nordic & Biathlon Club | Confirmed more than 20 km, at least 11 named routes, CAD 20, the shared Mount Evergreen visitor entrance and nearby historic Kenora Airport measurements. | Check the separately scoped biathlon map and dated Nordic opening report. |
+| Kimberley Nordic Club | Verified 36.5 km, a 1,306 m stadium, CAD 20, two public camera views and the 2026/27 free shuttle. Integrated the matched Nordic trail group in the interactive map. | Check the first public opening report and seek a representative station series. |
+| Manning Park Nordic Centre | Verified 64 km, the 3,950 ft Nordic Centre, named Blackwall Peak, the lodge shuttle and its December 19 opening plan. | Check the booking calendar and observed opening after December 19. |
+| Nelson Nordic Ski Club | Confirmed the December 13 Clearwater soft opening, CAD 20 adult day rate and the Apex and Busk entrances. Archived the overview and four sector maps. | Check full-network opening and a Hall Creek station archive. |
+
+The application and archive suite passed all 351 tests. The terrain and candidate suite passed all 22 tests. The staged manifest verifies nine new operator map originals, two shared Manning editions and two previously staged originals. It also verifies the Manning shuttle timetable and the rebuilt terrain archive. The archive and checkpoint await the NAS transfer.
+
+Resume with Nickel Plate Cross Country Ski Club. [Detailed checkpoints](data-quality-log.jsonl)
+
+## Batch 126 · 2026-12-14 · Six Nordic areas in British Columbia, Yukon, and Idaho
+
+Trail-map coverage rose from 388 to 394 areas. Adult day-ticket prices rose from 227 to 232. Added six verified entrances, eight road approaches, two monthly snowfall series, two monthly depth series and one named peak. Reverified the six interactive Nordic groups and bundled icons.
+
+| Area | Verified update | Main remaining check |
+| --- | --- | --- |
+| Nickel Plate Cross Country Ski Club | Confirmed 45 km, 28 routes, the 1,850 m Nordic start and the CAD 23.50 adult option. Added the daylodge location, three maps and 11 winters of historical nearby snowfall. | Confirm the first actual public ski day after the December 11 target and find recent measured depth. |
+| Sovereign Lake Nordic Club | Confirmed more than 50 km, a CAD 28 adult pass, two camera views, separate parking, three maps and Silver Star Mountain. Added 1991–2020 manual depth measurements. | Verify the first public ski day, annual and monthly snowfall, and any public shuttle. |
+| Telemark Nordic Center | Confirmed about 60 groomed kilometres, the 1,000 m chalet, two cameras, three maps and the shortened 2025/26 season. | The 2026/27 rate is proposed and the store is awaiting the opening. |
+| Whitehorse Nordic Centre | Confirmed the Sumanik Drive entrance, free parking, transit, the interactive trail map and the CAD 17.21 adult ticket before GST. Linked the verified Canadian snow normals. | Verify a current print map and the actual first and last public ski days. |
+| Williams Lake Cross Country Ski Club | Verified the 899 m lodge estimate, two camera views, the CAD 20 adult ticket, two maps and measured snowfall and depth from Williams Lake Airport. | Reconcile the published trail lengths and verify the current season opening. |
+| Bear Basin Nordic Center | Verified the 2026/27 map, 5,465 ft parking elevation, 5,581 ft highest groomed trail, and USD 20 adult ski ticket. Added 2025/26 to the snow-depth series. | Confirm the first public ski day and exact total of maintained routes. |
+
+All 351 application and archive tests and all 22 terrain and candidate tests passed. The 12 operator map originals and the checkpoint are verified and staged locally. NAS transfer remains pending.
+
+Resume with Bear Valley Adventure Company. [Detailed checkpoints](data-quality-log.jsonl)
+
+## Batch 127 · 2026-12-14 · Six Nordic centers in California, Maine, Vermont, Montana and Colorado
+
+Added official trail-map links, verified entrances, parking and day prices for all six centers. Linked two webcams, checked ten approaches and staged eight map originals. Added three monthly snowfall series, five monthly depth series, one annual snowfall normal and two named summits. Removed three vertical figures that lack a verified descent or an equivalent current source. Trail-map coverage rose from 394 to 400. Day-price coverage rose from 232 to 238.
+
+| Area | Verified update | Main remaining check |
+| --- | --- | --- |
+| Bear Valley Adventure Company | 38 trails, 65 km, the store camera, a USD 45 midweek adult pass and nearby DWR snow-depth surveys. | Confirm the first public ski day, measured snowfall and Tamarack parking. |
+| Bethel Village Trails | 33 trails, 25 km, Grover Hill at 1,214 ft, two operator maps, a USD 27 adult pass and the last ski day of 2025/26. | Confirm the current first ski day, local snowfall and winter transit. |
+| Carters XC Ski Center | 55 km, Willowbrook Lodge at 670 ft, two access routes, the official ski map and a USD 24 adult pass. | Verify the unique trail count, upper elevation, difficulty shares and first ski day. |
+| Catamount Outdoor Family Center | 35+ groomed km, the Hub at 576 ft, the official map, a USD 25 adult pass and nearby snowfall and depth. | Verify a Nordic-only route inventory, the upper trail elevation and interactive geometry. |
+| Crosscut Mountain Sports Center | 45+ km, a 6,579 ft trail high, two 2026/27 maps, a live camera and a USD 30 adult pass. | Verify the first public ski day and a separate interactive terrain record. |
+| Devil's Thumb Ranch | About 120 km, Marker Hill, the groomer map, a USD 35 adult day pass, the rail-package shuttle and Fraser climate normals. | Verify the first public ski day, the map edition and recent representative snow depth. |
+
+Catamount’s town map and Crosscut’s operator maps are available in Visitor information. The OpenSkiData extract has no Catamount Nordic ski geometry and groups Crosscut’s tracks with Bridger Bowl’s combined footprint. The runtime terrain index retains its verified groups for the other four Nordic centers.
+
+All 351 application and asset tests and all 22 terrain and candidate tests passed. All eight map originals and all 598 bundled resort icons matched their staged checksums. [Detailed batch and deferrals](data-quality-log.jsonl)
+
+## Run summary · 2026-12-14 · Batches 100–127
+
+Logged 178 case reviews across 161 distinct ski areas. Coverage below compares the start of this goal with the files saved at the end of Batch 127. Counts include published bounds and explicit zeros. The full catalog contains 598 areas. The conventional downhill subset contains 534.
+
+| Coverage | Full catalog | Conventional downhill |
+| --- | ---: | ---: |
+| Skiable acreage | 445 → 455 | 443 → 453 |
+| Trail count | 561 → 577 | 518 → 530 |
+| Lift count | 533 → 555 | 528 → 531 |
+| Base elevation | 529 → 552 | 527 → 529 |
+| Summit elevation | 520 → 536 | 518 → 529 |
+| Skiable vertical | 530 → 551 | 506 → 530 |
+| All six core fields | 431 → 449 | 431 → 449 |
+| Difficulty breakdown | 375 → 398 | 375 → 382 |
+| Official trail maps | 282 → 400 | 279 → 378 |
+| Interactive terrain | 552 → 574 | 510 → 530 |
+| Bundled resort icons | 578 → 598 | 521 → 534 |
+| Parking | 273 → 379 | 270 → 356 |
+| Visitor cameras | 195 → 287 | 195 → 275 |
+| Adult day prices | 143 → 238 | 142 → 220 |
+| Visitor map pins | 89 → 195 | 88 → 173 |
+
+Verified entrances rose from 81 to 187. Checked winter road access rose from 237 to 349 areas, with 558 → 716 approaches and 48 → 55 named passes. Annual snowfall rose from 216 to 247 areas, monthly snowfall from 66 to 78, and monthly depth from 81 to 96.
+
+Added links for 20 previously staged map cases. The run’s manifests contain 109 checked map originals, 20 original marks and 40 icon variants, plus one timetable and one terrain archive entry. The runtime terrain index resolves to its verified local archive. The final batch manifest is `.cache/ski-status-nas/assets/manifests/2026-12-15T005459Z.json`. The NAS remains unavailable and the verified files are staged locally.
+
+Eighty-five conventional downhill entries still have at least one empty core field, including 81 without published skiable acreage. Four ranked areas await updated evidence from the operators. The four downhill entries without interactive terrain are Brides-les-Bains, Bügls – S-chanf, Survih – Samedan and Snowstar. The latest checkpoints document the missing scope and next check for each reviewed case. There are 39 specialty venues awaiting their first review in the unranked queue, beginning with Dog Creek Lodge & Nordic Center. [Acreage and specialty queue](data-quality-queue.md)
+
+## Batch 128 · 2026-12-15 · Release corrections
+
+Checked three records from the release review. The catalog still has 534 downhill areas and 449 complete comparison records.
+The 2026/27 downhill filter returns 533 areas, including 448 complete records.
+The count of dated report checks increased from 455 to 456.
+Removing one mixed-source record reduced mapped terrain coverage from 540 to 539 areas.
+Mapped elevation now covers 537 areas. Named Nordic trail counts cover 45.
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Mont-Sainte-Anne | Confirmed 71 trails. Recorded difficulty as percentages of trails. | None for these fields. |
+| Snowstar | Confirmed tubing only for 2026/27. Kept its historical statistics and the operator link. | Check next season's announcement. |
+| Kimberley Nordic Club | Kept its terrain group. Removed measurements from a different source build. | Check the measurements when both sources use the same build. |
+
+Lint and type checks passed. All 4,138 Vitest tests and 40 Python tests passed.
+The snapshot remains in local staging. The next unranked case is Dog Creek Lodge Nordic Center.
+
+## Batch 129 · 2026-12-15 · Seasonal access, lift bases and difficulty labels
+
+This release check covered 16 records. It did not advance the acreage queue.
+The catalog still has 534 downhill areas, including 449 with all six comparison fields.
+The 2026/27 downhill filter now returns 532 areas, down from 533. Complete records in that view fell from 448 to 447.
+Fourteen records now identify trail length as the basis for difficulty. Their percentages did not change.
+
+| Resort | Result | Follow-up |
+| --- | --- | --- |
+| Eagle Point | Confirmed the 2026/27 closure. Kept the historical mountain statistics. | Check the next season notice. |
+| Shiga Kogen Mountain Resort | Updated the inferred base from all mapped sectors. The two sector orders gave identical results. | Use a verified entrance for directions. |
+| Alta Badia | Confirmed percentages by trail length. | None for this field. |
+| St. Moritz – Corviglia | Confirmed percentages by trail length. | None for this field. |
+| Crans-Montana Mountain Resort | Confirmed percentages by trail length. The published values total 96%. | None for this field. |
+| St. Moritz – Diavolezza / Lagalb | Confirmed percentages by trail length. | None for this field. |
+| Galtür | Confirmed percentages by trail length. | None for this field. |
+| Hochfügen-Hochzillertal | Confirmed percentages by trail length. | None for this field. |
+| Ischgl / Samnaun | Confirmed percentages by trail length. | None for this field. |
+| Kappl | Confirmed percentages by trail length. | None for this field. |
+| Mayrhofen / Hippach | Confirmed percentages by trail length. | None for this field. |
+| Pitztal Glacier / Rifflsee | Confirmed percentages by trail length. | None for this field. |
+| See | Confirmed percentages by trail length. | None for this field. |
+| Skigebiet Heiligenblut-Großglockner | Confirmed percentages by trail length. | None for this field. |
+| Sölden | Confirmed percentages by trail length. | None for this field. |
+| Zillertal Arena | Confirmed percentages by trail length. | None for this field. |
+
+### Batch 129 summary
+
+All 412 base points matched when we reversed the sector order. The 187 verified entrances did not change.
+Road coverage remains at 349 areas, 716 approaches and 55 named mountain passes.
+This batch added no map originals, icon originals or icon variants. It needed no new asset manifest.
+
+Lint and type checks passed. All 4,150 Vitest tests and 41 Python tests passed.
+The [checkpoint](data-quality-log.jsonl) gives the local snapshot path. The NAS copy remains pending.
+The next unranked case is Dog Creek Lodge & Nordic Center. [Review queue](data-quality-queue.md)
+
+## Batch 130 · 2026-12-15 · Red Lodge report access
+
+We verified the [official report](https://www.redlodgemountain.com/mountain/snow-report/) and updated the link check date.
+The report date and time appeared in adjacent paragraphs. The local date matched the heading.
+The parser tests reject conflicting dates, duplicate timestamps and unrelated paragraphs.
+
+The [site terms](https://www.redlodgemountain.com/terms-conditions/) limit use of downloaded data.
+The collector now skips this report. The app omits the operator observations from older snapshots.
+The official link and independent forecast remain available.
+Both local runs accepted all 20 enabled resort summaries.
+
+The [checkpoint](data-quality-log.jsonl) records the checks and local snapshot path. The NAS copy remains pending.

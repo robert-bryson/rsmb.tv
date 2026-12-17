@@ -905,7 +905,11 @@
           1099
         ]
       },
-      "timeZone": "Europe/Oslo"
+      "timeZone": "Europe/Oslo",
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/4429439",
+        "https://www.openstreetmap.org/relation/10702492"
+      ]
     },
     {
       "id": "belleayre-mountain",
@@ -2495,6 +2499,15 @@
         "https://www.skimap.org/SkiAreas/view/4221",
         "https://www.skimap.org/SkiAreas/view/4406",
         "https://www.skimap.org/SkiAreas/view/4484"
+      ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/6990942",
+        "https://www.openstreetmap.org/relation/23068860",
+        "https://www.openstreetmap.org/relation/13798380",
+        "https://www.openstreetmap.org/way/475486812",
+        "https://www.openstreetmap.org/relation/5562974",
+        "https://www.openstreetmap.org/relation/9460829",
+        "https://www.openstreetmap.org/relation/9460831"
       ],
       "mappedTerrain": {
         "source": "https://openskimap.org/?obj=02196b1e0dd473176e265318bc9c06e22df53ace",
@@ -5101,7 +5114,10 @@
       "upstream": [
         "https://www.openstreetmap.org/way/475131780"
       ],
-      "timeZone": "America/Edmonton"
+      "timeZone": "America/Edmonton",
+      "terrainSources": [
+        "https://openskimap.org/?obj=4df3a223-96ea-5f69-bc2c-57fc1ad9c65c"
+      ]
     },
     {
       "id": "king-pine",
@@ -5178,6 +5194,9 @@
       "upstream": [
         "https://www.openstreetmap.org/relation/14346576",
         "https://www.skimap.org/SkiAreas/view/614"
+      ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/14346576"
       ],
       "mappedTerrain": {
         "source": "https://openskimap.org/?obj=bc0361849d0e6e33ef5d9cd035522200a3125df1",
@@ -5278,6 +5297,10 @@
       "upstream": [
         "https://www.openstreetmap.org/relation/5752851",
         "https://www.skimap.org/SkiAreas/view/762"
+      ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/5752851",
+        "https://www.openstreetmap.org/relation/5752780"
       ],
       "timeZone": "Europe/Rome"
     },
@@ -6257,6 +6280,9 @@
       "upstream": [
         "https://www.openstreetmap.org/relation/21355704",
         "https://www.skimap.org/SkiAreas/view/1079"
+      ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/21355704"
       ],
       "mappedTerrain": {
         "source": "https://openskimap.org/?obj=e13d9d82f727b3101571e54b9aeeb900a8286337",
@@ -8988,7 +9014,12 @@
           2497
         ]
       },
-      "timeZone": "Europe/Rome"
+      "timeZone": "Europe/Rome",
+      "terrainSources": [
+        "https://www.openstreetmap.org/way/540697973",
+        "https://www.openstreetmap.org/way/540700967",
+        "https://www.skimap.org/SkiAreas/view/17816"
+      ]
     },
     {
       "id": "roundtop-mountain-resort",
@@ -9100,7 +9131,10 @@
         "https://www.openstreetmap.org/node/270329832",
         "https://www.openstreetmap.org/way/24877621"
       ],
-      "timeZone": "Europe/Paris"
+      "timeZone": "Europe/Paris",
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/3962219"
+      ]
     },
     {
       "id": "samedan-survih",
@@ -9397,6 +9431,26 @@
       ],
       "upstream": [
         "https://www.skimap.org/SkiAreas/view/1645"
+      ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/way/937384804",
+        "https://www.openstreetmap.org/way/937384805",
+        "https://www.openstreetmap.org/way/937384806",
+        "https://www.openstreetmap.org/way/937384807",
+        "https://www.openstreetmap.org/way/937384808",
+        "https://www.openstreetmap.org/way/937384809",
+        "https://www.openstreetmap.org/way/937384810",
+        "https://www.openstreetmap.org/way/937398576",
+        "https://www.openstreetmap.org/way/937384811",
+        "https://www.openstreetmap.org/way/937398575",
+        "https://www.openstreetmap.org/way/937398574",
+        "https://www.openstreetmap.org/way/937398573",
+        "https://www.openstreetmap.org/way/937398570",
+        "https://www.openstreetmap.org/way/937398568",
+        "https://www.openstreetmap.org/way/937398571",
+        "https://www.openstreetmap.org/way/937404334",
+        "https://www.openstreetmap.org/way/937404335",
+        "https://www.openstreetmap.org/way/937404336"
       ],
       "timeZone": "Asia/Tokyo"
     },
@@ -11581,6 +11635,10 @@
         "https://www.skimap.org/SkiAreas/view/4230",
         "https://www.skimap.org/SkiAreas/view/4231"
       ],
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/6989110",
+        "https://www.openstreetmap.org/way/334817747"
+      ],
       "mappedTerrain": {
         "source": "https://openskimap.org/?obj=e615b3d384f0063fb20af785b477a97fdce907bc",
         "lifts": 37,
@@ -11603,7 +11661,14 @@
         "https://www.openstreetmap.org/way/542223677",
         "https://www.skimap.org/SkiAreas/view/2094"
       ],
-      "timeZone": "Europe/Rome"
+      "timeZone": "Europe/Rome",
+      "terrainSources": [
+        "https://www.openstreetmap.org/way/542223677",
+        "https://www.openstreetmap.org/way/542238137",
+        "https://www.openstreetmap.org/way/542227215",
+        "https://www.openstreetmap.org/way/1030872814",
+        "https://www.openstreetmap.org/way/542230189"
+      ]
     },
     {
       "id": "val-direne",
@@ -11648,7 +11713,11 @@
           2507
         ]
       },
-      "timeZone": "Europe/Rome"
+      "timeZone": "Europe/Rome",
+      "terrainSources": [
+        "https://www.openstreetmap.org/relation/10732928",
+        "https://www.openstreetmap.org/way/540659516"
+      ]
     },
     {
       "id": "val-thorens",

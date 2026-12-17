@@ -60,6 +60,19 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-17 | [Ski-status branch review](reviews/2026-12-17-ski-status-branch-review.md) |
+| 2026-12-16 | [Ski-status operator expansion review](reviews/2026-12-16-ski-status-expansion-review.md) |
+| 2026-12-16 | [Ski-status direct operator expansion plan](reviews/2026-12-16-ski-status-operator-expansion-plan.md) |
+| 2026-12-16 | [Ski-status operator review](reviews/2026-12-16-ski-status-operator-review.md) |
+| 2026-12-16 | [Ski-status direct operator integration plan](reviews/2026-12-16-ski-status-direct-operator-plan.md) |
+| 2026-12-16 | [Ski-status trial recovery and provider audit](reviews/2026-12-16-ski-status-trial-review.md) |
+| 2026-12-15 | [Ski-status collector recovery and coverage review](reviews/2026-12-15-ski-status-collector-review.md) |
+| 2026-12-15 | [Ski-status refresh architecture and trial observations](reviews/2026-12-15-ski-status-refresh-architecture.md) |
+| 2026-12-15 | [Ski-status live coverage and provider reliability](reviews/2026-12-15-ski-status-live-coverage.md) |
+| 2026-12-15 | [Ski-status catalog release checks](reviews/2026-12-15-ski-status-catalog-release.md) |
+| 2026-12-15 | [Ski-status engineering review](reviews/2026-12-15-ski-status-engineering.md) |
+| 2026-12-15 | [Ski-status candidate checks](reviews/2026-12-15-ski-status-candidate.md) |
+| 2026-12-15 | [Ski-status release readiness](reviews/2026-12-15-ski-status-release-readiness.md) |
 | 2026-12-09 | [Ski-status provider request review](reviews/2026-12-09-ski-status-provider-requests.md) |
 | 2026-12-09 | [Ski-status live data improvement plan](reviews/2026-12-09-ski-status-live-data-improvement-plan.md) |
 | 2026-12-09 | [Ski-status UX improvement plan](reviews/2026-12-09-ski-status-ux-improvement-plan.md) |

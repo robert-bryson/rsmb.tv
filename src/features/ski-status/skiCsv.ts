@@ -1,5 +1,5 @@
 import { conditionColumns, formatSkiStat, plannedOpening, visibleSkiColumns, type ColumnKey, type SkiUnits } from './browse';
-import { locationAttribution, locationLicense, type SkiArea } from './catalog';
+import { locationAttribution, locationLicense, skiingSuspension, type SkiArea } from './catalog';
 import { areaForecast, type Conditions } from './conditions';
 
 const identityFields = new Set<ColumnKey>(['name', 'region', 'skiing']);
@@ -11,6 +11,8 @@ function csvCell(value = '') {
 }
 
 function exportSource(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
+    // Seasonal notices replace these display values and carry no export permission.
+    if ((key === 'skiing' || key === 'nightSkiing') && skiingSuspension(area)) return;
     if (identityFields.has(key)) return { url: area.website };
     if (key.startsWith('mapped')) {
         const mapped = area.location.mappedTerrain;

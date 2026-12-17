@@ -1,4 +1,12 @@
 {
+  "49-north-mountain-resort": {
+    "snowfall": {
+      "label": "49° North Mountain Resort",
+      "source": "https://www.ski49n.com/mountain-info/trail-map-stats",
+      "location": "Operator resort annual average of 301 inches",
+      "annualCm": 764.54
+    }
+  },
   "alta": {
     "snowfall": {
       "label": "Alta Ski Area",
@@ -88,6 +96,14 @@
       "label": "Apex Mountain Resort",
       "source": "https://apexresort.com/",
       "annualCm": 500
+    }
+  },
+  "arai-mountain-resort": {
+    "snowfall": {
+      "label": "Japan National Tourism Organization",
+      "source": "https://www.japan.travel/en/sports/snow/top-recommendations/lotte-arai-resort/",
+      "annualCm": 1800,
+      "location": "Lotte Arai Resort"
     }
   },
   "arapahoe-basin": {
@@ -240,19 +256,19 @@
   },
   "bear-basin-nordic-center": {
     "depth": {
-      "label": "USDA Natural Resources Conservation Service",
-      "source": "https://wcc.sc.egov.usda.gov/nwcc/site?network=SNTL&sitenum=319&state=ID",
-      "period": "2016/17–2024/25",
-      "location": "Bear Basin SNOTEL station, 5,350 ft",
-      "kind": "station",
+      "label": "Bear Basin SNOTEL station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USS0016E11S.dly",
+      "period": "2016/17–2025/26",
+      "location": "USDA NRCS Bear Basin SNOTEL 319, 5,350 ft, 2.0 km from the Nordic trailhead",
       "monthlyCm": {
-        "1": 82.6,
-        "2": 114.7,
-        "3": 130.7,
-        "4": 111.3,
-        "11": 11.7,
-        "12": 44.8
-      }
+        "1": 79.2,
+        "2": 109.8,
+        "3": 124.1,
+        "4": 104.4,
+        "11": 10.7,
+        "12": 42.7
+      },
+      "kind": "station"
     },
     "snowfall": {
       "label": "NOAA National Centers for Environmental Information",
@@ -311,6 +327,29 @@
       }
     }
   },
+  "bear-valley-adventure-company": {
+    "depth": {
+      "label": "California DWR Bloods Creek snow course",
+      "source": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=BLD&SensorNums=18&dur_code=M&Start=1991-01-01&End=2026-04-30",
+      "period": "1991–2020 survey period",
+      "location": "Bloods Creek snow course BLD, 7,200 ft and 1.37 km from the rental desk",
+      "kind": "survey",
+      "monthlyCm": {
+        "2": 151.0,
+        "3": 204.2,
+        "4": 195.6
+      }
+    }
+  },
+  "bear-valley-mountain-resort": {
+    "snowfall": {
+      "label": "Bear Valley Mountain Resort",
+      "source": "https://skicalifornia.org/resorts/bear-valley-mountain-resort",
+      "location": "Ski California resort profile",
+      "period": "Published average 346 in; period and measurement elevation unlisted",
+      "annualCm": 878.84
+    }
+  },
   "beaver-creek-resort": {
     "depth": {
       "label": "USDA Natural Resources Conservation Service",
@@ -355,6 +394,20 @@
         "11": 11.1,
         "12": 34.8
       }
+    },
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/beito-resort",
+      "annualCm": 248.92,
+      "location": "Beito Resort (station unspecified)"
+    }
+  },
+  "bergbahnen-hohsaas": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/bergbahnen-hohsaas",
+      "annualCm": 533.4,
+      "location": "Bergbahnen Hohsaas (station unspecified)"
     }
   },
   "berkshire-east-ski-resort": {
@@ -362,6 +415,31 @@
       "label": "Berkshire East Ski Resort",
       "source": "https://www.berkshireeast.com/the-resort",
       "annualCm": 279.4
+    }
+  },
+  "bethel-village-trails": {
+    "depth": {
+      "label": "Bethel 6 SSE NOAA station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00170583.dly",
+      "period": "2017/18–2023/24",
+      "location": "Bethel 6 SSE, 240.8 m, 9.55 km from the Winter Trail Center",
+      "monthlyCm": {
+        "1": 26.8,
+        "2": 40.9,
+        "3": 30.0,
+        "4": 3.7,
+        "11": 2.7,
+        "12": 10.8
+      },
+      "kind": "station"
+    }
+  },
+  "big-powderhorn": {
+    "snowfall": {
+      "label": "Big Powderhorn",
+      "source": "https://bigpowderhorn.net/trail-map/",
+      "location": "Big Powderhorn Mountain, approximate natural seasonal snowfall",
+      "annualCm": 508
     }
   },
   "big-sky-resort": {
@@ -391,6 +469,53 @@
       "label": "Big White Ski Resort",
       "source": "https://www.bigwhite.com/explore/mountain-info/mountain-statistics",
       "annualCm": 750
+    }
+  },
+  "bjorkliden": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/bjorkliden",
+      "annualCm": 88.9,
+      "location": "Björkliden (station unspecified)"
+    },
+    "depth": {
+      "label": "Swedish Meteorological and Hydrological Institute (SMHI)",
+      "source": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8/station/188800/period/corrected-archive/data.csv",
+      "period": "1997/98–2001/02",
+      "location": "Abisko weather station, 393 m, east of Björkliden in the Torneträsk valley",
+      "kind": "station",
+      "monthlyCm": {
+        "1": 18.2,
+        "2": 35.1,
+        "3": 42.1,
+        "4": 34.1,
+        "11": 12.3,
+        "12": 15.0
+      }
+    }
+  },
+  "black-jack-cross-country-ski-club": {
+    "snowfall": {
+      "label": "NOAA National Centers for Environmental Information",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN01146874.dly",
+      "period": "1971/72–1981/82",
+      "location": "Rossland Maclean station, 1,085 m, 3.5 km from the club",
+      "monthlyCm": {
+        "1": 89.6,
+        "2": 78.1,
+        "3": 42.9,
+        "4": 20.6,
+        "11": 64.3,
+        "12": 108.6
+      }
+    }
+  },
+  "blue-knob-all-season-resort": {
+    "snowfall": {
+      "label": "Blue Knob All Season Resort",
+      "source": "https://www.indyskipass.com/our-resorts/blue-knob-all-season-resort",
+      "location": "Blue Knob ski area",
+      "annualCm": 314.96
     }
   },
   "bogus-basin": {
@@ -639,6 +764,23 @@
       "annualCm": 406.4
     }
   },
+  "carters-xc-ski-center": {
+    "depth": {
+      "label": "Rumford 6SW NOAA station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00177336.dly",
+      "period": "2012/13–2022/23",
+      "location": "Rumford 6SW, 192 m, 10.75 km from Willowbrook Lodge",
+      "monthlyCm": {
+        "1": 25.7,
+        "2": 40.2,
+        "3": 31.6,
+        "4": 5.2,
+        "11": 1.8,
+        "12": 12.2
+      },
+      "kind": "station"
+    }
+  },
   "castle-mountain-resort": {
     "snowfall": {
       "label": "Castle Mountain Resort",
@@ -651,6 +793,52 @@
       "label": "Ski Oregon",
       "source": "https://www.skioregon.org/ski-areas/cat-ski-mt-bailey/",
       "annualCm": 1524
+    },
+    "depth": {
+      "label": "NOAA National Centers for Environmental Information (USDA SNOTEL)",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USS0022F18S.dly",
+      "period": "2015/16–2025/26",
+      "location": "Diamond Lake SNOTEL, 1,609 m, about 1.4 km from the lodge",
+      "monthlyCm": {
+        "1": 55.9,
+        "2": 64.5,
+        "3": 73.8,
+        "4": 37.9,
+        "11": 6.5,
+        "12": 30.4
+      },
+      "kind": "station"
+    }
+  },
+  "catamount-outdoor-family-center": {
+    "snowfall": {
+      "label": "Burlington International Airport NOAA station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00014742.dly",
+      "period": "2021/22–2025/26",
+      "location": "Burlington International Airport, about 101 m, 8.35 km from the Hub",
+      "monthlyCm": {
+        "1": 49.7,
+        "2": 49.1,
+        "3": 33.8,
+        "4": 8.7,
+        "11": 10.2,
+        "12": 33.0
+      }
+    },
+    "depth": {
+      "label": "Burlington International Airport NOAA station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00014742.dly",
+      "period": "2015/16–2025/26",
+      "location": "Burlington International Airport, about 101 m, 8.35 km from the Hub",
+      "monthlyCm": {
+        "1": 9.5,
+        "2": 15.8,
+        "3": 6.9,
+        "4": 0.4,
+        "11": 1.4,
+        "12": 4.4
+      },
+      "kind": "station"
     }
   },
   "centre-vorlage": {
@@ -675,11 +863,50 @@
       }
     }
   },
+  "chapleau-ski-club-nordic": {
+    "snowfall": {
+      "label": "NOAA National Centers for Environmental Information",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06061358.dly",
+      "period": "1965/66–1973/74",
+      "location": "Chapleau weather station, 428 m, 1.9 km from the ski area",
+      "monthlyCm": {
+        "1": 45.8,
+        "2": 34.0,
+        "3": 33.3,
+        "4": 19.5,
+        "11": 51.4,
+        "12": 46.9
+      }
+    },
+    "depth": {
+      "label": "NOAA National Centers for Environmental Information",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06061358.dly",
+      "period": "1965/66–1974/75",
+      "location": "Chapleau weather station, 428 m, 1.9 km from the ski area",
+      "monthlyCm": {
+        "1": 58.3,
+        "2": 77.8,
+        "3": 67.3,
+        "4": 26.6,
+        "11": 9.4,
+        "12": 32.3
+      },
+      "kind": "station"
+    }
+  },
   "cherry-peak": {
     "snowfall": {
       "label": "Cherry Peak",
       "source": "https://www.skicpr.com/mountain-stats",
       "annualCm": 812.8
+    }
+  },
+  "china-peak": {
+    "snowfall": {
+      "label": "California Ski Industry Association",
+      "source": "https://skicalifornia.org/resorts/china-peak",
+      "annualCm": 635,
+      "location": "China Peak"
     }
   },
   "coffee-mill-ski-area": {
@@ -836,6 +1063,11 @@
       }
     },
     "snowfall": {
+      "annualCm": 599.44,
+      "annualSource": {
+        "label": "Crested Butte Mountain Resort",
+        "source": "https://www.skicb.com/the-mountain/about-the-mountain/mountain-info.aspx"
+      },
       "label": "NOAA National Centers for Environmental Information",
       "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00051959.dly",
       "period": "2017/18–2021/22",
@@ -848,6 +1080,46 @@
         "11": 38.4,
         "12": 103.7
       }
+    }
+  },
+  "crosscut-mountain-sports-center": {
+    "snowfall": {
+      "label": "Bozeman 12 NE NOAA station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00241050.dly",
+      "period": "1978/79–1983/84",
+      "location": "Bozeman 12 NE, 1,813.6 m, 1.25 km from the Crosscut Nordic & Trail Center",
+      "monthlyCm": {
+        "1": 90.4,
+        "2": 81.1,
+        "3": 115.1,
+        "4": 89.3,
+        "11": 74.6,
+        "12": 84.1
+      }
+    },
+    "depth": {
+      "label": "USDA NRCS Sacajawea SNOTEL",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USS0010D10S.dly",
+      "period": "2015/16–2025/26",
+      "location": "Sacajawea SNOTEL, 6,550 ft, 5.88 km from the Crosscut Nordic & Trail Center",
+      "monthlyCm": {
+        "1": 60.6,
+        "2": 93.0,
+        "3": 96.3,
+        "4": 75.1,
+        "11": 15.1,
+        "12": 34.0
+      },
+      "kind": "station"
+    }
+  },
+  "crystal-mountain": {
+    "snowfall": {
+      "label": "Crystal Mountain",
+      "source": "https://www.crystalmountainresort.com/media/mountain-stats-and-facts",
+      "location": "Crystal Mountain operator mountain facts",
+      "period": "2001–2022",
+      "annualCm": 883.92
     }
   },
   "crystal-ridge": {
@@ -902,6 +1174,51 @@
       "annualCm": 762
     }
   },
+  "devils-thumb-ranch": {
+    "snowfall": {
+      "label": "NOAA National Centers for Environmental Information",
+      "source": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00053116.csv",
+      "period": "1991–2020 reference period",
+      "location": "Fraser, CO weather station, 2,609.1 m, 3.54 km from the ranch Nordic Center",
+      "monthlyCm": {
+        "1": 62.7,
+        "2": 62.7,
+        "3": 49.3,
+        "4": 47.2,
+        "5": 7.6,
+        "6": 1.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 3.0,
+        "10": 24.1,
+        "11": 41.1,
+        "12": 64.8
+      },
+      "annualCm": 363.73,
+      "annualSource": {
+        "label": "NOAA National Centers for Environmental Information",
+        "source": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00053116.csv",
+        "period": "1991–2020 reference period",
+        "location": "Fraser, CO weather station, 2,609.1 m, 3.54 km from the ranch Nordic Center"
+      }
+    }
+  },
+  "discovery-ski-area": {
+    "snowfall": {
+      "label": "Discovery Ski Area",
+      "source": "https://www.skidiscovery.com/the-mountain/",
+      "location": "Operator published 215-inch annual average",
+      "annualCm": 546.1
+    }
+  },
+  "dodge-ridge": {
+    "snowfall": {
+      "label": "California Ski Industry Association",
+      "source": "https://skicalifornia.org/resorts/dodge-ridge",
+      "annualCm": 1016,
+      "location": "Dodge Ridge"
+    }
+  },
   "dry-hill-ski-area": {
     "snowfall": {
       "label": "NOAA National Centers for Environmental Information",
@@ -928,6 +1245,37 @@
         "period": "1991–2020 reference period",
         "location": "Watertown, NY weather station, 151.5 m, 5.56 km from the ski area"
       }
+    }
+  },
+  "dryden-ski-club-nordic": {
+    "snowfall": {
+      "label": "Dryden A station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06032119.dly",
+      "period": "1972/73–1977/78",
+      "location": "Dryden Airport, ON, 412.7 m, 8.1 km from the club chalet",
+      "monthlyCm": {
+        "1": 36.6,
+        "2": 29.2,
+        "3": 30.8,
+        "4": 14.3,
+        "11": 27.1,
+        "12": 27.9
+      }
+    },
+    "depth": {
+      "label": "Dryden A station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06032119.dly",
+      "period": "1993/94–2003/04",
+      "location": "Dryden Airport, ON, 412.7 m, 8.1 km from the club chalet",
+      "monthlyCm": {
+        "1": 29.8,
+        "2": 34.0,
+        "3": 24.6,
+        "4": 4.2,
+        "11": 6.8,
+        "12": 16.8
+      },
+      "kind": "station"
     }
   },
   "eaglecrest-ski-area": {
@@ -993,6 +1341,14 @@
         "11": 20.7,
         "12": 43.8
       }
+    }
+  },
+  "engstligenalp": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/engstligenalp",
+      "annualCm": 571.5,
+      "location": "Engstligenalp (station unspecified)"
     }
   },
   "fairmont-hot-springs": {
@@ -1077,6 +1433,14 @@
         "11": 23,
         "12": 46
       }
+    }
+  },
+  "gore-mountain": {
+    "snowfall": {
+      "label": "Gore Mountain",
+      "source": "https://goremountain.com/the-mountain/trail-maps/",
+      "annualCm": 317.5,
+      "period": "20-year average"
     }
   },
   "granby-ranch": {
@@ -1212,11 +1576,27 @@
       }
     }
   },
+  "greek-peak-mountain-resort": {
+    "snowfall": {
+      "label": "Greek Peak Mountain Resort",
+      "source": "https://www.indyskipass.com/our-resorts/greek-peak-mountain-resort",
+      "location": "Greek Peak Mountain Resort",
+      "annualCm": 309.88
+    }
+  },
   "gunstock-mountain-resort": {
     "snowfall": {
       "label": "Gunstock Mountain Resort",
       "source": "https://www.gunstock.com/about-us/resort-stats/",
       "annualCm": 304.8
+    }
+  },
+  "hafjell": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/hafjell",
+      "annualCm": 182.88,
+      "location": "Hafjell (station unspecified)"
     }
   },
   "hakuba-47": {
@@ -1393,6 +1773,37 @@
         "11": 7,
         "12": 46
       }
+    }
+  },
+  "hardwood-ski-and-bike": {
+    "snowfall": {
+      "label": "Shanty Bay station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06117684.dly",
+      "period": "1995/96–2005/06",
+      "location": "Shanty Bay, ON, 250 m, 13.6 km from the chalet and about 71 m lower",
+      "monthlyCm": {
+        "1": 69.4,
+        "2": 56.2,
+        "3": 39.1,
+        "4": 12.3,
+        "11": 46.8,
+        "12": 67.5
+      }
+    },
+    "depth": {
+      "label": "Shanty Bay station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06117684.dly",
+      "period": "2017/18–2025/26",
+      "location": "Shanty Bay, ON, 250 m, 13.6 km from the chalet and about 71 m lower",
+      "monthlyCm": {
+        "1": 19.8,
+        "2": 30.2,
+        "3": 13.6,
+        "4": 0.5,
+        "11": 2.4,
+        "12": 10.5
+      },
+      "kind": "station"
     }
   },
   "heavenly": {
@@ -1746,11 +2157,50 @@
       }
     }
   },
+  "kenora-nordic-biathlon-club": {
+    "snowfall": {
+      "label": "Kenora A station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06034075.dly",
+      "period": "1993/94–2000/01",
+      "location": "Kenora Airport, ON, 409.7 m, 3.5 km from the Nordic entrance",
+      "monthlyCm": {
+        "1": 26.6,
+        "2": 16.4,
+        "3": 16.4,
+        "4": 22.7,
+        "11": 34.4,
+        "12": 29.8
+      }
+    },
+    "depth": {
+      "label": "Kenora A station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN06034075.dly",
+      "period": "2001/02–2011/12",
+      "location": "Kenora Airport, ON, 409.7 m, 3.5 km from the Nordic entrance",
+      "monthlyCm": {
+        "1": 27.9,
+        "2": 32.7,
+        "3": 23.8,
+        "4": 2.9,
+        "11": 4.4,
+        "12": 16.8
+      },
+      "kind": "station"
+    }
+  },
   "keystone-resort": {
     "snowfall": {
       "label": "Keystone Resort",
       "source": "https://www.keystoneresort.com/the-mountain/about-the-mountain/mountain-info",
       "annualCm": 596.9
+    }
+  },
+  "kicking-horse": {
+    "snowfall": {
+      "label": "Kicking Horse Mountain Resort",
+      "source": "https://kickinghorseresort.com/discover-kickinghorse/mountain-stats/",
+      "location": "Kicking Horse summit snow stations at 2,450 m",
+      "annualCm": 750
     }
   },
   "killington": {
@@ -1781,6 +2231,14 @@
       "label": "Kirkwood Mountain Resort",
       "source": "https://www.kirkwood.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "annualCm": 899.16
+    }
+  },
+  "kvitfjell": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/kvitfjell",
+      "annualCm": 238.76,
+      "location": "Kvitfjell (station unspecified)"
     }
   },
   "lake-louise": {
@@ -1846,6 +2304,31 @@
         "label": "Le Massif de Charlevoix",
         "source": "https://www.lemassif.com/en/activities-events/charlevoix-attractions/charlevoix-ski"
       }
+    }
+  },
+  "lech-am-arlberg": {
+    "snowfall": {
+      "label": "Lech Zürs Tourismus and Günther Aigner",
+      "source": "https://www.lechzuers.com/en/presse/der-arlberg-ist-oesterreichs-schneereichste-skiregion",
+      "annualCm": 730,
+      "period": "1996/97–2025/26",
+      "location": "Lech am Arlberg measurement series"
+    }
+  },
+  "leukerbad-torrent-ski-resort-gemmi-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/leukerbad-torrent-ski-resort-gemmi-resort",
+      "annualCm": 317.5,
+      "location": "Leukerbad Torrent and Gemmi pass profile (station unspecified)"
+    }
+  },
+  "levi-ski-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/levi-finland",
+      "annualCm": 127.0,
+      "location": "Levi Ski Resort (station unspecified)"
     }
   },
   "little-ski-hill": {
@@ -1936,6 +2419,14 @@
       "annualCm": 762
     }
   },
+  "loup-loup-ski-bowl": {
+    "snowfall": {
+      "label": "Loup Loup Ski Bowl",
+      "source": "https://www.indyskipass.com/our-resorts/loup-loup-ski-bowl",
+      "location": "Loup Loup Ski Bowl",
+      "annualCm": 218.44
+    }
+  },
   "loveland-ski-area": {
     "depth": {
       "label": "USDA Natural Resources Conservation Service",
@@ -1963,6 +2454,15 @@
       "label": "Lutsen Mountains",
       "source": "https://www.lutsen.com/mountain-info/trail-map-mountain-stats",
       "annualCm": 304.8
+    }
+  },
+  "madonna-di-campiglio": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=83",
+      "location": "Grostè (41GR), 2,400 m in the published series",
+      "period": "2009/10–2014/15",
+      "annualCm": 595
     }
   },
   "magic-mountain-idaho": {
@@ -2038,6 +2538,14 @@
       }
     }
   },
+  "mala-upa": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/mala-upa",
+      "annualCm": 66.0,
+      "location": "Malá Úpa (station unspecified)"
+    }
+  },
   "mammoth-mountain": {
     "snowfall": {
       "label": "Mammoth Mountain",
@@ -2058,11 +2566,35 @@
       "location": "Main Lodge at Mammoth Mountain"
     }
   },
+  "manning-park-xc": {
+    "snowfall": {
+      "label": "Allison Pass station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN01110350.dly",
+      "period": "1962/63–1969/70",
+      "location": "Allison Pass, BC, 1,341.1 m, 8.5 km from the Nordic Centre and about 137 m higher",
+      "monthlyCm": {
+        "1": 258.9,
+        "2": 118.5,
+        "3": 101.4,
+        "4": 83.5,
+        "11": 124.0,
+        "12": 192.5
+      }
+    }
+  },
   "marble-mountain": {
     "snowfall": {
       "label": "Marble Mountain",
       "source": "https://skimarble.com/mountain-stats/",
       "annualCm": 500
+    }
+  },
+  "marmot-basin": {
+    "snowfall": {
+      "label": "Marmot Basin",
+      "source": "https://www.skimarmot.com/mountain/mountain-stats/",
+      "location": "Operator mountain-wide average, published as over 440 cm",
+      "annualCm": 440
     }
   },
   "marquette-mountain": {
@@ -2089,11 +2621,36 @@
       }
     }
   },
+  "middlebury-snowbowl": {
+    "snowfall": {
+      "label": "Middlebury Snowbowl",
+      "source": "https://www.indyskipass.com/our-resorts/middlebury-snowbowl",
+      "location": "Middlebury Snowbowl downhill",
+      "annualCm": 508
+    }
+  },
+  "mission-ridge": {
+    "snowfall": {
+      "label": "Mission Ridge Ski & Board Resort",
+      "source": "https://www.missionridge.com/about/",
+      "location": "Operator 200-inch average on the east side of the Cascade crest",
+      "annualCm": 508
+    }
+  },
   "monarch-mountain": {
     "snowfall": {
       "label": "Monarch Mountain",
       "source": "https://skimonarch.com/hours-stats/",
       "annualCm": 889
+    }
+  },
+  "mont-orford": {
+    "snowfall": {
+      "label": "Mont Orford",
+      "source": "https://montorford.com/en-ca/winter/technical-sheet/",
+      "location": "Mont-Orford ski area",
+      "period": "2021/22–2025/26, mean of five operator season totals",
+      "annualCm": 441.6
     }
   },
   "mont-rigaud": {
@@ -2116,6 +2673,14 @@
         "11": 11.3,
         "12": 44.5
       }
+    }
+  },
+  "mont-sainte-anne": {
+    "snowfall": {
+      "label": "Mont-Sainte-Anne",
+      "source": "https://mont-sainte-anne.com/en/mont-sainte-anne-mountain-statistics/",
+      "location": "Mont-Sainte-Anne downhill mountain",
+      "annualCm": 530
     }
   },
   "mont-sutton": {
@@ -2145,6 +2710,22 @@
         "period": "2021/22–2025/26"
       },
       "annualCm": 523.8
+    }
+  },
+  "montana-snowbowl": {
+    "snowfall": {
+      "label": "Montana Snowbowl",
+      "source": "https://montanasnowbowl.com/trailmap.html",
+      "location": "Operator 300-inch annual average",
+      "annualCm": 762
+    }
+  },
+  "mount-bohemia": {
+    "snowfall": {
+      "label": "Mount Bohemia",
+      "source": "https://www.visitkeweenaw.com/outdoors/winter-activities/mount-bohemia/",
+      "location": "Mount Bohemia ski terrain",
+      "annualCm": 693.42
     }
   },
   "mount-racey-ski-resort": {
@@ -2280,6 +2861,14 @@
       }
     }
   },
+  "mt-hood-meadows": {
+    "snowfall": {
+      "label": "Mt. Hood Meadows",
+      "source": "https://www.skihood.com/explore/trail-maps",
+      "location": "Operator mountain-wide 430-inch annual average",
+      "annualCm": 1092.2
+    }
+  },
   "mt-hood-skibowl": {
     "depth": {
       "label": "NOAA National Centers for Environmental Information",
@@ -2320,6 +2909,13 @@
         "label": "Mt. Hood Skibowl",
         "source": "https://skibowl.com/about-winter/stats/"
       }
+    }
+  },
+  "mt-hutt": {
+    "snowfall": {
+      "label": "NZSki Mt Hutt winter media kit",
+      "source": "https://www.mthutt.co.nz/media/5271/001711-nzski-2021-winter-media-kits-mt-hutt.pdf#page=4",
+      "annualCm": 400
     }
   },
   "mt-la-crosse": {
@@ -2378,6 +2974,14 @@
       "annualCm": 889
     }
   },
+  "mt-seymour": {
+    "snowfall": {
+      "label": "Mt Seymour",
+      "source": "https://mtseymour.ca/the-mountain/trail-map",
+      "location": "Mt Seymour ski area",
+      "annualCm": 1000
+    }
+  },
   "mt-shasta-ski-park": {
     "snowfall": {
       "label": "Mt. Shasta Ski Park",
@@ -2392,11 +2996,103 @@
       "annualCm": 1500
     }
   },
+  "murray-ridge-ski-area": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/murray-ridge-ski-area",
+      "annualCm": 299.7,
+      "location": "Murray Ridge Ski Area"
+    }
+  },
+  "myoko-suginohara-ski-resort": {
+    "snowfall": {
+      "label": "Myoko Suginohara Ski Resort",
+      "source": "https://www.ikonpass.com/en/destinations/myoko-suginohara-ski-resort",
+      "location": "Myoko Suginohara ski area, issuer’s published resort average",
+      "annualCm": 1340
+    }
+  },
   "nakiska-ski-area": {
     "snowfall": {
       "label": "Nakiska Ski Area",
       "source": "https://skinakiska.com/discover-nakiska/mountain-stats/",
       "annualCm": 250
+    }
+  },
+  "nayoro-piyashiri-ski-resort": {
+    "snowfall": {
+      "label": "Japan Meteorological Agency",
+      "source": "https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?block_no=0008&prec_no=12&view=p1",
+      "period": "1991–2020",
+      "location": "Nayoro weather station, 89 m, 5.88 km from the ski base",
+      "annualCm": 829,
+      "monthlyCm": {
+        "1": 186,
+        "2": 147,
+        "3": 128,
+        "4": 33,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 3,
+        "11": 104,
+        "12": 225
+      }
+    },
+    "depth": {
+      "label": "Japan Meteorological Agency",
+      "source": "https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?block_no=0008&prec_no=12&view=p1",
+      "period": "1991–2020",
+      "location": "Nayoro weather station, 89 m, 5.88 km from the ski base",
+      "kind": "monthly-peak",
+      "monthlyCm": {
+        "1": 93,
+        "2": 105,
+        "3": 103,
+        "4": 58,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 2,
+        "11": 33,
+        "12": 71
+      }
+    }
+  },
+  "nickel-plate-cross-country-ski-club": {
+    "snowfall": {
+      "label": "Hedley Nickel Plate Mine station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN01123390.dly",
+      "period": "1942/43–1952/53",
+      "location": "Hedley Nickel Plate Mine, 1,651 m, 5.2 km from the Nordic Daylodge",
+      "monthlyCm": {
+        "1": 58.3,
+        "2": 59.3,
+        "3": 44.4,
+        "4": 46.8,
+        "11": 44.3,
+        "12": 61.9
+      }
+    }
+  },
+  "niseko-united": {
+    "snowfall": {
+      "label": "Niseko United",
+      "source": "https://www.niseko.ne.jp/en/news/how-much-snow-fell-in-niseko-2019-20-winter/",
+      "location": "Operator typical winter snowfall at mid-mountain",
+      "annualCm": 1500
+    }
+  },
+  "norefjell-ski-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/norefjell-ski-resort",
+      "annualCm": 180.34,
+      "location": "Norefjell Ski Resort (station unspecified)"
     }
   },
   "north-cascade-heli": {
@@ -2459,6 +3155,14 @@
         "11": 0.5,
         "12": 3.5
       }
+    }
+  },
+  "okemo-mountain-resort": {
+    "snowfall": {
+      "label": "Vail Resorts",
+      "source": "https://news.vailresorts.com/okemo-mountain-tip-sheet",
+      "annualCm": 508,
+      "location": "Okemo Mountain Resort"
     }
   },
   "okunakayama-kogen": {
@@ -2536,6 +3240,15 @@
       }
     }
   },
+  "paganella-ski": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=81",
+      "location": "Paganella snow station (40PA)",
+      "period": "2005/06–2014/15",
+      "annualCm": 275
+    }
+  },
   "palisades-tahoe": {
     "snowfall": {
       "label": "Palisades Tahoe",
@@ -2592,6 +3305,23 @@
         "source": "https://www.indyskipass.com/our-resorts/pebble-creek-ski-area",
         "location": "Pebble Creek ski area average, 225 inches"
       }
+    }
+  },
+  "pejo-3000": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=19",
+      "location": "Pejo Tarlenta (1PEI)",
+      "period": "1981/82–2014/15",
+      "annualCm": 304
+    }
+  },
+  "phoenix-mountain": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/phoenix-mountain",
+      "annualCm": 114.3,
+      "location": "Phoenix Mountain Ski Area"
     }
   },
   "pico-mountain": {
@@ -2652,6 +3382,15 @@
       "annualCm": 1270
     }
   },
+  "pontedilegno-tonale": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=61",
+      "location": "Passo Tonale Scuola PAT (25TO), 1,880 m",
+      "period": "1985/86–2014/15",
+      "annualCm": 591
+    }
+  },
   "powder-king-mountain-resort": {
     "snowfall": {
       "label": "Powder King Mountain Resort",
@@ -2709,6 +3448,22 @@
       "label": "Colorado Ski Country USA",
       "source": "https://www.coloradoski.com/resorts/purgatory-resort/",
       "annualCm": 660.4
+    }
+  },
+  "pyha-ski-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/pyha-ski-resort",
+      "annualCm": 50.8,
+      "location": "Pyhä Ski Resort (station unspecified)"
+    }
+  },
+  "ragged-mountain-resort": {
+    "snowfall": {
+      "label": "Ragged Mountain Resort",
+      "source": "https://www.indyskipass.com/our-resorts/ragged-mountain",
+      "location": "Ragged Mountain Resort",
+      "annualCm": 266.7
     }
   },
   "rangeley-lakes-trail-center": {
@@ -2776,6 +3531,45 @@
       "annualCm": 543.56
     }
   },
+  "revelstoke": {
+    "snowfall": {
+      "label": "Revelstoke Mountain Resort",
+      "source": "https://www.revelstokemountainresort.com/mountain/mountain-stats/",
+      "location": "Operator resort-wide snowfall statistic",
+      "annualCm": 1050
+    }
+  },
+  "riksgransen": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/riksgransen",
+      "annualCm": 104.14,
+      "location": "Riksgränsen (station unspecified)"
+    },
+    "depth": {
+      "label": "Swedish Meteorological and Hydrological Institute (SMHI)",
+      "source": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8/station/188850/period/corrected-archive/data.csv",
+      "period": "2021/22–2025/26",
+      "location": "Katterjåkk A weather station, 514 m, about 2.2 km east of Riksgränsen",
+      "kind": "station",
+      "monthlyCm": {
+        "1": 90.7,
+        "2": 114.7,
+        "3": 138.5,
+        "4": 144.3,
+        "11": 28.8,
+        "12": 61.9
+      }
+    }
+  },
+  "ruka-ski-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/ruka-ski-resort",
+      "annualCm": 101.6,
+      "location": "Ruka Ski Resort (station unspecified)"
+    }
+  },
   "rusutsu-resort": {
     "snowfall": {
       "label": "Rusutsu Resort",
@@ -2788,6 +3582,23 @@
       "label": "Saddleback",
       "source": "https://www.saddlebackmaine.com/the-stats/",
       "annualCm": 571.5
+    }
+  },
+  "san-martino-rolle-pass": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=71",
+      "location": "Passo Rolle (31RO)",
+      "period": "1994/95–2014/15",
+      "annualCm": 407
+    }
+  },
+  "sasquatch-mountain-resort": {
+    "snowfall": {
+      "label": "Sasquatch Mountain Resort",
+      "source": "https://www.indyskipass.com/our-resorts/sasquatch-mountain-resort",
+      "location": "Sasquatch Mountain Resort",
+      "annualCm": 467.36
     }
   },
   "schweitzer-mountain-resort": {
@@ -2856,6 +3667,14 @@
       }
     }
   },
+  "shames-mountain": {
+    "snowfall": {
+      "label": "Shames Mountain",
+      "source": "https://www.indyskipass.com/our-resorts/shames-mountain",
+      "location": "Shames Mountain ski area",
+      "annualCm": 1219.2
+    }
+  },
   "shawnee-mountain-ski-area": {
     "snowfall": {
       "label": "Shawnee Mountain Ski Area",
@@ -2898,6 +3717,14 @@
       "period": "Operator lists more than 400 inches annually. Calendar years are unpublished.",
       "location": "Silverton Mountain",
       "annualCm": 1016
+    }
+  },
+  "sipapu-ski-summer-resort": {
+    "snowfall": {
+      "label": "Sipapu Ski & Summer Resort",
+      "source": "https://www.sipapu.ski/mountain-information/",
+      "location": "Sipapu downhill resort",
+      "annualCm": 469.9
     }
   },
   "ski-apache": {
@@ -3023,6 +3850,14 @@
       }
     }
   },
+  "snow-valley-mountain-resort": {
+    "snowfall": {
+      "label": "Snow Valley Mountain Resort",
+      "source": "https://skicalifornia.org/resorts/snow-valley-mountain-resort",
+      "location": "Snow Valley Mountain Resort",
+      "annualCm": 317.5
+    }
+  },
   "snowbasin-resort": {
     "snowfall": {
       "label": "Ski Utah",
@@ -3058,6 +3893,22 @@
       "label": "Colorado Ski Country USA",
       "source": "https://www.coloradoski.com/resorts/snowmass/",
       "annualCm": 762
+    }
+  },
+  "snowriver-mountain-resort-black-river-basin": {
+    "snowfall": {
+      "label": "Snowriver Mountain Resort",
+      "source": "https://www.snowriver.com/discover/winter-at-snowriver",
+      "annualCm": 518.16,
+      "location": "Shared Snowriver resort estimate for both mountains (station unspecified)"
+    }
+  },
+  "snowriver-mountain-resort-jackson-creek-summit": {
+    "snowfall": {
+      "label": "Snowriver Mountain Resort",
+      "source": "https://www.snowriver.com/discover/winter-at-snowriver",
+      "annualCm": 518.16,
+      "location": "Shared Snowriver resort estimate for both mountains (station unspecified)"
     }
   },
   "snowy-range-ski-area": {
@@ -3111,6 +3962,22 @@
       }
     }
   },
+  "sovereign-lake-nordic-club": {
+    "depth": {
+      "label": "BC River Forecast Centre manual snow survey",
+      "source": "https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_archive.csv",
+      "period": "1991–2020 available surveys near the first of each month. January 9, February 26, March 25, April 24, May 27.",
+      "location": "Silver Star Mountain snow course 2F10, 1,840 m, approximately 3 km east of Sovereign Lake Day Lodge near the higher trails",
+      "kind": "survey",
+      "monthlyCm": {
+        "1": 135.9,
+        "2": 159.7,
+        "3": 177.6,
+        "4": 197.9,
+        "5": 181.0
+      }
+    }
+  },
   "steamboat-ski-resort": {
     "snowfall": {
       "label": "Colorado Ski Country USA",
@@ -3140,11 +4007,27 @@
       "annualCm": 1168.4
     }
   },
+  "stoten-i-salen": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/stoten-i-salen",
+      "annualCm": 203.2,
+      "location": "Stöten i Sälen (station unspecified)"
+    }
+  },
   "stowe": {
     "snowfall": {
       "label": "Stowe Mountain Resort",
       "source": "https://www.stowe.com/the-mountain/about-the-mountain/mountain-info.aspx",
       "annualCm": 797.56
+    }
+  },
+  "stranda-ski-resort": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/stranda-ski-resort",
+      "annualCm": 711.2,
+      "location": "Stranda Ski Resort (station unspecified)"
     }
   },
   "stratton-mountain-resort": {
@@ -3219,6 +4102,14 @@
       "annualCm": 600
     }
   },
+  "sun-valley-bald-mountain": {
+    "snowfall": {
+      "label": "Visit Sun Valley",
+      "source": "https://visitsunvalley.com/to-do/sun-valley-resort/",
+      "annualCm": 508,
+      "location": "Bald Mountain"
+    }
+  },
   "sundance-mountain-resort": {
     "snowfall": {
       "label": "Ski Utah",
@@ -3263,6 +4154,11 @@
     }
   },
   "taos-ski-valley": {
+    "snowfall": {
+      "label": "Taos Ski Valley",
+      "source": "https://www.skitaos.com/blog/2019/taos-snowsports-school",
+      "annualCm": 762
+    },
     "depth": {
       "label": "USDA Natural Resources Conservation Service",
       "source": "https://wcc.sc.egov.usda.gov/nwcc/site?network=SNTL&sitenum=1168&state=NM",
@@ -3349,6 +4245,13 @@
       }
     }
   },
+  "the-remarkables": {
+    "snowfall": {
+      "label": "NZSki The Remarkables winter media kit",
+      "source": "https://www.theremarkables.co.nz/media/5863/the-remarkables-media-kit-2024.pdf#page=4",
+      "annualCm": 367
+    }
+  },
   "timberline-lodge-ski-area": {
     "depth": {
       "label": "USDA Natural Resources Conservation Service",
@@ -3393,11 +4296,26 @@
       }
     }
   },
+  "tremblant": {
+    "snowfall": {
+      "label": "Tremblant",
+      "source": "https://blogue.tremblant.ca/tremblant-ski-season-opening/",
+      "annualCm": 400
+    }
+  },
   "trollhaugen-ski-area": {
     "snowfall": {
       "label": "Trollhaugen Ski Area",
       "source": "https://trollhaugen.com/snow-report/",
       "annualCm": 127
+    }
+  },
+  "tschiertschen-chur": {
+    "snowfall": {
+      "label": "Indy Pass resort profile",
+      "source": "https://www.indyskipass.com/our-resorts/tschiertschen-chur",
+      "annualCm": 221.0,
+      "location": "Tschiertschen - Chur (station unspecified)"
     }
   },
   "vail-mountain": {
@@ -3420,6 +4338,32 @@
         "11": 25.1,
         "12": 56.3
       }
+    }
+  },
+  "val-di-fassa-carezza": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=47",
+      "location": "Pozza di Fassa (14PO), 1,385 m",
+      "period": "1981/82–2014/15",
+      "annualCm": 137
+    }
+  },
+  "val-di-fiemme-obereggen": {
+    "snowfall": {
+      "label": "Meteotrentino, Quaderno di nivologia 32",
+      "source": "https://www.meteotrentino.it/wp-content/uploads/2025/07/Quaderno_32.pdf#page=35",
+      "location": "Pampeago (10PM), 1,760 m",
+      "period": "1981/82–2014/15",
+      "annualCm": 256
+    }
+  },
+  "waterville-valley-resort": {
+    "snowfall": {
+      "label": "Waterville Valley Resort",
+      "source": "https://www.indyskipass.com/our-resorts/waterville-valley-resort",
+      "location": "Waterville Valley alpine ski area",
+      "annualCm": 317.5
     }
   },
   "welch-village": {
@@ -3476,12 +4420,46 @@
       }
     }
   },
+  "white-pass-ski-area": {
+    "snowfall": {
+      "label": "White Pass Ski Area",
+      "source": "https://www.indyskipass.com/our-resorts/white-pass",
+      "location": "White Pass ski-area issuer profile",
+      "period": "Published average 415 in; averaging period and instrument location are unspecified",
+      "annualCm": 1054.1
+    }
+  },
+  "whitecap-mountains-resort": {
+    "snowfall": {
+      "label": "Whitecap Mountains Resort",
+      "source": "https://whitecapresort.com/winter/trail-map-snow-report",
+      "location": "Whitecap Mountains Resort",
+      "annualCm": 508
+    }
+  },
+  "whiteface": {
+    "snowfall": {
+      "label": "Whiteface Mountain",
+      "source": "https://whiteface.com/mountain/mountain-stats/",
+      "location": "Whiteface Mountain",
+      "period": "2016/17–2025/26",
+      "annualCm": 494.54
+    }
+  },
+  "whitefish-mountain-resort": {
+    "snowfall": {
+      "label": "Whitefish Mountain Resort",
+      "source": "https://skiwhitefish.com/WMREventGuide.pdf",
+      "location": "Operator resort-wide snowfall statistic",
+      "annualCm": 762
+    }
+  },
   "whitehorse-nordic-centre": {
     "snowfall": {
       "label": "Environment and Climate Change Canada",
-      "source": "https://climate.weather.gc.ca/climate_normals/index_e.html",
-      "period": "1991–2020 reference period",
-      "location": "Whitehorse, YT composite weather station, 706.2–707 m, within 3.2 km of the ski area",
+      "source": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?climate_id=2101300&dispBack=0&lstProvince=&searchType=stnProv&txtCentralLatMin=0&txtCentralLatSec=0&txtCentralLongMin=0&txtCentralLongSec=0",
+      "period": "1991–2020 reference period. Whitehorse A snowfall observations span 1991–2012.",
+      "location": "Whitehorse A climate station, 706.2 m, 2.9 km from the Nordic Chalet",
       "annualCm": 147.6,
       "monthlyCm": {
         "1": 28.8,
@@ -3500,9 +4478,9 @@
     },
     "depth": {
       "label": "Environment and Climate Change Canada",
-      "source": "https://climate.weather.gc.ca/climate_normals/index_e.html?e=1",
+      "source": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?climate_id=2101300&dispBack=0&lstProvince=&searchType=stnProv&txtCentralLatMin=0&txtCentralLatSec=0&txtCentralLongMin=0&txtCentralLongSec=0",
       "period": "1991–2020 climate normals",
-      "location": "Whitehorse weather station, 707 m, within 3.22 km of the ski area",
+      "location": "Whitehorse A and Whitehorse Auto stations, 706.2–707 m, 0.3–2.9 km from the Nordic Chalet",
       "monthlyCm": {
         "1": 23.0,
         "2": 27.0,
@@ -3513,6 +4491,14 @@
         "12": 17.0
       },
       "kind": "station"
+    }
+  },
+  "whitewater-mountain-resort": {
+    "snowfall": {
+      "label": "Whitewater Mountain Resort",
+      "source": "https://whitewatermountainresort.com/faq/",
+      "location": "Operator resort-wide snowfall statistic",
+      "annualCm": 1200
     }
   },
   "wildcat-mountain": {
@@ -3537,6 +4523,37 @@
       "label": "Willamette Pass",
       "source": "https://www.willamettepass.ski/",
       "annualCm": 1092.2
+    }
+  },
+  "williams-lake-cross-country-ski-club": {
+    "snowfall": {
+      "label": "Williams Lake Airport station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN01098940.dly",
+      "period": "1984/85–1988/89",
+      "location": "Williams Lake Airport, 939.7 m, 8.35 km from the Bull Mountain Day Lodge",
+      "monthlyCm": {
+        "1": 18.0,
+        "2": 31.8,
+        "3": 10.9,
+        "4": 16.5,
+        "11": 29.6,
+        "12": 40.8
+      }
+    },
+    "depth": {
+      "label": "Williams Lake Airport station",
+      "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/CAN01098940.dly",
+      "period": "2001/02–2011/12",
+      "location": "Williams Lake Airport, 939.7 m, 8.35 km from the Bull Mountain Day Lodge",
+      "monthlyCm": {
+        "1": 27.4,
+        "2": 32.3,
+        "3": 20.9,
+        "4": 1.5,
+        "11": 4.5,
+        "12": 20.0
+      },
+      "kind": "station"
     }
   },
   "winter-park-resort": {
@@ -3643,265 +4660,13 @@
       }
     }
   },
-  "kicking-horse": {
+  "zuers-am-arlberg": {
     "snowfall": {
-      "label": "Kicking Horse Mountain Resort",
-      "source": "https://kickinghorseresort.com/discover-kickinghorse/mountain-stats/",
-      "location": "Kicking Horse summit snow stations at 2,450 m",
-      "annualCm": 750
-    }
-  },
-  "whitewater-mountain-resort": {
-    "snowfall": {
-      "label": "Whitewater Mountain Resort",
-      "source": "https://whitewatermountainresort.com/faq/",
-      "location": "Operator resort-wide snowfall statistic",
-      "annualCm": 1200
-    }
-  },
-  "revelstoke": {
-    "snowfall": {
-      "label": "Revelstoke Mountain Resort",
-      "source": "https://www.revelstokemountainresort.com/mountain/mountain-stats/",
-      "location": "Operator resort-wide snowfall statistic",
-      "annualCm": 1050
-    }
-  },
-  "whitefish-mountain-resort": {
-    "snowfall": {
-      "label": "Whitefish Mountain Resort",
-      "source": "https://skiwhitefish.com/WMREventGuide.pdf",
-      "location": "Operator resort-wide snowfall statistic",
-      "annualCm": 762
-    }
-  },
-  "crystal-mountain": {
-    "snowfall": {
-      "label": "Crystal Mountain",
-      "source": "https://www.crystalmountainresort.com/media/mountain-stats-and-facts",
-      "location": "Crystal Mountain operator mountain facts",
-      "period": "2001–2022",
-      "annualCm": 883.92
-    }
-  },
-  "49-north-mountain-resort": {
-    "snowfall": {
-      "label": "49° North Mountain Resort",
-      "source": "https://www.ski49n.com/mountain-info/trail-map-stats",
-      "location": "Operator resort annual average of 301 inches",
-      "annualCm": 764.54
-    }
-  },
-  "discovery-ski-area": {
-    "snowfall": {
-      "label": "Discovery Ski Area",
-      "source": "https://www.skidiscovery.com/the-mountain/",
-      "location": "Operator published 215-inch annual average",
-      "annualCm": 546.1
-    }
-  },
-  "mt-hood-meadows": {
-    "snowfall": {
-      "label": "Mt. Hood Meadows",
-      "source": "https://www.skihood.com/explore/trail-maps",
-      "location": "Operator mountain-wide 430-inch annual average",
-      "annualCm": 1092.2
-    }
-  },
-  "mission-ridge": {
-    "snowfall": {
-      "label": "Mission Ridge Ski & Board Resort",
-      "source": "https://www.missionridge.com/about/",
-      "location": "Operator 200-inch average on the east side of the Cascade crest",
-      "annualCm": 508
-    }
-  },
-  "montana-snowbowl": {
-    "snowfall": {
-      "label": "Montana Snowbowl",
-      "source": "https://montanasnowbowl.com/trailmap.html",
-      "location": "Operator 300-inch annual average",
-      "annualCm": 762
-    }
-  },
-  "niseko-united": {
-    "snowfall": {
-      "label": "Niseko United",
-      "source": "https://www.niseko.ne.jp/en/news/how-much-snow-fell-in-niseko-2019-20-winter/",
-      "location": "Operator typical winter snowfall at mid-mountain",
-      "annualCm": 1500
-    }
-  },
-  "marmot-basin": {
-    "snowfall": {
-      "label": "Marmot Basin",
-      "source": "https://www.skimarmot.com/mountain/mountain-stats/",
-      "location": "Operator mountain-wide average, published as over 440 cm",
-      "annualCm": 440
-    }
-  },
-  "bear-valley-mountain-resort": {
-    "snowfall": {
-      "label": "Bear Valley Mountain Resort",
-      "source": "https://skicalifornia.org/resorts/bear-valley-mountain-resort",
-      "location": "Ski California resort profile",
-      "period": "Published average 346 in; period and measurement elevation unlisted",
-      "annualCm": 878.84
-    }
-  },
-  "white-pass-ski-area": {
-    "snowfall": {
-      "label": "White Pass Ski Area",
-      "source": "https://www.indyskipass.com/our-resorts/white-pass",
-      "location": "White Pass ski-area issuer profile",
-      "period": "Published average 415 in; averaging period and instrument location are unspecified",
-      "annualCm": 1054.1
-    }
-  },
-  "mount-bohemia": {
-    "snowfall": {
-      "label": "Mount Bohemia",
-      "source": "https://www.visitkeweenaw.com/outdoors/winter-activities/mount-bohemia/",
-      "location": "Mount Bohemia ski terrain",
-      "annualCm": 693.42
-    }
-  },
-  "mont-sainte-anne": {
-    "snowfall": {
-      "label": "Mont-Sainte-Anne",
-      "source": "https://mont-sainte-anne.com/en/mont-sainte-anne-mountain-statistics/",
-      "location": "Mont-Sainte-Anne downhill mountain",
-      "annualCm": 530
-    }
-  },
-  "blue-knob-all-season-resort": {
-    "snowfall": {
-      "label": "Blue Knob All Season Resort",
-      "source": "https://www.indyskipass.com/our-resorts/blue-knob-all-season-resort",
-      "location": "Blue Knob ski area",
-      "annualCm": 314.96
-    }
-  },
-  "loup-loup-ski-bowl": {
-    "snowfall": {
-      "label": "Loup Loup Ski Bowl",
-      "source": "https://www.indyskipass.com/our-resorts/loup-loup-ski-bowl",
-      "location": "Loup Loup Ski Bowl",
-      "annualCm": 218.44
-    }
-  },
-  "whitecap-mountains-resort": {
-    "snowfall": {
-      "label": "Whitecap Mountains Resort",
-      "source": "https://whitecapresort.com/winter/trail-map-snow-report",
-      "location": "Whitecap Mountains Resort",
-      "annualCm": 508
-    }
-  },
-  "whiteface": {
-    "snowfall": {
-      "label": "Whiteface Mountain",
-      "source": "https://whiteface.com/mountain/mountain-stats/",
-      "location": "Whiteface Mountain",
-      "period": "2016/17–2025/26",
-      "annualCm": 494.54
-    }
-  },
-  "waterville-valley-resort": {
-    "snowfall": {
-      "label": "Waterville Valley Resort",
-      "source": "https://www.indyskipass.com/our-resorts/waterville-valley-resort",
-      "location": "Waterville Valley alpine ski area",
-      "annualCm": 317.5
-    }
-  },
-  "big-powderhorn": {
-    "snowfall": {
-      "label": "Big Powderhorn",
-      "source": "https://bigpowderhorn.net/trail-map/",
-      "location": "Big Powderhorn Mountain, approximate natural seasonal snowfall",
-      "annualCm": 508
-    }
-  },
-  "shames-mountain": {
-    "snowfall": {
-      "label": "Shames Mountain",
-      "source": "https://www.indyskipass.com/our-resorts/shames-mountain",
-      "location": "Shames Mountain ski area",
-      "annualCm": 1219.2
-    }
-  },
-  "ragged-mountain-resort": {
-    "snowfall": {
-      "label": "Ragged Mountain Resort",
-      "source": "https://www.indyskipass.com/our-resorts/ragged-mountain",
-      "location": "Ragged Mountain Resort",
-      "annualCm": 266.7
-    }
-  },
-  "mont-orford": {
-    "snowfall": {
-      "label": "Mont Orford",
-      "source": "https://montorford.com/en-ca/winter/technical-sheet/",
-      "location": "Mont-Orford ski area",
-      "period": "2021/22–2025/26, mean of five operator season totals",
-      "annualCm": 441.6
-    }
-  },
-  "snow-valley-mountain-resort": {
-    "snowfall": {
-      "label": "Snow Valley Mountain Resort",
-      "source": "https://skicalifornia.org/resorts/snow-valley-mountain-resort",
-      "location": "Snow Valley Mountain Resort",
-      "annualCm": 317.5
-    }
-  },
-  "myoko-suginohara-ski-resort": {
-    "snowfall": {
-      "label": "Myoko Suginohara Ski Resort",
-      "source": "https://www.ikonpass.com/en/destinations/myoko-suginohara-ski-resort",
-      "location": "Myoko Suginohara ski area, issuer’s published resort average",
-      "annualCm": 1340
-    }
-  },
-  "greek-peak-mountain-resort": {
-    "snowfall": {
-      "label": "Greek Peak Mountain Resort",
-      "source": "https://www.indyskipass.com/our-resorts/greek-peak-mountain-resort",
-      "location": "Greek Peak Mountain Resort",
-      "annualCm": 309.88
-    }
-  },
-  "sipapu-ski-summer-resort": {
-    "snowfall": {
-      "label": "Sipapu Ski & Summer Resort",
-      "source": "https://www.sipapu.ski/mountain-information/",
-      "location": "Sipapu downhill resort",
-      "annualCm": 469.9
-    }
-  },
-  "sasquatch-mountain-resort": {
-    "snowfall": {
-      "label": "Sasquatch Mountain Resort",
-      "source": "https://www.indyskipass.com/our-resorts/sasquatch-mountain-resort",
-      "location": "Sasquatch Mountain Resort",
-      "annualCm": 467.36
-    }
-  },
-  "middlebury-snowbowl": {
-    "snowfall": {
-      "label": "Middlebury Snowbowl",
-      "source": "https://www.indyskipass.com/our-resorts/middlebury-snowbowl",
-      "location": "Middlebury Snowbowl downhill",
-      "annualCm": 508
-    }
-  },
-  "mt-seymour": {
-    "snowfall": {
-      "label": "Mt Seymour",
-      "source": "https://mtseymour.ca/the-mountain/trail-map",
-      "location": "Mt Seymour ski area",
-      "annualCm": 1000
+      "label": "Lech Zürs Tourismus and Günther Aigner",
+      "source": "https://www.lechzuers.com/en/presse/der-arlberg-ist-oesterreichs-schneereichste-skiregion",
+      "annualCm": 924,
+      "period": "1996/97–2025/26",
+      "location": "Zürs am Arlberg measurement station, 1,707 m"
     }
   }
 }

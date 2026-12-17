@@ -33,7 +33,7 @@ export function ProjectsNavigation({ pathname, active }: { pathname: string; act
   return (
     <li ref={container} className="relative"
       onPointerEnter={event => { if (event.pointerType !== 'touch') setOpen(true); }}
-      onPointerLeave={() => { if (!container.current?.contains(document.activeElement)) setOpen(false); }}
+      onPointerLeave={event => { if (event.pointerType !== 'touch' && !container.current?.contains(document.activeElement)) setOpen(false); }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
     >
       <div className="flex items-center">

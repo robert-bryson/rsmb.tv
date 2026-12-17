@@ -7,6 +7,7 @@ export function SkiShareButton({ getUrl }: { getUrl: () => string }) {
     const [copied, setCopied] = useState(false);
     const [manualLink, setManualLink] = useState('');
     const pending = useRef(false);
+    const trigger = useRef<HTMLButtonElement>(null);
     const dialog = useRef<HTMLDialogElement>(null);
     const linkInput = useRef<HTMLInputElement>(null);
 
@@ -37,9 +38,12 @@ export function SkiShareButton({ getUrl }: { getUrl: () => string }) {
     }
 
     return <div className="ski-share">
-        <SkiIconButton icon="share" label="Share current view" onClick={() => { void share(); }} />
+        <SkiIconButton ref={trigger} icon="share" label="Share current view" onClick={() => { void share(); }} />
         <span className={copied ? 'ski-share-feedback' : 'sr-only'} role="status">{copied ? 'Link copied' : ''}</span>
-        <SkiDialog dialog={dialog} id="ski-share" title="Share current view" onClose={() => setManualLink('')}>
+        <SkiDialog dialog={dialog} id="ski-share" title="Share current view" onClose={() => {
+            setManualLink('');
+            trigger.current?.focus({ preventScroll: true });
+        }}>
             <label htmlFor="ski-share-link" className="block text-sm">Copy this link</label>
             <input ref={linkInput} id="ski-share-link" className="ski-input mt-1 w-full" readOnly value={manualLink}
                 onFocus={event => event.currentTarget.select()} />

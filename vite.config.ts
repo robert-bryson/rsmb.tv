@@ -10,7 +10,7 @@ import { tripContentPlugin } from './scripts/trip-content-plugin.ts'
 import { globeWebglPlugin } from './scripts/globe-webgl-plugin.ts'
 import { publicAssetsPlugin } from './scripts/public-assets-plugin.ts'
 import { siteSearchPlugin } from './scripts/site-search-plugin.ts'
-import { skiConditionsDevPlugin, skiDrivingDevPlugin } from './scripts/ski-conditions-dev-plugin.ts'
+import { skiDrivingDevPlugin } from './scripts/ski-conditions-dev-plugin.ts'
 import { skiDrivingDataPlugin } from './scripts/ski-driving-data-plugin.ts'
 import { skiAssetsRoot } from './scripts/ski-asset-files.ts'
 import { skiAssetsPlugin } from './scripts/ski-assets-plugin.ts'
@@ -60,7 +60,6 @@ export default defineConfig(({ mode, command }) => {
     }),
     skiVisitorDataPlugin(),
     skiDrivingDataPlugin(),
-    skiConditionsDevPlugin(skiConditionsMode),
     skiDrivingDevPlugin(skiDrivingMode === '1', process.env.UDOT_API_KEY ?? localEnv.UDOT_API_KEY),
     tailwindcss(),
   ],
@@ -74,8 +73,9 @@ export default defineConfig(({ mode, command }) => {
     transformer: 'lightningcss',
   },
   server: {
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.collector/**', '**/.cache/ski-status-private/**'] },
     watch: {
-      ignored: ['**/coverage/**', '**/test-results/**', '**/test-results-trips/**', '**/playwright-report/**'],
+      ignored: ['**/.collector/**', '**/coverage/**', '**/test-results/**', '**/test-results-trips/**', '**/playwright-report/**'],
     },
   },
   build: {

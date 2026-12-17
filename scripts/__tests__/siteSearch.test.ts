@@ -76,6 +76,15 @@ describe('site search index', () => {
         expect(watched).toContain(path.join(root, 'src/content/blog/published.mdx'));
     });
 
+    it('keeps ski map status text searchable without showing it as a live report in previews', () => {
+        const index = buildSiteSearchIndex({ root: process.cwd(), mode: 'trip-test', command: 'build' });
+        const map = index.find(doc => doc.url === '/projects/ski-status/map')!;
+        for (const query of ['ski status latest', 'ski status checking', 'ski status unavailable']) {
+            expect(searchSite([map], query)[0]?.excerpt, query).toBe(map.description);
+        }
+        expect(searchSite([map], 'access unverified')[0].excerpt).not.toContain('for on .');
+    });
+
     it('excludes draft metadata and bodies from production and never serializes source links', () => {
         const { root } = fixture();
         const index = buildSiteSearchIndex({ root, mode: 'production', command: 'build' });

@@ -1,16 +1,21 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
+import { forecastLevel } from '../../shared/skiConditionsScope';
 import { conditionsForecastPoints } from '../../projects/ski-status/scripts/conditions-forecast-points';
 import { digest, publishConditions, type ConditionsRun } from '../../projects/ski-status/scripts/conditions-publication';
+import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { fetchOpenDataHubReport, fetchOpenMeteoForecast, fetchOpenMeteoForecasts, openMeteoForecast, pilotAreas } from '../../projects/ski-status/scripts/conditions-sources';
 import { manifestName, withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { verifyConditions } from '../../projects/ski-status/scripts/verify-conditions';
 import { loadConditionsFeed } from '../../src/features/ski-status/conditions-feed';
 import { maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../src/features/ski-status/conditions-response';
-import { type BaseForecast, type ConditionsManifest, type ResortReport } from '../../src/features/ski-status/conditions';
+import { skiAreas } from '../../src/features/ski-status/catalog';
+import type { BaseForecast, ConditionsManifest, ResortReport } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-25T12:00:00Z';
 const revision = 'a'.repeat(64);
@@ -59,6 +64,13 @@ describe('public ski-status verifier', () => {
         await expect(verifyConditions({ ...config, now: config.now + 4 * 3_600_000 })).rejects.toThrow('outside the expected time window');
     });
 
+    it('rejects an otherwise healthy feed from a different catalog during release verification', async () => {
+        respond();
+        await expect(verifyConditions({ ...config, expectedCatalogRevision: 'f'.repeat(64) })).rejects.toThrow('Catalog revision mismatch');
+        await expect(verifyConditions({ ...config, expectedCatalogRevision: revision })).resolves.toMatchObject({ catalogRevision: revision });
+        await expect(verifyConditions(config)).resolves.toMatchObject({ catalogRevision: revision });
+    });
+
     it('checks fresh base coverage against the configured locations', async () => {
         respond();
         await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId] })).resolves.toMatchObject({
@@ -70,13 +82,58 @@ describe('public ski-status verifier', () => {
             .rejects.toThrow('0 of 1 expected base forecasts');
     });
 
+    it('cannot satisfy the original base threshold with area estimates', async () => {
+        respond();
+        const file = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [
+            forecast, { ...forecast, areaId: 'loon-mountain-resort', location: 'Mapped ski area estimate' },
+        ] });
+        const original = files.get(manifestName)!;
+        files.set(file.file, file.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: file.file })));
+        try {
+            const expectedEstimateAreas = ['loon-mountain-resort'];
+            await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId, 'snowbird'], expectedEstimateAreas }))
+                .rejects.toThrow('1 of 2 expected base forecasts');
+            await expect(verifyConditions({ ...config, expectedBaseAreas: [areaId], expectedEstimateAreas }))
+                .resolves.toMatchObject({ baseForecasts: 1, areaEstimates: 1, forecasts: 2 });
+        } finally {
+            files.set(manifestName, original);
+            files.delete(file.file);
+        }
+    });
+
+    it('uses existing forecast points first and labels mapped estimates without changing access points', () => {
+        const { bases, summits } = conditionsForecastPoints();
+        const mapped = bases.filter(point => forecastLevel(point) === 'Area');
+        expect(bases).toHaveLength(594);
+        expect(mapped).toHaveLength(181);
+        expect(mapped.filter(point => point.elevationM !== undefined)).toHaveLength(143);
+        expect(summits).toHaveLength(16);
+        expect(bases.find(point => point.areaId === 'loon-mountain-resort')).toMatchObject({
+            longitude: -71.63661, latitude: 44.049027, elevationM: 262, timeZone: 'America/New_York',
+        });
+        expect(bases.find(point => point.areaId === 'the-summit-at-snoqualmie')?.elevationM).toBe(796);
+        expect(mapped.every(point => !skiAreas.find(area => area.id === point.areaId)?.location.base)).toBe(true);
+        expect(skiAreas.filter(area => !bases.some(point => point.areaId === area.id)).map(area => area.skiing).sort())
+            .toEqual(['dry-slope', 'dry-slope', 'indoor', 'indoor']);
+        expect(conditionsForecastPoints(true).bases).toHaveLength(3);
+    });
+
     it('uses the collector scope by default for the public feed', async () => {
         respond();
         const { bases } = conditionsForecastPoints();
         expect(new Set(bases.map(point => point.areaId)).size).toBe(bases.length);
         expect(bases).toContainEqual(expect.objectContaining({ areaId, timeZone: 'America/Denver' }));
-        await expect(verifyConditions({ origins: [origin], now: config.now }))
-            .rejects.toThrow(`1 of ${bases.length} expected base forecasts`);
+        for (const baseUrl of [undefined, 'https://DATA.rsmb.tv:443/ski-status/', 'https://data.rsmb.tv/ski-status/?']) {
+            await expect(verifyConditions({ ...config, baseUrl })).rejects.toThrow(`1 of ${bases.length} expected forecasts`);
+        }
+    });
+
+    it.each(['file:///tmp/', 'http://data.rsmb.tv/ski-status/', 'https://user:pass@example.test/', 'https://example.test/?key=value',
+        'https://example.test/#fragment', 'https://example.test/ski-status'])('rejects %s before fetching the manifest', async baseUrl => {
+        respond();
+        await expect(verifyConditions({ ...config, baseUrl })).rejects.toThrow('feed directory');
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it('rejects corrupt, private, and CORS-blocked snapshots independently of the manifest', async () => {
@@ -115,6 +172,20 @@ describe('ski-status client feed', () => {
     });
     afterEach(() => vi.unstubAllGlobals());
 
+    it('removes link-only observations from an older snapshot without losing other reports or forecasts', async () => {
+        const linkOnly = 'red-lodge-mountain';
+        const reports = fixtureFile('reports', { version: 1, generatedAt: retrievedAt, reports: [report, { ...report, areaId: linkOnly }] });
+        const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [{ ...forecast, areaId: linkOnly }] });
+        files.set(reports.file, reports.body);
+        files.set(forecasts.file, forecasts.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: forecasts.file })));
+        const feed = await loadConditionsFeed({}, signal);
+        expect(feed.reports?.data.reports).toEqual([report]);
+        expect(feed.forecasts?.data.forecasts[0].areaId).toBe(linkOnly);
+        await expect(verifyConditions({ baseUrl: 'https://example.test/', origins: [], now: Date.parse(retrievedAt),
+            expectedCatalogRevision: revision })).rejects.toThrow('Link-only report');
+    });
+
     it('verifies each file independently and retries only the failed file on an unchanged manifest', async () => {
         const reports = reportFile(retrievedAt);
         const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [forecast] });
@@ -135,6 +206,25 @@ describe('ski-status client feed', () => {
         read.mockClear();
         expect(await loadConditionsFeed(recovered, signal)).toBe(recovered);
         expect(read).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps each verified snapshot when a newer manifest names only the other one', async () => {
+        const reports = reportFile(retrievedAt);
+        const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [forecast] });
+        files.set(reports.file, reports.body);
+        files.set(forecasts.file, forecasts.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: forecasts.file })));
+        const initial = await loadConditionsFeed({}, signal);
+        expect(initial.reports).toBeDefined();
+        expect(initial.forecasts).toBeDefined();
+        for (const fields of [{ forecasts: forecasts.file }, { reports: reports.file }]) {
+            const next = manifest({ updatedAt: '2026-12-25T13:00:00Z', ...fields });
+            files.set(manifestName, JSON.stringify(next));
+            const result = await loadConditionsFeed(initial, signal);
+            expect(result.manifest).toEqual(next);
+            expect(result.reports).toBe(initial.reports);
+            expect(result.forecasts).toBe(initial.forecasts);
+        }
     });
 
     it('keeps verified data during partial failure and accepts an explicit rollback without a reload', async () => {
@@ -227,7 +317,7 @@ describe('ski-status publication', () => {
             catalogRevision: revision,
             refreshForecasts: true,
             onRun: vi.fn<(run: ConditionsRun) => void>(),
-            stationReports: undefined as { areaIds: string[]; fetch: (areaId: string) => Promise<ResortReport> } | undefined,
+            stationReports: undefined as { provider: string; areaIds: string[]; fetch: (areaId: string) => Promise<ResortReport> } | undefined,
             fetchReport: vi.fn(async ({ areaId }: { areaId: string }) => ({ ...report, areaId })),
             fetchForecast,
             fetchForecasts: (requested: readonly { areaId: string; summit?: boolean }[], cached: ReadonlyMap<string, BaseForecast>) =>
@@ -243,6 +333,266 @@ describe('ski-status publication', () => {
     function publish(parameters = options()) {
         return withConditionsStore(directory, undefined, store => publishConditions(store, parameters));
     }
+
+    async function checkReportPolls(run: unknown) {
+        const workflow = parse(await readFile(new URL('../../.github/workflows/sync-ski-status.yml', import.meta.url), 'utf8'));
+        const step = workflow.jobs.sync.steps.find((step: { name?: string }) => step.name === 'Check resort report polling');
+        await writeFile(join(directory, 'ski-conditions-run.json'), JSON.stringify({ run }));
+        return spawnSync('bash', ['-ec', step.run], { encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: directory } });
+    }
+
+    it('keeps per-area failure details apart from retained freshness and forecast cache hits', async () => {
+        const input = options();
+        await publish(input);
+        input.refreshForecasts = false;
+        input.fetchReport.mockRejectedValueOnce(Error('Upstream returned HTTP 503 https://example.test/?secret=private'));
+        const result = await publish(input);
+        expect(result.run.byArea[areaId]).toMatchObject({
+            resort: { provider: 'Operator', poll: 'rejected', failure: 'HTTP 503', retained: true,
+                status: 'limited', freshness: 'current', reportedAt: retrievedAt },
+            forecast: { poll: 'cached', freshness: 'current' },
+        });
+        expect(result.run.byArea.snowbird.resort).toMatchObject({ poll: 'accepted', retained: true, freshness: 'current' });
+        expect(JSON.stringify(result.run)).not.toContain('private');
+        expect(JSON.stringify(input.warn.mock.calls)).not.toContain('private');
+        input.now = () => Date.parse('2026-12-26T13:00:00Z');
+        input.fetchReport.mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError'));
+        const stale = await publish(input);
+        expect(stale.run.byArea[areaId].resort).toMatchObject({ failure: 'timeout', status: 'unknown', freshness: 'stale' });
+        expect(stale.run.byArea[areaId].forecast).toMatchObject({ poll: 'accepted', freshness: 'stale' });
+    });
+
+    it('upgrades a standalone station to a supplemental observation without granting resort coverage', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const station = { ...report, source: { ...source, name: 'Station', url: 'https://example.test/station' }, status: 'unknown' as const, lifts: undefined,
+            snowReportedAt: retrievedAt, snowByLocation: [{ location: 'Station', baseCm: 15 }] };
+        await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, reportProvider: () => ({ name: 'Station', kind: 'station' }), fetchReport: async () => station,
+        }));
+        const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, reportProvider: () => ({ name: 'Observations', kind: 'observations' }),
+            stationReports: { provider: 'Station', areaIds: [areaId], fetch: offline },
+            fetchReport: async (_, __, record) => {
+                record({ snow: { poll: 'accepted' }, terrain: { poll: 'rejected', failure: 'HTTP 503' } });
+                return { areaId, source, retrievedAt, status: 'unknown', baseCm: 80, snowReportedAt: '2026-12-25T11:00:00Z' };
+            },
+        }));
+        const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0]).toMatchObject({ baseCm: 80, source, snowByLocation: [{ baseCm: 15, source: station.source }] });
+        expect(result.run.resortReportPolls).toEqual({ attempted: 0, accepted: 0 });
+        expect(result.run.byArea[areaId]).toMatchObject({
+            terrain: { poll: 'rejected', failure: 'HTTP 503', freshness: 'missing' },
+            snow: { poll: 'accepted', freshness: 'current' }, station: { poll: 'rejected', retained: true },
+        });
+    });
+
+    it('records the last confirmation and flags a same-clock withdrawal independently of the new count', async () => {
+        await publish();
+        const next = options();
+        const later = '2026-12-25T12:15:00Z';
+        const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...next, now: () => Date.parse(later),
+            fetchReport: async ({ areaId }) => ({ ...report, areaId, status: 'unknown', retrievedAt: later, lifts: { open: 0, total: 4 } }),
+        }));
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', status: 'unknown', freshness: 'inconclusive', sameClockConflict: true,
+            lastConfirmed: { reportedAt: retrievedAt, status: 'limited', lifts: { open: 2, total: 4 } },
+        });
+        expect(result.coverage.recentReports).toBe(0);
+    });
+
+    it('withdraws live service when a same-time correction lists only scheduled and unknown lifts', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const later = '2026-12-25T12:15:00Z';
+        function inventory(time: string, first: 'scheduled' | 'open', second: 'unknown' | 'closed'): ResortReport {
+            return { ...report, retrievedAt: time, status: first === 'open' ? 'limited' : 'unknown',
+                lifts: { open: first === 'open' ? 1 : undefined, total: 2 }, trails: { open: 1 },
+                terrain: { items: [
+                    { id: 'one', name: 'One', kind: 'lift', status: first, updatedAt: retrievedAt },
+                    { id: 'two', name: 'Two', kind: 'lift', status: second, updatedAt: retrievedAt },
+                ] } };
+        }
+        input.fetchReport.mockResolvedValueOnce(inventory(retrievedAt, 'open', 'closed'));
+        await publish(input);
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockResolvedValueOnce(inventory(later, 'scheduled', 'unknown'));
+        const result = await publish(input);
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', status: 'unknown', sameClockConflict: true, reason: 'scheduled only',
+            lifts: { open: 0, scheduled: 1, unknown: 1 }, lastConfirmed: { status: 'limited' },
+        });
+        const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+        expect(snapshot.reports[0]).toMatchObject({ status: 'unknown', retrievedAt: later,
+            terrain: { items: [{ status: 'scheduled' }, { status: 'unknown' }] } });
+    });
+
+    it('keeps a current report when a later bulletin omits a count, then accepts an explicit zero', async () => {
+        const input = options();
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        const partial = { ...report, status: 'unknown' as const, reportedAt: later, retrievedAt: later, lifts: undefined };
+        input.fetchReport.mockResolvedValueOnce(partial);
+        expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: report.reportedAt, status: 'limited', lifts: report.lifts });
+        input.fetchReport.mockResolvedValueOnce({ ...partial, lifts: { open: 0, total: 4 } });
+        expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: later, status: 'unknown', lifts: { open: 0 } });
+    });
+
+    it.each([true, false])('keeps the original opening when only a total disappears (date only %s)', async dateOnly => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const original = { ...report, trails: { open: 3, total: 5 }, ...dateOnly && {
+            reportedAt: undefined, reportedOn: '2026-12-25', validThrough: '2026-12-26T06:59:59Z',
+        } };
+        input.fetchReport.mockResolvedValueOnce(original);
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        const update = { ...original, status: 'unknown' as const, reportedAt: dateOnly ? undefined : later, retrievedAt: later };
+        input.fetchReport.mockResolvedValueOnce({ ...update, lifts: { open: 2 } });
+        expect((await publish(input)).reports[0]).toEqual(original);
+        input.fetchReport.mockResolvedValueOnce({ ...update, lifts: { open: 0 } });
+        expect((await publish(input)).reports[0]).toMatchObject({ status: 'unknown', retrievedAt: later, lifts: { open: 0 } });
+    });
+
+    it('records contradictory incoming counts even when the last confirmed report is retained', async () => {
+        const input = options();
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        input.fetchReport.mockResolvedValueOnce({ ...report, status: 'unknown', retrievedAt: later, lifts: { total: 5 } });
+        const result = await publish(input);
+        expect(result.run.byArea[areaId].resort).toMatchObject({
+            poll: 'accepted', retained: true, sameClockConflict: true, status: 'limited',
+            lastConfirmed: { status: 'limited', lifts: { open: 2, total: 4 } },
+        });
+    });
+
+    it('returns missing and rejected results on a failed first collection', async () => {
+        const input = options();
+        input.fetchReport.mockRejectedValue(Error('Unexpected resort'));
+        input.fetchForecast.mockRejectedValue(Error('upstream returned HTTP 429'));
+        await expect(publish(input)).rejects.toThrow('No valid');
+        expect(input.onRun.mock.calls[0][0].byArea.snowbird).toMatchObject({
+            resort: { poll: 'rejected', freshness: 'missing', retained: false },
+            forecast: { poll: 'rejected', failure: 'HTTP 429', freshness: 'missing' },
+        });
+    });
+
+    it('retains unchanged summary and terrain observations independently across polls', async () => {
+        const hub = pilotAreas[0];
+        const input = options();
+        const poll = async (time: string, summaryTime: string, liftTime: string, liftOpen: boolean) => {
+            vi.setSystemTime(new Date(time));
+            vi.stubGlobal('fetch', async (url: URL) => url.pathname.endsWith('/SnowReport')
+                ? Response.json({ Items: [{
+                    RID: hub.sourceId, LastUpdate: summaryTime,
+                    openskilift: '2', totalskilift: '3', openskislopes: '3', totalskislopes: '4',
+                }] })
+                : Response.json({ TotalResults: 1, TotalPages: 1, Items: [{
+                    Id: 'urn:odhactivitypoi:dss:lift:3_1', Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': hub.dssRegionId,
+                    LastChange: liftTime, IsOpen: liftOpen, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
+                }] }));
+            const result = await withConditionsStore(directory, undefined, store => publishConditions(store, {
+                ...input, areas: [hub], now: Date.now,
+                fetchReport: (area, previous, record) => fetchOpenDataHubReport(area, previous, input.warn, record),
+            }));
+            const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+            return { counts: result.run.reports, row: snapshot.reports[0], file: result.manifest.reports };
+        };
+        vi.useFakeTimers({ toFake: ['Date'] });
+        try {
+            const initial = '2026-12-25T12:00:00.000Z';
+            const liftUpdate = '2026-12-25T13:00:00.000Z';
+            const summaryUpdate = '2026-12-25T14:00:00.000Z';
+            const first = await poll(initial, initial, initial, true);
+            const lift = await poll(liftUpdate, initial, liftUpdate, false);
+            expect(lift.counts.Operator).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+            expect(lift.counts['Operator terrain']).toMatchObject({ accepted: 1, changed: 1, retained: 0 });
+            expect(lift.row).toMatchObject({ retrievedAt: initial, terrain: { retrievedAt: liftUpdate, items: [{ status: 'closed' }] } });
+            expect(lift.file).not.toBe(first.file);
+            const summary = await poll(summaryUpdate, summaryUpdate, liftUpdate, false);
+            expect(summary.counts.Operator).toMatchObject({ accepted: 1, changed: 1, retained: 0 });
+            expect(summary.counts['Operator terrain']).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+            expect(summary.row).toMatchObject({ retrievedAt: summaryUpdate, terrain: { retrievedAt: liftUpdate } });
+            expect(summary.file).not.toBe(lift.file);
+            const repeat = await poll('2026-12-25T15:00:00.000Z', summaryUpdate, liftUpdate, false);
+            expect(repeat.file).toBe(summary.file);
+        } finally {
+            vi.useRealTimers();
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('rejects a summary outage even when terrain succeeds or an older summary survives', async () => {
+        const hub = pilotAreas[0];
+        const inventory = pilotAreas.find(candidate => !candidate.sourceId)!;
+        const attempts = [hub, inventory, { areaId: 'snowbird' }];
+        const input = options();
+        const run = () => withConditionsStore(directory, undefined, store => publishConditions(store, {
+            ...input, areas: attempts,
+            fetchReport: async (area, previous, record) => {
+                if (!('sourceId' in area)) return offline();
+                return fetchOpenDataHubReport(area, previous, input.warn, record);
+            },
+        }));
+        vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
+            if (url.pathname.endsWith('/SnowReport')) return new Response(null, { status: 503 });
+            const region = url.searchParams.get('rawfilter')!.includes(`,'${hub.dssRegionId}'`) ? hub.dssRegionId : inventory.dssRegionId;
+            return Response.json({ TotalResults: 1, TotalPages: 1, Items: [{
+                Id: `urn:odhactivitypoi:dss:lift:${region}_1`, Source: 'dss', Shortname: 'Col Alto', 'Mapping.dss.regionId': region,
+                LastChange: '2020-12-24T09:00:00Z', IsOpen: true, LicenseInfo: { License: 'CC0', ClosedData: false }, TagIds: ['lifts'],
+            }] });
+        }));
+        try {
+            const fresh = await run();
+            expect(fresh.coverage.reportFields.terrain).toBe(2);
+            expect(fresh.run.resortReportPolls).toEqual({ attempted: 2, accepted: 0 });
+            expect(fresh.run.reports['Operator terrain']).toMatchObject({ attempted: 2, accepted: 2 });
+            expect((await checkReportPolls(fresh.run)).status).toBe(1);
+            const repeated = await run();
+            expect(repeated.run.reports.Operator).toMatchObject({ rejected: 2, changed: 0, retained: 0 });
+            expect(repeated.run.reports['Operator terrain']).toMatchObject({ accepted: 2, changed: 0, retained: 2 });
+            await publish({ ...input, areas: [{ areaId: hub.areaId }] });
+            const retained = await run();
+            expect(retained.run.reports.Operator).toMatchObject({ attempted: 2, rejected: 2, accepted: 0, current: 1 });
+            expect((await checkReportPolls(retained.run)).status).toBe(1);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('fails the workflow check when only forecasts and a station succeed', async () => {
+        const input = {
+            ...options(),
+            reportProvider: ({ areaId: id }: { areaId: string }) => id === 'snowbird'
+                ? { name: 'Renamed snow station', kind: 'station' } as const
+                : { name: 'Resort operator', kind: 'resort' } as const,
+        };
+        input.fetchReport.mockImplementation(async ({ areaId: id }) => {
+            if (id === areaId) return offline();
+            return { areaId: id, status: 'unknown', source, retrievedAt, reportedAt: retrievedAt, baseCm: 4 };
+        });
+        const published = await publish(input);
+        expect(published.received).toMatchObject({ reports: 1, forecasts: 2 });
+        const check = await checkReportPolls(published.run);
+        expect(check.status).toBe(1);
+        expect(check.stdout).toContain('Accepted 0 of 1 resort report polls.');
+        expect(check.stderr).toContain('No resort report source supplied an accepted response.');
+    });
+
+    it.each([
+        [undefined, 'Invalid resort report polling diagnostics.'],
+        [{ attempted: 1, accepted: '1' }, 'Invalid resort report polling diagnostics.'],
+        [{ attempted: 1, accepted: 2 }, 'Accepted resort report polls exceed attempts.'],
+        [{ attempted: 0, accepted: 0 }, 'The collector did not attempt any resort report polls.'],
+    ])('rejects unusable polling diagnostics (%j)', async (resortReportPolls, message) => {
+        const check = await checkReportPolls({ resortReportPolls });
+        expect(check.status).toBe(1);
+        expect(check.stderr).toContain(message);
+    });
 
     it('collects forecasts for areas without an operator feed', async () => {
         const inputs = options();
@@ -264,8 +614,49 @@ describe('ski-status publication', () => {
         expect(next.run.reports.Operator).toEqual({ attempted: 2, accepted: 2, rejected: 0, changed: 0, retained: 2, current: 2 });
         expect(next.run.forecasts).toMatchObject({ accepted: 2, changed: 0, retained: 2, current: 2 });
         expect(input.onRun).toHaveBeenLastCalledWith(next.run);
+        const check = await checkReportPolls(next.run);
+        expect(check.status).toBe(0);
+        expect(check.stdout).toContain('Accepted 2 of 2 resort report polls.');
         const snapshot = JSON.parse(await readFile(join(directory, next.manifest.reports!), 'utf8'));
         expect(snapshot.reports[0].retrievedAt).toBe(retrievedAt);
+    });
+
+    it('does not count a station-only snapshot as a retained operator report', async () => {
+        const input = options();
+        input.fetchReport.mockImplementation(offline);
+        input.stationReports = { provider: 'Station', areaIds: [areaId], fetch: async areaId => ({
+            areaId, status: 'unknown', retrievedAt, snowReportedAt: retrievedAt, source,
+            snowByLocation: [{ location: 'Station', baseCm: 3 }],
+        }) };
+        const first = await publish(input);
+        const again = await publish(input);
+        expect(again.manifest.reports).toBe(first.manifest.reports);
+        expect(again.run.reports.Operator).toMatchObject({ rejected: 2, changed: 0, retained: 0 });
+        expect(again.run.reports.Station).toMatchObject({ accepted: 1, changed: 0, retained: 1 });
+    });
+
+    it('advances a station-only fallback to the latest reading without moving the clock backward', async () => {
+        const input = options();
+        input.areas = [{ areaId }];
+        input.fetchReport.mockImplementation(offline);
+        const stationAt = async (at: string, depth: number) => {
+            input.stationReports = { provider: 'Station', areaIds: [areaId], fetch: async () => ({
+                areaId, status: 'unknown', reportedAt: at, snowReportedAt: at, retrievedAt: at,
+                source: { ...source, name: 'Station' }, snowByLocation: [{ location: 'Station', baseCm: depth }],
+            }) };
+            const result = await publish(input);
+            const snapshot = JSON.parse(await readFile(join(directory, result.manifest.reports!), 'utf8'));
+            return { result, row: snapshot.reports[0] };
+        };
+        await stationAt(retrievedAt, 3);
+        const later = '2026-12-25T14:00:00Z';
+        input.now = () => Date.parse(later);
+        const { result, row } = await stationAt(later, 7);
+        expect(row).toMatchObject({ reportedAt: later, snowReportedAt: later, retrievedAt: later,
+            snowByLocation: [{ observedAt: later, baseCm: 7 }] });
+        expect(result.coverage.reportAgesHours[areaId]).toBe(0);
+        expect(result.run.byArea[areaId].resort?.freshness).toBe('missing');
+        expect((await stationAt(retrievedAt, 3)).row).toEqual(row);
     });
 
     it('retains independent station snow and operator status when either source fails', async () => {
@@ -274,7 +665,7 @@ describe('ski-status publication', () => {
         const reportAt = '2026-12-25T13:00:00.000Z';
         const stationAt = '2026-12-25T12:55:00.000Z';
         input.now = () => Date.parse(reportAt);
-        input.stationReports = { areaIds: [areaId], fetch: async (areaId) => ({ areaId, status: 'unknown', source: stationSource,
+        input.stationReports = { provider: stationSource.name, areaIds: [areaId], fetch: async (areaId) => ({ areaId, status: 'unknown', source: stationSource,
             retrievedAt: reportAt, reportedAt: stationAt, snowReportedAt: stationAt, snowByLocation: [{ location: 'Nearby snow station', baseCm: 0 }] }) };
         await publish(input);
 
@@ -287,6 +678,7 @@ describe('ski-status publication', () => {
         const stationOnly = await publish(input);
         expect(stationOnly.run.reports.Operator).toMatchObject({ accepted: 0, retained: 2 });
         expect(stationOnly.run.reports['USDA NRCS SNOTEL']).toMatchObject({ accepted: 1, changed: 1, current: 0 });
+        expect((await checkReportPolls(stationOnly.run)).status).toBe(1);
         const snapshot = JSON.parse(await readFile(join(directory, stationOnly.manifest.reports!), 'utf8'));
         expect(snapshot.reports[0]).toMatchObject({ retrievedAt, reportedAt: retrievedAt, source, status: 'limited',
             snowByLocation: [{ source: stationSource, observedAt: newStationAt, baseCm: 4 }] });
@@ -587,6 +979,18 @@ describe('ski-status publication', () => {
         expect(await readFile(join(directory, manifestName), 'utf8')).toBe(oversized);
     });
 
+    it('reports a bad cached snapshot without copying its contents to the job log', async () => {
+        const body = 'private provider response';
+        const file = `reports-${digest(Buffer.from(body))}.json`;
+        await writeFile(join(directory, manifestName), JSON.stringify(manifest({ updatedAt: retrievedAt, reports: file })));
+        await writeFile(join(directory, file), body);
+        const next = options();
+        const recovered = await publish(next);
+        expect(recovered.received.reports).toBe(2);
+        expect(next.warn).toHaveBeenCalledWith(`${file}: malformed response`);
+        expect(JSON.stringify(next.warn.mock.calls)).not.toContain('private');
+    });
+
     it.each(['bad checksum', 'too large'])('refreshes a forecast snapshot with %s outside its normal schedule', async fault => {
         const first = await publish();
         const file = first.manifest.forecasts!;
@@ -686,6 +1090,59 @@ describe('ski-status publication', () => {
 });
 
 describe('ski conditions provider requests', () => {
+    it('pairs each report with one primary provider and separates supplemental stations from the pilot', () => {
+        const { areas, stationReports, regionalReports } = conditionsReportSources('local');
+        const providers = new Map(areas.map(area => [area.areaId, area.provider]));
+        expect(providers.size).toBe(areas.length);
+        expect(providers.get('alta-badia')).toEqual({ name: 'Open Data Hub', kind: 'resort' });
+        expect(providers.has('red-lodge-mountain')).toBe(true);
+        expect(conditionsReportSources('release').areas.some(area => area.areaId === 'red-lodge-mountain')).toBe(false);
+        expect(providers.get('lost-trail')).toEqual({ name: 'Operator pages', kind: 'resort' });
+        expect(providers.get('big-sky-resort')).toEqual({ name: 'Report Pal', kind: 'resort' });
+        expect(providers.get('heavenly')).toEqual({ name: 'Vail Resorts', kind: 'observations' });
+        expect(providers.has('beaver-creek-resort')).toBe(false);
+        expect(regionalReports.some(group => group.areas.some(row => row.areaId === 'beaver-creek-resort'))).toBe(true);
+        expect(stationReports?.areaIds).toEqual(['park-city-mountain', 'heavenly', 'vail-mountain', 'kirkwood-mountain-resort',
+            'beaver-creek-resort', 'crested-butte-mountain-resort', 'big-sky-resort']);
+        const pilot = conditionsReportSources('rockies');
+        expect(pilot.stationReports).toBeUndefined();
+        expect(pilot.areas.map(area => [area.areaId, area.provider.name])).toEqual([
+            ['lake-louise', 'Lake Louise'], ['banff-sunshine', 'SkiBig3'], ['mt-norquay', 'SkiBig3'],
+        ]);
+    });
+
+    it('routes failed requests to the configured operator, inventory and station endpoints', async () => {
+        const requests: URL[] = [];
+        vi.stubGlobal('fetch', async (input: string | URL) => {
+            requests.push(new URL(input));
+            return new Response(null, { status: 404 });
+        });
+        const { areas, stationReports } = conditionsReportSources('local');
+        const pilot = conditionsReportSources('rockies');
+        const report = (id: string) => [...areas, ...pilot.areas].find(area => area.areaId === id)!;
+        const record = vi.fn();
+        for (const id of ['alta-badia', 'lake-louise', 'banff-sunshine', 'lost-trail', 'big-sky-resort', 'heavenly']) {
+            await expect(report(id).fetch(undefined, record)).rejects.toThrow();
+        }
+        await expect(stationReports!.fetch('heavenly')).rejects.toThrow();
+        await expect(stationReports!.fetch('big-sky-resort')).rejects.toThrow();
+        expect(record).toHaveBeenCalledWith({
+            summary: { poll: 'rejected', failure: 'HTTP 404' }, terrain: { poll: 'rejected', failure: 'HTTP 404' },
+        });
+        expect(requests.map(url => url.hostname + url.pathname)).toEqual([
+            'tourism.api.opendatahub.com/v1/Weather/SnowReport', 'tourism.api.opendatahub.com/v1/ODHActivityPoi',
+            'lamp10.skilouise.com/app/mtnxml.php', 'xml.skibanff.com/', 'losttrail.com/snow-report/',
+            'reportpal-cdn.resorts-interactive.com/mtnxml/162',
+            'www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+            'www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status',
+            'wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data',
+        ]);
+        expect(requests.at(-1)?.searchParams.get('stationTriplets')?.split(',')).toEqual([
+            '814:UT:SNTL', '518:CA:SNTL', '842:CO:SNTL', '1067:CA:SNTL', '1040:CO:SNTL', '380:CO:SNTL', '590:MT:SNTL',
+        ]);
+        expect(() => stationReports!.fetch('alta')).toThrow('Missing SNOTEL station');
+    });
+
     const area = pilotAreas[0];
     const inventoryOnlyArea = pilotAreas.find(candidate => candidate.areaId === 'civetta')!;
     const changedAt = '2020-12-24T09:00:00Z';
@@ -840,6 +1297,19 @@ describe('ski conditions provider requests', () => {
         vi.unstubAllGlobals();
     });
 
+    it('keeps a useful schema path and removes provider data from partial failure warnings', async () => {
+        const warn = vi.fn();
+        const record = vi.fn();
+        respond({ Items: [{ ...summary.Items[0], openskilift: '6' }] }, terrain);
+        await fetchOpenDataHubReport(area, undefined, warn, record);
+        expect(warn).toHaveBeenCalledWith('Resort report for alta-badia: invalid field reports.0.lifts');
+        respond(summary, { ...terrain, Items: [{ ...terrain.Items[0], 'Mapping.dss.regionId': 'wrong',
+            Id: 'private-token\n::warning::untrusted text' }] });
+        await fetchOpenDataHubReport(area, undefined, warn, record);
+        expect(JSON.stringify([warn.mock.calls, record.mock.calls])).not.toMatch(/private-token|::warning::/);
+        expect(warn).toHaveBeenLastCalledWith('Terrain source for alta-badia: invalid response');
+    });
+
     it('collects named terrain during a summary outage and preserves previous aggregate provenance', async () => {
         respond(null, terrain);
         const warn = vi.fn();
@@ -893,7 +1363,7 @@ describe('ski conditions provider requests', () => {
         const result = await fetchOpenDataHubReport(area, undefined, warn);
         expect(result).toMatchObject({ status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } });
         expect(result.lifts).toBeUndefined();
-        expect(warn).toHaveBeenCalledWith(expect.stringContaining('exceeds the size limit'));
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('too large'));
     });
 
     it('limits requests per provider through body reads and releases a slot after a body failure', async () => {
@@ -944,7 +1414,7 @@ describe('ski conditions provider requests', () => {
         expect(hubCalls()).toHaveLength(6);
         expect(partial).toMatchObject({ status: 'fulfilled', value: { status: 'unknown', terrain: { items: [{ name: 'Col Alto' }] } } });
         expect(complete.map(result => result.status)).toEqual(['fulfilled', 'fulfilled']);
-        expect(warn).toHaveBeenCalledWith(expect.stringContaining('Body was interrupted'));
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('network'));
     });
 
     it.each(['HTTP 503', 'timeout'])('releases an Open-Meteo slot after %s', async failure => {

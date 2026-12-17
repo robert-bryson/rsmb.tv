@@ -1,1691 +1,1764 @@
 {
   "source": "https://tiles.openskimap.org/openskidata.gpkg",
-  "buildTime": "2026-11-16T01:43:51.452Z",
-  "sourceSha256": "cf2de163bf7eaf6c0c6a902cc9ecf59655838bf2d98ea4748230f5525709fbbf",
-  "archiveSha256": "ca47c3ec28c63da0b150775e8534bc745e994815edb892202364a92a80ec2339",
+  "buildTime": "2026-12-13T23:51:35.493Z",
+  "sourceSha256": "85afd9766443cbc8b4996b96c726396dea2c082489d0c2bf81f85e1d12566a25",
+  "archiveSha256": "c26dc82b405389892e428f15ea13d8bcbda0064ad45607e745d83d32c28fcee5",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "minZoom": 9,
   "detailMinZoom": 11,
   "stationMinZoom": 13,
   "maxZoom": 14,
   "counts": {
-    "footprints": 422,
-    "lifts": 5680,
-    "runs": 41895,
-    "stations": 7286
+    "footprints": 457,
+    "lifts": 6413,
+    "runs": 49748,
+    "stations": 8663
   },
   "groupsByArea": {
     "3-zinnen-dolomites": [
-      310
+      317
     ],
     "49-north-mountain-resort": [
-      175
+      184
     ],
     "afton-alps": [
-      86
+      91
     ],
     "alpe-cimbra": [
-      174
+      183
     ],
     "alpe-lusia-san-pellegrino": [
-      112
+      122
     ],
     "alpental": [
       1
     ],
     "alpine-valley": [
-      55
+      60
     ],
     "alta": [
-      77
+      83
     ],
     "alta-badia": [
-      12
+      11
     ],
     "alyeska-resort": [
-      267
+      272
     ],
     "amihari-onsen-ski-resort": [
-      54
+      59
     ],
     "andermatt-gemsstock": [
-      238
+      243
     ],
     "andermatt-sedrun": [
-      194
+      104
     ],
     "andes-tower-hills": [
-      87
+      92
     ],
     "angel-fire-resort": [
-      79
+      86
     ],
     "antelope-butte": [
-      32
+      33
     ],
     "aomori-spring-ski-resort": [
-      359
+      370
     ],
     "apex-mountain-resort": [
-      146
+      155
     ],
     "appi-resort": [
-      252
+      259
     ],
     "arabba-marmolada": [
-      270,
-      515
+      276,
+      532
     ],
     "arai-mountain-resort": [
-      247
+      253
     ],
     "arapahoe-basin": [
-      52
+      57
     ],
     "arctic-valley": [
-      64
+      69
     ],
     "arizona-snowbowl": [
-      442
+      452
     ],
     "asessippi-ski-area-resort": [
-      473
+      489
     ],
     "aspen-highlands": [
-      9
+      8
     ],
     "aspen-mountain": [
-      68
+      74
     ],
     "attitash-mountain-resort": [
-      123
+      132
     ],
     "bad-kleinkirchheim": [
-      282
+      288
     ],
     "baldy-mountain-resort": [
-      520
+      538
+    ],
+    "balme-vallorcine": [
+      98
     ],
     "banff-sunshine": [
-      206
+      77
     ],
     "baqueira-beret": [
-      443
+      453
     ],
     "bear-basin-nordic-center": [
-      331
+      339
     ],
     "bear-creek": [
-      73
+      79
     ],
     "bear-mountain": [
-      477
+      493
     ],
     "bear-valley-adventure-company": [
-      534
+      563
     ],
     "bear-valley-mountain-resort": [
-      397
+      406
     ],
     "beaver-creek-resort": [
-      448
+      459
     ],
     "beaver-mountain": [
-      308
+      315
     ],
     "beidahu-ski-resort": [
-      51
+      56
     ],
     "beito-resort": [
-      149
+      158
     ],
     "belleayre-mountain": [
-      391
+      400
     ],
     "bergbahnen-hohsaas": [
-      465
+      481
     ],
     "berkshire-east-ski-resort": [
-      157
+      165
     ],
     "bethel-village-trails": [
-      217
+      222
     ],
     "big-boulder": [
-      353
+      362
     ],
     "big-moose": [
       2
     ],
     "big-powderhorn": [
-      223
+      228
     ],
     "big-rock-mountain": [
-      380
-    ],
-    "big-sky-resort": [
-      347
-    ],
-    "big-snow-american-dream": [
-      131
-    ],
-    "big-white-ski-resort": [
-      398
-    ],
-    "bjorkliden": [
-      389
-    ],
-    "black-jack-cross-country-ski-club": [
-      538
-    ],
-    "black-mountain-of-maine": [
-      91
-    ],
-    "black-mountain-ski-area": [
-      193
-    ],
-    "blue-knob-all-season-resort": [
-      296
-    ],
-    "blue-mountain-resort": [
-      114
-    ],
-    "blue-mountain-resort-on": [
-      313
-    ],
-    "bluewood": [
-      455
-    ],
-    "bogus-basin": [
       390
     ],
-    "bolton-valley-resort": [
-      43
-    ],
-    "bosques-de-monterreal": [
-      529
-    ],
-    "boston-mills": [
-      330
-    ],
-    "bottineau-winter-park": [
-      475
-    ],
-    "bousquet-mountain-0": [
-      7
-    ],
-    "boyne-mountain": [
-      101
-    ],
-    "brandywine": [
-      271
-    ],
-    "breckenridge-ski-resort": [
-      424
-    ],
-    "bretton-woods": [
-      234
-    ],
-    "brevent-flegere": [
-      306
-    ],
-    "brian-head-resort": [
-      339
-    ],
-    "bridger-bowl": [
-      422
-    ],
-    "brighton-resort": [
-      268
-    ],
-    "bristol-mountain": [
-      162
-    ],
-    "bromont-montagne-dexperiences": [
-      263
-    ],
-    "bruce-mound-winter-sports-area": [
-      130
-    ],
-    "brundage-mountain-resort": [
-      231
-    ],
-    "bruson": [
-      410
-    ],
-    "bryce-resort": [
-      495
-    ],
-    "buck-hill": [
-      276
-    ],
-    "buffalo-ski-club": [
-      47
-    ],
-    "burke-mountain-resort": [
-      191
-    ],
-    "buttermilk": [
-      279
-    ],
-    "caberfae-peaks": [
-      300
-    ],
-    "calabogie-peaks-resort": [
-      402
-    ],
-    "caledonia-nordic-ski-club": [
+    "big-sky-resort": [
       354
     ],
+    "big-snow-american-dream": [
+      139
+    ],
+    "big-white-ski-resort": [
+      407
+    ],
+    "bjorkliden": [
+      398
+    ],
+    "black-jack-cross-country-ski-club": [
+      558
+    ],
+    "black-mountain-of-maine": [
+      97
+    ],
+    "black-mountain-ski-area": [
+      201
+    ],
+    "blue-knob-all-season-resort": [
+      302
+    ],
+    "blue-mountain-resort": [
+      124
+    ],
+    "blue-mountain-resort-on": [
+      320
+    ],
+    "bluewood": [
+      467
+    ],
+    "bogus-basin": [
+      399
+    ],
+    "bolton-valley-resort": [
+      45
+    ],
+    "bosques-de-monterreal": [
+      549
+    ],
+    "boston-mills": [
+      338
+    ],
+    "bottineau-winter-park": [
+      491
+    ],
+    "bousquet-mountain-0": [
+      6
+    ],
+    "boyne-mountain": [
+      110
+    ],
+    "brandywine": [
+      277
+    ],
+    "breckenridge-ski-resort": [
+      433
+    ],
+    "bretton-woods": [
+      238
+    ],
+    "brevent-flegere": [
+      313
+    ],
+    "brian-head-resort": [
+      347
+    ],
+    "bridger-bowl": [
+      430
+    ],
+    "brighton-resort": [
+      273
+    ],
+    "bristol-mountain": [
+      170
+    ],
+    "bromont-montagne-dexperiences": [
+      268
+    ],
+    "bruce-mound-winter-sports-area": [
+      138
+    ],
+    "brundage-mountain-resort": [
+      148
+    ],
+    "bruson": [
+      418
+    ],
+    "bryce-resort": [
+      512
+    ],
+    "buck-hill": [
+      282
+    ],
+    "buffalo-ski-club": [
+      51
+    ],
+    "burke-mountain-resort": [
+      199
+    ],
+    "buttermilk": [
+      285
+    ],
+    "caberfae-peaks": [
+      307
+    ],
+    "calabogie-peaks-resort": [
+      410
+    ],
+    "caledonia-nordic-ski-club": [
+      363
+    ],
     "camden-snow-bowl": [
-      56
+      61
     ],
     "camelback-mountain-resort": [
-      396
+      404
     ],
     "camp-10-ski-area": [
-      524
+      542
     ],
     "camp-fortune": [
-      240
+      245
     ],
     "canaan-valley": [
-      516
+      534
     ],
     "canmore-ski-village": [
-      142
+      151
     ],
     "cannon-mountain": [
-      415
+      423
     ],
     "carters-xc-ski-center": [
-      116
+      126
     ],
     "castle-mountain-resort": [
-      137
+      145
     ],
     "cataloochee-ski-area": [
-      456
+      468
     ],
     "catamount-mountain-resort": [
-      327
+      335
     ],
     "cazenovia-ski-club": [
-      521
+      539
     ],
     "centre-vorlage": [
-      421
+      429
+    ],
+    "cervino-ski-paradise": [
+      424
     ],
     "cherry-peak": [
-      98
+      107
     ],
     "chestnut-mountain-resort": [
-      17
+      16
     ],
     "china-peak": [
-      427
+      436
     ],
     "christie-mountain": [
-      501
+      517
     ],
     "civetta": [
-      444
+      455
     ],
     "coffee-mill-ski-area": [
-      470
+      486
     ],
     "cooper": [
-      326
+      334
     ],
     "cooper-spur-ski-area": [
-      467
+      483
     ],
     "copper-mountain": [
       22
     ],
     "coronet-peak": [
-      509
+      526
     ],
     "corralco-resort-de-montana": [
-      243
+      248
     ],
     "cortina-d-ampezzo": [
-      3
+      37
     ],
     "corvatsch": [
-      452
+      463
     ],
     "corviglia": [
-      449
+      460
     ],
     "courchevel": [
-      423,
-      539
+      431,
+      559
     ],
     "courmayeur-mont-blanc": [
-      407
+      415
     ],
     "cranmore-mountain-resort": [
       24
     ],
     "crans-montana": [
-      431
+      441
     ],
     "crested-butte-mountain-resort": [
-      319
+      326
     ],
     "crotched-mountain": [
-      95
-    ],
-    "crystal-mountain": [
-      221
-    ],
-    "crystal-mountain-mi": [
-      269
-    ],
-    "crystal-ridge": [
-      464
-    ],
-    "cuchara": [
-      322
-    ],
-    "cupid-valley": [
-      106
-    ],
-    "cypress-mountain": [
-      185
-    ],
-    "dartmouth-skiway": [
-      216
-    ],
-    "deer-valley-resort": [
-      289
-    ],
-    "destination-owls-head": [
-      301
-    ],
-    "detroit-mountain": [
-      178
-    ],
-    "devil-s-head-resort": [
-      337
-    ],
-    "devils-thumb-ranch": [
-      543
-    ],
-    "diavolezza-lagalb": [
-      466
-    ],
-    "discovery-ski-area": [
-      305
-    ],
-    "disentis": [
-      481
-    ],
-    "dodge-ridge": [
-      487
-    ],
-    "dog-creek-lodge-nordic-center": [
-      531
-    ],
-    "domaine-skiable-des-contamines": [
-      476
-    ],
-    "donner-ski-ranch": [
-      504
-    ],
-    "dry-hill-ski-area": [
-      93
-    ],
-    "dynaland": [
-      84
-    ],
-    "eagle-point": [
-      517
-    ],
-    "eaglecrest-ski-area": [
-      63
-    ],
-    "eastman-cross-country": [
-      381
-    ],
-    "echo-mountain": [
-      222
-    ],
-    "eldora-mountain-resort": [
-      255
-    ],
-    "elk-mountain": [
-      165
-    ],
-    "engstligenalp": [
-      488
-    ],
-    "fairmont-hot-springs": [
-      490
-    ],
-    "falls-creek": [
-      254
-    ],
-    "fernie-alpine-resort": [
-      383
-    ],
-    "folgarida-marilleva": [
-      66
-    ],
-    "fort-kent-outdoor-center": [
-      540
-    ],
-    "franconia-village-xc-ski-area": [
-      266
-    ],
-    "frost-fire-park": [
-      387
-    ],
-    "furano-ski-resort": [
-      362
-    ],
-    "galtuer": [
-      31
-    ],
-    "geto-kogen": [
-      392
-    ],
-    "giants-ridge": [
-      345
-    ],
-    "glencoe-mountain-resort": [
-      413
-    ],
-    "glenshee-ski-centre": [
-      233
-    ],
-    "gore-mountain": [
-      364,
-      461
-    ],
-    "gore-mountain-nordic-center": [
-      364
-    ],
-    "granby-ranch": [
-      230
-    ],
-    "grand-targhee-resort": [
-      214
-    ],
-    "grands-montets": [
-      126
-    ],
-    "granite-peak": [
       103
     ],
-    "great-bear-ski-valley": [
-      209
+    "crystal-mountain": [
+      226
     ],
-    "great-divide-ski-area": [
-      76
+    "crystal-mountain-mi": [
+      274
     ],
-    "great-glen-trails-outdoor-center": [
-      336
+    "crystal-ridge": [
+      479
     ],
-    "greek-peak-mountain-resort": [
-      183
+    "cuchara": [
+      330
     ],
-    "grouse-mountain": [
-      40
+    "cupid-valley": [
+      115
     ],
-    "gunstock-mountain-resort": [
-      335
+    "cypress-mountain": [
+      193
     ],
-    "hafjell": [
-      138
+    "dartmouth-skiway": [
+      221
     ],
-    "hakuba-47": [
-      167
+    "deer-valley-resort": [
+      296
     ],
-    "hakuba-cortina": [
-      287,
-      550
+    "destination-owls-head": [
+      308
     ],
-    "hakuba-goryu": [
-      320
+    "detroit-mountain": [
+      187
     ],
-    "hakuba-happo-one": [
-      70
+    "devil-s-head-resort": [
+      345
     ],
-    "hakuba-iwatake": [
-      45
+    "devils-thumb-ranch": [
+      564
     ],
-    "hakuba-norikura-onsen": [
-      248,
-      550
+    "diavolezza-lagalb": [
+      482
     ],
-    "hakuba-sanosaka": [
-      382
+    "discovery-ski-area": [
+      312
     ],
-    "hardwood-ski-and-bike": [
-      536
+    "disentis": [
+      409
     ],
-    "harper-mountain": [
-      159
+    "dodge-ridge": [
+      503
     ],
-    "hatley-pointe": [
-      251
+    "dog-creek-lodge-nordic-center": [
+      551
     ],
-    "heavenly": [
-      92
+    "domaine-skiable-des-contamines": [
+      275,
+      440
     ],
-    "hidden-valley-resort": [
-      10
+    "donner-ski-ranch": [
+      520
     ],
-    "hidden-valley-ski-resort": [
-      16
+    "dry-hill-ski-area": [
+      100
     ],
-    "hilltop-ski-area": [
-      188
+    "dynaland": [
+      90
     ],
-    "hintertux-glacier": [
-      417
+    "eagle-point": [
+      535
     ],
-    "hirugano-kogen-ski-resort": [
-      108
+    "eaglecrest-ski-area": [
+      68
     ],
-    "hochfuegen-hochzillertal": [
-      432
+    "eastman-cross-country": [
+      391
     ],
-    "hochzeiger-bergbahnen-pitztal-ag": [
-      399
+    "echo-mountain": [
+      227
     ],
-    "hockley-valley-resort": [
-      318
+    "eldora-mountain-resort": [
+      261
     ],
-    "hodaigi-mountain-resort": [
-      371
+    "elk-mountain": [
+      173
     ],
-    "homestake-lodge": [
-      35
+    "elm-creek-park-reserve": [
+      476
     ],
-    "homewood-mountain-resort": [
-      253
+    "engstligenalp": [
+      504
     ],
-    "hoodoo-ski-area": [
-      273
+    "fairmont-hot-springs": [
+      506
     ],
-    "hotham": [
-      277
-    ],
-    "howelsen-hill": [
-      377
-    ],
-    "hudson-bay-mountain": [
-      88
-    ],
-    "huff-hills-ski-area": [
-      97
-    ],
-    "hunt-hollow-ski-club": [
-      197
-    ],
-    "hunter-mountain": [
-      4
-    ],
-    "hurricane-ridge": [
-      469
-    ],
-    "hyland-hills": [
+    "falls-creek": [
       260
     ],
+    "fernie-alpine-resort": [
+      393
+    ],
+    "folgarida-marilleva": [
+      72
+    ],
+    "fort-kent-outdoor-center": [
+      560
+    ],
+    "franconia-village-xc-ski-area": [
+      271
+    ],
+    "frost-fire-park": [
+      396
+    ],
+    "furano-ski-resort": [
+      373
+    ],
+    "galtuer": [
+      32
+    ],
+    "geto-kogen": [
+      401
+    ],
+    "giants-ridge": [
+      353
+    ],
+    "glencoe-mountain-resort": [
+      421
+    ],
+    "glenshee-ski-centre": [
+      237
+    ],
+    "gore-mountain": [
+      375,
+      474
+    ],
+    "gore-mountain-nordic-center": [
+      375
+    ],
+    "granby-ranch": [
+      235
+    ],
+    "grand-targhee-resort": [
+      219
+    ],
+    "grands-montets": [
+      102
+    ],
+    "grandvalira": [
+      437
+    ],
+    "granite-peak": [
+      112
+    ],
+    "great-bear-ski-valley": [
+      214
+    ],
+    "great-divide-ski-area": [
+      82
+    ],
+    "great-glen-trails-outdoor-center": [
+      344
+    ],
+    "greek-peak-mountain-resort": [
+      191
+    ],
+    "grouse-mountain": [
+      42
+    ],
+    "gunstock-mountain-resort": [
+      343
+    ],
+    "hafjell": [
+      146
+    ],
+    "hakuba-47": [
+      174
+    ],
+    "hakuba-cortina": [
+      294,
+      571
+    ],
+    "hakuba-goryu": [
+      327
+    ],
+    "hakuba-happo-one": [
+      17
+    ],
+    "hakuba-iwatake": [
+      47
+    ],
+    "hakuba-norikura-onsen": [
+      254,
+      571
+    ],
+    "hakuba-sanosaka": [
+      392
+    ],
+    "hardwood-ski-and-bike": [
+      555
+    ],
+    "harper-mountain": [
+      167
+    ],
+    "hatley-pointe": [
+      258
+    ],
+    "heavenly": [
+      99
+    ],
+    "hidden-valley-resort": [
+      9
+    ],
+    "hidden-valley-ski-resort": [
+      15
+    ],
+    "hilltop-ski-area": [
+      196
+    ],
+    "hintertux-glacier": [
+      425
+    ],
+    "hirugano-kogen-ski-resort": [
+      117
+    ],
+    "hochfuegen-hochzillertal": [
+      442
+    ],
+    "hochzeiger-bergbahnen-pitztal-ag": [
+      408
+    ],
+    "hockley-valley-resort": [
+      325
+    ],
+    "hodaigi-mountain-resort": [
+      381
+    ],
+    "homestake-lodge": [
+      36
+    ],
+    "homewood-mountain-resort": [
+      405
+    ],
+    "hoodoo-ski-area": [
+      279
+    ],
+    "hotham": [
+      283
+    ],
+    "howelsen-hill": [
+      387
+    ],
+    "hudson-bay-mountain": [
+      94
+    ],
+    "huff-hills-ski-area": [
+      106
+    ],
+    "hunt-hollow-ski-club": [
+      204
+    ],
+    "hunter-mountain": [
+      3
+    ],
+    "hurricane-ridge": [
+      485
+    ],
+    "hyland-hills": [
+      252
+    ],
     "innsbruck-region": [
-      241
+      246
+    ],
+    "ischgl-samnaun": [
+      464
     ],
     "jack-frost-mountain": [
-      121
+      130
     ],
     "jackson-hole-mountain-resort": [
-      69
+      75
     ],
     "jackson-xc": [
-      533
+      553
     ],
     "jay-peak-resort": [
-      363
+      374
     ],
     "jigatake": [
-      259
+      265
     ],
     "jiminy-peak-mountain-resort": [
-      317
+      324
     ],
     "june-mountain": [
-      450
+      461
     ],
     "kamui-ski-links": [
       28
     ],
     "kandatsu-snow-resort": [
-      11
+      10
     ],
     "kappl": [
-      141
+      150
     ],
     "kashimayari": [
-      80
+      87
+    ],
+    "kaunertal-glacier": [
+      52
     ],
     "kelly-canyon": [
-      94
+      101
     ],
     "kendall-mountain-ski-area": [
-      368
+      379
     ],
     "keystone-resort": [
-      204
+      210
     ],
     "kicking-horse": [
-      152
+      161
     ],
     "killington": [
-      272
+      278
     ],
     "kimberley-alpine-resort": [
-      37
+      39
+    ],
+    "kimberley-nordic-club": [
+      557
     ],
     "king-pine": [
-      158
+      166
     ],
     "kirkwood-mountain-resort": [
-      177
+      186
     ],
     "kitzbuehel": [
-      53
+      58
     ],
     "kitzsteinhorn": [
-      440
+      432
     ],
     "kronplatz": [
-      5
+      4
     ],
     "krvavec-ski-resort": [
-      458
+      471
     ],
     "kvitfjell": [
-      173
+      180
+    ],
+    "la-punt-muesella": [
+      329
+    ],
+    "la-thuile-espace-san-bernardo": [
+      451
     ],
     "la-tzoumaz": [
-      410
-    ],
-    "lake-louise": [
-      256
-    ],
-    "lake-songhua-resort": [
-      261
-    ],
-    "laurel-mountain": [
-      312
-    ],
-    "le-massif": [
-      385
-    ],
-    "le-relais": [
-      118
-    ],
-    "leavenworth-winter-sports-club": [
-      104
-    ],
-    "lech-am-arlberg": [
-      127
-    ],
-    "les-7-laux": [
-      307
-    ],
-    "les-houches": [
-      479
-    ],
-    "les-menuires": [
-      425,
-      544,
-      548
-    ],
-    "leukerbad-torrent-ski-resort-gemmi-resort": [
-      334
-    ],
-    "levi-ski-resort": [
-      171
-    ],
-    "liberty-mountain-resort": [
-      513
-    ],
-    "liberty-mountain-snowflex-centre": [
-      215
-    ],
-    "little-ski-hill": [
-      111
-    ],
-    "little-switzerland": [
-      434
-    ],
-    "loch-lomond": [
-      522
-    ],
-    "lookout-pass": [
-      148
-    ],
-    "loon-mountain-resort": [
-      213
-    ],
-    "lost-trail": [
-      100
-    ],
-    "lost-valley": [
-      349
-    ],
-    "loup-loup-ski-bowl": [
-      170
-    ],
-    "loveland-ski-area": [
-      50
-    ],
-    "lutsen-mountains": [
-      236
-    ],
-    "mad-river-glen": [
-      132
-    ],
-    "mad-river-mountain": [
-      72
-    ],
-    "madarao-mountain-resort": [
-      291
-    ],
-    "madonna-di-campiglio": [
       418
     ],
+    "lake-louise": [
+      369
+    ],
+    "lake-songhua-resort": [
+      266
+    ],
+    "laurel-mountain": [
+      319
+    ],
+    "le-massif": [
+      394
+    ],
+    "le-relais": [
+      545
+    ],
+    "leavenworth-winter-sports-club": [
+      113
+    ],
+    "lech-am-arlberg": [
+      31
+    ],
+    "les-7-laux": [
+      314
+    ],
+    "les-houches": [
+      495
+    ],
+    "les-menuires": [
+      434,
+      565,
+      569
+    ],
+    "leukerbad-torrent-ski-resort-gemmi-resort": [
+      342
+    ],
+    "levi-ski-resort": [
+      179
+    ],
+    "liberty-mountain-resort": [
+      530
+    ],
+    "liberty-mountain-snowflex-centre": [
+      220
+    ],
+    "little-ski-hill": [
+      120
+    ],
+    "little-switzerland": [
+      444
+    ],
+    "loch-lomond": [
+      540
+    ],
+    "lookout-pass": [
+      157
+    ],
+    "loon-mountain-resort": [
+      218
+    ],
+    "lost-trail": [
+      109
+    ],
+    "lost-valley": [
+      358
+    ],
+    "loup-loup-ski-bowl": [
+      177
+    ],
+    "loveland-ski-area": [
+      55
+    ],
+    "lutsen-mountains": [
+      240
+    ],
+    "mad-river-glen": [
+      140
+    ],
+    "mad-river-mountain": [
+      78
+    ],
+    "madarao-mountain-resort": [
+      298
+    ],
+    "madonna-di-campiglio": [
+      426
+    ],
     "magic-mountain-idaho": [
-      61
+      66
     ],
     "magic-mountain-ski-area": [
-      286
-    ],
-    "maiko-resort": [
-      19
-    ],
-    "mala-upa": [
-      463
-    ],
-    "mammoth-mountain": [
       293
     ],
+    "maiko-resort": [
+      18
+    ],
+    "mala-upa": [
+      478
+    ],
+    "maloja": [
+      533
+    ],
+    "mammoth-mountain": [
+      300
+    ],
     "manning-park": [
-      323,
-      526
+      331,
+      544
     ],
     "manning-park-xc": [
-      323
+      331
     ],
     "maple-ski-ridge": [
-      343
+      351
     ],
     "maplelag-resort": [
-      532
+      552
     ],
     "marble-mountain": [
-      89
+      95
     ],
     "marmot-basin": [
-      145
+      154
     ],
     "marquette-mountain": [
-      506
+      522
     ],
     "massanutten-resort": [
-      459
+      472
     ],
     "massif-du-sud": [
-      195
+      202
     ],
     "mayrhofen": [
       29
     ],
     "mcintyre-ski-area": [
-      372
+      382
     ],
     "megeve": [
-      430
+      440,
+      546
     ],
     "meribel": [
-      457,
-      539,
-      544,
-      549
+      469,
+      559,
+      565,
+      570
     ],
     "middlebury-snowbowl": [
-      15
+      14
     ],
     "minocqua-winter-park": [
-      541
+      561
     ],
     "mission-ridge": [
-      203
+      209
     ],
     "mohawk-mountain": [
-      147
+      156
     ],
     "mona-yongpyong": [
-      384
+      264
     ],
     "monarch-mountain": [
-      329
+      337
+    ],
+    "mont-blanc-quebec": [
+      492
     ],
     "mont-edouard": [
-      83
+      89
     ],
     "mont-kanasuta": [
-      525
+      543
     ],
     "mont-orford": [
-      99
+      108
     ],
     "mont-rigaud": [
-      514
+      531
     ],
     "mont-ripley-ski-area": [
-      281
+      287
     ],
     "mont-sainte-anne": [
-      85
+      480
     ],
     "mont-sutton": [
-      507
+      523
     ],
     "montage-mountain": [
-      262
+      267
     ],
     "montana-snowbowl": [
-      44
+      46
     ],
     "monte-bondone": [
-      278
+      284
     ],
     "monterosa-ski": [
-      437
+      447
     ],
     "moose-mountain-ski-resort": [
       30
     ],
     "mount-baldy-ski-area": [
-      528
+      548
     ],
     "mount-bohemia": [
-      257
+      262
     ],
     "mount-cain": [
-      136
-    ],
-    "mount-kato": [
-      340
-    ],
-    "mount-racey-ski-resort": [
-      367
-    ],
-    "mount-snow": [
-      182
-    ],
-    "mount-st-louis-moonstone": [
-      480
-    ],
-    "mount-sunapee": [
-      210
-    ],
-    "mount-washington-alpine-resort": [
-      60
-    ],
-    "mountain-high": [
-      441
-    ],
-    "mt-abram": [
       144
     ],
+    "mount-kato": [
+      348
+    ],
+    "mount-racey-ski-resort": [
+      378
+    ],
+    "mount-snow": [
+      190
+    ],
+    "mount-st-louis-moonstone": [
+      496
+    ],
+    "mount-sunapee": [
+      215
+    ],
+    "mount-washington-alpine-resort": [
+      65
+    ],
+    "mountain-high": [
+      450
+    ],
+    "mt-abram": [
+      153
+    ],
     "mt-bachelor": [
-      358
+      368
     ],
     "mt-baker-ski-area": [
-      342
+      350
     ],
     "mt-brighton": [
-      379
+      389
     ],
     "mt-buller": [
-      408
+      416
     ],
     "mt-eyak": [
-      62
+      67
     ],
     "mt-holiday": [
-      332
+      340
     ],
     "mt-hood-meadows": [
-      388
+      397
     ],
     "mt-hood-skibowl": [
-      119
-    ],
-    "mt-hutt": [
-      133
-    ],
-    "mt-la-crosse": [
       128
     ],
+    "mt-hutt": [
+      141
+    ],
+    "mt-la-crosse": [
+      136
+    ],
     "mt-norquay": [
-      280
+      286
     ],
     "mt-pisgah": [
-      229
+      234
     ],
     "mt-rose-ski-tahoe": [
-      207
+      212
     ],
     "mt-seymour": [
-      299
+      306
     ],
     "mt-shasta-ski-park": [
-      527
+      547
     ],
     "mt-spokane-ski-snowboard-park": [
-      226
+      231
     ],
     "mt-t": [
-      351
+      360
     ],
     "mt-van-hoevenberg": [
-      542
+      562
     ],
     "muica-snow-resort": [
-      414
+      422
     ],
     "murray-ridge-ski-area": [
-      492
+      508
     ],
     "myoko-suginohara-ski-resort": [
-      404
+      412
     ],
     "nakiska-ski-area": [
-      478
+      494
     ],
     "nayoro-piyashiri-ski-resort": [
-      258
+      263
     ],
     "nekoma-mountain": [
-      373
+      383
     ],
     "nelson-nordic-ski-club": [
-      530
+      550
     ],
     "nendaz": [
-      410
+      418
     ],
     "nickel-plate-cross-country-ski-club": [
-      405
+      413
     ],
     "ninox-snow-park": [
-      316
+      323
     ],
     "niseko-united": [
-      180
+      189
     ],
     "nordic-mountain": [
-      246
+      251
     ],
     "norefjell-ski-resort": [
-      166
+      93
     ],
     "northern-maine-community-trails": [
-      227
+      232
     ],
     "northstar-california-resort": [
-      176
+      185
     ],
     "norway-mountain": [
-      198
+      205
     ],
     "nub-s-nob": [
-      403
+      411
     ],
     "nutt-hill": [
-      325
+      333
     ],
     "oak-hill-outdoor-center": [
-      239
+      244
     ],
     "ober-mountain": [
       23
     ],
+    "oberstdorf-kleinwalsertal-bergbahnen": [
+      241
+    ],
     "obertauern": [
-      428
+      438
     ],
     "okemo-mountain-resort": [
-      401
+      356
     ],
     "okunakayama-kogen": [
-      352
-    ],
-    "onikoube-ski-resort": [
-      211
-    ],
-    "oppdal": [
-      346
-    ],
-    "orcieres-merlette-1850": [
-      65
-    ],
-    "ordino-arcalis": [
-      497
-    ],
-    "orelle": [
-      518,
-      547
-    ],
-    "osceola-tug-hill-xc-ski-center": [
-      74
-    ],
-    "paganella-ski": [
-      150
-    ],
-    "pajarito-mountain": [
-      468
-    ],
-    "palcall-tsumagoi-resort": [
-      365
-    ],
-    "palisades-tahoe": [
-      409
-    ],
-    "panorama-mountain-resort": [
-      208
-    ],
-    "paoli-peaks": [
-      489
-    ],
-    "park-city-mountain": [
-      90
-    ],
-    "pass-powderkeg": [
-      498
-    ],
-    "pats-peak": [
-      366
-    ],
-    "paul-bunyan-ski-hill": [
-      445
-    ],
-    "paul-smiths-college-visitor-interpretive-center": [
-      537
-    ],
-    "pebble-creek-ski-area": [
-      462
-    ],
-    "peek-n-peak": [
-      113
-    ],
-    "pejo-3000": [
-      344
-    ],
-    "perisher": [
-      134
-    ],
-    "petzen": [
-      510
-    ],
-    "phoenix-mountain": [
-      439
-    ],
-    "pico-mountain": [
-      124
-    ],
-    "pila": [
-      472
-    ],
-    "pine-mountain": [
-      374
-    ],
-    "pinzolo": [
-      164
-    ],
-    "pippu-ski-resort": [
-      420
-    ],
-    "pitztal-glacier": [
-      447
-    ],
-    "pizol": [
-      435
-    ],
-    "pomerelle-mountain-resort": [
-      38
-    ],
-    "pontedilegno-tonale": [
-      302
-    ],
-    "powder-king-mountain-resort": [
-      58
-    ],
-    "powder-mountain": [
       361
     ],
-    "powder-ridge": [
-      244
+    "onikoube-ski-resort": [
+      216
     ],
-    "powder-ridge-connecticut": [
-      412
+    "oppdal": [
+      70
     ],
-    "powderhorn-mountain-resort": [
+    "orcieres-merlette-1850": [
+      71
+    ],
+    "ordino-arcalis": [
+      502
+    ],
+    "orelle": [
+      536,
+      568
+    ],
+    "osceola-tug-hill-xc-ski-center": [
+      80
+    ],
+    "paganella-ski": [
+      159
+    ],
+    "pajarito-mountain": [
       484
     ],
-    "purgatory-resort": [
-      154
+    "pal-arinsal": [
+      477
     ],
-    "pyha-ski-resort": [
-      333
-    ],
-    "quarry-road-trails": [
-      21
-    ],
-    "ragged-mountain-resort": [
-      192
-    ],
-    "rangeley-lakes-trail-center": [
-      406
-    ],
-    "rauriser-hochalmbahnen": [
-      39
-    ],
-    "red-lodge-mountain": [
-      315
-    ],
-    "red-mountain-resort": [
-      348
-    ],
-    "red-river-ski-summer-area": [
-      486
-    ],
-    "revelstoke": [
-      395
-    ],
-    "rikert-nordic-center": [
-      235
-    ],
-    "rio-pusteria-bressanone": [
-      172
-    ],
-    "roundtop-mountain-resort": [
-      155
-    ],
-    "ruka-ski-resort": [
-      249
-    ],
-    "rusutsu-resort": [
-      57
-    ],
-    "saddleback": [
-      6
-    ],
-    "san-martino-rolle-pass": [
-      33
-    ],
-    "sandia-peak-ski-area": [
-      494
-    ],
-    "saskadena-six-ski-area": [
-      220
-    ],
-    "sasquatch-mountain-resort": [
-      283
-    ],
-    "schmittenhoehe": [
-      169
-    ],
-    "schuss-mountain-at-shanty-creek": [
-      187
-    ],
-    "schweitzer-mountain-resort": [
-      36
-    ],
-    "searchmont-resort": [
-      274
-    ],
-    "see": [
-      451
-    ],
-    "seven-springs-mountain-resort": [
-      139
-    ],
-    "shames-mountain": [
+    "palcall-tsumagoi-resort": [
       376
     ],
-    "shawnee-mountain-ski-area": [
-      82
+    "palisades-tahoe": [
+      417
     ],
-    "shimokura": [
-      375
+    "panorama-mountain-resort": [
+      213
     ],
-    "showdown-montana": [
-      519
-    ],
-    "sierra-at-tahoe-ski-resort": [
-      14
-    ],
-    "silver-mountain-resort": [
-      341
-    ],
-    "silverstar-mountain-resort": [
-      324
-    ],
-    "silverton-mountain": [
-      304
-    ],
-    "silvretta-montafon": [
-      370
-    ],
-    "sipapu-ski-summer-resort": [
-      153
-    ],
-    "skaneateles-ski-club": [
+    "paoli-peaks": [
       505
     ],
-    "skeetawk": [
-      225
+    "park-city-mountain": [
+      96
     ],
-    "ski-apache": [
-      471
+    "pass-powderkeg": [
+      514
     ],
-    "ski-big-bear": [
-      196
+    "pats-peak": [
+      377
     ],
-    "ski-butternut": [
-      160
+    "paul-bunyan-ski-hill": [
+      456
     ],
-    "ski-land": [
-      523
+    "paul-smiths-college-visitor-interpretive-center": [
+      556
     ],
-    "ski-saint-bruno": [
-      433
+    "pebble-creek-ski-area": [
+      475
     ],
-    "ski-santa-fe": [
+    "peek-n-peak": [
+      123
+    ],
+    "pejo-3000": [
+      352
+    ],
+    "perisher": [
+      142
+    ],
+    "petzen": [
+      527
+    ],
+    "phoenix-mountain": [
+      449
+    ],
+    "pico-mountain": [
+      134
+    ],
+    "pila": [
+      488
+    ],
+    "pine-mountain": [
+      384
+    ],
+    "pinzolo": [
+      172
+    ],
+    "pippu-ski-resort": [
+      428
+    ],
+    "pitztal-glacier": [
+      458
+    ],
+    "pizol": [
+      445
+    ],
+    "pomerelle-mountain-resort": [
+      40
+    ],
+    "pontedilegno-tonale": [
+      309
+    ],
+    "pontresina-languard": [
+      470
+    ],
+    "portes-du-soleil": [
+      182
+    ],
+    "powder-king-mountain-resort": [
+      63
+    ],
+    "powder-mountain": [
+      372
+    ],
+    "powder-ridge": [
+      249
+    ],
+    "powder-ridge-connecticut": [
+      420
+    ],
+    "powderhorn-mountain-resort": [
+      499
+    ],
+    "purgatory-resort": [
+      357
+    ],
+    "pyha-ski-resort": [
+      341
+    ],
+    "quarry-road-trails": [
+      20
+    ],
+    "ragged-mountain-resort": [
       200
     ],
+    "rangeley-lakes-trail-center": [
+      414
+    ],
+    "rauriser-hochalmbahnen": [
+      41
+    ],
+    "red-lodge-mountain": [
+      322
+    ],
+    "red-mountain-resort": [
+      355
+    ],
+    "red-river-ski-summer-area": [
+      501
+    ],
+    "revelstoke": [
+      178
+    ],
+    "rikert-nordic-center": [
+      239
+    ],
+    "riksgransen": [
+      292
+    ],
+    "rio-pusteria-bressanone": [
+      133
+    ],
+    "roundtop-mountain-resort": [
+      163
+    ],
+    "ruka-ski-resort": [
+      255
+    ],
+    "rusutsu-resort": [
+      62
+    ],
+    "saddleback": [
+      5
+    ],
+    "saint-martin-de-belleville": [
+      434,
+      565,
+      569
+    ],
+    "san-martino-rolle-pass": [
+      34,
+      454
+    ],
+    "sandia-peak-ski-area": [
+      510
+    ],
+    "saskadena-six-ski-area": [
+      225
+    ],
+    "sasquatch-mountain-resort": [
+      289
+    ],
+    "schmittenhoehe": [
+      176
+    ],
+    "schuss-mountain-at-shanty-creek": [
+      195
+    ],
+    "schweitzer-mountain-resort": [
+      38
+    ],
+    "searchmont-resort": [
+      280
+    ],
+    "see": [
+      462
+    ],
+    "seven-springs-mountain-resort": [
+      147
+    ],
+    "shames-mountain": [
+      386
+    ],
+    "shawnee-mountain-ski-area": [
+      88
+    ],
+    "shiga-kogen-mountain-resort": [
+      21
+    ],
+    "shimokura": [
+      385
+    ],
+    "showdown-montana": [
+      537
+    ],
+    "sierra-at-tahoe-ski-resort": [
+      13
+    ],
+    "silver-mountain-resort": [
+      349
+    ],
+    "silverstar-mountain-resort": [
+      332
+    ],
+    "silverton-mountain": [
+      311
+    ],
+    "silvretta-montafon": [
+      380
+    ],
+    "sipapu-ski-summer-resort": [
+      162
+    ],
+    "skaneateles-ski-club": [
+      521
+    ],
+    "skeetawk": [
+      230
+    ],
+    "ski-apache": [
+      487
+    ],
+    "ski-big-bear": [
+      203
+    ],
+    "ski-butternut": [
+      168
+    ],
+    "ski-land": [
+      541
+    ],
+    "ski-saint-bruno": [
+      443
+    ],
+    "ski-santa-fe": [
+      206
+    ],
     "ski-sawmill": [
-      285
+      291
     ],
     "ski-vallee-bleue": [
-      190
+      198
     ],
     "skicircus-saalbach": [
-      42
+      44
     ],
     "skigebiet-heiligenblut-grossglockner": [
       27
     ],
     "skiwelt": [
-      429
+      439
+    ],
+    "skyway-monte-bianco": [
+      415
     ],
     "sleepy-hollow": [
-      393
+      402
     ],
     "smokey-mountain-ski-club": [
-      500
+      516
     ],
     "smugglers-notch-resort": [
-      117
+      127
     ],
     "snow-creek": [
-      218
+      223
     ],
     "snow-king-mountain": [
-      311
+      318
     ],
     "snow-resort-the-cupid-of-romance": [
-      328
+      336
     ],
     "snow-ridge": [
-      511
+      528
     ],
     "snow-summit": [
-      508
+      524
     ],
     "snow-valley-mountain-resort": [
-      436
+      446
     ],
     "snowbasin-resort": [
-      96
+      105
     ],
     "snowbird": [
-      224
+      229
     ],
     "snowmass": [
-      8
+      7
     ],
     "snowriver-mountain-resort-black-river-basin": [
-      102
+      111
     ],
     "snowriver-mountain-resort-jackson-creek-summit": [
-      394
+      403
     ],
     "snowshoe-mountain": [
-      485
+      500
     ],
     "snowy-range-ski-area": [
-      493
+      509
     ],
     "soelden": [
-      426
+      435
     ],
     "soldier-mountain-ski-area": [
-      163
+      171
     ],
     "solitude-mountain-resort": [
-      284
-    ],
-    "sovereign-lake-nordic-club": [
-      245
-    ],
-    "spieljoch": [
-      161
-    ],
-    "spirit-mountain": [
-      491
-    ],
-    "spring-mountain-adventures": [
-      107
-    ],
-    "st-anton-am-arlberg": [
-      127
-    ],
-    "st-christoph-am-arlberg": [
-      127
-    ],
-    "st-johann-in-tirol": [
-      482
-    ],
-    "station-touristique-stoneham": [
-      295
-    ],
-    "steamboat-ski-resort": [
-      125
-    ],
-    "stevens-pass": [
-      129
-    ],
-    "stoten-i-salen": [
-      199
-    ],
-    "stowe": [
-      41
-    ],
-    "stranda-ski-resort": [
-      81
-    ],
-    "stratton-mountain-resort": [
-      67
-    ],
-    "stuben-am-arlberg": [
-      127
-    ],
-    "sugar-bowl-resort": [
-      411
-    ],
-    "sugar-mountain-resort": [
-      34
-    ],
-    "sugarbush-resort": [
-      122
-    ],
-    "sugarloaf": [
-      294
-    ],
-    "sun-peaks-resort": [
-      250
-    ],
-    "sun-valley-bald-mountain": [
-      292
-    ],
-    "sun-valley-dollar-mountain": [
-      49
-    ],
-    "sunburst-ski-area": [
-      212
-    ],
-    "sundance-mountain-resort": [
-      179
-    ],
-    "sunday-river": [
-      483
-    ],
-    "sundown-mountain": [
-      419
-    ],
-    "sunlight-mountain-resort": [
-      309
-    ],
-    "swain-resort": [
-      503
-    ],
-    "tahoe-donner-downhill-ski-resort": [
-      135
-    ],
-    "takasu-snow-park": [
-      120
-    ],
-    "tamarack-resort": [
-      18
-    ],
-    "taos-ski-valley": [
-      228
-    ],
-    "tazawako": [
-      314
-    ],
-    "telemark-nordic-center": [
-      189
-    ],
-    "telluride-ski-resort": [
-      303
-    ],
-    "tenney-mountain": [
-      202
-    ],
-    "terry-peak": [
-      151
-    ],
-    "the-highlands-at-harbor-springs": [
-      350
-    ],
-    "the-loppet": [
-      535
-    ],
-    "the-remarkables": [
-      237
-    ],
-    "the-summit-at-snoqualmie": [
-      298
-    ],
-    "thredbo": [
-      338
-    ],
-    "thrill-hills": [
-      386
-    ],
-    "thyon": [
-      410
-    ],
-    "timberline-lodge-ski-area": [
-      109
-    ],
-    "titus-mountain": [
-      75
-    ],
-    "togakushi-ski-resort": [
-      357
-    ],
-    "togari-onsen-snow-resort": [
-      71
-    ],
-    "trapp-family-lodge": [
-      20
-    ],
-    "treetops-resort": [
-      502
-    ],
-    "tremblant": [
       290
     ],
+    "sovereign-lake-nordic-club": [
+      250
+    ],
+    "spieljoch": [
+      169
+    ],
+    "spirit-mountain": [
+      507
+    ],
+    "spring-mountain-adventures": [
+      116
+    ],
+    "st-anton-am-arlberg": [
+      31
+    ],
+    "st-christoph-am-arlberg": [
+      31
+    ],
+    "st-johann-in-tirol": [
+      497
+    ],
+    "station-touristique-stoneham": [
+      525
+    ],
+    "steamboat-ski-resort": [
+      135
+    ],
+    "steinplatte": [
+      85
+    ],
+    "stevens-pass": [
+      137
+    ],
+    "stoten-i-salen": [
+      48
+    ],
+    "stowe": [
+      43
+    ],
+    "stranda-ski-resort": [
+      304
+    ],
+    "stratton-mountain-resort": [
+      73
+    ],
+    "stuben-am-arlberg": [
+      31
+    ],
+    "sugar-bowl-resort": [
+      419
+    ],
+    "sugar-mountain-resort": [
+      35
+    ],
+    "sugarbush-resort": [
+      131
+    ],
+    "sugarloaf": [
+      301
+    ],
+    "sun-peaks-resort": [
+      256
+    ],
+    "sun-valley-bald-mountain": [
+      299
+    ],
+    "sun-valley-dollar-mountain": [
+      54
+    ],
+    "sunburst-ski-area": [
+      217
+    ],
+    "sundance-mountain-resort": [
+      188
+    ],
+    "sunday-river": [
+      498
+    ],
+    "sundown-mountain": [
+      427
+    ],
+    "sunlight-mountain-resort": [
+      316
+    ],
+    "swain-resort": [
+      519
+    ],
+    "tahoe-donner-downhill-ski-resort": [
+      143
+    ],
+    "takasu-snow-park": [
+      129
+    ],
+    "tamarack-resort": [
+      181
+    ],
+    "taos-ski-valley": [
+      233
+    ],
+    "tazawako": [
+      321
+    ],
+    "telemark-nordic-center": [
+      197
+    ],
+    "telluride-ski-resort": [
+      310
+    ],
+    "tenney-mountain": [
+      208
+    ],
+    "terry-peak": [
+      160
+    ],
+    "the-highlands-at-harbor-springs": [
+      359
+    ],
+    "the-loppet": [
+      554
+    ],
+    "the-remarkables": [
+      242
+    ],
+    "the-summit-at-snoqualmie": [
+      305
+    ],
+    "thredbo": [
+      346
+    ],
+    "thrill-hills": [
+      395
+    ],
+    "thyon": [
+      418
+    ],
+    "timberline-lodge-ski-area": [
+      118
+    ],
+    "titus-mountain": [
+      81
+    ],
+    "togakushi-ski-resort": [
+      367
+    ],
+    "togari-onsen-snow-resort": [
+      76
+    ],
+    "trapp-family-lodge": [
+      19
+    ],
+    "treetops-resort": [
+      518
+    ],
+    "tremblant": [
+      297
+    ],
     "trollhaugen-ski-area": [
-      496
+      513
     ],
     "tschiertschen-chur": [
-      438
+      448
     ],
     "tsugaike-mountain-resort": [
       25
     ],
     "tussey-mountain": [
-      499
-    ],
-    "tyrol-basin-ski-and-snowboard": [
-      115
-    ],
-    "vail-mountain": [
-      219
-    ],
-    "val-di-fassa-carezza": [
-      369,
       515
     ],
+    "tyrol-basin-ski-and-snowboard": [
+      125
+    ],
+    "vail-mountain": [
+      224
+    ],
+    "val-di-fassa-carezza": [
+      121,
+      532
+    ],
     "val-di-fiemme-obereggen": [
-      181
+      50,
+      122,
+      454
     ],
     "val-direne": [
-      512
+      529
     ],
     "val-gardena-alpe-di-siusi": [
-      416
+      366
     ],
     "val-thorens": [
-      454,
-      547,
-      548,
-      549
+      466,
+      568,
+      569,
+      570
     ],
     "valle-nevado": [
-      460
+      473
     ],
     "verbier": [
-      410
+      418
     ],
     "veterans-memorial-recreation-area": [
-      168
+      175
     ],
     "veysonnaz": [
-      410
+      418
     ],
     "washigatake-ski-resort": [
-      78
+      84
     ],
     "waterville-valley-resort": [
-      110
+      119
     ],
     "welch-village": [
-      360
+      371
     ],
     "west-mountain-ski-resort": [
-      242
+      247
     ],
     "whaleback": [
-      321
+      328
     ],
     "whistler-blackcomb": [
-      46
+      49
     ],
     "white-grass-ski-touring": [
-      545
+      566
     ],
     "white-pass-ski-area": [
-      356
+      365
     ],
     "white-pine-resort": [
-      446
+      457
     ],
     "white-pine-touring-nordic-center": [
-      546
+      567
     ],
     "whitecap-mountains-resort": [
-      288
+      295
     ],
     "whiteface": [
-      355
+      364
     ],
     "whitefish-mountain-resort": [
-      265
+      270
     ],
     "whitehorse-nordic-centre": [
-      264
+      269
     ],
     "whitepia-takasu": [
-      275
+      281
     ],
     "whitetail-resort": [
-      453
+      465
     ],
     "whitewater-mountain-resort": [
-      143
+      152
     ],
     "wild-mountain": [
-      48
+      53
     ],
     "wildcat-mountain": [
       26
     ],
     "willamette-pass": [
-      232
+      236
     ],
     "williams-lake-cross-country-ski-club": [
-      205
+      211
     ],
     "wilmot-mountain": [
-      140
+      149
     ],
     "winter-park-resort": [
-      378
+      388
     ],
     "winter4kids": [
-      184
+      192
     ],
     "wintergreen-resort": [
-      400
+      257
     ],
     "winterplace-ski-resort": [
-      474
+      490
     ],
     "wisp-resort": [
-      105
+      114
     ],
     "wolf-creek-ski-area": [
-      13
+      12
     ],
     "woodstock-nordic-center": [
-      186
+      194
     ],
     "yunding-snow-park": [
-      59
+      64
     ],
     "yuzawa-nakazato-snow-resort": [
-      156
+      164
     ],
     "zao-onsen-ski-resort": [
-      201
+      207
+    ],
+    "zermatt-matterhorn": [
+      424
     ],
     "zillertal-arena": [
-      297
+      303
     ],
     "zuers-am-arlberg": [
-      127
+      31
+    ],
+    "zuoz-pizzet": [
+      511
     ]
   }
 }

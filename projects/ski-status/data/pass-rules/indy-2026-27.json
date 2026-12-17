@@ -23,6 +23,10 @@
       "id": "indy-plus-addon",
       "name": "Indy+ Add-On",
       "requiresHomeArea": true
+    },
+    {
+      "id": "indy-xc",
+      "name": "Indy XC Pass"
     }
   ],
   "rules": [
@@ -95,6 +99,60 @@
       "note": "Issuer publishes no blackout dates. Check reservation and pass pickup with the operator.",
       "source": "https://www.indyskipass.com/our-resorts/baldy-mountain-resort",
       "checkedOn": "2026-11-22"
+    },
+    {
+      "areaId": "bear-basin-nordic-center",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Check the Payette Lakes Ski Club’s current redemption location and capacity before visiting.",
+      "source": "https://www.indyskipass.com/our-resorts/bear-basin-nordic-center",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "bear-basin-nordic-center",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Check the Payette Lakes Ski Club’s current redemption location and capacity before visiting.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "bear-valley-adventure-company",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/bear-valley-adventure-company",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "bear-valley-adventure-company",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "bear-valley-mountain-resort",
@@ -203,6 +261,33 @@
       "note": "Redeem at partner areas away from your home resort. An unrestricted home season pass is required.",
       "source": "https://berkshireeast.com/?id=8&view=category",
       "checkedOn": "2026-11-20"
+    },
+    {
+      "areaId": "bethel-village-trails",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/bethel-village-trails",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "bethel-village-trails",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "big-moose",
@@ -316,6 +401,21 @@
       "note": "Two base days. Check resort ticket-window and capacity instructions. The separately sold Destination Upgrade adds three no-blackout days for this resort.",
       "source": "https://www.indyskipass.com/our-resorts/big-white-ski-resort",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "black-jack-cross-country-ski-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The Indy profile lists no blackout dates. Check with the club for the redemption desk and day-of capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/black-jack-cross-country-ski-club",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "black-mountain-of-maine",
@@ -461,6 +561,21 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "caledonia-nordic-ski-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The Indy profile lists no blackout dates. Check with the club for the redemption desk and day-of capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/caledonia-nordic-ski-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "camden-snow-bowl",
       "products": [
         "indy-base",
@@ -551,6 +666,33 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "carters-xc-ski-center",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/carters-xc-ski-center",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "carters-xc-ski-center",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "castle-mountain-resort",
       "products": [
         "indy-base",
@@ -590,6 +732,33 @@
       "checkedOn": "2026-11-20"
     },
     {
+      "areaId": "catamount-outdoor-family-center",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/catamount-outdoor-family-center",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "catamount-outdoor-family-center",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "centre-vorlage",
       "products": [
         "indy-base",
@@ -618,6 +787,33 @@
       "note": "Indy currently lists no Base blackouts. Verify on-site redemption instructions.",
       "source": "https://www.indyskipass.com/our-resorts/cherry-peak",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "crosscut-mountain-sports-center",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/crosscut-mountain-sports-center",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "crosscut-mountain-sports-center",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "dartmouth-skiway",
@@ -681,6 +877,33 @@
       ]
     },
     {
+      "areaId": "devils-thumb-ranch",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The issuer lists no blackout dates in the Nordic profile. Check the Nordic ticket desk for current redemption and capacity.",
+      "source": "https://www.indyskipass.com/our-resorts/devils-thumb-ranch",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "devils-thumb-ranch",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and 25% off a third day at rack rate. Check the Nordic ticket desk for redemption.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "dodge-ridge",
       "products": [
         "indy-base",
@@ -694,6 +917,22 @@
       "note": "Indy’s current profile lists no Base blackouts. Check local pickup, capacity, and reservation instructions before visiting.",
       "source": "https://www.indyskipass.com/our-resorts/dodge-ridge",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "domaine-skiable-des-contamines",
+      "products": [
+        "indy-base",
+        "indy-plus",
+        "indy-base-addon",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "blackouts": [],
+      "note": "Indy Pass identifies this as a 2026/27 member with no blackout dates. Check reservation requirements with the resort.",
+      "source": "https://www.indyskipass.com/our-resorts/domaine-skiable-des-contamines",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "dry-hill-ski-area",
@@ -752,6 +991,33 @@
       "note": "Indy lists advance reservations as required. The resort asks for 48 hours’ notice and may accommodate same-day redemption at The Mountain Shop if space remains.",
       "source": "https://www.indyskipass.com/our-resorts/greek-peak-mountain-resort",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "hardwood-ski-and-bike",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "required",
+      "note": "Indy requires advance reservations. Email Hardwood with the preferred ski date and pass product. The resort profile lists no blackout dates.",
+      "source": "https://www.indyskipass.com/our-resorts/hardwood-ski-and-bike",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "hardwood-ski-and-bike",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "required",
+      "note": "Indy XC includes two trail days and offers 25% off rack rate on a third day. Indy requires advance reservations. Email Hardwood with the preferred ski date and pass product. The resort profile lists no blackout dates.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "hyland-hills",
@@ -831,6 +1097,33 @@
       "note": "Issuer lists no blackout dates. Confirm glacier pickup and whether the issued pass qualifies at the road toll booth.",
       "source": "https://www.indyskipass.com/our-resorts/kaunertal-glacier",
       "checkedOn": "2026-11-22"
+    },
+    {
+      "areaId": "kimberley-nordic-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The resort profile lists no blackout dates. Confirm the local redemption desk and capacity before visiting.",
+      "source": "https://www.indyskipass.com/our-resorts/kimberley-nordic-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "kimberley-nordic-club",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and offers 25% off rack rate on a third day. The resort profile lists no blackout dates. Confirm the local redemption desk and capacity before visiting.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "les-7-laux",
@@ -914,6 +1207,33 @@
       "note": "Reserve online with Magic Mountain in Vermont. Daily capacity applies.",
       "source": "https://www.indyskipass.com/our-resorts/magic-mountain",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "manning-park-xc",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The separate Nordic profile lists no blackout dates. Confirm the allowance when planning both alpine and Nordic visits. The issuer allows one redemption per ski day.",
+      "source": "https://www.indyskipass.com/our-resorts/manning-park-xc",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "manning-park-xc",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and offers 25% off rack rate on a third day. The separate Nordic profile lists no blackout dates. Confirm the allowance when planning both alpine and Nordic visits. The issuer allows one redemption per ski day.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "marble-mountain",
@@ -1214,6 +1534,60 @@
       "checkedOn": "2026-11-22"
     },
     {
+      "areaId": "nelson-nordic-ski-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "The resort profile lists no blackout dates. Confirm the local redemption desk and capacity before visiting.",
+      "source": "https://www.indyskipass.com/our-resorts/nelson-nordic-ski-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "nelson-nordic-ski-club",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC includes two trail days and offers 25% off rack rate on a third day. The resort profile lists no blackout dates. Confirm the local redemption desk and capacity before visiting.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "nickel-plate-cross-country-ski-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Check the current pickup procedure with the Nickel Plate ticket office.",
+      "source": "https://www.indyskipass.com/our-resorts/nickel-plate-cross-country-ski-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "nickel-plate-cross-country-ski-club",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Check the current pickup procedure with the Nickel Plate ticket office.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "norway-mountain",
       "access": "included",
       "days": 2,
@@ -1352,6 +1726,22 @@
       "note": "Create a Pomerelle account, then check in at the ticket office for a $5 RFID card. No Base blackouts appear in the issuer list.",
       "source": "https://www.pomerelle.com/indy-pass",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "portes-du-soleil",
+      "products": [
+        "indy-base",
+        "indy-plus",
+        "indy-base-addon",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "blackouts": [],
+      "note": "Two days total across the 12 Portes du Soleil destinations. The issuer publishes no blackout dates. Check current collection instructions.",
+      "source": "https://www.indyskipass.com/our-resorts/portes-du-soleil",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "powder-ridge",
@@ -1698,6 +2088,33 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "areaId": "sovereign-lake-nordic-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Redeem at the Sovereign Lake Main Lodge till with photo ID and pass documentation.",
+      "source": "https://www.indyskipass.com/our-resorts/sovereign-lake-nordic-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "sovereign-lake-nordic-club",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Redeem at the Sovereign Lake Main Lodge till with photo ID and pass documentation.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
+    },
+    {
       "areaId": "spirit-mountain",
       "access": "included",
       "days": 2,
@@ -1784,6 +2201,33 @@
       "note": "Indy lists no blackout dates. Check the resort’s separate Indy redemption procedure.",
       "source": "https://www.indyskipass.com/our-resorts/tamarack-mountain-resort",
       "checkedOn": "2026-11-21"
+    },
+    {
+      "areaId": "telemark-nordic-center",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Check walk-up capacity and the current pickup procedure with the Telemark Chalet.",
+      "source": "https://www.indyskipass.com/our-resorts/telemark-nordic-center",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "telemark-nordic-center",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Check walk-up capacity and the current pickup procedure with the Telemark Chalet.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "titus-mountain",
@@ -1888,6 +2332,60 @@
       "note": "Issuer lists no blackouts. Verify Whitecap’s exact walk-up redemption and ticket availability.",
       "source": "https://www.indyskipass.com/our-resorts/whitecap-mountains-resort",
       "checkedOn": "2026-11-22"
+    },
+    {
+      "areaId": "whitehorse-nordic-centre",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Redeem at the Whitehorse Main Chalet front desk with government-issued photo ID and Indy card.",
+      "source": "https://www.indyskipass.com/our-resorts/whitehorse-nordic-centre",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "whitehorse-nordic-centre",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Redeem at the Whitehorse Main Chalet front desk with government-issued photo ID and Indy card.",
+      "source": "https://www.whitehorsenordiccentre.ca/tickets",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "williams-lake-cross-country-ski-club",
+      "products": [
+        "indy-base",
+        "indy-base-addon",
+        "indy-plus",
+        "indy-plus-addon"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy lists no blackout dates in the Nordic profile. Check the Bull Mountain Day Lodge hours and local pickup procedure.",
+      "source": "https://www.indyskipass.com/our-resorts/williams-lake-cross-country-ski-club",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "areaId": "williams-lake-cross-country-ski-club",
+      "products": [
+        "indy-xc"
+      ],
+      "access": "included",
+      "days": 2,
+      "reservation": "check",
+      "note": "Indy XC gives two included trail days and 25% off a third day at rack rate. Check the Bull Mountain Day Lodge hours and local pickup procedure.",
+      "source": "https://www.indyskipass.com/shop/indy-xc-pass",
+      "checkedOn": "2026-12-14"
     },
     {
       "areaId": "yuzawa-nakazato-snow-resort",

@@ -21,7 +21,7 @@ for (const width of [390, 1280]) {
         });
     }
 
-    test(`@a11y Projects disclosure and route focus at ${width}px`, async ({ page }) => {
+    test(`@a11y Projects disclosure and route focus at ${width}px`, async ({ page, browserName }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/about');
         await expect(page.getByRole('heading', { name: 'About', exact: true })).toBeVisible();
@@ -37,7 +37,9 @@ for (const width of [390, 1280]) {
         await page.keyboard.press('Space');
         await expect(toggle).toHaveAttribute('aria-expanded', 'true');
         await accessible(page);
-        await page.keyboard.press('Tab');
+        // macOS WebKit uses Option+Tab to include links in keyboard navigation.
+        await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
+        await expect(page.getByRole('list', { name: 'Project pages' }).getByRole('link').first()).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(toggle).toHaveAttribute('aria-expanded', 'false');
         await expect(toggle).toBeFocused();

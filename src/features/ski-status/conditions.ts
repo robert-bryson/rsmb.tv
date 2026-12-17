@@ -1,6 +1,8 @@
 import { z } from 'zod';
+import { decisionTime, reportOrigin } from '../../../shared/skiReportOrigin';
+import { hasOpenLiftAndTrail, inventoryCounts } from '../../../shared/skiInventory';
 import { skiTimeZone } from '../../../shared/skiTimeZone';
-import { skiAreas, type SkiArea } from './catalog';
+import { skiAreas, skiingSuspension, type SkiArea } from './catalog';
 import { localSkiDate } from './localSkiDate';
 import { httpsUrl, isoTime, sha256, skiId } from './schemas';
 
@@ -14,6 +16,8 @@ const depth = z.union([amount, range]);
 const opening = <T extends typeof amount | typeof count>(value: T) => z.strictObject({ open: value.optional(), total: value.optional() })
     .refine(({ open, total }) => open !== undefined || total !== undefined)
     .refine(({ open, total }) => open === undefined || total === undefined || open <= total);
+
+export const reportedCountSchema = opening(count);
 
 export const statusLabels = {
     open: 'Open', limited: 'Limited', 'temporarily-closed': 'Temporarily closed',
@@ -32,6 +36,8 @@ const terrainReport = z.strictObject({
     retrievedAt: isoTime.optional(),
     items: z.array(terrainItem).min(1).refine(items => new Set(items.map(({ id }) => id)).size === items.length, 'Use unique terrain IDs'),
 });
+const nordicAreas = new Set(skiAreas.filter(area => area.skiing === 'cross-country').map(area => area.id));
+const suspendedAreas = new Set(skiAreas.filter(skiingSuspension).map(area => area.id));
 const areaTimeZones = new Map(skiAreas.map(area => [area.id, area.location.timeZone]));
 
 const snowDepthFields = {
@@ -57,12 +63,16 @@ const operatorForecastDay = z.strictObject({
 }).refine(({ highC, lowC, description }) => (highC !== undefined || lowC !== undefined || description !== undefined)
     && (highC === undefined || lowC === undefined || highC >= lowC));
 
-const operationSchema = z.strictObject({
-    areaId: skiId, source, retrievedAt: isoTime, reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(),
-    feedUpdatedAt: isoTime.optional(),
+export const datedDecision = z.object({
     status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
-    freshHours: z.number().positive().max(168).optional(), validThrough: isoTime.optional(),
-    lifts: opening(count).optional(), trails: opening(count).optional(), acres: opening(amount).optional(),
+    reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
+    freshHours: z.number().positive().max(168).optional(),
+});
+
+const operationSchema = z.strictObject({
+    ...datedDecision.shape,
+    areaId: skiId, source, retrievedAt: isoTime, feedUpdatedAt: isoTime.optional(),
+    lifts: reportedCountSchema.optional(), trails: reportedCountSchema.optional(), acres: opening(amount).optional(),
     baseCm: depth.optional(), snowfallCm: depth.optional(), snowfallHours: z.number().positive().optional(),
     snowfallOn: z.iso.date().optional(), snowReportedOn: z.iso.date().optional(), snowReportedAt: isoTime.optional(),
     snowLocation: z.string().min(1).optional(), snowfallLocation: z.string().min(1).optional(), nightOpen: z.boolean().optional(),
@@ -124,6 +134,15 @@ function uniqueAreas<T extends { areaId: string }>(rows: T[]) {
     return new Set(rows.map(row => row.areaId)).size === rows.length;
 }
 
+// Apply the same catalog decision to outgoing snapshots and previously published bulletins.
+// Keep snow and weather independent of the suspended ski operation.
+export function catalogReport(row: ResortReport): ResortReport {
+    const status = dailyStatus(row);
+    if (!suspendedAreas.has(row.areaId)) return status === row.status ? row : { ...row, status };
+    return { ...row, status, lifts: undefined, trails: undefined,
+        acres: undefined, terrain: undefined, nightOpen: undefined, hours: undefined, opensOn: undefined };
+}
+
 export const reportSnapshotSchema = z.strictObject({
     version: z.literal(1), generatedAt: isoTime, reports: z.array(operationSchema).refine(uniqueAreas),
 }).refine(({ generatedAt, reports }) => reports.every(report =>
@@ -160,6 +179,7 @@ export type Conditions = {
     now: number;
 };
 export type ResortStatus = ResortReport['status'];
+type ReportClock = Pick<ResortReport, 'areaId' | 'reportedAt' | 'reportedOn' | 'retrievedAt' | 'freshHours' | 'validThrough'>;
 
 export function conditionsFileDigest(file: string) {
     return /-([a-f0-9]{64})\.json$/.exec(file)?.[1];
@@ -175,23 +195,37 @@ export function readStatusFilter(value: string | null): StatusFilter | undefined
     return value === 'open' || value === 'closed' || value === 'unknown' ? value : undefined;
 }
 
-export function reportAgeHours(report: ResortReport | undefined, now: number) {
+export function reportAgeHours(report: ReportClock | undefined, now: number) {
     if (!report?.reportedAt || Date.parse(report.retrievedAt) > now) return undefined;
     const age = (now - Date.parse(report.reportedAt)) / hour;
     return age >= 0 ? age : undefined;
 }
 
-export function reportStatus(report: ResortReport | undefined, now: number): ResortStatus {
-    return report && isFreshReport(report, now) ? report.status : 'unknown';
+function countsDerivedFromInventory(report: ResortReport) {
+    return reportOrigin(report.areaId, report.source.name).adapter === 'Report Pal';
 }
 
-function reportSkiDay(report: ResortReport, timeZone: string) {
+// Older snapshots could qualify for skiing on scheduled lifts alone.
+export function dailyStatus(report: ResortReport): ResortStatus {
+    if (suspendedAreas.has(report.areaId) && isSkiingStatus(report.status)) return 'unknown';
+    if (isSkiingStatus(report.status) && !report.lifts?.open && report.terrain) {
+        const lifts = report.terrain.items.filter(item => item.kind === 'lift');
+        if (lifts.some(item => item.status === 'scheduled') && !lifts.some(item => item.status === 'open')) return 'unknown';
+    }
+    return report.status === 'open' && countsDerivedFromInventory(report) ? 'limited' : report.status;
+}
+
+export function reportStatus(report: ResortReport | undefined, now: number): ResortStatus {
+    return report && isFreshReport(report, now) ? dailyStatus(report) : 'unknown';
+}
+
+function reportSkiDay(report: ReportClock, timeZone: string) {
     return report.reportedAt ? localSkiDate(Date.parse(report.reportedAt), timeZone) : report.reportedOn;
 }
 
 export function skiDayStatus(report: ResortReport | undefined, now: number, timeZone?: string): ResortStatus {
     if (!report || report.status === 'unknown' || reportAgeLabel(report, now, timeZone)) return 'unknown';
-    return report.status;
+    return dailyStatus(report);
 }
 
 export function isSkiingStatus(status: ResortStatus) {
@@ -203,11 +237,13 @@ export function skiDayStatusText(status: ResortStatus, report: ResortReport | un
     if (status === 'limited') return 'Limited today';
     if (status !== 'unknown') return statusLabels[status];
     if (!report) return 'Skiing status unknown';
-    if (report.status === 'unknown' || reportAgeLabel(report, now) === 'age unknown') return 'Status unverified';
+    const service = liftService(report, now);
+    if (service?.scheduled && !service.open) return `${service.scheduled} ${service.scheduled === 1 ? 'lift' : 'lifts'} scheduled · Skiing unverified`;
+    if (dailyStatus(report) === 'unknown' || reportAgeLabel(report, now) === 'age unknown') return 'Status unverified';
     return 'Stale report';
 }
 
-export function isFreshReport(report: ResortReport, now: number) {
+export function isFreshReport(report: ReportClock, now: number) {
     if (report.validThrough && now > Date.parse(report.validThrough)) return false;
     const age = reportAgeHours(report, now);
     if (age !== undefined) return age <= (report.freshHours ?? freshHours);
@@ -215,26 +251,56 @@ export function isFreshReport(report: ResortReport, now: number) {
 }
 
 function reportOrderTime(report: ResortReport) {
-    if (report.reportedAt) return Date.parse(report.reportedAt);
+    const time = decisionTime(report);
+    if (time) return Date.parse(time);
     if (report.reportedOn) return Date.parse(report.validThrough ? report.retrievedAt : report.reportedOn);
     if (report.feedUpdatedAt) return Date.parse(report.feedUpdatedAt);
 }
 
+// A complete, timed inventory can withdraw earlier service even if an unknown state
+// prevents the operator from giving an exact count. A missing count alone cannot.
+export function withdrawsService(report: ResortReport) {
+    if (report.lifts?.open === 0 || report.trails?.open === 0) return true;
+    return (['lift', 'trail'] as const).some(kind => {
+        const counts = kind === 'lift' ? report.lifts : report.trails;
+        if (!counts?.total || counts.open !== undefined) return false;
+        const items = report.terrain?.items.filter(item => item.kind === kind);
+        return items?.length === counts.total && items.every(item => item.updatedAt && item.status !== 'open');
+    });
+}
+
+function sameSource(a: ResortReport['source'], b: ResortReport['source']) {
+    return a.url === b.url && a.license === b.license && a.exportable === b.exportable;
+}
+
 function selectOperations(previous: ResortReport, next: ResortReport, now: number) {
-    const previousTime = reportOrderTime(previous) ?? -Infinity;
-    const nextTime = reportOrderTime(next) ?? -Infinity;
-    const newest = nextTime > previousTime ? next : previous;
+    const sameDay = previous.reportedOn && previous.reportedOn === next.reportedOn && previous.validThrough && next.validThrough;
+    // Nordic bulletins can switch between a local date and an exact time during the day.
+    const nordicDay = sameDay && nordicAreas.has(next.areaId);
+    const compareReceipts = nordicDay && (!previous.reportedAt || !next.reportedAt);
+    const previousTime = compareReceipts ? Date.parse(previous.retrievedAt) : reportOrderTime(previous) ?? -Infinity;
+    const nextTime = compareReceipts ? Date.parse(next.retrievedAt) : reportOrderTime(next) ?? -Infinity;
+    const tied = previousTime === nextTime;
+    const laterFetch = Date.parse(next.retrievedAt) > Date.parse(previous.retrievedAt);
+    const newest = nextTime > previousTime || (tied && laterFetch) ? next : previous;
     const wasCurrent = skiDayStatus(previous, now) !== 'unknown';
     const isCurrent = skiDayStatus(next, now) !== 'unknown';
     if (wasCurrent !== isCurrent) {
-        const sameSource = previous.source.url === next.source.url && previous.source.license === next.source.license
-            && previous.source.exportable === next.source.exportable;
-        const sameDatedSkiDay = previous.reportedOn && previous.reportedOn === next.reportedOn &&
-            !previous.reportedAt && !next.reportedAt && previous.validThrough && next.validThrough;
+        const sameProvider = sameSource(previous.source, next.source);
+        const dateOnly = sameDay && !previous.reportedAt && !next.reportedAt;
         const hasOperatingCounts = [newest.lifts, newest.trails, newest.acres].some(counts => counts?.open !== undefined);
-        const checkedOperations = (previous.reportedAt && next.reportedAt) || (sameDatedSkiDay && hasOperatingCounts);
+        // A Nordic bulletin can withdraw ski service using open distance or a percentage alone.
+        const checkedOperations = (previous.reportedAt && next.reportedAt) || nordicDay || (dateOnly && hasOperatingCounts);
         // A new publication may withdraw operating authority from the same source.
-        const currentUpdate = sameSource && previousTime !== nextTime && Date.parse(newest.retrievedAt) <= now
+        const withdrawal = withdrawsService(newest) || (nordicDay && newest.status === 'unknown');
+        const confirmed = wasCurrent ? previous : next;
+        const missingCount = newest.status === 'unknown' && !withdrawal &&
+            (['lifts', 'trails', 'acres'] as const).some(key =>
+                (confirmed[key]?.open !== undefined && newest[key]?.open === undefined) ||
+                (confirmed[key]?.total !== undefined && newest[key]?.total === undefined));
+        if (sameProvider && (newest.reportedAt || dateOnly) && missingCount) return confirmed;
+        const correction = tied && Date.parse(previous.retrievedAt) !== Date.parse(next.retrievedAt) && withdrawal;
+        const currentUpdate = sameProvider && (!tied || correction) && Date.parse(newest.retrievedAt) <= now
             && ((checkedOperations && !reportAgeLabel(newest, now))
                 || (newest.feedUpdatedAt && !newest.reportedAt && !newest.reportedOn));
         return currentUpdate ? newest : isCurrent ? next : previous;
@@ -244,15 +310,36 @@ function selectOperations(previous: ResortReport, next: ResortReport, now: numbe
     return Date.parse(next.retrievedAt) >= Date.parse(previous.retrievedAt) ? next : previous;
 }
 
-function mergeTerrain(report: ResortReport, other: ResortReport) {
+function completeReportPalInventory(report: ResortReport) {
+    if (!countsDerivedFromInventory(report) || !report.terrain || report.terrain.source ||
+        !report.lifts?.total || !report.trails?.total) return false;
+    // The compact map overview omits all trail records but still carries both totals.
+    let lifts = 0;
+    for (const item of report.terrain.items) {
+        if (!item.updatedAt) return false;
+        if (item.kind === 'lift') lifts++;
+    }
+    return lifts === report.lifts.total && report.terrain.items.length - lifts === report.trails.total;
+}
+
+function mergeTerrain(report: ResortReport, other: ResortReport, now: number) {
     const retained = report.terrain;
     const incoming = other.terrain;
-    if (!incoming?.source || incoming.items.some(item => !item.updatedAt)) return retained;
+    if (!incoming || (incoming.source && incoming.items.some(item => !item.updatedAt))) return retained;
     const incomingTime = incoming.retrievedAt ?? other.retrievedAt;
-    if (!retained) return { ...incoming, retrievedAt: incomingTime };
-    const { source } = retained;
-    if (source?.url !== incoming.source.url || source.license !== incoming.source.license
-        || source.exportable !== incoming.source.exportable) return retained;
+    if (Date.parse(incomingTime) > now) return retained;
+    if (!retained) {
+        if (!incoming.source) return;
+        // A dispatch can omit an invalid list. Its older list cannot verify the new counts.
+        if (incoming.source.url === report.source.url && (Date.parse(incomingTime) < Date.parse(report.retrievedAt) ||
+            (report.reportedAt && other.reportedAt && Date.parse(other.reportedAt) < Date.parse(report.reportedAt)))) return;
+        return { ...incoming, retrievedAt: incomingTime };
+    }
+    if (retained.source && incoming.source) {
+        if (!sameSource(retained.source, incoming.source)) return retained;
+    } else if (!sameSource(report.source, other.source) || !completeReportPalInventory(report) || !completeReportPalInventory(other)) {
+        return retained;
+    }
 
     const retainedTime = retained.retrievedAt ?? report.retrievedAt;
     const useIncoming = Date.parse(incomingTime) > Date.parse(retainedTime);
@@ -270,19 +357,41 @@ function mergeTerrain(report: ResortReport, other: ResortReport) {
     return changed ? { ...inventory, items, retrievedAt: useIncoming ? incomingTime : retainedTime } : retained;
 }
 
+function withMergedTerrain(report: ResortReport, other: ResortReport, now: number): ResortReport {
+    const terrain = mergeTerrain(report, other, now);
+    if (terrain === report.terrain) return report;
+    if (!terrain || terrain.source) return { ...report, terrain };
+
+    // Only inline Report Pal inventories supply the counts themselves. Do not
+    // invent an opening from two unconfirmed bulletins or renew its clock.
+    const lifts = inventoryCounts(terrain.items, 'lift');
+    const trails = inventoryCounts(terrain.items, 'trail');
+    const skiing = hasOpenLiftAndTrail(terrain.items);
+    const merged = { ...report, terrain, lifts, trails };
+    if (isSkiingStatus(report.status) && !skiing) return { ...merged, status: 'unknown' };
+    if (report.status === 'temporarily-closed' && (lifts?.open !== 0 || trails?.open !== 0)) return { ...merged, status: 'unknown' };
+    if (skiing && report.status === 'unknown' && withdrawsService(report) && isSkiingStatus(skiDayStatus(other, now))) {
+        return { ...merged, status: 'limited', reportedAt: other.reportedAt, reportedOn: other.reportedOn };
+    }
+    return merged;
+}
+
+export function isStationOnlyReport(report: ResortReport) {
+    return report.snowByLocation?.some(row => row.source?.url === report.source.url) ?? false;
+}
+
 export function mergeResortReports(previous: ResortReport, next: ResortReport, now: number) {
-    const previousStationOnly = previous.snowByLocation?.some(row => row.source?.url === previous.source.url);
-    const nextStationOnly = next.snowByLocation?.some(row => row.source?.url === next.source.url);
+    const previousStationOnly = isStationOnlyReport(previous);
+    const nextStationOnly = isStationOnlyReport(next);
     const report = previousStationOnly && !nextStationOnly ? next
         : nextStationOnly && !previousStationOnly ? previous : selectOperations(previous, next, now);
     const other = report === previous ? next : previous;
-    const terrain = mergeTerrain(report, other);
+    const merged = withMergedTerrain(report, other, now);
     const stations = other.snowByLocation?.filter(row => row.source);
-    const merged = terrain === report.terrain ? report : { ...report, terrain };
     return stations?.length ? mergeSnowStations(merged, stations) : merged;
 }
 
-function mergeSnowStations(report: ResortReport, stations: NonNullable<ResortReport['snowByLocation']>) {
+export function mergeSnowStations(report: ResortReport, stations: NonNullable<ResortReport['snowByLocation']>) {
     const locations = new Map(report.snowByLocation?.map(row => [row.location, row]));
     let changed = false;
     for (const station of stations) {
@@ -304,12 +413,17 @@ export function withSnowStation(report: ResortReport | undefined, station: Resor
     const observation = station.snowByLocation?.[0];
     const observedAt = station.snowReportedAt;
     if (!observation || !observedAt) throw Error(`Station report for ${station.areaId} lacks a dated reading`);
-    return mergeSnowStations(report ?? { ...station, snowByLocation: undefined }, [{ ...observation,
+    const merged = mergeSnowStations(report ?? { ...station, snowByLocation: undefined }, [{ ...observation,
         observedAt, source: station.source, retrievedAt: station.retrievedAt,
     }]);
+    // A fallback has no operator clock of its own. Advance it only when the station reading wins.
+    if (report && merged !== report && isStationOnlyReport(report)) {
+        return { ...station, snowByLocation: merged.snowByLocation };
+    }
+    return merged;
 }
 
-export function reportAgeLabel(report: ResortReport, now: number, timeZone = areaTimeZones.get(report.areaId)) {
+export function reportAgeLabel(report: ReportClock, now: number, timeZone = areaTimeZones.get(report.areaId)) {
     const retrievedAt = Date.parse(report.retrievedAt);
     if (retrievedAt > now) return 'age unknown';
     if (isFreshReport(report, now)) {
@@ -329,10 +443,77 @@ export function matchesOperatingStatus(status: ResortStatus, filter: StatusFilte
 
 export function reportStatusText(report: ResortReport | undefined, now: number, timeZone?: string) {
     if (!report) return undefined;
-    if (report.status === 'unknown') return statusLabels.unknown;
+    const status = dailyStatus(report);
+    if (status === 'unknown') return statusLabels.unknown;
     const age = reportAgeLabel(report, now, timeZone);
-    const label = statusLabels[report.status];
+    const label = statusLabels[status];
     return age ? `${label} (${age})` : label;
+}
+
+function countLift(counts: { open: number; scheduled: number; held: number }, status: Exclude<z.infer<typeof terrainItem>['status'], 'unknown'>) {
+    if (status === 'on-hold') counts.held++;
+    else if (status !== 'closed') counts[status]++;
+}
+
+/** Only a dated lift inventory establishes the most recently reported service.
+ * A daily bulletin, page-generation time or snow clock cannot time individual lifts. */
+export function liftService(report: ResortReport, now: number) {
+    if (suspendedAreas.has(report.areaId)) return;
+    const lifts = report.terrain?.items.filter(item => item.kind === 'lift');
+    if (!lifts?.length) return;
+    let asOf = Infinity;
+    const counts = { open: 0, scheduled: 0, held: 0, unknown: 0 };
+    for (const item of lifts) {
+        if (!item.updatedAt || !terrainWithinWindow(item, report, now, freshHours * hour)) return;
+        asOf = Math.min(asOf, Date.parse(item.updatedAt));
+        if (item.status === 'unknown') counts.unknown++;
+        else countLift(counts, item.status);
+    }
+    // Matching counts from a different bulletin cannot prove inventory completeness.
+    const sameInventory = !report.terrain?.source || report.terrain.source.url === report.source.url;
+    const complete = sameInventory && !countsDerivedFromInventory(report) && !counts.unknown &&
+        report.lifts?.total === lifts.length && report.lifts.open === counts.open;
+    return {
+        asOf: new Date(asOf).toISOString(),
+        // A daily report can remain valid long after the hourly lift observation.
+        recentOpen: complete && now - asOf <= hour ? counts.open : undefined,
+        ...counts,
+    };
+}
+
+function terrainWithinWindow(item: z.infer<typeof terrainItem>, report: ResortReport, now: number, maxAge: number) {
+    if (!item.updatedAt) return false;
+    const timeZone = areaTimeZones.get(report.areaId);
+    const instant = Date.parse(item.updatedAt);
+    return Boolean(timeZone && Date.parse(report.terrain?.retrievedAt ?? report.retrievedAt) <= now &&
+        instant <= now && now - instant <= maxAge && localSkiDate(instant, timeZone) === localSkiDate(now, timeZone));
+}
+
+export function currentTerrainItem(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
+    return terrainWithinWindow(item, report, now, item.kind === 'lift' ? hour : freshHours * hour);
+}
+
+// A sector or mixed-age list can identify specific lifts without proving a resort total.
+export function recentLiftEvidence(report: ResortReport, now: number) {
+    if (suspendedAreas.has(report.areaId)) return;
+    let count = 0;
+    let latest = -Infinity;
+    let latestHold = -Infinity;
+    const counts = { open: 0, scheduled: 0, held: 0 };
+    for (const item of report.terrain?.items ?? []) {
+        if (item.kind !== 'lift' || item.status === 'unknown' || !item.updatedAt || !currentTerrainItem(item, report, now)) continue;
+        count++;
+        countLift(counts, item.status);
+        const observedAt = Date.parse(item.updatedAt);
+        latest = Math.max(latest, observedAt);
+        if (item.status === 'on-hold') latestHold = Math.max(latestHold, observedAt);
+    }
+    return count ? { count, ...counts, latest: new Date(latest).toISOString(),
+        heldAt: counts.held ? new Date(latestHold).toISOString() : undefined } : undefined;
+}
+
+export function liftUpdateLabel({ count, open, scheduled, held }: NonNullable<ReturnType<typeof recentLiftEvidence>>) {
+    return `${count} ${count === 1 ? 'lift' : 'lifts'} updated in the last hour · ${open} open · ${scheduled} scheduled · ${held} on hold · Resort total unverified`;
 }
 
 export function terrainStatusText(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
@@ -340,16 +521,11 @@ export function terrainStatusText(item: z.infer<typeof terrainItem>, report: Res
     const labels = { open: 'Open', closed: 'Closed', 'on-hold': 'On hold', scheduled: 'Scheduled' } as const;
     const label = labels[item.status];
     if (item.updatedAt) {
-        const updatedAt = Date.parse(item.updatedAt);
-        const age = now - updatedAt;
-        const timeZone = areaTimeZones.get(report.areaId);
-        if (age < 0 || age > freshHours * hour || Date.parse(report.terrain?.retrievedAt ?? report.retrievedAt) > now) {
-            return `${label} (record stale)`;
-        }
-        if (!timeZone) return `${label} (age unknown)`;
-        return localSkiDate(updatedAt, timeZone) === localSkiDate(now, timeZone) ? label : `${label} (record stale)`;
+        if (!areaTimeZones.get(report.areaId)) return `${label} (age unknown)`;
+        return currentTerrainItem(item, report, now) ? label : `${label} (record stale)`;
     }
-    const age = reportAgeLabel(report, now);
+    if (report.terrain?.source && report.terrain.source.url !== report.source.url) return `${label} (age unknown)`;
+    const age = reportAgeLabel(report, now) ?? (item.kind === 'lift' ? 'age unknown' : undefined);
     return age ? `${label} (${age})` : label;
 }
 

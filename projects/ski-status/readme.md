@@ -2,19 +2,27 @@
 
 ski-status maps North American ski areas and worldwide pass destinations.
 Use the comparison table for mountain statistics. Open an operator link to check current conditions.
+Run [`npm run ski:status`](#pull-current-operating-reports) to refresh the local map and list the current reports.
 
 [Find an area](#use-ski-status) · [Maintain the catalog](#catalog) · [Run tests](#local-checks) · [Publish conditions](#conditions-publication) · [Plan a drive](#driving-access) · [Project tasks](TODO.md)
 
 ## Use ski-status
 
-Open `/projects/ski-status/map`. The map opens in **Ski today**.
+Open `/projects/ski-status/map`. The map opens in **All resorts**.
+This view shows all areas that match your filters, even when the report service is unavailable.
+The first count gives the number of matching areas. The second gives the number with current operating reports.
 Use **Ski today** to find areas that report open or limited skiing for the local ski day.
-The report count also includes areas that report closures.
-The app keeps the latest verified results during a report check. If the check fails, the app shows a failure message.
-Select **All resorts** to include all areas that match the other filters.
+Check the lift report time before you travel. A resort can offer skiing today and stop its lifts before you arrive.
+The details separate lifts reported open, scheduled lifts and lifts on hold.
+Both counts use your search, pass filters and applied map area. A current closure counts as a report.
+The app keeps the latest verified results during a report check.
+If the check fails, the app shows a warning. A missing or stale report cannot confirm a closure.
+Shared links keep the selected status. A missing or invalid status opens **All resorts**.
 Search for a resort in **Ski today** to see its status, even when the report is unavailable.
 Open **Check official conditions** to verify a named match with the resort.
-If a broad search finds no confirmed skiing, select **Browse matching resorts** to open the catalog view.
+If a broad search finds no confirmed skiing, select **Browse all** with the result count. On phones this opens **Results**.
+A pass product filter lists matches with verified terms. The access notice counts unverified partners separately.
+For one unverified partner, follow its pass link. For several, remove the product filter to browse the family.
 
 ### Find an area
 
@@ -24,7 +32,9 @@ If a broad search finds no confirmed skiing, select **Browse matching resorts** 
 - Remove a location from the dialog or the header. The browser saves each exclusion you add or remove. A shared link applies its own list during that visit. Edits from a shared view save only the places you change.
 - Check **Filters** for the number of active filters. Select **Show results** to close the dialog. On a phone, this opens **Results** from the map.
 - Select **Indy discounts** for Alpine Allied discounts and the North Cascade Heli offer. Remove other active filters from the header.
-- Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family. A blank date uses the local date at each area. For Indy Add-On, select your **Home ski area** to exclude it.
+- Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family.
+  A blank date uses the local date at each area.
+- For Indy Add-On, select your **Home ski area**. The product excludes that area even when the resort has no published product rule.
 - Select a month under **Typical season in**. Open an area to see its season dates and sources.
 - Select **Conventional downhill** for outdoor areas with ski lifts. This filter also includes areas that have Nordic trails. Select **Cross-country only** for Nordic centers. Select **Specialty skiing** for Nordic-only and indoor areas, among other types.
 
@@ -41,7 +51,10 @@ If a broad search finds no confirmed skiing, select **Browse matching resorts** 
 - Select **Close details**. If the control that opened the panel is visible, the app returns focus to it. Press Escape on the map or select empty space to clear the selection. Use skip links to reach search, the map, or results.
 - On a wide screen, the map and results appear side by side. On a phone, switch between **Map** and **Results**. Select **Compare** for the full table.
 - **Results** shows each available resort icon next to its name. Choose a field to change the sort order. Each result shows its value for that field. If the value is missing, the result shows **Unknown**.
-- In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas. **All resorts** shows mountain statistics first. The status views show report columns first. Select **Columns** to change the fields. Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
+- In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas.
+  A new search, filter or search boundary returns you to the first page.
+- Select **Columns** to change the fields. **All resorts** shows mountain statistics first. The status views show report columns first.
+- Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
 
 To test the shortlist in development, open `/projects/ski-status/map?view=table&status=all&comparePrototype=metrics`.
 Select **Browse resorts** to add up to three resorts. Use the switcher to compare the matrix, resort cards, and catalog table.
@@ -82,7 +95,10 @@ The map uses a verified visitor entrance when available. It can use an inferred 
 Double-click a resort marker or select **Show runs and lifts** to zoom to its terrain. Select **Previous view** to restore the map position, zoom, and angle. On a phone, the map appears above the open details. The map receives keyboard focus when it loads.
 The map fits countries, states, and provinces using shared geographic bounds. The continent filter matches the `CONTINENT` and `ISO_A2_EH` fields in Natural Earth v5.1.2. [Natural Earth country data](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), [Terms of use](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls. Layer changes apply immediately. You can pan or zoom the map while the panel is open. Press Escape or select **Close** to return focus to **Layers**.
+Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls.
+Layer changes apply immediately. You can pan or zoom the map while the panel is open.
+Press Escape or select **Close** to return focus to **Layers**.
+If a driving card and **Layers** are open together, Escape closes the card first.
 Use **Map markers** to show resort icons, operating status, pass access, or a mountain statistic. The results show the selected metric and operating status. A gray marker in a metric layer means that the value is unknown.
 
 Turn on **Driving** in **Layers** to show mountain passes and road reports. Zoom in to see cameras and parking entrances.
@@ -128,36 +144,40 @@ If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retr
 
 ## Catalog
 
-On December 10, 2026, the catalog had 598 map points in 21 primary countries.
+On December 15, 2026, the catalog had 598 map points in 21 primary countries.
 The United States had 334 points. Canada had 80. Other countries had 184.
 The country filter also includes Germany through shared areas.
 There are 136 areas with included Ikon access and 98 with Epic access. There are 297 areas with included Indy access and 34 with Mountain Collective access.
 
-All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 317 have all six main comparison fields. Mapped terrain values cover 539 areas.
-There are 336 direct Wikipedia links and 18 verified Google Maps destinations.
-There are 578 areas with a bundled resort icon. This includes all areas in the four included-access pass filters.
+All 598 areas have at least one published statistic. The catalog has 534 conventional downhill areas, including areas with Nordic trails. Of these, 449 have all six main comparison fields. Mapped terrain values cover 539 areas.
+These totals include historical downhill data for Eagle Point and Snowstar.
+For 2026/27, Eagle Point is closed and Snowstar offers tubing only. [Season notices](#indy-destinations)
+The downhill and night skiing filters exclude both areas. The downhill filter returns 532 areas, including 447 with all six fields.
+Both areas remain available in a name search without these filters.
+There are 336 direct Wikipedia links and 26 verified Google Maps destinations.
+All 598 areas have a bundled resort icon.
 The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
-| Skiable acreage | 386 |
-| Vertical drop | 468 |
-| Lift count | 503 |
-| Trail count | 515 |
-| Base elevation | 425 |
-| Summit elevation | 436 |
-| Downhill trail length | 91 |
-| Nordic trail length | 68 |
-| Highest lift terminal | 57 |
-| Lowest lift terminal | 26 |
+| Skiable acreage | 455 |
+| Vertical drop | 551 |
+| Lift count | 555 |
+| Trail count | 577 |
+| Base elevation | 552 |
+| Summit elevation | 536 |
+| Downhill trail length | 134 |
+| Nordic trail length | 100 |
+| Highest lift terminal | 185 |
+| Lowest lift terminal | 145 |
 | Night skiable acreage | 10 |
-| Difficulty breakdown | 294 |
-| Season window | 68 |
-| Official conditions link | 560 |
-| Planned season dates | 231 |
-| Average annual snowfall | 205 |
-| Average monthly snowfall | 66 |
-| Monthly snow depth series | 81 |
+| Difficulty breakdown | 398 |
+| Season window | 70 |
+| Official conditions link | 566 |
+| Planned season dates | 272 |
+| Average annual snowfall | 247 |
+| Average monthly snowfall | 78 |
+| Monthly snow depth series | 96 |
 
 Indy Pass profiles give acreage, elevations, and difficulty figures for individual areas. Use the operator or tourism authority when it gives a more precise area boundary. [Arctic Valley profile](https://www.indyskipass.com/our-resorts/arctic-valley), [Hohsaas area elevations](https://www.valais.ch/book/en/service-providers/saastal-ski-tickets)
 
@@ -166,7 +186,7 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Area statistics](data/areas.json) | Resort sites, published mountain statistics, and official report links. Empty fields display as unknown. |
 | [Locations and mapped terrain](data/locations.json) | Terrain points, local time zones, and mapped values from the November 16 OpenSkiData build. Each point has source links. |
 | [Resort bases](data/resort-bases.json) | Visitor entrances verified against operator directions and lower lift stations matched from OpenSkiData. |
-| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 552 areas. The index records source and archive checksums and shared terrain groups. |
+| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 574 areas. The index records source and archive checksums and shared terrain groups. |
 | [Resort peaks](data/resort-peaks.json) | Summit locations and evidence from official trail maps. |
 | [Runtime icon index](data/runtime-icons.json) | File paths and SHA-256 checksums for the icons in the app. |
 | [Pass memberships](data/passes-2026-27.json) | Family access for the 2026/27 season. The details show discounts and listings with unconfirmed access. Each entry links to a source. |
@@ -189,7 +209,7 @@ Use `statsUrl` for published fields without a field-specific citation. Use absol
 Panorama's summit elevation covers Goldie Plateau. Its highest lift terminal covers the Summit Quad. Lutsen reports 825 feet of lift-served vertical. [Panorama mountain stats](https://www.panoramaresort.com/public/while-you-are-here/mountain-stats), [Lutsen mountain stats](https://www.lutsen.com/mountain-info/trail-map-mountain-stats)
 
 The **Mapped** columns use OpenSkiData. **Mapped elevation span** subtracts the mapped low point from the mapped high point.
-It covers 536 areas. The **Base**, **Summit**, and lift terminal columns show published elevations for those locations.
+It covers 537 areas. The **Base**, **Summit**, and lift terminal columns show published elevations or documented ground estimates for those locations.
 The catalog has counts for named mapped downhill runs at 484 areas and for Nordic trails at 45.
 Each count uses operating routes of the given activity. Segments with the same name count once. Routes without names can contribute to the mapped distance. [OpenSkiData dataset and license](https://www.openskidata.org/#license)
 
@@ -221,16 +241,19 @@ Use `survey` for snow depth surveys. Use `station` for averages of daily station
 
 - Copper Mountain averages October through April totals from its 2005/06 through 2024/25 seasons. Mt. Baker averages November through April totals from 11 seasons, 2015/16 through 2025/26. [Copper Mountain snowfall history](https://www.coppercolorado.com/the-mountain/mountain-safety-stats/winter-mountain-stats/), [Mt. Baker snowfall archive](https://www.mtbaker.us/the-mountain/snowfall-statistics/)
 - The 28 USDA station series use at least five consecutive winters from 2015/16 through 2024/25. Each month from November through April needs at least 90% of its daily depth readings. Each winter has equal weight. The Sunshine Village snow course uses early-month measurements. [USDA Snow Survey station index](https://wcc.sc.egov.usda.gov/nwcc/yearcount?counttype=statelist), [Alberta snow survey](https://rivers.alberta.ca/Contents/SnowPack/2016/4/aprmsc.pdf)
-- The NOAA daily series use 35 U.S. stations and one station near Beito, Norway. The stations are within 4.8 km of each area. Each series uses at least five consecutive winters from November through April. Use only readings that pass NOAA quality checks. Monthly snowfall needs all daily readings. Monthly depth needs at least 90% of daily readings. Each winter has equal weight. [NOAA daily data](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
+- The NOAA daily series use U.S., Canadian and Norwegian stations. Historical series for Dryden Airport, Shanty Bay, Kenora Airport, and Allison Pass identify the station and its distance from the winter entrance. The Diamond Lake SNOTEL record gives recent measured depth. Each series uses at least five consecutive winters from November through April. Use only readings that pass NOAA quality checks. Monthly snowfall needs all daily readings. Monthly depth needs at least 90% of daily readings. Each winter has equal weight. [NOAA daily data](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
+- The Swedish SMHI depth series use quality-checked daily readings at Abisko and Katterjåkk A. Each series covers five consecutive winters. Each month from November through April has at least 90% of its daily readings. Monthly means give each winter equal weight. [SMHI snow-depth observations](https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8.json)
 - U.S. snowfall normals use the 1991–2020 period. Each month shown uses at least 20 years of readings. Match stations within 7.5 km and 200 m of the resort base or mapped low point. [U.S. Climate Normals](https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals)
-- The Canadian series use 1991–2020 normals from federal and Québec weather stations. New matches use a distance of up to 7.5 km and an elevation difference of up to 200 m. [Canadian Climate Normals](https://climate.weather.gc.ca/climate_normals/index_e.html), [Québec monthly normals](https://www.donneesquebec.ca/recherche/dataset/normales-climatiques-mensuelles)
+- The Canadian climate normals use 1991–2020 data from federal and Québec weather stations. New matches use a distance of up to 7.5 km and an elevation difference of up to 200 m. [Canadian Climate Normals](https://climate.weather.gc.ca/climate_normals/index_e.html), [Québec monthly normals](https://www.donneesquebec.ca/recherche/dataset/normales-climatiques-mensuelles)
+- The Silver Star Mountain snow course near Sovereign Lake uses BC River Forecast Centre surveys from 1991 to 2020. Each monthly value averages accepted depth readings within seven days of the first. The five winter months use 9 to 27 surveys each. [BC manual snow survey archive](https://www.env.gov.bc.ca/wsd/data_searches/snow/asws/data/allmss_archive.csv)
+- The Bloods Creek snow course near Bear Valley Adventure Company uses California DWR measurements from 1991 to 2020. Each monthly mean uses one unflagged depth measurement per winter within seven days of the first. The February, March and April means use 30, 30 and 29 surveys respectively. [Bloods Creek station and survey data](https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BLD)
 - The Japan Meteorological Agency series use 1991–2020 normals for monthly snowfall totals and maximum snow depth. Each depth value is the average of that month's maxima. [Hakuba climate normals](https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=48&block_no=0396&year=&month=&day=&view=)
 
 ### Runs and lifts at resort zoom
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
 
-The November 16, 2026 snapshot covers 552 catalog areas. It contains 422 footprints, 41,895 run features, 5,680 lift features, and 7,286 lift stations. A run feature can be one trail segment. Catalog entries for a shared ski area can use the same geometry. Use the operator report to check current openings. [OpenSkiData datasets](https://www.openskidata.org/#whats-in-the-data)
+The December 13, 2026 snapshot covers 574 catalog areas. It contains 457 footprints, 49,748 run features, 6,413 lift features, and 8,663 lift stations. A run feature can be one trail segment. Catalog entries for a shared ski area can use the same geometry. Use the operator report to check current openings. [OpenSkiData datasets](https://www.openskidata.org/#whats-in-the-data)
 
 1. Download the GeoPackage and its `metadata.json` from the same build. [OpenSkiData downloads](https://www.openskidata.org/#downloads)
 2. Install the Python bindings for GDAL and the Tippecanoe command. [Tippecanoe](https://github.com/felt/tippecanoe)
@@ -245,11 +268,16 @@ The November 16, 2026 snapshot covers 552 catalog areas. It contains 422 footpri
 6. Keep the full PMTiles file on the NAS. Commit the index, bases, and any changes to `locations.json` together.
 
 The importer checks the file size, layer names, feature counts, and build times. It matches each area by source ID or by a footprint that fits its location and activity.
+When separate upstream records cover a single catalog area, list the verified sector links in `terrainSources`. Each link must resolve to one operating sector with the area's country and activity. An explicit OpenSkiMap object link can identify a verified trail group without a named source record. The same country and activity checks apply.
 The tiles assign only Nordic trails to cross-country areas. They assign only ski touring routes to ski touring areas.
 The importer keeps verified entrances for areas in the current catalog. It considers mapped bottom stations near operating lifts.
 It counts only the lower terminal when the two elevations differ by at least 5 m. It can consider both ends of a flat lift.
+The importer groups all sectors of each resort before it selects a base.
+It counts a shared lift or station once per resort.
 The inferred base requires a lift cluster, or one qualifying lift at a single-lift area.
-The importer updates named route counts when the location file uses the same build.
+An inferred base is a map and forecast point. Use a verified entrance for directions.
+The importer updates named route counts when the location file uses the same build. It accepts hexadecimal IDs and UUIDs.
+Kimberley Nordic Club has an interactive terrain group from December 13. Its mapped comparison fields await a matching location snapshot.
 
 The importer builds files in a temporary directory. It verifies the archive before it updates the index.
 It saves each archive in a NAS folder with its checksum as the folder name.
@@ -294,12 +322,13 @@ Vite reuses the checksum check while the file's size, identity, and timestamps s
 Vite packages the runtime files in the icon and terrain indexes.
 Each URL includes the file's SHA-256 checksum. The browser loads the files from the same origin as the site.
 
-1. Build the candidate revision on a machine with the NAS. Use `npm run build`.
-2. Copy the files from `dist/data/ski-status/assets/runtime/` to the mirror's `runtime/` folder.
-   Keep earlier checksum folders so you can rebuild earlier revisions.
+1. Set `SKI_ASSETS_ROOT` to the verified asset directory on the NAS or in local staging. Run `npm run build`.
+2. Copy missing files from `dist/data/ski-status/assets/runtime/` to the mirror's `runtime/` folder.
+   Keep earlier checksum folders. Stop if an existing file has different bytes.
 3. Set `SKI_ASSETS_BASE_URL` to the HTTPS folder that contains `runtime/`. Use a URL without credentials, a query, or a fragment.
    Set this variable in the Amplify app environment. [Preview validation](../../docs/release-validation.md#ski-status-build-assets)
-4. Run the release checks on the preview. Confirm its revision and Amplify job. [Release checks](#release-checks)
+4. Set `SKI_ASSETS_ROOT` to an empty directory. Run a clean build. Compare the packaged files with the verified checksums.
+5. Run the release checks on the preview. Confirm its revision and Amplify job. [Release checks](#release-checks)
 
 Vite reads the local files first. It reads missing files from the mirror.
 The build reads up to 1 MiB per icon and 64 MiB for the terrain archive. These limits apply to both sources.
@@ -321,9 +350,11 @@ The three Australian resorts have access in the 2027 winter season. Select **Epi
 
 ### Indy destinations
 
-The catalog covers all 302 cards from the December 9 roster. It also includes Gore Mountain Nordic Center from the issuer announcement and keeps the earlier Snowstar listing. The 304 records include 297 memberships with ski access and five discounts. Eagle Point is closed for 2026/27. The current roster omits Snowstar. Ski Mont Blanc in Québec is a new entry. [Indy resort roster](https://www.indyskipass.com/our-resorts) · [Indy November additions](https://www.indyskipass.com/this-is-indy/news/whiteface-gore-and-belleayre-join-allied-program-as-indy-pass-announces-15-additional-resorts-for) · [Ski Mont Blanc profile](https://www.indyskipass.com/our-resorts/mont-blanc) · [Eagle Point season closure](https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/)
+The catalog covers all 302 cards from the December 9 roster. It also includes Gore Mountain Nordic Center from the issuer announcement and keeps the earlier Snowstar listing. The 304 records include 297 memberships with ski access and five discounts. Eagle Point is closed for 2026/27. The current roster omits Snowstar. [Snowstar](https://www.skisnowstar.com/) offers tubing only for 2026/27. Ski Mont Blanc in Québec is a new entry. [Indy resort roster](https://www.indyskipass.com/our-resorts) · [Indy November additions](https://www.indyskipass.com/this-is-indy/news/whiteface-gore-and-belleayre-join-allied-program-as-indy-pass-announces-15-additional-resorts-for) · [Ski Mont Blanc profile](https://www.indyskipass.com/our-resorts/mont-blanc) · [Eagle Point season closure](https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/)
 
 Gore has a pin for downhill discounts and a separate pin for included Nordic access. Manning Park also has separate downhill and Nordic pins. Use the group link for shared day limits and redemption rules. Portes du Soleil appears under France and Switzerland. Oberstdorf Kleinwalsertal and Steinplatte appear under Austria and Germany. Each group has one representative pin. [Innsbruck access](https://www.indyskipass.com/our-resorts/innsbruck-region), [Portes du Soleil access](https://www.indyskipass.com/our-resorts/portes-du-soleil), [Oberstdorf and Kleinwalsertal ski areas](https://www.ok-bergbahnen.com/en/skigebiete/), [Steinplatte ski area](https://www.steinplatte.tirol/en/steinplatte-winklmoosalm-ski-area-in-winter.html)
+
+The Indy XC Pass gives two trail days and a 25% third-day discount at participating Nordic venues. Product rules cover 16 venues in Canada and the U.S., including Bear Basin Nordic Center. [Indy XC terms](https://www.indyskipass.com/shop/indy-xc-pass)
 
 The catalog uses the published roster figures for vertical drop, lifts, trail count, night skiing, and terrain parks. Use the operator's figures when the operator gives a more precise value for the same area. Leave fields empty when the source gives no comparable figure. The **Skiing** and **Night skiing** columns describe the venue. Open the pass link to check which activities and sessions it covers. [Indy access rules](https://www.indyskipass.com/this-is-indy/how-it-works), [North Cascade Heli discount](https://www.indyskipass.com/our-resorts/north-cascade-heli), [Stoke Mountain profile](https://www.indyskipass.com/our-resorts/stoke-mountain)
 
@@ -342,7 +373,9 @@ Run the project tests with V8 coverage. Use the same test filters and source pat
 npm run test:coverage -- src/test/ski scripts/__tests__/ski \
   src/test/useSkiDriving.test.ts scripts/ski-driving.test.ts scripts/ski-driving-feed.test.ts \
   scripts/__tests__/syncSkiStatus.test.ts scripts/__tests__/lakeLouiseConditions.test.ts \
-  scripts/__tests__/mammothConditions.test.ts scripts/__tests__/releaseSkiTerrain.test.ts \
+  scripts/__tests__/mammothConditions.test.ts scripts/__tests__/operatorSnowConditions.test.ts \
+  scripts/__tests__/snotelConditions.test.ts scripts/__tests__/releaseSkiTerrain.test.ts \
+  scripts/__tests__/priorityConditions.test.ts scripts/__tests__/vailConditions.test.ts \
   --coverage.include='src/features/ski-status/**' \
   --coverage.include='src/pages/SkiStatus.tsx' \
   --coverage.include='projects/ski-status/scripts/*.ts' \
@@ -363,6 +396,12 @@ The tests check downloads, terrain byte ranges, and report age.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
+```
+
+Run the WebKit smoke tests. These tests cover map controls, sharing, downloads, and report failures.
+
+```bash
+PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=webkit --grep @ski-webkit
 ```
 
 ### Terrain fixture
@@ -411,7 +450,9 @@ Pass product and ski date filters use the area's local date. Current operating s
 Keep measured snow and forecast snow in separate columns. Compare each field in common units. Put unknown values last in both sort directions.
 Group columns by mountain statistics, conditions, and season dates. Save column settings on the device.
 CSV uses the current comparison filters, sort order, units, and column choices. The file includes report times, source links, and license credits.
-Export includes area identity, OpenSkiData values, and fields with verified export permission. A field can appear for some areas and be blank for others. [Release tasks](TODO.md)
+Export includes area identity, OpenSkiData values, and fields with verified export permission.
+A field can appear for some areas and be blank for others.
+When a seasonal notice replaces the skiing type or night skiing value, the CSV leaves that field blank. [Release tasks](TODO.md)
 
 ### Comparable mountain statistics
 
@@ -422,7 +463,8 @@ Export includes area identity, OpenSkiData values, and fields with verified expo
 | Guided terrain | Use the published area of the terrain that the heli-ski or cat-ski operator serves. Record it in **Guided terrain**. |
 | Lifts | Use the operator's total for the same area. Include surface lifts. |
 | Elevation and vertical | Store lift terminal elevations in their own fields. Use the operator's published skiable vertical. If you calculate vertical, use elevations from the same skiable descent. Give the calculation in the source note. |
-| Trails | Store the total and the number for each published grade. Keep the original basis for percentages such as trail count or terrain area. |
+| Trails | Store the total and the number for each published grade. |
+| Difficulty | Set `grades.of` to `trails` for trail count, `length` for trail length or `terrain` for terrain area. Keep the published percentages. Do not assign a missing share to a grade. |
 | Trail length | Record downhill and Nordic trail lengths in separate fields. Use `nordicKmQualifier` for a published minimum. The app shows that minimum with `+`. |
 | Night skiing | Store yes, no, or unknown. Show night skiable acres when the operator publishes them. Keep a published lower bound, such as `200+` acres. Track scheduled night operations in the conditions report. |
 | Season window | Use the operator's published season window. Use **Year-round** for areas with lift access in all seasons. |
@@ -437,7 +479,8 @@ Pizol publishes a 1,718 m vertical between Pizolhütte and Wangs. The connecting
 
 Hohsaas uses the published 1,640 m descent from 3,200 m at Hohsaas to 1,560 m at Saas-Grund. Ober Mountain uses the operator's 500 ft ski-area figure and the 2,682 ft base and 3,208 ft ski slope elevations on its map. [Hohsaas descent](https://www.myswitzerland.com/en-gb/experiences/hohsaas-ski-run/), [Ober slope report](https://www.obergatlinburg.com/slope-report), [Ober mountain map](https://www.obermountain.com/wp-content/uploads/2024/01/23Winter_brochure_web.pdf)
 
-Amihari Onsen's current course description places the Todomatsu start at 1,234 m. That point is 484 m above the catalog's published base. The earlier 600 m vertical had unverified endpoints. The vertical field is pending confirmation of a lift-served descent. [Amihari course descriptions](https://www.qkamura.or.jp/iwate/ski/)
+Amihari Onsen's lift-served descent drops about 558 m (1,831 ft) from the upper Lift 3 terminal to the Karamatsu finish.
+The calculation uses the operator map and terminal elevations from Japan's 1 m lidar survey. [Descent and source notes](data/areas.json#L710)
 
 ## Inventory and data quality
 
@@ -451,10 +494,10 @@ Use a separate access file for each local ski season. Vite checks the files and 
 The site includes the fields that **Visitor information** displays. Research notes stay in the repository.
 The panel shows map editions when the source gives them. Camera links open the published image, player, or operator page. [2026/27 resort access](research/resort-access-2026-27.json), [2026 resort access](research/resort-access-2026.json)
 
-On December 9, 2026, seasonal access records included lodge or day facility details for 289 resorts.
-There are 89 checked resort map points. These points include both entrances and lift bases.
-There are 273 resorts with parking records and 281 with official trail maps.
-There are 143 resorts with adult day prices or price bounds. There are 194 with operator cameras. [Batch coverage](research/data-quality-log.md)
+On December 15, 2026, seasonal access records included lodge or day facility details for 396 resorts.
+There are 195 checked resort map points. These points include both entrances and lift bases.
+There are 379 resorts with parking records and 400 with official trail maps.
+There are 238 resorts with adult day prices or price bounds and 287 with visitor camera records. [Batch coverage](research/data-quality-log.md)
 
 ```text
 Follow projects/ski-status/.agents/skills/ski-status-data-quality/SKILL.md.
@@ -529,7 +572,8 @@ The 2026/27 Ikon Pass shares seven days across the four Aspen Snowmass mountains
 
 Indy Add-On access requires verification of an unrestricted home season pass. Select a home area to apply the exclusion. The app shows the requirement in the pass terms. [Indy Add-On rules](https://www.indyskipass.com/this-is-indy/how-it-works)
 
-92 Indy areas have verified product rules, including 87 with rules for all four products. Cannon, Pats Peak, and Red Lodge publish dated Base blackouts. Cannon recommends advance reservations. Pats Peak requires advance reservations. Mt. Hood Meadows, Ragged Mountain, and St. Johann have verified Indy+ terms. [2026/27 Indy rules](data/pass-rules/indy-2026-27.json), [Cannon Indy terms](https://www.cannonmt.com/indy-pass), [Pats Peak Indy terms](https://www.patspeak.com/plan-your-visit/planning-tools/indy-pass/), [Red Lodge pass terms](https://www.redlodgemountain.com/season-passes/), [Mt. Hood Meadows Indy terms](https://www.skihood.com/explore/indy-pass), [Ragged tickets](https://www.raggedmountainresort.com/all-tickets/), [St. Johann Indy terms](https://www.bergbahnen-stjohann.at/en/indy-pass-skiing-in-st-johann-in-tirol.html)
+113 Indy areas have verified product rules. Of these, 108 have rules for all four general products.
+Of 297 included partners, 111 have at least one product rule. The other two areas with rules have a discount or exclusion. Cannon, Pats Peak, and Red Lodge publish dated Base blackouts. Cannon recommends advance reservations. Pats Peak requires advance reservations. Mt. Hood Meadows, Ragged Mountain, and St. Johann have verified Indy+ terms. [2026/27 Indy rules](data/pass-rules/indy-2026-27.json), [Cannon Indy terms](https://www.cannonmt.com/indy-pass), [Pats Peak Indy terms](https://www.patspeak.com/plan-your-visit/planning-tools/indy-pass/), [Red Lodge pass terms](https://www.redlodgemountain.com/season-passes/), [Mt. Hood Meadows Indy terms](https://www.skihood.com/explore/indy-pass), [Ragged tickets](https://www.raggedmountainresort.com/all-tickets/), [St. Johann Indy terms](https://www.bergbahnen-stjohann.at/en/indy-pass-skiing-in-st-johann-in-tirol.html)
 
 Ski Arlberg requires a direct booking with a lodging partner. The app shows this requirement with the shared three-day allowance. [Ski Arlberg pass terms](https://www.epicpass.com/regions/europe/austria/ski-arlberg.aspx)
 
@@ -545,15 +589,16 @@ The table uses totals from the same report as the open counts. It labels stale c
 
 Open **Reported lifts and trails** in the area details to see the rows. The list starts with the items that the source reports as open.
 The collector reads public CC0 lift and trail records for all 12 Dolomiti Superski regions. Alta Badia, Val Gardena / Alpe di Siusi, 3 Zinnen Dolomites, and Kronplatz also have matching regional summary feeds.
-These records have their own dates and times. A named record becomes stale at the end of its local ski day or after 24 hours. Untimed records use the age of the resort report. The full area counts keep their own source and scope. Regions with only named records show an unknown overall status. [Open Data Hub lift dataset](https://databrowser.opendatahub.com/dataset-overview/ad42b408-e5eb-412b-8b0a-f7e8e9dab2b7), [Content API metadata](https://docs.opendatahub.com/use-data/content-api/reference/)
+These records have their own dates and times. A lift record expires after one hour. A trail record expires after 24 hours. Both expire at local midnight.
+An undated trail can use the time of its own bulletin. A separate daily report cannot date the trail. The full area counts keep their own source and scope. Regions with only named records show an unknown overall status. [Open Data Hub lift dataset](https://databrowser.opendatahub.com/dataset-overview/ad42b408-e5eb-412b-8b0a-f7e8e9dab2b7), [Content API metadata](https://docs.opendatahub.com/use-data/content-api/reference/)
 
 On November 20, 2026, five of the six checked areas reported limited skiing. Telluride reported zero open runs before its December 5 planned opening.
 Each checked report expires at the end of its local ski day. Alberta uses UTC−06:00 from November 1, 2026. [Checked reports and sources](data/conditions/operator-reports.json), [Alberta Time](https://www.alberta.ca/albertas-new-time-system-abt), [Telluride schedule](https://tellurideskiresort.com/ski/)
 
 ### Opening and closing dates
 
-The season file has 223 records of actual dates for 85 areas. It has plans for 231 areas.
-For 2026/27, 52 areas have a recorded first ski day and 227 have at least one scheduled date. [Season dates and sources](data/seasons.json)
+The season file has 240 records of actual dates for 102 areas. It has plans for 272 areas.
+For 2026/27, 67 areas have a recorded first ski day and 268 have at least one scheduled date. [Season dates and sources](data/seasons.json)
 
 Use operator records or reports to confirm the first and last lift-served ski days. Record the confirmed dates. Leave an unconfirmed date empty. Record passholder previews and breaks in daily operation. [Blue Mountain Ontario records](https://www.bluemountain.ca/mountain/opening-day), [SkiBig3 season recap](https://www.skibig3.com/blog/23-24-ski-big3-season-recap-shredding-through-the-highlights/), [Killington records](https://killington.com/hours), [Loveland records](https://skiloveland.com/openingclosingdates/), [Alta recap](https://www.alta.com/stories/2024-25-season-recap), [Peak Resorts 2019 filing](https://www.sec.gov/Archives/edgar/data/1517401/000155837019005982/skis-20190430x10k.htm)
 
@@ -576,38 +621,109 @@ Opening-day figures apply to the day in the record. Use daily records to compare
 | Source | What it can supply | How to use it |
 | --- | --- | --- |
 | Resort reports | Operating status, lifts, trails, acres, base depth, measured snowfall, and night operations. Whistler has separate pages for snow and terrain. | Start with operator links. Add feeds from sources that permit reuse. [Killington mountain report](https://killington.com/mountain-report), [Whistler snow report](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report), [Whistler lift and terrain status](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx) |
+| [OnTheSnow](https://www.onthesnow.com/rocky-mountains/skireport) and [SNOLIO](https://snolio.ski/en/conditions/) | Regional ski reports for individually identified areas. | Check the [daily status rules](#regional-operating-reports). Keep time and source for each report. |
 | USDA NRCS SNOTEL | Hourly snow depth at a named station. | Use the station timestamp and link to the station. Keep readings under snow by location. [NRCS reporting method](https://www.nrcs.usda.gov/state-offices/montana/montana-snow-survey/frequently-asked-snow-survey-questions-montana) |
-| Open-Meteo | Temperature, precipitation probability, snowfall, wind, gusts, and freezing level. | Use the named pilot or outdoor base point. Request a separate forecast at the published elevation of each selected summit. Show the location, elevation, and forecast period. [Forecast API](https://open-meteo.com/en/docs), [Noncommercial access](https://open-meteo.com/en/pricing) |
+| Open-Meteo | Temperature, precipitation probability, snowfall, wind, gusts, and freezing level. | Use a named pilot point or a recorded outdoor base first. Label a forecast at a mapped area point as an estimate. Request a separate forecast at the published elevation of each selected summit. Show the location, elevation, and forecast period. [Forecast API](https://open-meteo.com/en/docs), [Noncommercial access](https://open-meteo.com/en/pricing) |
 | SnoCountry | Resort and regional feeds with counts of open lifts, trails, and acres where available. | Evaluate the feed if operator reports leave large gaps. The full feed requires a paid key. Verify coverage and terms before use. [SnoCountry API](https://feeds.snocountry.net/) |
 | Mountain News and Skiresort Service | Paid resort and mountain data feeds. Mountain News includes report times and fields that resorts supply. | Compare the resort list and field coverage before using a paid feed. [Mountain News partner API](https://partner.docs.onthesnow.com/api-reference/ski-resort-snowreport-api), [Skiresort Service product description](https://www.skiresort-service.com/fileadmin/user_upload/skiresort-service/content/engl/Skiresort-access-snow-reports-ski-resort-data-ski-weather.pdf) |
 
-On November 19, the SnoCountry demo returned Bolton Valley, Bromley, and Burke. Each report had a time and an opening status. Base depth, recent snowfall, and open lift, trail, and acre counts were empty. Measure field coverage and report age during winter operation. [SnoCountry public example and field definitions](https://feeds.snocountry.net/)
+#### Compare a SnoCountry sample
 
-The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records. Nine records met the ski-day rule for operations at that check.
-The collector covers Lake Louise, 12 Dolomiti Superski regions, nine Report Pal feeds, and seven operator pages.
+On December 16, 2026, the [SnoCountry demo](https://feeds.snocountry.net/) returned three Vermont areas.
+Bolton Valley and Burke matched the catalog. Bromley was outside the catalog. All three reports gave opening plans and omitted current lift and trail counts.
+The sample added no confirmations. It does not establish the value of the full feed.
+
+To evaluate a larger sample, save the response to a private file. Use the local collector snapshot for comparison.
+
+```bash
+npm run ski:snocountry -- --sample .cache/sno-sample.json --output .cache/sno-comparison.json
+```
+
+The [offline comparison](scripts/evaluate-snocountry.ts) checks the catalog revision and the report checksum. It makes no requests.
+By default, the command uses the current time. For a repeatable comparison, save the sample, manifest and matching report file together.
+Use `--directory` to select the saved manifest directory. Use `--as-of` to set the sample capture time.
+Include the UTC offset, for example `--as-of 2026-12-16T11:00:00-07:00`.
+The tool rejects a future cutoff or a manifest published after the cutoff.
+
+The December 16 inventory identified 54 US and Canadian downhill areas with no operating source and 219 that depend on Mountain News alone.
+The 17 missing benchmark areas overlap these groups. Compare the same areas at the same local time before you consider a subscription.
+Use `--mappings FILE` to add verified identities. Supply an array of objects with `id` as a string, `areaId` and `resortName`.
+The checker also matches the country and state or province. Pass `--zone` with an IANA time zone only if the provider confirms the clock for the sample.
+An unverified clock cannot establish freshness. A reopening plan cannot confirm a closure.
+
+#### Release sources and the local pilot
+
+The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records.
+Nine records met the ski-day rule at that check.
+The default release collector checks 31 resort summaries and 59 ski association reports.
+The summaries include 19 direct operator reports and 12 platform reports.
+It checks 43 Japanese areas in one request. The [source inventory](#daily-coverage) lists all 133 configured areas.
+Only a successful resort summary poll can pass the initial publication check.
+Eight more Dolomiti regions supply only named terrain.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
 
 The seven USDA stations cover Park City, Heavenly, Vail, Kirkwood, Beaver Creek, Crested Butte, and Big Sky. The collector checks station identity, a measured `SNWD` series in inches, and the observation time in Pacific Standard Time year-round. The app displays these dated readings under **Snow by location**. Big Sky keeps its operator report alongside the independently timed Lone Mountain reading and links both sources. [Thaynes Canyon](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=814), [Heavenly Valley](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=518), [Vail Mountain](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=842), [Carson Pass](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1067), [McCoy Park](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1040), [Butte](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=380), [Lone Mountain](https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=590)
 
 Big White supplies its alpine snow depth and dated open lift and trail counts. Castle Mountain supplies dated mid-mountain readings at 1,915 m. Its separate lift and trail tables lack an observation time. Lost Trail supplies separate upper and lower snow depths, snowfall totals, and lift and trail counts. A zero count alone cannot confirm a day-long closure. The operator-page reports are excluded from CSV export. [Big White report](https://www.bigwhite.com/daily-snow-report), [Castle Mountain report](https://www.skicastle.ca/snowreport/), [Lost Trail report](https://losttrail.com/snow-report/)
 
-Brundage supplies separate snow depths for the base, Lakeview, and summit. Jay Peak reports a snow-depth range and named lifts. Its timestamp omits the year, so the collector accepts it on a matching local ski day. Red Lodge supplies a dated snow report and separate ski-day lift and trail counts. The app expires those counts at the end of the resort’s local day. [Brundage report](https://brundage.com/on-the-mountain/snow-report/), [Jay Peak report](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/), [Red Lodge report](https://www.redlodgemountain.com/mountain/snow-report/)
+Brundage returned HTTP 403. The collector skips that page on all installations, including those with an empty journal.
+The personal map uses the independent regional report. The default hosted collector has no Brundage operating source.
+Keep the link for manual checks. Review access before you enable the adapter again.
+
+Jay Peak reports a snow-depth range and named lifts.
+Its timestamp omits the year. The collector accepts it on a matching local ski day.
+At Jay Peak and [Mount Washington](https://www.mountwashington.ca/the-mountain/snow-report/), check every lift name and state against the dated report.
+At Mount Washington, remove exact duplicate rows first. Require unique names and matching open and total counts. If the tubing carpet is open, omit the Mount Washington ski lift count from live service.
+[Brundage report](https://brundage.com/on-the-mountain/snow-report/), [Jay Peak report](https://digital.jaypeakresort.com/conditions/snow-report/snow-report/)
+
+The personal command and local development map also check [Red Lodge](https://www.redlodgemountain.com/mountain/snow-report/).
+The snow post and report date must agree. If the dates conflict, check the separate regional report for that ski day.
+The hosted collector excludes Red Lodge reports. The hosted reader filters older snapshots.
+It keeps the official link and independent forecast. [Operator terms](https://www.redlodgemountain.com/terms-conditions/)
 
 Mammoth Mountain publishes its report through Report Pal. The collector uses the feed for Main, Canyon, and Eagle lodges. It counts the alpine lift and trail records and stores their names and status. When available, it also stores lift type, trail difficulty, grooming, and snowmaking. The feed can list trail segments separately. The fact sheet counts named trails. [Report Pal feed directory](https://postman.resorts-interactive.com/), [Mammoth Mountain report](https://www.mammothmountain.com/on-the-mountain/mountain-report#lifts-and-trails), [Mammoth fact sheet](https://www.mammothmountain.com/-/media/project/mammoth/library/pdfs/Fact-Sheets/26-27_Marketing_MMSA_Fact-Sheets_85x11)
 
 The Mammoth feed supplies snow by location. The collector uses the base location for the summary. It keeps reported zeros and leaves blank readings empty.
 The December 9 recheck found that the Mammoth, Winter Park, and Deer Valley feed times changed while snow and terrain values stayed the same.
-The app shows Mammoth's feed update time and marks its operating status as unverified. It keeps the terrain inventory and snow readings visible.
-Use the resort website for Mammoth's current conditions and operator forecast. Winter Park and Deer Valley still need a verified observation time. [Mammoth feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/525) · [Winter Park feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/93) · [Deer Valley feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/1935)
+The Mammoth feed cannot date lift service or confirm daily skiing. The app keeps the inventory and snow readings visible.
+A separate regional report can confirm skiing for the day. Winter Park and Deer Valley still need a verified observation time for Report Pal. [Mammoth feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/525) · [Winter Park feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/93) · [Deer Valley feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/1935)
 
 The other Report Pal feeds cover Big Sky, Brighton, Cypress Mountain, Jackson Hole, Loon, Sugarloaf, Sunday River, and the Summit at Snoqualmie.
-When the report supplies verified lift and trail times, the collector uses the earliest time among the feed and both inventories.
+When both inventories have verified times, the earliest feed, lift or trail time sets the report age.
+The latest complete inventory determines which lifts and trails to list. Each item keeps its most recent observation.
+The collector recalculates the counts from those items. An unknown item prevents an exact open count for that group.
+The map overview omits trails. It cannot supply a new trail count.
+The listed items can confirm limited skiing and individual lift updates. Full service requires independent resort totals.
 The app shows the source and time for each dated lift and trail record.
 Snow keeps its measurement date when the feed updates after midnight. The app excludes Report Pal data from CSV export. [Report Pal syndication](https://resorts-interactive.com/reportpal) · [Big Sky conditions](https://www.bigskyresort.com/current-conditions) · [Jackson Hole report](https://www.jacksonhole.com/mountain-report)
 
 The Lake Louise XML lists daily operations and named terrain. The collector compares the open counts with the named records. It uses the verified local ski day for the operations report. Snow and temperature keep their measurement dates. The XML generation time changes on each request. The report has a ski date with no exact report age. The app marks Lake Louise data as display-only. [Lake Louise feed](https://api.skilouise.com/docs/MTN-XML.php), [Snow report method](https://www.skilouise.com/things-to-do/how-we-report-snowfall-mountain-conditions/)
 
-The local Rockies pilot covers Lake Louise, Banff Sunshine, and Mt. Norquay. It stores numeric counts and the report time.
+[Banff Sunshine](https://xml.skibanff.com/) supplies lift and trail counts with a local report time.
+[Fernie](https://skifernie.com/wp-content/themes/kallyas-child/reportData/snowReport.json) supplies a daily bulletin.
+The collector checks the resort, local time, UTC offset, dated opening text and both counts.
+The [separate lift report](https://skifernie.com/wp-content/themes/kallyas-child/reportData/liftReport.json) dates ten named lifts.
+Automatic transitions count as scheduled. If one feed fails, the other keeps its own clock. The inventory alone cannot confirm skiing or a resort total.
+[49° North](https://www.ski49n.com/mountain-info/expanded-conditions) publishes a dated report with separate snow and weather rows.
+Confirm a closure only if the operator gives a full-day date range that includes the report day.
+Check the stated weekdays against the dates. Both the open chair count and the open trail count must be zero.
+Keep the status unknown for a conditional notice, a night-only closure or conflicting counts.
+Missing snow data does not invalidate a dated operating report. The daily status expires at local midnight.
+
+The [Vail collector](scripts/vail-source.ts) checks eight priority resorts. It reads the weather and terrain pages separately.
+It checks the weather URL, measurement units and snow time. Whistler's printed PST is UTC−08 even when the local civil clock uses UTC−07.
+The terrain reader checks the resort ID and uses the single inventory with an ISO timestamp and named states.
+Exclude transport lifts, tubing, uphill access, cross-country areas and unknown trail types.
+Check the area and activity as well as the name. Park City has a downhill run named **Tube**.
+A page update gives no lift observation time. Show named terrain with its time marked unknown.
+Use a separate regional bulletin for daily operations. Exclude both Vail pages from the resort poll count.
+
+The weather page and terrain page can change or fail independently.
+Read the snow measurement and retrieval times from **Resort snow report** in `snowByLocation`.
+Use `terrain.retrievedAt` for the inventory. A change to one page must preserve the other page's retrieval time.
+At Park City, Heavenly, Vail and Kirkwood, the station reading also keeps its own time and source.
+
+The local Rockies comparison covers Lake Louise, Banff Sunshine, and Mt. Norquay. Only Norquay remains exclusive to the pilot.
 Use the operator's conditions page to check the counts during a feed outage. [Rockies spot checks](../../docs/reviews/2026-11-21-ski-status-engineering-review.md#rockies-spot-checks)
 
 The collector accepts up to 4 MiB per JSON response and 256 KiB per XML response. It rejects redirects and invalid UTF-8. The XML reader also rejects document types. The SkiBig3 reader requires one value for each count and an exact report time.
@@ -620,12 +736,25 @@ On December 9, four Icecoast public feeds returned valid XML. Attitash and Killi
 
 - Store operating status with each report. Use open, limited, temporarily closed, season closed, or unknown. Store hours and planned opening dates when the operator publishes them.
 - Show open and total lifts, trails, and acres when the operator reports them. Calculate percentages from counts with the same scope and time.
+- Keep daily skiing and lift service separate. An open trail and a scheduled or held lift do not confirm skiing. Zero lifts alone cannot confirm closure.
+- Honor a catalog suspension for the current pass season even if a report claims skiing. Keep the area searchable and retain its independent weather and snow readings.
+- Show the lift observation time. To confirm current service, match the number of named lifts and the number open to the operator's totals. Each lift must have a known status and a time within the past hour on the local ski day.
+- Mark service as unverified if the inventory is incomplete. Keep earlier counts with their time. Mark an undated lift **age unknown** even if the daily bulletin is current.
+- Compare incoming counts with the previous report before you retain either report. Flag a change in the open count or the total at the same report time.
+- Withdraw a skiing confirmation when the operator corrects an open count to zero.
+  Also withdraw it when a complete, timed inventory shows no open lifts or no open trails.
+  Keep the last confirmation and its source time if a count disappears. A failed poll cannot renew it.
 - Keep the snow depth unit, range, and measurement location. Keep separate sites for depth and new snow when the sites differ. Show the period for new snow. Show forecast snow in its own column. Show reported zeros as zero.
 - Store the source report time and the retrieval time. Calculate age from the source report time. Check that the report date matches the timestamp in the resort time zone. Collect a date-only report during its local ski day. Set its deadline within that day.
 - Keep an observed temperature with the station and measurement time. Show this reading separately from the forecast.
 - Mark pilot reports older than 24 hours as stale. Expire the daily status when the local ski day ends. Apply the provider deadline if it comes first.
 - Keep the last report and its date visible when a refresh fails. Use gray markers for stale or unverified reports in the operating status layer.
 - Show each 24-hour forecast at its own location and elevation. Show up to five local dates when forecast hours align with local midnight. The first date can cover fewer than 24 hours. Clock changes can produce 23- or 25-hour days. Leave a metric unknown if the provider omits its units or required hours. Expire the forecast at the end of its 24-hour summary. [Open-Meteo hourly variables](https://open-meteo.com/en/docs)
+
+The collector uses 413 base or pilot locations and 181 mapped area estimates. For 143 estimates it requests the published base elevation.
+For the other 38 it uses the model elevation at the mapped point. The two indoor areas and two dry slopes stay outside the snow forecast.
+An estimate supplies no entrance or directions. The details, comparison results and CSV identify the forecast location.
+A recorded base replaces the estimate on the next catalog refresh.
 
 The app and collector use the same resort clock for observations and forecast dates.
 For `America/Vancouver`, they use UTC−07 after November 1, 2026, even on devices with older time zone data. [B.C. Pacific Time](https://news.gov.bc.ca/releases/2026AG0013-000209)
@@ -658,27 +787,436 @@ Use scheduled jobs for reports and forecasts. Keep provider keys in those jobs. 
 Credit sources where their data appears. Publish modified OpenSkiData with its license and credits.
 Verify each feed's terms for storage, display, and export. Limit automatic OpenSkiData downloads to once per day. [OpenSkiData terms](https://www.openskidata.org/#license), [OpenStreetMap Foundation licensing guidance](https://osmfoundation.org/wiki/Licence/Community_Guidelines)
 
-### Conditions publication
+### Daily coverage
 
-The local preview reads reports from `.cache/ski-status/`. A manifest request starts one collector when the cache is missing or at least one hour old. Later requests share that job. Each request waits up to 35 seconds. The collector can finish after the request returns.
-**Ski today** uses verified operating status for each resort's local ski day. Use `VITE_SKI_CONDITIONS_LOCAL=0` to check the hosted feed from a local preview.
+[Daily Ski Coverage](../../.github/workflows/ski-coverage.yml) runs at 02:43 UTC after all three local windows.
+The hourly job reads published snapshots and collection artifacts. The Lambda job reads private, dated audit files.
+Neither check can publish reports.
+Both jobs check all 598 areas at 08:00, 11:00 and 17:00 local time. This gives 1,794 checks per complete day.
+The checks use existing data. They do not send requests to ski areas.
+The first window can fall on the previous UTC date in New Zealand. The last window can fall on the next UTC date in Alaska.
 
-Run the collector to refresh local reports and forecasts. It prints the coverage counts.
-Use `--forecasts` to request a new forecast for each covered area.
-A report-only run requests missing or expired forecasts. It also refreshes forecasts retrieved more than eight hours ago.
-If the catalog revision changes, the collector requests every forecast point. It publishes the successful responses for the new revision. Failed points remain missing and the next run retries them.
-Within the same revision, a failed refresh keeps the previous forecast until it expires.
+Keep the [fixed benchmark](scripts/coverage-registry.ts) of ten Epic, ten Ikon and ten Indy resorts from the [December 15 review](../../docs/reviews/2026-12-15-ski-status-live-coverage.md).
+Both jobs count skiing and confirmed closures separately. They warn if fewer than 15 of these 30 resorts have a current status at 11:00.
+**Keep the hosted switch on hold.** Only 13 benchmark resorts have a hosted operating source by default.
+A report can be stale, incomplete or inconclusive. Snow measurements, undated terrain and links cannot confirm skiing.
 
-The collector runs up to four requests at a time per hostname for the conditions and forecast sources.
-An Open-Meteo request carries up to 25 locations. The provider counts each location toward its quota. [Open-Meteo request accounting](https://github.com/open-meteo/open-meteo/issues/1295)
-The Open Data Hub snow reports and terrain records share four slots.
-The 30-second request timeout starts when a slot becomes available.
-Each slot covers the response body.
-If a request fails, the collector aborts the request before it releases the slot.
-Queued requests can extend a refresh beyond the local preview's 35-second wait.
+Run the [source inventory](scripts/source-inventory.ts) offline. The output includes provider names, shared report sites, candidate IDs and the next check for each area.
+Start with `operators`. This list puts benchmark resorts without a hosted source first. It excludes suspended pages.
+Prefer a dated operator report. Keep the regional source as a fallback and measure agreement at each cutoff.
 
 ```bash
-node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --forecasts
+npm run ski:sources -- --output .cache/ski-sources.json
+```
+
+| Service | Areas | Personal sources | Default hosted sources | No operating source |
+| --- | ---: | ---: | ---: | ---: |
+| Downhill | 534 | 439 | 131 | 95 |
+| Nordic | 52 | 2 | 2 | 50 |
+| Indoor and dry slopes | 4 | 0 | 0 | 4 |
+| Heli and cat departures | 5 | 0 | 0 | 5 |
+| Area access | 3 | 0 | 0 | 3 |
+| **Catalog** | **598** | **441** | **133** | **157** |
+
+These counts show configured areas. Use `catalog[].current` for confirmed statuses at a cutoff.
+Use `rows[].sources` to check the publisher, provider family, collection modes, sector and report clocks.
+Use `rows[].observations` for separate snow and terrain feeds. These feeds cannot confirm daily service.
+The `direct` flag identifies an operator website or its own feed.
+The inventory lists 20 operator areas and 12 areas that use Report Pal or Open Data Hub.
+The `trials` list contains private candidates. These areas receive no credit for the candidate in the configured totals.
+The area details identify the selected report and its age. A date without a time appears as `time unavailable`.
+A regional fallback can replace a resort, platform or association report. It keeps its own clock.
+Use `byProvider` for the selected sources. Use `dependency.outages` for the effect of losing each provider family.
+OnTheSnow and Mountain News share a family. Ski NH identifies SnoCountry as its supplier.
+The audit counts a backup only when an independent report agrees on skiing or closure and remains current at the cutoff.
+It excludes conflicting, expired and unverified reports. An older sample without backup evidence counts as exposed.
+If one source changes its status or counts at the same report time, the collector records a conflict.
+The private journal keeps that conflict across restarts. A cached check or identical response cannot restore backup credit.
+Check `dependency.disagreements` for current reports from independent providers that disagree on skiing or closure.
+Each affected row gives the other provider family and its status in `disagreement`.
+The hourly archive has no independent backup history. Use the trial journal for that comparison.
+Check `stale`, `inconclusive`, `unconfigured` and `gaps` separately. A gap means the monitor lacks a usable sample.
+The `namedLifts` count includes areas with at least one named lift update in the last hour.
+The `timed` count requires a complete inventory and matching counts from the same source.
+An independent lift update can remain current when a regional summary replaces an expired operator report.
+Both checks use the local date and the cutoff time.
+Older trial records can identify only complete counts.
+
+Each `catalog` window includes a row per area, totals by service and an `inSeason` group for downhill areas.
+Use recorded opening and closing dates first. Fill missing boundaries with dates from the same season plan.
+If a complete date range is unavailable, use the typical opening and closing months.
+A calendar can place an area in the comparison group. It cannot set an operating status.
+The 11:00 goal is 85% of that group. Check `unknownSeason` before you interpret the result.
+For December 15, 143 downhill areas qualified, 28 were outside their window and 363 lacked a complete window.
+Keep the full downhill count visible. Compare hosted results separately from the [personal trial](#scheduled-collection-and-private-trial).
+
+Run the hourly comparison for the latest completed local day.
+
+```bash
+npm run ski:coverage -- --output .cache/ski-coverage.json
+```
+
+For a replay, add `--date YYYY-MM-DD`. Use `--directory PATH` for a local archive of manifests and snapshots.
+The default audit excludes personal reports and their poll history, even in a local archive.
+For personal results, use `--personal --directory .cache/ski-status`.
+
+Use `--diagnostics PATH` for a directory of collection JSON files.
+The reader matches `publishedAt` to an exact publication in the verified manifest history.
+It skips a poll if `run.checkedAt` is later than that publication. An idle run can return an earlier manifest.
+Older files without `run.checkedAt` still match by publication time. Files with only provider totals supply no poll evidence.
+An unreadable file produces a warning.
+
+The reader verifies each linked manifest and each report snapshot it uses. It follows up to 2,432 publications.
+This history can include successful polls before 08:00. The five-minute monitor reads date folders instead.
+For each resort, use the last publication at or before each local cutoff of 08:00, 11:00 and 17:00.
+A missing publication or a delay over three hours is a gap. The command saves the result before it reports a gap.
+Compare 08:00 with 11:00 and 11:00 with 17:00 for late or withdrawn confirmations.
+Skip a comparison if either window has a gap.
+A failed poll can coexist with a current retained report. Missing diagnostics leave poll failures unknown.
+Check `lastAcceptedAt` for the last successful poll. Check `lastVerifiedDay` and `lastVerifiedCounts` for the last confirmed status.
+These values can come from different polls. Use `reason` to check why a fresh report is inconclusive.
+Compare seven complete days before drawing conclusions about a new provider.
+
+### Direct operating reports
+
+- The [Chamonix reader](scripts/chamonix-source.ts) checks Balme, Grands Montets, Brévent and [Les Houches](https://leshouches.montblancnaturalresort.com/fr/info-live).
+  Match the sector ID. Require an open sector, a running ski lift and an open downhill run with local-day timestamps.
+  The older of the two confirmations sets the report age. The latest eligible lift or run update determines the order of reports.
+  Brévent alone can confirm limited skiing for Brévent–Flégère.
+  Use each lift’s own update time. A page build time cannot date a lift.
+- The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
+  Match the lift and trail panels and their update times for each sector. Exclude the Le Châble–Verbier village gondola.
+  Keep the lift panel time on each named lift. Neither Alpine reader uses a sector list to set a resort total.
+- The [Mt. Bachelor reader](scripts/bachelor-source.ts) requires matching bulletin times and an explicit statement about alpine service or a full-day closure.
+  Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
+- [Montana Snowbowl](https://www.montanasnowbowl.com/trails-report/index.php) dates the lift and trail tables together.
+  Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
+- For Great Glen and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
+  Keep Great Glen's local update time when supplied. Compare source times before accepting a delayed bulletin or its distances.
+  A grooming update alone cannot confirm skiing. Only an explicit closure can confirm a season end.
+  Keep the distances separate because the routes can overlap. The private audit and personal status command show the distances.
+  The public v1 report includes the daily status. A date-only confirmation expires at local midnight.
+
+### Optional Mountain News reports
+
+The [partner reader](scripts/regional-reports.ts) is off by default. The [API](https://partner.docs.onthesnow.com/api-reference/ski-resort-snowreport-api) requires a server-side key.
+The inventory lists 307 candidate IDs, including 17 benchmark resorts without a hosted operating source.
+Check the account coverage and resort IDs before a rollout. A candidate match does not guarantee a usable report.
+
+1. Set `SKI_MOUNTAIN_NEWS_API_KEY` through the collector's secret configuration. Keep it out of browser variables, files and command arguments.
+2. Set `SKI_MOUNTAIN_NEWS_AREAS` to a comma-separated list of catalog IDs. Start with one verified resort such as `vail-mountain` after you confirm the provider ID.
+3. Test the hosted configuration in a separate local directory. Keep the same private journal between runs.
+   Use `node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --tick --directory .cache/ski-hosted-pilot`.
+   For S3 publication, supply a separate `--state-bucket`. Use one writer per account.
+4. Compare timestamps, service and closures with the operator for seven complete days. Expand the list only after these checks.
+   The value `all` selects all eligible candidates. It excludes direct operating sources and link-only areas.
+   Remove the area list to stop partner requests. Personal collection uses the existing regional pages.
+
+The reader checks the returned resort ID and report time. It rejects conflicting clocks and impossible totals.
+An open flag requires both working lifts and open terrain. Weekend schedules and missing reports stay unknown.
+The collector staggers three checks per resort per local day. It selects at most 24 partner requests per tick.
+The 307 candidates would use 921 scheduled requests per day before retries.
+The collector reserves each attempt in the private journal before it sends the request.
+If the write fails or leaves one second or less, the collector defers the request.
+A saved reservation still counts. The limit stays at 1,200 attempts per rolling 24 hours across restarts.
+HTTP 401 or 403 suspends all partner paths. HTTP 429 delays the group. Check the [account limits](https://partner.docs.onthesnow.com/faqs) before activation.
+
+### Regional operating reports
+
+The [state association reader](scripts/association-reports.ts) uses one page each for [Ski Vermont](https://skivermont.com/conditions) and [Ski NH](https://www.skinh.com/conditions?resortType=AL).
+Match 14 Vermont areas and 16 New Hampshire areas by their exact resort links. Use local time for each row.
+Require positive lift and trail counts. A schedule, a zero count or a link alone cannot confirm skiing or a closure.
+The counts describe the ski day. They do not establish live lift service.
+These sources cover Middlebury Snowbowl and McIntyre Ski Area and give 28 other areas a second source.
+Use the current association report unless a later regional report confirms a closure. Keep both poll results in the private journal.
+A verified change to a closed group, override or reopening schedule cancels the previous association opening.
+Use the bulletin time for a dated schedule. A planned opening date cannot establish the bulletin time.
+For an undated schedule, use the receipt time to block earlier reports. Leave the report time empty.
+Keep the status unknown until a source confirms skiing or closure. Keep any valid report time and explicit zero counts.
+An older bulletin, invalid date, missing member or failed poll cannot cancel a current report.
+
+The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 areas. One malformed resort cannot invalidate a sibling report.
+
+- [Colorado Ski Country](https://www.coloradoski.com/snow-report/) supplies 18 mapped areas in [one feed](https://snow.coloradoski.com/view/publicreport-feed).
+  Match the member ID, name, open group and `resort.is_open`. The site uses these fields even when the legacy `resort_status` string says closed.
+  Require a timestamp with an offset and positive lift and downhill trail counts. Omit a total if a trail category is incomplete.
+- [Ski Utah](https://www.skiutah.com/snowreport/) supplies 11 mapped areas. Check the dated resort card against the [print table](https://www.skiutah.com/snowreport/print).
+  Match the service ID, name, base and 24-hour snowfall. Check the timestamp and snow values for closures and countdowns too.
+  Require an open bulletin and positive lift and run counts to confirm skiing.
+  Neither the print time nor the snow report time dates individual lifts. Keep Park City's separate Vail inventory.
+
+The [OnTheSnow reader](scripts/regional-reports.ts) checks 38 regional tables in 17 countries.
+The [mapping](data/conditions/regional-reports.json) pairs each catalog ID with the provider ID and report path.
+The [Japan reader](scripts/japan-reports.ts) checks [43 more areas](data/conditions/japan-reports.json) in one request.
+Together OnTheSnow and SNOLIO check 405 areas locally. The hosted job checks the 43 SNOLIO areas. A match can have no current status.
+
+- Match the country, region, resort ID and path. Reject duplicate entries. Never assign a group report to each member mountain.
+- For OnTheSnow, require an open report, a positive lift count and open downhill terrain.
+  Use the run count first, then the reported distance. Use a positive share up to 100% only if both are missing.
+  Keep a reported zero. A distance above the total cannot confirm skiing, even if the total is zero.
+  Never convert distance or a share to a run count.
+- Accept an explicit closure only when no field reports open lifts or terrain. A closure can precede opening day.
+  A weekend schedule, a planned date and zero open lifts alone cannot confirm a closure.
+- For [SNOLIO](https://snolio.ski/en/conditions/), require a factual report for the local day with actual rows.
+  Match the Tokyo date in both decision fields. [SNOLIO can publish the next day’s decision before midnight](https://snolio.ski/llms.txt).
+  If only tomorrow’s decision is available, keep a valid report for today until its original expiry. Never move the check time forward.
+  Store the source check in `feedUpdatedAt` so an older check cannot supersede a newer decision with the same expiry.
+  Leave the operating and individual lift timestamps empty.
+  Reject future check times, conflicting same-day decisions and impossible counts. Exclude estimates, forecasts and inferred status.
+  Keep after-hours closures unknown. Omit missing or contradictory lift totals. A reported unit can cover several trails.
+  Expire the report at local midnight or 12 hours after the source check, whichever comes first.
+- Use a dated operator bulletin first. Keep a same-day withdrawal even when a regional page reports skiing.
+  A separate snow reading or terrain inventory has its own source and time.
+- Mark a missing, contradictory or expired status as unconfirmed. Keep regional observations out of CSV exports.
+
+Check the individual [Rocky Mountains](https://www.onthesnow.com/rocky-mountains/skireport) or
+[Canadian](https://www.onthesnow.com/canada/skireport) rows when you change a mapping.
+Update the [regional tests](../../scripts/__tests__/skiRegionalReports.test.ts) or
+[Japan tests](../../scripts/__tests__/skiJapanReports.test.ts) if the source format changes.
+
+### Pull current operating reports
+
+Run this command from the repository root.
+
+```bash
+npm run ski:status
+```
+
+The command refreshes due sources in `.cache/ski-status/` and lists current reports by status, region and name.
+It shows the source and local date or time. A cached label means that the latest poll failed.
+An earlier report can still apply until its deadline. The unconfirmed total includes areas without a source.
+The lift column needs a complete inventory with matching counts and times within the last hour.
+Open `/projects/ski-status/map?view=table&status=open` in the development server for the same **Ski today** filter.
+
+To inspect a failure, run `npm run ski:status -- --diagnostics .cache/ski-status/.collector/local/latest-run.json`.
+Look up the catalog ID in `run.byArea`. The local command cannot write to a bucket.
+Use the regular collector below for release checks.
+
+### Scheduled collection and private trial
+
+Use one collector for a cache. The map reads files only. A browser refresh never starts a resort request.
+The [scheduler](scripts/collection-schedule.ts) selects due work on five-minute ticks. It uses the resort clock.
+The 06:00 to 18:00 active period is an initial polling policy. It gives no evidence of operating hours.
+The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-refresh-architecture.md) describe the original candidate, before the direct Loveland reader.
+
+| Source | Active checks | Other checks |
+| --- | --- | --- |
+| Big Sky, Sugarloaf, Sunday River | Every 10 minutes | Every two hours |
+| Other Report Pal feeds and Open Data Hub terrain | Every 30 minutes | Every two hours |
+| Open Data Hub snow reports | Hourly | Every six hours |
+| Lake Louise and Banff Sunshine | 14 local windows | Wait for the next window |
+| Fernie | Seven windows for two independent reports | Wait for the next window |
+| Mount Washington, Jay Peak and Montana Snowbowl | Six daily windows, including two midday checks | Wait for the next window |
+| Other downhill operator pages, Mt. Bachelor and state associations | Four daily windows | Wait for the next window |
+| Chamonix and 4 Vallées | 07:45, 09:15, 10:45, 12:45, 14:30 and 16:40 local time | Wait for the next window |
+| Great Glen and Garnet Hill | Three daily windows | Wait for the next window |
+| Mountain News, if enabled | Three staggered local windows | Wait for the next window |
+| Vail in personal mode | Three daily windows | Wait for the next window |
+| OnTheSnow in personal mode | Three daily windows and at most one morning follow-up per regional page | Wait for the next window |
+| SNOLIO | One bulk check ten minutes after each of its nine JST slots | Wait for the next window |
+| SNOTEL | One hourly request for seven stations | Same |
+| Open-Meteo | Every six hours across multiple ticks | Same |
+
+For operator pages, Mt. Bachelor, Chamonix and OnTheSnow, keep the first confirmed morning source time for each area and day.
+Use at least three days from the previous week. Exclude today, failed polls, retained reports and date-only reports.
+For an even number of days, average the two middle times. Round the median up to the next five-minute tick.
+Allow ten more minutes for publication.
+For an eligible operator, move the first check to the estimated time between 05:30 and 07:50. Keep at least 45 minutes before the second check.
+
+Consider a second regional check only after a successful morning poll.
+Retry only if the area lacks a current primary report and the regional page still shows yesterday’s decision.
+Wait at least one hour after the successful check. Without enough history, use the original 85-minute delay.
+With a learned time, wait until that time or 125 minutes after the first slot, whichever comes first. Stop after 150 minutes.
+Skip older reports and failed polls. Keep the limit of five regional pages per tick. The extra check does not extend report validity.
+If the provider delays the extra check, keep the completed morning slot. Apply the same time limit after the delay.
+Open Data Hub has separate schedules for reports and terrain. Retry only the channel that the provider deferred.
+
+Run `npm run ski:tick` for one personal collection window. Run `npm run ski:trial:run` for seven days in the foreground.
+Use `Ctrl+C` to stop after the current tick. Keep the computer awake and connected. A missed window remains a gap.
+The trial and `npm run ski:status` use the same lock, private state and local map. A second scheduled invocation for the same window exits without polling.
+Keep the private directory `.cache/ski-status/.collector/local/` out of public hosting. It contains compressed state, UTC day folders and the daily `trial.json` report.
+
+To test the default hosted sources at the same time, use one paired runner. Stop any previous runner first.
+
+```bash
+npm run ski:trial:run -- --with-hosted
+npm run ski:trial -- --directory .cache/ski-hosted-trial/.collector/hosted/days --output .cache/ski-hosted-trial/audit.json
+```
+
+The first command runs for nine days by default. An optional UTC end time can shorten the trial.
+The second command reads completed dates. Run it in a separate terminal.
+Both trials share one upstream collection. The hosted publisher uses eligible results from the current tick.
+After a missed or failed request, it can also recover a current primary report.
+See the [recovery rules](#private-operator-comparison).
+At startup it can also read current forecasts from the verified catalog snapshot. It preserves their original times.
+Its private journal, activation checks and manifest are separate. The hosted request count measures extra requests only.
+The paired trial excludes optional partner credentials and writes no public files. Test cloud scheduling, permissions and publication separately.
+
+The hosted coverage check requires seven complete local days with at least 15 of 30 current benchmark reports at 11:00 each day.
+All three catalog windows must have samples. Unpublished drafts and personal results cannot pass the check.
+
+#### Private operator comparison
+
+Use one [paired runner](scripts/run-trial.ts) to compare the [operator candidates](scripts/operator-candidates.ts) with the published selection.
+Choose one of the following commands. Stop the existing runner before you start another one.
+
+```bash
+npm run ski:trial:run -- --with-hosted --operators all
+npm run ski:trial:run -- --with-hosted --operators castle-mountain-resort,kicking-horse
+```
+
+The first command tests the original eight candidates. The second command tests only the two original benchmark candidates.
+Omit `--operators` to stop candidate collection on the next start. Keep the same private directories.
+Add `--until-complete` to either command to stop after seven matching dates.
+The runner checks existing journals before the first request. The end time still limits the run.
+If a gap remains at that time, continue the same comparison with the same directories and options.
+Changing the roster, reader configuration or catalog starts a new comparison.
+
+After the first comparison, add one optional reader with `--operators all,mammoth-mountain` or `--operators all,mt-hood-meadows`.
+Use `npm run ski:sources` to check the evidence gaps and the default roster.
+Keep the optional readers private. Neither supplies an approved daily report.
+
+The collector keeps separate observations for each source and area.
+It moves an old `direct/` record and its dispute only when the publisher matches the reader.
+An inactive reader can retain an old key. A replacement reader cannot inherit that record.
+
+| Reader | Evidence and limits |
+| --- | --- |
+| Castle Mountain | Reuse the snow page. Require today's dated skiing or closure statement. Undated counts can contradict the statement. They cannot confirm it. |
+| Kicking Horse | Check the resort name, local offset, headline date, flag and counts. Keep the newer evidence from each file. Automatic starts are schedules. |
+| Thyon and Veysonnaz | Reuse the 4 Vallées page. Match the Matze and Cheminée lift and run pairs separately. Require matching panel times. |
+| Sun Valley | Check the time on the winter bulletin for Bald Mountain and Dollar Mountain. Exclude uphill restrictions, hours and the snow clock. |
+| Snowriver | Match the local date and the named mountain in the daily statement. Exclude opening plans for the other mountain. |
+| Mammoth Mountain, optional | MtnPowder delivers the winter bulletin. Require a dated skiing statement and a confirmed ski chair. Reject contradictory updates. Count this source as a platform. |
+| Mt. Hood Meadows, optional | Read only the alpine lift sector. A scheduled lift can have `operating: true`. The lift report cannot confirm a daily opening or closure. |
+
+Kicking Horse uses two JSON files. Sun Valley and Snowriver each use one shared page.
+Check each named mountain separately. An opening and a closure can appear in the same bulletin.
+Check the original four endpoints at 07:40, 09:15, 10:40 and 16:30 local time.
+The optional endpoint uses only 07:40 and 10:40. This leaves two attempts available for retries on a normal day.
+Before 07:40, wait for the first check. Do not repeat yesterday's last check.
+The rolling 24-hour limits are four attempts per new endpoint and 20 attempts for all new endpoints.
+The collector saves each reservation before the request. A restart can leave an unused reservation.
+Failures and conditional requests count. Retry only the deferred file after the provider delay.
+Both journals record private candidate checks. Only the personal collector stores the full candidate observations.
+Neither publisher can select a candidate.
+The hosted simulation can recover a current primary report from the same catalog, area and publisher.
+Recovery preserves the original source time, receipt and dispute. A correction can withdraw skiing at the same source time.
+A cached opening cannot reverse that withdrawal. Recovery cannot count as a successful poll or activate a new catalog.
+Check `recovered` for the area and recovery time.
+
+Use `npm run ski:trial` with `--output` to inspect each local window.
+Use `catalog[].operators` to compare the last complete pair in the 15 minutes up to each cutoff.
+The pair contains the selected report and the candidate from one collection.
+If the last candidate arrived late, `baseline` can differ from the published count at the cutoff.
+Check `gains` for newly confirmed areas and `backups` for independent agreement.
+Check `losses` and each row's `lossReason`. Investigate any unexplained loss.
+Zero lifts alone cannot confirm a closure.
+Review `disagreements` and `outages[].lost` before considering a change.
+Compare `remaining` with `withCandidates` for each provider outage.
+Check `operatorPolls` for daily and terrain failures by area.
+Use `traffic` for all attempts, bytes and failures by request group. These totals use Pacific dates.
+Use `unattributedRequests` for earlier requests without group data.
+
+Use `operatorReview` for complete dates and results by supplier.
+Each date needs all three catalog windows and a sample for each selected candidate in every window.
+A valid report with an unknown decision counts as a sample. A missing report leaves a gap.
+Use `daily[].catalog` and `daily[].benchmark` to compare the 11:00 results.
+`daysAtTarget` counts verified days with at least five net new confirmations.
+`daysAtDirectTarget` counts verified days with at least five additional direct selections.
+`withoutMountainNews` removes both OnTheSnow and Mountain News. Count new decisions, restored coverage and withdrawals separately.
+Use `firstConfirmations` to find the first visible skiing or closure decision by provider, date and benchmark resort.
+Use `byArea` in `operatorReview` to check the first confirmation, polls, disagreements, gains and losses.
+In `suppliers`, `failed` counts failed requests. `memberFailures` counts failed area checks, including checks on shared pages.
+`reused` counts collection windows with a successful shared result. The hosted simulation makes no extra requests.
+The ratios use 11:00 gains and all additional requests on the same complete dates in the supplier's time zone.
+`namedLifts` counts areas with recent lift observations. Only a complete timed inventory can establish a resort total.
+A null ratio means the journal recorded no extra requests for that supplier. Check the personal journal for shared traffic.
+Older journals without source labels count as `unattributed`. Missing samples stay gaps.
+See the [expansion review](../../docs/reviews/2026-12-16-ski-status-expansion-review.md) for the evidence and release limits.
+
+Run the following comparison from the repository root. The default window ends on the last complete worldwide date.
+
+```bash
+npm run ski:trial -- --compare-hosted .cache/ski-hosted-trial/.collector/hosted/days --output .cache/ski-status/.collector/local/paired-audit.json
+```
+
+The audit uses separate in-memory publishers for the selected reports and each proposed change.
+It also replays areas with multiple operating sources during supplier outages.
+The replay uses saved decisions and source times. It makes no network requests.
+Check `method` on each comparison. Older records without source inputs show `estimate`.
+A `mismatch` excludes the date. Check the saved publisher, source time, expiry and decision.
+An unchanged report can retain an earlier receipt. A newer snow measurement can change the receipt without changing the operating decision.
+Use `operatorReview.replayedDays` to exclude estimates. Check `paired.days` for dates with identical candidate evidence and collection times.
+The command returns a nonzero exit code until both journals have seven matching dates with verified controls.
+The paired runner also writes `operator-comparison.json` beside the personal trial summary.
+`paired.complete` confirms that the comparison has sufficient samples. Review the evidence before promoting any field.
+The production coverage check uses only the selected hosted reports.
+
+#### Trial audit
+
+Run `npm run ski:trial -- --days 1 --date YYYY-MM-DD --output .cache/ski-status/.collector/local/audit.json` to audit one completed day.
+Omit `--days` for seven days. The audit uses the [catalog windows](#daily-coverage).
+The collector saves all 30 benchmark areas on every tick. It saves the other areas during the 15 minutes before each local cutoff.
+Older journals retain their benchmark results. They show gaps for areas that the old collector did not record.
+Use the last sample available at each cutoff. A sample more than 15 minutes old leaves a gap.
+An on-time sample can still have an unknown status. Check `state`, `poll` and `failure` for each resort.
+The command saves the result before it reports a gap.
+
+| Field | Meaning |
+| --- | --- |
+| `hostedConfigured` | Number of benchmark resorts with a configured hosted source. Personal runs use the default hosted count. |
+| `readiness` | Complete days, days at target and the result of the hosted coverage check. |
+| `dependency.outages` | Selected reports, independent backups, exposed reports and remaining confirmations for each provider family. |
+| `dependency.disagreements` | Areas with conflicting daily decisions from two current, independent provider families at this cutoff. |
+| `conflicts` | Benchmark samples with a status or count correction at an unchanged source time. Repeated samples can include the same correction. |
+| `gaps` and `catalogGaps` | Missing benchmark observations and missing catalog observations. The catalog count includes the benchmark. |
+| `catalog[].byService` | Counts for downhill, Nordic, facility, departure and access reports. |
+| `reportsReadySeconds` | Time from the start of collection until the operating reports are available. |
+| `sourceAgeMinutes` | Age of a timed, confirmed report at the local cutoff. |
+| `incidents` | First observation of each closure or hold absent from the hourly comparison. Repeated samples count once. |
+
+For the 30 benchmark resorts, the audit compares **every** sample with the last sample available at minute 23 of the hour.
+It skips the comparison if the hourly sample is missing or more than 15 minutes old at minute 23.
+For a lift on hold, the audit uses the latest hold time (`heldAt`). An older update for another lift cannot hide that hold.
+Older journals use the inventory time (`asOf`) when they lack a separate hold time.
+An hourly check can detect an interruption later. Neither schedule can detect a change that the source omitted.
+Compare slower feeds with earlier hourly records. Check incidents against dated operator bulletins before you change the schedule.
+
+The [request policy](scripts/request-policy.ts) serializes requests within each provider group.
+HTML requests start at least five seconds apart. The collector stores rate limits and failures between runs.
+HTTP 401, HTTP 403 and recognized access-denial pages suspend the endpoint.
+For Open-Meteo and SNOTEL, the suspension also applies to other coordinates and dates on that endpoint.
+Check the source and its access rules before you clear a suspension.
+HTTP 429 or a `Retry-After` error delays the provider group. The collector keeps deferred requests due until the next permitted check.
+Vail Resorts and Fernie each supply two pages. The collector tracks each page separately and retries only the deferred request.
+A cached page cannot count as a successful poll. A 304 response preserves the observation time.
+The collector stores validated measurements and validators. It does not retain HTML responses.
+The [forecast limit](https://open-meteo.com/en/pricing) applies to [individual locations](https://github.com/open-meteo/open-meteo/issues/1295).
+Budget 250 locations per rolling minute, 5,000 per hour and 10,000 per day, including failed requests.
+A scheduled cold start splits the 610 points across at least three ticks. A manual full refresh can take several minutes.
+
+### Conditions publication
+
+The local preview reads `.cache/ski-status/`. Use `VITE_SKI_CONDITIONS_LOCAL=0` to preview hosted reports.
+Use `npm run ski:status` before opening the personal map. The hosted collector excludes Red Lodge, OnTheSnow and Vail page data.
+When the hosted reader removes a personal bulletin, it discards the bulletin's status, counts and snow summary.
+It keeps independent terrain and SNOTEL readings with their own sources and times. Other eligible providers and forecasts remain available.
+A Loveland daily report needs a dated heading and consistent lift, trail and acreage counts. It cannot time individual lifts.
+If all three open counts fall to zero, withdraw the previous skiing confirmation. Keep the status unknown until the operator confirms a closure.
+
+The collector processes reports before forecasts. It keeps a new hosted catalog in draft until both checks pass.
+
+1. Accept at least one resort summary. Station, terrain and regional results cannot pass this check.
+2. Meet both [forecast coverage thresholds](#forecast-coverage-checks) with current data.
+
+The active catalog stays available during this transition. The draft keeps the summary result across forecast batches.
+If the forecast write fails, the next tick can retry it. Each request still counts against the budget.
+A delayed station reading cannot replace a newer observation. A failed update keeps the last valid reading and its original time.
+Use `--forecasts` for an explicit forecast refresh. The local collector stores the six-hour schedule and request budget on disk.
+
+```bash
+npm run ski:status
 npm run dev
 ```
 
@@ -693,12 +1231,15 @@ Check the received report and forecast counts.
 Check that `manifest.json` references both snapshots.
 Compare the elapsed time with the workflow's 10-minute limit.
 
-Set `--diagnostics` to write the run counts by provider. Compare successful polls with changes to observations. An unchanged poll keeps the earlier snapshot and retrieval time.
-Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age, and access from each browser origin.
-Use `--catalog-scope` with `--base-url` to check a full-catalog mirror against the collector's location list.
+Run the verifier after a hosted refresh. It checks both snapshots, their checksums, their age and access from each browser origin.
+For a release, run the verifier from the published revision with `--catalog-scope`.
+It checks the catalog checksum, the configured forecast locations and the exclusion of reports restricted to official links.
+The checksum covers areas, locations, resort bases, peaks and forecast points. It differs from the Git commit ID.
+The workflow uses this option for dry runs and publication. The independent health check reports the checksum without requiring a match.
+Add `--base-url` to test a full mirror. Use a trailing slash.
 
 ```bash
-node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
+node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts --catalog-scope
 ```
 
 Use the workflow's `dry_run` input to test public providers with local output. A dry run leaves AWS output untouched.
@@ -706,7 +1247,7 @@ Before public publication, verify provider terms for storage, display, and CSV e
 
 Open Mammoth Mountain in the resort details. Expand **Snow by location** or **Reported lifts and trails** to inspect the stored observations. Use **Official conditions** to confirm current operations.
 
-Run the Rockies review separately from the hosted collector. The command writes to `.cache/ski-status-rockies/` by default. Confirm the additional feeds’ display and storage terms before enabling hosted publication. The pilot readings are excluded from CSV.
+Run the three-resort comparison separately. The command writes to `.cache/ski-status-rockies/` by default. The pilot readings are excluded from CSV.
 
 ```bash
 node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --rockies-pilot
@@ -723,12 +1264,38 @@ Verify that the app counts zero stale or undated reports as current. [SkiBig3 re
 
 The collector locks the local directory during a write. If a job leaves `conditions.pid.lock`, check that the process stopped. Then remove the lock file.
 
-The workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
+The fallback workflow publishes from `main` when `AWS_SKI_STATUS_SYNC_ROLE_ARN` is set and `SKI_STATUS_SCHEDULER` differs from `lambda`. It collects reports hourly and refreshes forecasts every six hours. Report-only runs also refresh missing, expired, or more than eight-hour-old forecasts. Use the workflow's `dry_run` option for a candidate check with a temporary cache and a local HTTP verifier. The scoped role reads and writes the conditions files under `ski-status/`. [Sync workflow](../../.github/workflows/sync-ski-status.yml), [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-status-sync)
 
-The job summary and the `ski-conditions-run` artifact show attempted, accepted, rejected, changed, retained, and current counts. An unchanged observation keeps its original retrieval time and snapshot checksum. The manifest and diagnostics record the new poll separately.
+The job summary and the `ski-conditions-run` artifact show the poll counts for each provider.
+Read `run.byArea[areaId]` for the resort, station, terrain, snow, forecast and summit checks that apply to that area.
+The `resort` entry identifies the selected daily report. For two sources, check `operator` or `regional` for the other result.
+Each check gives the provider, poll result, retention flag, freshness and available source times.
+A failed request has a failure category. For a schema error, check the field path when available.
+Keep upstream response text and request parameters out of job logs. A cached forecast required no request.
+For changed counts at the same source time, check `sameClockConflict` and the prior confirmation in `lastConfirmed`.
+Use `--diagnostics path.json` to save the catalog checksum and poll results locally.
+If all polls fail, check `run.byArea` for the cause. A failed publication has no `publishedAt` value.
+Use `run.checkedAt` for reports and `run.forecastsCheckedAt` for a separate forecast pass.
+An unchanged observation keeps its retrieval time. The collector still counts the accepted response.
+The snapshot keeps its checksum only when all its records stay unchanged.
 
-The hosted verifier requires a fresh forecast for more than half of the configured base locations.
-Missing locations count against coverage. Use the job summary to check report polls by provider.
+The workflow checks resort polls after the collector publishes the snapshots.
+The resort summary count excludes state association reports, regional reports, forecasts, snow stations and terrain inventories.
+Check the SNOLIO row and, in personal mode, the OnTheSnow row for regional failures. An accepted row can be stale or inconclusive.
+Open Data Hub has separate rows for resort summaries and named terrain.
+A lift change updates the terrain record. It does not refresh the summary time.
+A summary change leaves the time of an unchanged inventory intact.
+A saved inventory or station reading alone does not count as a retained resort summary.
+An earlier summary can stay current during a failed poll. Check the accepted count and the current count separately.
+The check fails if no resort poll succeeds.
+The workflow can report both a poll failure and a failure to verify the published files.
+
+#### Forecast coverage checks
+
+The hosted verifier requires fresh forecasts for at least 298 of 594 configured locations.
+At least 207 of the 413 base and pilot locations must also have fresh forecasts.
+Missing locations count against coverage. Area estimates cannot replace missing base forecasts.
+Use `--catalog-scope` to check the candidate catalog revision and both thresholds on a temporary server.
 A separate check runs at minute 53 UTC. It warns after 90 minutes without publication.
 It fails when the manifest is more than three hours old or base forecast coverage falls below the required level.
 Run the same command from a monitor outside GitHub Actions to detect a missed schedule.
@@ -737,13 +1304,16 @@ Run the same command from a monitor outside GitHub Actions to detect a missed sc
 node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
 ```
 
-The collector saves the snapshots and history entry before it replaces `manifest.json`.
+The collector saves immutable snapshots and a copy of the previous manifest before it replaces `manifest.json`.
 The collector uses the S3 entity tag (ETag) to check for a concurrent update. If the ETag changes, retry with the current manifest. [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
 
-Each snapshot file name contains its SHA-256 checksum. The app checks the manifest every five minutes. It verifies each changed file before use.
+Each snapshot file name contains its SHA-256 checksum.
+A visible tab checks the manifest each minute and on return to the foreground.
+The map downloads a compact lift overview. Resort details load named trails.
+The reader verifies each changed file. It loads the full snapshot if the overview fails.
 The app and collector accept up to 64 KiB for a manifest and 8 MiB for a snapshot.
 The collector reads one extra byte to detect a larger file. It requests that range from S3. [S3 byte ranges](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
-An oversized active manifest stops the collector. An oversized snapshot triggers a refresh of that data.
+An invalid active manifest or snapshot stops a partial refresh. Restore the last verified files before you retry.
 The app rejects a manifest older than its last verified publication. A changed snapshot requires a new publication time.
 If a file check fails, the app uses its last verified snapshot. It uses bundled data before the first valid download.
 
@@ -755,7 +1325,38 @@ Each item in that list uses its latest timed observation across the two reports.
 `recentReports` counts reports with a known status for the current ski day. `reports` also counts earlier or unverified reports.
 `forecasts` counts records that the app can show at the time of collection.
 
-Find archive entries under `history/YYYY-MM-DD/`. New entry names contain a UTC timestamp and the SHA-256 checksum. Older names contain only the timestamp. Each entry lists the snapshots from one collection. Concurrent jobs can both write a history entry. The active manifest records the successful publication.
+Only older runs can have public entries under `history/YYYY-MM-DD/`.
+Use the `ski-conditions-run` artifact for GitHub Actions diagnostics. The scheduled collector keeps its journal private.
+Use the active manifest to identify the last successful publication.
+
+#### AWS collector rollout
+
+The [Terraform module](../../infra/ski-collector.tf) defaults to `ski_collector_mode = "off"`.
+The current GitHub publisher remains available until the switch. Do not run two hosted writers.
+
+1. Build the Node.js 24 archive with `npm run ski:bundle`. The output is `.cache/ski-collector/collector.zip`.
+   Rebuild it after each code or catalog change. Run `terraform -chdir=infra validate` and the mocked Terraform tests.
+2. Use `trial` for a private AWS trial if a local trial is impractical. Stop the local trial first.
+   The Lambda role can read and write the private bucket only. It has one reserved execution slot.
+   Both AWS modes use hosted sources and the same activation checks. The audit records `scope: hosted` in both modes.
+   CloudWatch uses the deployment mode, `trial` or `hosted`, to separate the metrics.
+   The function writes private snapshots under `trial/` and state under `collector/trial/`.
+   Set `ski_collector_paused = true` to pause collection and keep the bucket. Do not destroy a populated bucket to pause a job.
+3. Check the [daily coverage](#daily-coverage) results. Keep the hosted switch on hold while fewer than 15 priority resorts have a source.
+   Confirm at least 15 current hosted statuses at 11 a.m. on seven complete days.
+   Investigate missed closures and holds, denied requests and stale observations.
+4. Before cutover, set the GitHub variable `SKI_STATUS_SCHEDULER` to `lambda` and let any active hourly publication finish.
+   Configure `SKI_STATUS_STATE_BUCKET` and `AWS_SKI_COVERAGE_ROLE_ARN` with the Terraform outputs `ski_private_bucket` and `ski_coverage_role_arn`.
+   The coverage role can read dated diagnostic files only. The separate public verifier continues to run.
+5. Review the Terraform plan for `hosted` before applying it. This mode uses `collector/hosted/` for private state.
+   The public bucket receives only verified snapshots, overview indexes and manifests. Inspect the first publication and run the catalog verifier.
+   Check the heartbeat, failure and current-report alarms. Each private day folder expires after 30 days.
+6. To return to the hourly publisher, pause the Lambda schedule. Wait for the last invocation to finish.
+   Clear `SKI_STATUS_SCHEDULER`. Verify the next hourly publication and the forecast age.
+
+The legacy hourly job uses an ephemeral runner. Its local journal expires with the job.
+Persistent provider cooldowns require the shared scheduled collector or a retained local cache.
+Keep one writer for each request budget. Two independent machines cannot share a local rate limit.
 
 #### Restore a previous manifest
 
@@ -763,13 +1364,16 @@ Find archive entries under `history/YYYY-MM-DD/`. New entry names contain a UTC 
 2. Record its ETag.
 3. Get the file that `previousManifest` names.
 4. Compare its SHA-256 checksum with its file name.
-5. Set the recovered manifest's `updatedAt` to a UTC time after the active value.
+5. Check the restored sources against the hosted policy, including nested terrain and snow. Set the recovered manifest's `updatedAt` to a UTC time after the active value.
 6. Set a cache lifetime of 60 seconds in the upload request.
 7. Upload it to `ski-status/manifest.json` with the recorded ETag in `--if-match`.
 8. Check the restored snapshot links on the data site.
 9. Check the report dates in the app.
 
 If the upload conflicts, start again with the current manifest.
+After a restore or writer change, the collector compares the active manifest checksum with the private journal.
+If they differ, it rebuilds observations and forecast schedules from the verified snapshots and clears old HTTP validators.
+It keeps request limits, cooldowns and access suspensions.
 
 ## Release checks
 
@@ -794,7 +1398,7 @@ Collect winter road approaches during each resort review. Put the roads and name
 Record the winter entrance, parking rules, and official road status links. [Road approach procedure](.agents/skills/ski-status-data-quality/SKILL.md#road-approaches)
 
 Run `npx --no-install vitest run src/test/skiStatusRoadApproaches.test.ts` after a road data change. The test checks catalog IDs, route records, sources, and pass references. [Road data checks](../../src/test/skiStatusRoadApproaches.test.ts)
-The research file has 558 approaches for 237 areas and 48 named passes. [Road approach records](research/road-approaches.json)
+The research file has 716 approaches for 349 areas and 55 named passes. [Road approach records](research/road-approaches.json)
 
 Use the rollout plan for the next corridor checks. [Driving access rollout](driving-map-plan.md)
 
@@ -816,11 +1420,20 @@ Enter origin coordinates under **Straight-line distance**. The app measures the 
 | ODOT TripCheck | Official road and camera links. Live collection requires a TripCheck subscription and a feed check. [TripCheck API](https://tripcheck.com/Pages/API) |
 | Caltrans | Read chain controls, closures, and camera links for I-80 and CA 89. The app uses the agency's start and end flags for current work. [Closure fields](https://cwwp2.dot.ca.gov/documentation/lcs/lcs-field-description.html), [QuickMap](https://quickmap.dot.ca.gov/) |
 
-The app matches reports by road, direction, and affected section. **No matching reports** applies to the reviewed section and direction.
-Open **Nearby reports** to read other agency bulletins. Use the official road link to check the whole route.
-The panel shows **Checking** when you reopen driving access or change provider scope. The app keeps the last verified snapshot during the check.
-The app labels reports **Last reported** when a check fails or when the snapshot is at least 15 minutes old.
-Pass and chain-control observations expire after six hours. **Last successful check** shows when the collector obtained the report snapshot.
+The app matches reports by road, direction, and affected section.
+**No matching reports** applies to the reviewed section and direction.
+Open **Nearby reports** to read other bulletins.
+Use the official road link to check the full route when the link is available.
+If the driving panel fails to load, the app still shows known agency and route links.
+Route links require a loaded road catalog. The agency link can appear without that catalog.
+
+The panel shows **Checking road reports…** when you reopen **Driving access** or change providers.
+The app keeps the last verified snapshot during the check.
+If the feed fails, the panel shows that live reports are unavailable.
+If the snapshot is at least 15 minutes old, the panel shows that live reports are out of date.
+The app labels retained bulletins **Last reported** if the check fails or the snapshot is out of date.
+Pass and chain-control observations expire after six hours.
+**Last successful check** shows when the collector obtained the snapshot.
 Open the admin panel from **About**. Use **Driving coverage** to check provider status, report age, and mapped sections.
 
 ### Publish driving feeds

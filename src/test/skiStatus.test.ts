@@ -234,6 +234,32 @@ describe('ski-status catalog and browse', () => {
         expect(skiAreaBounds([])).toBeUndefined();
     });
 
+    it('keeps the Mont-Sainte-Anne trail distribution in percentages', () => {
+        expect(skiAreas.find(area => area.id === 'mont-sainte-anne')).toMatchObject({
+            trailCount: 71, grades: { unit: 'percent', of: 'trails', values: { Beginner: 21, Intermediate: 46, Advanced: 20, Expert: 13 } },
+        });
+    });
+
+    it('keeps Eagle Point searchable with a seasonal closure and restores downhill eligibility when it expires', () => {
+        const [eagle] = filterSkiAreas(skiAreas, { query: 'Eagle Point' });
+        expect(eagle.id).toBe('eagle-point');
+        expect(filterSkiAreas([eagle], { skiing: 'downhill' })).toEqual([]);
+        expect(formatSkiStat(eagle, 'skiing', 'imperial')).toBe('Closed for the season · 2026/27');
+        const previous = { ...eagle, skiingSuspension: { ...eagle.skiingSuspension!, season: '2025/26' } };
+        expect(filterSkiAreas([previous], { skiing: 'downhill' })).toEqual([previous]);
+        expect(formatSkiStat(previous, 'skiing', 'imperial')).toBe('Downhill');
+    });
+
+    it('keeps the tubing-only season discoverable without advertising downhill or night skiing', () => {
+        const [snowstar] = filterSkiAreas(skiAreas, { query: 'Snowstar' });
+        expect(snowstar.id).toBe('snowstar');
+        expect(filterSkiAreas([snowstar], { night: true })).toEqual([]);
+        expect(filterSkiAreas([snowstar], { skiing: 'downhill' })).toEqual([]);
+        expect(filterSkiAreas([snowstar], { query: 'downhill' })).toEqual([]);
+        expect(formatSkiStat(snowstar, 'skiing', 'imperial')).toBe('Tubing only · 2026/27');
+        expect(formatSkiStat(snowstar, 'nightSkiing', 'imperial')).toBe('No');
+    });
+
     it('requires a known yes for night skiing and ignores invalid pass or sort parameters', () => {
         const nightAreas = filterSkiAreas(skiAreas, { night: true });
         expect(nightAreas.length).toBeGreaterThan(0);
@@ -460,13 +486,16 @@ describe('2026/27 Indy destination coverage', () => {
         expect(filterSkiAreas(skiAreas, { query: 'stoke mountain', passes: ['indy'] })[0]?.skiing).toBe('indoor');
     });
 
-    it('searches and sorts by skiing type and keeps missing Nordic lift counts empty', () => {
+    it('searches and sorts by skiing type and distinguishes zero Nordic lift counts from missing counts', () => {
         const nordic = filterSkiAreas(skiAreas, { query: 'cross-country manning', region: 'BC', passes: ['indy'] })[0]!;
+        const nordicWithoutLiftCount = { ...nordic, liftCount: undefined, terrainParks: false };
         const alpine = filterSkiAreas(skiAreas, { query: 'cherry peak', region: 'UT', passes: ['indy'] })[0]!;
         expect(nordic.id).toBe('manning-park-xc');
         expect(formatSkiStat(nordic, 'skiing', 'imperial')).toBe('Cross-country');
-        expect(formatSkiStat(nordic, 'liftCount', 'imperial')).toBeUndefined();
-        expect(formatSkiStat(nordic, 'terrainParks', 'imperial')).toBe('No');
+        expect(formatSkiStat(nordic, 'liftCount', 'imperial')).toBe('0');
+        expect(formatSkiStat(nordicWithoutLiftCount, 'liftCount', 'imperial')).toBeUndefined();
+        expect(formatSkiStat(nordicWithoutLiftCount, 'terrainParks', 'imperial')).toBe('No');
+        expect(formatSkiStat(nordic, 'terrainParks', 'imperial')).toBe('Yes');
         expect(formatSkiStat(alpine, 'terrainParks', 'imperial')).toBe('Yes');
         expect(formatSkiStat(alpine, 'acres', 'imperial')).toBe('220+ ac');
         expect(sortSkiAreas([alpine, nordic], { key: 'skiing', direction: 'asc' })).toEqual([nordic, alpine]);

@@ -302,6 +302,7 @@ Page unit tests use fixed post metadata and trip summaries.
 Development-status tests use fixed publication, source, and asset states.
 These cases must not depend on a previous Google content import.
 ESLint and the development watcher exclude generated coverage and browser reports.
+ESLint also excludes local files in `.cache`.
 Report writes must not trigger application reloads during browser checks.
 
 `npm run test:trips:browser` builds fixed content for production and checks desktop and phone layouts.
