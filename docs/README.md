@@ -60,6 +60,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-16 | [Ski-status operator expansion review](reviews/2026-12-16-ski-status-expansion-review.md) |
+| 2026-12-16 | [Ski-status direct operator expansion plan](reviews/2026-12-16-ski-status-operator-expansion-plan.md) |
 | 2026-12-16 | [Ski-status operator review](reviews/2026-12-16-ski-status-operator-review.md) |
 | 2026-12-16 | [Ski-status direct operator integration plan](reviews/2026-12-16-ski-status-direct-operator-plan.md) |
 | 2026-12-16 | [Ski-status trial recovery and provider audit](reviews/2026-12-16-ski-status-trial-review.md) |

@@ -1,14 +1,17 @@
-import { forecastSnapshotSchema, isCurrentForecast, type BaseForecast, type ConditionsManifest, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { forecastEpoch, type Selection } from './collection-schedule.ts';
-import type { TerrainPolls } from './conditions-diagnostics.ts';
-import { readSnapshot } from './conditions-publication.ts';
+import { forecastSnapshotSchema, isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus,
+    type BaseForecast, type ConditionsManifest, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import { hostedReport } from '../../../src/features/ski-status/hostedReport.ts';
+import { forecastEpoch, type CollectorState, type Selection } from './collection-schedule.ts';
+import { resortEvidence, type TerrainPolls } from './conditions-diagnostics.ts';
+import { readSnapshot, retainReport } from './conditions-publication.ts';
 import type { conditionsReportSources } from './conditions-report-sources.ts';
 import type { ConditionsStore } from './conditions-store.ts';
 import type { fetchOpenMeteoForecasts, ForecastPoint } from './conditions-sources.ts';
+import { observationProvider, sourceObservation, sourceProvenance } from './provider-dependency.ts';
 
 type Sources = ReturnType<typeof conditionsReportSources>;
 type Report = ResortReport & { nextDayOnly?: boolean };
-type Observation = { result: Promise<Report>; parts?: TerrainPolls };
+type Observation = { result: Promise<Report>; parts?: TerrainPolls; failed?: boolean };
 const key = (provider: string, id: string) => provider + '/' + id;
 const forecastKey = (point: Pick<ForecastPoint, 'areaId' | 'location'>) => key(point.areaId, point.location);
 
@@ -17,6 +20,54 @@ const forecastKey = (point: Pick<ForecastPoint, 'areaId' | 'location'>) => key(p
 export class TrialWindow {
     private readonly observations = new Map<string, Observation>();
     private readonly weather = new Map<string, PromiseSettledResult<BaseForecast>>();
+    private published?: { state: CollectorState; revision: string };
+
+    // Only a successful personal publication can supply a previous observation.
+    // Keep these out of the request map and the hosted activation counters.
+    rememberReports(state: CollectorState, revision: string) {
+        if (state.scope === 'local' && state.manifestHash && !state.pending) this.published = { state, revision };
+    }
+
+    recoverReports(sources: Sources, target: CollectorState, revision: string, now: number,
+        snapshot?: ReadonlyMap<string, ResortReport>) {
+        const recovered: string[] = [];
+        if (!this.published || this.published.revision !== revision || target.scope !== 'hosted') return recovered;
+        const { state } = this.published;
+        for (const { areaId, provider } of sources.areas) {
+            if (provider.kind !== 'resort' && provider.kind !== 'association') continue;
+            const id = key(provider.name, areaId);
+            const shared = this.observations.get(id);
+            if (state.primaryProviders[areaId] !== provider.name ||
+                (shared && !shared.failed && shared.parts?.summary?.poll !== 'rejected')) continue;
+            const row = sourceObservation(state.observations, provider.name, areaId);
+            if (!row || sourceProvenance(areaId, provider.name, row.source.name).origin === 'unknown' ||
+                reportAgeLabel(row, now) || hostedReport(row) !== row) continue;
+            const published = snapshot?.get(areaId);
+            const prior = sourceObservation(target.observations, provider.name, areaId) ??
+                (published && observationProvider(published) === provider.name ? published : undefined);
+            if (prior && (prior.source.url !== row.source.url || Date.parse(row.retrievedAt) < Date.parse(prior.retrievedAt))) continue;
+            const clock = row.reportedAt && Date.parse(row.reportedAt);
+            const sameTime = typeof clock === 'number' && prior?.reportedAt && clock === Date.parse(prior.reportedAt);
+            if (typeof clock === 'number' && state.disputedAt[id] === clock && sameTime) target.disputedAt[id] = clock;
+            // A correction can withdraw service without moving the source clock.
+            // A cached opening at that clock cannot undo a hosted withdrawal.
+            if (prior && (Date.parse(row.retrievedAt) === Date.parse(prior.retrievedAt) ||
+                (prior.reportedAt && !row.reportedAt && !reportAgeLabel(prior, now)) ||
+                (sameTime && isSkiingStatus(row.status) && !isSkiingStatus(skiDayStatus(prior, now))))) continue;
+            const merged = retainReport(prior, row, now, provider.kind, false).row;
+            if (!merged || merged === prior) continue;
+            target.observations[id] = merged;
+            resortEvidence(merged, prior, row, now, id, target.disputedAt);
+            if (typeof clock === 'number' && state.disputedAt[id] === clock && merged.reportedAt === row.reportedAt) {
+                target.disputedAt[id] = clock;
+            }
+            const nordic = state.nordic[areaId];
+            if (nordic && nordic.reportedOn === merged.reportedOn) target.nordic[areaId] = nordic;
+            else delete target.nordic[areaId];
+            recovered.push(areaId);
+        }
+        return recovered;
+    }
 
     // The two trials can start in different forecast windows. Warm the second from
     // the verified catalog snapshot without changing any source time.
@@ -46,7 +97,10 @@ export class TrialWindow {
             const entry: Observation = { result: Promise.resolve().then(() => request(parts => {
                 entry.parts = parts;
                 record?.(parts);
-            })) };
+            })).catch(error => {
+                entry.failed = true;
+                throw error;
+            }) };
             this.observations.set(k, entry);
             return entry.result;
         };

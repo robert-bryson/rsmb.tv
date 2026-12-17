@@ -4,25 +4,50 @@ import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 import { fourVallees, localClock } from './operator-snow-source.ts';
 import { kickingHorse } from './fernie-source.ts';
+import { mammothWinter, meadowsLifts } from './operator-inventories.ts';
+import { operatorTrialSlots as normal } from './collection-schedule.ts';
 
-// These readers have no publication authority. Reuse the two pages already fetched by the primary readers.
-const definitions = [
-    { areaId: 'castle-mountain-resort', family: 'Castle Mountain Resort', reuse: 'castle-mountain-resort', clock: 'dated narrative' },
-    { areaId: kickingHorse.areaId, family: 'Kicking Horse', clock: 'daily and lift save times' },
-    { areaId: 'thyon', family: '4 Vallées', reuse: 'verbier', pair: 'Matze', clock: 'lift and run panels' },
-    { areaId: 'veysonnaz', family: '4 Vallées', reuse: 'verbier', pair: 'Cheminée', clock: 'lift and run panels' },
-    { areaId: 'sun-valley-bald-mountain', family: 'Sun Valley', mountain: 'Bald Mountain', clock: 'operator bulletin' },
-    { areaId: 'sun-valley-dollar-mountain', family: 'Sun Valley', mountain: 'Dollar Mountain', clock: 'operator bulletin' },
-    { areaId: 'snowriver-mountain-resort-jackson-creek-summit', family: 'Snowriver', mountain: 'Jackson Creek Summit', clock: 'dated narrative' },
-    { areaId: 'snowriver-mountain-resort-black-river-basin', family: 'Snowriver', mountain: 'Black River Basin', clock: 'dated narrative' },
+// Keys also identify reservations made by the original eight-reader trial.
+const pilot = [460, 640] as const;
+const endpoints = {
+    castle: { key: 'castle-mountain-resort', format: 'reuse', parents: ['castle-mountain-resort'] },
+    swiss: { key: 'verbier', format: 'reuse', parents: ['verbier', 'la-tzoumaz'] },
+    kicking: { key: kickingHorse.areaId, format: 'rcr', resort: kickingHorse, slots: normal },
+    valley: { key: 'sun-valley-bald-mountain', format: 'html', slots: normal },
+    river: { key: 'snowriver-mountain-resort-jackson-creek-summit', format: 'html', slots: normal },
+    mammoth: { key: 'mammoth-winter', format: 'json', reader: mammothWinter, slots: pilot },
+    meadows: { key: 'meadows-lifts', format: 'json', reader: meadowsLifts, slots: pilot },
+} as const;
+
+const original = [
+    { areaId: 'castle-mountain-resort', family: 'Castle Mountain Resort', endpoint: endpoints.castle, clock: 'dated narrative' },
+    { areaId: kickingHorse.areaId, family: 'Kicking Horse', endpoint: endpoints.kicking, clock: 'daily and lift save times' },
+    { areaId: 'thyon', family: '4 Vallées', endpoint: endpoints.swiss, pair: 'Matze', clock: 'lift and run panels' },
+    { areaId: 'veysonnaz', family: '4 Vallées', endpoint: endpoints.swiss, pair: 'Cheminée', clock: 'lift and run panels' },
+    { areaId: 'sun-valley-bald-mountain', family: 'Sun Valley', endpoint: endpoints.valley, mountain: 'Bald Mountain', clock: 'operator bulletin' },
+    { areaId: 'sun-valley-dollar-mountain', family: 'Sun Valley', endpoint: endpoints.valley, mountain: 'Dollar Mountain', clock: 'operator bulletin' },
+    { areaId: 'snowriver-mountain-resort-jackson-creek-summit', family: 'Snowriver', endpoint: endpoints.river, mountain: 'Jackson Creek Summit', clock: 'dated narrative' },
+    { areaId: 'snowriver-mountain-resort-black-river-basin', family: 'Snowriver', endpoint: endpoints.river, mountain: 'Black River Basin', clock: 'dated narrative' },
+] as const;
+const optional = [
+    { areaId: 'mammoth-mountain', family: 'MtnPowder', endpoint: endpoints.mammoth, clock: 'dated message and individual lifts' },
+    { areaId: 'mt-hood-meadows', family: 'Mt. Hood Meadows', endpoint: endpoints.meadows, clock: 'individual lifts only' },
 ] as const;
 
-export const operatorCandidates = definitions.map(definition => {
+export const availableCandidates = [...original, ...optional].map(definition => {
     const area = skiAreas.find(row => row.id === definition.areaId);
     if (!area?.reportUrl || !area.location.timeZone) throw Error('Missing operator candidate ' + definition.areaId);
-    return { ...definition, name: area.name, url: area.reportUrl, zone: area.location.timeZone };
+    const endpoint = definition.endpoint;
+    const json = endpoint.format === 'json' ? endpoint.reader : undefined;
+    const fields = json?.fields ?? ('pair' in definition || endpoint.format === 'rcr' ? ['daily', 'lifts'] : ['daily']);
+    return { ...definition, original: original.some(row => row.areaId === area.id),
+        name: area.name, url: area.reportUrl, zone: area.location.timeZone,
+        service: 'downhill', sector: 'pair' in definition ? definition.pair : 'mountain' in definition ? definition.mountain : area.id,
+        origin: json?.origin ?? 'operator', fields, canWithdraw: json?.canWithdraw ?? true, modes: ['local', 'hosted'] as const };
 });
-export type Candidate = typeof operatorCandidates[number];
+export type Candidate = typeof availableCandidates[number];
+// Do not change the cohort of an already running --operators all trial on restart.
+export const operatorCandidates = availableCandidates.filter(area => area.original);
 
 function one(document: ParentNode, selector: string) {
     const rows = document.querySelectorAll(selector);
@@ -121,7 +146,7 @@ export function candidateReport(document: Document, area: Candidate, retrievedAt
     } else if (area.family === 'Sun Valley') {
         data = sunValley(document, zone, reportedOn, area.mountain);
     } else {
-        if (area.family === 'Kicking Horse') throw Error('Expected JSON for Kicking Horse');
+        if (area.family !== 'Snowriver' && area.family !== 'Castle Mountain Resort') throw Error('Expected a structured operator feed');
         const status = area.family === 'Snowriver' ? snowriver(document, reportedOn, area.mountain) : castle(document, reportedOn);
         const validThrough = drivingLocalTime(reportedOn + 'T23:59:59', zone)?.replace(/\.000Z$/, '.999Z');
         if (!validThrough) throw Error('Invalid end of local day');

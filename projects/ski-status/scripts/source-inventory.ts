@@ -6,11 +6,34 @@ import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import { chamonixAreas, reportOrigin } from '../../../shared/skiReportOrigin.ts';
 import { coverageAreas, priorityIds } from './coverage-registry.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
-import { operatorCandidates } from './operator-candidates.ts';
+import { availableCandidates } from './operator-candidates.ts';
 import { operatorSnowAreas } from './operator-snow-source.ts';
 import { providerFamily } from './provider-dependency.ts';
 import { regionalAreas } from './regional-reports.ts';
 import { reportPalAreas } from './report-pal-source.ts';
+import { vailAreas } from './vail-source.ts';
+
+// Keep a failed evidence check out of the request schedule. These entries are
+// discovery notes. They do not confer operating authority on a feed.
+function missingEvidence(id: string) {
+    if (vailAreas.some(area => area.areaId === id)) return 'Need a service timestamp independent of terrain generation and snow';
+    switch (id) {
+        case 'castle-mountain-resort': return 'Verify a dated downhill decision. Weekly hours cannot confirm skiing';
+        case 'kicking-horse': return 'Resolve the contradictory headline. Check lift times independently';
+        case 'red-mountain-resort': return 'Report offset differs from the resort clock. The lift file has no service time';
+        case 'mt-hood-meadows': return 'Individual lift times only. The availability dates cover an earlier season';
+        case 'mammoth-mountain': return 'Verify a dated skiing message against actual chair service on MtnPowder';
+        case 'sun-peaks-resort': return 'The timestamps describe snow and grooming';
+        case 'bear-valley-mountain-resort': return 'Opening plans lack a confirmed operating date';
+        case 'palisades-tahoe':
+        case 'snow-valley-mountain-resort':
+        case 'snow-summit':
+        case 'bear-mountain': return 'Need an area-specific dated decision. The public page embeds MtnFeed';
+        case 'andermatt-gemsstock':
+        case 'andermatt-sedrun':
+        case 'disentis': return 'Need separate sector observation times. First and last rides are schedules';
+    }
+}
 
 const suspensions = new Map<string, string>(operatorSnowAreas.flatMap(row =>
     'suspended' in row ? [[row.areaId, row.suspended] as const] : []));
@@ -89,8 +112,9 @@ export function sourceInventory() {
         const partnerId = regionalIds.get(areaId);
         const eligible = partnerId && !isLinkOnlyReport(area) && !hosted.length;
         const count = reportUrl && shared.get(new URL(reportUrl).hostname)?.length;
-        const candidate = operatorCandidates.find(row => row.areaId === areaId);
-        const next = suspensions.has(areaId) ? 'keep suspended' : candidate ? 'review private trial' : direct.has(areaId) ? 'measure reliability'
+        const candidate = availableCandidates.find(row => row.areaId === areaId);
+        const next = suspensions.has(areaId) ? 'keep suspended' : candidate && !candidate.original ? 'optional private trial'
+            : candidate ? 'review private trial' : direct.has(areaId) ? 'measure reliability'
             : service !== 'downhill' ? 'check activity report'
             : !reportUrl ? 'find report' : count && count > 1 ? 'check shared site' : 'check operator';
         const sources = [...new Set([...area.personal, ...hosted])].map(name => profile(area, name));
@@ -98,6 +122,7 @@ export function sourceInventory() {
             ...feed, zone: area.zone, personal: true, hosted: hostedFeeds.some(row => row.areaId === areaId && row.adapter === feed.adapter),
         }));
         return { ...area, sources, observations, candidate, direct: direct.has(areaId), next, suspended: suspensions.get(areaId),
+            missingEvidence: missingEvidence(areaId),
             evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
     });
     function counts(group: typeof rows) {
@@ -117,10 +142,16 @@ export function sourceInventory() {
         .map(row => row.areaId);
     const origins = { operator: direct.size, platforms: primaries.filter(a => reportOrigin(a.areaId, a.provider.name).kind === 'platform').length,
         hostedOperator: rows.filter(row => row.sources.some(source => source.kind === 'operator' && source.hosted)).length };
-    const trials = operatorCandidates.map(area => ({ areaId: area.areaId, provider: area.family, clock: area.clock,
-        request: 'reuse' in area ? 'reuse ' + area.reuse : area.family === 'Kicking Horse' ? 'two files' : 'shared page',
-        coverage: rows.find(row => row.areaId === area.areaId)!.personal.length ? 'backup' : 'new' }));
-    return { summary, goals, origins, trials, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
+    const trials = availableCandidates.map(area => ({ areaId: area.areaId, provider: area.family, clock: area.clock,
+        default: area.original, origin: area.origin, fields: area.fields, endpoint: area.endpoint.key,
+        request: area.endpoint.format === 'reuse' ? 'reuse ' + area.endpoint.parents[0] :
+            area.endpoint.format === 'rcr' ? 'two files' : area.endpoint.format === 'json' ? 'one file' : 'shared page',
+        coverage: !area.fields.some(field => field === 'daily') ? 'lifts only' :
+            rows.find(row => row.areaId === area.areaId)!.personal.length ? 'backup' : 'new' }));
+    const benchmarkGaps = rows.filter(row => row.pass && !row.hosted.length).map(row => ({
+        areaId: row.areaId, action: row.next, reason: row.suspended ?? row.missingEvidence,
+    }));
+    return { summary, goals, origins, trials, benchmarkGaps, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -133,6 +164,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         console.log('Operating sources by delivery', result.origins);
         console.log('Private candidates excluded from configured totals');
         console.table(result.trials);
+        console.log('Benchmark resorts without a hosted operating source');
+        console.table(result.benchmarkGaps);
         const { personal, hosted, partnerCandidates } = result.summary.catalog;
         console.log(`Configured sources against the expansion goals: ${personal}/${result.goals.personal} personal, ${hosted}/${result.goals.hosted} hosted.`);
         console.log(`After verification, the partner candidates could bring hosted coverage to ${hosted + partnerCandidates} areas.`);

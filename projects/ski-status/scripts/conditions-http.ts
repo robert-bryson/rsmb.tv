@@ -2,14 +2,26 @@ import { decodeConditionsText, readConditionsBytes } from '../../../src/features
 import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { activePolicy, collectorAgent } from './request-policy.ts';
 
+// A denial can arrive as HTML with HTTP 200, even for a JSON endpoint.
+function rejectDenialPage(html: string) {
+    if (/<title\b[^>]*>\s*(access denied|forbidden|just a moment|security check|request rejected)\b/i.test(html)) {
+        throw new ProviderResponseError('access denied page');
+    }
+}
+
+export function readOperatorJson<T>(url: string, provider: string, maxBytes: number, parse: (body: unknown, at: string) => T) {
+    return withConditionsResponse(url, { accept: 'application/json' }, async response => {
+        const text = decodeConditionsText(await readConditionsBytes(response, maxBytes, provider));
+        if (text.trimStart().startsWith('<')) rejectDenialPage(text);
+        return parse(JSON.parse(text), new Date().toISOString());
+    });
+}
+
 export function readConditionsPage<T>(url: string, provider: string, maxBytes: number, parse: (html: string) => T,
     language = 'en-US,en;q=0.8') {
     return withConditionsResponse(url, { accept: 'text/html', 'accept-language': language, 'user-agent': collectorAgent }, async response => {
         const html = decodeConditionsText(await readConditionsBytes(response, maxBytes, provider));
-        // Some providers return a denial with HTTP 200. Check before the policy records a success.
-        if (/<title\b[^>]*>\s*(access denied|forbidden|just a moment|security check|request rejected)\b/i.test(html)) {
-            throw new ProviderResponseError('access denied page');
-        }
+        rejectDenialPage(html);
         return parse(html);
     });
 }

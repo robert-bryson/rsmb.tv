@@ -111,13 +111,16 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 ### Operating reports
 
 - [ ] **Keep the hosted scheduler on hold.** Only 13 of the 30 benchmark resorts have a hosted source by default.
-  Follow the [direct operator integration plan](../../docs/reviews/2026-12-16-ski-status-direct-operator-plan.md) to add eligible sources.
+  Follow the [direct operator expansion plan](../../docs/reviews/2026-12-16-ski-status-operator-expansion-plan.md) to add eligible sources.
   Confirm at least 15 current hosted statuses at 11:00 on seven complete local days.
   Check all three [catalog windows](readme.md#daily-coverage) each day. Exclude any day with a missing sample.
 - [ ] Review seven complete dates from the [paired trial](readme.md#scheduled-collection-and-private-trial).
-  Compare the eight [private candidates](readme.md#private-operator-comparison) with the selected reports at the same cutoff.
+  Run the [paired audit](readme.md#private-operator-comparison) for the original eight candidates.
+  Require `paired.complete`. Check each candidate's replayed controls against the [review criteria](../../docs/reviews/2026-12-16-ski-status-expansion-review.md#spec).
   Compare the regional and operator reports at 11:00. Include Banff Sunshine, Fernie and 49° North.
   Check closure times, disagreements, failed polls, source age and provider losses. Verify lift service separately.
+- [ ] After the first comparison, test [Mammoth and Meadows](../../docs/reviews/2026-12-16-ski-status-operator-expansion-plan.md#implementation-record) in separate private trials.
+  Keep the same controls. Verify actual skiing and scheduled lifts separately. Check the dated report before any promotion.
 - [ ] Compare a representative [SnoCountry sample](readme.md#compare-a-snocountry-sample) with the saved snapshot from the same time.
   Check the additional coverage before considering a subscription.
 - [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 17 missing benchmark areas first.

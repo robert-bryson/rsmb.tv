@@ -1,9 +1,8 @@
 import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { pollResult, ProviderResponseError, type TerrainPolls } from './conditions-diagnostics.ts';
-import { withConditionsResponse } from './conditions-http.ts';
+import { readOperatorJson } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
 export const fernieId = 'fernie-alpine-resort';
@@ -90,10 +89,7 @@ export function rcrLifts(resort: Resort, payload: unknown, retrievedAt: string, 
 export const fernieLifts = rcrLifts.bind(null, fernie);
 
 function read<T>(resort: Resort, file: string, parse: (payload: unknown, retrievedAt: string) => T) {
-    return withConditionsResponse(resort.endpoint + file, { accept: 'application/json' }, async response => {
-        const payload = decodeConditionsJson(await readConditionsBytes(response, 256 * 1024, resort.name));
-        return parse(payload, new Date().toISOString());
-    });
+    return readOperatorJson(resort.endpoint + file, resort.name, 256 * 1024, parse);
 }
 
 export async function fetchRcrReport(resort: Resort, zone: string, url: string, previous?: ResortReport,

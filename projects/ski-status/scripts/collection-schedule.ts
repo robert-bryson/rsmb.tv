@@ -62,16 +62,16 @@ function localClock(now: number, zone: string) {
     return { day, time: hour * 60 + minutes };
 }
 
-function localSlot(day: string, time: number, slots: number[]) {
+function localSlot(day: string, time: number, slots: readonly number[]) {
     const start = slots.filter(value => value <= time).at(-1);
     if (start !== undefined) return `${day}/${start}`;
     return `${new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)}/${slots.at(-1)}`;
 }
 
 // Cold starts must not spend today's trial budget on yesterday's final window.
-export function operatorTrialSlot(now: number, zone: string) {
+export const operatorTrialSlots = [460, 555, 640, 990] as const;
+export function operatorTrialSlot(now: number, zone: string, slots: readonly number[] = operatorTrialSlots) {
     const { day, time } = localClock(now, zone);
-    const slots = [460, 555, 640, 990];
     if (time >= slots[0]) return localSlot(day, time, slots);
 }
 

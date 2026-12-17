@@ -12,6 +12,7 @@ import type { TrialWindow } from './trial-window.ts';
 import { alternateReport, compareProviders, dependencyReport, sourceObservation, sourceProvenance } from './provider-dependency.ts';
 import { RequestPolicy } from './request-policy.ts';
 import type { OperatorTrial } from './operator-trial.ts';
+import { captureDecisions } from './operator-replay.ts';
 
 type Scope = 'hosted' | 'local' | 'rockies';
 type TickOptions = {
@@ -74,11 +75,15 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
     };
     const point = (areaId: string) => {
         const report = byId.get(areaId);
-        const poll = run.byArea[areaId]?.resort;
+        const diagnostics = run.byArea[areaId];
+        const poll = diagnostics?.resort;
         const service = report && liftService(report, now);
+        const candidate = operators?.get(areaId);
+        const replay = candidate || (operators && (diagnostics?.operator || diagnostics?.regional));
         const configured = Boolean(poll || (scope !== 'rockies' && coverageById.get(areaId)?.[scope === 'local' ? 'personal' : 'hosted'].length));
         return {
-            areaId, ...evidence(areaId), candidate: operators?.get(areaId), provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
+            areaId, ...evidence(areaId), candidate, inputs: replay ? captureDecisions(areaId, diagnostics, observations) : undefined,
+            provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
             nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
@@ -120,14 +125,19 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
     const points = conditionsForecastPoints(scope === 'rockies');
     const policy = new RequestPolicy(state.http, deadline, undefined, () => journal.save(state));
     let observed: ConditionsRun | undefined;
+    let recoveredAreas: string[] | undefined;
     const publish = async (selection: ReturnType<typeof selectWork>, reports?: Result) => {
         const inspect = scope === 'local' && !reports ? options.operators?.inspect : undefined;
         const sources = conditionsReportSources(scope, selection.due, options.trial ? {} : process.env, inspect);
+        const recovery = !reports && scope === 'hosted' ? options.trial : undefined;
         const inputs = options.trial?.inputs(sources, selection, fetchOpenMeteoForecasts, scope === 'hosted', !reports, points)
             ?? { ...sources, selection, fetchForecasts: fetchOpenMeteoForecasts };
         const update = await policy.run(() => publishConditions(store, {
             ...inputs, forecastAreas: points.bases, summitForecastAreas: points.summits, catalogRevision,
             refreshForecasts: false, hosted: scope === 'hosted', privateHistory: true, now, warn,
+            recoverReports: recovery && (prior => {
+                recoveredAreas = recovery.recoverReports(sources, state, catalogRevision, now(), prior);
+            }),
             fetchReport: (area, prior, record) => area.fetch(prior, record), reportProvider: area => area.provider,
             onRun: run => {
                 releaseDeferredSlots(state, scheduledAt, run.byArea);
@@ -170,6 +180,7 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
             await options.operators.finish(state, policy, scheduledAt, result.run.byArea, now);
         }
         sample = coverageSample(result.reports, result.run, scope, state.observations, options.operators);
+        if (scope === 'local') options.trial?.rememberReports(state, catalogRevision);
         return { ...result, stats: policy.stats, pending: Boolean(state.pending), dependency: sample.dependency };
     } finally {
         const run = observed ?? result?.run;
@@ -178,12 +189,13 @@ export async function collectTick(store: ConditionsStore, journal: Journal, opti
         await journal.save(state);
         const at = new Date(start).toISOString();
         await journal.record(`days/${at.slice(0, 10)}/${at.slice(11, 23).replaceAll(':', '-')}.json.gz`, {
-            scope, shared: Boolean(options.trial && scope === 'hosted'), startedAt: at, scheduledAt,
+            scope, shared: Boolean(options.trial && scope === 'hosted'), startedAt: at, scheduledAt, catalogRevision,
+            recoveredAreas: recoveredAreas?.length ? recoveredAreas : undefined,
             publishedAt: state.pending ? undefined : result?.manifest.updatedAt, checkedAt: run?.checkedAt,
             elapsedMs: now() - start, reportsReadyMs: operationsVisibleAt === undefined ? undefined : operationsVisibleAt - start,
             requests: policy.stats, traffic: policy.traffic, ...audit,
-            operatorAreas: options.operators?.areaIds(),
-            operatorPolls: scope === 'local' ? options.operators?.polls() : undefined,
+            operatorAreas: options.operators?.areaIds(), operatorRevision: options.operators?.revision,
+            operatorPolls: options.operators?.polls(),
             ...sample ?? (result && run && coverageSample(result.reports, run, scope, state.observations)),
         });
     }

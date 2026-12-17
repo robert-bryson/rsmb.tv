@@ -49,6 +49,7 @@ type PublicationOptions<T extends PilotArea, F extends PilotArea> = {
     regionalReports?: readonly RegionalSource[];
     stationReports?: { provider: string; areaIds: readonly string[]; fetch: (areaId: string) => Promise<ResortReport> };
     reportProvider?: (area: T) => ReportProvider;
+    recoverReports?: (prior: ReadonlyMap<string, ResortReport>) => void;
     onRun?: (run: ConditionsRun) => void;
     warn: (message: string) => void;
     now?: () => number;
@@ -284,7 +285,7 @@ function alignObservations(state: CollectorState, baseHash: string | undefined, 
 export async function publishConditions<T extends PilotArea, F extends PilotArea>(store: ConditionsStore, {
     areas, forecastAreas, summitForecastAreas = [], catalogRevision, refreshForecasts, fetchReport, fetchForecasts, stationReports, regionalReports = [],
     selection, hosted = false, privateHistory = false,
-    reportProvider = () => ({ name: 'Operator', kind: 'resort' }), onRun, warn, now = Date.now,
+    reportProvider = () => ({ name: 'Operator', kind: 'resort' }), recoverReports, onRun, warn, now = Date.now,
 }: PublicationOptions<T, F>) {
     const previousObject = await store.read(manifestName, maxConditionsManifestBytes);
     if (previousObject && previousObject.body.length > maxConditionsManifestBytes) throw Error('Ski conditions manifest exceeds the size limit');
@@ -318,6 +319,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const directReports = previousReports.flatMap(row =>
         regionalProviders.has(row.source.name) ? independentObservations(row) : [row]);
     const directByArea = new Map(directReports.map(report => [report.areaId, report]));
+    // Recover only after a restored manifest has invalidated the old journal.
+    if (hosted && selection) recoverReports?.(directByArea);
     for (const area of areas) {
         if (!selection) continue;
         const { state } = selection;

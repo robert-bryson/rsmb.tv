@@ -65,7 +65,34 @@ afterEach(() => {
 });
 
 describe('collector recovery across scheduled windows', () => {
-    it('saves candidate observations only in the personal journal and never in either publication', async () => {
+    it('recovers a current Big White report when the paired publisher starts between its request slots', async () => {
+        const { run, store, journal, state, fetch } = fixture();
+        const id = 'big-white-ski-resort';
+        const original = sources.conditionsReportSources('local');
+        const read = vi.fn(async () => ({ areaId: id, status: 'limited' as const,
+            source: { name: 'Big White Ski Resort', url, exportable: false }, retrievedAt: time(start), reportedAt: time(start) }));
+        vi.mocked(sources.conditionsReportSources).mockReturnValue({ ...original, areas: [...original.areas,
+            { areaId: id, provider: { kind: 'resort', name: 'Operator pages' }, fetch: read }] });
+        await run(0);
+        const scheduledAt = start + 2 * tickMs;
+        vi.setSystemTime(scheduledAt);
+        const trial = new TrialWindow();
+        const options = { scheduledAt, catalogRevision, trial, warn: vi.fn() };
+        const personal = await collectTick(store, journal, { ...options, scope: 'local' });
+        expect(personal?.run.byArea[id].resort).toMatchObject({ freshness: 'current', poll: 'cached' });
+        await trial.warmForecasts(store, personal!.manifest, catalogRevision);
+        const hostedState = collectorState.parse({});
+        const hostedJournal = { load: async () => hostedState, save: vi.fn(), record: vi.fn() };
+        const requests = fetch.mock.calls.length;
+        const result = await collectTick(memoryStore().store, hostedJournal, { ...options, scope: 'hosted' });
+        expect(result?.run.byArea[id].resort).toMatchObject({ freshness: 'current', poll: 'cached', reportedAt: time(start) });
+        expect(result?.reports.find(row => row.areaId === id)).toEqual(state.observations['Operator pages/' + id]);
+        expect(result?.run.resortReportPolls).toEqual({ attempted: 1, accepted: 1 });
+        expect(fetch.mock.calls.length).toBe(requests);
+        expect(read).toHaveBeenCalledTimes(1);
+    });
+
+    it('shares private poll diagnostics but keeps candidate observations out of hosted state and both publications', async () => {
         const { store, journal, fetch, state } = fixture();
         const scheduledAt = Date.parse('2026-12-15T14:00:00Z');
         vi.setSystemTime(scheduledAt);
@@ -84,6 +111,7 @@ describe('collector recovery across scheduled windows', () => {
         expect(state.observations['pilot/Snowriver/' + id].status).toBe('limited');
         expect(hostedState.observations['pilot/Snowriver/' + id]).toBeUndefined();
         expect(journal.record.mock.calls[0][1].operatorPolls).toMatchObject([{ areaId: id, poll: 'accepted' }]);
+        expect(hostedJournal.record.mock.calls[0][1].operatorPolls).toEqual(journal.record.mock.calls[0][1].operatorPolls);
         for (const result of [personal, hosted]) expect(result?.reports.map(row => row.areaId)).toEqual([areaId]);
         expect(hosted?.stats.requests).toBe(0);
         expect(fetch.mock.calls.filter(([url]) => url.hostname === 'www.snowriver.com')).toHaveLength(1);

@@ -1022,7 +1022,9 @@ npm run ski:trial -- --directory .cache/ski-hosted-trial/.collector/hosted/days 
 
 The first command runs for nine days by default. An optional UTC end time can shorten the trial.
 The second command reads completed dates. Run it in a separate terminal.
-Both trials use one upstream collection. The hosted publisher takes only eligible results from the current tick.
+Both trials share one upstream collection. The hosted publisher uses eligible results from the current tick.
+After a missed or failed request, it can also recover a current primary report.
+See the [recovery rules](#private-operator-comparison).
 At startup it can also read current forecasts from the verified catalog snapshot. It preserves their original times.
 Its private journal, activation checks and manifest are separate. The hosted request count measures extra requests only.
 The paired trial excludes optional partner credentials and writes no public files. Test cloud scheduling, permissions and publication separately.
@@ -1040,8 +1042,17 @@ npm run ski:trial:run -- --with-hosted --operators all
 npm run ski:trial:run -- --with-hosted --operators castle-mountain-resort,kicking-horse
 ```
 
-The first command tests all eight candidates. The second command tests only the two benchmark candidates.
+The first command tests the original eight candidates. The second command tests only the two original benchmark candidates.
 Omit `--operators` to stop candidate collection on the next start. Keep the same private directories.
+Add `--until-complete` to either command to stop after seven matching dates.
+The runner checks existing journals before the first request. The end time still limits the run.
+If a gap remains at that time, continue the same comparison with the same directories and options.
+Changing the roster, reader configuration or catalog starts a new comparison.
+
+After the first comparison, add one optional reader with `--operators all,mammoth-mountain` or `--operators all,mt-hood-meadows`.
+Use `npm run ski:sources` to check the evidence gaps and the default roster.
+Keep the optional readers private. Neither supplies an approved daily report.
+
 The collector keeps separate observations for each source and area.
 It moves an old `direct/` record and its dispute only when the publisher matches the reader.
 An inactive reader can retain an old key. A replacement reader cannot inherit that record.
@@ -1053,22 +1064,31 @@ An inactive reader can retain an old key. A replacement reader cannot inherit th
 | Thyon and Veysonnaz | Reuse the 4 Vallées page. Match the Matze and Cheminée lift and run pairs separately. Require matching panel times. |
 | Sun Valley | Check the time on the winter bulletin for Bald Mountain and Dollar Mountain. Exclude uphill restrictions, hours and the snow clock. |
 | Snowriver | Match the local date and the named mountain in the daily statement. Exclude opening plans for the other mountain. |
+| Mammoth Mountain, optional | MtnPowder delivers the winter bulletin. Require a dated skiing statement and a confirmed ski chair. Reject contradictory updates. Count this source as a platform. |
+| Mt. Hood Meadows, optional | Read only the alpine lift sector. A scheduled lift can have `operating: true`. The lift report cannot confirm a daily opening or closure. |
 
 Kicking Horse uses two JSON files. Sun Valley and Snowriver each use one shared page.
 Check each named mountain separately. An opening and a closure can appear in the same bulletin.
-Check each new endpoint at 07:40, 09:15, 10:40 and 16:30 local time.
+Check the original four endpoints at 07:40, 09:15, 10:40 and 16:30 local time.
+The optional endpoint uses only 07:40 and 10:40. This leaves two attempts available for retries on a normal day.
 Before 07:40, wait for the first check. Do not repeat yesterday's last check.
 The rolling 24-hour limits are four attempts per new endpoint and 20 attempts for all new endpoints.
 The collector saves each reservation before the request. A restart can leave an unused reservation.
 Failures and conditional requests count. Retry only the deferred file after the provider delay.
-The hosted simulation reuses candidate observations. Neither publisher can select them.
+Both journals record private candidate checks. Only the personal collector stores the full candidate observations.
+Neither publisher can select a candidate.
+The hosted simulation can recover a current primary report from the same catalog, area and publisher.
+Recovery preserves the original source time, receipt and dispute. A correction can withdraw skiing at the same source time.
+A cached opening cannot reverse that withdrawal. Recovery cannot count as a successful poll or activate a new catalog.
+Check `recovered` for the area and recovery time.
 
 Use `npm run ski:trial` with `--output` to inspect each local window.
 Use `catalog[].operators` to compare the last complete pair in the 15 minutes up to each cutoff.
 The pair contains the selected report and the candidate from one collection.
 If the last candidate arrived late, `baseline` can differ from the published count at the cutoff.
 Check `gains` for newly confirmed areas and `backups` for independent agreement.
-Check `losses` for withdrawals of older regional openings. Zero lifts alone cannot confirm a closure.
+Check `losses` and each row's `lossReason`. Investigate any unexplained loss.
+Zero lifts alone cannot confirm a closure.
 Review `disagreements` and `outages[].lost` before considering a change.
 Compare `remaining` with `withCandidates` for each provider outage.
 Check `operatorPolls` for daily and terrain failures by area.
@@ -1078,11 +1098,37 @@ Use `unattributedRequests` for earlier requests without group data.
 Use `operatorReview` for complete dates and results by supplier.
 Each date needs all three catalog windows and a sample for each selected candidate in every window.
 A valid report with an unknown decision counts as a sample. A missing report leaves a gap.
+Use `daily[].catalog` and `daily[].benchmark` to compare the 11:00 results.
+`daysAtTarget` counts verified days with at least five net new confirmations.
+`daysAtDirectTarget` counts verified days with at least five additional direct selections.
+`withoutMountainNews` removes both OnTheSnow and Mountain News. Count new decisions, restored coverage and withdrawals separately.
+Use `firstConfirmations` to find the first visible skiing or closure decision by provider, date and benchmark resort.
+Use `byArea` in `operatorReview` to check the first confirmation, polls, disagreements, gains and losses.
+In `suppliers`, `failed` counts failed requests. `memberFailures` counts failed area checks, including checks on shared pages.
+`reused` counts collection windows with a successful shared result. The hosted simulation makes no extra requests.
 The ratios use 11:00 gains and all additional requests on the same complete dates in the supplier's time zone.
 `namedLifts` counts areas with recent lift observations. Only a complete timed inventory can establish a resort total.
 A null ratio means the journal recorded no extra requests for that supplier. Check the personal journal for shared traffic.
 Older journals without source labels count as `unattributed`. Missing samples stay gaps.
-See the [evidence and rollout limits](../../docs/reviews/2026-12-16-ski-status-direct-operator-plan.md#implementation-record).
+See the [expansion review](../../docs/reviews/2026-12-16-ski-status-expansion-review.md) for the evidence and release limits.
+
+Run the following comparison from the repository root. The default window ends on the last complete worldwide date.
+
+```bash
+npm run ski:trial -- --compare-hosted .cache/ski-hosted-trial/.collector/hosted/days --output .cache/ski-status/.collector/local/paired-audit.json
+```
+
+The audit uses separate in-memory publishers for the selected reports and each proposed change.
+It also replays areas with multiple operating sources during supplier outages.
+The replay uses saved decisions and source times. It makes no network requests.
+Check `method` on each comparison. Older records without source inputs show `estimate`.
+A `mismatch` excludes the date. Check the saved publisher, source time, expiry and decision.
+An unchanged report can retain an earlier receipt. A newer snow measurement can change the receipt without changing the operating decision.
+Use `operatorReview.replayedDays` to exclude estimates. Check `paired.days` for dates with identical candidate evidence and collection times.
+The command returns a nonzero exit code until both journals have seven matching dates with verified controls.
+The paired runner also writes `operator-comparison.json` beside the personal trial summary.
+`paired.complete` confirms that the comparison has sufficient samples. Review the evidence before promoting any field.
+The production coverage check uses only the selected hosted reports.
 
 #### Trial audit
 
