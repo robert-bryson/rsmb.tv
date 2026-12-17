@@ -8,13 +8,15 @@ import { memoryStore } from './skiCollectorFixtures';
 import { liftService } from '../../src/features/ski-status/conditions';
 
 const now = Date.parse('2026-12-16T15:30:00Z');
-const card = (slug: string, time = '2026-12-16 06:30:00', lifts = 5) =>
+const vermontCard = (slug: string, contents: string, time?: string) =>
     `<div class="card"><div class="name"><a href="${slug}">Area</a></div><div class="info"><div class="mtn_info">
-    <div class="item"><span>${lifts} / 8</span> Lifts</div><div class="item"><span>17 / 61</span> Trails</div>
-    </div><div class="pull_date">${time}</div></div></div>`;
-const section = (body: string) => `<section class="list-item"><h3 class="list-heading-primary">
+    ${contents}</div>${time ? `<div class="pull_date">${time}</div>` : ''}</div></div>`;
+const card = (slug: string, time = '2026-12-16 06:30:00', lifts = 5) => vermontCard(slug,
+    `<div class="item"><span>${lifts} / 8</span> Lifts</div><div class="item"><span>17 / 61</span> Trails</div>`, time);
+const reopening = (time?: string) => vermontCard('killington', '<p>Reopen Saturday</p>', time);
+const section = (body: string, hour = 8) => `<section class="list-item"><h3 class="list-heading-primary">
     <a href="https://www.skinh.com/resorts/bretton-woods">Bretton Woods</a></h3>
-    <div class="data">${body}<div class="timestamp">Last Updated: 12.16.2026 8:02am</div></div></section>`;
+    <div class="data">${body}<div class="timestamp">Last Updated: 12.16.2026 ${hour}:02am</div></div></section>`;
 
 function fixture(page: string) {
     vi.useFakeTimers({ now, toFake: ['Date'] });
@@ -91,6 +93,18 @@ describe('state ski association reports', () => {
         expect((await publish()).status).toBe('unknown');
     });
 
+    it('validates the Utah countdown date and snow measurements before withdrawing skiing', async () => {
+        const publish = publisher('deer-valley-resort');
+        const countdown = (time: string) => page(time).replace('Open 8:00 AM - 4:00 PM', '2 Days until open for winter');
+        expect((await publish(page(), table(5, 12))).status).toBe('limited');
+        expect((await publish(countdown('2026-12-16 12:00:00+00:00'), table(5, 0))).status).toBe('limited');
+        const current = countdown('2026-12-16 13:00:00+00:00');
+        expect((await publish(current, table(4, 0))).status).toBe('limited');
+        expect(await publish(current, table(5, 0))).toMatchObject({
+            status: 'unknown', reportedAt: '2026-12-16T13:00:00+00:00', lifts: { open: 0 },
+        });
+    });
+
     it('reads one Vermont page for multiple areas and isolates malformed or duplicate cards', async () => {
         const { read, fetch } = fixture(card('killington') + card('mount-snow-resort', undefined, 10) + card('okemo') + card('okemo'));
         const result = await Promise.allSettled(['killington', 'mount-snow', 'okemo-mountain-resort', 'stowe'].map(read));
@@ -100,12 +114,29 @@ describe('state ski association reports', () => {
             lifts: { open: 5, total: 8 }, trails: { open: 17, total: 61 }, source: { name: 'Ski Vermont' } } });
     });
 
+    it.each([
+        { areaId: 'bretton-woods', open: section('<span class="datum">8 of 103 Trails<br> 3 of 8 Lifts</span>'),
+            schedule: (hour: number) => section('Reopen 12/19', hour) },
+        { areaId: 'killington', open: card('killington', '2026-12-16 08:02:00'),
+            schedule: (hour: number) => reopening('2026-12-16 ' + String(hour).padStart(2, '0') + ':02:00') },
+    ])('orders dated reopening schedules with the same clock as counts for $areaId', async ({ areaId, open, schedule }) => {
+        const publish = publisher(areaId);
+        expect((await publish(open)).status).toBe('limited');
+        expect((await publish(schedule(7))).status).toBe('limited');
+        expect((await publish(schedule(11))).status).toBe('limited');
+        expect(await publish(schedule(9))).toMatchObject({ status: 'unknown', reportedAt: '2026-12-16T14:02:00.000Z' });
+        expect((await publish(open)).status).toBe('unknown');
+    });
+
+    it.each(['Reopen 13/45', 'Plan to Open 2/30', 'Reopen Funday'])('rejects a malformed notice (%s) before it can withdraw a report', async notice => {
+        await expect(fixture(section(notice)).read('bretton-woods')).rejects.toThrow();
+    });
+
     it('uses only local dated New Hampshire counts and never treats a schedule as a closure', async () => {
         const row = await fixture(section('<span class="datum">8 of 103 Trails<br> 3 of 8 Lifts</span>')).read('bretton-woods');
         expect(row).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T13:02:00.000Z', lifts: { open: 3, total: 8 } });
         expect(liftService(row, now)).toBeUndefined();
-        const schedule = card('killington').replace(/<div class="item">[\s\S]+?<\/div><div class="pull_date">.*?<\/div>/,
-            '<p>Reopen Saturday</p></div>');
+        const schedule = reopening();
         const placeholder = await fixture(schedule).read('killington');
         expect(placeholder.status).toBe('unknown');
         expect(placeholder.reportedAt).toBeUndefined();
@@ -119,8 +150,7 @@ describe('state ski association reports', () => {
     it('blocks an old regional opening after a reopening notice until a new dated report arrives', async () => {
         const { store } = memoryStore();
         const areaId = 'killington';
-        const schedule = card(areaId).replace(/<div class="item">[\s\S]+?<\/div><div class="pull_date">.*?<\/div>/,
-            '<p>Reopen Saturday</p></div>');
+        const schedule = reopening();
         const run = async (html: string, reportedAt: string, time: number) => {
             const { read } = fixture(html);
             vi.setSystemTime(time);

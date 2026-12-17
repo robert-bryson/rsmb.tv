@@ -1,15 +1,12 @@
+import { z } from 'zod';
 import { vermontMembers, newHampshireMembers } from '../../../shared/skiAssociationMembers.ts';
-import { createRequire } from 'node:module';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { readConditionsPage } from './conditions-http.ts';
-import { mountainAssociations } from './mountain-associations.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
-
-const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
-    JSDOM: new (html: string) => { window: { document: Document; close: () => void } };
-};
+import { mountainAssociations } from './mountain-associations.ts';
+import { withOperatorDocument } from './operator-document.ts';
 
 // Match the association's resort link, never the display name or a row position.
 // Jay Peak and Loon already have direct operator feeds.
@@ -36,15 +33,25 @@ function one(row: Element, selector: string) {
     return items[0];
 }
 
+const calendarDate = z.iso.date();
 function scheduleOnly(value: string) {
-    return /^(?:Opening Soon for Snow Sports|(?:Plan to Open|Reopen) (?:\d{1,2}\/\d{1,2}|[A-Z][a-z]+day))$/.test(value);
+    if (value === 'Opening Soon for Snow Sports') return true;
+    const target = /^(?:Plan to Open|Reopen) (\S+)$/.exec(value)?.[1];
+    if (!target) return false;
+    if (/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/.test(target)) return true;
+    const date = /^(\d{1,2})\/(\d{1,2})$/.exec(target);
+    // A yearless notice can include February 29. It supplies no report time.
+    return !!date && calendarDate.safeParse('2000-' + date[1].padStart(2, '0') + '-' + date[2].padStart(2, '0')).success;
 }
 
 function vermont(row: Element) {
     const info = one(row, '.info');
     const panel = one(info, '.mtn_info');
     // Do not accept a broken or empty card as a schedule.
-    if (!panel.querySelector('.item') && !info.querySelector('.pull_date') && scheduleOnly(text(panel))) return;
+    const schedule = !panel.querySelector('.item') && scheduleOnly(text(panel));
+    if (schedule && !info.querySelector('.pull_date')) return;
+    const local = text(one(info, '.pull_date')).replace(' ', 'T');
+    if (schedule) return { local };
     const items = Array.from(panel.querySelectorAll('.item'), text);
     const count = (label: string) => {
         const rows = items.filter(item => item.endsWith(' ' + label));
@@ -52,28 +59,34 @@ function vermont(row: Element) {
         if (!match) throw new ProviderResponseError('missing terrain data');
         return { open: Number(match[1]), total: Number(match[2]) };
     };
-    return { local: text(one(info, '.pull_date')).replace(' ', 'T'), lifts: count('Lifts'), trails: count('Trails') };
+    return { local, lifts: count('Lifts'), trails: count('Trails') };
 }
 
 function newHampshire(row: Element) {
     const info = one(row, '.data');
     const counts = Array.from(info.querySelectorAll('.datum'), text).filter(value => /Trails|Lifts/.test(value));
-    if (!counts.length && !info.querySelector('.bottom') && scheduleOnly(text(info).split('Last Updated:')[0].trim())) return;
+    const stamps = info.querySelectorAll('.timestamp');
+    if (stamps.length > 1) throw Error('Ambiguous report time');
+    const timestamp = stamps.length ? text(stamps[0]) : undefined;
+    const body = text(info);
+    const notice = timestamp && body.endsWith(timestamp) ? body.slice(0, -timestamp.length).trim() : body;
+    const schedule = !counts.length && !info.querySelector('.bottom') && scheduleOnly(notice);
+    if (schedule && timestamp === undefined) return;
     const match = counts.length === 1 && /^(\d+) of (\d+) Trails\s*(\d+) of (\d+) Lifts$/.exec(counts[0]);
-    if (!match) throw new ProviderResponseError('missing terrain data');
-    const stamp = /^Last Updated: (\d\d)\.(\d\d)\.(\d{4}) (\d{1,2}):(\d\d)(am|pm)$/i.exec(text(one(info, '.timestamp')));
+    if (!schedule && !match) throw new ProviderResponseError('missing terrain data');
+    const stamp = /^Last Updated: (\d\d)\.(\d\d)\.(\d{4}) (\d{1,2}):(\d\d)(am|pm)$/i.exec(timestamp ?? '');
     if (!stamp || !Number(stamp[4]) || Number(stamp[4]) > 12) throw Error('Invalid report time');
     const hour = Number(stamp[4]) % 12 + (stamp[6].toLowerCase() === 'pm' ? 12 : 0);
     const local = `${stamp[3]}-${stamp[1]}-${stamp[2]}T${String(hour).padStart(2, '0')}:${stamp[5]}`;
+    if (!match) return { local };
     return { local, lifts: { open: Number(match[3]), total: Number(match[4]) }, trails: { open: Number(match[1]), total: Number(match[2]) } };
 }
 
 type Association = typeof associations[number];
 function parsePage(page: Association, html: string, retrievedAt: string) {
-    const { window } = new JSDOM(html);
-    try {
+    return withOperatorDocument(html, document => {
         const cards = new Map<string, Element | null>();
-        for (const row of window.document.querySelectorAll(page.selector)) {
+        for (const row of document.querySelectorAll(page.selector)) {
             const links = row.querySelectorAll(page.link);
             const href = links.length === 1 && links[0].getAttribute('href');
             if (href) cards.set(href, cards.has(href) ? null : row);
@@ -97,9 +110,7 @@ function parsePage(page: Association, html: string, retrievedAt: string) {
             }
         }
         return results;
-    } finally {
-        window.close();
-    }
+    });
 }
 
 const feeds = [

@@ -398,7 +398,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             })), warn, (_, area) => {
                 const { name, kind } = reportProvider(area);
                 const schedule = pollSchedule(name, kind);
-                return due(name, area.areaId) || schedule !== name && due(schedule, area.areaId);
+                const terrain = pollSchedule(name, 'terrain');
+                return due(schedule, area.areaId) || terrain !== schedule && due(terrain, area.areaId);
             }),
         updateRows(forecastAreas, sameCatalog ? previousForecasts : [], fetchForecasts, warn,
             (prior, area) => selection ? selection.forecast('forecast', area.areaId) : needsForecast(prior)),
@@ -450,7 +451,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
                 const previous = prior?.snowReportedAt && !isStationOnlyReport(prior) ? prior : undefined;
                 const retained = Boolean(snow && previous && snow.snowReportedAt === previous.snowReportedAt &&
                     evidence(snow.baseCm) === evidence(previous.baseCm) && evidence(snow.snowfallCm) === evidence(previous.snowfallCm));
-                countPoll(counts, parts.snow.poll, retained ? previous : snow, previous, false);
+                if (parts.snow.poll !== 'cached') countPoll(counts, parts.snow.poll, retained ? previous : snow, previous, false);
                 reportsByProvider.set(snowName, counts);
                 const receipt = snow?.snowByLocation?.find(reading => reading.location === snow.snowLocation &&
                     reading.observedAt === snow.snowReportedAt)?.retrievedAt;

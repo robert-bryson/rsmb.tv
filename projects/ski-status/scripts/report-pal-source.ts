@@ -1,6 +1,7 @@
 import type { Element } from '@xmldom/xmldom';
 import { z } from 'zod';
 import { reportPalPublishers } from '../../../shared/skiReportOrigin.ts';
+import { hasOpenLiftAndTrail, inventoryCounts } from '../../../shared/skiInventory.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
@@ -114,15 +115,6 @@ function alpineInventory(root: Element, resort: ReportPalArea, updated: { lift?:
     });
 }
 
-function openCounts(items: TerrainItem[], kind: TerrainItem['kind'], name: string) {
-    const inventory = items.filter(item => item.kind === kind);
-    if (!inventory.length) throw Error(`${name} omitted its alpine ${kind} inventory`);
-    return {
-        open: inventory.some(item => item.status === 'unknown') ? undefined : inventory.filter(item => item.status === 'open').length,
-        total: inventory.length,
-    };
-}
-
 function snowDepth(element: Element, name: string, units: ReportPalArea['units']): ResortReport['baseCm'] {
     const parts = attribute(element, name)?.split(/\s*[-–]\s*/u);
     if (!parts || parts.length > 2) return;
@@ -161,8 +153,8 @@ function feedTime(value?: string) {
     return isoTime.parse(value?.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
 }
 
-function operatingStatus(root: Element, items: TerrainItem[], lifts: ReturnType<typeof openCounts>,
-    trails: ReturnType<typeof openCounts>): ResortReport['status'] {
+function operatingStatus(root: Element, items: TerrainItem[], lifts: NonNullable<ResortReport['lifts']>,
+    trails: NonNullable<ResortReport['trails']>): ResortReport['status'] {
     const [operations] = children(root, 'operations');
     const declared = operations && attribute(operations, 'resortStatus')?.toLowerCase();
     if (declared === 'closed') {
@@ -170,8 +162,7 @@ function operatingStatus(root: Element, items: TerrainItem[], lifts: ReturnType<
     }
     // The XML lists named records, without independent totals for the whole mountain.
     if (lifts.open && trails.open) return 'limited';
-    if (declared === 'open' && items.some(item => item.kind === 'trail' && item.status === 'open')
-        && items.some(item => item.kind === 'lift' && item.status === 'open')) return 'limited';
+    if (declared === 'open' && hasOpenLiftAndTrail(items)) return 'limited';
     return 'unknown';
 }
 
@@ -194,8 +185,9 @@ export function reportPalReport(xml: string, retrievedAt: string, resort: Report
     const reportedAt = feedOnly ? undefined : inventoryAt;
     const reportedOn = reportedAt && localSkiDate(Date.parse(reportedAt), timeZone);
     const items = alpineInventory(root, resort, updated);
-    const lifts = openCounts(items, 'lift', resort.feedName);
-    const trails = openCounts(items, 'trail', resort.feedName);
+    const lifts = inventoryCounts(items, 'lift');
+    const trails = inventoryCounts(items, 'trail');
+    if (!lifts || !trails) throw Error(`${resort.feedName} omitted its alpine ${!lifts ? 'lift' : 'trail'} inventory`);
     const status = feedOnly ? 'unknown' : operatingStatus(root, items, lifts, trails);
     const snow = locationSnow(root, resort, timeZone, retrievedAt);
     const base = snow.find(row => row.location === resort.snowLocation);

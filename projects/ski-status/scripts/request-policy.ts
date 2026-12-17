@@ -95,16 +95,16 @@ export class RequestPolicy {
     private readonly clock: Clock;
     private readonly state: RequestState;
     private readonly deadline: number;
-    private readonly savePilotBudget?: () => Promise<void>;
+    private readonly saveBudget?: () => Promise<void>;
     private saving = Promise.resolve();
     readonly stats = { requests: 0, bytes: 0, units: 0, unchanged: 0, denied: 0, limited: 0, deferred: 0, failed: 0 };
     readonly traffic: Record<string, { requests: number; bytes: number; failed: number }> = Object.create(null);
 
-    constructor(state: RequestState, deadline = Infinity, clock = realClock, savePilotBudget?: () => Promise<void>) {
+    constructor(state: RequestState, deadline = Infinity, clock = realClock, saveBudget?: () => Promise<void>) {
         this.state = state;
         this.deadline = deadline;
         this.clock = clock;
-        this.savePilotBudget = savePilotBudget;
+        this.saveBudget = saveBudget;
         state.partnerUsage = state.partnerUsage.filter(at => at > clock.now() - day);
         state.operatorUsage = state.operatorUsage.filter(row => row.attempted > clock.now() - day);
         state.usage = state.usage.filter(row => row.at > clock.now() - day);
@@ -119,6 +119,15 @@ export class RequestPolicy {
 
     runPilot<T>(family: string, fn: () => Promise<T>) {
         return this.run(() => pilot.run(family, fn));
+    }
+
+    private defer(reason: string = deferredRequest): never {
+        this.stats.deferred++;
+        throw Error(reason);
+    }
+
+    private checkDeadline(start: number) {
+        if (start + 1000 >= this.deadline) this.defer();
     }
 
     async request<T>(url: URL, headers: Record<string, string>, read: (response: Response) => Promise<T>) {
@@ -139,38 +148,35 @@ export class RequestPolicy {
             const batch = batchEndpoint(url);
             const suspended = prior?.denied || (batch && this.state.suspendedBatches[batch] !== undefined);
             const partner = group === partnerHost;
-            if (suspended || (partner && this.state.partnerUsage.length >= partnerDayLimit) || prior?.until > now || delay > 65_000 || now + delay + 1000 >= this.deadline) {
-                this.stats.deferred++;
-                throw Error(suspended ? suspendedRequest : deferredRequest);
-            }
+            if (suspended) this.defer(suspendedRequest);
+            if ((partner && this.state.partnerUsage.length >= partnerDayLimit) || prior?.until > now || delay > 65_000) this.defer();
+            this.checkDeadline(now + delay);
             if (delay) await this.clock.wait(delay);
-            const started = this.clock.now();
+            const reservedAt = this.clock.now();
+            this.checkDeadline(reservedAt);
             const family = pilot.getStore();
             const usage = this.state.operatorUsage;
             // Charge each physical attempt. Check after waiting so concurrent queues
             // cannot spend the last slot twice.
-            const overLimit = family && (usage.length >= 20 || usage.filter(row => row.endpoint === key).length >= 4);
-            if (overLimit || started + 1000 >= this.deadline) {
-                this.stats.deferred++;
-                throw Error(deferredRequest);
+            if (family && (usage.length >= 20 || usage.filter(row => row.endpoint === key).length >= 4)) this.defer();
+            if (partner) this.state.partnerUsage.push(reservedAt);
+            if (family) usage.push({ endpoint: key, attempted: reservedAt });
+            // Reserve before sending. A crash can consume an unused slot but cannot
+            // reset the rolling cap. Concurrent hosts must never reorder journal writes.
+            let started = reservedAt;
+            if ((partner || family) && this.saveBudget) {
+                this.saving = this.saving.then(this.saveBudget);
+                try {
+                    await this.saving;
+                } catch {
+                    this.defer();
+                }
+                // Journal latency consumes the remaining time, never the gap between requests.
+                started = this.clock.now();
+                this.checkDeadline(started);
             }
             const gap = html ? 5000 : group === 'forecast' ? 100 : 200;
             this.state.groups[group] = started + gap + Math.floor(Math.random() * 150);
-            if (partner) this.state.partnerUsage.push(started);
-            if (family) {
-                usage.push({ endpoint: key, attempted: started });
-                // Reserve before sending. A crash can consume an unused slot but cannot
-                // reset the rolling cap. Concurrent hosts must never reorder journal writes.
-                if (this.savePilotBudget) {
-                    this.saving = this.saving.then(this.savePilotBudget);
-                    try {
-                        await this.saving;
-                    } catch {
-                        this.stats.deferred++;
-                        throw Error(deferredRequest);
-                    }
-                }
-            }
             if (units) this.state.usage.push({ at: started, units });
             this.stats.units += units;
             this.stats.requests++;

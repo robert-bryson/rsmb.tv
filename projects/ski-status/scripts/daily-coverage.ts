@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
+import { hostedRows, isPersonalProvider } from '../../../shared/skiHostedReport.ts';
 import {
     conditionsFileDigest, conditionsManifestSchema, isSkiingStatus, liftService, recentLiftEvidence, reportedCountSchema, reportSnapshotSchema, skiDayStatus, statusLabels,
     type ConditionsManifest, type ResortReport,
@@ -34,7 +36,8 @@ const resortPoll = z.object({
     counts: z.object({ lifts: reportedCountSchema.optional(), trails: reportedCountSchema.optional() }).optional(),
 });
 export const coverageDiagnostics = z.object({
-    publishedAt: isoTime, run: z.object({ byArea: z.record(skiId, z.object({ resort: resortPoll.optional() })) }),
+    publishedAt: isoTime,
+    run: z.object({ checkedAt: isoTime.optional(), byArea: z.record(skiId, z.object({ resort: resortPoll.optional() })) }),
 });
 type ResortPoll = z.infer<typeof resortPoll>;
 type Run = z.infer<typeof coverageDiagnostics>;
@@ -77,10 +80,17 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
     const instants = new Set(coverageHours.flatMap(hour => coverageAreas.map(area => cutoff(day, hour, area.zone))));
     if (Math.max(...instants) > now) throw Error('Local reporting windows are not complete');
     const earliest = Math.min(...instants);
-    const historyStart = runs.reduce((time, run) => Math.min(time, Date.parse(run.publishedAt)), earliest);
+    // An idle tick can return the last manifest. Its later poll did not produce that publication.
+    const published = runs.filter(({ publishedAt, run }) => !run.checkedAt || Date.parse(run.checkedAt) <= Date.parse(publishedAt));
+    const historyStart = published.reduce((time, run) => Math.min(time, Date.parse(run.publishedAt)), earliest);
     const manifests = await publications(read, earliest, historyStart);
     const archive = new Map<string, { generatedAt: string; rows: Map<string, ResortReport> }>();
-    const byTime = new Map(runs.map(data => [data.publishedAt, data.run.byArea]));
+    const byTime = new Map(published.map(data => [data.publishedAt, data.run.byArea]));
+    function resortPollAt(time: string, areaId: string) {
+        const poll = byTime.get(time)?.[areaId]?.resort;
+        if (scope === 'hosted' && (isLinkOnlyReport({ areaId }) || isPersonalProvider(poll?.provider))) return;
+        return poll;
+    }
     const samples: Sample[] = [];
     const views = new Map<number, { manifest?: ConditionsManifest; gap: boolean; reports?: Map<string, ResortReport> }>();
     for (const instant of instants) {
@@ -94,7 +104,8 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             let snapshot = archive.get(file);
             if (!snapshot) {
                 const data = reportSnapshotSchema.parse(await verified(read, file, maxConditionsSnapshotBytes));
-                snapshot = { generatedAt: data.generatedAt, rows: new Map(data.reports.map(row => [row.areaId, row])) };
+                const rows = scope === 'hosted' ? hostedRows(data.reports) : data.reports;
+                snapshot = { generatedAt: data.generatedAt, rows: new Map(rows.map(row => [row.areaId, row])) };
                 archive.set(file, snapshot);
             }
             if (Date.parse(snapshot.generatedAt) > Date.parse(manifest.updatedAt)) throw Error('Reports newer than manifest');
@@ -109,8 +120,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
         const report = reports?.get(areaId);
         const age = publishedAt ? (instant - Date.parse(publishedAt)) / minute : Infinity;
         // Join only the diagnostics for this exact publication. A retained report can still be current after a failed poll.
-        const diagnostics = !gap && publishedAt ? byTime.get(publishedAt) : undefined;
-        const poll = diagnostics?.[areaId]?.resort;
+        const poll = !gap && publishedAt ? resortPollAt(publishedAt, areaId) : undefined;
         // The read-only monitor has no partner credentials. Its evidence comes from the publication.
         const configured = !!providers.length || poll?.provider === partnerProvider || report?.source.name === partnerProvider;
         const status = skiDayStatus(report, instant, zone);
@@ -122,7 +132,7 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             liftObservedAt: report && recentLiftEvidence(report, instant)?.latest, recentOpen: report && liftService(report, instant)?.recentOpen };
         if (!pass) return evidence;
         const history = manifests.filter(entry => Date.parse(entry.updatedAt) <= instant)
-            .map(entry => ({ time: entry.updatedAt, result: byTime.get(entry.updatedAt)?.[areaId]?.resort }));
+            .map(entry => ({ time: entry.updatedAt, result: resortPollAt(entry.updatedAt, areaId) }));
         const lastAcceptedAt = history.find(entry => entry.result?.poll === 'accepted')?.time;
         const lastVerified = history.find(entry => entry.result?.status && entry.result.status !== 'unknown')?.result;
         const confirmation = status !== 'unknown' ? report : lastVerified;
@@ -147,11 +157,16 @@ export async function dailyCoverage(day: string, read: Read, now = Date.now(), r
             byPass: Object.fromEntries(Object.keys(priorityResorts).map(pass => [pass, current.filter(row => row.pass === pass).length])) };
     });
     const changes = priorityIds.flatMap(areaId => {
-        const [morning, midday, evening] = samples.filter(row => row.areaId === areaId);
-        if (midday.state === 'gap') return [];
-        const late = midday.status === 'unknown' && evening.status !== 'unknown';
-        const withdrawn = (morning.status !== 'unknown' && midday.status === 'unknown') ||
-            (midday.status !== 'unknown' && evening.state !== 'gap' && evening.status === 'unknown');
+        const rows = samples.filter(row => row.areaId === areaId);
+        let late = false;
+        let withdrawn = false;
+        for (let i = 1; i < rows.length; i++) {
+            const before = rows[i - 1];
+            const after = rows[i];
+            if (before.state === 'gap' || after.state === 'gap') continue;
+            late ||= before.status === 'unknown' && after.status !== 'unknown';
+            withdrawn ||= before.status !== 'unknown' && after.status === 'unknown';
+        }
         return late || withdrawn ? [{ areaId, late, withdrawn }] : [];
     });
     const configured = scope === 'hosted'

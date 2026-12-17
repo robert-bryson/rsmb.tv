@@ -27,15 +27,18 @@ export const chamonixAreas = [
 export const japanProvider = 'SNOLIO';
 const regional = new Set(['OnTheSnow', 'Mountain News', japanProvider]);
 
-// SNOLIO's source check orders daily decisions. Other feed clocks can advance
-// on a page edit alone. Neither kind of feed clock dates an individual lift.
-type ReportTime = { source?: { name: string }; reportedAt?: string; feedUpdatedAt?: string };
+// Only a source check (SNOLIO) or a verified item update (Chamonix) can order
+// decisions independently of the report time. A page edit alone cannot.
+type ReportTime = { areaId?: string; source?: { name: string }; reportedAt?: string; feedUpdatedAt?: string };
 export function decisionFeedTime(row?: ReportTime) {
-    return row?.source?.name === japanProvider ? row.feedUpdatedAt : undefined;
+    if (!row?.feedUpdatedAt || !row.source) return;
+    if (row.source.name === japanProvider || (row.areaId && reportOrigin(row.areaId, row.source.name).adapter === 'Chamonix')) {
+        return row.feedUpdatedAt;
+    }
 }
 
 export function decisionTime(row?: ReportTime) {
-    return row?.reportedAt ?? decisionFeedTime(row);
+    return decisionFeedTime(row) ?? row?.reportedAt;
 }
 
 const associations = new Map<string, string>();

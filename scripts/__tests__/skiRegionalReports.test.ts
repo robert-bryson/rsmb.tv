@@ -343,8 +343,10 @@ describe('regional ski reports', () => {
         if (result.status === 'rejected') throw result.reason;
         expect(result.value.status).toBe('limited');
         expect(result.value.trails).toBeUndefined();
-        respond(page([{ ...distanceOnly, km: { open: 41, total: 40 } }]));
-        expect((await collectRegionalReports([alta]))[0]).toMatchObject({ status: 'fulfilled', value: { status: 'unknown' } });
+        for (const km of [{ open: 41, total: 40 }, { open: 17, total: 0 }]) {
+            respond(page([{ ...distanceOnly, km }]));
+            expect((await collectRegionalReports([alta]))[0]).toMatchObject({ status: 'fulfilled', value: { status: 'unknown' } });
+        }
     });
 
     it('rejects an oversized response for one region without losing another region', async () => {

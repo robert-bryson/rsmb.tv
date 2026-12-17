@@ -72,6 +72,12 @@ Use [`shared/skiConditionsScope.ts`](../shared/skiConditionsScope.ts) to identif
 The collector, the release verifier and the app use the same rules.
 Keep the location label stable. Version 1 readers use the label to distinguish an area estimate from a base forecast.
 
+Use [`shared/skiHostedReport.ts`](../shared/skiHostedReport.ts) to filter personal records before publication, display or a hosted coverage audit.
+Keep independent terrain and snow station records with their own sources and times.
+Use [`shared/skiReportOrigin.ts`](../shared/skiReportOrigin.ts) to identify the provider and order operating decisions.
+Use [`shared/skiInventory.ts`](../shared/skiInventory.ts) to check open lifts and trails in Report Pal inventories.
+The reader and collector apply the same count rules. An unknown item prevents an exact open count for its group.
+
 Use [`shared/temperatureSchemas.ts`](../shared/temperatureSchemas.ts) for temperature payload validation in browser and Node callers.
 It owns record, summary, station-history, and climate-trend schemas and `parseTemperaturePayload`.
 The old feature path re-exports these definitions for compatibility.

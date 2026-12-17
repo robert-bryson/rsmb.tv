@@ -82,8 +82,10 @@ export async function verifyConditions({
     if (!reports.reports.length || !forecasts.forecasts.length) throw Error('The public conditions feed has an empty snapshot');
     const linkOnly = reports.reports.find(row => hostedReport(row) !== row);
     if (expectedCatalogRevision && linkOnly) throw Error(`Link-only report in release snapshot for ${linkOnly.areaId}`);
+    // Resolve the directory the same way as the manifest, including default ports and empty query strings.
+    const isPublicFeed = new URL('.', base).href === publicFeed;
     const scope = expectedBaseAreas ? { expectedBaseAreas, expectedEstimateAreas } :
-        forecastScope(baseUrl === publicFeed ? conditionsForecastPoints().bases : forecasts.forecasts);
+        forecastScope(isPublicFeed ? conditionsForecastPoints().bases : forecasts.forecasts);
     const { failure, totals } = forecastCoverage(forecasts.forecasts, scope, now, maxForecastAgeMinutes);
     if (failure) throw Error(failure);
 

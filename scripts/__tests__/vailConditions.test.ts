@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
+import { collectorState, releaseDeferredSlots, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { memoryStore } from './skiCollectorFixtures';
 import { withConditionsStore } from '../../projects/ski-status/scripts/conditions-store';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { vailSnow, vailTerrain } from '../../projects/ski-status/scripts/vail-source';
@@ -86,6 +88,41 @@ describe('Vail mountain pages', () => {
         expect(() => vailSnow(snow().replace('MST', 'PST'), url, 'America/Denver', now)).toThrow();
         expect(() => vailSnow(snow().replace('MST', 'PDT'), url, 'America/Denver', now)).toThrow();
         expect(() => vailSnow(snow().replace('2026', '2027'), url, 'America/Denver', now)).toThrow();
+    });
+
+    it.each(['snow', 'terrain'])('retries only the rate-limited Vail %s page on the next permitted tick', async channel => {
+        vi.useFakeTimers({ now: Date.parse(now), toFake: ['Date'] });
+        const { store } = memoryStore();
+        const state = collectorState.parse({});
+        const areaId = 'vail-mountain';
+        const calls: string[] = [];
+        vi.stubGlobal('fetch', async (input: URL) => {
+            const page = String(input) === url ? 'snow' : 'terrain';
+            calls.push(page);
+            if (page === channel && calls.length <= 2) return new Response(null, { status: 429, headers: { 'retry-after': '300' } });
+            return new Response(page === 'snow' ? snow() : inventory());
+        });
+        const tick = async () => {
+            const selection = selectWork(state, Date.now(), 'reports');
+            const area = conditionsReportSources('local', selection.due).areas.find(a => a.areaId === areaId)!;
+            const result = await publishConditions(store, {
+                areas: [area], selection, forecastAreas: [], catalogRevision: 'a'.repeat(64), refreshForecasts: false,
+                reportProvider: row => row.provider, fetchReport: (row, prior, record) => row.fetch(prior, record),
+                fetchForecasts: async () => [], warn: vi.fn(),
+            });
+            releaseDeferredSlots(state, Date.now(), result.run.byArea);
+            vi.setSystemTime(Date.now() + tickMs);
+            return result;
+        };
+        expect((await tick()).run.byArea[areaId][channel]).toMatchObject({ poll: 'rejected', failure: 'HTTP 429' });
+        const retry = await tick();
+        expect(calls).toEqual(['snow', 'terrain', channel]);
+        expect(retry.reports[0]).toMatchObject({ baseCm: 73, feedUpdatedAt: feed.Date });
+        const companion = channel === 'snow' ? 'terrain' : 'snow';
+        expect(retry.run.byArea[areaId][companion]?.poll).toBe('cached');
+        expect(retry.run.reports['Vail Resorts ' + companion].attempted).toBe(0);
+        await tick();
+        expect(calls).toHaveLength(3);
     });
 
     it('keeps the first snow receipt across terrain changes, unchanged weather and a weather outage', async () => {

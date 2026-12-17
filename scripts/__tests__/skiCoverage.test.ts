@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { monitorCoverage } from '../../projects/ski-status/scripts/monitor-coverage';
-import { dailyCoverage, latestCompletedDay, priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
+import { coverageDiagnostics, dailyCoverage, latestCompletedDay, priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
 import { digest } from '../../projects/ski-status/scripts/conditions-publication';
 import type { ResortReport } from '../../src/features/ski-status/conditions';
 
@@ -77,6 +77,29 @@ describe('fixed daily ski coverage', () => {
         });
     });
 
+    it('excludes personal reports and their poll history from hosted coverage of the same archive', async () => {
+        const { add, read } = archive();
+        const areaId = 'palisades-tahoe';
+        const publishedAt = '2026-12-15T18:55:00Z';
+        const provider = 'OnTheSnow';
+        const row = { ...closure(areaId, publishedAt), source: { ...source, name: provider } };
+        add(publishedAt, [row]);
+        const resort = { provider, poll: 'accepted' as const, status: row.status, reportedAt: publishedAt, counts: { lifts: row.lifts } };
+        const runs = [{ publishedAt, run: { byArea: { [areaId]: { resort } } } }];
+
+        const hosted = await dailyCoverage(day, read, now, runs);
+        expect(hosted.windows[1]).toMatchObject({ current: 0, matchedPolls: 0 });
+        expect(hosted.catalog[1].rows.find(r => r.areaId === areaId)).toMatchObject({ state: 'unconfigured', status: 'unknown' });
+        const sample = hosted.samples.find(r => r.hour === 11 && r.areaId === areaId);
+        expect(sample?.lastAcceptedAt).toBeUndefined();
+        expect(sample?.lastVerifiedCounts).toBeUndefined();
+
+        const personal = await dailyCoverage(day, read, now, runs, 'personal');
+        expect(personal.windows[1]).toMatchObject({ current: 1, closed: 1, matchedPolls: 1 });
+        expect(personal.samples.find(r => r.hour === 11 && r.areaId === areaId))
+            .toMatchObject({ lastAcceptedAt: publishedAt, lastVerifiedCounts: { lifts: { open: 0 } } });
+    });
+
     it('distinguishes stale, undated, inconclusive and unconfigured resorts and tracks later withdrawals', async () => {
         const { add, read } = archive();
         const early = '2026-12-15T14:55:00Z';
@@ -103,6 +126,21 @@ describe('fixed daily ski coverage', () => {
             { areaId: 'big-sky-resort', late: false, withdrawn: true },
             { areaId: 'big-white-ski-resort', late: true, withdrawn: false },
         ]));
+    });
+
+    it('does not attribute a later failed poll to an unchanged earlier publication', async () => {
+        const { add, read } = archive();
+        const id = 'banff-sunshine';
+        const publishedAt = '2026-12-15T16:55:00Z';
+        add(publishedAt, [closure(id, publishedAt)]);
+        const diagnostic = (checkedAt: string, poll: string) => coverageDiagnostics.parse({
+            publishedAt, run: { checkedAt, byArea: { [id]: { resort: { poll } } } },
+        });
+        const first = diagnostic(publishedAt, 'accepted');
+        const retry = diagnostic('2026-12-15T18:05:00Z', 'rejected');
+        const result = await dailyCoverage(day, read, now, [first, retry]);
+        expect(result.windows[1]).toMatchObject({ matchedPolls: 1, failedPolls: 0 });
+        expect((await dailyCoverage(day, read, now, [retry])).windows[1].matchedPolls).toBe(0);
     });
 
     it('follows matched earlier polls for the last verified day and counts after repeated failures', async () => {
@@ -139,6 +177,12 @@ describe('fixed daily ski coverage', () => {
         first.add(noon, []);
         const withdrawal = await dailyCoverage(day, first.read, now);
         expect(withdrawal.changes).toEqual([{ areaId: id, late: false, withdrawn: true }]);
+
+        const midday = archive();
+        midday.add(early, []);
+        midday.add(noon, [closure(id, noon)]);
+        expect((await dailyCoverage(day, midday.read, now)).changes)
+            .toEqual([{ areaId: id, late: true, withdrawn: false }]);
 
         const second = archive();
         second.add(noon, []);

@@ -5,7 +5,8 @@ import { readConditionsPage, readOperatorJson } from './conditions-http.ts';
 import { digest, retainObservation, retainReport } from './conditions-publication.ts';
 import { fetchRcrReport } from './fernie-source.ts';
 import { availableCandidates, candidateReport, operatorCandidates, type Candidate } from './operator-candidates.ts';
-import { withOperatorDocument, type InspectPage } from './operator-snow-source.ts';
+import { withOperatorDocument } from './operator-document.ts';
+import type { InspectPage } from './operator-snow-source.ts';
 import { revalidate, type RequestPolicy } from './request-policy.ts';
 
 const key = (area: Candidate) => `pilot/${area.family}/${area.areaId}`;

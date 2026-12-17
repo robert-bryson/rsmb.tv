@@ -89,6 +89,21 @@ describe('operator-specific downhill evidence', () => {
         expect(() => parse('<script>alert(1)</script>')).toThrow(/missing/);
     });
 
+    it('orders a Chamonix reopening by the new chair update without advancing the earlier run time', () => {
+        const sector = sectorPage('CHAIRLIFT', 'DOWNHILL_SKIING', true, 'Autannes');
+        const parse = (html: string, time: string) => chamonixReport(html, chamonixAreas[0], url, '2026-12-16T' + time + ':00Z');
+        const closed = parse(sectorPage('CHAIRLIFT', 'DOWNHILL_SKIING', false, 'Autannes'), '08:00');
+        const reopened = parse(sector.replace('08:55:', '09:10:'), '08:15');
+        expect(closed.status).toBe('unknown');
+        expect(reopened.status).toBe('limited');
+        const delayed = { ...closed, retrievedAt: '2026-12-16T08:20:00Z' };
+        const now = Date.parse(delayed.retrievedAt);
+        const merged = mergeResortReports(closed, reopened, now);
+        expect(merged).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T07:45:00.000Z' });
+        expect(mergeResortReports(merged, delayed, now).status).toBe('limited');
+        expect(skiDayStatus(merged, now)).toBe('limited');
+    });
+
     it('keeps Chamonix lift clocks separate from the daily confirmation and excludes uncertain service', () => {
         const named = sectorPage(undefined, undefined, true, 'Autannes');
         const check = (page: string) => chamonixReport(page, chamonixAreas[0], url, '2026-12-16T08:00:00Z');

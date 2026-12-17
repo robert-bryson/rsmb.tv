@@ -3,7 +3,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { collectorState, hubSummary, releaseDeferredSlots, rememberMorning, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
+import { collectorState, hubSummary, pollSchedule, releaseDeferredSlots, rememberMorning, scheduledSlot, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
 import { memoryStore } from './skiCollectorFixtures';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
 import { localJournal, s3ConditionsStore, s3Journal } from '../../projects/ski-status/scripts/collector-store';
@@ -212,7 +212,7 @@ describe('per-source collection calendar', () => {
         expect(fetch.mock.calls.map(([url]) => url.pathname.split('/').at(-1))).toEqual(['SnowReport', 'ODHActivityPoi', 'SnowReport']);
     });
 
-    it('releases deferred feeds without repeating a successful companion page', () => {
+    it('releases deferred feeds without repeating a successful companion page', async () => {
         const state = collectorState.parse({});
         const at = Date.parse('2026-12-15T17:10:00Z');
         const work = selectWork(state, at, 'reports');
@@ -221,7 +221,9 @@ describe('per-source collection calendar', () => {
         work.due('Open Data Hub', hub);
         work.due(hubSummary, hub);
         work.due('Vail Resorts', vail);
+        work.due(pollSchedule('Vail Resorts', 'terrain'), vail);
         work.due('Fernie', 'fernie-alpine-resort');
+        work.due(pollSchedule('Fernie', 'terrain'), 'fernie-alpine-resort');
         work.due('Report Pal', report.areaId);
         const skipped = { poll: 'rejected', failure: 'Provider request deferred', freshness: 'missing', retained: false } as const;
         const ok = { poll: 'accepted', freshness: 'current', retained: false } as const;
@@ -234,9 +236,17 @@ describe('per-source collection calendar', () => {
         const next = selectWork(state, at + tickMs, 'reports');
         expect(next.due('Report Pal', report.areaId)).toBe(true);
         expect(next.due('Vail Resorts', vail)).toBe(false);
+        expect(next.due(pollSchedule('Vail Resorts', 'terrain'), vail)).toBe(true);
         expect(next.due('Fernie', 'fernie-alpine-resort')).toBe(false);
+        expect(next.due(pollSchedule('Fernie', 'terrain'), 'fernie-alpine-resort')).toBe(true);
         expect(next.due('Open Data Hub', hub)).toBe(false);
         expect(next.due(hubSummary, hub)).toBe(true);
+
+        const fetch = vi.fn<(url: string | URL) => Promise<Response>>().mockResolvedValue(new Response(null, { status: 404 }));
+        vi.stubGlobal('fetch', fetch);
+        const fernie = conditionsReportSources('hosted', next.due).areas.find(a => a.areaId === 'fernie-alpine-resort')!;
+        await expect(fernie.fetch(undefined, vi.fn())).rejects.toThrow();
+        expect(fetch.mock.calls.map(([url]) => new URL(url).pathname.split('/').at(-1))).toEqual(['liftReport.json']);
     });
 });
 
@@ -392,6 +402,21 @@ describe('independent sources', () => {
         expect(result.run.byArea[target.areaId].resort).toMatchObject({ poll: 'accepted', status: 'unknown' });
         expect(result.reports[0]).toMatchObject({ status: 'unknown', reportedAt: '2026-12-15T16:00:00.000Z', lifts: { open: 0 } });
         expect(() => parse(zero.replace('of 10 lifts', 'of 0 lifts'))).toThrow();
+    });
+
+    it('keeps both public observations when removing a personal regional bulletin', () => {
+        const terrain: ResortReport['terrain'] = {
+            source: { ...source, name: 'Big Sky' }, retrievedAt: '2026-12-15T16:55:00Z',
+            items: [{ id: 'lift:swift', kind: 'lift', name: 'Swift Current', status: 'open', updatedAt: '2026-12-15T16:50:00Z' }],
+        };
+        const snow = { location: 'Lone Mountain', baseCm: 33, source: { ...source, name: 'USDA NRCS SNOTEL', url: 'https://example.org/station' },
+            observedAt: '2026-12-15T16:00:00Z', retrievedAt: reportedAt };
+        const row: ResortReport = { ...report, source: { ...source, name: 'OnTheSnow' }, lifts: { open: 1, total: 1 },
+            terrain, snowByLocation: [snow, { location: 'Private base', baseCm: 42 }] };
+        expect(hostedReport(row)).toEqual({
+            areaId: report.areaId, status: 'unknown', source: terrain.source, retrievedAt: terrain.retrievedAt,
+            terrain, snowByLocation: [snow],
+        });
     });
 
     it('keeps an independent station during hosted fallback and removes restricted nested data', () => {

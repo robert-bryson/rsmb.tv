@@ -9,8 +9,9 @@ import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 
 type PollResult = { poll: 'accepted'; failure?: never } | { poll: 'rejected'; failure: string };
 export type Poll = PollResult['poll'];
-export type TerrainPolls = { terrain: PollResult | { poll: 'cached'; failure?: never } } & (
-    { summary?: PollResult; snow?: never } | { snow: PollResult; summary?: never }
+type PagePoll = PollResult | { poll: 'cached'; failure?: never };
+export type TerrainPolls = { terrain: PagePoll } & (
+    { summary?: PollResult; snow?: never } | { snow: PagePoll; summary?: never }
 );
 
 export function pollResult(result: PromiseSettledResult<unknown>): PollResult {

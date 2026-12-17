@@ -24,7 +24,8 @@ const point = dated.extend({
     alternate: dated.extend({ family: z.string(), retrievedAt: isoTime }).optional(),
     freshness: z.enum(['current', 'stale', 'undated', 'missing', 'inconclusive', 'unconfigured']).optional(),
     provider: z.string().optional(), asOf: isoTime.optional(), liftObservedAt: isoTime.optional(), recentOpen: z.int().nonnegative().optional(),
-    held: z.int().nonnegative().optional(), conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
+    held: z.int().nonnegative().optional(), heldAt: isoTime.optional(),
+    conflict: z.boolean().optional(), poll: z.string().optional(), failure: z.string().optional(),
 });
 export const record = z.object({
     operatorAreas: z.array(skiId).optional(), operatorRevision: sha256.optional(), catalogRevision: sha256.optional(),

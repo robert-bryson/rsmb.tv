@@ -74,6 +74,11 @@ async function fetchTable({ url, regionId }: Target) {
 }
 
 type OperatingCounts = Pick<z.infer<typeof resortRow>, 'status' | 'lifts' | 'runs' | 'km'>;
+
+function inconsistentDistance(km?: Partial<OperatingCounts['km']>) {
+    return km?.open != null && km.total != null && km.open > km.total;
+}
+
 function operatingStatus({ status, lifts, runs, km }: OperatingCounts): ResortReport['status'] {
     // The "Closed" table includes pre-season closures. It cannot establish a season end.
     if (status.openFlag === 2 || status.openFlag === 3) {
@@ -83,7 +88,7 @@ function operatingStatus({ status, lifts, runs, km }: OperatingCounts): ResortRe
     // Use the share only if both absolute measures are missing. An explicit zero wins.
     const share = runs.openPercent && runs.openPercent <= 100 ? runs.openPercent : undefined;
     if (status.openFlag !== 1 || !lifts.open || !(runs.open ?? km.open ?? share)) return 'unknown';
-    if (runs.open === null && km.total && km.open && km.open > km.total) return 'unknown';
+    if (runs.open === null && inconsistentDistance(km)) return 'unknown';
     return lifts.open === lifts.total && runs.open === runs.total ? 'open' : 'limited';
 }
 
@@ -136,7 +141,7 @@ export function partnerReport(target: Target, payload: unknown, retrievedAt: str
     const reportedAt = row.updatedAt ?? row.updatedDt;
     if (!reportedAt || (row.updatedDt && Date.parse(row.updatedDt) !== Date.parse(reportedAt))) throw Error('Invalid report time');
     const { runs, km } = row.terrain ?? {};
-    if (km?.open && km.open > km.total) throw new ProviderResponseError('inconsistent regional status');
+    if (inconsistentDistance(km)) throw new ProviderResponseError('inconsistent regional status');
     const normalize = (value?: z.infer<typeof partnerCounts>) => ({ open: value?.open ?? null, total: value?.total ?? 0 });
     return regionalReport(target, {
         status: row.status, lifts: normalize(row.lifts), runs: { ...normalize(runs), openPercent: runs?.openPercent },

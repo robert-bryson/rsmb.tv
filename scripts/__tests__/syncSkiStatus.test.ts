@@ -124,8 +124,16 @@ describe('public ski-status verifier', () => {
         const { bases } = conditionsForecastPoints();
         expect(new Set(bases.map(point => point.areaId)).size).toBe(bases.length);
         expect(bases).toContainEqual(expect.objectContaining({ areaId, timeZone: 'America/Denver' }));
-        await expect(verifyConditions({ origins: [origin], now: config.now }))
-            .rejects.toThrow(`1 of ${bases.length} expected forecasts`);
+        for (const baseUrl of [undefined, 'https://DATA.rsmb.tv:443/ski-status/', 'https://data.rsmb.tv/ski-status/?']) {
+            await expect(verifyConditions({ ...config, baseUrl })).rejects.toThrow(`1 of ${bases.length} expected forecasts`);
+        }
+    });
+
+    it.each(['file:///tmp/', 'http://data.rsmb.tv/ski-status/', 'https://user:pass@example.test/', 'https://example.test/?key=value',
+        'https://example.test/#fragment', 'https://example.test/ski-status'])('rejects %s before fetching the manifest', async baseUrl => {
+        respond();
+        await expect(verifyConditions({ ...config, baseUrl })).rejects.toThrow('feed directory');
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it('rejects corrupt, private, and CORS-blocked snapshots independently of the manifest', async () => {

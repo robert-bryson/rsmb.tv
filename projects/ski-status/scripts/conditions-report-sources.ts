@@ -62,10 +62,14 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
         ...chamonixAreas.map(area => resort(area.areaId, 'Chamonix', () => fetchChamonixReport(area, operatorSettings(area.areaId)[1]))),
         { areaId: fernieId, provider: { name: 'Fernie', kind: 'resort' as const, shared: true },
             fetch: (previous: ResortReport | undefined, record: (parts: TerrainPolls) => void) =>
-                fetchFernieReport(...operatorSettings(fernieId), previous, record) },
+                fetchFernieReport(...operatorSettings(fernieId), previous, record, {
+                    summary: due('Fernie', fernieId), terrain: due(pollSchedule('Fernie', 'terrain'), fernieId),
+                }) },
         ...(hosted ? [] : vailAreas).map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Vail Resorts', kind: 'observations' },
-            fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId)),
+            fetch: (previous, record) => fetchVailReport(area, previous, record, ...operatorSettings(area.areaId), {
+                snow: due('Vail Resorts', area.areaId), terrain: due(pollSchedule('Vail Resorts', 'terrain'), area.areaId),
+            }),
         })),
         ...reportPalAreas.map((area): ReportTarget => ({
             areaId: area.areaId, provider: { name: 'Report Pal', kind: area.clock === 'feed-only' ? 'observations' : 'resort' },

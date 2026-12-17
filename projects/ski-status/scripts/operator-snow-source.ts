@@ -1,25 +1,12 @@
 import { operatingPages } from '../../../shared/skiReportOrigin.ts';
-import { createRequire } from 'node:module';
 import { hasSnowDepth, reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import type { NordicEvidence } from './conditions-diagnostics.ts';
 import { readConditionsPage } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
-
-const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
-    JSDOM: new (html: string) => { window: { document: Document; close: () => void } };
-};
+import { withOperatorDocument } from './operator-document.ts';
 
 export type InspectPage = (id: string, document: Document, retrievedAt: string) => void;
-
-export function withOperatorDocument<T>(html: string, read: (document: Document) => T) {
-    const { window } = new JSDOM(html);
-    try {
-        return read(window.document);
-    } finally {
-        window.close();
-    }
-}
 
 export const operatorSnowAreas = [
     ...operatingPages,

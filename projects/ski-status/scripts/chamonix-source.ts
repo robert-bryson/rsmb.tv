@@ -65,6 +65,7 @@ export function chamonixReport(html: string, area: Area, url: string, retrievedA
     const source = { name: area.name, url, exportable: false };
     return reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{
         areaId: area.areaId, source, retrievedAt, terrain: items.length ? { items, source, retrievedAt } : undefined,
+        feedUpdatedAt: new Date(latest).toISOString(),
         reportedAt: new Date(skiing ? confirmation : latest).toISOString(), status: skiing ? 'limited' : 'unknown',
     }] }).reports[0];
 }

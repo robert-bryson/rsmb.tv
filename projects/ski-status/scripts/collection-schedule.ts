@@ -126,10 +126,13 @@ function expectedMorning(state: CollectorState, provider: string, areaId: string
 }
 
 export const hubSummary = 'Open Data Hub summary';
+const vailTerrain = 'Vail Resorts terrain';
+const fernieTerrain = 'Fernie terrain';
 
-// Most paired endpoints share a request slot. Only the Hub reserves a
-// separate slot for its resort summary and its higher-frequency inventory.
+// Independent endpoints need independent reservations even at the same cadence.
 export function pollSchedule(provider: string, channel: string) {
+    if (provider === 'Vail Resorts' && channel === 'terrain') return vailTerrain;
+    if (provider === 'Fernie' && channel === 'terrain') return fernieTerrain;
     return provider === 'Open Data Hub' && (channel === 'resort' || channel === 'operator') ? hubSummary : provider;
 }
 
@@ -159,7 +162,7 @@ export function scheduledSlot(provider: string, areaId: string, now: number, sta
         slots = [400, 505, 610, 730, 850, 970, 1060, 1180, 1315];
     } else if (associationNames.has(provider)) {
         slots = [450, 530, 630, 960];
-    } else if (provider === 'Fernie') {
+    } else if (provider === 'Fernie' || provider === fernieTerrain) {
         // Seven pairs of independent bulletins fit the former 14-request budget.
         slots = [405, 465, 555, 645, 720, 810, 930];
     } else if (provider === 'Mt. Bachelor') {
@@ -168,7 +171,7 @@ export function scheduledSlot(provider: string, areaId: string, now: number, sta
         slots = [465, 555, 645, 765, 870, 1000];
     } else if (provider === partnerProvider) {
         slots = [420, 600, 945].map(value => value + (partnerOffsets.get(areaId) ?? 0));
-    } else if (page || provider === 'Vail Resorts') {
+    } else if (page || provider === 'Vail Resorts' || provider === vailTerrain) {
         const offset = page ? (pages.indexOf(page) % 8) * 5 : 0;
         slots = [regionalMorning, 605, 945].map(value => value + offset);
     } else if (provider === 'Operator pages') {

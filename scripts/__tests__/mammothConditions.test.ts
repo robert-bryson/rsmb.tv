@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchReportPalReport, mammothReport, reportPalAreas, reportPalReport } from '../../projects/ski-status/scripts/report-pal-source';
+import { reportOverview } from '../../projects/ski-status/scripts/conditions-publication';
 import { liftService, mergeResortReports, recentLiftEvidence, skiDayStatus, skiDayStatusText, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-21T18:00:00.000Z';
@@ -117,6 +118,36 @@ describe('Report Pal operations and observation dates', () => {
             const service = liftService({ ...row, lifts }, Date.parse(time));
             expect(service?.open).toBe(1);
             expect(service?.recentOpen).toBeUndefined();
+        }
+    });
+
+    it.each(['Open', 'Closed'])('preserves a newer %s chair when the trail clock advances and the lift clock regresses', state => {
+        const bulletin = (liftHour: number, trailHour: number, chair: string, minute: number) =>
+            parse(today.replace('liftsUpdated="' + epoch(21), 'liftsUpdated="' + (epoch(21) + (liftHour - 15) * 3600))
+                .replace('trailsUpdated="' + epoch(21), 'trailsUpdated="' + (epoch(21) + (trailHour - 15) * 3600))
+                .replace('status="Open"', 'status="' + chair + '"'), '2026-11-21T15:' + String(minute).padStart(2, '0') + ':00Z');
+        const first = bulletin(15, 13, state, 5);
+        const second = bulletin(14, 14, state === 'Open' ? 'Closed' : 'Open', 10);
+        const now = Date.parse(second.retrievedAt);
+        for (const [a, b] of [[first, second], [second, first]]) {
+            const merged = mergeResortReports(a, b, now);
+            expect(merged.terrain?.items.map(item => item.updatedAt)).toEqual([
+                '2026-11-21T15:00:00.000Z', '2026-11-21T14:00:00.000Z', '2026-11-21T14:00:00.000Z',
+            ]);
+            expect(merged.lifts).toEqual({ open: state === 'Open' ? 1 : 0, total: 1 });
+            expect(skiDayStatus(merged, now)).toBe(state === 'Open' ? 'limited' : 'unknown');
+            expect(liftService(merged, now)?.recentOpen).toBeUndefined();
+        }
+    });
+
+    it('does not recount trails from a delayed lift-only overview', () => {
+        const current = parse(today);
+        const later = '2026-11-21T18:30:00Z';
+        const [overview] = reportOverview({ version: 1, generatedAt: later, reports: [parse(input, later)] }).reports;
+        for (const [first, second] of [[current, overview], [overview, current]]) {
+            const merged = mergeResortReports(first, second, Date.parse(later));
+            expect(merged.trails).toEqual(current.trails);
+            expect(skiDayStatus(merged, Date.parse(later))).toBe('limited');
         }
     });
 

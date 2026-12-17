@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
-import { localClock, withOperatorDocument } from './operator-snow-source.ts';
+import { withOperatorDocument } from './operator-document.ts';
+import { localClock } from './operator-snow-source.ts';
 
 type Lift = NonNullable<ResortReport['terrain']>['items'][number];
 type Site = { areaId: string; name: string; url: string; zone: string };

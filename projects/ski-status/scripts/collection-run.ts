@@ -78,6 +78,7 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
         const diagnostics = run.byArea[areaId];
         const poll = diagnostics?.resort;
         const service = report && liftService(report, now);
+        const recent = report && recentLiftEvidence(report, now);
         const candidate = operators?.get(areaId);
         const replay = candidate || (operators && (diagnostics?.operator || diagnostics?.regional));
         const configured = Boolean(poll || (scope !== 'rockies' && coverageById.get(areaId)?.[scope === 'local' ? 'personal' : 'hosted'].length));
@@ -86,8 +87,8 @@ export function coverageSample(reports: ResortReport[], run: ConditionsRun, scop
             provider: report?.source.name ?? poll?.provider, reportedAt: report?.reportedAt,
             reportedOn: report?.reportedOn, validThrough: report?.validThrough, receivedAt: report?.retrievedAt,
             freshHours: report?.freshHours, freshness: configured ? poll?.freshness ?? 'missing' : 'unconfigured',
-            nordic: poll?.nordic, recentOpen: service?.recentOpen, held: service?.held, asOf: service?.asOf,
-            liftObservedAt: report && recentLiftEvidence(report, now)?.latest,
+            nordic: poll?.nordic, recentOpen: service?.recentOpen, asOf: service?.asOf,
+            held: recent?.held, heldAt: recent?.heldAt, liftObservedAt: recent?.latest,
             failure: poll?.failure, poll: poll?.poll,
         };
     };

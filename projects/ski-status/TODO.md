@@ -9,6 +9,7 @@ Show current operating reports where available. Keep official resort and road li
 
 Use the [catalog review](../../docs/reviews/2026-12-15-ski-status-catalog-release.md) for the release baseline.
 The [trial review](../../docs/reviews/2026-12-16-ski-status-trial-review.md) covers provider failures, local recovery and hosted readiness.
+The [branch review](../../docs/reviews/2026-12-17-ski-status-branch-review.md) records the collector fixes and local API results.
 Use the [personal command](readme.md#pull-current-operating-reports) for a new count.
 
 | Priority | Work in order | Decision |
@@ -46,19 +47,19 @@ Use fixed report fixtures for these [browser tests](../../tests/e2e/ski-status.s
   Run the [collector](readme.md#conditions-publication) in an empty temporary directory with forecasts. Repeat without `--forecasts`.
   Save the manifest's `catalogRevision`, the configured forecast counts and the poll results.
 - [ ] **Check the final revision on GitHub.** Update [PR 439](https://github.com/robert-bryson/rsmb.tv/pull/439) from `feature/ski-status`.
-  The [dry run for `212352e`](https://github.com/robert-bryson/rsmb.tv/actions/runs/49716237188) predates the collector review.
-  Record the full commit in the pull request and local staging evidence.
+  Record the full commit ID in the pull request and local test results.
   Run [Sync Ski Status](../../.github/workflows/sync-ski-status.yml) on the branch with `dry_run=true`.
-  Match the run to the full commit. Check `ski-conditions-run` and the verifier output against the [poll and forecast criteria](#hosted-data-feeds).
+  Match the workflow commit ID to the latest pull request commit.
+  Check `ski-conditions-run` and the verifier output against the [poll and forecast criteria](#hosted-data-feeds).
   Compare the public catalog only after publication.
-  Use the latest run on the pull request head. A run for an earlier commit cannot verify later changes.
 - [ ] **Test the production bundle on a physical phone.** Prioritize Safari on iPhone and Chrome on Android.
+  Match the build commit ID to the candidate before testing. A running local server can still serve an earlier build.
   Start with a missing or expired report. Check **Official conditions**, **Getting there** and the road link during an outage.
   Close details. Pan and zoom. Apply **Search this area**. Compare, sort and filter the results.
   Reopen a shared view at another width. Confirm that controls stay reachable and the map returns to the expected area.
   Record the device, browser, commit and [test results](readme.md#release-checks). Browser emulation alone does not complete this check.
 - [ ] **Make the merge decision.** Require passing [pull request checks](../../.github/workflows/ci.yml), including `ci` and `mail-dns`.
-  Confirm the branch run and phone results apply to the candidate. Repeat affected tests and the dry run after changes.
+  Match the branch run, local build and phone results to one commit. Repeat affected tests and the dry run after changes.
   Record the current production revision, job ID and conditions manifest for recovery.
   Check that the deployed reader can use scheduled updates during deployment. Deploy a compatible reader first if the format changes.
   Keep the branch unmerged if any required check fails or lacks evidence.

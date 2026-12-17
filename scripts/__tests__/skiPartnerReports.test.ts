@@ -107,6 +107,37 @@ describe('metered partner collection', () => {
         expect(policy.stats.denied).toBe(status === 429 ? 0 : 1);
     });
 
+    it('reserves the last partner request across restarts and defers the request if the save fails', async () => {
+        const fetch = vi.fn(async () => Response.json(payload));
+        vi.stubGlobal('fetch', fetch);
+        const initial = requestState.parse({ partnerUsage: Array<number>(partnerDayLimit - 1).fill(now - 1) });
+        const failed = new RequestPolicy(requestState.parse(initial), Infinity, clock, async () => { throw Error('write failed'); });
+        await failed.run(() => partner().collect([target]));
+        expect(fetch).not.toHaveBeenCalled();
+        expect(failed.stats.deferred).toBe(1);
+
+        let saved = initial;
+        const state = requestState.parse(initial);
+        const first = new RequestPolicy(state, Infinity, clock, async () => { saved = requestState.parse(state); });
+        await first.run(() => partner().collect([target]));
+        const restored = new RequestPolicy(saved, Infinity, clock);
+        await restored.run(() => partner().collect([other]));
+        expect(fetch).toHaveBeenCalledTimes(1);
+        expect(restored.stats.deferred).toBe(1);
+    });
+
+    it('checks the remaining request time after a slow budget write', async () => {
+        const fetch = vi.fn(async () => Response.json(payload));
+        vi.stubGlobal('fetch', fetch);
+        let time = now;
+        const state = requestState.parse({});
+        const policy = new RequestPolicy(state, now + 2000, { ...clock, now: () => time }, async () => { time += 1500; });
+        await policy.run(() => partner().collect([target]));
+        expect(fetch).not.toHaveBeenCalled();
+        expect(state.partnerUsage).toEqual([now]);
+        expect(policy.stats).toMatchObject({ deferred: 1, requests: 0 });
+    });
+
     it('charges failed attempts, expires old requests and caps each tick including forced ticks', async () => {
         const fetch = vi.fn(async () => new Response('down', { status: 500 }));
         vi.stubGlobal('fetch', fetch);

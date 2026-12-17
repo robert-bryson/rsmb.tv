@@ -51,9 +51,11 @@ function compareService(row: Point | undefined, prior: Point | undefined, instan
     const { status } = decision;
     const hourly = atCutoff(prior, instant).status;
     const timed = recentLiftTime(row?.asOf, instant, zone);
+    // Older journals recorded only the oldest time in the complete inventory.
+    const held = (sample?: Point) => sample?.held && recentLiftTime(sample.heldAt ?? sample.asOf, instant, zone);
     return { ...decision, hourly, recentOpen: timed ? row?.recentOpen : undefined,
         missedClosure: Boolean(hourly && status && matchesOperatingStatus(status, 'closed') && !matchesOperatingStatus(hourly, 'closed')),
-        missedHold: Boolean(prior && timed && row?.held && !(prior.held && recentLiftTime(prior.asOf, instant, zone))) };
+        missedHold: Boolean(prior && held(row) && !held(prior)) };
 }
 
 // An interruption can begin and end between two of the three daily coverage checks.

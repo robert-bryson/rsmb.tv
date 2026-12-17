@@ -113,23 +113,27 @@ export function vailSnow(html: string, url: string, zone: string, retrievedAt: s
 }
 
 export async function fetchVailReport(area: typeof vailAreas[number], previous: ResortReport | undefined,
-    record: (parts: TerrainPolls) => void, zone: string, url: string) {
+    record: (parts: TerrainPolls) => void, zone: string, url: string, due = { snow: true, terrain: true }) {
     const path = area.id === 14 ? 'weather-report.aspx' : 'snow-and-weather-report.aspx';
     const weatherUrl = new URL(path, url).href;
     const [weather, terrain] = await Promise.allSettled([
-        readConditionsPage(weatherUrl, 'Vail', 2 * 1024 * 1024, html => vailSnow(html, weatherUrl, zone, new Date().toISOString())),
-        readConditionsPage(url, 'Vail', 2 * 1024 * 1024, html => vailTerrain(html, area.id, new Date().toISOString())),
+        due.snow ? readConditionsPage(weatherUrl, 'Vail', 2 * 1024 * 1024,
+            html => vailSnow(html, weatherUrl, zone, new Date().toISOString())) : undefined,
+        due.terrain ? readConditionsPage(url, 'Vail', 2 * 1024 * 1024,
+            html => vailTerrain(html, area.id, new Date().toISOString())) : undefined,
     ]);
-    record({ snow: pollResult(weather), terrain: pollResult(terrain) });
-    if (weather.status === 'rejected' && terrain.status === 'rejected') throw Error('Both Vail sources failed');
+    record({ snow: due.snow ? pollResult(weather) : { poll: 'cached' }, terrain: due.terrain ? pollResult(terrain) : { poll: 'cached' } });
+    const snow = weather.status === 'fulfilled' ? weather.value : undefined;
+    const inventory = terrain.status === 'fulfilled' ? terrain.value : undefined;
+    if (!snow && !inventory) throw Error('No Vail report received');
     const retrievedAt = new Date().toISOString();
     // Older snapshots used the weather page as the source of the entire row.
     const prior = previous && ([url, weatherUrl].includes(previous.source.url) ||
         previous.snowByLocation?.some(reading => reading.source?.url === weatherUrl)) ? previous : undefined;
     const source = { name: 'Vail Resorts', url, exportable: false };
     const row: ResortReport = { areaId: area.areaId, source, retrievedAt, status: 'unknown' };
-    if (weather.status === 'fulfilled' && (!prior?.snowReportedAt || Date.parse(weather.value.snowReportedAt) >= Date.parse(prior.snowReportedAt))) {
-        Object.assign(row, weather.value);
+    if (snow && (!prior?.snowReportedAt || Date.parse(snow.snowReportedAt) >= Date.parse(prior.snowReportedAt))) {
+        Object.assign(row, snow);
     } else if (prior?.snowReportedAt) {
         Object.assign(row, { snowReportedAt: prior.snowReportedAt, baseCm: prior.baseCm, snowfallCm: prior.snowfallCm, snowfallHours: prior.snowfallHours });
     }
@@ -146,9 +150,9 @@ export async function fetchVailReport(area: typeof vailAreas[number], previous: 
             baseCm: row.baseCm, snow24HoursCm: row.snowfallCm,
         }];
     }
-    if (terrain.status === 'fulfilled' && (!prior?.feedUpdatedAt || Date.parse(terrain.value.feedUpdatedAt) >= Date.parse(prior.feedUpdatedAt))) {
-        row.feedUpdatedAt = terrain.value.feedUpdatedAt;
-        row.terrain = { source, retrievedAt, items: terrain.value.items };
+    if (inventory && (!prior?.feedUpdatedAt || Date.parse(inventory.feedUpdatedAt) >= Date.parse(prior.feedUpdatedAt))) {
+        row.feedUpdatedAt = inventory.feedUpdatedAt;
+        row.terrain = { source, retrievedAt, items: inventory.items };
     } else if (prior?.terrain) {
         row.feedUpdatedAt = prior.feedUpdatedAt;
         row.terrain = prior.terrain;

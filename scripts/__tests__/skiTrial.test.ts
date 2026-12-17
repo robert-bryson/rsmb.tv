@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { coverageSample } from '../../projects/ski-status/scripts/collection-run';
 import { dependencyReport, providerFamily } from '../../projects/ski-status/scripts/provider-dependency';
 import { localJournal } from '../../projects/ski-status/scripts/collector-store';
 import { priorityResorts } from '../../projects/ski-status/scripts/daily-coverage';
@@ -20,6 +21,25 @@ function tick(clock: string, changes: Record<string, unknown> = {}) {
 }
 
 describe('scheduled collection audit', () => {
+    it('counts a fresh hold once even when the rest of the lift inventory is stale', () => {
+        const hold = (clock: string) => {
+            const sample = tick(clock);
+            const checkedAt = sample.checkedAt;
+            const counts = { attempted: 0, accepted: 0, rejected: 0, changed: 0, retained: 0, current: 0 };
+            const { priority } = coverageSample([{
+                areaId, status: 'unknown', retrievedAt: checkedAt, source: { name: 'Big Sky', url: 'https://example.org', exportable: false },
+                terrain: { items: [
+                    { id: 'lift:one', name: 'Chair 1', kind: 'lift', status: 'closed', updatedAt: stamp('16:30') },
+                    { id: 'lift:two', name: 'Chair 2', kind: 'lift', status: 'on-hold', updatedAt: stamp('18:27') },
+                ] },
+            }], { checkedAt, byArea: {}, reports: {}, resortReportPolls: counts, forecasts: counts, summitForecasts: counts }, 'hosted');
+            return { ...sample, priority };
+        };
+        const result = trialSummary([tick('18:20'), hold('18:30'), hold('18:35')], day, 1);
+        expect(result.incidents).toEqual([{ areaId, at: '2026-12-15T18:30:01.000Z', closure: false, hold: true }]);
+        expect(result.hourlyMissedHolds).toBe(1);
+    });
+
     it('finds one brief closure and hold between reporting windows without double counting repeated samples', () => {
         const closed = { status: 'temporarily-closed', held: 3 };
         const result = trialSummary([tick('18:50'), tick('18:35', closed), tick('18:20'),

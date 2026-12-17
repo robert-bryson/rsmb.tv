@@ -1,16 +1,12 @@
-import { coloradoMembers, utahMembers, type Members } from '../../../shared/skiAssociationMembers.ts';
-import { createRequire } from 'node:module';
 import { z } from 'zod';
+import { coloradoMembers, utahMembers, type Members } from '../../../shared/skiAssociationMembers.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { readConditionsPage, withConditionsResponse } from './conditions-http.ts';
+import { withOperatorDocument } from './operator-document.ts';
 import { collectorAgent } from './request-policy.ts';
-
-const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
-    JSDOM: new (html: string) => { window: { document: Document; close: () => void } };
-};
 
 const colorado = 'Colorado Ski Country';
 const utah = 'Ski Utah';
@@ -119,11 +115,9 @@ async function collectUtah() {
     const page = (path: string) => readConditionsPage(utahPage + path, utah, 512 * 1024, html => html);
     const html = await page('');
     const print = await page('print');
-    const { window: main } = new JSDOM(html);
-    const { window: table } = new JSDOM(print);
-    try {
-        const cards = all(main.document, '.snowreport-item');
-        const alpine = single(all(table.document, 'table').filter(node =>
+    return withOperatorDocument(html, main => withOperatorDocument(print, table => {
+        const cards = all(main, '.snowreport-item');
+        const alpine = single(all(table, 'table').filter(node =>
             all(node, 'thead th').map(clean).join('|') === 'Alpine Ski Areas|Base|New Snow last 24 hours|New Snow last 48 hours|Runs Open|Lifts Open|Parks Open'));
         const rows = all(alpine, 'tbody tr');
         return reports(utahMembers, utah, utahPage, (id, name) => {
@@ -134,9 +128,9 @@ async function collectUtah() {
             const values = all(row, 'td').map(clean);
             if (values.length !== 6 || !values.every(value => /^\d{1,4}$/.test(value))) throw new ProviderResponseError('missing terrain data');
             const state = clean(one(card, '.resort-status .title'));
-            if (/^(?:\d+ Days? until open for winter|TBA Opening day to be announced)$/.test(state)) return { status: 'unknown' };
-            const closed = /^Closed\b/.test(state);
-            if (!closed && !/^Open \d{1,2}:\d\d [AP]M - \d{1,2}:\d\d [AP]M$/.test(state)) {
+            const countdown = /^(?:\d+ Days? until open for winter|TBA Opening day to be announced)$/.test(state);
+            const withdrawn = countdown || /^Closed\b/.test(state);
+            if (!withdrawn && !/^Open \d{1,2}:\d\d [AP]M - \d{1,2}:\d\d [AP]M$/.test(state)) {
                 throw new ProviderResponseError('inconsistent regional status');
             }
             const update = one(card, '.snowfall .update');
@@ -148,16 +142,13 @@ async function collectUtah() {
             if (!facts.includes('base total ' + base + '”') || !facts.includes('24 hours ' + snow + '”')) {
                 throw new ProviderResponseError('inconsistent regional status');
             }
-            if (closed) return withdrawal(reportedAt, Number(lifts), Number(runs));
+            if (withdrawn) return withdrawal(reportedAt, Number(lifts), Number(runs));
             // Cross-check published daily service. No lift inventory, dispatch
             // time or whole-mountain totals are available in either view.
             return { reportedAt, status: Number(runs) && Number(lifts) ? 'limited' : 'unknown',
                 lifts: { open: Number(lifts) }, trails: { open: Number(runs) } };
         });
-    } finally {
-        main.close();
-        table.close();
-    }
+    }));
 }
 
 const feeds = [

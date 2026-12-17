@@ -689,9 +689,11 @@ The Mammoth feed cannot date lift service or confirm daily skiing. The app keeps
 A separate regional report can confirm skiing for the day. Winter Park and Deer Valley still need a verified observation time for Report Pal. [Mammoth feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/525) · [Winter Park feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/93) · [Deer Valley feed](https://reportpal-cdn.resorts-interactive.com/mtnxml/1935)
 
 The other Report Pal feeds cover Big Sky, Brighton, Cypress Mountain, Jackson Hole, Loon, Sugarloaf, Sunday River, and the Summit at Snoqualmie.
-When the report supplies verified lift and trail times, the collector uses the earliest time among the feed and both inventories.
-Counts from these lists describe the named records. They can support limited skiing and individual lift updates.
-They cannot establish full opening or verify the resort's lift total without independent counts.
+When both inventories have verified times, the earliest feed, lift or trail time sets the report age.
+The latest complete inventory determines which lifts and trails to list. Each item keeps its most recent observation.
+The collector recalculates the counts from those items. An unknown item prevents an exact open count for that group.
+The map overview omits trails. It cannot supply a new trail count.
+The listed items can confirm limited skiing and individual lift updates. Full service requires independent resort totals.
 The app shows the source and time for each dated lift and trail record.
 Snow keeps its measurement date when the feed updates after midnight. The app excludes Report Pal data from CSV export. [Report Pal syndication](https://resorts-interactive.com/reportpal) · [Big Sky conditions](https://www.bigskyresort.com/current-conditions) · [Jackson Hole report](https://www.jacksonhole.com/mountain-report)
 
@@ -854,16 +856,22 @@ Run the hourly comparison for the latest completed local day.
 npm run ski:coverage -- --output .cache/ski-coverage.json
 ```
 
-For a replay, add `--date YYYY-MM-DD`. To read a local archive, add `--directory PATH` with the manifest chain and its report snapshots.
-For personal snapshots, use `--personal --directory .cache/ski-status`. Use `--diagnostics PATH` for a directory of collection JSON files.
-Match each file to an exact publication time in the verified manifest history.
-Ignore older files that contain only provider totals. An unreadable file produces a warning.
-The reader verifies each linked manifest and each report snapshot it uses. It follows up to 2,432 publications. The five-minute monitor uses date folders to avoid walking this chain.
-This includes earlier polls when available, even if the last successful poll was before 8 a.m.
+For a replay, add `--date YYYY-MM-DD`. Use `--directory PATH` for a local archive of manifests and snapshots.
+The default audit excludes personal reports and their poll history, even in a local archive.
+For personal results, use `--personal --directory .cache/ski-status`.
 
-For each resort, use the last publication at or before 8 a.m., 11 a.m. and 5 p.m. local time.
-A missing publication or a delay over three hours is a gap. The command saves the result before it fails on a gap.
-Compare adjacent valid windows for late or withdrawn confirmations. Never infer a change across a gap.
+Use `--diagnostics PATH` for a directory of collection JSON files.
+The reader matches `publishedAt` to an exact publication in the verified manifest history.
+It skips a poll if `run.checkedAt` is later than that publication. An idle run can return an earlier manifest.
+Older files without `run.checkedAt` still match by publication time. Files with only provider totals supply no poll evidence.
+An unreadable file produces a warning.
+
+The reader verifies each linked manifest and each report snapshot it uses. It follows up to 2,432 publications.
+This history can include successful polls before 08:00. The five-minute monitor reads date folders instead.
+For each resort, use the last publication at or before each local cutoff of 08:00, 11:00 and 17:00.
+A missing publication or a delay over three hours is a gap. The command saves the result before it reports a gap.
+Compare 08:00 with 11:00 and 11:00 with 17:00 for late or withdrawn confirmations.
+Skip a comparison if either window has a gap.
 A failed poll can coexist with a current retained report. Missing diagnostics leave poll failures unknown.
 Check `lastAcceptedAt` for the last successful poll. Check `lastVerifiedDay` and `lastVerifiedCounts` for the last confirmed status.
 These values can come from different polls. Use `reason` to check why a fresh report is inconclusive.
@@ -873,7 +881,8 @@ Compare seven complete days before drawing conclusions about a new provider.
 
 - The [Chamonix reader](scripts/chamonix-source.ts) checks Balme, Grands Montets, Brévent and [Les Houches](https://leshouches.montblancnaturalresort.com/fr/info-live).
   Match the sector ID. Require an open sector, a running ski lift and an open downhill run with local-day timestamps.
-  The older of the two confirmations sets the report time. Brévent alone can confirm limited skiing for Brévent–Flégère.
+  The older of the two confirmations sets the report age. The latest eligible lift or run update determines the order of reports.
+  Brévent alone can confirm limited skiing for Brévent–Flégère.
   Use each lift’s own update time. A page build time cannot date a lift.
 - The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
   Match the lift and trail panels and their update times for each sector. Exclude the Le Châble–Verbier village gondola.
@@ -906,7 +915,10 @@ Check the account coverage and resort IDs before a rollout. A candidate match do
 The reader checks the returned resort ID and report time. It rejects conflicting clocks and impossible totals.
 An open flag requires both working lifts and open terrain. Weekend schedules and missing reports stay unknown.
 The collector staggers three checks per resort per local day. It selects at most 24 partner requests per tick.
-The 307 candidates would use 921 scheduled requests per day before retries. The private journal limits attempts to 1,200 per rolling 24 hours.
+The 307 candidates would use 921 scheduled requests per day before retries.
+The collector reserves each attempt in the private journal before it sends the request.
+If the write fails or leaves one second or less, the collector defers the request.
+A saved reservation still counts. The limit stays at 1,200 attempts per rolling 24 hours across restarts.
 HTTP 401 or 403 suspends all partner paths. HTTP 429 delays the group. Check the [account limits](https://partner.docs.onthesnow.com/faqs) before activation.
 
 ### Regional operating reports
@@ -918,8 +930,10 @@ The counts describe the ski day. They do not establish live lift service.
 These sources cover Middlebury Snowbowl and McIntyre Ski Area and give 28 other areas a second source.
 Use the current association report unless a later regional report confirms a closure. Keep both poll results in the private journal.
 A verified change to a closed group, override or reopening schedule cancels the previous association opening.
+Use the bulletin time for a dated schedule. A planned opening date cannot establish the bulletin time.
+For an undated schedule, use the receipt time to block earlier reports. Leave the report time empty.
 Keep the status unknown until a source confirms skiing or closure. Keep any valid report time and explicit zero counts.
-An older bulletin, missing member or failed poll cannot cancel a current report.
+An older bulletin, invalid date, missing member or failed poll cannot cancel a current report.
 
 The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 areas. One malformed resort cannot invalidate a sibling report.
 
@@ -927,7 +941,8 @@ The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 a
   Match the member ID, name, open group and `resort.is_open`. The site uses these fields even when the legacy `resort_status` string says closed.
   Require a timestamp with an offset and positive lift and downhill trail counts. Omit a total if a trail category is incomplete.
 - [Ski Utah](https://www.skiutah.com/snowreport/) supplies 11 mapped areas. Check the dated resort card against the [print table](https://www.skiutah.com/snowreport/print).
-  Match the service ID, name, base and 24-hour snowfall. Require an open bulletin and positive lift and run counts.
+  Match the service ID, name, base and 24-hour snowfall. Check the timestamp and snow values for closures and countdowns too.
+  Require an open bulletin and positive lift and run counts to confirm skiing.
   Neither the print time nor the snow report time dates individual lifts. Keep Park City's separate Vail inventory.
 
 The [OnTheSnow reader](scripts/regional-reports.ts) checks 38 regional tables in 17 countries.
@@ -938,7 +953,8 @@ Together OnTheSnow and SNOLIO check 405 areas locally. The hosted job checks the
 - Match the country, region, resort ID and path. Reject duplicate entries. Never assign a group report to each member mountain.
 - For OnTheSnow, require an open report, a positive lift count and open downhill terrain.
   Use the run count first, then the reported distance. Use a positive share up to 100% only if both are missing.
-  Keep a reported zero. Never convert distance or a share to a run count.
+  Keep a reported zero. A distance above the total cannot confirm skiing, even if the total is zero.
+  Never convert distance or a share to a run count.
 - Accept an explicit closure only when no field reports open lifts or terrain. A closure can precede opening day.
   A weekend schedule, a planned date and zero open lifts alone cannot confirm a closure.
 - For [SNOLIO](https://snolio.ski/en/conditions/), require a factual report for the local day with actual rows.
@@ -1007,7 +1023,8 @@ For an even number of days, average the two middle times. Round the median up to
 Allow ten more minutes for publication.
 For an eligible operator, move the first check to the estimated time between 05:30 and 07:50. Keep at least 45 minutes before the second check.
 
-Check a regional page again only if the morning poll succeeded and still showed yesterday’s decision for an area without a current primary report.
+Consider a second regional check only after a successful morning poll.
+Retry only if the area lacks a current primary report and the regional page still shows yesterday’s decision.
 Wait at least one hour after the successful check. Without enough history, use the original 85-minute delay.
 With a learned time, wait until that time or 125 minutes after the first slot, whichever comes first. Stop after 150 minutes.
 Skip older reports and failed polls. Keep the limit of five regional pages per tick. The extra check does not extend report validity.
@@ -1161,6 +1178,8 @@ The command saves the result before it reports a gap.
 
 For the 30 benchmark resorts, the audit compares **every** sample with the last sample available at minute 23 of the hour.
 It skips the comparison if the hourly sample is missing or more than 15 minutes old at minute 23.
+For a lift on hold, the audit uses the latest hold time (`heldAt`). An older update for another lift cannot hide that hold.
+Older journals use the inventory time (`asOf`) when they lack a separate hold time.
 An hourly check can detect an interruption later. Neither schedule can detect a change that the source omitted.
 Compare slower feeds with earlier hourly records. Check incidents against dated operator bulletins before you change the schedule.
 
@@ -1170,7 +1189,8 @@ HTTP 401, HTTP 403 and recognized access-denial pages suspend the endpoint.
 For Open-Meteo and SNOTEL, the suspension also applies to other coordinates and dates on that endpoint.
 Check the source and its access rules before you clear a suspension.
 HTTP 429 or a `Retry-After` error delays the provider group. The collector keeps deferred requests due until the next permitted check.
-It does not repeat a successful Vail page to retry its companion page. A 304 response preserves the observation time.
+Vail Resorts and Fernie each supply two pages. The collector tracks each page separately and retries only the deferred request.
+A cached page cannot count as a successful poll. A 304 response preserves the observation time.
 The collector stores validated measurements and validators. It does not retain HTML responses.
 The [forecast limit](https://open-meteo.com/en/pricing) applies to [individual locations](https://github.com/open-meteo/open-meteo/issues/1295).
 Budget 250 locations per rolling minute, 5,000 per hour and 10,000 per day, including failed requests.
@@ -1180,7 +1200,8 @@ A scheduled cold start splits the 610 points across at least three ticks. A manu
 
 The local preview reads `.cache/ski-status/`. Use `VITE_SKI_CONDITIONS_LOCAL=0` to preview hosted reports.
 Use `npm run ski:status` before opening the personal map. The hosted collector excludes Red Lodge, OnTheSnow and Vail page data.
-Independent station measurements, other eligible providers and forecasts remain available.
+When the hosted reader removes a personal bulletin, it discards the bulletin's status, counts and snow summary.
+It keeps independent terrain and SNOTEL readings with their own sources and times. Other eligible providers and forecasts remain available.
 A Loveland daily report needs a dated heading and consistent lift, trail and acreage counts. It cannot time individual lifts.
 If all three open counts fall to zero, withdraw the previous skiing confirmation. Keep the status unknown until the operator confirms a closure.
 
@@ -1271,8 +1292,10 @@ The workflow can report both a poll failure and a failure to verify the publishe
 
 #### Forecast coverage checks
 
-The hosted verifier requires fresh forecasts for more than half of all 594 configured locations and more than half of the 413 base and pilot locations.
+The hosted verifier requires fresh forecasts for at least 298 of 594 configured locations.
+At least 207 of the 413 base and pilot locations must also have fresh forecasts.
 Missing locations count against coverage. Area estimates cannot replace missing base forecasts.
+Use `--catalog-scope` to check the candidate catalog revision and both thresholds on a temporary server.
 A separate check runs at minute 53 UTC. It warns after 90 minutes without publication.
 It fails when the manifest is more than three hours old or base forecast coverage falls below the required level.
 Run the same command from a monitor outside GitHub Actions to detect a missed schedule.
@@ -1284,7 +1307,10 @@ node --import tsx/esm projects/ski-status/scripts/verify-conditions.ts
 The collector saves immutable snapshots and a copy of the previous manifest before it replaces `manifest.json`.
 The collector uses the S3 entity tag (ETag) to check for a concurrent update. If the ETag changes, retry with the current manifest. [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
 
-Each snapshot file name contains its SHA-256 checksum. A visible tab checks the manifest each minute and on return to the foreground. The map downloads a compact lift overview. Resort details load named trails. The reader verifies each changed file and falls back to the full snapshot if the overview fails.
+Each snapshot file name contains its SHA-256 checksum.
+A visible tab checks the manifest each minute and on return to the foreground.
+The map downloads a compact lift overview. Resort details load named trails.
+The reader verifies each changed file. It loads the full snapshot if the overview fails.
 The app and collector accept up to 64 KiB for a manifest and 8 MiB for a snapshot.
 The collector reads one extra byte to detect a larger file. It requests that range from S3. [S3 byte ranges](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
 An invalid active manifest or snapshot stops a partial refresh. Restore the last verified files before you retry.
@@ -1299,7 +1325,9 @@ Each item in that list uses its latest timed observation across the two reports.
 `recentReports` counts reports with a known status for the current ski day. `reports` also counts earlier or unverified reports.
 `forecasts` counts records that the app can show at the time of collection.
 
-Older runs can have public entries under `history/YYYY-MM-DD/`. New scheduled runs store diagnostic files in the private journal. The active manifest records the successful publication.
+Only older runs can have public entries under `history/YYYY-MM-DD/`.
+Use the `ski-conditions-run` artifact for GitHub Actions diagnostics. The scheduled collector keeps its journal private.
+Use the active manifest to identify the last successful publication.
 
 #### AWS collector rollout
 
