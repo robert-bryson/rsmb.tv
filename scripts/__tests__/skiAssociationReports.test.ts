@@ -116,6 +116,36 @@ describe('state ski association reports', () => {
         await expect(fixture(schedule.replace('Reopen Saturday', 'Service unavailable')).read('killington')).rejects.toThrow();
     });
 
+    it('blocks an old regional opening after a reopening notice until a new dated report arrives', async () => {
+        const { store } = memoryStore();
+        const areaId = 'killington';
+        const schedule = card(areaId).replace(/<div class="item">[\s\S]+?<\/div><div class="pull_date">.*?<\/div>/,
+            '<p>Reopen Saturday</p></div>');
+        const run = async (html: string, reportedAt: string, time: number) => {
+            const { read } = fixture(html);
+            vi.setSystemTime(time);
+            const regional = { areaId, reportedAt, retrievedAt: new Date(time).toISOString(), status: 'limited' as const,
+                source: { name: 'OnTheSnow', url: 'https://example.org/', exportable: false } };
+            const result = await publishConditions(store, {
+                areas: [{ areaId }], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                fetchReport: () => read(areaId), reportProvider: () => ({ name: 'Ski Vermont', kind: 'association' }),
+                regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId }], collect: () => Promise.allSettled([regional]) }],
+                fetchForecasts: async () => [], now: () => time, warn: () => {},
+            });
+            return result.reports[0];
+        };
+        const early = '2026-12-16T11:40:00Z';
+        expect((await run(card(areaId), early, now)).status).toBe('limited');
+        expect(await run(schedule, early, now + 60_000)).toMatchObject({ source: { name: 'Ski Vermont' }, status: 'unknown' });
+        expect((await run(card(areaId), early, now + 120_000)).status).toBe('unknown');
+        expect(await run(schedule, '2026-12-16T15:32:00Z', now + 180_000)).toMatchObject({
+            source: { name: 'OnTheSnow' }, status: 'limited',
+        });
+        expect(await run(card(areaId, '2026-12-16 10:34:00'), early, now + 300_000)).toMatchObject({
+            source: { name: 'Ski Vermont' }, status: 'limited',
+        });
+    });
+
     it('selects a current association report, preserves the fallback and cannot pass the direct resort check', async () => {
         const areaId = 'killington';
         for (const [timestamp, status, expected] of [

@@ -690,6 +690,8 @@ A separate regional report can confirm skiing for the day. Winter Park and Deer 
 
 The other Report Pal feeds cover Big Sky, Brighton, Cypress Mountain, Jackson Hole, Loon, Sugarloaf, Sunday River, and the Summit at Snoqualmie.
 When the report supplies verified lift and trail times, the collector uses the earliest time among the feed and both inventories.
+Counts from these lists describe the named records. They can support limited skiing and individual lift updates.
+They cannot establish full opening or verify the resort's lift total without independent counts.
 The app shows the source and time for each dated lift and trail record.
 Snow keeps its measurement date when the feed updates after midnight. The app excludes Report Pal data from CSV export. [Report Pal syndication](https://resorts-interactive.com/reportpal) · [Big Sky conditions](https://www.bigskyresort.com/current-conditions) · [Jackson Hole report](https://www.jacksonhole.com/mountain-report)
 
@@ -733,6 +735,7 @@ On December 9, four Icecoast public feeds returned valid XML. Attitash and Killi
 - Store operating status with each report. Use open, limited, temporarily closed, season closed, or unknown. Store hours and planned opening dates when the operator publishes them.
 - Show open and total lifts, trails, and acres when the operator reports them. Calculate percentages from counts with the same scope and time.
 - Keep daily skiing and lift service separate. An open trail and a scheduled or held lift do not confirm skiing. Zero lifts alone cannot confirm closure.
+- Honor a catalog suspension for the current pass season even if a report claims skiing. Keep the area searchable and retain its independent weather and snow readings.
 - Show the lift observation time. To confirm current service, match the number of named lifts and the number open to the operator's totals. Each lift must have a known status and a time within the past hour on the local ski day.
 - Mark service as unverified if the inventory is incomplete. Keep earlier counts with their time. Mark an undated lift **age unknown** even if the daily bulletin is current.
 - Compare incoming counts with the previous report before you retain either report. Flag a change in the open count or the total at the same report time.
@@ -880,6 +883,7 @@ Compare seven complete days before drawing conclusions about a new provider.
 - [Montana Snowbowl](https://www.montanasnowbowl.com/trails-report/index.php) dates the lift and trail tables together.
   Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
 - For Great Glen and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
+  Keep Great Glen's local update time when supplied. Compare source times before accepting a delayed bulletin or its distances.
   A grooming update alone cannot confirm skiing. Only an explicit closure can confirm a season end.
   Keep the distances separate because the routes can overlap. The private audit and personal status command show the distances.
   The public v1 report includes the daily status. A date-only confirmation expires at local midnight.
@@ -940,6 +944,8 @@ Together OnTheSnow and SNOLIO check 405 areas locally. The hosted job checks the
 - For [SNOLIO](https://snolio.ski/en/conditions/), require a factual report for the local day with actual rows.
   Match the Tokyo date in both decision fields. [SNOLIO can publish the next day’s decision before midnight](https://snolio.ski/llms.txt).
   If only tomorrow’s decision is available, keep a valid report for today until its original expiry. Never move the check time forward.
+  Store the source check in `feedUpdatedAt` so an older check cannot supersede a newer decision with the same expiry.
+  Leave the operating and individual lift timestamps empty.
   Reject future check times, conflicting same-day decisions and impossible counts. Exclude estimates, forecasts and inferred status.
   Keep after-hours closures unknown. Omit missing or contradictory lift totals. A reported unit can cover several trails.
   Expire the report at local midnight or 12 hours after the source check, whichever comes first.

@@ -27,7 +27,7 @@ type ReportPalArea = {
 };
 
 const mammothArea: ReportPalArea = {
-    areaId: mammothBase.areaId, feedId: 525, feedName: 'Mammoth Mountain', units: 'USC',
+    ...resortIdentity(mammothBase.areaId), feedId: 525, units: 'USC',
     groups: ['Main Lodge', 'Canyon Lodge', 'Eagle Lodge'], snowLocation: 'Base', snowClock: 'report', clock: 'feed-only',
 };
 
@@ -168,9 +168,8 @@ function operatingStatus(root: Element, items: TerrainItem[], lifts: ReturnType<
     if (declared === 'closed') {
         return lifts.open === 0 && trails.open === 0 ? 'temporarily-closed' : 'unknown';
     }
-    if (lifts.open && trails.open) {
-        return lifts.open === lifts.total && trails.open === trails.total ? 'open' : 'limited';
-    }
+    // The XML lists named records, without independent totals for the whole mountain.
+    if (lifts.open && trails.open) return 'limited';
     if (declared === 'open' && items.some(item => item.kind === 'trail' && item.status === 'open')
         && items.some(item => item.kind === 'lift' && item.status === 'open')) return 'limited';
     return 'unknown';

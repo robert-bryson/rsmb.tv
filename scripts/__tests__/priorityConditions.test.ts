@@ -60,6 +60,13 @@ describe('priority resort reports', () => {
             'We are closed (12/14-12/32).',
             'If we are closed (12/14-12/17), tickets remain valid.',
             'We are closed (12/14-12/17) for night skiing only.',
+            'We are closed (12/14-12/17), for night skiing only.',
+            'We will be closed (12/14-12/17), if high winds persist.',
+            'We will be closed (12/14-12/17), reopening Wednesday.',
+            'We will be closed (12/14-12/17), reopening Friday if winds ease.',
+            'We will be closed (12/14-12/17). This applies to night skiing only.',
+            'We are closed (12/14-12/17). This closure is conditional on high winds.',
+            'Night skiing only. We are closed (12/14-12/17).',
             'We are closed Tuesday through Friday (12/14-12/17).',
         ]) expect(parse(notes(message)).status).toBe('unknown');
         expect(parse(notes('We are closed today due to high winds.').replaceAll('>0<', '>1<')).status).toBe('unknown');
@@ -68,6 +75,9 @@ describe('priority resort reports', () => {
     });
 
     it('keeps dated operations when the 49° North snow table is blank', () => {
+        expect(parse(html.replace('2"', '--').replace('reopening Friday', 'if high winds persist'))).toMatchObject({
+            status: 'unknown', lifts: { open: 0 }, trails: { open: 0 }, reportedAt: '2026-12-15T15:33:00.000Z',
+        });
         const row = parse(html.replace('2"', '--'));
         expect(row.status).toBe('temporarily-closed');
         expect(row.snowByLocation).toBeUndefined();

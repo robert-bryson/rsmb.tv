@@ -1,6 +1,6 @@
 import { forecastSnapshotSchema, isCurrentForecast, isSkiingStatus, reportAgeLabel, skiDayStatus,
     type BaseForecast, type ConditionsManifest, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
-import { hostedReport } from '../../../src/features/ski-status/hostedReport.ts';
+import { hostedReport } from '../../../shared/skiHostedReport.ts';
 import { forecastEpoch, type CollectorState, type Selection } from './collection-schedule.ts';
 import { resortEvidence, type TerrainPolls } from './conditions-diagnostics.ts';
 import { readSnapshot, retainReport } from './conditions-publication.ts';
@@ -62,7 +62,7 @@ export class TrialWindow {
                 target.disputedAt[id] = clock;
             }
             const nordic = state.nordic[areaId];
-            if (nordic && nordic.reportedOn === merged.reportedOn) target.nordic[areaId] = nordic;
+            if (nordic && nordic.reportedOn === merged.reportedOn && nordic.reportedAt === merged.reportedAt) target.nordic[areaId] = nordic;
             else delete target.nordic[areaId];
             recovered.push(areaId);
         }

@@ -1,19 +1,15 @@
 import { z } from 'zod';
-import { dailyStatus, isSkiingStatus, reportAgeLabel, skiDayStatus, statusLabels, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
+import { dailyStatus, datedDecision, isSkiingStatus, reportAgeLabel, skiDayStatus, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import type { AreaDiagnostics } from './conditions-diagnostics.ts';
 import { publishConditions } from './conditions-publication.ts';
-import type { ConditionsStore } from './conditions-store.ts';
+import { memoryStore } from './conditions-store.ts';
 import { providerFamily, sourceObservation, sourceProvenance } from './provider-dependency.ts';
 import type { Candidate } from './operator-candidates.ts';
 
 // Only daily selection inputs go into the private journal. Do not save provider
 // bodies, URLs, or private weather and terrain payloads for these replays.
-export const datedDecision = z.object({
-    status: z.enum(Object.keys(statusLabels) as (keyof typeof statusLabels)[]),
-    reportedAt: isoTime.optional(), reportedOn: z.iso.date().optional(), validThrough: isoTime.optional(),
-    freshHours: z.number().positive().max(168).optional(),
-});
+export { datedDecision };
 const summary = datedDecision.extend({ publisher: z.string(), adapter: z.string(), retrievedAt: isoTime });
 export const replayInputs = z.object({ primary: summary.optional(), regional: summary.optional() });
 type Inputs = z.infer<typeof replayInputs>;
@@ -45,18 +41,6 @@ export function captureDecisions(id: string, diagnostics: AreaDiagnostics | unde
             status: dailyStatus(row), retrievedAt, reportedAt, reportedOn, validThrough, freshHours };
     }
     return inputs;
-}
-
-function privateStore(): ConditionsStore {
-    const files = new Map<string, Buffer>();
-    return {
-        read: async key => {
-            const body = files.get(key);
-            return body && { body };
-        },
-        write: async (key, body) => { files.set(key, body); },
-        commit: async body => { files.set('manifest.json', body); },
-    };
 }
 
 function identity(id: string, record: RecordSummary) {
@@ -100,7 +84,7 @@ export async function replaySources(areaId: string, inputs: Inputs, at: number, 
             (!primary || skiDayStatus(report(primary), at) === 'unknown') && (change.pilot.status !== 'unknown' || withdraw);
         const selected = takePilot ? change.pilot : primary;
         if (!selected && !fallback) return { status: 'unknown' as const, family: undefined, origin: undefined };
-        const store = privateStore();
+        const { store } = memoryStore();
         const output = await publishConditions(store, {
             catalogRevision: '0'.repeat(64), privateHistory: true, hosted, now: () => at,
             areas: selected ? [{ ...selected, areaId }] : [],

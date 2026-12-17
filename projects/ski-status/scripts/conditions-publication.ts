@@ -1,15 +1,17 @@
 import { createHash } from 'node:crypto';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
+import { decisionFeedTime, decisionTime } from '../../../shared/skiReportOrigin.ts';
 import {
-    conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isStationOnlyReport,
-    matchesOperatingStatus, mergeResortReports, mergeSnowStations, reportAgeHours, reportSnapshotSchema, skiDayStatus, withSnowStation,
+    catalogReport, conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isStationOnlyReport,
+    matchesOperatingStatus, mergeResortReports, mergeSnowStations, reportAgeHours, reportAgeLabel, reportSnapshotSchema, skiDayStatus,
+    withSnowStation, withdrawsService,
     type BaseForecast, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, maxConditionsManifestBytes, maxConditionsSnapshotBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import {
     failureCode, forecastEvidence, resortEvidence, snowEvidence, terrainEvidence, type AreaDiagnostics, type NordicEvidence, type Poll, type TerrainPolls,
 } from './conditions-diagnostics.ts';
-import { hostedRows } from '../../../src/features/ski-status/hostedReport.ts';
+import { hostedRows } from '../../../shared/skiHostedReport.ts';
 import { forecastEpoch, pollSchedule, type CollectorState, type Selection } from './collection-schedule.ts';
 import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
 import { observationProvider, sourceObservation } from './provider-dependency.ts';
@@ -118,8 +120,8 @@ async function updateRows<T extends PilotArea, Row extends PilotArea>(
 }
 
 export function evidence(row: unknown) {
-    return JSON.stringify(row, (key, value: unknown) => {
-        if (key === 'retrievedAt' || key === 'feedUpdatedAt') return;
+    return JSON.stringify(row, function (this: Partial<ResortReport>, key, value: unknown) {
+        if (key === 'retrievedAt' || (key === 'feedUpdatedAt' && !decisionFeedTime(this))) return;
         if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
         // Parsed snapshots and provider objects can have different property orders.
         return Object.fromEntries(Object.entries(value).sort(([first], [second]) => first.localeCompare(second)));
@@ -130,16 +132,26 @@ export function retainObservation<T>(prior: T | undefined, next: T): T {
     return prior && prior !== next && evidence(prior) === evidence(next) ? prior : next;
 }
 
+// A validated schedule cancels earlier openings without supplying a report clock.
+function supersededBySchedule(schedule: ResortReport, other?: ResortReport) {
+    return !schedule.reportedAt && !schedule.reportedOn &&
+        (!other?.reportedAt || Date.parse(other.reportedAt) <= Date.parse(schedule.retrievedAt));
+}
+
 export function retainReport(prior: ResortReport | undefined, next: ResortReport | undefined, now: number,
     kind: ReportProvider['kind'], separateTerrain: boolean) {
     if (!prior || !next || prior === next) return { summary: next, row: next };
     // Association readers distinguish a validated non-operating group or
     // schedule from a missing or malformed member. The latter rejects the poll.
     if (kind === 'association' && prior.source.url === next.source.url) {
-        const older = prior.reportedAt && next.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt);
+        const older = next.reportedAt && (supersededBySchedule(prior, next) ||
+            (prior.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt)));
         const row = !older && Date.parse(next.retrievedAt) >= Date.parse(prior.retrievedAt)
             ? retainObservation(prior, next) : prior;
         return { summary: row, row };
+    }
+    if (prior.source.url === next.source.url && withdrawsService(prior) && !reportAgeLabel(prior, now) && snowBulletin(next)) {
+        return { summary: prior, row: prior };
     }
     const merged = mergeResortReports(prior, next, now);
     if (!separateTerrain) {
@@ -158,7 +170,9 @@ export function retainReport(prior: ResortReport | undefined, next: ResortReport
 // observations separate when replaying the previous snapshot through each collector.
 function regionalSummary(row: ResortReport): ResortReport {
     const { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, freshHours, status, lifts, trails } = row;
-    return { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, freshHours, status, lifts, trails };
+    const feedUpdatedAt = decisionFeedTime(row);
+    return { areaId, source, retrievedAt, reportedAt, reportedOn, validThrough, freshHours, status, lifts, trails,
+        ...feedUpdatedAt && { feedUpdatedAt } };
 }
 
 function independentObservations(row: ResortReport): ResortReport[] {
@@ -308,7 +322,7 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
     const sameCatalog = previous?.catalogRevision === catalogRevision;
     const replaced = selection && alignObservations(selection.state, baseHash, sameCatalog);
     const storedReports = oldReports?.data.reports ?? [];
-    const eligible = hosted ? hostedRows(storedReports) : storedReports;
+    const eligible: ResortReport[] = hosted ? hostedRows(storedReports) : storedReports;
     const observations = selection?.state.observations;
     const due = (provider: string, id: string) => !selection || selection.due(provider, id);
     // A newly configured operator may inherit a standalone station from an older snapshot.
@@ -465,12 +479,13 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         } else if (operations) {
             const data = nordic.get(area.areaId);
             const reportedOn = observation?.reportedOn;
+            const reportedAt = observation?.reportedAt;
             const cached = selection?.state.nordic[area.areaId];
             const accepted = data && poll === 'accepted' && reportedOn && reportedOn === incoming?.reportedOn &&
-                observation.status === incoming.status;
-            if (accepted && selection) selection.state.nordic[area.areaId] = { reportedOn, data };
+                reportedAt === incoming.reportedAt && observation.status === incoming.status;
+            if (accepted && selection) selection.state.nordic[area.areaId] = { reportedOn, reportedAt, data };
             details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt, cacheKey, selection?.state.disputedAt),
-                nordic: accepted ? data : cached?.reportedOn === reportedOn ? cached?.data : undefined };
+                nordic: accepted ? data : cached?.reportedOn === reportedOn && cached?.reportedAt === reportedAt ? cached?.data : undefined };
         }
         if (kind === 'resort' && poll) {
             resortReportPolls.attempted++;
@@ -486,7 +501,9 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             const cacheKey = `${regional.provider}/${areaId}`;
             const prior = observations?.[cacheKey] ?? (stored?.source.name === regional.provider ? regionalSummary(stored) : undefined);
             const next = incoming.get(areaId);
-            const older = prior?.reportedAt && next?.reportedAt && Date.parse(next.reportedAt) < Date.parse(prior.reportedAt);
+            const priorTime = decisionTime(prior);
+            const nextTime = decisionTime(next);
+            const older = priorTime && nextTime && Date.parse(nextTime) < Date.parse(priorTime);
             const keepToday = next?.nextDayOnly && skiDayStatus(prior, observedAt) !== 'unknown';
             const summary = next && !older && !keepToday ? retainObservation(prior, regionalSummary(next)) : prior;
             if (summary && observations) observations[cacheKey] = summary;
@@ -497,7 +514,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
                 retained: Boolean(summary && summary === prior), ...resortEvidence(summary, prior, next, observedAt, cacheKey, selection?.state.disputedAt),
                 ...next?.nextDayOnly && { reason: 'next-day bulletin' } };
             const direct = currentReportsByArea.get(areaId);
-            const directBulletin = direct && (direct.reportedAt || direct.reportedOn) &&
+            const schedule = direct && associationIds.has(areaId) && supersededBySchedule(direct, summary);
+            const directBulletin = direct && (direct.reportedAt || direct.reportedOn || schedule) &&
                 !isStationOnlyReport(direct) && !snowBulletin(direct);
             // Preserve an operator withdrawal. An association's earlier lift counts
             // must not hide a subsequent confirmed closure from a regional report.
@@ -552,8 +570,8 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         reportsByProvider.set(stationReports.provider, counts);
     }
     const merged = [...currentReportsByArea.values()];
-    const reportRows = (hosted ? hostedRows(merged) : merged)
-        .map(row => retainObservation(previousByArea.get(row.areaId), row))
+    const reportRows: ResortReport[] = (hosted ? hostedRows(merged) : merged)
+        .map(row => retainObservation(previousByArea.get(row.areaId), catalogReport(row)))
         .sort((a, b) => a.areaId.localeCompare(b.areaId));
     const run: ConditionsRun = {
         checkedAt: new Date(observedAt).toISOString(), byArea, reports: Object.fromEntries(reportsByProvider), resortReportPolls,

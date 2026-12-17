@@ -16,7 +16,7 @@ import { fetchStationBatch, snotelAreas } from '../../projects/ski-status/script
 import { RequestPolicy, requestState, quotaWait, revalidate } from '../../projects/ski-status/scripts/request-policy';
 import { trialSummary } from '../../projects/ski-status/scripts/monitor-trial';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { hostedReport } from '../../src/features/ski-status/hostedReport';
+import { hostedReport } from '../../shared/skiHostedReport';
 import { liftService, type ResortReport } from '../../src/features/ski-status/conditions';
 import { withConditionsResponse } from '../../projects/ski-status/scripts/conditions-http';
 
@@ -404,8 +404,9 @@ describe('independent sources', () => {
         const row: ResortReport = { ...report, source: { ...source, name: 'OnTheSnow' }, snowByLocation: [snow] };
         expect(hostedReport(row)).toMatchObject({ status: 'unknown', source: station, snowByLocation: [snow] });
         const nested = { ...report, baseCm: 75, snowByLocation: [{ ...snow, source: { ...source, name: 'Vail Resorts' } }] };
-        expect(hostedReport(nested)?.baseCm).toBeUndefined();
-        expect(hostedReport(nested)?.snowByLocation).toBeUndefined();
+        const filtered: ResortReport | undefined = hostedReport(nested);
+        expect(filtered?.baseCm).toBeUndefined();
+        expect(filtered?.snowByLocation).toBeUndefined();
         expect(hostedReport({ ...row, areaId: 'red-lodge-mountain' })).toBeUndefined();
     });
 });

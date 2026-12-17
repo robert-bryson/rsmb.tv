@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { collectTick } from '../../projects/ski-status/scripts/collection-run';
+import { syncConditions } from '../../projects/ski-status/scripts/sync-conditions';
 import { collectorState, selectWork, tickMs } from '../../projects/ski-status/scripts/collection-schedule';
 import { withConditionsResponse } from '../../projects/ski-status/scripts/conditions-http';
 import { memoryStore } from './skiCollectorFixtures';
@@ -289,19 +290,32 @@ describe('collector recovery across scheduled windows', () => {
         expect(send).not.toHaveBeenCalled();
     });
 
-    it('writes the CLI diagnostic artifact and workflow summary even when every report fails', async () => {
+    it.each(['failed', 'pending'])('reports a %s publication accurately in CLI diagnostics and the workflow summary', async outcome => {
         const { fetch } = fixture();
         const directory = await mkdtemp(join(tmpdir(), 'ski-command-'));
         const path = join(directory, 'diagnostics.json');
         const summary = join(directory, 'summary.md');
-        const original = process.argv;
         try {
-            process.argv = [...original.slice(0, 2), '--directory', directory, '--diagnostics', path];
+            const args = ['--directory', directory, '--diagnostics', path];
             vi.stubEnv('GITHUB_STEP_SUMMARY', summary);
             vi.spyOn(console, 'error').mockImplementation(() => {});
             vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+            if (outcome === 'pending') {
+                fetch.mockResolvedValueOnce(new Response('ok')).mockResolvedValueOnce(new Response(null, { status: 429 }));
+                await syncConditions([...args, '--tick']);
+                const output = JSON.parse(log.mock.calls.at(-1)![0]);
+                const diagnostic = JSON.parse(await readFile(path, 'utf8'));
+                for (const result of [output, diagnostic]) {
+                    expect(result.pending).toBe(true);
+                    expect(result.publishedAt).toBeUndefined();
+                }
+                expect(await readFile(summary, 'utf8')).toContain('Publication pending');
+                await expect(readFile(join(directory, 'manifest.json'))).rejects.toMatchObject({ code: 'ENOENT' });
+                return;
+            }
             fetch.mockRejectedValueOnce(Error('HTTP 503 private provider message'));
-            await expect(import('../../projects/ski-status/scripts/sync-conditions')).rejects.toThrow('No valid ski conditions');
+            await expect(syncConditions(args)).rejects.toThrow('No valid ski conditions');
             const output = await readFile(path, 'utf8');
             const diagnostic = JSON.parse(output);
             expect(diagnostic.publishedAt).toBeUndefined();
@@ -311,7 +325,6 @@ describe('collector recovery across scheduled windows', () => {
             expect(markdown).toContain('| sugarloaf | resort | HTTP 503 |');
             expect(output + markdown).not.toContain('private provider message');
         } finally {
-            process.argv = original;
             await rm(directory, { recursive: true, force: true });
         }
     });

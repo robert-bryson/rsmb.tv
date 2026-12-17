@@ -1,5 +1,5 @@
 import { skiConditionsDirectory } from '../../../shared/skiConditionsCache';
-import { hostedRows } from './hostedReport';
+import { hostedRows } from '../../../shared/skiHostedReport';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, reportSnapshotSchema,
     type ConditionsManifest, type ForecastSnapshot, type ReportSnapshot,
@@ -80,8 +80,8 @@ export async function loadConditionsFeed(previous: ConditionsFeed, signal: Abort
         loadReports(manifest.reports, previous.reports, updatedAt, signal, overview),
         loadSnapshot(manifest.forecasts, previous.forecasts, updatedAt, signal, forecastSnapshotSchema.parse),
     ]);
-    const reports = reportResult.status === 'fulfilled' ? reportResult.value : previous.reports;
-    const forecasts = forecastResult.status === 'fulfilled' ? forecastResult.value : previous.forecasts;
+    const reports = reportResult.status === 'fulfilled' && reportResult.value ? reportResult.value : previous.reports;
+    const forecasts = forecastResult.status === 'fulfilled' && forecastResult.value ? forecastResult.value : previous.forecasts;
     if (updatedAt === lastUpdate && reports === previous.reports && forecasts === previous.forecasts) return previous;
     return { manifest, reports, forecasts };
 }

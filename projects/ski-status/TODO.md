@@ -23,8 +23,9 @@ Use the [personal command](readme.md#pull-current-operating-reports) for a new c
 Check the [first visit](../../src/test/skiStatusPage.test.tsx) and [source rules](readme.md#report-and-forecast-rules) on each release candidate.
 Keep the [Red Lodge report](research/data-quality-log.md#batch-130--2026-12-15--red-lodge-report-access) in the personal collector.
 
-- [ ] **Confirm public reuse before launch.** Record any separate grants for storage and display of operator data.
-  Follow the [source and reuse rules](readme.md#report-and-forecast-rules). Omit any field without the required permission.
+- [x] **Confirm the scope of use.** On December 17 the owner confirmed personal use for SNOLIO and Report Pal.
+  Keep both feeds enabled for this project. Preserve the [source and export restrictions](readme.md#report-and-forecast-rules).
+  Revisit storage and display permissions before any broader distribution.
 
 Use fixed report fixtures for these [browser tests](../../tests/e2e/ski-status.spec.ts).
 

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchReportPalReport, mammothReport, reportPalAreas, reportPalReport } from '../../projects/ski-status/scripts/report-pal-source';
-import { liftService, mergeResortReports, skiDayStatus, skiDayStatusText, terrainStatusText } from '../../src/features/ski-status/conditions';
+import { liftService, mergeResortReports, recentLiftEvidence, skiDayStatus, skiDayStatusText, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-21T18:00:00.000Z';
 const xml = `<report name="Mammoth Mountain" units="USC" updated="2026-11-21T09:59:00-0800">
@@ -75,12 +75,28 @@ describe('Report Pal operations and observation dates', () => {
         expect(liftService({ ...hold, reportedAt: undefined, terrain: undefined }, now)).toBeUndefined();
     });
 
-    it('expires current lift service separately from skiing today', () => {
+    it('expires named lift updates separately from skiing today without verifying self-counted totals', () => {
         const time = '2026-11-21T15:05:00Z';
         const row = parse(today, time);
-        expect(liftService(row, Date.parse(time))?.recentOpen).toBe(1);
-        expect(liftService(row, Date.parse(retrievedAt))?.recentOpen).toBeUndefined();
+        expect(liftService(row, Date.parse(time))?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(row, Date.parse(time))?.open).toBe(1);
+        expect(recentLiftEvidence(row, Date.parse(retrievedAt))).toBeUndefined();
         expect(skiDayStatus(row, Date.parse(retrievedAt))).toBe('limited');
+    });
+
+    it('does not equate one chair and run across four Loon groups with full resort service', () => {
+        const loon = reportPalAreas.find(area => area.areaId === 'loon-mountain-resort')!;
+        const time = '2026-12-15T17:55:00Z';
+        const groups = loon.groups.map((name, i) => '<area name="' + name + '">' + (i ? '<lifts/><trails/>' :
+            '<lifts><lift name="Chair" status="Open"/></lifts><trails><trail name="Run" status="Open"/></trails>') + '</area>').join('');
+        const page = `<report name="Loon Mountain" units="USC" updated="${time}" liftsUpdated="${time}" trailsUpdated="${time}">
+            <operations resortStatus="Open"/><facilities><areas>${groups}</areas></facilities></report>`;
+        const row = reportPalReport(page, time, loon, 'America/New_York', 'https://example.org/loon');
+        const now = Date.parse(time);
+        expect(row.status).toBe('limited');
+        expect(skiDayStatus({ ...row, status: 'open' }, now)).toBe('limited');
+        expect(liftService(row, now)?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(row, now)).toMatchObject({ count: 1, open: 1 });
     });
 
     it('qualifies old and untimed lift rows even when the ski day is still current', () => {

@@ -328,40 +328,38 @@ function mountWashington(document: Document, timeZone: string): DatedObservation
     // state for the same name still invalidates the inventory.
     const rows = list ? selectAll(list, '.pgri-clist__row') : [];
     const unique = [...new Map(rows.map(row => [row.outerHTML, row])).values()];
-    const terrain = dispatchLifts(unique, lifts, reportedAt, {
-        name: '.pgri-clist__name', status: '.pgri-clist__pill',
-    });
-    // The resort includes a tubing carpet in its total. Never count it as ski service.
-    const tubing = terrain?.items.filter(row => /\btub(?:e|ing)\b/i.test(row.name) && row.status === 'open').length ?? 0;
-    const status = tubing && tubing === lifts?.open ? 'unknown' : winterStatus(lifts, trails);
+    const selectors = { name: '.pgri-clist__name', status: '.pgri-clist__pill' };
+    const terrain = dispatchLifts(unique, lifts, reportedAt, selectors);
+    // A pending chair can invalidate the inventory without invalidating the
+    // evidence that the only open lift in the dispatch is a tubing carpet.
+    const tubing = unique.filter(row => /\btub(?:e|ing)\b/i.test(clean(row.querySelector(selectors.name))) &&
+        /^open$/i.test(clean(row.querySelector(selectors.status)))).length;
+    const skiLifts = tubing && lifts?.open === tubing ? { open: 0 } : lifts;
+    const status = tubing && !terrain ? 'unknown' : winterStatus(skiLifts, trails);
     const snowLocation = 'Reported resort base';
-    return { reportedAt, observation: { status, lifts, trails, baseCm, snowLocation, terrain: tubing ? undefined : terrain,
+    return { reportedAt, observation: { status, lifts: skiLifts, trails, baseCm, snowLocation, terrain: tubing ? undefined : terrain,
         snowByLocation: baseCm === undefined ? undefined : [{ location: snowLocation, baseCm }] } };
 }
 
 function northStatus(notes: string, day: string, lifts: { open: number }, trails: { open: number }): ResortReport['status'] {
-    const closures = [...notes.matchAll(/\b(?:we (?:will be|are)|mountain (?:will be|is)) closed\b/gi)];
-    if (!closures.length) return winterStatus(lifts, trails);
-    if (closures.length !== 1 || /\b(?:open today|reopened|now open|we are open)\b/i.test(notes)) return 'unknown';
-
     // Only the operator's full-day wording can confirm a closure. A date beside
     // "closed for night skiing" or "closed for tubing" has a different scope.
-    const [closure] = closures;
-    if (!/(?:^|[.!?]\s+)(?:the )?$/i.test(notes.slice(0, closure.index))) return 'unknown';
-    const suffix = notes.slice(closure.index + closure[0].length);
-    const range = /^\s*(?:([a-z]+day) through ([a-z]+day)(?: this week)?\s*)?\(\s*(\d{1,2})\/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*\)(?=$|[,!.])/i.exec(suffix);
+    const closure = /\b(?:we (?:will be|are)|(?:the )?mountain (?:will be|is)) closed\b/i.exec(notes);
+    if (!closure) return winterStatus(lifts, trails);
+    if (closure.index !== 0) return 'unknown';
+    const suffix = notes.slice(closure[0].length);
+    const range = /^\s*(?:([a-z]+day) through ([a-z]+day)(?: this week)?\s*)?\(\s*(\d{1,2})\/(\d{1,2})\s*[-–]\s*(\d{1,2})\/(\d{1,2})\s*\)(?:, reopening ([a-z]+day))?[!.]?$/i.exec(suffix);
     if (!range) return 'unknown';
-    const [, startDay, endDay, startMonth, startDate, endMonth, endDate] = range;
+    const [, startDay, endDay, startMonth, startDate, endMonth, endDate, reopening] = range;
     const date = (month: string, date: string) => `${day.slice(0, 4)}-${month.padStart(2, '0')}-${date.padStart(2, '0')}`;
     const from = date(startMonth, startDate);
     const until = date(endMonth, endDate);
     const valid = (value: string) => Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
     if (!valid(from) || !valid(until) || from > until) return 'unknown';
-    if (startDay) {
-        const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' });
-        if (weekday.format(Date.parse(from)).toLowerCase() !== startDay.toLowerCase() ||
-            weekday.format(Date.parse(until)).toLowerCase() !== endDay.toLowerCase()) return 'unknown';
-    }
+    const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' });
+    if (startDay && (weekday.format(Date.parse(from)).toLowerCase() !== startDay.toLowerCase() ||
+        weekday.format(Date.parse(until)).toLowerCase() !== endDay.toLowerCase())) return 'unknown';
+    if (reopening && weekday.format(Date.parse(until) + 86_400_000).toLowerCase() !== reopening.toLowerCase()) return 'unknown';
     if (day < from || day > until) return winterStatus(lifts, trails);
     return lifts.open || trails.open ? 'unknown' : 'temporarily-closed';
 }
@@ -460,12 +458,16 @@ export function fourVallees(document: Document, zone: string, sector: string, pa
 }
 
 // Classic and skate distances can overlap. Never add them or count snowshoe paths.
-function greatGlen(document: Document): DatedObservation {
+function greatGlen(document: Document, timeZone: string, retrievedAt: string): DatedObservation {
     const title = only(selectAll(document, 'h1').filter(node => clean(node) === 'SNOW REPORT'));
-    const text = clean(title?.parentElement?.nextElementSibling?.querySelector('p'));
-    const date = /^(\w+) (\d{1,2}), (\d{4})$/.exec(text);
+    const header = title?.parentElement?.nextElementSibling;
+    const text = header && only(selectAll(header, 'p').map(clean).filter(line => /^\w+ \d{1,2}, \d{4}/.test(line)));
+    const date = text && /^(\w+ \d{1,2}, \d{4})(?: \((\d{1,2})(?::([0-5]\d))? ([ap]m)\))?$/i.exec(text);
     const block = only(selectAll(document, 'h3').filter(el => clean(el) === 'TRAILS STATUS'))?.closest('table');
     if (!date || !block) throw Error('Missing Great Glen report date or table');
+    const clock = date[2] && `${date[2]}:${date[3] ?? '00'} ${date[4]}`;
+    const stamp = localClock(`${date[1]} ${clock || '12:00 pm'}`, timeZone);
+    if (!stamp || (clock && Date.parse(stamp) > Date.parse(retrievedAt))) throw Error('Invalid Great Glen report time');
     const values = selectAll(block, 'td').map(clean);
     const value = (pattern: RegExp) => only(values.flatMap(row => pattern.exec(row)?.[1] ?? []));
     const openPercent = Number(value(/^Total Open (\d+)%$/));
@@ -475,9 +477,8 @@ function greatGlen(document: Document): DatedObservation {
     if (!grooming || ![openPercent, trackedKm, skateKm].every(Number.isFinite) || openPercent > 100) {
         throw Error('Invalid Great Glen trail report');
     }
-    const month = months.indexOf(date[1]) + 1;
     return {
-        reportedOn: `${date[3]}-${String(month).padStart(2, '0')}-${date[2].padStart(2, '0')}`,
+        reportedOn: localSkiDate(Date.parse(stamp), timeZone), reportedAt: clock ? stamp : undefined,
         nordic: { openPercent, trackedKm, skateKm, groomedLast24h: grooming.toLowerCase() === 'yes' },
         observation: { status: openPercent && (trackedKm || skateKm) ? 'limited' : 'unknown' },
     };
@@ -524,9 +525,9 @@ export function parseOperatorSnowReport(html: string, area: OperatorArea, timeZo
         const today = localSkiDate(Date.parse(retrievedAt), timeZone);
         const hasSnow = Boolean(observation.snowByLocation?.length);
         const hasOperations = parsed.nordic || observation.terrain || 'sector' in area || area.areaId === 'loveland-ski-area' ||
-            (area.areaId === '49-north-mountain-resort' && observation.status !== 'unknown');
+            area.areaId === '49-north-mountain-resort' || (area.areaId === 'mount-washington-alpine-resort' && observation.lifts && observation.trails);
         if (!reportedOn || reportedOn > today || !(hasSnow || hasOperations)) throw Error(`${area.name} omitted a dated snow report`);
-        const validThrough = !reportedAt && reportedOn === today
+        const validThrough = (!reportedAt || parsed.nordic) && reportedOn === today
             ? drivingLocalTime(`${today}T23:59:59`, timeZone)?.replace(/\.000Z$/, '.999Z') : undefined;
         const source = { name: area.name, url, exportable: false };
         const report = reportSnapshotSchema.parse({ version: 1, generatedAt: retrievedAt, reports: [{

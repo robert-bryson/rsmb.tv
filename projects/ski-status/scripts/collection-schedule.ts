@@ -3,7 +3,7 @@ import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { conditionsManifestSchema, reportSnapshotSchema, skiDayStatus } from '../../../src/features/ski-status/conditions.ts';
 import { tomorrowSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
-import { sha256 } from '../../../src/features/ski-status/schemas.ts';
+import { isoTime, sha256 } from '../../../src/features/ski-status/schemas.ts';
 import { deferredRequest, nordicEvidence, type AreaDiagnostics } from './conditions-diagnostics.ts';
 import { associationNames } from './association-reports.ts';
 import { partnerProvider, regionalAreas, regionalProvider } from './regional-reports.ts';
@@ -31,7 +31,7 @@ export const collectorState = z.object({
     scope: z.string().optional(),
     leaseUntil: z.number().optional(),
     slots: z.record(z.string(), z.string()).default({}),
-    nordic: z.record(z.string(), z.object({ reportedOn: z.iso.date(), data: nordicEvidence })).default({}),
+    nordic: z.record(z.string(), z.object({ reportedOn: z.iso.date(), reportedAt: isoTime.optional(), data: nordicEvidence })).default({}),
     mornings: z.record(z.string(), z.array(z.object({
         day: z.iso.date(), time: z.int().min(0).max(1439),
     })).max(8)).default({}),

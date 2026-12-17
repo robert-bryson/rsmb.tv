@@ -45,6 +45,30 @@ describe('Japan operating reports', () => {
         expect(second).toMatchObject({ status: 'fulfilled', value: { areaId: other.areaId, status: 'temporarily-closed' } });
     });
 
+    it('orders checks across snapshot reloads, including an unchanged decision with the same midnight expiry', async () => {
+        const { store } = memoryStore();
+        const at = (time: string) => '2026-12-16T' + time + ':00Z';
+        const closed = { ...day, overall: 'closed', open_lifts: 0, open_units: 0 };
+        const run = async (arrival: string, checked: string, decision: typeof day) => {
+            vi.setSystemTime(new Date(at(arrival)));
+            mock([{ ...row, fetched_at: at(checked), day_status: decision }]);
+            const result = await publishConditions(store, {
+                areas: [], forecastAreas: [], catalogRevision: 'a'.repeat(64), refreshForecasts: false,
+                fetchReport: vi.fn(), fetchForecasts: vi.fn(), warn: vi.fn(),
+                regionalReports: [{ provider: 'SNOLIO', areas: [target], collect: () => collectJapanReports([target]) }],
+            });
+            return result;
+        };
+        await run('07:20', '05:00', closed);
+        const latest = await run('07:30', '06:00', closed);
+        expect(latest.reports[0]).toMatchObject({ feedUpdatedAt: at('06:00'), status: 'temporarily-closed' });
+        expect(latest.reports[0].reportedAt).toBeUndefined();
+        expect((await run('07:40', '05:30', day)).reports).toEqual(latest.reports);
+        expect((await run('07:50', '07:00', day)).reports[0]).toMatchObject({ feedUpdatedAt: at('07:00'), status: 'limited' });
+        const corrected = await run('08:00', '07:00', { ...day, open_lifts: 3 });
+        expect(corrected.run.byArea[target.areaId].resort?.sameClockConflict).toBe(true);
+    });
+
     it('expires at midnight in Japan even if the upstream check is recent', async () => {
         mock([{ ...row, fetched_at: now }]);
         const [result] = await collectJapanReports([target]);
@@ -113,6 +137,7 @@ describe('Japan operating reports', () => {
     it('rejects missing, duplicate, future and impossible records', async () => {
         for (const rows of [[], [row, row], [{ ...row, fetched_at: '2026-12-16T05:30:00Z' }],
             [{ ...row, day_status: { ...day, date: '2026-12-18' } }], [{ ...row, day_status: { ...day, total_units: 1 } }],
+            [{ ...row, counted_open_lifts: 4, counted_lifts: 1 }],
             [{ ...row, day_status: { ...day, total_lifts: 1 } }], [{ ...row, day_status_next: day }]]) {
             mock(rows);
             expect((await collectJapanReports([target]))[0].status).toBe('rejected');

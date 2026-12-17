@@ -129,6 +129,32 @@ describe('regional ski reports', () => {
         }
     });
 
+    it('does not let a snow-only update expose a regional opening after the operator withdrew service', async () => {
+        const { store } = memoryStore();
+        const areaId = 'big-white-ski-resort';
+        const at = (time: string) => '2026-12-16T' + time + ':00Z';
+        const source = { name: 'Big White Ski Resort', url: 'https://example.org/white', exportable: false };
+        const regional: ResortReport = { areaId, source: { ...source, name: 'OnTheSnow', url: 'https://example.org/regional' },
+            reportedAt: at('16:30'), retrievedAt: at('16:45'), status: 'limited' };
+        const run = async (time: string, open?: number) => {
+            const stamp = at(time);
+            const direct: ResortReport = { areaId, source, reportedAt: stamp, retrievedAt: stamp,
+                status: open ? 'limited' : 'unknown', snowByLocation: [{ location: 'Alpine', baseCm: 50 }],
+                ...open !== undefined && { lifts: { open }, trails: { open } } };
+            const update = await publishConditions(store, {
+                areas: [direct], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                fetchReport: async () => direct, regionalReports: [{ provider: 'OnTheSnow', areas: [{ areaId }],
+                    collect: () => Promise.allSettled([regional]) }], fetchForecasts: vi.fn(), warn: vi.fn(), now: () => Date.parse(stamp),
+            });
+            return update.reports[0];
+        };
+        expect((await run('17:05', 2)).status).toBe('limited');
+        const correction = await run('18:05', 0);
+        expect(correction).toMatchObject({ source, status: 'unknown', lifts: { open: 0 } });
+        expect(await run('19:05')).toEqual(correction);
+        expect((await run('20:05', 1)).status).toBe('limited');
+    });
+
     it('keeps yesterday’s Castle Mountain snow date out of today’s regional status after a journal restart', async () => {
         const { store } = memoryStore();
         const areaId = 'castle-mountain-resort';

@@ -821,6 +821,27 @@ test('distinguishes report coverage from skiing and retains the selected mode in
     await expect(results(page).getByRole('listitem')).toHaveCount(2);
 });
 
+test('honors seasonal suspensions when a fresh report claims skiing', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    const now = '2026-12-17T16:30:00Z';
+    await page.clock.setFixedTime(new Date(now));
+    const areas = [['eagle-point', 'Eagle Point', 'UT'], ['snowstar', 'Snowstar', 'IL']];
+    await serveReports(page, now, areas.map(([areaId]) => ({
+        areaId, status: 'limited', reportedAt: now, retrievedAt: now, lifts: { open: 3 }, trails: { open: 12 },
+        source: { name: 'Ski Utah', url: 'https://example.test/conditions', exportable: false },
+    })));
+    for (const [, name, region] of areas) {
+        await page.goto(`${path}?view=results&status=today&region=region:US:${region}`);
+        await expect(page.getByText('No current operating reports are available for this search.')).toBeVisible();
+        await expect(page.getByText('0 reporting skiing today', { exact: true })).toBeVisible();
+        await expect(result(page, name)).toHaveCount(0);
+        await page.goto(`${path}?view=results&q=${encodeURIComponent(name)}`);
+        await expect(resultRow(page, name)).toContainText('2026/27');
+        await expect(resultRow(page, name)).not.toContainText('Limited today');
+    }
+});
+
 test('keeps the official Red Lodge link without displaying observations from an older feed', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);

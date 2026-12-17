@@ -203,6 +203,27 @@ describe('operator-specific downhill evidence', () => {
 });
 
 describe('Nordic evidence', () => {
+    it('accepts a Great Glen report with a valid local clock and keeps the daily deadline', () => {
+        const page = (time: string) => glen().replace('2026</p>', '2026 (' + time + ')</p>');
+        for (const [time, expected] of [['9 am', '14:00'], ['9:30 AM', '14:30']]) {
+            const row = operator(greatGlen, page(time));
+            expect(row).toMatchObject({ status: 'limited', reportedOn: '2026-12-16',
+                reportedAt: '2026-12-16T' + expected + ':00.000Z', validThrough: '2026-12-17T04:59:59.999Z' });
+        }
+        const withdrawal = operator(greatGlen, page('10 am').replace('50%', '0%'), '2026-12-16T15:30:00Z');
+        expect(mergeResortReports(withdrawal, operator(greatGlen, page('9 am')), Date.parse(retrievedAt))).toBe(withdrawal);
+        expect(operator(greatGlen, glen()).reportedAt).toBeUndefined();
+        expect(() => operator(greatGlen, page('9 am').replace('</p>', '</p><p>December 15, 2026</p>'))).toThrow();
+        for (const time of ['9 pm', '13 am', '9:70 am', '9 am tomorrow']) expect(() => operator(greatGlen, page(time))).toThrow();
+    });
+
+    it.each([[true, true], [false, true], [true, false]])('withdraws skiing on a zero percentage with clocks %s, %s', (first, second) => {
+        const page = (percent: number, timed: boolean) => glen(percent).replace('2026</p>', timed ? '2026 (9 am)</p>' : '2026</p>');
+        const earlier = operator(greatGlen, page(90, first));
+        const later = operator(greatGlen, page(0, second), '2026-12-16T16:00:00Z');
+        expect(mergeResortReports(earlier, later, Date.parse(later.retrievedAt))).toBe(later);
+    });
+
     it('separates grooming, open distances and explicit closures, including local midnight expiry', () => {
         expect(operator(greatGlen, glen(0)).status).toBe('unknown');
         expect(operator(greatGlen, glen(60, 0, 0)).status).toBe('unknown');
@@ -217,6 +238,21 @@ describe('Nordic evidence', () => {
         expect(skiDayStatus(row, Date.parse('2026-12-17T05:00:00Z'))).toBe('unknown');
         const next = operator(greatGlen, glen(0, 0, 0), '2026-12-16T16:00:00Z');
         expect(mergeResortReports(operator(greatGlen, glen()), next, Date.parse(next.retrievedAt)).status).toBe('unknown');
+    });
+
+    it('keeps the Nordic distances from the winning bulletin when an older time arrives late', async () => {
+        const { store } = memoryStore();
+        const state = collectorState.parse({});
+        const run = (hour: number, km: number, at: string) => publishConditions(store, {
+            areas: [{ areaId: greatGlen }], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+            selection: { state, due: () => true, forecast: () => false },
+            fetchReport: async () => operator(greatGlen, glen(50, km).replace('2026</p>', '2026 (' + hour + ' am)</p>'), at),
+            reportProvider: () => ({ kind: 'resort', name: 'Operator pages' }), fetchForecasts: async () => [],
+            now: () => Date.parse(at), warn: () => {},
+        });
+        await run(10, 8, '2026-12-16T15:30:00Z');
+        const behind = await run(9, 2, retrievedAt);
+        expect(behind.run.byArea[greatGlen].resort).toMatchObject({ retained: true, nordic: { trackedKm: 8 } });
     });
 
     it('keeps distances in private diagnostics on cached ticks without changing the public v1 snapshot', async () => {

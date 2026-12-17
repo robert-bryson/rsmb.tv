@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { liftService, reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { liftService, mergeResortReports, reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-09T21:10:00Z';
 const url = 'https://example.test/report';
@@ -39,8 +39,8 @@ describe('operator snow reports', () => {
             <span class="pgri-clist__pill">${status}</span></div>`;
         const open = lift('Eagle Quad', 'Open');
         const closed = lift('Sunrise Quad', 'Closed');
-        const read = (rows: string) => parseOperatorSnowReport(dispatch + '<div class="pgri-clist--lifts">' + rows +
-            '</div>', mountWashington, 'America/Vancouver', url, retrievedAt);
+        const read = (rows: string, time = '1:45 pm', at = retrievedAt) => parseOperatorSnowReport(
+            dispatch.replace('1:45 pm', time) + '<div class="pgri-clist--lifts">' + rows + '</div>', mountWashington, 'America/Vancouver', url, at);
         const row = read(open + closed);
         expect(row.terrain?.items[0]).toMatchObject({ name: 'Eagle Quad', status: 'open', updatedAt: row.reportedAt });
         expect(liftService(row, Date.parse(retrievedAt))?.recentOpen).toBe(1);
@@ -49,6 +49,23 @@ describe('operator snow reports', () => {
         expect(read(open + repeated + repeated).terrain?.items).toHaveLength(2);
         expect(read(open + repeated + lift('Boomerang Quad', 'Open')).terrain).toBeUndefined();
         expect(read(lift('Tube Carpet', 'Open') + closed).status).toBe('unknown');
+        const first = read(open + lift('Tube Carpet', 'Closed'), '1:45 pm', '2026-12-09T20:50:00Z');
+        for (const state of ['Closed', 'Pending']) {
+            const tubing = read(lift('Eagle Quad', state) + lift('Tube Carpet', 'Open'), '2:05 pm');
+            const now = Date.parse(retrievedAt);
+            const merged = mergeResortReports(first, tubing, now);
+            expect(skiDayStatus(merged, now)).toBe('unknown');
+            expect(merged.terrain).toBeUndefined();
+            expect(liftService(merged, now)?.recentOpen).toBeUndefined();
+        }
+        const mixed = (time: string, at: string, chair: string, carpet: string) => parseOperatorSnowReport(
+            dispatch.replace('1 / 2', '2 / 3').replace('1:45 pm', time) + '<div class="pgri-clist--lifts">' +
+            open + lift('Hawk', chair) + lift('Tube Carpet', carpet) + '</div>', mountWashington, 'America/Vancouver', url, at);
+        const current = mixed('2:05 pm', retrievedAt, 'Closed', 'Open');
+        const delayed = mixed('1:45 pm', '2026-12-09T21:12:00Z', 'Open', 'Closed');
+        const at = Date.parse(delayed.retrievedAt);
+        expect(mergeResortReports(current, delayed, at).terrain).toBeUndefined();
+        expect(liftService(mergeResortReports(delayed, current, at), at)?.recentOpen).toBeUndefined();
         expect(liftService(row, Date.parse(retrievedAt) + 36 * 60_000)?.recentOpen).toBeUndefined();
         for (const list of [open, open + lift('Eagle Quad', 'Closed'), open + lift('Hawk', 'Open'),
             open + lift('Hawk', 'Pending'), open + closed + lift('Hawk', 'Pending'), lift('Tube Carpet', 'Open') + closed]) {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { decisionTime } from '../../../shared/skiReportOrigin.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import {
     currentTerrainItem, isCurrentForecast, liftService, reportAgeLabel, skiDayStatus,
@@ -98,12 +99,15 @@ export function resortEvidence(report: ResortReport | undefined, prior: ResortRe
     const reason = freshness !== 'inconclusive' ? undefined : lifts?.scheduled && !lifts.open ? 'scheduled only'
         : lifts?.held && !lifts.open ? 'on hold' : report?.lifts?.open === 0 ? 'no confirmed lift service' : 'unverified operation';
     // Retention can hide a contradiction if we compare the published row with itself.
-    const correction = Boolean(incoming?.reportedAt && prior?.reportedAt && incoming.source.url === prior.source.url &&
-        Date.parse(incoming.reportedAt) === Date.parse(prior.reportedAt) &&
+    const incomingTime = decisionTime(incoming);
+    const previousTime = decisionTime(prior);
+    const correction = Boolean(incoming && prior && incomingTime && previousTime && incoming.source.url === prior.source.url &&
+        Date.parse(incomingTime) === Date.parse(previousTime) &&
         (incoming.status !== prior.status || (['lifts', 'trails', 'acres'] as const).some(field =>
             incoming[field]?.open !== prior[field]?.open || incoming[field]?.total !== prior[field]?.total)));
     // A cache hit, failed poll or identical replay cannot settle a disputed clock.
-    const clock = report?.reportedAt && Date.parse(report.reportedAt);
+    const time = decisionTime(report);
+    const clock = time && Date.parse(time);
     const sameClockConflict = correction || Boolean(typeof clock === 'number' && disputedAt?.[key] === clock &&
         prior?.source.url === report?.source.url);
     if (disputedAt && report) {

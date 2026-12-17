@@ -24,7 +24,6 @@ export function observationProvider({ areaId, source }: ResortReport) {
     if (origin.publisher === source.name) return origin.adapter;
     if (source.name === 'Dolomiti Superski / Open Data Hub') return 'Open Data Hub';
     if (areaId === 'castle-mountain-resort' && source.name === 'Castle Mountain Resort') return 'Operator pages';
-    if (areaId === 'mammoth-mountain' && source.name === 'Mammoth Mountain') return 'Report Pal';
     if (areaId === 'mt-norquay' && source.name === 'Mt. Norquay') return 'SkiBig3';
     return source.name;
 }

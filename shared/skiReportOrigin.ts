@@ -24,7 +24,20 @@ export const chamonixAreas = [
     { areaId: 'les-houches', sector: '81', name: 'Les Houches' },
 ] as const;
 
-const regional = new Set(['OnTheSnow', 'Mountain News', 'SNOLIO']);
+export const japanProvider = 'SNOLIO';
+const regional = new Set(['OnTheSnow', 'Mountain News', japanProvider]);
+
+// SNOLIO's source check orders daily decisions. Other feed clocks can advance
+// on a page edit alone. Neither kind of feed clock dates an individual lift.
+type ReportTime = { source?: { name: string }; reportedAt?: string; feedUpdatedAt?: string };
+export function decisionFeedTime(row?: ReportTime) {
+    return row?.source?.name === japanProvider ? row.feedUpdatedAt : undefined;
+}
+
+export function decisionTime(row?: ReportTime) {
+    return row?.reportedAt ?? decisionFeedTime(row);
+}
+
 const associations = new Map<string, string>();
 for (const [name, members] of Object.entries({
     'Ski Vermont': vermontMembers, 'Ski NH': newHampshireMembers, 'Ski Utah': utahMembers, 'Colorado Ski Country': coloradoMembers,
@@ -49,6 +62,7 @@ export const reportPalPublishers = {
     'cypress-mountain': 'Cypress Mountain',
     'jackson-hole-mountain-resort': 'Jackson Hole',
     'loon-mountain-resort': 'Loon Mountain',
+    'mammoth-mountain': 'Mammoth Mountain',
     'sugarloaf': 'Sugarloaf',
     'sunday-river': 'Sunday River',
     'the-summit-at-snoqualmie': 'Snoqualmie',

@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import seedReports from '../../../projects/ski-status/data/conditions/pilot-reports.json';
 import seedForecasts from '../../../projects/ski-status/data/conditions/pilot-forecasts.json';
 import operatorReports from '../../../projects/ski-status/data/conditions/operator-reports.json';
-import { forecastSnapshotSchema, mergeResortReports, reportSnapshotSchema } from './conditions';
+import { catalogReport, forecastSnapshotSchema, mergeResortReports, reportSnapshotSchema } from './conditions';
 import { loadConditionsFeed, type ConditionsFeed } from './conditions-feed';
 
 const minute = 60_000;
 const initialReports = reportSnapshotSchema.parse(seedReports);
 const initialForecasts = forecastSnapshotSchema.parse(seedForecasts);
-const reviewedReports = reportSnapshotSchema.parse(operatorReports).reports;
+const reviewedReports = reportSnapshotSchema.parse(operatorReports).reports.map(catalogReport);
 
 export function useSkiConditions(details = false) {
     const previous = useRef<ConditionsFeed>({});
@@ -65,7 +65,7 @@ export function useSkiConditions(details = false) {
         const latest = new Map(reviewedReports.map(report => [report.areaId, report]));
         for (const report of reportData.reports) {
             const previous = latest.get(report.areaId);
-            latest.set(report.areaId, previous ? mergeResortReports(previous, report, now) : report);
+            latest.set(report.areaId, catalogReport(previous ? mergeResortReports(previous, report, now) : report));
         }
         return latest;
     }, [reportData, now]);

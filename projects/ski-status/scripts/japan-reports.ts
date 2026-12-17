@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
+import { japanProvider } from '../../../shared/skiReportOrigin.ts';
 import { skiAreas } from '../../../src/features/ski-status/catalog.ts';
 import { reportSnapshotSchema, type ResortReport } from '../../../src/features/ski-status/conditions.ts';
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
@@ -10,7 +11,7 @@ import { ProviderResponseError } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 import { drivingLocalTime } from './driving-parsers.ts';
 
-export const japanProvider = 'SNOLIO';
+export { japanProvider };
 const zone = 'Asia/Tokyo';
 const country = new Set(skiAreas.filter(area => area.country === 'JP' && area.location.timeZone === zone).map(area => area.id));
 const resorts = new Set<string>();
@@ -33,7 +34,8 @@ const entry = z.object({
     fetched_at: isoTime, est_lifts: count, day_status: daily.nullish(), day_status_next: daily.nullish(), stale: z.boolean().optional(),
     after_hours: z.boolean().nullish(), counted_open_lifts: count.nullish(), counted_lifts: count.nullish(),
     derived: z.unknown().optional(), closure: z.unknown().optional(), postponed: z.unknown().optional(), failed: z.unknown().optional(),
-});
+}).refine(row => row.counted_open_lifts == null || row.counted_lifts == null || row.counted_open_lifts <= row.counted_lifts,
+    { path: ['counted_open_lifts'], message: 'Open lifts exceed counted lifts' });
 
 async function fetchTable() {
     return withConditionsResponse('https://live.snolio.ski/v1/status/all.json', { accept: 'application/json' }, async response => {
@@ -64,7 +66,7 @@ function reportFor({ areaId, id }: Target, { rows, retrievedAt, generatedAt }: A
     const matches = decisions.filter(day => day.date === today);
     if (matches.length > 1) throw new ProviderResponseError('inconsistent regional status');
     const day = matches[0];
-    const report: ResortReport = { areaId, status: 'unknown', retrievedAt,
+    const report: ResortReport = { areaId, status: 'unknown', retrievedAt, feedUpdatedAt: row.fetched_at,
         source: { name: japanProvider, url: `https://snolio.ski/en/resorts/${id}/`, exportable: false } };
     // The source check bounds the lifetime of a dated bulletin. It is never a lift observation.
     if (day?.basis === 'fact' && day.has_rows && !row.derived && !row.stale && !row.failed && !row.est_lifts &&

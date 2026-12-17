@@ -200,6 +200,25 @@ describe('ski-status client feed', () => {
         expect(read).toHaveBeenCalledTimes(1);
     });
 
+    it('keeps each verified snapshot when a newer manifest names only the other one', async () => {
+        const reports = reportFile(retrievedAt);
+        const forecasts = fixtureFile('forecasts', { version: 1, generatedAt: retrievedAt, forecasts: [forecast] });
+        files.set(reports.file, reports.body);
+        files.set(forecasts.file, forecasts.body);
+        files.set(manifestName, JSON.stringify(manifest({ updatedAt: retrievedAt, reports: reports.file, forecasts: forecasts.file })));
+        const initial = await loadConditionsFeed({}, signal);
+        expect(initial.reports).toBeDefined();
+        expect(initial.forecasts).toBeDefined();
+        for (const fields of [{ forecasts: forecasts.file }, { reports: reports.file }]) {
+            const next = manifest({ updatedAt: '2026-12-25T13:00:00Z', ...fields });
+            files.set(manifestName, JSON.stringify(next));
+            const result = await loadConditionsFeed(initial, signal);
+            expect(result.manifest).toEqual(next);
+            expect(result.reports).toBe(initial.reports);
+            expect(result.forecasts).toBe(initial.forecasts);
+        }
+    });
+
     it('keeps verified data during partial failure and accepts an explicit rollback without a reload', async () => {
         const firstFile = reportFile(retrievedAt);
         const nextTime = '2026-12-25T13:00:00Z';
@@ -411,6 +430,23 @@ describe('ski-status publication', () => {
         expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: report.reportedAt, status: 'limited', lifts: report.lifts });
         input.fetchReport.mockResolvedValueOnce({ ...partial, lifts: { open: 0, total: 4 } });
         expect((await publish(input)).reports[0]).toMatchObject({ reportedAt: later, status: 'unknown', lifts: { open: 0 } });
+    });
+
+    it.each([true, false])('keeps the original opening when only a total disappears (date only %s)', async dateOnly => {
+        const input = options();
+        input.areas = [{ areaId }];
+        const original = { ...report, trails: { open: 3, total: 5 }, ...dateOnly && {
+            reportedAt: undefined, reportedOn: '2026-12-25', validThrough: '2026-12-26T06:59:59Z',
+        } };
+        input.fetchReport.mockResolvedValueOnce(original);
+        await publish(input);
+        const later = '2026-12-25T12:15:00Z';
+        input.now = () => Date.parse(later);
+        const update = { ...original, status: 'unknown' as const, reportedAt: dateOnly ? undefined : later, retrievedAt: later };
+        input.fetchReport.mockResolvedValueOnce({ ...update, lifts: { open: 2 } });
+        expect((await publish(input)).reports[0]).toEqual(original);
+        input.fetchReport.mockResolvedValueOnce({ ...update, lifts: { open: 0 } });
+        expect((await publish(input)).reports[0]).toMatchObject({ status: 'unknown', retrievedAt: later, lifts: { open: 0 } });
     });
 
     it('records contradictory incoming counts even when the last confirmed report is retained', async () => {

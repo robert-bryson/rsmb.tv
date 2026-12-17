@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCache.ts';
-import { hostedReport } from '../../../src/features/ski-status/hostedReport.ts';
+import { hostedReport } from '../../../shared/skiHostedReport.ts';
 import { forecastCoverage, forecastScope } from './forecast-coverage.ts';
 import {
     conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, reportSnapshotSchema, skiDayStatus,
