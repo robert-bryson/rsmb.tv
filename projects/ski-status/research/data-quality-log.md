@@ -3854,3 +3854,819 @@ The official link and independent forecast remain available.
 Both local runs accepted all 20 enabled resort summaries.
 
 The [checkpoint](data-quality-log.jsonl) records the checks and local snapshot path. The NAS copy remains pending.
+
+## Batch 131 · 2026-12-17 · Resort map icons
+
+Reviewed Sunlight and the other 597 ski areas. The review covered map icons only and did not advance the acreage queue.
+Before this review, 187 icons used winter entrances, 225 used lower lift stations and 186 used terrain centers.
+The map now uses [separate building points](../data/resort-lodges.json) for 353 areas. The other 245 retain their previous coordinates.
+Driving directions, forecast points and the view for **Show runs and lifts** keep their existing sources.
+
+| Location | Moved | Retained | Total |
+| --- | ---: | ---: | ---: |
+| Day lodge or trail center | 272 | 42 | 314 |
+| Public skier services | 81 | 69 | 150 |
+| Building unconfirmed | 0 | 134 | 134 |
+| All areas | 353 | 245 | 598 |
+
+We compared visitor records and operator maps with mapped buildings, ticket offices and lift stations.
+For areas with multiple bases, we used the skiing day base supported by the visitor records or the main public services building.
+The visitor panel identifies 44 approximate building matches, including 37 lodges and 7 skier service buildings.
+These matches use the layout of the ski base where the building has no mapped name.
+The [checkpoint](data-quality-log.jsonl) records individual sources and the next check for each unresolved area.
+
+### Unconfirmed building locations
+
+The current icon stays at the previous winter entrance for 34 areas, lift base for 41 and terrain center for 59.
+Some operators serve several bases or offer trailhead access with no single day lodge.
+
+| Resort | Map icon | Follow-up |
+| --- | --- | --- |
+| Baqueira Beret | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Grandvalira | Kept terrain center | Confirm a primary winter base among the connected sectors. |
+| Steamboat Ski Resort | Kept winter entrance | Verify the building for Steamboat Square on a labeled base map. |
+| Les 7 Laux | Kept lift base | Verify the building for Prapoutel on a labeled base map. |
+| SilverStar Mountain Resort | Kept winter entrance | Verify the building for SilverStar Village on a labeled base map. |
+| Silverton Mountain | Kept winter entrance | Check for a surveyed point for the winter base tent. |
+| Lost Trail | Kept winter entrance | Verify the building for Lost Trail base lodge on a labeled base map. |
+| Valle Nevado | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Tamarack Resort | Kept winter entrance | Verify the building for The Village at Tamarack on a labeled base map. |
+| Silver Mountain Resort | Kept terrain center | Locate Mountain House separately from the top gondola station. |
+| Wolf Creek Ski Area | Kept lift base | Distinguish Wolf Creek Lodge from the other buildings beside the Nova lift. |
+| Kronplatz / Plan de Corones | Kept lift base | Verify the primary public skier building at Riscone or another main winter base. |
+| Obertauern | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Falls Creek | Kept lift base | Verify the building for Accommodation Transfer Terminal on a labeled base map. |
+| Pebble Creek Ski Area | Kept lift base | Find an operator building pin or a georeferenced winter base map. |
+| Aspen Highlands | Kept terrain center | Verify the building for Aspen Highlands Base Village on a labeled base map. |
+| Méribel | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Zillertal Arena | Kept lift base | Confirm a primary winter base among the connected sectors. |
+| Megève Ski Area | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Cortina d’Ampezzo | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Bad Kleinkirchheim | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Val Thorens | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Eagle Point | Kept lift base | Check the operating day lodge and the updated base plan after the fire at Canyonside. |
+| Mount Bohemia | Kept terrain center | Verify the building for Basecamp at Mount Bohemia on a labeled base map. |
+| Sundance Mountain Resort | Kept lift base | Match the Mountain Camp Day Lodge to the buildings by parking lots C and D. |
+| Baldy Mountain Resort | Kept terrain center | Verify the building for Baldy Day Lodge on a labeled base map. |
+| Ski Land | Kept terrain center | Locate Fairbanks Cancer Care Lodge separately from the nearby guest house. |
+| Rusutsu Resort | Kept lift base | Verify the building for Highland Lodge on a labeled base map. |
+| St. Moritz – Corviglia | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Antelope Butte | Kept terrain center | Verify the building for Antelope Butte base lodge on a labeled base map. |
+| Pila | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Arabba / Marmolada | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Oppdal | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Civetta | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Blue Mountain Resort | Kept winter entrance | Verify the building for Village Base on a labeled base map. |
+| Loup Loup Ski Bowl | Kept winter entrance | Verify the building for Wolf Den Day Lodge on a labeled base map. |
+| Whitecap Mountains Resort | Kept lift base | Verify the building for Whitecap Mountains base lodge on a labeled base map. |
+| Maiko Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Snowshoe Mountain | Kept winter entrance | Verify the building for Shavers Center on a labeled base map. |
+| Tazawako | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Muica Snow Resort | Kept lift base | Verify the building for Day Ski Center on a labeled base map. |
+| Snow Summit | Kept winter entrance | Verify the building for Snow Summit Base Lodge on a labeled base map. |
+| Sipapu Ski & Summer Resort | Kept winter entrance | Find an operator building pin or a georeferenced winter base map. |
+| Asessippi Ski Area & Resort | Kept terrain center | Verify the building for Day Lodge on a labeled base map. |
+| Bear Mountain | Kept winter entrance | Verify the building for Bear Mountain main lodge on a labeled base map. |
+| Snow Resort The Cupid of Romance | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Pizol | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Elk Mountain | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Monte Bondone | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Mont Rigaud | Kept winter entrance | Verify the building for Mont Rigaud main base on a labeled base map. |
+| Catamount Mountain Resort | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Onikoube Ski Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Snow Ridge | Kept terrain center | Verify which building contains the main Snow Ridge day lodge. |
+| WhitePIA Takasu | Kept lift base | Find an operator building pin or a georeferenced winter base map. |
+| Hodaigi Mountain Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Washigatake Ski Resort | Kept lift base | Find an operator building pin or a georeferenced winter base map. |
+| Mt. Brighton | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Tenney Mountain | Kept lift base | Find an operator building pin or a georeferenced winter base map. |
+| Wintergreen Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Camp 10 Ski Area | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Crystal Mountain | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| White Resort Hakuba Sanosaka | Kept winter entrance | Find an operator building pin or a georeferenced winter base map. |
+| Cazenovia Ski Club | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Bear Creek | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Schuss Mountain at Shanty Creek | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Norway Mountain | Kept terrain center | Verify the building for Norway Mountain visitor day facilities on a labeled base map. |
+| Treetops Resort | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Cupid Valley | Kept winter entrance | Verify the building for Center House on a labeled base map. |
+| Hirugano Kogen Ski Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Maple Ski Ridge | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Powder Ridge | Kept lift base | Verify the building for Powder Ridge Lodge on a labeled base map. |
+| Chestnut Mountain Resort | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Cataloochee Ski Area | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Hurricane Ridge | Kept terrain center | Check the replacement visitor facilities after the Hurricane Ridge lodge fire. |
+| Veterans Memorial Recreation Area | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Ninox Snow Park | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Pine Mountain | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Smokey Mountain Ski Club | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Winter4Kids | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Ski Saint-Bruno | Kept lift base | Verify the building for Chalet principal on a labeled base map. |
+| Skaneateles Ski Club | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Bryce Resort | Kept lift base | Match the primary visitor building to an operator base map or a published location. |
+| Hockley Valley Resort | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Paul Bunyan Ski Hill | Kept lift base | Verify the building for Paul Bunyan Ski Hill Lodge on a labeled base map. |
+| Skeetawk | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Sunburst Ski Area | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Snowstar | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Mt. Pisgah | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Phoenix Mountain | Kept winter entrance | Verify the building for Phoenix Mountain day lodge on a labeled base map. |
+| Nutt Hill | Kept terrain center | Verify the building for Nutt Hill Chalet on a labeled base map. |
+| Bear Basin Nordic Center | Kept winter entrance | Verify the building for Bear Basin warming hut on a labeled base map. |
+| Bethel Village Trails | Kept winter entrance | Verify the building for Bethel Village Winter Trail Center on a labeled base map. |
+| Björkliden | Kept winter entrance | Verify the building for Kåppasliften ski-pass centre on a labeled base map. |
+| Black Jack Cross Country Ski Club | Kept winter entrance | Verify the building for Main Day Lodge on a labeled base map. |
+| Bosques de Monterreal | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Catamount Outdoor Family Center | Kept winter entrance | Verify the building for The Hub on a labeled base map. |
+| Chapleau Ski Club Nordic Trails | Kept terrain center | Verify the building for Chapleau Ski Club chalet on a labeled base map. |
+| CMH Purcell | Kept terrain center | Confirm the operator’s winter check-in building. |
+| Dutch Hill Recreation Area | Kept terrain center | Match the primary visitor building to an operator base map or a published location. |
+| Franconia Village XC Ski Area | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Innsbruck Region | Kept lift base | Confirm the main visitor building among the valley stations. |
+| Island Lake Catskiing | Kept terrain center | Confirm the operator’s winter check-in building. |
+| Jackson XC | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Kenora Nordic & Biathlon Club | Kept winter entrance | Find an operator building pin or a georeferenced winter base map. |
+| Müsella – La Punt | Kept winter entrance | Verify the building for Müsella ski-lift ticket office on a labeled base map. |
+| Malá Úpa | Kept winter entrance | Verify the building for Pomezky ski-lift ticket office on a labeled base map. |
+| Maloja | Kept winter entrance | Verify the building for Bistrò Pony on a labeled base map. |
+| Maplelag Resort | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Mike Wiegele Helicopter Skiing | Kept terrain center | Confirm the operator’s winter check-in building. |
+| Nelson Nordic Ski Club | Kept winter entrance | Verify the building for Apex Day Lodge on a labeled base map. |
+| North Cascade Heli | Kept terrain center | Confirm the operator’s winter check-in building. |
+| Oak Hill Outdoor Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Osceola Tug Hill XC Ski Center | Kept terrain center | Locate the lodge at 1486 Osceola Road. The nearby ski center has a different address. |
+| Paul Smith's College Visitor Interpretive Center | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Plain Valley Ski Trails | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Pontedilegno-Tonale | Kept winter entrance | Verify the building for Piazzale Cida ski and ticket office on a labeled base map. |
+| Languard – Pontresina | Kept winter entrance | Verify the building for Languard ski-lift base on a labeled base map. |
+| Quarry Road Trails | Kept winter entrance | Verify the building for Welcome Center Yurt on a labeled base map. |
+| Rangeley Lakes Trail Center | Kept terrain center | Find an operator building pin or a georeferenced winter base map. |
+| Rikert Nordic Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Bügls – S-chanf | Kept terrain center | Confirm the main visitor building among the valley stations. |
+| Survih – Samedan | Kept winter entrance | Verify the building for Survih ski area base on a labeled base map. |
+| Scotts Cobble Nordic Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Sleepy Hollow | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Snowriver Mountain Resort – Black River Basin | Kept winter entrance | Verify the building for Black River Chalet on a labeled base map. |
+| Steamboat Ski Touring Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Stöten i Sälen | Kept winter entrance | Verify the building for Stötentorget and Stöten Ski Hotel on a labeled base map. |
+| Trapp Family Lodge | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Turpin Meadow Ranch | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Verbier | Kept winter entrance | Verify the building for Médran gondola and ticket office on a labeled base map. |
+| Veysonnaz | Kept winter entrance | Verify the building for Veysonnaz gondola and ticket office on a labeled base map. |
+| White Pine Touring Nordic Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Woodstock Nordic Center | Kept terrain center | Locate the winter trail center or confirm a trailhead without a lodge. |
+| Zuoz / Pizzet | Kept winter entrance | Verify the building for Chastlatsch public valley station on a labeled base map. |
+
+### Updated resort icons
+
+| Resort | Map icon | Follow-up |
+| --- | --- | --- |
+| La Thuile – Espace San Bernardo | Moved to Les Suches gondola base (approximate) | Confirm the footprint label |
+| Park City Mountain | Moved to Legacy Lodge | — |
+| Palisades Tahoe | Moved to Olympic House | — |
+| Big Sky Resort | Moved to Snowcrest Lodge | — |
+| Vail Mountain | Moved to Mountain Plaza at Gondola One | — |
+| Powder Mountain | Moved to Timberline Lodge | — |
+| Heavenly Mountain Resort | Moved to Heavenly California Lodge | — |
+| Deer Valley Resort | Moved to Snow Park Lodge | — |
+| Corralco Resort de Montaña | Moved to Lodge Zorro con Botas | — |
+| Mt. Bachelor | Moved to West Village Lodge | — |
+| Lake Louise Ski Resort | Moved to Lake Louise Main Lodge | — |
+| RED Mountain Resort | Moved to RED Mountain Base Lodge | — |
+| Castle Mountain Resort | Moved to Castle Day Lodge (approximate) | Confirm the footprint label |
+| Mammoth Mountain | Moved to Main Lodge | — |
+| Banff Sunshine Village | Moved to Creekside Lodge | — |
+| Snowmass | Moved to Snowmass Base Village ticket office | — |
+| Whitewater Mountain Resort | Moved to Whitewater main day lodge | — |
+| Northstar California Resort | Moved to Village at Northstar, Village Overlook | — |
+| Keystone Resort | Moved to River Run Guest Services | — |
+| Revelstoke Mountain Resort | Moved to Revelstoke Village guest services | — |
+| Winter Park Resort | Moved to Balcony House | — |
+| Perisher | Moved to Perisher Centre | — |
+| Snowbasin Resort | Moved to Earl's Lodge | — |
+| Whitefish Mountain Resort | Moved to Base Lodge | — |
+| Panorama Mountain Resort | Moved to Great Hall at Ski Tip Lodge | — |
+| Breckenridge Ski Resort | Moved to Peak 8 base, Ski Hill Grill | — |
+| Schweitzer Mountain Resort | Moved to Lakeview Lodge | — |
+| Alta Ski Area | Moved to Albion Day Lodge | — |
+| Grand Targhee Resort | Moved to Rendezvous Lodge | — |
+| Bogus Basin | Moved to J. R. Simplot Lodge | — |
+| Crystal Mountain | Moved to Mountain Commons Lodge | — |
+| Copper Mountain | Moved to Center Village main ticket office | — |
+| Sun Valley – Bald Mountain | Moved to River Run Day Lodge | — |
+| Snowbird | Moved to Snowbird Center | — |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Moved to Schattberg X-press valley station | — |
+| 49° North Mountain Resort | Moved to Calispel Creek Lodge | — |
+| Kirkwood Mountain Resort | Moved to Red Cliffs Lodge | — |
+| Mt. Hood Meadows | Moved to Main Lodge, South Lodge | — |
+| Telluride Ski Resort | Moved to Heritage Plaza ticket office | — |
+| Beaver Creek Resort | Moved to Powder 8 Kitchen & Tap | — |
+| Bridger Bowl | Moved to Jim Bridger Lodge | — |
+| Glenshee Ski Centre | Moved to Glenshee ticket office | — |
+| Mission Ridge Ski & Board Resort | Moved to Hampton Lodge | — |
+| Montana Snowbowl | Moved to Last Run Inn | — |
+| Niseko United | Moved to Grand Hirafu .Base | — |
+| Sierra-at-Tahoe Ski Resort | Moved to Base Lodge | — |
+| Brundage Mountain Resort | Moved to Brundage Mountain Adventure Center | — |
+| Loveland Ski Area | Moved to Loveland Basin Day Lodge | — |
+| Pal Arinsal | Moved to La Caubella | — |
+| Mt. Spokane Ski & Snowboard Park | Moved to Lodge #2 | — |
+| Timberline Lodge Ski Area | Moved to Wy’East Day Lodge | — |
+| Purgatory Resort | Moved to Village Center | — |
+| Red Lodge Mountain | Moved to Main Lodge (approximate) | Confirm the footprint label |
+| Alyeska Resort | Moved to Day Lodge | — |
+| Powderhorn Mountain Resort | Moved to Base Lodge | — |
+| Crested Butte Mountain Resort | Moved to Treasury Center | — |
+| Killington Resort | Moved to K-1 Lodge | — |
+| Great Divide Ski Area | Moved to Base Lodge (approximate) | Confirm the footprint label |
+| June Mountain | Moved to June Meadows Chalet | — |
+| Arapahoe Basin | Moved to Arapahoe Basin Base Lodge | — |
+| Kitzbühel | Moved to Hahnenkammbahn valley station | — |
+| White Pass Ski Area | Moved to White Pass Day Lodge | — |
+| Sugarloaf | Moved to Sugarloaf Base Lodge | — |
+| Taos Ski Valley | Moved to Lake Fork Ticket Office | — |
+| Ischgl / Samnaun | Moved to Silvrettabahn valley station | — |
+| Homewood Mountain Resort | Moved to The North Lodge | — |
+| Mt. Rose Ski Tahoe | Moved to Mt. Rose Main Lodge | — |
+| Solitude Mountain Resort | Moved to Moonbeam Lodge | — |
+| Thredbo | Moved to Friday Flat Ski Centre | — |
+| The Summit at Snoqualmie | Moved to Summit West Base Lodge | — |
+| Soldier Mountain Ski Area | Moved to Base Lodge (approximate) | Confirm the footprint label |
+| Monarch Mountain | Moved to Monarch Lodge | — |
+| Stevens Pass | Moved to Granite Peaks Lodge | — |
+| Apex Mountain Resort | Moved to Apex Mountain ticket office | — |
+| The Remarkables | Moved to The Remarkables Base | — |
+| Ordino Arcalís | Moved to L’Hortell base | — |
+| Sölden | Moved to Giggijochbahn valley station | — |
+| Brighton Resort | Moved to Brighton Center | — |
+| Courchevel | Moved to La Croisette | — |
+| Lookout Pass Ski & Recreation Area | Moved to Historic Lodge (approximate) | Confirm the footprint label |
+| Lutsen Mountains | Moved to Scandinavian Chalet | — |
+| Mt. Baker Ski Area | Moved to White Salmon Day Lodge | — |
+| Shiga Kogen Mountain Resort | Moved to Shiga Kogen Yama no Eki | — |
+| Mt. Hood Skibowl | Moved to Starlight Lodge | — |
+| Powder King Mountain Resort | Moved to Powder King base | — |
+| Aspen Mountain | Moved to Silver Queen Gondola Plaza (approximate) | Confirm the footprint label |
+| Mt Hutt | Moved to Mt Hutt Base Lodge | — |
+| Sunday River | Moved to South Ridge Base Lodge | — |
+| Dodge Ridge | Moved to Creekside Lodge | — |
+| Beaver Mountain | Moved to Beaver Mountain Lodge | — |
+| Alpental | Moved to Alpental Lodge | — |
+| China Peak | Moved to Day Lodge | — |
+| Hoodoo Ski Area | Moved to Hoodoo lodge | — |
+| Hotham Alpine Resort | Moved to Hotham Central | — |
+| Silvretta Montafon | Moved to Silvretta Park, Valisera Bahn | — |
+| Arizona Snowbowl | Moved to Hart Prairie Lodge | — |
+| Tremblant | Moved to Chalet des Voyageurs | — |
+| Zao Onsen Ski Resort | Moved to Zao Ropeway Sanroku Station | — |
+| Ski Apache | Moved to Ski Apache main lodge (approximate) | Confirm the footprint label |
+| Mt Buller | Moved to Buller Sports Central and lift ticket office | — |
+| Sunlight Mountain Resort | Moved to Sunlight main lodge | — |
+| Kitzsteinhorn / Maiskogel | Moved to Kaprun Center | — |
+| Beidahu Ski Resort | Moved to Beidahu visitor center | — |
+| Hudson Bay Mountain | Moved to Panorama Lodge | — |
+| APPI Resort | Moved to APPI Resort Center | — |
+| Coronet Peak | Moved to Coronet Peak Base Building (approximate) | Confirm the footprint label |
+| Eldora Mountain Resort | Moved to Indian Peaks Lodge | — |
+| Stratton Mountain Resort | Moved to Main Base Lodge | — |
+| Hintertux Glacier | Moved to Hintertux glacier valley station | — |
+| Okemo Mountain Resort | Moved to Clock Tower Base Lodge | — |
+| Ski Santa Fe | Moved to La Casa Lodge | — |
+| Hochfügen-Hochzillertal | Moved to Kaltenbach valley station | — |
+| Brian Head Resort | Moved to Navajo Lodge | — |
+| Eaglecrest Ski Area | Moved to Fish Creek Lodge | — |
+| Showdown Montana | Moved to Showdown main lodge | — |
+| Mt. Shasta Ski Park | Moved to Panther Creek Lodge | — |
+| Angel Fire Resort | Moved to Village Haus | — |
+| Mount Snow | Moved to Main Base Lodge | — |
+| Black Mountain of Maine | Moved to Black Mountain Ski Lodge | — |
+| Cypress Mountain | Moved to Cypress Creek Lodge | — |
+| Terry Peak | Moved to Stewart Lodge | — |
+| Lake Songhua Resort | Moved to West sector visitor center | — |
+| Sugarbush Resort | Moved to Gate House Lodge | — |
+| Willamette Pass | Moved to Willamette Pass Lodge (approximate) | Confirm the footprint label |
+| Mont-Sainte-Anne | Moved to Chalet Principal | — |
+| Hakuba Happo-One | Moved to Adam Gondola base and ticket center | — |
+| Arai Mountain Resort | Moved to Village Station (approximate) | Confirm the footprint label |
+| Arctic Valley | Moved to Alpenglow Lodge | — |
+| Donner Ski Ranch | Moved to Donner Day Lodge | — |
+| Pomerelle Mountain Resort | Moved to Base Lodge | — |
+| Snow King Mountain | Moved to Rafferty Center | — |
+| Glencoe Mountain Resort | Moved to White Corries Cafe | — |
+| Stowe Mountain Resort | Moved to Mansfield Base Lodge | — |
+| Tsugaike Mountain Resort | Moved to Tsugaike Kogen General Center | — |
+| Cooper | Moved to Ski Cooper Lodge | — |
+| Furano Ski Resort | Moved to Furano Ropeway Station (approximate) | Confirm the footprint label |
+| Buttermilk | Moved to Buttermilk Mountain Lodge (approximate) | Confirm the footprint label |
+| Pico Mountain | Moved to Pico Base Lodge | — |
+| Nekoma Mountain | Moved to South Resort Center | — |
+| Bretton Woods | Moved to Bretton Woods Base Lodge | — |
+| Gore Mountain | Moved to Base Lodge | — |
+| Bluewood | Moved to Bluewood base lodge | — |
+| Bromont, montagne d’expériences | Moved to Chalet du Village | — |
+| Mont Edouard | Moved to Chalet principal | — |
+| Mt. Abram | Moved to Main Lodge | — |
+| Schmittenhöhe | Moved to Schmittenhöhebahn | — |
+| The Highlands at Harbor Springs | Moved to Day Lodge | — |
+| Massif du Sud | Moved to Massif du Sud main lodge | — |
+| Boyne Mountain | Moved to Skier Services and Civic Center | — |
+| Kamui Ski Links | Moved to Center House | — |
+| Le Massif de Charlevoix | Moved to Chalet du Sommet | — |
+| Granby Ranch | Moved to Granby Ranch Base Lodge | — |
+| Loon Mountain Resort | Moved to Octagon Lodge | — |
+| Harper Mountain | Moved to Lodge | — |
+| Orcières Merlette 1850 | Moved to Espace Ecrins | — |
+| Jay Peak Resort | Moved to Tramside Base Lodge | — |
+| Titus Mountain | Moved to Lower Lodge (approximate) | Confirm the footprint label |
+| Beito Resort | Moved to Beito Resort Hotel | — |
+| Levi Ski Resort | Moved to Zero Point | — |
+| White Pine Resort | Moved to White Pine Base Lodge (approximate) | Confirm the footprint label |
+| Manning Park | Moved to Daylodge | — |
+| Kaunertal Glacier | Moved to Weißsee Glacier Center | — |
+| Station touristique Stoneham | Moved to Stoneham main lodge (approximate) | Confirm the footprint label |
+| Mount Racey Ski Resort | Moved to Mount Racey Ski Center | — |
+| Yuzawa Nakazato Snow Resort | Moved to Nakazato Ski Center | — |
+| Kandatsu Snow Resort | Moved to Ground Base (approximate) | Confirm the footprint label |
+| Hunter Mountain | Moved to Base Lodge | — |
+| Attitash Mountain Resort | Moved to Attitash Base Lodge | — |
+| Smugglers' Notch Resort | Moved to The Village Lodge | — |
+| Hakuba Iwatake Snow Field | Moved to White Plaza | — |
+| Afton Alps | Moved to Alps Lodge | — |
+| Blue Knob All Season Resort | Moved to Summit Lodge | — |
+| Bolton Valley Resort | Moved to Main Base Lodge | — |
+| Devil's Head Resort | Moved to Devils Head Lodge | — |
+| Sandia Peak Ski Area | Moved to Double Eagle Day Lodge | — |
+| Whiteface Mountain | Moved to Whiteface Base Lodge | — |
+| Hakuba Goryu | Moved to Escal Plaza | — |
+| Pitztal Glacier / Rifflsee | Moved to Pitztal Glacier Express valley station (approximate) | Confirm the footprint label |
+| Sun Valley – Dollar Mountain | Moved to Carol’s Dollar Mountain Lodge | — |
+| Togakushi Ski Resort | Moved to Charmant Togakushi | — |
+| Cannon Mountain | Moved to Notchview Base Lodge | — |
+| Red River Ski & Summer Area | Moved to Red River Ski Area Chalet | — |
+| Seven Springs Mountain Resort | Moved to Ski Lodge and Skier Services | — |
+| Pajarito Mountain | Moved to Pajarito Lodge | — |
+| Mona Yongpyong | Moved to Dragon Plaza | — |
+| Mountain High | Moved to Big Pines Lodge | — |
+| Waterville Valley Resort | Moved to Base Lodge | — |
+| Krvavec Ski Resort | Moved to Krvavec lower gondola station | — |
+| Burke Mountain Resort | Moved to Sherburne Base Lodge | — |
+| Pippu Ski Resort | Moved to Center House "Skip" | — |
+| Big Powderhorn | Moved to Gun Barrel Lodge | — |
+| Shames Mountain | Moved to Shames Day Lodge (approximate) | Confirm the footprint label |
+| Ragged Mountain Resort | Moved to Meetinghouse Lodge | — |
+| Snowy Range Ski Area | Moved to Snowy Range day lodge (approximate) | Confirm the footprint label |
+| Nub's Nob | Moved to Main Lodge | — |
+| Takasu Snow Park | Moved to Center House | — |
+| Mont Orford | Moved to Chalet principal (approximate) | Confirm the footprint label |
+| Snow Valley Mountain Resort | Moved to The Chalet (approximate) | Confirm the footprint label |
+| Mount Sunapee | Moved to Spruce Lodge | — |
+| Marble Mountain | Moved to Marble Mountain Main Lodge | — |
+| Mont SUTTON | Moved to Chalet Alt. 400 m | — |
+| Gunstock Mountain Resort | Moved to The Main Lodge | — |
+| Mount Cain | Moved to Main Lodge (approximate) | Confirm the footprint label |
+| Wildcat Mountain | Moved to Main Base Lodge | — |
+| Myoko Suginohara Ski Resort | Moved to Suginohara Gondola base (approximate) | Confirm the footprint label |
+| Cherry Peak | Moved to Cherry Peak Lodge | — |
+| Greek Peak Mountain Resort | Moved to The Lodge | — |
+| Grouse Mountain | Moved to Peak Chalet | — |
+| Magic Mountain Ski Area | Moved to Magic Mountain Base Lodge | — |
+| Sasquatch Mountain Resort | Moved to Day Lodge | — |
+| Giants Ridge | Moved to Main Chalet | — |
+| Bousquet Mountain | Moved to Base Lodge | — |
+| Caberfae Peaks | Moved to Blackmer Day Lodge | — |
+| Granite Peak | Moved to Historic Chalet | — |
+| Mt Seymour | Moved to Three Peaks Lodge | — |
+| Dynaland | Moved to Dynaland Center House | — |
+| Yunding Snow Park | Moved to Genting Grand Hotel | — |
+| Mt. Norquay | Moved to Cascade Lodge | — |
+| Madarao Mountain Resort | Moved to Restaurant Heidi | — |
+| Berkshire East Ski Resort | Moved to Main Lodge | — |
+| Buffalo Ski Club | Moved to Tamarack Lodge | — |
+| Le Relais | Moved to Le Relais | — |
+| Belleayre Mountain | Moved to Discovery Lodge | — |
+| Blue Mountain Resort | Moved to Valley Lodge | — |
+| Cranmore Mountain Resort | Moved to Fairbank Lodge | — |
+| Marquette Mountain | Moved to Marquette Mountain Chalet (approximate) | Confirm the footprint label |
+| Kashimayari Snow Resort | Moved to Central Plaza 1130 (approximate) | Confirm the footprint label |
+| Geto Kogen | Moved to Geto Kogen ski center | — |
+| Jiminy Peak Mountain Resort | Moved to J.J.'s Lodge | — |
+| Camelback Mountain Resort | Moved to Main Lodge | — |
+| Balme – Le Tour / Vallorcine | Moved to Le Tour ticket office | — |
+| Mad River Mountain | Moved to Mad River Main Lodge | — |
+| Black Mountain Ski Area | Moved to Black Mountain Base Lodge | — |
+| Montage Mountain | Moved to Montage Mountain Ski Lodge | — |
+| Welch Village | Moved to Main Chalet | — |
+| Bristol Mountain | Moved to Sunset Lodge | — |
+| Wisp Resort | Moved to McHenry Lodge | — |
+| West Mountain Ski Resort | Moved to Main Lodge | — |
+| Destination Owls Head | Moved to MTN Haus (approximate) | Confirm the footprint label |
+| Shawnee Mountain Ski Area | Moved to Hope Lodge | — |
+| Sugar Mountain Resort | Moved to Sugar Mountain Base Lodge (approximate) | Confirm the footprint label |
+| Orelle | Moved to Orelle gondola base at Francoz | — |
+| Hakuba Norikura Onsen Snow Resort | Moved to Hakuba Alps Hotel | — |
+| Magic Mountain Resort (Idaho) | Moved to Magic Mountain Base Lodge (approximate) | Confirm the footprint label |
+| Swain Resort | Moved to Swain lodge (approximate) | Confirm the footprint label |
+| Tahoe Donner Downhill Ski Resort | Moved to Tahoe Donner Day Lodge | — |
+| Whitetail Resort | Moved to Base Lodge | — |
+| Wilmot Mountain | Moved to Main Lodge (approximate) | Confirm the footprint label |
+| Ski Mont Blanc | Moved to Versant Blanc Service Center (approximate) | Confirm the footprint label |
+| Mad River Glen | Moved to Basebox | — |
+| Mohawk Mountain | Moved to Base Lodge | — |
+| Hidden Valley Resort | Moved to Base Lodge | — |
+| Camden Snow Bowl | Moved to Snow Bowl Ski Lodge | — |
+| Peek ‘n Peak | Moved to Main Ski Lodge | — |
+| Dartmouth Skiway | Moved to McLane Family Lodge | — |
+| Roundtop Mountain Resort | Moved to Main Lodge | — |
+| Centre Vorlage | Moved to Centre Vorlage lodge | — |
+| Christie Mountain | Moved to Christie Mountain Chalet | — |
+| Crotched Mountain | Moved to Crotched Mountain Ski & Ride | — |
+| Hunt Hollow Ski Club | Moved to Hunt Hollow Lodge (approximate) | Confirm the footprint label |
+| Liberty Mountain Resort | Moved to Liberty Mountain main lodge | — |
+| Mt Eyak | Moved to Snack Shack | — |
+| Mt La Crosse | Moved to Mt. La Crosse Chalet (approximate) | Confirm the footprint label |
+| Saskadena Six Ski Area | Moved to Saskadena Six Base Lodge | — |
+| Ski Butternut | Moved to Lower Lodge | — |
+| Wild Mountain | Moved to Wild Mountain Chalet | — |
+| Camp Fortune | Moved to Main Lodge | — |
+| Val d'Irène | Moved to Chalet principal (approximate) | Confirm the footprint label |
+| Big Rock Mountain | Moved to Bigrock Mountain Lodge | — |
+| Canaan Valley | Moved to Bear Paw Lodge | — |
+| Winterplace Ski Resort | Moved to Resort Center | — |
+| Fairmont Hot Springs | Moved to Ski Chalet | — |
+| Whaleback Mountain | Moved to Whaleback Mountain Main Lodge | — |
+| Massanutten Resort | Moved to Massanutten Ski Lodge | — |
+| Calabogie Peaks Resort | Moved to Ski Lodge | — |
+| Jack Frost Mountain | Moved to Jack Frost main lodge (approximate) | Confirm the footprint label |
+| Powder Ridge Mountain Park (Connecticut) | Moved to The Marketplace | — |
+| Hakuba 47 Winter Sports Park | Moved to Base Lodge Euclid | — |
+| Jigatake Snow Resort | Moved to Jigatake Center House (approximate) | Confirm the footprint label |
+| Shimokura | Moved to Shimokura Center Lodge (approximate) | Confirm the footprint label |
+| Alpine Valley | Moved to Alpine Valley Ski Lodge | — |
+| Andes Tower Hills | Moved to Andes Tower Hills Chalet | — |
+| Huff Hills Ski Area | Moved to Ski Lodge | — |
+| Laurel Mountain | Moved to Laurel Lodge | — |
+| Loch Lomond | Moved to Loch Lomond Ski Area | — |
+| Big Boulder | Moved to Big Boulder Lodge | — |
+| Hidden Valley Ski Resort | Moved to Hidden Valley ski lodge | — |
+| Paoli Peaks | Moved to Paoli Peaks base lodge | — |
+| Echo Mountain | Moved to Echo Mountain lodge | — |
+| Nordic Mountain | Moved to Nordic Mountain lodge | — |
+| Sundown Mountain | Moved to North Lodge | — |
+| Hatley Pointe | Moved to Hatley Pointe Mountain Resort | — |
+| Cooper Spur Ski Area | Moved to Cooper Spur day lodge (approximate) | Confirm the footprint label |
+| Howelsen Hill | Moved to Howelsen Lodge | — |
+| King Pine | Moved to King Pine Base Lodge | — |
+| Little Switzerland | Moved to Little Switzerland Ski Hill | — |
+| Brandywine | Moved to Brandywine Ski Lodge | — |
+| Pass Powderkeg | Moved to PassPowderkeg Lodge | — |
+| Cuchara | Moved to Cuchara Mountain Park Day Lodge (approximate) | Confirm the footprint label |
+| Buck Hill | Moved to Main Chalet | — |
+| Lost Valley | Moved to Base Lodge | — |
+| Mont-Kanasuta | Moved to Centre Plein Air Mont-Kanasuta | — |
+| Spring Mountain Adventures | Moved to Base Lodge | — |
+| Dry Hill Ski Area | Moved to Base Lodge (approximate) | Confirm the footprint label |
+| Ski Vallée Bleue | Moved to Ski Vallée Bleue chalet | — |
+| Boston Mills | Moved to Boston Mills Ski Lodge | — |
+| Bruce Mound Winter Sports Area | Moved to Bruce Mound Chalet (approximate) | Confirm the footprint label |
+| Ski Sawmill | Moved to Lodge | — |
+| Tyrol Basin Ski and Snowboard | Moved to Lodge | — |
+| Ober Mountain | Moved to Ober Mountain Lodge | — |
+| Tussey Mountain | Moved to The Lodge | — |
+| McIntyre Ski Area | Moved to McIntyre Ski Lodge | — |
+| Hilltop Ski Area | Moved to Hilltop Chalet | — |
+| Thrill Hills | Moved to Thrill Hills | — |
+| Coffee Mill Ski Area | Moved to Coffee Mill Resort | — |
+| Ski Big Bear | Moved to Ski Big Bear lodge | — |
+| Snow Creek | Moved to Snow Creek base lodge | — |
+| Great Bear Ski Valley | Moved to Great Bear lodge | — |
+| Leavenworth Winter Sports Club | Moved to Ski Hill Lodge | — |
+| Bottineau Winter Park | Moved to Annie's House | — |
+| Kendall Mountain Ski Area | Moved to Kendall Mountain Recreation Center | — |
+| Elm Creek Park Reserve | Moved to Elm Creek Chalet | — |
+| 3 Zinnen Dolomites | Moved to Punka Service Center | — |
+| Big Moose | Moved to Base Lodge (approximate) | Confirm the footprint label |
+| Brévent / Flégère | Moved to Brévent ticket office | — |
+| Caledonia Nordic Ski Club | Moved to Otway Nordic Centre Day Lodge | — |
+| Carters XC Ski Center | Moved to Willowbrook Lodge | — |
+| Crosscut Mountain Sports Center | Moved to Nordic & Trail Center | — |
+| Crystal Ridge | Moved to Main Lodge | — |
+| Dog Creek Lodge & Nordic Center | Moved to Dog Creek Lodge | — |
+| Eastman Cross Country | Moved to The Center at Eastman | — |
+| Enchanted Forest XC | Moved to Enchanted Forest Day Lodge | — |
+| Fort Kent Outdoor Center | Moved to 10th Mountain Lodge | — |
+| Galtür | Moved to Liftkassa Wirl | — |
+| Garnet Hill XC | Moved to Garnet Hill Lodge | — |
+| Great Glen Trails Outdoor Center | Moved to Great Glen Nordic Ski Area | — |
+| High Point XC Ski Center | Moved to High Point Cross Country Ski Center | — |
+| Homestake Lodge | Moved to Homestake Lodge | — |
+| Kappl | Moved to Diasbahn valley station | — |
+| Liberty Mountain Snowflex Centre | Moved to Barrick-Falwell Lodge | — |
+| Minocqua Winter Park | Moved to Minocqua Winter Park | — |
+| Mt Van Hoevenberg | Moved to Mountain Pass Lodge | — |
+| Murray Ridge Ski Area | Moved to Murray Ridge day lodge (approximate) | Confirm the footprint label |
+| Nayoro Piyashiri Ski Resort | Moved to Nayoro Onsen Sunpillar | — |
+| Norefjell Ski Resort | Moved to Skistua | — |
+| Northern Maine Community Trails | Moved to Nordic Heritage Center | — |
+| Riksgränsen | Moved to Hotell Riksgränsen and Sportreception | — |
+| SkiWelt | Moved to Salvenbahn I valley station | — |
+| Stranda Ski Resort | Moved to Stova 1957 | — |
+| Telemark Nordic Center | Moved to Telemark Day Chalet | — |
+| The Loppet | Moved to The Trailhead | — |
+| White Grass Ski Touring | Moved to White Grass Ski Lodge | — |
+| Williams Lake Cross Country Ski Club | Moved to Bull Mountain Day Lodge | — |
+
+### Existing resort icons confirmed
+
+| Resort | Map icon | Follow-up |
+| --- | --- | --- |
+| Whistler Blackcomb | Confirmed existing skier services | — |
+| Sun Peaks Resort | Confirmed existing lodge or trail center | — |
+| Kicking Horse Mountain Resort | Confirmed existing lodge or trail center | — |
+| Big White Ski Resort | Confirmed existing lodge or trail center | — |
+| Fernie Alpine Resort | Confirmed existing lodge or trail center | — |
+| Jackson Hole Mountain Resort | Confirmed existing skier services | — |
+| Discovery Ski Area | Confirmed existing lodge or trail center | — |
+| Val Gardena / Alpe di Siusi | Confirmed existing skier services | — |
+| Kimberley Alpine Resort | Confirmed existing skier services | — |
+| Marmot Basin | Confirmed existing lodge or trail center | — |
+| Mount Washington Alpine Resort | Confirmed existing lodge or trail center | — |
+| Bear Valley Mountain Resort | Confirmed existing lodge or trail center | — |
+| Sugar Bowl Resort | Confirmed existing lodge or trail center | — |
+| Nakiska Ski Area | Confirmed existing lodge or trail center | — |
+| Kelly Canyon | Confirmed existing lodge or trail center | — |
+| Kvitfjell | Confirmed existing skier services | — |
+| Moose Mountain Ski Resort | Confirmed existing lodge or trail center | — |
+| Saddleback | Confirmed existing lodge or trail center | — |
+| Togari Onsen Snow Resort | Confirmed existing skier services | — |
+| Courmayeur Mont Blanc | Confirmed existing skier services | — |
+| Skigebiet Heiligenblut-Großglockner | Confirmed existing skier services | — |
+| Folgarida-Marilleva | Confirmed existing skier services | — |
+| Hochzeiger Bergbahnen Pitztal AG | Confirmed existing skier services | — |
+| Hafjell | Confirmed existing skier services | — |
+| Middlebury Snowbowl | Confirmed existing lodge or trail center | — |
+| Mount Baldy Ski Area | Confirmed existing lodge or trail center | — |
+| Spirit Mountain | Confirmed existing lodge or trail center | — |
+| Mount St. Louis Moonstone | Confirmed existing lodge or trail center | — |
+| Amihari Onsen Ski Resort | Confirmed existing lodge or trail center | — |
+| Pyhä Ski Resort | Confirmed existing skier services | — |
+| Ruka Ski Resort | Confirmed existing skier services | — |
+| Hakuba Cortina Snow Resort | Confirmed existing skier services | — |
+| Pats Peak | Confirmed existing lodge or trail center | — |
+| Mont Ripley Ski Area | Confirmed existing lodge or trail center | — |
+| Searchmont Resort | Confirmed existing lodge or trail center | — |
+| Trollhaugen Ski Area | Confirmed existing lodge or trail center | — |
+| Mount Kato | Confirmed existing lodge or trail center | — |
+| Frost Fire Park | Confirmed existing lodge or trail center | — |
+| Little Ski Hill | Confirmed existing lodge or trail center | — |
+| Detroit Mountain | Confirmed existing lodge or trail center | — |
+| Mt. Holiday | Confirmed existing lodge or trail center | — |
+| Hyland Hills | Confirmed existing lodge or trail center | — |
+| Big SNOW American Dream | Confirmed existing skier services | — |
+| Alpe Cimbra – Folgaria / Lavarone | Confirmed existing skier services | — |
+| Alpe Lusia / San Pellegrino | Confirmed existing skier services | — |
+| Alta Badia | Confirmed existing skier services | — |
+| Andermatt – Gemsstock | Confirmed existing skier services | — |
+| Andermatt – Sedrun | Confirmed existing skier services | — |
+| Aomori Spring Ski Resort | Confirmed existing skier services | — |
+| Bear Valley Adventure Company | Confirmed existing skier services | — |
+| Bergbahnen Hohsaas | Confirmed existing skier services | — |
+| Brides-les-Bains | Confirmed existing skier services | — |
+| Bruson | Confirmed existing skier services | — |
+| Canmore Ski Village | Confirmed existing lodge or trail center | — |
+| Cat Ski Mt. Bailey | Confirmed existing lodge or trail center | — |
+| Cervino Ski Paradise | Confirmed existing skier services | — |
+| St. Moritz – Corvatsch | Confirmed existing skier services | — |
+| Crans-Montana Mountain Resort | Confirmed existing skier services | — |
+| Devil's Thumb Ranch | Confirmed existing lodge or trail center | — |
+| St. Moritz – Diavolezza / Lagalb | Confirmed existing skier services | — |
+| Disentis 3000 | Confirmed existing skier services | — |
+| Domaine skiable des Contamines | Confirmed existing skier services | — |
+| Dryden Ski Club Nordic Trails | Confirmed existing lodge or trail center | — |
+| Engstligenalp | Confirmed existing skier services | — |
+| Gore Mountain Nordic Center | Confirmed existing lodge or trail center | — |
+| Grands Montets | Confirmed existing skier services | — |
+| Hardwood Ski and Bike | Confirmed existing lodge or trail center | — |
+| Haymaker Nordic Center | Confirmed existing skier services | — |
+| Kimberley Nordic Club | Confirmed existing lodge or trail center | — |
+| La Tzoumaz | Confirmed existing skier services | — |
+| Lech am Arlberg | Confirmed existing skier services | — |
+| Les Houches – Saint-Gervais | Confirmed existing skier services | — |
+| Les Menuires | Confirmed existing skier services | — |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | Confirmed existing skier services | — |
+| Madonna di Campiglio | Confirmed existing skier services | — |
+| Manning Park Nordic Centre | Confirmed existing lodge or trail center | — |
+| Mayrhofen / Hippach | Confirmed existing skier services | — |
+| Monterosa Ski | Confirmed existing skier services | — |
+| Mt.T by Hoshino Resorts | Confirmed existing skier services | — |
+| Nendaz | Confirmed existing skier services | — |
+| Nickel Plate Cross Country Ski Club | Confirmed existing lodge or trail center | — |
+| Oberstdorf Kleinwalsertal Bergbahnen | Confirmed existing skier services | — |
+| Okunakayama Kogen | Confirmed existing lodge or trail center | — |
+| Paganella Ski | Confirmed existing skier services | — |
+| Palcall Tsumagoi Resort | Confirmed existing lodge or trail center | — |
+| Pejo 3000 | Confirmed existing skier services | — |
+| Petzen | Confirmed existing skier services | — |
+| Pinzolo | Confirmed existing skier services | — |
+| Portes du Soleil | Confirmed existing skier services | — |
+| Rauriser-Hochalmbahnen | Confirmed existing skier services | — |
+| Rio Pusteria / Bressanone | Confirmed existing skier services | — |
+| Saint-Martin-de-Belleville | Confirmed existing skier services | — |
+| San Martino di Castrozza / Rolle Pass | Confirmed existing skier services | — |
+| See | Confirmed existing skier services | — |
+| Skyway Monte Bianco | Confirmed existing skier services | — |
+| Snowriver Mountain Resort – Jackson Creek Summit | Confirmed existing lodge or trail center | — |
+| Sovereign Lake Nordic Club | Confirmed existing lodge or trail center | — |
+| Spieljoch | Confirmed existing skier services | — |
+| St. Anton am Arlberg | Confirmed existing skier services | — |
+| St. Christoph am Arlberg | Confirmed existing skier services | — |
+| St Johann in Tirol | Confirmed existing skier services | — |
+| Steinplatte | Confirmed existing skier services | — |
+| Stoke Mountain | Confirmed existing skier services | — |
+| Stuben am Arlberg | Confirmed existing skier services | — |
+| Thyon | Confirmed existing skier services | — |
+| Tschiertschen - Chur | Confirmed existing skier services | — |
+| Val di Fassa / Carezza | Confirmed existing skier services | — |
+| Val di Fiemme / Obereggen | Confirmed existing skier services | — |
+| Whitehorse Nordic Centre | Confirmed existing lodge or trail center | — |
+| Zermatt Matterhorn | Confirmed existing skier services | — |
+| Zürs am Arlberg | Confirmed existing skier services | — |
+
+### Batch 131 summary
+
+All 353 new marker points matched their mapped features. The browser check compared all 598 rendered source points with the catalog.
+All 4,485 Vitest tests, 41 Python tests and 102 Chromium tests passed. Type checking, lint and the whitespace check passed.
+Road coverage remains at 349 areas and 55 mountain passes. This batch added no trail map files, original icons or icon variants.
+The snapshot and checksum manifest are staged at `.cache/ski-status-nas/data-quality/batch-131-20261217T212258Z/sha256.json`. The NAS copy is pending.
+The next unranked case remains Dog Creek Lodge Nordic Center.
+
+## Batch 132 · 2026-12-17 · Resort map icon follow-up
+
+I revisited all 134 locations left open in batch 131. I moved 124 icons and confirmed the existing points for Catamount Outdoor Family Center and Nelson Nordic Ski Club. Eight still need evidence.
+Of the 126 matches, 82 are lodges or trail centers and 44 are public skier services. The map labels 78 of these building locations as approximate, including 61 lodges or trail centers and 17 skier service locations.
+
+Across all 598 resorts, 396 icons now mark lodges or trail centers and 194 mark public skier services. The 590 matches include 122 approximate locations.
+The map uses 477 separate icon coordinates. Driving destinations, terrain centers and forecast points are unchanged.
+
+I compared operator directions and site plans with OpenStreetMap, Overture Maps building and address records, USGS NAIP imagery and GSI Japan maps. I used the approximate label when a site plan, nearby landmarks or imagery suggested a building without a direct match.
+The [source log](data-quality-log.jsonl) records each decision and the previous coordinates for every move.
+
+### Open locations
+
+| Resort | Icon kept at | What still needs checking |
+| --- | --- | --- |
+| Silverton Mountain | Winter entrance | The check-in tent is seasonal. Verify its winter footprint by the chair before moving the icon off the entrance. |
+| Hurricane Ridge | Terrain center | The Park Service identifies temporary trailers after the lodge fire. Verify this season’s ski ticket trailer in the parking lot. |
+| Dutch Hill Recreation Area | Terrain center | The backcountry group identifies a trailhead without a staffed day lodge. Check for a public warming hut if facilities change. |
+| Innsbruck Region | Lift base | The regional pass covers multiple independent ski areas. Retain the existing point until a single public winter base is designated. |
+| Maloja | Winter entrance | Confirm Bistrò Pony on a winter site plan. The two tourism maps place it over 200 m apart, and neither point matches the hut at the lower lift. |
+| North Cascade Heli | Terrain center | Verify the heli barn on Wilson Ranch’s cabin loop. The street address points to the inn and the heli-ski listing falls among trees. |
+| Languard – Pontresina | Winter entrance | Confirm the winter ticket hut by the tow. Via Cruscheda 21 also serves the restaurant and chairlift. |
+| Bügls – S-chanf | Terrain center | The public listing describes the pony tow at Bügls. Verify whether a staffed day building exists. |
+
+### Matched locations
+
+| Resort | Icon | Winter facility | Evidence |
+| --- | --- | --- | --- |
+| Baqueira Beret | Moved | Skier services · Baqueira 1500 ticket office | The named Baqueira 1500 ticket office is by the Bosque chair, separate from the Tanau and Ruda sales points. |
+| Grandvalira | Moved | Skier services · Funicamp, Encamp | The named Funicamp building houses Grandvalira’s Encamp ticket office, one of several public valley entrances. |
+| Steamboat Ski Resort | Moved | Skier services · Steamboat Square ticket office | Ticket office at 2305 Mt Werner Circle, across from the gondola in the One Steamboat Place complex. |
+| Les 7 Laux | Moved | Skier services · Prapoutel ticket office | Les 7 Laux’s Prapoutel base has a mapped SEM7L ticket building. |
+| SilverStar Mountain Resort | Moved, approximate | Skier services · SilverStar Snowsports School and Guest Services | SilverStar’s village map puts guest services with the Snowsports School on the D’Argento side of Main Street, across from Vance Creek Hotel. |
+| Lost Trail | Moved, approximate | Lodge or trail center · Lost Trail base lodge | The operator’s pass coordinates and aerial view place the lodge between the main parking lot and Chair 1. |
+| Valle Nevado | Moved, approximate | Skier services · Plaza La Góndola, Curva 17 | The operator directs day skiers to Plaza La Góndola. The building encloses the lower Bajo Cero gondola station by Curva 17. |
+| Tamarack Resort | Moved, approximate | Skier services · Tamarack Outfitters | The ticket and rental desk is by Seven Devils Taphouse on the east side of the pedestrian street, near the Megeve building. |
+| Silver Mountain Resort | Moved | Lodge or trail center · Mountain House | The Mountain House day lodge and the upper Silver Mountain gondola terminal share the building above Kellogg. The road arrival remains at Gondola Village. |
+| Wolf Creek Ski Area | Moved, approximate | Lodge or trail center · Wolf Creek Lodge | The upper lodge above Noel Sports faces the Nova lift, west of the Treasure Stoke terminal and south of the Prospector Grill. |
+| Kronplatz / Plan de Corones | Moved, approximate | Skier services · Riscone ski pass office | The Riscone ticket office at Via Funivia 10 shares its address with Treff Reischach, in the building between the main gondolas and parking. |
+| Obertauern | Moved | Skier services · Obertauern lift ticket office | The ticket shop has the operator’s contact details at the Zehnerkarbahn base. |
+| Falls Creek | Moved, approximate | Skier services · Falls Creek Sports, Slalom Plaza | The day services shop at 17 Bogong High Plains Road is in the St. Falls complex at Halley’s Comet. The transfer terminal handles overnight arrivals. |
+| Pebble Creek Ski Area | Moved, approximate | Lodge or trail center · Pebble Creek Day Lodge | The day lodge and ski area listing coincide at the public base between the beginner lifts. The Aspen lift has a separate lower terminal. |
+| Aspen Highlands | Moved, approximate | Skier services · Aspen Highlands ticket office | The ticket office and Four Mountain Sports share 76 Boomerang Road, on the village side of the Exhibition lift. |
+| Méribel | Moved | Skier services · Méribel Chaudanne ticket office | Ticket sales are mapped by the public Chaudanne lift bank at the operator’s point of sale. |
+| Zillertal Arena | Moved | Skier services · Zeller Bergbahnen, Rosenalmbahn | The Zell am Ziller base building at Rohr 23 contains the Rosenalmbahn and skier services. Gerlos remains a separate access point. |
+| Megève Ski Area | Moved, approximate | Skier services · Chamois gondola ticket office | The operator lists ticket sales at the Chamois gondola in central Megève. The building encloses the valley station. |
+| Cortina d’Ampezzo | Moved, approximate | Skier services · Socrepes ticket office | The Lacedel–Socrepes ticket location matches the Socrepes lift building. |
+| Bad Kleinkirchheim | Moved | Skier services · Kaiserburgbahn valley station | The named valley terminal matches the public ski pass and service point in Bad Kleinkirchheim. |
+| Val Thorens | Moved | Skier services · Val Thorens lift ticket office | The operator’s village ticket service is mapped as Caisse des Remontées Mécaniques. |
+| Eagle Point | Moved | Lodge or trail center · Skyline Lodge | The operator identified Skyline as the surviving main lodge after the 2026 fire destroyed Canyonside Lodge. |
+| Mount Bohemia | Moved | Skier services · Basecamp Cafeteria Yurt | The public cafeteria yurt is in the group of skier facilities beside the North Pole Bar at the winter base. |
+| Sundance Mountain Resort | Moved, approximate | Lodge or trail center · Mountain Camp Day Lodge | The 2026 village map places the day lodge in the gap between lots C and D by Jake’s Lift. The new building there is separate from the old ticket kiosk. |
+| Baldy Mountain Resort | Moved, approximate | Lodge or trail center · Baldy Day Lodge | The base map places the lodge between the village road and Eagle Chair. The ski area listing matches this building. |
+| Ski Land | Moved, approximate | Lodge or trail center · Fairbanks Cancer Care Lodge | The inset separates the upper parking day lodge from the ski patrol building and the visitor accommodations farther west. |
+| Rusutsu Resort | Moved, approximate | Lodge or trail center · Highland Lodge | The west base lodge, café and monorail locations match the building at the West Mountain ticket area. |
+| St. Moritz – Corviglia | Moved | Skier services · Ski Service Corvatsch, St. Moritz Dorf | The operator confirms the rental shop at Via Stredas 11 by the Chantarella funicular entrance. |
+| Antelope Butte | Moved, approximate | Lodge or trail center · Antelope Butte base lodge | The T-shaped lodge faces the Summit lift at the edge of the day lot. Only one wing appears in the older building data. |
+| Pila | Moved | Skier services · Aosta–Pila gondola ticket office | The mapped Funivia Pila ticket desk is at the operator’s Aosta valley station. |
+| Arabba / Marmolada | Moved | Skier services · Arabba Dolomiti Superski office | The named ski pass office at Via Boè Arabba 13 matches the operator’s contact address. |
+| Oppdal | Moved, approximate | Skier services · Vangslia skier services | The Vangslia resort and dining listings match the retail building beside the main lift bank. |
+| Civetta | Moved, approximate | Skier services · Alleghe ski pass office | The Alleghe sales point matches the building at the Alleghe–Piani di Pezzè gondola entrance. |
+| Blue Mountain Resort | Moved | Lodge or trail center · Grand Central Lodge | Grand Central Lodge is the named public day lodge beside the Village base lifts. |
+| Loup Loup Ski Bowl | Moved, approximate | Lodge or trail center · Wolf Den Day Lodge | The rebuilt lodge is the slope-facing building between the drop-off and the beginner tow. |
+| Whitecap Mountains Resort | Moved, approximate | Lodge or trail center · Whitecap Lodge | The Whitecap Lodge listing and the resort’s dining and visitor facilities match the hotel lodge by the base lot, separate from the former lodge site. |
+| Maiko Resort | Moved, approximate | Lodge or trail center · Maiko Day Ski Center | The school, base parking and gondola align with the day center on the gondola side of the resort. |
+| Snowshoe Mountain | Moved, approximate | Lodge or trail center · Shavers Center | The replacement day lodge is beside Skidder above the village. The Shavers Center food court pin locates the complex on the aerial view. |
+| Tazawako | Moved | Lodge or trail center · Ski Center Lera | The named center listing falls inside this building at Tazawako’s public base. |
+| Muica Snow Resort | Moved, approximate | Lodge or trail center · Muica Day Ski Center | The ski center and Restaurant Planet form part of the main complex at the foot of the ski area. |
+| Snow Summit | Moved, approximate | Lodge or trail center · Snow Summit Base Lodge | The Lodge and resort points agree on the central building between Summit Boulevard and the base lifts. |
+| Sipapu Ski & Summer Resort | Moved, approximate | Lodge or trail center · Sipapu base lodge | The main lodge with the riverside dining and rental facilities lies between the access road and the base lifts. |
+| Asessippi Ski Area & Resort | Moved, approximate | Lodge or trail center · Asessippi Day Lodge | Large day lodge on the parking side of the Squirrel Chair, at the resort’s public listing. |
+| Bear Mountain | Moved, approximate | Lodge or trail center · Bear Mountain main lodge | The main lodge at the sun deck matches the Geronimo’s Outpost and ski area locations. |
+| Snow Resort The Cupid of Romance | Moved, approximate | Skier services · Kijimadaira central ticket and information desk | The current map puts ticket sales beside Central Parking and the kids’ park. The access pin points to that complex by the Romance lift, well north of the old ski center listing. |
+| Pizol | Moved | Skier services · Bad Ragaz Pizolbahn valley station | The named valley building at Loisstrasse 50 is the Bad Ragaz ticket and lift entrance. |
+| Elk Mountain | Moved, approximate | Lodge or trail center · Elk Mountain base lodge | The large lodge sits directly below the main lift bank, at the uphill end of the arrival road. |
+| Monte Bondone | Moved | Skier services · Vason ski pass office | The mapped Skipass building stands at the Palon lift by the ski school. |
+| Mont Rigaud | Moved | Skier services · Mont Rigaud main base | The ski center point is grouped with the ski shop and food counter next to the learning slope. |
+| Catamount Mountain Resort | Moved, approximate | Lodge or trail center · Catamount Lodge | The main lodge is at the Ridge Quad side of the base plaza, separate from the named Berkshire Lodge. |
+| Onikoube Ski Resort | Moved | Lodge or trail center · Rest House Kamuro | The named rest house, dining and ski school locations agree on the main building by the day lot. |
+| Snow Ridge | Moved, approximate | Lodge or trail center · Snow Ridge base lodge | The larger slopeside lodge faces the base lifts. The neighboring Tavern230 and office have separate locations. |
+| WhitePIA Takasu | Moved, approximate | Lodge or trail center · White Pia Takasu Center House | The Center House matches the large building between the day parking rows and the lift bank. |
+| Hodaigi Mountain Resort | Moved, approximate | Lodge or trail center · Hodaigi Ski Center | The ski center listing and the eastern arrival building align at the main parking area. |
+| Washigatake Ski Resort | Moved, approximate | Lodge or trail center · Washigatake Center House | The ski area, school and restaurant points match the large building immediately north of Hotel Rainbow in the aerial and topographic maps. |
+| Mt. Brighton | Moved, approximate | Lodge or trail center · Mt. Brighton lodge | The building beside the day parking lot and lift bank matches the lodge restaurants at 4141 Bauer Road. |
+| Tenney Mountain | Moved, approximate | Lodge or trail center · Tenney Mountain base lodge | The lodge faces the day lot where the Hornet lift and the base runs meet. |
+| Wintergreen Resort | Moved | Skier services · Skyline Pavilion | The operator puts ski rentals and lift tickets in Skyline Pavilion. The ticketing point and The Edge restaurant share this building, east of the Mountain Inn check-in desk. |
+| Camp 10 Ski Area | Moved, approximate | Lodge or trail center · Camp 10 chalet | The chalet is immediately west of the main tow and the base clearing. |
+| Crystal Mountain | Moved | Lodge or trail center · The Lodge | The Lodge contains the Wild Tomato on the Crystal Clipper side of the resort, separate from the inn and conference center. |
+| White Resort Hakuba Sanosaka | Moved, approximate | Lodge or trail center · Castor Plaza | The operator’s skier facility is the prominent building by the lift and entry road at Sanosaka. |
+| Cazenovia Ski Club | Moved, approximate | Lodge or trail center · Cazenovia Ski Club lodge | The larger slopeside building beside the entry drive matches the club address at 5251 Rathbun Road. The separate northern building is at 5257. |
+| Bear Creek | Moved, approximate | Lodge or trail center · Bear Creek main lodge | The Grille and resort listings match the main complex between the B lift and parking, apart from the hotel towers. |
+| Schuss Mountain at Shanty Creek | Moved, approximate | Lodge or trail center · Schuss Mountain, Ivan’s | Ivan’s and the Schuss Mountain resort listing match the building at the Pink Lift base in Schuss Village. |
+| Norway Mountain | Moved, approximate | Lodge or trail center · Norway Mountain lodge | The summit restaurant and public lodge sit by the upper access road. The lift bottoms are across the hill. |
+| Treetops Resort | Moved, approximate | Skier services · Treetops ticket windows and rentals | The resort map places ticketing, rentals and ski school beside the eastern day lot at the top of the triple chair. Ski patrol and the Sports Bar are separate. |
+| Cupid Valley | Moved, approximate | Lodge or trail center · Cupid Valley Center House | The center house and café listings agree on the connected base complex at the parking loop. |
+| Hirugano Kogen Ski Resort | Moved, approximate | Lodge or trail center · Hirugano Kogen Center House | The café and ski area locations coincide with the L-shaped building facing the beginner area and parking. |
+| Maple Ski Ridge | Moved, approximate | Lodge or trail center · Maple Ski Ridge lodge | The lodge listing falls on the building facing the double chair. Its parking access and slopeside rental deck match the operator’s description. |
+| Powder Ridge | Moved, approximate | Lodge or trail center · Powder Ridge Lodge | Chester’s and the ski lodge listing both locate the visitor building between the day lot and the training tow. |
+| Chestnut Mountain Resort | Moved, approximate | Lodge or trail center · Chestnut Mountain main lodge | The ridge-top lodge includes the Summit and Sunset restaurants on the parking side of the bunny tow. |
+| Cataloochee Ski Area | Moved, approximate | Lodge or trail center · Cataloochee base lodge | The lodge and bar are next to the Rock Island lift and the lower parking loop. |
+| Veterans Memorial Recreation Area | Moved, approximate | Lodge or trail center · Veterans Memorial ski lodge | Warming building at the east end of the day lot by the beginner rope tow. |
+| Ninox Snow Park | Moved, approximate | Lodge or trail center · Ninox ski center | The main building beside the parking lot and the first chair matches the ski center in the base area. |
+| Pine Mountain | Moved | Lodge or trail center · Pine Mountain Lodge | The address and the Famers restaurant match the main resort lodge by the base parking area. |
+| Smokey Mountain Ski Club | Moved, approximate | Lodge or trail center · Smokey Mountain chalet | The ski club listing matches the chalet between the chair and magic carpet. The nearby Nordic club has its own building. |
+| Winter4Kids | Moved, approximate | Lodge or trail center · Winter4Kids lodge | The original slopeside lodge and adjoining facilities are at the west end of the parking area facing the surface lift. The freestanding building is farther east. |
+| Ski Saint-Bruno | Moved, approximate | Lodge or trail center · Chalet principal | The resort listing coincides with the L-shaped building on the parking side of lift B, across from the learning area. |
+| Skaneateles Ski Club | Moved, approximate | Lodge or trail center · Skaneateles Ski Club lodge | Largest base building by the beginner tows on the arrival loop, separate from the smaller T-bar buildings. |
+| Bryce Resort | Moved, approximate | Lodge or trail center · Bryce Resort lodge | Copper Kettle and the ski resort point agree on the lodge beside Chairlift 2 at the ski plaza. |
+| Hockley Valley Resort | Moved | Skier services · Hockley Valley Resort | Hockley Valley’s main public building faces the base runs and contains the resort’s guest facilities. |
+| Paul Bunyan Ski Hill | Moved, approximate | Lodge or trail center · Paul Bunyan Ski Hill Lodge | The Ski Hill Bar and ticket lodge share the building between the beginner rope and the main T-bar. |
+| Skeetawk | Moved, approximate | Lodge or trail center · Skeetawk base yurt | Circular mapped base building east of the triple chair, next to the ski area listing. |
+| Sunburst Ski Area | Moved, approximate | Lodge or trail center · Sunburst chalet | The main ski chalet is beside the double chair and road, south of the separate tubing operation. |
+| Snowstar | Moved, approximate | Lodge or trail center · The Lodge at Snowstar | The lodge lies at the head of the main parking rows and matches the Snowstar listing. |
+| Mt. Pisgah | Moved | Lodge or trail center · Mount Pisgah lodge | Mapped building at the published 92 Mount Pisgah Lane address beside the T-bar. |
+| Phoenix Mountain | Moved | Lodge or trail center · Phoenix Mountain day lodge | Appendix 2 of the provincial master plan labels the lodge and cafeteria between ski patrol and the ski shop, beside the rope tow. |
+| Nutt Hill | Moved, approximate | Lodge or trail center · Nutt Hill Chalet | The ski area listing, top of the tubing lane and access drive all meet at the original warming building. |
+| Bear Basin Nordic Center | Moved, approximate | Lodge or trail center · Bear Basin warming hut | The small shelter on the northeast edge of the trailhead parking lot matches the trail center location. |
+| Bethel Village Trails | Moved | Lodge or trail center · The Bethel Resort, winter trail center | The Nordic shop is at the inn at the head of the golf course trails. |
+| Björkliden | Moved, approximate | Skier services · Kåppasliften ski-pass centre | The winter map pairs ticket sales with the lower Kåppasliften terminal. The small building by the lift is separate from Snöbaren and the hotel. |
+| Black Jack Cross Country Ski Club | Moved, approximate | Lodge or trail center · Black Jack Main Day Lodge | The club map puts rentals and pass sales west of the main lot and east of the Rich Thorpe cabin. |
+| Bosques de Monterreal | Moved, approximate | Skier services · Monterreal Ski Bar | The ski bar and restaurant listings identify the public building immediately next to the ski lift. The accommodation complex is across the road. |
+| Catamount Outdoor Family Center | Confirmed | Lodge or trail center · The Hub | The operator’s parking lot Hub and the mapped outdoor center coincide at the guest services hut by the entrance. |
+| Chapleau Ski Club Nordic Trails | Moved, approximate | Lodge or trail center · Chapleau Ski Club chalet | The small standalone building by the club listing on Martel Road is separate from the neighboring row of homes. |
+| CMH Purcell | Moved, approximate | Lodge or trail center · CMH Purcell day lodge | The operator’s 438 Lafontaine Road address matches the only building beside the heliport. The previous marker was the landing area. |
+| Franconia Village XC Ski Area | Moved | Skier services · Franconia Inn ski shop | The named ski shop is by the trails at the south end of the Franconia Inn grounds. |
+| Island Lake Catskiing | Moved | Lodge or trail center · Island Lake Lodge | The mapped Island Lake Lodge matches the operator and website at the winter catskiing base. Bear Lodge Bistro is separate. |
+| Jackson XC | Moved | Lodge or trail center · Jackson Ski Touring Center | The named winter touring center and the operator both give 153 Main Street. |
+| Kenora Nordic & Biathlon Club | Moved, approximate | Lodge or trail center · Mount Evergreen Chalet | The mapped ski club and Mount Evergreen points coincide at the uphill building by the Nordic entrance. |
+| Müsella – La Punt | Moved | Skier services · Müsella ticket office | The named Müsella lift building at Seglias 1 matches the operator’s sales location. |
+| Malá Úpa | Moved, approximate | Skier services · Centrum Hořec ticket office | The operator lists its main ticket desk at Centrum Hořec. The café and cinema listing coincides with the building still named Pension Hořec. |
+| Maplelag Resort | Moved, approximate | Lodge or trail center · Hygge | Maplelag identifies the former Brant cabin as its warming area and rental shop. The grounds map places cabin 5 on the lakeside of the drive, between the basketball court and the Coop. |
+| Mike Wiegele Helicopter Skiing | Moved, approximate | Skier services · Mike Wiegele Helicopter Skiing | The helicopter operation is mapped here in Blue River, apart from the Saddle Mountain restaurant. |
+| Nelson Nordic Ski Club | Confirmed | Lodge or trail center · Apex Day Lodge | The existing point is the named Nelson Nordic cabin at the operator’s Apex trailhead. |
+| Oak Hill Outdoor Center | Moved | Skier services · Oak Hill ticket office | The mapped ticket building at the head of the ski trails matches the location of the touring center. |
+| Osceola Tug Hill XC Ski Center | Moved, approximate | Lodge or trail center · Osceola Tug Hill XC Ski Center | The 1486 Osceola Road listing matches this lodge west of the separate Osceola Ski and Sport Resort. |
+| Paul Smith's College Visitor Interpretive Center | Moved | Lodge or trail center · Frank M. Hutchins Lodge | Paul Smith’s College identifies Hutchins Lodge as the VIC building for winter passes and rentals on the arrival loop north of the trails. |
+| Plain Valley Ski Trails | Moved | Skier services · Plain Hardware | The outfitter at Plain Hardware is the public ticket and rental location. It is separate from the trail network center. |
+| Pontedilegno-Tonale | Moved | Skier services · Ponte di Legno valley station | The named valley building adjoins Piazzale Cida at the operator’s ticket and ski services location. |
+| Quarry Road Trails | Moved | Lodge or trail center · Welcome Center Yurt | The outdoor center point matches the round white yurt beside the stadium parking lot on the 2026/27 map. |
+| Rangeley Lakes Trail Center | Moved, approximate | Lodge or trail center · Rangeley Lakes Trails Center yurt | The visible yurt at the trailhead parking entrance matches the center listing at 524 Saddleback Mountain Road. |
+| Rikert Nordic Center | Moved | Lodge or trail center · Rikert Outdoor Center | The Nordic center point falls inside the arrival barn at 106 College Cross Road on the Bread Loaf campus. |
+| Survih – Samedan | Moved | Skier services · Restaurant Survih | The public ski area restaurant is mapped inside the building at Surtuor 39 beside the beginner slope. |
+| Scotts Cobble Nordic Center | Moved, approximate | Lodge or trail center · Scott’s Cobble Nordic Center | The Nordic center and café match the Craig Wood golf clubhouse beside the parking lot. |
+| Sleepy Hollow | Moved | Lodge or trail center · Sleepy Hollow Inn and Ski Center | Mapped inn and ski center at 427 Ski Lodge Drive beside the Nordic trails, separate from the Round Barn. |
+| Snowriver Mountain Resort – Black River Basin | Moved, approximate | Lodge or trail center · Black River Chalet | The chalet is the large building at the parking and lift junction on the Black River Basin side. |
+| Steamboat Ski Touring Center | Moved, approximate | Lodge or trail center · Steamboat Ski Touring Center | The ski center at 1230 Steamboat Boulevard is the golf-course building south of the main drive. |
+| Stöten i Sälen | Moved | Skier services · Stöten Ski Hotel reception | The reception is mapped inside the main Stötentorget hotel building with Brasseriet and the grocery shop. |
+| Trapp Family Lodge | Moved | Lodge or trail center · von Trapp Outdoor Center | The named Outdoor Center on Trapp Hill Road is separate from the hotel and mountain cabin. |
+| Turpin Meadow Ranch | Moved, approximate | Lodge or trail center · Turpin Meadow Ranch main lodge | The ranch listing matches the large lodge on the arrival loop, facing the guest cabins. |
+| Verbier | Moved, approximate | Skier services · Médran gondola and ticket office | The Médran Café and lift entrances share the station complex at Rue de Médran 41. The sales desks face the gondolas. |
+| Veysonnaz | Moved | Skier services · Veysonnaz gondola ticket office | The named valley building at Route de Magrappé 36 matches the Veysonnaz ticket location. |
+| White Pine Touring Nordic Center | Moved | Lodge or trail center · White Pine Touring Nordic Center | The winter trail and rental center is inside the golf course building at 1541 Thaynes Canyon Drive, separate from the Bonanza Drive store. |
+| Woodstock Nordic Center | Moved | Lodge or trail center · Woodstock Nordic Center | The clubhouse address of 597 South Street agrees with the operator and the mapped golf course building. |
+| Zuoz / Pizzet | Moved | Skier services · Willy Sport Rent Station, Chastlatsch | The local ski school specifies ticket sales at Willy Sport. The named rental station is at the Chastlatsch base. |
+
+### Checks and archive
+
+The built map served all 598 expected coordinates in five browser checks. Sunlight’s 15 shaded features were all polygons. The LAN preview still cannot load the separate live report feed because its server blocks the preview origin.
+All 4,489 Vitest tests, 41 Python tests and 102 Chromium tests passed. Type checking, lint and the whitespace check passed.
+Coverage remains at 598 bundled resort icons, 349 areas with road approaches and 55 mountain passes.
+One trail map and four reference PDFs are staged locally. No logo originals or icon variants changed. The asset manifest is at `.cache/ski-status-nas/assets/manifests/20261217T225726Z.json`.
+The snapshot checksum manifest is at `.cache/ski-status-nas/data-quality/batch-132-20261217T230515Z/sha256.json`. The NAS copy is pending.
+The next unranked case remains Dog Creek Lodge Nordic Center. Revisit the eight open locations when new winter facility maps or coordinates become available.
+
+### Marker review after batch 132
+
+The [engineering review](../../../docs/reviews/2026-12-17-ski-status-marker-review.md) added separate records for the 113 facilities that kept their original coordinates.
+At Spirit Mountain, the entrance was outside [Skyline Chalet](https://www.openstreetmap.org/way/146915066).
+The marker now sits inside the building. The entrance stays at the original point.
+Of 590 facility markers, 478 moved from the original points and 112 stayed in place.
+The local snapshot is in `.cache/ski-status-nas/data-quality/marker-review-20261217T233111Z/`. The NAS copy is pending.

@@ -37,6 +37,29 @@ describe('driving access details', () => {
         expect(screen.getByText('Recorded base entrance', { exact: false })).toBeVisible();
         expect(screen.getByText('The final connector needs a verified entrance.')).toBeVisible();
     });
+
+    it('uses the winter entrance for nearby reports and cameras when a route has no mapped arrival', () => {
+        const approach = { ...catalog.approaches[whistler.id][0], arrivalId: undefined, segments: undefined, roads: [camera.road] };
+        const routes = { ...catalog, approaches: { [whistler.id]: [approach] } };
+        const [lon, lat] = whistler.location.base!.coordinates;
+        // The report is 30 km from the entrance and 40 km from the lodge. The nearby limit is 35 km.
+        const point: [number, number] = [lon, lat - 0.27];
+        const lodge = { ...whistler.location.lodge!, coordinates: [lon, lat + 0.09] as [number, number] };
+        const area = { ...whistler, location: { ...whistler.location, lodge } };
+        const snapshot = { version: 1, provider: 'drivebc', checkedAt } as const;
+        const bulletin = { id: '1', title: 'Road work', road: camera.road, kind: 'delay' as const, source: camera.source, point };
+        const feed: DrivingFeed = { providers: { drivebc: {
+            reportsReady: true, camerasReady: true,
+            reports: { file: 'reports.json', data: { ...snapshot, entries: [bulletin] } },
+            cameras: { file: 'cameras.json', data: { ...snapshot, entries: [{ ...camera, point }] } },
+        } } };
+        render(<SkiDrivingDetails area={area} data={{ ...data, catalog: routes, feed }} units="metric" onApproach={vi.fn()} onFit={vi.fn()} />);
+        fireEvent.click(screen.getByText('Nearby reports (1)'));
+        expect(screen.getByText(bulletin.title)).toBeVisible();
+        fireEvent.click(screen.getByText('Road cameras (1)'));
+        expect(screen.getByText(camera.name)).toBeVisible();
+    });
+
     it('keeps the absence of matching reports scoped to the reviewed route and checks the entered origin', () => {
         const onFit = vi.fn();
         const onApproach = vi.fn();

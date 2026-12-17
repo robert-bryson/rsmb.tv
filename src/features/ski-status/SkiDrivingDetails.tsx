@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { drivingDistanceMeters, drivingPoint, type DrivingPoint, type DrivingProvider } from '../../../shared/skiDriving';
 import { drivingAreaProviders, type DrivingApproach, type DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import type { SkiUnits } from './browse';
-import { skiAreaMapPoint, type SkiArea } from './catalog';
+import { skiAreaAccessPoint, type SkiArea } from './catalog';
 import { DrivingArrivalDetails, DrivingCameraDetails, DrivingReport, DrivingTime } from './SkiDrivingContent';
 import { AgencyRoadLink, ApproachRoadLinks, DrivingLink, SkiDrivingNotice } from './SkiDrivingNotice';
 import { drivingApproachReports, drivingDirections, drivingProviderZones, nearestDrivingCameras, roadReportState, selectedApproach } from './drivingView';
@@ -18,7 +18,7 @@ const roadReportMessages = {
 };
 
 function RoadReports({ data, area, approach, provider }: { data: SkiDriving; area: SkiArea; approach: DrivingApproach; provider: DrivingProvider }) {
-    const { exact, nearby } = drivingApproachReports(data, area.id, skiAreaMapPoint(area), approach);
+    const { exact, nearby } = drivingApproachReports(data, area.id, skiAreaAccessPoint(area), approach);
     const feedState = roadReportState(data, provider);
     const checkedAt = data.feed.providers[provider]?.reports?.data.checkedAt;
     let message = roadReportMessages[feedState];
@@ -107,7 +107,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
     const destinationKey = (route: DrivingApproach) => route.arrivalId ?? route.to;
     const destinations = [...new Map(routes.map(route => [destinationKey(route), route])).values()];
     const routesToArrival = routes.filter(route => destinationKey(route) === destinationKey(approach));
-    const cameras = nearestDrivingCameras(data, area.id, arrival?.point ?? skiAreaMapPoint(area), approach);
+    const cameras = nearestDrivingCameras(data, area.id, arrival?.point ?? skiAreaAccessPoint(area), approach);
 
     return <div className="ski-driving-body">
         <div className="ski-driving-fields">

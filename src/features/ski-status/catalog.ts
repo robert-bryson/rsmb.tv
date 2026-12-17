@@ -3,6 +3,7 @@ import areaData from '../../../projects/ski-status/data/areas.json';
 import locationData from '../../../projects/ski-status/data/locations.json';
 import passData from '../../../projects/ski-status/data/passes-2026-27.json';
 import baseData from '../../../projects/ski-status/data/resort-bases.json';
+import lodgeData from '../../../projects/ski-status/data/resort-lodges.json';
 import { httpsUrl, passSeasonId, skiCoordinates, skiId } from './schemas';
 
 const label = z.string().trim().min(1);
@@ -98,11 +99,12 @@ const mappedTerrainSchema = z.strictObject({
 }).refine(({ lifts, downhillKm, nordicKm, namedDownhillRuns, namedNordicTrails, elevationM }) =>
     lifts || downhillKm || nordicKm || namedDownhillRuns || namedNordicTrails || elevationM, 'Add a mapped terrain value');
 
+const attribution = z.record(label, httpsUrl).refine(links => Object.keys(links).length > 0, 'Add a location attribution link');
 const locationsSchema = z.strictObject({
     source: httpsUrl,
     buildTime: z.iso.datetime(),
     license: httpsUrl,
-    attribution: z.record(label, httpsUrl).refine(links => Object.keys(links).length > 0, 'Add a location attribution link'),
+    attribution,
     locations: z.array(z.strictObject({
         id: skiId,
         coordinates: skiCoordinates,
@@ -112,9 +114,19 @@ const locationsSchema = z.strictObject({
         timeZone: skiTimeZone.optional(),
     })),
 });
+const resortPoint = z.strictObject({ coordinates: skiCoordinates, name: label, source: httpsUrl });
 const baseSchema = z.strictObject({
     buildTime: z.iso.datetime(), license: httpsUrl,
-    bases: z.record(skiId, z.strictObject({ coordinates: skiCoordinates, name: label, source: httpsUrl, kind: z.enum(['entrance', 'lift-base']) })),
+    bases: z.record(skiId, resortPoint.extend({ kind: z.enum(['entrance', 'lift-base']) })),
+});
+const lodgeSchema = z.strictObject({
+    checkedOn: z.iso.date(), license: httpsUrl,
+    attribution,
+    lodges: z.record(skiId, resortPoint.extend({
+        kind: z.enum(['lodge', 'skier-services']),
+        approximate: z.literal(true).optional(),
+        checkedOn: z.iso.date().optional(),
+    })),
 });
 
 export const passFamilySchema = z.enum(['ikon', 'epic', 'indy', 'mountain-collective']);
@@ -134,8 +146,13 @@ const passesSchema = z.strictObject({
     })),
 });
 
+export type LodgePoint = z.infer<typeof lodgeSchema>['lodges'][string] & { checkedOn: string };
+
 export type SkiArea = z.infer<typeof areaSchema> & {
-    location: z.infer<typeof locationsSchema>['locations'][number] & { base?: z.infer<typeof baseSchema>['bases'][string] };
+    location: z.infer<typeof locationsSchema>['locations'][number] & {
+        base?: z.infer<typeof baseSchema>['bases'][string];
+        lodge?: LodgePoint;
+    };
     passes: z.infer<typeof passesSchema>['memberships'];
 };
 
@@ -148,20 +165,26 @@ function indexById<T extends { id: string }>(records: readonly T[], label: strin
     return indexed;
 }
 
-export function readSkiCatalog(areaInput: unknown, locationInput: unknown, passInput: unknown, baseInput?: unknown) {
+export function readSkiCatalog(areaInput: unknown, locationInput: unknown, passInput: unknown, baseInput?: unknown, lodgeInput?: unknown) {
     const areas = indexById(z.array(areaSchema).min(1).parse(areaInput), 'ski area');
     const locations = locationsSchema.parse(locationInput);
     const points = indexById(locations.locations, 'map point');
     const passes = passesSchema.parse(passInput);
     const access = baseInput === undefined ? undefined : baseSchema.parse(baseInput);
-    const bases = new Map(Object.entries(access?.bases ?? {}));
+    const buildings = lodgeInput === undefined ? undefined : lodgeSchema.parse(lodgeInput);
     const memberships = new Map<string, SkiArea['passes']>();
 
     for (const pointId of points.keys()) {
         if (!areas.has(pointId)) throw new Error(`Map point has no ski area ${pointId}`);
     }
-    if (access && access.license !== locations.license) throw new Error('Resort base points must use the location data license');
-    for (const id of bases.keys()) if (!points.has(id)) throw new Error(`Resort base has no ski area ${id}`);
+    function indexPoints<T>(name: string, license: string, records: Record<string, T>) {
+        if (license !== locations.license) throw new Error(`${name} points must use the location data license`);
+        const index = new Map(Object.entries(records));
+        for (const id of index.keys()) if (!points.has(id)) throw new Error(`${name} has no ski area ${id}`);
+        return index;
+    }
+    const bases = access && indexPoints('Resort base', access.license, access.bases);
+    const lodges = buildings && indexPoints('Lodge', buildings.license, buildings.lodges);
     for (const pass of passes.memberships) {
         if (!areas.has(pass.areaId)) throw new Error(`Pass membership has no ski area ${pass.areaId}`);
         const areaPasses = memberships.get(pass.areaId) ?? [];
@@ -211,22 +234,30 @@ export function readSkiCatalog(areaInput: unknown, locationInput: unknown, passI
         }
         if (area.lowestLiftTerminalFt !== undefined && area.highestLiftTerminalFt !== undefined
             && area.lowestLiftTerminalFt > area.highestLiftTerminalFt) throw new Error(`Inverted lift terminal elevations for ${area.id}`);
-        joined.push({ ...area, location: { ...location, base: bases.get(area.id) }, passes: areaPasses });
+        const building = lodges?.get(area.id);
+        const lodge = building && buildings ? { ...building, checkedOn: building.checkedOn ?? buildings.checkedOn } : undefined;
+        joined.push({ ...area, location: { ...location, base: bases?.get(area.id), lodge }, passes: areaPasses });
     }
 
     return {
         areas: joined,
         passSeason: passes.season,
         locationAttribution: locations.attribution,
+        lodgeAttribution: buildings?.attribution,
         locationLicense: locations.license,
     };
 }
 
-export function skiAreaMapPoint(area: SkiArea) {
+export function skiAreaAccessPoint(area: SkiArea) {
     return area.location.base?.coordinates ?? area.location.coordinates;
 }
 
-export const { areas: skiAreas, passSeason, locationAttribution, locationLicense } = readSkiCatalog(areaData, locationData, passData, baseData);
+export function skiAreaMapPoint(area: SkiArea) {
+    return area.location.lodge?.coordinates ?? skiAreaAccessPoint(area);
+}
+
+export const { areas: skiAreas, passSeason, locationAttribution, lodgeAttribution, locationLicense } =
+    readSkiCatalog(areaData, locationData, passData, baseData, lodgeData);
 
 export function skiingSuspension(area: SkiArea) {
     const notice = area.skiingSuspension;

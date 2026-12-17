@@ -8,6 +8,7 @@ import packageMetadata from '../../package.json' with { type: 'json' };
 import areas from '../../projects/ski-status/data/areas.json' with { type: 'json' };
 import locations from '../../projects/ski-status/data/locations.json' with { type: 'json' };
 import resortBases from '../../projects/ski-status/data/resort-bases.json' with { type: 'json' };
+import resortLodges from '../../projects/ski-status/data/resort-lodges.json' with { type: 'json' };
 import resortPeaks from '../../projects/ski-status/data/resort-peaks.json' with { type: 'json' };
 import runtimeIcons from '../../projects/ski-status/data/runtime-icons.json' with { type: 'json' };
 import snowHistory from '../../projects/ski-status/data/snow-history.json' with { type: 'json' };
@@ -131,8 +132,11 @@ const resultRow = (page: Page, name: string) => result(page, name).locator('..')
 const searchArea = (page: Page) => page.getByRole('button', { name: /^(Search this area|Update area)$/ });
 const selectView = (page: Page, name: 'Map' | 'Results' | 'Compare') => page.getByRole('button', { name, exact: true }).click();
 const mapCamera = (page: Page) => readSkiMapCamera(new URL(page.url()).searchParams.get('camera'));
-const terrainPoint = (id: string) => locations.locations.find(location => location.id === id)!.coordinates as [number, number];
-const resortPoint = (id: string) => (resortBases.bases[id as keyof typeof resortBases.bases]?.coordinates ?? terrainPoint(id)) as [number, number];
+const terrainPoints = new Map(locations.locations.map(({ id, coordinates }) => [id, coordinates]));
+const basePoints = new Map(Object.entries(resortBases.bases));
+const lodgePoints = new Map(Object.entries(resortLodges.lodges));
+const terrainPoint = (id: string) => terrainPoints.get(id) as [number, number];
+const resortPoint = (id: string) => (lodgePoints.get(id)?.coordinates ?? basePoints.get(id)?.coordinates ?? terrainPoint(id)) as [number, number];
 
 test('combines top-bar passes while retaining the selected product and search', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -350,7 +354,10 @@ test('opens map source credits and data downloads from the attribution button', 
     await expect(catalog).toBeHidden();
     await expect(page.getByText('Map sources and data', { exact: true })).toHaveCount(0);
     await attribution.press('Enter');
-    const credits = { MapLibre: 'https://maplibre.org/', CARTO: 'https://carto.com/attribution/', ...locations.attribution, ODbL: locations.license };
+    const credits = {
+        MapLibre: 'https://maplibre.org/', CARTO: 'https://carto.com/attribution/',
+        ...locations.attribution, ...resortLodges.attribution, ODbL: locations.license,
+    };
     for (const [label, url] of Object.entries(credits)) {
         const link = map.getByRole('link', { name: label, exact: true });
         await expect(link).toBeVisible();
@@ -359,6 +366,7 @@ test('opens map source credits and data downloads from the attribution button', 
     for (const [label, filename] of [
         ['Catalog points', 'ski-status-locations.json'],
         ['Base points', 'ski-status-resort-bases.json'],
+        ['Lodge points', 'ski-status-resort-lodges.json'],
         ['Terrain data', 'ski-status-resort-terrain.pmtiles'],
     ]) {
         const link = map.getByRole('link', { name: label, exact: true });
@@ -369,6 +377,9 @@ test('opens map source credits and data downloads from the attribution button', 
         const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
         expect(download.suggestedFilename()).toBe(filename);
         expect(await download.failure(), `${filename} download`).toBeNull();
+        if (label === 'Lodge points') {
+            expect(JSON.parse(await readFile(await download.path(), 'utf8'))).toEqual(resortLodges);
+        }
         if (label === 'Terrain data') {
             const expected = hasTerrain
                 ? await readSkiAsset(skiAssetsRoot(), skiTerrainAsset)
@@ -1098,7 +1109,7 @@ test('opens the Hunter ski resort links from its details panel', async ({ page }
         .toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Hunter_Mountain_(ski_area)');
 });
 
-test('opens the Sunshine gondola base and shows sourced season dates, snow, and resort links', async ({ page }) => {
+test('opens Sunshine at Creekside Lodge and keeps the gondola directions and terrain view', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
@@ -1106,7 +1117,13 @@ test('opens the Sunshine gondola base and shows sourced season dates, snow, and 
     await page.getByRole('searchbox', { name: 'Search areas' }).fill('banff sunshine');
     await result(page, 'Banff Sunshine Village').click();
     const details = resort(page, 'Banff Sunshine Village');
-    await expect.poll(() => mapCamera(page)?.center).toEqual([-115.763609, 51.114965]);
+    const lodge = [-115.764118, 51.115037];
+    await expect.poll(() => mapCamera(page)?.center).toEqual(lodge);
+    await expect.poll(() => renderer.evaluate(async map => {
+        const data = await map.getSource<GeoJSONSource>('ski-area-selection')?.getData();
+        const marker = data?.type === 'FeatureCollection' && data.features[0];
+        return marker && marker.geometry.type === 'Point' && marker.geometry.coordinates;
+    })).toEqual(lodge);
     await expect.poll(() => details.locator('.ski-resort-icon').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(details.getByRole('link', { name: 'Google Maps', exact: true })).toHaveAttribute('href', /51\.114965%2C-115\.763609/);
     await expect(details.getByRole('link', { name: 'Wikipedia', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Banff_Sunshine');
@@ -1151,7 +1168,10 @@ test('shows batch visitor records in resort details on a narrow screen', async (
     await visitor.getByText('Bases and parking', { exact: true }).click();
     await expect(visitor.getByRole('link', { name: 'Sunshine Gondola base', exact: true }))
         .toHaveAttribute('href', /51\.114965%2C-115\.763609/);
-    await expect(visitor.getByRole('link', { name: 'Creekside Lodge', exact: true })).toBeVisible();
+    const marker = visitor.getByRole('region', { name: 'Resort map point' });
+    await expect(marker.getByRole('link', { name: 'Creekside Lodge', exact: true }))
+        .toHaveAttribute('href', /51\.115037%2C-115\.764118/);
+    await expect(visitor.getByRole('region', { name: 'Base lodges' }).getByRole('link', { name: 'Creekside Lodge', exact: true })).toBeVisible();
     const parking = visitor.getByRole('region', { name: 'Parking', exact: true });
     await expect(parking.getByText('Free', { exact: true })).toBeVisible();
     await expect(parking).toContainText('A valid Parks Canada pass is required.');
@@ -1617,6 +1637,22 @@ test('opens a phone map at the country selected in Compare', async ({ page }) =>
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(violations).toEqual([]);
     });
+});
+
+test('finds June Mountain at the J1 entrance when its lodge and terrain center are outside the view', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    await renderer.evaluate(map => { map.jumpTo({ center: [-119.091, 37.7696], zoom: 16 }); });
+    await expect(searchArea(page)).toHaveAccessibleDescription('1 match in view');
+    await searchArea(page).click();
+    await renderer.dispose();
+    const count = page.getByText('1 ski area', { exact: true });
+    await expect(count).toBeVisible();
+    await expect(result(page, 'June Mountain')).toBeVisible();
+    await page.reload();
+    await expect(count).toBeVisible();
+    await expect(result(page, 'June Mountain')).toBeVisible();
 });
 
 test('changes results only when someone searches the new area and restores each view from history', async ({ page }) => {
@@ -2148,9 +2184,13 @@ test('draws individual resort icons and changes the marker mode without moving t
     const start = await renderer.evaluate(map => {
         const source = map.getSource<GeoJSONSource>('ski-areas')!.serialize();
         if (typeof source.data === 'string' || source.data.type !== 'FeatureCollection') throw new Error('Missing resort points');
-        return { count: source.data.features.length, clustered: Boolean(source.cluster), center: map.getCenter().toArray(), zoom: map.getZoom() };
+        const points = Object.fromEntries(source.data.features.map(feature => [
+            feature.id, feature.geometry.type === 'Point' && feature.geometry.coordinates,
+        ]));
+        return { points, count: source.data.features.length, clustered: Boolean(source.cluster), center: map.getCenter().toArray(), zoom: map.getZoom() };
     });
     expect(start.count).toBe(locations.locations.length);
+    expect(start.points).toEqual(Object.fromEntries(locations.locations.map(({ id }) => [id, resortPoint(id)])));
     expect(start.clustered).toBe(false);
     await setColor(page, 'pass');
     await expect.poll(resortIcons).toHaveLength(0);
@@ -2921,6 +2961,26 @@ test('loads and filters resort terrain by zoom and pass using byte ranges', asyn
     await expect.poll(async () => (await counts()).every(count => count > 0)).toBe(true);
     await renderer.evaluate(map => { map.jumpTo({ zoom: 8 }); });
     await expect.poll(counts).toEqual([0, 0, 0, 0]);
+    await renderer.dispose();
+});
+
+test('shades mapped polygons and keeps open Sunlight trails out of the fill layer', async ({ page }) => {
+    test.skip(!hasTerrain, 'The small terrain fixture does not contain Sunlight');
+    await page.setViewportSize({ width: 1562, height: 1062 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    await renderer.evaluate(map => { map.jumpTo({ center: [-107.338364, 39.392714], zoom: 14.1798 }); });
+    const geometry = () => renderer.evaluate(map => {
+        const types = (id: string) => map.getLayer(id)
+            ? map.queryRenderedFeatures({ layers: [id] }).map(feature => feature.geometry.type) : [];
+        const fills = types('ski-resort-run-areas');
+        return {
+            lines: types('ski-resort-runs').some(type => type === 'LineString' || type === 'MultiLineString'),
+            shaded: fills.length > 0,
+            polygonsOnly: fills.every(type => type === 'Polygon' || type === 'MultiPolygon'),
+        };
+    });
+    await expect.poll(geometry).toEqual({ lines: true, shaded: true, polygonsOnly: true });
     await renderer.dispose();
 });
 

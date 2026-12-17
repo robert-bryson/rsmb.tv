@@ -1,8 +1,9 @@
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it, vi } from 'vitest';
 import { skiAreas } from '../features/ski-status/catalog';
-import { resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncResortTerrain } from '../features/ski-status/resortTerrain';
+import { resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncResortTerrain, visibleTerrainConventions } from '../features/ski-status/resortTerrain';
 import { resortTerrainGroups, resortTerrainMinZoom } from '../features/ski-status/resortTerrainData';
-import type { LayerSpecification, Map as MapLibreMap, SourceSpecification } from '../maps/maplibre';
+import type { FilterSpecification, LayerSpecification, Map as MapLibreMap, SourceSpecification } from '../maps/maplibre';
 
 vi.mock('../maps/maplibre', () => ({ addProtocol: vi.fn() }));
 
@@ -10,15 +11,18 @@ const markers = 'resort-markers';
 const pointer = { x: 10, y: 20 };
 
 function mockMap(zoom = 13) {
-    const layers = new Set([markers]);
+    const layers = new Map<string, FilterSpecification | undefined>([[markers, undefined]]);
     const sources = new Set<string>();
     const renderer = {
         getZoom: vi.fn(() => zoom),
         getLayer: vi.fn((id: string) => layers.has(id)),
         getSource: vi.fn((id: string) => sources.has(id)),
         addSource: vi.fn<(id: string, source: SourceSpecification) => void>(id => { sources.add(id); }),
-        addLayer: vi.fn<(layer: LayerSpecification, before: string) => void>(layer => { layers.add(layer.id); }),
-        setFilter: vi.fn(),
+        addLayer: vi.fn<(layer: LayerSpecification, before: string) => void>(layer => {
+            layers.set(layer.id, 'filter' in layer ? layer.filter : undefined);
+        }),
+        setFilter: vi.fn((id: string, filter: FilterSpecification) => { layers.set(id, filter); }),
+        getFilter: (id: string) => layers.get(id),
         removeSource: vi.fn((id: string) => { sources.delete(id); }),
         removeLayer: vi.fn((id: string) => { layers.delete(id); }),
         queryRenderedFeatures: vi.fn((): object[] => []),
@@ -33,7 +37,7 @@ describe('ski-status terrain overlay', () => {
         expect(resortTerrainGroups([area]).length).toBeGreaterThan(0);
     });
 
-    it('adds terrain below the markers at the minimum zoom and updates its filters in place', () => {
+    it('fills only mapped run polygons when adding terrain or changing resort groups', () => {
         const { map, renderer } = mockMap(resortTerrainMinZoom - 0.1);
         syncResortTerrain(map, 'missing-markers', [1]);
         syncResortTerrain(map, markers, [1]);
@@ -44,16 +48,40 @@ describe('ski-status terrain overlay', () => {
         expect(renderer.addSource).toHaveBeenCalledWith(resortTerrainSource, expect.objectContaining({
             minzoom: resortTerrainMinZoom, url: expect.stringMatching(/^pmtiles:\/\/http/),
         }));
-        const installed = renderer.addLayer.mock.calls;
+        const installed = [...renderer.addLayer.mock.calls];
         expect(installed.some(([layer]) => layer.id === resortFootprintLayer)).toBe(true);
-        for (const [layer, before] of installed) {
-            expect(layer).toMatchObject({ filter: ['in', ['get', 'group'], ['literal', [1]]] });
-            expect(before).toBe(markers);
-        }
+        for (const [, before] of installed) expect(before).toBe(markers);
 
+        const checkFilters = (groups: number[]) => {
+            for (const [layer] of installed) {
+                const filter = renderer.getFilter(layer.id);
+                if (layer.id !== 'ski-resort-run-areas') expect(filter).toEqual(['in', ['get', 'group'], ['literal', groups]]);
+            }
+            const { filter: fills } = featureFilter(renderer.getFilter('ski-resort-run-areas'), 'filter');
+            for (const group of [1, 2, 3]) {
+                expect(fills({ zoom: 13 }, { type: 'LineString', properties: { group } })).toBe(false);
+                expect(fills({ zoom: 13 }, { type: 'Polygon', properties: { group } })).toBe(groups.includes(group));
+            }
+        };
+        checkFilters([1]);
         syncResortTerrain(map, markers, [2, 3]);
         expect(renderer.addSource).toHaveBeenCalledOnce();
-        for (const [layer] of installed) expect(renderer.setFilter).toHaveBeenCalledWith(layer.id, ['in', ['get', 'group'], ['literal', [2, 3]]]);
+        checkFilters([2, 3]);
+        syncResortTerrain(map, markers, [3], true);
+        checkFilters([3]);
+    });
+
+    it('collects the local difficulty keys from visible runs only while the run layer is active', () => {
+        const { map, renderer } = mockMap();
+        expect(visibleTerrainConventions(map)).toEqual([]);
+        syncResortTerrain(map, markers, [1]);
+        renderer.getZoom.mockReturnValue(resortTerrainMinZoom);
+        expect(visibleTerrainConventions(map)).toEqual([]);
+        expect(renderer.queryRenderedFeatures).not.toHaveBeenCalled();
+        renderer.getZoom.mockReturnValue(13);
+        renderer.queryRenderedFeatures.mockReturnValue(['japan', 'europe', undefined, 'japan'].map(convention => ({ properties: { convention } })));
+        expect(visibleTerrainConventions(map)).toEqual(['default', 'europe', 'japan']);
+        expect(renderer.queryRenderedFeatures).toHaveBeenCalledWith({ layers: ['ski-resort-runs'] });
     });
 
     it('keeps marker layers when it replaces or disables terrain', () => {

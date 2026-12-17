@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { filterSkiAreas, formatArea, formatElevation, formatSkiStat, passFilterFamily, readPassFilters, readSkiingFilter, readSkiResultsView, readSkiSort, skiAreaBounds, sortSkiAreas } from '../features/ski-status/browse';
-import { readSkiCatalog, skiAreaMapPoint, skiAreas } from '../features/ski-status/catalog';
+import { filterSkiAreas, filterSkiAreasInMapArea, formatArea, formatElevation, formatSkiStat, passFilterFamily, readPassFilters, readSkiingFilter, readSkiResultsView, readSkiSort, skiAreaBounds, sortSkiAreas } from '../features/ski-status/browse';
+import { readSkiCatalog, skiAreaAccessPoint, skiAreaMapPoint, skiAreas } from '../features/ski-status/catalog';
 import { markerAppearance, markerLegend, readMarkerMode } from '../features/ski-status/mapAppearance';
 import { readSkiFilters, skiLocationLabels, toggleSkiPassFilter, writeSkiPassProduct } from '../features/ski-status/skiFilters';
 import { formatSkiLocation } from '../features/ski-status/skiGeography';
+import { captureSkiMapArea, encodeSkiMapArea, readSkiMapArea } from '../features/ski-status/skiMapArea';
 
 const area = {
     id: 'test-mountain', name: 'Test Mountain', country: 'US', region: 'WA', locality: 'Test Town', acres: 100,
@@ -20,6 +21,8 @@ const passes = { season: '2026/27', checkedOn: '2026-11-19', memberships: [membe
 describe('ski-status catalog validation', () => {
     const entrance = { coordinates: [-121.002, 47.003], source: 'https://example.org/directions', name: 'Main lodge', kind: 'entrance' };
     const baseData = { buildTime: locations.buildTime, license: locations.license, bases: { [area.id]: entrance } };
+    const lodge = { ...entrance, kind: 'lodge', coordinates: [-121.004, 47.005] };
+    const lodgeData = { checkedOn: '2026-12-17', license: locations.license, attribution: locations.attribution, lodges: { [area.id]: lodge } };
 
     it('validates entrance records and retains their independent terrain points', () => {
         const [resort] = readSkiCatalog([area], locations, passes, baseData).areas;
@@ -31,11 +34,64 @@ describe('ski-status catalog validation', () => {
             .toThrow('Resort base points must use the location data license');
     });
 
+    it('uses a sourced lodge for the marker independently of winter access and terrain', () => {
+        for (const access of [baseData, undefined]) {
+            const [resort] = readSkiCatalog([area], locations, passes, access, lodgeData).areas;
+            expect(skiAreaMapPoint(resort)).toEqual(lodge.coordinates);
+            expect(skiAreaAccessPoint(resort)).toEqual(access ? entrance.coordinates : point.coordinates);
+            expect(resort.location.coordinates).toEqual(point.coordinates);
+        }
+    });
+
+    it('applies a later facility review date only to that resort', () => {
+        const next = { ...area, id: 'second-mountain', name: 'Second Mountain' };
+        const lodges = { ...lodgeData.lodges, [next.id]: { ...lodge, checkedOn: '2026-12-21' } };
+        const points = { ...locations, locations: [point, { ...point, id: next.id }] };
+        const { areas } = readSkiCatalog([area, next], points, passes, baseData, { ...lodgeData, lodges });
+        expect(areas.map(resort => resort.location.lodge?.checkedOn)).toEqual(['2026-12-17', '2026-12-21']);
+    });
+
+    it('keeps a resort in a shared search around any one of its lodge, winter access or terrain points', () => {
+        const { areas } = readSkiCatalog([area], locations, passes, baseData, lodgeData);
+        function search([lng, lat]: number[]) {
+            const view = captureSkiMapArea([lng, lat], 16, 100, 100,
+                ([x, y]) => [lng + (x - 50) / 100000, lat + (50 - y) / 100000]);
+            return filterSkiAreasInMapArea(areas, readSkiMapArea(encodeSkiMapArea(view))!);
+        }
+        expect(search(entrance.coordinates)).toEqual(areas);
+        expect(search(lodge.coordinates)).toEqual(areas);
+        expect(search(point.coordinates)).toEqual(areas);
+        expect(search([-122, 47])).toEqual([]);
+    });
+
+    it('rejects orphan lodge points and incompatible data licenses', () => {
+        expect(() => readSkiCatalog([area], locations, passes, baseData, { ...lodgeData, lodges: { unknown: lodge } }))
+            .toThrow('Lodge has no ski area unknown');
+        expect(() => readSkiCatalog([area], locations, passes, baseData, { ...lodgeData, license: 'https://example.org/wrong' }))
+            .toThrow('Lodge points must use the location data license');
+    });
+
+    it.each([
+        { source: 'javascript:alert(1)' }, { source: 'https://user:pass@example.org/' },
+        { coordinates: [-121, 95] }, { name: ' ' }, { kind: 'parking' }, { approximate: 'false' }, { checkedOn: '2026-02-30' },
+    ])('rejects invalid lodge data %j', invalid => {
+        const lodges = { [area.id]: { ...lodge, ...invalid } };
+        expect(() => readSkiCatalog([area], locations, passes, baseData, { ...lodgeData, lodges })).toThrow();
+    });
+
+    it('rejects invalid review dates and unsafe source credits in the lodge download', () => {
+        for (const invalid of [{ checkedOn: '2026-02-30' }, { attribution: {} }, { attribution: { Maps: 'javascript:alert(1)' } }]) {
+            expect(() => readSkiCatalog([area], locations, passes, baseData, { ...lodgeData, ...invalid })).toThrow();
+        }
+    });
+
     it('reads missing base records by their catalog ID without inherited entries', () => {
         const id = 'constructor';
         const [resort] = readSkiCatalog([{ ...area, id }], { ...locations, locations: [{ ...point, id }] },
-            { ...passes, memberships: [] }, { ...baseData, bases: {} }).areas;
+            { ...passes, memberships: [] }, { ...baseData, bases: {} },
+            { checkedOn: passes.checkedOn, license: locations.license, attribution: locations.attribution, lodges: {} }).areas;
         expect(resort.location.base).toBeUndefined();
+        expect(resort.location.lodge).toBeUndefined();
         expect(skiAreaMapPoint(resort)).toEqual(point.coordinates);
     });
 
@@ -228,7 +284,9 @@ describe('ski-status catalog and browse', () => {
 
     it('fits nearby ski areas across the date line within the shorter longitude span', () => {
         const coordinates: [number, number][] = [[170, -46], [-175, -42], [179, -44]];
-        const areas = coordinates.map((value, index) => ({ ...skiAreas[index], location: { ...skiAreas[index].location, coordinates: value, base: undefined } }));
+        const areas = coordinates.map((value, index) => ({
+            ...skiAreas[index], location: { ...skiAreas[index].location, coordinates: value, base: undefined, lodge: undefined },
+        }));
         expect(skiAreaBounds(areas)).toEqual([170, -46, 185, -42]);
         expect(skiAreaBounds(areas.slice(0, 1))).toEqual([170, -46, 170, -46]);
         expect(skiAreaBounds([])).toBeUndefined();

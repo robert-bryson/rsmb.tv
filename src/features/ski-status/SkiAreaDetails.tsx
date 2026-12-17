@@ -58,7 +58,9 @@ function detailSourceLinks(area: SkiArea) {
     addLink(area.statsUrl, 'Mountain stats source');
     addLink(area.location.mappedTerrain?.source, 'OpenSkiMap terrain');
     const base = area.location.base;
-    if (base) addLink(base.source, base.kind === 'entrance' ? base.name : 'Mapped lift base');
+    if (base && base.source !== area.location.lodge?.source) {
+        addLink(base.source, base.kind === 'entrance' ? base.name : 'Mapped lift base');
+    }
     let extra = 0;
     for (const url of area.additionalSources ?? []) {
         if (seen.has(url)) continue;
@@ -399,7 +401,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
         </section>}
         {driving}
         <ErrorBoundary key={area.id} fallback={<p className="text-sm text-zinc-300">Visitor information unavailable.</p>}>
-            <Suspense fallback={null}><SkiVisitorInformation areaId={area.id} archivedMaps={archive?.trailMaps} /></Suspense>
+            <Suspense fallback={null}><SkiVisitorInformation area={area} archivedMaps={archive?.trailMaps} /></Suspense>
         </ErrorBoundary>
         <SkiSeasonDetails area={area} units={units} conditions={conditions} />
         <div className="flex flex-wrap gap-x-5 text-sm">

@@ -2819,7 +2819,12 @@
           "address": "21 Broad Street, Bethel, ME 04217",
           "role": "Passes, rentals and lessons next to Millbrook Tavern at the Bethel Resort & Suites",
           "source": "https://woodsandtrails.org/winter-trails-center-2/",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            -70.7904295,
+            44.4026298
+          ],
+          "mapSource": "https://www.openstreetmap.org/way/681288841"
         }
       ],
       "parking": [
@@ -5771,7 +5776,12 @@
           "address": "592 Governor Chittenden Road, Williston, VT 05495",
           "role": "Nordic day memberships, information and rentals",
           "source": "https://catamountoutdoor.org/contact/",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            -73.0487347,
+            44.4480027
+          ],
+          "mapSource": "https://www.openstreetmap.org/node/408489913"
         }
       ],
       "parking": [
@@ -10692,7 +10702,12 @@
           "name": "Island Lake Lodge",
           "role": "Winter lodging, meals and ski program staging",
           "source": "https://www.islandlakelodge.com/catskiing/faq",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            -115.1752836,
+            49.5095206
+          ],
+          "mapSource": "https://www.openstreetmap.org/node/9230724643"
         }
       ],
       "parking": [
@@ -12456,7 +12471,12 @@
           "name": "Müsella ski-lift ticket office",
           "role": "Public entrance at the T-bar base",
           "source": "https://www.engadin.ch/de/guide/berge-bahnen/kleine-skigebiete/skilift-muesella-in-la-punt-chamues-ch",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            9.9299094,
+            46.5732649
+          ],
+          "mapSource": "https://www.openstreetmap.org/way/230141613"
         },
         {
           "name": "Restaurant Müsella",
@@ -15460,7 +15480,12 @@
           "role": "public day access and ticket services",
           "address": "321 des Érables, Rigaud, QC J0P 1P0",
           "source": "https://montrigaud.com/se-rendre-a-la-montagne/",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            -74.339036,
+            45.468108
+          ],
+          "mapSource": "https://www.openstreetmap.org/node/9478445119"
         }
       ],
       "mapPin": {
@@ -18100,8 +18125,13 @@
           "name": "Apex Day Lodge",
           "role": "Main Nordic pass kiosk, public warming and trailhead",
           "source": "https://nelsonnordicski.ca/trails-facilities",
-          "checkedOn": "2026-12-14",
-          "address": "4638 BC 6, Nelson, BC"
+          "checkedOn": "2026-12-17",
+          "address": "4638 BC 6, Nelson, BC",
+          "coordinates": [
+            -117.21138,
+            49.4091087
+          ],
+          "mapSource": "https://www.openstreetmap.org/node/8410373909"
         },
         {
           "name": "Euphrates A-Frame",
@@ -20150,7 +20180,12 @@
           "name": "Phoenix Mountain day lodge",
           "role": "Public ticket office, cafeteria and ski entrance",
           "source": "https://skiphoenix.ca/index.php/about-us/",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            -118.5865022,
+            49.1091264
+          ],
+          "mapSource": "https://www.openstreetmap.org/way/413702066"
         }
       ],
       "parking": [
@@ -21192,8 +21227,13 @@
           "name": "Welcome Center Yurt",
           "role": "Rope-tow tickets and winter information",
           "source": "https://quarryroad.org/rope-tow",
-          "checkedOn": "2026-11-21",
-          "address": "300 Quarry Road, Waterville, ME 04901"
+          "checkedOn": "2026-12-17",
+          "address": "300 Quarry Road, Waterville, ME 04901",
+          "coordinates": [
+            -69.658018,
+            44.5826609
+          ],
+          "mapSource": "https://www.openstreetmap.org/node/12614283203"
         }
       ],
       "parking": [
@@ -25326,11 +25366,11 @@
           "name": "Skyline Chalet",
           "role": "main alpine day lodge with tickets, rentals, dining and lessons",
           "source": "https://spiritmt.com/winter/snow-report/",
-          "checkedOn": "2026-11-21",
+          "checkedOn": "2026-12-17",
           "address": "9500 Spirit Mountain Place, Duluth, MN",
           "coordinates": [
-            -92.21673,
-            46.717956
+            -92.2166252,
+            46.7178928
           ],
           "mapSource": "https://www.openstreetmap.org/way/146915066"
         },
@@ -27056,11 +27096,16 @@
       "checkedOn": "2026-11-22",
       "lodges": [
         {
-          "name": "Sunlight base lodge",
+          "name": "Sunlight main lodge",
           "role": "Skier ticketing and base facilities.",
           "address": "10901 County Road 117",
-          "source": "https://sunlightmtn.com/",
-          "checkedOn": "2026-11-22"
+          "coordinates": [
+            -107.33883,
+            39.39985
+          ],
+          "mapSource": "https://www.openstreetmap.org/way/930759680",
+          "source": "https://sunlightmtn.com/explore/parking-shuttles/",
+          "checkedOn": "2026-12-17"
         }
       ],
       "parking": [
@@ -29041,7 +29086,12 @@
           "name": "Veysonnaz gondola and ticket office",
           "role": "Public alpine ski-lift base",
           "source": "https://www.veysonnaz.ch/fr/P77256/telecabine-de-veysonnaz",
-          "checkedOn": "2026-12-14"
+          "checkedOn": "2026-12-17",
+          "coordinates": [
+            7.3428494,
+            46.1956476
+          ],
+          "mapSource": "https://www.openstreetmap.org/way/242142432"
         },
         {
           "name": "Mayens de l’Ours gondola valley station",

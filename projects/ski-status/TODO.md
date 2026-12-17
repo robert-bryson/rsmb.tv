@@ -184,7 +184,9 @@ Start with the latest batch checkpoint. Check the recorded retry dates. [Coverag
 
 ### Visitor and map records
 
-- [ ] Verify visitor entrances and public lodges. Check services, maps, parking, shuttles, fares, and cameras. [Visitor data](readme.md#recurring-data-batches), [Base points](../../docs/reviews/2026-11-20-ski-status-map-and-resort-data-review.md#terrain-and-base-points)
+- [ ] Check the [eight open locations](research/data-quality-log.md#open-locations) and the 122 approximate markers against new winter site plans.
+  Keep the current marker if the sources disagree. [Marker records](readme.md#marker-records)
+- [ ] Verify visitor entrances, services, maps, parking, shuttles, fares and cameras. [Visitor data](readme.md#recurring-data-batches), [Base points](../../docs/reviews/2026-11-20-ski-status-map-and-resort-data-review.md#terrain-and-base-points)
 - [ ] Verify roads from the main highways to each public base. Add spur roads, named passes, and official road status links. [Road data](readme.md#access-routes-and-webcams)
 - [ ] Check official trail maps for named summits. Verify the summit locations before you add markers. [Peak records](readme.md#mountain-peaks)
 - [ ] Find and bundle verified official marks for missing resort icons. Test the icon on the map, in Results, and in details. [Icon procedure](.agents/skills/ski-status-data-quality/SKILL.md#resort-icons)
@@ -194,7 +196,7 @@ Start with the latest batch checkpoint. Check the recorded retry dates. [Coverag
 - [ ] Test three tasks in resort details. Find today's and tomorrow's conditions. Compare resorts for a weekend. Plan a trip with season history and pass access. [Interface review](../../docs/reviews/2026-11-20-ski-status-interface-review.md)
 - [ ] Build a season calendar from verified daily reports. Remove duplicate observations. Check coverage before you add terrain, snow, and temperature. [Calendar design](readme.md#season-conditions-calendar)
 - [ ] Extend the weather panel to more resorts. Fill missing observations and forecast fields. Test local dates, units, and missing values. [Forecast design](readme.md#resort-conditions-and-5-day-forecast)
-- [ ] Add verified lodge locations to the map. Show the services at each location. [Visitor information](readme.md#inspect-and-compare-areas)
+- [ ] Show the services that the operator lists for each lodge. [Visitor information](readme.md#inspect-and-compare-areas)
 - [ ] Show published run access, length, maximum slope, and grooming status. [Terrain guide](readme.md#runs-and-lifts-at-resort-zoom)
 - [ ] Store visited areas on the device. Add a filter and a backup format. [Visited areas](readme.md#visited-areas)
 

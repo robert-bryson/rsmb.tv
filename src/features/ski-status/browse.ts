@@ -206,8 +206,8 @@ export function filterSkiAreas(areas: readonly SkiArea[], {
 
 export function filterSkiAreasInMapArea(areas: readonly SkiArea[], mapArea: SkiMapArea) {
     const contains = skiMapAreaContains(mapArea);
-    return areas.filter(area => contains(skiAreaMapPoint(area))
-        || (area.location.base && contains(area.location.coordinates)));
+    return areas.filter(({ location: { coordinates, base, lodge } }) =>
+        contains(coordinates) || (base && contains(base.coordinates)) || (lodge && contains(lodge.coordinates)));
 }
 
 export function skiAreaBounds(areas: readonly SkiArea[]): [number, number, number, number] | undefined {

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { skiArchiveAssetUrl, type SkiArchiveTrailMap } from '../../../shared/skiArchive';
 import type { ResortAccess } from '../../../shared/skiResortAccess';
+import type { LodgePoint, SkiArea } from './catalog';
 import { skiResortAccess } from './resortAccessData';
 import { skiMapsSearch } from './resortDetailsData';
 
@@ -18,7 +19,13 @@ function VisitorLink({ href, children }: { href: string; children: ReactNode }) 
     return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 }
 
-function LocationLink({ coordinates: [longitude, latitude], children }: { coordinates: [number, number]; children: ReactNode }) {
+type Coordinates = LodgePoint['coordinates'];
+
+function samePoint([longitude, latitude]: Coordinates, other?: Coordinates) {
+    return other !== undefined && longitude === other[0] && latitude === other[1];
+}
+
+function LocationLink({ coordinates: [longitude, latitude], children }: { coordinates: Coordinates; children: ReactNode }) {
     return <VisitorLink href={skiMapsSearch(`${latitude},${longitude}`)}>{children}</VisitorLink>;
 }
 
@@ -117,19 +124,51 @@ function TrailMaps({ maps, checkedOn }: { maps: readonly TrailMap[]; checkedOn?:
     </VisitorGroup>;
 }
 
-function GettingHere({ info }: { info: ResortAccess }) {
-    const { lodges, mapPin, parking, parkingPolicy, shuttle, checkedOn } = info;
-    if (!lodges && !mapPin && !parking && !parkingPolicy && !shuttle) return null;
-    return <VisitorGroup title="Bases and parking" summary={mapPin?.base}>
-        {mapPin && <section aria-label="Resort map point">
-            <h4 className="font-medium">Resort map point</h4>
-            <LocationLink coordinates={mapPin.coordinates}>{mapPin.base}</LocationLink>
+function PointDetails({ title, name, coordinates, children }: {
+    title: string; name: string; coordinates: Coordinates; children: ReactNode;
+}) {
+    return <section aria-label={title}>
+        <h4 className="font-medium">{title}</h4>
+        <LocationLink coordinates={coordinates}>{name}</LocationLink>
+        {children}
+    </section>;
+}
+
+function VisitorPoints({ marker, mapPin, checkedOn }: {
+    marker?: LodgePoint; mapPin?: ResortAccess['mapPin']; checkedOn?: string;
+}) {
+    const shared = mapPin && samePoint(mapPin.coordinates, marker?.coordinates);
+    const accessLinks = mapPin && <div className="ski-visitor-links">
+        <VisitorLink href={mapPin.source}>{marker ? 'Access point source' : 'Map point source'}</VisitorLink>
+        {mapPin.mapSource && mapPin.mapSource !== mapPin.source && mapPin.mapSource !== marker?.source &&
+            <VisitorLink href={mapPin.mapSource}>Mapped location</VisitorLink>}
+        {mapPin.checkedOn && mapPin.checkedOn !== checkedOn && <CheckedDate date={mapPin.checkedOn} />}
+    </div>;
+    return <>
+        {marker && <PointDetails title="Resort map point" name={marker.name} coordinates={marker.coordinates}>
+            {marker.kind === 'skier-services' && <p className="ski-visitor-note">Skier services</p>}
+            {marker.approximate && <p className="ski-visitor-note">Approximate building location</p>}
             <div className="ski-visitor-links">
-                <VisitorLink href={mapPin.source}>Map point source</VisitorLink>
-                {mapPin.mapSource && mapPin.mapSource !== mapPin.source && <VisitorLink href={mapPin.mapSource}>Mapped location</VisitorLink>}
-                {mapPin.checkedOn && mapPin.checkedOn !== checkedOn && <CheckedDate date={mapPin.checkedOn} />}
+                <VisitorLink href={marker.source}>Map point source</VisitorLink>
+                {marker.checkedOn !== checkedOn && <CheckedDate date={marker.checkedOn} />}
             </div>
-        </section>}
+            {shared && <>
+                <p className="ski-visitor-note">Also the winter access point{mapPin.base !== marker.name && ` · ${mapPin.base}`}</p>
+                {accessLinks}
+            </>}
+        </PointDetails>}
+        {mapPin && !shared && <PointDetails title={marker ? 'Winter access point' : 'Resort map point'}
+            name={mapPin.base} coordinates={mapPin.coordinates}>
+            {accessLinks}
+        </PointDetails>}
+    </>;
+}
+
+function GettingHere({ info, marker }: { info?: ResortAccess; marker?: LodgePoint }) {
+    const { lodges, mapPin, parking, parkingPolicy, shuttle, checkedOn } = info ?? {};
+    if (!marker && !lodges && !mapPin && !parking && !parkingPolicy && !shuttle) return null;
+    return <VisitorGroup title="Bases and parking" summary={marker?.name ?? mapPin?.base}>
+        <VisitorPoints marker={marker} mapPin={mapPin} checkedOn={checkedOn} />
         {lodges && <section aria-label="Base lodges">
             <h4 className="font-medium">Base lodges</h4>
             <ul className="ski-visitor-list">{lodges.map(lodge => <li key={`${lodge.name}:${lodge.source}`}>
@@ -137,8 +176,10 @@ function GettingHere({ info }: { info: ResortAccess }) {
                 {lodge.role && <p className="ski-visitor-note">{lodge.role}</p>}
                 {lodge.address && <p className="ski-visitor-note">{lodge.address}</p>}
                 <div className="ski-visitor-links">
-                    {lodge.coordinates && <LocationLink coordinates={lodge.coordinates}>View lodge on map</LocationLink>}
-                    {lodge.mapSource && lodge.mapSource !== lodge.source && <VisitorLink href={lodge.mapSource}>Mapped location</VisitorLink>}
+                    {lodge.coordinates && !samePoint(lodge.coordinates, marker?.coordinates) && !samePoint(lodge.coordinates, mapPin?.coordinates) &&
+                        <LocationLink coordinates={lodge.coordinates}>View lodge on map</LocationLink>}
+                    {lodge.mapSource && lodge.mapSource !== lodge.source && lodge.mapSource !== marker?.source && lodge.mapSource !== mapPin?.mapSource &&
+                        <VisitorLink href={lodge.mapSource}>Mapped location</VisitorLink>}
                     {lodge.checkedOn && lodge.checkedOn !== checkedOn && <CheckedDate date={lodge.checkedOn} />}
                 </div>
             </li>)}</ul>
@@ -205,10 +246,10 @@ function Webcams({ webcams, checkedOn }: { webcams: WebcamRecords; checkedOn: st
     </VisitorGroup>;
 }
 
-export default function SkiVisitorInformation({ areaId, archivedMaps }: { areaId: string; archivedMaps?: readonly SkiArchiveTrailMap[] }) {
-    const info = skiResortAccess.get(areaId);
+export default function SkiVisitorInformation({ area, archivedMaps }: { area: SkiArea; archivedMaps?: readonly SkiArchiveTrailMap[] }) {
+    const info = skiResortAccess.get(area.id);
     const maps = mergeTrailMaps(info?.trailMaps, archivedMaps);
-    if (!info && !maps.length) return null;
+    if (!info && !maps.length && !area.location.lodge) return null;
     return <section className="ski-visitor-info" aria-labelledby="ski-visitor-heading">
         <div className="ski-visitor-header">
             <h3 id="ski-visitor-heading">Visitor information</h3>
@@ -216,7 +257,7 @@ export default function SkiVisitorInformation({ areaId, archivedMaps }: { areaId
         </div>
         {maps.length > 0 && <TrailMaps maps={maps} checkedOn={info?.checkedOn} />}
         {info?.liftTickets && <TicketPrices tickets={info.liftTickets} />}
-        {info && <GettingHere info={info} />}
+        <GettingHere info={info} marker={area.location.lodge} />
         {info?.webcams && <Webcams webcams={info.webcams} checkedOn={info.checkedOn} />}
     </section>;
 }

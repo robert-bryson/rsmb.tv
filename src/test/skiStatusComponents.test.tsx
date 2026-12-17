@@ -662,7 +662,7 @@ describe('ski-status area details', () => {
         expect(forecasts.queryByText('Operator forecast')).not.toBeInTheDocument();
     });
 
-    it('shows each source once and retains its pass label', () => {
+    it('shows each source once and retains its pass label', async () => {
         const area = skiAreas.find(area => area.id === 'whaleback')!;
         const source = area.passes[0].source;
         const more = 'https://example.org/another-source';
@@ -672,9 +672,11 @@ describe('ski-status area details', () => {
         }} />);
 
         const details = screen.getByRole('region', { name: 'Whaleback Mountain' });
+        await within(details).findByRole('region', { name: 'Visitor information' });
         const links = within(details).getAllByRole('link');
         expect(links.map(link => link.getAttribute('href'))).toEqual([
             area.website,
+            'https://www.google.com/maps/search/?api=1&query=43.601666%2C-72.180235', area.location.lodge?.source,
             'https://www.google.com/maps/search/?api=1&query=43.601503%2C-72.181118', 'https://en.wikipedia.org/wiki/Whaleback_(ski_area)',
             area.location.mappedTerrain?.source, more, source,
         ]);

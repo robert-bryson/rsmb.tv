@@ -26,7 +26,7 @@ const runCasing: ExpressionSpecification = ['case', ['==', runColor, '#18181b'],
 const detailOpacity: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], resortDetailMinZoom, 0.18, resortDetailMinZoom + 1.25, 1];
 const stationOpacity: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], resortStationMinZoom, 0.24, resortStationMinZoom + 1, 1];
 
-const layers: (FillLayerSpecification | LineLayerSpecification | CircleLayerSpecification)[] = [
+const layers = [
     {
         id: resortFootprintLayer, type: 'fill', source: resortTerrainSource, 'source-layer': 'footprints', minzoom: resortTerrainMinZoom,
         paint: {
@@ -43,6 +43,8 @@ const layers: (FillLayerSpecification | LineLayerSpecification | CircleLayerSpec
     },
     {
         id: runFillLayer, type: 'fill', source: resortTerrainSource, 'source-layer': 'runs', minzoom: runAreaMinZoom,
+        // The runs source also contains open trails. Filling those would join their endpoints.
+        filter: ['==', ['geometry-type'], 'Polygon'],
         paint: { 'fill-color': runColor, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], runAreaMinZoom, 0.05, 13, 0.25] },
     },
     {
@@ -70,7 +72,7 @@ const layers: (FillLayerSpecification | LineLayerSpecification | CircleLayerSpec
             'circle-radius': ['interpolate', ['linear'], ['zoom'], resortStationMinZoom, 2, resortStationMinZoom + 1, 3.5],
         },
     },
-];
+] satisfies (FillLayerSpecification | LineLayerSpecification | CircleLayerSpecification)[];
 
 export function visibleTerrainConventions(map: MapLibreMap): TerrainConvention[] {
     if (!map.getLayer(runLayer) || map.getZoom() < resortDetailMinZoom) return [];
@@ -91,15 +93,19 @@ export function syncResortTerrain(map: MapLibreMap, before: string, groups: numb
     }
     if (!groups.length) return;
 
-    const filter: FilterSpecification = ['in', ['get', 'group'], ['literal', groups]];
-    if (installed && !reload) {
-        for (const layer of layers) map.setFilter(layer.id, filter);
-    } else if (map.getZoom() >= resortTerrainMinZoom) {
+    const addLayers = !installed || reload;
+    if (addLayers) {
+        if (map.getZoom() < resortTerrainMinZoom) return;
         map.addSource(resortTerrainSource, {
             type: 'vector', url: pmtilesSourceUrl(skiTerrainArchiveUrl, reload), minzoom: manifest.minZoom, maxzoom: manifest.maxZoom,
             attribution: '<a href="https://www.openskidata.org/">OpenSkiData</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
         });
-        for (const layer of layers) map.addLayer({ ...layer, filter }, before);
+    }
+    const groupFilter: FilterSpecification = ['in', ['get', 'group'], ['literal', groups]];
+    for (const layer of layers) {
+        const filter: FilterSpecification = layer.filter ? ['all', groupFilter, layer.filter] : groupFilter;
+        if (addLayers) map.addLayer({ ...layer, filter }, before);
+        else map.setFilter(layer.id, filter);
     }
 }
 

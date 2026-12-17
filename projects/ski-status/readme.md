@@ -78,7 +78,8 @@ The panel shows the date and source of each snapshot. **Bundled** means the buil
 
 ### Map display
 
-Pan or zoom the globe to explore. The map area control previews the number of matches in view.
+Pan or zoom the globe to explore. The map area control shows the number of matches in view.
+A resort counts once if the view includes its marker, winter access point or terrain center.
 Select **Search this area** to apply that area to **Results** and **Compare**.
 After you move the map, select **Update area** to use the new view.
 Results use the applied area until you update or clear it.
@@ -87,12 +88,29 @@ Open **Status key** to identify the operating status symbols.
 Clear the area from the map control, the **Map area** filter, or the empty results panel.
 Back, Forward, and shared links restore the map position and applied area. [Map area search research](../../docs/reviews/2026-11-21-ski-status-map-area-search.md)
 
-The map draws one marker for each ski area at every zoom level. **Resort icons** puts each available logo on a contrasting background. Other areas use a mountain symbol. Icons stay small at globe scale and grow as you zoom in. Resort names fade in between zoom levels 7 and 9.5 where they have space. The operating status layer uses symbols and colors. A gold outline marks the selected area.
+The map shows one marker per ski area. **Resort icons** shows the resort logo or a mountain symbol.
+Icons grow as you zoom in. Resort names appear between zoom levels 7 and 9.5 where space permits.
+The operating status layer uses symbols and colors. A gold outline marks the selected area.
 
 Hover over a marker to preview the area. **Skiing status unknown** means the app has no verified operating report for today. Open **Check official conditions** in the preview for the operator's report.
 
-The map uses a verified visitor entrance when available. It can use an inferred base when the mapped lifts support that location.
-Double-click a resort marker or select **Show runs and lifts** to zoom to its terrain. Select **Previous view** to restore the map position, zoom, and angle. On a phone, the map appears above the open details. The map receives keyboard focus when it loads.
+#### Find the lodge and the entrance
+
+The marker shows the main day lodge or trail center when its location is known.
+At a resort with several bases or no single lodge, the marker can show public skier services.
+If the building is unknown, the map uses the winter entrance, lower lift station or terrain center, in that order.
+
+Open **Visitor information** → **Bases and parking** to check the building name, source and review date.
+**Approximate building location** means a site plan, address or nearby feature helped identify the likely building.
+The building can be far from the road. Use **Getting there** for directions.
+Weather forecasts use separate locations.
+
+Double-click the marker or select **Show runs and lifts** to see the terrain.
+Select **Previous view** to restore the map position, zoom and angle.
+On a phone, the map appears above the open details. The map receives keyboard focus when it loads.
+
+#### Map layers and sources
+
 The map fits countries, states, and provinces using shared geographic bounds. The continent filter matches the `CONTINENT` and `ISO_A2_EH` fields in Natural Earth v5.1.2. [Natural Earth country data](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), [Terms of use](https://www.naturalearthdata.com/about/terms-of-use/)
 
 Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls.
@@ -109,7 +127,9 @@ Select **Get directions** to open the selected entrance in Google Maps.
 Shared links include the layer and selected approach. A location filter clears the approach when it removes the selected resort. [Driving data and coverage](#driving-data-and-coverage)
 
 Select the information icon at the bottom right of the map. It shows the source credits and data license.
-Download the catalog points, base points, or terrain from this panel.
+Download the catalog points, base points, lodge points or terrain from this panel.
+The lodge file uses [OpenStreetMap](https://www.openstreetmap.org/copyright) and [Overture](https://docs.overturemaps.org/attribution/) data, including [Microsoft building footprints](https://github.com/microsoft/GlobalMLBuildingFootprints).
+Other sources include [USGS aerial imagery](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) and [GSI Japan maps and imagery](https://maps.gsi.go.jp/).
 
 The pass layer uses brand icons for included access. A yellow **+** marks a multi-pass area. The badge gives priority to a selected pass that matches the area. Orange marks discount-only access. Gray marks unconfirmed access.
 
@@ -132,7 +152,14 @@ Interstates and other major highways start to fade in near zoom level 6. They ge
 
 Turn on **Snow depth** to see NOAA estimates for the contiguous United States. The layer fades in at regional zoom. It starts to fade out when resort outlines appear at zoom level 9. It is barely visible at level 13 and disappears at level 14. NOAA uses grid cells about 1 km across. Open **Layers** for depth ranges in the selected units. [NOAA Snow Analysis](https://www.nohrsc.noaa.gov/nsa/), [Snow depth service](https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer)
 
-Resort footprints start to fade in at zoom level 9. Their cyan fill fades to fully transparent at level 12, where the dashed outline marks the boundary. Runs and lifts start at level 11. Lift stations start at level 13. Dashed gold lines show lifts. Run colors follow the local difficulty scale. Cyan marks Nordic trails. Violet marks ski touring routes. Hover or tap a run or lift to see its mapped name and type. Open **Layers** for the difficulty key and the **Ski terrain** toggle.
+Resort boundaries appear at zoom level 9. Runs and lifts appear at level 11.
+At level 12, the cyan boundary fill disappears. The dashed outline stays visible.
+The map shades only runs with a mapped area. A trail line cannot create a shaded area.
+Lift stations appear at level 13. Dashed gold lines show lifts.
+
+Run colors follow the local difficulty scale. Cyan marks Nordic trails. Violet marks ski touring routes.
+Hover over a run or lift, or tap it to see its name and type.
+Open **Layers** for the difficulty key and the **Ski terrain** control.
 
 Mountain peaks use triangle markers. Trail-map triangles appear at zoom level 8. They grow at level 9 and get names at level 10. The basemap can supply other peaks within 10 km of a catalog ski area. These peaks use the same steps at levels 10, 11, and 12. Hover or tap a triangle to see the peak name. If the source gives an elevation, the popup shows it on a second line. It rounds the elevation to the nearest whole foot or meter in your selected units. Use **Layers → Mountain peaks** to hide the markers. [Peak records](#mountain-peaks)
 
@@ -186,6 +213,7 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Area statistics](data/areas.json) | Resort sites, published mountain statistics, and official report links. Empty fields display as unknown. |
 | [Locations and mapped terrain](data/locations.json) | Terrain points, local time zones, and mapped values from the November 16 OpenSkiData build. Each point has source links. |
 | [Resort bases](data/resort-bases.json) | Visitor entrances verified against operator directions and lower lift stations matched from OpenSkiData. |
+| [Lodge points](data/resort-lodges.json) | Marker coordinates and sources for day lodges, trail centers and public skier services. See [Marker records](#marker-records). |
 | [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 574 areas. The index records source and archive checksums and shared terrain groups. |
 | [Resort peaks](data/resort-peaks.json) | Summit locations and evidence from official trail maps. |
 | [Runtime icon index](data/runtime-icons.json) | File paths and SHA-256 checksums for the icons in the app. |
@@ -196,7 +224,7 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Resort links and icons](data/resort-links.json) | Verified Google Maps destinations, Wikipedia article titles and sections, and sources for bundled icons. |
 | [Checked operator reports](data/conditions/operator-reports.json) | Dated operations, open terrain counts, and some named lifts and runs. |
 
-Use the same area ID in the area, location, and pass records. Add one point per area. Add one membership per pass family.
+Use the same area ID in the area, location and pass records. Add one terrain center per area. Add one membership per pass family.
 Put the map point's country in `country`. Put other verified countries that the same area covers in `otherCountries`. Add the state or province code where applicable. [Catalog validation](../../src/features/ski-status/catalog.ts)
 Use the area ID as the resort icon file name. Give each bundled icon a source. For a Google Maps destination, keep the operator directions or other source with the URL. Use the location, ski area ID, or operator site to match Wikipedia articles. If the town or mountain shares the article, link to the ski area section. [Resort links and icons](data/resort-links.json), [Wikidata ski-area identifier](https://www.wikidata.org/wiki/Property:P6400)
 
@@ -249,6 +277,20 @@ Use `survey` for snow depth surveys. Use `station` for averages of daily station
 - The Bloods Creek snow course near Bear Valley Adventure Company uses California DWR measurements from 1991 to 2020. Each monthly mean uses one unflagged depth measurement per winter within seven days of the first. The February, March and April means use 30, 30 and 29 surveys respectively. [Bloods Creek station and survey data](https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BLD)
 - The Japan Meteorological Agency series use 1991–2020 normals for monthly snowfall totals and maximum snow depth. Each depth value is the average of that month's maxima. [Hakuba climate normals](https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=48&block_no=0396&year=&month=&day=&view=)
 
+### Marker records
+
+1. Match the public winter facility to an operator map and a mapped building or named point.
+2. Store the area ID, facility name, coordinates and HTTPS source in [the lodge file](data/resort-lodges.json).
+   Use longitude first. Keep the record even when the marker and entrance share coordinates.
+3. Use `lodge` for a day lodge or trail center. Use `skier-services` for a public ticket office or service building.
+4. Set `approximate` to `true` when the building match is uncertain. Omit the record if the evidence conflicts.
+5. The file's `checkedOn` date applies to the initial review. For later checks, set `checkedOn` on each facility you review.
+   Save sources and unresolved locations in the [batch log](research/data-quality-log.md).
+6. Store verified entrances in [the base file](data/resort-bases.json). Keep the same entrance coordinates in the seasonal `mapPin` record.
+
+The marker can differ from the first lodge in the seasonal list.
+For example, the June Mountain marker identifies June Meadows Chalet. Drivers arrive at the lower J1 ticket office.
+
 ### Runs and lifts at resort zoom
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
@@ -275,7 +317,8 @@ It counts only the lower terminal when the two elevations differ by at least 5 m
 The importer groups all sectors of each resort before it selects a base.
 It counts a shared lift or station once per resort.
 The inferred base requires a lift cluster, or one qualifying lift at a single-lift area.
-An inferred base is a map and forecast point. Use a verified entrance for directions.
+An inferred base can supply a forecast location. It supplies the marker only when the resort has no building record.
+The terrain import leaves lodge records unchanged. Use a verified entrance for directions.
 The importer updates named route counts when the location file uses the same build. It accepts hexadecimal IDs and UUIDs.
 Kimberley Nordic Club has an interactive terrain group from December 13. Its mapped comparison fields await a matching location snapshot.
 
@@ -392,7 +435,8 @@ npm test
 ```
 
 Run the browser tests for filters, resort reports, and map behavior.
-The tests check downloads, terrain byte ranges, and report age.
+The tests check downloads, terrain byte ranges and report age.
+They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
@@ -407,7 +451,8 @@ PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=w
 ### Terrain fixture
 
 The browser tests use sample icons and a terrain fixture when the NAS is unavailable.
-The NAS check uses the full archive. It verifies the checksum and opens the Heavenly tooltips.
+The full archive check verifies the checksum and opens the Heavenly tooltips.
+With the full archive, the Sunlight test checks that only polygons receive a fill.
 The fixture contains only Heavenly and Lake Louise geometry from OpenSkiData. It keeps the source credits and ODbL license. [OpenSkiData license](https://www.openskidata.org/#license)
 
 If either area's terrain group changes, run these commands from the repository root. Use Tippecanoe's `tile-join`.
@@ -494,10 +539,13 @@ Use a separate access file for each local ski season. Vite checks the files and 
 The site includes the fields that **Visitor information** displays. Research notes stay in the repository.
 The panel shows map editions when the source gives them. Camera links open the published image, player, or operator page. [2026/27 resort access](research/resort-access-2026-27.json), [2026 resort access](research/resort-access-2026.json)
 
-On December 15, 2026, seasonal access records included lodge or day facility details for 396 resorts.
-There are 195 checked resort map points. These points include both entrances and lift bases.
-There are 379 resorts with parking records and 400 with official trail maps.
-There are 238 resorts with adult day prices or price bounds and 287 with visitor camera records. [Batch coverage](research/data-quality-log.md)
+On December 17, 2026, seasonal records covered 396 resorts with lodge information and 195 with checked winter access points.
+They covered 379 resorts with parking information, 400 with trail maps, 238 with adult day prices and 287 with webcams.
+
+The [marker review](../../docs/reviews/2026-12-17-ski-status-marker-review.md) covered all 598 resorts.
+Of the 590 building records, 396 identify lodges or trail centers and 194 identify public skier services.
+The map labels 122 of these locations as approximate.
+[Eight resorts](research/data-quality-log.md#open-locations) still use a winter entrance, lift station or terrain center.
 
 ```text
 Follow projects/ski-status/.agents/skills/ski-status-data-quality/SKILL.md.
