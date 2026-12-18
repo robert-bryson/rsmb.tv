@@ -32,20 +32,21 @@ export function useMountainView(area: SkiArea | undefined, conditions: MountainC
     const view = useMemo(() => area && (!id || network !== undefined)
         ? mountainView(area, network ?? undefined) : undefined, [area, id, network]);
     const { reports, now, reportsLoading, feed } = conditions;
-    const operations = useMemo(() => view && mountainOperations(view, { reports, now }), [view, reports, now]);
+    const operations = useMemo(() => view && mountainOperations(view, { reports, now }, planning), [view, reports, now, planning]);
     // The overview omits trail records, but includes every reporting area.
     const allowExamples = planning && !reportsLoading && !(feed.reports?.overview && operations?.hasReport);
     const activePaths = useMemo(() => {
         if (!area || !view || !operations || skiingSuspension(area)) return;
         return mountainMotion(view, operations, allowExamples);
     }, [area, view, operations, allowExamples]);
-    const hasClosures = useMemo(() => {
-        if (!operations || !view) return false;
-        if (detail) return [...operations.lift.values(), ...operations.trail.values()].some(item => item.status === 'closed');
-        return view.lifts.length
-            ? view.lifts.some(lift => operations.lift.get(lift.name)?.status === 'closed')
-            : view.trails.some(trail => operations.trail.get(trail.name)?.status === 'closed');
+    const closureLabel = useMemo(() => {
+        if (!operations || !view) return;
+        const visible = detail ? [...operations.lift.values(), ...operations.trail.values()]
+            : view.lifts.length ? view.lifts.map(lift => operations.lift.get(lift.name))
+                : view.trails.map(trail => operations.trail.get(trail.name));
+        const closures = visible.filter(item => item?.status === 'closed');
+        if (closures.length) return closures.some(item => item?.age) ? 'Last reported closed' : 'Closed';
     }, [detail, operations, view]);
 
-    return { view, operations, activePaths, hasClosures, networkFailed: network === null, retryNetwork: () => setLoaded(undefined) };
+    return { view, operations, activePaths, closureLabel, networkFailed: network === null, retryNetwork: () => setLoaded(undefined) };
 }

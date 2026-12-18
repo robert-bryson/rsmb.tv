@@ -1561,12 +1561,12 @@ test('frames Heavenly overhead, renders the terrain surface in 3D and returns to
     await renderer.dispose();
 });
 
-function heavenlyReport(at: string): ResortReport {
+function heavenlyReport(at: string, skyStatus: 'open' | 'scheduled' = 'open'): ResortReport {
     return {
         areaId: 'heavenly', status: 'limited', reportedAt: at, retrievedAt: at,
         source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
         terrain: { items: [
-            { id: '1', name: 'Sky', kind: 'lift', status: 'open', updatedAt: at },
+            { id: '1', name: 'Sky', kind: 'lift', status: skyStatus, updatedAt: at },
             { id: '2', name: 'Canyon Express', kind: 'lift', status: 'closed', updatedAt: at },
             { id: '3', name: 'Tamarack Express', kind: 'lift', status: 'on-hold', updatedAt: at },
             { id: '4', name: 'Ridge Run', kind: 'trail', status: 'closed', updatedAt: at },
@@ -1866,7 +1866,58 @@ test('animates chairs and rated runs in 2D and 3D with motion and layer controls
     await expect(motion).toHaveCount(0);
 });
 
-test('grays only matched closures and expires lift and run states without moving the camera', async ({ page }) => {
+async function previewHeavenly(page: Page, report: ResortReport) {
+    await prepare(page);
+    await serveElevation(page);
+    const now = report.retrievedAt;
+    await page.clock.setFixedTime(new Date(now));
+    await serveReports(page, now, [report]);
+    const renderer = await captureMap(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await renderer.evaluate(map => { map.jumpTo({ center: [-119.906, 38.933], zoom: 12.5 }); });
+    return renderer;
+}
+
+test('illustrates scheduled Heavenly chairs before opening while closed lifts stay gray', async ({ page }) => {
+    const now = '2026-12-17T16:00:00Z';
+    const report = heavenlyReport(now, 'scheduled');
+    report.lifts = { open: 0, total: 3 };
+    const renderer = await previewHeavenly(page, report);
+    const key = page.getByRole('group', { name: 'Lift and run motion' });
+    await expect(key).toContainText('Illustrative motion');
+    await expect(key).toContainText('Closed');
+    const colors = await renderer.evaluate(map => JSON.stringify(map.getPaintProperty('ski-resort-lifts', 'line-color')));
+    expect(colors).toContain('Canyon Express');
+    expect(colors).not.toMatch(/Sky Express|Tamarack Express/);
+    await expectMountainMotion(page);
+    await renderer.dispose();
+});
+
+test('illustrates undated Heavenly openings and retains gray closures only in All resorts', async ({ page }) => {
+    const now = '2026-12-17T18:00:00Z';
+    const report = heavenlyReport(now);
+    report.terrain!.source = { ...report.source, url: 'https://example.test/terrain' };
+    for (const item of report.terrain!.items) delete item.updatedAt;
+    const renderer = await previewHeavenly(page, report);
+    const colors = () => renderer.evaluate(map => ['ski-resort-lifts', 'ski-resort-runs'].map(id =>
+        JSON.stringify(map.getPaintProperty(id, 'line-color'))));
+    const key = page.getByRole('group', { name: 'Lift and run motion' });
+    await expect(key).toContainText('Illustrative motion');
+    await expect(key).toContainText('Last reported closed');
+    await expect.poll(colors).toEqual([expect.stringContaining('Canyon Express'), expect.stringContaining('Ridge Run')]);
+    await expectMountainMotion(page);
+    await setLayer(page, 'Animate lifts and runs', false);
+    await expect(page.locator('.ski-mountain-motion')).toHaveCount(0);
+    await expect(page.locator('.ski-mountain-key')).toHaveText('Last reported closed');
+    await setLayer(page, 'Animate lifts and runs', true);
+    await expect(key).toContainText('Illustrative motion');
+    await page.getByRole('button', { name: 'Ski today', exact: true }).click();
+    await expect(page.locator('.ski-mountain-motion')).toHaveCount(0);
+    await expect(page.locator('.ski-mountain-key')).toHaveCount(0);
+    await renderer.dispose();
+});
+
+test('keeps last reported closures gray as lift and run observations expire in All resorts', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     const now = '2026-12-17T18:00:00Z';
@@ -1887,11 +1938,12 @@ test('grays only matched closures and expires lift and run states without moving
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect(page.locator('.ski-mountain-motion')).toBeVisible();
     await page.clock.fastForward(61 * 60_000);
-    await expect.poll(colors).toEqual([expect.not.stringContaining('Canyon Express'), expect.stringContaining('Ridge Run'),
-        expect.not.stringContaining('Canyon Express')]);
+    await expect(page.getByText(/Illustrative motion/)).toBeVisible();
+    await expect.poll(colors).toEqual([expect.stringContaining('Canyon Express'), expect.stringContaining('Ridge Run'),
+        expect.stringContaining('Canyon Express')]);
     await expect(page.locator('.ski-mountain-motion')).toBeVisible();
     await page.clock.fastForward(14 * 60 * 60_000);
-    await expect.poll(async () => (await colors()).join()).not.toContain('Ridge Run');
+    await expect.poll(async () => (await colors()).join()).toContain('Ridge Run');
     await expect(page.getByText(/Illustrative motion/)).toBeVisible();
     await expect(page.getByRole('group', { name: 'Reported lift and run status' })).toHaveCount(0);
     expect(mapCamera(page)).toEqual(camera);

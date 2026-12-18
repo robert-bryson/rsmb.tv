@@ -481,12 +481,23 @@ export function liftService(report: ResortReport, now: number) {
     };
 }
 
-function undatedTerrainAge(kind: 'lift' | 'trail', report: ResortReport, now: number) {
+function sameBulletin(report: ResortReport) {
     // A fresh bulletin can date its own trails. A second retrieval from the
     // same URL can contain a different inventory, even on the same ski day.
     const inventory = report.terrain;
-    if ((inventory?.source && !sameSource(inventory.source, report.source)) ||
-        (inventory?.retrievedAt && Date.parse(inventory.retrievedAt) !== Date.parse(report.retrievedAt))) return 'age unknown';
+    return (!inventory?.source || sameSource(inventory.source, report.source))
+        && (!inventory?.retrievedAt || Date.parse(inventory.retrievedAt) === Date.parse(report.retrievedAt));
+}
+
+export function trailBulletinTime(report: ResortReport, now: number) {
+    if (!sameBulletin(report)) return;
+    if (report.reportedAt) return { value: report.reportedAt, future: Date.parse(report.reportedAt) > now };
+    const zone = areaTimeZones.get(report.areaId);
+    if (report.reportedOn && zone) return { value: report.reportedOn, future: report.reportedOn > localSkiDate(now, zone) };
+}
+
+function undatedTerrainAge(kind: 'lift' | 'trail', report: ResortReport, now: number) {
+    if (!sameBulletin(report)) return 'age unknown';
     return reportAgeLabel(report, now) ?? (kind === 'lift' ? 'age unknown' : undefined);
 }
 
@@ -549,9 +560,8 @@ export function localReportTime(value: string, area: SkiArea) {
     return formatLocalTime(value, area.location.timeZone);
 }
 
-export function terrainObservationTime(item: z.infer<typeof terrainItem>, report: ResortReport) {
-    const value = item.updatedAt ?? report.reportedAt;
-    return value ? formatLocalTime(value, areaTimeZones.get(report.areaId)) : report.reportedOn;
+export function terrainObservationTime(value: string, report: ResortReport) {
+    return value.includes('T') ? formatLocalTime(value, areaTimeZones.get(report.areaId)) : value;
 }
 
 function formatLocalTime(value: string, timeZone?: string) {

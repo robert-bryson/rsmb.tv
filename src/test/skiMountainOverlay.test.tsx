@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SkiMountainCompass, SkiMountainLabels } from '../features/ski-status/SkiMountainLabels';
 import { SkiMountainMotion } from '../features/ski-status/SkiMountainMotion';
 import { skiAreas } from '../features/ski-status/catalog';
+import * as motion from '../features/ski-status/mountainMotion';
 import type { MountainLift, MountainRun } from '../features/ski-status/mountainNetwork';
 import { mountainView } from '../features/ski-status/mountainView';
 import { mountainColors } from '../features/ski-status/resortTerrainData';
@@ -97,14 +98,23 @@ describe('mountain overlays', () => {
         expect(map.off.mock.calls).toEqual(map.on.mock.calls);
     });
 
-    it('draws one dot per seat and a skier with a wake, then stops on movement and unmount', () => {
+    it('spaces chairs evenly uphill, draws smaller skiers downhill and stops on movement and unmount', () => {
         const { map, mapRef, context, frame, cancel } = renderer();
         const { unmount } = render(<SkiMountainMotion mapRef={mapRef} paths={{ lifts: [chair], runs: [run] }} runsVisible />);
         frame.mock.calls[0][0](1000);
-        expect(context.arc.mock.calls.filter(args => args[2] === 1.6)).toHaveLength(4);
-        expect(context.arc.mock.calls.filter(args => args[2] === 3)).toHaveLength(1);
+        // Four quad chairs follow each other along a 200 px cable.
+        const chairs = () => context.translate.mock.calls.map(([, y]) => y);
+        const skiers = () => context.arc.mock.calls.filter(([, , radius]) => radius === 2.1).map(([, y]) => y);
+        expect(context.arc.mock.calls.filter(args => args[2] === 1.6)).toHaveLength(4 * 4);
+        expect(chairs()).toEqual([301.5, 251.5, 201.5, 151.5]);
+        const downhill = skiers();
+        expect(downhill).toHaveLength(2);
         expect(context.lineTo).toHaveBeenCalled();
-        expect(context.translate).toHaveBeenCalledWith(100, 264);
+        context.translate.mockClear();
+        context.arc.mockClear();
+        frame.mock.calls[1][0](2000);
+        expect(chairs()).toEqual([295.5, 245.5, 195.5, 145.5]);
+        expect(skiers()).toEqual(downhill.map(y => y + 11));
         map.on.mock.calls.find(([event]) => event === 'movestart')![1]();
         expect(cancel).toHaveBeenLastCalledWith(7);
         map.isMoving.mockReturnValue(true);
@@ -115,12 +125,25 @@ describe('mountain overlays', () => {
         expect(map.off.mock.calls).toEqual(map.on.mock.calls);
     });
 
+    it('samples only visible chairs when a tilted lift extends far beyond the camera', () => {
+        const { map, mapRef, context, frame } = renderer();
+        map.getPitch = () => 40;
+        Object.assign(map, { getTerrain: () => null });
+        // A terminal near the camera plane can project millions of pixels away.
+        map.project = ([, lat]) => ({ x: 110, y: 130 + (3 - lat) * 30_000_000 });
+        const position = vi.spyOn(motion, 'trackPosition');
+        render(<SkiMountainMotion mapRef={mapRef} paths={{ lifts: [chair], runs: [] }} runsVisible />);
+        frame.mock.calls[0][0](1000);
+        expect(context.translate.mock.calls.length).toBeGreaterThanOrEqual(5);
+        expect(position.mock.calls.length).toBeLessThan(10);
+    });
+
     it('labels only visible motion and offers a closer zoom for short tracks', () => {
         const { mapRef, frame } = renderer();
         const change = vi.fn();
         const renderPaths = (lift: MountainLift, showRuns = false) =>
             <SkiMountainMotion mapRef={mapRef} onSceneChange={change} runsVisible={showRuns}
-                paths={{ lifts: [lift], runs: [run], examples: { lifts: false, runs: true } }} />;
+                paths={{ lifts: [lift], runs: [run], examples: { lifts: new Set(), runs: new Set([run.name]) } }} />;
         const { rerender } = render(renderPaths({ ...chair, path: [[1, 1], [1, 1.2]] }));
         expect(change).toHaveBeenLastCalledWith('zoom');
         expect(frame).not.toHaveBeenCalled();
@@ -132,6 +155,20 @@ describe('mountain overlays', () => {
         expect(change).toHaveBeenLastCalledWith('illustrative');
     });
 
+    it('shows examples only when a visible track survives the phone display limit', () => {
+        const { mapRef } = renderer();
+        const change = vi.fn();
+        const runs = Array.from({ length: 9 }, (_, i) => ({ ...run, name: `Run ${i}` }));
+        const renderRuns = (last: MountainRun) =>
+            <SkiMountainMotion mapRef={mapRef} onSceneChange={change} runsVisible
+                paths={{ lifts: [], runs: [...runs.slice(0, -1), last], examples: { lifts: new Set(), runs: new Set([last.name]) } }} />;
+        const { rerender } = render(renderRuns(runs[8]));
+        expect(change).toHaveBeenLastCalledWith('reported');
+        // The only black run takes precedence over repeat colors.
+        rerender(renderRuns({ ...runs[8], grade: 'expert' }));
+        expect(change).toHaveBeenLastCalledWith('illustrative');
+    });
+
     it('waits for the correct tile source and draws no skier in a wide overview', () => {
         const { map, mapRef, frame, context } = renderer();
         map.isSourceLoaded.mockReturnValue(false);
@@ -140,10 +177,14 @@ describe('mountain overlays', () => {
         const { unmount } = render(<SkiMountainMotion mapRef={mapRef} paths={{ lifts, runs: [run] }} runsVisible />);
         expect(frame).not.toHaveBeenCalled();
         map.isSourceLoaded.mockReturnValue(true);
-        map.on.mock.calls.find(([event]) => event === 'idle')![1]();
+        const sourceReady = map.on.mock.calls.find(([event]) => event === 'sourcedata')![1];
+        sourceReady({ isSourceLoaded: true, sourceId: 'unrelated-source' });
+        sourceReady({ isSourceLoaded: false, sourceId: 'ski-mountain-overview' });
+        expect(frame).not.toHaveBeenCalled();
+        sourceReady({ isSourceLoaded: true, sourceId: 'ski-mountain-overview' });
         frame.mock.calls[0][0](1000);
         expect(context.arc).not.toHaveBeenCalled();
-        expect(context.roundRect).toHaveBeenCalledTimes(2);
+        expect(context.roundRect).toHaveBeenCalledTimes(8);
         expect(context.fillRect).toHaveBeenCalled();
         expect(context.lineTo).toHaveBeenCalled();
         unmount();

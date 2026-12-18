@@ -1,7 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import type { Map as MapLibreMap, MapSourceDataEvent } from '../../maps/maplibre';
-import { clipSegment } from '../../maps/screenGeometry';
-import { projectTrack, skierColor, trackPosition, type Track } from './mountainMotion';
+import { markerDistances, projectTrack, skierColor, trackPosition, visibleTrackSpans, type Track } from './mountainMotion';
 import type { MountainLift } from './mountainNetwork';
 import { compactMountain, mountainProjector, type MountainView } from './mountainView';
 import { overviewSource, resortTerrainSource } from './resortTerrain';
@@ -63,19 +62,18 @@ function carrier(ctx: Context, { kind, seats }: MountainLift, angle: number) {
     }
 }
 
-function skier(ctx: Context, track: Track, distance: number, color: string, carve: number) {
-    const { x, y } = trackPosition(track, distance, carve);
+function skier(ctx: Context, track: Track, distance: number, color: string, carve: number, position: ReturnType<typeof trackPosition>) {
     const rim = color === mountainColors.advanced ? '#f5fbff' : ink;
     const opacity = ctx.globalAlpha;
     // Trace the last turn with a fading wake in the same path as the dot.
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#f5fbff';
-    let previous = { x, y };
-    for (let i = 1; i <= 8 && distance > i * 2; i++) {
+    let previous = position;
+    for (let i = 1; i <= 6 && distance > i * 2; i++) {
         const p = trackPosition(track, distance - i * 2, carve);
         if (p.covered) break;
-        ctx.globalAlpha = opacity * (9 - i) / 11;
-        ctx.lineWidth = 2.6 - i * 0.2;
+        ctx.globalAlpha = opacity * (7 - i) / 12;
+        ctx.lineWidth = 1.9 - i * 0.2;
         ctx.beginPath();
         ctx.moveTo(previous.x, previous.y);
         ctx.lineTo(p.x, p.y);
@@ -83,8 +81,8 @@ function skier(ctx: Context, track: Track, distance: number, color: string, carv
         previous = p;
     }
     ctx.globalAlpha = opacity;
-    disc(ctx, x, y, 4.4, rim);
-    disc(ctx, x, y, 3, color);
+    disc(ctx, position.x, position.y, 3, rim);
+    disc(ctx, position.x, position.y, 2.1, color);
 }
 
 export type MotionKey = 'illustrative' | 'reported' | 'zoom';
@@ -96,54 +94,64 @@ function scene(map: MapLibreMap, paths: Props['paths'], runsVisible: boolean, wi
     const source = detail ? resortTerrainSource : overviewSource;
     if (!map.getSource(source) || !map.isSourceLoaded(source)) return;
     const project = mountainProjector(map);
-    const trackFor = (path: [number, number][]) => projectTrack(path, project, tilted);
     const screen = { left: 0, top: 0, right: width, bottom: height };
+    const trackFor = (path: [number, number][]) => {
+        const track = projectTrack(path, project, tilted);
+        return { track, spans: visibleTrackSpans(track, screen) };
+    };
     let tooShort = false;
-    const visible = ({ track }: { track: Track }) => {
-        const inView = track.vertices.some((p, i, vertices) => {
-            const q = vertices[i - 1];
-            return q && !p.covered && !q.covered && clipSegment(p, q, screen);
-        });
-        if (!inView) return false;
+    const visible = ({ track, spans }: ReturnType<typeof trackFor>) => {
+        if (!spans.length) return false;
         if (track.length > (small ? 32 : 46)) return true;
         tooShort = true;
         return false;
     };
-    const lifts = paths.lifts.map((lift, index) => ({ track: trackFor(lift.path), lift, index }))
-        .filter(visible).sort((a, b) => b.track.length - a.track.length).slice(0, small ? 6 : 14);
+    const lifts = paths.lifts.map((lift, index) => ({ ...trackFor(lift.path), lift, index }))
+        .filter(visible).sort((a, b) => b.track.length - a.track.length).slice(0, small ? 8 : 18);
     // Pick one of each difficulty color before repeating a color.
     const counts = new Map<string, number>();
-    const runs = (detail && runsVisible ? paths.runs : []).map((run, index) => ({ track: trackFor(run.path), color: skierColor(run), index }))
+    const runs = (detail && runsVisible ? paths.runs : []).map((run, index) => ({ ...trackFor(run.path), color: skierColor(run), name: run.name, index }))
         .filter(visible).map(item => {
             const rank = counts.get(item.color) ?? 0;
             counts.set(item.color, rank + 1);
             return { ...item, rank };
-        }).sort((a, b) => a.rank - b.rank).slice(0, small ? 4 : 8);
-    const illustrative = (lifts.length && paths.examples?.lifts) || (runs.length && paths.examples?.runs);
+        }).sort((a, b) => a.rank - b.rank).slice(0, small ? 8 : 16);
+    const illustrative = lifts.some(({ lift }) => paths.examples?.lifts.has(lift.name))
+        || runs.some(({ name }) => paths.examples?.runs.has(name));
     const key: MotionKey | undefined = illustrative ? 'illustrative' : lifts.length || runs.length ? 'reported' : tooShort ? 'zoom' : undefined;
-    return { items: [...runs, ...lifts], key };
+    // Use screen distances so a lift keeps a readable, evenly spaced
+    // sequence of chairs at every scale. Skiers leave less uniform gaps.
+    const items = [...runs, ...lifts].map(item => {
+        const lift = 'lift' in item;
+        const length = item.track.length;
+        const count = Math.ceil(length / (lift ? 60 : 125));
+        const spacing = length / count;
+        const phase = spacing * (0.25 + item.index * 0.618);
+        const speed = lift ? 6 : 11 + item.index % 4;
+        return { ...item, spacing, phase, speed };
+    });
+    return { items, key };
 }
 
 function draw(ctx: Context, items: NonNullable<ReturnType<typeof scene>>['items'], time: number, width: number, height: number) {
     ctx.clearRect(0, 0, width, height);
     const small = compactMountain(width, height);
+    const scale = small ? 0.72 : 0.82;
     for (const item of items) {
-        const { track, index } = item;
-        const lift = 'lift' in item;
-        const speed = lift ? 6 : 11 + index % 4;
-        const spacing = track.length / Math.ceil(track.length / (lift ? 330 : 470));
-        const phase = spacing * (0.25 + index * 0.618);
-        for (let d = (time * speed + phase) % spacing; d < track.length; d += spacing) {
-            const { x, y, angle, covered } = trackPosition(track, d);
-            if (covered || x < -20 || x > width + 20 || y < -20 || y > height + 20) continue;
+        const { track, spans, spacing, phase, speed } = item;
+        const carve = 'lift' in item ? 0 : small ? 2 : 3.4;
+        const progress = time * speed + phase;
+        for (const d of markerDistances(spans, spacing, progress, 'lift' in item ? undefined : item.index)) {
+            const position = trackPosition(track, d, carve);
+            if (position.covered) continue;
             ctx.save();
-            ctx.globalAlpha = 0.94 * Math.min(1, d / 12, (track.length - d) / 12);
-            if (lift) {
-                ctx.translate(x, y);
-                if (small) ctx.scale(0.85, 0.85);
-                carrier(ctx, item.lift, angle);
+            ctx.globalAlpha = 0.82 * Math.min(1, d / 12, (track.length - d) / 12);
+            if ('lift' in item) {
+                ctx.translate(position.x, position.y);
+                ctx.scale(scale, scale);
+                carrier(ctx, item.lift, position.angle);
             } else {
-                skier(ctx, track, d, item.color, small ? 2 : 3.4);
+                skier(ctx, track, d, item.color, carve, position);
             }
             ctx.restore();
         }
@@ -152,7 +160,7 @@ function draw(ctx: Context, items: NonNullable<ReturnType<typeof scene>>['items'
 
 interface Props {
     mapRef: RefObject<MapLibreMap | null>;
-    paths: Pick<MountainView, 'lifts' | 'runs'> & { examples?: { lifts: boolean; runs: boolean } };
+    paths: Pick<MountainView, 'lifts' | 'runs'> & { examples?: { lifts: ReadonlySet<string>; runs: ReadonlySet<string> } };
     onSceneChange?: (key?: MotionKey) => void;
     runsVisible: boolean;
 }

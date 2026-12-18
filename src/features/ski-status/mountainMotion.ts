@@ -1,3 +1,4 @@
+import { clipSegment, type TooltipRect } from '../../maps/screenGeometry';
 import type { MountainRun } from './mountainNetwork';
 import { mountainColors, runPalette } from './resortTerrainData';
 
@@ -40,6 +41,43 @@ export function projectTrack(path: [number, number][], project: (p: [number, num
         append(target);
     }
     return { vertices, length };
+}
+
+type Span = { start: number; end: number };
+
+// A terminal near the camera plane can project millions of pixels away.
+// Keep distances along the original path so clipping never resets the motion.
+export function visibleTrackSpans({ vertices, length }: Track, screen: TooltipRect) {
+    const spans: Span[] = [];
+    if (!(length > 0 && length <= Number.MAX_SAFE_INTEGER)) return spans;
+    const margin = 20; // Include the chair width, turns and skier trail at the edge.
+    for (let i = 1; i < vertices.length; i++) {
+        const a = vertices[i - 1], b = vertices[i];
+        if (a.covered || b.covered) continue;
+        const clip = clipSegment(a, b, screen);
+        if (!clip) continue;
+        const start = Math.max(0, a.distance + Math.hypot(clip[0].x - a.x, clip[0].y - a.y) - margin);
+        const end = Math.min(length, b.distance - Math.hypot(clip[1].x - b.x, clip[1].y - b.y) + margin);
+        const last = spans.at(-1);
+        if (last && last.end >= start) last.end = Math.max(last.end, end);
+        else spans.push({ start, end });
+    }
+    return spans;
+}
+
+// Use a continuous sequence in both directions. The skier's offset stays
+// with that skier as the sequence advances past the end of the track.
+export function* markerDistances(spans: Span[], spacing: number, progress: number, runIndex?: number) {
+    const variation = runIndex === undefined ? 0 : 0.16;
+    for (const { start, end } of spans) {
+        const first = Math.ceil((start - progress) / spacing - variation);
+        const last = Math.floor((end - progress) / spacing + variation);
+        for (let i = first; i <= last; i++) {
+            const stagger = runIndex === undefined ? 0 : Math.sin(i * 2.4 + runIndex) * variation;
+            const distance = progress + spacing * (i + stagger);
+            if (distance >= start && distance <= end) yield distance;
+        }
+    }
 }
 
 function at({ vertices, length }: Track, distance: number) {

@@ -242,7 +242,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const detail = mapZoom >= resortDetailMinZoom;
     const focusedArea = mountainMode ? selected : undefined;
     const localArea = focusedArea ?? (detail && resortTerrain && visible ? nearby : undefined);
-    const { view: localView, operations, activePaths, hasClosures, networkFailed, retryNetwork } =
+    const { view: localView, operations, activePaths, closureLabel, networkFailed, retryNetwork } =
         useMountainView(localArea, conditions, { detail, planning });
     // Only explicit focus may hide other resorts or refit the camera.
     const mountain = mountainMode ? localView : undefined;
@@ -915,7 +915,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         && (detail || activePaths?.lifts.length) ? activePaths : undefined;
     const motionKey = motionPaths && sceneKey;
     const showMapWarning = showReliefError || showSurfaceError || showSnowDepthError || showSkiTerrainError;
-    const showStatusKey = interactive && showResortTerrain && !showSkiTerrainError && Boolean(motionKey || hasClosures);
+    const showStatusKey = interactive && showResortTerrain && !showSkiTerrainError && Boolean(motionKey || closureLabel);
     const showOverview = interactive && mountain && !showSkiTerrainError && (!mountain.mapped || (showResortTerrain && !detail));
     // Applying a filter can resize the viewport through the header. A reflow alone does not prompt another search.
     const sameAppliedCamera = viewport?.camera && viewport.camera === appliedViewport?.camera && searchedAreaKey === appliedViewport?.key;
@@ -1024,7 +1024,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             {layersOpen && <SkiLayerPanel colors={colors} units={units} indyDiscounts={indyDiscounts}
                 terrain={terrain} snowDepth={snowDepth} resortTerrain={resortTerrain} peaks={peaks} conventions={terrainConventions}
                 driving={driving} drivingItems={drivingItems} mountain={localView} focused={Boolean(mountain)}
-                motionEnabled={motionEnabled} illustrative={activePaths?.examples.lifts || activePaths?.examples.runs}
+                motionEnabled={motionEnabled} illustrative={Boolean(activePaths?.examples.lifts.size || activePaths?.examples.runs.size)}
                 onMotionChange={canAnimate ? setAnimate : undefined} operations={operations}
                 drivingCatalogStatus={drivingData?.catalogFailed ? 'failed' : drivingData?.catalog ? undefined : 'loading'} onDrivingItem={id => {
                     drivingOpener.current = layersButton.current;
@@ -1076,7 +1076,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 {showStatusKey && <div className="ski-mountain-key" role="group" aria-label={motionKey === 'illustrative' || motionKey === 'zoom' ? 'Lift and run motion' : 'Reported lift and run status'}>
                     {motionKey === 'zoom' ? <span>Zoom in to see motion</span> : motionKey &&
                         <span><span aria-hidden="true" className="text-amber-300">•••</span> {motionKey === 'illustrative' ? 'Illustrative motion' : 'Moving means open'}</span>}
-                    {hasClosures && <span><span aria-hidden="true" className="inline-block w-4 border-t-[3px] border-[#9da7b0] align-middle" /> Closed</span>}
+                    {closureLabel && <span><span aria-hidden="true" className="inline-block w-4 border-t-[3px] border-[#9da7b0] align-middle" /> {closureLabel}</span>}
                 </div>}
                 {showOverview && <p>{networkFailed ? 'Landmarks unavailable · Refit to retry' : !mountain.mapped ? 'No mapped runs or lifts' :
                     mountain.lifts.length ? 'Lift overview · Zoom in for runs' : 'Trail overview · Zoom in for detail'}</p>}

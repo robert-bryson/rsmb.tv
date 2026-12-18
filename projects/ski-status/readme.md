@@ -154,18 +154,22 @@ A summit and the upper lift station can have different elevations. The ≈ symbo
 **Check the status of a lift or run**
 
 Select a lift or run to see its reported status. You can also select a line in the overview.
-The popup shows the source and the observation time at the ski area.
+The popup shows the source and the local observation time when available.
+**Time unknown** means the operator supplied no usable observation time for that lift or run.
 For a daily trail bulletin, the popup can show only the date.
 Check the operator's trail map and reports before you ski.
 
-- Gray means the operator reported a closure.
+- Gray means the operator reported a closure. **Last reported closed** includes closures with old or unknown times.
 - **Moving means open** indicates that each moving symbol has a current open report.
-- In **All resorts**, **Illustrative motion** shows travel direction when some reports are missing or old.
+- In **All resorts**, **Illustrative motion** shows travel direction.
+  Scheduled lifts can move before opening, even when the resort reports zero lifts open.
+  A lift or run marked open can move even if its report has no time.
+  Lifts on hold, scheduled runs and closed routes stay still.
   Check the operator's report for current openings.
 - In **Ski today**, only lifts and runs with current open reports can move.
 - The map shows a sample of routes. A stationary line does not establish a closure.
 - **Zoom in to see motion** means the visible routes are too short for the symbols at this scale.
-- Each gold dot on a moving chair represents one seat. A hollow chair indicates unknown capacity.
+- Chairs follow each other uphill. Each gold dot on a chair represents one seat. A hollow chair indicates unknown capacity.
 - Cabins represent gondolas and trams. Colored dots follow turns downhill and show run difficulty.
 
 The symbols illustrate direction and capacity. They do not track people or vehicles.
@@ -398,7 +402,11 @@ Areas without qualifying lifts keep their trail network and activity types in th
 The [status matcher](../../src/features/ski-status/mountainStatus.ts) checks the area, feature type and name.
 It ignores accents, case and punctuation. A lift abbreviation must identify one lift in both lists.
 At Big Sky, a final number can indicate chair capacity. The mapped seat count must confirm this match.
-The matcher keeps upper and lower runs separate. It skips duplicate reports and names shared by different trail activities.
+At Heavenly, the matcher recognizes **Gondola**, **The Tram** and **Mott** from the operator's lift list.
+It matches **Cloud Nine** to **Cloud 9** and **Dipper Return Lower** to **Lower Dipper Return**.
+The matcher keeps upper and lower runs separate. It skips names shared by different trail activities.
+If one list contains both a full name and its abbreviation, the map cannot select a unique report.
+That line stays still. The map does not assign a status to it.
 Resort totals cannot establish the status of a single lift or run.
 
 When the camera stops, the map checks visible ski lines near the center.
@@ -409,20 +417,27 @@ The compact report lists every reporting area. The map can show examples for an 
 A terrain group identifies a set of ski lines in the map tiles.
 The map checks the group before it applies a report to a name.
 Resorts with identical sets of terrain groups share matched observations. Each observation keeps its original source and time.
-A current closure takes priority if two operators disagree.
+A current observation takes priority over an old or undated one.
+For observations of equal age class, a closure takes priority, then a hold, then a schedule, then an opening.
 For partial overlaps, the map cannot identify a common line by name alone.
 It keeps the reports separate and suppresses examples for the affected list.
 
 **All resorts** checks lifts and runs separately for illustrative motion.
 If the operator supplies no list, the map can use eligible mapped paths.
-If all observations in a list have expired, the map can illustrate only paths last reported open.
-An unknown age or a future observation prevents examples from that list.
-A current count of zero prevents examples for that type of route. It also cancels earlier open observations.
-A later observation can confirm that a lift or run reopened.
+In that case, the map cannot identify individual closures. The hosted feed excludes some operator lists.
+If the operator lists a scheduled lift by name, the matching lift can move. Its status stays **Scheduled**.
+The map can show motion on a lift or run last reported open if the record has no time or the entire list has expired.
+The map ignores future observations and future retrievals.
+Gray lines keep the last reported closure in **All resorts**. The popup keeps the original time or date after the report expires.
+A current count of zero cancels earlier open observations for that type of route.
+With zero lifts open, only lifts marked **Scheduled** can move.
+With zero runs open, all skiers stop.
+A later observation with a precise time can confirm that a lift or run reopened.
+If the zero count has only a date, the map cannot determine which report came first.
 Examples never change status, closure colors or totals.
 
 The map uses the [observation times for the reported list](#operating-status-and-terrain).
-Each lift needs its own observation time.
+Each lift needs its own observation time to confirm current service.
 An undated trail can use the bulletin date only if both records came from the same source and retrieval.
 A current resort closure stops all motion.
 A matched closure applies to each named segment and polygon, including features without animation paths.

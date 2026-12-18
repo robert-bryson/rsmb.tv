@@ -11,6 +11,6 @@ export function view(id: string) {
     return mountainView(skiAreas.find(area => area.id === id)!, networks[id]);
 }
 
-export function mountainStatus(mountain: MountainView, report: ResortReport | undefined, now: number) {
-    return mountainOperations(mountain, { reports: new Map(report ? [[report.areaId, report]] : []), now });
+export function mountainStatus(mountain: MountainView, report: ResortReport | undefined, now: number, planning = false) {
+    return mountainOperations(mountain, { reports: new Map(report ? [[report.areaId, report]] : []), now }, planning);
 }

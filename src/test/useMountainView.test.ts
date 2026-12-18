@@ -13,6 +13,7 @@ const heavenly = skiAreas.find(area => area.id === 'heavenly')!;
 const sunlight = skiAreas.find(area => area.id === 'sunlight-mountain-resort')!;
 const network: MountainNetwork = {
     outline: [[-107.336, 39.4], [-107.337, 39.39]],
+    liftNames: ['Example'],
     lifts: [{ name: 'Example', kind: 'chair_lift', seats: 2, low: 2400, high: 2550, path: [[-107.336, 39.4], [-107.337, 39.39]] }],
 };
 
@@ -46,7 +47,7 @@ it('keeps the same camera and network while the example preference changes', asy
     const view = result.current.view;
     expect(result.current.activePaths).toBeUndefined();
     rerender(true);
-    expect(result.current.activePaths?.examples.lifts).toBe(true);
+    expect(result.current.activePaths?.examples.lifts).toEqual(new Set(['Example']));
     rerender(false);
     expect(result.current.activePaths).toBeUndefined();
     expect(result.current.view).toBe(view);
@@ -64,8 +65,33 @@ it('retries a failed network on a return zoom and allows examples for a missing 
     expect(result.current.activePaths).toBeUndefined();
     rerender({});
     rerender({ area: sunlight });
-    await waitFor(() => expect(result.current.activePaths?.examples.lifts).toBe(true));
+    await waitFor(() => expect(result.current.activePaths?.examples.lifts).toEqual(new Set(['Example'])));
     expect(load).toHaveBeenCalledTimes(2);
+});
+
+it('waits for the full inventory before showing examples and labels an expired closure', async () => {
+    const at = '2026-12-17T18:00:00Z';
+    const report: ResortReport = {
+        areaId: sunlight.id, reportedAt: at, retrievedAt: at, status: 'limited',
+        source: { name: 'Operator', url: 'https://example.test/mountain', exportable: false },
+    };
+    const overview = { file: 'test.json', overview: true, data: { version: 1 as const, generatedAt: at, reports: [report] } };
+    load.mockResolvedValueOnce(network);
+    const { result, rerender } = renderHook(({ compact, loading, planning }) => useMountainView(sunlight, {
+        ...conditions, reports: new Map([[report.areaId, report]]), reportsLoading: loading,
+        feed: compact ? { reports: overview } : {},
+    }, { detail: true, planning }), { initialProps: { compact: true, loading: false, planning: true } });
+    await waitFor(() => expect(result.current.view?.mapped).toBe(true));
+    expect(result.current.activePaths).toBeUndefined();
+    rerender({ compact: false, loading: true, planning: true });
+    expect(result.current.activePaths).toBeUndefined();
+    report.terrain = { items: [{ kind: 'lift', id: 'chair', name: 'Example', updatedAt: '2026-12-16T18:00:00Z', status: 'closed' }] };
+    rerender({ compact: false, loading: false, planning: true });
+    expect(result.current.activePaths).toBeUndefined();
+    expect(result.current.closureLabel).toBe('Last reported closed');
+    rerender({ compact: false, loading: false, planning: false });
+    expect(result.current.closureLabel).toBeUndefined();
+    expect(load).toHaveBeenCalledOnce();
 });
 
 it.each([true, false])('limits the closure key to the paths in the overview with lifts = %s', async withLifts => {
@@ -82,8 +108,8 @@ it.each([true, false])('limits the closure key to the paths in the overview with
     const snapshot = { ...conditions, reports: new Map([[report.areaId, report]]) };
     const { result, rerender } = renderHook((detail: boolean) => useMountainView(sunlight, snapshot, { detail, planning: true }),
         { initialProps: true });
-    await waitFor(() => expect(result.current.hasClosures).toBe(true));
+    await waitFor(() => expect(result.current.closureLabel).toBe('Closed'));
     rerender(false);
-    expect(result.current.hasClosures).toBe(!withLifts);
+    expect(result.current.closureLabel).toBe(withLifts ? undefined : 'Closed');
     expect(load).toHaveBeenCalledOnce();
 });

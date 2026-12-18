@@ -304,5 +304,8 @@ export function resortTerrainLabel(map: MapLibreMap, point: TooltipPoint, mounta
     const label = `${title} · ${description}`;
     if (!status) return label;
     if (!observation) return label + ' · Status unknown';
-    return [label, terrainStatusLabels[observation.status], observation.source, observation.time].filter(Boolean).join(' · ');
+    const state = terrainStatusLabels[observation.status];
+    const reported = observation.age ? `Last reported ${state.toLowerCase()}` : state;
+    const time = observation.time ?? (observation.age ? 'Time unknown' : undefined);
+    return [label, reported, observation.source, time].filter(Boolean).join(' · ');
 }

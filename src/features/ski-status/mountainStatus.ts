@@ -1,5 +1,7 @@
 import { decisionTime } from '../../../shared/skiReportOrigin';
-import { reportAgeLabel, skiDayStatus, terrainItemAge, terrainObservationTime, type Conditions, type ResortReport } from './conditions';
+import {
+    reportAgeLabel, skiDayStatus, terrainItemAge, terrainObservationTime, trailBulletinTime, type Conditions, type ResortReport,
+} from './conditions';
 import type { MountainView } from './mountainView';
 import { areaTerrainGroups, mountainColors, terrainAreaIds } from './resortTerrainData';
 
@@ -7,6 +9,7 @@ type Item = NonNullable<ResortReport['terrain']>['items'][number];
 interface Observation {
     status: Exclude<Item['status'], 'unknown'>;
     source: string;
+    age?: ReturnType<typeof terrainItemAge>;
     time?: string;
     grade?: { label: string; color: string };
 }
@@ -49,11 +52,20 @@ function uniqueBy<T>(rows: T[], keyFor: (row: T) => string) {
 const seatCounts = new Map([['double', 2], ['triple', 3], ['quad', 4], ['six pack', 6], ['eight pack', 8]]);
 const chairSuffix = / (double|triple|quad|six pack|eight pack)$/;
 
-// Big Sky includes the capacity in its chair names ("Lone Moose 3").
-// Elsewhere a trailing number can be a lift ID. Only translate a reviewed
-// naming convention when the mapped chair independently confirms its seats.
-function operatorChairNames(view: MountainView) {
+function operatorLiftNames(view: MountainView) {
     const aliases = new Map<string, string>();
+    if (view.id === 'heavenly') {
+        // The operator shortens these three names in the lift inventory.
+        // Keep these aliases local to the mapped lifts they describe.
+        for (const { name, kind, seats } of view.lifts) {
+            if (name === 'Heavenly Gondola' && kind === 'gondola') aliases.set('gondola', name);
+            if (name === 'Aerial Tramway' && kind === 'cable_car') aliases.set('the tram', name);
+            if (name === 'Mott Canyon' && seats === 2) aliases.set('mott', name);
+        }
+        return aliases;
+    }
+    // At Big Sky a final number can describe a chair's capacity.
+    // The mapped chair must independently confirm the number of seats.
     if (view.id !== 'big-sky-resort') return aliases;
     for (const { name, seats } of view.lifts) {
         const key = nameKey(name);
@@ -65,19 +77,23 @@ function operatorChairNames(view: MountainView) {
     return aliases;
 }
 
-function liftAliases(view: MountainView, items: Item[]) {
-    const chairs = operatorChairNames(view);
-    const chairName = (name: string) => name.includes('#') || !chairs.size ? name : chairs.get(nameKey(name)) ?? name;
-    const map = uniqueBy(view.liftNames, name => liftKey(chairName(name)));
-    const records = uniqueBy(items, item => liftKey(chairName(item.name)));
+function liftMatcher(view: MountainView, items: Item[]) {
+    const aliases = operatorLiftNames(view);
+    const mappedName = (name: string) => name.includes('#') || !aliases.size ? name : aliases.get(nameKey(name)) ?? name;
+    const map = uniqueBy(view.liftNames, name => liftKey(mappedName(name)));
+    const records = uniqueBy(items, item => liftKey(mappedName(item.name)));
     const capacities = new Map(view.lifts.map(lift => [lift.name, lift.seats]));
-    return (name: string) => {
+    return (name: string, exact?: Item) => {
         const stem = liftKey(name);
+        // Two numbered lifts can share a stem. Only the exact name is safe
+        // in that case. A unique mapped stem also needs one operator record.
+        if (map.get(stem) !== name) return exact;
         const candidate = records.get(stem);
-        if (!candidate || map.get(stem) !== name) return;
+        if (!candidate) return;
+        if (exact) return exact;
+        const operator = mappedName(candidate.name);
         // Only extend a complete name with recognized lift suffixes.
         // Never turn "Echo #1" into "Echo #2" or a double into a quad.
-        const operator = chairName(candidate.name);
         const key = nameKey(name), other = nameKey(operator);
         if (key === unnumberedLift(operator) || other === unnumberedLift(name)) return candidate;
         if (key !== unnumberedLift(name) || other !== unnumberedLift(operator)) return;
@@ -91,12 +107,20 @@ function liftAliases(view: MountainView, items: Item[]) {
 
 function matchedItems(view: MountainView, kind: Item['kind'], items: Item[]) {
     const names = kind === 'lift' ? view.liftNames : view.trailNames;
-    const exact = uniqueBy(items, item => nameKey(item.name));
-    const alias = kind === 'lift' ? liftAliases(view, items) : undefined;
+    const keyFor = (name: string) => {
+        const key = nameKey(name);
+        if (kind !== 'trail' || view.id !== 'heavenly') return key;
+        // The report puts the segment last, e.g. "Dipper Return Lower".
+        // Keep the segment in the key so it cannot close the entire run.
+        return key === 'cloud nine' ? 'cloud 9' : key.replace(/^(.+) (upper|lower)$/, '$2 $1');
+    };
+    const exact = uniqueBy(items, item => keyFor(item.name));
+    const matchLift = kind === 'lift' ? liftMatcher(view, items) : undefined;
     const matches = new Map<string, Item>();
-    for (const [key, name] of uniqueBy(names, nameKey)) {
-        if (!name) continue;
-        const item = exact.has(key) ? exact.get(key) : alias?.(name);
+    for (const [key, name] of uniqueBy(names, keyFor)) {
+        const direct = exact.get(key);
+        if (!name || direct === null) continue;
+        const item = matchLift ? matchLift(name, direct) : direct;
         if (item) matches.set(name, item);
     }
     return matches;
@@ -119,7 +143,7 @@ function networkReports(id: string, { reports, now }: Pick<Conditions, 'reports'
 }
 
 type NetworkReport = ReturnType<typeof networkReports>[number];
-type Examples = boolean | ReadonlySet<string>;
+const statusPriority = { closed: 4, 'on-hold': 3, scheduled: 2, open: 1 };
 
 // A daily zero without a precise time cannot establish a later reopening.
 function withdrawalTime({ report, closed, current }: NetworkReport, kind: Item['kind']) {
@@ -130,63 +154,81 @@ function withdrawalTime({ report, closed, current }: NetworkReport, kind: Item['
     return time ? Date.parse(time) : Infinity;
 }
 
-function inventory(view: MountainView, kind: Item['kind'], reports: ReturnType<typeof networkReports>, now: number) {
-    const matches = new Map<string, Observation>();
-    let examples: Examples = true;
-    const local = reports.find(row => row.report.areaId === view.id);
-    const localWithdrawal = local && withdrawalTime(local, kind);
+function inventoryLimits(reports: NetworkReport[], kind: Item['kind']) {
+    let withdrawnAt: number | undefined;
+    let blockExamples = false;
     for (const row of reports) {
-        const { report, sameNetwork } = row;
-        const withdrawn = row === local ? localWithdrawal : withdrawalTime(row, kind);
-        if (withdrawn !== undefined) examples = false;
+        const time = withdrawalTime(row, kind);
+        if (time === undefined) continue;
+        // Only identical networks can revoke a verified opening. A partial
+        // overlap still makes it unsafe to illustrate an unverified route.
+        if (row.sameNetwork) withdrawnAt = Math.max(withdrawnAt ?? time, time);
+        if (row.closed || !row.sameNetwork) blockExamples = true;
+    }
+    return { withdrawnAt, blockExamples };
+}
+
+function inventory(view: MountainView, kind: Item['kind'], reports: NetworkReport[], now: number, planning: boolean) {
+    const matches = new Map<string, Observation>();
+    const examples = new Set<string>();
+    const limits = inventoryLimits(reports, kind);
+    let hasList = false;
+    for (const { report, sameNetwork } of reports) {
         const items = report.terrain?.items.filter(item => item.kind === kind);
         if (!items?.length) continue;
-        if (!sameNetwork) {
-            examples = false;
+        hasList = true;
+        if (!sameNetwork || Date.parse(report.terrain?.retrievedAt ?? report.retrievedAt) > now) {
+            limits.blockExamples = true;
             continue;
         }
-
-        const ages = new Map(items.map(item => [item, terrainItemAge(item, report, now)]));
-        const names = matchedItems(view, kind, items);
-        // A current or unverified list blocks examples. If multiple lists
-        // expired, illustrate only names that were open in every list.
-        if (examples && [...ages.values()].every(age => age === 'stale')) {
-            const open = new Set<string>();
-            for (const [name, item] of names) {
-                if (item.status === 'open' && (examples === true || examples.has(name))) open.add(name);
-            }
-            examples = open;
-        } else {
-            examples = false;
-        }
-
-        const times = new Map<string | undefined, string | undefined>();
+        const bulletin = kind === 'trail' ? trailBulletinTime(report, now) : undefined;
+        const ages = new Map(items.map(item => [item, terrainItemAge(item, report, now)] as const));
+        const expired = items.every(item => ages.get(item) === 'stale');
+        const times = new Map<string, string>();
         const source = (report.terrain?.source ?? report.source).name;
-        for (const [name, item] of names) {
-            if (item.status === 'unknown' || ages.get(item)) continue;
-            if (item.status === 'open' && (localWithdrawal !== undefined || withdrawn !== undefined)) {
-                const latest = Math.max(localWithdrawal ?? -Infinity, withdrawn ?? -Infinity);
-                if (!item.updatedAt || Date.parse(item.updatedAt) <= latest) continue;
+        for (const [name, item] of matchedItems(view, kind, items)) {
+            if (item.status === 'unknown') continue;
+            if (item.updatedAt ? Date.parse(item.updatedAt) > now : bulletin?.future) continue;
+            const age = ages.get(item);
+            if (age && !planning) continue;
+            const observed = item.updatedAt ?? bulletin?.value;
+            if (item.status === 'open' && limits.withdrawnAt !== undefined) {
+                if (!observed?.includes('T') || Date.parse(observed) <= limits.withdrawnAt) continue;
             }
-            // A second operator cannot turn a current closure into motion.
+
+            // Current evidence wins over older or undated records. At the
+            // same confidence level, prefer the more restrictive status.
             const prior = matches.get(name);
-            if (prior?.status === 'closed' || (prior && item.status === 'open')) continue;
-            if (!times.has(item.updatedAt)) times.set(item.updatedAt, terrainObservationTime(item, report));
-            const observation: Observation = { status: item.status, time: times.get(item.updatedAt), source };
+            if (prior && !prior.age && age) continue;
+            if (prior && Boolean(prior.age) === Boolean(age) && statusPriority[prior.status] >= statusPriority[item.status]) continue;
+            if (observed && !times.has(observed)) times.set(observed, terrainObservationTime(observed, report));
+            const observation: Observation = { status: item.status, age, time: observed && times.get(observed), source };
             if (kind === 'trail' && item.difficulty) {
                 const color = reportedColors.get(nameKey(item.difficulty));
                 if (color) observation.grade = { label: item.difficulty, color };
             }
             matches.set(name, observation);
+
+            // Only the winning record determines motion. A pre-opening zero
+            // still permits scheduled chairs, even if no lifts are open yet.
+            const scheduled = kind === 'lift' && item.status === 'scheduled';
+            const undated = !item.updatedAt && (!observed || age === 'age unknown');
+            const lastOpen = limits.withdrawnAt === undefined && item.status === 'open' && (expired || undated);
+            if (scheduled || lastOpen) examples.add(name);
+            else examples.delete(name);
         }
+    }
+    if (limits.blockExamples) examples.clear();
+    else if (!hasList && limits.withdrawnAt === undefined) {
+        for (const path of kind === 'lift' ? view.lifts : view.runs) examples.add(path.name);
     }
     return { matches, examples };
 }
 
-export function mountainOperations(view: MountainView, conditions: Pick<Conditions, 'reports' | 'now'>) {
+export function mountainOperations(view: MountainView, conditions: Pick<Conditions, 'reports' | 'now'>, planning = false) {
     const reports = networkReports(view.id, conditions);
-    const lift = inventory(view, 'lift', reports, conditions.now);
-    const trail = inventory(view, 'trail', reports, conditions.now);
+    const lift = inventory(view, 'lift', reports, conditions.now, planning);
+    const trail = inventory(view, 'trail', reports, conditions.now, planning);
     return {
         lift: lift.matches, trail: trail.matches,
         hasInventory: reports.some(({ sameNetwork, report }) => sameNetwork && report.terrain),
@@ -195,19 +237,20 @@ export function mountainOperations(view: MountainView, conditions: Pick<Conditio
     };
 }
 
-// Planning examples never enter the status maps.
-export function mountainMotion(view: MountainView, status: ReturnType<typeof mountainOperations>, planning = false) {
-    function illustrate(kind: Item['kind'], name: string) {
-        const allowed = status.examples[kind];
-        return planning && (allowed === true || (allowed && allowed.has(name)));
+// Keep the provenance of each path. An undated lift can share the screen
+// with a verified one, and either may move out of view on the next pan.
+export function mountainMotion(view: MountainView, status: ReturnType<typeof mountainOperations>, allowExamples = false) {
+    const examples = { lifts: new Set<string>(), runs: new Set<string>() };
+    function moving(kind: Item['kind'], name: string) {
+        const observation = status[kind].get(name);
+        if (observation?.status === 'open' && !observation.age) return true;
+        if (!allowExamples || !status.examples[kind].has(name)) return false;
+        (kind === 'lift' ? examples.lifts : examples.runs).add(name);
+        return true;
     }
-    const lifts = view.lifts.filter(lift => status.lift.get(lift.name)?.status === 'open' || illustrate('lift', lift.name));
-    const runs = view.runs.flatMap(run => {
-        const observation = status.trail.get(run.name);
-        if (observation?.status === 'open') return [{ ...run, reportedColor: observation.grade?.color }];
-        return illustrate('trail', run.name) ? [run] : [];
-    });
-    if (!lifts.length && !runs.length) return;
-    const examples = { lifts: lifts.length > 0 && !status.lift.size, runs: runs.length > 0 && !status.trail.size };
-    return { lifts, runs, examples };
+    const lifts = view.lifts.filter(lift => moving('lift', lift.name));
+    const runs = view.runs.filter(run => moving('trail', run.name)).map(run => ({
+        ...run, reportedColor: status.trail.get(run.name)?.grade?.color,
+    }));
+    return lifts.length || runs.length ? { lifts, runs, examples } : undefined;
 }

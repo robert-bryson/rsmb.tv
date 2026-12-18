@@ -77,7 +77,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                 <LayerToggle label="Terrain relief" checked={terrain} onChange={checked => onChange('terrain', checked ? '1' : '0')} />
                 <LayerToggle label="Ski terrain" checked={resortTerrain} onChange={checked => onChange('skiTerrain', checked ? undefined : '0')} />
                 {onMotionChange && <LayerToggle label={illustrative ? 'Animate lifts and runs' : 'Animate open lifts and runs'} checked={!!motionEnabled}
-                    note={illustrative ? 'Motion shows travel direction. Check the resort report for current openings.'
+                    note={illustrative ? 'Scheduled lifts can move before opening. Check the resort report for current service.'
                         : 'Only features with a current open report can move.'} onChange={onMotionChange} />}
                 {onMotionChange && motionEnabled && <p className="ski-layer-note">
                     Gold dots count seats on a chair. Colored dots carve downhill and match the run’s difficulty.
