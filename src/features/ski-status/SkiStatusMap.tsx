@@ -18,23 +18,25 @@ import type { SkiDriving } from './useSkiDriving';
 import { markerLegend, type MarkerMode } from './mapAppearance';
 import { skiMapAttribution } from './mapAttribution';
 import { mountainCamera, mountainPitch, zoomPitch, type MountainMode } from './mountainView';
+import { esriCredits, type ImageryMode } from './resortImagery';
 import { nearbySkiArea, overviewSource, resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncMountainStatus, syncResortTerrain, visibleTerrainConventions } from './resortTerrain';
 import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, resortTerrainGroups, resortTerrainMinZoom, type TerrainConvention } from './resortTerrainData';
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
 import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
     pointLayer, resortIconLayer, selectionSource, sourceId } from './skiMapLayers';
-import { reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
-    type SkiMapOverlaySource } from './skiMapOverlays';
+import { imagerySource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
+    watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
 import { addHighwayShieldImages, regionalRoadLayer, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
 import { isPeakLayer, mountainPeakLabel, peakSource, syncPeakLayers } from './skiPeakLayers';
 import { SkiAreaPopup } from './SkiAreaPopup';
 import { SkiIconButton } from './SkiIcon';
-import { SkiLayerPanel, type SetSkiLayer } from './SkiLayerPanel';
+import { ImageryNotice, SkiLayerPanel, type SetSkiLayer } from './SkiLayerPanel';
 import { SkiMapAreaControl } from './SkiMapAreaControl';
 import { SkiMountainCompass, SkiMountainLabels } from './SkiMountainLabels';
 import { SkiMountainMotion, type MotionKey } from './SkiMountainMotion';
 import { useMountainView, type MountainConditions } from './useMountainView';
+import { useResortImagery } from './useResortImagery';
 import type { SkiArchive } from './useSkiArchive';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './skiAreaPopup.css';
@@ -86,6 +88,8 @@ interface Props {
     willDockDetails: boolean;
     terrainRequest?: SkiTerrainRequest;
     mountainMode?: MountainMode;
+    imageryMode?: ImageryMode;
+    captureId?: string;
     onMountainMode: (mode?: MountainMode) => void;
     locationRequest?: { place: string };
     driving?: boolean;
@@ -196,7 +200,7 @@ function closestArea(map: maplibre.Map, point: TooltipPoint, areas: ReadonlyMap<
 export default function SkiStatusMap({ areas, fitResults, searchResults, searchReportsPending, cameraAreas, cameraFitKey, selected, colors, units, passSelection, statuses, conditions, archive, terrain, snowDepth, resortTerrain, peaks,
     hovered, onHover: setHovered, highlighted, nearby, onNearbyChange, planning,
     visible, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
-    driving = false, drivingData, drivingApproach, drivingRequest, mountainMode, onMountainMode,
+    driving = false, drivingData, drivingApproach, drivingRequest, mountainMode, imageryMode = 'terrain', captureId, onMountainMode,
     cameraReader, mapRegion, onCameraChange, onSearchArea, onClearArea, onSelect, onShowTerrain, onZoomLocation, onLayerChange }: Props) {
     const container = useRef<HTMLDivElement>(null);
     const layersButton = useRef<HTMLButtonElement>(null);
@@ -241,6 +245,8 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }
     const detail = mapZoom >= resortDetailMinZoom;
     const focusedArea = mountainMode ? selected : undefined;
+    const imagery = useResortImagery(visible ? focusedArea : undefined, imageryMode, captureId);
+    const reportImagery = useEffectEvent(imagery.onTileStatus);
     const localArea = focusedArea ?? (detail && resortTerrain && visible ? nearby : undefined);
     const { view: localView, operations, activePaths, closureLabel, networkFailed, retryNetwork } =
         useMountainView(localArea, conditions, { detail, planning });
@@ -332,7 +338,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             || (layer.type === 'symbol' && layer.source !== sourceId && layer.source !== selectionSource && !isPeakLayer(layer.id)));
         const before = foreground?.id ?? (map.getLayer(resortFootprintLayer) ? resortFootprintLayer :
             map.getLayer(overviewSource) ? overviewSource : pointLayer);
-        syncSkiMapOverlays(map, before, terrain, snowDepth, duration, { range: reliefRange, tilted, preview: !mountainMode });
+        syncSkiMapOverlays(map, before, terrain, snowDepth, duration, {
+            range: reliefRange, tilted, preview: !mountainMode, imagery: imagery.source,
+        });
         if ((mountainMode || tilted) && !map.dragRotate.isEnabled()) map.dragRotate.enable();
         if (!mountainMode && !tilted && map.dragRotate.isEnabled()) map.dragRotate.disable();
     });
@@ -591,7 +599,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             instance.addControl(new maplibre.NavigationControl({ showCompass: false }), 'top-right');
             instance.addControl(skiMapAttribution(), 'bottom-right');
             recoveryRef.current = recoverBasemap(instance, {
-                dataSources: new Set([sourceId, selectionSource, reliefSource, surfaceSource, snowDepthSource, resortTerrainSource, overviewSource, peakSource]),
+                dataSources: new Set([sourceId, selectionSource, reliefSource, surfaceSource, imagerySource, snowDepthSource, resortTerrainSource, overviewSource, peakSource]),
                 providerStyle,
                 neutralStyle: () => {
                     const style = cartoRasterStyle('dark', '');
@@ -673,6 +681,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             instance.on('error', event => {
                 const failedSource = 'sourceId' in event ? event.sourceId : undefined;
                 if (failedSource === sourceId || failedSource === selectionSource) setMarkersFailed(true);
+                // The viewport check handles individual missing tiles. Other
+                // tiles for the same image can still be visible.
+                else if (failedSource === imagerySource && !('tile' in event)) reportImagery('failed');
                 else if (failedSource === reliefSource) setTerrainUnavailable(true);
                 else if (failedSource === surfaceSource) setSurfaceUnavailable(true);
                 else if (failedSource === snowDepthSource) setSnowDepthUnavailable(true);
@@ -787,7 +798,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     useEffect(() => {
         const map = mapRef.current;
         if (map) syncOverlays(map);
-    }, [terrain, snowDepth, duration, reliefRange, mountainMode, localArea, tilted, wants3d]);
+    }, [terrain, snowDepth, duration, reliefRange, mountainMode, localArea, tilted, wants3d, imagery.source]);
+
+    useEffect(() => {
+        const map = mapRef.current;
+        if (map && ready && mountain && imagery.source) return watchImagery(map, imagery.source, status => reportImagery(status));
+    }, [ready, mountain, imagery.source]);
 
     useEffect(() => {
         const map = mapRef.current;
@@ -1023,7 +1039,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             </div>
             {layersOpen && <SkiLayerPanel colors={colors} units={units} indyDiscounts={indyDiscounts}
                 terrain={terrain} snowDepth={snowDepth} resortTerrain={resortTerrain} peaks={peaks} conventions={terrainConventions}
-                driving={driving} drivingItems={drivingItems} mountain={localView} focused={Boolean(mountain)}
+                driving={driving} drivingItems={drivingItems} mountain={localView} focused={Boolean(mountain)} imagery={focusedArea && imagery}
                 motionEnabled={motionEnabled} illustrative={Boolean(activePaths?.examples.lifts.size || activePaths?.examples.runs.size)}
                 onMotionChange={canAnimate ? setAnimate : undefined} operations={operations}
                 drivingCatalogStatus={drivingData?.catalogFailed ? 'failed' : drivingData?.catalog ? undefined : 'loading'} onDrivingItem={id => {
@@ -1064,6 +1080,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                     onClick={retrySkiTerrain}>Retry ski terrain</button></p>}
             </div>}
             {interactive && mountainMode && !mountain && <p className="ski-mountain-note" role="status">Loading mountain…</p>}
+            {interactive && mountain && imageryMode !== 'terrain' && !(layersOpen && imagery.notice) && <p className="ski-mountain-note" role="status">
+                {imagery.notice ? <ImageryNotice imagery={imagery} />
+                    : imageryMode === 'esri' ? <>Powered by Esri · {esriCredits}</>
+                    : imagery.capture && <>Modified Copernicus Sentinel-2 · Captured <time dateTime={imagery.capture.datetime}>{imagery.capture.date}</time></>}
+                {!imagery.notice && <> · © OpenStreetMap · © CARTO</>}
+            </p>}
             {interactive && !mountainMode && networkFailed && <p className="ski-mountain-note" role="status">
                 Mountain details unavailable. <button type="button" className="pointer-events-auto min-h-11 text-cyan-200 underline"
                     onClick={() => {

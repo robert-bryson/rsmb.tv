@@ -3,12 +3,14 @@ import type { SkiUnits } from './browse';
 import { markerLegend, markerModes, passBadgeTextColor, type MarkerMode } from './mapAppearance';
 import type { MountainStatus } from './mountainStatus';
 import { landmarkTitle, visibleLandmarks, type MountainView } from './mountainView';
+import { esriImagery } from './resortImagery';
 import { mountainColors, skiRunLegend, skiTerrainLegend, type TerrainConvention } from './resortTerrainData';
 import { snowDepthAnalysis, snowDepthBands } from './skiMapOverlays';
 import { SkiIconButton } from './SkiIcon';
 import { SkiPassIcon } from './SkiPassIcon';
+import type { ResortImagery } from './useResortImagery';
 
-export type SetSkiLayer = (key: 'color' | 'terrain' | 'skiTerrain' | 'snowDepth' | 'peaks' | 'driving', value?: string) => void;
+export type SetSkiLayer = (key: 'color' | 'imagery' | 'capture' | 'terrain' | 'skiTerrain' | 'snowDepth' | 'peaks' | 'driving', value?: string) => void;
 
 interface Props {
     colors: MarkerMode;
@@ -24,6 +26,7 @@ interface Props {
     onDrivingItem?: (id: string) => void;
     conventions: readonly TerrainConvention[];
     mountain?: MountainView;
+    imagery?: ResortImagery;
     focused?: boolean;
     operations?: MountainStatus;
     motionEnabled?: boolean;
@@ -31,6 +34,11 @@ interface Props {
     onMotionChange?: (enabled: boolean) => void;
     onChange: SetSkiLayer;
     onClose: () => void;
+}
+
+export function ImageryNotice({ imagery }: { imagery: ResortImagery }) {
+    return <>{imagery.notice} {imagery.retry && <button type="button"
+        className="pointer-events-auto min-h-11 text-cyan-200 underline" onClick={imagery.retry}>Retry imagery</button>}</>;
 }
 
 function LayerToggle({ label, note, checked, onChange }: {
@@ -44,7 +52,7 @@ function LayerToggle({ label, note, checked, onChange }: {
     </label>;
 }
 
-export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain, focused = Boolean(mountain),
+export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain, imagery, focused = Boolean(mountain),
     drivingItems, drivingCatalogStatus, onDrivingItem, conventions, operations, motionEnabled, illustrative, onMotionChange, onChange, onClose }: Props) {
     const markerSelect = useRef<HTMLSelectElement>(null);
     const close = useRef<HTMLButtonElement>(null);
@@ -56,6 +64,28 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
             <SkiIconButton ref={close} className="ski-quiet-button" icon="close" label="Close" onClick={onClose} />
         </div>
         <div className="ski-layer-content">
+            {imagery && <div className="ski-layer-markers">
+                <label htmlFor="ski-imagery">Resort imagery</label>
+                <select id="ski-imagery" className="ski-input" value={imagery.mode}
+                    onChange={event => onChange('imagery', event.target.value === 'terrain' ? undefined : event.target.value)}>
+                    <option value="terrain">Terrain</option>
+                    <option value="esri" disabled={!esriImagery}>Esri World Imagery{!esriImagery && ' (unavailable)'}</option>
+                    <option value="sentinel-2">Sentinel-2</option>
+                </select>
+                {imagery.mode === 'esri' && !imagery.notice && <p className="ski-layer-note">Capture dates and seasons vary across the map.</p>}
+                {Boolean(imagery.captures?.length) && <>
+                    <label htmlFor="ski-capture">Capture date</label>
+                    <select id="ski-capture" className="ski-input" value={imagery.capture?.id ?? ''}
+                        onChange={event => onChange('capture', event.target.value)}>
+                        {!imagery.capture && <option value="" disabled>Choose a date</option>}
+                        {imagery.captures?.map(scene => <option key={scene.id} value={scene.id}>
+                            {scene.date} · {Math.round(scene.cloud)}% cloud
+                        </option>)}
+                    </select>
+                    <p className="ski-layer-note">10 m per pixel. Cloud cover is for the whole scene. Try another date if the mountain is obscured.</p>
+                </>}
+                {imagery.notice && <p className="ski-layer-note" role="status"><ImageryNotice imagery={imagery} /></p>}
+            </div>}
             {!focused && <div className="ski-layer-markers">
                 <label htmlFor="ski-marker-color">Map markers</label>
                 <select ref={markerSelect} id="ski-marker-color" className="ski-input" value={colors}
@@ -74,7 +104,8 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
             </div>}
             <fieldset className="ski-layer-overlays">
                 <legend>Overlays</legend>
-                <LayerToggle label="Terrain relief" checked={terrain} onChange={checked => onChange('terrain', checked ? '1' : '0')} />
+                <LayerToggle label="Terrain relief" checked={terrain} note={imagery?.source ? 'Shown beneath imagery.' : undefined}
+                    onChange={checked => onChange('terrain', checked ? '1' : '0')} />
                 <LayerToggle label="Ski terrain" checked={resortTerrain} onChange={checked => onChange('skiTerrain', checked ? undefined : '0')} />
                 {onMotionChange && <LayerToggle label={illustrative ? 'Animate lifts and runs' : 'Animate open lifts and runs'} checked={!!motionEnabled}
                     note={illustrative ? 'Scheduled lifts can move before opening. Check the resort report for current service.'
@@ -97,7 +128,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                 </p>}
                 {resortTerrain && mountain.lifts.length > 0 && <p className="ski-layer-note">Lift arrows point uphill.
                     Heights marked ≈ are estimates from mapped lifts.</p>}
-                {terrain && <p className="ski-layer-note">Lighter terrain is higher. Shading shows slopes.</p>}
+                {terrain && !imagery?.source && <p className="ski-layer-note">Lighter terrain is higher. Shading shows slopes.</p>}
                 <ul className="mt-2 grid gap-1 text-sm">
                     {visibleLandmarks(mountain, peaks, resortTerrain).map((item, i) => <li key={i}>
                         <span className="text-slate-300">{landmarkTitle(item, units)}</span> · {item.name}

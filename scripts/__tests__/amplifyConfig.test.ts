@@ -305,6 +305,8 @@ describe('Amplify response headers', () => {
         expect(imageSources).toContain('https://tile.openstreetmap.org');
         expect(imageSources).toContain('https://tile.opentopomap.org');
         expect(imageSources).toContain('https://tiles.mapterhorn.com');
+        expect(imageSources).toContain('https://ibasemaps-api.arcgis.com');
+        expect(imageSources).toContain('https://planetarycomputer.microsoft.com');
         expect(imageSources).toContain('https://tiles.openfreemap.org');
         expect(imageSources?.split(/\s+/)).toContain(snowDepthTileEndpoint);
         expect(connectSources).toContain('https://cloud.umami.is');
@@ -315,6 +317,8 @@ describe('Amplify response headers', () => {
         expect(connectSources).toContain('https://tile.openstreetmap.org');
         expect(connectSources).toContain('https://tile.opentopomap.org');
         expect(connectSources).toContain('https://tiles.mapterhorn.com');
+        expect(connectSources).toContain('https://ibasemaps-api.arcgis.com');
+        expect(connectSources).toContain('https://planetarycomputer.microsoft.com');
         expect(connectSources).toContain('https://tiles.openfreemap.org');
         expect(connectSources?.split(/\s+/)).toContain(snowDepthTileEndpoint);
     });

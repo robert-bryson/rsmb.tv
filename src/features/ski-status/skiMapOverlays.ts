@@ -1,10 +1,11 @@
 import type {
     ExpressionSpecification, HillshadeLayerSpecification, Map as MapLibreMap,
-    RasterDEMSourceSpecification, RasterLayerSpecification, RasterSourceSpecification,
+    RasterDEMSourceSpecification, RasterLayerSpecification, RasterSourceSpecification, RasterTileSource,
 } from '../../maps/maplibre';
 import { resortDetailMinZoom, resortPreviewMinZoom, resortStationMinZoom, resortTerrainMinZoom } from './resortTerrainData';
 
 export const reliefSource = 'ski-terrain-dem';
+export const imagerySource = 'ski-resort-imagery';
 export const surfaceSource = 'ski-surface-dem';
 export const elevationLayer = 'ski-mountain-elevation';
 export const reliefLayer = 'ski-terrain-relief';
@@ -116,18 +117,65 @@ function syncOverlay(map: MapLibreMap, source: RasterSourceSpecification | Raste
     }
 }
 
+export type ImageryTileStatus = 'visible' | 'outside' | 'failed';
+
+// A 404 makes MapLibre look for parent tiles. If all of those are missing,
+// the last request can finish without an error event or another idle frame.
+export function watchImagery(map: MapLibreMap, source: RasterSourceSpecification, report: (status: ImageryTileStatus) => void) {
+    let timer: number;
+    let deadline: number;
+    function checkViewport() {
+        // A stalled tile must not keep the watcher polling or hide usable tiles.
+        deadline = performance.now() + 15_000;
+        schedule();
+    }
+    function schedule() {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(check, 250);
+    }
+    function check() {
+        window.clearTimeout(timer);
+        const tiles = map.style?.tileManagers[imagerySource];
+        if (!tiles || map.isMoving()) return;
+        if (source.bounds && !map.getBounds().intersects(source.bounds)) report('outside');
+        else if (!tiles.loaded() && performance.now() < deadline) schedule();
+        else report(tiles.getRenderableIds().length ? 'visible' : 'failed');
+    }
+    checkViewport();
+    map.on('moveend', checkViewport);
+    map.on('idle', check);
+    return () => {
+        window.clearTimeout(timer);
+        map.off('idle', check);
+        map.off('moveend', checkViewport);
+    };
+}
+
 interface MountainRelief {
     range?: [number, number];
     tilted?: boolean;
     preview?: boolean;
+    imagery?: RasterSourceSpecification;
 }
 
 export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: boolean, snowDepth: boolean, duration: number,
-    { range, tilted = false, preview = false }: MountainRelief = {}) {
+    { range, tilted = false, preview = false, imagery }: MountainRelief = {}) {
     const underSnow = map.getLayer(snowDepthLayer) ? snowDepthLayer : before;
+    // Leave relief underneath for transparent pixels, scene edges and failed loads.
+    // Replace the source as well as the tiles when the date, bounds or credit changes.
+    const current = map.getSource<RasterTileSource>(imagerySource);
+    if (current && current.serialize().tiles?.[0] !== imagery?.tiles?.[0]) {
+        map.removeLayer(imagerySource);
+        map.removeSource(imagerySource);
+    }
+    if (imagery && !map.getLayer(imagerySource)) {
+        map.addSource(imagerySource, imagery);
+        map.addLayer({ id: imagerySource, type: 'raster', source: imagerySource, paint: { 'raster-fade-duration': 0 } }, underSnow);
+    }
+    const underImagery = imagery ? imagerySource : underSnow;
     if (!terrain && map.getLayer(elevationLayer)) map.removeLayer(elevationLayer);
-    syncOverlay(map, reliefTiles, relief, terrain, underSnow);
-    syncMountainRelief(map, underSnow, terrain ? range : undefined, tilted, preview);
+    syncOverlay(map, reliefTiles, relief, terrain, underImagery);
+    syncMountainRelief(map, underImagery, terrain ? range : undefined, tilted, preview);
     syncOverlay(map, snowDepthTiles, {
         id: snowDepthLayer, type: 'raster', source: snowDepthSource, minzoom: snowDepthMinZoom, maxzoom: snowDepthMaxZoom,
         paint: {

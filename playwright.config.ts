@@ -38,6 +38,7 @@ export default defineConfig({
         env: {
             PLAYWRIGHT_VITE_CACHE_DIR: 'node_modules/.vite-playwright',
             VITE_CARTO_API_KEY: 'browser-test-key',
+            VITE_ARCGIS_API_KEY: 'browser-test-key',
             CARTO_API_KEY: '',
             VITE_SKI_CONDITIONS_LOCAL: '0',
             VITE_SKI_DRIVING_LOCAL: '0',

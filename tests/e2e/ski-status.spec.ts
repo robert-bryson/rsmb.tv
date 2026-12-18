@@ -1523,6 +1523,127 @@ test('hides a lift top behind a 3D ridge and restores it overhead', async ({ pag
     await renderer.dispose();
 });
 
+async function serveResortImagery(page: Page) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    await serveElevation(page);
+    const headers = { 'access-control-allow-origin': '*' };
+    const body = await sharp({ create: { width: 512, height: 512, channels: 3, background: '#677d5c' } }).png().toBuffer();
+    const requests: URL[] = [];
+    const scenes = ['2026-02-04', '2026-12-16'].map(day => ({
+        id: 'S2B_MSIL2A_' + day.replaceAll('-', '') + 'T184801_R070_T11SKD_20261216T213317',
+        properties: { datetime: day + 'T18:48:01.025000Z', 'eo:cloud_cover': 2.4 },
+        bbox: [-120.49, 38.71, -119.19, 39.73],
+    }));
+    const tiles = { status: 200, failNext: false };
+    await page.route(/^https:\/\/(ibasemaps-api\.arcgis\.com|planetarycomputer\.microsoft\.com)\//, route => {
+        const url = new URL(route.request().url());
+        requests.push(url);
+        if (url.hostname === 'planetarycomputer.microsoft.com') {
+            if (url.pathname === '/api/stac/v1/search') return route.fulfill({ headers, json: { features: scenes } });
+            expect(url.pathname).toMatch(/^\/api\/data\/v1\/item\/tiles\/WebMercatorQuad\/\d+\/\d+\/\d+@2x\.png$/);
+            expect(url.searchParams.get('collection')).toBe('sentinel-2-l2a');
+            expect(scenes.map(scene => scene.id)).toContain(url.searchParams.get('item'));
+            expect(url.searchParams.getAll('assets')).toEqual(['B04', 'B03', 'B02']);
+            expect(url.searchParams.get('rescale')).toBe('1000,10000');
+            expect(url.searchParams.get('color_formula')).toBe('Gamma RGB 2');
+        }
+        if (tiles.failNext) {
+            tiles.failNext = false;
+            return route.fulfill({ headers, status: 503 });
+        }
+        if (tiles.status !== 200) return route.fulfill({ headers, status: tiles.status });
+        return route.fulfill({ headers, contentType: 'image/png', body });
+    });
+    return { requests, scenes, tiles };
+}
+
+test('switches resort imagery and Sentinel-2 capture dates without moving the mountain', async ({ page }) => {
+    const { requests, scenes, tiles } = await serveResortImagery(page);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await resort(page, 'Heavenly Mountain Resort').getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expectMountain(page, renderer, 'heavenly', [-119.902416, 38.917384]);
+    const original = mapCamera(page);
+    const imagery = page.getByLabel('Resort imagery');
+    const date = page.locator('.ski-map-notices time');
+    const select = (value: string) => inDialog(page, 'Layers', () => imagery.selectOption(value));
+    await inDialog(page, 'Layers', async () => {
+        await expect(imagery).toHaveValue('terrain');
+        expect(requests).toHaveLength(0);
+        await imagery.selectOption('esri');
+    });
+    await expect.poll(() => requests[0]?.searchParams.get('token')).toBe('browser-test-key');
+    expect(requests[0].pathname).toMatch(/World_Imagery\/MapServer\/tile\/\d+\/\d+\/\d+$/);
+    await expect(page.locator('.ski-map-notices')).toContainText('Powered by Esri');
+    await expect(page.locator('.ski-map-notices')).toContainText('© CARTO');
+    // One failed tile must not remove all of the useful imagery.
+    tiles.failNext = true;
+    await select('sentinel-2');
+    await expect(date).toHaveText('Dec 16, 2026');
+    expect(tiles.failNext).toBe(false);
+    await expect(page.locator('.ski-map-notices')).toContainText('Copernicus');
+    await expect.poll(() => requests.some(url => url.searchParams.get('item') === scenes[1].id)).toBe(true);
+    await inDialog(page, 'Layers', dialog => dialog.getByLabel('Capture date').selectOption(scenes[0].id));
+    await expect(page).toHaveURL(url => url.searchParams.get('capture') === scenes[0].id);
+    await expect(date).toHaveText('Feb 4, 2026');
+    await expect.poll(() => requests.some(url => url.searchParams.get('item') === scenes[0].id)).toBe(true);
+    expect(mapCamera(page)).toEqual(original);
+    await page.getByRole('button', { name: '3D' }).click();
+    await expect.poll(() => renderer.evaluate(map => map.getTerrain()?.source)).toBe('ski-surface-dem');
+    await expect(date).toHaveText('Feb 4, 2026');
+    await expect(page.locator('.ski-mountain-labels')).toContainText('Sky Express');
+    expect(requests.filter(url => url.pathname.endsWith('/search'))).toHaveLength(1);
+    await select('terrain');
+    await expect(page).toHaveURL(url => !url.searchParams.has('imagery') && !url.searchParams.has('capture'));
+    await expect(date).toHaveCount(0);
+    await expect.poll(() => renderer.evaluate(map => Boolean(map.getSource('ski-resort-imagery')))).toBe(false);
+    tiles.status = 503;
+    await select('esri');
+    await expect(page.getByText('Image tiles unavailable.', { exact: false })).toBeVisible();
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(await renderer.evaluate(map => Boolean(map.getLayer('ski-mountain-elevation')))).toBe(true);
+    tiles.status = 200;
+    await page.getByRole('button', { name: 'Retry imagery' }).click();
+    await expect(page.locator('.ski-map-notices')).toContainText('Powered by Esri');
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect(page).toHaveURL(url => !url.searchParams.has('imagery'));
+    await expect.poll(() => renderer.evaluate(map => Boolean(map.getSource('ski-resort-imagery')))).toBe(false);
+    await inDialog(page, 'Layers', () => expect(imagery).toHaveCount(0));
+    await renderer.dispose();
+});
+
+test('shares a selected capture and shows its date only where the image loads', async ({ page }) => {
+    const { scenes, tiles } = await serveResortImagery(page);
+    await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined });
+        Object.defineProperty(navigator, 'clipboard', { value: undefined });
+    });
+    await page.goto(`${path}?view=map&status=all&area=heavenly&mountain=2d&imagery=sentinel-2`);
+    const date = page.locator('.ski-map-notices time');
+    await expect(date).toHaveText('Dec 16, 2026');
+    await inDialog(page, 'Layers', dialog => dialog.getByLabel('Capture date').selectOption(scenes[0].id));
+    await expect(date).toHaveText('Feb 4, 2026');
+    await page.getByRole('button', { name: 'Share current view' }).click();
+    const link = new URL(await page.getByRole('textbox', { name: 'Copy this link' }).inputValue());
+    expect(link.searchParams.get('capture')).toBe(scenes[0].id);
+    await page.goto(link.href);
+    await expect(date).toHaveText('Feb 4, 2026');
+    link.searchParams.set('camera', '-122.9,40.1,12,0,0');
+    await page.goto(link.href);
+    await expect(page.getByText('Outside the selected image.')).toBeVisible();
+    await expect(date).toHaveCount(0);
+    tiles.status = 404;
+    link.searchParams.delete('camera');
+    await page.goto(link.href);
+    await expect(page.getByText('Image tiles unavailable.')).toBeVisible();
+    await expect(date).toHaveCount(0);
+    tiles.status = 200;
+    await page.getByRole('button', { name: 'Retry imagery' }).click();
+    await expect(date).toHaveText('Feb 4, 2026');
+});
+
 test('frames Heavenly overhead, renders the terrain surface in 3D and returns to the browsing layers', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);

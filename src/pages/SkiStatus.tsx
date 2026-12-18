@@ -93,6 +93,8 @@ export default function SkiStatus() {
     // Keep the filter set stable as the map camera settles.
     const filterParams = new URLSearchParams(searchParams);
     filterParams.delete('camera');
+    filterParams.delete('imagery');
+    filterParams.delete('capture');
     filterParams.delete('comparePrototype');
     const filterSearch = filterParams.toString();
     const filters = useMemo(() => readSkiFilters(new URLSearchParams(filterSearch), savedExclusions), [filterSearch, savedExclusions]);
@@ -107,6 +109,9 @@ export default function SkiStatus() {
     const colors = colorParam === null ? defaultColors : readMarkerMode(colorParam);
     const mountain = selected && searchParams.get('mountain');
     const mountainMode = mountain === '2d' || mountain === '3d' ? mountain : undefined;
+    const imagery = mountainMode && searchParams.get('imagery');
+    const imageryMode = imagery === 'esri' || imagery === 'sentinel-2' ? imagery : 'terrain';
+    const captureId = imageryMode === 'sentinel-2' ? searchParams.get('capture') ?? undefined : undefined;
     const terrainArea = mountainMode ? selected : nearby;
     const terrain = searchParams.get('terrain') === '1' ||
         Boolean(terrainArea && terrainArea.skiing !== 'indoor' && searchParams.get('terrain') !== '0');
@@ -235,7 +240,10 @@ export default function SkiStatus() {
         updateParams(params => {
             params.set('status', status);
             const restoreTerrain = params.has('mountain') && restoreHiddenTerrain.current;
+            const previousArea = params.get('area');
             update(params);
+            if (!params.has('mountain')) params.delete('imagery');
+            if (params.get('imagery') !== 'sentinel-2' || params.get('area') !== previousArea) params.delete('capture');
             if (restoreTerrain && !params.has('mountain')) params.set('skiTerrain', '0');
         }, { replace });
     }
@@ -660,7 +668,8 @@ export default function SkiStatus() {
                             selected={selected} colors={colors} units={units} passSelection={passSelection} statuses={statuses} conditions={conditions}
                             archive={archive}
                             terrain={terrain} snowDepth={snowDepth} resortTerrain={resortTerrain} peaks={peaks} visible={showMap} searchedArea={searchedArea}
-                            layersModified={colors !== defaultColors || terrain || snowDepth || !resortTerrain || !peaks || driving}
+                            imageryMode={imageryMode} captureId={captureId}
+                            layersModified={colors !== defaultColors || imageryMode !== 'terrain' || terrain || snowDepth || !resortTerrain || !peaks || driving}
                             searchedAreaKey={searchedArea ? mapAreaParam : null} initializeArea={legacyArea}
                             terrainRequest={terrainRequest} locationRequest={locationRequest} willDockDetails={!wide && !detailsOpen}
                             mountainMode={mountainMode} onMountainMode={mode => {
