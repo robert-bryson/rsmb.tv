@@ -144,7 +144,9 @@ The map requests imagery only when selected. [Microsoft Planetary Computer](http
 The search covers the past year. It includes images with at most 20% cloud cover across the entire scene.
 The map shows the capture date in the ski area's time zone. Operating reports have separate timestamps.
 A shared link keeps the capture you select. If that capture leaves the catalog, select another date in **Layers**.
-The date disappears outside the image. If the image fails to load, the underlying map stays visible. Select **Retry imagery**.
+The date disappears when you move outside the image.
+After 15 seconds, the map keeps any visible image tiles. The underlying map fills the gaps.
+If no tiles appear, select **Retry imagery**.
 **Previous view** closes the imagery layer.
 
 To enable Esri locally, set `VITE_ARCGIS_API_KEY` in `.env.local`. Restart Vite.
@@ -447,7 +449,8 @@ It keeps the reports separate and suppresses examples for the affected list.
 
 **All resorts** checks lifts and runs separately for illustrative motion.
 If the operator supplies no list, the map can use eligible mapped paths.
-In that case, the map cannot identify individual closures. The hosted feed excludes some operator lists.
+In that case, the map cannot identify individual closures.
+The [hosted feed](../../shared/skiHostedReport.ts) excludes private operator lists, including the Vail Resorts list for Heavenly.
 If the operator lists a scheduled lift by name, the matching lift can move. Its status stays **Scheduled**.
 An undated opening can serve as an example. A dated opening that expired qualifies only after the whole list expires.
 The map ignores future observations and future retrievals.

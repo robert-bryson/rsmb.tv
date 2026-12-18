@@ -128,9 +128,15 @@ The January Whistler scene had no local cloud flags, but the classifier marked 5
 Trees, rock, shadows and classification errors affect the snow flags. These counts cannot establish snow depth, skiable acreage or open runs.
 Only the two illustrated Heavenly scenes received a visual check.
 
-For a pilot, review an image after each pass. Prefer full coverage with less than 5% local cloud and cloud shadow.
-Check the entrances, upper lifts and shaded terrain visually. Skip obscured scenes even if they pass the percentage test.
-Keep a separate winter favorite. Show the capture date on each image. Remove the “recent” label after seven days without a clear image.
+For a pilot, review an image after each pass.
+
+1. Prefer full coverage with less than 5% local cloud and cloud shadow.
+2. Inspect the entrances, upper lifts and shaded terrain.
+3. Skip obscured scenes even if they pass the percentage test.
+4. Keep a separate winter favorite.
+5. Show the capture date on each image.
+6. Remove the “recent” label after seven days without a clear image.
+
 These thresholds are proposals. The sample does not measure how often a resort would qualify.
 
 ## How to get a dated winter photograph
@@ -190,7 +196,11 @@ For a new aerial survey, check the operator's flight rules. [Mt. Baker prohibits
 ## Implementation and limits
 
 The [Layers control](../../src/features/ski-status/SkiLayerPanel.tsx) requests photography only in a focused [resort view](../../src/features/ski-status/SkiStatusMap.tsx).
-The [raster layer](../../src/features/ski-status/skiMapOverlays.ts) sits above elevation colors and below snow depth, ski lines, closures and labels. The 3D surface uses its own elevation source.
+The [raster layer](../../src/features/ski-status/skiMapOverlays.ts) sits above elevation colors and below snow depth, ski lines, closures and labels.
+The 3D surface uses its own elevation source.
+The map checks for visible tiles for up to 15 seconds after each move.
+If some requests fail, the map keeps the tiles it can display.
+If all requests fail, the map removes the capture date and offers a retry.
 
 **Esri.** The [browser key](https://developers.arcgis.com/documentation/mapping-apis-and-services/security/security-best-practices/) goes in `VITE_ARCGIS_API_KEY` at build time. Restrict it to basemaps and allowed referrers.
 The [source](../../src/features/ski-status/resortImagery.ts) uses [Esri's MapLibre tile order and credits](https://developers.arcgis.com/maplibre-gl-js/maps/raster-tile-basemaps/display-multiple-basemap-layers/).
@@ -218,7 +228,14 @@ Local browser test with a neutral background, the project's [ski terrain fixture
 - **Map size.** Use the [map dimensions from the earlier study](2026-12-17-ski-status-terrain.md#what-the-original-view-missed). Select entries with a network and a skiing type of `downhill` or `both`, including suspended entries. Run `mountainView` and `mountainCamera` in 2D. Calculate `40,075,017 × cos(center latitude) / (512 × 2^zoom)` in meters per CSS pixel. The calculation ignores terrain slope and device pixel ratio.
 - **Area.** Take each network outline's minimum and maximum coordinates. Use 111.2 km per degree of latitude. Multiply that scale by the cosine of the midpoint latitude for longitude. Add 1 km to both dimensions before multiplying.
 - **Esri.** Use the [point query](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/11/query) with longitude and latitude in EPSG:4326. Read `SRC_DATE` and `SRC_RES` at `skiAreaMapPoint(area)` and `network.lifts[0].path.at(-1)`. [Metadata layer 11](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/11) covers [tile level 17](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer). That corresponds to [MapLibre zoom 16 with 256 px tiles](https://github.com/maplibre/maplibre-gl-js/blob/v6.20.0/src/geo/projection/covering_tiles.ts#L173-L179). Live results can change.
-- **Sentinel-2.** Search the [Earth Search archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/) near each upper terminal for January–February and December 1–17, 2026. The table links to selected scenes. Compare `eo:cloud_cover` with cells whose centers fall inside the network outline in the scene's projected coordinates. Count classes 3, 8, 9 and 10 for local cloud and shadow. Use class 11 for snow or ice. Use class 2 for dark pixels. The denominator includes missing coverage. The December Whistler tile missed 0.02% at the edge.
+- **Sentinel-2.** Search the [Earth Search archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/) near each upper terminal for January–February and December 1–17, 2026.
+  The table links to selected scenes.
+  Use the projected coordinates of each scene to locate the network outline.
+  Include cells whose centers fall inside the outline.
+  Compare the local cloud and shadow percentage with `eo:cloud_cover` for the whole scene.
+  Classes 3, 8, 9 and 10 indicate local cloud or shadow.
+  Class 11 indicates snow or ice. Class 2 indicates dark pixels.
+  The denominator includes missing coverage. The December Whistler tile missed 0.02% at the edge.
 - **Overhead comparison.** Use [USGS aerial imagery](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage) and Sentinel-2 bands B04, B03 and B02 in UTM zone 11N, EPSG:32611. For each color channel, the display value is `255 × min(1, √(stored value / 10000))`. The overview bounds are `[244180,4310640,250980,4317440]` at 680 × 680. The lodge bounds are `[244780,4313410,245500,4313910]`. The 1 m aerial export and 10 m satellite cells cover identical extents. The satellite enlargement preserves the cell boundaries.
 - **3D comparison.** The standalone MapLibre test used a 1080 × 675 viewport centered at `[-119.928,38.932]`. It placed each photograph by its four corners and used cached zoom 12 elevation tiles. The [raster settings](https://maplibre.org/maplibre-style-spec/layers/) used saturation −0.22 and maximum brightness 0.86. The aerial export bounds were `[243300,4309100,250500,4315400]` at 1800 × 1575. The February satellite bounds were `[240940,4307880,251180,4318120]` at 1024 × 1024. Reproject the full raster before production use. These illustrations do not test survey accuracy.
 - **Credits.** USDA NAIP via USGS. Contains modified Copernicus Sentinel data 2026. [OpenSkiData / OpenSkiMap.org](https://www.openskidata.org/#license), [© OpenStreetMap contributors (ODbL)](https://www.openstreetmap.org/copyright), [Skimap.org](https://skimap.org/), [Who's On First](https://whosonfirst.org/) and [© Mapterhorn](https://mapterhorn.com/attribution/).

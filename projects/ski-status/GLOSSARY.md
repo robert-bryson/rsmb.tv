@@ -28,11 +28,15 @@ A **pass family** is a group of products under one brand, such as Ikon.
 A **pass product** is a specific offer within a **pass family**, such as Ikon Base Pass.
 Its terms can depend on the **ski area** and **local ski day**.
 
-An **operating report** is a dated account of the service a **ski area** provides.
-Individual lift reports can have different observation times.
+An **operating report** describes the status of a **ski area**, its lifts or its runs.
+Each entry can have its own observation time. Some operators omit this time.
 
 ## Map
 
 A **mountain preview** is a close look at mapped terrain while browsing nearby **ski areas**.
 
 A **mountain view** frames the terrain and landmarks of one chosen **ski area** together.
+
+**Illustrative motion** shows how lifts and skiers travel on the map. It does not confirm that a route is open.
+
+The **capture date** is the local date when a satellite recorded an image of the **ski area**.

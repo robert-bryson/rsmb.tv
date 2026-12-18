@@ -87,7 +87,8 @@ The initial run included 956 tests in 55 files. The final run included 985 tests
 - The coverage totals include [SkiStatusMap](../../src/features/ski-status/SkiStatusMap.tsx). Only the browser tests exercise that component.
   V8 unit coverage excludes execution in Playwright.
 - TypeScript, ESLint and the Vite production build passed. Vite warned about the deprecated `css.devSourcemap` option.
-  The ski page bundle measured 2,141.57 kB after minification and 450.98 kB with gzip. The build warning threshold is 1,400 kB.
+  The ski page bundle measured 2,141.57 kB after minification. The build warning threshold is 1,400 kB.
+  With gzip, the first build measured 450.98 kB. The verification build measured 450.97 kB.
 - Provider tests used intercepted responses and a test key. The checks did not verify production credentials or hosted service availability.
   The [imagery study](2026-12-18-ski-status-resort-imagery.md#implementation-and-limits) records separate provider observations.
 
