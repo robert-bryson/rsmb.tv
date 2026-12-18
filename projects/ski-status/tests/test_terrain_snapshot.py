@@ -16,6 +16,76 @@ terrain = module_from_spec(spec)
 spec.loader.exec_module(terrain)
 
 
+class MountainViewTest(unittest.TestCase):
+    def test_orders_the_full_lift_and_keeps_bends(self):
+        geometry = Mock()
+        points = [(7, 45, 1500), (7.001, 45.002, 1400), (7.003, 45.006, 1200)]
+        geometry.GetPoint.side_effect = points.__getitem__
+        geometry.GetPointCount.return_value = len(points)
+        geometry.Simplify.return_value.GetPoints.return_value = points.copy()
+        lift = {'name': 'Summit Chair', 'lift_type': 'chair_lift', 'access': None, 'occupancy': 4.0}
+        self.assertEqual(terrain.uphill_lift(lift, geometry), {
+            'name': 'Summit Chair', 'kind': 'chair_lift', 'seats': 4, 'low': 1200, 'high': 1500,
+            'path': [[7.003, 45.006], [7.001, 45.002], [7, 45]],
+        })
+        for occupancy in (None, 0, 3.5, 2400):
+            self.assertNotIn('seats', terrain.uphill_lift({**lift, 'occupancy': occupancy}, geometry))
+        self.assertNotIn('seats', terrain.uphill_lift({**lift, 'lift_type': 'gondola'}, geometry))
+        for name in ('East Peak Triple Chair', 'Powder Puff Quad', 'Brook Quad Express'):
+            with self.subTest(name=name):
+                self.assertNotIn('seats', terrain.uphill_lift({**lift, 'name': name, 'occupancy': 2}, geometry))
+        self.assertEqual(terrain.uphill_lift({**lift, 'name': 'Double Diamond', 'occupancy': 3}, geometry)['seats'], 3)
+
+    def test_excludes_private_and_tubing_lifts_from_ski_landmarks(self):
+        for name in ('Elk Highlands Chair (Private Homeowner Lift)', 'Tubing II', 'Snowtubing Lift', 'Tube Park Lift'):
+            with self.subTest(name=name):
+                lift = {'name': name, 'lift_type': 'magic_carpet', 'access': None}
+                self.assertIsNone(terrain.uphill_lift(lift, Mock()))
+
+    def test_orders_runs_downhill_and_stops_at_a_climb(self):
+        points = [(7, 45, 1500), (7.001, 45, 1470), (7.002, 45, 1450), (7.003, 45, 1460), (7.004, 45, 1430)]
+        for ordered in (points, points[::-1]):
+            length, section = terrain.downhill_section(ordered)
+            self.assertGreater(length, 150)
+            self.assertEqual(section, points[:3])
+
+    def test_skips_tiny_flat_and_uncertain_descents(self):
+        for end in ((7.001, 45), (7.0001, 45, 1480), (7.001, 45, 1495), (7.01, 45, 1480), (7.001, 45, float('nan'))):
+            self.assertIsNone(terrain.downhill_section([(7, 45, 1500), end]))
+
+    def test_matches_split_runs_but_skips_names_shared_by_two_activities(self):
+        with patch.dict(sys.modules, {'osgeo': SimpleNamespace(ogr=Mock())}):
+            mountain = terrain.Mountain()
+        mountain.network.ConvexHull.return_value.SimplifyPreserveTopology.return_value.GetPoints.return_value = [(7, 45)]
+        mountain.network.GetEnvelope3D.return_value = (7, 8, 45, 46, 1200, 1800)
+        mountain.add(Mock(), 'lift', 'Chair', {'high': 1800}, {})
+        for use in ('downhill', 'connection'):
+            mountain.add(Mock(), use, 'Shared', None, {})
+            mountain.add(Mock(), 'downhill', 'Split', None, {})
+        mountain.add_descent('Shared', (100, []), 'easy', 'north_america')
+        overview = mountain.overview()
+        self.assertEqual(overview['trailNames'], ['Split'])
+        self.assertNotIn('runs', overview)
+
+    def test_keeps_the_longest_descent_per_named_run_before_matching_live_reports(self):
+        with patch.dict(sys.modules, {'osgeo': SimpleNamespace(ogr=Mock())}):
+            mountain = terrain.Mountain()
+        for name in ('Sky', 'Aspen', 'West', 'Rolling', 'Upper'):
+            for length in (80, 140, 90):
+                mountain.add_descent(name, (length, []), 'easy', 'north_america')
+        self.assertEqual(len(mountain.runs), 5)
+        self.assertTrue(all(row[0] == 140 for row in mountain.runs.values()))
+
+    def test_skips_private_unknown_and_flat_transfers(self):
+        geometry = Mock()
+        geometry.GetPointCount.return_value = 2
+        lift = {'name': 'Transfer', 'lift_type': 'gondola', 'access': None}
+        for elevation in (1010, float('nan'), 1000):
+            geometry.GetPoint.side_effect = [(7, 45, 1000), (7.03, 45, elevation)].__getitem__
+            self.assertIsNone(terrain.uphill_lift(lift, geometry))
+        self.assertIsNone(terrain.uphill_lift({**lift, 'access': 'private'}, geometry))
+
+
 class TerrainAreaMatchingTest(unittest.TestCase):
     def test_matches_explicit_cross_border_sectors_with_a_shared_directory_id(self):
         def feature(identifier, relation):
@@ -250,7 +320,7 @@ class ResortBaseTest(unittest.TestCase):
             return row
 
         def bases(order, second_lift):
-            lift = dict(status='operating', access='yes', lift_type='chair_lift')
+            lift = dict(status='operating', access='yes', lift_type='chair_lift', name=None)
             bottom = dict(spot_type='lift_station', position='bottom')
             db = Mock()
             db.GetLayerByName.side_effect = {

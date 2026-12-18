@@ -102,7 +102,10 @@ export default function SkiStatus() {
     const colorParam = searchParams.get('color');
     const defaultColors = status === 'today' ? 'operatingStatus' : 'default';
     const colors = colorParam === null ? defaultColors : readMarkerMode(colorParam);
-    const terrain = searchParams.get('terrain') === '1';
+    const mountain = selected && searchParams.get('mountain');
+    const mountainMode = mountain === '2d' || mountain === '3d' ? mountain : undefined;
+    const terrain = searchParams.get('terrain') === '1' ||
+        Boolean(mountainMode && selected?.skiing !== 'indoor' && searchParams.get('terrain') !== '0');
     const snowDepth = searchParams.get('snowDepth') === '1';
     const resortTerrain = searchParams.get('skiTerrain') !== '0';
     const peaks = searchParams.get('peaks') !== '0';
@@ -154,6 +157,7 @@ export default function SkiStatus() {
     const officialArea = catalogLookup && scoped.length === 1 ? scoped[0].id : undefined;
     const currentReports = scoped.filter(area => statuses.get(area.id) !== 'unknown').length;
     const [terrainRequest, setTerrainRequest] = useState<SkiTerrainRequest>();
+    const restoreHiddenTerrain = useRef(false);
     const [locationRequest, setLocationRequest] = useState<{ place: string }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
     const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
@@ -226,7 +230,9 @@ export default function SkiStatus() {
     function updateSkiParams(update: (params: URLSearchParams) => void, replace = false) {
         updateParams(params => {
             params.set('status', status);
+            const restoreTerrain = params.has('mountain') && restoreHiddenTerrain.current;
             update(params);
+            if (restoreTerrain && !params.has('mountain')) params.set('skiTerrain', '0');
         }, { replace });
     }
 
@@ -280,7 +286,10 @@ export default function SkiStatus() {
         setDrivingRequest(undefined);
         setLocationRequest({ place });
         nextFocus.current = 'map';
-        setView('map');
+        updateSkiParams(params => {
+            params.delete('mountain');
+            params.set('view', 'map');
+        });
     }
 
     function selectArea(id?: string, control?: HTMLElement) {
@@ -297,6 +306,7 @@ export default function SkiStatus() {
             }
         }
         if (id || selected) updateSkiParams(params => {
+            params.delete('mountain');
             if (id) params.set('area', id);
             else params.delete('area');
             if (id !== selected?.id) params.delete('approach');
@@ -305,18 +315,25 @@ export default function SkiStatus() {
     }
 
     function closeDetails() {
+        if (mountainMode && showMap) {
+            nextFocus.current = 'map';
+            setParam('details', '0');
+            return;
+        }
         nextFocus.current = 'opener';
         selectArea();
     }
 
     function showTerrain(request: SkiTerrainRequest, control?: HTMLElement) {
         if (control) sourceControl.current = control;
+        if (!mountainMode) restoreHiddenTerrain.current = !resortTerrain;
         setLocationRequest(undefined);
         setDrivingRequest(undefined);
         setTerrainRequest(request);
         nextFocus.current = 'map';
         updateSkiParams(params => {
             params.set('area', request.id);
+            params.set('mountain', '2d');
             if (request.id !== selected?.id) params.delete('approach');
             params.set('view', 'map');
             params.delete('details');
@@ -336,6 +353,7 @@ export default function SkiStatus() {
         nextFocus.current = 'map';
         updateSkiParams(params => {
             params.set('view', 'map');
+            params.delete('mountain');
             params.set('driving', '1');
             params.set('approach', approach.id);
         });
@@ -407,6 +425,7 @@ export default function SkiStatus() {
             }
             if (selectedArea && !matchesSkiLocations(selectedArea, next)) {
                 params.delete('area');
+                params.delete('mountain');
                 params.delete('details');
                 params.delete('approach');
             }
@@ -633,6 +652,10 @@ export default function SkiStatus() {
                             layersModified={colors !== defaultColors || terrain || snowDepth || !resortTerrain || !peaks || driving}
                             searchedAreaKey={searchedArea ? mapAreaParam : null} initializeArea={legacyArea}
                             terrainRequest={terrainRequest} locationRequest={locationRequest} willDockDetails={!wide && !detailsOpen}
+                            mountainMode={mountainMode} onMountainMode={mode => {
+                                if (!mode) setTerrainRequest(undefined);
+                                setParam('mountain', mode);
+                            }}
                             driving={driving} drivingData={drivingData} drivingApproach={drivingApproach} drivingRequest={drivingRequest}
                             camera={camera} navigationKey={location.key} restoreHistoryCamera={restoreHistoryCamera}
                             cameraReader={cameraReader} mapRegion={mapSection} onCameraChange={commitMapCamera}
@@ -682,7 +705,7 @@ export default function SkiStatus() {
                     archive={archive?.get(selected.id)}
                     comparisonControl={comparisonVariant ? comparisonControl(selected) : undefined}
                     product={product} skiDate={skiDate} homeAreaId={homeAreaId} forecastPending={conditions.reportsLoading}
-                    onShowTerrain={canShowTerrain ? () => showTerrain({ id: selected.id }) : undefined}
+                    onShowTerrain={() => showTerrain({ id: selected.id })} terrainMapped={canShowTerrain}
                     onZoomLocation={zoomToLocation} onShowDriving={() => showDrivingDetails(selected.id)}
                     driving={<details id="ski-driving-access" ref={drivingSection} className="ski-driving-disclosure" open={drivingExpanded} onToggle={event => {
                         if (event.target === event.currentTarget) {

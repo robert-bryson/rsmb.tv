@@ -23,7 +23,8 @@ it('lets the disclosure own its state and keeps downloads when the provider chan
         const downloads = [...disclosure.querySelectorAll('a[download]')];
         expect(disclosure.open).toBe(false);
         expect(downloads.map(link => link.getAttribute('download'))).toEqual([
-            'ski-status-locations.json', 'ski-status-resort-bases.json', 'ski-status-resort-lodges.json', 'ski-status-resort-terrain.pmtiles',
+            'ski-status-locations.json', 'ski-status-resort-bases.json', 'ski-status-resort-lodges.json',
+            'ski-status-resort-mountains.json', 'ski-status-resort-terrain.pmtiles',
         ]);
 
         disclosure.open = true;

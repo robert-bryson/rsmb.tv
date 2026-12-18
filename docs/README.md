@@ -60,6 +60,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-18 | [Ski-status mountain view, lift reports and terrain import](reviews/2026-12-18-ski-status-mountain-review.md) |
+| 2026-12-17 | [Ski-status mountain view research and map comparisons](reviews/2026-12-17-ski-status-terrain.md) |
 | 2026-12-17 | [Ski-status resort markers, area search and trail shading](reviews/2026-12-17-ski-status-marker-review.md) |
 | 2026-12-17 | [Ski-status branch review](reviews/2026-12-17-ski-status-branch-review.md) |
 | 2026-12-16 | [Ski-status operator expansion review](reviews/2026-12-16-ski-status-expansion-review.md) |

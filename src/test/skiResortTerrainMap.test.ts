@@ -1,6 +1,8 @@
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it, vi } from 'vitest';
 import { skiAreas } from '../features/ski-status/catalog';
+import type { MountainLift } from '../features/ski-status/mountainNetwork';
+import { mountainView } from '../features/ski-status/mountainView';
 import { resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncResortTerrain, visibleTerrainConventions } from '../features/ski-status/resortTerrain';
 import { resortTerrainGroups, resortTerrainMinZoom } from '../features/ski-status/resortTerrainData';
 import type { FilterSpecification, LayerSpecification, Map as MapLibreMap, SourceSpecification } from '../maps/maplibre';
@@ -115,6 +117,21 @@ describe('ski-status terrain overlay', () => {
         renderer.getZoom.mockReturnValue(resortTerrainMinZoom - 1);
         expect(resortTerrainLabel(map, pointer)).toBeUndefined();
         expect(renderer.queryRenderedFeatures).toHaveBeenCalledOnce();
+    });
+
+    it('shows a seat count only when the inspected chair is unambiguous', () => {
+        const { map, renderer } = mockMap();
+        syncResortTerrain(map, markers, [1]);
+        renderer.queryRenderedFeatures.mockReturnValue([{
+            layer: { id: 'ski-resort-lifts' }, properties: { name: 'Top Lift', liftType: 'chair_lift' },
+        }]);
+        const view = mountainView(skiAreas.find(area => area.id === 'heavenly')!);
+        const chair: MountainLift = { name: 'Top Lift', kind: 'chair_lift', seats: 4, low: 2000, high: 2200, path: [[0, 0], [0, 1]] };
+        const states = { lift: new Map([['Top Lift', { status: 'on-hold' as const }]]), trail: new Map() };
+        expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair] }, states)).toBe('Top Lift · 4-seat chair · On hold');
+        expect(resortTerrainLabel(map, pointer, view, { ...states, lift: new Map() })).toBe('Top Lift · chair lift · Status unknown');
+        expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair] })).toBe('Top Lift · 4-seat chair');
+        expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair, { ...chair, seats: 2 }] })).toBe('Top Lift · chair lift');
     });
 
     it.each([

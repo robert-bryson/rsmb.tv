@@ -139,6 +139,19 @@ const lodgePoints = new Map(Object.entries(resortLodges.lodges));
 const terrainPoint = (id: string) => terrainPoints.get(id) as [number, number];
 const resortPoint = (id: string) => (lodgePoints.get(id)?.coordinates ?? basePoints.get(id)?.coordinates ?? terrainPoint(id)) as [number, number];
 
+async function expectMountain(page: Page, renderer: JSHandle<MapLibreMap>, id: string, top: [number, number]) {
+    await expect(page.getByRole('button', { name: '2D', pressed: true })).toBeVisible();
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await expect.poll(() => renderer.evaluate((map, points) => {
+        const { clientWidth, clientHeight } = map.getContainer();
+        return !map.isMoving() && map.getPitch() === 0 && !map.getTerrain() && points.every(point => {
+            const { x, y } = map.project(point);
+            return x > 10 && x < clientWidth - 10 && y > 55 && y < clientHeight - 10;
+        });
+    }, [resortPoint(id), top])).toBe(true);
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(0);
+}
+
 test('combines top-bar passes while retaining the selected product and search', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await prepare(page);
@@ -368,6 +381,7 @@ test('opens map source credits and data downloads from the attribution button', 
         ['Catalog points', 'ski-status-locations.json'],
         ['Base points', 'ski-status-resort-bases.json'],
         ['Lodge points', 'ski-status-resort-lodges.json'],
+        ['Mountain views', 'ski-status-resort-mountains.json'],
         ['Terrain data', 'ski-status-resort-terrain.pmtiles'],
     ]) {
         const link = map.getByRole('link', { name: label, exact: true });
@@ -1073,11 +1087,16 @@ test.describe('snow chart on a phone', () => {
         await expect(bar('November')).toBeVisible();
         await expect(column('November').locator('.ski-snow-depth-point')).toBeVisible();
         await expect(season.locator('.ski-snow-month')).toHaveText(['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May']);
-        const [novemberBar, decemberBar] = await Promise.all([bar('November').boundingBox(), bar('December').boundingBox()]);
-        expect(decemberBar!.x).toBeGreaterThan(novemberBar!.x);
-        expect(decemberBar!.height).toBeGreaterThan(novemberBar!.height);
-        expect(novemberBar!.height).toBeGreaterThan(novemberBar!.width);
-        expect(decemberBar!.y + decemberBar!.height).toBeCloseTo(novemberBar!.y + novemberBar!.height);
+        // Measure both bars in one layout. The details panel can scroll as it opens.
+        const [novemberBar, decemberBar] = await bar('November').or(bar('December')).evaluateAll(bars =>
+            bars.map(node => {
+                const { x, bottom, height, width } = node.getBoundingClientRect();
+                return { x, bottom, height, width };
+            }));
+        expect(decemberBar.x).toBeGreaterThan(novemberBar.x);
+        expect(decemberBar.height).toBeGreaterThan(novemberBar.height);
+        expect(novemberBar.height).toBeGreaterThan(novemberBar.width);
+        expect(decemberBar.bottom).toBeCloseTo(novemberBar.bottom);
         expect((await column('November').boundingBox())!.width).toBeGreaterThanOrEqual(24);
 
         const readout = season.locator('.ski-snow-readout');
@@ -1166,7 +1185,7 @@ test('opens Sunshine at Creekside Lodge and keeps the gondola directions and ter
         .toHaveAttribute('data-typical', 'true');
 
     await details.getByRole('button', { name: 'Show runs and lifts', exact: true }).click();
-    await expect.poll(() => mapCamera(page)).toMatchObject({ center: terrainPoint('banff-sunshine'), zoom: 13 });
+    await expectMountain(page, renderer, 'banff-sunshine', [-115.754463, 51.073847]);
     await expect(details).toBeVisible();
     await expect(results(page)).toBeHidden();
     await renderer.dispose();
@@ -1402,7 +1421,9 @@ test('opens resort terrain while keeping the phone details docked', async ({ pag
     const map = page.getByRole('region', { name: 'Map of ski areas' });
     await expect(map).toBeVisible();
     await expect(map.locator('canvas.maplibregl-canvas')).toBeFocused();
-    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(13);
+    await expect(page.locator('[data-landmark="lift"]')).toContainText('Summit');
+    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThan(10);
+    const fitted = mapCamera(page);
     await inDialog(page, 'Layers', async dialog => {
         await expect(dialog.getByRole('region', { name: 'Mapped runs and lifts' })).toBeVisible();
         await expect(dialog.getByText('Green and blue convention', { exact: true })).toBeVisible();
@@ -1410,7 +1431,315 @@ test('opens resort terrain while keeping the phone details docked', async ({ pag
     await page.reload();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     await expect(details).toBeVisible();
-    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(13);
+    await expect(page.getByRole('button', { name: '2D', pressed: true })).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toEqual(fitted);
+});
+
+async function serveElevation(page: Page, ridgeLatitude?: number) {
+    // Terrarium red channels 137 and 141 give elevations of 2,304 and 3,328 meters.
+    const flat = { width: 512, height: 512, channels: 3 as const, background: '#890000' };
+    const tile = await sharp({ create: flat }).png().toBuffer();
+    await page.route('https://tiles.mapterhorn.com/**', async route => {
+        let body = tile;
+        if (ridgeLatitude !== undefined) {
+            const [, z, , y] = new URL(route.request().url()).pathname.split('/');
+            const row = (lat: number) => Math.round(512 * (2 ** Number(z) *
+                (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 - parseInt(y, 10)));
+            const top = Math.max(0, row(ridgeLatitude));
+            const height = Math.min(512, row(ridgeLatitude - 0.003)) - top;
+            if (height > 0) {
+                const ridge = { ...flat, height, background: '#8d0000' };
+                body = await sharp(tile).composite([{ input: { create: ridge }, top, left: 0 }]).png().toBuffer();
+            }
+        }
+        await route.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'image/png', body });
+    });
+}
+
+test('hides a lift top behind a 3D ridge and restores it overhead', async ({ page }) => {
+    await prepare(page);
+    await serveElevation(page, 38.912);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await page.getByRole('button', { name: 'Show runs and lifts' }).click();
+    const top = page.locator('[data-landmark="lift"]');
+    await expect(top).toContainText('Sky Express');
+    await page.getByRole('button', { name: '3D' }).click();
+    await expect.poll(() => renderer.evaluate(map => map.getCenterElevation())).toBeGreaterThan(2000);
+    await renderer.evaluate(map => {
+        map.jumpTo({ center: [-119.902416, 38.917384], zoom: 13, bearing: 0, pitch: 55 });
+    });
+    // Confirm the near face blocks the line of sight to the center of the map.
+    await expect.poll(() => renderer.evaluate(map => map.unproject(map.project(map.getCenter())).lat)).toBeLessThan(38.913);
+    await expect(top).toHaveCount(0);
+    await page.getByRole('button', { name: '2D' }).click();
+    await expect(top).toContainText('Sky Express');
+    await renderer.dispose();
+});
+
+test('frames Heavenly overhead, renders the terrain surface in 3D and returns to the browsing layers', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    await serveElevation(page);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await expect.poll(() => mapCamera(page)?.zoom).toBe(9);
+    const original = mapCamera(page);
+    await resort(page, 'Heavenly Mountain Resort').getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expectMountain(page, renderer, 'heavenly', [-119.902416, 38.917384]);
+    const labels = page.locator('.ski-mountain-labels');
+    for (const name of ['Monument Peak', 'Sky Express', 'California Lodge', 'Village Gondola']) {
+        await expect(labels.locator('text').filter({ hasText: name })).toBeVisible();
+    }
+    await expect.poll(() => renderer.evaluate(map => map.getPaintProperty('ski-mountain-elevation', 'color-relief-opacity'))).toBe(1);
+    await page.getByRole('button', { name: '3D' }).click();
+    await expect.poll(() => renderer.evaluate(map => map.getTerrain()?.source)).toBe('ski-surface-dem');
+    await expect.poll(() => renderer.evaluate(map => map.getCenterElevation())).toBeCloseTo(2304, 0);
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    await page.getByRole('button', { name: '2D' }).click();
+    await expectMountain(page, renderer, 'heavenly', [-119.902416, 38.917384]);
+    await page.getByRole('button', { name: 'North up' }).click();
+    await expect.poll(() => mapCamera(page)?.bearing).toBe(0);
+    await page.getByRole('button', { name: 'Refit mountain' }).click();
+    await expect.poll(() => mapCamera(page)?.bearing).toBe(160);
+    await setLayer(page, 'Mountain peaks', false);
+    await expect(labels.locator('[data-landmark="peak"]')).toHaveCount(0);
+    await page.getByRole('button', { name: '3D' }).click();
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect.poll(() => mapCamera(page)).toEqual(original);
+    await expect(labels).toHaveCount(0);
+    expect(await renderer.evaluate(map => [map.getTerrain(), map.getProjection().type, Boolean(map.getLayer('ski-mountain-elevation'))]))
+        .toEqual([null, 'globe', false]);
+    await renderer.dispose();
+});
+
+function heavenlyReport(at: string): ResortReport {
+    return {
+        areaId: 'heavenly', status: 'limited', reportedAt: at, retrievedAt: at,
+        source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+        terrain: { items: [
+            { id: '1', name: 'Sky', kind: 'lift', status: 'open', updatedAt: at },
+            { id: '2', name: 'Canyon Express', kind: 'lift', status: 'closed', updatedAt: at },
+            { id: '3', name: 'Tamarack Express', kind: 'lift', status: 'on-hold', updatedAt: at },
+            { id: '4', name: 'Ridge Run', kind: 'trail', status: 'closed', updatedAt: at },
+            { id: '5', name: 'California Trail', kind: 'trail', status: 'open', updatedAt: at },
+            { id: '6', name: "Maggie's", kind: 'trail', status: 'open', updatedAt: at },
+        ] },
+    };
+}
+
+test('animates chairs and rated runs in 2D and 3D with motion and layer controls', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const now = '2026-12-17T18:00:00Z';
+    await page.clock.setFixedTime(new Date(now));
+    await serveReports(page, now, [heavenlyReport(now)]);
+    const mountainRequests: string[] = [];
+    page.on('request', request => {
+        const url = new URL(request.url());
+        if (request.resourceType() === 'fetch' && url.pathname.includes('ski-mountains-')) mountainRequests.push(url.pathname);
+    });
+    await serveElevation(page);
+    await page.goto(`${path}?status=all&area=heavenly&mountain=2d`);
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    expect(mountainRequests).toEqual([expect.stringMatching(/\/heavenly\.json$/)]);
+    const motion = page.locator('canvas.ski-mountain-motion');
+    await expect(motion).toHaveCount(0);
+    const key = page.getByRole('group', { name: 'Reported lift and run status' });
+    await expect(key).toHaveText('Closed');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(key).toContainText('Moving means open');
+    const positions = () => motion.evaluate((canvas: HTMLCanvasElement) => {
+        const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+        let chair = 0, skier = 0;
+        for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] < 180) continue;
+            if (data[i] > 215 && data[i + 1] > 160 && data[i + 2] < 145) chair += i;
+            if (data[i] < 120 && (data[i + 1] > 200 || data[i + 2] > 210)) skier += i;
+        }
+        return { chair, skier };
+    });
+    for (const mode of ['2D', '3D']) {
+        if (mode === '3D') {
+            await page.getByRole('button', { name: '3D' }).click();
+            await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+        }
+        await expect.poll(async () => {
+            const first = await positions();
+            if (!first.chair || !first.skier) return false;
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+            const next = await positions();
+            return !!next.chair && !!next.skier && first.chair !== next.chair && first.skier !== next.skier;
+        }).toBe(true);
+    }
+    await setLayer(page, 'Animate open lifts and runs', false);
+    await expect(motion).toHaveCount(0);
+    await expect(key).toHaveText('Closed');
+    await setLayer(page, 'Animate open lifts and runs', true);
+    await expect(motion).toBeVisible();
+    await setLayer(page, 'Ski terrain', false);
+    await expect(motion).toHaveCount(0);
+    await expect(key).toHaveCount(0);
+    await setLayer(page, 'Ski terrain', true);
+    await expect(motion).toBeVisible();
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect(motion).toHaveCount(0);
+});
+
+test('grays only matched closures and expires lift and run states without moving the camera', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const now = '2026-12-17T18:00:00Z';
+    await page.clock.install({ time: new Date(now) });
+    await serveReports(page, now, [heavenlyReport(now)]);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await resort(page, 'Heavenly Mountain Resort').getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expectMountain(page, renderer, 'heavenly', [-119.902416, 38.917384]);
+    const colors = () => renderer.evaluate(map => ['ski-resort-lifts', 'ski-resort-runs', 'ski-mountain-overview'].map(id =>
+        JSON.stringify(map.getPaintProperty(id, 'line-color'))));
+    await expect.poll(colors).toEqual([expect.stringContaining('Canyon Express'), expect.stringContaining('Ridge Run'),
+        expect.stringContaining('Canyon Express')]);
+    expect((await colors()).join()).not.toMatch(/Tamarack Express|Sky Express|California Trail/);
+    await expect(page.locator('.ski-mountain-labels path[stroke="#9da7b0"]')).toHaveCount(1);
+    const camera = mapCamera(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.locator('.ski-mountain-motion')).toBeVisible();
+    await page.clock.fastForward(61 * 60_000);
+    await expect.poll(colors).toEqual([expect.not.stringContaining('Canyon Express'), expect.stringContaining('Ridge Run'),
+        expect.not.stringContaining('Canyon Express')]);
+    await expect(page.locator('.ski-mountain-motion')).toBeVisible();
+    await page.clock.fastForward(14 * 60 * 60_000);
+    await expect.poll(async () => (await colors()).join()).not.toContain('Ridge Run');
+    await expect(page.locator('.ski-mountain-motion')).toHaveCount(0);
+    await expect(page.getByRole('group', { name: 'Reported lift and run status' })).toHaveCount(0);
+    expect(mapCamera(page)).toEqual(camera);
+    await renderer.dispose();
+});
+
+test('shows the lift report when selecting a line in the mountain overview', async ({ page }) => {
+    await prepare(page);
+    const now = '2026-12-17T18:00:00Z';
+    await page.clock.setFixedTime(new Date(now));
+    await serveReports(page, now, [heavenlyReport(now)]);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await page.getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await renderer.evaluate(map => { map.jumpTo({ zoom: 10.75 }); });
+    await expect.poll(() => renderer.evaluate(map => map.isSourceLoaded('ski-mountain-overview'))).toBe(true);
+    await expect(page.getByRole('group', { name: 'Reported lift and run status' })).toContainText('Closed');
+    const position = await renderer.evaluate(map => {
+        const lift = map.queryRenderedFeatures({ layers: ['ski-mountain-overview'] })
+            .find(feature => feature.properties.name === 'Sky Express');
+        if (lift?.geometry.type !== 'LineString') throw new Error('Sky Express missing from overview');
+        const [start, end] = lift.geometry.coordinates;
+        const { x, y } = map.project([(start[0] + end[0]) / 2, (start[1] + end[1]) / 2]);
+        return { x, y };
+    });
+    await page.locator('canvas.maplibregl-canvas').click({ position });
+    await expect(page.locator('.ski-area-popup-hover')).toContainText('Sky Express · 4-seat chair · Open');
+    await expect(page.locator('.ski-area-popup-hover')).toContainText(/Test operator · Dec 17, 2026(?:,| at) 10:00 AM/);
+    await renderer.dispose();
+});
+
+test('keeps the browsing camera through Back and Forward inside a mountain', async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?status=all&area=heavenly&camera=-119.95,38.9,7.75,15,20&terrain=0&skiTerrain=0`);
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    const original = mapCamera(page);
+    await page.getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expect.poll(() => mapCamera(page)?.bearing).toBe(160);
+    await page.getByRole('button', { name: '3D' }).click();
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    await page.goBack();
+    await expect(page.getByRole('button', { name: '2D', pressed: true })).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole('button', { name: '3D', pressed: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect.poll(() => mapCamera(page)).toEqual(original);
+    await expect(page).toHaveURL(url => url.searchParams.get('skiTerrain') === '0');
+});
+
+test('keeps a wide resort visible below the run tile zoom and survives a failed relief source', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await prepare(page);
+    await page.goto(`${path}?area=whistler-blackcomb&status=all&mountain=2d`);
+    await expect.poll(() => mapCamera(page)?.zoom).toBeLessThan(11);
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await expect(page.getByText('Terrain relief unavailable.')).toBeVisible();
+    await setLayer(page, 'Terrain relief', false);
+    await expect(page.getByText('Terrain relief unavailable.')).toBeHidden();
+    await expect(page.getByText('Lift overview · Zoom in for runs')).toBeVisible();
+    await page.getByRole('button', { name: 'Close details' }).click();
+    await expect(page.getByRole('button', { name: 'Resort details' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Refit mountain' })).toBeVisible();
+});
+
+test('recovers the 3D surface independently of the disabled relief layer', async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?area=heavenly&status=all&mountain=3d&terrain=0`);
+    const warning = page.getByText(/(?:Terrain relief|3D surface) unavailable/);
+    await expect(warning).toBeVisible();
+    await page.getByRole('button', { name: '2D' }).click();
+    await expect(warning).toBeHidden();
+    await serveElevation(page);
+    const retry = page.waitForResponse(response => response.url().startsWith('https://tiles.mapterhorn.com/') && response.ok());
+    await page.getByRole('button', { name: '3D' }).click();
+    await retry;
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    await expect(warning).toBeHidden();
+});
+
+test('keeps an overhead mountain flat even with a pitched link and keyboard controls', async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?area=heavenly&status=all&mountain=2d&terrain=0&camera=-119.9,38.94,12.25,120,40`);
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toMatchObject({ bearing: 120, pitch: 0 });
+    const canvas = page.locator('canvas.maplibregl-canvas');
+    await canvas.press('Shift+ArrowUp');
+    await canvas.press('+');
+    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThan(12.25);
+    expect(mapCamera(page)?.pitch).toBe(0);
+});
+
+test('restores a shared 3D camera and retries a missing mountain index without losing the map', async ({ page }) => {
+    await prepare(page);
+    await serveElevation(page);
+    await page.route('**/ski-mountains-*/heavenly.json', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto(`${path}?status=all&area=heavenly&mountain=3d&camera=-119.9,38.94,12.25,120,40`);
+    const mode = page.getByRole('button', { name: '3D', pressed: true });
+    await expect(mode).toBeVisible();
+    await expect(page.getByText('Landmarks unavailable · Refit to retry')).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toMatchObject({ zoom: 12.25, bearing: 120, pitch: 40 });
+    await page.getByRole('button', { name: 'Refit mountain' }).click();
+    await expect.poll(() => mapCamera(page)).toMatchObject({ bearing: 160, pitch: 40 });
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    const fitted = mapCamera(page);
+    await page.reload();
+    await expect(mode).toBeVisible();
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toEqual(fitted);
+    await inDialog(page, 'Layers', async dialog => {
+        await expect(dialog.getByRole('region', { name: 'Mountain landmarks' })).toContainText('Sky Express');
+    });
+});
+
+test('opens an arrival view for a ski area with no mapped trail network', async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?area=catamount-outdoor-family-center&status=all&terrain=0`);
+    await page.getByRole('button', { name: 'Show mountain view' }).click();
+    await expect(page.getByText('No mapped runs or lifts')).toBeVisible();
+    await expect(page.locator('[data-landmark="base"]')).toBeVisible();
+    await expect(page.locator('[data-landmark="lift"]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '2D', pressed: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Fit results' })).toBeVisible();
 });
 
 test('fits filtered Ikon resorts in New Zealand from the phone globe', async ({ page }) => {
@@ -2041,7 +2370,7 @@ test('opens runs and lifts from a marker double-click and returns to the previou
         const state = { clicked: false };
         const ease = map.easeTo.bind(map);
         // Give the test time to repeat the request while the actual map animation is running.
-        map.easeTo = (options, data) => ease(options.zoom === 13 ? { ...options, duration: 700 } : options, data);
+        map.easeTo = (options, data) => ease(data?.skiTerrainRequest ? { ...options, duration: 700 } : options, data);
         const repeat = () => {
             if (map.getZoom() <= 10 || map.getZoom() >= 13) return;
             const button = Array.from(document.querySelectorAll<HTMLButtonElement>('#ski-area-details button'))
@@ -2055,7 +2384,7 @@ test('opens runs and lifts from a marker double-click and returns to the previou
         return state;
     });
     await canvas.dblclick({ position, delay: 75 });
-    await expect.poll(() => mapCamera(page)).toMatchObject({ center: terrainPoint('banff-sunshine'), zoom: 13 });
+    await expectMountain(page, renderer, 'banff-sunshine', [-115.754463, 51.073847]);
     expect(await repeated.evaluate(state => state.clicked)).toBe(true);
     await repeated.dispose();
     await expect(details).toBeVisible();
@@ -2064,6 +2393,7 @@ test('opens runs and lifts from a marker double-click and returns to the previou
     await details.getByRole('button', { name: 'Show runs and lifts' }).click();
     await previous.press('Enter');
     await expect.poll(() => mapCamera(page)).toEqual(before);
+    await expect(page).toHaveURL(/skiTerrain=0/);
     await expect(previous).toHaveCount(0);
     await expect(canvas).toBeFocused();
     await expect(details).toBeVisible();
@@ -2098,7 +2428,7 @@ test('accepts both clicks on a narrow map before the resort details dock', async
 
     // The second press starts before the single-click timer, but its release comes later.
     await canvas.dblclick({ position, delay: 190 });
-    await expect.poll(() => mapCamera(page)).toMatchObject({ center: terrainPoint('whaleback'), zoom: 13 });
+    await expectMountain(page, renderer, 'whaleback', [-72.183427, 43.595284]);
     await expect(resort(page, 'Whaleback Mountain')).toBeVisible();
     const previous = page.getByRole('button', { name: 'Previous view', exact: true });
     await expect(previous).toBeInViewport({ ratio: 1 });
@@ -3277,7 +3607,7 @@ test('retries at the current map position after the terrain shortcut has run', a
     await findWhaleback(page, renderer);
     await result(page, 'Whaleback Mountain').click();
     await resort(page, 'Whaleback Mountain').getByRole('button', { name: 'Show runs and lifts' }).click();
-    await expect.poll(() => mapCamera(page)?.zoom).toBe(13);
+    await expectMountain(page, renderer, 'whaleback', [-72.183427, 43.595284]);
     await renderer.evaluate(map => { map.jumpTo({ center: [-71.5, 43.9], zoom: 10 }); });
     await expect.poll(() => mapCamera(page)?.zoom).toBe(10);
     await captureNextMap(page);

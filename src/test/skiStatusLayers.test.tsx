@@ -3,9 +3,30 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from '../maps/maplibre';
 import { SkiLayerPanel } from '../features/ski-status/SkiLayerPanel';
 import {
-    reliefLayer, reliefSource, revealSkiMapOverlay, snowDepthLayer, snowDepthSource, syncSkiMapOverlays,
+    elevationLayer, reliefLayer, reliefSource, revealSkiMapOverlay, snowDepthLayer, snowDepthSource, surfaceSource, syncSkiMapOverlays,
 } from '../features/ski-status/skiMapOverlays';
 import { highwayShieldLayer, regionalRoadLayer, skiGlobeStyle } from '../features/ski-status/skiMapStyle';
+
+function overlayMap() {
+    const sources = new Set<string>();
+    const layers = new Map<string, { paint?: Record<string, unknown> }>();
+    const renderer = {
+        setTerrain: vi.fn(),
+        getSource: (id: string) => sources.has(id),
+        getLayer: (id: string) => layers.get(id),
+        addSource: vi.fn((id: string) => { sources.add(id); }),
+        addLayer: vi.fn<(layer: LayerSpecification, before: string) => void>(layer => { layers.set(layer.id, layer); }),
+        removeLayer: vi.fn((id: string) => { layers.delete(id); }),
+        removeSource: vi.fn((id: string) => { sources.delete(id); }),
+        getPaintProperty: (id: string, key: string) => layers.get(id)?.paint?.[key],
+        setPaintProperty: vi.fn((id: string, key: string, value: unknown) => {
+            const layer = layers.get(id);
+            if (layer) layer.paint = { ...layer.paint, [key]: value };
+        }),
+    };
+    const map = renderer as unknown as MapLibreMap;
+    return { renderer, map, sources, layers };
+}
 
 describe('ski-status map layers', () => {
     it('shows instructions, map keys, and independent overlay controls', () => {
@@ -29,22 +50,7 @@ describe('ski-status map layers', () => {
     });
 
     it('installs hidden overlays below labels, reveals them once, and removes them cleanly', () => {
-        const sources = new Set<string>();
-        const layers = new Map<string, { paint?: Record<string, unknown> }>();
-        const renderer = {
-            getSource: (id: string) => sources.has(id),
-            getLayer: (id: string) => layers.get(id),
-            addSource: vi.fn((id: string) => { sources.add(id); }),
-            addLayer: vi.fn<(layer: LayerSpecification, before: string) => void>(layer => { layers.set(layer.id, layer); }),
-            removeLayer: vi.fn((id: string) => { layers.delete(id); }),
-            removeSource: vi.fn((id: string) => { sources.delete(id); }),
-            getPaintProperty: (id: string, key: string) => layers.get(id)?.paint?.[key],
-            setPaintProperty: vi.fn((id: string, key: string, value: unknown) => {
-                const layer = layers.get(id);
-                if (layer) layer.paint = { ...layer.paint, [key]: value };
-            }),
-        };
-        const map = renderer as unknown as MapLibreMap;
+        const { renderer, map, sources, layers } = overlayMap();
         syncSkiMapOverlays(map, 'labels', false, true, 280);
         syncSkiMapOverlays(map, 'labels', true, true, 0);
         expect(renderer.addLayer.mock.calls.map(([layer, before]) => [layer.id, before])).toEqual([
@@ -61,6 +67,46 @@ describe('ski-status map layers', () => {
         syncSkiMapOverlays(map, 'labels', false, false, 0);
         expect(layers.size).toBe(0);
         expect(sources.size).toBe(0);
+    });
+
+    it('updates the elevation range without rebuilding the surface and restores ordinary relief on exit', () => {
+        const { renderer, map, sources, layers } = overlayMap();
+        syncSkiMapOverlays(map, 'labels', true, true, 0, [2000, 3000], true);
+        const palette = renderer.getPaintProperty(elevationLayer, 'color-relief-color');
+        expect(sources).toEqual(new Set([snowDepthSource, reliefSource, surfaceSource]));
+        expect(renderer.setTerrain).toHaveBeenCalledWith({ source: surfaceSource, exaggeration: 1 });
+        syncSkiMapOverlays(map, 'labels', true, true, 0, [400, 420], true);
+        expect(renderer.getPaintProperty(elevationLayer, 'color-relief-color')).not.toEqual(palette);
+        expect(renderer.setTerrain).toHaveBeenCalledOnce();
+
+        syncSkiMapOverlays(map, 'labels', true, true, 0);
+        expect(renderer.setTerrain).toHaveBeenLastCalledWith(null);
+        expect(sources).toEqual(new Set([snowDepthSource, reliefSource]));
+        expect(layers.has(elevationLayer)).toBe(false);
+        expect(renderer.addLayer).toHaveBeenLastCalledWith(expect.objectContaining({ id: reliefLayer }), snowDepthLayer);
+    });
+
+    it('can switch off hillshade while keeping a 3D surface and remove it later', () => {
+        const { map, sources, layers } = overlayMap();
+        syncSkiMapOverlays(map, 'labels', true, false, 0, [500, 900], true);
+        syncSkiMapOverlays(map, 'labels', false, false, 0, [500, 900], true);
+        expect(sources).toEqual(new Set([surfaceSource]));
+        expect(layers.size).toBe(0);
+        syncSkiMapOverlays(map, 'labels', false, false, 0);
+        expect(sources.size).toBe(0);
+    });
+
+    it('paints the first shaded 3D frame at full strength even when motion is enabled', () => {
+        const renderer = {
+            getLayer: (id: string) => id === elevationLayer || id === reliefLayer,
+            getPaintProperty: () => 0,
+            getTerrain: () => ({ source: 'ski-surface-dem' }),
+            setPaintProperty: vi.fn(),
+        };
+        revealSkiMapOverlay(renderer as unknown as MapLibreMap, reliefSource, 280);
+        expect(renderer.setPaintProperty).toHaveBeenCalledWith(elevationLayer, 'color-relief-opacity-transition', { duration: 0 });
+        expect(renderer.setPaintProperty).toHaveBeenCalledWith(elevationLayer, 'color-relief-opacity', 1);
+        expect(renderer.setPaintProperty).toHaveBeenCalledWith(reliefLayer, 'hillshade-exaggeration-transition', { duration: 0 });
     });
 
     it('adds roads to vector basemaps and includes shields only when glyphs are present', () => {

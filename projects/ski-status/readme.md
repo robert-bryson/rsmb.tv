@@ -113,9 +113,46 @@ Open **Visitor information** → **Bases and parking** to check the building nam
 The building can be far from the road. Use **Getting there** for directions.
 Weather forecasts use separate locations.
 
-Double-click the marker or select **Show runs and lifts** to see the terrain.
-Select **Previous view** to restore the map position, zoom and angle.
-On a phone, the map appears above the open details. The map receives keyboard focus when it loads.
+#### Mountain view
+
+Double-click an area marker or select **Show runs and lifts**.
+For an area without mapped trails, select **Show mountain view** to find the arrival point.
+On a phone, close the details panel for more space. Select **Resort details** to open it again.
+
+The map opens in **2D**. Pale ridges and dark valleys show the relative height of the terrain.
+Outdoor areas use shading unless you turned off **Terrain relief**.
+The map fits the arrival point, the main ski network and nearby peaks from the trail map.
+A wide area can open with only the lift lines. Zoom in to see the runs.
+
+| Control | Action |
+| --- | --- |
+| **North up** | Turn the map so north is at the top. |
+| **Refit mountain** | Restore the initial view. If the map cannot load the landmarks, use this control to try again. |
+| **3D** | Tilt the map to see the slopes at their true vertical scale. A ridge can hide a run. |
+| **2D** | Return to the overhead view. |
+| **Previous view** or Escape | Restore the map position, zoom and angle that you used before opening the mountain. |
+
+Arrows point uphill. When most lifts climb the same face, the map puts that direction at the top.
+Open **Layers** for landmark names and heights that do not fit on the map.
+A summit and the upper lift station can have different elevations. The ≈ symbol identifies an estimate from mapped lift data.
+
+**Check the status of a lift or run**
+
+Select a lift or run to see its reported status. You can also select a line in the overview.
+The popup shows the source and the observation time at the ski area.
+For a daily trail bulletin, the popup can show only the date.
+Check the operator's trail map and reports before you ski.
+
+- Gray means the operator reported a closure.
+- Movement means the operator reported the lift or run open. The map shows only a sample of open routes.
+- A stationary line can indicate a scheduled opening, a hold or missing data. Old reports cannot start an animation.
+- Each gold dot on a moving chair represents one seat. A hollow chair indicates unknown capacity.
+- Cabins represent gondolas and trams. Colored dots follow turns downhill and show run difficulty.
+
+The symbols illustrate direction and capacity. They do not track people or vehicles.
+Use **Layers → Animate open lifts and runs** to pause or resume movement.
+The map starts with motion off if your device requests reduced motion.
+Gray closure marks remain visible when you pause motion. Turn off **Ski terrain** to hide the lines and symbols.
 
 #### Map layers and sources
 
@@ -135,7 +172,7 @@ Select **Get directions** to open the selected entrance in Google Maps.
 Shared links include the layer and selected approach. A location filter clears the approach when it removes the selected resort. [Driving data and coverage](#driving-data-and-coverage)
 
 Select the information icon at the bottom right of the map. It shows the source credits and data license.
-Download the catalog points, base points, lodge points or terrain from this panel.
+Download the catalog points, base points, lodge points, mountain views or terrain from this panel.
 The lodge file uses [OpenStreetMap](https://www.openstreetmap.org/copyright) and [Overture](https://docs.overturemaps.org/attribution/) data, including [Microsoft building footprints](https://github.com/microsoft/GlobalMLBuildingFootprints).
 Other sources include [USGS aerial imagery](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) and [GSI Japan maps and imagery](https://maps.gsi.go.jp/).
 
@@ -174,6 +211,8 @@ Mountain peaks use triangle markers. Trail-map triangles appear at zoom level 8.
 Use **Results** or **Compare** during a map failure. If the background fails, select **Retry background**. If the map or its markers fail, select **Retry map**. The new map opens at the last saved position. It keeps the filters and selected area. The map receives keyboard focus after the retry.
 
 If a shading layer fails, turn **Terrain relief** or **Snow depth** off. Turn it on again to load new tiles.
+If the 3D surface fails, select **2D**. Then select **3D** to reload the surface.
+If the landmarks fail to load, select **Refit mountain**.
 
 If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retry keeps the map position and filters. [Terrain coverage and updates](#runs-and-lifts-at-resort-zoom)
 
@@ -315,12 +354,50 @@ The December 13, 2026 snapshot covers 574 catalog areas. It contains 457 footpri
 
 4. Review missing and shared area matches. Review changes to base points.
 5. Update the browser terrain fixture if the Heavenly or Lake Louise groups change. Run the archive tests. [Terrain fixture](#terrain-fixture)
-6. Keep the full PMTiles file on the NAS. Commit the index, bases, and any changes to `locations.json` together.
+6. Keep the full PMTiles file on the NAS. Commit the index, `resort-mountains.json`, bases, and any changes to `locations.json` together.
+
+#### Mountain data and status matching
+
+The importer builds [one record per mapped area](data/resort-mountains.json) before it clips the lines and removes elevations.
+Each record includes an outline for the camera and an elevation range when available.
+For lift-served areas, the outline excludes distant Nordic and touring routes. These routes remain in the map tiles.
+Areas without qualifying lifts keep their trail network and activity types in the overview.
+
+- Lift paths start at the lower terminal. The importer excludes private lifts, tubing lifts and zip lines from uphill paths.
+- Both terminals need elevations. The rise must reach 5 m and 3% of the horizontal distance between terminals.
+- Chair capacity must be one to eight seats. The importer omits a count that conflicts with the chair name.
+- Each named run keeps its longest qualifying descent. The importer tolerates up to 2 m of height variation.
+- A descent must drop at least 8 m over at least 60 m. Its average grade must reach 4%.
+
+The [status matcher](../../src/features/ski-status/mountainStatus.ts) checks the area, feature type and name.
+It ignores accents, case and punctuation. A lift abbreviation must identify one lift in both lists.
+At Big Sky, a final number can indicate chair capacity. The mapped seat count must confirm this match.
+The matcher keeps upper and lower runs separate. It skips duplicate reports and names shared by different trail activities.
+Resort totals cannot establish the status of a single lift or run.
+
+The map uses the [observation times for the reported list](#operating-status-and-terrain).
+Each lift needs its own observation time.
+An undated trail can use the bulletin date only if both records came from the same source and retrieval.
+A current resort closure stops all motion.
+A matched closure applies to each named segment and polygon, including features without animation paths.
+An explicit operator color takes priority over the mapped downhill grade.
+The map uses the local grading system when the report gives no recognized color.
+
+The [build plugin](../../scripts/ski-mountain-data-plugin.ts) publishes one file per area.
+Map credits link to the full dataset. The browser validates each file and stops a stalled request after 12 seconds.
+The camera gives lifts with more vertical rise greater weight. It keeps north up when the main lifts face opposite directions.
+Check the custom views for Heavenly and Snowshoe after each import.
+See the [design study](../../docs/reviews/2026-12-17-ski-status-terrain.md) for the original measurements.
+
+#### Area and base selection
 
 The importer checks the file size, layer names, feature counts, and build times. It matches each area by source ID or by a footprint that fits its location and activity.
 When separate upstream records cover a single catalog area, list the verified sector links in `terrainSources`. Each link must resolve to one operating sector with the area's country and activity. An explicit OpenSkiMap object link can identify a verified trail group without a named source record. The same country and activity checks apply.
 The tiles assign only Nordic trails to cross-country areas. They assign only ski touring routes to ski touring areas.
-The importer keeps verified entrances for areas in the current catalog. It considers mapped bottom stations near operating lifts.
+The importer keeps verified entrances for areas in the current catalog.
+It considers mapped bottom stations near operating ski lifts.
+It excludes private lifts, tubing facilities and zip lines from the lift count.
+It checks access tags and lift names because some records omit the access tag.
 It counts only the lower terminal when the two elevations differ by at least 5 m. It can consider both ends of a flat lift.
 The importer groups all sectors of each resort before it selects a base.
 It counts a shared lift or station once per resort.
@@ -444,6 +521,8 @@ npm test
 
 Run the browser tests for filters, resort reports, and map behavior.
 The tests check downloads, terrain byte ranges and report age.
+They also check overview selection, the 2D pitch limit and recovery after an elevation tile fails.
+A test ridge hides an upper lift station in 3D. The station must appear again in 2D.
 They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
 At phone width, they check that the snow chart scrolls behind the resort heading.
 

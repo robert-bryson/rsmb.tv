@@ -201,6 +201,15 @@ def select_lift_base(origin, stations, lifts):
         return {'coordinates': coordinates, 'name': name, 'kind': 'lift-base', 'source': source}
 
 
+def ski_lift(feature):
+    # Access tags are incomplete. Exclude explicit restrictions and tubing
+    # facilities from skier arrival points, uphill arrows and animation.
+    if feature['access'] in ('private', 'no') or feature['lift_type'] == 'zip_line':
+        return False
+    return not re.search(r'\b(?:private|(?:snow)?tubing|snowtube|tube (?:park|hill|town|lift|lifts|tow))\b',
+                         feature['name'] or '', re.IGNORECASE)
+
+
 def write_resort_bases(db, matched, areas, locations, build_time, work):
     existing = DATA / 'resort-bases.json'
     origins = {location['id']: location['coordinates'] for location in locations['locations']}
@@ -227,7 +236,7 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
     lifts = defaultdict(list)
     stations = defaultdict(list)
     for feature in db.GetLayerByName(FEATURE_LAYERS['lifts'][0]):
-        if feature['status'] != 'operating' or feature['access'] in ('private', 'no') or feature['lift_type'] == 'zip_line':
+        if feature['status'] != 'operating' or not ski_lift(feature):
             continue
         geometry = feature.GetGeometryRef()
         if not geometry or geometry.GetPointCount() < 2:
@@ -306,10 +315,160 @@ def run_owners(owners, areas, uses):
     return by_use
 
 
+def uphill_lift(feature, geometry):
+    """Order the whole line by height before tippecanoe clips it or drops Z."""
+    if not ski_lift(feature):
+        return
+    first, last = geometry.GetPoint(0), geometry.GetPoint(geometry.GetPointCount() - 1)
+    if not all(isfinite(point[2]) for point in (first, last)):
+        return
+    # Avoid assigning a direction to nearly flat transfers and short carpets.
+    rise = abs(last[2] - first[2])
+    if rise < max(5, 0.03 * distance_metres(first, last)):
+        return
+    points = geometry.Simplify(0.000025).GetPoints()
+    if first[2] > last[2]:
+        first, last = last, first
+        points.reverse()
+    # The lift tiles contain names but no reference numbers. A number alone
+    # cannot identify a line in both the overview and the detailed map.
+    lift = {'name': feature['name'] or '', 'kind': feature['lift_type'],
+            'low': round(first[2]), 'high': round(last[2]),
+            'path': [[round(p[0], 6), round(p[1], 6)] for p in points]}
+    # Never infer occupancy from the name. Omit conflicting seat counts and
+    # values that can only represent hourly throughput.
+    if feature['lift_type'] == 'chair_lift' and feature['occupancy'] in range(1, 9):
+        seats = int(feature['occupancy'])
+        label = re.search(r'\b(double|triple|quad)(?: chair(?:lift)?| express)?$', lift['name'].strip().lower())
+        if not label or seats == {'double': 2, 'triple': 3, 'quad': 4}[label[1]]:
+            lift['seats'] = seats
+    return lift
+
+
+def downhill_section(points):
+    """Find a continuous descent without following a run back uphill."""
+    if len(points) < 2 or not all(len(p) >= 3 and isfinite(p[2]) for p in points):
+        return
+    if points[-1][2] > points[0][2]:
+        points = points[::-1]
+    start = low = 0
+    drop = 0
+    for i, point in enumerate(points):
+        # Tolerate DEM noise, but stop at a climb or a switch to another descent.
+        if point[2] > points[low][2] + 2 or point[2] > points[start][2]:
+            start = low = i
+        elif point[2] < points[low][2]:
+            low = i
+            if points[start][2] - point[2] > drop:
+                drop = points[start][2] - point[2]
+                best = start, i
+    if drop < 8:
+        return
+    start, end = best
+    section = points[start:end + 1]
+    length = sum(distance_metres(a, b) for a, b in zip(section, section[1:]))
+    if length >= 60 and drop >= length * 0.04:
+        return length, section
+
+
+def named_descents(runs):
+    # Choose which runs to animate in the browser, after the report arrives.
+    # Keep just the longest eligible section of each named run.
+    from osgeo import ogr
+
+    result = []
+    for name, (_, points, grade, convention) in sorted(runs.items(), key=lambda item: -item[1][0]):
+        line = ogr.Geometry(ogr.wkbLineString)
+        for x, y, _ in points:
+            line.AddPoint_2D(x, y)
+        path = line.Simplify(0.000025).GetPoints()
+        result.append({'name': name, 'grade': grade, 'convention': convention,
+                       'path': [[round(x, 5), round(y, 5)] for x, y in path]})
+    return result
+
+
+class Mountain:
+    def __init__(self):
+        from osgeo import ogr
+
+        self.network = ogr.Geometry(ogr.wkbGeometryCollection)
+        self.lifts = []
+        self.lift_names = []
+        self.trail_uses = defaultdict(set)
+        self.features = []
+        self.runs = {}
+
+    def add(self, geometry, use, name, lift, properties):
+        self.network.AddGeometry(geometry)
+        # Each geometry has one use per owner. Keep this separate from props,
+        # which the tile writer reuses across owner groups.
+        self.features.append({'use': use, 'name': name,
+                              **{key: properties[key] for key in ('difficulty', 'convention') if properties.get(key)}})
+        if name:
+            if use == 'lift':
+                self.lift_names.append(name)
+            else:
+                self.trail_uses[name].add(use)
+        if lift:
+            self.lifts.append(lift)
+
+    def add_descent(self, name, section, grade, convention):
+        length, points = section
+        if name not in self.runs or length > self.runs[name][0]:
+            self.runs[name] = (length, points, grade, convention)
+
+    def focused_network(self):
+        # A distant Nordic loop must not shrink a lift-served mountain. Keep
+        # the original network in the tiles and for areas without lifts.
+        if not self.lifts or not any(row['use'] in LIFT_FREE_USES.values() for row in self.features):
+            return self.network
+        from osgeo import ogr
+
+        alpine = ogr.Geometry(ogr.wkbGeometryCollection)
+        for row, geometry in zip(self.features, self.network, strict=True):
+            if row['use'] not in LIFT_FREE_USES.values():
+                alpine.AddGeometry(geometry)
+        return alpine
+
+    def overview(self):
+        # A hull fits at any bearing without shipping every trail vertex.
+        network = self.focused_network()
+        hull = network.ConvexHull().SimplifyPreserveTopology(0.000045)
+        edge = hull.GetGeometryRef(0) if hull.GetGeometryName() == 'POLYGON' else hull
+        outline = edge.GetPoints()
+        if len(outline) > 1 and outline[0] == outline[-1]:
+            outline.pop()
+        result = {'outline': [[round(p[0], 6), round(p[1], 6)] for p in outline]}
+        low, high = network.GetEnvelope3D()[4:]
+        if isfinite(low) and isfinite(high) and round(low) < round(high):
+            result['range'] = [round(low), round(high)]
+        if self.lifts:
+            result['lifts'] = sorted(self.lifts, key=lambda lift: -lift['high'])
+        else:
+            result['trails'] = [
+                {**row, 'path': [[round(x, 5), round(y, 5)] for x, y, *_ in line.Simplify(0.0004).GetPoints()]}
+                for row, line in zip(self.features, self.network, strict=True)
+                if row['use'] != 'lift' and line.GetGeometryName() == 'LINESTRING'
+            ]
+        # Also match closures on flat, unrated and polygon-only features.
+        if self.lift_names:
+            result['liftNames'] = sorted(self.lift_names)
+        # A name can identify multiple pieces of one run. If it spans
+        # activities, a single report cannot tell us which trail it covers.
+        names = {name for name, uses in self.trail_uses.items() if len(uses) == 1}
+        if names:
+            result['trailNames'] = sorted(names)
+        runs = {name: run for name, run in self.runs.items() if name in names}
+        if runs:
+            result['runs'] = named_descents(runs)
+        return result
+
+
 def write_tiles(db, matched, areas, work, attribution):
     groups = {}
     counts = {}
     inputs = []
+    mountains = defaultdict(Mountain)
     layer_zooms = {'footprints': MIN_ZOOM, 'runs': DETAIL_MIN_ZOOM, 'lifts': DETAIL_MIN_ZOOM, 'stations': STATION_MIN_ZOOM}
     for layer, source_names in {'footprints': (AREA_FOOTPRINTS,), **FEATURE_LAYERS}.items():
         path = work / f'{layer}.geojsonl'
@@ -344,6 +503,19 @@ def write_tiles(db, matched, areas, work, attribution):
                     geometry = feature.GetGeometryRef()
                     if geometry is None or geometry.IsEmpty():
                         continue
+                    if layer in ('lifts', 'runs'):
+                        lift = uphill_lift(feature, geometry) if layer == 'lifts' and geometry.GetPointCount() > 1 else None
+                        name = str(props.get('name') or props.get('ref') or '')
+                        for use, use_owners in owners_by_use.items():
+                            for owner in use_owners:
+                                mountains[owner].add(geometry, use or 'lift', name, lift, props)
+                        if name and layer == 'runs' and 'downhill' in owners_by_use and geometry.GetGeometryName() == 'LINESTRING':
+                            grade = feature['difficulty']
+                            if grade in ('novice', 'easy', 'intermediate', 'advanced', 'expert', 'extreme'):
+                                section = downhill_section(geometry.GetPoints())
+                                if section:
+                                    for owner in owners_by_use['downhill']:
+                                        mountains[owner].add_descent(name, section, grade, feature['difficulty_convention'] or 'default')
                     geometry.FlattenTo2D()
                     geometry_json = json.loads(geometry.ExportToJson(['COORDINATE_PRECISION=6']))
                     for use, use_owners in owners_by_use.items():
@@ -365,7 +537,16 @@ def write_tiles(db, matched, areas, work, attribution):
     for owners, group in groups.items():
         for owner in owners:
             by_area[owner].append(group)
-    return archive, dict(sorted(by_area.items())), counts
+    views = work / 'resort-mountains.json'
+    with views.open('w', encoding='utf-8') as stream:
+        stream.write('{\n')
+        for index, (area_id, mountain) in enumerate(sorted(mountains.items())):
+            if index:
+                stream.write(',\n')
+            stream.write(f'  {json.dumps(area_id)}: ')
+            json.dump(mountain.overview(), stream, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+        stream.write('\n}\n')
+    return archive, dict(sorted(by_area.items())), counts, views
 
 
 def sha256(path):
@@ -461,7 +642,7 @@ def main():
             raise SystemExit('No OpenSkiData areas match the catalog.')
 
         work = Path(temporary)
-        archive, by_area, counts = write_tiles(db, matched, areas, work, attribution)
+        archive, by_area, counts, views = write_tiles(db, matched, areas, work, attribution)
         archive_checksum = sha256(archive)
         manifest = {
             'source': SOURCE, 'buildTime': metadata['run']['finishedAt'], 'sourceSha256': sha256(args.geopackage),
@@ -471,7 +652,7 @@ def main():
         }
         index = work / 'resort-terrain.json'
         index.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        outputs = [write_resort_bases(db, matched, areas, locations, manifest['buildTime'], work)]
+        outputs = [views, write_resort_bases(db, matched, areas, locations, manifest['buildTime'], work)]
         if add_mapped_trail_counts(args.geopackage, locations, manifest['buildTime']):
             location_index = work / 'locations.json'
             location_index.write_text(json.dumps(locations, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

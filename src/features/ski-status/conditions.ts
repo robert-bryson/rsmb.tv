@@ -489,7 +489,17 @@ function terrainWithinWindow(item: z.infer<typeof terrainItem>, report: ResortRe
         instant <= now && now - instant <= maxAge && localSkiDate(instant, timeZone) === localSkiDate(now, timeZone));
 }
 
+function undatedTerrainAge(kind: 'lift' | 'trail', report: ResortReport, now: number) {
+    // A fresh bulletin can date its own trails. A second retrieval from the
+    // same URL can contain a different inventory, even on the same ski day.
+    const inventory = report.terrain;
+    if ((inventory?.source && !sameSource(inventory.source, report.source)) ||
+        (inventory?.retrievedAt && Date.parse(inventory.retrievedAt) !== Date.parse(report.retrievedAt))) return 'age unknown';
+    return reportAgeLabel(report, now) ?? (kind === 'lift' ? 'age unknown' : undefined);
+}
+
 export function currentTerrainItem(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
+    if (!item.updatedAt) return !undatedTerrainAge(item.kind, report, now);
     return terrainWithinWindow(item, report, now, item.kind === 'lift' ? hour : freshHours * hour);
 }
 
@@ -516,16 +526,16 @@ export function liftUpdateLabel({ count, open, scheduled, held }: NonNullable<Re
     return `${count} ${count === 1 ? 'lift' : 'lifts'} updated in the last hour · ${open} open · ${scheduled} scheduled · ${held} on hold · Resort total unverified`;
 }
 
+export const terrainStatusLabels = { open: 'Open', closed: 'Closed', 'on-hold': 'On hold', scheduled: 'Scheduled', unknown: 'Unknown' };
+
 export function terrainStatusText(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
-    if (item.status === 'unknown') return 'Unknown';
-    const labels = { open: 'Open', closed: 'Closed', 'on-hold': 'On hold', scheduled: 'Scheduled' } as const;
-    const label = labels[item.status];
+    const label = terrainStatusLabels[item.status];
+    if (item.status === 'unknown') return label;
     if (item.updatedAt) {
         if (!areaTimeZones.get(report.areaId)) return `${label} (age unknown)`;
         return currentTerrainItem(item, report, now) ? label : `${label} (record stale)`;
     }
-    if (report.terrain?.source && report.terrain.source.url !== report.source.url) return `${label} (age unknown)`;
-    const age = reportAgeLabel(report, now) ?? (item.kind === 'lift' ? 'age unknown' : undefined);
+    const age = undatedTerrainAge(item.kind, report, now);
     return age ? `${label} (${age})` : label;
 }
 
@@ -539,9 +549,18 @@ export function areaForecast(conditions: Conditions | undefined, areaId: string,
 }
 
 export function localReportTime(value: string, area: SkiArea) {
+    return formatLocalTime(value, area.location.timeZone);
+}
+
+export function terrainObservationTime(item: z.infer<typeof terrainItem>, report: ResortReport) {
+    const value = item.updatedAt ?? report.reportedAt;
+    return value ? formatLocalTime(value, areaTimeZones.get(report.areaId)) : report.reportedOn;
+}
+
+function formatLocalTime(value: string, timeZone?: string) {
     const time = new Date(value);
     return new Intl.DateTimeFormat('en', {
-        timeZone: skiTimeZone(area.location.timeZone ?? 'UTC', time.getTime()), dateStyle: 'medium', timeStyle: 'short',
+        timeZone: skiTimeZone(timeZone ?? 'UTC', time.getTime()), dateStyle: 'medium', timeStyle: 'short',
     }).format(time);
 }
 

@@ -75,6 +75,7 @@ interface Props {
     sectionRef?: Ref<HTMLElement>;
     onClose: () => void;
     onShowTerrain?: () => void;
+    terrainMapped?: boolean;
     onZoomLocation?: (place: string) => void;
     conditions?: Conditions;
     archive?: SkiArchiveResort;
@@ -273,7 +274,7 @@ function TomorrowForecast({ date, base, summit, report, now, units, forecastPend
     </>;
 }
 
-export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain, onZoomLocation, conditions, archive, product, skiDate,
+export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain, terrainMapped = true, onZoomLocation, conditions, archive, product, skiDate,
     homeAreaId, driving, forecastPending, onShowDriving, comparisonControl }: Props) {
     const stats = detailColumns.flatMap(({ key, label }) => {
         const value = formatSkiStat(area, key, units);
@@ -321,7 +322,7 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             <div className="ski-today-actions">
                 {onShowDriving && <button type="button" className="ski-control" aria-controls="ski-driving-access" onClick={onShowDriving}>Getting there</button>}
                 {onShowTerrain && <button type="button" className="ski-control" aria-controls="ski-results-map"
-                    onClick={onShowTerrain}>Show runs and lifts</button>}
+                    onClick={onShowTerrain}>{terrainMapped ? 'Show runs and lifts' : 'Show mountain view'}</button>}
                 {comparisonControl}
             </div>
             {product && access && <p><a href="#ski-details-pass-product" className="ski-status-link">{product.name} access</a> · {accessLabels[access.status]}

@@ -5,6 +5,8 @@ import type {
 import { resortDetailMinZoom, resortStationMinZoom, resortTerrainMinZoom } from './resortTerrainData';
 
 export const reliefSource = 'ski-terrain-dem';
+export const surfaceSource = 'ski-surface-dem';
+export const elevationLayer = 'ski-mountain-elevation';
 export const reliefLayer = 'ski-terrain-relief';
 export const reliefMinZoom = 4;
 const reliefExaggeration: ExpressionSpecification = [
@@ -36,6 +38,49 @@ const relief: HillshadeLayerSpecification = {
     paint: { 'hillshade-exaggeration': 0, 'hillshade-shadow-color': '#09090b', 'hillshade-highlight-color': '#cbd5e1' },
 };
 
+function elevationTint([low, high]: [number, number]): ExpressionSpecification {
+    // Keep the palette stable while panning and soften the contrast on small hills.
+    const mid = (low + high) / 2;
+    const span = Math.max(high - low, 220);
+    return ['interpolate', ['linear'], ['elevation'],
+        mid - 0.54 * span, '#122b3a', mid - 0.38 * span, '#173547', mid - 0.2 * span, '#254656',
+        mid + 0.06 * span, '#395666', mid + 0.29 * span, '#536f82', mid + 0.46 * span, '#adc5cf',
+        mid + 0.61 * span, '#d9e7e8'];
+}
+
+function syncMountainRelief(map: MapLibreMap, before: string, range: [number, number] | undefined, tilted: boolean) {
+    if (tilted && !map.getSource(surfaceSource)) {
+        // Terrain displacement and hillshade need independent tile managers.
+        map.addSource(surfaceSource, { ...reliefTiles, tileSize: 256 });
+        map.setTerrain({ source: surfaceSource, exaggeration: 1 });
+    } else if (!tilted && map.getSource(surfaceSource)) {
+        map.setTerrain(null);
+        map.removeSource(surfaceSource);
+    }
+    const tinted = Boolean(map.getLayer(elevationLayer));
+    if (tinted && !range) {
+        map.removeLayer(elevationLayer);
+        map.removeLayer(reliefLayer);
+        map.addLayer(relief, before);
+    }
+    if (!range) return;
+    if (tinted) {
+        map.setPaintProperty(elevationLayer, 'color-relief-color', elevationTint(range));
+        return;
+    }
+    map.removeLayer(reliefLayer);
+    map.addLayer({
+        id: elevationLayer, type: 'color-relief', source: reliefSource, minzoom: reliefMinZoom,
+        paint: { 'color-relief-color': elevationTint(range), 'color-relief-opacity': 0 },
+    }, before);
+    map.addLayer({ ...relief, paint: {
+        'hillshade-method': 'multidirectional', 'hillshade-exaggeration': 0,
+        'hillshade-illumination-direction': [335, 290, 25], 'hillshade-illumination-altitude': [37, 45, 45],
+        'hillshade-shadow-color': 'rgba(4,22,38,0.67)', 'hillshade-highlight-color': 'rgba(234,245,255,0.37)',
+        'hillshade-accent-color': '#122433',
+    } }, before);
+}
+
 const snowDepthTiles: RasterSourceSpecification = {
     type: 'raster', tileSize: 256, minzoom: snowDepthMinZoom, maxzoom: 7,
     bounds: [-130.52, 24.1, -62.25, 58.24],
@@ -60,8 +105,12 @@ function syncOverlay(map: MapLibreMap, source: RasterSourceSpecification | Raste
     }
 }
 
-export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: boolean, snowDepth: boolean, duration: number) {
-    syncOverlay(map, reliefTiles, relief, terrain, map.getLayer(snowDepthLayer) ? snowDepthLayer : before);
+export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: boolean, snowDepth: boolean, duration: number,
+    range?: [number, number], tilted = false) {
+    const underSnow = map.getLayer(snowDepthLayer) ? snowDepthLayer : before;
+    if (!terrain && map.getLayer(elevationLayer)) map.removeLayer(elevationLayer);
+    syncOverlay(map, reliefTiles, relief, terrain, underSnow);
+    syncMountainRelief(map, underSnow, terrain ? range : undefined, tilted);
     syncOverlay(map, snowDepthTiles, {
         id: snowDepthLayer, type: 'raster', source: snowDepthSource, minzoom: snowDepthMinZoom, maxzoom: snowDepthMaxZoom,
         paint: {
@@ -76,11 +125,19 @@ export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: bo
 }
 
 export function revealSkiMapOverlay(map: MapLibreMap, source: SkiMapOverlaySource, duration: number) {
+    const tinted = source === reliefSource && map.getLayer(elevationLayer);
     const [layer, property, value] = source === reliefSource
         ? [reliefLayer, 'hillshade-exaggeration', reliefExaggeration] as const
         : [snowDepthLayer, 'raster-opacity', snowDepthOpacity] as const;
     if (!map.getLayer(layer) || map.getPaintProperty(layer, property) !== 0) return;
     // Reveal the initial viewport together once the visible tiles have loaded.
-    map.setPaintProperty(layer, `${property}-transition`, { duration });
-    map.setPaintProperty(layer, property, value);
+    // 3D caches the first painted frame on the terrain mesh. A fade can
+    // leave it showing transparent tiles until the camera moves again.
+    const fade = tinted && map.getTerrain() ? 0 : duration;
+    if (tinted) {
+        map.setPaintProperty(elevationLayer, 'color-relief-opacity-transition', { duration: fade });
+        map.setPaintProperty(elevationLayer, 'color-relief-opacity', 1);
+    }
+    map.setPaintProperty(layer, `${property}-transition`, { duration: fade });
+    map.setPaintProperty(layer, property, tinted ? 0.42 : value);
 }
