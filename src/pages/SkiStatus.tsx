@@ -156,6 +156,22 @@ export default function SkiStatus() {
     const [locationRequest, setLocationRequest] = useState<{ place: string }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
     const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
+    const mapAreas = status === 'today' ? scoped : matching;
+    const linkResults = showMap && showList && !detailsOpen;
+    const [hoveredMarker, setHoveredMarker] = useState<SkiArea>();
+    const [hoveredResult, setHoveredResult] = useState<SkiArea>();
+    const [focusedResult, setFocusedResult] = useState<SkiArea>();
+    // Filters and layout changes can remove a row or marker without a pointer leave event.
+    if (hoveredMarker && (!showMap || (!mapAreas.includes(hoveredMarker) && hoveredMarker !== selected))) setHoveredMarker(undefined);
+    if (hoveredResult && (!linkResults || !displayed.includes(hoveredResult))) setHoveredResult(undefined);
+    if (focusedResult && (!linkResults || !displayed.includes(focusedResult))) setFocusedResult(undefined);
+    const highlighted = linkResults ? hoveredResult ?? hoveredMarker ?? focusedResult : undefined;
+
+    function hoverResult(area?: SkiArea) {
+        if (area) setHoveredMarker(undefined);
+        setHoveredResult(area);
+    }
+
     const driving = searchParams.get('driving') === '1';
     const approachId = searchParams.get('approach') ?? undefined;
     const [drivingDisclosure, setDrivingDisclosure] = useState<{ area: string; open: boolean }>();
@@ -586,7 +602,8 @@ export default function SkiStatus() {
                 </div>}
                 <div className="min-h-0 flex-1">
                     {(mapOpened || showMap) && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
-                        <SkiStatusMap areas={status === 'today' ? scoped : matching} fitResults={catalogLookup ? scoped : matching}
+                        <SkiStatusMap areas={mapAreas} fitResults={catalogLookup ? scoped : matching}
+                            hovered={hoveredMarker} onHover={setHoveredMarker} highlighted={highlighted}
                             searchResults={catalogLookup ? catalogMatches : searchResults}
                             searchReportsPending={status !== 'all' && !catalogLookup && conditions.reportsLoading}
                             cameraAreas={catalogMatches} cameraFitKey={cameraFitKey}
@@ -634,6 +651,8 @@ export default function SkiStatus() {
             {!compare && <aside ref={resultsSection} id="ski-results-pane" tabIndex={-1} aria-label="Resort results" hidden={!showList || detailsOpen} className="ski-sidebar flex min-h-0 min-w-0 flex-col">
                 {browseCatalogAlternative}
                 {displayed.length > 0 ? <SkiAreaList areas={displayed} selectedId={selected?.id} statuses={statuses} conditions={conditions} colors={colors} archive={archive}
+                    highlightedId={highlighted?.id} revealHighlight={linkResults && !!hoveredMarker}
+                    onHover={linkResults ? hoverResult : undefined} onFocus={linkResults ? setFocusedResult : undefined}
                     units={units} passSelection={passSelection} sort={sort} groupByStatus={catalogLookup} officialArea={officialArea}
                     comparisonControl={comparisonVariant ? comparisonControl : undefined}
                     onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}

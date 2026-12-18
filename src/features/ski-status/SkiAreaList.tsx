@@ -25,6 +25,10 @@ function openCount(label: string, values: ResortReport['lifts']) {
 interface ListProps {
     areas: readonly SkiArea[];
     selectedId?: string;
+    highlightedId?: string;
+    revealHighlight?: boolean;
+    onHover?: (area?: SkiArea) => void;
+    onFocus?: (area?: SkiArea) => void;
     statuses: ReadonlyMap<string, ResortStatus>;
     conditions: Conditions;
     colors: MarkerMode;
@@ -41,14 +45,22 @@ interface ListProps {
 }
 
 export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, archive, passSelection, units, sort, groupByStatus,
-    officialArea, comparisonControl, onSort, onSelect, onZoomLocation }: ListProps) {
+    highlightedId, revealHighlight, onHover, onFocus, officialArea, comparisonControl, onSort, onSelect, onZoomLocation }: ListProps) {
     const [visibleCount, setVisibleCount] = useState(pageSize);
     const list = useRef<HTMLUListElement>(null);
     const nextResult = useRef<number>(undefined);
+    const highlightedRow = useRef<HTMLLIElement>(null);
+    // A marker can be several pages ahead. Only an explicit "Show more" should move focus.
+    const markerIndex = revealHighlight ? areas.findIndex(area => area.id === highlightedId) : -1;
+    if (markerIndex >= visibleCount) setVisibleCount((Math.floor(markerIndex / pageSize) + 1) * pageSize);
     const sortField = visibleSortFields.has(sort.key) ? undefined : sortOptions.find(({ key }) => key === sort.key);
     const mapMetric = colors === 'default' || colors === 'operatingStatus' || colors === 'pass' || colors === sort.key ? undefined : colors;
     const appliedPasses = selectedSkiPasses(passSelection);
     const sortAction = sort.direction === 'asc' ? 'Sort descending' : 'Sort ascending';
+
+    useLayoutEffect(() => {
+        if (markerIndex >= 0) highlightedRow.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }, [markerIndex, highlightedId]);
 
     useLayoutEffect(() => {
         if (nextResult.current === undefined) return;
@@ -77,6 +89,7 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                     const previous = index > 0 && skiResultStatusGroup(statuses.get(areas[index - 1].id) ?? 'unknown');
                     const report = conditions.reports.get(area.id);
                     const selection = selectedId === area.id;
+                    const highlighted = highlightedId === area.id;
                     const counts = status === 'unknown' ? [] : [
                         sort.key === 'reportLifts' ? undefined : openCount('lifts', report?.lifts),
                         sort.key === 'reportTrails' ? undefined : openCount('trails', report?.trails),
@@ -90,7 +103,13 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                     const officialConditions = officialArea === area.id ? area.reportUrl : undefined;
                     return <Fragment key={area.id}>
                         {group && group !== previous && <li className="ski-result-group"><h3>{group}</h3></li>}
-                        <li className="ski-result" data-selected={selection || undefined}>
+                        <li className="ski-result" data-selected={selection || undefined} data-highlighted={highlighted || undefined}
+                            ref={highlighted ? highlightedRow : undefined}
+                            onPointerEnter={event => { if (event.pointerType !== 'touch') onHover?.(area); }}
+                            onPointerLeave={event => { if (event.pointerType !== 'touch') onHover?.(); }}
+                            onPointerCancel={() => onHover?.()}
+                            onFocus={event => { if (event.target.matches(':focus-visible')) onFocus?.(area); }}
+                            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) onFocus?.(); }}>
                             <button type="button" aria-describedby={sortField ? `${metaId} ${sortId}` : metaId} aria-pressed={selection}
                                 className="ski-result-select" onClick={event => onSelect(area.id, event.currentTarget)}>
                                 <SkiAssetIcon urls={urls} size={22} className="ski-resort-icon" loading="lazy" />

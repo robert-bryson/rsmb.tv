@@ -55,6 +55,29 @@ it('prevents stale area searches during a move and keeps an empty settled view a
 });
 
 describe('ski-status results and comparison', () => {
+    it('links only the matching resort and keeps hover separate from selection and touch', () => {
+        const areas = skiAreas.filter(area => area.name === 'Crystal Mountain');
+        const michigan = areas.find(area => area.region === 'MI')!;
+        const washington = areas.find(area => area.region === 'WA')!;
+        const onHover = vi.fn();
+        const onSelect = vi.fn();
+        render(<SkiAreaList {...listDefaults} areas={areas} colors="default" selectedId={michigan.id}
+            highlightedId={washington.id} onHover={onHover} onSelect={onSelect} />);
+        const selected = screen.getByRole('button', { name: 'Crystal Mountain', description: /, MI/ });
+        const highlighted = screen.getByRole('button', { name: 'Crystal Mountain', description: /, WA/ });
+        expect(selected.closest('li')).not.toHaveAttribute('data-highlighted');
+        expect(highlighted.closest('li')).toHaveAttribute('data-highlighted', 'true');
+        expect(selected).toHaveAttribute('aria-pressed', 'true');
+        expect(highlighted).toHaveAttribute('aria-pressed', 'false');
+        fireEvent.pointerEnter(selected, { pointerType: 'touch' });
+        expect(onHover).not.toHaveBeenCalled();
+        fireEvent.pointerEnter(highlighted, { pointerType: 'mouse' });
+        expect(onHover).toHaveBeenCalledWith(washington);
+        fireEvent.pointerLeave(highlighted, { pointerType: 'mouse' });
+        expect(onHover).toHaveBeenLastCalledWith();
+        expect(onSelect).not.toHaveBeenCalled();
+    });
+
     it('identifies same-name resorts and passes the selecting control for focus restoration', () => {
         const areas = skiAreas.filter(area => area.name === 'Crystal Mountain');
         const onSelect = vi.fn();

@@ -2057,6 +2057,72 @@ test('recenters a result after tapping its selected marker and panning away', as
     await renderer.dispose();
 });
 
+test('links result hover and keyboard focus to the right marker without selecting or moving', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    const search = page.getByRole('searchbox', { name: 'Search areas' });
+    await search.fill('aspen');
+    await search.press('Enter');
+    const aspen = result(page, 'Aspen Mountain');
+    const highlands = result(page, 'Aspen Highlands');
+    const map = page.getByTestId('ski-status-map');
+    const highlight = map.locator('.ski-marker-highlight');
+    await expect(aspen).toBeVisible();
+    await expect.poll(() => renderer.evaluate(map => map.loaded() && !map.isMoving())).toBe(true);
+    const position = await renderer.evaluate((map, point) => {
+        const { x, y } = map.project(point);
+        return { x, y };
+    }, resortPoint('aspen-mountain'));
+    const camera = await renderer.evaluate(map => [map.getCenter().toArray(), map.getZoom()]);
+    await aspen.hover();
+    await expect(highlight).toHaveAttribute('data-area-id', 'aspen-mountain');
+    await expect(highlight).toBeInViewport();
+    await expect(highlight).toHaveCSS('pointer-events', 'none');
+    const bounds = (await map.boundingBox())!;
+    const ring = (await highlight.boundingBox())!;
+    expect(Math.abs(ring.x + ring.width / 2 - bounds.x - position.x)).toBeLessThan(2);
+    expect(Math.abs(ring.y + ring.height / 2 - bounds.y - position.y)).toBeLessThan(2);
+    await expect(page.getByRole('group', { name: /map preview/ })).toHaveCount(0);
+    await highlands.hover();
+    await expect(highlight).toHaveAttribute('data-area-id', 'aspen-highlands');
+    await search.hover();
+    await expect(highlight).toHaveCount(0);
+    await highlands.focus();
+    await expect(highlight).toHaveAttribute('data-area-id', 'aspen-highlands');
+    await search.focus();
+    await expect(highlight).toHaveCount(0);
+    await expect(aspen).toHaveAttribute('aria-pressed', 'false');
+    expect(new URL(page.url()).searchParams.has('area')).toBe(false);
+    expect(await renderer.evaluate(map => [map.getCenter().toArray(), map.getZoom()])).toEqual(camera);
+    await renderer.dispose();
+});
+
+test('reveals the matching result past the first page on marker hover without stealing focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    const snowmass = resultRow(page, 'Snowmass');
+    await expect(snowmass).toHaveCount(0);
+    await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 9 }); }, resortPoint('snowmass'));
+    await expect.poll(() => renderer.evaluate(map => map.loaded() && !map.isMoving())).toBe(true);
+    const search = page.getByRole('searchbox', { name: 'Search areas' });
+    await search.focus();
+    const canvas = page.getByTestId('ski-status-map').locator('canvas');
+    await canvas.hover();
+    await expect(snowmass).toHaveAttribute('data-highlighted', 'true');
+    await expect(snowmass).toBeInViewport({ ratio: 0.95 });
+    await expect(search).toBeFocused();
+    await expect(result(page, 'Snowmass')).toHaveAttribute('aria-pressed', 'false');
+    await snowmass.hover();
+    await expect(page.getByRole('group', { name: 'Snowmass map preview' })).toHaveCount(0);
+    await expect(snowmass).toHaveAttribute('data-highlighted', 'true');
+    await search.hover();
+    await expect(results(page).locator('[data-highlighted]')).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.has('area')).toBe(false);
+    await renderer.dispose();
+});
+
 test('previews a resort on hover and opens one docked details panel', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
@@ -2073,9 +2139,11 @@ test('previews a resort on hover and opens one docked details panel', async ({ p
     await expect(preview).toContainText('Enfield, NH, United States');
     await preview.getByRole('button', { name: 'Zoom to New Hampshire (NH)' }).hover();
     await expect(preview.getByRole('button', { name: 'Zoom to United States' })).toBeVisible();
+    await expect(resultRow(page, 'Whaleback Mountain')).toHaveAttribute('data-highlighted', 'true');
     await expect(details).toHaveCount(0);
     await canvas.hover({ position: background });
     await expect(preview).toHaveCount(0);
+    await expect(resultRow(page, 'Whaleback Mountain')).not.toHaveAttribute('data-highlighted');
     await canvas.click({ position });
     await expect(details).toBeFocused();
     await expect(details.getByText('86 ac', { exact: true })).toBeVisible();

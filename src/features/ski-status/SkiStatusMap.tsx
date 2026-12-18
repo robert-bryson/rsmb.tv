@@ -59,6 +59,9 @@ interface Props {
     cameraAreas: readonly SkiArea[];
     cameraFitKey: string;
     selected?: SkiArea;
+    hovered?: SkiArea;
+    onHover: (area?: SkiArea) => void;
+    highlighted?: SkiArea;
     colors: MarkerMode;
     units: SkiUnits;
     passSelection: SkiPassSelection;
@@ -183,6 +186,7 @@ function closestArea(map: maplibre.Map, point: TooltipPoint, areas: ReadonlyMap<
 }
 
 export default function SkiStatusMap({ areas, fitResults, searchResults, searchReportsPending, cameraAreas, cameraFitKey, selected, colors, units, passSelection, statuses, conditions, archive, terrain, snowDepth, resortTerrain, peaks,
+    hovered, onHover: setHovered, highlighted,
     visible, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
     driving = false, drivingData, drivingApproach, drivingRequest,
     cameraReader, mapRegion, onCameraChange, onSearchArea, onClearArea, onSelect, onShowTerrain, onZoomLocation, onLayerChange }: Props) {
@@ -215,7 +219,6 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const [resortTerrainUnavailable, setResortTerrainUnavailable] = useState(false);
     const [mapZoom, setMapZoom] = useState(1);
     const [previousView, setPreviousView] = useState<MapCamera>();
-    const [hovered, setHovered] = useState<SkiArea>();
     const [layersOpen, setLayersOpen] = useState(false);
     const [drivingItemId, setDrivingItem] = useState<string>();
     const [terrainConventions, setTerrainConventions] = useState<readonly TerrainConvention[]>([]);
@@ -230,7 +233,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             hoverDismissal.current = undefined;
             setHovered(undefined);
         }, 220);
-    }, []);
+    }, [setHovered]);
     const [viewport, setViewport] = useState<ReturnType<typeof readViewport>>();
     const [appliedViewport, setAppliedViewport] = useState<ReturnType<typeof readViewport>>();
     const [moving, setMoving] = useState(false);
@@ -647,7 +650,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             appliedDrivingRequest.current = undefined;
             terrainAnimation.current = undefined;
         };
-    }, [attempt, cameraReader, mapRegion, dismissHover, keepHoverOpen]);
+    }, [attempt, cameraReader, mapRegion, dismissHover, keepHoverOpen, setHovered]);
 
     useEffect(() => {
         mapRef.current?.getSource<maplibre.GeoJSONSource>(sourceId)?.setData(points);
@@ -758,6 +761,18 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const failed = rendererFailed || markersFailed;
     const state = failed ? 'error' : !ready || basemap === 'loading' ? 'loading' : basemap === 'unavailable' ? 'degraded' : 'ready';
     const interactive = visible && ready && !failed;
+    useLayoutEffect(() => {
+        const map = mapRef.current;
+        if (!map || !interactive || !highlighted) return;
+        // A single non-interactive overlay keeps the marker hit areas and the selection unchanged.
+        const element = document.createElement('span');
+        element.className = 'ski-marker-highlight';
+        element.dataset.areaId = highlighted.id;
+        element.setAttribute('aria-hidden', 'true');
+        const marker = new maplibre.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
+            .setLngLat(skiAreaMapPoint(highlighted)).addTo(map);
+        return () => { marker.remove(); };
+    }, [interactive, highlighted]);
     const showReliefError = interactive && terrain && terrainUnavailable && mapZoom >= reliefMinZoom;
     const showSnowDepthError = interactive && snowDepth && snowDepthUnavailable
         && mapZoom >= snowDepthMinZoom && mapZoom < snowDepthMaxZoom;

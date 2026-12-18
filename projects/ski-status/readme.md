@@ -92,6 +92,11 @@ The map shows one marker per ski area. **Resort icons** shows the resort logo or
 Icons grow as you zoom in. Resort names appear between zoom levels 7 and 9.5 where space permits.
 The operating status layer uses symbols and colors. A gold outline marks the selected area.
 
+When the map and **Results** appear side by side, hover over a row or use the Tab key to focus it.
+A cyan ring marks the matching resort on the map.
+Hover over a marker to bring its row into view and highlight it.
+These actions keep the current map position and selection.
+
 Hover over a marker to preview the area. **Skiing status unknown** means the app has no verified operating report for today. Open **Check official conditions** in the preview for the operator's report.
 
 #### Find the lodge and the entrance

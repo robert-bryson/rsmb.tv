@@ -16,6 +16,7 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     --ski-muted: #b6c5d2;
     --ski-link: #b6e7f2;
     --ski-hover: #213547;
+    --ski-highlight: #67e8f9;
     --ski-selected: #233d4e;
     --ski-selected-line: #7cb3c4;
     --ski-target: 2.75rem;
@@ -363,6 +364,11 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     column-gap: 0.65rem;
 }
 .ski-result[data-selected] { background: var(--ski-selected); box-shadow: inset 3px 0 var(--ski-link); }
+.ski-result[data-highlighted] {
+    background-color: var(--ski-hover);
+    box-shadow: inset 4px 0 var(--ski-highlight), inset 0 0 0 1px #67e8f95c;
+}
+.ski-result[data-highlighted] .ski-result-select { color: var(--ski-highlight); }
 .ski-result-select {
     grid-column: 1;
     justify-self: start;
@@ -736,6 +742,14 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     min-height: 0;
     isolation: isolate;
     container-type: size;
+}
+.ski-map .ski-marker-highlight {
+    pointer-events: none;
+    width: 38px;
+    height: 38px;
+    border: 3px solid var(--ski-highlight);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #081823d9, inset 0 0 0 1px #0b1a24cf, 0 0 0 6px #67e8f92b, 0 0 14px #35dcff77;
 }
 .ski-map-actions {
     position: absolute;
