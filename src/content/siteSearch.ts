@@ -6,7 +6,8 @@ const STATUS_PASSAGES = [
     /\b(?:failed|unable|couldn['’]t) to (?:load|fetch)\b/i,
     /^(?:loading|try again|no (?:results|matches))\b/i,
     /^checking\b.*(?:…|\.{3})$/i,
-    /\b(?:check failed|unavailable)(?:[.!]|$)/i,
+    // Extracted JSX can leave a space before punctuation or a label in parentheses.
+    /\b(?:check failed|unavailable)\s*(?:[.!)]|$)/i,
     // JSX expressions can leave a sentence without its subject or object.
     /\b(?:for|on|at|from|to) \./i,
 ];
