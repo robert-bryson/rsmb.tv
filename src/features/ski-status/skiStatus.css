@@ -602,9 +602,32 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     font-size: 0.75rem;
     font-weight: 600;
 }
-.ski-snow-columns[data-dense] .ski-snow-month { font-size: 0.65rem; }
 .ski-snow-season-track { display: block; height: 0.25rem; margin-block: 0.125rem 0.25rem; background: var(--ski-line); }
 .ski-snow-season-track[data-typical] { background: var(--ski-season-color); }
+.ski-snow-today {
+    position: absolute;
+    top: 0;
+    height: var(--ski-snow-plot-height);
+    translate: -50% 0;
+    border-left: 1px dashed var(--ski-text);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 1px var(--ski-background));
+    pointer-events: none;
+}
+.ski-snow-today::before {
+    content: '';
+    position: absolute;
+    left: -0.5px;
+    translate: -50% -100%;
+    border-inline: 0.225rem solid transparent;
+    border-top: 0.3rem solid var(--ski-text);
+}
+.ski-snow-plot[data-season-only] .ski-snow-today {
+    top: auto;
+    bottom: 0;
+    height: 0.75rem;
+    border-left-style: solid;
+}
 .ski-snow-readout {
     padding: 0.45rem 0.625rem;
     border: 1px solid var(--ski-line);

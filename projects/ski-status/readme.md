@@ -316,7 +316,12 @@ If only older records are available, the dates appear under **Last recorded seas
 The **Typical season** row gives the usual dates and their source. When enough completed seasons are available, it also gives the typical length in days.
 In **Compare**, open **Columns** and select **Typical season length** to compare and sort the values. The month filter and comparison columns use the same typical season as the details. [Date rules](#opening-and-closing-dates)
 
-The chart shows snowfall bars and a depth line on one scale that starts at zero. A strip below the month labels marks the months that overlap the typical ski season. Northern Hemisphere charts run from October through May. Southern Hemisphere charts follow calendar order and span the available measurements and typical season. [ONS axes and gridlines guide](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines)
+The chart shows snowfall bars and a depth line on one scale that starts at zero. A strip below the month labels marks the months that overlap the typical ski season. [ONS axes and gridlines guide](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines)
+
+The chart shows October through May in the Northern Hemisphere. It shows April through November in the Southern Hemisphere.
+The chart uses the ski area's local date. A vertical line marks today when the date is in this range.
+The chart selects the current month if it is visible. Otherwise, it prefers the first month with both measurements.
+A zero is a measurement. A refresh keeps the month you selected.
 
 Hover or tap a month to inspect it. With a keyboard, press Tab to enter the chart. Press an arrow key to select another month.
 Open **Monthly values** for a table and links to available measurements.
@@ -741,7 +746,8 @@ Create a reviewed file for each season and pass family. Record the product, area
 The family filter shows included partners for the season. The product filter uses verified rules and the resort's local ski date.
 Season dates select the rules that apply during a winter season. Apply exact resort access windows where the pass operator publishes them.
 Use the resort details to check the published allowance and reservation requirements. Check reservation availability on the operator's site.
-Time zones come from the catalog point. [Coordinate to time zone lookup](https://github.com/photostructure/tz-lookup)
+Use the [catalog coordinates](https://github.com/photostructure/tz-lookup) to look up the time zone.
+Check the result near a national border. Valle Nevado in Chile uses `America/Santiago`.
 
 Epic Day Pass offers one to seven shared days in each of the three resort tiers. The 22-resort tier includes ten Midwest areas, eight Pennsylvania areas, and four New Hampshire areas. The 32-resort tier adds ten areas in Colorado, California, Washington, Vermont, and New York. The Restricted options apply November 27–28, December 26–31, January 16, and February 13–14. [Epic Day Pass configurator](https://www.epicpass.com/passes/epic-day-pass.aspx), [Epic peak dates](https://www.epicpass.com/info/peak-restricted-dates.aspx)
 
@@ -1565,7 +1571,7 @@ Use the [task list](TODO.md) to track remaining work. Verify the changes before 
 | Ski assets | Build from the HTTPS mirror. Run the release validator on the hosted preview. Check the revision and `previewJobId` in the report. Confirm that `skiTerrainRanges` is greater than zero. The validator checks the checksum, byte range responses, and both Heavenly tooltips. [Release validator](../../docs/release-validation.md), [PMTiles delivery](https://docs.protomaps.com/pmtiles/cloud-storage) |
 | Pass products | Test shared days, reservations, access requirements, excluded products, blackout dates, and discounts. Match each included partner. Record exceptions. |
 | Discovery | Open a resort's report from **Results** on a phone. Pan the map. Check the results before and after **Search this area**. Test Back and Forward. Open a shared view at a different width. Check keyboard focus. Check the map position after a retry. |
-| Snow history | Check that Northern Hemisphere charts show October through May. Inspect both measures and typical season coverage by month with a mouse, keyboard, and touch. Verify the annual and monthly source links. Check the details at 320 pixels wide. |
+| Snow history | Check October through May in the north and April through November in the south. Check today's marker inside and outside each range. Test the month selection with a mouse, keyboard and touch. Check both measurements and the typical season. Verify the source links. Check the details at 320 pixels wide. |
 | Rockies publication | Before you enable the Rockies feed, compare its snapshots with the operator pages for seven ski days. Check the local ski-day cutoff, missing reports, closures, and partial openings. [Pilot](#conditions-publication) |
 | First release | Verify the source and eligibility of each area. Check links. Verify the source and time of each report. Publish counts of recent reports and coverage by field. |
 

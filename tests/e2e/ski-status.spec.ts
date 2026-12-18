@@ -1083,6 +1083,40 @@ test.describe('snow chart on a phone', () => {
         expect(visible.equals(hidden), 'The chart must not change any pixels in the heading').toBe(true);
     });
 
+    test('marks the local day on the southern season strip and keeps the selected month independent',
+        { tag: '@ski-webkit' }, async ({ page }) => {
+            await prepare(page);
+            // July 16 at Coronet Peak. The marker should bisect the July column.
+            await page.clock.setFixedTime(new Date('2026-07-15T16:00:00Z'));
+            await page.goto(`${path}?view=results&status=all&area=coronet-peak`);
+            const season = resort(page, 'Coronet Peak').getByRole('region', { name: 'Season dates' });
+            await expect(season.locator('.ski-snow-month')).toHaveText(['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
+            const july = season.getByRole('radio', { name: 'July' });
+            await expect(july).toBeChecked();
+            const marker = season.locator('.ski-snow-today');
+            await expect(marker).toHaveAttribute('datetime', '2026-07-16');
+            const strip = july.locator('..').locator('.ski-snow-season-track');
+            const [track, line] = await strip.or(marker).evaluateAll(nodes => nodes.map(node => {
+                const { x, width, top, bottom } = node.getBoundingClientRect();
+                return { center: x + width / 2, top, bottom };
+            }));
+            expect(Math.abs(line.center - track.center)).toBeLessThan(1);
+            expect(line.top).toBeLessThan(track.top);
+            expect(line.bottom).toBeGreaterThan(track.bottom);
+            const august = season.getByRole('radio', { name: 'August' });
+            await august.locator('..').tap();
+            await expect(august).toBeChecked();
+            await expect(july).toHaveAttribute('aria-current', 'date');
+            await expect(marker).toBeVisible();
+
+            // December 1 at the resort is outside the chart, even while UTC is in November.
+            await page.clock.setFixedTime(new Date('2026-11-30T11:00:00Z'));
+            await page.reload();
+            await expect(july).toBeAttached();
+            await expect(marker).toHaveCount(0);
+            await expect(season.locator('[aria-current="date"]')).toHaveCount(0);
+        });
+
     test('plots both snow measures and supports hover, touch, and keyboard month inspection', async ({ page }) => {
         await prepare(page);
         await page.clock.setFixedTime(new Date('2026-11-21T18:00:00Z'));
@@ -1094,6 +1128,8 @@ test.describe('snow chart on a phone', () => {
         const column = (name: string) => month(name).locator('..');
         const bar = (name: string) => column(name).locator('.ski-snow-bar');
         await expect(bar('November')).toBeVisible();
+        await expect(month('November')).toBeChecked();
+        await expect(column('November').locator('.ski-snow-today')).toHaveAttribute('datetime', '2026-11-21');
         await expect(column('November').locator('.ski-snow-depth-point')).toBeVisible();
         await expect(season.locator('.ski-snow-month')).toHaveText(['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May']);
         // Measure both bars in one layout. The details panel can scroll as it opens.

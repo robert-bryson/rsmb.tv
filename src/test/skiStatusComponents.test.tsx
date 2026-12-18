@@ -336,7 +336,7 @@ describe('ski-status area details', () => {
         expect(november.getByRole('cell', { name: 'Unavailable' })).toBeVisible();
         expect(november.getByRole('cell', { name: 'In season' })).toBeVisible();
         const novemberRadio = season.getByRole('radio', { name: 'November' });
-        expect(novemberRadio).toHaveAccessibleDescription('Average monthly snowfall 137 cm. Survey snow depth Unavailable. In season.');
+        expect(novemberRadio).toHaveAccessibleDescription('Today, November 20. Average monthly snowfall 137 cm. Survey snow depth Unavailable. In season.');
         expect(novemberRadio.closest('label')?.querySelector('.ski-snow-depth-point')).toBeNull();
         expect(novemberRadio.closest('label')?.querySelector('.ski-snow-season-track')).toHaveAttribute('data-typical', 'true');
         const january = within(history.getByRole('row', { name: /January/ }));
@@ -382,6 +382,7 @@ describe('ski-status area details', () => {
         expect(parseFloat(januaryColumn!.querySelector<HTMLElement>('.ski-snow-depth-point')!.style.bottom)).toBeCloseTo(82 / tickLabels[0] * 100);
         const october = within(history.getByRole('row', { name: /October/ }));
         expect(october.getAllByRole('cell', { name: '0 cm' })).toHaveLength(2);
+        expect(screen.getByRole('radio', { name: 'October' })).toBeChecked();
         const octoberColumn = screen.getByRole('radio', { name: 'October' }).closest('label');
         expect(octoberColumn?.querySelector('.ski-snow-bar')).toHaveAttribute('data-zero', 'true');
         expect(octoberColumn?.querySelector('.ski-snow-depth-point')).toBeInTheDocument();
@@ -401,15 +402,77 @@ describe('ski-status area details', () => {
         expect(may.closest('label')?.querySelector('.ski-snow-bar')).toBeNull();
     });
 
-    it('shows the southern season timeline when monthly snow observations are unavailable', () => {
+    it('shows April–November around the typical southern season even without monthly snow observations', () => {
         const valleNevado = skiAreas.find(area => area.id === 'valle-nevado')!;
-        const { container } = render(<SkiAreaDetails area={valleNevado} units="metric" onClose={vi.fn()} />);
+        // Still July 16 at 11:30 pm in Santiago.
+        const conditions = { ...listDefaults.conditions, now: Date.parse('2026-07-17T03:30:00Z') };
+        const { container } = render(<SkiAreaDetails area={valleNevado} units="metric" onClose={vi.fn()} conditions={conditions} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
-        expect(season.getAllByRole('radio').map(radio => radio.getAttribute('aria-label')))
-            .toEqual(['June', 'July', 'August', 'September', 'October']);
+        const months = ['April', 'May', 'June', 'July', 'August', 'September', 'October', 'November'];
+        expect(season.getAllByRole('radio').map(radio => radio.getAttribute('aria-label'))).toEqual(months);
         expect(container.querySelector('.ski-snow-axis')).toBeNull();
         expect(container.querySelectorAll('.ski-snow-season-track[data-typical]')).toHaveLength(5);
+        expect(season.getByRole('radio', { name: 'April' })).toHaveAccessibleDescription(/outside season/i);
         expect(season.getByRole('radio', { name: 'June' })).toHaveAccessibleDescription(/snowfall unavailable.*depth unavailable.*in season/i);
+        const july = season.getByRole('radio', { name: 'July', current: 'date' });
+        expect(july).toBeChecked();
+        expect(july).toHaveAccessibleDescription(/Today, July 16/);
+        const marker = july.closest('label')!.querySelector('.ski-snow-today');
+        expect(marker).toHaveAttribute('datetime', '2026-07-16');
+        expect(marker).toHaveStyle({ left: '50%' });
+        fireEvent.click(season.getByText('Monthly values', { exact: true }));
+        expect(season.getAllByRole('rowheader').map(header => header.textContent)).toEqual(months);
+    });
+
+    it('keeps summer measurements and dates off the southern chart', () => {
+        const area = skiAreas.find(area => area.id === 'coronet-peak')!;
+        const history = vi.spyOn(skiSnowHistory, 'get').mockReturnValue({ depth: {
+            label: 'Base', source: 'https://example.test/snow', kind: 'base', monthlyCm: { 1: 100, 7: 20, 12: 90 },
+        } });
+        try {
+            const conditions = { ...listDefaults.conditions, now: Date.parse('2026-11-30T11:00:00Z') };
+            const { container } = render(<SkiAreaDetails area={area} units="metric" onClose={vi.fn()} conditions={conditions} />);
+            expect(container.querySelectorAll('.ski-snow-depth-point')).toHaveLength(1);
+            expect(screen.getByRole('radio', { name: 'July' })).toHaveAccessibleDescription(/depth 20 cm/i);
+            expect(container.querySelector('.ski-snow-today')).toBeNull();
+        } finally {
+            history.mockRestore();
+        }
+    });
+
+    it('positions today within the resort’s local month and omits it outside the chart', () => {
+        const area = skiAreas.find(area => area.id === 'aspen-highlands')!;
+        const show = (time: string) => <SkiAreaDetails area={area} units="metric" onClose={vi.fn()}
+            conditions={{ ...listDefaults.conditions, now: Date.parse(time) }} />;
+        const { container, rerender } = render(show('2028-03-01T02:00:00Z'));
+        const february = screen.getByRole('radio', { name: 'February' });
+        expect(february).toBeChecked();
+        const marker = february.closest('label')!.querySelector<HTMLElement>('.ski-snow-today')!;
+        expect(marker).toHaveAttribute('datetime', '2028-02-29');
+        expect(parseFloat(marker.style.left)).toBeCloseTo(28.5 / 29 * 100);
+        rerender(show('2028-06-01T06:00:00Z'));
+        expect(container.querySelector('.ski-snow-today')).toBeNull();
+        expect(screen.getByRole('radio', { name: 'November' })).toBeChecked();
+    });
+
+    it('defaults to the current month even without readings and preserves a manual selection on refresh', () => {
+        const area = skiAreas.find(area => area.id === 'aspen-highlands')!;
+        const conditions = { ...listDefaults.conditions, now: Date.parse('2027-05-12T18:00:00Z') };
+        const props = { area, units: 'metric', onClose: vi.fn() } as const;
+        const { container, rerender } = render(<SkiAreaDetails {...props} conditions={conditions} />);
+        const readout = container.querySelector('.ski-snow-readout-month');
+        expect(screen.getByRole('radio', { name: 'May' })).toBeChecked();
+        expect(readout).toHaveTextContent('May');
+        const january = screen.getByRole('radio', { name: 'January' });
+        fireEvent.pointerEnter(january.closest('label')!, { pointerType: 'mouse' });
+        expect(readout).toHaveTextContent('January');
+        fireEvent.pointerLeave(container.querySelector('.ski-snow-columns')!);
+        expect(readout).toHaveTextContent('May');
+        fireEvent.click(january);
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: conditions.now + 60_000 }} />);
+        expect(screen.getByRole('radio', { name: 'January' })).toBeChecked();
+        expect(readout).toHaveTextContent('January');
+        expect(screen.getByRole('radio', { name: 'May', current: 'date' })).not.toBeChecked();
     });
 
     it('breaks the depth line across missing measurements', () => {

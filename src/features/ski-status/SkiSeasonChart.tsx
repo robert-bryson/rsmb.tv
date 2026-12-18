@@ -9,8 +9,12 @@ type Outlook = ReturnType<typeof skiSeasonOutlook>;
 type SnowProfile = NonNullable<ReturnType<typeof skiSnowHistory.get>>;
 type SnowSource = { source: string; label: string; period?: string; location?: string };
 type Citation = SnowSource & { measure: string };
-type SnowMonth = { month: number; label: string; snowfall?: number; depth?: number; depthSource?: string; inSeason: boolean };
+type SnowMonth = {
+    month: number; label: string; snowfall?: number; depth?: number; depthSource?: string; inSeason: boolean;
+    marker?: ReturnType<typeof todayMarker>;
+};
 const northernSnowMonths = [...seasonMonths.slice(9), ...seasonMonths.slice(0, 5)];
+const southernSnowMonths = seasonMonths.slice(3, 11);
 const snowfallHeading = 'Average monthly snowfall';
 const depthLabels = {
     base: { heading: 'Average base depth', column: 'Base depth', source: 'Average snow depth' },
@@ -61,40 +65,56 @@ function snowDepthPath(months: readonly SnowMonth[], height: (cm: number) => num
     }).join(' ');
 }
 
-function MonthlySnowChart({ snowfall, depth, northern, typical, units }: {
+function todayMarker(date: string) {
+    const [year, month, day] = date.split('-').map(Number);
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    // Center the marker on the local day within its equal-width month column.
+    return { month, left: `${(day - 0.5) / daysInMonth * 100}%`, label: `Today, ${seasonMonths[month - 1].label} ${day}` };
+}
+
+function MonthlySnowChart({ snowfall, depth, northern, typical, today, units }: {
     snowfall?: NonNullable<SnowProfile['snowfall']>['monthlyCm'];
     depth?: SnowProfile['depth'];
     northern: boolean;
     typical: Outlook['typical'];
+    today?: string;
     units: SkiUnits;
 }) {
     const id = useId();
     const [selectedMonth, setSelectedMonth] = useState<number>();
     const [hoveredMonth, setHoveredMonth] = useState<number>();
-    const year = (northern ? northernSnowMonths : seasonMonths).map(({ month, label }): SnowMonth => ({
+    const marker = today ? todayMarker(today) : undefined;
+    const months = (northern ? northernSnowMonths : southernSnowMonths).map(({ month, label }): SnowMonth => ({
         month, label, snowfall: snowfall?.[month], depth: depth?.monthlyCm[month], depthSource: depth?.monthlySources?.[month],
         inSeason: includesSeasonMonth(typical, month),
+        marker: marker?.month === month ? marker : undefined,
     }));
-    const hasMeasurement = (month: SnowMonth) => month.snowfall !== undefined || month.depth !== undefined;
-    const included = year.map(month => hasMeasurement(month) || month.inSeason);
-    const first = included.indexOf(true);
-    if (first === -1) return <p className="ski-season-note">
-        {northern && (snowfall || depth) ? 'Monthly snow history is unavailable for October–May.' : 'Monthly snow history is unavailable.'}
-    </p>;
+    const firstMeasurement = months.find(month => month.snowfall !== undefined || month.depth !== undefined);
+    const fallback = months.find(month => month.snowfall !== undefined && month.depth !== undefined)
+        ?? firstMeasurement ?? months.find(month => month.inSeason);
+    if (!fallback) {
+        const range = `${months[0].label}–${months.at(-1)!.label}`;
+        return <p className="ski-season-note">Monthly snow history is unavailable{snowfall || depth ? ` for ${range}` : ''}.</p>;
+    }
 
-    const months = northern ? year : year.slice(first, included.lastIndexOf(true) + 1);
-    const hasSnow = months.some(hasMeasurement);
+    const hasSnow = Boolean(firstMeasurement);
     const axisPeak = Math.max(...months.map(month => Math.max(month.snowfall ?? 0, month.depth ?? 0)));
     const ticks = snowAxis(snowDepthValue(axisPeak, units));
     const height = (cm: number) => snowDepthValue(cm, units) / ticks[2] * 100;
     const depthLine = snowDepthPath(months, height);
-    const initial = months.find(month => month.snowfall && month.depth) ?? months.find(hasMeasurement) ?? year[first];
-    const selected = months.find(month => month.month === selectedMonth) ?? initial;
+    const preferredMonth = selectedMonth ?? marker?.month;
+    const selected = months.find(month => month.month === preferredMonth) ?? fallback;
     const inspected = months.find(month => month.month === hoveredMonth) ?? selected;
     const depthLabel = depthLabels[depth?.kind ?? 'base'];
     const unit = units === 'metric' ? 'cm' : 'in';
     const amount = (cm: number | undefined) => cm === undefined ? 'Unavailable' : formatSnowDepth(cm, units);
     const seasonStatus = (month: SnowMonth) => typical ? (month.inSeason ? 'In season' : 'Outside season') : 'Unavailable';
+    const describeMonth = (row: SnowMonth) => [
+        row.marker?.label,
+        `${snowfallHeading} ${amount(row.snowfall)}`,
+        `${depthLabel.heading} ${amount(row.depth)}`,
+        typical ? seasonStatus(row) : 'Typical season unavailable',
+    ].filter(Boolean).join('. ') + '.';
 
     return <figure className="ski-snow-figure" aria-labelledby={`${id}-heading`}>
         <figcaption className="ski-snow-heading">
@@ -107,7 +127,7 @@ function MonthlySnowChart({ snowfall, depth, northern, typical, units }: {
                 {hasSnow && <div className="ski-snow-axis" aria-hidden="true">
                     {[...ticks].reverse().map(tick => <span key={tick}>{tick.toLocaleString('en-US')}</span>)}
                 </div>}
-                <div className="ski-snow-columns" data-dense={months.length > 9 || undefined}
+                <div className="ski-snow-columns"
                     style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}
                     onPointerLeave={() => setHoveredMonth(undefined)}>
                     {depthLine && <svg className="ski-snow-depth-line" viewBox={`0 0 ${months.length} 100`} preserveAspectRatio="none"
@@ -116,9 +136,11 @@ function MonthlySnowChart({ snowfall, depth, northern, typical, units }: {
                         <path d={depthLine} vectorEffect="non-scaling-stroke" />
                     </svg>}
                     {months.map(row => <label key={row.month} className="ski-snow-column" data-inspected={row === inspected || undefined}
+                        title={row.marker?.label}
                         onPointerEnter={event => { if (event.pointerType !== 'touch') setHoveredMonth(row.month); }}>
                         <input type="radio" className="sr-only" name={id} checked={row === selected} aria-label={row.label}
-                            aria-description={`${snowfallHeading} ${amount(row.snowfall)}. ${depthLabel.heading} ${amount(row.depth)}. ${typical ? seasonStatus(row) : 'Typical season unavailable'}.`}
+                            aria-current={row.marker ? 'date' : undefined}
+                            aria-description={describeMonth(row)}
                             onFocus={() => setHoveredMonth(undefined)} onChange={() => { setHoveredMonth(undefined); setSelectedMonth(row.month); }} />
                         {hasSnow && <span className="ski-snow-track" aria-hidden="true">
                             {row.snowfall !== undefined && <span className="ski-snow-bar" data-zero={row.snowfall === 0 || undefined}
@@ -127,6 +149,7 @@ function MonthlySnowChart({ snowfall, depth, northern, typical, units }: {
                         </span>}
                         <span className="ski-snow-month" aria-hidden="true">{row.label.slice(0, 3)}</span>
                         {typical && <span className="ski-snow-season-track" aria-hidden="true" data-typical={row.inSeason || undefined} />}
+                        {row.marker && <time className="ski-snow-today" dateTime={today} aria-hidden="true" style={{ left: row.marker.left }} />}
                     </label>)}
                 </div>
             </div>
@@ -218,7 +241,7 @@ export function SkiSeasonChart({ area, date, units, conditions }: { area: SkiAre
         {typical ? <TypicalSeason window={typical} />
             : <p className="ski-season-note">{opening || closing ? 'Typical dates unavailable.' : 'Season dates unavailable.'}</p>}
         <MonthlySnowChart key={area.id} snowfall={snowfall?.monthlyCm} depth={depth} typical={typical} units={units}
-            northern={area.location.coordinates[1] >= 0} />
+            northern={area.location.coordinates[1] >= 0} today={conditions ? date : undefined} />
         {citations.length > 0 && <SnowSources citations={citations} />}
     </div>;
 }
