@@ -49,6 +49,7 @@ An alt description states the visible content. A caption can supply other inform
 | [Tornado Tracks](../projects/tornado-tracks/readme.md) | Sync tornado data and check map behavior |
 | [Pins of Inaccessibility](../projects/pins-of-inaccessibility/readme.md) | Generate global and U.S. pins, validate location details, and check publication |
 | [ski-status guide](../projects/ski-status/readme.md) | Use the map and table. Maintain the catalog and verify releases. |
+| [ski-status glossary](../projects/ski-status/GLOSSARY.md) | Check terms for places, ski days, passes and map views. |
 | [ski-status driving access rollout](../projects/ski-status/driving-map-plan.md) | Check agency data and extend the reviewed driving corridors. |
 | [ski-status tasks](../projects/ski-status/TODO.md) | Track release checks, data gaps, and planned work. |
 | [Ride Ledger design](../projects/ride-ledger/readme.md) | Review the proposed application and open decisions |
@@ -60,6 +61,9 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-18 | [Ski-status season chart, lift reports and imagery review](reviews/2026-12-18-ski-status-season-and-map-review.md) |
+| 2026-12-18 | [Ski-status map views, transitions and product plan](reviews/2026-12-18-ski-status-map-views.md) |
+| 2026-12-18 | [Ski-status aerial photography and winter satellite imagery](reviews/2026-12-18-ski-status-resort-imagery.md) |
 | 2026-12-18 | [Ski-status zoom, resort previews and motion](reviews/2026-12-18-ski-status-zoom-review.md) |
 | 2026-12-18 | [Ski-status mountain view, lift reports and terrain import](reviews/2026-12-18-ski-status-mountain-review.md) |
 | 2026-12-17 | [Ski-status mountain view research and map comparisons](reviews/2026-12-17-ski-status-terrain.md) |

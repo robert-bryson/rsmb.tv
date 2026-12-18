@@ -4,7 +4,7 @@ ski-status maps North American ski areas and worldwide pass destinations.
 Use the comparison table for mountain statistics. Open an operator link to check current conditions.
 Run [`npm run ski:status`](#pull-current-operating-reports) to refresh the local map and list the current reports.
 
-[Find an area](#use-ski-status) · [Maintain the catalog](#catalog) · [Run tests](#local-checks) · [Publish conditions](#conditions-publication) · [Plan a drive](#driving-access) · [Project tasks](TODO.md)
+[Find an area](#use-ski-status) · [Terms](GLOSSARY.md) · [Maintain the catalog](#catalog) · [Run tests](#local-checks) · [Publish conditions](#conditions-publication) · [Plan a drive](#driving-access) · [Project tasks](TODO.md)
 
 ## Use ski-status
 
@@ -134,6 +134,23 @@ When most lifts climb the same face, the map puts that direction at the top.
 A wide area can open with only the lift lines. Zoom in to see the runs.
 For an area without mapped trails, select **Show mountain view** to find the arrival point.
 On a phone, close the details panel for more space. Select **Resort details** to open it again.
+
+In this fitted view, open **Layers → Resort imagery**. **Terrain** is the default in 2D and 3D.
+
+- **Esri World Imagery** shows detailed aerial and satellite photography. The date and season can change across the map.
+- **Sentinel-2** opens the newest qualifying image. Use **Capture date** to look for winter snow. If clouds obscure the slopes, try a different day.
+
+The map requests imagery only when selected. [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) supplies Sentinel-2 color imagery at 10 m per pixel.
+The search covers the past year. It includes images with at most 20% cloud cover across the entire scene.
+The map shows the capture date in the ski area's time zone. Operating reports have separate timestamps.
+A shared link keeps the capture you select. If that capture leaves the catalog, select another date in **Layers**.
+The date disappears outside the image. If the image fails to load, the underlying map stays visible. Select **Retry imagery**.
+**Previous view** closes the imagery layer.
+
+To enable Esri locally, set `VITE_ARCGIS_API_KEY` in `.env.local`. Restart Vite.
+For production, set the same variable in the build environment. Rebuild the site.
+Use a [browser key restricted to basemaps and permitted referrers](https://developers.arcgis.com/documentation/mapping-apis-and-services/security/security-best-practices/). It is included in the client bundle. Without a key the Esri option is disabled.
+[Imagery samples, licensing and costs](../../docs/reviews/2026-12-18-ski-status-resort-imagery.md)
 
 To return to your original position, select **Previous view** before you zoom out of the fitted view.
 To continue from the mountain, zoom out past its overview.
@@ -318,13 +335,18 @@ Each count uses operating routes of the given activity. Segments with the same n
 The area details label dates **Recorded**, **Scheduled**, or **Estimated**.
 If only older records are available, the dates appear under **Last recorded season**.
 The **Typical season** row gives the usual dates and their source. When enough completed seasons are available, it also gives the typical length in days.
-In **Compare**, open **Columns** and select **Typical season length** to compare and sort the values. The month filter and comparison columns use the same typical season as the details. [Date rules](#opening-and-closing-dates)
+In **Compare**, open **Columns**. Select **Typical season length** to compare or sort the values.
+The month filter and comparison columns use the same typical season as the details. [Date rules](#opening-and-closing-dates)
 
-The chart shows snowfall bars and a depth line on one scale that starts at zero. A strip below the month labels marks the months that overlap the typical ski season. [ONS axes and gridlines guide](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines)
+The chart appears if a month has a snow measurement or falls within the typical season.
+Snowfall bars and the depth line share a scale that starts at zero.
+A strip below the month labels marks months in the typical season. Without monthly measurements, the chart shows only this strip and the month labels. [ONS axes and gridlines guide](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines)
 
 The chart shows October through May in the Northern Hemisphere. It shows April through November in the Southern Hemisphere.
 The chart uses the ski area's local date. A vertical line marks today when the date is in this range.
 The chart selects the current month if it is visible. Otherwise, it prefers the first month with both measurements.
+If no month has both, the chart selects the first month with a reading.
+Without readings, it selects the first month of the typical season on the chart.
 A zero is a measurement. A refresh keeps the month you selected.
 
 Hover or tap a month to inspect it. With a keyboard, press Tab to enter the chart. Press an arrow key to select another month.
@@ -416,7 +438,8 @@ The compact report lists every reporting area. The map can show examples for an 
 
 A terrain group identifies a set of ski lines in the map tiles.
 The map checks the group before it applies a report to a name.
-Resorts with identical sets of terrain groups share matched observations. Each observation keeps its original source and time.
+Resorts with identical terrain groups share observations, current closures and zero counts. Panning between their markers keeps these limits in effect.
+Each observation keeps its original source and time.
 A current observation takes priority over an old or undated one.
 For observations of equal age class, a closure takes priority, then a hold, then a schedule, then an opening.
 For partial overlaps, the map cannot identify a common line by name alone.
@@ -426,7 +449,7 @@ It keeps the reports separate and suppresses examples for the affected list.
 If the operator supplies no list, the map can use eligible mapped paths.
 In that case, the map cannot identify individual closures. The hosted feed excludes some operator lists.
 If the operator lists a scheduled lift by name, the matching lift can move. Its status stays **Scheduled**.
-The map can show motion on a lift or run last reported open if the record has no time or the entire list has expired.
+An undated opening can serve as an example. A dated opening that expired qualifies only after the whole list expires.
 The map ignores future observations and future retrievals.
 Gray lines keep the last reported closure in **All resorts**. The popup keeps the original time or date after the report expires.
 A current count of zero cancels earlier open observations for that type of route.
@@ -559,7 +582,7 @@ npx vite --host 127.0.0.1
 Run the project tests with V8 coverage. Use the same test filters and source paths for each comparison.
 
 ```bash
-npm run test:coverage -- src/test/ski scripts/__tests__/ski \
+npm run test:coverage -- src/test/ski src/test/resortImagery.test.ts scripts/__tests__/ski \
   src/test/useMountainView.test.ts scripts/ski-mountain-data-plugin.test.ts \
   src/test/useSkiDriving.test.ts scripts/ski-driving.test.ts scripts/ski-driving-feed.test.ts \
   scripts/__tests__/syncSkiStatus.test.ts scripts/__tests__/lakeLouiseConditions.test.ts \

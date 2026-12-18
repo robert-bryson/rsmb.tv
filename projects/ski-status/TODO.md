@@ -193,6 +193,8 @@ Start with the latest batch checkpoint. Check the recorded retry dates. [Coverag
 
 ## Product backlog
 
+See the [map views plan](../../docs/reviews/2026-12-18-ski-status-map-views.md#build-order) for the proposed order and acceptance checks.
+
 - [ ] Test three tasks in resort details. Find today's and tomorrow's conditions. Compare resorts for a weekend. Plan a trip with season history and pass access. [Interface review](../../docs/reviews/2026-11-20-ski-status-interface-review.md)
 - [ ] Build a season calendar from verified daily reports. Remove duplicate observations. Check coverage before you add terrain, snow, and temperature. [Calendar design](readme.md#season-conditions-calendar)
 - [ ] Extend the weather panel to more resorts. Fill missing observations and forecast fields. Test local dates, units, and missing values. [Forecast design](readme.md#resort-conditions-and-5-day-forecast)

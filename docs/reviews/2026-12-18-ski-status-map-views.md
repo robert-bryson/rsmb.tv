@@ -1,0 +1,296 @@
+# Ski-status map views and product plan
+
+December 18, 2026 · Proposal for `feature/ski-status` · [Guide](../../projects/ski-status/readme.md) · [Terms](../../projects/ski-status/GLOSSARY.md)
+
+**Keep all three scales. Build the regional comparison first.** A skier can already explore passes and inspect a mountain.
+Comparing Saturday's forecasts, roads and cameras means opening several sections for each resort.
+Put two or three choices on one screen. Then make the return from 3D predictable and add reusable local lists.
+
+**Let zoom change the map. Let the skier choose the question.**
+A pass buyer can inspect one mountain. A skier at Heavenly can zoom out to find another base.
+Neither gesture should change the date, filter the results or discard a comparison.
+
+[Who uses each view](#who-uses-each-view) · [What to show](#what-to-show) · [Transitions](#how-the-map-should-move) · [Build order](#build-order) · [Checks](#how-to-test-the-plan)
+
+## Who uses each view
+
+The same skier can use all three views in a week. Treat these as decisions with different time horizons.
+The priorities below are product hypotheses. The measurements describe the working tree and one local data snapshot.
+
+| Decision and people | Question to answer first | Successful next action |
+| --- | --- | --- |
+| Continental · pass buyer, destination planner, group organizer | Which places work for our passes, dates and preferred terrain? | Compare two regions, see the exceptions and save candidates. |
+| Regional · local skier, weekend visitor, carpool organizer | Which of our options is worth the trip on Saturday or Sunday? | Choose a day, a first choice and a backup. Check the approach. |
+| Resort · committed visitor, first-time guest, regular on the mountain | Where do I start and what can I ski today? | Find the correct base, verify a lift or run and see the terrain around it. |
+
+Two other decisions deserve a direct route through the app.
+
+- **Getting there** starts when the group chooses an arrival. Its map follows a road from a junction to a lot.
+  It can span a region or a few hundred meters. Keep it flat and north-up at either scale.
+- **Compare** follows a choice across distances. A family might compare two neighboring areas or one in each country.
+  Let them keep two or three candidates while searching, opening details or sharing a plan.
+
+Neither needs a fourth zoom level. Season history belongs with trip planning. A lift, trail or base opens inside the resort view.
+Keep **Map**, **Results** and **Compare** as the ways to see the same choices.
+
+**Keep the overview for a first visit.** Put saved local lists beside search.
+Let a regular choose a default list. A shared link or named resort should take precedence over that default.
+On a phone, open a saved list in **Results** with the map one tap away.
+
+An experienced skier may check wind and a particular chair first. A beginner group may need an open learning area and an easy arrival.
+Offer those facts when supported. A resort-wide open count cannot answer either question alone.
+For Nordic areas, lead with trailheads, open kilometers and dated grooming reports where available. Omit irrelevant lift counts.
+
+## What to show
+
+### Continental · compare regions and passes
+
+Start with a flat, north-up overview. Keep the global extent available for international trips.
+At crowded scales, replace overlapping logos with counts. For a pass comparison, show included areas out of all partners.
+For **Ski today**, show areas reporting skiing and the number with current reports. Keep a selected resort visible and count it once.
+Let a tap expand a group. Keep geographic totals stable as screen groups split or merge.
+
+Use **Compare regions** to put two named geographies side by side.
+Lead with included ski areas for the selected product and date, exceptions, and the number with unverified rules.
+Then show the distribution of vertical drop, acreage and typical season where coverage supports it.
+Show the number of contributing areas next to each statistic. Keep roads, cameras, lift motion and imagery out of this overview.
+
+**Moving the trip by one week changes which pass works.** The catalog gives these results for two Saturdays.
+
+| Conventional downhill areas | Colorado | New England |
+| --- | ---: | ---: |
+| Catalog entries | 27 | 51 |
+| Median catalog vertical drop | 2,092 ft across 27 | 1,340 ft across 51 |
+| Ikon family partners with included access | 9 | 10 |
+| Ikon Base Pass · Jan 9, 2027 | 6 included, 3 excluded | 7 included, 3 excluded |
+| Ikon Base Pass · Jan 16, 2027 | 6 blackouts, 3 excluded | 7 blackouts, 3 excluded |
+| Ikon Pass · Jan 16, 2027 | 9 included | 7 included, 3 blackouts |
+
+The useful follow-up to zero included areas is **Change date** or **Compare products**.
+Explain shared allowances. Four Aspen Snowmass mountains share one allowance on the full pass.
+Count unique catalog IDs within each geography. Never sum shared days or overlapping acreage.
+Separate discounts, required reservations and unknown terms. Included access cannot confirm that a reservation is available or a mountain will operate.
+
+These are catalog calculations using the [2026/27 rules](../../projects/ski-status/data/pass-rules/ikon-2026-27.json).
+New England includes CT, MA, ME, NH, RI and VT. Include a border area once if either state matches.
+Only one Colorado entry and three New England entries returned a [typical season](../../src/features/ski-status/seasons.ts).
+Omit a regional season comparison at that coverage. Offer dated records for individual areas.
+
+### Regional · choose a day and a mountain
+
+**Denver and Colorado answer different questions.** A Denver skier might regularly consider just three mountains in the state.
+Give people an editable local list such as **From Denver**. A visitor staying in Frisco could start a second list there.
+Let people pin candidates from that list, search or **Search this area**. Store saved lists on the device without requiring location permission.
+
+Show the chosen dates and candidates together. Use a north-up map with town names, highways, resort names and one selected metric.
+Default to operating status today and forecast snow for a future day. Respect a metric the skier chose.
+Show pass access on both dates. Keep comparison rows steady during updates. Offer sorting by comparable values, with missing values last.
+
+| On the comparison | Today | This weekend |
+| --- | --- | --- |
+| First row | Local operating status and report time. Show open lift and trail counts with their own times. | Actual Saturday and Sunday dates. Show pass access and reservations for each day. |
+| Snow and weather | Measured new snow with period and site. Separate forecast gusts and freezing level. | Daily forecast snow, gusts and freezing level. Label base, area estimate or summit and partial days. |
+| Travel | Chosen approach, applicable restriction or agency link, parking requirement. | Dated parking rules and scheduled restrictions. Put present road reports under **Check again before leaving**. |
+| Visual check | **Mountain cameras** and **Road cameras** with place and capture time when known. | Camera links show present context. Keep them separate from the forecast. |
+
+On a phone, keep two resort names visible above aligned rows. Stack cards for a third resort if the columns stop fitting.
+Let people switch days without leaving the comparison. Keep the full sortable table and CSV available.
+On desktop, keep the map beside the shortlist. Highlight the same candidate in both.
+Keep **Official conditions**, **Cameras** and **Getting there** within one action of each candidate.
+
+I checked three example choices per origin. These lists illustrate coverage and make no claim about driving time.
+
+| Starting area | Example choices | Resort webcam records | Areas with a mapped driving entrance | What to test |
+| --- | --- | ---: | ---: | --- |
+| Puget Sound | Summit at Snoqualmie, Stevens Pass, Crystal Mountain | 2/3 | 2/3 | Compare I-90 and US 2, then select a specific Summit base. |
+| Southern California | Mountain High, Bear Mountain, Snow Summit | 3/3 | 0/3 | Check different approaches to nearby resorts using agency links. |
+| Bay Area | Palisades Tahoe, Heavenly, Northstar | 3/3 | 1/3 | Keep Olympic Valley and Alpine arrivals separate. Compare another resort without borrowing its neighbor's road report. |
+| Denver | Winter Park, Loveland, Copper Mountain | 3/3 | 0/3 | Show the relevant turn and official link for each option along a shared highway. |
+
+All 12 have [approach records](../../projects/ski-status/research/road-approaches.json) and parking information.
+Across 598 catalog entries, 349 have approach records, 287 have resort webcam records and seven have [mapped driving entrances](../../projects/ski-status/data/driving-corridors.json).
+Start with Puget Sound to exercise multiple bases and incomplete coverage. Test Denver alongside it to see whether links alone are useful.
+
+**Getting there** should open with the arrival, direction, reviewed road section, report age and agency link.
+Show nearby reports separately. “No matching reports” describes only that section and direction.
+When coverage fails, keep the road name and link. Give directions to a verified entrance.
+Defer travel-time sorting until routing accounts for the origin, entrance, direction and closures. [Driving rollout](../../projects/ski-status/driving-map-plan.md)
+
+### Resort · verify conditions and understand the terrain
+
+**Keep the operating answer on the first screen.** Include the resort, local date, report age and official link.
+Surface exceptions such as a hold on a named lift. Separate scheduled service from reported openings.
+Give direct access to **Cameras**, **Getting there** and **Show runs and lifts**.
+Before arrival, put parking and the chosen base first. Once someone opens the mountain, prioritize lift changes and the trail map.
+Let the skier choose that transition. Preserve pass details and season history below.
+
+**Start the map with shaded 2D terrain.** Label the selected base, other arrivals, main lifts, upper stations and peaks.
+Use the local difficulty key. Let a named lift or trail in the report highlight its mapped line and vice versa.
+Keep the status, source and local observation time together. Retain the list and official trail map when no line matches.
+Use reported motion only for current openings in a conditions view. Keep any illustrative motion an explicit exploration option.
+
+**Match each image to the question it can answer.**
+
+| Choice | Question it answers | Evidence to keep visible |
+| --- | --- | --- |
+| Resort or road camera | What does this location look like? | Viewpoint, source, capture time or “Time unknown”. Open the operator viewer when embedding rights or timing are unclear. |
+| High-resolution aerial imagery | Where are the clearings, buildings and lifts? | Attribution and “Dates and seasons vary” for a mosaic. |
+| Dated satellite scene | What was visible on this date? | Capture date, resolution and cloud caveat. A scene-wide cloud estimate can miss an obscured mountain. |
+
+Offer 3D independently of imagery. Keep the same camera when changing backgrounds. Keep relief available underneath.
+The working tree already has [imagery controls](../../src/features/ski-status/SkiLayerPanel.tsx).
+The [imagery review](2026-12-18-ski-status-resort-imagery.md) found no local winter captures at 24 sampled aerial points.
+Prioritize access to recent cameras before another basemap.
+
+## One date across all three views
+
+Make **Today**, **Tomorrow**, **This weekend** and **Choose date** available without selecting a pass.
+Show calendar dates in the resort's local time. Resolve the weekend to two explicit dates and share those dates.
+On Sunday, offer today and the next weekend separately. Beyond the forecast window, show pass rules and dated operating plans.
+
+Keep **All resorts** as the default. Preserve **Ski today** as an explicit filter for current open or limited reports.
+When someone chooses a future day from **Ski today**, visibly switch to all candidates for that day.
+Restore the prior filter on return to today. Keep pinned choices visible with an explanation if a filter excludes them.
+
+Use the same labels in the map preview, results, comparison and resort details.
+**No current report** should lead to the official source. Show expired figures under **Last reported** with the observation date.
+Keep measured zero distinct from missing data. Explain a refresh failure even when an earlier observation remains valid.
+
+The [filter code](../../src/features/ski-status/skiFilters.ts) currently reads `skiDate` only with a pass product.
+Keep existing links valid. Let the new trip date supply the pass evaluation date unless the link uses only the legacy field.
+Use one visible date control. Never apply today's operating status to a future date.
+
+**Forecasts covered more resorts than operating reports in the local sample.**
+At 17:10 UTC on December 18, a local snapshot had 298 current operating answers, including closures, for 598 entries.
+Only four areas had a named lift with a current, known status in their own inventory.
+Meanwhile, 532 had complete 24-hour forecast rows for both December 19 and 20, including all 12 example resorts.
+The forecast comparison can help even when current lift information is sparse.
+This sample measures data availability at one instant. Hosted coverage requires [separate checks](../../projects/ski-status/TODO.md#operating-reports).
+
+## How the map should move
+
+**Keep selection independent of the camera.** Think of a skier comparing Tahoe resorts, inspecting Heavenly in 3D, then looking for alternatives.
+Zooming out should show the surrounding mountains where the skier stopped. **Previous view** should return to the exact earlier comparison.
+
+There is a catch when the skier typed “Heavenly”. The name filter can hide every alternative at any zoom.
+Offer **Show nearby resorts** beside the selected name. Explain that this clears the name search.
+Keep the pass, dates and other filters. If an applied area still limits results, offer **Update area** separately.
+Never silently broaden the search.
+
+### From exploration to a specific resort
+
+| Action | Map behavior | Effect on the task |
+| --- | --- | --- |
+| Zoom between continent and region | Blend groups into pins as space permits. Fade in main roads near zoom 6 and names around 7–9.5. Reverse on the way out. | Keep the chosen metric, pass, date and list. Offer **Search this area** when the visible set changes. |
+| Choose a named region or saved list | Frame its members once with room for the results pane. Start north-up. | Name the applied scope. **Fit results** moves the camera. **Update area** explicitly changes the boundary. |
+| Tap a pin or result | Highlight the resort. Pan only as needed to reveal it above the details sheet. | Open a compact summary. Keep the other candidates visible. Do not start 3D or imagery downloads. |
+| Zoom over terrain without a selection | Reveal outlines near 9 and detailed lines near 11. Preview the network near the center when lines are present. | Keep the list open. Panning to a neighbor changes the preview only. No auto-selection, rotation or refit. |
+| Choose **Show runs and lifts** or double-click a marker | Save the earlier camera. Fit the network, base and peaks. Use the existing uphill orientation for a clear face. | Focus the chosen resort. Offer **2D**, **3D**, **North up**, imagery and **Previous view**. |
+| Choose **Show approach on map** | Fit the chosen road section and entrance in 2D, north-up. Give road markers priority even at trail zoom. | Retain the resort and arrival. Provide a return to the mountain or the comparison that opened it. |
+
+Use label collisions and available map space to guide the fades. A phone and desktop can show the same choices at different zooms.
+Keep groups stable during a pan. Use separate entry and exit thresholds to prevent flicker near a boundary.
+For example, test switching to individual pins at 7 and regrouping below 6.5 in crowded areas.
+Keep isolated resorts visible throughout.
+
+### From a mountain back to the region
+
+The [current camera](../../src/features/ski-status/SkiStatusMap.tsx) already reduces pitch during a zoom.
+Its [browser test](../../tests/e2e/ski-status.spec.ts) explicitly preserves Heavenly's 160° bearing at zoom 8.75.
+This leaves the surrounding region nearly upside down until **North up** is pressed.
+The proposed change affects the heading the app chose, including in a rotated 2D fit.
+
+I calculated fitted cameras for 530 mapped downhill or mixed areas.
+**348 start at least 90° from north.** Of these, 188 start at least 140° away.
+Rotation is a routine case. A single fixed exit zoom would also abandon some large mountains at their initial fit.
+
+| Available map size, CSS pixels | Fit below zoom 11 | Fit at or below 9.5 | Smallest fitted zoom |
+| --- | ---: | ---: | ---: |
+| 320 × 308 | 99 | 25 | 8.60 |
+| 390 × 341 | 74 | 16 | 8.85 |
+| 1022 × 790 | 16 | 0 | 10.27 |
+
+**Keep the existing 1.5-level interval.** Start at the smaller of zoom 11 and the mountain's fitted zoom.
+For a free preview, start at 11. A 390 × 341 fit starts the transition at 10.36 for Whistler Blackcomb and 11 for Heavenly.
+
+| Heavenly, slow zoom out | Pitch | Bearing | What the skier sees |
+| --- | ---: | ---: | --- |
+| 11.00 | 40° | 160° | Full terrain, uphill view, lift and run detail. |
+| 10.25 | 20° | 80° | Motion stops. Labels thin out. Imagery blends into relief. Lift overview and the selected marker overlap briefly. |
+| 9.50 | 0° | 0° | Flat, north-up map. Regional roads and nearby resort pins have priority. Heavenly stays selected. |
+| 8.75 | 0° | 0° | Same center the gesture chose. The comparison and its dates remain available. |
+
+1. Follow the zoom gesture. Keep the point under the fingers or cursor stable. Never launch a new camera animation for each wheel event.
+2. Reuse the [pitch curve](../../src/features/ski-status/mountainView.ts). Let `p` be the fraction of the 1.5 levels already crossed, limited to 0–1.
+   Multiply the starting pitch and bearing by `1 − p²(3 − 2p)`. Use the shortest turn to north. Keep 2D pitch at zero.
+3. Fade the [imagery and detailed shading](../../src/features/ski-status/skiMapOverlays.ts) with that weight. Keep attribution visible until the last image disappears.
+   Keep true terrain height while tilted. Detach the 3D surface only when flat. Restore the browsing projection and prior layer choices.
+4. If the skier reverses before exit, reverse the same curve. Commit the exit once movement settles beyond the threshold.
+   Collapse the mountain panel to the selected resort summary. Leave the date, shortlist and applied area intact.
+5. After exit, ordinary zoom-in can preview nearby terrain. Only explicit focus restores the uphill fit and resort imagery.
+
+**Cancel automatic heading changes on a deliberate twist.** Keep **North up** available.
+Respect an explicit 2D choice. **Refit mountain** can resume the suggested bearing.
+For a fast leap across most of a large turn, settle directly north-up with a brief fade. Avoid a delayed spin after release.
+With reduced motion, use immediate endpoints, static marks and no animated flight.
+
+**Keep one return point for the whole mountain visit.** Restore the prior camera, pane, shortlist position and keyboard focus on explicit return.
+Escape dismisses a popup first. With no earlier view, offer **Show nearby resorts** around the selection.
+Replace the settled camera in the URL. Never add history entries for individual frames.
+Restore shared cameras exactly, including partial tilt. Keep a manual bearing on restore.
+Share resort IDs, dates and public choices. Keep a precise origin on the device.
+An old response for a different resort must never move the camera or replace the current labels.
+Keep Results, Compare and official links usable if the map, imagery or feeds fail.
+
+## Build order
+
+This order assumes repeat day trips are the priority. If pass purchases drive most visits, move the two-region comparison to first place.
+Effort is relative. These are proposed product changes alongside the [existing release checks](../../projects/ski-status/TODO.md#release-checks).
+
+| Order | Deliverable and reason | Effort and dependencies | Ready when |
+| --- | --- | --- | --- |
+| 1 | **Dated shortlist.** Compare two or three resorts for today or two weekend dates. Include operator, camera, parking and road links. | Medium. Extend the [development prototype](../../src/features/ski-status/SkiComparisonPrototype.tsx) and [existing forecast rows](../../src/features/ski-status/SkiAreaDetails.tsx). | A phone user chooses a day and a backup without opening every resort or scrolling sideways. Missing reports remain visible. |
+| 2 | **Return to the region.** Separate selection, preview, fitted mountain and approach. Add the north-up exit. | Medium. Reuse the camera and layer controls. Change the test that expects 160° after exit. | Zoom-out preserves the gesture's center. Explicit return restores the comparison. Both work in 2D and 3D. |
+| 3 | **Repeat trips.** Save editable local lists, support a shared shortlist and surface exceptions for the selected approach. | Medium for lists and links. Larger for verified feeds. Use the [driving rollout](../../projects/ski-status/TODO.md#driving-map) independently. | Shared dates and candidates reopen on another device. An agency outage leaves correct links for each arrival. |
+| 4 | **Compare regions.** Add the two-region pass matrix and declutter dense pins. | Medium. Reuse [geographic matching](../../src/features/ski-status/skiGeography.ts) and [pass evaluation](../../src/features/ski-status/passRules.ts). | The January example reproduces exactly. The skier can inspect the excluded areas, shared allowances and missing rules. |
+| 5 | **More precise mountain reports.** Link named records to terrain and add dated camera previews where permitted. | Small for links. Large for new timed inventories and imagery rights. [Operator plan](2026-12-16-ski-status-direct-operator-plan.md) | A stale lift, a camera with unknown capture time and a dated aerial image never appear live. |
+
+The [shortlist prototype](../../src/features/ski-status/SkiComparisonPrototype.tsx) already supports three choices, cards and a compact matrix.
+It runs only in development. Keep its selections in [SkiStatus](../../src/pages/SkiStatus.tsx) independent of filtered results and camera position.
+Use the trip date to select the fields. The prototype currently ties planning fields to **All resorts**.
+Pass the same dated evidence to the list, comparison and resort summary.
+Load detailed inventories only for a selected resort or visible preview. Load road feeds and images on demand.
+Keep current imagery optional. Defer predicted queues, automatic “best resort” scores and turn-by-turn guidance.
+
+## How to test the plan
+
+Run the same tasks in the current and proposed designs. Alternate the order.
+Start with six skiers who include local regulars, pass shoppers and less familiar visitors.
+Use fixed data for both designs. These are proposed targets for a first usability test.
+
+| Task | What to measure |
+| --- | --- |
+| Compare Colorado and New England for January 16. Change the pass or date. | Correct explanation of a blackout and a shared allowance. Track time to the first correct answer. |
+| Choose between three Puget Sound areas and pick a backup. Repeat with Denver during a feed outage. | Correct day, forecast location, approach and source. Count panel visits and sideways scrolls. |
+| Open Heavenly, inspect a lift, switch to 3D, then look for alternatives. Repeat using **Previous view**. | Identify north, the selected resort and the earlier shortlist. Count corrective pans, rotations and lost selections. |
+
+Aim for at least five of six independent completions per task and a 25% lower median time for the regional decision.
+Treat any false reading of “open”, “road clear” or “live image” as a reason to revise and retest.
+Use this small round to identify mistakes. It cannot establish population preferences.
+
+Automate phone and desktop cases for a slow pinch, fast wheel, reversal, manual rotation, reduced motion and resize.
+Include Whistler's wide fit, Whaleback's small network, a shared terrain group and an area without runs.
+Check local midnight, partial forecasts, failed tiles, stale roads, switching resorts during load and Back/Forward.
+Test on a physical phone before choosing the rotation speed. [Existing browser coverage](../../tests/e2e/ski-status.spec.ts)
+
+### Measurement notes
+
+I checked the December 18 working tree, including the resort imagery changes in `d7c6190`.
+I ran the app's catalog, date, pass and camera functions locally. This review includes no new field or participant tests.
+
+- For each [mapped network](../../projects/ski-status/data/resort-mountains.json), filter the catalog to downhill or mixed skiing.
+  Run `mountainView` and `mountainCamera` at each listed size with the default bearing and 3D mode. Count absolute bearings and unrounded zooms.
+- Count [visitor records](../../shared/skiResortAccess.ts) once per area using the latest season. A webcam entry records a viewer link, without guaranteeing a live image.
+- At the snapshot time, apply [skiDayStatus, currentTerrainItem and isCurrentForecast](../../src/features/ski-status/conditions.ts).
+  For lifts, require a name and a status other than unknown. For each forecast day, require 24 hours.
+  Local file prefixes were `reports-2ac5865a0054` and `forecasts-3ecd33974c99`. No hosted availability is inferred.
