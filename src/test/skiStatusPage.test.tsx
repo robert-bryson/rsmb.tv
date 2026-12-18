@@ -14,7 +14,22 @@ vi.mock('../features/ski-status/SkiStatusMap', () => ({
 
 vi.mock('../features/ski-status/conditions-feed', () => ({ loadConditionsFeed: vi.fn().mockResolvedValue({}) }));
 
-afterEach(() => { vi.useRealTimers(); localStorage.removeItem('ski-status-excluded-locations'); });
+afterEach(() => {
+    vi.useRealTimers();
+    localStorage.removeItem('ski-status-excluded-locations');
+    localStorage.removeItem('ski-status-units');
+});
+
+function CurrentSearch() {
+    return <output aria-label="URL search">{useLocation().search}</output>;
+}
+
+function openFilters() {
+    const dialog = document.querySelector<HTMLDialogElement>('#ski-filters')!;
+    Object.defineProperty(dialog, 'showModal', { value: () => { dialog.open = true; } });
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    return within(dialog);
+}
 
 it('opens the full catalog on the phone map and keeps Ski today one tap away', async () => {
     render(<MemoryRouter initialEntries={['/projects/ski-status/map']}><SkiStatus /></MemoryRouter>);
@@ -109,12 +124,10 @@ it('keeps local exclusions when a user edits the locations in a shared view', as
     expect(screen.getByRole('button', { name: 'Remove Exclude Japan' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Remove Exclude Europe' })).toBeNull();
 
-    const dialog = document.querySelector<HTMLDialogElement>('#ski-filters')!;
-    Object.defineProperty(dialog, 'showModal', { value: () => { dialog.open = true; } });
-    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
-    const filters = within(dialog);
-    fireEvent.change(filters.getByLabelText('Choose a location'), { target: { value: 'region:US:CA' } });
-    await act(async () => { fireEvent.click(filters.getByRole('button', { name: 'Exclude' })); });
+    const filters = openFilters();
+    fireEvent.click(filters.getByRole('button', { name: 'Exclude' }));
+    fireEvent.change(filters.getByRole('searchbox'), { target: { value: 'California' } });
+    await act(async () => { fireEvent.click(filters.getByRole('option', { name: /^California/ })); });
     expect(filters.getByRole('button', { name: 'Remove Exclude California' })).toBeVisible();
     expect(JSON.parse(localStorage.getItem(preference)!)).toEqual(['continent:Europe', 'region:US:CA']);
 
@@ -123,21 +136,60 @@ it('keeps local exclusions when a user edits the locations in a shared view', as
     expect(JSON.parse(localStorage.getItem(preference)!)).toEqual(['continent:Europe', 'region:US:CA']);
 });
 
-it('clears the selected driving approach when a location filter removes its resort', async () => {
-    function CurrentSearch() {
-        return <output aria-label="URL search">{useLocation().search}</output>;
-    }
+it('resets dialog filters without losing the search, map area, units or unrelated saved exclusions', async () => {
+    const preference = 'ski-status-excluded-locations';
+    localStorage.setItem(preference, JSON.stringify(['continent:Europe', 'country:JP']));
+    const mapArea = encodeSkiMapArea(captureSkiMapArea([-115, 41], 9, 100, 100,
+        ([x, y]) => [-115 + (x - 50) / 100, 41 + (50 - y) / 100]));
+    const params = new URLSearchParams({
+        view: 'results', q: 'nevada', mapArea, status: 'today', region: 'country:US', excludeRegion: 'country:JP',
+        pass: 'ikon', product: 'ikon-base', skiDate: '2026-12-25', night: '1', skiing: 'indoor',
+    });
+    render(<MemoryRouter initialEntries={[`/projects/ski-status/map?${params}`]}><CurrentSearch /><SkiStatus /></MemoryRouter>);
+    const filters = openFilters();
+    fireEvent.change(filters.getByLabelText('Units'), { target: { value: 'metric' } });
+    fireEvent.change(filters.getByRole('searchbox'), { target: { value: 'Colorado' } });
+    fireEvent.click(filters.getByRole('button', { name: 'Exclude' }));
+    const reset = filters.getByRole('button', { name: 'Reset filters' });
+    await act(async () => fireEvent.click(reset));
+    expect(reset).toHaveAttribute('aria-disabled', 'true');
+    expect(filters.getByLabelText('Units')).toHaveValue('metric');
+    expect(filters.getByRole('searchbox')).toHaveValue('');
+    expect(filters.getByRole('button', { name: 'Include' })).toHaveAttribute('aria-pressed', 'true');
+    expect(Object.fromEntries(new URLSearchParams(screen.getByLabelText('URL search').textContent)))
+        .toEqual({ view: 'results', q: 'nevada', mapArea, status: 'all', excludeRegion: '' });
+    expect(JSON.parse(localStorage.getItem(preference)!)).toEqual(['continent:Europe']);
+});
 
+it('counts other locations with the resort search applied and supports changing a place from included to excluded', async () => {
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=results&q=whaleback&region=country:JP']}>
+        <SkiStatus />
+    </MemoryRouter>);
+    const filters = openFilters();
+    expect(filters.getByRole('button', { name: 'Show 0 results' })).toBeVisible();
+    const search = filters.getByRole('searchbox');
+    fireEvent.change(search, { target: { value: 'NH' } });
+    const nh = filters.getByRole('option', { name: /^New Hampshire/ });
+    expect(nh).toHaveTextContent(/1 area$/);
+    await act(async () => fireEvent.click(nh));
+    expect(filters.getByRole('button', { name: 'Show 1 result' })).toBeVisible();
+    fireEvent.click(filters.getByRole('button', { name: 'Exclude' }));
+    await act(async () => fireEvent.click(nh));
+    expect(filters.getByRole('button', { name: 'Remove Exclude New Hampshire' })).toBeVisible();
+    expect(filters.queryByRole('button', { name: 'Remove Include New Hampshire' })).toBeNull();
+    expect(filters.getByRole('button', { name: 'Show 0 results' })).toBeVisible();
+});
+
+it('clears the selected driving approach when a location filter removes its resort', async () => {
     render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=results&status=all&area=whaleback&approach=old-route']}>
         <CurrentSearch />
         <SkiStatus />
     </MemoryRouter>);
     expect(screen.getByRole('region', { name: 'Whaleback Mountain' })).toBeVisible();
-    const dialog = document.querySelector<HTMLDialogElement>('#ski-filters')!;
-    Object.defineProperty(dialog, 'showModal', { value: () => { dialog.open = true; } });
-    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
-    fireEvent.change(within(dialog).getByLabelText('Choose a location'), { target: { value: 'region:US:NH' } });
-    await act(async () => fireEvent.click(within(dialog).getByRole('button', { name: 'Exclude' })));
+    const filters = openFilters();
+    fireEvent.click(filters.getByRole('button', { name: 'Exclude' }));
+    fireEvent.change(filters.getByRole('searchbox'), { target: { value: 'New Hampshire' } });
+    await act(async () => fireEvent.click(filters.getByRole('option', { name: /^New Hampshire/ })));
     const search = new URLSearchParams(screen.getByLabelText('URL search').textContent);
     expect(search.has('area')).toBe(false);
     expect(search.has('approach')).toBe(false);

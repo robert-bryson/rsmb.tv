@@ -3,7 +3,7 @@ import { administrativeBounds } from '../../shared/geography/administrativeBound
 import { filterSkiAreas } from '../features/ski-status/browse';
 import { skiAreas } from '../features/ski-status/catalog';
 import { readSkiFilters, skiLocationLabels, writeSkiLocations } from '../features/ski-status/skiFilters';
-import { formatSkiLocation, matchesSkiLocation, skiLocationParts } from '../features/ski-status/skiGeography';
+import { formatSkiLocation, matchesSkiLocation, skiLocationCounts, skiLocationParts } from '../features/ski-status/skiGeography';
 
 const area = (id: string) => skiAreas.find(area => area.id === id)!;
 
@@ -25,6 +25,16 @@ describe('ski area geography', () => {
         expect(find(['country:FR'], ['country:CH'])).toEqual([]);
         expect(find([], ['continent:Europe'])).toEqual(places.slice(0, 4).map(area => area.id));
         expect(filterSkiAreas(places, { query: 'alberta banff' }).map(area => area.id)).toEqual(['banff-sunshine']);
+    });
+
+    it('counts a cross-border resort once per place, including each country and their shared continent', () => {
+        expect(skiLocationCounts([area('portes-du-soleil')])).toEqual(new Map([
+            ['country:FR', 1], ['country:CH', 1], ['continent:Europe', 1],
+        ]));
+        const counts = skiLocationCounts(skiAreas);
+        for (const place of skiLocationLabels.keys()) {
+            expect(counts.get(place), place).toBe(skiAreas.filter(area => matchesSkiLocation(area, place)).length);
+        }
     });
 
     it('offers a continent for each catalog country and resolves zoom bounds for every listed jurisdiction', () => {

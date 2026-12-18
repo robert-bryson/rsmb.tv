@@ -105,10 +105,11 @@ function setFilter(page: Page, name: string, value: string | { label: string }) 
     return inDialog(page, 'Filters', dialog => dialog.getByLabel(name, { exact: true }).selectOption(value));
 }
 
-function addLocationFilter(page: Page, value: string | { label: string }, action: 'Include' | 'Exclude' = 'Include') {
+function addLocationFilter(page: Page, name: string, action: 'Include' | 'Exclude' = 'Include') {
     return inDialog(page, 'Filters', async dialog => {
-        await dialog.getByLabel('Choose a location').selectOption(value);
         await dialog.getByRole('button', { name: action, exact: true }).click();
+        await dialog.getByRole('searchbox', { name: 'Search locations' }).fill(name);
+        await dialog.getByRole('listbox').getByText(name, { exact: true }).click();
     });
 }
 
@@ -410,7 +411,7 @@ test('shows the union of selected passes in the map, results, and Compare', asyn
     await page.setViewportSize({ width: 1280, height: 800 });
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, 'region:US:UT');
+    await addLocationFilter(page, 'Utah');
     const passes = page.getByRole('group', { name: 'Pass filters' });
     await expect(page.getByRole('dialog', { name: 'Filters' })).toBeHidden();
     const ikon = passes.getByRole('button', { name: 'Ikon', exact: true });
@@ -787,7 +788,7 @@ test('opens the resort catalog with markers during an outage and offers a way ou
         await renderer.dispose();
         await selectView(page, 'Results');
         await expect(results(page).getByRole('listitem').first()).toBeVisible();
-        await addLocationFilter(page, 'region:US:CA');
+        await addLocationFilter(page, 'California');
         await page.getByRole('button', { name: 'Ski today' }).click();
         await expect(page.getByText('0 of 20 areas have current operating reports')).toBeVisible();
         await page.getByRole('button', { name: 'Browse all 20 resorts' }).click();
@@ -1416,7 +1417,7 @@ test('fits filtered Ikon resorts in New Zealand from the phone globe', async ({ 
     await page.setViewportSize({ width: 320, height: 780 });
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, { label: 'New Zealand' });
+    await addLocationFilter(page, 'New Zealand');
     await setPass(page, 'Ikon');
     await setColor(page, 'pass');
     const membership = () => renderer.evaluate(async map => {
@@ -1507,7 +1508,7 @@ test('loads and removes a skiing-type chip in the phone comparison', async ({ pa
 test('keeps separate Epic points and resort cards for Hakuba Valley resorts', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, { label: 'Japan' });
+    await addLocationFilter(page, 'Japan');
     await setPass(page, 'Epic');
     await page.getByRole('searchbox', { name: 'Search areas' }).fill('Hakuba Valley');
     await setColor(page, 'pass');
@@ -1525,7 +1526,7 @@ test('keeps separate Epic points and resort cards for Hakuba Valley resorts', as
 test('filters worldwide Indy memberships and discounts on the map and in results', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, { label: 'Finland' });
+    await addLocationFilter(page, 'Finland');
     await setPass(page, 'Indy');
     await setColor(page, 'pass');
     await expect(results(page).locator('li')).toHaveCount(3);
@@ -1558,7 +1559,7 @@ test('shows a single shared destination for either country', async ({ page }) =>
     await page.getByRole('searchbox', { name: 'Search areas' }).fill('Portes du Soleil');
     await setPass(page, 'Indy');
     for (const country of ['France', 'Switzerland']) {
-        await addLocationFilter(page, { label: country });
+        await addLocationFilter(page, country);
         await expect(results(page).locator('li')).toHaveCount(1);
         await expect(resultRow(page, 'Portes du Soleil')).toContainText('France / Switzerland');
         await expect.poll(() => renderer.evaluate(async map => {
@@ -1570,20 +1571,88 @@ test('shows a single shared destination for either country', async ({ page }) =>
     await renderer.dispose();
 });
 
+test('browses locations by group or code and updates area counts with other filters', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    await page.goto(`${path}?view=results&status=all&sort=acres:desc`);
+    const filters = page.getByRole('button', { name: 'Filters', exact: true });
+    await filters.click();
+    const dialog = page.getByRole('dialog', { name: 'Filters' });
+    const search = dialog.getByRole('searchbox', { name: 'Search locations' });
+    const list = dialog.getByRole('listbox', { name: 'Locations to include' });
+    const california = list.getByRole('option', { name: /^California / });
+    await dialog.getByRole('button', { name: 'States & provinces' }).click();
+    await expect(california).toBeVisible();
+    await search.fill('CA');
+    await expect(list.getByRole('option')).toHaveCount(2);
+    await search.press('ArrowDown');
+    await expect(list.getByRole('option', { name: /^Canada / })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(california).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(california).toHaveAttribute('aria-selected', 'true');
+    const count = async () => Number.parseInt(await california.locator('.ski-place-count').innerText(), 10);
+    const all = await count();
+    await expect(dialog.getByRole('button', { name: `Show ${all} results` })).toBeVisible();
+    await dialog.getByRole('checkbox', { name: 'Ikon', exact: true }).check();
+    await expect.poll(count).toBeLessThan(all);
+    await expect(dialog.getByRole('button', { name: `Show ${await count()} results` })).toBeVisible();
+    await expect(list.getByRole('option', { name: /^Canada CA [1-9]/ })).toBeVisible();
+    await search.fill('not-a-place');
+    await expect(dialog.getByRole('status')).toContainText('No matching locations');
+    await search.press('Escape');
+    await expect(search).toHaveValue('');
+    await expect(california).toBeVisible();
+    await search.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(filters).toBeFocused();
+    await expect(page).toHaveURL(/region=region%3AUS%3ACA/);
+    await filters.click();
+    await expect(dialog.getByRole('button', { name: 'Remove Include California' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Include', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByRole('button', { name: 'Reset filters' }).click();
+    await expect(dialog.getByRole('button', { name: `Show ${areas.length} results` })).toBeVisible();
+    await expect(page).toHaveURL(/sort=acres%3Adesc/);
+    await expect(page).not.toHaveURL(/(?:[?&])(?:region|pass)=/);
+});
+
+test('keeps filter controls and location choices reachable on small screens', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(`${path}?view=results&status=all&product=indy-base-addon`);
+    await inDialog(page, 'Filters', async dialog => {
+        const show = dialog.getByRole('button', { name: /^Show \d+ results?/ });
+        const close = dialog.getByRole('button', { name: 'Close', exact: true });
+        const search = dialog.getByRole('searchbox', { name: 'Search locations' });
+        for (const [width, height] of [[320, 568], [390, 844], [844, 390]]) {
+            await page.setViewportSize({ width, height });
+            await dialog.getByRole('button', { name: 'States & provinces' }).click();
+            await search.fill('Québec');
+            await expect(dialog.getByRole('option', { name: /^Quebec / })).toHaveCount(1);
+            await dialog.getByRole('button', { name: 'Clear location search' }).click();
+            await expect(search).toBeFocused();
+            await dialog.getByRole('checkbox', { name: 'Night skiing' }).scrollIntoViewIfNeeded();
+            await expect(show).toBeInViewport({ ratio: 1 });
+            await expect(close).toBeInViewport({ ratio: 1 });
+            expect(await dialog.evaluate(node => [node, ...node.querySelectorAll('.ski-dialog-content,.ski-place-options,.ski-place-categories,.ski-filter-settings,.ski-location-fields')]
+                .every(el => el.scrollWidth <= el.clientWidth + 1))).toBe(true);
+        }
+    });
+});
+
 test('combines geographic filters and remembers exclusions on a fresh visit', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, { label: 'Europe' }, 'Exclude');
+    await addLocationFilter(page, 'Europe', 'Exclude');
     const markerIds = () => renderer.evaluate(async map => {
         const data = await map.getSource<GeoJSONSource>('ski-areas')?.getData();
         return data?.type === 'FeatureCollection' ? data.features.map(feature => feature.id) : [];
     });
     await expect.poll(markerIds).toContain('hakuba-happo-one');
     await expect.poll(markerIds).not.toContain('portes-du-soleil');
-    await addLocationFilter(page, { label: 'California' });
+    await addLocationFilter(page, 'California');
     await expect.poll(markerIds).toContain('mammoth-mountain');
     await expect.poll(markerIds).not.toContain('banff-sunshine');
-    await addLocationFilter(page, { label: 'Japan' });
+    await addLocationFilter(page, 'Japan');
     await expect.poll(markerIds).toEqual(expect.arrayContaining(['mammoth-mountain', 'hakuba-happo-one']));
     expect(new URL(page.url()).searchParams.getAll('region')).toEqual(['region:US:CA', 'country:JP']);
     await page.getByRole('button', { name: 'Remove Include California', exact: true }).click();
@@ -1602,8 +1671,8 @@ test('combines geographic filters and remembers exclusions on a fresh visit', as
     await inDialog(page, 'Filters', dialog => dialog.getByRole('button', { name: 'Remove Exclude Europe', exact: true }).click());
     await page.goto(europe);
     await expect(comparison(page).getByRole('button', { name: 'Portes du Soleil', exact: true })).toBeVisible();
-    await addLocationFilter(page, { label: 'Europe' }, 'Exclude');
-    await addLocationFilter(page, { label: 'Europe' });
+    await addLocationFilter(page, 'Europe', 'Exclude');
+    await addLocationFilter(page, 'Europe');
     await expect(page.getByRole('button', { name: 'Remove Exclude Europe', exact: true })).toHaveCount(0);
     await expect(comparison(page).getByRole('button', { name: 'Portes du Soleil', exact: true })).toBeVisible();
 });
@@ -1649,12 +1718,13 @@ test('opens a phone map at the country selected in Compare', async ({ page }) =>
     expect(params.has('area')).toBe(false);
     await expect(page.getByTestId('ski-status-map').locator('canvas')).toBeFocused();
     await inDialog(page, 'Filters', async dialog => {
-        const chooser = dialog.getByLabel('Choose a location');
-        const exclude = dialog.getByRole('button', { name: 'Exclude', exact: true });
+        const chooser = dialog.getByRole('searchbox', { name: 'Search locations' });
         await expect(chooser).toBeInViewport({ ratio: 1 });
-        await chooser.selectOption({ label: 'Europe' });
-        await exclude.press('Enter');
+        await dialog.getByRole('button', { name: 'Exclude', exact: true }).press('Enter');
+        await chooser.fill('Europe');
+        await chooser.press('Enter');
         await expect(chooser).toBeFocused();
+        await expect(dialog.getByRole('button', { name: 'Remove Exclude Europe' })).toBeVisible();
         const { violations } = await new AxeBuilder({ page }).include('.ski-location-fields')
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(violations).toEqual([]);
@@ -1801,7 +1871,7 @@ test('shares the visible map without changing the searched area', { tag: '@ski-w
     // WebKit does not support Playwright's clipboard-write permission.
     if (!stubClipboard) await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, { label: 'Europe' }, 'Exclude');
+    await addLocationFilter(page, 'Europe', 'Exclude');
     await renderer.evaluate(map => { map.jumpTo({ center: [-111.64, 40.6], zoom: 10 }); });
     await searchArea(page).click();
     await expect(result(page, 'Alta Ski Area')).toBeVisible();
@@ -1882,7 +1952,7 @@ test('fits changes made in the phone table after the real map viewport returns',
     await selectView(page, 'Compare');
     await expect(page.getByTestId('ski-status-map')).toBeHidden();
     await renderer.evaluate(map => { map.resize(); });
-    await addLocationFilter(page, 'region:CA:BC');
+    await addLocationFilter(page, 'British Columbia');
     await page.getByRole('button', { name: 'Map', exact: true }).click();
     const edges = ['mount-washington-alpine-resort', 'fernie-alpine-resort'].map(resortPoint);
     await expect.poll(() => renderer.evaluate((map, points) => {
@@ -1899,7 +1969,7 @@ test('centers the resort selected while the background style is being retried', 
     await prepare(page, null);
     const renderer = await captureMap(page, { state: 'degraded' });
     expect(await renderer.evaluate(map => map.getProjection().type)).toBe('globe');
-    await addLocationFilter(page, 'region:US:WA');
+    await addLocationFilter(page, 'Washington');
     let release = () => {};
     const waiting = new Promise<void>(resolve => { release = resolve; });
     let requested = false;
@@ -1912,7 +1982,7 @@ test('centers the resort selected while the background style is being retried', 
         await page.getByRole('button', { name: 'Retry background' }).click();
         await expect.poll(() => requested).toBe(true);
         await page.getByRole('button', { name: 'Remove Include Washington', exact: true }).click();
-        await addLocationFilter(page, 'region:US:UT');
+        await addLocationFilter(page, 'Utah');
         await page.getByRole('button', { name: 'Alta Ski Area', exact: true }).click();
         await expect(page.getByRole('heading', { name: 'Alta Ski Area', exact: true })).toBeVisible();
     } finally {
@@ -2226,7 +2296,7 @@ test.describe('ski-status on touch screens', () => {
 test('selects the closest ski area where two markers overlap', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
-    await addLocationFilter(page, 'region:US:UT');
+    await addLocationFilter(page, 'Utah');
     await page.getByRole('button', { name: 'Alta Ski Area', exact: true }).click();
     const altaDetails = page.getByRole('region', { name: 'Alta Ski Area', exact: true });
     await expect(altaDetails).toBeVisible();
@@ -2453,7 +2523,7 @@ test('opens a full-width comparison and preserves the map, sort, filters, and se
     await prepare(page);
     const renderer = await captureMap(page);
     const map = page.getByRole('region', { name: 'Map of ski areas' });
-    await addLocationFilter(page, 'region:US:UT');
+    await addLocationFilter(page, 'Utah');
     await results(page).getByRole('combobox', { name: 'Sort results' }).selectOption('verticalFt');
     await result(page, 'Alta Ski Area').click();
     await expect(resort(page, 'Alta Ski Area')).toBeVisible();

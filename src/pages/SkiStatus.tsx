@@ -26,7 +26,7 @@ import { SkiPassIcon } from '../features/ski-status/SkiPassIcon';
 import { SkiProjectInfo } from '../features/ski-status/SkiProjectInfo';
 import { SkiShareButton } from '../features/ski-status/SkiShareButton';
 import type { SkiDrivingRequest, SkiTerrainRequest } from '../features/ski-status/SkiStatusMap';
-import { readSkiFilters, skiLocationActions, skiLocationLabels, skiLocationModes, skiLocationParams,
+import { readSkiFilters, removeSkiExclusions, skiLocationActions, skiLocationLabels, skiLocationModes, skiLocationParams,
     toggleSkiPassFilter, updateSavedSkiExclusions, writeSkiLocations, writeSkiPassProduct, type SkiStatusFilter } from '../features/ski-status/skiFilters';
 import { matchesSkiLocations, type SkiLocationFilters } from '../features/ski-status/skiGeography';
 import { readSkiMapArea, readSkiMapCamera } from '../features/ski-status/skiMapArea';
@@ -43,11 +43,12 @@ import { moduleLoader } from '../navigation/moduleLoader';
 import { staticPageMetadata } from '../utils/pageMetadata';
 import { SITE_URL } from '../utils/siteMetadata';
 import '../features/ski-status/skiStatus.css';
+import '../features/ski-status/skiFilters.css';
 
 const SkiStatusMap = lazy(moduleLoader(() => import('../features/ski-status/SkiStatusMap')));
 const SkiDrivingDetails = lazy(() => import('../features/ski-status/SkiDrivingDetails'));
 const areaById = new Map(skiAreas.map(area => [area.id, area]));
-const clearable = ['q', ...Object.values(skiLocationParams), 'pass', 'product', 'skiDate', 'homeArea', 'skiing', 'night', 'inView', 'mapArea', 'seasonMonth'];
+const filterKeys = [...Object.values(skiLocationParams), 'pass', 'product', 'skiDate', 'homeArea', 'skiing', 'night', 'seasonMonth'];
 
 function MapMessage({ failed = false }: { failed?: boolean }) {
     return <div className="grid h-full place-items-center p-5 text-center text-sm text-slate-300" role={failed ? 'alert' : 'status'}>
@@ -192,6 +193,14 @@ export default function SkiStatus() {
     const allResortsButton = useRef<HTMLButtonElement>(null);
     const filterButton = useRef<HTMLButtonElement>(null);
     const filterDialog = useRef<HTMLDialogElement>(null);
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    // Keep other locations discoverable while their peers are selected.
+    const locationCandidates = useMemo(() => {
+        if (!filtersOpen || (!locations.include.length && !locations.exclude.length)) return candidates;
+        const areas = filterSkiAreas(skiAreas, { ...discoveryFilters, locations: undefined, ...passSelection });
+        const eligible = catalogLookup ? areas : areas.filter(area => matchesStatus(status, statuses.get(area.id) ?? 'unknown'));
+        return searchedArea ? filterSkiAreasInMapArea(eligible, searchedArea) : eligible;
+    }, [filtersOpen, locations, candidates, discoveryFilters, passSelection, catalogLookup, status, statuses, searchedArea]);
     const columnsDialog = useRef<HTMLDialogElement>(null);
     const sourceControl = useRef<HTMLElement | null>(null);
     const nextFocus = useRef<'details' | 'opener' | 'map' | 'results' | undefined>(undefined);
@@ -424,12 +433,23 @@ export default function SkiStatus() {
         });
     }
 
-    function clearFilters() {
-        filterButton.current?.focus();
-        setExclusions([]);
+    function clearFilters(scope: 'dialog' | 'all') {
+        if (scope === 'all') {
+            filterButton.current?.focus();
+            setExclusions([]);
+        } else if (locations.exclude.length) {
+            setExclusions((saved: unknown) => removeSkiExclusions(saved, locations.exclude));
+        }
         updateSkiParams(params => {
-            for (const key of clearable) params.delete(key);
-            if (status !== 'today') params.set('status', 'all');
+            for (const key of filterKeys) params.delete(key);
+            if (scope === 'dialog') {
+                params.set('status', 'all');
+                // A shared link can hide exclusions that are still saved on this device.
+                writeSkiLocations(params, 'exclude', []);
+            } else {
+                for (const key of ['q', 'inView', 'mapArea']) params.delete(key);
+                if (status !== 'today') params.set('status', 'all');
+            }
         });
     }
 
@@ -516,7 +536,7 @@ export default function SkiStatus() {
                     <SkiIconButton ref={filterButton} icon="filter" label="Filters" showLabel className="ski-filter-button" count={additionalFilters}
                         aria-haspopup="dialog" aria-controls="ski-filters" data-active={additionalFilters > 0 || undefined}
                         aria-description={additionalFilters > 0 ? `${additionalFilters} additional ${additionalFilters === 1 ? 'filter' : 'filters'} active` : undefined}
-                        onClick={() => filterDialog.current?.showModal()} />
+                        onClick={() => setFiltersOpen(true)} />
                 </div>
                 <div className="ski-pass-shortcuts" role="group" aria-label="Pass filters" aria-describedby="ski-pass-shortcuts-help">
                     <span className="ski-pass-caption" aria-hidden="true">Passes</span>
@@ -564,7 +584,7 @@ export default function SkiStatus() {
                             </button>)}
                         </div>}
                         {(chips.length > 0 || passes.length > 0) &&
-                            <button type="button" className="ski-clear-filters" aria-label="Clear filters" onClick={clearFilters}>
+                            <button type="button" className="ski-clear-filters" aria-label="Clear filters" onClick={() => clearFilters('all')}>
                                 Clear<span> filters</span>
                             </button>}
                     </div>
@@ -680,8 +700,11 @@ export default function SkiStatus() {
                     </details>} />
             </aside>}
         </div>
-        <SkiFilterDialog dialog={filterDialog} filters={filters} resultCount={displayed.length} units={units}
+        <SkiFilterDialog dialog={filterDialog} open={filtersOpen} filters={filters} locationCandidates={locationCandidates}
+            resultCount={displayed.length} units={units}
+            canReset={additionalFilters > 0 || passes.length > 0 || status === 'today'} onReset={() => clearFilters('dialog')}
             onClose={() => {
+                setFiltersOpen(false);
                 if (document.activeElement === document.body || filterDialog.current?.contains(document.activeElement)) {
                     filterButton.current?.focus({ preventScroll: true });
                 }

@@ -28,9 +28,12 @@ For one unverified partner, follow its pass link. For several, remove the produc
 
 - Search by name, alternative name, town, state, province, country, or skiing type. Select **Clear search** to remove the search text.
 - Select one or more pass buttons. An area matches if any selected pass gives included access. **Results** lists the matching passes if you select more than one. Select an active pass again to remove it. Pass filters keep the map at its current position and zoom. Select **Fit results** to zoom to the matches.
-- Open **Filters**. Choose a continent, country, state, or province. Select **Include** or **Exclude**. Include California and Japan to see ski areas in either place. Exclude Europe to hide its areas. An exclusion takes priority over an inclusion.
-- Remove a location from the dialog or the header. The browser saves each exclusion you add or remove. A shared link applies its own list during that visit. Edits from a shared view save only the places you change.
-- Check **Filters** for the number of active filters. Select **Show results** to close the dialog. On a phone, this opens **Results** from the map.
+- Open **Filters**. Browse **Continents**, **Countries**, or **States & provinces**. You can also search all three groups by name or code. For example, **CA** finds Canada and California.
+- Select **Include**, then select one or more places. An area can match any included place. Select **Exclude** to hide areas in a place. Exclusions take priority.
+- Each location count uses your other filters, search, and map area. The **Show results** button gives the total after location filters. It counts each ski area once.
+- Select a location again to remove it. You can also use the × beside its name. The browser saves exclusions. A shared link uses its own list for that visit. Only changes to those places affect your saved list.
+- From the location search, press Down Arrow to move to the list. Use the arrow keys to move between places. Press Space or Enter to select a place. Press Escape in the search field to clear its text.
+- Changes take effect immediately. **Reset filters** clears the choices in the dialog. It keeps your resort search, map area, and units. Select **Show results** to close the dialog. On a phone, this opens **Results** from the map.
 - Select **Indy discounts** for Alpine Allied discounts and the North Cascade Heli offer. Remove other active filters from the header.
 - Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family.
   A blank date uses the local date at each area.

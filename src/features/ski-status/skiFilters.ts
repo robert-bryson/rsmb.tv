@@ -38,6 +38,10 @@ export function updateSavedSkiExclusions(saved: unknown, place: string, exclude:
     return exclude ? readSkiLocations([...places, place]) : places.filter(value => value !== place);
 }
 
+export function removeSkiExclusions(saved: unknown, places: readonly string[]) {
+    return readSkiLocations(saved).filter(value => !places.includes(value));
+}
+
 export function writeSkiLocations(params: URLSearchParams, mode: keyof SkiLocationFilters, places: readonly string[]) {
     const key = skiLocationParams[mode];
     params.delete(key);
