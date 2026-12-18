@@ -1,9 +1,11 @@
+import { lazy, Suspense } from 'react';
+import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { formatArea, formatSnowDepth, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
 import type { Conditions } from './conditions';
 import { seasonCalendar, seasonViewDate } from './seasons';
-import { SkiSeasonChart } from './SkiSeasonChart';
 
+const SkiSeasonChart = lazy(() => import('./SkiSeasonChart'));
 const sourceClass = 'ski-season-source';
 
 function DateValue({ date }: { date?: string }) {
@@ -14,7 +16,11 @@ export function SkiSeasonDetails({ area, units, conditions }: { area: SkiArea; u
     const actual = seasonCalendar.byArea.get(area.id)?.actual ?? [];
 
     return <section aria-label="Season dates" className="border-t border-zinc-800 py-2 text-sm">
-        <SkiSeasonChart area={area} date={seasonViewDate(area, conditions?.now)} units={units} conditions={conditions} />
+        <ErrorBoundary fallback={<p role="alert">The season chart is unavailable.</p>}>
+            <Suspense fallback={<p role="status">Loading season and snowfall…</p>}>
+                <SkiSeasonChart area={area} date={seasonViewDate(area, conditions?.now)} units={units} conditions={conditions} />
+            </Suspense>
+        </ErrorBoundary>
         {actual.length > 0 && <details className="py-1">
             <summary className="min-h-10 cursor-pointer py-2.5 text-zinc-200 hover:text-cyan-300">Opening and closing history</summary>
             <div className="overflow-x-auto">

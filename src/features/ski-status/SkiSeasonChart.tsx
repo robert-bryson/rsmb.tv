@@ -2,11 +2,10 @@ import { useId, useState } from 'react';
 import { formatSeasonLength, formatSnowDepth, snowDepthValue, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
 import type { Conditions } from './conditions';
-import { skiSnowHistory } from './resortDetailsData';
+import { skiSnowHistory, type SnowProfile } from './snowHistory';
 import { includesSeasonMonth, seasonMonths, skiSeasonOutlook } from './seasons';
 
 type Outlook = ReturnType<typeof skiSeasonOutlook>;
-type SnowProfile = NonNullable<ReturnType<typeof skiSnowHistory.get>>;
 type SnowSource = { source: string; label: string; period?: string; location?: string };
 type Citation = SnowSource & { measure: string };
 type SnowMonth = {
@@ -207,7 +206,7 @@ function SnowSources({ citations }: { citations: Citation[] }) {
     </details>;
 }
 
-export function SkiSeasonChart({ area, date, units, conditions }: { area: SkiArea; date: string; units: SkiUnits; conditions?: Conditions }) {
+export default function SkiSeasonChart({ area, date, units, conditions }: { area: SkiArea; date: string; units: SkiUnits; conditions?: Conditions }) {
     const { season, opening, closing, note, historical, typical } = skiSeasonOutlook(area, date, conditions);
     const { snowfall, depth } = skiSnowHistory.get(area.id) ?? {};
     const showBoundaries = [opening, closing].some(boundary => boundary && boundary.basis !== 'Estimated');

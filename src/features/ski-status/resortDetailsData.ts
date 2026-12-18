@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import linksData from '../../../projects/ski-status/data/resort-links.json';
 import runtimeIcons from '../../../projects/ski-status/data/runtime-icons.json';
-import snowData from '../../../projects/ski-status/data/snow-history.json';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../../shared/skiAssets';
 import { formatSkiLocation } from './skiGeography';
 import { skiAreas, type SkiArea, type Skiing } from './catalog';
@@ -9,26 +8,6 @@ import { httpsUrl, skiId } from './schemas';
 import type { SkiArchiveResort } from './useSkiArchive';
 
 const label = z.string().trim().min(1);
-const month = z.string().regex(/^(?:[1-9]|1[0-2])$/);
-const centimetres = z.number().nonnegative();
-const monthlyValues = z.record(month, centimetres).refine(values => Object.keys(values).length > 0, 'Add a monthly measurement');
-const snowSource = {
-    label, source: httpsUrl, period: label.optional(), location: label.optional(),
-};
-const snowfall = z.strictObject({
-    ...snowSource, annualCm: centimetres.optional(),
-    annualSource: z.union([httpsUrl, z.strictObject(snowSource)]).optional(),
-    monthlyCm: monthlyValues.optional(),
-}).refine(record => record.annualCm !== undefined || record.monthlyCm, 'Add a snowfall measurement')
-    .refine(record => !record.annualSource || record.annualCm !== undefined, 'Annual source requires annual snowfall');
-const depth = z.strictObject({
-    ...snowSource, kind: z.enum(['base', 'survey', 'station', 'monthly-peak']), monthlyCm: monthlyValues,
-    monthlySources: z.record(month, httpsUrl).optional(),
-}).refine(record => Object.keys(record.monthlySources ?? {}).every(month => Object.hasOwn(record.monthlyCm, month)),
-    'Monthly depth source requires a measurement');
-const snowProfiles = z.record(skiId, z.strictObject({ snowfall: snowfall.optional(), depth: depth.optional() })
-    .refine(record => record.snowfall || record.depth, 'Add a snow record'));
-
 const googleMapsUrl = httpsUrl.refine(value => {
     if (!URL.canParse(value)) return false;
     const { origin, pathname } = new URL(value);
@@ -50,14 +29,13 @@ const serviceIconIds = ['google-maps', 'wikipedia'];
 const iconAssets = Object.fromEntries(Object.entries(runtimeIcons).filter(([file]) => file.startsWith('resort-icons/'))
     .map(([file, checksum]) => [file, skiAssetUrl(skiRuntimeIconFile(file, checksum))]));
 
-export function readResortDetails(snowInput: unknown, linksInput: unknown, areas: readonly { id: string }[],
+export function readResortDetails(linksInput: unknown, areas: readonly { id: string }[],
     assets: Readonly<Record<string, string>>) {
     const areaIds = new Set(areas.map(area => area.id));
-    const history = new Map(Object.entries(snowProfiles.parse(snowInput)));
     const { wikipediaTitles, googleMaps, iconSources } = resortLinks.parse(linksInput);
     const articles = new Map(Object.entries(wikipediaTitles));
     const mapDestinations = new Map(Object.entries(googleMaps));
-    for (const id of [...history.keys(), ...articles.keys(), ...mapDestinations.keys()]) {
+    for (const id of [...articles.keys(), ...mapDestinations.keys()]) {
         if (!areaIds.has(id)) throw new Error(`Resort details have no ski area ${id}`);
     }
 
@@ -75,11 +53,10 @@ export function readResortDetails(snowInput: unknown, linksInput: unknown, areas
     for (const id of serviceIconIds) {
         if (!icons.has(id)) throw new Error(`Missing link icon ${id}`);
     }
-    return { history, articles, mapDestinations, icons };
+    return { articles, mapDestinations, icons };
 }
 
-const { history, articles, mapDestinations, icons } = readResortDetails(snowData, linksData, skiAreas, iconAssets);
-export const skiSnowHistory: ReadonlyMap<string, z.infer<typeof snowProfiles>[string]> = history;
+const { articles, mapDestinations, icons } = readResortDetails(linksData, skiAreas, iconAssets);
 
 export function skiResortIcon(id: string) {
     return icons.get(id);

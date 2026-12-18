@@ -582,6 +582,16 @@ If the trip media path is unavailable, start Vite directly for ski-status.
 npx vite --host 127.0.0.1
 ```
 
+Check the production files after a change to the catalog or the season chart.
+
+```bash
+npx vitest run scripts/__tests__/productionBuild.test.ts
+```
+
+The test checks each JavaScript file against the 1,400 kB limit after minification.
+The ski page loads the catalog on entry. Resort details and the data panel load snow history on demand.
+Keep snow history out of modules that the map or results list imports at startup.
+
 Run the project tests with V8 coverage. Use the same test filters and source paths for each comparison.
 
 ```bash

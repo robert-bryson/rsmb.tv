@@ -2,10 +2,8 @@
 import { SourceMap } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
-import { build, type InlineConfig } from 'vite';
-import { afterEach, expect, it, vi } from 'vitest';
-
-afterEach(() => vi.unstubAllEnvs());
+import { build, createLogger, createServer, type InlineConfig, type Rolldown } from 'vite';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 async function checkedBuild(config: InlineConfig) {
     const warnings: unknown[] = [];
@@ -42,32 +40,100 @@ it('rejects actual source-map diagnostics, including their pluginCode field', as
     })).rejects.toThrow(/SOURCEMAP_BROKEN/);
 });
 
-it('keeps the WebGL build within budget and maps production errors to the original source', async () => {
-    vi.stubEnv('NODE_ENV', 'production');
-    const result = await checkedBuild({ mode: 'trip-test' });
-    if (Array.isArray(result) || !('output' in result)) throw new Error('Expected one application bundle');
-    const chunks = result.output.filter(item => item.type === 'chunk');
-    const flights = chunks.find(chunk => chunk.name === 'FlightsMap');
-    expect(flights).toBeDefined();
-    expect(Buffer.byteLength(flights!.code, 'utf8')).toBeLessThan(1_400_000);
-    expect(gzipSync(flights!.code, { level: 6 }).length).toBeLessThan(400_000);
-    expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /three\.(webgpu|tsl)\.js$/.test(id))).toEqual([]);
-    expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /\/(?:Trackball|Fly)Controls\.js$/.test(id))).toEqual([]);
+it('maps generated utilities to the Tailwind and site stylesheets in development', async () => {
+    const logger = createLogger('silent');
+    const warn = vi.spyOn(logger, 'warn');
+    const server = await createServer({
+        mode: 'test',
+        customLogger: logger,
+        server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+        expect(warn.mock.calls.map(([message]) => message)).not.toContainEqual(expect.stringContaining('css.devSourcemap'));
+        const result = await server.transformRequest('/src/index.css');
+        const encoded = result?.code.match(/sourceMappingURL=data:application\/json;base64,([\w+/=]+)/)?.[1];
+        if (!encoded) throw new Error('Missing inline CSS source map');
+        const { sources } = JSON.parse(Buffer.from(encoded, 'base64').toString('utf8'));
+        expect(sources).toContainEqual(expect.stringMatching(/tailwindcss[/\\]index\.css$/));
+        expect(sources).toContainEqual(expect.stringMatching(/src[/\\]index\.css$/));
+    } finally {
+        warn.mockRestore();
+        await server.close();
+    }
+});
 
-    // globe.gl currently exposes only the WebGL renderer. An upstream change requires adapter review.
-    const globeSource = fs.readFileSync('node_modules/globe.gl/dist/globe.gl.mjs', 'utf8');
-    expect(globeSource).not.toContain('useWebGPU');
-    expect(globeSource).toMatch(/controlType:\s*'orbit'/);
-    expect(globeSource.match(/controlType:/g)).toHaveLength(1);
-    const message = 'Route request timed out. Please try again.';
-    const route = chunks.find(chunk => chunk.code.includes(message));
-    expect(route).toBeDefined();
-    const mapAsset = result.output.find(item => item.type === 'asset' && item.fileName === `${route!.fileName}.map`);
-    if (!mapAsset || mapAsset.type !== 'asset') throw new Error('Missing production source map');
-    const offset = route!.code.indexOf(message);
-    const prefix = route!.code.slice(0, offset);
-    const entry = new SourceMap(JSON.parse(String(mapAsset.source))).findEntry(prefix.split('\n').length - 1, offset - prefix.lastIndexOf('\n') - 1);
-    expect(entry.originalSource).toMatch(/useTripRoute\.ts$/);
-    const original = fs.readFileSync('src/features/trips/useTripRoute.ts', 'utf8').split('\n')[entry.originalLine];
-    expect(original).toContain(message);
-}, 30_000);
+function staticModules(chunks: Rolldown.OutputChunk[], entry: string) {
+    const root = chunks.find(chunk => chunk.name === entry);
+    if (!root) throw new Error(`Missing entry ${entry}`);
+    const files = new Set([root.fileName]);
+    const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
+    const modules: string[] = [];
+    for (const file of files) {
+        const chunk = byFile.get(file);
+        if (!chunk) throw new Error(`Missing chunk ${file}`);
+        modules.push(...chunk.moduleIds);
+        for (const dependency of chunk.imports) files.add(dependency);
+    }
+    return modules;
+}
+
+describe('production bundle', () => {
+    let bundle: Rolldown.RolldownOutput;
+    let chunks: Rolldown.OutputChunk[];
+
+    beforeAll(async () => {
+        vi.stubEnv('NODE_ENV', 'production');
+        const result = await checkedBuild({ mode: 'trip-test' });
+        if (Array.isArray(result) || !('output' in result)) throw new Error('Expected one application bundle');
+        bundle = result;
+        chunks = bundle.output.filter(item => item.type === 'chunk');
+    }, 30_000);
+    afterAll(() => vi.unstubAllEnvs());
+
+    it('keeps each minified JavaScript chunk below the 1,400 kB warning threshold', () => {
+        for (const chunk of chunks) {
+            expect(Buffer.byteLength(chunk.code), chunk.fileName).toBeLessThan(1_400_000);
+        }
+    });
+
+    it('loads the catalog with ski-status and defers snow history until it is needed', () => {
+        const catalog = expect.stringMatching(/\/ski-status\/data\/areas\.json$/);
+        const history = expect.stringMatching(/\/ski-status\/data\/snow-history\.json$/);
+        expect(staticModules(chunks, 'index')).not.toContainEqual(catalog);
+        const ski = staticModules(chunks, 'SkiStatus');
+        expect(ski).toContainEqual(catalog);
+        expect(ski).not.toContainEqual(history);
+        expect(staticModules(chunks, 'SkiSeasonChart')).toContainEqual(history);
+        expect(staticModules(chunks, 'SkiDataStatus')).toContainEqual(history);
+    });
+
+    it('keeps the WebGL build within its gzip budget and excludes unused renderers and controls', () => {
+        const flights = chunks.find(chunk => chunk.name === 'FlightsMap');
+        expect(flights).toBeDefined();
+        expect(gzipSync(flights!.code, { level: 6 }).length).toBeLessThan(400_000);
+        expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /three\.(webgpu|tsl)\.js$/.test(id))).toEqual([]);
+        expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /\/(?:Trackball|Fly)Controls\.js$/.test(id))).toEqual([]);
+
+        // globe.gl currently exposes only the WebGL renderer. An upstream change requires adapter review.
+        const globeSource = fs.readFileSync('node_modules/globe.gl/dist/globe.gl.mjs', 'utf8');
+        expect(globeSource).not.toContain('useWebGPU');
+        expect(globeSource).toMatch(/controlType:\s*'orbit'/);
+        expect(globeSource.match(/controlType:/g)).toHaveLength(1);
+    });
+
+    it('maps production errors to the original source', () => {
+        const message = 'Route request timed out. Please try again.';
+        const route = chunks.find(chunk => chunk.code.includes(message));
+        expect(route).toBeDefined();
+        const mapAsset = bundle.output.find(item => item.type === 'asset' && item.fileName === `${route!.fileName}.map`);
+        if (!mapAsset || mapAsset.type !== 'asset') throw new Error('Missing production source map');
+        const offset = route!.code.indexOf(message);
+        const prefix = route!.code.slice(0, offset);
+        const entry = new SourceMap(JSON.parse(String(mapAsset.source))).findEntry(prefix.split('\n').length - 1, offset - prefix.lastIndexOf('\n') - 1);
+        if (!('originalSource' in entry)) throw new Error('No source location for the route timeout');
+        expect(entry.originalSource).toMatch(/useTripRoute\.ts$/);
+        const original = fs.readFileSync('src/features/trips/useTripRoute.ts', 'utf8').split('\n')[entry.originalLine];
+        expect(original).toContain(message);
+    });
+});

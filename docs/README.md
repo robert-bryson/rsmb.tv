@@ -61,6 +61,7 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-18 | [Ski-status bundle sizes and Vite source maps](reviews/2026-12-18-ski-status-bundle.md) |
 | 2026-12-18 | [Ski-status season chart, lift reports and imagery review](reviews/2026-12-18-ski-status-season-and-map-review.md) |
 | 2026-12-18 | [Ski-status map views, transitions and product plan](reviews/2026-12-18-ski-status-map-views.md) |
 | 2026-12-18 | [Ski-status aerial photography and winter satellite imagery](reviews/2026-12-18-ski-status-resort-imagery.md) |

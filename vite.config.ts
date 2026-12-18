@@ -5,7 +5,7 @@ import mdx from '@mdx-js/rollup'
 import rehypeShiki from '@shikijs/rehype'
 import remarkFrontmatter from 'remark-frontmatter'
 import { remarkTripChapters } from './scripts/remark-trip-chapters.ts'
-import tailwindcss from '@tailwindcss/vite'
+import { tailwindWithSourceMaps } from './scripts/tailwind-source-maps.ts'
 import { tripContentPlugin } from './scripts/trip-content-plugin.ts'
 import { globeWebglPlugin } from './scripts/globe-webgl-plugin.ts'
 import { publicAssetsPlugin } from './scripts/public-assets-plugin.ts'
@@ -63,15 +63,16 @@ export default defineConfig(({ mode, command }) => {
     skiVisitorDataPlugin(),
     skiDrivingDataPlugin(),
     skiDrivingDevPlugin(skiDrivingMode === '1', process.env.UDOT_API_KEY ?? localEnv.UDOT_API_KEY),
-    tailwindcss(),
+    tailwindWithSourceMaps(),
   ],
   assetsInclude: ['**/*.glb'],
   optimizeDeps: {
     exclude: ['maplibre-gl'],
   },
+  dev: {
+    sourcemap: { css: true },
+  },
   css: {
-    // Tailwind 4.3 reads this option when generating CSS source maps.
-    devSourcemap: true,
     transformer: 'lightningcss',
   },
   server: {
@@ -84,7 +85,10 @@ export default defineConfig(({ mode, command }) => {
     copyPublicDir: mode !== 'trip-test',
     sourcemap: 'hidden',
     chunkSizeWarningLimit: 1400,
-
+    rolldownOptions: {
+      // Cache the catalog separately. Only the ski route imports this entry.
+      input: { index: 'index.html', 'ski-catalog': 'src/features/ski-status/catalog.ts' },
+    },
   },
   test: {
     globals: true,
