@@ -30,6 +30,16 @@ The other findings concern engineering judgment, accessibility and test coverage
    The [catalog tests](../../src/test/resortImagery.test.ts) reject invalid identifiers, coordinates and cloud percentages.
 7. **Documentation.** The [imagery study](2026-12-18-ski-status-resort-imagery.md) combined instructions and used “orthophoto” before its definition.
    The revised study separates the steps and keeps the measurements. The guide now includes the imagery tests in its coverage command.
+8. **Inconsistent matching.** The exact name path bypassed a check for duplicate lift names.
+   The [matcher](../../src/features/ski-status/mountainStatus.ts) checks the full list before it accepts a unique lift name.
+   It keeps separate numbers when the map identifies two lifts with the same base name.
+9. **Observation history.** Expiration removed useful evidence from a trail popup.
+   [The bulletin check](../../src/features/ski-status/conditions.ts) keeps the original timestamp separate from the decision to show motion.
+10. **Search results.** The search index could offer “Monthly snow history is unavailable .” as a project description.
+    [Search](../../src/content/siteSearch.ts) now recognizes spaces before punctuation and closing parentheses in extracted interface text.
+    [Tests](../../src/test/siteSearch.test.ts) also check that an article can still contain the word “unavailable”.
+11. **Map credits.** The [basemap rules](../carto-basemaps.md#styles-and-attribution) require visible CARTO and OpenStreetMap credits.
+    The [map](../../src/features/ski-status/SkiStatusMap.tsx) now shows both with the image credit when it draws labels over photography.
 
 ## Spec
 
@@ -59,6 +69,11 @@ The chart meets those requirements. The remaining checks use the published [moun
    MapLibre can finish a series of HTTP 404 responses without a final error or idle event.
    [The layer check](../../src/features/ski-status/skiMapOverlays.ts) looks for drawable tiles and stops polling after 15 seconds.
    It keeps usable tiles during a partial failure. A retry retains the selected date.
+6. **Medium · Scheduled lifts.** “If the operator lists a scheduled lift by name, the matching lift can move.”
+   An undated closure from a second resort could suppress a current schedule on the same network.
+   A current report now takes priority over an old or undated report.
+   At equal freshness, a closure wins over a hold, a schedule or an opening.
+   Only **All resorts** illustrates schedules. A current resort closure stops all motion.
 
 ### Season chart checks
 
@@ -68,6 +83,8 @@ The chart meets those requirements. The remaining checks use the published [moun
   Valle Nevado now uses `America/Santiago`. The previous time zone could advance the date one hour early in July.
 - The [component tests](../../src/test/skiStatusComponents.test.tsx) cover February 29, zero readings, missing readings and a manual selection during a refresh.
   At 320 pixels, the browser tests verify July 16 at Coronet Peak and the December 1 cutoff while UTC is still in November.
+- The chart could skip a month with both measurements when one was zero. It now treats zero as a reading.
+  Its accessible description also gives the local date shown by the marker.
 
 ### Verification
 
@@ -82,14 +99,19 @@ The initial run included 956 tests in 55 files. The final run included 985 tests
 | Statements | 9,307 / 11,354 (81.97%) | 9,479 / 11,531 (82.20%) |
 
 - `npm test` passed 4,617 Vitest tests and 48 Python tests.
+- A separate check covered `mountainStatus.ts`, `SkiMountainMotion.tsx`, `useMountainView.ts` and `SkiSeasonChart.tsx`.
+  The six test files grew from 102 to 120 tests.
+  Line coverage rose from 399/403 (99.00%) to 409/409 (100%). Branch coverage rose from 454/483 (93.99%) to 466/484 (96.28%).
 - The full ski-status Chromium suite passed 133 tests. The WebKit selection passed 31 tests.
   Both updated imagery cases also passed a separate Chromium run.
+  A final selection of 19 scenarios passed in both Chromium and WebKit. The selections overlap.
 - The coverage totals include [SkiStatusMap](../../src/features/ski-status/SkiStatusMap.tsx). Only the browser tests exercise that component.
   V8 unit coverage excludes execution in Playwright.
 - TypeScript, ESLint and the Vite production build passed. Vite warned about the deprecated `css.devSourcemap` option.
   The ski page bundle measured 2,141.57 kB after minification. The build warning threshold is 1,400 kB.
   With gzip, the first build measured 450.98 kB. The verification build measured 450.97 kB.
+  The [earlier mountain review](2026-12-18-ski-status-mountain-review.md) recorded both warnings and a 2,140 kB bundle.
 - Provider tests used intercepted responses and a test key. The checks did not verify production credentials or hosted service availability.
   The [imagery study](2026-12-18-ski-status-resort-imagery.md#implementation-and-limits) records separate provider observations.
 
-**Standards** had seven findings, led by excessive animation work. **Spec** had five, led by inconsistent closures and conflicting lift reports.
+**Standards** had 11 findings, led by excessive animation work. **Spec** had six, led by inconsistent closures across shared terrain.
