@@ -1066,6 +1066,18 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     .ski-fit-button[data-ski-hint]:focus-visible::after { display: block; }
 }
 
+@container (max-width: 28rem) {
+    .ski-map-utilities:has(.ski-fit-button) .ski-mountain-modes {
+        position: absolute;
+        top: calc(var(--ski-target) + 0.35rem);
+        right: 0;
+        border: 0;
+        border-radius: var(--ski-radius);
+        background: var(--ski-panel);
+        box-shadow: var(--ski-panel-shadow);
+    }
+}
+
 @container (max-height: 11rem) {
     .ski-map-status-key { display: none; }
     .ski-layer-panel {

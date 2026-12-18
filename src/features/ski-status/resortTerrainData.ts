@@ -5,8 +5,26 @@ import type { SkiArea } from './catalog';
 export const skiTerrainArchiveUrl = skiAssetUrl(skiTerrainFile(manifest.archiveSha256));
 export const resortTerrainMinZoom = manifest.minZoom;
 export const resortDetailMinZoom = manifest.detailMinZoom;
+export const mountainZoomTransition = 1.5;
+export const resortPreviewMinZoom = resortDetailMinZoom - mountainZoomTransition;
 export const resortStationMinZoom = manifest.stationMinZoom;
 const groupsByArea = new Map(Object.entries(manifest.groupsByArea));
+const areasByGroup = new Map<number, string[]>();
+for (const [id, groups] of groupsByArea) {
+    for (const group of groups) {
+        const ids = areasByGroup.get(group) ?? [];
+        ids.push(id);
+        areasByGroup.set(group, ids);
+    }
+}
+
+export function terrainAreaIds(group: number): readonly string[] {
+    return areasByGroup.get(group) ?? [];
+}
+
+export function areaTerrainGroups(id: string): readonly number[] {
+    return groupsByArea.get(id) ?? [];
+}
 
 export type TerrainConvention = 'default' | 'europe' | 'japan';
 
@@ -18,7 +36,7 @@ export const terrainColors = {
 export const mountainColors = { ...terrainColors, blue: '#60b7ff', easy: '#61f6a3', advanced: '#101926', lift: '#ffd46a', closed: '#9da7b0' };
 
 export function resortTerrainGroups(areas: readonly SkiArea[]) {
-    return [...new Set(areas.flatMap(area => groupsByArea.get(area.id) ?? []))];
+    return [...new Set(areas.flatMap(area => areaTerrainGroups(area.id)))];
 }
 
 export function runPalette(convention: string, colors = terrainColors) {

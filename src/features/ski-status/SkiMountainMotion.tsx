@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react';
-import type { Map as MapLibreMap } from '../../maps/maplibre';
+import type { Map as MapLibreMap, MapSourceDataEvent } from '../../maps/maplibre';
 import { clipSegment } from '../../maps/screenGeometry';
 import { projectTrack, skierColor, trackPosition, type Track } from './mountainMotion';
 import type { MountainLift } from './mountainNetwork';
@@ -87,20 +87,28 @@ function skier(ctx: Context, track: Track, distance: number, color: string, carv
     disc(ctx, x, y, 3, color);
 }
 
+export type MotionKey = 'illustrative' | 'reported' | 'zoom';
+
 function scene(map: MapLibreMap, paths: Props['paths'], runsVisible: boolean, width: number, height: number) {
     const small = compactMountain(width, height);
     const tilted = map.getPitch() > 0;
     const detail = map.getZoom() >= resortDetailMinZoom;
     const source = detail ? resortTerrainSource : overviewSource;
-    if (!map.getSource(source) || !map.isSourceLoaded(source)) return [];
+    if (!map.getSource(source) || !map.isSourceLoaded(source)) return;
     const project = mountainProjector(map);
     const trackFor = (path: [number, number][]) => projectTrack(path, project, tilted);
     const screen = { left: 0, top: 0, right: width, bottom: height };
-    const visible = ({ track }: { track: Track }) => track.length > (small ? 32 : 46)
-        && track.vertices.some((p, i, vertices) => {
+    let tooShort = false;
+    const visible = ({ track }: { track: Track }) => {
+        const inView = track.vertices.some((p, i, vertices) => {
             const q = vertices[i - 1];
             return q && !p.covered && !q.covered && clipSegment(p, q, screen);
         });
+        if (!inView) return false;
+        if (track.length > (small ? 32 : 46)) return true;
+        tooShort = true;
+        return false;
+    };
     const lifts = paths.lifts.map((lift, index) => ({ track: trackFor(lift.path), lift, index }))
         .filter(visible).sort((a, b) => b.track.length - a.track.length).slice(0, small ? 6 : 14);
     // Pick one of each difficulty color before repeating a color.
@@ -111,10 +119,12 @@ function scene(map: MapLibreMap, paths: Props['paths'], runsVisible: boolean, wi
             counts.set(item.color, rank + 1);
             return { ...item, rank };
         }).sort((a, b) => a.rank - b.rank).slice(0, small ? 4 : 8);
-    return [...runs, ...lifts];
+    const illustrative = (lifts.length && paths.examples?.lifts) || (runs.length && paths.examples?.runs);
+    const key: MotionKey | undefined = illustrative ? 'illustrative' : lifts.length || runs.length ? 'reported' : tooShort ? 'zoom' : undefined;
+    return { items: [...runs, ...lifts], key };
 }
 
-function draw(ctx: Context, items: ReturnType<typeof scene>, time: number, width: number, height: number) {
+function draw(ctx: Context, items: NonNullable<ReturnType<typeof scene>>['items'], time: number, width: number, height: number) {
     ctx.clearRect(0, 0, width, height);
     const small = compactMountain(width, height);
     for (const item of items) {
@@ -142,11 +152,12 @@ function draw(ctx: Context, items: ReturnType<typeof scene>, time: number, width
 
 interface Props {
     mapRef: RefObject<MapLibreMap | null>;
-    paths: Pick<MountainView, 'lifts' | 'runs'>;
+    paths: Pick<MountainView, 'lifts' | 'runs'> & { examples?: { lifts: boolean; runs: boolean } };
+    onSceneChange?: (key?: MotionKey) => void;
     runsVisible: boolean;
 }
 
-export function SkiMountainMotion({ mapRef, paths, runsVisible }: Props) {
+export function SkiMountainMotion({ mapRef, paths, runsVisible, onSceneChange }: Props) {
     const ref = useRef<HTMLCanvasElement>(null);
     useEffect(() => {
         const map = mapRef.current;
@@ -165,8 +176,10 @@ export function SkiMountainMotion({ mapRef, paths, runsVisible }: Props) {
             if (document.hidden || map.isMoving()) return;
             const { clientWidth: width, clientHeight: height } = canvas;
             if (!width || !height) return;
-            const items = scene(map, paths, runsVisible, width, height);
-            if (!items.length) return;
+            const projected = scene(map, paths, runsVisible, width, height);
+            onSceneChange?.(projected?.key);
+            if (!projected?.items.length) return;
+            const { items } = projected;
             const scale = Math.min(window.devicePixelRatio, 2);
             canvas.width = Math.round(width * scale);
             canvas.height = Math.round(height * scale);
@@ -181,7 +194,11 @@ export function SkiMountainMotion({ mapRef, paths, runsVisible }: Props) {
             };
             frame = requestAnimationFrame(animate);
         };
+        const sourceReady = (event: MapSourceDataEvent) => {
+            if (event.isSourceLoaded && (event.sourceId === resortTerrainSource || event.sourceId === overviewSource)) refresh();
+        };
         refresh();
+        map.on('sourcedata', sourceReady);
         map.on('movestart', stop);
         map.on('moveend', refresh);
         map.on('idle', refresh);
@@ -189,12 +206,14 @@ export function SkiMountainMotion({ mapRef, paths, runsVisible }: Props) {
         document.addEventListener('visibilitychange', refresh);
         return () => {
             stop();
+            onSceneChange?.();
+            map.off('sourcedata', sourceReady);
             map.off('movestart', stop);
             map.off('moveend', refresh);
             map.off('idle', refresh);
             map.off('resize', refresh);
             document.removeEventListener('visibilitychange', refresh);
         };
-    }, [mapRef, paths, runsVisible]);
+    }, [mapRef, paths, runsVisible, onSceneChange]);
     return <canvas className="ski-mountain-motion" ref={ref} aria-hidden="true" />;
 }

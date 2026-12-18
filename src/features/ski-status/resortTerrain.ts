@@ -1,11 +1,12 @@
 import manifest from '../../../projects/ski-status/data/resort-terrain.json';
 import type { CircleLayerSpecification, ExpressionSpecification, FillLayerSpecification, FilterSpecification, LineLayerSpecification, Map as MapLibreMap } from '../../maps/maplibre';
 import { pmtilesSourceUrl } from '../../maps/pmtiles';
-import type { TooltipPoint } from '../../maps/screenGeometry';
+import { distanceSquared, type TooltipPoint } from '../../maps/screenGeometry';
+import { skiAreaMapPoint, type SkiArea } from './catalog';
 import { terrainStatusLabels } from './conditions';
 import type { FeatureStatus, MountainStatus } from './mountainStatus';
 import type { MountainView } from './mountainView';
-import { mountainColors, resortDetailMinZoom, resortStationMinZoom, resortTerrainMinZoom, runPalette, skiTerrainArchiveUrl, terrainColors,
+import { areaTerrainGroups, mountainColors, resortDetailMinZoom, resortPreviewMinZoom, resortStationMinZoom, resortTerrainMinZoom, runPalette, skiTerrainArchiveUrl, terrainAreaIds, terrainColors,
     type TerrainConvention } from './resortTerrainData';
 
 export const resortTerrainSource = 'ski-resort-terrain';
@@ -28,7 +29,11 @@ function runColorFor(colors: typeof terrainColors): ExpressionSpecification {
     ];
 }
 const runColor = runColorFor(terrainColors);
-const runCasing: ExpressionSpecification = ['case', ['==', runColor, terrainColors.advanced], '#d4d4d8', '#18181b'];
+function runOutline(color: ExpressionSpecification, focused = true): ExpressionSpecification {
+    return ['case', ['in', color, ['literal', [mountainColors.advanced, terrainColors.advanced]]],
+        focused ? '#f0f7f9' : '#d4d4d8', focused ? '#132333' : '#18181b'];
+}
+const runCasing = runOutline(runColor, false);
 const detailOpacity: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], resortDetailMinZoom, 0.18, resortDetailMinZoom + 1.25, 1];
 const stationOpacity: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], resortStationMinZoom, 0.24, resortStationMinZoom + 1, 1];
 
@@ -81,9 +86,6 @@ const layers = [
 ] satisfies (FillLayerSpecification | LineLayerSpecification | CircleLayerSpecification)[];
 
 const focusedRun = runColorFor(mountainColors);
-function runOutline(color: ExpressionSpecification): ExpressionSpecification {
-    return ['case', ['==', color, mountainColors.advanced], '#f0f7f9', '#132333'];
-}
 const focusedLayers = layers.map((layer): FillLayerSpecification | LineLayerSpecification | CircleLayerSpecification => {
     if (layer.type === 'fill' && layer.id === resortFootprintLayer) return { ...layer, paint: { 'fill-opacity': 0 } };
     // Station points have no reliable lift ID. In focus mode a station can
@@ -137,7 +139,7 @@ function syncOverview(map: MapLibreMap, before: string, view?: MountainView) {
 // run. Never apply another area's report to a shared tile outside focus mode.
 const titleProperty: ExpressionSpecification = ['to-string', ['coalesce', ['get', 'name'], ['get', 'ref'], '']];
 
-function reportedRuns({ trail }: MountainStatus): ExpressionSpecification {
+function reportedRuns(trail: FeatureStatus, base: ExpressionSpecification): ExpressionSpecification {
     const groups = new Map<string, string[]>();
     for (const [name, { grade }] of trail) {
         if (!grade) continue;
@@ -145,28 +147,50 @@ function reportedRuns({ trail }: MountainStatus): ExpressionSpecification {
         if (!groups.has(color)) groups.set(color, []);
         groups.get(color)!.push(name);
     }
-    if (!groups.size) return focusedRun;
-    let result = focusedRun;
+    if (!groups.size) return base;
+    let result = base;
     for (const [color, names] of groups) result = ['match', titleProperty, names, color, result];
-    return ['case', ['==', ['get', 'use'], 'downhill'], result, focusedRun];
+    return ['case', ['==', ['get', 'use'], 'downhill'], result, base];
 }
 
-function closedColor(items: FeatureStatus, normal: string | ExpressionSpecification, closed = mountainColors.closed) {
+type TerrainColor = string | ExpressionSpecification;
+
+function closedColor(items: FeatureStatus | undefined, normal: TerrainColor, closed = mountainColors.closed) {
+    if (!items?.size) return normal;
     const names = Array.from(items).filter(([, item]) => item.status === 'closed').map(([name]) => name);
     if (!names.length) return normal;
     return ['match', titleProperty, names, closed, normal] satisfies ExpressionSpecification;
 }
 
-export function syncMountainStatus(map: MapLibreMap, view: MountainView, status: MountainStatus) {
-    if (!map.getLayer(liftRail)) return;
-    const liftColor = closedColor(status.lift, mountainColors.lift);
-    const runs = reportedRuns(status);
-    const trailColor = closedColor(status.trail, runs);
+export function syncMountainStatus(map: MapLibreMap, view?: MountainView, status?: MountainStatus) {
+    if (!map.getLayer(liftLayer)) return;
+    const focused = Boolean(map.getLayer(liftRail));
+    // Browsing keeps neighboring resorts in the same layers. Match both
+    // group and name, and restore the ordinary colors after panning away.
+    function scoped(normal: TerrainColor, reported: TerrainColor): TerrainColor {
+        if (focused || normal === reported) return reported;
+        if (!view) return normal;
+        return ['case', ['in', ['get', 'group'], ['literal', [...areaTerrainGroups(view.id)]]], reported, normal];
+    }
+    const lift = focused ? mountainColors.lift : terrainColors.lift;
+    const base = focused ? focusedRun : runColor;
+    const runs = status ? reportedRuns(status.trail, base) : base;
+    const outline = focused ? runOutline(base) : runCasing;
+    const liftColor = scoped(lift, closedColor(status?.lift, lift));
+    const trailColor = scoped(base, closedColor(status?.trail, runs));
+    const casing = scoped(outline, closedColor(status?.trail, runs === base ? outline : runOutline(runs, focused), '#35414a'));
+    // A station has no reliable lift ID. Hide it inside a group with
+    // closures so a gold terminal cannot cover the gray line.
+    if (!focused && map.getLayer(stationLayer)) {
+        const station = (color: string) => liftColor === lift ? color : scoped(color, 'transparent');
+        map.setPaintProperty(stationLayer, 'circle-color', station(terrainColors.lift));
+        map.setPaintProperty(stationLayer, 'circle-stroke-color', station('#18181b'));
+    }
     map.setPaintProperty(liftLayer, 'line-color', liftColor);
     map.setPaintProperty(runLayer, 'line-color', trailColor);
-    map.setPaintProperty('ski-resort-run-outline', 'line-color', closedColor(status.trail, runOutline(runs), '#35414a'));
+    map.setPaintProperty('ski-resort-run-outline', 'line-color', casing);
     map.setPaintProperty(runFillLayer, 'fill-color', trailColor);
-    if (map.getLayer(overviewSource)) {
+    if (view && map.getLayer(overviewSource)) {
         map.setPaintProperty(overviewSource, 'line-color', view.lifts.length ? liftColor : trailColor);
     }
 }
@@ -181,11 +205,43 @@ export function visibleTerrainConventions(map: MapLibreMap): TerrainConvention[]
     return [...conventions].sort();
 }
 
-export function syncResortTerrain(map: MapLibreMap, before: string, groups: number[], reload = false, view?: MountainView, status?: MountainStatus) {
+// A resort's pin can be well outside the viewport when looking at upper lifts.
+// Prefer actual ski lines near the center, then use pin distance to break ties.
+export function nearbySkiArea(map: MapLibreMap, areas: ReadonlyMap<string, SkiArea>) {
+    const zoom = map.getZoom();
+    if (zoom <= resortPreviewMinZoom) return;
+    const layers = zoom >= resortDetailMinZoom ? [liftLayer, runLayer] : [resortFootprintLayer];
+    if (!layers.every(id => map.getLayer(id))) return;
+    const { clientWidth: width, clientHeight: height } = map.getContainer();
+    if (!width || !height) return;
+    for (const inset of [0.42, 0.15]) {
+        const features = map.queryRenderedFeatures([
+            [width * inset, height * inset], [width * (1 - inset), height * (1 - inset)],
+        ], { layers });
+        const groups = new Set(features.map(feature => feature.properties.group));
+        let closest: SkiArea | undefined;
+        let distance = Infinity;
+        for (const group of groups) {
+            for (const id of terrainAreaIds(group)) {
+                const area = areas.get(id);
+                if (!area) continue;
+                const fromCenter = distanceSquared({ x: width / 2, y: height / 2 }, map.project(skiAreaMapPoint(area)));
+                if (fromCenter < distance) {
+                    closest = area;
+                    distance = fromCenter;
+                }
+            }
+        }
+        if (closest) return closest;
+    }
+}
+
+export function syncResortTerrain(map: MapLibreMap, before: string, groups: number[], reload = false,
+    { view, status, focused = false }: { view?: MountainView; status?: MountainStatus; focused?: boolean } = {}) {
     if (!map.getLayer(before)) return;
-    syncOverview(map, before, groups.length ? view : undefined);
+    syncOverview(map, before, groups.length && focused ? view : undefined);
     const installed = Boolean(map.getSource(resortTerrainSource));
-    const restyle = Boolean(map.getLayer(liftRail)) !== Boolean(view);
+    const restyle = Boolean(map.getLayer(liftRail)) !== focused;
     if (installed && (!groups.length || reload || restyle)) {
         for (const { id } of focusedLayers) if (map.getLayer(id)) map.removeLayer(id);
         if (!groups.length || reload) map.removeSource(resortTerrainSource);
@@ -193,14 +249,14 @@ export function syncResortTerrain(map: MapLibreMap, before: string, groups: numb
     if (!groups.length) return;
 
     if (!installed || reload) {
-        if (!view && map.getZoom() < resortTerrainMinZoom) return;
+        if (!focused && map.getZoom() < resortTerrainMinZoom) return;
         map.addSource(resortTerrainSource, {
             type: 'vector', url: pmtilesSourceUrl(skiTerrainArchiveUrl, reload), minzoom: manifest.minZoom, maxzoom: manifest.maxZoom,
             attribution: '<a href="https://www.openskidata.org/">OpenSkiData</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
         });
     }
     const groupFilter: FilterSpecification = ['in', ['get', 'group'], ['literal', groups]];
-    for (const layer of view ? focusedLayers : layers) {
+    for (const layer of focused ? focusedLayers : layers) {
         const filter: FilterSpecification = layer.filter ? ['all', groupFilter, layer.filter as ExpressionSpecification] : groupFilter;
         if (!installed || reload || restyle) map.addLayer({ ...layer, filter }, before);
         else map.setFilter(layer.id, filter);
@@ -223,7 +279,11 @@ export function resortTerrainLabel(map: MapLibreMap, point: TooltipPoint, mounta
         [point.x - 3, point.y - 3], [point.x + 3, point.y + 3],
     ], { layers: inspectable });
     if (!feature) return;
-    const { name, ref, liftType, use, difficulty }: Record<string, unknown> = feature.properties;
+    const { name, ref, liftType, use, difficulty, group }: Record<string, unknown> = feature.properties;
+    if (mountain && !overview && (typeof group !== 'number' || !areaTerrainGroups(mountain.id).includes(group))) {
+        mountain = undefined;
+        status = undefined;
+    }
     const title = typeof name === 'string' ? name : typeof ref === 'string' || typeof ref === 'number' ? String(ref) : undefined;
     const isLift = feature.layer.id === liftLayer || (feature.layer.id === overviewSource && typeof liftType === 'string');
     let kind = 'Ski run';
@@ -244,5 +304,5 @@ export function resortTerrainLabel(map: MapLibreMap, point: TooltipPoint, mounta
     const label = `${title} · ${description}`;
     if (!status) return label;
     if (!observation) return label + ' · Status unknown';
-    return [label, terrainStatusLabels[observation.status], status.source, observation.time].filter(Boolean).join(' · ');
+    return [label, terrainStatusLabels[observation.status], observation.source, observation.time].filter(Boolean).join(' · ');
 }

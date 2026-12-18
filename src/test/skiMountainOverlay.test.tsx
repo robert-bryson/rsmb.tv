@@ -82,7 +82,7 @@ describe('mountain overlays', () => {
             { kind: 'base', point: [3, 1], title: 'Base', name: 'Long Mountain Visitor Lodge' },
             { kind: 'peak', point: [4, 3], title: 'Summit', name: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
         ];
-        const operations = { lift: new Map([[chair.name, { status: 'closed' as const }]]), trail: new Map() };
+        const operations = { lift: new Map([[chair.name, { status: 'closed' as const, source: 'Operator' }]]), trail: new Map() };
         const { container, unmount } = render(<>
             <SkiMountainLabels mapRef={mapRef} view={view} units="metric" network peaks operations={operations} />
             <SkiMountainCompass mapRef={mapRef} />
@@ -113,6 +113,23 @@ describe('mountain overlays', () => {
         expect(frame).not.toHaveBeenCalled();
         unmount();
         expect(map.off.mock.calls).toEqual(map.on.mock.calls);
+    });
+
+    it('labels only visible motion and offers a closer zoom for short tracks', () => {
+        const { mapRef, frame } = renderer();
+        const change = vi.fn();
+        const renderPaths = (lift: MountainLift, showRuns = false) =>
+            <SkiMountainMotion mapRef={mapRef} onSceneChange={change} runsVisible={showRuns}
+                paths={{ lifts: [lift], runs: [run], examples: { lifts: false, runs: true } }} />;
+        const { rerender } = render(renderPaths({ ...chair, path: [[1, 1], [1, 1.2]] }));
+        expect(change).toHaveBeenLastCalledWith('zoom');
+        expect(frame).not.toHaveBeenCalled();
+        rerender(renderPaths({ ...chair, path: [[7, 1], [7, 3]] }));
+        expect(change).toHaveBeenLastCalledWith(undefined);
+        rerender(renderPaths(chair));
+        expect(change).toHaveBeenLastCalledWith('reported');
+        rerender(renderPaths(chair, true));
+        expect(change).toHaveBeenLastCalledWith('illustrative');
     });
 
     it('waits for the correct tile source and draws no skier in a wide overview', () => {

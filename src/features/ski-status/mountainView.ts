@@ -4,10 +4,18 @@ import { formatElevation, type SkiUnits } from './browse';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
 import type { MountainLift, MountainNetwork, MountainRun } from './mountainNetwork';
 import { resortPeaks } from './resortPeaks';
-import { resortDetailMinZoom } from './resortTerrainData';
+import { mountainZoomTransition, resortDetailMinZoom } from './resortTerrainData';
 
 type Point = [number, number];
 export type MountainMode = '2d' | '3d';
+export const mountainPitch = 40;
+
+// Ease back to the overhead map over the last part of a zoom out. A wide
+// mountain must still get the full tilt at its fitted zoom on a small screen.
+export function zoomPitch(zoom: number, detailZoom: number) {
+    const t = Math.min(1, Math.max(0, 1 + (zoom - detailZoom) / mountainZoomTransition));
+    return mountainPitch * t * t * (3 - 2 * t);
+}
 
 export interface MountainLandmark {
     kind: 'base' | 'peak' | 'lift';
@@ -160,7 +168,7 @@ export function mountainCamera(view: MountainView, width: number, height: number
     const padX = Math.min(width / 4, compact ? 35 : 80);
     const padTop = Math.min(height / 3, compact ? 86 : 126);
     const padBottom = Math.min(height / 4, compact ? 36 : 82);
-    const pitch = mode === '3d' ? 40 : 0;
+    const pitch = mode === '3d' ? mountainPitch : 0;
     const fitted = Math.min(view.mapped ? 16 : 13, Math.log2(Math.min(
         (width - 2 * padX) / ((right - left) * 512),
         (height - padTop - padBottom) / ((bottom - top) * 512),

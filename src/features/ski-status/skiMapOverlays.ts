@@ -2,7 +2,7 @@ import type {
     ExpressionSpecification, HillshadeLayerSpecification, Map as MapLibreMap,
     RasterDEMSourceSpecification, RasterLayerSpecification, RasterSourceSpecification,
 } from '../../maps/maplibre';
-import { resortDetailMinZoom, resortStationMinZoom, resortTerrainMinZoom } from './resortTerrainData';
+import { resortDetailMinZoom, resortPreviewMinZoom, resortStationMinZoom, resortTerrainMinZoom } from './resortTerrainData';
 
 export const reliefSource = 'ski-terrain-dem';
 export const surfaceSource = 'ski-surface-dem';
@@ -48,7 +48,13 @@ function elevationTint([low, high]: [number, number]): ExpressionSpecification {
         mid + 0.61 * span, '#d9e7e8'];
 }
 
-function syncMountainRelief(map: MapLibreMap, before: string, range: [number, number] | undefined, tilted: boolean) {
+// Fade the shade with the zoom gesture, even when the camera does not stop
+// between the footprint and the first detailed tiles.
+function reliefStrength(value: number, preview: boolean): ExpressionSpecification | number {
+    return preview ? ['interpolate', ['linear'], ['zoom'], resortPreviewMinZoom, 0, resortDetailMinZoom, value] : value;
+}
+
+function syncMountainRelief(map: MapLibreMap, before: string, range: [number, number] | undefined, tilted: boolean, preview: boolean) {
     if (tilted && !map.getSource(surfaceSource)) {
         // Terrain displacement and hillshade need independent tile managers.
         map.addSource(surfaceSource, { ...reliefTiles, tileSize: 256 });
@@ -66,6 +72,11 @@ function syncMountainRelief(map: MapLibreMap, before: string, range: [number, nu
     if (!range) return;
     if (tinted) {
         map.setPaintProperty(elevationLayer, 'color-relief-color', elevationTint(range));
+        const opacity = map.getPaintProperty(elevationLayer, 'color-relief-opacity');
+        if (opacity !== 0 && Array.isArray(opacity) !== preview) {
+            map.setPaintProperty(elevationLayer, 'color-relief-opacity', reliefStrength(1, preview));
+            map.setPaintProperty(reliefLayer, 'hillshade-exaggeration', reliefStrength(0.42, preview));
+        }
         return;
     }
     map.removeLayer(reliefLayer);
@@ -105,12 +116,18 @@ function syncOverlay(map: MapLibreMap, source: RasterSourceSpecification | Raste
     }
 }
 
+interface MountainRelief {
+    range?: [number, number];
+    tilted?: boolean;
+    preview?: boolean;
+}
+
 export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: boolean, snowDepth: boolean, duration: number,
-    range?: [number, number], tilted = false) {
+    { range, tilted = false, preview = false }: MountainRelief = {}) {
     const underSnow = map.getLayer(snowDepthLayer) ? snowDepthLayer : before;
     if (!terrain && map.getLayer(elevationLayer)) map.removeLayer(elevationLayer);
     syncOverlay(map, reliefTiles, relief, terrain, underSnow);
-    syncMountainRelief(map, underSnow, terrain ? range : undefined, tilted);
+    syncMountainRelief(map, underSnow, terrain ? range : undefined, tilted, preview);
     syncOverlay(map, snowDepthTiles, {
         id: snowDepthLayer, type: 'raster', source: snowDepthSource, minzoom: snowDepthMinZoom, maxzoom: snowDepthMaxZoom,
         paint: {
@@ -124,7 +141,7 @@ export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: bo
     }
 }
 
-export function revealSkiMapOverlay(map: MapLibreMap, source: SkiMapOverlaySource, duration: number) {
+export function revealSkiMapOverlay(map: MapLibreMap, source: SkiMapOverlaySource, duration: number, preview = false) {
     const tinted = source === reliefSource && map.getLayer(elevationLayer);
     const [layer, property, value] = source === reliefSource
         ? [reliefLayer, 'hillshade-exaggeration', reliefExaggeration] as const
@@ -136,8 +153,8 @@ export function revealSkiMapOverlay(map: MapLibreMap, source: SkiMapOverlaySourc
     const fade = tinted && map.getTerrain() ? 0 : duration;
     if (tinted) {
         map.setPaintProperty(elevationLayer, 'color-relief-opacity-transition', { duration: fade });
-        map.setPaintProperty(elevationLayer, 'color-relief-opacity', 1);
+        map.setPaintProperty(elevationLayer, 'color-relief-opacity', reliefStrength(1, preview));
     }
     map.setPaintProperty(layer, `${property}-transition`, { duration: fade });
-    map.setPaintProperty(layer, property, tinted ? 0.42 : value);
+    map.setPaintProperty(layer, property, tinted ? reliefStrength(0.42, preview) : value);
 }

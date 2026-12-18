@@ -70,7 +70,10 @@ export default function SkiStatus() {
     const [storedUnits, setUnits] = usePersistedState<SkiUnits>('ski-status-units', 'imperial');
     const [storedColumns, setColumns] = usePersistedState<ColumnKey[]>('ski-status-columns', defaultSkiColumns);
     const [savedExclusions, setExclusions] = usePersistedState<unknown>('ski-status-excluded-locations', []);
-    const conditions = useSkiConditions(searchParams.has('area'));
+    // The overview omits runs. Upgrade to the detailed feed when the map
+    // reaches ski terrain, even if the user has not opened a resort card.
+    const [nearby, setNearby] = useState<SkiArea>();
+    const conditions = useSkiConditions(searchParams.has('area') || Boolean(nearby));
     const archive = useSkiArchive();
     const units = storedUnits === 'metric' ? 'metric' : 'imperial';
     const columnPreference = visibleSkiColumns(storedColumns).map(({ key }) => key);
@@ -104,8 +107,9 @@ export default function SkiStatus() {
     const colors = colorParam === null ? defaultColors : readMarkerMode(colorParam);
     const mountain = selected && searchParams.get('mountain');
     const mountainMode = mountain === '2d' || mountain === '3d' ? mountain : undefined;
+    const terrainArea = mountainMode ? selected : nearby;
     const terrain = searchParams.get('terrain') === '1' ||
-        Boolean(mountainMode && selected?.skiing !== 'indoor' && searchParams.get('terrain') !== '0');
+        Boolean(terrainArea && terrainArea.skiing !== 'indoor' && searchParams.get('terrain') !== '0');
     const snowDepth = searchParams.get('snowDepth') === '1';
     const resortTerrain = searchParams.get('skiTerrain') !== '0';
     const peaks = searchParams.get('peaks') !== '0';
@@ -333,7 +337,7 @@ export default function SkiStatus() {
         nextFocus.current = 'map';
         updateSkiParams(params => {
             params.set('area', request.id);
-            params.set('mountain', '2d');
+            params.set('mountain', nearby?.id === request.id && camera?.pitch ? '3d' : '2d');
             if (request.id !== selected?.id) params.delete('approach');
             params.set('view', 'map');
             params.delete('details');
@@ -364,12 +368,18 @@ export default function SkiStatus() {
         if (value) params.set('camera', value);
     }
 
-    function commitMapCamera(value: string) {
+    function commitMapCamera(value: string, leaveMountain = false) {
         // An animation can finish while Back or Forward is still reaching the router.
         const browserKey: unknown = window.history.state?.key;
         if (typeof browserKey === 'string' && browserKey !== location.key) return;
         if (navigation === 'POP' && !restoreHistoryCamera) return;
-        updateParams(params => params.set('camera', value), { replace: true });
+        if (leaveMountain) {
+            setTerrainRequest(undefined);
+            updateSkiParams(params => {
+                params.delete('mountain');
+                params.set('camera', value);
+            }, true);
+        } else updateParams(params => params.set('camera', value), { replace: true });
     }
 
     function commitMapArea(value: string) {
@@ -646,6 +656,7 @@ export default function SkiStatus() {
                             searchResults={catalogLookup ? catalogMatches : searchResults}
                             searchReportsPending={status !== 'all' && !catalogLookup && conditions.reportsLoading}
                             cameraAreas={catalogMatches} cameraFitKey={cameraFitKey}
+                            nearby={nearby} onNearbyChange={setNearby} planning={status === 'all'}
                             selected={selected} colors={colors} units={units} passSelection={passSelection} statuses={statuses} conditions={conditions}
                             archive={archive}
                             terrain={terrain} snowDepth={snowDepth} resortTerrain={resortTerrain} peaks={peaks} visible={showMap} searchedArea={searchedArea}

@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import mountainData from '../../projects/ski-status/data/resort-mountains.json?raw';
 import terrain from '../../projects/ski-status/data/resort-terrain.json';
 import { skiAreaMapPoint, skiAreas } from '../features/ski-status/catalog';
 import { terrainStatusText, type ResortReport } from '../features/ski-status/conditions';
 import { projectTrack, skierColor, trackPosition } from '../features/ski-status/mountainMotion';
-import { mountainStatus, openPaths } from '../features/ski-status/mountainStatus';
-import type { MountainNetwork } from '../features/ski-status/mountainNetwork';
-import { mountainCamera, mountainView } from '../features/ski-status/mountainView';
+import { mountainMotion } from '../features/ski-status/mountainStatus';
+import { mountainCamera, mountainView, zoomPitch } from '../features/ski-status/mountainView';
 import { mountainColors } from '../features/ski-status/resortTerrainData';
 import { encodeSkiMapCamera } from '../features/ski-status/skiMapArea';
-
-const networks: Record<string, MountainNetwork> = JSON.parse(mountainData);
-const view = (id: string) => mountainView(skiAreas.find(area => area.id === id)!, networks[id]);
+import { mountainStatus, networks, view } from './helpers/skiMountains';
 
 describe('ski area mountain views', () => {
+    it('flattens the last part of a zoom out and keeps the full tilt on wide mountain fits', () => {
+        for (const full of [9.8, 11]) {
+            expect(zoomPitch(full + 1, full)).toBe(40);
+            expect(zoomPitch(full, full)).toBe(40);
+            expect(zoomPitch(full - 0.75, full)).toBeCloseTo(20);
+            expect(zoomPitch(full - 1.5, full)).toBe(0);
+            expect(zoomPitch(full - 3, full)).toBe(0);
+        }
+    });
+
     it('provides a finite, shareable camera for every area and fits the rotated networks on desktop and phones', () => {
         expect(Object.keys(networks).sort()).toEqual(Object.keys(terrain.groupsByArea).sort());
         const failures: string[] = [];
@@ -115,6 +121,67 @@ describe('reported mountain operations', () => {
         terrain: { items },
     });
 
+    function motion(data?: ResortReport, planning = true, time = now) {
+        return mountainMotion(mountain, mountainStatus(mountain, data, time), planning);
+    }
+
+    it('shows examples only in All resorts and never turns them into open reports', () => {
+        expect(motion(undefined, false)).toBeUndefined();
+        expect(motion()).toEqual({ examples: { lifts: true, runs: true }, lifts: mountain.lifts, runs: mountain.runs });
+        const both = motion(report(lift, trail));
+        expect(both?.examples).toEqual({ lifts: false, runs: false });
+        expect(both?.lifts.map(item => item.name)).toEqual(['Sky Express']);
+        expect(both?.runs.map(item => item.name)).toEqual(["Maggie's"]);
+        expect(both).toEqual(motion(report(lift, trail), false));
+    });
+
+    it('applies status to each inventory separately and respects a zero open count or resort closure', () => {
+        for (const status of ['closed', 'scheduled', 'on-hold', 'unknown'] as const) {
+            const data = report({ ...lift, status });
+            expect(motion(data)).toEqual({ examples: { lifts: false, runs: true }, lifts: [], runs: mountain.runs });
+            expect(motion(data, false)).toBeUndefined();
+        }
+        expect(motion({ ...report(lift), trails: { open: 0, total: 100 } })?.runs).toEqual([]);
+        expect(motion({ ...report(trail), lifts: { open: 0, total: 20 } })?.lifts).toEqual([]);
+        expect(motion({ ...report(lift), status: 'temporarily-closed' })).toBeUndefined();
+        expect(motion({ ...report(), status: 'season-closed', terrain: undefined })).toBeUndefined();
+    });
+
+    it('uses only last reported open paths for examples after the entire inventory expires', () => {
+        const stale = now + 24 * 60 * 60_000;
+        const data = report(lift, trail, { ...lift, name: 'Canyon Express', status: 'closed' },
+            { ...trail, name: 'California Trail', status: 'closed' });
+        expect(motion(data, false, stale)).toBeUndefined();
+        const sample = motion(data, true, stale);
+        expect(sample?.examples).toEqual({ lifts: true, runs: true });
+        expect(sample?.lifts.map(item => item.name)).toEqual(['Sky Express']);
+        expect(sample?.runs.map(item => item.name)).toEqual(["Maggie's"]);
+        expect(motion(report(lift, { ...lift, id: 'other' }), true, stale)?.lifts).toEqual([]);
+    });
+
+    it('does not interpret an unknown age, a future retrieval or a mixed list as expired', () => {
+        const undated = report({ ...lift, updatedAt: undefined }, trail);
+        expect(motion(undated)?.lifts).toEqual([]);
+        const future = report(lift, trail);
+        future.terrain!.retrievedAt = '2026-12-17T18:00:01Z';
+        expect(motion(future)).toBeUndefined();
+        expect(terrainStatusText(lift, future, now)).toBe('Open (age unknown)');
+        const mixed = report({ ...lift, updatedAt: '2026-12-17T16:00:00Z' },
+            { ...lift, id: '3', name: 'Canyon Express', updatedAt: undefined }, trail);
+        expect(motion(mixed)?.lifts).toEqual([]);
+    });
+
+    it('honors a newer zero count in both modes and permits a later reopening', () => {
+        const earlier = '2026-12-17T17:30:00Z';
+        const counts = { lifts: { open: 0, total: 12 }, trails: { open: 0, total: 33 } };
+        const withdrawn = { ...report({ ...lift, updatedAt: earlier }, { ...trail, updatedAt: earlier }), ...counts };
+        const reopened = { ...report(lift, trail), ...counts, reportedAt: earlier };
+        for (const planning of [false, true]) {
+            expect(motion(withdrawn, planning)).toBeUndefined();
+            expect(motion(reopened, planning)).toEqual(motion(report(lift, trail)));
+        }
+    });
+
     it('matches lift aliases and punctuation, keeping trails, lifts and sectors distinct', () => {
         const status = mountainStatus(mountain, report(lift, trail,
             { ...lift, id: '3', name: "Patsy's", status: 'closed' },
@@ -126,7 +193,7 @@ describe('reported mountain operations', () => {
             ['Sky Express', 'open'], ["Patsy's", 'closed'], ['Canyon Express', 'scheduled'], ['Dipper Express', 'on-hold'],
         ]));
         expect(status.lift.has('Gunbarrel Express')).toBe(false);
-        const active = openPaths(mountain, status);
+        const active = mountainMotion(mountain, status);
         expect(active?.lifts.map(x => x.name)).toEqual(['Sky Express']);
         expect(active?.runs.map(x => x.name).sort()).toEqual(["Maggie's", "Patsy's"]);
     });
@@ -137,7 +204,7 @@ describe('reported mountain operations', () => {
             trail, { ...trail, id: '4', area: 'West', status: 'closed' },
             { ...trail, id: '5', name: 'Upper Ridge Run' }), now);
         expect(status.lift.size + status.trail.size).toBe(0);
-        expect(openPaths(mountain, mountainStatus(mountain, { ...report(lift), areaId: 'whistler-blackcomb' }, now))).toBeUndefined();
+        expect(mountainMotion(mountain, mountainStatus(mountain, { ...report(lift), areaId: 'whistler-blackcomb' }, now))).toBeUndefined();
     });
 
     it('requires a current item before showing open or closed, even with operating totals', () => {
@@ -148,7 +215,7 @@ describe('reported mountain operations', () => {
         expect(mountainStatus(mountain, row, now - 1).trail.size).toBe(0);
         for (const source of [undefined, { ...row, terrain: undefined, lifts: { open: 10 }, trails: { open: 50 } },
             { ...row, status: 'season-closed' as const }]) {
-            expect(openPaths(mountain, mountainStatus(mountain, source, now))).toBeUndefined();
+            expect(mountainMotion(mountain, mountainStatus(mountain, source, now))).toBeUndefined();
         }
     });
 
@@ -157,6 +224,7 @@ describe('reported mountain operations', () => {
         const row = report(undated);
         row.terrain = { ...row.terrain!, retrievedAt, source: row.source };
         expect(mountainStatus(mountain, row, now).trail.size).toBe(0);
+        expect(motion(row)?.runs).toEqual([]);
         expect(terrainStatusText(undated, row, now)).toBe('Open (age unknown)');
     });
 
@@ -164,7 +232,7 @@ describe('reported mountain operations', () => {
         const row = report({ ...lift, updatedAt: undefined }, { ...trail, updatedAt: undefined });
         const status = mountainStatus(mountain, row, now);
         expect(status.lift.size).toBe(0);
-        expect(status.trail.get("Maggie's")).toEqual({ status: 'open', time: 'Dec 17, 2026, 10:00 AM' });
+        expect(status.trail.get("Maggie's")).toEqual({ status: 'open', time: 'Dec 17, 2026, 10:00 AM', source: 'Operator' });
         row.terrain!.source = { ...row.source, url: 'https://example.test/other' };
         expect(mountainStatus(mountain, row, now).trail.size).toBe(0);
         expect(mountainStatus(mountain, report({ ...lift, status: 'closed', updatedAt: '2026-12-17T16:59:59Z' }), now).lift.size).toBe(0);

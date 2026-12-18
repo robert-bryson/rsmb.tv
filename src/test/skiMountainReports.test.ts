@@ -1,20 +1,17 @@
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it, vi } from 'vitest';
-import raw from '../../projects/ski-status/data/resort-mountains.json?raw';
-import { skiAreas } from '../features/ski-status/catalog';
 import type { ResortReport } from '../features/ski-status/conditions';
 import { skierColor } from '../features/ski-status/mountainMotion';
-import { mountainNetworkSchema, type MountainNetwork } from '../features/ski-status/mountainNetwork';
-import { mountainStatus, openPaths } from '../features/ski-status/mountainStatus';
-import { mountainCamera, mountainView } from '../features/ski-status/mountainView';
+import { mountainNetworkSchema } from '../features/ski-status/mountainNetwork';
+import { mountainMotion, mountainOperations } from '../features/ski-status/mountainStatus';
+import { mountainCamera } from '../features/ski-status/mountainView';
 import { overviewSource, resortTerrainLabel, syncMountainStatus } from '../features/ski-status/resortTerrain';
-import { mountainColors, resortDetailMinZoom } from '../features/ski-status/resortTerrainData';
+import { areaTerrainGroups, mountainColors, resortDetailMinZoom, terrainColors } from '../features/ski-status/resortTerrainData';
 import type { Map as MapLibreMap } from '../maps/maplibre';
+import { mountainStatus, networks, view } from './helpers/skiMountains';
 
 vi.mock('../maps/maplibre', () => ({ addProtocol: vi.fn() }));
 
-const networks: Record<string, MountainNetwork> = JSON.parse(raw);
-const view = (id: string) => mountainView(skiAreas.find(area => area.id === id)!, networks[id]);
 const at = '2026-12-17T18:00:00Z';
 const now = Date.parse(at);
 type Item = NonNullable<ResortReport['terrain']>['items'][number];
@@ -77,9 +74,85 @@ describe('published ski networks', () => {
         const status = mountainStatus(mountain, data, now);
         expect(status.lift.size).toBe(2);
         expect(status.lift.get('Lone Moose Triple')?.status).toBe('closed');
-        expect(openPaths(mountain, status)?.lifts.map(lift => lift.name)).toEqual(['Southern Comfort']);
+        expect(mountainMotion(mountain, status)?.lifts.map(lift => lift.name)).toEqual(['Southern Comfort']);
         const conflict = { ...mountain, liftNames: [...mountain.liftNames, 'Lone Moose 3'] };
         expect(mountainStatus(conflict, data, now).lift.has('Lone Moose Triple')).toBe(false);
+    });
+
+    it('keeps a shared Attelas closure when the camera moves from Verbier to Bruson', () => {
+        const verbier = report('verbier', [{ kind: 'lift', name: 'Attelas', status: 'closed' }]);
+        verbier.source.name = 'Verbier';
+        const bruson = report('bruson', [{ kind: 'lift', name: 'Attelas', status: 'open' }]);
+        const reports = new Map([[verbier.areaId, verbier]]);
+        for (const id of ['verbier', 'bruson']) {
+            const mountain = view(id);
+            expect(mountain.lifts.some(lift => lift.name === 'Attelas')).toBe(true);
+            const status = mountainOperations(mountain, { reports, now });
+            expect(status.lift.get('Attelas')).toMatchObject({ status: 'closed', source: 'Verbier' });
+            expect(mountainMotion(mountain, status, true)?.lifts).toEqual([]);
+        }
+        reports.set(bruson.areaId, bruson);
+        for (const id of ['verbier', 'bruson']) {
+            expect(mountainOperations(view(id), { reports, now }).lift.get('Attelas')?.status).toBe('closed');
+        }
+    });
+
+    it('does not transfer names or invent lift motion for a partially shared group', () => {
+        const mountain = view('gore-mountain');
+        const other = report('gore-mountain-nordic-center', [{ kind: 'lift', name: mountain.lifts[0].name, status: 'closed' }]);
+        const status = mountainStatus(mountain, other, now);
+        expect(status.lift.size).toBe(0);
+        expect(mountainMotion(mountain, status, true)?.lifts ?? []).toEqual([]);
+    });
+
+    it('scopes closures to the resort under the camera when a neighboring resort has the same lift name', () => {
+        const mountain = view('heavenly');
+        const status = mountainStatus(mountain, report(mountain.id, [{ kind: 'lift', name: 'Sky', status: 'closed' }]), now);
+        const paint = new Map<string, unknown>();
+        const layer = { id: 'ski-resort-lifts' };
+        const properties = { name: 'Sky Express', liftType: 'chair_lift', group: areaTerrainGroups(mountain.id)[0] };
+        const map = {
+            getZoom: () => 13, getLayer: (id: string) => id === layer.id || id === 'ski-resort-lift-stations', getSource: () => true,
+            setPaintProperty: (id: string, _key: string, value: unknown) => paint.set(id, value),
+            queryRenderedFeatures: () => [{ layer, properties }],
+        } as unknown as MapLibreMap;
+        syncMountainStatus(map, mountain, status);
+        const colors = createExpression(paint.get(layer.id), 'layers[0].paint.line-color');
+        if (colors.result === 'error') throw new Error(JSON.stringify(colors.value));
+        const color = () => colors.value.evaluate({ zoom: 13 }, { type: 'LineString', properties });
+        const station = createExpression(paint.get('ski-resort-lift-stations'), 'layers[0].paint.circle-stroke-color');
+        if (station.result === 'error') throw new Error(JSON.stringify(station.value));
+        const stationColor = () => station.value.evaluate({ zoom: 13 }, { type: 'Point', properties });
+        expect(color()).toBe(mountainColors.closed);
+        expect(stationColor()).toBe('transparent');
+        expect(resortTerrainLabel(map, { x: 10, y: 20 }, mountain, status)).toContain('Closed');
+        properties.group = areaTerrainGroups('whistler-blackcomb')[0];
+        expect(color()).toBe(terrainColors.lift);
+        expect(stationColor()).toBe('#18181b');
+        expect(resortTerrainLabel(map, { x: 10, y: 20 }, mountain, status)).toBe('Sky Express · chair lift');
+        syncMountainStatus(map);
+        expect(paint.get(layer.id)).toBe(terrainColors.lift);
+    });
+
+    it('draws a light outline for an operator black diamond in a preview', () => {
+        const mountain = view('brighton-resort');
+        const status = mountainStatus(mountain, report(mountain.id, [
+            { kind: 'trail', name: 'Backdoor', difficulty: 'Black Diamond', status: 'open' },
+        ]), now);
+        const paint = new Map<string, unknown>();
+        syncMountainStatus({
+            getLayer: (id: string) => id === 'ski-resort-lifts',
+            setPaintProperty: (id: string, _key: string, value: unknown) => paint.set(id, value),
+        } as unknown as MapLibreMap, mountain, status);
+        const casing = createExpression(paint.get('ski-resort-run-outline'), 'layers[0].paint.line-color');
+        if (casing.result === 'error') throw new Error(JSON.stringify(casing.value));
+        const properties = { name: 'Backdoor', use: 'downhill', difficulty: 'easy', group: areaTerrainGroups(mountain.id)[0] };
+        const color = () => casing.value.evaluate({ zoom: 13 }, { type: 'LineString', properties });
+        expect(color()).toBe('#d4d4d8');
+        properties.name = 'Other';
+        expect(color()).toBe('#18181b');
+        properties.difficulty = 'advanced';
+        expect(color()).toBe('#d4d4d8');
     });
 
     it('uses an explicit operator grade for the skier, run line and popup, with closures taking priority', () => {
@@ -88,9 +161,9 @@ describe('published ski networks', () => {
             { kind: 'trail', name: 'Backdoor', difficulty: 'Blue', status: 'open' },
             { kind: 'trail', name: 'Evergreen', difficulty: 'Blue square', status: 'closed' },
         ]), now);
-        expect(openPaths(mountain, status)?.runs.map(skierColor)).toEqual([mountainColors.blue]);
+        expect(mountainMotion(mountain, status)?.runs.map(skierColor)).toEqual([mountainColors.blue]);
         const paint = new Map<string, unknown>();
-        const properties = { name: 'Backdoor', use: 'downhill', difficulty: 'easy' };
+        const properties = { name: 'Backdoor', use: 'downhill', difficulty: 'easy', group: areaTerrainGroups(mountain.id)[0] };
         const map = {
             getZoom: () => 13, getLayer: () => true, getSource: () => true,
             setPaintProperty: (layer: string, _key: string, value: unknown) => paint.set(layer, value),

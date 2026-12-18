@@ -115,14 +115,30 @@ Weather forecasts use separate locations.
 
 #### Mountain view
 
-Double-click an area marker or select **Show runs and lifts**.
+Turn on **Layers → Ski terrain**. Zoom in until you see runs and lifts.
+Keep the ski area near the center of the map.
+At zoom level 11 or higher, the map shows a mountain preview when it finds ski lines near the center.
+The preview includes **2D** and **3D** controls. You can pan to another resort with the results list open.
+
+The default view is **2D**. Pale ridges and dark valleys show the relative height of the terrain.
+Outdoor areas use shading unless you turned off **Terrain relief**.
+Select **3D** to tilt the map at your current position. Arrows point uphill.
+Zoom out to flatten the map. Zoom in again to restore the tilt.
+The preview changes from flat at zoom level 9.5 to a 40° tilt at level 11.
+Shared links and browser history restore the camera angle, including a partial tilt.
+Select **2D** to keep the map flat when you zoom.
+
+To see the whole ski area, double-click its marker. You can also select **Show runs and lifts** in the resort details.
+The map fits the arrival point, the main ski network and nearby peaks from the trail map.
+When most lifts climb the same face, the map puts that direction at the top.
+A wide area can open with only the lift lines. Zoom in to see the runs.
 For an area without mapped trails, select **Show mountain view** to find the arrival point.
 On a phone, close the details panel for more space. Select **Resort details** to open it again.
 
-The map opens in **2D**. Pale ridges and dark valleys show the relative height of the terrain.
-Outdoor areas use shading unless you turned off **Terrain relief**.
-The map fits the arrival point, the main ski network and nearby peaks from the trail map.
-A wide area can open with only the lift lines. Zoom in to see the runs.
+To return to your original position, select **Previous view** before you zoom out of the fitted view.
+To continue from the mountain, zoom out past its overview.
+The map keeps your position and heading. The fitted view controls disappear.
+Select **North up** to reset the heading.
 
 | Control | Action |
 | --- | --- |
@@ -132,7 +148,6 @@ A wide area can open with only the lift lines. Zoom in to see the runs.
 | **2D** | Return to the overhead view. |
 | **Previous view** or Escape | Restore the map position, zoom and angle that you used before opening the mountain. |
 
-Arrows point uphill. When most lifts climb the same face, the map puts that direction at the top.
 Open **Layers** for landmark names and heights that do not fit on the map.
 A summit and the upper lift station can have different elevations. The ≈ symbol identifies an estimate from mapped lift data.
 
@@ -144,13 +159,17 @@ For a daily trail bulletin, the popup can show only the date.
 Check the operator's trail map and reports before you ski.
 
 - Gray means the operator reported a closure.
-- Movement means the operator reported the lift or run open. The map shows only a sample of open routes.
-- A stationary line can indicate a scheduled opening, a hold or missing data. Old reports cannot start an animation.
+- **Moving means open** indicates that each moving symbol has a current open report.
+- In **All resorts**, **Illustrative motion** shows travel direction when some reports are missing or old.
+  Check the operator's report for current openings.
+- In **Ski today**, only lifts and runs with current open reports can move.
+- The map shows a sample of routes. A stationary line does not establish a closure.
+- **Zoom in to see motion** means the visible routes are too short for the symbols at this scale.
 - Each gold dot on a moving chair represents one seat. A hollow chair indicates unknown capacity.
 - Cabins represent gondolas and trams. Colored dots follow turns downhill and show run difficulty.
 
 The symbols illustrate direction and capacity. They do not track people or vehicles.
-Use **Layers → Animate open lifts and runs** to pause or resume movement.
+Open **Layers**. Use the animation switch to pause or resume movement.
 The map starts with motion off if your device requests reduced motion.
 Gray closure marks remain visible when you pause motion. Turn off **Ski terrain** to hide the lines and symbols.
 
@@ -201,6 +220,7 @@ Resort boundaries appear at zoom level 9. Runs and lifts appear at level 11.
 At level 12, the cyan boundary fill disappears. The dashed outline stays visible.
 The map shades only runs with a mapped area. A trail line cannot create a shaded area.
 Lift stations appear at level 13. Dashed gold lines show lifts.
+Station points can cover a closed lift. The map hides them in the fitted view and in previews with lift closures.
 
 Run colors follow the local difficulty scale. Cyan marks Nordic trails. Violet marks ski touring routes.
 Hover over a run or lift, or tap it to see its name and type.
@@ -212,7 +232,8 @@ Use **Results** or **Compare** during a map failure. If the background fails, se
 
 If a shading layer fails, turn **Terrain relief** or **Snow depth** off. Turn it on again to load new tiles.
 If the 3D surface fails, select **2D**. Then select **3D** to reload the surface.
-If the landmarks fail to load, select **Refit mountain**.
+If mountain details fail to load in a preview, select **Retry mountain**.
+The map keeps your position. In the fitted view, select **Refit mountain** to retry.
 
 If the ski terrain fails, select **Retry ski terrain** at resort zoom. This retry keeps the map position and filters. [Terrain coverage and updates](#runs-and-lifts-at-resort-zoom)
 
@@ -375,6 +396,26 @@ At Big Sky, a final number can indicate chair capacity. The mapped seat count mu
 The matcher keeps upper and lower runs separate. It skips duplicate reports and names shared by different trail activities.
 Resort totals cannot establish the status of a single lift or run.
 
+When the camera stops, the map checks visible ski lines near the center.
+It waits for the ski tiles. A slow snow or elevation tile cannot delay this check.
+It loads one mountain file and requests the complete report if the compact report omitted runs.
+The compact report lists every reporting area. The map can show examples for an area absent from this list.
+
+A terrain group identifies a set of ski lines in the map tiles.
+The map checks the group before it applies a report to a name.
+Resorts with identical sets of terrain groups share matched observations. Each observation keeps its original source and time.
+A current closure takes priority if two operators disagree.
+For partial overlaps, the map cannot identify a common line by name alone.
+It keeps the reports separate and suppresses examples for the affected list.
+
+**All resorts** checks lifts and runs separately for illustrative motion.
+If the operator supplies no list, the map can use eligible mapped paths.
+If all observations in a list have expired, the map can illustrate only paths last reported open.
+An unknown age or a future observation prevents examples from that list.
+A current count of zero prevents examples for that type of route. It also cancels earlier open observations.
+A later observation can confirm that a lift or run reopened.
+Examples never change status, closure colors or totals.
+
 The map uses the [observation times for the reported list](#operating-status-and-terrain).
 Each lift needs its own observation time.
 An undated trail can use the bulletin date only if both records came from the same source and retrieval.
@@ -499,6 +540,7 @@ Run the project tests with V8 coverage. Use the same test filters and source pat
 
 ```bash
 npm run test:coverage -- src/test/ski scripts/__tests__/ski \
+  src/test/useMountainView.test.ts scripts/ski-mountain-data-plugin.test.ts \
   src/test/useSkiDriving.test.ts scripts/ski-driving.test.ts scripts/ski-driving-feed.test.ts \
   scripts/__tests__/syncSkiStatus.test.ts scripts/__tests__/lakeLouiseConditions.test.ts \
   scripts/__tests__/mammothConditions.test.ts scripts/__tests__/operatorSnowConditions.test.ts \
@@ -521,7 +563,9 @@ npm test
 
 Run the browser tests for filters, resort reports, and map behavior.
 The tests check downloads, terrain byte ranges and report age.
-They also check overview selection, the 2D pitch limit and recovery after an elevation tile fails.
+They check preview selection, the 2D pitch limit and the 3D surface during a continuous zoom.
+They restore partial tilts from links and browser history.
+They delay a snow tile and the detailed report. They also check recovery after network failures.
 A test ridge hides an upper lift station in 3D. The station must appear again in 2D.
 They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
 At phone width, they check that the snow chart scrolls behind the resort heading.
@@ -541,6 +585,7 @@ PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=w
 The browser tests use sample icons and a terrain fixture when the NAS is unavailable.
 The full archive check verifies the checksum and opens the Heavenly tooltips.
 With the full archive, the Sunlight test checks that only polygons receive a fill.
+The Whaleback test checks the zoom instruction for short routes.
 The fixture contains only Heavenly and Lake Louise geometry from OpenSkiData. It keeps the source credits and ODbL license. [OpenSkiData license](https://www.openskidata.org/#license)
 
 If either area's terrain group changes, run these commands from the repository root. Use Tippecanoe's `tile-join`.
@@ -1445,7 +1490,7 @@ The collector uses the S3 entity tag (ETag) to check for a concurrent update. If
 
 Each snapshot file name contains its SHA-256 checksum.
 A visible tab checks the manifest each minute and on return to the foreground.
-The map downloads a compact lift overview. Resort details load named trails.
+The map downloads a compact lift overview. A mountain preview or the resort details request named trails.
 The reader verifies each changed file. It loads the full snapshot if the overview fails.
 The app and collector accept up to 64 KiB for a manifest and 8 MiB for a snapshot.
 The collector reads one extra byte to detect a larger file. It requests that range from S3. [S3 byte ranges](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)

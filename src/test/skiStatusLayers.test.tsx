@@ -12,6 +12,7 @@ function overlayMap() {
     const layers = new Map<string, { paint?: Record<string, unknown> }>();
     const renderer = {
         setTerrain: vi.fn(),
+        getTerrain: () => sources.has(surfaceSource) ? { source: surfaceSource } : null,
         getSource: (id: string) => sources.has(id),
         getLayer: (id: string) => layers.get(id),
         addSource: vi.fn((id: string) => { sources.add(id); }),
@@ -71,11 +72,11 @@ describe('ski-status map layers', () => {
 
     it('updates the elevation range without rebuilding the surface and restores ordinary relief on exit', () => {
         const { renderer, map, sources, layers } = overlayMap();
-        syncSkiMapOverlays(map, 'labels', true, true, 0, [2000, 3000], true);
+        syncSkiMapOverlays(map, 'labels', true, true, 0, { range: [2000, 3000], tilted: true });
         const palette = renderer.getPaintProperty(elevationLayer, 'color-relief-color');
         expect(sources).toEqual(new Set([snowDepthSource, reliefSource, surfaceSource]));
         expect(renderer.setTerrain).toHaveBeenCalledWith({ source: surfaceSource, exaggeration: 1 });
-        syncSkiMapOverlays(map, 'labels', true, true, 0, [400, 420], true);
+        syncSkiMapOverlays(map, 'labels', true, true, 0, { range: [400, 420], tilted: true });
         expect(renderer.getPaintProperty(elevationLayer, 'color-relief-color')).not.toEqual(palette);
         expect(renderer.setTerrain).toHaveBeenCalledOnce();
 
@@ -88,12 +89,26 @@ describe('ski-status map layers', () => {
 
     it('can switch off hillshade while keeping a 3D surface and remove it later', () => {
         const { map, sources, layers } = overlayMap();
-        syncSkiMapOverlays(map, 'labels', true, false, 0, [500, 900], true);
-        syncSkiMapOverlays(map, 'labels', false, false, 0, [500, 900], true);
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range: [500, 900], tilted: true });
+        syncSkiMapOverlays(map, 'labels', false, false, 0, { range: [500, 900], tilted: true });
         expect(sources).toEqual(new Set([surfaceSource]));
         expect(layers.size).toBe(0);
         syncSkiMapOverlays(map, 'labels', false, false, 0);
         expect(sources.size).toBe(0);
+    });
+
+    it('blends a zoom preview without dimming a wide mountain that needs the same zoom', () => {
+        const { map, renderer } = overlayMap();
+        const range: [number, number] = [500, 900];
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range, preview: true });
+        revealSkiMapOverlay(map, reliefSource, 0, true);
+        const opacity = () => renderer.getPaintProperty(elevationLayer, 'color-relief-opacity');
+        expect(opacity()).toEqual(['interpolate', ['linear'], ['zoom'], 9.5, 0, 11, 1]);
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range });
+        expect(opacity()).toBe(1);
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range, preview: true });
+        expect(opacity()).toEqual(expect.any(Array));
+        expect(renderer.addSource).toHaveBeenCalledOnce();
     });
 
     it('paints the first shaded 3D frame at full strength even when motion is enabled', () => {

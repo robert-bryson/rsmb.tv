@@ -464,7 +464,7 @@ export function liftService(report: ResortReport, now: number) {
     let asOf = Infinity;
     const counts = { open: 0, scheduled: 0, held: 0, unknown: 0 };
     for (const item of lifts) {
-        if (!item.updatedAt || !terrainWithinWindow(item, report, now, freshHours * hour)) return;
+        if (!item.updatedAt || terrainItemAge(item, report, now, freshHours * hour)) return;
         asOf = Math.min(asOf, Date.parse(item.updatedAt));
         if (item.status === 'unknown') counts.unknown++;
         else countLift(counts, item.status);
@@ -481,14 +481,6 @@ export function liftService(report: ResortReport, now: number) {
     };
 }
 
-function terrainWithinWindow(item: z.infer<typeof terrainItem>, report: ResortReport, now: number, maxAge: number) {
-    if (!item.updatedAt) return false;
-    const timeZone = areaTimeZones.get(report.areaId);
-    const instant = Date.parse(item.updatedAt);
-    return Boolean(timeZone && Date.parse(report.terrain?.retrievedAt ?? report.retrievedAt) <= now &&
-        instant <= now && now - instant <= maxAge && localSkiDate(instant, timeZone) === localSkiDate(now, timeZone));
-}
-
 function undatedTerrainAge(kind: 'lift' | 'trail', report: ResortReport, now: number) {
     // A fresh bulletin can date its own trails. A second retrieval from the
     // same URL can contain a different inventory, even on the same ski day.
@@ -498,9 +490,17 @@ function undatedTerrainAge(kind: 'lift' | 'trail', report: ResortReport, now: nu
     return reportAgeLabel(report, now) ?? (kind === 'lift' ? 'age unknown' : undefined);
 }
 
+export function terrainItemAge(item: z.infer<typeof terrainItem>, report: ResortReport, now: number,
+    maxAge = item.kind === 'lift' ? hour : freshHours * hour) {
+    if (!item.updatedAt) return undatedTerrainAge(item.kind, report, now);
+    const timeZone = areaTimeZones.get(report.areaId);
+    const instant = Date.parse(item.updatedAt);
+    if (!timeZone || instant > now || Date.parse(report.terrain?.retrievedAt ?? report.retrievedAt) > now) return 'age unknown';
+    if (now - instant > maxAge || localSkiDate(instant, timeZone) !== localSkiDate(now, timeZone)) return 'stale';
+}
+
 export function currentTerrainItem(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
-    if (!item.updatedAt) return !undatedTerrainAge(item.kind, report, now);
-    return terrainWithinWindow(item, report, now, item.kind === 'lift' ? hour : freshHours * hour);
+    return !terrainItemAge(item, report, now);
 }
 
 // A sector or mixed-age list can identify specific lifts without proving a resort total.
@@ -531,11 +531,8 @@ export const terrainStatusLabels = { open: 'Open', closed: 'Closed', 'on-hold': 
 export function terrainStatusText(item: z.infer<typeof terrainItem>, report: ResortReport, now: number) {
     const label = terrainStatusLabels[item.status];
     if (item.status === 'unknown') return label;
-    if (item.updatedAt) {
-        if (!areaTimeZones.get(report.areaId)) return `${label} (age unknown)`;
-        return currentTerrainItem(item, report, now) ? label : `${label} (record stale)`;
-    }
-    const age = undatedTerrainAge(item.kind, report, now);
+    const age = terrainItemAge(item, report, now);
+    if (age === 'stale' && item.updatedAt) return `${label} (record stale)`;
     return age ? `${label} (${age})` : label;
 }
 

@@ -3,8 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { skiAreas } from '../features/ski-status/catalog';
 import type { MountainLift } from '../features/ski-status/mountainNetwork';
 import { mountainView } from '../features/ski-status/mountainView';
-import { resortFootprintLayer, resortTerrainLabel, resortTerrainSource, syncResortTerrain, visibleTerrainConventions } from '../features/ski-status/resortTerrain';
-import { resortTerrainGroups, resortTerrainMinZoom } from '../features/ski-status/resortTerrainData';
+import { nearbySkiArea, overviewSource, resortFootprintLayer, resortTerrainLabel, resortTerrainSource,
+    syncResortTerrain, visibleTerrainConventions } from '../features/ski-status/resortTerrain';
+import { areaTerrainGroups, resortTerrainGroups, resortTerrainMinZoom } from '../features/ski-status/resortTerrainData';
 import type { FilterSpecification, LayerSpecification, Map as MapLibreMap, SourceSpecification } from '../maps/maplibre';
 
 vi.mock('../maps/maplibre', () => ({ addProtocol: vi.fn() }));
@@ -17,6 +18,8 @@ function mockMap(zoom = 13) {
     const sources = new Set<string>();
     const renderer = {
         getZoom: vi.fn(() => zoom),
+        getContainer: () => ({ clientWidth: 800, clientHeight: 500 }),
+        project: vi.fn(() => ({ x: 400, y: 250 })),
         getLayer: vi.fn((id: string) => layers.has(id)),
         getSource: vi.fn((id: string) => sources.has(id)),
         addSource: vi.fn<(id: string, source: SourceSpecification) => void>(id => { sources.add(id); }),
@@ -37,6 +40,29 @@ describe('ski-status terrain overlay', () => {
         const area = skiAreas.find(item => item.id === 'heavenly')!;
         expect(resortTerrainGroups([area, area, { ...area, id: 'unknown-terrain' }])).toEqual(resortTerrainGroups([area]));
         expect(resortTerrainGroups([area]).length).toBeGreaterThan(0);
+    });
+
+    it('finds ski lines at the center before nearby pins and never previews a filtered resort', () => {
+        const { map, renderer } = mockMap();
+        const areas = new Map(skiAreas.map(area => [area.id, area]));
+        const heavenly = areas.get('heavenly')!;
+        const sunlight = areas.get('sunlight-mountain-resort')!;
+        const feature = (area: typeof heavenly) => ({ properties: { group: resortTerrainGroups([area])[0] } });
+        expect(nearbySkiArea(map, areas)).toBeUndefined();
+        syncResortTerrain(map, markers, resortTerrainGroups([heavenly, sunlight]));
+        renderer.queryRenderedFeatures.mockReturnValueOnce([feature(heavenly)]).mockReturnValue([feature(sunlight)]);
+        renderer.project.mockReturnValueOnce({ x: -200, y: -200 });
+        expect(nearbySkiArea(map, areas)).toBe(heavenly);
+        expect(renderer.queryRenderedFeatures).toHaveBeenCalledOnce();
+        expect(nearbySkiArea(map, new Map([[heavenly.id, heavenly]]))).toBeUndefined();
+        renderer.queryRenderedFeatures.mockReturnValueOnce([]).mockReturnValue([feature(heavenly), feature(sunlight)]);
+        renderer.project.mockReturnValueOnce({ x: 0, y: 0 });
+        expect(nearbySkiArea(map, areas)).toBe(sunlight);
+        renderer.getZoom.mockReturnValue(10);
+        expect(nearbySkiArea(map, areas)).toBeDefined();
+        expect(renderer.queryRenderedFeatures).toHaveBeenLastCalledWith(expect.any(Array), { layers: [resortFootprintLayer] });
+        renderer.getZoom.mockReturnValue(9);
+        expect(nearbySkiArea(map, areas)).toBeUndefined();
     });
 
     it('fills only mapped run polygons when adding terrain or changing resort groups', () => {
@@ -71,6 +97,31 @@ describe('ski-status terrain overlay', () => {
         checkFilters([2, 3]);
         syncResortTerrain(map, markers, [3], true);
         checkFilters([3]);
+    });
+
+    it('keeps the terrain archive when switching between a preview and a fitted overview', () => {
+        const { map, renderer } = mockMap();
+        const area = skiAreas.find(area => area.id === 'heavenly')!;
+        const path: [number, number][] = [[-119.91, 38.93], [-119.90, 38.92]];
+        const view = mountainView(area, {
+            outline: path, lifts: [{ name: 'Chair', kind: 'chair_lift', low: 2000, high: 2200, path }],
+            trails: [{ name: 'Return', use: 'downhill', path }],
+        });
+        const groups = resortTerrainGroups([area]);
+        syncResortTerrain(map, markers, groups, false, { view });
+        expect(map.getSource(overviewSource)).toBeFalsy();
+        syncResortTerrain(map, markers, groups, false, { view, focused: true });
+        expect(renderer.addSource).toHaveBeenLastCalledWith(overviewSource, expect.objectContaining({
+            data: expect.objectContaining({ features: [expect.objectContaining({ properties: { name: 'Chair', liftType: 'chair_lift' } })] }),
+        }));
+        syncResortTerrain(map, markers, groups, false, { view: { ...view, lifts: [] }, focused: true });
+        expect(renderer.addSource).toHaveBeenLastCalledWith(overviewSource, expect.objectContaining({
+            data: expect.objectContaining({ features: [expect.objectContaining({ properties: { name: 'Return', use: 'downhill' } })] }),
+        }));
+        syncResortTerrain(map, markers, groups, false, { view });
+        expect(map.getSource(overviewSource)).toBeFalsy();
+        expect(renderer.removeSource).not.toHaveBeenCalledWith(resortTerrainSource);
+        expect(renderer.addSource.mock.calls.filter(([id]) => id === resortTerrainSource)).toHaveLength(1);
     });
 
     it('collects the local difficulty keys from visible runs only while the run layer is active', () => {
@@ -123,12 +174,12 @@ describe('ski-status terrain overlay', () => {
         const { map, renderer } = mockMap();
         syncResortTerrain(map, markers, [1]);
         renderer.queryRenderedFeatures.mockReturnValue([{
-            layer: { id: 'ski-resort-lifts' }, properties: { name: 'Top Lift', liftType: 'chair_lift' },
+            layer: { id: 'ski-resort-lifts' }, properties: { name: 'Top Lift', liftType: 'chair_lift', group: areaTerrainGroups('heavenly')[0] },
         }]);
         const view = mountainView(skiAreas.find(area => area.id === 'heavenly')!);
         const chair: MountainLift = { name: 'Top Lift', kind: 'chair_lift', seats: 4, low: 2000, high: 2200, path: [[0, 0], [0, 1]] };
-        const states = { lift: new Map([['Top Lift', { status: 'on-hold' as const }]]), trail: new Map() };
-        expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair] }, states)).toBe('Top Lift · 4-seat chair · On hold');
+        const states = { lift: new Map([['Top Lift', { status: 'on-hold' as const, source: 'Operator' }]]), trail: new Map() };
+        expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair] }, states)).toBe('Top Lift · 4-seat chair · On hold · Operator');
         expect(resortTerrainLabel(map, pointer, view, { ...states, lift: new Map() })).toBe('Top Lift · chair lift · Status unknown');
         expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair] })).toBe('Top Lift · 4-seat chair');
         expect(resortTerrainLabel(map, pointer, { ...view, lifts: [chair, { ...chair, seats: 2 }] })).toBe('Top Lift · chair lift');

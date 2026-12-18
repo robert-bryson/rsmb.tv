@@ -24,8 +24,10 @@ interface Props {
     onDrivingItem?: (id: string) => void;
     conventions: readonly TerrainConvention[];
     mountain?: MountainView;
+    focused?: boolean;
     operations?: MountainStatus;
     motionEnabled?: boolean;
+    illustrative?: boolean;
     onMotionChange?: (enabled: boolean) => void;
     onChange: SetSkiLayer;
     onClose: () => void;
@@ -42,8 +44,8 @@ function LayerToggle({ label, note, checked, onChange }: {
     </label>;
 }
 
-export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain,
-    drivingItems, drivingCatalogStatus, onDrivingItem, conventions, operations, motionEnabled, onMotionChange, onChange, onClose }: Props) {
+export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain, focused = Boolean(mountain),
+    drivingItems, drivingCatalogStatus, onDrivingItem, conventions, operations, motionEnabled, illustrative, onMotionChange, onChange, onClose }: Props) {
     const markerSelect = useRef<HTMLSelectElement>(null);
     const close = useRef<HTMLButtonElement>(null);
     useLayoutEffect(() => { (markerSelect.current ?? close.current)?.focus(); }, []);
@@ -54,7 +56,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
             <SkiIconButton ref={close} className="ski-quiet-button" icon="close" label="Close" onClick={onClose} />
         </div>
         <div className="ski-layer-content">
-            {!mountain && <div className="ski-layer-markers">
+            {!focused && <div className="ski-layer-markers">
                 <label htmlFor="ski-marker-color">Map markers</label>
                 <select ref={markerSelect} id="ski-marker-color" className="ski-input" value={colors}
                     onChange={event => onChange('color', event.target.value)}>
@@ -74,8 +76,12 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                 <legend>Overlays</legend>
                 <LayerToggle label="Terrain relief" checked={terrain} onChange={checked => onChange('terrain', checked ? '1' : '0')} />
                 <LayerToggle label="Ski terrain" checked={resortTerrain} onChange={checked => onChange('skiTerrain', checked ? undefined : '0')} />
-                {onMotionChange && <LayerToggle label="Animate open lifts and runs" checked={!!motionEnabled}
-                    note="Only features with a current open report can move." onChange={onMotionChange} />}
+                {onMotionChange && <LayerToggle label={illustrative ? 'Animate lifts and runs' : 'Animate open lifts and runs'} checked={!!motionEnabled}
+                    note={illustrative ? 'Motion shows travel direction. Check the resort report for current openings.'
+                        : 'Only features with a current open report can move.'} onChange={onMotionChange} />}
+                {onMotionChange && motionEnabled && <p className="ski-layer-note">
+                    Gold dots count seats on a chair. Colored dots carve downhill and match the run’s difficulty.
+                </p>}
                 <LayerToggle label="Mountain peaks" checked={peaks} onChange={checked => onChange('peaks', checked ? undefined : '0')} />
                 <LayerToggle label="Snow depth" note="Contiguous U.S." checked={snowDepth}
                     onChange={checked => onChange('snowDepth', checked ? '1' : undefined)} />
@@ -91,9 +97,6 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                 </p>}
                 {resortTerrain && mountain.lifts.length > 0 && <p className="ski-layer-note">Lift arrows point uphill.
                     Heights marked ≈ are estimates from mapped lifts.</p>}
-                {onMotionChange && motionEnabled && <p className="ski-layer-note">
-                    Gold dots count seats on a chair. Colored dots carve downhill and match the run’s difficulty.
-                </p>}
                 {terrain && <p className="ski-layer-note">Lighter terrain is higher. Shading shows slopes.</p>}
                 <ul className="mt-2 grid gap-1 text-sm">
                     {visibleLandmarks(mountain, peaks, resortTerrain).map((item, i) => <li key={i}>
@@ -112,7 +115,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                 </ul> : <p className="ski-layer-note">Zoom in to find passes, road reports, cameras and parking.</p>}
             </details>}
             {snowDepth && <SnowDepthKey units={units} />}
-            {conventions.length > 0 && <TerrainKey conventions={conventions} focused={Boolean(mountain)} />}
+            {conventions.length > 0 && <TerrainKey conventions={conventions} focused={focused} />}
         </div>
     </section>;
 }

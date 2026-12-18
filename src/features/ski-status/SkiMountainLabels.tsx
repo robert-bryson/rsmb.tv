@@ -64,19 +64,24 @@ function labelLines(name: string, limit: number, context: CanvasRenderingContext
     return [letters.join('').trimEnd() + '…'];
 }
 
-function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: boolean, network: boolean, context: CanvasRenderingContext2D) {
+function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: boolean, network: boolean,
+    context: CanvasRenderingContext2D, preview: boolean) {
     const { clientWidth: width, clientHeight: height } = map.getContainer();
-    const small = compactMountain(width, height);
+    const small = preview || compactMountain(width, height);
     const screen = rect(0, 0, width, height);
     const onMap = (point: TooltipPoint) => containsPoint(screen, point);
     const project = mountainProjector(map);
-    const landmarks = visibleLandmarks(view, peaks, network)
-        .map(item => ({ ...item, ...project(item.point) })).filter(item => !item.covered && onMap(item));
+    // The normal map already has peak names and a clickable arrival marker.
+    const landmarks = visibleLandmarks(view, peaks && !preview, network)
+        .map(item => ({ ...item, ...project(item.point), marker: preview && item === view.landmarks[0] }))
+        .filter(item => !item.covered && onMap(item));
     const obstacles = landmarks.map(p => rect(p.x - 10, p.y - 10, 20, 20));
+    const marker = landmarks.find(item => item.marker);
+    if (marker) obstacles.push(rect(marker.x - 90, marker.y - 18, 180, 60));
     const container = map.getContainer();
     const canvas = container.getBoundingClientRect();
     const root = container.closest('.ski-map') ?? container;
-    for (const element of root.querySelectorAll('.maplibregl-ctrl-group, .ski-map-attribution, .ski-map-notices > *')) {
+    for (const element of root.querySelectorAll('.maplibregl-ctrl-group, .ski-map-attribution, .ski-map-notices > *, .ski-mountain-modes')) {
         const box = element.getBoundingClientRect();
         obstacles.push(rect(box.x - canvas.x, box.y - canvas.y, box.width, box.height));
     }
@@ -86,9 +91,9 @@ function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: bo
         const heading = context.measureText(title).width + title.length * 0.6;
         context.font = 'bold ' + (small ? 12 : 15) + 'px system-ui';
         const limit = Math.min(width * 0.46, small ? 157 : 244);
-        const lines = labelLines(item.name, limit - 18, context);
+        const lines = preview ? [] : labelLines(item.name, limit - 18, context);
         const w = Math.ceil(Math.max(heading, ...lines.map(line => context.measureText(line).width)) + 18);
-        const h = (small ? 40 : 51) + (lines.length - 1) * (small ? 14 : 18);
+        const h = preview ? 24 : (small ? 40 : 51) + (lines.length - 1) * (small ? 14 : 18);
         const box = labelBox(item, w, h, width, height, obstacles, index < 3);
         if (box) obstacles.push(box);
         return { ...item, title, lines, box };
@@ -115,6 +120,7 @@ interface Props {
     units: SkiUnits;
     peaks: boolean;
     network: boolean;
+    preview?: boolean;
     operations?: MountainStatus;
 }
 
@@ -133,13 +139,13 @@ export function SkiMountainCompass({ mapRef }: Pick<Props, 'mapRef'>) {
     </svg>;
 }
 
-export function SkiMountainLabels({ mapRef, view, units, peaks, network, operations }: Props) {
+export function SkiMountainLabels({ mapRef, view, units, peaks, network, operations, preview = false }: Props) {
     const [frame, setFrame] = useState<ReturnType<typeof layout>>();
     useLayoutEffect(() => {
         const map = mapRef.current;
         const context = document.createElement('canvas').getContext('2d');
         if (!map || !context) return;
-        const update = () => setFrame(layout(map, view, units, peaks, network, context));
+        const update = () => setFrame(layout(map, view, units, peaks, network, context, preview));
         update();
         // Refresh after terrain tiles settle, without measuring every repaint.
         const events = ['move', 'moveend', 'resize', 'idle'] as const;
@@ -152,14 +158,14 @@ export function SkiMountainLabels({ mapRef, view, units, peaks, network, operati
             observer?.disconnect();
             for (const event of events) map.off(event, update);
         };
-    }, [mapRef, view, units, peaks, network]);
+    }, [mapRef, view, units, peaks, network, preview]);
     const liftColor = (name: string) => operations?.lift.get(name)?.status === 'closed' ? mountainColors.closed : mountainColors.lift;
     return <svg className="ski-mountain-labels" role="img" aria-label={frame?.labels.map(item => item.title + ' ' + item.name).join(', ')}>
             {frame?.arrows.map(({ x, y, angle, name }, index) => <path key={index} transform={`translate(${x} ${y}) rotate(${angle})`}
                 d="M-5 3 0 -3 5 3" fill="none" stroke={liftColor(name)}
                 strokeWidth="3" strokeLinejoin="round"
                 style={{ filter: 'drop-shadow(0 1px 1px #061929) drop-shadow(0 -1px 1px #061929)' }} />)}
-            {frame?.labels.map(({ kind, x, y, box, title, lines, name }, index) => {
+            {frame?.labels.map(({ kind, x, y, box, title, lines, name, marker }, index) => {
                 const color = kind === 'base' ? '#91edfa' : kind === 'lift' ? liftColor(name) : '#e5f5ff';
                 const end = box && [clamp(x, box.left, box.right), clamp(y, box.top, box.bottom)];
                 return <g key={index} data-landmark={kind}>
@@ -174,11 +180,11 @@ export function SkiMountainLabels({ mapRef, view, units, peaks, network, operati
                                 fill="white" fontSize={frame.small ? 12 : 15}>{line}</text>)}
                         </g>
                     </>}
-                    <g transform={`translate(${x} ${y})`} fill={color} stroke="#071b2b" strokeWidth="2.2" strokeLinejoin="round">
+                    {!marker && <g transform={`translate(${x} ${y})`} fill={color} stroke="#071b2b" strokeWidth="2.2" strokeLinejoin="round">
                         {kind === 'peak' ? <path d="M0 -8 8 6H-8Z M0 -1 -2 3H2Z" fillRule="evenodd" /> :
                             kind === 'lift' ? <><circle r="7" /><circle r="2" fill="#071b2b" /></> :
                                 <path d="M-7 -1 0 -7 7 -1V6H2V1H-2V6H-7Z" />}
-                    </g>
+                    </g>}
                 </g>;
             })}
     </svg>;
