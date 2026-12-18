@@ -195,10 +195,10 @@ Keep isolated resorts visible throughout.
 
 ### From a mountain back to the region
 
-The [current camera](../../src/features/ski-status/SkiStatusMap.tsx) already reduces pitch during a zoom.
-Its [browser test](../../tests/e2e/ski-status.spec.ts) explicitly preserves Heavenly's 160° bearing at zoom 8.75.
-This leaves the surrounding region nearly upside down until **North up** is pressed.
-The proposed change affects the heading the app chose, including in a rotated 2D fit.
+The original camera reduced pitch but preserved Heavenly's 160° bearing at zoom 8.75.
+This left the surrounding region nearly upside down until **North up** was pressed.
+The [zoom behavior](../../src/features/ski-status/mountainZoom.ts) now adjusts the heading the app chose, including in a rotated 2D fit.
+The [browser tests](../../tests/e2e/ski-status.spec.ts) cover manual angles, reversing the gesture and returning to the comparison.
 
 I calculated fitted cameras for 530 mapped downhill or mixed areas.
 **348 start at least 90° from north.** Of these, 188 start at least 140° away.
@@ -249,16 +249,15 @@ Effort is relative. These are proposed product changes alongside the [existing r
 
 | Order | Deliverable and reason | Effort and dependencies | Ready when |
 | --- | --- | --- | --- |
-| 1 | **Dated shortlist.** Compare two or three resorts for today or two weekend dates. Include operator, camera, parking and road links. | Medium. Extend the [development prototype](../../src/features/ski-status/SkiComparisonPrototype.tsx) and [existing forecast rows](../../src/features/ski-status/SkiAreaDetails.tsx). | A phone user chooses a day and a backup without opening every resort or scrolling sideways. Missing reports remain visible. |
+| 1 | **Dated shortlist.** Compare two or three resorts for today or two weekend dates. Include operator, camera, parking and road links. | Medium. Share forecast data between the [shortlist](../../src/features/ski-status/SkiShortlist.tsx) and [resort details](../../src/features/ski-status/SkiAreaDetails.tsx). | A phone user chooses a day and a backup without opening every resort or scrolling sideways. Missing reports remain visible. |
 | 2 | **Return to the region.** Separate selection, preview, fitted mountain and approach. Add the north-up exit. | Medium. Reuse the camera and layer controls. Change the test that expects 160° after exit. | Zoom-out preserves the gesture's center. Explicit return restores the comparison. Both work in 2D and 3D. |
 | 3 | **Repeat trips.** Save editable local lists, support a shared shortlist and surface exceptions for the selected approach. | Medium for lists and links. Larger for verified feeds. Use the [driving rollout](../../projects/ski-status/TODO.md#driving-map) independently. | Shared dates and candidates reopen on another device. An agency outage leaves correct links for each arrival. |
 | 4 | **Compare regions.** Add the two-region pass matrix and declutter dense pins. | Medium. Reuse [geographic matching](../../src/features/ski-status/skiGeography.ts) and [pass evaluation](../../src/features/ski-status/passRules.ts). | The January example reproduces exactly. The skier can inspect the excluded areas, shared allowances and missing rules. |
 | 5 | **More precise mountain reports.** Link named records to terrain and add dated camera previews where permitted. | Small for links. Large for new timed inventories and imagery rights. [Operator plan](2026-12-16-ski-status-direct-operator-plan.md) | A stale lift, a camera with unknown capture time and a dated aerial image never appear live. |
 
-The [shortlist prototype](../../src/features/ski-status/SkiComparisonPrototype.tsx) already supports three choices, cards and a compact matrix.
-It runs only in development. Keep its selections in [SkiStatus](../../src/pages/SkiStatus.tsx) independent of filtered results and camera position.
-Use the trip date to select the fields. The prototype currently ties planning fields to **All resorts**.
-Pass the same dated evidence to the list, comparison and resort summary.
+The [shortlist](../../src/features/ski-status/SkiShortlist.tsx) now supports three choices, cards and a compact matrix.
+[SkiStatus](../../src/pages/SkiStatus.tsx) keeps the selections independent of filtered results and camera position.
+The list, comparison and resort summary use the same dated forecast.
 Load detailed inventories only for a selected resort or visible preview. Load road feeds and images on demand.
 Keep current imagery optional. Defer predicted queues, automatic “best resort” scores and turn-by-turn guidance.
 

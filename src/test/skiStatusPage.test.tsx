@@ -31,6 +31,84 @@ function openFilters() {
     return within(dialog);
 }
 
+it('compares local weekend forecasts separately from reports and restores Ski today', async () => {
+    // UTC Saturday is still Friday at both of these Colorado resorts.
+    const now = '2027-01-16T01:00:00Z';
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(now) });
+    const source = { name: 'Test operator', url: 'https://example.org/report', exportable: false };
+    const forecast = {
+        source, retrievedAt: now, startsAt: now, endsAt: '2027-01-17T01:00:00Z', location: 'Base lodge', snowfallCm: 99,
+    };
+    vi.mocked(loadConditionsFeed).mockResolvedValueOnce({
+        reports: { file: 'reports', data: { version: 1, generatedAt: now, reports: [
+            { areaId: 'winter-park-resort', source, status: 'open', reportedAt: now, retrievedAt: now, lifts: { open: 3, total: 8 } },
+        ] } },
+        forecasts: { file: 'forecasts', data: { version: 1, generatedAt: now, forecasts: [
+            { ...forecast, areaId: 'winter-park-resort', days: [
+                { date: '2027-01-16', snowfallCm: 0, maxGustKph: 32, hours: 18 },
+                { date: '2027-01-17', snowfallCm: 12.7, hours: 24 },
+            ] },
+            { ...forecast, areaId: 'copper-mountain', endsAt: now, days: [{ date: '2027-01-16', snowfallCm: 15, hours: 24 }] },
+        ] } },
+    });
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&status=today&shortlist=winter-park-resort,copper-mountain&product=ikon-base']}>
+        <SkiStatus /><CurrentSearch />
+    </MemoryRouter>);
+    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    expect(await list.findByText('Open today')).toBeVisible();
+    expect(list.getByText('3 / 8')).toBeVisible();
+    expect(list.getByText(/Current service is unverified/)).toBeVisible();
+    expect(vi.mocked(loadConditionsFeed).mock.lastCall?.[2]).toBe(true);
+    fireEvent.click(list.getByRole('button', { name: 'This weekend' }));
+    expect(await list.findByRole('button', { name: 'Sat, Jan 16', pressed: true })).toBeVisible();
+    expect(list.getAllByText('Blackout date')).toHaveLength(2);
+    expect(list.getByText('0 in')).toBeVisible();
+    expect(list.getByText(/18 h of data/)).toBeVisible();
+    expect(list.getByText('No daily forecast')).toBeVisible();
+    const sort = list.getByRole('button', { name: 'Sort by Forecast snow' });
+    for (const direction of ['descending', 'ascending']) {
+        fireEvent.click(sort);
+        expect(sort.closest('th')).toHaveAttribute('aria-sort', direction);
+        expect(list.getAllByRole('columnheader')[1]).toHaveTextContent('Winter Park');
+    }
+    expect(list.queryByText('Open today')).toBeNull();
+    expect(list.queryByText('3 / 8')).toBeNull();
+    expect(screen.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
+    fireEvent.click(list.getByRole('button', { name: 'Sun, Jan 17' }));
+    expect(await list.findByText('5 in')).toBeVisible();
+    expect(screen.getByLabelText('URL search')).toHaveTextContent('tripDate=2027-01-17');
+    fireEvent.click(list.getByRole('button', { name: 'Today' }));
+    expect(await screen.findByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
+    expect(list.getByText('3 / 8')).toBeVisible();
+});
+
+it('opens the full table after removing the last pin and restores focus when returning to the shortlist', async () => {
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&shortlist=alta&q=alta']}>
+        <SkiStatus />
+    </MemoryRouter>);
+    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    fireEvent.click(list.getByRole('button', { name: 'Remove Alta Ski Area from comparison' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    const table = within(await screen.findByRole('region', { name: 'Compare ski areas' }));
+    fireEvent.click(table.getByRole('button', { name: 'Shortlist' }));
+    expect(screen.getByRole('complementary', { name: 'Regional comparison' })).toHaveFocus();
+});
+
+it('keeps an explicitly pinned resort selected outside the location filter after a mountain exit', async () => {
+    const url = '/projects/ski-status/map?view=map&region=country%3ACA&shortlist=heavenly&area=heavenly&details=0';
+    await act(async () => { render(<MemoryRouter initialEntries={[url]}><SkiStatus /></MemoryRouter>); });
+    expect(screen.getByText('Heavenly Mountain Resort')).toBeVisible();
+});
+
+it('deduplicates a shared shortlist and limits it to three known resorts', async () => {
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&shortlist=alta,missing,alta,snowbird,heavenly,stevens-pass']}>
+        <SkiStatus />
+    </MemoryRouter>);
+    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    expect(list.getByText('3/3')).toBeVisible();
+    expect(list.queryByText('Stevens Pass')).toBeNull();
+});
+
 it('opens the full catalog on the phone map and keeps Ski today one tap away', async () => {
     render(<MemoryRouter initialEntries={['/projects/ski-status/map']}><SkiStatus /></MemoryRouter>);
     expect(screen.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
@@ -206,7 +284,7 @@ it('counts current reports separately from open resorts without hiding the catal
     </MemoryRouter>);
     expect(screen.getByText('5 ski areas')).toBeVisible();
     expect(screen.getByText('Checking resort reports…')).toBeVisible();
-    expect(screen.getByRole('button', { name: /Perisher/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: /^Perisher/ })).toBeVisible();
     const observation = { retrievedAt: now, reportedAt: now, source: {
         name: 'Test operator', url: 'https://example.org/report', exportable: false,
     } };

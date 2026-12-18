@@ -9066,7 +9066,7 @@
     "website": "https://enchantedforestxc.com/",
     "statsUrl": "https://www.indyskipass.com/our-resorts/enchanted-forest-xc",
     "reportUrl": "https://enchantedforestxc.com/",
-    "trailCount": 35,
+    "trailCount": 45,
     "verticalFt": 400,
     "nightSkiing": false,
     "terrainParks": false,
@@ -9079,6 +9079,14 @@
           "nordicKm"
         ],
         "note": "Length of ski routes. Separate snowshoe and dog-friendly routes are listed by the operator."
+      },
+      {
+        "source": "https://www.enchantedforestxc.com/trail-map",
+        "checkedOn": "2026-12-18",
+        "fields": [
+          "trailCount"
+        ],
+        "note": "The operator lists 45 ski trails. It counts the glades and eight snowshoe trails separately."
       }
     ]
   },
@@ -11189,12 +11197,25 @@
     "region": "CO",
     "locality": "Steamboat Springs",
     "skiing": "cross-country",
-    "website": "https://www.steamboatsprings.net/1449/Nordic-Center",
+    "website": "https://nordicski.net/haymaker-nordic-center/",
     "statsUrl": "https://www.indyskipass.com/our-resorts/haymaker-nordic-center",
-    "reportUrl": "https://www.steamboatsprings.net/1449/Nordic-Center",
+    "reportUrl": "https://nordicski.net/haymaker-nordic-center/",
     "trailCount": 4,
     "nightSkiing": false,
-    "terrainParks": false
+    "terrainParks": false,
+    "reportCheckedOn": "2026-12-18",
+    "nordicKm": 13,
+    "statSources": [
+      {
+        "source": "https://www.indyskipass.com/our-resorts/haymaker-nordic-center",
+        "checkedOn": "2026-12-18",
+        "fields": [
+          "nordicKm",
+          "trailCount"
+        ],
+        "note": "Indy Pass lists four cross-country trails and 13 km at Haymaker. The Steamboat Ski Touring Center is a separate network."
+      }
+    ]
   },
   {
     "id": "heavenly",
@@ -11369,11 +11390,21 @@
     "skiing": "cross-country",
     "website": "https://www.xcskihighpoint.com/home",
     "statsUrl": "https://www.indyskipass.com/our-resorts/high-point-xc-ski-center",
-    "trailCount": 6,
+    "trailCount": 4,
     "verticalFt": 400,
     "nightSkiing": true,
     "terrainParks": false,
-    "reportUrl": "https://www.xcskihighpoint.com/trail-report"
+    "reportUrl": "https://www.xcskihighpoint.com/trail-report",
+    "statSources": [
+      {
+        "source": "https://www.xcskihighpoint.com/trail-report",
+        "checkedOn": "2026-12-18",
+        "fields": [
+          "trailCount"
+        ],
+        "note": "Scenic View, Cedar Swamp, Lil’ Hammer and Steenykill are ski trails. Lake Marcia and Monument are snowshoe trails."
+      }
+    ]
   },
   {
     "id": "hilltop-ski-area",

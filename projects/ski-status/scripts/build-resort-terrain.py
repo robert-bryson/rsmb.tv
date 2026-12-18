@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build catalog-scoped resort tiles from one OpenSkiData GeoPackage snapshot."""
+"""Build resort tiles from OpenSkiData and reviewed OpenStreetMap ways."""
 
 import argparse
 from collections import defaultdict
@@ -67,19 +67,23 @@ def validate_snapshot(path, metadata):
                 raise ValueError(f'GeoPackage has {actual} {label}. The source metadata lists {expected}.')
 
 
+def validate_https_url(url, label):
+    error = f'{label} requires an HTTPS URL without credentials.'
+    if not isinstance(url, str) or re.search(r'[\s\x00-\x1f\x7f\\]', url):
+        raise ValueError(error)
+    try:
+        parsed = urlsplit(url)
+        valid_port = parsed.port != 0
+    except ValueError as cause:
+        raise ValueError(error) from cause
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or not valid_port:
+        raise ValueError(error)
+
+
 def format_attribution(credits):
     links = []
     for name, url in credits.items():
-        error = f'Attribution for {name} requires an HTTPS URL without credentials.'
-        if not isinstance(url, str) or re.search(r'[\s\x00-\x1f\x7f\\]', url):
-            raise ValueError(error)
-        try:
-            parsed = urlsplit(url)
-            valid_port = parsed.port != 0
-        except ValueError as cause:
-            raise ValueError(error) from cause
-        if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or not valid_port:
-            raise ValueError(error)
+        validate_https_url(url, f'Attribution for {name}')
         links.append(f'<a href="{escape(url)}">{escape(name, quote=False)}</a>')
     return ' · '.join(links)
 
@@ -400,8 +404,7 @@ class Mountain:
 
     def add(self, geometry, use, name, lift, properties):
         self.network.AddGeometry(geometry)
-        # Each geometry has one use per owner. Keep this separate from props,
-        # which the tile writer reuses across owner groups.
+        # A shared line can have a different use for each owner.
         self.features.append({'use': use, 'name': name,
                               **{key: properties[key] for key in ('difficulty', 'convention') if properties.get(key)}})
         if name:
@@ -464,7 +467,136 @@ class Mountain:
         return result
 
 
-def write_tiles(db, matched, areas, work, attribution):
+def read_supplements(path):
+    """Hash the exact bytes used to select terrain for the archive."""
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f'Duplicate terrain supplement key: {key}')
+            result[key] = value
+        return result
+
+    raw = path.read_bytes()
+    source = json.loads(raw, object_pairs_hook=unique_keys)
+    if not isinstance(source, dict) or not isinstance(source.get('areas'), dict):
+        raise ValueError('Missing terrain supplement areas.')
+    stamp = source.get('osmTimestamp')
+    if not isinstance(stamp, str) or not stamp.endswith('Z') or 'T' not in stamp:
+        raise ValueError('The OpenStreetMap timestamp must include a UTC date and time.')
+    datetime.fromisoformat(stamp[:-1] + '+00:00')
+    return source, hashlib.sha256(raw).hexdigest()
+
+
+def validate_reference(identifier, owner):
+    if not isinstance(identifier, str) or not identifier.strip():
+        raise ValueError(f'Invalid terrain reference for {owner}')
+
+
+class TerrainSupplements:
+    """Keep partial matches separate from whole resorts and lift-base inference."""
+
+    def __init__(self, source, areas, locations, matched):
+        if source.get('license') != locations['license']:
+            raise ValueError('The terrain supplement license must match the map credits.')
+        self.areas = areas
+        self.features = {}
+        self.sectors = {}
+        self.ways = []
+        self._pending = set()
+        origins = {row['id']: row['coordinates'] for row in locations['locations']}
+        whole = {owner for owners in matched.values() for owner in owners}
+        way_ids = set()
+        for owner, selection in source['areas'].items():
+            if not isinstance(selection, dict):
+                raise ValueError(f'Invalid terrain selection for {owner}')
+            if (owner in whole and 'ways' not in selection) or owner not in areas or owner not in origins:
+                raise ValueError(f'Review duplicate or unknown terrain supplement: {owner}')
+            kind = areas[owner].get('skiing', 'downhill')
+            validate_https_url(selection.get('map'), f'Reference map for {owner}')
+            keys = selection.keys() - {'map'}
+            for layer in keys - {'runSector'}:
+                if not isinstance(selection[layer], list):
+                    raise ValueError(f'Expected a list of {layer} for {owner}')
+            if keys == {'ways'} and kind in LIFT_FREE_USES and selection['ways']:
+                for way in selection['ways']:
+                    validate_way(way, origins[owner], way_ids)
+                    self.ways.append((owner, LIFT_FREE_USES[kind], way))
+            elif keys == {'runSector'} and kind in ('cross-country', 'cat-skiing'):
+                sector = selection['runSector']
+                validate_reference(sector, owner)
+                use = LIFT_FREE_USES.get(kind, 'downhill')
+                self._register(self.sectors, (sector, use), owner)
+            elif (kind == 'downhill' and keys <= FEATURE_LAYERS.keys()
+                  and (selection.get('runs') or selection.get('lifts'))):
+                for layer in FEATURE_LAYERS:
+                    for identifier in selection.get(layer, ()):
+                        validate_reference(identifier, owner)
+                        self._register(self.features, (layer, identifier), owner)
+            else:
+                raise ValueError(f'No compatible terrain for {owner}')
+
+    def _register(self, index, key, owner):
+        if key in index:
+            raise ValueError(f'Duplicate terrain reference for {owner}: {key}')
+        index[key] = owner
+        self._pending.add((owner, key))
+
+    def owners(self, layer, feature, upstream, uses):
+        """Resolve scoped references for a usable, operating feature."""
+        if layer == 'footprints':
+            return set()
+        identifier = feature['feature_id']
+        matches = []
+        owner = self.features.get((layer, identifier))
+        if owner:
+            if (layer == 'runs' and 'downhill' not in uses) or (layer == 'lifts' and not ski_lift(feature)):
+                raise ValueError(f'Incompatible {layer} feature for {owner}: {identifier}')
+            matches.append((owner, (layer, identifier)))
+        if layer == 'runs':
+            for sector in upstream:
+                for use in uses:
+                    owner = self.sectors.get((sector, use))
+                    if owner:
+                        matches.append((owner, (sector, use)))
+        for owner, _ in matches:
+            if self.areas[owner]['country'] not in values(feature['country_codes']):
+                raise ValueError(f'Wrong country for {owner}: {identifier}')
+        self._pending.difference_update(matches)
+        return {owner for owner, _ in matches}
+
+    def check_overlap(self, mountains):
+        # An upstream area point can exist before it has any ski trails.
+        duplicates = {owner for owner, _, _ in self.ways} & mountains.keys()
+        if duplicates:
+            raise ValueError(f'Review new upstream trails before adding ways: {sorted(duplicates)}')
+
+    def verify(self):
+        if self._pending:
+            raise ValueError(f'Missing operating terrain. Review these references: {sorted(self._pending)}')
+
+
+def validate_way(way, origin, seen):
+    if not isinstance(way, dict):
+        raise ValueError('Expected an OpenStreetMap way.')
+    identifier, name, path = way.get('id'), way.get('name'), way.get('path')
+    if type(identifier) is not int or identifier <= 0 or identifier in seen:
+        raise ValueError(f'Invalid or duplicate OpenStreetMap way: {identifier}')
+    if (not isinstance(name, str) or not name.strip() or not isinstance(path, list)
+            or len(path) < 2 or all(point == path[0] for point in path)):
+        raise ValueError(f'Missing name or line for OpenStreetMap way {identifier}')
+    for point in path:
+        if not isinstance(point, list) or len(point) != 2 or any(type(n) not in (int, float) for n in point):
+            raise ValueError(f'Invalid coordinates for OpenStreetMap way {identifier}')
+        lon, lat = point
+        if not (-180 <= lon <= 180 and -90 <= lat <= 90) or distance_metres(origin, (lon, lat)) > 12_000:
+            raise ValueError(f'Point outside the reviewed area for OpenStreetMap way {identifier}')
+    seen.add(identifier)
+
+
+def write_tiles(db, matched, areas, work, attribution, supplements):
+    from osgeo import ogr
+
     groups = {}
     counts = {}
     inputs = []
@@ -474,6 +606,19 @@ def write_tiles(db, matched, areas, work, attribution):
         path = work / f'{layer}.geojsonl'
         counts[layer] = 0
         with path.open('w', encoding='utf-8') as stream:
+            def emit(geometry, props, owners_by_use):
+                geometry.FlattenTo2D()
+                geometry_json = json.loads(geometry.ExportToJson(['COORDINATE_PRECISION=6']))
+                for use, use_owners in owners_by_use.items():
+                    properties = {k: v for k, v in props.items() if v}
+                    if use:
+                        properties['use'] = use
+                    properties['group'] = groups.setdefault(tuple(sorted(use_owners)), len(groups) + 1)
+                    stream.write(json.dumps({'type': 'Feature', 'tippecanoe': {'minzoom': layer_zooms[layer]},
+                                             'properties': properties, 'geometry': geometry_json},
+                                            ensure_ascii=False, separators=(',', ':')) + '\n')
+                    counts[layer] += 1
+
             for source_name in source_names:
                 for feature in db.GetLayerByName(source_name):
                     if layer == 'stations':
@@ -484,13 +629,18 @@ def write_tiles(db, matched, areas, work, attribution):
 
                     upstream = {feature['feature_id']} if layer == 'footprints' else values(feature['ski_area_ids'])
                     owners = {name for identifier in upstream for name in matched.get(identifier, ())}
+                    uses = values(feature['uses']) if layer == 'runs' else set()
+                    geometry = feature.GetGeometryRef()
+                    if geometry is None or geometry.IsEmpty():
+                        continue
+                    owners.update(supplements.owners(layer, feature, upstream, uses))
                     if not owners:
                         continue
 
                     props = {'name': feature['name']} if feature['name'] else {}
                     owners_by_use = {None: owners}
                     if layer == 'runs':
-                        owners_by_use = run_owners(owners, areas, values(feature['uses']))
+                        owners_by_use = run_owners(owners, areas, uses)
                         props.update(difficulty=feature['difficulty'], convention=feature['difficulty_convention'],
                                      ref=feature['ref'])
                     elif layer in ('lifts', 'stations'):
@@ -500,9 +650,6 @@ def write_tiles(db, matched, areas, work, attribution):
                     if not any(owners_by_use.values()):
                         continue
 
-                    geometry = feature.GetGeometryRef()
-                    if geometry is None or geometry.IsEmpty():
-                        continue
                     if layer in ('lifts', 'runs'):
                         lift = uphill_lift(feature, geometry) if layer == 'lifts' and geometry.GetPointCount() > 1 else None
                         name = str(props.get('name') or props.get('ref') or '')
@@ -515,20 +662,23 @@ def write_tiles(db, matched, areas, work, attribution):
                                 section = downhill_section(geometry.GetPoints())
                                 if section:
                                     for owner in owners_by_use['downhill']:
+                                        if areas[owner].get('skiing') == 'cat-skiing':
+                                            continue
                                         mountains[owner].add_descent(name, section, grade, feature['difficulty_convention'] or 'default')
-                    geometry.FlattenTo2D()
-                    geometry_json = json.loads(geometry.ExportToJson(['COORDINATE_PRECISION=6']))
-                    for use, use_owners in owners_by_use.items():
-                        if use:
-                            props['use'] = use
-                        props['group'] = groups.setdefault(tuple(sorted(use_owners)), len(groups) + 1)
-                        stream.write(json.dumps({'type': 'Feature', 'tippecanoe': {'minzoom': layer_zooms[layer]},
-                                                 'properties': {k: v for k, v in props.items() if v},
-                                                 'geometry': geometry_json}, ensure_ascii=False, separators=(',', ':')) + '\n')
-                        counts[layer] += 1
+                    emit(geometry, props, owners_by_use)
+            if layer == 'runs':
+                supplements.check_overlap(mountains)
+                for owner, use, way in supplements.ways:
+                    geometry = ogr.Geometry(ogr.wkbLineString)
+                    for point in way['path']:
+                        geometry.AddPoint_2D(*point)
+                    props = {'name': way['name']}
+                    mountains[owner].add(geometry, use, way['name'], None, props)
+                    emit(geometry, props, {use: {owner}})
         if counts[layer]:
             inputs.append(f'--named-layer={layer}:{path.name}')
 
+    supplements.verify()
     archive = work / 'resort-terrain.pmtiles'
     subprocess.run(['tippecanoe', f'--output={archive.name}', f'--minimum-zoom={MIN_ZOOM}', f'--maximum-zoom={MAX_ZOOM}',
                     '--drop-rate=1', '--no-feature-limit', '--no-tile-size-limit', '--no-tiny-polygon-reduction',
@@ -632,6 +782,11 @@ def main():
         except (KeyError, TypeError, ValueError) as error:
             parser.error(f'Invalid terrain attribution. {error}')
 
+        try:
+            source, supplement_checksum = read_supplements(DATA / 'terrain-supplements.json')
+        except (OSError, ValueError) as error:
+            parser.error(f'Invalid terrain supplements. {error}')
+
         from osgeo import ogr
 
         db = ogr.Open(str(args.geopackage))
@@ -642,10 +797,15 @@ def main():
             raise SystemExit('No OpenSkiData areas match the catalog.')
 
         work = Path(temporary)
-        archive, by_area, counts, views = write_tiles(db, matched, areas, work, attribution)
+        try:
+            supplements = TerrainSupplements(source, areas, locations, matched)
+        except ValueError as error:
+            parser.error(f'Invalid terrain supplements. {error}')
+        archive, by_area, counts, views = write_tiles(db, matched, areas, work, attribution, supplements)
         archive_checksum = sha256(archive)
         manifest = {
             'source': SOURCE, 'buildTime': metadata['run']['finishedAt'], 'sourceSha256': sha256(args.geopackage),
+            'supplementsSha256': supplement_checksum, 'osmTimestamp': source['osmTimestamp'],
             'archiveSha256': archive_checksum, 'license': locations['license'], 'minZoom': MIN_ZOOM,
             'detailMinZoom': DETAIL_MIN_ZOOM, 'stationMinZoom': STATION_MIN_ZOOM, 'maxZoom': MAX_ZOOM,
             'counts': counts, 'groupsByArea': by_area,

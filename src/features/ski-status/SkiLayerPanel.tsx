@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import type { Map as MapLibreMap } from '../../maps/maplibre';
 import type { SkiUnits } from './browse';
 import { markerLegend, markerModes, passBadgeTextColor, type MarkerMode } from './mapAppearance';
 import type { MountainStatus } from './mountainStatus';
@@ -13,6 +14,7 @@ import type { ResortImagery } from './useResortImagery';
 export type SetSkiLayer = (key: 'color' | 'imagery' | 'capture' | 'terrain' | 'skiTerrain' | 'snowDepth' | 'peaks' | 'driving', value?: string) => void;
 
 interface Props {
+    mapRef?: RefObject<MapLibreMap | null>;
     colors: MarkerMode;
     units: SkiUnits;
     indyDiscounts: boolean;
@@ -52,7 +54,36 @@ function LayerToggle({ label, note, checked, onChange }: {
     </label>;
 }
 
-export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain, imagery, focused = Boolean(mountain),
+function CameraControls({ mapRef }: Required<Pick<Props, 'mapRef'>>) {
+    const [angles, setAngles] = useState({ bearing: 0, pitch: 0, maxPitch: 0 });
+    useLayoutEffect(() => {
+        const map = mapRef.current;
+        if (!map) return;
+        const update = () => {
+            const bearing = Math.round(map.getBearing());
+            setAngles({ bearing: bearing === 180 ? -180 : bearing, pitch: Math.round(map.getPitch()), maxPitch: map.getMaxPitch() });
+        };
+        update();
+        map.on('move', update);
+        return () => { map.off('move', update); };
+    }, [mapRef]);
+    return <fieldset className="ski-camera-controls">
+        <legend>Camera</legend>
+        <label>Rotation
+            <input type="range" aria-label="Rotation" min="-180" max="179" value={angles.bearing}
+                onChange={event => mapRef.current?.setBearing(event.target.valueAsNumber, { originalEvent: event.nativeEvent })} />
+            <span>{angles.bearing}°</span>
+        </label>
+        <label>Tilt
+            <input type="range" aria-label="Tilt" min="0" max={angles.maxPitch} value={angles.pitch} disabled={!angles.maxPitch}
+                onChange={event => mapRef.current?.setPitch(event.target.valueAsNumber, { originalEvent: event.nativeEvent })} />
+            <span>{angles.pitch}°</span>
+        </label>
+        <p className="ski-layer-note">{!angles.maxPitch && 'Choose 3D to tilt. '}Right-drag or use Shift + arrow keys. On touch, twist or slide two fingers vertically.</p>
+    </fieldset>;
+}
+
+export function SkiLayerPanel({ mapRef, colors, units, indyDiscounts, terrain, snowDepth, resortTerrain, peaks, driving = false, mountain, imagery, focused = Boolean(mountain),
     drivingItems, drivingCatalogStatus, onDrivingItem, conventions, operations, motionEnabled, illustrative, onMotionChange, onChange, onClose }: Props) {
     const markerSelect = useRef<HTMLSelectElement>(null);
     const close = useRef<HTMLButtonElement>(null);
@@ -92,6 +123,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                     onChange={event => onChange('color', event.target.value)}>
                     {Object.entries(markerModes).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>
+                {colors === 'dailySnow' && <p className="ski-layer-note">Snow forecast for the selected local day. Check the forecast site and hours in Compare.</p>}
                 {legend.length > 0 && <ul aria-label="Resort map key" className="ski-layer-key-list">
                     {legend.map(({ color, label, family, multiple, glyph }) => <li key={label}>
                         {family ? <SkiPassIcon family={family} size={20} />
@@ -102,6 +134,7 @@ export function SkiLayerPanel({ colors, units, indyDiscounts, terrain, snowDepth
                     </li>)}
                 </ul>}
             </div>}
+            {mapRef && <CameraControls mapRef={mapRef} />}
             <fieldset className="ski-layer-overlays">
                 <legend>Overlays</legend>
                 <LayerToggle label="Terrain relief" checked={terrain} note={imagery?.source ? 'Shown beneath imagery.' : undefined}

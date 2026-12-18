@@ -6,6 +6,7 @@ import { readSeasonMonth } from './seasons';
 import { skiLocationOptions, type SkiLocationFilters } from './skiGeography';
 
 export type SkiStatusFilter = 'today' | 'all' | StatusFilter;
+export const comparisonLimit = 3;
 export const skiLocationGroups = skiLocationOptions(skiAreas);
 export const skiLocationLabels = new Map(skiLocationGroups.flatMap(group => group.options.map(({ value, label }) => [value, label] as const)));
 export const indyHomeAreas = sortSkiAreas(skiAreas.filter(area => area.skiing !== 'cross-country' && area.passes.some(pass => matchesPassFilter(pass, 'indy'))),
@@ -83,8 +84,27 @@ export function writeSkiPassProduct(params: URLSearchParams, value: string) {
     }
 }
 
+// Keep the current-operations filter available when the skier returns to today.
+export function writeTripDate(params: URLSearchParams, date?: string, weekend = false) {
+    params.delete('skiDate');
+    const status = params.get('status');
+    if (date) {
+        if (status && status !== 'all') params.set('returnStatus', status);
+        params.set('status', 'all');
+        params.set('tripDate', date);
+    } else {
+        const previous = params.get('returnStatus');
+        if (previous && (previous === 'today' || readStatusFilter(previous))) params.set('status', previous);
+        params.delete('tripDate');
+        params.delete('returnStatus');
+    }
+    if (weekend && date) params.set('weekend', '1');
+    else params.delete('weekend');
+}
+
 export function readSkiFilters(params: URLSearchParams, savedExclusions?: unknown) {
     const product = passProducts.get(params.get('product') ?? '');
+    const tripDate = readSkiDate(params.get('tripDate'));
     const statusParam = params.get('status');
     const status: SkiStatusFilter = statusParam === 'today' ? 'today' : readStatusFilter(statusParam) ?? 'all';
     return {
@@ -94,12 +114,13 @@ export function readSkiFilters(params: URLSearchParams, savedExclusions?: unknow
         },
         passes: readPassFilters(params, product?.family),
         product,
-        skiDate: product && readSkiDate(params.get('skiDate')),
+        tripDate,
+        skiDate: tripDate ?? (product && readSkiDate(params.get('skiDate'))),
         homeArea: product?.requiresHomeArea ? indyHomeAreas.find(area => area.id === params.get('homeArea')) : undefined,
         skiing: readSkiingFilter(params),
         night: params.get('night') === '1',
         seasonMonth: readSeasonMonth(params.get('seasonMonth')),
-        status,
+        status: tripDate ? 'all' as const : status,
     };
 }
 

@@ -8541,7 +8541,10 @@
       "upstream": [
         "https://www.skimap.org/SkiAreas/view/16981"
       ],
-      "timeZone": "America/Los_Angeles"
+      "timeZone": "America/Los_Angeles",
+      "terrainSources": [
+        "https://openskimap.org/?obj=88b87ec9-0c12-5481-88ad-7ce3777f5eb2"
+      ]
     },
     {
       "id": "pomerelle-mountain-resort",
@@ -11554,7 +11557,10 @@
       "upstream": [
         "https://www.openstreetmap.org/node/11210988224"
       ],
-      "timeZone": "America/Denver"
+      "timeZone": "America/Denver",
+      "terrainSources": [
+        "https://openskimap.org/?obj=2d2e0f35-c7bc-5090-9e20-24b2ba1cefc6"
+      ]
     },
     {
       "id": "tussey-mountain",

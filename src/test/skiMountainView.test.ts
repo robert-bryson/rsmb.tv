@@ -58,8 +58,51 @@ describe('ski area mountain views', () => {
         expect(view('whaleback').landmarks.find(item => item.kind === 'lift')).toMatchObject({ name: 'Sky Lift', estimatedM: 543 });
         expect(view('snowshoe-mountain').bearing).toBe(0);
         expect(view('bear-basin-nordic-center').lifts).toHaveLength(0);
-        expect(view('catamount-outdoor-family-center').mapped).toBe(false);
+        expect(view('chapleau-ski-club-nordic').mapped).toBe(false);
         expect(view('whistler-blackcomb').lifts.length).toBeGreaterThan(1);
+    });
+
+    it.each([
+        ['catamount-outdoor-family-center', 'Night Trail'],
+        ['crosscut-mountain-sports-center', 'Crosscut Loop'],
+        ['enchanted-forest-xc', 'Little John'],
+        ['garnet-hill-xc', 'Blue Jay'],
+        ['plain-valley-ski-trails', 'Meadow Loop'],
+        ['turpin-meadow-ranch', 'Willows Loop'],
+    ])('keeps %s Nordic trails separate from nearby downhill facilities', (id, name) => {
+        const mountain = view(id);
+        expect(mountain.mapped).toBe(true);
+        expect(mountain.lifts).toHaveLength(0);
+        expect(mountain.trails.map(trail => trail.name)).toContain(name);
+        expect(new Set(mountain.trails.map(trail => trail.use))).toEqual(new Set(['nordic']));
+    });
+
+    it('connects the lighted Catamount loop to the Hub trailhead', () => {
+        const night = view('catamount-outdoor-family-center').trails.filter(trail => trail.name === 'Night Trail');
+        const [lon, lat] = skiAreaMapPoint(skiAreas.find(area => area.id === 'catamount-outdoor-family-center')!);
+        const vertices = night.flatMap(trail => trail.path);
+        expect(vertices.some(([x, y]) => Math.abs(x - lon) < 0.0002 && Math.abs(y - lat) < 0.0002)).toBe(true);
+        expect(night).toHaveLength(3);
+    });
+
+    it('limits shared Alpine networks to the access gondola and local slopes', () => {
+        expect(networks['brides-les-bains'].liftNames).toEqual(['Olympe 1', 'Olympe 2', 'Olympe 3']);
+        expect(networks['brides-les-bains'].trailNames).toBeUndefined();
+        expect(networks['samedan-survih'].trailNames).toEqual(['Survih Ost', 'Survih West']);
+        expect(view('samedan-survih').lifts).toHaveLength(2);
+    });
+
+    it('keeps touring and guided terrain lift-free and excludes non-ski features', () => {
+        const touring = view('dutch-hill-recreation-area');
+        expect(touring.trails).toContainEqual(expect.objectContaining({ name: 'Lift Line', use: 'skitour' }));
+        expect(touring.lifts).toHaveLength(0);
+        const guided = view('island-lake-cat-skiing');
+        expect(new Set(guided.trails.map(trail => trail.use))).toEqual(new Set(['downhill']));
+        expect(guided.lifts).toHaveLength(0);
+        expect(guided.runs).toHaveLength(0);
+        expect(networks['catamount-outdoor-family-center'].trailNames).not.toContain('Snowshoe trail');
+        expect(networks['enchanted-forest-xc'].trailNames).not.toContain('Yeti');
+        expect(view('snowstar').mapped).toBe(false);
     });
 
     it('only counts known chair seats and animates rated downhill trails', () => {

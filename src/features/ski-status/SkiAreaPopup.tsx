@@ -12,12 +12,14 @@ interface Props {
     report?: ResortReport;
     status: ResortStatus;
     now: number;
+    tripSummary?: string;
+    tripDate?: string;
     onZoomLocation: (place: string) => void;
     onKeepOpen: () => void;
     onDismiss: () => void;
 }
 
-export function SkiAreaPopup({ area, mapRef, report, status, now, onZoomLocation, onKeepOpen, onDismiss }: Props) {
+export function SkiAreaPopup({ area, mapRef, report, status, now, tripSummary, tripDate, onZoomLocation, onKeepOpen, onDismiss }: Props) {
     const [content] = useState(() => document.createElement('div'));
     const coordinates = skiAreaMapPoint(area);
 
@@ -38,9 +40,10 @@ export function SkiAreaPopup({ area, mapRef, report, status, now, onZoomLocation
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) onDismiss(); }}>
         <p className="text-sm font-semibold">{area.name}</p>
         <p className="text-slate-300"><SkiLocation area={area} onZoom={onZoomLocation} /></p>
-        <SkiStatusLabel area={area} status={status} report={report} now={now} />
+        {tripSummary && <p>{tripSummary}</p>}
+        <SkiStatusLabel area={area} status={status} report={report} now={now} hideDaily={!!tripDate} />
         {status === 'unknown' && <div className="space-y-1 border-t border-zinc-700 pt-1.5">
-            {!report && <p className="text-slate-300">No verified operating report for today.</p>}
+            {!tripDate && !report && <p className="text-slate-300">No verified operating report for today.</p>}
             <a href={area.reportUrl ?? area.website} target="_blank" rel="noreferrer"
                 className="inline-block text-cyan-200 underline underline-offset-2">
                 {area.reportUrl ? 'Check official conditions' : 'Visit resort website'}

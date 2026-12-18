@@ -4670,3 +4670,25 @@ At Spirit Mountain, the entrance was outside [Skyline Chalet](https://www.openst
 The marker now sits inside the building. The entrance stays at the original point.
 Of 590 facility markers, 478 moved from the original points and 112 stayed in place.
 The local snapshot is in `.cache/ski-status-nas/data-quality/marker-review-20261217T233111Z/`. The NAS copy is pending.
+
+## Batch 133 · 2026-12-18 · Trail and lift coverage
+
+Reviewed all 24 areas without interactive terrain. See the [results, sources and follow-up checks](terrain-sources-2026-12-18.md).
+
+- Interactive coverage rose from 574 to 584 of 598 areas. The other 14 retain the arrival view.
+- The archive gained 239 trail segments and two stations. Five lift sections and 80 trail segments already had geometry in a shared sector.
+- The 574 existing mountain records and all base records stayed the same.
+- The 2026/27 visitor records now link to 624 maps at 400 areas, up from 609 maps at 390 areas.
+- Corrected the Enchanted Forest and High Point ski trail counts. Added 13 km for Haymaker and fixed its report link. Nordic length coverage rose from 100 to 101 areas.
+
+### Checks and archive
+
+All 905 ski-status tests, 34 terrain tests and five Chromium checks passed. Type checking, focused lint and the whitespace check passed.
+All ten new views loaded in the local preview. The server returned the expected checksums for the terrain archive and eight original trail maps.
+All 24 runtime icons matched their checksums. No new icon originals or variants were needed.
+Road records still cover 349 areas and 55 mountain passes.
+
+The NAS copy is pending. The asset manifest is at `.cache/ski-status-nas/assets/manifests/20261218T181120Z.json`.
+The terrain file is at `.cache/ski-status-nas/assets/runtime/terrain/fbf90a85a1716b851731745ed268cb9d9261e98d001898daaabcdaa640b54d03/resort-terrain.pmtiles`.
+The snapshot checksum manifest is at `.cache/ski-status-nas/data-quality/batch-133-20261218T182243Z/sha256.json`.
+The next unranked case remains Dog Creek Lodge Nordic Center.

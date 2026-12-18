@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { forecastLevel } from '../../../shared/skiConditionsScope';
 import { decisionTime, reportOrigin } from '../../../shared/skiReportOrigin';
 import { hasOpenLiftAndTrail, inventoryCounts } from '../../../shared/skiInventory';
 import { skiTimeZone } from '../../../shared/skiTimeZone';
@@ -554,6 +555,18 @@ export function isCurrentForecast(forecast: BaseForecast, now: number) {
 export function areaForecast(conditions: Conditions | undefined, areaId: string, level: 'base' | 'summit' = 'base') {
     const forecast = (level === 'base' ? conditions?.forecasts : conditions?.summitForecasts)?.get(areaId);
     return forecast && conditions && isCurrentForecast(forecast, conditions.now) ? forecast : undefined;
+}
+
+/** Keep the location and hours with the local day's figures. Never use a rolling 24 h total for a calendar day. */
+export function skiDayForecast(conditions: Conditions, area: SkiArea, date?: string) {
+    const today = area.location.timeZone && localSkiDate(conditions.now, area.location.timeZone);
+    const target = date ?? today;
+    if (!target || (today && target < today)) return;
+    for (const level of ['base', 'summit'] as const) {
+        const forecast = areaForecast(conditions, area.id, level);
+        const day = forecast?.days?.find(row => row.date === target);
+        if (forecast && day) return { forecast, day, level: level === 'summit' ? 'Summit' : forecastLevel(forecast) };
+    }
 }
 
 export function localReportTime(value: string, area: SkiArea) {

@@ -28,6 +28,23 @@ describe('ski-status visitor information', () => {
         expect(screen.getByRole('link', { name: 'Aurora Cam' })).toHaveAttribute('href', 'https://cameras.skibanff.com/dynamic/10m');
     });
 
+    it.each([
+        ['haymaker-nordic-center', 'Haymaker-Nordic-Center'],
+        ['steamboat-ski-touring-center', 'Steamboat-Ski-Touring-Center'],
+    ])('links to the correct Nordic map for %s without an archive', (id, center) => {
+        render(<SkiVisitorInformation area={resort(id)} />);
+        expand('Trail maps');
+        expect(screen.getByRole('link', { name: /on Nordic Pulse/ }))
+            .toHaveAttribute('href', `https://nordic-pulse.com/ski-areas/US/CO/${center}`);
+    });
+
+    it('identifies the Snowstar ski diagram as historical for the tubing-only season', () => {
+        render(<SkiVisitorInformation area={resort('snowstar')} />);
+        expand('Trail maps');
+        expect(screen.getByRole('link', { name: 'Historical ski runs and lifts' })).toBeVisible();
+        expect(screen.getByText(/ski runs and lifts on this map are closed/)).toBeVisible();
+    });
+
     it('combines an archived copy with its published map and keeps an older edition accessible', () => {
         const source = 'https://img1.wsimg.com/blobby/go/d9686d90-24b3-48b8-a200-b81ae5e14909/BigMooseMap_web%20(1).pdf';
         const archived: SkiArchiveTrailMap = {

@@ -1,9 +1,9 @@
 import type { FeatureCollection, Point } from 'geojson';
 import type { ExpressionSpecification, Map as MapLibreMap } from '../../maps/maplibre';
 import { passFamilySchema, skiAreaMapPoint, skiAreas, type SkiArea } from './catalog';
-import type { ResortStatus } from './conditions';
-import { markerAppearance, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
-import type { SkiPassSelection } from './browse';
+import { skiDayForecast, type Conditions, type ResortStatus } from './conditions';
+import { markerAppearance, metricMarker, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
+import { formatSnowDepth, type SkiPassSelection, type SkiUnits } from './browse';
 import { passIconUrls } from './passIcons';
 import { skiResortIconCandidates } from './resortDetailsData';
 import { skiMapMaxZoom, skiMapMinZoom } from './skiMapArea';
@@ -44,14 +44,20 @@ const pointRadius = markerSizeAtZoom(width => 0.5 + width * 0.24);
 const selectedRadius = markerSizeAtZoom(width => selectedMarkerWidth(width) / 2 + 0.75);
 const resortNameMinZoom = 7;
 
-export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection): FeatureCollection<Point> {
+export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection,
+    forecast?: { conditions: Conditions; units: SkiUnits; date?: string }): FeatureCollection<Point> {
     return { type: 'FeatureCollection', features: areas.map(area => {
         const status = statuses.get(area.id) ?? 'unknown';
-        const appearance = mode === 'operatingStatus' ? statusMarkers[status] : markerAppearance(area, mode, passes);
+        const daily = mode === 'dailySnow' && forecast ? skiDayForecast(forecast.conditions, area, forecast.date) : undefined;
+        const snow = daily?.day.snowfallCm;
+        const name = forecast && daily && snow !== undefined
+            ? `${area.name} · ${formatSnowDepth(snow, forecast.units)}${daily.day.hours !== 24 ? ` / ${daily.day.hours} h` : ''}` : area.name;
+        const appearance = mode === 'operatingStatus' ? statusMarkers[status]
+            : mode === 'dailySnow' ? metricMarker(mode, snow) : markerAppearance(area, mode, passes);
         return {
             type: 'Feature', id: area.id,
             properties: {
-                areaId: area.id, name: area.name, markerMode: mode, color: appearance.color, passBadge: 'passBadge' in appearance ? appearance.passBadge : '',
+                areaId: area.id, name, markerMode: mode, color: appearance.color, passBadge: 'passBadge' in appearance ? appearance.passBadge : '',
                 statusIcon: mode === 'operatingStatus' ? `${statusImagePrefix}${status}` : '',
             },
             geometry: { type: 'Point', coordinates: skiAreaMapPoint(area) },

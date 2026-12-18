@@ -5804,6 +5804,12 @@
           "season": "2021",
           "source": "https://catamountoutdoor.org/maps-conditions/",
           "checkedOn": "2026-12-14"
+        },
+        {
+          "coverage": "Catamount Outdoor Family Center on Nordic Pulse",
+          "source": "https://www.nordic-pulse.com/ski-areas/US/VT/Catamount-Outdoor-Family-Center",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
         }
       ],
       "liftTickets": {
@@ -6633,6 +6639,12 @@
           "season": "2026/27",
           "source": "https://www.crosscutmt.org/winter-trails",
           "checkedOn": "2026-12-14"
+        },
+        {
+          "coverage": "Crosscut Mountain Sports Center on Nordic Pulse",
+          "source": "https://nordic-pulse.com/ski-areas/US/MT/Crosscut-Nordic-Ski",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
         }
       ],
       "liftTickets": {
@@ -8134,6 +8146,19 @@
         "checkedOn": "2026-12-14"
       }
     },
+    "dutch-hill-recreation-area": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Winter uptrack and ski descents",
+          "source": "https://www.dhash4vt.org/maps",
+          "checkedOn": "2026-12-18",
+          "note": "Georeferenced map. The area has no ski lifts.",
+          "season": "2023",
+          "assetUrl": "https://www.dhash4vt.org/_files/ugd/957b08_bd7e2bdf61824f8ca76beff1ef47e9ea.pdf"
+        }
+      ]
+    },
     "eagle-point": {
       "checkedOn": "2026-11-22",
       "trailMaps": [
@@ -8268,6 +8293,23 @@
         "source": "https://www.eldora.com/the-mountain/current-conditions/webcams/",
         "checkedOn": "2026-11-21"
       }
+    },
+    "enchanted-forest-xc": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Main ski and snowshoe trails",
+          "source": "https://www.enchantedforestxc.com/trail-map",
+          "checkedOn": "2026-12-18",
+          "assetUrl": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp"
+        },
+        {
+          "coverage": "East Area ski trails for visitors with dogs",
+          "source": "https://www.enchantedforestxc.com/trail-map",
+          "checkedOn": "2026-12-18",
+          "assetUrl": "https://static.wixstatic.com/media/217e67_33c2592879c64c8b8432dbf48e9f30da~mv2.webp"
+        }
+      ]
     },
     "engstligenalp": {
       "checkedOn": "2026-12-14",
@@ -8752,6 +8794,18 @@
         "source": "https://www.galtuer.com/en/tickets-prices/operating-times-prices",
         "checkedOn": "2026-12-14"
       }
+    },
+    "garnet-hill-xc": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Groomed and backcountry ski trails",
+          "source": "https://www.garnet-hill.com/outdoor-center/winter-sports/trail-map/",
+          "checkedOn": "2026-12-18",
+          "season": "2025",
+          "assetUrl": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf"
+        }
+      ]
     },
     "gore-mountain": {
       "checkedOn": "2026-11-22",
@@ -10148,6 +10202,17 @@
         }
       ]
     },
+    "haymaker-nordic-center": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Haymaker Nordic Center on Nordic Pulse",
+          "source": "https://nordic-pulse.com/ski-areas/US/CO/Haymaker-Nordic-Center",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
+        }
+      ]
+    },
     "heavenly": {
       "checkedOn": "2026-11-21",
       "lodges": [
@@ -10260,6 +10325,16 @@
           "season": "2025/26",
           "source": "https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/trail-maps.aspx",
           "checkedOn": "2026-12-14"
+        }
+      ]
+    },
+    "high-point-xc-ski-center": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Ski and snowshoe routes",
+          "source": "https://www.xcskihighpoint.com/trail-map",
+          "checkedOn": "2026-12-18"
         }
       ]
     },
@@ -20422,6 +20497,24 @@
         "checkedOn": "2026-11-22"
       }
     },
+    "plain-valley-ski-trails": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Plain Valley ski trails and trailheads",
+          "source": "https://www.skiplain.com/maps",
+          "checkedOn": "2026-12-18",
+          "season": "2026/27",
+          "assetUrl": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf"
+        },
+        {
+          "coverage": "Plain Valley Ski Trails on Nordic Pulse",
+          "source": "https://nordic-pulse.com/ski-areas/US/WA/Plain-Valley-Ski-Trails",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
+        }
+      ]
+    },
     "pomerelle-mountain-resort": {
       "checkedOn": "2026-11-21",
       "lodges": [
@@ -22809,6 +22902,18 @@
         "checkedOn": "2026-11-21"
       }
     },
+    "scotts-cobble-nordic-center": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Winter loops and trail junctions",
+          "source": "https://www.scottscobblenordic.com/trail-map-conditions",
+          "checkedOn": "2026-12-18",
+          "season": "2024",
+          "assetUrl": "https://drive.google.com/uc?export=download&id=1T9AlfH4sIsDHtgucQf2Tr7jVjqfmIUvS"
+        }
+      ]
+    },
     "searchmont-resort": {
       "checkedOn": "2026-11-21",
       "lodges": [
@@ -24959,6 +25064,18 @@
         "checkedOn": "2026-11-22"
       }
     },
+    "snowstar": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Historical ski runs and lifts",
+          "source": "https://www.skisnowstar.com/",
+          "checkedOn": "2026-12-18",
+          "note": "Snowstar offers tubing only in 2026/27. The ski runs and lifts on this map are closed.",
+          "assetUrl": "https://www.skisnowstar.com/trail-map.pdf"
+        }
+      ]
+    },
     "snowy-range-ski-area": {
       "checkedOn": "2026-11-22",
       "lodges": [
@@ -25961,6 +26078,17 @@
         "source": "https://www.steamboat.com/explore/~/link.aspx?_id=E809B87C2ACA49FC9EDF5F424B455EFC&_z=z",
         "checkedOn": "2026-11-21"
       }
+    },
+    "steamboat-ski-touring-center": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Steamboat Ski Touring Center on Nordic Pulse",
+          "source": "https://nordic-pulse.com/ski-areas/US/CO/Steamboat-Ski-Touring-Center",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
+        }
+      ]
     },
     "steinplatte": {
       "checkedOn": "2026-12-14",
@@ -28480,6 +28608,23 @@
         "source": "https://www.tsugaike.gr.jp/livecamera",
         "checkedOn": "2026-11-21"
       }
+    },
+    "turpin-meadow-ranch": {
+      "checkedOn": "2026-12-18",
+      "trailMaps": [
+        {
+          "coverage": "Nordic loops and connectors",
+          "source": "https://turpinmeadowranch.com/adventures/nordic-ski/",
+          "checkedOn": "2026-12-18",
+          "assetUrl": "https://turpinmeadowranch.com/wp-content/uploads/2026/12/Nordic-Trail-map-2.png"
+        },
+        {
+          "coverage": "Turpin Meadow Ranch on Nordic Pulse",
+          "source": "https://nordic-pulse.com/ski-areas/US/WY/Turpin-Meadow",
+          "checkedOn": "2026-12-18",
+          "note": "Interactive trail map and grooming reports."
+        }
+      ]
     },
     "vail-mountain": {
       "checkedOn": "2026-11-21",

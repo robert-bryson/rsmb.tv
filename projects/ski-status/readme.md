@@ -35,7 +35,7 @@ For one unverified partner, follow its pass link. For several, remove the produc
 - From the location search, press Down Arrow to move to the list. Use the arrow keys to move between places. Press Space or Enter to select a place. Press Escape in the search field to clear its text.
 - Changes take effect immediately. **Reset filters** clears the choices in the dialog. It keeps your resort search, map area, and units. Select **Show results** to close the dialog. On a phone, this opens **Results** from the map.
 - Select **Indy discounts** for Alpine Allied discounts and the North Cascade Heli offer. Remove other active filters from the header.
-- Select a **Pass product** to check access on a **Ski date**. This date applies to the product's pass family.
+- Set **Ski date** to compare forecasts and check **Pass product** rules. Product rules apply to that pass family.
   A blank date uses the local date at each area.
 - For Indy Add-On, select your **Home ski area**. The product excludes that area even when the resort has no published product rule.
 - Select a month under **Typical season in**. Open an area to see its season dates and sources.
@@ -52,19 +52,38 @@ For one unverified partner, follow its pass link. For several, remove the produc
 - Open Google Maps for a verified resort listing or visitor entrance. The map search uses the area's name, location, and ski activity. A Wikipedia link opens a verified article or ski area section.
 - Open **Season and snowfall** to see snowfall, snow depth, and the typical ski season on one chart. Select a month to read its values. Open **Snow sources** to check the measurement sites and periods.
 - Select **Close details**. If the control that opened the panel is visible, the app returns focus to it. Press Escape on the map or select empty space to clear the selection. Use skip links to reach search, the map, or results.
-- On a wide screen, the map and results appear side by side. On a phone, switch between **Map** and **Results**. Select **Compare** for the full table.
+- On a wide screen, the map and results appear side by side. On a phone, switch between **Map** and **Results**.
 - **Results** shows each available resort icon next to its name. Choose a field to change the sort order. Each result shows its value for that field. If the value is missing, the result shows **Unknown**.
-- In **Compare**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas.
+- In the **Full table**, select a column header to sort. Use **Previous** and **Next** to move through pages of 50 areas.
   A new search, filter or search boundary returns you to the first page.
 - Select **Columns** to change the fields. **All resorts** shows mountain statistics first. The status views show report columns first.
 - Select **Export CSV** to save all matches. The file uses the chosen fields and their export permissions.
 
-To test the shortlist in development, open `/projects/ski-status/map?view=table&status=all&comparePrototype=metrics`.
-Select **Browse resorts** to add up to three resorts. Use the switcher to compare the matrix, resort cards, and catalog table.
-When you remove a resort, focus moves to **Browse resorts**. [UX plan](../../docs/reviews/2026-12-09-ski-status-ux-improvement-plan.md)
+### Compare resorts for a trip
+
+Select **+ Compare** on a result or resort panel to pin an area. You can pin three areas across separate searches.
+Select **Compare** to see the shortlist. With no pins, **Compare** opens the full table.
+Two resorts fit side by side on a phone. Three use cards on narrow screens.
+On larger screens the map frames the shortlist. Select **Fit shortlist** to return to those resorts after you pan.
+**Outside current results** marks a pinned resort that does not match the filters.
+Select **Browse resorts** to change your choices. Select **Full table** for all filtered results and the CSV export.
+
+Choose **Today**, **Tomorrow**, a weekend day or a calendar date. **Today** uses the local day at each resort.
+Weekend shortcuts use the first pinned resort’s calendar. The link saves the date.
+Compare forecast snow, gusts, freezing level and pass restrictions for that day.
+For a selected date, the map, shortlist, results, full table and CSV use the same local forecast day.
+The app checks the base forecast first. If that day is missing, it checks the summit forecast.
+Partial forecasts show the number of hours covered. Missing days stay blank in the CSV.
+Season closures stay visible for future dates. Select **Today** to restore the previous operating status filter.
+Check the report time and service warning before you use a lift count.
+
+Choose an approach under **Getting there**. The choice stays with the resort when you open and close its details.
+The **Parking** row shows the lot for a verified arrival. Otherwise, open **All resort lots** to compare available options.
+**Last reported** identifies a saved road bulletin when the agency feed is unavailable or out of date.
+Road reports and camera images have their own times. Check them again before you leave.
 
 Select **Share current view** beside the result count. Use the system share menu when it opens. The app can copy the link or show it in a dialog.
-The link saves the search, filters, sort order, selected area, view, map position, and layers.
+The link saves the search, filters, result sort order, shortlist, trip date, selected area, view, map position and layers.
 The browser saves units and columns.
 
 ### Check build and data status
@@ -133,6 +152,7 @@ The map fits the arrival point, the main ski network and nearby peaks from the t
 When most lifts climb the same face, the map puts that direction at the top.
 A wide area can open with only the lift lines. Zoom in to see the runs.
 For an area without mapped trails, select **Show mountain view** to find the arrival point.
+Open **Visitor information → Trail maps** for the operator's map. The interactive map can show only part of the trail network.
 On a phone, close the details panel for more space. Select **Resort details** to open it again.
 
 In this fitted view, open **Layers → Resort imagery**. **Terrain** is the default in 2D and 3D.
@@ -154,10 +174,15 @@ For production, set the same variable in the build environment. Rebuild the site
 Use a [browser key restricted to basemaps and permitted referrers](https://developers.arcgis.com/documentation/mapping-apis-and-services/security/security-best-practices/). It is included in the client bundle. Without a key the Esri option is disabled.
 [Imagery samples, licensing and costs](../../docs/reviews/2026-12-18-ski-status-resort-imagery.md)
 
-To return to your original position, select **Previous view** before you zoom out of the fitted view.
-To continue from the mountain, zoom out past its overview.
-The map keeps your position and heading. The fitted view controls disappear.
-Select **North up** to reset the heading.
+Select **Previous view** to restore the earlier map position or return to the comparison you opened the mountain from.
+Zoom out to explore the surrounding resorts instead. Over 1.5 zoom levels, detail and imagery fade,
+the camera levels out and the automatic uphill heading turns north. Zoom back in during the transition to reverse it.
+After zooming out, the resort stays selected and the shortlist stays available in **Compare**.
+If a name search hides nearby areas, use **Show nearby resorts** to clear just that search.
+
+Right-drag, use Shift with the arrow keys, or twist and slide two fingers. **Layers** also has **Rotation** and **Tilt** sliders.
+Select **3D** to tilt a mountain. Manual changes to either angle persist while zooming, and the other angle can still adjust automatically.
+Use **Refit mountain** to resume both automatic adjustments.
 
 | Control | Action |
 | --- | --- |
@@ -204,7 +229,7 @@ Select the **Layers** icon next to **Fit results**. The panel opens next to the 
 Layer changes apply immediately. You can pan or zoom the map while the panel is open.
 Press Escape or select **Close** to return focus to **Layers**.
 If a driving card and **Layers** are open together, Escape closes the card first.
-Use **Map markers** to show resort icons, operating status, pass access, or a mountain statistic. The results show the selected metric and operating status. A gray marker in a metric layer means that the value is unknown.
+Use **Map markers** to show resort icons, operating status, pass access, a mountain statistic or **Daily snow forecast**. Choosing a trip date defaults to forecast snow unless you picked another marker layer. A gray marker in a metric layer means that the value is unknown.
 
 Turn on **Driving** in **Layers** to show mountain passes and road reports. Zoom in to see cameras and parking entrances.
 Select a marker on the map. To use the keyboard, open **Driving features in view** in **Layers**.
@@ -285,7 +310,7 @@ The map loads its markers before it requests the icons. The **Resort icons** lay
 | Base elevation | 552 |
 | Summit elevation | 536 |
 | Downhill trail length | 134 |
-| Nordic trail length | 100 |
+| Nordic trail length | 101 |
 | Highest lift terminal | 185 |
 | Lowest lift terminal | 145 |
 | Night skiable acreage | 10 |
@@ -305,7 +330,8 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Locations and mapped terrain](data/locations.json) | Terrain points, local time zones, and mapped values from the November 16 OpenSkiData build. Each point has source links. |
 | [Resort bases](data/resort-bases.json) | Visitor entrances verified against operator directions and lower lift stations matched from OpenSkiData. |
 | [Lodge points](data/resort-lodges.json) | Marker coordinates and sources for day lodges, trail centers and public skier services. See [Marker records](#marker-records). |
-| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts, and lift stations for 574 areas. The index records source and archive checksums and shared terrain groups. |
+| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts and lift stations for 584 areas. The index records checksums and shared terrain groups. |
+| [Reviewed terrain supplements](data/terrain-supplements.json) | Selected lift sections, stations, runs and OpenStreetMap paths. See the [review of 24 areas](research/terrain-sources-2026-12-18.md). |
 | [Resort peaks](data/resort-peaks.json) | Summit locations and evidence from official trail maps. |
 | [Runtime icon index](data/runtime-icons.json) | File paths and SHA-256 checksums for the icons in the app. |
 | [Pass memberships](data/passes-2026-27.json) | Family access for the 2026/27 season. The details show discounts and listings with unconfirmed access. Each entry links to a source. |
@@ -396,7 +422,9 @@ For example, the June Mountain marker identifies June Meadows Chalet. Drivers ar
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
 
-The December 13, 2026 snapshot covers 574 catalog areas. It contains 457 footprints, 49,748 run features, 6,413 lift features, and 8,663 lift stations. A run feature can be one trail segment. Catalog entries for a shared ski area can use the same geometry. Use the operator report to check current openings. [OpenSkiData datasets](https://www.openskidata.org/#whats-in-the-data)
+The December 18 review combined the December 13 [OpenSkiData snapshot](https://www.openskidata.org/#whats-in-the-data) with 80 [OpenStreetMap ways](https://www.openstreetmap.org/copyright) from December 17.
+The archive covers 584 of 598 areas. It contains 457 footprints, 49,987 run features, 6,413 lift features and 8,665 lift stations.
+A trail or lift can have several segments. Two resorts can share a segment. Use the operator report to check current openings.
 
 1. Download the GeoPackage and its `metadata.json` from the same build. [OpenSkiData downloads](https://www.openskidata.org/#downloads)
 2. Install the Python bindings for GDAL and the Tippecanoe command. [Tippecanoe](https://github.com/felt/tippecanoe)
@@ -406,9 +434,28 @@ The December 13, 2026 snapshot covers 574 catalog areas. It contains 457 footpri
    python3 projects/ski-status/scripts/build-resort-terrain.py path/to/openskidata.gpkg path/to/metadata.json
    ```
 
-4. Review missing and shared area matches. Review changes to base points.
+4. Review missing and shared area matches. Check the [supplement rules](#partial-networks). Compare the base points with the previous file.
 5. Update the browser terrain fixture if the Heavenly or Lake Louise groups change. Run the archive tests. [Terrain fixture](#terrain-fixture)
-6. Keep the full PMTiles file on the NAS. Commit the index, `resort-mountains.json`, bases, and any changes to `locations.json` together.
+6. Keep the full PMTiles file on the NAS. Commit the index, `resort-mountains.json`, bases, and any changes to `locations.json` or `terrain-supplements.json` together.
+
+#### Partial networks
+
+Use `terrainSources` in [locations.json](data/locations.json) for complete sectors that match the resort and activity.
+For a partial network, check the operator's winter map. Record its HTTPS URL without credentials in [terrain-supplements.json](data/terrain-supplements.json).
+Use one method per area.
+
+- Set `runSector` to an OpenSkiData area ID for Nordic trails or guided snowcat runs. This adds only lines for the selected activity.
+- List individual OpenSkiData feature IDs in `runs`, `lifts` and `stations` for a resort that shares a larger network.
+- For Nordic or touring routes absent from OpenSkiData, record each OpenStreetMap way in `ways`.
+  Include a unique numeric ID, a name and at least two distinct points. Enter longitude first.
+  Keep all points within 12 km of the resort. Check each route against the winter map. Exclude paths for other activities.
+  Set `osmTimestamp` to the source time in UTC, for example `2026-12-17T21:20:51Z`.
+
+If a reference disappears, check its status and location in the new source.
+If a resort gains upstream trails, compare them with the saved ways before you update the selection.
+The importer rejects duplicate keys and records the SHA-256 checksum of the supplement file it read.
+Keep the existing `resort-bases.json` in the data directory during a rebuild. It supplies the verified entrances.
+The importer excludes partial matches from base selection. Guided runs have no skier animation.
 
 #### Mountain data and status matching
 
@@ -684,6 +731,9 @@ Pass product and ski date filters use the area's local date. Current operating s
 Keep measured snow and forecast snow in separate columns. Compare each field in common units. Put unknown values last in both sort directions.
 Group columns by mountain statistics, conditions, and season dates. Save column settings on the device.
 CSV uses the current comparison filters, sort order, units, and column choices. The file includes report times, source links, and license credits.
+With a trip date, forecast columns use the local date, hours covered and daily high temperature.
+Without a trip date, they use the rolling forecast period and its starting temperature.
+The export checks permission for the forecast site that supplied the values.
 Export includes area identity, OpenSkiData values, and fields with verified export permission.
 A field can appear for some areas and be blank for others.
 When a seasonal notice replaces the skiing type or night skiing value, the CSV leaves that field blank. [Release tasks](TODO.md)

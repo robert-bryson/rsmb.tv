@@ -146,3 +146,17 @@ export function evaluatePass(product: PassProduct, area: SkiArea, now: number, s
     }
     return { ...details, status: rule.lodgingRequired ? 'lodging-required' : rule.access };
 }
+
+export function passTerms({ rule, totalDays }: ReturnType<typeof evaluatePass>) {
+    const terms: string[] = [];
+    if (!rule) return terms;
+    if (rule.days !== undefined) {
+        const days = rule.days === 'unlimited' ? 'Unlimited days' : `${rule.days} days`;
+        terms.push(rule.shared ? `${days} shared across ${rule.shared}` : days);
+    }
+    if (totalDays) terms.push(`${totalDays} days total across this product`);
+    if (rule.consecutiveDays) terms.push('Use days consecutively');
+    if (rule.reservation === 'required') terms.push('Advance reservation required');
+    if (rule.reservation === 'check') terms.push('Check partner reservation requirements');
+    return terms;
+}

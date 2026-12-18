@@ -61,7 +61,7 @@ export function SkiFilterDialog({ dialog, open, filters, locationCandidates, can
 
     const { locations, passes, product, skiDate, homeArea, skiing, night, seasonMonth, status } = filters;
     const products = [...passProducts.values()].filter(option => !passes.length || passes.includes(option.family));
-    const productFamilyHint = product && passes.length > 1 && `Product and ski date apply to ${passFilterOptions[product.family]}.`;
+    const productFamilyHint = product && passes.length > 1 && `Product rules apply to ${passFilterOptions[product.family]}.`;
 
     return <SkiDialog dialog={dialog} id="ski-filters" title="Filters" className="ski-filter-dialog" onClose={onClose} footer={<>
         <button type="button" className="ski-control ski-quiet-button ski-filter-reset" aria-disabled={!canReset}
@@ -105,20 +105,19 @@ export function SkiFilterDialog({ dialog, open, filters, locationCandidates, can
                         </select>
                         {productFamilyHint && <p id="ski-product-help" className="ski-filter-hint">{productFamilyHint}</p>}
                     </SkiField></div>}
-                    {product && <SkiField id="ski-ski-date" label="Ski date (local)">
-                        <input id="ski-ski-date" className="ski-input" type="date" value={skiDate ?? ''} aria-describedby={skiDate ? undefined : 'ski-date-help'}
-                            onChange={event => setParam('skiDate', readSkiDate(event.target.value))} />
-                    </SkiField>}
                     {product?.requiresHomeArea && <SkiField id="ski-home-area" label="Home ski area">
                         <select id="ski-home-area" className="ski-input" value={homeArea?.id ?? ''} onChange={event => setParam('homeArea', event.target.value)}>
                             <option value="">Select your home ski area</option>
                             {indyHomeAreas.map(area => <option key={area.id} value={area.id}>{area.name}</option>)}
                         </select>
                     </SkiField>}
-                    {product && !skiDate && <p id="ski-date-help" className="col-span-full ski-filter-hint">A blank ski date uses today at each area.</p>}
                 </section>
                 <section className="ski-fields" aria-labelledby="ski-options-title">
                     <h3 id="ski-options-title"><SkiIcon name="mountain" />Skiing</h3>
+                    <SkiField id="ski-ski-date" label="Ski date (local)">
+                        <input id="ski-ski-date" className="ski-input" type="date" value={skiDate ?? ''} aria-describedby="ski-date-help"
+                            onChange={event => setParam('tripDate', readSkiDate(event.target.value))} />
+                    </SkiField>
                     <SkiField id="ski-operating-status" label="Operating status">
                         <select id="ski-operating-status" className="ski-input" value={status} onChange={event => setParam('status', event.target.value)}>
                             <option value="all">Any status</option>
@@ -126,6 +125,8 @@ export function SkiFilterDialog({ dialog, open, filters, locationCandidates, can
                             {Object.entries(statusFilterLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                         </select>
                     </SkiField>
+                    <p id="ski-date-help" className="col-span-full ski-filter-hint">{filters.tripDate
+                        ? 'Choose a current operating status to return to today.' : 'A blank ski date uses today at each area.'}</p>
                     <SkiField id="ski-type" label="Skiing type">
                         <select id="ski-type" className="ski-input" value={skiing ?? ''} onChange={event => setParam('skiing', event.target.value)}>
                             <option value="">All skiing types</option>

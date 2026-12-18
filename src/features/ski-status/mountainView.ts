@@ -12,9 +12,13 @@ export const mountainPitch = 40;
 
 // Ease back to the overhead map over the last part of a zoom out. A wide
 // mountain must still get the full tilt at its fitted zoom on a small screen.
-export function zoomPitch(zoom: number, detailZoom: number) {
+export function mountainWeight(zoom: number, detailZoom: number) {
     const t = Math.min(1, Math.max(0, 1 + (zoom - detailZoom) / mountainZoomTransition));
-    return mountainPitch * t * t * (3 - 2 * t);
+    return t * t * (3 - 2 * t);
+}
+
+export function zoomPitch(zoom: number, detailZoom: number) {
+    return mountainPitch * mountainWeight(zoom, detailZoom);
 }
 
 export interface MountainLandmark {

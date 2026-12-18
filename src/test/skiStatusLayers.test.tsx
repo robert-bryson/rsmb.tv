@@ -229,14 +229,14 @@ describe('ski-status map layers', () => {
     it('blends a zoom preview without dimming a wide mountain that needs the same zoom', () => {
         const { map, renderer } = overlayMap();
         const range: [number, number] = [500, 900];
-        syncSkiMapOverlays(map, 'labels', true, false, 0, { range, preview: true });
-        revealSkiMapOverlay(map, reliefSource, 0, true);
-        const opacity = () => renderer.getPaintProperty(elevationLayer, 'color-relief-opacity');
-        expect(opacity()).toEqual(['interpolate', ['linear'], ['zoom'], 9.5, 0, 11, 1]);
         syncSkiMapOverlays(map, 'labels', true, false, 0, { range });
-        expect(opacity()).toBe(1);
-        syncSkiMapOverlays(map, 'labels', true, false, 0, { range, preview: true });
-        expect(opacity()).toEqual(expect.any(Array));
+        revealSkiMapOverlay(map, reliefSource, 0);
+        const opacity = () => renderer.getPaintProperty(elevationLayer, 'color-relief-opacity');
+        expect(opacity()).toEqual(['interpolate', expect.any(Array), ['zoom'], 9.5, 0, 11, 1]);
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range, detailZoom: 9 });
+        expect(opacity()).toEqual(['interpolate', expect.any(Array), ['zoom'], 7.5, 0, 9, 1]);
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { range });
+        expect(opacity()).toEqual(['interpolate', expect.any(Array), ['zoom'], 9.5, 0, 11, 1]);
         expect(renderer.addSource).toHaveBeenCalledOnce();
     });
 
@@ -249,7 +249,7 @@ describe('ski-status map layers', () => {
         };
         revealSkiMapOverlay(renderer as unknown as MapLibreMap, reliefSource, 280);
         expect(renderer.setPaintProperty).toHaveBeenCalledWith(elevationLayer, 'color-relief-opacity-transition', { duration: 0 });
-        expect(renderer.setPaintProperty).toHaveBeenCalledWith(elevationLayer, 'color-relief-opacity', 1);
+        expect(renderer.setPaintProperty).toHaveBeenCalledWith(elevationLayer, 'color-relief-opacity', expect.any(Array));
         expect(renderer.setPaintProperty).toHaveBeenCalledWith(reliefLayer, 'hillshade-exaggeration-transition', { duration: 0 });
     });
 

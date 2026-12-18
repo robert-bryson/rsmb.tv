@@ -1,12 +1,15 @@
 import { skiingSuspension, type SkiArea } from './catalog';
 import { formatObservationDate } from './conditionEvidence';
-import { localReportTime, reportAgeLabel, skiDayStatusText, type ResortReport, type ResortStatus } from './conditions';
+import { liftService, liftUpdateLabel, localReportTime, recentLiftEvidence, reportAgeLabel, skiDayStatusText, type ResortReport, type ResortStatus } from './conditions';
 import { localSkiDate } from './localSkiDate';
 import { statusMarkers } from './mapAppearance';
 
-export function SkiStatusLabel({ area, status, report, now }: { area: SkiArea; status: ResortStatus; report?: ResortReport; now: number }) {
+export function SkiStatusLabel({ area, status, report, now, hideDaily }: {
+    area: SkiArea; status: ResortStatus; report?: ResortReport; now: number; hideDaily?: boolean;
+}) {
     const suspension = skiingSuspension(area);
     if (suspension) return <span className="ski-status-label">{suspension}</span>;
+    if (hideDaily) return null;
     const { glyph, color } = statusMarkers[status];
     const zone = area.location.timeZone;
     const age = report && reportAgeLabel(report, now, zone);
@@ -24,4 +27,15 @@ export function SkiStatusLabel({ area, status, report, now }: { area: SkiArea; s
             <time dateTime={time || undefined}>{timeText}</time>{!date && !zone && ' UTC'}
         </> : 'Report time unknown'}</span>}
     </span>;
+}
+
+export function SkiLiftSummary({ area, report, now }: { area: SkiArea; report: ResortReport; now: number }) {
+    const service = liftService(report, now);
+    const partial = service?.recentOpen === undefined && recentLiftEvidence(report, now);
+    if (partial) return <p>{liftUpdateLabel(partial)}</p>;
+    if (!service) return report.lifts ? <p>Lift counts are from the report. Current service is unverified.</p> : null;
+    return <p>Lift report at <time dateTime={service.asOf}>{localReportTime(service.asOf, area)}</time>
+        {' · '}{service.open} open · {service.scheduled} scheduled · {service.held} on hold
+        {service.unknown > 0 && ` · ${service.unknown} unknown`}
+        {service.recentOpen === undefined && ' · Current service unverified'}</p>;
 }

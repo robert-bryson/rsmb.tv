@@ -131,8 +131,8 @@ export function SkiMountainCompass({ mapRef }: Pick<Props, 'mapRef'>) {
         if (!map) return;
         const update = () => compass.current?.setAttribute('transform', 'rotate(' + -map.getBearing() + ' 14 14)');
         update();
-        map.on('rotate', update);
-        return () => { map.off('rotate', update); };
+        map.on('move', update);
+        return () => { map.off('move', update); };
     }, [mapRef]);
     return <svg width="23" height="23" viewBox="0 0 28 28" aria-hidden="true">
         <g ref={compass}><path fill="#91edfa" d="M14 1 21 24 14 19 7 24Z" /><path fill="#4084a3" d="M14 1 21 24 14 19Z" /></g>

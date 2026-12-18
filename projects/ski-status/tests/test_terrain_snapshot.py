@@ -391,6 +391,94 @@ class ResortBaseTest(unittest.TestCase):
         self.assertIsNone(terrain.select_lift_base((-120, 39), [station], [lift]))
 
 
+class TerrainSupplementTest(unittest.TestCase):
+    def selection(self, kind, **scope):
+        locations = {'license': 'ODbL', 'locations': [{'id': 'club', 'coordinates': [-73, 44]}]}
+        areas = {'club': {'country': 'US', 'skiing': kind}}
+        source = {'license': 'ODbL', 'areas': {'club': {'map': 'https://club.test/map', **scope}}}
+        return terrain.TerrainSupplements(source, areas, locations, {})
+
+    def test_sector_cannot_claim_lifts_footprints_or_another_activity(self):
+        feature = {'feature_id': 'run', 'country_codes': 'US'}
+        for kind, use in [('cross-country', 'nordic'), ('cat-skiing', 'downhill')]:
+            selection = self.selection(kind, runSector='shared')
+            for layer in ('lifts', 'stations', 'footprints'):
+                self.assertFalse(selection.owners(layer, feature, {'shared'}, set()))
+            self.assertFalse(selection.owners('runs', feature, {'other'}, {use}))
+            self.assertFalse(selection.owners('runs', feature, {'shared'}, {'skitour'}))
+            self.assertEqual(selection.owners('runs', feature, {'shared'}, {use}), {'club'})
+            selection.verify()
+
+    def test_feature_ids_are_layer_specific_and_must_still_be_usable(self):
+        selection = self.selection('downhill', lifts=['tow'])
+        feature = {'feature_id': 'tow', 'country_codes': 'US', 'access': None, 'lift_type': 't-bar', 'name': 'Tow'}
+        self.assertFalse(selection.owners('stations', feature, set(), set()))
+        with self.assertRaisesRegex(ValueError, 'Missing operating terrain'):
+            selection.verify()
+        for change in [{'access': 'private'}, {'country_codes': 'CA'}, {'name': 'Tubing lift'}]:
+            with self.assertRaises(ValueError):
+                selection.owners('lifts', {**feature, **change}, set(), set())
+        self.assertEqual(selection.owners('lifts', feature, set(), set()), {'club'})
+        selection.verify()
+        with self.assertRaisesRegex(ValueError, 'Duplicate terrain reference'):
+            self.selection('downhill', lifts=['tow', 'tow'])
+
+    def test_selections_require_a_reference_map_and_typed_identifiers(self):
+        for url in [None, 'https://', 'https://user@club.test/', 'https://club.test:99999', 'http://club.test']:
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'Reference map'):
+                self.selection('downhill', map=url, lifts=['tow'])
+        for kind, scope in [('downhill', {'runs': 'run'}), ('downhill', {'lifts': [['tow']]}),
+                            ('downhill', {'lifts': ['tow'], 'stations': None}),
+                            ('cat-skiing', {'runSector': ' '}), ('cross-country', {'ways': 'trail'})]:
+            with self.subTest(scope=scope), self.assertRaisesRegex(ValueError, 'club'):
+                self.selection(kind, **scope)
+
+    def test_ways_need_distinct_local_coordinates_and_an_exclusive_network(self):
+        way = {'id': 17, 'name': 'Loop', 'path': [[-73, 44], [-73, 44.001]]}
+        selection = self.selection('cross-country', ways=[way])
+        self.assertEqual(selection.ways, [('club', 'nordic', way)])
+        with self.assertRaisesRegex(ValueError, 'upstream trails'):
+            selection.check_overlap({'club': object()})
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.selection('cross-country', ways=[way, way])
+        for path in [[], [[-73, 44]] * 2, [[-73, 44], [44, -73]], [[-73, 44], [float('nan'), 44]]]:
+            with self.assertRaises(ValueError):
+                self.selection('ski-touring', ways=[{**way, 'path': path}])
+        with self.assertRaisesRegex(ValueError, 'No compatible terrain'):
+            self.selection('cross-country', ways=[way], lifts=['tow'])
+
+    def test_ways_reject_malformed_records_and_non_numeric_coordinates(self):
+        valid = {'id': 17, 'name': 'Loop', 'path': [[1, 1], [1, 1.001]]}
+        invalid = [None, {}, {**valid, 'id': True}, {**valid, 'name': None}, {**valid, 'path': None}]
+        for point in [[True, 1.001], ['1', 1.001], [1], [1, 1.001, 1], None]:
+            invalid.append({**valid, 'path': [[1, 1], point]})
+        for way in invalid:
+            with self.subTest(way=way), self.assertRaisesRegex(ValueError, 'OpenStreetMap way'):
+                terrain.validate_way(way, [1, 1], set())
+
+    def test_supplement_file_requires_a_utc_snapshot_and_unique_keys(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'supplements.json'
+            for stamp in [None, '2026-12-17', '2026-12-17T12:00:00', '2026-02-30T12:00:00Z']:
+                path.write_text(json.dumps({'osmTimestamp': stamp, 'areas': {}}), encoding='utf-8')
+                with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                    terrain.read_supplements(path)
+            path.write_text('{"areas":{"club":{},"club":{}}}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Duplicate terrain supplement key: club'):
+                terrain.read_supplements(path)
+
+    def test_manifest_identifies_the_checked_in_way_snapshot(self):
+        source, digest = terrain.read_supplements(terrain.DATA / 'terrain-supplements.json')
+        manifest = terrain.read_json(terrain.DATA / 'resort-terrain.json')
+        self.assertEqual(manifest['supplementsSha256'], digest)
+        self.assertEqual(manifest['osmTimestamp'], source['osmTimestamp'])
+        areas = {area['id']: area for area in terrain.read_json(terrain.DATA / 'areas.json')}
+        locations = terrain.read_json(terrain.DATA / 'locations.json')
+        selection = terrain.TerrainSupplements(source, areas, locations, {})
+        self.assertTrue(selection.ways)
+        self.assertLessEqual(source['areas'].keys(), manifest['groupsByArea'].keys())
+
+
 class TerrainRunOwnershipTest(unittest.TestCase):
     areas = {'alpine': {}, 'nordic': {'skiing': 'cross-country'}, 'touring': {'skiing': 'ski-touring'}}
 

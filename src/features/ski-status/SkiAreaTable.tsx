@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
-import { visibleSkiColumns, type ColumnKey, type SkiSort, type SkiUnits } from './browse';
+import { columnLabel, visibleSkiColumns, type BrowseConditions, type ColumnKey, type SkiSort, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
 import { formatSkiDisplayStat } from './conditionEvidence';
-import { skiDayStatus, type Conditions } from './conditions';
+import { skiDayStatus } from './conditions';
 import { SkiIcon } from './SkiIcon';
 import { SkiLocation } from './SkiLocation';
 import { SkiStatusLabel } from './SkiStatusLabel';
@@ -18,7 +18,7 @@ interface Props {
     units: SkiUnits;
     sort: SkiSort;
     selected?: SkiArea;
-    conditions?: Conditions;
+    conditions?: BrowseConditions;
     columnPreference?: readonly ColumnKey[];
     reportsFirst?: boolean;
     officialArea?: string;
@@ -64,7 +64,7 @@ export function SkiAreaTable({ areas, units, sort, selected, conditions, columnP
                         return <th key={key} scope="col" aria-sort={direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : undefined}
                             className={key === 'name' ? 'ski-compare-name' : undefined} data-numeric={numericColumn(key) || undefined}>
                             <button type="button" onClick={() => { changePage(0); onSort(key); }}>
-                                {label}{direction && <SkiIcon name={direction === 'asc' ? 'ascending' : 'descending'} />}
+                                {columnLabel(key, label, conditions?.tripDate)}{direction && <SkiIcon name={direction === 'asc' ? 'ascending' : 'descending'} />}
                             </button>
                         </th>;
                     })}
