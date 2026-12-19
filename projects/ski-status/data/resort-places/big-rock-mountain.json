@@ -1,0 +1,109 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+    "parking0": "https://bigrockmaine.com/plan-your-visit/faqs/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bigrock Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/242102519",
+      "sheet": "lodges0",
+      "point": [
+        -67.828879,
+        46.522391
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "General guest parking",
+      "kind": "Parking",
+      "osm": "way/255064168",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -67.830023,
+          46.521474
+        ],
+        [
+          -67.830061,
+          46.5227307
+        ],
+        [
+          -67.8300234,
+          46.5228045
+        ],
+        [
+          -67.8299805,
+          46.5228488
+        ],
+        [
+          -67.8299108,
+          46.5228747
+        ],
+        [
+          -67.8298088,
+          46.5228931
+        ],
+        [
+          -67.8297284,
+          46.5228931
+        ],
+        [
+          -67.8296586,
+          46.5228784
+        ],
+        [
+          -67.8292992,
+          46.5227307
+        ],
+        [
+          -67.8291597,
+          46.5227455
+        ],
+        [
+          -67.8291582,
+          46.5226747
+        ],
+        [
+          -67.8291437,
+          46.5219851
+        ],
+        [
+          -67.8292885,
+          46.5219833
+        ],
+        [
+          -67.8293074,
+          46.5215456
+        ],
+        [
+          -67.8294843,
+          46.5215683
+        ],
+        [
+          -67.829667,
+          46.521561
+        ],
+        [
+          -67.830023,
+          46.521474
+        ]
+      ],
+      "point": [
+        -67.8295962,
+        46.5221835
+      ],
+      "precision": "lot"
+    }
+  ]
+}

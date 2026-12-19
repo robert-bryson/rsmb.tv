@@ -54,6 +54,38 @@ export function visibleLandmarks(view: MountainView, peaks: boolean, network: bo
     return view.landmarks.filter((item, index) => item.kind === 'peak' ? peaks : index === 0 || network);
 }
 
+export interface MountainLine {
+    type: 'lift' | 'trail';
+    name: string;
+    paths: Point[][];
+}
+
+export type MountainTarget = MountainLine | { name: string; landmark: MountainLandmark };
+
+const featureNames = new Intl.Collator('en', { numeric: true });
+
+// Maps can split one named run into many sections. Frame the whole named
+// feature without drawing fictitious connections between its parts.
+function namedTargets(type: MountainLine['type'], lines: { name: string; path: Point[] }[]) {
+    const byName = new Map<string, MountainLine>();
+    for (const { name, path } of lines) {
+        if (!name.trim()) continue;
+        const existing = byName.get(name);
+        if (existing) existing.paths.push(path);
+        else byName.set(name, { type, name, paths: [path] });
+    }
+    return [...byName.values()].sort((a, b) => featureNames.compare(a.name, b.name));
+}
+
+export function mountainTargets(view: MountainView, peaks: boolean, network: boolean): { name: string; items: MountainTarget[] }[] {
+    const landmarks = visibleLandmarks(view, peaks, network).map(landmark => ({ name: landmark.name, landmark }));
+    return [
+        { name: 'Landmarks', items: landmarks },
+        { name: 'Lifts', items: network ? namedTargets('lift', view.lifts) : [] },
+        { name: 'Runs and trails', items: network ? namedTargets('trail', [...view.runs, ...view.trails]) : [] },
+    ];
+}
+
 const radians = Math.PI / 180;
 
 export function mountainProjector(map: MapLibreMap) {

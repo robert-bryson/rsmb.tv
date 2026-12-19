@@ -1,0 +1,109 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "devils-thumb-ranch-new116-p1": "https://www.devilsthumbranch.com/wp-content/uploads/2026/09/DTR-PropertyMap-SEPT2026-2-scaled.jpg",
+    "parking0": "https://www.devilsthumbranch.com/wp-content/uploads/2025/10/DTR-WinterTrailMap-2024-25.pdf"
+  },
+  "sourceLabels": {
+    "devils-thumb-ranch-new116-p1": "Undated map · p. 1",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Hallowed Grounds",
+      "kind": "Dining",
+      "osm": "node/13485133714",
+      "sheet": "devils-thumb-ranch-new116-p1",
+      "point": [
+        -105.7833043,
+        39.9676539
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Heck's Tavern",
+      "kind": "Dining",
+      "osm": "node/13485133713",
+      "sheet": "devils-thumb-ranch-new116-p1",
+      "point": [
+        -105.7831769,
+        39.9678584
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Traveler's Rest",
+      "kind": "Lodges",
+      "osm": "way/231717386",
+      "sheet": "devils-thumb-ranch-new116-p1",
+      "point": [
+        -105.7760659,
+        39.9681611
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Yager House",
+      "kind": "Lodging",
+      "osm": "way/231717351",
+      "sheet": "devils-thumb-ranch-new116-p1",
+      "point": [
+        -105.7841291,
+        39.9666898
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Activities Center and Day Lodge parking",
+      "kind": "Parking",
+      "osm": "way/232564611",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -105.7845668,
+          39.9673873
+        ],
+        [
+          -105.784497,
+          39.9675476
+        ],
+        [
+          -105.7841773,
+          39.9674226
+        ],
+        [
+          -105.7843211,
+          39.9673622
+        ],
+        [
+          -105.7844133,
+          39.9673363
+        ],
+        [
+          -105.7845668,
+          39.9673873
+        ]
+      ],
+      "point": [
+        -105.7843849,
+        39.967442
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Cabin Creek Stables",
+      "kind": "Services",
+      "osm": "way/231717359",
+      "sheet": "devils-thumb-ranch-new116-p1",
+      "point": [
+        -105.7770015,
+        39.9710798
+      ],
+      "precision": "building"
+    }
+  ]
+}

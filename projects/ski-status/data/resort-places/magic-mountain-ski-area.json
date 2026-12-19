@@ -1,0 +1,34 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.magicmtn.com/base-map",
+    "magic-mountain-ski-area-0-p1": "https://www.magicmtn.com/_files/ugd/e2e7b6_efffbd2546834defbecfb577d361982d.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "magic-mountain-ski-area-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Magic Mountain Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/233021633",
+      "sheet": "lodges0",
+      "point": [
+        -72.772609,
+        43.201726
+      ],
+      "precision": "building",
+      "food": [
+        "Black Line Tavern"
+      ],
+      "tenantSheets": {
+        "Black Line Tavern": "magic-mountain-ski-area-0-p1"
+      }
+    }
+  ]
+}

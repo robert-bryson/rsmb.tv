@@ -146,13 +146,13 @@
     },
     "antelope-butte": {
       "coordinates": [
-        -107.51461,
-        44.611538
+        -107.5144552,
+        44.611573
       ],
       "name": "Antelope Butte base lodge",
       "kind": "lodge",
-      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-107.5165076,44.6104920,-107.5126924,44.6132080&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
-      "approximate": true
+      "source": "https://www.openstreetmap.org/way/880151464",
+      "checkedOn": "2026-12-18"
     },
     "aomori-spring-ski-resort": {
       "coordinates": [
@@ -1848,12 +1848,13 @@
     },
     "hidden-valley-ski-resort": {
       "coordinates": [
-        -90.650778,
-        38.535409
+        -90.6507517,
+        38.5358693
       ],
       "name": "Hidden Valley ski lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/442464620"
+      "source": "https://www.openstreetmap.org/way/442464622",
+      "checkedOn": "2026-12-18"
     },
     "high-point-xc-ski-center": {
       "coordinates": [

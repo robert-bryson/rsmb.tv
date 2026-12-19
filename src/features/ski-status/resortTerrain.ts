@@ -1,11 +1,11 @@
 import manifest from '../../../projects/ski-status/data/resort-terrain.json';
 import type { CircleLayerSpecification, ExpressionSpecification, FillLayerSpecification, FilterSpecification, LineLayerSpecification, Map as MapLibreMap } from '../../maps/maplibre';
 import { pmtilesSourceUrl } from '../../maps/pmtiles';
-import { distanceSquared, type TooltipPoint } from '../../maps/screenGeometry';
+import { distanceSquared, nearestOnSegment, type TooltipPoint } from '../../maps/screenGeometry';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
 import { terrainStatusLabels } from './conditions';
 import type { FeatureStatus, MountainStatus } from './mountainStatus';
-import type { MountainView } from './mountainView';
+import type { MountainLine, MountainView } from './mountainView';
 import { areaTerrainGroups, mountainColors, resortDetailMinZoom, resortPreviewMinZoom, resortStationMinZoom, resortTerrainMinZoom, runPalette, skiTerrainArchiveUrl, terrainAreaIds, terrainColors,
     type TerrainConvention } from './resortTerrainData';
 
@@ -123,8 +123,8 @@ function syncOverview(map: MapLibreMap, before: string, view?: MountainView) {
     const lines = lifts ? view.lifts.map(({ name, path, kind }) => ({ name, path, liftType: kind })) : view.trails;
     if (!lines.length) return;
     map.addSource(overviewSource, { type: 'geojson', data: {
-        type: 'FeatureCollection', features: lines.map(({ path, ...properties }) => ({
-            type: 'Feature', properties,
+        type: 'FeatureCollection', features: lines.map(({ path, ...properties }, id) => ({
+            type: 'Feature', id, properties,
             geometry: { type: 'LineString', coordinates: path },
         })),
     } });
@@ -268,44 +268,182 @@ const runTypes = new Map([
     ['nordic', 'Nordic trail'], ['skitour', 'Ski touring'], ['snow_park', 'Terrain park'], ['connection', 'Connector'],
 ]);
 
-export function resortTerrainLabel(map: MapLibreMap, point: TooltipPoint, mountain?: MountainView, status?: MountainStatus) {
+type Point = [number, number];
+export interface TerrainHit {
+    key: string;
+    type: 'lift' | 'trail' | 'station';
+    title?: string;
+    liftType?: string;
+    use?: string;
+    difficulty?: string;
+    areaId?: string;
+    group?: number;
+    sourceId?: string;
+    featureId?: number | string;
+    paths: Point[][];
+    point?: Point;
+    distance: number;
+}
+
+function geometryPaths(geometry: GeoJSON.Geometry): Point[][] {
+    switch (geometry?.type) {
+        case 'LineString': return [geometry.coordinates as Point[]];
+        case 'MultiLineString':
+        case 'Polygon': return geometry.coordinates as Point[][];
+        case 'MultiPolygon': return geometry.coordinates.flat() as Point[][];
+        default: return [];
+    }
+}
+
+function mergePaths(paths: Point[][], fragments: Point[][]) {
+    for (const path of fragments) {
+        const duplicate = paths.some(other => path.length === other.length &&
+            path.every(([x, y], i) => x === other[i][0] && y === other[i][1]));
+        if (!duplicate) paths.push(path);
+    }
+}
+
+// A single object can be returned once per tile or layer. Preserve distinct
+// crossing runs and rank each complete feature by its closest piece.
+export function terrainHits(map: MapLibreMap, point: TooltipPoint | undefined, mountain?: MountainView,
+    { padding = 3, status }: { padding?: number; status?: MountainStatus } = {}) {
     const overview = map.getZoom() < resortDetailMinZoom;
-    if (!map.getSource(overview ? overviewSource : resortTerrainSource)) return;
-    const layers = overview ? [overviewSource] : [liftLayer, runLayer, runFillLayer];
-    if (!overview && !mountain) layers.unshift(stationLayer);
+    if (!map.getSource(overview ? overviewSource : resortTerrainSource)) return [];
+    const layers = overview ? [overviewSource] : [liftLayer, runLayer, runFillLayer, stationLayer];
     const inspectable = layers.filter(id => map.getLayer(id));
-    if (!inspectable.length) return;
-    const [feature] = map.queryRenderedFeatures([
-        [point.x - 3, point.y - 3], [point.x + 3, point.y + 3],
-    ], { layers: inspectable });
-    if (!feature) return;
-    const { name, ref, liftType, use, difficulty, group }: Record<string, unknown> = feature.properties;
-    if (mountain && !overview && (typeof group !== 'number' || !areaTerrainGroups(mountain.id).includes(group))) {
+    if (!inspectable.length) return [];
+    const features = point ? map.queryRenderedFeatures([
+        [point.x - padding, point.y - padding], [point.x + padding, point.y + padding],
+    ], { layers: inspectable }) : map.queryRenderedFeatures({ layers: inspectable });
+    const hits = new Map<string, TerrainHit>();
+    const hideStations = status && features.some(feature => feature.layer.id === stationLayer)
+        && Array.from(status.lift.values()).some(item => item.status === 'closed');
+    for (const feature of features) {
+        const { name, ref, liftType, use, difficulty, group }: Record<string, unknown> = feature.properties;
+        const title = typeof name === 'string' && name.trim() ? name : typeof ref === 'string' || typeof ref === 'number' ? String(ref) : undefined;
+        if (!point && !title) continue;
+        const isLift = feature.layer.id === liftLayer || (feature.layer.id === overviewSource && typeof liftType === 'string');
+        const type = feature.layer.id === stationLayer ? 'station' : isLift ? 'lift' : 'trail';
+        // The center of the viewport can be on a different mountain. Resolve a
+        // single owner from the tile even if its network has not loaded yet.
+        const owners = typeof group === 'number' ? terrainAreaIds(group) : [];
+        const local = mountain && (overview || owners.includes(mountain.id));
+        const areaId = local ? mountain.id : owners.length === 1 ? owners[0] : undefined;
+        if (type === 'station' && (map.getLayer(liftRail) || (local && hideStations))) continue;
+        const paths = geometryPaths(feature.geometry);
+        const station = feature.geometry?.type === 'Point' ? feature.geometry.coordinates as Point : undefined;
+        let distance = station && point ? distanceSquared(point, map.project(station)) : Infinity;
+        let nearest: Point | undefined;
+        for (const path of paths) {
+            if (!point || path.length < 2) continue;
+            let start = map.project(path[0]);
+            for (let i = 1; i < path.length; i++) {
+                const end = map.project(path[i]);
+                const candidate = nearestOnSegment(point, start, end);
+                const d = distanceSquared(point, candidate);
+                if (d < distance) {
+                    distance = d;
+                    nearest = path[i - 1];
+                }
+                start = end;
+            }
+        }
+        const fill = feature.layer.id === runFillLayer;
+        // An area fill should not preempt a visible line.
+        distance = fill ? padding + 2 : Number.isFinite(distance) ? Math.sqrt(distance) : 0;
+        // Older archives have no source ID. Do not combine separate uses or
+        // grades which share a name. A station always has a precise position.
+        const sourceId = typeof feature.properties.sourceId === 'string' ? feature.properties.sourceId : undefined;
+        const identity = sourceId ?? feature.id ?? station ?? title ?? nearest;
+        const key = JSON.stringify([group ?? areaId, type, identity, use, difficulty, liftType]);
+        const existing = hits.get(key);
+        if (existing) {
+            existing.distance = Math.min(existing.distance, distance);
+            mergePaths(existing.paths, paths);
+            continue;
+        }
+        hits.set(key, { key, title, type, areaId, group: typeof group === 'number' ? group : undefined, sourceId, featureId: feature.id,
+            paths, point: station, distance,
+            liftType: typeof liftType === 'string' ? liftType : undefined,
+            use: typeof use === 'string' ? use : undefined,
+            difficulty: typeof difficulty === 'string' ? difficulty : undefined });
+    }
+    return [...hits.values()].sort((a, b) => a.distance - b.distance);
+}
+
+export function competingHits(hits: TerrainHit[]) {
+    if (!hits.length) return [];
+    return hits.filter(hit => hit.distance <= hits[0].distance + 1.5);
+}
+
+export function namedTerrainHit(mountain: MountainView, line: MountainLine): TerrainHit {
+    const { name: title, type, paths } = line;
+    const lifts = type === 'lift' ? mountain.lifts.filter(item => item.name === title) : [];
+    const trails = type === 'trail' ? mountain.trails.filter(item => item.name === title) : [];
+    const runs = type === 'trail' ? mountain.runs.filter(item => item.name === title) : [];
+    const uses = new Set([...trails.map(item => item.use), ...runs.map(() => 'downhill')]);
+    const grades = new Set([...trails.map(item => item.difficulty), ...runs.map(item => item.grade)]);
+    return { key: JSON.stringify([mountain.id, type, title]), title, type, areaId: mountain.id, paths, distance: 0,
+        liftType: lifts.length === 1 ? lifts[0].kind : undefined, use: uses.size === 1 ? [...uses][0] : undefined,
+        difficulty: grades.size === 1 ? [...grades][0] : undefined };
+}
+
+// The animation network only includes the longest descent of a named run.
+// Keep the selected geometry and collect its other loaded tile sections once,
+// when the skier selects it. Do not query the full source on pointer movement.
+export function selectedTerrainHit(map: MapLibreMap, hit: TerrainHit): TerrainHit {
+    if (hit.type === 'station' || hit.group === undefined || !map.getSource(resortTerrainSource) ||
+        (!hit.sourceId && hit.featureId === undefined && !hit.title)) return hit;
+    const sourceLayer = hit.type === 'lift' ? 'lifts' : 'runs';
+    const filter: FilterSpecification = ['all', ['==', ['get', 'group'], hit.group],
+        hit.sourceId ? ['==', ['get', 'sourceId'], hit.sourceId] :
+            hit.featureId !== undefined ? ['==', ['id'], hit.featureId] : ['==', titleProperty, hit.title!]];
+    const paths = [...hit.paths];
+    for (const feature of map.querySourceFeatures(resortTerrainSource, { sourceLayer, filter })) {
+        // On legacy archives a name can describe both an alpine and a Nordic route.
+        const { use, difficulty, liftType } = feature.properties;
+        if (use !== hit.use || difficulty !== hit.difficulty || liftType !== hit.liftType) continue;
+        mergePaths(paths, geometryPaths(feature.geometry));
+    }
+    return { ...hit, paths };
+}
+
+export function terrainLine(hit: TerrainHit, view?: MountainView): MountainLine | undefined {
+    if (hit.type === 'station' || !hit.paths.length) return;
+    const { type, title } = hit;
+    const lifts = type === 'lift' && view && view.id === hit.areaId && title
+        ? view.lifts.filter(lift => lift.name === title) : [];
+    return { name: title ?? (type === 'lift' ? 'Lift' : 'Run'), type,
+        paths: lifts.length === 1 ? [lifts[0].path] : hit.paths };
+}
+
+export function terrainReport(hit: TerrainHit, mountain?: MountainView, status?: MountainStatus) {
+    const { title, type, liftType, use, difficulty } = hit;
+    if (mountain && mountain.id !== hit.areaId) {
         mountain = undefined;
         status = undefined;
     }
-    const title = typeof name === 'string' ? name : typeof ref === 'string' || typeof ref === 'number' ? String(ref) : undefined;
-    const isLift = feature.layer.id === liftLayer || (feature.layer.id === overviewSource && typeof liftType === 'string');
     let kind = 'Ski run';
-    if (feature.layer.id === stationLayer) kind = 'Lift station';
-    else if (isLift) {
-        kind = typeof liftType === 'string' ? liftType.replaceAll('_', ' ') : 'Lift';
+    if (type === 'station') kind = 'Lift station';
+    else if (type === 'lift') {
+        kind = liftType?.replaceAll('_', ' ') ?? 'Lift';
         if (title && mountain && liftType === 'chair_lift') {
             const chairs = mountain.lifts.filter(lift => lift.kind === liftType && lift.name === title);
             if (chairs.length === 1 && chairs[0].seats) kind = chairs[0].seats + '-seat chair';
         }
-    }
-    else if (typeof use === 'string') kind = runTypes.get(use) ?? kind;
-    const type = isLift || feature.layer.id === stationLayer ? 'lift' : 'trail';
-    const observation = title ? status?.[type].get(title) : undefined;
+    } else if (use) kind = runTypes.get(use) ?? kind;
+    const observation = title && type !== 'station' ? status?.[type].get(title) : undefined;
     const grade = (use === 'downhill' && observation?.grade?.label) || difficulty;
-    const description = typeof grade === 'string' && grade !== 'other' ? kind + ' · ' + grade : kind;
-    if (!title) return description;
-    const label = `${title} · ${description}`;
-    if (!status) return label;
-    if (!observation) return label + ' · Status unknown';
-    const state = terrainStatusLabels[observation.status];
-    const reported = observation.age ? `Last reported ${state.toLowerCase()}` : state;
-    const time = observation.time ?? (observation.age ? 'Time unknown' : undefined);
-    return [label, reported, observation.source, time].filter(Boolean).join(' · ');
+    const description = grade && grade !== 'other' ? kind + ' · ' + grade : kind;
+    const state = observation && terrainStatusLabels[observation.status];
+    const reported = observation?.age ? `Last reported ${state?.toLowerCase()}` : state;
+    const time = observation?.time ?? (observation?.age ? 'Time unknown' : undefined);
+    const label = [title, description, title && status ? reported ?? 'Status unknown' : undefined,
+        observation?.source, time].filter(Boolean).join(' · ');
+    return { description, reported, source: observation?.source, url: observation?.url, time, label };
+}
+
+export function resortTerrainLabel(map: MapLibreMap, point: TooltipPoint, mountain?: MountainView, status?: MountainStatus) {
+    const hit = terrainHits(map, point, mountain, { status })[0];
+    return hit && terrainReport(hit, mountain, status).label;
 }

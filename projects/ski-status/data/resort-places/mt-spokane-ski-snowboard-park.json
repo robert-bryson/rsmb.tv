@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-spokane-ski-snowboard-park-new23-p1": "https://irp.cdn-website.com/d9eb3da0/files/uploaded/26-27-MTSPO_TRAIL-MAP-WEB.pdf"
+  },
+  "sourceLabels": {
+    "mt-spokane-ski-snowboard-park-new23-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Lodge #1",
+      "kind": "Lodges",
+      "osm": "way/422166334",
+      "sheet": "mt-spokane-ski-snowboard-park-new23-p1",
+      "point": [
+        -117.0990859,
+        47.9152982
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lodge #2",
+      "kind": "Lodges",
+      "osm": "way/422166335",
+      "sheet": "mt-spokane-ski-snowboard-park-new23-p1",
+      "point": [
+        -117.096449,
+        47.92139
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Vista House",
+      "kind": "Shelters",
+      "osm": "way/422129603",
+      "sheet": "mt-spokane-ski-snowboard-park-new23-p1",
+      "point": [
+        -117.1122206,
+        47.9237136
+      ],
+      "precision": "building"
+    }
+  ]
+}

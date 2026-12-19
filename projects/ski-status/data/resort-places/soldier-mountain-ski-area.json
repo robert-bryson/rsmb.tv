@@ -1,0 +1,82 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "soldier-mountain-ski-area-0-p1": "https://www.indyskipass.com/sites/default/files/2023-11/Soldier_Trailmap-Digital_Final_211203_V1%20-%20Tucker%20Ray.jpg",
+    "parking0": "https://soldiermountain.com/restrictions-policies/"
+  },
+  "sourceLabels": {
+    "soldier-mountain-ski-area-0-p1": "2021 map · p. 1",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/341688230",
+      "sheet": "soldier-mountain-ski-area-0-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -114.829307,
+        43.485406
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Base parking",
+      "kind": "Parking",
+      "osm": "way/1365830657",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -114.8295451,
+          43.4856591
+        ],
+        [
+          -114.8291939,
+          43.485765
+        ],
+        [
+          -114.8290494,
+          43.4858086
+        ],
+        [
+          -114.8301947,
+          43.4876863
+        ],
+        [
+          -114.8304973,
+          43.4876579
+        ],
+        [
+          -114.8305683,
+          43.4876247
+        ],
+        [
+          -114.8306147,
+          43.487603
+        ],
+        [
+          -114.8304634,
+          43.4872415
+        ],
+        [
+          -114.8298268,
+          43.4860888
+        ],
+        [
+          -114.8295451,
+          43.4856591
+        ]
+      ],
+      "point": [
+        -114.8298629,
+        43.4866727
+      ],
+      "precision": "lot"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mayrhofen-0-p1": "https://images.contenthub.dev/390osprlshgj/7f0af684ee3810d89b24ccda517e7da0/2026-27_MBB_Pano_MBB_LEGENDE_DE_NEU_kleiner.jpg"
+  },
+  "sourceLabels": {
+    "mayrhofen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Horbergbahn public valley entrance",
+      "kind": "Access",
+      "osm": "way/96638794",
+      "sheet": "mayrhofen-0-p1",
+      "point": [
+        11.85778,
+        47.19056
+      ],
+      "precision": "building"
+    }
+  ]
+}

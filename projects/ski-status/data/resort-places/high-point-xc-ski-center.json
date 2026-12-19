@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "high-point-xc-ski-center-1-p1": "https://www.indyskipass.com/sites/default/files/2023-11/High-Point-XC-Trail-Map.png"
+  },
+  "sourceLabels": {
+    "high-point-xc-ski-center-1-p1": "2024 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "High Point Cross Country Ski Center",
+      "kind": "Lodges",
+      "osm": "way/236342205",
+      "sheet": "high-point-xc-ski-center-1-p1",
+      "point": [
+        -74.667763,
+        41.320124
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Park Office",
+      "kind": "Services",
+      "osm": "way/203044167",
+      "sheet": "high-point-xc-ski-center-1-p1",
+      "point": [
+        -74.6714732,
+        41.305608
+      ],
+      "precision": "building"
+    }
+  ]
+}

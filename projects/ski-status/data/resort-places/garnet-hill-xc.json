@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "garnet-hill-xc-0-p1": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf"
+  },
+  "sourceLabels": {
+    "garnet-hill-xc-0-p1": "2025 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Garnet Hill Lodge",
+      "kind": "Lodging",
+      "osm": "way/552876231",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.107285,
+        43.712416
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski Shop",
+      "kind": "Services",
+      "osm": "way/815765294",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.1052696,
+        43.7100618
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sugar House",
+      "kind": "Services",
+      "osm": "way/815765683",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.0781455,
+        43.724386
+      ],
+      "precision": "building"
+    }
+  ]
+}

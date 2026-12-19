@@ -1,0 +1,57 @@
+.ski-place-pins {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.ski-place-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+    color: #a2f3e1;
+}
+.ski-place-pin[data-kind="Dining"] { color: #ffcd87; }
+.ski-place-pin:is([data-kind="Access"], [data-kind="Parking"]) { color: #93d9ff; }
+.ski-place-pin svg {
+    width: 25px;
+    height: 25px;
+    background: #0a2434;
+    padding: 3px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px #031124a8;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.ski-place-pin:is([data-preview], :focus-visible, [aria-pressed="true"]) svg {
+    background: white;
+    color: #073251;
+    outline: 2px solid #1186ad;
+    transform: scale(1.18);
+}
+.ski-place-card {
+    background: var(--ski-panel);
+    border: 1px solid var(--ski-line);
+    border-radius: var(--ski-radius);
+    width: min(21rem, calc(100% - 3.5rem));
+    padding: 0.5rem 0.75rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    pointer-events: auto;
+    max-height: min(15rem, 35dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.ski-place-card h3 { color: var(--ski-text); font-size: 1rem; font-weight: 650; }
+.ski-place-card :is(p, small) { color: var(--ski-muted); }
+.ski-place-card small { font-size: 0.75rem; }
+.ski-place-card button { float: right; margin: -0.25rem -0.5rem 0 0; }
+.ski-place-card div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.ski-place-card a { color: var(--ski-link); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

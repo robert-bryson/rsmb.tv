@@ -11391,6 +11391,7 @@
     "website": "https://www.xcskihighpoint.com/home",
     "statsUrl": "https://www.indyskipass.com/our-resorts/high-point-xc-ski-center",
     "trailCount": 4,
+    "nordicKm": 15,
     "verticalFt": 400,
     "nightSkiing": true,
     "terrainParks": false,
@@ -11403,6 +11404,14 @@
           "trailCount"
         ],
         "note": "Scenic View, Cedar Swamp, Lil’ Hammer and Steenykill are ski trails. Lake Marcia and Monument are snowshoe trails."
+      },
+      {
+        "source": "https://www.paccsa.org/content/high-point-cross-country-ski-center",
+        "checkedOn": "2026-12-18",
+        "fields": [
+          "nordicKm"
+        ],
+        "note": "The association lists 15 km. The operator lists four ski routes of 3, 5, 1 and 6 km. The other 10 km in the pass total are snowshoe routes."
       }
     ]
   },

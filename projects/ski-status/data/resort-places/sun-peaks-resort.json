@@ -1,0 +1,630 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "2": "https://www.sunpeaksresort.com/sites/default/files/2026-10/SPR-Village-Map-Winter-2026_27-Web.pdf",
+    "0": "https://www.sunpeaksresort.com/sites/default/files/2026-10/SPR-Alpine-Map-2026-27-Web.pdf"
+  },
+  "places": [
+    {
+      "name": "Village Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/85736406",
+      "sheet": "2",
+      "point": [
+        -119.886071,
+        50.884298
+      ],
+      "precision": "building",
+      "food": [
+        "Café Soleil",
+        "Masa’s Bar + Grill"
+      ],
+      "services": [
+        "Activities Desk",
+        "Guest Services",
+        "Sun Peaks Rentals",
+        "Sun Peaks Sports",
+        "Ticket kiosk",
+        "Sports School bookings"
+      ]
+    },
+    {
+      "name": "The Annex",
+      "kind": "Lodges",
+      "osm": "way/85737993",
+      "sheet": "2",
+      "point": [
+        -119.8882978,
+        50.8842825
+      ],
+      "precision": "building",
+      "services": [
+        "Washrooms"
+      ]
+    },
+    {
+      "name": "East Village Centre",
+      "kind": "Lodges",
+      "osm": "way/341340505",
+      "sheet": "2",
+      "point": [
+        -119.8707947,
+        50.8827603
+      ],
+      "precision": "building",
+      "services": [
+        "Nordic rentals",
+        "Ticket kiosk"
+      ]
+    },
+    {
+      "name": "Parking P1",
+      "kind": "Parking",
+      "osm": "way/1482080989",
+      "sheet": "2",
+      "outline": [
+        [
+          -119.9115558,
+          50.8770408
+        ],
+        [
+          -119.9112658,
+          50.8769919
+        ],
+        [
+          -119.9110864,
+          50.8769245
+        ],
+        [
+          -119.9109681,
+          50.8767559
+        ],
+        [
+          -119.9109594,
+          50.8766987
+        ],
+        [
+          -119.9119507,
+          50.8766386
+        ],
+        [
+          -119.9119907,
+          50.8769016
+        ],
+        [
+          -119.9115388,
+          50.8769289
+        ],
+        [
+          -119.9115558,
+          50.8770408
+        ]
+      ],
+      "point": [
+        -119.9115041,
+        50.8768397
+      ],
+      "precision": "lot",
+      "note": "Burfield base"
+    },
+    {
+      "name": "Parking P2",
+      "kind": "Parking",
+      "osm": "way/85737997",
+      "sheet": "2",
+      "outline": [
+        [
+          -119.8900948,
+          50.8835514
+        ],
+        [
+          -119.8902989,
+          50.8835587
+        ],
+        [
+          -119.8903648,
+          50.8830977
+        ],
+        [
+          -119.89123,
+          50.8831639
+        ],
+        [
+          -119.8922777,
+          50.8831881
+        ],
+        [
+          -119.8928421,
+          50.8831744
+        ],
+        [
+          -119.8929611,
+          50.8832849
+        ],
+        [
+          -119.8929065,
+          50.883404
+        ],
+        [
+          -119.8917165,
+          50.8836618
+        ],
+        [
+          -119.8909343,
+          50.8842828
+        ],
+        [
+          -119.8905165,
+          50.8844161
+        ],
+        [
+          -119.8899263,
+          50.8845046
+        ],
+        [
+          -119.8896614,
+          50.8844807
+        ],
+        [
+          -119.8887957,
+          50.88426
+        ],
+        [
+          -119.8886053,
+          50.8840019
+        ],
+        [
+          -119.8878777,
+          50.8842041
+        ],
+        [
+          -119.8877474,
+          50.88358
+        ],
+        [
+          -119.8887249,
+          50.8834808
+        ],
+        [
+          -119.8897979,
+          50.8831955
+        ],
+        [
+          -119.8899268,
+          50.8835454
+        ],
+        [
+          -119.8900948,
+          50.8835514
+        ]
+      ],
+      "point": [
+        -119.8896673,
+        50.8838011
+      ],
+      "precision": "lot",
+      "note": "The Annex"
+    },
+    {
+      "name": "Parking P3",
+      "kind": "Parking",
+      "osm": "way/85736410",
+      "sheet": "2",
+      "outline": [
+        [
+          -119.8867962,
+          50.8840043
+        ],
+        [
+          -119.8867059,
+          50.8840491
+        ],
+        [
+          -119.8866047,
+          50.8840892
+        ],
+        [
+          -119.886442,
+          50.8842264
+        ],
+        [
+          -119.886242,
+          50.8842308
+        ],
+        [
+          -119.8861034,
+          50.8842369
+        ],
+        [
+          -119.8857042,
+          50.8843835
+        ],
+        [
+          -119.8855911,
+          50.8843609
+        ],
+        [
+          -119.8854945,
+          50.8843398
+        ],
+        [
+          -119.8854673,
+          50.8843392
+        ],
+        [
+          -119.8853099,
+          50.8843357
+        ],
+        [
+          -119.8852057,
+          50.884259
+        ],
+        [
+          -119.8852502,
+          50.884119
+        ],
+        [
+          -119.8854225,
+          50.8840959
+        ],
+        [
+          -119.8856675,
+          50.8839165
+        ],
+        [
+          -119.8859665,
+          50.8837472
+        ],
+        [
+          -119.8863484,
+          50.8836581
+        ],
+        [
+          -119.886923,
+          50.8835148
+        ],
+        [
+          -119.8870643,
+          50.8838547
+        ],
+        [
+          -119.8869785,
+          50.8839492
+        ],
+        [
+          -119.8867962,
+          50.8840043
+        ]
+      ],
+      "point": [
+        -119.8863007,
+        50.8839491
+      ],
+      "precision": "lot",
+      "note": "Village Day Lodge"
+    },
+    {
+      "name": "Parking P5",
+      "kind": "Parking",
+      "osm": "way/658913348",
+      "sheet": "2",
+      "outline": [
+        [
+          -119.86644,
+          50.8821368
+        ],
+        [
+          -119.8664188,
+          50.8820944
+        ],
+        [
+          -119.8664294,
+          50.882043
+        ],
+        [
+          -119.8667868,
+          50.8817728
+        ],
+        [
+          -119.8673213,
+          50.8820073
+        ],
+        [
+          -119.8685641,
+          50.8823254
+        ],
+        [
+          -119.8687241,
+          50.8823809
+        ],
+        [
+          -119.8686023,
+          50.8825565
+        ],
+        [
+          -119.8684147,
+          50.8825285
+        ],
+        [
+          -119.868298,
+          50.8825112
+        ],
+        [
+          -119.8681848,
+          50.8826392
+        ],
+        [
+          -119.8678166,
+          50.8826184
+        ],
+        [
+          -119.8677495,
+          50.8826146
+        ],
+        [
+          -119.8668824,
+          50.882273
+        ],
+        [
+          -119.86644,
+          50.8821368
+        ]
+      ],
+      "point": [
+        -119.8673812,
+        50.882206
+      ],
+      "precision": "lot",
+      "note": "East Village. Use the east entrance for the designated overnight section."
+    },
+    {
+      "name": "Sundance Lodge",
+      "kind": "Lodging",
+      "osm": "way/85736398",
+      "sheet": "2",
+      "point": [
+        -119.8845909,
+        50.8844957
+      ],
+      "precision": "building",
+      "food": [
+        "Bolacco Café",
+        "Bottom’s Bar & Grill",
+        "Vertical Café"
+      ],
+      "services": [
+        "John Tod Trading Co.",
+        "Lone Wolf Gallery & Willow Tree Gifts"
+      ]
+    },
+    {
+      "name": "Hearthstone Lodge",
+      "kind": "Lodging",
+      "osm": "way/85736389",
+      "sheet": "2",
+      "point": [
+        -119.8839832,
+        50.8843118
+      ],
+      "precision": "building",
+      "food": [
+        "Capones Italian Kitchen",
+        "Chez Joe Poutine",
+        "Mountain High Pizza",
+        "Oya Restaurant",
+        "Tod Mountain Café"
+      ],
+      "services": [
+        "Jardines",
+        "Sun Peaks Yoga"
+      ]
+    },
+    {
+      "name": "Sun Peaks Grand Hotel & Conference Centre",
+      "kind": "Lodging",
+      "osm": "way/85736356",
+      "sheet": "2",
+      "point": [
+        -119.8834824,
+        50.8849355
+      ],
+      "precision": "building",
+      "food": [
+        "Mantles Restaurant & Lounge"
+      ],
+      "services": [
+        "Alpine Images",
+        "Elevation Bike, Ski & Board",
+        "The North Face Mountain Outfitters"
+      ]
+    },
+    {
+      "name": "Sun Peaks Lodge",
+      "kind": "Lodging",
+      "osm": "way/85736359",
+      "sheet": "2",
+      "point": [
+        -119.8827218,
+        50.8843343
+      ],
+      "precision": "building",
+      "food": [
+        "The Steakhouse"
+      ],
+      "services": [
+        "McSporties"
+      ]
+    },
+    {
+      "name": "Sun Peaks Lodge Studios",
+      "kind": "Lodging",
+      "osm": "way/85738014",
+      "sheet": "2",
+      "point": [
+        -119.8819323,
+        50.8843822
+      ],
+      "precision": "building",
+      "food": [
+        "Baby Doh’s Mountain Fair",
+        "Fondue Stube"
+      ],
+      "services": [
+        "District Bicycle Co."
+      ]
+    },
+    {
+      "name": "The Residences at Sun Peaks Grand",
+      "kind": "Lodging",
+      "osm": "way/85736361",
+      "sheet": "2",
+      "point": [
+        -119.8817779,
+        50.8846237
+      ],
+      "precision": "building",
+      "food": [
+        "Morrisey’s Public House",
+        "Rocky Mountain Chocolate Factory"
+      ],
+      "services": [
+        "Bluebird Market",
+        "Sundance Liquor Store",
+        "Sneaky Scallywags",
+        "Three Peaks"
+      ]
+    },
+    {
+      "name": "Nancy Greene’s Cahilty Lodge",
+      "kind": "Lodging",
+      "osm": "way/85736373",
+      "sheet": "2",
+      "point": [
+        -119.881857,
+        50.8852965
+      ],
+      "precision": "building",
+      "food": [
+        "Cahilty Creek Kitchen & Taproom"
+      ]
+    },
+    {
+      "name": "Fireside Lodge",
+      "kind": "Lodging",
+      "osm": "way/85738001",
+      "sheet": "2",
+      "point": [
+        -119.8803642,
+        50.8844345
+      ],
+      "precision": "building",
+      "food": [
+        "5Forty Café",
+        "Powder Hounds Restaurant"
+      ],
+      "services": [
+        "Freefall",
+        "JuggerBean Tattoo Parlour"
+      ]
+    },
+    {
+      "name": "Kookaburra Lodge",
+      "kind": "Lodging",
+      "osm": "way/85738710",
+      "sheet": "2",
+      "point": [
+        -119.8794684,
+        50.8842255
+      ],
+      "precision": "building",
+      "services": [
+        "Sun Peaks Mountain Resort Municipality"
+      ]
+    },
+    {
+      "name": "Pinnacle Lodge",
+      "kind": "Lodging",
+      "osm": "way/1425607495",
+      "sheet": "2",
+      "point": [
+        -119.8894593,
+        50.8813988
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Umbrella Café",
+      "kind": "Dining",
+      "osm": "way/1175512742",
+      "sheet": "2",
+      "point": [
+        -119.8713856,
+        50.8827014
+      ],
+      "precision": "building",
+      "food": [
+        "That Churro Place"
+      ],
+      "note": "That Churro Place is a seasonal food truck nearby. Its exact spot can vary."
+    },
+    {
+      "name": "The Magic Cattle Guard Diner",
+      "kind": "Dining",
+      "osm": "node/12963720634",
+      "sheet": "2",
+      "point": [
+        -119.9076937,
+        50.8784704
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Ohana Deli Market & Meals To-Go",
+      "kind": "Dining",
+      "osm": "node/12963720631",
+      "sheet": "2",
+      "point": [
+        -119.9080629,
+        50.8784066
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Tourism Sun Peaks",
+      "kind": "Services",
+      "osm": "node/13424049767",
+      "sheet": "2",
+      "point": [
+        -119.8811354,
+        50.8846544
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Sunburst Bar & Eatery",
+      "kind": "Dining",
+      "osm": "node/12724542578",
+      "sheet": "0",
+      "point": [
+        -119.9093721,
+        50.8990676
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Village Day Lodge bus stop",
+      "kind": "Access",
+      "osm": "node/6191318329",
+      "sheet": "2",
+      "point": [
+        -119.8865911,
+        50.883993
+      ],
+      "precision": "point"
+    }
+  ]
+}

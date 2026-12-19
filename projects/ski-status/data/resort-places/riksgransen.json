@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "riksgransen-0-p1": "https://laplandresorts.se/wp-content/uploads/sites/3/2026/03/riksgransen-pistkarta-web-1-scaled.jpg",
+    "lodges0": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/"
+  },
+  "sourceLabels": {
+    "riksgransen-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Restaurang Lapplandia",
+      "kind": "Dining",
+      "osm": "node/9610932190",
+      "sheet": "riksgransen-0-p1",
+      "point": [
+        18.1245321,
+        68.4265138
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hotell Riksgränsen",
+      "kind": "Lodging",
+      "osm": "node/4093500789",
+      "sheet": "lodges0",
+      "point": [
+        18.1249828,
+        68.426456
+      ],
+      "precision": "point"
+    }
+  ]
+}

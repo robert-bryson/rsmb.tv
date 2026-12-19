@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hakuba-iwatake-0-p1": "https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf",
+    "lodges0": "https://iwatake-mountain-resort.com/whiteplaza"
+  },
+  "sourceLabels": {
+    "hakuba-iwatake-0-p1": "2025/26 map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "CHAVATY",
+      "kind": "Dining",
+      "osm": "way/1208245393",
+      "sheet": "hakuba-iwatake-0-p1",
+      "point": [
+        137.8378734,
+        36.7214338
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "White Plaza",
+      "kind": "Lodges",
+      "osm": "way/312242629",
+      "sheet": "lodges0",
+      "point": [
+        137.857893,
+        36.715876
+      ],
+      "precision": "building"
+    }
+  ]
+}

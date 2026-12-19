@@ -1,0 +1,187 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kashimayari-base4-p1": "https://www.kashimayari.net/snow/wp-content/themes/kashimayari/assets/img/access/parking-map-01.webp",
+    "kashimayari-base5-p1": "https://www.kashimayari.net/snow/wp-content/themes/kashimayari/assets/img/access/parking-map-02.webp"
+  },
+  "sourceLabels": {
+    "kashimayari-base4-p1": "Undated map · p. 1",
+    "kashimayari-base5-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Central Plaza 1130",
+      "kind": "Services",
+      "osm": "way/1352851287",
+      "sheet": "kashimayari-base4-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        137.825525,
+        36.596819
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Nakatsuna parking (lift side)",
+      "kind": "Parking",
+      "osm": "way/102689914",
+      "sheet": "kashimayari-base5-p1",
+      "outline": [
+        [
+          137.8367845,
+          36.5939592
+        ],
+        [
+          137.8368169,
+          36.5940163
+        ],
+        [
+          137.8368693,
+          36.5940501
+        ],
+        [
+          137.8370258,
+          36.594156
+        ],
+        [
+          137.8371633,
+          36.594249
+        ],
+        [
+          137.8372146,
+          36.5941742
+        ],
+        [
+          137.8372481,
+          36.594184
+        ],
+        [
+          137.8372778,
+          36.5941927
+        ],
+        [
+          137.8372463,
+          36.5943006
+        ],
+        [
+          137.837369,
+          36.5943753
+        ],
+        [
+          137.8375989,
+          36.5944715
+        ],
+        [
+          137.837782,
+          36.594458
+        ],
+        [
+          137.8378182,
+          36.5944276
+        ],
+        [
+          137.8378744,
+          36.5941972
+        ],
+        [
+          137.8379468,
+          36.5940517
+        ],
+        [
+          137.837921,
+          36.5940343
+        ],
+        [
+          137.8379636,
+          36.5939714
+        ],
+        [
+          137.8376875,
+          36.5938836
+        ],
+        [
+          137.8376568,
+          36.5938675
+        ],
+        [
+          137.8374941,
+          36.5938506
+        ],
+        [
+          137.8373509,
+          36.5938481
+        ],
+        [
+          137.8373241,
+          36.5938747
+        ],
+        [
+          137.8368665,
+          36.5937327
+        ],
+        [
+          137.8367845,
+          36.5939592
+        ]
+      ],
+      "point": [
+        137.8374339,
+        36.5941021
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Nakatsuna parking (entrance side)",
+      "kind": "Parking",
+      "osm": "way/102689915",
+      "sheet": "kashimayari-base5-p1",
+      "outline": [
+        [
+          137.8371403,
+          36.5935962
+        ],
+        [
+          137.8374004,
+          36.5936188
+        ],
+        [
+          137.8376028,
+          36.5936364
+        ],
+        [
+          137.8379815,
+          36.5936066
+        ],
+        [
+          137.8379366,
+          36.5933003
+        ],
+        [
+          137.8378699,
+          36.592737
+        ],
+        [
+          137.8375349,
+          36.5927197
+        ],
+        [
+          137.8372664,
+          36.5929544
+        ],
+        [
+          137.8371403,
+          36.5935962
+        ]
+      ],
+      "point": [
+        137.8375723,
+        36.5931781
+      ],
+      "precision": "lot"
+    }
+  ]
+}

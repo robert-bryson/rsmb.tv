@@ -1,24 +1,73 @@
 import { z } from 'zod';
-import { drivingLine, drivingPoint, drivingTimeZone, isDriveBcImageUrl, normalizeDrivingDirection, normalizeDrivingRoad,
+import { cameraListImage, drivingLine, drivingPoint, drivingTimeZone, isCotripImageUrl, isDriveBcImageUrl, isTripCheckImageUrl,
+    normalizeCameraRoad, normalizeDrivingDirection, normalizeDrivingRoad, publicCameraImage,
     type DrivingBulletin, type DrivingCamera, type DrivingPoint, type DrivingProvider } from '../../../shared/skiDriving.ts';
 import { drivingProviderSources } from '../../../shared/skiDrivingCatalog.ts';
+import { bigWhiteSites } from '../../../shared/skiBigWhiteCameras.ts';
+import { skapingId, skapingImage } from '../../../shared/skiSkapingCameras.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
 import { conditionsXmlRoot } from './conditions-xml.ts';
 
 const source = drivingProviderSources;
+
+// Publish only the frame numbers, never arbitrary gallery URLs or image bytes.
+export function bigWhiteFrames(html: string) {
+    const frames: Record<string, string> = {};
+    for (const panel of html.matchAll(/<article\b[^>]*\babout="\/mountain-conditions\/webcams\/([\w-]+)"[^>]*>([\s\S]*?)<\/article>/gi)) {
+        const stem = bigWhiteSites.get(panel[1]);
+        const file = /href="https?:\/\/(?:www|m)\.bigwhite\.com\/sites\/default\/files\/([a-z0-9]+)_(\d{1,10})\.jpg"/.exec(panel[2]);
+        if (stem && file?.[1] === stem) frames[stem] = file[2];
+    }
+    return frames;
+}
+// Reconstruct the entire URL before publishing a frame. A dated picture
+// from a different lens, gallery or host must never pass this check.
+function skapingCapture(id: string, image: string, size: 'mini' | 'large') {
+    const match = /\/(\d{4}\/\d{2}\/\d{2})\/(?:mini|large)\/(\d{2}-\d{2})\.jpg$/.exec(image);
+    if (!match) return;
+    const frame = match[1] + '/' + match[2];
+    if (skapingImage(id, frame, size) === image) return frame;
+}
+
+export function skapingFrames(gallery: string, html: string) {
+    const galleryId = skapingId(gallery);
+    if (!galleryId) return;
+    // Mont Édouard has a single photo, so there is no Explore menu.
+    if (galleryId === 'edouard-base') {
+        const photo = /<meta property="og:image"\s+content="([^"]+)"/.exec(html)?.[1];
+        const frame = photo && skapingCapture(galleryId, photo, 'large');
+        if (frame) return { [galleryId]: frame };
+        return;
+    }
+    const prefix = gallery.slice(0, gallery.lastIndexOf('/') + 1);
+    const data = /"explore":\{"data":(\[[^\]]*\]),"enable":true/.exec(html)?.[1];
+    if (!data) return;
+    const frames: Record<string, string> = {};
+    const sites = z.array(z.object({ povs: z.record(z.string(), z.unknown()) })).parse(JSON.parse(data));
+    const active = z.object({ is_online: z.literal(true), player_url: z.string(), last_media: z.string() });
+    for (const site of sites) for (const view of Object.values(site.povs)) {
+        const lens = active.safeParse(view);
+        if (!lens.success) continue;
+        if (!lens.data.player_url.startsWith(prefix)) continue;
+        const id = skapingId(lens.data.player_url.replace(/\/$/, ''));
+        const frame = id && skapingCapture(id, lens.data.last_media, 'mini');
+        if (id && frame) frames[id] = frame;
+    }
+    if (Object.keys(frames).length) return frames;
+}
+
 const highwayPattern = /\b(?:I|US|SR|Interstate|State Route)[ -]*\d+[A-Z]?\b/i;
 const idValue = z.union([z.number().int().nonnegative(), z.string().trim().min(1).max(130)]);
 type Region = [west: number, south: number, east: number, north: number];
-const windows: Record<DrivingProvider, Region[]> = {
+const windows: Partial<Record<DrivingProvider, Region[]>> = {
     wsdot: [[-121.95, 47.27, -121.13, 47.55], [-121.68, 47.57, -120.65, 47.96]],
     drivebc: [[-123.39, 49.36, -122.80, 50.20]],
     udot: [[-111.85, 40.52, -111.53, 40.69]],
-    tripcheck: [],
     caltrans: [[-120.64, 39.07, -120.01, 39.48]],
 };
-const roads: Record<DrivingProvider, string[]> = {
+const roads: Partial<Record<DrivingProvider, string[]>> = {
     wsdot: ['I 90', 'US 2', 'SR 906'], drivebc: ['SR 99'], udot: ['SR 190', 'SR 210'],
-    tripcheck: [], caltrans: ['I 80', 'SR 89'],
+    caltrans: ['I 80', 'SR 89'],
 };
 function inside(region: Region, [lon, lat]: DrivingPoint) {
     const [west, south, east, north] = region;
@@ -26,13 +75,117 @@ function inside(region: Region, [lon, lat]: DrivingPoint) {
 }
 
 function inRegion(provider: DrivingProvider, road: string, point: DrivingPoint) {
-    return roads[provider].includes(normalizeDrivingRoad(road))
-        && windows[provider].some(region => inside(region, point));
+    return roads[provider]?.includes(normalizeDrivingRoad(road))
+        && windows[provider]?.some(region => inside(region, point));
+}
+
+// Inventories cover additional approaches. Never use these bounds to associate
+// a closure, a chain control or a pass report with a ski trip.
+const cameraCorridors: Partial<Record<DrivingProvider, [Region, string[]][]>> = {
+    sd511: [
+        [[-104.1, 43.35, -102, 44.8], ['I 90', 'US 85', 'US 16', 'US 16A', 'US 16B', 'US 18', 'SR 79']],
+    ],
+    drivenc: [
+        [[-84.36, 35.1, -81.2, 36.55], ['SR 105', 'US 321', 'US 421', 'I 40', 'I 26', 'US 74']],
+    ],
+    manitoba511: [
+        [[-101.75, 49.8, -98, 51.1], ['SR 1', 'SR 5', 'SR 10', 'SR 16', 'SR 83']],
+    ],
+    ontario511: [
+        [[-81.15, 43.92, -79, 45.65], ['SR 10', 'SR 11', 'SR 12', 'SR 26', 'SR 60', 'SR 118', 'SR 400']],
+        [[-94.8, 46.2, -79, 50.5], ['SR 11', 'SR 17', 'SR 61', 'SR 101', 'SR 129', 'SR 527']],
+        [[-77.5, 45.05, -76, 45.9], ['SR 17', 'SR 41', 'SR 417']],
+    ],
+    '511wi': [
+        [[-91.49, 43.26, -89, 45.48], ['I 39', 'I 90', 'I 94', 'US 12', 'US 51', 'US 53', 'SR 29', 'SR 113']],
+        [[-88.72, 42.85, -87.94, 44.15], ['I 41', 'I 43', 'I 94', 'US 45', 'SR 60']],
+        [[-92.92, 44.8, -91.49, 45.49], ['I 94', 'US 53', 'US 63', 'SR 35']],
+    ],
+    '511pa': [
+        [[-79.92, 39.85, -77.97, 40.7], ['I 76', 'I 99', 'US 22', 'US 30', 'US 219', 'US 220', 'SR 31']],
+        [[-76.1, 40.55, -74.95, 41.9], ['I 80', 'I 81', 'I 84', 'I 380', 'I 476', 'US 209', 'SR 33', 'SR 309']],
+        [[-77.97, 39.78, -76.68, 40.4], ['I 76', 'I 81', 'US 15', 'US 30']],
+    ],
+    '511ny': [
+        [[-74.6, 41.66, -73.47, 44.93], ['I 87', 'I 90', 'US 9', 'SR 9N', 'SR 23', 'SR 28', 'SR 73', 'SR 86', 'SR 17']],
+        [[-76.55, 42.15, -75.58, 44.09], ['I 81', 'I 90', 'US 11', 'SR 13', 'SR 17']],
+        [[-79.54, 42, -77.13, 42.96], ['I 86', 'I 90', 'I 390', 'US 219', 'SR 16', 'SR 240', 'SR 400']],
+    ],
+    '511mn': [
+        [[-93, 46.2, -89.45, 48.05], ['I 35', 'US 2', 'US 53', 'US 169', 'SR 61']],
+        [[-94.44, 44.1, -92.16, 45.07], ['I 35', 'I 35E', 'I 35W', 'I 94', 'US 52', 'US 61', 'US 169', 'SR 13', 'SR 60', 'SR 77']],
+        [[-96.15, 45.19, -93.6, 47.02], ['I 94', 'US 10', 'US 59', 'SR 15']],
+    ],
+    itd: [
+        [[-117.05, 46.1, -114.25, 49], ['I 90', 'US 2', 'US 12', 'US 95', 'SR 11', 'SR 41', 'SR 57', 'SR 200']],
+        [[-117.04, 43.55, -115.37, 46.41], ['US 95', 'SR 21', 'SR 55']],
+        [[-115.6, 43, -113.4, 45.75], ['US 20', 'US 93', 'SR 21', 'SR 75']],
+        [[-112.91, 42, -111, 44.75], ['I 15', 'US 20', 'US 26', 'US 89', 'US 91', 'SR 31', 'SR 33']],
+    ],
+    alberta511: [
+        [[-120, 49, -113.6, 54], ['SR 1', 'SR 1A', 'SR 3', 'SR 6', 'SR 11', 'SR 16', 'SR 22', 'SR 40', 'SR 93', 'MT NORQUAY ROAD']],
+    ],
+    newengland511: [
+        [[-73.45, 42.72, -71.5, 45.05], ['I 89', 'I 91', 'I 93', 'US 2', 'US 4', 'US 5', 'US 7', 'US 302', 'SR 9', 'SR 11',
+            'SR 14', 'SR 17', 'SR 58', 'SR 100', 'SR 103', 'SR 105', 'SR 108', 'SR 114', 'SR 125', 'SR 242']],
+        [[-72.45, 43.23, -69.5, 45.55], ['I 89', 'I 91', 'I 93', 'US 2', 'US 3', 'US 4', 'US 302',
+            'SR 4', 'SR 16', 'SR 26', 'SR 27', 'SR 106', 'SR 112', 'SR 115', 'SR 120']],
+    ],
+    az511: [
+        [[-112.65, 34.15, -109.15, 35.75], ['I 17', 'I 40', 'US 60', 'US 89', 'US 180', 'SR 87', 'SR 89A', 'SR 260', 'SR 377']],
+    ],
+    nvroads: [[[-120.01, 38.82, -119.62, 39.5], ['SR 28', 'SR 207', 'SR 431', 'US 50']]],
+    udot: [
+        [[-111.88, 40.36, -111.29, 40.84], ['SR 92', 'SR 190', 'SR 210', 'SR 224', 'SR 248', 'I 80', 'US 40', 'US 189']],
+        [[-111.98, 41.13, -111.64, 41.4], ['SR 39', 'SR 158', 'SR 167']],
+        [[-112.03, 41.48, -111.35, 42], ['US 89']],
+        [[-113, 37.5, -112.45, 38.45], ['SR 14', 'SR 143']],
+    ],
+    cotrip: [
+        [[-108.9, 37, -105.15, 40.99], ['I 70', 'US 6', 'US 24', 'US 34', 'US 40', 'US 50', 'US 160', 'US 285', 'US 550',
+            'SR 9', 'SR 14', 'SR 17', 'SR 62', 'SR 65', 'SR 72', 'SR 82', 'SR 91', 'SR 119', 'SR 133', 'SR 135', 'SR 145', 'SR 149']],
+    ],
+    tripcheck: [
+        [[-122.35, 45.05, -121.35, 45.77], ['US 26', 'SR 35', 'I 84']],
+        [[-122.56, 43.38, -121.05, 45.06], ['US 20', 'US 26', 'US 97', 'SR 22', 'SR 58', 'SR 126', 'SR 372']],
+        [[-122.90, 41.99, -121.55, 43.4], ['I 5', 'SR 62', 'SR 66', 'SR 138', 'SR 140', 'US 97']],
+        [[-118.85, 44.55, -117.05, 45.96], ['I 84', 'SR 82', 'SR 204', 'US 30']],
+    ],
+    wsdot: [
+        [[-122.02, 47.04, -120.22, 48.03], ['I 90', 'US 2', 'US 97', 'SR 906']],
+        [[-122.29, 46.46, -120.61, 47.26], ['US 12', 'SR 410']],
+        [[-122.5, 48.72, -121.63, 49], ['SR 542']],
+        [[-120.52, 48.12, -117.45, 48.85], ['SR 20']],
+        [[-118.04, 47.61, -117.04, 48.6], ['US 2', 'US 395', 'SR 206']],
+    ],
+    drivebc: [
+        [[-123.36, 49.29, -122.58, 50.54], ['SR 1', 'SR 99']],
+        [[-122.47, 49.08, -121.26, 49.59], ['SR 1', 'SR 7', 'SR 11']],
+        [[-121.59, 48.98, -114.01, 51.75], ['SR 1', 'SR 3', 'SR 3A', 'SR 3B', 'SR 5', 'SR 5A', 'SR 6',
+            'SR 23', 'SR 31', 'SR 33', 'SR 43', 'SR 93', 'SR 95', 'SR 95A', 'SR 97', 'SR 97A', 'SR 97C', 'TOBY CREEK ROAD']],
+        [[-127.34, 49.43, -124.74, 50.64], ['SR 19', 'SR 19A']],
+        [[-129.37, 51.75, -122.11, 55.66], ['SR 16', 'SR 27', 'SR 97']],
+    ],
+    caltrans: [
+        [[-122.7, 40.55, -121.75, 42], ['I 5', 'US 97', 'SR 89']],
+        [[-121.15, 38.61, -119.86, 39.55], ['I 80', 'US 50', 'SR 28', 'SR 89', 'SR 267']],
+        [[-119.8, 36.8, -119, 37.6], ['SR 41', 'SR 168']],
+        [[-120.85, 37.7, -119.55, 37.94], ['SR 120']],
+        [[-120.72, 37.94, -119.95, 38.73], ['SR 4', 'SR 88', 'SR 108']],
+        [[-119.62, 37.3, -118.38, 38.59], ['SR 203', 'US 395']],
+        [[-117.73, 34.16, -116.75, 34.49], ['I 15', 'SR 2', 'SR 18', 'SR 38', 'SR 138', 'SR 330']],
+    ],
+};
+
+export function inCameraRegion(provider: DrivingProvider, road: string, point: DrivingPoint) {
+    const normalized = normalizeCameraRoad(road);
+    return inRegion(provider, road, point)
+        || cameraCorridors[provider]?.some(([bounds, routes]) => routes.includes(normalized) && inside(bounds, point));
 }
 
 function pointOnLineInRegion(provider: DrivingProvider, road: string, points: DrivingPoint[]) {
-    if (!roads[provider].includes(normalizeDrivingRoad(road))) return;
-    for (const region of windows[provider]) {
+    if (!roads[provider]?.includes(normalizeDrivingRoad(road))) return;
+    for (const region of windows[provider] ?? []) {
         const vertex = points.find(point => inside(region, point));
         if (vertex) return vertex;
         for (let index = 1; index < points.length; index++) {
@@ -151,12 +304,151 @@ function agencyLink(value: string | undefined, host: string, fallback: string) {
     return fallback;
 }
 
+export function cameraDirection(value?: string | null) {
+    const direction = value?.trim().toLowerCase().replace(/[. -]/g, '');
+    switch (direction) {
+        case 'ne': case 'northeast': return 'northeast';
+        case 'nw': case 'northwest': return 'northwest';
+        case 'se': case 'southeast': return 'southeast';
+        case 'sw': case 'southwest': return 'southwest';
+    }
+    const cardinal = normalizeDrivingDirection(direction);
+    return cardinal === 'both' ? undefined : cardinal;
+}
+
+export function describedView(description?: string) {
+    return cameraDirection(/\b(?:look(?:ing)?|facing|view)\s+([a-z.]+(?:[ -](?:east|west))?)/i.exec(description ?? '')?.[1]);
+}
+
+const publicFeatures = z.object({ features: z.array(z.unknown()).min(1) });
+const sdStation = z.object({
+    id: z.string(), geometry: z.object({ type: z.literal('Point'), coordinates: drivingPoint }),
+    properties: z.object({ name: z.string().trim().min(1), route: z.string(), cameras: z.array(z.unknown()) }),
+});
+const sdLens = z.object({ id: z.string(), name: z.string(), image: z.string() });
+
+export function southDakotaCameras(input: unknown): DrivingCamera[] {
+    const entries = publicFeatures.parse(input).features.flatMap<DrivingCamera>(feature => {
+        const station = sdStation.safeParse(feature);
+        if (!station.success) return [];
+        const { id: site, geometry: { coordinates: point }, properties: { route: road, name, cameras } } = station.data;
+        if (!inCameraRegion('sd511', road, point)) return [];
+        return cameras.flatMap<DrivingCamera>(value => {
+            const lens = sdLens.safeParse(value);
+            if (!lens.success) return [];
+            const { id: number, name: label, image } = lens.data;
+            const id = site + '-' + number;
+            // Offline lenses share a placeholder instead of their own latest.jpg.
+            if (publicCameraImage('sd511', id) !== image) return [];
+            const detail = /zoom/i.test(label) ? ' · zoom ' + number : /surface|illuminator/i.test(label) ? ' · road surface' : '';
+            return [{ id, name: name + detail, point, road, image, source: source.sd511, view: describedView(label) }];
+        });
+    });
+    if (!entries.length) throw Error('No SD511 cameras on Black Hills approaches');
+    return entries;
+}
+
+const cameraFeature = z.object({
+    geometry: z.object({ type: z.literal('Point'), coordinates: drivingPoint }),
+    properties: z.object({
+        id: idValue, name: z.string().trim().min(1), public: z.literal(true), route: z.string(),
+        cameraOwner: z.string(), views: z.array(z.unknown()),
+    }),
+});
+const publicView = z.object({
+    name: z.string(), broken: z.literal(false), type: z.enum(['STILL_IMAGE', 'WMP']),
+    url: z.string().optional(), videoPreviewUrl: z.string().optional(),
+});
+const coloradoView = publicView.extend({ imageTimestamp: z.number().int().positive().max(8640000000000000) });
+
+const cameraOwners = { '511ny': ['NYSDOT'], '511mn': ['Iris'], cotrip: ['Colorado DOT', 'CDOT Cellular'] };
+
+function agencyMapCameras(provider: keyof typeof cameraOwners, input: unknown): DrivingCamera[] {
+    const entries = publicFeatures.parse(input).features.flatMap<DrivingCamera>(feature => {
+        const site = cameraFeature.safeParse(feature);
+        if (!site.success || !cameraOwners[provider].includes(site.data.properties.cameraOwner)) return [];
+        const { geometry: { coordinates: point }, properties: { id, route: road, name, views } } = site.data;
+        if (!inCameraRegion(provider, road, point)) return [];
+        return views.flatMap<DrivingCamera>(value => {
+            const result = (provider === 'cotrip' ? coloradoView : publicView).safeParse(value);
+            if (!result.success) return [];
+            const row = result.data;
+            const image = row.type === 'STILL_IMAGE' ? row.url : row.videoPreviewUrl;
+            if (!image) return [];
+            const key = id + '-' + image.split('/').at(-1);
+            const camera = { id: key, name, point, road, image, source: source[provider] };
+            if (provider !== 'cotrip') {
+                if (publicCameraImage(provider, key) !== image) return [];
+                return [{ ...camera, view: describedView(row.name) ?? (row.name !== name ? clean(row.name) : undefined) }];
+            }
+            if (!('imageTimestamp' in row) || typeof row.imageTimestamp !== 'number' || !isCotripImageUrl(image)) return [];
+            // A site name's WB/EB suffix describes a carriageway, not the lens.
+            const label = clean(row.name);
+            const direction = /^(?:looking )?((?:north|south)(?:east|west)?|east|west)$/i.exec(label);
+            const view = direction ? cameraDirection(direction[1]) : label === name ? undefined : label;
+            return [{ ...camera, view, imageUpdatedAt: new Date(row.imageTimestamp).toISOString(), credit: 'Camera courtesy of CDOT' }];
+        });
+    });
+    if (!entries.length) throw Error('No ' + provider + ' cameras on ski approaches');
+    return entries;
+}
+
+export function publicMapCameras(provider: '511ny' | '511mn', input: unknown) {
+    return agencyMapCameras(provider, input);
+}
+
+export function cotripCameras(input: unknown) {
+    return agencyMapCameras('cotrip', input);
+}
+
+const oregonCamera = z.object({ attributes: z.object({
+    publishedImageId: z.number().int().positive(), filename: z.string(), latitude: z.number(), longitude: z.number(),
+    route: z.string().trim(), title: z.string().trim().min(1),
+}) });
+
+export function tripCheckCameras(input: unknown): DrivingCamera[] {
+    // TripCheck serves this map layer as JSON despite its .js extension.
+    const entries = publicFeatures.parse(input).features.flatMap<DrivingCamera>(feature => {
+        const parsed = oregonCamera.safeParse(feature);
+        if (!parsed.success) return [];
+        const { attributes: { publishedImageId, filename, latitude, longitude, route, title } } = parsed.data;
+        const id = String(publishedImageId);
+        // The two Century Drive views by Mt. Bachelor are listed under CITY.
+        const century = (id === '3545' || id === '3557') && title === 'Century Drive at MP 21.11';
+        const road = century ? 'OR 372' : route.toUpperCase().replace(/^(US|OR)(\d)/, '$1 $2');
+        const location: DrivingPoint = [longitude, latitude];
+        if (!inCameraRegion('tripcheck', road, location)) return [];
+        const image = 'https://www.tripcheck.com/roadcams/cams/' + encodeURIComponent(filename);
+        if (!isTripCheckImageUrl(id, image)) return [];
+        // Use explicit compass suffixes. NB/SB and ramp labels describe traffic.
+        const view = describedView(title) ?? cameraDirection(/ (N|NE|E|SE|S|SW|W|NW)_pid/.exec(filename)?.[1]);
+        return [{ id, name: title, road, point: location, source: 'https://www.tripcheck.com/DynamicReports/Report/Cameras',
+            image, view, credit: 'Camera courtesy of ODOT' }];
+    });
+    if (!entries.length) throw Error('No TripCheck cameras found on mountain approaches');
+    return entries;
+}
+
+// Camera Direction on https://wsdot.com/travel/real-time/cameras/road/ (2026-12-18).
+// KML omits these fields. Match only reviewed camera IDs, never traffic lanes.
+const wsdotViews: Readonly<Partial<Record<string, string>>> = {
+    // US 2, Monroe through Stevens Pass to Wenatchee
+    5000: 'south', 5001: 'south', 5002: 'south', 5003: 'south', 9050: 'east', 9051: 'east', 9052: 'east',
+    9145: 'east', 9437: 'west', 8062: 'west', 8063: 'west', 9303: 'west', 9032: 'west', 9758: 'west', 8072: 'west',
+    // US 12, US 97 and I-90
+    9464: 'east', 8100: 'east', 1138: 'north', 8068: 'north', 9013: 'east',
+    1454: 'west', 1455: 'east', 9429: 'west', 9028: 'east', 1105: 'east',
+    // Sherman Pass (https://wsdot.com/travel/real-time/weather/2249) and Colville
+    1161: 'east', 4034: 'north', 4035: 'north',
+};
+
 export function wsdotCameras(xml: string): DrivingCamera[] {
     return placemarks(xml, true).flatMap(({ id, name, point, description }) => {
         const road = highwayPattern.exec(name)?.[0];
-        if (!road || !inRegion('wsdot', road, point)) return [];
+        if (!road || !inCameraRegion('wsdot', road, point)) return [];
         const image = /\bsrc="([^"]+)"/i.exec(description)?.[1];
-        return [{ id, road, point, name: clean(name), source: agencyLink(image, 'images.wsdot.wa.gov', source.wsdot) }];
+        const view = describedView(name) ?? wsdotViews[id];
+        return [{ id, road, point, name: clean(name), view, source: agencyLink(image, 'images.wsdot.wa.gov', source.wsdot) }];
     });
 }
 
@@ -221,29 +513,39 @@ export function driveBcEvents(input: unknown): DrivingBulletin[] {
 }
 
 const bcCamera = z.object({
-    id: z.number().int().positive(), name: z.string(), highway: z.string(), orientation: z.string().nullish(),
+    id: z.number().int().positive(), name: z.string(), highway: z.string(), highway_display: z.string().nullish(),
+    orientation: z.string().nullish(),
     location: z.object({ type: z.literal('Point'), coordinates: drivingPoint }),
     links: z.object({ imageDisplay: z.string().optional() }).optional(), last_update_modified: z.string().nullish(),
     marked_stale: z.boolean().optional(), marked_delayed: z.boolean().optional(), https_cam: z.boolean().optional(),
     credit: z.string().nullish(), is_on: z.boolean(), should_appear: z.boolean(),
 });
+
+// DriveBC also uses its credit field for transmission notices. Recognize only
+// these exact notices. Separate flags indicate an actual stale or delayed frame.
+const remoteNotices = new Set(['solar power', 'solar power and satellite communications', 'satellite for communications']
+    .map(link => `This camera is located in a remote area and relies on ${link}. As a result, transmission delays may occur. Thank you for your understanding.`));
+
 export function driveBcCameras(input: unknown): DrivingCamera[] {
     return z.array(z.unknown()).parse(input).flatMap(row => {
         const parsed = bcCamera.safeParse(row);
         if (!parsed.success) return [];
         const camera = parsed.data;
         const location = camera.location.coordinates;
-        const road = `BC ${camera.highway}`;
-        if (!camera.is_on || !camera.should_appear || !inRegion('drivebc', road, location)) return [];
-        const view = normalizeDrivingDirection(camera.orientation ?? undefined);
+        const road = camera.highway === '0' ? camera.highway_display?.trim() : `BC ${camera.highway}`;
+        if (!road || !camera.is_on || !camera.should_appear || !inCameraRegion('drivebc', road, location)) return [];
+        const credit = camera.credit?.trim();
+        const remote = remoteNotices.has(credit ?? '');
+        const view = credit?.includes('Views may switch') ? undefined : cameraDirection(camera.orientation);
         const imageUpdatedAt = timestamp(camera.last_update_modified);
         const path = camera.links?.imageDisplay;
         const url = path && `https://www.drivebc.ca${path}`;
         const image = camera.marked_stale === false && camera.marked_delayed === false && camera.https_cam
-            && !camera.credit?.trim() && imageUpdatedAt && url && isDriveBcImageUrl(String(camera.id), url) ? url : undefined;
+            && (!credit || remote) && imageUpdatedAt && url && isDriveBcImageUrl(String(camera.id), url) ? url : undefined;
+        const agency = 'DriveBC, Province of British Columbia';
         return [{ id: String(camera.id), name: clean(camera.name), road, point: location, view,
             source: `https://www.drivebc.ca/cameras/${camera.id}`, image, imageUpdatedAt,
-            credit: camera.credit?.trim() || 'DriveBC, Province of British Columbia' }];
+            credit: remote ? agency + ' · Remote camera, updates may be delayed' : credit || agency }];
     });
 }
 
@@ -272,16 +574,20 @@ export function caltransChains(input: unknown): DrivingBulletin[] {
     });
 }
 
-export function caltransCameras(input: unknown): DrivingCamera[] {
+export function caltransCameras(input: unknown, district = 3): DrivingCamera[] {
     return caRows.parse(input).data.flatMap(row => {
         const parsed = z.object({ cctv: caltransRecord.extend({
-            imageData: z.object({ static: z.object({ currentImageURL: z.string().optional() }).optional() }).optional(),
+            imageData: z.object({ imageDescription: z.string().optional(),
+                static: z.object({ currentImageURL: z.string().optional() }).optional() }).optional(),
         }) }).safeParse(row);
         if (!parsed.success || parsed.data.cctv.inService !== 'true') return [];
         const { index, location, imageData } = parsed.data.cctv;
         const coordinates = point([Number(location.longitude || NaN), Number(location.latitude || NaN)]);
         const road = `${location.route}${location.routeSuffix ?? ''}`;
-        return coordinates && inRegion('caltrans', road, coordinates) ? [{ id: String(index), point: coordinates, road,
+        // The location's direction describes traffic. Only use explicit camera descriptions for the view.
+        const view = describedView(imageData?.imageDescription);
+        const id = district === 3 ? String(index) : `d${district}-${index}`;
+        return coordinates && inCameraRegion('caltrans', road, coordinates) ? [{ id, point: coordinates, road, view,
             name: clean(location.locationName), source: agencyLink(imageData?.static?.currentImageURL, 'cwwp2.dot.ca.gov', source.caltrans) }] : [];
     });
 }
@@ -332,7 +638,7 @@ const udotEvent = z.object({
 export function udotEvents(input: unknown): DrivingBulletin[] {
     return z.array(udotEvent).parse(input).flatMap((event): DrivingBulletin[] => {
         const road = event.RoadwayName;
-        if (!roads.udot.includes(normalizeDrivingRoad(road))) return [];
+        if (!roads.udot?.includes(normalizeDrivingRoad(road))) return [];
         const coordinates = drivingPoint.parse([event.Longitude, event.Latitude]);
         const line = event.EncodedPolyline ? udotLine(event.EncodedPolyline) : undefined;
         const location = pointOnLineInRegion('udot', road, line ?? [coordinates]);
@@ -423,11 +729,14 @@ export function udotCameras(input: unknown): DrivingCamera[] {
         if (!parsed.success) return [];
         const camera = parsed.data;
         const location = point([camera.Longitude, camera.Latitude]);
-        if (!location || !inRegion('udot', camera.Roadway, location)) return [];
-        return camera.Views.filter(view => view.Status === 'Enabled').map(view => ({
-            id: `${camera.Id}-${view.Id}`, road: camera.Roadway, point: location, name: clean(camera.Location) || camera.Roadway,
-            view: clean(view.Description ?? '') || normalizeDrivingDirection(camera.Direction ?? undefined),
-            source: agencyLink(view.Url, 'www.udottraffic.utah.gov', source.udot),
-        }));
+        if (!location || !inCameraRegion('udot', camera.Roadway, location)) return [];
+        return camera.Views.filter(view => view.Status === 'Enabled').map(view => {
+            const id = `${camera.Id}-${view.Id}`;
+            const sourceUrl = agencyLink(view.Url, 'www.udottraffic.utah.gov', source.udot);
+            const label = clean(view.Description ?? '');
+            return { id, road: camera.Roadway, point: location, name: clean(camera.Location) || camera.Roadway,
+                view: describedView(label) ?? (label || undefined), source: sourceUrl,
+                image: sourceUrl === cameraListImage('udot', id) ? sourceUrl : undefined };
+        });
     });
 }

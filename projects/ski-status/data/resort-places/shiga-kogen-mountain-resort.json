@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Shiga Kogen Yama no Eki",
+      "kind": "Services",
+      "osm": "way/311115366",
+      "sheet": "lodges0",
+      "point": [
+        138.492327,
+        36.719796
+      ],
+      "precision": "building"
+    }
+  ]
+}

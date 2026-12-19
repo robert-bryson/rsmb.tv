@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "enchanted-forest-xc-0-p1": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp"
+  },
+  "sourceLabels": {
+    "enchanted-forest-xc-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Enchanted Forest Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/1183693569",
+      "sheet": "enchanted-forest-xc-0-p1",
+      "point": [
+        -105.347924,
+        36.700148
+      ],
+      "precision": "building"
+    }
+  ]
+}

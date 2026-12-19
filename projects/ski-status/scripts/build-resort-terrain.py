@@ -205,6 +205,23 @@ def select_lift_base(origin, stations, lifts):
         return {'coordinates': coordinates, 'name': name, 'kind': 'lift-base', 'source': source}
 
 
+# Angel Fire dismantled Lift 2 in March 2026. The replacement has different
+# terminals. Exclude just the reviewed OpenSkiData revisions of OSM way
+# 257379456 and nodes 2629336737/8 until the upstream inventory catches up.
+# https://www.angelfireresort.com/new-mexico-first-six-pack-chairlift-angel-express/
+RETIRED_FEATURES = {
+    'aa9ecc3b56837033301c59a92e6a57b53d854a6b',
+    '2316117e817b53a97d94dbc93cc1f8ba20317556',
+    'b3eb0daed22a9d7f3579d23dfb616b98d9492f39',
+    # Snowbird replaced the Chickadee double with a quad. OSM way 137691201
+    # and nodes 1510026532/8 still describe the double in this snapshot.
+    # https://www.snowbird.com/community/press-releases/whats-new-at-snowbird-2026-27/
+    '1cbaf9ee521be22f489a3847e510d51f570dc3aa',
+    '1cc1111e3eb5ceef20fd6431d0b5d2b66c3811ae',
+    'fc546cb63af79fff8bcf0bdd276112c88733a3c3',
+}
+
+
 def ski_lift(feature):
     # Access tags are incomplete. Exclude explicit restrictions and tubing
     # facilities from skier arrival points, uphill arrows and animation.
@@ -240,7 +257,7 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
     lifts = defaultdict(list)
     stations = defaultdict(list)
     for feature in db.GetLayerByName(FEATURE_LAYERS['lifts'][0]):
-        if feature['status'] != 'operating' or not ski_lift(feature):
+        if feature['status'] != 'operating' or feature['feature_id'] in RETIRED_FEATURES or not ski_lift(feature):
             continue
         geometry = feature.GetGeometryRef()
         if not geometry or geometry.GetPointCount() < 2:
@@ -249,7 +266,7 @@ def write_resort_bases(db, matched, areas, locations, build_time, work):
         for area in owner_sources(feature):
             lifts[area].append(entries)
     for feature in db.GetLayerByName(FEATURE_LAYERS['stations'][0]):
-        if feature['spot_type'] != 'lift_station' or feature['position'] != 'bottom':
+        if feature['spot_type'] != 'lift_station' or feature['position'] != 'bottom' or feature['feature_id'] in RETIRED_FEATURES:
             continue
         geometry = feature.GetGeometryRef()
         if not geometry or geometry.IsEmpty():
@@ -401,6 +418,7 @@ class Mountain:
         self.trail_uses = defaultdict(set)
         self.features = []
         self.runs = {}
+        self.measured_range = None
 
     def add(self, geometry, use, name, lift, properties):
         self.network.AddGeometry(geometry)
@@ -433,7 +451,7 @@ class Mountain:
                 alpine.AddGeometry(geometry)
         return alpine
 
-    def overview(self):
+    def overview(self, *, detailed_trails=False):
         # A hull fits at any bearing without shipping every trail vertex.
         network = self.focused_network()
         hull = network.ConvexHull().SimplifyPreserveTopology(0.000045)
@@ -442,14 +460,23 @@ class Mountain:
         if len(outline) > 1 and outline[0] == outline[-1]:
             outline.pop()
         result = {'outline': [[round(p[0], 6), round(p[1], 6)] for p in outline]}
-        low, high = network.GetEnvelope3D()[4:]
+        # A two-dimensional extension has no surveyed elevation. OGR would
+        # otherwise add an artificial zero to a three-dimensional network.
+        low, high = self.measured_range or network.GetEnvelope3D()[4:]
         if isfinite(low) and isfinite(high) and round(low) < round(high):
             result['range'] = [round(low), round(high)]
         if self.lifts:
             result['lifts'] = sorted(self.lifts, key=lambda lift: -lift['high'])
         else:
+            # Preserve the reviewed alignment on extended networks. Otherwise
+            # the highlighted route can shortcut bends in the terrain tiles.
+            def trail_path(line):
+                points = line.GetPoints() if detailed_trails else line.Simplify(0.0004).GetPoints()
+                precision = 6 if detailed_trails else 5
+                return [[round(x, precision), round(y, precision)] for x, y, *_ in points]
+
             result['trails'] = [
-                {**row, 'path': [[round(x, 5), round(y, 5)] for x, y, *_ in line.Simplify(0.0004).GetPoints()]}
+                {**row, 'path': trail_path(line)}
                 for row, line in zip(self.features, self.network, strict=True)
                 if row['use'] != 'lift' and line.GetGeometryName() == 'LINESTRING'
             ]
@@ -503,6 +530,7 @@ class TerrainSupplements:
         self.features = {}
         self.sectors = {}
         self.ways = []
+        self.extensions = set()
         self._pending = set()
         origins = {row['id']: row['coordinates'] for row in locations['locations']}
         whole = {owner for owners in matched.values() for owner in owners}
@@ -510,7 +538,7 @@ class TerrainSupplements:
         for owner, selection in source['areas'].items():
             if not isinstance(selection, dict):
                 raise ValueError(f'Invalid terrain selection for {owner}')
-            if (owner in whole and 'ways' not in selection) or owner not in areas or owner not in origins:
+            if owner not in areas or owner not in origins or (owner in whole and {'ways', 'extensions'}.isdisjoint(selection)):
                 raise ValueError(f'Review duplicate or unknown terrain supplement: {owner}')
             kind = areas[owner].get('skiing', 'downhill')
             validate_https_url(selection.get('map'), f'Reference map for {owner}')
@@ -518,8 +546,13 @@ class TerrainSupplements:
             for layer in keys - {'runSector'}:
                 if not isinstance(selection[layer], list):
                     raise ValueError(f'Expected a list of {layer} for {owner}')
-            if keys == {'ways'} and kind in LIFT_FREE_USES and selection['ways']:
-                for way in selection['ways']:
+            if keys in ({'ways'}, {'extensions'}) and kind in LIFT_FREE_USES:
+                field = next(iter(keys))
+                if not selection[field] or (field == 'extensions' and owner not in whole):
+                    raise ValueError(f'Missing terrain or parent network for {owner}')
+                if field == 'extensions':
+                    self.extensions.add(owner)
+                for way in selection[field]:
                     validate_way(way, origins[owner], way_ids)
                     self.ways.append((owner, LIFT_FREE_USES[kind], way))
             elif keys == {'runSector'} and kind in ('cross-country', 'cat-skiing'):
@@ -567,13 +600,41 @@ class TerrainSupplements:
 
     def check_overlap(self, mountains):
         # An upstream area point can exist before it has any ski trails.
-        duplicates = {owner for owner, _, _ in self.ways} & mountains.keys()
+        duplicates = ({owner for owner, _, _ in self.ways} - self.extensions) & mountains.keys()
         if duplicates:
             raise ValueError(f'Review new upstream trails before adding ways: {sorted(duplicates)}')
+
+        for owner in self.extensions:
+            mountain = mountains.get(owner)
+            if not mountain:
+                raise ValueError(f'No upstream trail for extension: {owner}')
+            lines = [line.GetPoints() for line in mountain.network if line.GetGeometryName() == 'LINESTRING']
+            for area, _, way in self.ways:
+                if area == owner:
+                    check_extension(way['path'], lines)
+                    lines.append(way['path'])
+            mountain.measured_range = mountain.network.GetEnvelope3D()[4:]
 
     def verify(self):
         if self._pending:
             raise ValueError(f'Missing operating terrain. Review these references: {sorted(self._pending)}')
+
+
+def check_extension(path, lines):
+    """Require one shared endpoint and stop the rebuild if upstream fills the gap."""
+    if not any(distance_metres(path[0], end) <= 3 for line in lines for end in (line[0], line[-1])):
+        raise ValueError('Trail extension has no upstream endpoint')
+    # Distances in a local tangent plane. Test the full upstream segments,
+    # including those with sparse vertices on a straight stretch of rail bed.
+    scale = cos(radians(path[0][1]))
+    for x, y in path[1:]:
+        for line in lines:
+            for a, b in zip(line, line[1:]):
+                dx, dy = (b[0] - a[0]) * scale, b[1] - a[1]
+                px, py = (x - a[0]) * scale, y - a[1]
+                t = max(0, min(1, (px * dx + py * dy) / (dx * dx + dy * dy or 1)))
+                if 111_195 * hypot(px - t * dx, py - t * dy) < 5:
+                    raise ValueError('Review overlapping trail extension')
 
 
 def validate_way(way, origin, seen):
@@ -621,6 +682,8 @@ def write_tiles(db, matched, areas, work, attribution, supplements):
 
             for source_name in source_names:
                 for feature in db.GetLayerByName(source_name):
+                    if layer in ('lifts', 'stations') and feature['feature_id'] in RETIRED_FEATURES:
+                        continue
                     if layer == 'stations':
                         if feature['spot_type'] != 'lift_station':
                             continue
@@ -638,6 +701,9 @@ def write_tiles(db, matched, areas, work, attribution, supplements):
                         continue
 
                     props = {'name': feature['name']} if feature['name'] else {}
+                    if layer != 'footprints':
+                        # Keep the same identity when Tippecanoe clips a line at a tile boundary.
+                        props['sourceId'] = f"{source_name}:{feature['feature_id']}"
                     owners_by_use = {None: owners}
                     if layer == 'runs':
                         owners_by_use = run_owners(owners, areas, uses)
@@ -672,7 +738,7 @@ def write_tiles(db, matched, areas, work, attribution, supplements):
                     geometry = ogr.Geometry(ogr.wkbLineString)
                     for point in way['path']:
                         geometry.AddPoint_2D(*point)
-                    props = {'name': way['name']}
+                    props = {'name': way['name'], 'sourceId': f"osm:way/{way['id']}"}
                     mountains[owner].add(geometry, use, way['name'], None, props)
                     emit(geometry, props, {use: {owner}})
         if counts[layer]:
@@ -694,7 +760,8 @@ def write_tiles(db, matched, areas, work, attribution, supplements):
             if index:
                 stream.write(',\n')
             stream.write(f'  {json.dumps(area_id)}: ')
-            json.dump(mountain.overview(), stream, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+            view = mountain.overview(detailed_trails=area_id in supplements.extensions)
+            json.dump(view, stream, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
         stream.write('\n}\n')
     return archive, dict(sorted(by_area.items())), counts, views
 

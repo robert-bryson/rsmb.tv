@@ -3,11 +3,11 @@ import { skiArchiveAssetUrl, type SkiArchiveTrailMap } from '../../../shared/ski
 import type { ResortAccess } from '../../../shared/skiResortAccess';
 import type { LodgePoint, SkiArea } from './catalog';
 import { skiResortAccess } from './resortAccessData';
+import { cameraLink, type WebcamRecords } from './resortCameras';
 import { skiMapsSearch } from './resortDetailsData';
 
 type LiftTickets = NonNullable<ResortAccess['liftTickets']>;
 type Price = LiftTickets['rates'][number];
-type WebcamRecords = NonNullable<ResortAccess['webcams']>;
 type TrailMap = NonNullable<ResortAccess['trailMaps']>[number] & { archive?: SkiArchiveTrailMap };
 const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
@@ -218,14 +218,6 @@ function GettingHere({ info, marker }: { info?: ResortAccess; marker?: LodgePoin
             </div>
         </section>}
     </VisitorGroup>;
-}
-
-function cameraLink({ feedUrl, embedUrl, source }: WebcamRecords['cameras'][number], resortSource: string) {
-    const link = feedUrl ?? embedUrl ?? source ?? resortSource;
-    const url = new URL(link);
-    if (url.hostname !== 'www.youtube.com' && url.hostname !== 'www.youtube-nocookie.com') return link;
-    const video = /^\/embed\/([\w-]+)$/.exec(url.pathname)?.[1];
-    return video ? `https://www.youtube.com/watch?v=${video}` : link;
 }
 
 function Webcams({ webcams, checkedOn }: { webcams: WebcamRecords; checkedOn: string }) {

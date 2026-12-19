@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hudson-bay-mountain-0-p1": "https://www.hudsonbaymountain.com/_files/ugd/736eb6_18e11b76be004a9b9e319654db6acfd8.pdf"
+  },
+  "sourceLabels": {
+    "hudson-bay-mountain-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Panorama Lodge",
+      "kind": "Lodges",
+      "osm": "way/91374065",
+      "sheet": "hudson-bay-mountain-0-p1",
+      "point": [
+        -127.268936,
+        54.765265
+      ],
+      "precision": "building"
+    }
+  ]
+}

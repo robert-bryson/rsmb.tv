@@ -1,0 +1,81 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "heavenly-0-p1": "https://www.skiheavenly.com/-/aemasset/digital-experience-assets-library/regional-west-resorts/heavenly/mountain-operations/winter-2026-2027/20261116_HV_Winter26-27Trail_map_001.pdf"
+  },
+  "sourceLabels": {
+    "heavenly-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Sky Deck",
+      "kind": "Dining",
+      "osm": "way/95752063",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.9159359,
+        38.9241765
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Steins",
+      "kind": "Dining",
+      "osm": "way/95752067",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.9263995,
+        38.9257808
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "East Peak Lodge",
+      "kind": "Lodges",
+      "osm": "way/95752051",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.8966121,
+        38.94189
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lakeview Lodge",
+      "kind": "Lodges",
+      "osm": "way/95752102",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.9308082,
+        38.9294989
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamarack Lodge",
+      "kind": "Lodges",
+      "osm": "way/95752078",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.9099855,
+        38.9364722
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Heavenly Sports",
+      "kind": "Services",
+      "osm": "node/11954889387",
+      "sheet": "heavenly-0-p1",
+      "point": [
+        -119.9429565,
+        38.9565832
+      ],
+      "precision": "point"
+    }
+  ]
+}

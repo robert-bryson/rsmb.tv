@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "trollhaugen-ski-area-0-p1": "https://trollhaugen.com/wp-content/uploads/2024/09/TrailMap.png"
+  },
+  "sourceLabels": {
+    "trollhaugen-ski-area-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Lodge",
+      "kind": "Lodges",
+      "osm": "way/769061050",
+      "sheet": "trollhaugen-ski-area-0-p1",
+      "point": [
+        -92.618079,
+        45.351325
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Convention Center",
+      "kind": "Services",
+      "osm": "way/769061044",
+      "sheet": "trollhaugen-ski-area-0-p1",
+      "point": [
+        -92.6170022,
+        45.3505903
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ticket Office",
+      "kind": "Services",
+      "osm": "way/769061049",
+      "sheet": "trollhaugen-ski-area-0-p1",
+      "point": [
+        -92.6177549,
+        45.3511364
+      ],
+      "precision": "building"
+    }
+  ]
+}

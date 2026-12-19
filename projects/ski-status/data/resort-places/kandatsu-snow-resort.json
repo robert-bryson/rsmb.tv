@@ -1,0 +1,27 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kandatsu-snow-resort-base6-p1": "https://www.kandatsu.com/ksr/wp-content/themes/connectitheme/assets/img/access/parking-map.png"
+  },
+  "sourceLabels": {
+    "kandatsu-snow-resort-base6-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Ground Base",
+      "kind": "Services",
+      "osm": "way/676535567",
+      "sheet": "kandatsu-snow-resort-base6-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        138.812531,
+        36.911415
+      ],
+      "precision": "site"
+    }
+  ]
+}

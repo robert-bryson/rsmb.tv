@@ -1,0 +1,34 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/trail-map/",
+    "devil-s-head-resort-0-p1": "https://www.devilsheadresort.com/wp-content/uploads/2023/05/IMG_4516-scaled-1.jpeg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "devil-s-head-resort-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Devils Head Lodge",
+      "kind": "Lodging",
+      "osm": "way/208286091",
+      "sheet": "lodges0",
+      "point": [
+        -89.627584,
+        43.417818
+      ],
+      "precision": "building",
+      "food": [
+        "Devil's Den"
+      ],
+      "tenantSheets": {
+        "Devil's Den": "devil-s-head-resort-0-p1"
+      }
+    }
+  ]
+}

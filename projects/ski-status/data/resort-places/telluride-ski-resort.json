@@ -1,0 +1,87 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "telluride-ski-resort-0-p1": "https://tellurideskiresort.com/wp-content/uploads/2425_TSR_Trail-Map_layered-trailmap.pdf"
+  },
+  "sourceLabels": {
+    "telluride-ski-resort-0-p1": "2024/25 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Peaks Resort & Spa",
+      "kind": "Lodging",
+      "osm": "way/913757399",
+      "sheet": "telluride-ski-resort-0-p1",
+      "point": [
+        -107.8480153,
+        37.9388701
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Carhenge",
+      "kind": "Parking",
+      "osm": "way/133321888",
+      "sheet": "telluride-ski-resort-0-p1",
+      "outline": [
+        [
+          -107.8198156,
+          37.9374163
+        ],
+        [
+          -107.8198827,
+          37.9370856
+        ],
+        [
+          -107.8198913,
+          37.9370431
+        ],
+        [
+          -107.8199493,
+          37.9367571
+        ],
+        [
+          -107.8199685,
+          37.9366625
+        ],
+        [
+          -107.8196748,
+          37.9365307
+        ],
+        [
+          -107.8189443,
+          37.9365276
+        ],
+        [
+          -107.8188778,
+          37.9369042
+        ],
+        [
+          -107.8188135,
+          37.9372687
+        ],
+        [
+          -107.8191979,
+          37.9373163
+        ],
+        [
+          -107.8196063,
+          37.9374306
+        ],
+        [
+          -107.8198156,
+          37.9374163
+        ]
+      ],
+      "point": [
+        -107.8193844,
+        37.9369791
+      ],
+      "precision": "lot"
+    }
+  ]
+}

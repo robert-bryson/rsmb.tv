@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Morzine Pléney gondola",
+      "kind": "Access",
+      "osm": "way/736720053",
+      "sheet": "lodges0",
+      "point": [
+        6.7019377,
+        46.1799048
+      ],
+      "precision": "building"
+    }
+  ]
+}

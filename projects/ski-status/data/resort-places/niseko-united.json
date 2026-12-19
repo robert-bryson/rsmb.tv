@@ -1,0 +1,228 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "niseko-united-access4-p1": "https://annupuri.info/en/gelande/img/gelande_map_en.pdf",
+    "niseko-united-0-p1": "https://www.niseko.ne.jp/ja/wp-content/uploads/2020/08/2026-27_NU_Trail-Map_EN.pdf",
+    "niseko-united-1-p1": "https://www.grand-hirafu.jp/datas/files/2026/10/07/983fbe900f181d7ff43696aacb99e3d429827cbc.pdf"
+  },
+  "sourceLabels": {
+    "niseko-united-access4-p1": "Undated map · p. 1",
+    "niseko-united-0-p1": "2026/27 map · p. 1",
+    "niseko-united-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "BBQ House Moku-moku tei",
+      "kind": "Dining",
+      "osm": "node/1957047107",
+      "sheet": "niseko-united-access4-p1",
+      "point": [
+        140.6410524,
+        42.849599
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "HANA1 Cafe",
+      "kind": "Dining",
+      "osm": "node/5442187779",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6996932,
+        42.8914961
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hanazono EDGE",
+      "kind": "Dining",
+      "osm": "way/1109634242",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6996882,
+        42.8917311
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "NEST813",
+      "kind": "Dining",
+      "osm": "node/13657961273",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.6801486,
+        42.8677617
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Nook Annupuri",
+      "kind": "Dining",
+      "osm": "node/4741169629",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6454315,
+        42.8491792
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Paradise Hut",
+      "kind": "Dining",
+      "osm": "way/690319493",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6524011,
+        42.8562636
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Lookout Cafe",
+      "kind": "Dining",
+      "osm": "way/194602111",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6663186,
+        42.8618814
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "望羊荘",
+      "kind": "Dining",
+      "osm": "way/193442735",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.6933849,
+        42.8680366
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Grand Hirafu .Base",
+      "kind": "Lodges",
+      "osm": "way/193442713",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.698427,
+        42.861985
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "HANAZONO 308",
+      "kind": "Lodges",
+      "osm": "way/193450666",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6999224,
+        42.8931649
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Center Annex",
+      "kind": "Lodges",
+      "osm": "way/757759236",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.7011888,
+        42.8638395
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rest House Ace Hill",
+      "kind": "Lodges",
+      "osm": "way/194602133",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6801354,
+        42.8683569
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "AYA Niseko",
+      "kind": "Lodging",
+      "osm": "way/1092609217",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.7028538,
+        42.8576406
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Higashiyama Niseko Village, a Ritz-Carlton Reserve",
+      "kind": "Lodging",
+      "osm": "way/1106776584",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6828615,
+        42.8435821
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hilton Niseko Village",
+      "kind": "Lodging",
+      "osm": "way/616199591",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6848109,
+        42.8465144
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ikoi-no Yuyado Iroha",
+      "kind": "Lodging",
+      "osm": "node/1957047186",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6414158,
+        42.8499893
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Moxy Niseko Village",
+      "kind": "Lodging",
+      "osm": "node/14493597901",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6841829,
+        42.8478328
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Niseko Northern Resort",
+      "kind": "Lodging",
+      "osm": "node/1957047041",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.644448,
+        42.8502636
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hirafu Welcome Center",
+      "kind": "Services",
+      "osm": "way/193442798",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6986674,
+        42.8626002
+      ],
+      "precision": "building"
+    }
+  ]
+}

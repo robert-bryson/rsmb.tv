@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bogus-basin-new17-p1": "https://media.bogusbasin.org/uploads/2022/04/20165511/parking-map1-600x600.jpg",
+    "bogus-basin-new14-p1": "https://media.bogusbasin.org/uploads/2026/11/24154826/WEB_TopTerminalAlpineMap_.pdf"
+  },
+  "sourceLabels": {
+    "bogus-basin-new17-p1": "Undated map · p. 1",
+    "bogus-basin-new14-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "J. R. Simplot Lodge",
+      "kind": "Lodges",
+      "osm": "way/319974780",
+      "sheet": "bogus-basin-new17-p1",
+      "point": [
+        -116.103115,
+        43.764529
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pioneer Lodge",
+      "kind": "Lodges",
+      "osm": "way/661322007",
+      "sheet": "bogus-basin-new14-p1",
+      "point": [
+        -116.1019589,
+        43.7713341
+      ],
+      "precision": "building"
+    }
+  ]
+}

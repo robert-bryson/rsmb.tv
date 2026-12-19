@@ -139,7 +139,8 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 The catalog can launch with unavailable road reports after the official link fallback passes.
 Announce live coverage only for verified providers.
 
-- [ ] **Enable live driving separately.** Deploy the scoped role for the [driving jobs](../../.github/workflows/sync-ski-driving.yml).
+- [ ] **Enable live driving separately.** Follow the [reader and publisher deployment order](readme.md#deployment-order).
+  Deploy the scoped role for the [driving jobs](../../.github/workflows/sync-ski-driving.yml).
   Set `AWS_SKI_DRIVING_SYNC_ROLE_ARN` to the deployed role. Run [**Sync Ski Driving** on main](../../docs/github-actions-oidc.md#enable-ski-driving-sync).
   If the manifest still fails, check publication in storage and delivery through the public origin separately.
   Verify the public manifest and each report and camera checksum. Confirm provider times in **Driving coverage**.
@@ -220,7 +221,7 @@ See the [map views plan](../../docs/reviews/2026-12-18-ski-status-map-views.md#b
 - [ ] Test terrain overlays at resort-specific zoom levels. Keep a default for other areas. Compare 3D terrain and imagery at close zooms. [Map display](readme.md#map-display)
 - [ ] Check sources for snowfall, slope angle, and freezing level layers. Check snow depth coverage outside the contiguous United States. Record reuse terms. [Report rules](readme.md#report-and-forecast-rules)
 - [ ] Check sources for official weather warnings, avalanche forecasts, and avalanche terrain. Verify their coverage and reuse terms.
-- [ ] Evaluate fitness app imports for ski tracks, trip totals, and records of runs and resorts visited. Review StatsHunters as a reference.
-- [ ] Check if ski-day GPS tracks can identify runs and lifts. Measure the accuracy of estimates for lift queues and ride times.
+- [x] Evaluate fitness app imports for ski tracks, trip totals, and records of runs and resorts visited. Review StatsHunters as a reference. [Feasibility study](../../docs/reviews/2026-12-18-ski-status-fitness-tracks.md)
+- [ ] Check if ski-day GPS tracks can identify runs and lifts. Measure the accuracy of estimates for lift queues and ride times. [Terrain measurements and proposed tests](../../docs/reviews/2026-12-18-ski-status-fitness-tracks.md#what-the-terrain-can-tell-us)
 - [ ] Verify ski-area boundaries and marked backcountry gates with operators or land managers. Record the source and check date. [Terrain audit](readme.md#openskidata-audit)
 - [ ] Trace terrain errors to their source. Submit verified OpenStreetMap corrections when the source permits use. Check each correction in the next OpenSkiData build. [Terrain audit](readme.md#openskidata-audit)

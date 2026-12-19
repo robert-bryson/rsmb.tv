@@ -1,0 +1,242 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "snowshoe-mountain-0-p1": "https://www.snowshoemtn.com/-/media/snowshoe/maps/winter-2526/wintermap.jpg?rev=7754624877b140d7a93950bd95f894b1",
+    "snowshoe-mountain-1-p1": "https://www.snowshoemtn.com/-/media/snowshoe/maps/s26_mountaintop.png?rev=f489f8c031c24564a7e5924477b4d19a",
+    "parking0": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking",
+    "parking1": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking"
+  },
+  "sourceLabels": {
+    "snowshoe-mountain-0-p1": "2025/26 map · p. 1",
+    "snowshoe-mountain-1-p1": "2026 map · p. 1",
+    "parking0": "2026/27 directory",
+    "parking1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Arbuckle's Cabin",
+      "kind": "Dining",
+      "osm": "way/1139090682",
+      "sheet": "snowshoe-mountain-0-p1",
+      "point": [
+        -80.0155697,
+        38.4238182
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Black Run Sugar Shack",
+      "kind": "Dining",
+      "osm": "node/2623867900",
+      "sheet": "snowshoe-mountain-0-p1",
+      "point": [
+        -79.9906524,
+        38.4462039
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Boathouse",
+      "kind": "Dining",
+      "osm": "way/92130146",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9835434,
+        38.4151594
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Allegheny Springs",
+      "kind": "Lodging",
+      "osm": "way/321600400",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9947147,
+        38.4107949
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Corduroy Inn",
+      "kind": "Lodging",
+      "osm": "node/4020734143",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9969707,
+        38.4160326
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Rimfire Lodge",
+      "kind": "Lodging",
+      "osm": "way/321600399",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9959699,
+        38.4107942
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Seneca",
+      "kind": "Lodging",
+      "osm": "way/321600398",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9966644,
+        38.4122545
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Soaring Eagle Lodge",
+      "kind": "Lodging",
+      "osm": "way/92130070",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9934572,
+        38.4008482
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Top of the World - Lot A",
+      "kind": "Parking",
+      "osm": "way/92130076",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -79.995314,
+          38.4008822
+        ],
+        [
+          -79.9944283,
+          38.4002597
+        ],
+        [
+          -79.9943311,
+          38.4002776
+        ],
+        [
+          -79.9942397,
+          38.4003269
+        ],
+        [
+          -79.9937711,
+          38.4011644
+        ],
+        [
+          -79.9937997,
+          38.4012674
+        ],
+        [
+          -79.9939368,
+          38.4014152
+        ],
+        [
+          -79.9940397,
+          38.4014779
+        ],
+        [
+          -79.9942454,
+          38.4015137
+        ],
+        [
+          -79.9943997,
+          38.4015406
+        ],
+        [
+          -79.9945597,
+          38.4015271
+        ],
+        [
+          -79.994714,
+          38.4015316
+        ],
+        [
+          -79.9947426,
+          38.4013973
+        ],
+        [
+          -79.9948683,
+          38.4012629
+        ],
+        [
+          -79.995314,
+          38.4008822
+        ]
+      ],
+      "point": [
+        -79.994606,
+        38.4009001
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Top of the World - Lot B",
+      "kind": "Parking",
+      "osm": "way/321582613",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -79.9942697,
+          38.4023265
+        ],
+        [
+          -79.9944275,
+          38.402261
+        ],
+        [
+          -79.994692,
+          38.4018319
+        ],
+        [
+          -79.9945156,
+          38.40165
+        ],
+        [
+          -79.9942882,
+          38.4017191
+        ],
+        [
+          -79.9940516,
+          38.4018973
+        ],
+        [
+          -79.9939355,
+          38.4021156
+        ],
+        [
+          -79.9941026,
+          38.4023265
+        ],
+        [
+          -79.9942697,
+          38.4023265
+        ]
+      ],
+      "point": [
+        -79.9942994,
+        38.4019883
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Top of the World Rentals",
+      "kind": "Services",
+      "osm": "node/3283561938",
+      "sheet": "snowshoe-mountain-1-p1",
+      "point": [
+        -79.9931859,
+        38.4015956
+      ],
+      "precision": "point"
+    }
+  ]
+}

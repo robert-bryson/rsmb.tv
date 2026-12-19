@@ -1,0 +1,89 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "parking0": "https://www.crosscutmt.org/hours-parking",
+    "crosscut-mountain-sports-center-0-p1": "https://www.crosscutmt.org/s/2026-27-Ski-Trail-Map_Digital.jpg"
+  },
+  "sourceLabels": {
+    "parking0": "2026/27 directory",
+    "crosscut-mountain-sports-center-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Crosscut Base Area Parking Lot",
+      "kind": "Parking",
+      "osm": "way/793086900",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -110.8838339,
+          45.8276605
+        ],
+        [
+          -110.8833061,
+          45.828374
+        ],
+        [
+          -110.8832971,
+          45.8285406
+        ],
+        [
+          -110.8834099,
+          45.8286286
+        ],
+        [
+          -110.8835272,
+          45.8286411
+        ],
+        [
+          -110.8837662,
+          45.8285877
+        ],
+        [
+          -110.883888,
+          45.8284966
+        ],
+        [
+          -110.8839331,
+          45.8284305
+        ],
+        [
+          -110.883897,
+          45.8282954
+        ],
+        [
+          -110.8839061,
+          45.8282325
+        ],
+        [
+          -110.8841677,
+          45.8280879
+        ],
+        [
+          -110.8838339,
+          45.8276605
+        ]
+      ],
+      "point": [
+        -110.8837626,
+        45.8281508
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Nordic & Trail Center",
+      "kind": "Services",
+      "osm": "way/376542797",
+      "sheet": "crosscut-mountain-sports-center-0-p1",
+      "point": [
+        -110.884414,
+        45.827857
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "blue-knob-all-season-resort-0-p1": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg"
+  },
+  "sourceLabels": {
+    "blue-knob-all-season-resort-0-p1": "2018 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mid-Way Barbecue",
+      "kind": "Dining",
+      "osm": "node/2622793401",
+      "sheet": "blue-knob-all-season-resort-0-p1",
+      "point": [
+        -78.5603284,
+        40.2918358
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "way/391660701",
+      "sheet": "blue-knob-all-season-resort-0-p1",
+      "point": [
+        -78.563052,
+        40.28851
+      ],
+      "precision": "building"
+    }
+  ]
+}

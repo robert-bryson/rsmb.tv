@@ -29,6 +29,24 @@ beforeEach(() => {
 
 afterEach(() => vi.useRealTimers());
 
+it('fetches only distinct shortlist providers and keeps a pending request across reordering', async () => {
+    const pending = pendingFeed();
+    load.mockReturnValue(pending.promise);
+    const { result, rerender } = renderHook((ids: ('drivebc' | 'wsdot')[]) => useSkiDriving(true, ids),
+        { initialProps: ['wsdot', 'drivebc', 'wsdot'] });
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+    const [, providers, signal] = load.mock.calls[0];
+    expect([...providers].sort()).toEqual(['drivebc', 'wsdot']);
+    rerender(['drivebc', 'wsdot']);
+    expect(signal.aborted).toBe(false);
+    await act(async () => pending.resolve(ready));
+    expect(result.current.feedStatus).toBe('available');
+    rerender([]);
+    expect(result.current.feedStatus).toBe('idle');
+    expect(signal.aborted).toBe(true);
+    expect(load).toHaveBeenCalledTimes(1);
+});
+
 it('rechecks cached reports when the same scope reopens', async () => {
     const retry = pendingFeed();
     load.mockResolvedValueOnce(ready).mockReturnValueOnce(retry.promise);

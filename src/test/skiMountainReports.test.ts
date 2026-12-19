@@ -25,6 +25,32 @@ function report(areaId: string, items: Omit<Item, 'id' | 'updatedAt'>[]): Resort
 }
 
 describe('published ski networks', () => {
+    it('keeps the magic carpet but drops the retired Angel Fire chair without guessing its replacement', () => {
+        const mountain = view('angel-fire-resort');
+        expect(mountain.liftNames).toContain('Upper Magic Carpet #2');
+        expect(mountain.liftNames).not.toContain('Lift #2');
+        expect(mountain.liftNames).not.toContain('Angel Express');
+    });
+
+    it('omits the old Chickadee chair and keeps the reviewed Nelson extension without lowering the elevation', () => {
+        expect(view('snowbird').liftNames).not.toContain('Chickadee Lift');
+        const club = view('nelson-nordic-ski-club');
+        expect(club.trailNames).toContain('Euphrates Rail Trail');
+        expect(club.range[0]).toBeGreaterThan(800);
+    });
+
+    it('keeps an incomplete or ambiguous 5 Torri report off the wrong lift', () => {
+        const mountain = view('cortina-d-ampezzo');
+        function status(...ids: number[]) {
+            const data = report(mountain.id, ids.map(() => ({ name: '5 Torri', kind: 'lift', status: 'closed' })));
+            data.terrain!.items.forEach((item, i) => { item.id = 'urn:odhactivitypoi:dss:lift:1_' + ids[i]; });
+            return mountainStatus(mountain, data, now).lift.get('5 Torri')?.status;
+        }
+        expect(status(218)).toBeUndefined();
+        expect(status(217, 218)).toBeUndefined();
+        expect(status(217)).toBe('closed');
+    });
+
     it('validates every generated file with the client schema', () => {
         for (const [id, network] of Object.entries(networks)) {
             const result = mountainNetworkSchema.safeParse(network);

@@ -1,0 +1,27 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "whitecap-mountains-resort-access12-p1": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf"
+  },
+  "sourceLabels": {
+    "whitecap-mountains-resort-access12-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Whitecap Lodge",
+      "kind": "Lodges",
+      "osm": "way/1340662006",
+      "sheet": "whitecap-mountains-resort-access12-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -90.3969458,
+        46.4070432
+      ],
+      "precision": "site"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "stoten-i-salen-0-p1": "https://www.stoten.se/wp-content/uploads/2025/07/Stoten_pistkarta_legend_6.2_web.pdf"
+  },
+  "sourceLabels": {
+    "stoten-i-salen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Våffelstugan",
+      "kind": "Dining",
+      "osm": "node/13510616449",
+      "sheet": "stoten-i-salen-0-p1",
+      "point": [
+        12.8955031,
+        61.266246
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Ski Lodge Soltorget",
+      "kind": "Lodging",
+      "osm": "way/1473695714",
+      "sheet": "stoten-i-salen-0-p1",
+      "point": [
+        12.8963051,
+        61.2666048
+      ],
+      "precision": "building"
+    }
+  ]
+}

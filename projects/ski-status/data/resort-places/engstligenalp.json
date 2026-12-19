@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://engstligenalp.ch/winter/erleben/skifahren/"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Berghotel Engstligenalp",
+      "kind": "Lodging",
+      "osm": "node/2520330258",
+      "sheet": "lodges1",
+      "point": [
+        7.5651802,
+        46.4477577
+      ],
+      "precision": "point"
+    }
+  ]
+}

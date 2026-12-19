@@ -1,0 +1,21 @@
+sheet,name,osm,result
+white2,Black Forest Day Lodge,w463370462,correct
+white3,Village Centre Mall,w171473705,correct
+white3,The Woods,w171473690,correct
+white3,Toasty,n11446702261,correct
+white3,Snowshoe Sam’s,n13987240609,correct
+white3,Fourth Ace Bar & Smokehouse,n6632381727,correct
+peaks2,Village Day Lodge,n6191318329 w85736406,ambiguous
+peaks2,Café Soleil,n12720818658,correct
+peaks2,The Magic Cattle Guard Diner,n12963720634,correct
+peaks2,Bottom’s Bar & Grill,n12721862149,correct
+peaks2,Vertical Café,n12721862144,correct
+peaks2,Mountain High Pizza,n12721862143,correct
+peaks2,Tod Mountain Café,n12721862147,correct
+peaks2,Fondue Stube,n12721862151,correct
+peaks2,Umbrella Café,w1175512742,correct
+peaks2,That Churro Place,n13414824631,correct
+peaks2,P1,w1482080989,correct
+peaks2,P5,w658913348,correct
+bird2,Snowbird Center,n8551588711 w256023700,ambiguous
+bird2,Creekside,n2632777262,wrong type or location

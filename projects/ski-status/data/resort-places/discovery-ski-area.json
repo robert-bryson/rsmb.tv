@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.skidiscovery.com/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Discovery Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/967695210",
+      "sheet": "lodges0",
+      "point": [
+        -113.238451,
+        46.249615
+      ],
+      "precision": "building"
+    }
+  ]
+}

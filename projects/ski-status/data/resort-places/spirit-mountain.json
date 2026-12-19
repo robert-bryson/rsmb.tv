@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://spiritmt.com/hours/",
+    "spirit-mountain-0-p1": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "spirit-mountain-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Grand Avenue Chalet",
+      "kind": "Lodges",
+      "osm": "way/1150220697",
+      "sheet": "lodges1",
+      "point": [
+        -92.2057854,
+        46.7155389
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Skyline Chalet",
+      "kind": "Lodges",
+      "osm": "way/146915066",
+      "sheet": "spirit-mountain-0-p1",
+      "point": [
+        -92.2166252,
+        46.7178928
+      ],
+      "precision": "building"
+    }
+  ]
+}

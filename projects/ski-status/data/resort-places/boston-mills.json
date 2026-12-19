@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "boston-mills-new107-p1": "https://www.bmbw.com/-/aemasset/sitecore/boston-mills-brandywine/maps/boston_mills_base_area2022_final1_outl_flt.pdf"
+  },
+  "sourceLabels": {
+    "boston-mills-new107-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Boston Mills Ski Lodge",
+      "kind": "Lodges",
+      "osm": "way/663083898",
+      "sheet": "boston-mills-new107-p1",
+      "point": [
+        -81.564247,
+        41.264834
+      ],
+      "precision": "building"
+    }
+  ]
+}

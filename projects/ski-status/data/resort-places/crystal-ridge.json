@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "crystal-ridge-0-p1": "https://crystalridge.com/sites/default/files/2024-08/Crystal%20Rige%20Trail%20Map%20Build_FINAL.pdf"
+  },
+  "sourceLabels": {
+    "crystal-ridge-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Lodge",
+      "kind": "Lodges",
+      "osm": "way/664179732",
+      "sheet": "crystal-ridge-0-p1",
+      "point": [
+        -88.015342,
+        42.920138
+      ],
+      "precision": "building"
+    }
+  ]
+}

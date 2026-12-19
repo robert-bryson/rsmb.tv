@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges2": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "lodges1": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "deer-valley-resort-0-p1": "https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627"
+  },
+  "sourceLabels": {
+    "lodges2": "2026/27 directory",
+    "lodges1": "2026/27 directory",
+    "deer-valley-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Empire Canyon Lodge",
+      "kind": "Lodges",
+      "osm": "way/251098893",
+      "sheet": "lodges2",
+      "point": [
+        -111.5099749,
+        40.6151978
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Silver Lake Lodge",
+      "kind": "Lodges",
+      "osm": "way/241190808",
+      "sheet": "lodges1",
+      "point": [
+        -111.4880402,
+        40.622005
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Snow Park Lodge",
+      "kind": "Lodges",
+      "osm": "way/224293845",
+      "sheet": "deer-valley-resort-0-p1",
+      "point": [
+        -111.478262,
+        40.637324
+      ],
+      "precision": "building"
+    }
+  ]
+}

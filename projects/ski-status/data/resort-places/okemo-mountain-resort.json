@@ -1,0 +1,59 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "okemo-mountain-resort-0s1-p1": "https://www.okemo.com/-/aemasset/sitecore/okemo/maps/20221207_OK_base-area_map_002.pdf"
+  },
+  "sourceLabels": {
+    "okemo-mountain-resort-0s1-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Waffle Cabin",
+      "kind": "Dining",
+      "osm": "way/1482161262",
+      "sheet": "okemo-mountain-resort-0s1-p1",
+      "point": [
+        -72.722353,
+        43.4066952
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Adams House",
+      "kind": "Lodging",
+      "osm": "node/2614072429",
+      "sheet": "okemo-mountain-resort-0s1-p1",
+      "point": [
+        -72.7180131,
+        43.4240095
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Bixby House",
+      "kind": "Lodging",
+      "osm": "node/2614072430",
+      "sheet": "okemo-mountain-resort-0s1-p1",
+      "point": [
+        -72.7184307,
+        43.4248217
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Jackson Gore Inn",
+      "kind": "Lodging",
+      "osm": "node/2614069855",
+      "sheet": "okemo-mountain-resort-0s1-p1",
+      "point": [
+        -72.7166186,
+        43.4226779
+      ],
+      "precision": "point"
+    }
+  ]
+}

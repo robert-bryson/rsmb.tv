@@ -16,6 +16,17 @@ terrain = module_from_spec(spec)
 spec.loader.exec_module(terrain)
 
 
+class CameraPositionTest(unittest.TestCase):
+    def test_approximate_positions_and_bearings_have_evidence(self):
+        data = script.parents[1] / 'research' / 'resort-access-2026-27.json'
+        for area, resort in json.loads(data.read_text())['resorts'].items():
+            for camera in resort.get('webcams', {}).get('cameras', []):
+                position = camera.get('position', {})
+                if position.get('areaOnly') or 'bearing' in position:
+                    with self.subTest(area=area, camera=camera['name']):
+                        self.assertTrue(position.get('note', '').strip())
+
+
 class MountainViewTest(unittest.TestCase):
     def test_orders_the_full_lift_and_keeps_bends(self):
         geometry = Mock()
@@ -311,7 +322,7 @@ class ResortBaseTest(unittest.TestCase):
 
         def feature(x, sectors, **fields):
             row = MagicMock()
-            row.__getitem__.side_effect = dict(ski_area_ids=sectors, **fields).__getitem__
+            row.__getitem__.side_effect = {'ski_area_ids': sectors, 'feature_id': 'current', **fields}.__getitem__
             geometry = row.GetGeometryRef.return_value
             geometry.IsEmpty.return_value = False
             geometry.GetX.return_value, geometry.GetY.return_value = x, 45
@@ -324,7 +335,8 @@ class ResortBaseTest(unittest.TestCase):
             bottom = dict(spot_type='lift_station', position='bottom')
             db = Mock()
             db.GetLayerByName.side_effect = {
-                terrain.FEATURE_LAYERS['lifts'][0]: [feature(7.001, 'a;b', **lift), feature(second_lift, 'b', **lift)],
+                terrain.FEATURE_LAYERS['lifts'][0]: [feature(7.001, 'a;b', **lift), feature(second_lift, 'b', **lift),
+                                                   feature(7.012, 'b', feature_id=next(iter(terrain.RETIRED_FEATURES)), **lift)],
                 terrain.FEATURE_LAYERS['stations'][0]: [feature(7.001, 'a;b', name='Base', **bottom),
                                                        feature(7.012, 'b', name='Remote', **bottom)],
             }.__getitem__
@@ -447,6 +459,17 @@ class TerrainSupplementTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'No compatible terrain'):
             self.selection('cross-country', ways=[way], lifts=['tow'])
 
+    def test_extension_must_join_a_trail_and_not_repeat_existing_segments(self):
+        path = [[-73, 44], [-73, 44.001], [-73, 44.002]]
+        upstream = [[-73, 43.999], [-73, 44]]
+        terrain.check_extension(path, [upstream])
+        with self.assertRaisesRegex(ValueError, 'no upstream endpoint'):
+            terrain.check_extension(path[1:], [upstream])
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            terrain.check_extension(path, [upstream, [[-73, 44], [-73, 44.003]]])
+        with self.assertRaisesRegex(ValueError, 'parent network'):
+            self.selection('cross-country', extensions=[{'id': 17, 'name': 'Loop', 'path': path}])
+
     def test_ways_reject_malformed_records_and_non_numeric_coordinates(self):
         valid = {'id': 17, 'name': 'Loop', 'path': [[1, 1], [1, 1.001]]}
         invalid = [None, {}, {**valid, 'id': True}, {**valid, 'name': None}, {**valid, 'path': None}]
@@ -474,7 +497,12 @@ class TerrainSupplementTest(unittest.TestCase):
         self.assertEqual(manifest['osmTimestamp'], source['osmTimestamp'])
         areas = {area['id']: area for area in terrain.read_json(terrain.DATA / 'areas.json')}
         locations = terrain.read_json(terrain.DATA / 'locations.json')
-        selection = terrain.TerrainSupplements(source, areas, locations, {})
+        # Nelson has a measured upstream network plus a short extension.
+        club = 'nelson-nordic-ski-club'
+        location = next(row for row in locations['locations'] if row['id'] == club)
+        sector = location['mappedTerrain']['source'].split('obj=')[-1]
+        selection = terrain.TerrainSupplements(source, areas, locations, {sector: {club}})
+        self.assertEqual(selection.extensions, {club})
         self.assertTrue(selection.ways)
         self.assertLessEqual(source['areas'].keys(), manifest['groupsByArea'].keys())
 

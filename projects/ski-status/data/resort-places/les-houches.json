@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "les-houches-0-p1": "https://www.compagniedumontblanc.fr/Marketing/plans/hiver/Plan_Hiver_HCH.pdf"
+  },
+  "sourceLabels": {
+    "les-houches-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "La Cha",
+      "kind": "Dining",
+      "osm": "node/255304318",
+      "sheet": "les-houches-0-p1",
+      "point": [
+        6.7395227,
+        45.8885766
+      ],
+      "precision": "point"
+    }
+  ]
+}

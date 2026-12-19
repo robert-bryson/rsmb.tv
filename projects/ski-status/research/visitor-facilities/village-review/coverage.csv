@@ -1,0 +1,124 @@
+group,area,acres,status,season,pagesRead,addedSheets,sheets,currentSheets,mapLabels,currentLabels,undatedLabels,otherDatedLabels,directoryLabels,pins,newPins,newMapPins,newDirectoryPins,linkedToExisting,approximateReuses,lots,tenants,preReuseOffsetM,nextCheck
+1,la-thuile-espace-san-bernardo,7413.2,additional,2026/27,5,2,3,1,12,0,0,12,0,12,12,12,0,0,0,0,0,,Check current restaurant tenants against the 2024 town directory. Resolve the La Joux label before tracing a lot.
+1,les-7-laux,3706.6,additional,2026/27,6,1,2,0,14,0,0,14,0,14,13,13,0,1,0,0,0,0.0,Update Prapoutel block names and verify the Pipay and Le Pleynet lots on a newer winter plan.
+1,castle-mountain-resort,3592,additional,2026/27,5,1,4,0,5,0,0,5,0,5,4,4,0,1,1,2,0,,"Verify Castle Central, the north lot and overflow separately. Do not split Alpenland from the lodge without a feature."
+1,discovery-ski-area,2200,existing-only,2026/27,3,0,3,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1.7,Obtain a snowfront diagram to place the café and bar within Discovery Day Lodge.
+1,lost-trail,1800,additional,2026/27,4,1,2,0,1,0,1,0,0,1,1,1,0,0,0,1,0,,Confirm which building contains the ski lodge. Do not infer a separate overnight boundary.
+1,tamarack-resort,1610,additional,2026/27,6,1,5,2,4,0,4,0,0,4,4,4,0,0,0,4,0,,Find the northern Trillium row and village ticket counters. Only the southern row has an outline.
+1,wolf-creek-ski-area,1600,additional,2026/27,6,1,5,0,4,0,4,0,0,4,3,3,0,1,1,2,0,,Confirm the named lower lodges and the separate highway overflow polygons.
+1,great-divide-ski-area,1500,additional,2026/27,5,0,1,0,0,0,0,0,2,2,1,0,1,1,1,0,0,,Verify the approximate Base Lodge marker against a dated base plan.
+1,homewood-mountain-resort,1260,additional,2026/27,4,0,2,1,0,0,0,0,2,2,1,0,1,1,0,0,0,0.0,Check whether North Base parking spans both adjacent polygons.
+1,soldier-mountain-ski-area,1150,additional,2026/27,1,0,1,0,1,0,0,1,1,2,1,0,1,1,1,1,0,,Verify the approximate Base Lodge marker against a dated base plan.
+2,monarch-mountain,1146,existing-only,2026/27,3,0,3,0,0,0,0,0,1,1,0,0,0,1,0,0,0,2.1,Find a 2026/27 base plan for the directory entries near Monarch Lodge.
+2,pebble-creek-ski-area,1100,held,2026/27,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Day lodge is identified by the resort. Obtain a building footprint or a surveyed position at Pebble Creek.
+2,ordino-arcalis,1092.2,additional,2026/27,6,0,1,0,2,0,0,2,0,2,1,1,0,1,0,0,0,0.4,Check additional visitor facilities near L’Hortell on the next plan.
+2,lookout-pass,1023,existing-only,2026/27,6,1,2,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Historic Lodge marker against a dated base plan.
+2,powder-king-mountain-resort,925,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Powder King base.
+2,alpental,825,additional,2026/27,3,0,1,0,0,0,0,0,5,2,1,0,1,1,0,1,3,10.6,Obtain an Alpental lot plan for the upper and lower parking areas.
+2,zao-onsen-ski-resort,753.7,additional,2026/27,4,4,5,2,3,3,0,0,0,3,2,2,0,1,0,0,0,2.8,Check the shuttle points and individually numbered parking areas against winter signage.
+2,ski-apache,750,additional,2026/27,3,0,1,0,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate Ski Apache main lodge marker against a dated base plan.
+2,mt-buller,741.3161444014961,additional,2026,6,1,2,1,4,1,0,3,0,4,3,3,0,1,0,0,0,,Renew the 2025 sightseeing plan and verify other Buller Sports branches.
+2,sunlight-mountain-resort,730,held,2026/27,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,The previous Sunlight feature is a resort outline. Identify the public lodge among the buildings south of the marker.
+3,coronet-peak,691.895068108063,additional,2026,0,0,2,1,1,0,1,0,7,8,7,0,7,1,1,7,0,,Check car park codes against the current shuttle diagram and confirm the main building.
+3,mount-bohemia,625,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Basecamp Cafeteria Yurt.
+3,sundance-mountain-resort,608,additional,2026/27,5,1,6,1,4,0,4,0,1,5,4,3,1,1,1,1,0,,Recheck the Mountain Camp facility and lot layout after construction.
+3,baldy-mountain-resort,600,held,2026/27,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Baldy Day Lodge has no eligible mapped building in the base survey. Verify an official coordinate.
+3,black-mountain-of-maine,600,existing-only,2026/27,5,0,3,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.8,Find a 2026/27 base plan for the directory entries near Black Mountain Ski Lodge.
+3,willamette-pass,555,existing-only,2026/27,6,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Willamette Pass Lodge marker against a dated base plan.
+3,ski-land,550,additional,2026/27,2,0,1,0,1,0,0,1,0,1,1,1,0,0,0,1,0,,Locate the Cancer Care Lodge building on the upper site.
+3,arai-mountain-resort,528.8055163397339,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Village Station marker against a dated base plan.
+3,antelope-butte,500,held,2026/27,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Confirm which building contains the Antelope Butte day lodge. Neither candidate is named.
+3,arctic-valley,500,additional,2026/27,3,0,1,0,0,0,0,0,2,2,1,0,1,1,0,1,0,0.0,Find a 2026/27 base plan for the directory entries near Alpenglow Lodge.
+4,donner-ski-ranch,500,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Donner Day Lodge.
+4,furano-ski-resort,479.4,existing-only,2026/27,3,0,1,1,1,1,0,0,0,1,0,0,0,1,1,0,0,,Verify the approximate Furano Ropeway Station marker against a dated base plan.
+4,mt-abram,450,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,3.6,Find a 2026/27 base plan for the directory entries near Mainside Lodge.
+4,schmittenhoehe,449.7,additional,2026/27,5,0,0,0,0,0,0,0,6,6,6,0,6,0,0,6,0,,Inspect the separate areitXpress base before mapping its lots.
+4,titus-mountain,380,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Lower Lodge marker against a dated base plan.
+4,white-pine-resort,363,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate White Pine Base Lodge marker against a dated base plan.
+4,kandatsu-snow-resort,321.2,existing-only,2026/27,7,1,1,0,1,0,1,0,0,1,0,0,0,1,1,0,0,,Verify the approximate Ground Base marker against a dated base plan.
+4,smugglers-notch-resort,311,additional,2026/27,8,1,3,0,21,0,0,21,1,20,19,18,1,1,0,3,2,1.7,Resolve the Village Center and Meeting House assignment for Morse Mountain Grille. Check the fourth upper lot.
+4,folgarida-marilleva,301.6,existing-only,2026/27,7,1,2,1,0,0,0,0,1,1,0,0,0,1,0,0,0,6.6,Find a 2026/27 base plan for the directory entries near Daolasa gondola base.
+4,afton-alps,300,additional,2026/27,5,0,3,0,7,0,0,7,0,7,6,6,0,1,0,3,0,2.8,Obtain an outline for Alpine parking. Keep the upper and lower panels separate.
+5,devil-s-head-resort,300,existing-only,2026/27,3,0,1,0,1,0,1,0,1,1,0,0,0,1,0,0,1,26.9,Check additional visitor facilities near Devils Head Lodge on the next plan.
+5,loup-loup-ski-bowl,300,additional,2026/27,7,0,1,0,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate Wolf Den Day Lodge marker against a dated base plan.
+5,whitecap-mountains-resort,300,existing-only,2026/27,5,0,2,0,1,0,1,0,0,1,0,0,0,1,1,0,0,,Verify the approximate Whitecap Lodge marker against a dated base plan.
+5,hochzeiger-bergbahnen-pitztal-ag,259.5,additional,2026/27,2,0,1,1,2,2,0,0,0,2,1,1,0,1,0,0,0,4.3,Check additional visitor facilities near Mittelstation on the next plan.
+5,shames-mountain,252,existing-only,2026/27,6,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Shames Day Lodge marker against a dated base plan.
+5,snowy-range-ski-area,250,additional,2026/27,4,0,1,0,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate Snowy Range day lodge marker against a dated base plan.
+5,muica-snow-resort,244,additional,2026/27,5,0,1,0,0,0,0,0,1,1,1,0,1,0,0,0,0,,Check the new Day Ski Center by the hotel parking entrance. Do not reuse the hotel as the center.
+5,snow-valley-mountain-resort,240,additional,2026/27,5,1,2,1,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate The Chalet marker against a dated base plan.
+5,gunstock-mountain-resort,227,additional,2026/27,5,1,2,0,2,0,0,2,0,2,2,2,0,0,0,0,0,,Confirm current Welcome Center and historic lodge names on a newer winter plan.
+5,mount-cain,225,additional,2026/27,5,1,2,0,2,0,2,0,0,2,2,2,0,0,0,0,0,,"Resolve the main lodge, shop and cabin row. The shop point is west of the ticket booth while the north-up plan puts it east."
+6,wildcat-mountain,225,additional,2026/27,6,1,2,0,1,0,0,1,1,2,1,0,1,1,0,1,0,2.0,Identify Lots B and C independently using the access road and northern entrance.
+6,myoko-suginohara-ski-resort,222.3948433204488,additional,2026/27,5,0,1,1,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate Suginohara Gondola base marker against a dated base plan.
+6,cherry-peak,220,additional,2026/27,3,0,1,0,0,0,0,0,2,2,1,0,1,1,0,1,0,0.1,Find a 2026/27 base plan for the directory entries near Cherry Peak Lodge.
+6,sipapu-ski-summer-resort,215,existing-only,2026/27,6,1,2,1,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Sipapu base lodge marker against a dated base plan.
+6,asessippi-ski-area-resort,200,held,2026/27,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Asessippi has a lodge on the winter sheet but no eligible building around the prior approximate site.
+6,kashimayari,168.03165939767246,additional,2026/27,4,2,3,0,3,0,3,0,0,3,2,2,0,1,1,2,0,,Find the Central and Kurosawa lot outlines. Keep the Quad 6 lots separate.
+6,mont-rigaud,161,additional,2026/27,3,0,2,1,2,2,0,0,0,2,2,2,0,0,0,0,0,,Check a building outline for the snack bar and shop near the existing public base.
+6,balme-vallorcine,148.3,additional,2026/27,3,1,2,0,2,0,2,0,0,2,1,1,0,1,0,0,0,4.2,Verify the divided Le Tour parking area separately from Vallorcine.
+6,whitepia-takasu,146,held,2026/27,5,5,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Five White Pia floors show indoor services but provide no geographic building control for Center House.
+6,destination-owls-head,125,existing-only,2026/27,4,1,3,2,1,1,0,0,0,1,0,0,0,1,1,0,0,,Verify the approximate MTN Haus marker against a dated base plan.
+7,magic-mountain-idaho,120,additional,2026/27,5,0,1,0,0,0,0,0,2,2,1,0,1,1,1,1,0,,Verify the approximate Magic Mountain Base Lodge marker against a dated base plan.
+7,mont-blanc-quebec,118,existing-only,2026/27,4,1,2,2,1,1,0,0,0,1,0,0,0,1,1,0,0,,Verify the approximate Versant Blanc Service Center marker against a dated base plan.
+7,camden-snow-bowl,105,additional,2026/27,5,0,1,0,0,0,0,0,2,2,1,0,1,1,0,1,0,0.0,Find a 2026/27 base plan for the directory entries near Snow Bowl Ski Lodge.
+7,saskadena-six-ski-area,100,additional,2026/27,6,0,1,0,0,0,0,0,1,1,1,0,1,0,0,1,0,,Find a 2026/27 base plan for the directory entries near Resort lot.
+7,hakuba-sanosaka,98.84215258686615,held,2026/27,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Castor Plaza is listed but the base survey lacks a building or individual outlines for Sanosaka lots 1–4.
+7,val-direne,92,existing-only,2026/27,6,0,2,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Chalet principal marker against a dated base plan.
+7,big-rock-mountain,90,additional,2026/27,5,0,2,0,0,0,0,0,2,2,1,0,1,1,0,1,0,0.2,Find a 2026/27 base plan for the directory entries near Bigrock Mountain Lodge.
+7,powder-ridge-connecticut,80,existing-only,2026/27,4,0,2,0,1,0,1,0,0,1,0,0,0,1,0,0,0,0.3,Check additional visitor facilities near Fire at the Ridge on the next plan.
+7,cupid-valley,77,held,2026/27,3,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,The plan numbers six lots. One polygon is near the old hot spring and cannot be assigned a reliable lot number.
+7,hidden-valley-ski-resort,65,held,2026/27,5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,"The existing lodge marker lies on the middle footprint of a three-building row. Reconcile the order of A, B and C with the current Hidden Valley base plan."
+8,powder-ridge,60,held,2026/27,5,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,The main lodge is drawn on the Powder Ridge map. A geographic building or operator coordinate is missing.
+8,brandywine,48,additional,2026/27,5,0,4,2,1,1,0,0,0,1,1,1,0,0,0,1,0,,Obtain a Brandywine-specific base plan. The shared Boston Mills diagram belongs to the other hill.
+8,cuchara,47,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Cuchara Mountain Park Day Lodge marker against a dated base plan.
+8,boston-mills,40,existing-only,2026/27,5,0,4,2,1,0,0,1,0,1,0,0,0,1,0,0,0,14.7,Check additional visitor facilities near Boston Mills Ski Lodge on the next plan.
+8,ski-saint-bruno,35,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Chalet principal marker against a dated base plan.
+8,paul-bunyan-ski-hill,30,existing-only,2026/27,2,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Paul Bunyan Ski Hill Lodge marker against a dated base plan.
+8,snowstar,28,held,2026/27,4,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view for Snowstar. Obtain terrain and verify a lodge building before publication.
+8,nutt-hill,3,held,2026/27,4,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Nutt Hill has a new rendering but no mapped chalet footprint. Town businesses were excluded.
+8,aomori-spring-ski-resort,,additional,2026/27,7,0,1,1,2,2,0,0,1,3,2,1,1,1,0,1,0,14.7,Check additional visitor facilities near Gondola building on the next plan.
+8,big-moose,,existing-only,2026/27,3,0,2,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Base Lodge marker against a dated base plan.
+9,brevent-flegere,,additional,2026/27,5,1,2,1,6,1,5,0,3,9,8,5,3,1,0,4,0,2.2,Verify Les Praz access and visitor facilities on a closer plan of the Flégère base.
+9,brides-les-bains,,additional,2026/27,6,1,2,0,3,0,3,0,0,3,2,2,0,1,0,0,0,4.5,Identify the separate Résidence Cybèle blocks and Olympe parking area.
+9,bruson,,additional,2026/27,5,2,3,1,13,13,0,0,0,13,12,12,0,1,0,0,0,13.7,Locate the P3 boundary at Curala. The named points alone do not define a lot.
+9,canmore-ski-village,,existing-only,2026/27,3,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,3.4,Find a 2026/27 base plan for the directory entries near Canmore Ski Center.
+9,corvatsch,,existing-only,2026/27,4,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,4.0,Find a 2026/27 base plan for the directory entries near Corvatsch Surlej valley station.
+9,diavolezza-lagalb,,existing-only,2026/27,4,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,3.0,Find a 2026/27 base plan for the directory entries near Bernina Diavolezza valley station.
+9,dryden-ski-club-nordic,,held,2026/27,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Retain the Dryden chalet and parking candidates for a Nordic terrain import.
+9,dutch-hill-recreation-area,,additional,2026/27,2,0,1,0,1,0,0,1,0,1,1,1,0,0,0,1,0,,Check additional visitor facilities near Dutch Hill trailhead parking on the next plan.
+9,galtuer,,additional,2026/27,7,0,0,0,0,0,0,0,4,4,3,0,3,1,0,3,0,0.0,Find a 2026/27 base plan for the directory entries near Liftkassa Wirl.
+9,garnet-hill-xc,,additional,2026/27,3,0,1,0,3,0,0,3,0,3,2,2,0,1,0,0,0,2.2,Check the Log House restaurant node against the current lodge footprint.
+10,grands-montets,,additional,2026/27,4,1,2,0,2,0,0,2,0,2,1,1,0,1,0,1,0,15.6,Check additional visitor facilities near Plan Joran gondola on the next plan.
+10,haymaker-nordic-center,,held,2026/27,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Separate Haymaker winter services from the golf course grill before publishing.
+10,high-point-xc-ski-center,,additional,2026/27,3,1,2,0,2,0,0,2,0,2,1,1,0,1,0,0,0,0.1,Check additional visitor facilities near High Point Cross Country Ski Center on the next plan.
+10,innsbruck-region,,additional,2026/27,0,1,1,1,4,4,0,0,0,4,4,4,0,0,0,0,0,,Verify the other Ski plus City areas independently. This plan covers Stubai Glacier only.
+10,kappl,,additional,2026/27,6,0,0,0,0,0,0,0,3,3,2,0,2,1,0,2,0,3.3,Find a 2026/27 base plan for the directory entries near Diasbahn valley station.
+10,kenora-nordic-biathlon-club,,held,2026/27,5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Verify Mount Evergreen chalet and lot geometry on a current Nordic plan.
+10,kimberley-nordic-club,,additional,2026/27,5,0,2,0,0,0,0,0,4,4,3,0,3,1,0,1,0,1.3,Find a 2026/27 base plan for the directory entries near Kimberley Nordic Welcome Centre.
+10,la-tzoumaz,,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,9.0,Find a 2026/27 base plan for the directory entries near La Tzoumaz–Savoleyres valley station.
+10,leukerbad-torrent-ski-resort-gemmi-resort,,additional,2026/27,0,0,0,0,0,0,0,0,2,2,1,0,1,1,0,1,0,2.6,Find a 2026/27 base plan for the directory entries near Torrent cable-car valley station.
+10,maloja,,additional,2026/27,3,0,1,1,0,0,0,0,2,2,2,0,2,0,0,2,0,,Check the current winter operating scope before placing lifts at Aela.
+11,mike-wiegele-heli,,held,2026/27,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Check the Blue River village service building separately from guest accommodation.
+11,monterosa-ski,,additional,2026/27,6,0,2,0,0,0,0,0,2,2,1,0,1,1,0,1,0,2.2,Find a 2026/27 base plan for the directory entries near Alagna–Pianalunga gondola.
+11,murray-ridge-ski-area,,existing-only,2026/27,3,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Murray Ridge day lodge marker against a dated base plan.
+11,okunakayama-kogen,,additional,2026/27,7,0,1,0,0,0,0,0,4,4,3,0,3,1,0,2,0,8.7,Find a 2026/27 base plan for the directory entries near Okunakayama Kogen Center House.
+11,palcall-tsumagoi-resort,,additional,2026/27,6,0,1,0,0,0,0,0,3,3,2,0,2,1,0,1,0,7.7,Find a 2026/27 base plan for the directory entries near Palcall Tsumagoi Center House and gondola.
+11,pejo-3000,,existing-only,2026/27,6,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,6.6,Find a 2026/27 base plan for the directory entries near Peio Fonti–Tarlenta gondola.
+11,pinzolo,,existing-only,2026/27,4,0,2,1,0,0,0,0,1,1,0,0,0,1,0,0,0,4.8,Find a 2026/27 base plan for the directory entries near Pinzolo–Prà Rodont gondola.
+11,portes-du-soleil,,existing-only,2026/27,9,0,11,10,0,0,0,0,1,1,0,0,0,1,0,0,0,1.4,Find a 2026/27 base plan for the directory entries near Morzine Pléney gondola.
+11,rio-pusteria-bressanone,,additional,2026/27,6,0,1,1,0,0,0,0,5,5,4,0,4,1,0,4,0,2.5,Find a 2026/27 base plan for the directory entries near Plose gondola valley station.
+11,saint-martin-de-belleville,,additional,2026/27,7,1,2,0,10,0,10,0,0,10,9,9,0,1,0,1,0,0.6,Check parking at La Duche and other village businesses against a newer dated plan.
+12,scotts-cobble-nordic-center,,held,2026/27,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Confirm Nordic terrain and separate the ski center from nearby lodging.
+12,see,,existing-only,2026/27,5,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,11.2,Find a 2026/27 base plan for the directory entries near Medrigjochbahn valley station.
+12,silverton-mountain,,held,2026/27,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Silverton describes a base tent. No verified tent point or closed skier parking area is available.
+12,skiwelt,,existing-only,2026/27,8,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,7.5,Find a 2026/27 base plan for the directory entries near Salvenbahn I valley station.
+12,snowriver-mountain-resort-black-river-basin,,held,2026/27,5,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Black River Chalet has only an approximate footprint outside the OSM survey. Seek a georeferenced resort base plan.
+12,spieljoch,,existing-only,2026/27,6,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,6.8,Find a 2026/27 base plan for the directory entries near Spieljochbahn valley station.
+12,steamboat-ski-touring-center,,held,2026/27,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,No mountain view. Resolve touring center entrance and ski trails separately from adjacent buildings.
+12,stuben-am-arlberg,,existing-only,2026/27,6,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,10.0,Find a 2026/27 base plan for the directory entries near Albonabahn I valley station.
+12,thyon,,additional,2026/27,5,1,2,0,15,0,0,15,0,15,14,14,0,1,0,0,0,3.0,Refresh the 2020/21 Les Collons directory and confirm the Les Masses garage outline.
+12,turpin-meadow-ranch,,held,2026/27,4,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Turpin Meadow restaurant point and prior lodge marker differ by 93 m. Verify the winter dining room before locating it.
+13,val-di-fiemme-obereggen,,additional,2026/27,2,0,1,1,0,0,0,0,2,2,1,0,1,1,0,1,0,6.0,Find a 2026/27 base plan for the directory entries near Alpe Cermis Fondovalle gondola.
+13,verbier,,additional,2026/27,9,1,3,2,47,47,0,0,0,47,45,45,0,2,1,1,0,,Disambiguate Périn parking sections and same-name retail branches. Confirm the Médran terminal site.
+13,zuoz-pizzet,,additional,2026/27,6,3,3,0,9,0,5,4,0,9,9,9,0,0,0,1,0,,Verify the latest winter village plan and the Willy Sport rental shop at Chastlatsch.

@@ -54,11 +54,11 @@ function matchesSkiingFilter(skiing: Skiing, filter: SkiingFilter) {
     return skiing === filter;
 }
 
-export type SkiResultsView = 'map' | 'results' | 'table' | 'shortlist';
+export type SkiResultsView = 'map' | 'results' | 'table' | 'shortlist' | 'regions';
 
 export function readSkiResultsView(params: URLSearchParams): SkiResultsView {
     const view = params.get('view');
-    return view === 'results' || view === 'table' || view === 'shortlist' ? view : 'map';
+    return view === 'results' || view === 'table' || view === 'shortlist' || view === 'regions' ? view : 'map';
 }
 
 export const mountainColumns = [

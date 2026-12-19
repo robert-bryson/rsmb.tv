@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://www.raggedmountainresort.com/mountain-report-cams/",
+    "lodges0": "https://www.raggedmountainresort.com/mountain-report-cams/"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Elmwood Lodge",
+      "kind": "Lodges",
+      "osm": "relation/20146754",
+      "sheet": "lodges1",
+      "point": [
+        -71.841859,
+        43.484819
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Meetinghouse Lodge",
+      "kind": "Lodges",
+      "osm": "way/1471991774",
+      "sheet": "lodges0",
+      "point": [
+        -71.842532,
+        43.484841
+      ],
+      "precision": "building"
+    }
+  ]
+}

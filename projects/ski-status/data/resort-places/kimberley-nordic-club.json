@@ -1,0 +1,115 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.kimberleynordic.org/facilities",
+    "lodges1": "https://www.kimberleynordic.org/facilities",
+    "operator-260476ca92d3": "https://www.kimberleynordic.org/facilities",
+    "parking0": "https://www.kimberleynordic.org/gettingtoknc"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory",
+    "operator-260476ca92d3": "Operator directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Kimberley Nordic Welcome Centre",
+      "kind": "Services",
+      "osm": "way/272213365",
+      "sheet": "lodges0",
+      "point": [
+        -116.007283,
+        49.682352
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kimberley Nordic Club Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/475131780",
+      "sheet": "lodges1",
+      "point": [
+        -116.0069007,
+        49.6822953
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Waxing Hut",
+      "kind": "Services",
+      "osm": "way/475131777",
+      "sheet": "operator-260476ca92d3",
+      "point": [
+        -116.0066582,
+        49.6821284
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Welcome Centre lot",
+      "kind": "Parking",
+      "osm": "way/908549775",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -116.0080499,
+          49.683254
+        ],
+        [
+          -116.0077589,
+          49.6831145
+        ],
+        [
+          -116.0076811,
+          49.6830356
+        ],
+        [
+          -116.0074839,
+          49.6826277
+        ],
+        [
+          -116.007349,
+          49.6825639
+        ],
+        [
+          -116.0073749,
+          49.6824783
+        ],
+        [
+          -116.0077978,
+          49.6823809
+        ],
+        [
+          -116.0079146,
+          49.6824027
+        ],
+        [
+          -116.0079353,
+          49.6825471
+        ],
+        [
+          -116.0081169,
+          49.6829644
+        ],
+        [
+          -116.0081974,
+          49.6831363
+        ],
+        [
+          -116.0080499,
+          49.683254
+        ]
+      ],
+      "point": [
+        -116.0078143,
+        49.6828175
+      ],
+      "precision": "lot"
+    }
+  ]
+}

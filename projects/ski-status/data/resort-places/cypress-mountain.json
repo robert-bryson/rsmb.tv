@@ -1,0 +1,83 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "cypress-mountain-1-p1": "https://cdn.sanity.io/files/8ts88bij/cypress/1d5e43bfc90bd175f188b51a0fe791d14ccbec39.pdf",
+    "cypress-mountain-0-p1": "https://cdn.sanity.io/files/8ts88bij/cypress/79c98ccb8423c167b7013904475f978061f2bfad.jpg"
+  },
+  "sourceLabels": {
+    "cypress-mountain-1-p1": "Undated map · p. 1",
+    "cypress-mountain-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Nordic Cafe",
+      "kind": "Dining",
+      "osm": "way/85236543",
+      "sheet": "cypress-mountain-1-p1",
+      "point": [
+        -123.1925046,
+        49.3788501
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Black Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/121960457",
+      "sheet": "cypress-mountain-0-p1",
+      "point": [
+        -123.2021865,
+        49.394611
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Cypress Creek Lodge",
+      "kind": "Lodges",
+      "osm": "way/85235275",
+      "sheet": "cypress-mountain-0-p1",
+      "point": [
+        -123.204599,
+        49.395994
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hollyburn Lodge",
+      "kind": "Lodges",
+      "osm": "way/75925489",
+      "sheet": "cypress-mountain-1-p1",
+      "point": [
+        -123.184664,
+        49.3755707
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski Rentals",
+      "kind": "Services",
+      "osm": "way/85236558",
+      "sheet": "cypress-mountain-1-p1",
+      "point": [
+        -123.1933484,
+        49.3789651
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Warming Hut",
+      "kind": "Shelters",
+      "osm": "way/85236553",
+      "sheet": "cypress-mountain-1-p1",
+      "point": [
+        -123.1927627,
+        49.378585
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "parking0": "https://catamountoutdoor.org/maps-conditions/"
+  },
+  "sourceLabels": {
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Main lot at the Hub",
+      "kind": "Parking",
+      "osm": "way/34856374",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -73.0496301,
+          44.4481303
+        ],
+        [
+          -73.0495978,
+          44.4482141
+        ],
+        [
+          -73.0494746,
+          44.4485337
+        ],
+        [
+          -73.0487031,
+          44.4482957
+        ],
+        [
+          -73.0487769,
+          44.4481543
+        ],
+        [
+          -73.0488919,
+          44.4479342
+        ],
+        [
+          -73.0492847,
+          44.4480393
+        ],
+        [
+          -73.0496301,
+          44.4481303
+        ]
+      ],
+      "point": [
+        -73.0491627,
+        44.448234
+      ],
+      "precision": "lot"
+    }
+  ]
+}

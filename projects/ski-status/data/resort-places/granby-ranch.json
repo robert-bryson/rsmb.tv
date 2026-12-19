@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://granbyranch.com/directions-granby-ranch/",
+    "granby-ranch-0-p1": "https://granbyranch.com/wp-content/uploads/2026/10/GRANBY-RANCH-alpine-02.8-11072025WEB.jpg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "granby-ranch-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Granby Ranch Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/1131069909",
+      "sheet": "lodges0",
+      "point": [
+        -105.906311,
+        40.044663
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Base Camp One",
+      "kind": "Lodging",
+      "osm": "way/1131069910",
+      "sheet": "granby-ranch-0-p1",
+      "point": [
+        -105.9055593,
+        40.0448935
+      ],
+      "precision": "building"
+    }
+  ]
+}

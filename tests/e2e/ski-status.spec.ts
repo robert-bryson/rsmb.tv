@@ -21,6 +21,7 @@ import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
 import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
 import { highwayShieldLayer, regionalRoadLayer } from '../../src/features/ski-status/skiMapStyle.ts';
+import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
 
 const path = '/projects/ski-status/map';
 const styleUrl = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json*';
@@ -957,6 +958,110 @@ test('opens the known resort from the phone map without changing Ski today', asy
     await expect(page.getByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
 });
 
+test('compares continental pass coverage on two dates and opens the corresponding regional map', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 1380, height: 890 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    await page.getByRole('button', { name: 'Compare regions', exact: true }).click();
+    const comparison = page.getByRole('complementary', { name: 'Compare regions' });
+    const date = comparison.getByLabel('Ski date', { exact: true });
+    await date.fill('2027-01-09');
+    const colorado = comparison.getByRole('button', { name: /Ikon Base Pass in Colorado/ });
+    await expect(colorado).toContainText('6 / 9 included');
+    const group = page.getByRole('button', { name: /Zoom to 6 included of 9 partners/ });
+    await expect(group).toBeVisible();
+    await group.hover();
+    await expect(page.locator('.ski-preview')).toContainText('6 included of 9 partners');
+    await expect(page.locator('.ski-preview')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ski-preview')).toBeHidden();
+    await expect(page.getByRole('button', { name: /Zoom to 7 included of 10 partners/ })).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.getByRole('button', { name: 'Pass map', exact: true }).click();
+    await expect(group).toBeInViewport();
+    await expect(page.getByRole('button', { name: /Zoom to 7 included of 10 partners/ })).toBeInViewport();
+    await page.setViewportSize({ width: 1380, height: 890 });
+    await expect(comparison).toBeVisible();
+    await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeGreaterThan(3);
+    const initial = mapCamera(page)!;
+    await group.click();
+    await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeGreaterThan(initial.zoom);
+    const regional = mapCamera(page);
+    await expect(page).toHaveURL(url => url.searchParams.get('view') === 'regions' && !url.searchParams.has('area'));
+    await date.fill('2027-01-16');
+    await expect(colorado).toContainText('6 blackouts');
+    await expect(comparison.getByRole('button', { name: /Ikon Base Pass in New England/ })).toContainText('7 blackouts');
+    await comparison.getByRole('button', { name: /Ikon Pass in Colorado/ }).click();
+    await comparison.getByRole('button', { name: /View Colorado partner rules/ }).click();
+    const partners = comparison.getByRole('region', { name: 'Partner access' });
+    await expect(partners).toBeFocused();
+    await expect(partners).toContainText('7 shared days across 4 included resorts here');
+    expect(mapCamera(page)).toEqual(regional);
+    await partners.getByRole('button', { name: 'Map 9 pass matches' }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get('view') === 'map' && url.searchParams.get('product') === 'ikon-pass'
+        && url.searchParams.get('region') === 'region:US:CO' && url.searchParams.get('tripDate') === '2027-01-16');
+    await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeGreaterThan(initial.zoom);
+    await page.goBack();
+    await expect(comparison.getByRole('button', { name: /Ikon Pass in Colorado/, pressed: true })).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toEqual(regional);
+    await renderer.dispose();
+});
+
+test('keeps the continental choices and pinned partners on a narrow phone', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await prepare(page);
+    await page.goto(`${path}?view=regions&tripDate=2027-01-16&q=alta`);
+    const comparison = page.getByRole('complementary', { name: 'Compare regions' });
+    await comparison.getByLabel('Second region').selectOption('region:US:UT');
+    await comparison.getByLabel('Second pass').selectOption('epic-pass');
+    await comparison.getByRole('button', { name: /View Colorado partner rules/ }).click();
+    await comparison.getByLabel('Filter partner access').selectOption('blackout');
+    const partners = comparison.getByRole('region', { name: 'Partner access' });
+    await expect(partners.getByRole('listitem')).toHaveCount(6);
+    await partners.getByRole('button', { name: /^Add .* to comparison$/ }).first().click();
+    await page.reload();
+    await expect(comparison.getByLabel('Second region')).toHaveValue('region:US:UT');
+    await expect(comparison.getByLabel('Second pass')).toHaveValue('epic-pass');
+    await expect(page.getByRole('button', { name: 'Shortlist (1)' })).toBeVisible();
+    expect(await comparison.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.getByRole('button', { name: 'Pass map', exact: true }).click();
+    await expect(comparison).toBeHidden();
+    await expect(page.getByRole('button', { name: /Zoom to .*partners/ }).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    await expect(comparison).toBeFocused();
+    await page.getByRole('button', { name: 'Shortlist (1)' }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get('view') === 'shortlist' && url.searchParams.get('product') === 'ikon-base');
+    await expect(page.getByRole('region', { name: 'Selected resorts' })).toContainText('Blackout date');
+    await page.getByRole('button', { name: 'Compare regions', exact: true }).click();
+    await comparison.getByRole('button', { name: /Explore Colorado on map/ }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get('view') === 'map' && !url.searchParams.has('q')
+        && url.searchParams.has('shortlist') && url.searchParams.get('region') === 'region:US:CO');
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeGreaterThan(4);
+});
+
+test('splits continental counts into regional pins and merges them without resetting the camera angles', async ({ page }) => {
+    await prepare(page);
+    const renderer = await captureMap(page);
+    const camera = { center: [-111.65, 40.6] as [number, number], zoom: 6, bearing: 24, pitch: 15 };
+    await renderer.evaluate((map, camera) => { map.jumpTo(camera); }, camera);
+    const counts = page.locator('.ski-area-group:not([hidden]):not([inert])');
+    await expect(counts.first()).toBeVisible();
+    const count = await counts.count();
+    await renderer.evaluate(map => { map.setZoom(6.75); });
+    await expect.poll(() => counts.evaluateAll(buttons => buttons.some(b => {
+        const opacity = Number(getComputedStyle(b).opacity);
+        return opacity > 0 && opacity < 1;
+    }))).toBe(true);
+    await renderer.evaluate(map => { map.setZoom(7); });
+    await expect(counts).toHaveCount(0);
+    await expect.poll(() => mapCamera(page)).toEqual({ ...camera, zoom: 7 });
+    await renderer.evaluate(map => { map.setZoom(6); });
+    await expect(counts).toHaveCount(count);
+    await expect.poll(() => mapCamera(page)).toEqual(camera);
+    await renderer.dispose();
+});
+
 test('compares a dated phone shortlist across searches, layout changes and reloads', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 780 });
     await prepare(page);
@@ -1513,13 +1618,14 @@ test('ages a verified report without resetting the camera when local-date result
     await renderer.dispose();
 });
 
-test('opens on the phone globe with individual status markers and a usable resort panel', async ({ page, browserName }) => {
+test('opens on the phone globe with grouped status markers and a usable resort panel', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
     const renderer = await captureMap(page, { today: true });
     expect(await renderer.evaluate(map => map.getProjection().type)).toBe('globe');
     await expect(page.getByText('5 reporting skiing today', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /reporting skiing, .* current reports among/ }).first()).toBeVisible();
     await expect(page.getByText(`6 of ${locations.locations.length} areas have current operating reports`)).toBeVisible();
     await expect(results(page)).toBeHidden();
     await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-status'] })
@@ -1655,6 +1761,499 @@ async function serveResortImagery(page: Page) {
     });
     return { requests, scenes, tiles };
 }
+
+test('previews mapped cameras on hover and opens the selected feed without leaving the mountain', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    await serveElevation(page);
+    await page.route('https://api.open-meteo.com/v1/forecast?**', route => route.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: { elevation: 1700, current_units: { time: 'unixtime', temperature_2m: '°C' },
+            current: { time: Math.floor(Date.now() / 1000) - 5, temperature_2m: -5 } },
+    }));
+    const host = 'https://www.youtube-nocookie.com/embed/';
+    const requests: string[] = [];
+    await page.route(host + '**', route => {
+        requests.push(route.request().url());
+        return route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' });
+    });
+    await page.goto(path + '?area=fernie-alpine-resort&mountain=3d');
+    const pins = page.getByRole('group', { name: 'Resort webcams' });
+    const white = pins.getByRole('button', { name: /White Pass Chair.*Facing NW/ });
+    await expect(white).toBeVisible({ timeout: 15000 });
+    await expect(pins.getByRole('button')).toHaveCount(6);
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    const original = mapCamera(page);
+    expect(requests).toHaveLength(0);
+    const preview = page.locator('.ski-camera-preview');
+    await white.hover();
+    await expect(preview).toContainText(/[\d,]+ ft · ≈23 °F · Facing NW/);
+    await expect(preview).not.toContainText('Lost Boys Café');
+    await expect(preview.locator('iframe')).toHaveCount(0);
+    expect(requests).toHaveLength(0);
+    await preview.hover();
+    await expect(preview).toBeVisible();
+    await page.mouse.move(1, 1);
+    await expect(preview).toHaveCount(0);
+    await white.focus();
+    await white.press('Enter');
+    const dialog = page.getByRole('dialog', { name: /Fernie.*cameras/ });
+    await expect(dialog.getByRole('heading', { name: 'White Pass Chair' })).toBeVisible();
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /\/rz6_8QU5iBA\?autoplay=1&mute=1/);
+    await expect(page.locator('iframe')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(white).toBeFocused();
+    expect(mapCamera(page)).toEqual(original);
+    await setLayer(page, 'Resort cameras', false);
+    await expect(pins).toHaveCount(0);
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await setLayer(page, 'Resort cameras', true);
+    await expect(white).toBeVisible();
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect(pins).toHaveCount(0);
+});
+
+test('finds a café in its host lodge, inspects parking and clears the place before leaving the mountain', async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=sun-peaks-resort&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    await expect(menu.locator('optgroup[label="Parking"] option')).toHaveCount(4);
+    await setLayer(page, 'Resort places', false);
+    await expect(page.getByRole('group', { name: 'Resort places' })).toHaveCount(0);
+    await menu.selectOption({ label: 'Café Soleil · Village Day Lodge' });
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await expect(card.getByRole('heading', { name: 'Café Soleil' })).toBeFocused();
+    await expect(card).toContainText('At Village Day Lodge');
+    await expect(card.getByRole('link', { name: 'Places data' })).toHaveAttribute('download', 'sun-peaks-resort-places.json');
+    await expect(card.getByRole('link', { name: /OSM/ })).toHaveAttribute('href', 'https://www.openstreetmap.org/way/85736406');
+    await expect(page.getByRole('button', { name: 'Village Day Lodge', pressed: true })).toBeVisible();
+    await menu.selectOption({ label: 'Parking P5' });
+    await expect(card).toContainText('Lot outline');
+    await expect(card).toContainText('east entrance');
+    await page.keyboard.press('Escape');
+    await expect(card).toHaveCount(0);
+    await expect(menu).toBeFocused();
+    const parking = page.getByRole('button', { name: 'Parking P5', exact: true });
+    await parking.click();
+    await expect(card).toContainText('Parking P5');
+    await card.getByRole('button', { name: 'Close place' }).click();
+    await expect(card).toHaveCount(0);
+    await expect(parking).toBeFocused();
+    await menu.selectOption({ label: 'Parking P1' });
+    await expect(card).toContainText('Burfield base');
+    await page.getByRole('button', { name: 'Refit mountain' }).click();
+    await expect(card).toHaveCount(0);
+});
+
+test('uses separate visitor and building sources and selects a multi-way parking lot', async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=stevens-pass&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    await expect(menu.locator('optgroup[label="Parking"] option')).toHaveCount(11);
+    await menu.selectOption({ label: 'Fall Line Sports · Pacific Crest Lodge' });
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await expect(card).toContainText('At Pacific Crest Lodge');
+    await expect(card.getByRole('link', { name: /Source/ })).toHaveAttribute('href', /winter-trail_map.*#page=2$/);
+    await expect(card.getByRole('link', { name: /Building/ })).toHaveAttribute('href', /winter-parking_map/);
+    await menu.selectOption({ label: 'Lot G' });
+    await expect(card).toContainText('Lot outline');
+    await expect(card).toContainText('2026/27 map');
+    await expect(card.getByRole('link', { name: /OSM/ })).toHaveAttribute('href', /relation\/13659036$/);
+    await expect(page.getByRole('button', { name: 'Lot G', exact: true, pressed: true })).toBeVisible();
+});
+
+test('checks aerial sources and approximate parking at a base without mapped runs', async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=snowstar&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    await menu.selectOption({ label: 'The Lodge at Snowstar' });
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await expect(card.getByRole('link', { name: /Overture/ })).toHaveAttribute('href', /feature=buildings\.building\./);
+    await expect(card.getByRole('link', { name: /OSM/ })).toHaveCount(0);
+    await menu.selectOption({ label: 'Main parking' });
+    await expect(card).toContainText('Approximate parking area');
+    await expect(card).not.toContainText('Lot outline');
+    await expect(card.getByRole('link', { name: /Aerial · USDA NAIP · 2025-09-16/ })).toHaveAttribute('href', /collection=naip&item=il_/);
+    await expect(card.getByRole('link', { name: /Overture/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Main parking', exact: true, pressed: true })).toBeVisible();
+});
+
+test('finds a mapped camera from the mountain menu while the layer is hidden and preserves the view angles', async ({ page }) => {
+    await prepare(page);
+    await serveElevation(page);
+    const host = 'https://player.brownrice.com/embed/';
+    await page.route(host + '**', route => route.fulfill({ contentType: 'text/html', body: 'Camera' }));
+    await page.goto(path + '?area=stevens-pass&mountain=3d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    // The feature picker renders before the separate camera catalog on a cold load.
+    await expect(page.getByRole('button', { name: /Jupiter.*upper terminal.*Watch webcam/ })).toBeVisible({ timeout: 15000 });
+    await expect(menu.locator('optgroup[label="Cameras"] option')).toHaveCount(5);
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    const previous = mapCamera(page)!;
+    await setLayer(page, 'Resort cameras', false);
+    await expect(page.locator('.ski-camera-pin')).toHaveCount(0);
+    await menu.selectOption({ label: 'Jupiter' });
+    const dialog = page.getByRole('dialog', { name: /Stevens Pass.*cameras/ });
+    await expect(dialog.getByRole('heading', { name: 'Jupiter' })).toBeVisible();
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', host + 'stevenspassjupiter');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Jupiter.*upper terminal/ })).toBeVisible();
+    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
+    expect(mapCamera(page)).toMatchObject({ pitch: previous.pitch, bearing: previous.bearing });
+});
+
+test('opens an approximate mapped camera without an arrow or an exact mount marker', async ({ page }) => {
+    await prepare(page);
+    const feed = 'https://b15.hdrelay.com/camera/63cadf1f426d0a9136dc81da/snapshot';
+    const body = await sharp({ create: { width: 32, height: 18, channels: 3, background: '#eef' } }).jpeg().toBuffer();
+    await page.route(feed + '**', route => route.fulfill({ body, contentType: 'image/jpeg' }));
+    await page.goto(path + '?area=mt-hood-meadows&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    await expect(menu.locator('optgroup[label="Cameras"] option')).toHaveCount(8);
+    await menu.selectOption({ label: 'Snowstake · Approximate area' });
+    const dialog = page.locator('#ski-cameras');
+    await expect(dialog).toContainText('Main base · snow stake · Approximate area');
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 32);
+    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    const pin = page.getByRole('button', { name: /Snowstake.*Approximate area/ });
+    await expect(pin).toBeVisible();
+    await expect(pin.locator('.ski-camera-ray')).toHaveCount(0);
+});
+
+test('turns mapped camera directions with the resort and opens the Brownrice player', async ({ page }) => {
+    await prepare(page);
+    await serveElevation(page);
+    const host = 'https://player.brownrice.com/embed/';
+    await page.route(host + '**', route => route.fulfill({ contentType: 'text/html', body: 'Camera' }));
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await page.getByRole('button', { name: 'Show runs and lifts' }).click();
+    const tram = page.getByRole('button', { name: /Top of Tram.*Facing N/ });
+    const direction = tram.locator('.ski-camera-ray g');
+    const degrees = async () => parseFloat((await direction.getAttribute('transform'))!.slice(7));
+    await expect.poll(degrees).toBeCloseTo(-160, 0);
+    await renderer.evaluate(map => { map.jumpTo({ bearing: 45 }); });
+    await expect.poll(degrees).toBeCloseTo(-45, 0);
+    const dipper = page.getByRole('button', { name: /Top of Dipper.*Facing NW/ });
+    await dipper.hover();
+    await expect(dipper).toHaveAttribute('data-preview', 'true');
+    // Even an unchanged MapLibre resize emits movestart and resize.
+    await renderer.evaluate(map => { map.resize(); });
+    await expect(page.locator('.ski-camera-preview')).toContainText('Top of Dipper');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await dipper.click();
+    const dialog = page.getByRole('dialog', { name: /Heavenly.*cameras/ });
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', host + 'heavenlydipper');
+    await expect(dialog.getByRole('link', { name: /Open camera/ })).toHaveAttribute('href', host + 'heavenlydipper');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await expect(tram).toBeVisible();
+    await renderer.dispose();
+});
+
+test('previews a mapped camera snapshot, recovers from a failed refresh and releases it on close', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const feed = 'https://secure.skircr.com/cams/fecam7/image.jpg';
+    const requests: string[] = [];
+    const body = await sharp({ create: { width: 64, height: 36, channels: 3, background: '#aaccee' } }).jpeg().toBuffer();
+    let fail = false;
+    await page.route(feed + '**', route => {
+        requests.push(route.request().url());
+        return fail ? route.abort() : route.fulfill({ contentType: 'image/jpeg', body });
+    });
+    await page.goto(path + '?area=fernie-alpine-resort&mountain=2d');
+    const pin = page.getByRole('button', { name: /Bears Den.*View snapshot/ });
+    await expect(pin).toBeVisible();
+    expect(requests).toHaveLength(0);
+    await pin.hover();
+    await expect(page.locator('.ski-camera-preview img')).toHaveJSProperty('naturalWidth', 64);
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await pin.click();
+    const dialog = page.getByRole('dialog', { name: /Fernie.*cameras/ });
+    const refresh = dialog.getByRole('button', { name: 'Refresh snapshot' });
+    await expect(dialog.getByRole('img', { name: /Bears Den/ })).toHaveJSProperty('naturalWidth', 64);
+    fail = true;
+    await refresh.click();
+    await expect(dialog.getByRole('status')).toContainText('Snapshot unavailable');
+    await expect(dialog.getByRole('link', { name: /Resort webcam page/ })).toHaveAttribute('href', /skifernie\.com/);
+    fail = false;
+    await refresh.click();
+    await expect(dialog.getByRole('img', { name: /Bears Den/ })).toHaveJSProperty('naturalWidth', 64);
+    expect(new Set(requests).size).toBeGreaterThanOrEqual(3);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ski-camera-snapshot')).toHaveCount(0);
+});
+
+test('previews a mapped camera panorama with its still and opens the interactive viewer on selection', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const viewer = 'https://aspen.roundshot.com/aspen/';
+    const body = await sharp({ create: { width: 160, height: 40, channels: 3, background: '#aaccee' } }).jpeg().toBuffer();
+    await page.route('https://backend.roundshot.com/cams/91/medium**', route => route.fulfill({ contentType: 'image/jpeg', body }));
+    await page.route(viewer, route => route.fulfill({ contentType: 'text/html', body: '<p>Panorama</p>' }));
+    await page.goto(path + '?area=aspen-mountain&mountain=2d&details=0');
+    const pin = page.getByRole('button', { name: /Aspen Mountain Roundshot.*View panorama/ });
+    await pin.hover();
+    await expect(page.locator('.ski-camera-preview img')).toHaveJSProperty('naturalWidth', 160);
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await pin.click();
+    const dialog = page.getByRole('dialog', { name: /Aspen Mountain.*cameras/ });
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', viewer);
+    await dialog.getByRole('button', { name: 'Show snapshot' }).click();
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 160);
+    await dialog.getByRole('button', { name: 'Show panorama' }).click();
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', viewer);
+});
+
+test('previews a mapped camera with a still before opening the Mt. Rose video player', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const player = 'https://player.brownrice.com/embed/mtrosecam';
+    const snapshot = 'https://player.brownrice.com/snapshot/mtrosecam';
+    const body = await sharp({ create: { width: 64, height: 36, channels: 3, background: '#aaccee' } }).jpeg().toBuffer();
+    await page.route(snapshot + '**', route => route.fulfill({ contentType: 'image/jpeg', body }));
+    await page.route(player, route => route.fulfill({ contentType: 'text/html', body: '<p>Live player</p>' }));
+    await page.goto(path + '?area=mt-rose-ski-tahoe&mountain=2d&details=0');
+    const pin = page.getByRole('button', { name: /Main Lodge.*Watch webcam/ });
+    await pin.hover();
+    const preview = page.locator('.ski-camera-preview');
+    await expect(preview).toContainText('Facing S');
+    await expect(preview.locator('img')).toHaveJSProperty('naturalWidth', 64);
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await pin.click();
+    const dialog = page.getByRole('dialog', { name: /Rose.*cameras/ });
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', player);
+    await dialog.getByRole('button', { name: 'Show snapshot' }).click();
+    await expect(dialog.locator('iframe')).toHaveCount(0);
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 64);
+});
+
+test('keeps external camera links for unmapped players and hides unknown bearings', async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=crystal-mountain&mountain=2d');
+    const chair = page.getByRole('link', { name: /Chair 6.*Open webcam/ });
+    await expect(chair).toHaveAttribute('target', '_blank');
+    await expect(chair).toHaveAttribute('href', /crystalmountainresort\.com/);
+    await expect(chair.locator('.ski-camera-ray g')).toHaveCount(0);
+    await chair.hover();
+    await expect(page.locator('.ski-camera-preview')).toContainText('Open operator viewer');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ski-camera-preview')).toHaveCount(0);
+});
+
+test('opens resort camera players only on request and releases them on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await prepare(page);
+    const players: string[] = [];
+    const host = 'https://www.youtube-nocookie.com/embed/';
+    await page.route(host + '**', route => {
+        players.push(route.request().url());
+        return route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' });
+    });
+    await page.goto(path + '?area=fernie-alpine-resort&view=results');
+    const open = page.getByRole('button', { name: /^Cameras \(/ });
+    await expect(open).toBeVisible();
+    expect(players).toHaveLength(0);
+    await open.click();
+    const dialog = page.getByRole('dialog', { name: /Fernie.*cameras/ });
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', host + 'MGKJlITiEZA');
+    await expect.poll(() => players.length).toBe(1);
+    expect(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await dialog.getByRole('button', { name: 'Show snapshot' }).click();
+    await expect(dialog.locator('iframe')).toHaveCount(0);
+    await expect(dialog.getByRole('link', { name: /Open image/ })).toHaveAttribute('href', /fecam6\/image\.jpg$/);
+    await expect(dialog.getByRole('button', { name: 'Show video' })).toBeVisible();
+    await dialog.getByRole('button', { name: /Bears Den/ }).click();
+    await expect(dialog.locator('iframe')).toHaveCount(0);
+    await expect(dialog.getByRole('link', { name: /Open image/ })).toHaveAttribute('href', /fecam7\/image\.jpg$/);
+    await dialog.getByRole('button', { name: /White Pass Chair/ }).click();
+    await expect.poll(() => players.at(-1)).toBe(host + 'rz6_8QU5iBA');
+    await dialog.getByRole('button', { name: 'Reload player' }).click();
+    await expect.poll(() => players.length).toBe(3);
+    await page.keyboard.press('Escape');
+    await expect(open).toBeFocused();
+    await expect(page.locator('#ski-cameras iframe')).toHaveCount(0);
+    await page.goto(path + '?area=crystal-mountain&view=results');
+    await open.click();
+    const crystal = page.getByRole('dialog', { name: /Crystal Mountain.*cameras/ });
+    await expect(crystal.locator('iframe')).toHaveAttribute('src', 'https://crystalmountainresort.roundshot.com/summit/');
+    await crystal.getByRole('button', { name: /Chair 6/ }).click();
+    await expect(crystal.locator('iframe')).toHaveCount(0);
+    await expect(crystal.getByRole('link', { name: /Resort webcam page/ })).toHaveAttribute('href', /crystalmountainresort\.com/);
+    const dreamcatcher = 'https://cams.seejh.ai/embed/gtrdream';
+    await page.route(dreamcatcher, route => route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' }));
+    await page.goto(path + '?area=grand-targhee-resort&view=results');
+    await open.click();
+    await expect(page.locator('#ski-cameras iframe')).toHaveAttribute('src', dreamcatcher);
+    await page.keyboard.press('Escape');
+    await page.goto(path + '?area=jay-peak-resort&view=results');
+    await expect(page.getByRole('link', { name: /^Cameras \(/ })).toHaveAttribute('href', /jaypeakresort\.com/);
+    const burke = 'https://rtsp.me/embed/RQyhZSN2/';
+    await page.route(burke, route => route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' }));
+    await page.goto(path + '?area=burke-mountain-resort&view=results');
+    await open.click();
+    await expect(page.locator('#ski-cameras iframe')).toHaveAttribute('src', burke);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#ski-cameras iframe')).toHaveCount(0);
+    await page.goto(path + '?area=sovereign-lake-nordic-club&view=results');
+    await open.click();
+    const external = page.getByRole('group', { name: 'Camera viewpoints' });
+    await expect(external.getByRole('link').first()).toHaveAttribute('target', '_blank');
+    await expect(page.locator('#ski-cameras iframe')).toHaveCount(0);
+    expect(players).toHaveLength(3);
+});
+
+test('resolves only the current Big White camera frame and keeps Copper’s external fallback', async ({ page }) => {
+    await prepare(page);
+    const headers = { 'access-control-allow-origin': '*' };
+    const body = await sharp({ create: { width: 80, height: 45, channels: 3, background: '#eef' } }).jpeg().toBuffer();
+    const base = 'https://www.bigwhite.com/sites/default/files/';
+    const images: string[] = [];
+    await page.route(base + '**', route => {
+        images.push(new URL(route.request().url()).pathname.split('/').at(-1)!);
+        return route.fulfill({ body, contentType: 'image/jpeg' });
+    });
+    await page.route('**/ski-status/driving/manifest.json', route => route.fulfill({ headers, json: {
+        version: 1, providers: {}, updatedAt: new Date().toISOString(), bigWhiteFrames: { village: '803', bullet: '814' },
+    } }));
+    await page.goto(path + '?area=big-white-ski-resort&view=results');
+    const open = page.getByRole('button', { name: /^Cameras \(/ });
+    await expect(open).toBeVisible();
+    expect(images).toEqual([]);
+    await open.click();
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog.locator('.ski-camera-snapshot img')).toHaveJSProperty('naturalWidth', 80);
+    await dialog.getByRole('button', { name: /Bullet/ }).click();
+    await expect.poll(() => images).toEqual(['village_803.jpg', 'bullet_814.jpg']);
+    await dialog.getByRole('button', { name: /Pow Cam/ }).click();
+    await expect(dialog).toContainText('Current image unavailable');
+    await expect(dialog.locator('.ski-camera-snapshot img')).toHaveCount(0);
+    await page.goto(path + '?area=copper-mountain&view=results');
+    await open.click();
+    await dialog.getByRole('button', { name: /Woodward Terrain Park/ }).click();
+    await expect(dialog.getByRole('link', { name: /Resort webcam page/ })).toHaveAttribute('href', /coppercolorado\.com/);
+    await expect(dialog.locator('.ski-camera-snapshot')).toHaveCount(0);
+});
+
+test('previews the Big Bear resort cameras and keeps Snow Valley’s restricted player external', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const player = 'https://camstreamer.com/embed/r7wclUUoi5yQNSU1UOaqLOLBsFoIHq6r9cRj216e';
+    await page.route(player, route => route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' }));
+    await page.goto(path + '?area=bear-mountain&mountain=2d&status=all');
+    const base = page.getByRole('button', { name: /Base Area.*Facing S.*Watch webcam/ });
+    await base.hover();
+    const preview = page.locator('.ski-camera-preview');
+    await expect(preview).toContainText('7,140 ft');
+    await expect(preview.locator('iframe')).toHaveCount(0);
+    await base.click();
+    await expect(page.locator('#ski-cameras iframe')).toHaveAttribute('src', player);
+    await page.keyboard.press('Escape');
+    await page.goto(path + '?area=snow-valley-mountain-resort&mountain=2d&status=all');
+    const pins = page.getByRole('group', { name: 'Resort webcams' });
+    await expect(pins.getByRole('link', { name: /^Peak .*Open webcam/ })).toHaveAttribute('href', /webcams\/snow-valley/);
+    await expect(pins.getByRole('button', { name: /360.*View panorama/ })).toBeVisible();
+});
+
+test('gives the 3D map room on phones and keeps cameras beside the resort name', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    await serveElevation(page);
+    await page.goto(path + '?area=fernie-alpine-resort&view=results');
+    await page.getByRole('button', { name: 'Explore 3D' }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get('details') === '0' && url.searchParams.get('mountain') === '3d');
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    const features = page.getByLabel('Go to a mountain feature');
+    await expect(features).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Cameras \(/ })).toBeVisible();
+    const shared = page.getByRole('group', { name: 'Resort webcams' });
+    for (const name of ['Cedar Bowl', 'Lizard Cam']) {
+        await shared.getByRole('button', { name: new RegExp('^' + name) }).click();
+        const dialog = page.getByRole('dialog', { name: /Fernie.*cameras/ });
+        await expect(dialog.getByRole('heading', { name })).toBeVisible();
+        await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+        await expect(dialog).toHaveCount(0);
+    }
+    await inDialog(page, 'Layers', async dialog => {
+        const imagery = dialog.getByLabel('Resort imagery');
+        await expect(imagery.locator('option[value="naip"]')).toHaveCount(0);
+        await imagery.selectOption('mapterhorn');
+    });
+    await expect(page.locator('.ski-map-notices')).toContainText('Mapterhorn imagery');
+    await features.selectOption('0-0');
+    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
+    const chosen = mapCamera(page);
+    await page.getByRole('button', { name: 'Resort details', exact: true }).click();
+    await expect(page.locator('#ski-area-details')).toBeVisible();
+    await expect.poll(() => mapCamera(page)).toEqual(chosen);
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect(page).toHaveURL(url => !url.searchParams.has('mountain') && !url.searchParams.has('details'));
+    await expect(page.locator('#ski-area-details')).toBeVisible();
+});
+
+test('explores a resort in 3D with aerial detail, adjustable relief and manual orientation', async ({ page }) => {
+    await prepare(page);
+    await serveElevation(page);
+    const requests: URL[] = [];
+    for (const endpoint of [usgsTiles, naipEndpoint]) {
+        const width = endpoint === usgsTiles ? 256 : 512;
+        const body = await sharp({ create: { width, height: width, channels: 3, background: '#697752' } }).jpeg().toBuffer();
+        await page.route(endpoint + '**', route => {
+            requests.push(new URL(route.request().url()));
+            return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'image/jpeg', body });
+        });
+    }
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await expect.poll(() => mapCamera(page)?.zoom).toBe(9);
+    const previous = mapCamera(page);
+    await resort(page, 'Heavenly Mountain Resort').getByRole('button', { name: 'Explore 3D' }).click();
+    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    await expect.poll(() => renderer.evaluate(map => map.getTerrain()?.exaggeration)).toBe(1);
+    expect(requests).toHaveLength(0);
+    const aerial = page.getByRole('button', { name: 'Aerial', exact: true });
+    await aerial.click();
+    await expect(page.locator('.ski-map-notices')).toContainText('USDA NAIP');
+    expect(requests.some(url => url.href.startsWith(usgsTiles))).toBe(true);
+    const original = mapCamera(page);
+    await inDialog(page, 'Layers', async dialog => {
+        await dialog.getByLabel('Vertical exaggeration').selectOption('1.5');
+        await dialog.getByLabel('Photo opacity').selectOption('0.5');
+    });
+    await expect.poll(() => renderer.evaluate(map => map.getTerrain()?.exaggeration)).toBe(1.5);
+    await expect(page).toHaveURL(url => url.searchParams.get('photoOpacity') === '0.5' && url.searchParams.get('terrainScale') === '1.5');
+    expect(mapCamera(page)).toEqual(original);
+    await renderer.evaluate(map => { map.jumpTo({ bearing: 29, pitch: 42 }); });
+    const features = page.getByLabel('Go to a mountain feature');
+    const lodge = await features.locator('option').filter({ hasText: 'California Lodge' }).getAttribute('value');
+    await features.selectOption(lodge!);
+    await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
+    expect(mapCamera(page)).toMatchObject({ bearing: 29, pitch: 42 });
+    const detail = () => requests.find(url => url.href.startsWith(naipEndpoint));
+    await expect.poll(() => detail()?.searchParams.get('size')).toBe('512,512');
+    expect(detail()?.searchParams.get('bboxSR')).toBe('3857');
+    await features.selectOption({ label: 'Sky Express' });
+    const clear = page.getByRole('button', { name: 'Close feature details' });
+    await expect(clear).toBeVisible();
+    const highlighted = () => renderer.evaluate(map => Boolean(map.getLayer('ski-highlighted-line')));
+    await expect.poll(highlighted).toBe(true);
+    expect(mapCamera(page)).toMatchObject({ bearing: 29, pitch: 42 });
+    await clear.click();
+    await expect.poll(highlighted).toBe(false);
+    await aerial.click();
+    await expect(page).toHaveURL(url => !url.searchParams.has('photoOpacity') && !url.searchParams.has('imagery'));
+    await expect.poll(() => renderer.evaluate(map => Boolean(map.getSource('ski-naip-detail')))).toBe(false);
+    await page.getByRole('button', { name: 'Previous view' }).click();
+    await expect.poll(() => mapCamera(page)).toEqual(previous);
+    await expect(page).toHaveURL(url => !url.searchParams.has('terrainScale'));
+    await renderer.dispose();
+});
 
 test('switches resort imagery and Sentinel-2 capture dates without moving the mountain', async ({ page }) => {
     const { requests, scenes, tiles } = await serveResortImagery(page);
@@ -2233,7 +2832,7 @@ test('keeps last reported closures gray as lift and run observations expire in A
 test('shows the lift report when selecting a line in the mountain overview', async ({ page }) => {
     await prepare(page);
     const now = '2026-12-17T18:00:00Z';
-    await page.clock.setFixedTime(new Date(now));
+    await page.clock.install({ time: new Date(now) });
     await serveReports(page, now, [heavenlyReport(now)]);
     const renderer = await captureMap(page);
     await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
@@ -2251,10 +2850,142 @@ test('shows the lift report when selecting a line in the mountain overview', asy
         const { x, y } = map.project([(start[0] + end[0]) / 2, (start[1] + end[1]) / 2]);
         return { x, y };
     });
-    await page.locator('canvas.maplibregl-canvas').click({ position });
-    await expect(page.locator('.ski-area-popup-hover')).toContainText('Sky Express · 4-seat chair · Open');
-    await expect(page.locator('.ski-area-popup-hover')).toContainText(/Test operator · Dec 17, 2026(?:,| at) 10:00 AM/);
+    // Dispatch real pointer input. The lift is inside the padding of the Sky Deck button.
+    const canvas = page.locator('canvas.maplibregl-canvas');
+    const box = (await canvas.boundingBox())!;
+    const selectLine = () => page.mouse.click(box.x + position.x, box.y + position.y);
+    const report = page.getByRole('region', { name: 'Selected map feature' });
+    const skyDeck = page.getByRole('button', { name: 'Sky Deck', exact: true });
+    await expect(skyDeck).toBeVisible();
+    // A mouse drag can finish inside the button and still generate a native click.
+    const deck = (await skyDeck.boundingBox())!;
+    const y = deck.y + deck.height / 2;
+    await page.mouse.move(deck.x + deck.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(deck.x + deck.width / 2 + 9, y, { steps: 3 });
+    await page.mouse.up();
+    await expect(page.getByRole('region', { name: 'Selected resort place' })).toHaveCount(0);
+    await expect(report).toHaveCount(0);
+    await selectLine();
+    await expect(report.getByRole('heading', { name: 'Sky Express' })).toBeFocused();
+    await expect(report).toContainText('4-seat chair');
+    await expect(report).toContainText('Open');
+    await expect(report).toContainText(/Test operator · Dec 17, 2026(?:,| at) 10:00 AM/);
+    await page.mouse.move(100, 350);
+    await expect(report).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press('Escape');
+    await expect(report).toBeHidden();
+    await expect(canvas).toBeFocused();
+    await expect(page).toHaveURL(/mountain=2d/);
+    await setLayer(page, 'Resort places', false);
+    await selectLine();
+    await expect(report).toContainText('Sky Express');
+    await renderer.evaluate(map => map.panBy([30, 20], { duration: 0 }));
+    await expect(report).toContainText('Test operator');
+    await report.getByRole('button', { name: 'Close feature details' }).click();
+    const menu = page.getByLabel('Go to a mountain feature');
+    await menu.selectOption({ label: 'Sky Express' });
+    await expect(report).toContainText('Test operator');
+    await expect(report.getByRole('link', { name: /Official conditions/ })).toHaveAttribute('href', 'https://example.test/conditions');
+    const camera = await renderer.evaluate(map => [map.getCenter().toArray(), map.getZoom(), map.getBearing(), map.getPitch()]);
+    await page.clock.fastForward(61 * 60_000);
+    await expect(report).toContainText('Last reported open');
+    expect(await renderer.evaluate(map => [map.getCenter().toArray(), map.getZoom(), map.getBearing(), map.getPitch()])).toEqual(camera);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
     await renderer.dispose();
+});
+
+test('offers both crossing features, holds the selection while previewing another and closes one level at a time', async ({ page }) => {
+    await prepare(page);
+    const renderer = await captureMap(page);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
+    await result(page, 'Heavenly Mountain Resort').click();
+    await page.getByRole('button', { name: 'Show runs and lifts' }).click();
+    await expect(page.locator('[data-landmark="lift"]')).toBeVisible();
+    await renderer.evaluate(map => { map.jumpTo({ zoom: 10.75 }); });
+    await expect.poll(() => renderer.evaluate(map => map.isSourceLoaded('ski-mountain-overview'))).toBe(true);
+    // Two controlled tracks away from the real pins, projected and picked by the renderer.
+    await renderer.evaluate(map => {
+        const source = map.getSource<GeoJSONSource>('ski-mountain-overview')!;
+        source.setData({ type: 'FeatureCollection', features: [
+            { type: 'Feature', id: 1, properties: { name: 'West Chair', liftType: 'chair_lift' },
+                geometry: { type: 'LineString', coordinates: [[100, 240], [360, 240]].map(([x, y]) => map.unproject([x, y]).toArray()) } },
+            { type: 'Feature', id: 2, properties: { name: 'South Ridge', use: 'downhill', difficulty: 'easy' },
+                geometry: { type: 'LineString', coordinates: [[230, 106], [230, 386]].map(([x, y]) => map.unproject([x, y]).toArray()) } },
+        ] });
+    });
+    await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures([[228, 238], [232, 242]],
+        { layers: ['ski-mountain-overview'] }).map(hit => hit.properties.name))).toContain('West Chair');
+    const canvas = page.locator('canvas.maplibregl-canvas');
+    await canvas.click({ position: { x: 230, y: 240 } });
+    const chooser = page.getByRole('region', { name: 'Overlapping map features' });
+    await expect(chooser.getByRole('button', { name: 'South Ridge · Run' })).toBeVisible();
+    await chooser.getByRole('button', { name: 'West Chair · Lift' }).click();
+    const card = page.getByRole('region', { name: 'Selected map feature' });
+    await expect(card).toContainText('Status unknown');
+    await canvas.hover({ position: { x: 230, y: 350 } });
+    const preview = page.locator('.ski-area-popup-hover');
+    await expect(preview).toBeVisible();
+    await expect(preview).toContainText('South Ridge · Ski run · easy');
+    await expect(card).toContainText('West Chair');
+    await page.keyboard.press('Escape');
+    await expect(preview).toBeHidden();
+    await expect(card).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(card).toBeHidden();
+    await expect(page).toHaveURL(/mountain=2d/);
+    await renderer.dispose();
+});
+
+test.describe('touch lift inspection', () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    for (const [width, height] of [[320, 568], [844, 390]]) {
+        test(`keeps Go to and the selected report reachable at ${width} × ${height}`, { tag: '@ski-webkit' }, async ({ page }) => {
+            await page.setViewportSize({ width, height });
+            await prepare(page);
+            const now = '2026-12-17T18:00:00Z';
+            await page.clock.setFixedTime(new Date(now));
+            await serveReports(page, now, [heavenlyReport(now)]);
+            await page.goto(path + '?status=all&area=heavenly&mountain=2d');
+            const menu = page.getByLabel('Go to a mountain feature');
+            await expect(menu).toBeInViewport();
+            await menu.selectOption({ label: 'Sky Express' });
+            const card = page.getByRole('region', { name: 'Selected map feature' });
+            await expect(card).toContainText('Test operator');
+            await expect(card.getByRole('link', { name: /Official conditions/ })).toBeInViewport({ ratio: 0.99 });
+            expect(await card.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+            await card.getByRole('button', { name: 'Close feature details' }).tap();
+            await expect(menu).toBeFocused();
+            await expect(page).toHaveURL(/mountain=2d/);
+        });
+    }
+
+    test('keeps a lift readable and both Sky Deck and Sky Express reachable', { tag: '@ski-webkit' }, async ({ page }) => {
+        await prepare(page);
+        const now = '2026-12-17T18:00:00Z';
+        await page.clock.setFixedTime(new Date(now));
+        await serveReports(page, now, [heavenlyReport(now)]);
+        await page.goto(path + '?status=all&area=heavenly&mountain=2d&camera=-119.909693,38.937452,10.75,148.15,0');
+        const place = page.getByRole('button', { name: 'Sky Deck', exact: true });
+        await expect(place).toBeVisible();
+        const box = (await place.boundingBox())!;
+        await page.touchscreen.tap(box.x + 14, box.y + 4);
+        const report = page.getByRole('region', { name: 'Selected map feature' });
+        await expect(report).toContainText('Sky Express');
+        await expect(report).toContainText('Test operator');
+        await expect(report).toBeInViewport({ ratio: 0.99 });
+        await expect(page.locator('.ski-area-popup-hover')).toHaveCount(0);
+        await report.getByRole('button', { name: 'Collapse report' }).tap();
+        await expect(report).toContainText('Open');
+        await report.getByRole('button', { name: 'Expand report' }).tap();
+        await expect(report).toContainText('Test operator');
+        await place.tap();
+        await expect(report).toHaveCount(0);
+        await expect(page.getByRole('region', { name: 'Selected resort place' })).toContainText('Sky Deck');
+        await page.getByRole('button', { name: 'Close place' }).tap();
+        await expect(page).toHaveURL(/mountain=2d/);
+    });
 });
 
 test('keeps the browsing camera through Back and Forward inside a mountain', async ({ page }) => {
@@ -3132,6 +3863,13 @@ test('reveals the matching result past the first page on marker hover without st
     const search = page.getByRole('searchbox', { name: 'Search areas' });
     await search.focus();
     const canvas = page.getByTestId('ski-status-map').locator('canvas');
+    const count = results(page).locator('.ski-result-select');
+    await expect(count).toHaveCount(40);
+    await canvas.hover();
+    await page.waitForTimeout(75);
+    await search.hover();
+    await page.waitForTimeout(200);
+    await expect(count).toHaveCount(40);
     await canvas.hover();
     await expect(snowmass).toHaveAttribute('data-highlighted', 'true');
     await expect(snowmass).toBeInViewport({ ratio: 0.95 });
@@ -3146,7 +3884,7 @@ test('reveals the matching result past the first page on marker hover without st
     await renderer.dispose();
 });
 
-test('keeps the official report in a daily snow preview without a verified report', async ({ page }) => {
+test('keeps the official report accessible from Results beside a daily snow preview', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     const renderer = await captureMap(page);
@@ -3155,7 +3893,42 @@ test('keeps the official report in a daily snow preview without a verified repor
     await page.getByTestId('ski-status-map').locator('canvas').hover({ position });
     const preview = page.getByRole('group', { name: 'Whaleback Mountain map preview' });
     await expect(preview).toContainText('No daily forecast');
-    await expect(preview.getByRole('link', { name: 'Check official conditions' })).toHaveAttribute('href', 'https://www.whaleback.com/trail-report');
+    await expect(resultRow(page, 'Whaleback Mountain').getByRole('link', { name: 'Check official conditions' }))
+        .toHaveAttribute('href', 'https://www.whaleback.com/trail-report');
+    await renderer.dispose();
+});
+
+test('explains the active measure and keeps a slow crossing and Escape independent of focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    await setColor(page, 'acres');
+    const position = await findWhaleback(page, renderer);
+    const search = page.getByRole('searchbox', { name: 'Search areas' });
+    await search.focus();
+    const canvas = page.locator('canvas.maplibregl-canvas');
+    await canvas.hover({ position });
+    const card = page.getByRole('group', { name: 'Whaleback Mountain map preview' });
+    await expect(card).toContainText('86 ac');
+    const rect = (await canvas.boundingBox())!;
+    const point = { x: rect.x + position.x, y: rect.y + position.y };
+    const edge = (await card.boundingBox())!;
+    await page.mouse.move(point.x, (point.y + edge.y + edge.height) / 2);
+    await page.waitForTimeout(350);
+    await expect(card).toBeVisible();
+    await card.hover();
+    await page.mouse.move(point.x, point.y);
+    await page.keyboard.press('Escape');
+    await expect(card).toBeHidden();
+    await expect(search).toHaveValue('whaleback');
+    await page.mouse.move(point.x + 1, point.y);
+    await page.waitForTimeout(250);
+    await expect(card).toBeHidden();
+    await expect(search).toBeFocused();
+    await page.mouse.click(point.x, point.y);
+    const details = resort(page, 'Whaleback Mountain');
+    await expect(details.getByText('Skiable area · 86 ac')).toBeVisible();
+    await expect(details.getByRole('link', { name: 'Official conditions' })).toHaveAttribute('href', 'https://www.whaleback.com/trail-report');
     await renderer.dispose();
 });
 
@@ -3173,8 +3946,9 @@ test('previews a resort on hover and opens one docked details panel', async ({ p
     const preview = page.getByRole('group', { name: 'Whaleback Mountain map preview' });
     await canvas.hover({ position });
     await expect(preview).toContainText('Enfield, NH, United States');
-    await preview.getByRole('button', { name: 'Zoom to New Hampshire (NH)' }).hover();
-    await expect(preview.getByRole('button', { name: 'Zoom to United States' })).toBeVisible();
+    await expect(preview).toContainText('Indy');
+    await expect(preview.locator('button, a')).toHaveCount(0);
+    await preview.hover();
     await expect(resultRow(page, 'Whaleback Mountain')).toHaveAttribute('data-highlighted', 'true');
     await expect(details).toHaveCount(0);
     await canvas.hover({ position: background });
@@ -3198,7 +3972,8 @@ test('previews a resort on hover and opens one docked details panel', async ({ p
     await expect(canvas).toBeFocused();
     const currentPoint = await findWhaleback(page, renderer);
     await canvas.hover({ position: currentPoint });
-    await preview.getByRole('button', { name: 'Zoom to New Hampshire (NH)', exact: true }).click();
+    await expect(preview).toBeVisible();
+    await resultRow(page, 'Whaleback Mountain').getByRole('button', { name: 'Zoom to New Hampshire (NH)', exact: true }).click();
     await expect.poll(() => mapCamera(page)?.center[0]).toBeCloseTo(-71.6, 0);
     await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeLessThan(8);
     await expect(details).toHaveCount(0);
@@ -3350,8 +4125,7 @@ test('uses contrasting logo backings and explains missing operating reports on h
     await page.getByTestId('ski-status-map').locator('canvas').hover({ position: { x: position.x, y: position.y } });
     const preview = page.getByRole('group', { name: 'Stowe Mountain Resort map preview' });
     await expect(preview).toContainText('Skiing status unknown');
-    await expect(preview.getByText('No verified operating report for today.')).toBeVisible();
-    const conditions = preview.getByRole('link', { name: 'Check official conditions' });
+    const conditions = resultRow(page, 'Stowe Mountain Resort').getByRole('link', { name: 'Check official conditions' });
     const stoweConditions = areas.find(area => area.id === 'stowe')?.reportUrl;
     expect(stoweConditions).toMatch(/^https:\/\/www\.stowe\.com\//);
     await expect(conditions).toHaveAttribute('href', stoweConditions!);
@@ -3360,7 +4134,7 @@ test('uses contrasting logo backings and explains missing operating reports on h
     await renderer.dispose();
 });
 
-test('draws overlapping pass badges on the globe and highlights a selected resort', async ({ page }) => {
+test('keeps pass badge anchors behind the globe counts and highlights a selected resort', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
     await setColor(page, 'pass');
@@ -3926,8 +4700,19 @@ test('fades peak icons in before their labels and prioritizes trail-map peaks', 
         await expect.poll(() => tooltip.innerText()).toBe(text);
     };
     await hoverPeak(center, 'Sargents · Trail map\n7,803 ft');
+    await tooltip.hover();
+    await page.waitForTimeout(250);
+    await expect(tooltip).toBeVisible();
     await hoverPeak(nearbyCoordinates, 'Nearby Peak\n8,202 ft');
     await hoverPeak([-116.111755, 45.017001], 'Lower Peak');
+    const layersButton = page.getByRole('button', { name: 'Layers', exact: true });
+    await layersButton.click();
+    await page.getByLabel('Peaks and terrain in view').selectOption({ label: 'Sargents · Peak' });
+    const selectedPeak = page.getByRole('region', { name: 'Selected map feature' });
+    await expect(selectedPeak).toContainText('7,803 ft');
+    await expect(selectedPeak).not.toContainText('Status');
+    await page.keyboard.press('Escape');
+    await expect(layersButton).toBeFocused();
 
     await setFilter(page, 'Units', 'metric');
     await expect.poll(() => peakText(trailMapPeakLayer, 'Sargents')).toBe('Sargents');
@@ -4090,15 +4875,22 @@ test('loads and filters resort terrain by zoom and pass using byte ranges', asyn
     await renderer.dispose();
 });
 
-test('renders the reviewed Catamount Nordic lines in the terrain archive', async ({ page }) => {
-    test.skip(!hasTerrain, 'The small terrain fixture does not contain Catamount');
+test('renders the reviewed Catamount, High Point and Nelson Nordic lines in the terrain archive', async ({ page }) => {
+    test.skip(!hasTerrain, 'The small terrain fixture does not contain the Nordic networks');
     await prepare(page);
     const renderer = await captureMap(page);
-    await renderer.evaluate(map => { map.jumpTo({ center: [-73.04212, 44.44867], zoom: 14 }); });
-    await expect.poll(() => renderer.evaluate(map => map.getLayer('ski-resort-runs')
-        && map.queryRenderedFeatures({ layers: ['ski-resort-runs'] }).some(feature =>
-            feature.properties.name === 'Night Trail' && feature.properties.use === 'nordic'
-            && (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString')))).toBe(true);
+    for (const [name, lon, lat] of [
+        ['Night Trail', -73.04212, 44.44867],
+        ['Cedar Swamp Trail', -74.65836, 41.3289],
+        ['Scenic View Trail', -74.667118, 41.31027],
+        ['Euphrates Rail Trail', -117.231, 49.384],
+    ] as const) {
+        await renderer.evaluate((map, [x, y]) => { map.jumpTo({ center: [x, y], zoom: 14 }); }, [lon, lat]);
+        await expect.poll(() => renderer.evaluate((map, trail) => map.getLayer('ski-resort-runs')
+            && map.queryRenderedFeatures({ layers: ['ski-resort-runs'] }).some(feature =>
+                feature.properties.name === trail && feature.properties.use === 'nordic'
+                && (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString')), name)).toBe(true);
+    }
     await renderer.dispose();
 });
 
@@ -4400,11 +5192,11 @@ test('selects a directional parking approach and opens a driving marker with the
     const region = page.getByRole('region', { name: 'Map of ski areas' });
     await region.focus();
     await page.keyboard.press('Escape');
-    await expect(card).toBeHidden();
-    await expect(layers).toBeVisible();
+    await expect(layers).toBeHidden();
+    await expect(card).toBeVisible();
     await expect(layerButton).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(layers).toBeHidden();
+    await expect(card).toBeHidden();
     await expect(layerButton).toBeFocused();
     const shared = page.url();
     await page.goto(shared);
@@ -4516,6 +5308,81 @@ test('returns focus when an open driving report expires and keeps it closed afte
     await features.click();
     await expect(marker).toBeVisible();
     await expect(card).toBeHidden();
+});
+
+test('previews a road camera on hover and opens its image directly on selection', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    const checkedAt = new Date(Date.now() - 60_000).toISOString();
+    const source = 'https://images.wsdot.wa.gov/sc/090VC05200.jpg';
+    const name = 'I-90 at MP 52: Snoqualmie Summit';
+    const snapshot = JSON.stringify({ version: 1, provider: 'wsdot', checkedAt, entries: [{
+        id: '1100', road: 'I-90', name, point: [-121.419659, 47.428397], source, view: 'northeast',
+    }] });
+    const file = `cameras-${createHash('sha256').update(snapshot).digest('hex')}.json`;
+    const headers = { 'access-control-allow-origin': '*' };
+    await page.route('**/ski-status/driving/manifest.json', route => route.fulfill({ headers, json: {
+        version: 1, updatedAt: checkedAt, providers: { wsdot: {
+            reports: { status: 'unconfigured' }, cameras: { file, status: 'available' },
+        } },
+    } }));
+    await page.route(`**/ski-status/driving/${file}`, route => route.fulfill({ headers, contentType: 'application/json', body: snapshot }));
+    let requests = 0;
+    await page.route(source + '*', async route => {
+        requests++;
+        const body = await sharp({ create: { width: 40, height: 30, channels: 3, background: '#88aacc' } }).jpeg().toBuffer();
+        await route.fulfill({ body, contentType: 'image/jpeg' });
+    });
+    await page.goto(`${path}?status=all&driving=1&camera=-121.419659,47.428397,14,0,0`);
+    const canvas = page.getByTestId('ski-status-map').locator('canvas');
+    await expect(canvas).toBeVisible();
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(requests).toBe(0);
+    await expect(async () => {
+        await canvas.hover();
+        await expect(canvas).toHaveCSS('cursor', 'pointer', { timeout: 500 });
+    }).toPass({ timeout: 8_000 });
+    const preview = page.getByRole('tooltip').filter({ hasText: name });
+    await expect(preview.getByRole('img', { name })).toBeVisible();
+    await expect(preview).toContainText('Camera image provided by WSDOT');
+    await expect(preview).toContainText('Facing northeast');
+    await preview.getByRole('img').hover();
+    await page.waitForTimeout(250);
+    await expect(preview).toBeVisible();
+    await canvas.hover({ position: { x: 80, y: 120 } });
+    await expect(preview).toBeHidden();
+    await canvas.click();
+    const card = page.getByRole('dialog', { name });
+    await expect(card.getByRole('img', { name })).toBeVisible();
+    await expect(card.getByRole('link', { name: 'View on WSDOT' })).toHaveAttribute('href', source);
+    await expect(card).toContainText('Facing northeast');
+    await expect(card.getByRole('button', { name: 'Close driving information' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(card).toBeHidden();
+});
+
+test('shows a White Pass road camera without advertising live approach reports', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    const checkedAt = new Date(Date.now() - 60_000).toISOString();
+    const source = 'https://images.wsdot.wa.gov/sc/012vc15095.jpg';
+    const snapshot = JSON.stringify({ version: 1, provider: 'wsdot', checkedAt, entries: [{
+        id: '9464', road: 'US 12', name: 'White Pass Summit', point: [-121.391, 46.639], source, view: 'east',
+    }] });
+    const file = `cameras-${createHash('sha256').update(snapshot).digest('hex')}.json`;
+    const headers = { 'access-control-allow-origin': '*' };
+    await page.route('**/ski-status/driving/manifest.json', route => route.fulfill({ headers, json: {
+        version: 1, updatedAt: checkedAt, providers: { wsdot: {
+            reports: { status: 'unconfigured' }, cameras: { file, status: 'available' },
+        } },
+    } }));
+    await page.route(`**/ski-status/driving/${file}`, route => route.fulfill({ headers, contentType: 'application/json', body: snapshot }));
+    await page.goto(`${path}?view=results&status=all&area=white-pass-ski-area`);
+    const details = resort(page, 'White Pass Ski Area');
+    await details.getByRole('button', { name: 'Getting there' }).click();
+    await expect(details.getByText('No live road reports for this approach.')).toBeVisible();
+    await details.getByText('Road cameras (1)', { exact: true }).click();
+    await expect(details.getByText('US 12 · Facing east')).toBeVisible();
+    await expect(details.getByRole('button', { name: 'Show image' })).toBeVisible();
+    await expect(details.getByRole('link', { name: 'View on WSDOT' })).toHaveAttribute('href', source);
 });
 
 test('requests a DriveBC camera image only when a user opens it', async ({ page }) => {

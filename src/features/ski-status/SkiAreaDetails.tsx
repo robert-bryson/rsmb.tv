@@ -7,7 +7,8 @@ import { passNames, passSeason, type SkiArea } from './catalog';
 import { formatSkiDisplayStat, snowEvidence, tripForecastSummary } from './conditionEvidence';
 import { areaForecast, dailyStatus, isFreshReport, localReportTime, reportAgeHours, reportAgeLabel, skiDayStatus, statusLabels, terrainStatusText, type BaseForecast, type Conditions, type ResortReport } from './conditions';
 import { localSkiDate, tomorrowSkiDate } from './localSkiDate';
-import { accessLabels, evaluatePass, passTerms, type PassProduct } from './passRules';
+import type { MarkerFacts } from './markerFacts';
+import { accessLabels, evaluatePass, hasPassFamily, passTerms, type PassProduct } from './passRules';
 import { skiResortIconCandidates } from './resortDetailsData';
 import { SkiIconButton } from './SkiIcon';
 import { SkiLocation } from './SkiLocation';
@@ -19,6 +20,14 @@ import { SkiLiftSummary, SkiStatusLabel } from './SkiStatusLabel';
 import type { SkiArchiveResort } from './useSkiArchive';
 
 const SkiVisitorInformation = lazy(() => import('./SkiVisitorInformation'));
+const SkiResortCameras = lazy(() => import('./SkiResortCameras'));
+
+export function ResortCameraControl({ area, compact }: { area: SkiArea; compact?: boolean }) {
+    return <ErrorBoundary fallback={null}><Suspense fallback={null}>
+        <SkiResortCameras key={area.id} area={area} compact={compact} />
+    </Suspense></ErrorBoundary>;
+}
+
 const linkClass = 'inline-flex min-h-11 items-center text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-100';
 const passAccessNotes = { included: '', discount: ' (discount only)', listed: ' (lift access unconfirmed)' };
 const detailColumns = mountainColumns.slice(2);
@@ -70,11 +79,13 @@ function detailSourceLinks(area: SkiArea) {
 }
 
 interface Props {
+    facts?: MarkerFacts;
     area: SkiArea;
     units: SkiUnits;
     sectionRef?: Ref<HTMLElement>;
     onClose: () => void;
     onShowTerrain?: () => void;
+    onExplore3d?: () => void;
     terrainMapped?: boolean;
     onZoomLocation?: (place: string) => void;
     conditions?: Conditions;
@@ -275,7 +286,7 @@ function TomorrowForecast({ date, base, summit, report, now, units, forecastPend
     </>;
 }
 
-export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain, terrainMapped = true, onZoomLocation, conditions, archive, product, skiDate,
+export function SkiAreaDetails({ facts, area, units, sectionRef, onClose, onShowTerrain, onExplore3d, terrainMapped = true, onZoomLocation, conditions, archive, product, skiDate,
     homeAreaId, driving, forecastPending, onShowDriving, comparisonControl, tripDate }: Props) {
     const stats = detailColumns.flatMap(({ key, label }) => {
         const value = formatSkiStat(area, key, units);
@@ -296,7 +307,8 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
     const today = area.location.timeZone && conditions ? localSkiDate(now, area.location.timeZone) : undefined;
     const tomorrow = area.location.timeZone && conditions ? tomorrowSkiDate(now, area.location.timeZone) : undefined;
     const opening = formatSkiStat(area, 'opensOn', units, conditions);
-    const access = product && conditions && evaluatePass(product, area, conditions.now, skiDate, homeAreaId);
+    const access = product && conditions && hasPassFamily(area, product)
+        ? evaluatePass(product, area, conditions.now, skiDate, homeAreaId) : undefined;
     const rule = access?.rule;
     const links = detailSourceLinks(area);
     const officialConditions = links.find(({ url }) => url === (area.reportUrl ?? area.website));
@@ -313,20 +325,28 @@ export function SkiAreaDetails({ area, units, sectionRef, onClose, onShowTerrain
             <SkiIconButton className="ski-quiet-button" icon="close" label="Close details" onClick={onClose} />
         </div>
         <section aria-label="Conditions summary" className="ski-detail-section">
-            {tripDate && conditions && <p className="ski-trip-summary">{tripForecastSummary(area, tripDate, units, conditions)}</p>}
+            {facts?.metric && <p className="ski-trip-summary">{facts.metric.label} · {facts.metric.value}</p>}
+            {facts?.pass && <p className="ski-trip-summary">Pass access · {facts.pass.label}</p>}
+            {product && access && <p className="ski-trip-summary">
+                <a href="#ski-details-pass-product" className="ski-status-link">{product.name} access</a> · {accessLabels[access.status]}
+                {access.date && <> · <time dateTime={access.date}>{access.date}</time></>}
+            </p>}
+            {facts?.forecast ? <p className="ski-trip-summary">{facts.forecast}</p> :
+                tripDate && conditions && <p className="ski-trip-summary">{tripForecastSummary(area, tripDate, units, conditions)}</p>}
             <h3 className="ski-detail-title">Today</h3>
             <div className="ski-today-status">
                 <SkiStatusLabel area={area} status={status} report={report} now={now} />
                 {officialConditions && <a className={linkClass} href={officialConditions.url}>{officialConditions.label}</a>}
             </div>
             <div className="ski-today-actions">
+                <ResortCameraControl area={area} />
                 {onShowDriving && <button type="button" className="ski-control" aria-controls="ski-driving-access" onClick={onShowDriving}>Getting there</button>}
                 {onShowTerrain && <button type="button" className="ski-control" aria-controls="ski-results-map"
                     onClick={onShowTerrain}>{terrainMapped ? 'Show runs and lifts' : 'Show mountain view'}</button>}
+                {onExplore3d && area.skiing !== 'indoor' && <button type="button" className="ski-control"
+                    aria-controls="ski-results-map" onClick={onExplore3d}>Explore 3D</button>}
                 {comparisonControl}
             </div>
-            {product && access && <p><a href="#ski-details-pass-product" className="ski-status-link">{product.name} access</a> · {accessLabels[access.status]}
-                {access.date && <> · <time dateTime={access.date}>{access.date}</time></>}</p>}
             {opening && <p>Planned opening <time dateTime={opening}>{opening}</time></p>}
             {report && <div>
                 {ageLabel === 'stale' && <h4 className="ski-detail-title">Last reported conditions</h4>}

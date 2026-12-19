@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "rusutsu-resort-0-p1": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf#page=1",
+    "rusutsu-resort-0-p2": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf#page=2"
+  },
+  "sourceLabels": {
+    "rusutsu-resort-0-p1": "Undated map · p. 1",
+    "rusutsu-resort-0-p2": "Undated map · p. 2"
+  },
+  "places": [
+    {
+      "name": "The Vale Rusutsu",
+      "kind": "Lodging",
+      "osm": "node/11450796828",
+      "sheet": "rusutsu-resort-0-p1",
+      "point": [
+        140.9019445,
+        42.7536261
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Westin Rusutsu Resort",
+      "kind": "Lodging",
+      "osm": "way/266220026",
+      "sheet": "rusutsu-resort-0-p2",
+      "point": [
+        140.9052947,
+        42.7476294
+      ],
+      "precision": "site"
+    }
+  ]
+}

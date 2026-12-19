@@ -116,13 +116,15 @@ describe('driving feed loading', () => {
         const previous = { manifest: { version: 1, updatedAt: checkedAt, providers: {} } as const, providers: {} };
         serve({ ...previous.manifest, updatedAt: '2026-11-22T11:59:00.000Z' });
         await expect(loadDrivingFeed(previous, ['drivebc'], signal)).rejects.toThrow(/older/);
+        serve({ ...previous.manifest, bigWhiteFrames: { village: '773' } });
+        await expect(loadDrivingFeed(previous, [], signal)).rejects.toThrow(/older/);
         serve({ ...previous.manifest, providers: { drivebc: { reports: disabled, cameras: disabled } } });
         await expect(loadDrivingFeed(previous, ['drivebc'], signal)).rejects.toThrow(/older/);
         serve({ ...previous.manifest, providers: { drivebc: { reports: { status: 'available' }, cameras: disabled } } });
         await expect(loadDrivingFeed(previous, ['drivebc'], signal)).rejects.toThrow(/snapshot file/);
         serve({ ...previous.manifest, providers: { drivebc: { reports: snapshot('cameras', []).ref, cameras: disabled } } });
         await expect(loadDrivingFeed(previous, ['drivebc'], signal)).rejects.toThrow();
-        expect(fetcher).toHaveBeenCalledTimes(4);
+        expect(fetcher).toHaveBeenCalledTimes(5);
     });
 
     it('propagates cancellation during a snapshot request', async () => {

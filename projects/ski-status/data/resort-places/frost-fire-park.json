@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.frostfirepark.org/howatt-hangar"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Frost Fire Park Lodge",
+      "kind": "Lodges",
+      "osm": "way/656372486",
+      "sheet": "lodges0",
+      "point": [
+        -98.068687,
+        48.91199
+      ],
+      "precision": "building"
+    }
+  ]
+}

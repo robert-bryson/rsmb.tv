@@ -1,0 +1,27 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "destination-owls-head-base1-p1": "https://owlshead.com/wp-content/uploads/2026/12/Carte-hiver2027_OH_v13-scaled.png"
+  },
+  "sourceLabels": {
+    "destination-owls-head-base1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "MTN Haus",
+      "kind": "Lodges",
+      "osm": "way/104829604",
+      "sheet": "destination-owls-head-base1-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -72.298025,
+        45.074109
+      ],
+      "precision": "site"
+    }
+  ]
+}

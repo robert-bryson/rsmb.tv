@@ -1,0 +1,884 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "whistler-blackcomb-2-p1": "https://www.whistlerblackcomb.com/-/aemasset/sitecore/whistler-blackcomb/maps/winter-2024-2025/20241120_WB_winter-base_map_001.pdf#page=1",
+    "whistler-blackcomb-0-p2": "https://www.whistlerblackcomb.com/-/aemasset/digital-experience-assets-library/destination-resorts/whistler-blackcomb/mountain-operations/winter-2026-2027/20261123_WB_winter-trail_map_001.pdf#page=2",
+    "whistler-blackcomb-2-p2": "https://www.whistlerblackcomb.com/-/aemasset/sitecore/whistler-blackcomb/maps/winter-2024-2025/20241120_WB_winter-base_map_001.pdf#page=2",
+    "whistler-blackcomb-0-p1": "https://www.whistlerblackcomb.com/-/aemasset/digital-experience-assets-library/destination-resorts/whistler-blackcomb/mountain-operations/winter-2026-2027/20261123_WB_winter-trail_map_001.pdf#page=1"
+  },
+  "sourceLabels": {
+    "whistler-blackcomb-2-p1": "2024/25 map · p. 1",
+    "whistler-blackcomb-0-p2": "2026/27 map · p. 2",
+    "whistler-blackcomb-2-p2": "2024/25 map · p. 2",
+    "whistler-blackcomb-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Whistler Village Gondola",
+      "kind": "Access",
+      "osm": "way/50677442",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.95453,
+        50.112753
+      ],
+      "precision": "building",
+      "food": [
+        "Garibaldi Lift Company"
+      ],
+      "tenantSheets": {
+        "Garibaldi Lift Company": "whistler-blackcomb-0-p2",
+        "Whistler Guest Services": "whistler-blackcomb-0-p2"
+      },
+      "services": [
+        "Whistler Guest Services"
+      ]
+    },
+    {
+      "name": "Chic Pea",
+      "kind": "Dining",
+      "osm": "way/50906787",
+      "sheet": "whistler-blackcomb-0-p2",
+      "point": [
+        -122.9504473,
+        50.0769772
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Crystal Hut",
+      "kind": "Dining",
+      "osm": "way/90784468",
+      "sheet": "whistler-blackcomb-0-p2",
+      "point": [
+        -122.8923408,
+        50.1074809
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Dusty’s Bar & BBQ",
+      "kind": "Dining",
+      "osm": "node/1644358907",
+      "sheet": "whistler-blackcomb-0-p2",
+      "point": [
+        -122.9890365,
+        50.0942146
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Horstman Hut",
+      "kind": "Dining",
+      "osm": "way/173161228",
+      "sheet": "whistler-blackcomb-0-p2",
+      "point": [
+        -122.8843872,
+        50.0918519
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Merlin’s",
+      "kind": "Dining",
+      "osm": "node/1599206135",
+      "sheet": "whistler-blackcomb-2-p2",
+      "point": [
+        -122.9483868,
+        50.1156239
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Glacier Creek Lodge",
+      "kind": "Lodges",
+      "osm": "way/50680614",
+      "sheet": "whistler-blackcomb-0-p2",
+      "point": [
+        -122.9003354,
+        50.1072151
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Roundhouse Lodge",
+      "kind": "Lodges",
+      "osm": "way/50909775",
+      "sheet": "whistler-blackcomb-0-p1",
+      "point": [
+        -122.9466119,
+        50.069741
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Adara Hotel",
+      "kind": "Lodging",
+      "osm": "way/146694525",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9567365,
+        50.1142452
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Carleton Lodge",
+      "kind": "Lodging",
+      "osm": "node/6688475080",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.954462,
+        50.1135197
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Fairmont Chateau Whistler",
+      "kind": "Lodging",
+      "osm": "way/295166836",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.94504,
+        50.1172569
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "First Tracks Lodge",
+      "kind": "Lodging",
+      "osm": "node/7902080012",
+      "sheet": "whistler-blackcomb-2-p2",
+      "point": [
+        -122.9894766,
+        50.0932854
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Glacier Lodge",
+      "kind": "Lodging",
+      "osm": "way/50903824",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9469621,
+        50.1171312
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Greystone Lodge",
+      "kind": "Lodging",
+      "osm": "way/50903844",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.943798,
+        50.115873
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Horstman House",
+      "kind": "Lodging",
+      "osm": "way/176511817",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9363574,
+        50.1210698
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lake Placid Lodge",
+      "kind": "Lodging",
+      "osm": "way/151613605",
+      "sheet": "whistler-blackcomb-2-p2",
+      "point": [
+        -122.9906588,
+        50.0937621
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Le Chamois",
+      "kind": "Lodging",
+      "osm": "way/173950353",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.948206,
+        50.116515
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lost Lake Lodge",
+      "kind": "Lodging",
+      "osm": "way/405950981",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9349532,
+        50.1224872
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Mountainside Lodge",
+      "kind": "Lodging",
+      "osm": "way/50677437",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9537848,
+        50.1144601
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pan Pacific Whistler Mountainside",
+      "kind": "Lodging",
+      "osm": "way/147438097",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9533204,
+        50.113879
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pan Pacific Whistler Village Centre",
+      "kind": "Lodging",
+      "osm": "way/682492536",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9542437,
+        50.1158636
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pangea Pod Hotel",
+      "kind": "Lodging",
+      "osm": "node/5907280856",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.955731,
+        50.11433
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Summit Lodge Boutique Hotel",
+      "kind": "Lodging",
+      "osm": "way/147396411",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9568242,
+        50.1183881
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sundial Boutique Hotel",
+      "kind": "Lodging",
+      "osm": "node/7901808970",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9541636,
+        50.1139759
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Marquise",
+      "kind": "Lodging",
+      "osm": "way/87525771",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9432458,
+        50.1170185
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Westin Resort & Spa Whistler",
+      "kind": "Lodging",
+      "osm": "way/295186549",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9558031,
+        50.1119804
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Whistler Village Inn & Suites",
+      "kind": "Lodging",
+      "osm": "way/146782939",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9539123,
+        50.1149438
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Woodrun Lodge",
+      "kind": "Lodging",
+      "osm": "way/50903848",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.943832,
+        50.1150821
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lot 1",
+      "kind": "Parking",
+      "osm": "way/24685159",
+      "sheet": "whistler-blackcomb-2-p1",
+      "outline": [
+        [
+          -122.9526234,
+          50.1146031
+        ],
+        [
+          -122.9524976,
+          50.1150884
+        ],
+        [
+          -122.9523638,
+          50.115081
+        ],
+        [
+          -122.9523506,
+          50.1151192
+        ],
+        [
+          -122.9522642,
+          50.1151214
+        ],
+        [
+          -122.9517243,
+          50.1151351
+        ],
+        [
+          -122.9517263,
+          50.1150577
+        ],
+        [
+          -122.9516222,
+          50.1150588
+        ],
+        [
+          -122.951652,
+          50.1147199
+        ],
+        [
+          -122.9516435,
+          50.1144419
+        ],
+        [
+          -122.9516298,
+          50.1139948
+        ],
+        [
+          -122.951775,
+          50.113909
+        ],
+        [
+          -122.951903,
+          50.1138874
+        ],
+        [
+          -122.9520698,
+          50.1139669
+        ],
+        [
+          -122.9526234,
+          50.1146031
+        ]
+      ],
+      "point": [
+        -122.9520946,
+        50.1145113
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Lot 2",
+      "kind": "Parking",
+      "osm": "way/89147097",
+      "sheet": "whistler-blackcomb-2-p1",
+      "outline": [
+        [
+          -122.9531534,
+          50.116312
+        ],
+        [
+          -122.9531095,
+          50.1160949
+        ],
+        [
+          -122.9529806,
+          50.1154295
+        ],
+        [
+          -122.9528226,
+          50.1153651
+        ],
+        [
+          -122.9526884,
+          50.1153541
+        ],
+        [
+          -122.9522902,
+          50.115409
+        ],
+        [
+          -122.9518673,
+          50.1154259
+        ],
+        [
+          -122.9518875,
+          50.1156517
+        ],
+        [
+          -122.9518344,
+          50.115766
+        ],
+        [
+          -122.9518059,
+          50.1158576
+        ],
+        [
+          -122.9517278,
+          50.1160493
+        ],
+        [
+          -122.9516881,
+          50.1161554
+        ],
+        [
+          -122.9517388,
+          50.11622
+        ],
+        [
+          -122.9518217,
+          50.1162521
+        ],
+        [
+          -122.9519743,
+          50.1162552
+        ],
+        [
+          -122.9523459,
+          50.1162455
+        ],
+        [
+          -122.9523851,
+          50.1162683
+        ],
+        [
+          -122.9524387,
+          50.1162645
+        ],
+        [
+          -122.9528789,
+          50.1162346
+        ],
+        [
+          -122.9528925,
+          50.1163378
+        ],
+        [
+          -122.9531534,
+          50.116312
+        ]
+      ],
+      "point": [
+        -122.9524354,
+        50.1158459
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Lot 3",
+      "kind": "Parking",
+      "osm": "way/295037280",
+      "sheet": "whistler-blackcomb-2-p1",
+      "outline": [
+        [
+          -122.9528925,
+          50.1163378
+        ],
+        [
+          -122.9528399,
+          50.1163655
+        ],
+        [
+          -122.952465,
+          50.116399
+        ],
+        [
+          -122.9523722,
+          50.1164296
+        ],
+        [
+          -122.9516883,
+          50.1164751
+        ],
+        [
+          -122.9516389,
+          50.1164823
+        ],
+        [
+          -122.9515854,
+          50.1166525
+        ],
+        [
+          -122.9515281,
+          50.1167668
+        ],
+        [
+          -122.9515451,
+          50.1167969
+        ],
+        [
+          -122.9515638,
+          50.1168177
+        ],
+        [
+          -122.9516476,
+          50.1168318
+        ],
+        [
+          -122.9518625,
+          50.1168495
+        ],
+        [
+          -122.9518851,
+          50.1169674
+        ],
+        [
+          -122.9517851,
+          50.1169715
+        ],
+        [
+          -122.951727,
+          50.1174225
+        ],
+        [
+          -122.9517109,
+          50.1175631
+        ],
+        [
+          -122.9517561,
+          50.1176334
+        ],
+        [
+          -122.9518141,
+          50.1176417
+        ],
+        [
+          -122.9518819,
+          50.1176293
+        ],
+        [
+          -122.9520373,
+          50.1176245
+        ],
+        [
+          -122.9521611,
+          50.1175967
+        ],
+        [
+          -122.9522546,
+          50.1175895
+        ],
+        [
+          -122.9522795,
+          50.1175436
+        ],
+        [
+          -122.952293,
+          50.1175179
+        ],
+        [
+          -122.9523361,
+          50.1175125
+        ],
+        [
+          -122.9523573,
+          50.1174225
+        ],
+        [
+          -122.9525608,
+          50.1174055
+        ],
+        [
+          -122.9526288,
+          50.1173985
+        ],
+        [
+          -122.9526888,
+          50.1174341
+        ],
+        [
+          -122.9532195,
+          50.117384
+        ],
+        [
+          -122.9532512,
+          50.1173746
+        ],
+        [
+          -122.9533482,
+          50.1173115
+        ],
+        [
+          -122.9533625,
+          50.1172859
+        ],
+        [
+          -122.9533095,
+          50.1169953
+        ],
+        [
+          -122.9532508,
+          50.1168098
+        ],
+        [
+          -122.95317,
+          50.1164026
+        ],
+        [
+          -122.9531534,
+          50.116312
+        ],
+        [
+          -122.9528925,
+          50.1163378
+        ]
+      ],
+      "point": [
+        -122.952544,
+        50.1169769
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Lot 4",
+      "kind": "Parking",
+      "osm": "way/89782061",
+      "sheet": "whistler-blackcomb-2-p1",
+      "outline": [
+        [
+          -122.9538645,
+          50.1200664
+        ],
+        [
+          -122.9537674,
+          50.1195753
+        ],
+        [
+          -122.9537407,
+          50.1194857
+        ],
+        [
+          -122.953742,
+          50.1194571
+        ],
+        [
+          -122.9537551,
+          50.1194361
+        ],
+        [
+          -122.9537655,
+          50.1194145
+        ],
+        [
+          -122.9536462,
+          50.1187256
+        ],
+        [
+          -122.9534904,
+          50.1187351
+        ],
+        [
+          -122.9532669,
+          50.1187209
+        ],
+        [
+          -122.9531069,
+          50.1187307
+        ],
+        [
+          -122.9526852,
+          50.118765
+        ],
+        [
+          -122.952478,
+          50.1187897
+        ],
+        [
+          -122.9521798,
+          50.1188196
+        ],
+        [
+          -122.9519435,
+          50.118836
+        ],
+        [
+          -122.9520889,
+          50.1197722
+        ],
+        [
+          -122.952393,
+          50.1197508
+        ],
+        [
+          -122.9524802,
+          50.1202528
+        ],
+        [
+          -122.9526104,
+          50.1202389
+        ],
+        [
+          -122.9526347,
+          50.1203082
+        ],
+        [
+          -122.9530808,
+          50.1202267
+        ],
+        [
+          -122.953392,
+          50.1201907
+        ],
+        [
+          -122.9538757,
+          50.1201187
+        ],
+        [
+          -122.9538645,
+          50.1200664
+        ]
+      ],
+      "point": [
+        -122.9528991,
+        50.1195145
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Lot 5",
+      "kind": "Parking",
+      "osm": "way/24685162",
+      "sheet": "whistler-blackcomb-2-p1",
+      "outline": [
+        [
+          -122.9505153,
+          50.1196271
+        ],
+        [
+          -122.9501279,
+          50.1196219
+        ],
+        [
+          -122.9500071,
+          50.1195859
+        ],
+        [
+          -122.9500295,
+          50.1192083
+        ],
+        [
+          -122.9505599,
+          50.1189392
+        ],
+        [
+          -122.9510215,
+          50.1189384
+        ],
+        [
+          -122.9510274,
+          50.1190143
+        ],
+        [
+          -122.9512469,
+          50.1190148
+        ],
+        [
+          -122.9512564,
+          50.119225
+        ],
+        [
+          -122.9515798,
+          50.1192231
+        ],
+        [
+          -122.9515874,
+          50.1194623
+        ],
+        [
+          -122.951593,
+          50.119628
+        ],
+        [
+          -122.9506766,
+          50.1196225
+        ],
+        [
+          -122.9505153,
+          50.1196271
+        ]
+      ],
+      "point": [
+        -122.9508034,
+        50.1192832
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Audain Art Museum",
+      "kind": "Services",
+      "osm": "way/499207972",
+      "sheet": "whistler-blackcomb-2-p1",
+      "point": [
+        -122.9527985,
+        50.1181787
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Creekside Market",
+      "kind": "Services",
+      "osm": "node/1644358905",
+      "sheet": "whistler-blackcomb-2-p2",
+      "point": [
+        -122.9914511,
+        50.0948927
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Squamish Lil'wat Cultural Centre",
+      "kind": "Services",
+      "osm": "way/176513677",
+      "sheet": "whistler-blackcomb-0-p1",
+      "point": [
+        -122.9474369,
+        50.1187787
+      ],
+      "precision": "building",
+      "food": [
+        "Thunderbird Cafe"
+      ]
+    }
+  ]
+}

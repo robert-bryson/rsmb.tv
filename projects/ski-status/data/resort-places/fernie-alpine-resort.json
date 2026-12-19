@@ -1,0 +1,107 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "1": "https://skifernie.com/wp-content/uploads/2023/10/Fernie-Base-Area-Map_Working-File-22-01.jpg"
+  },
+  "places": [
+    {
+      "name": "Griz Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/171808650",
+      "sheet": "1",
+      "point": [
+        -115.086708,
+        49.463188
+      ],
+      "precision": "building",
+      "food": [
+        "Griz Bar"
+      ],
+      "services": [
+        "Lockers",
+        "Washrooms"
+      ]
+    },
+    {
+      "name": "Lost Boys Café",
+      "kind": "Dining",
+      "osm": "way/222375350",
+      "sheet": "1",
+      "point": [
+        -115.0999057,
+        49.4402381
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Cornerstone Lodge",
+      "kind": "Lodging",
+      "osm": "way/171808625",
+      "sheet": "1",
+      "point": [
+        -115.0874529,
+        49.4633908
+      ],
+      "precision": "building",
+      "food": [
+        "Legends Mountain Eatery",
+        "Slopeside Coffee and Deli"
+      ],
+      "services": [
+        "Griz Kids Centre"
+      ]
+    },
+    {
+      "name": "Lizard Creek Lodge",
+      "kind": "Lodging",
+      "osm": "way/171808634",
+      "sheet": "1",
+      "point": [
+        -115.0862941,
+        49.4654212
+      ],
+      "precision": "building",
+      "food": [
+        "Cirque",
+        "Ice Bar"
+      ]
+    },
+    {
+      "name": "Snow Creek Lodge",
+      "kind": "Lodging",
+      "osm": "node/9247084050",
+      "sheet": "1",
+      "point": [
+        -115.0887582,
+        49.4646116
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Griz Inn",
+      "kind": "Lodging",
+      "osm": "way/171829412",
+      "sheet": "1",
+      "point": [
+        -115.0855717,
+        49.4640088
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Pantry Grocery & Liquor",
+      "kind": "Services",
+      "osm": "way/171808715",
+      "sheet": "1",
+      "point": [
+        -115.0850509,
+        49.4627811
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "beaver-creek-resort-0-p1": "https://www.beavercreek.com/-/aemasset/digital-experience-assets-library/destination-resorts/beaver-creek/mountain-operations/winter-2026-2027/20261110_BC_winter-trail_map_001.pdf",
+    "beaver-creek-resort-1-p1": "https://www.beavercreek.com/-/aemasset/digital-experience-assets-library/destination-resorts/beaver-creek/ski-ride-school/winter-2026-2027/20261109_BC_ski-ride-school_map_001.pdf"
+  },
+  "sourceLabels": {
+    "beaver-creek-resort-0-p1": "2026/27 map · p. 1",
+    "beaver-creek-resort-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Allie's Cabin",
+      "kind": "Dining",
+      "osm": "way/238608963",
+      "sheet": "beaver-creek-resort-0-p1",
+      "point": [
+        -106.5079584,
+        39.5993805
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Beano's Cabin",
+      "kind": "Dining",
+      "osm": "way/238572975",
+      "sheet": "beaver-creek-resort-0-p1",
+      "point": [
+        -106.5305114,
+        39.5816154
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Spruce Saddle Lodge",
+      "kind": "Lodges",
+      "osm": "way/37378015",
+      "sheet": "beaver-creek-resort-0-p1",
+      "point": [
+        -106.5089707,
+        39.5835721
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Elk Lot",
+      "kind": "Parking",
+      "osm": "way/198994138",
+      "sheet": "beaver-creek-resort-1-p1",
+      "outline": [
+        [
+          -106.528091,
+          39.63303
+        ],
+        [
+          -106.5281203,
+          39.6329992
+        ],
+        [
+          -106.5281549,
+          39.6329627
+        ],
+        [
+          -106.5280215,
+          39.6328228
+        ],
+        [
+          -106.5275638,
+          39.6325207
+        ],
+        [
+          -106.5274614,
+          39.6323147
+        ],
+        [
+          -106.5267667,
+          39.6318537
+        ],
+        [
+          -106.5265617,
+          39.6316675
+        ],
+        [
+          -106.5264145,
+          39.6313973
+        ],
+        [
+          -106.526118,
+          39.6311519
+        ],
+        [
+          -106.5250128,
+          39.6307111
+        ],
+        [
+          -106.5249764,
+          39.6307624
+        ],
+        [
+          -106.5249272,
+          39.6307648
+        ],
+        [
+          -106.5248226,
+          39.630937
+        ],
+        [
+          -106.5248131,
+          39.6312789
+        ],
+        [
+          -106.5248416,
+          39.6313412
+        ],
+        [
+          -106.5249193,
+          39.6313961
+        ],
+        [
+          -106.5262099,
+          39.6318834
+        ],
+        [
+          -106.5264478,
+          39.6320384
+        ],
+        [
+          -106.5264969,
+          39.6320897
+        ],
+        [
+          -106.5264795,
+          39.6321386
+        ],
+        [
+          -106.5277035,
+          39.6329018
+        ],
+        [
+          -106.527935,
+          39.6329921
+        ],
+        [
+          -106.528091,
+          39.63303
+        ]
+      ],
+      "point": [
+        -106.5264841,
+        39.6318706
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Candy Cabin",
+      "kind": "Services",
+      "osm": "way/1353204499",
+      "sheet": "beaver-creek-resort-0-p1",
+      "point": [
+        -106.5404434,
+        39.5945371
+      ],
+      "precision": "building"
+    }
+  ]
+}

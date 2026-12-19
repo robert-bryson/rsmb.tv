@@ -1,0 +1,251 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "0": "https://www.dolomitisuperski.com/dam/jcr%3Ab8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "guide": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/smgpoi7ccc23da458842c7915eb8615f783f22"
+  },
+  "places": [
+    {
+      "name": "Rifugio Emilio Comici",
+      "kind": "Dining",
+      "osm": "way/41964731",
+      "sheet": "0",
+      "point": [
+        11.7480643,
+        46.5286618
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tirler Alm",
+      "kind": "Dining",
+      "osm": "way/41947852",
+      "sheet": "0",
+      "point": [
+        11.6669639,
+        46.5206455
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sanon",
+      "kind": "Dining",
+      "osm": "way/41877347",
+      "sheet": "0",
+      "point": [
+        11.655017,
+        46.5476762
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Odles",
+      "kind": "Dining",
+      "osm": "way/29751171",
+      "sheet": "0",
+      "point": [
+        11.7456164,
+        46.5858015
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Baita Sofie",
+      "kind": "Dining",
+      "osm": "way/84867557",
+      "sheet": "0",
+      "point": [
+        11.7271316,
+        46.5977155
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Baita Troier",
+      "kind": "Dining",
+      "osm": "way/41950772",
+      "sheet": "0",
+      "point": [
+        11.7395411,
+        46.5980311
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Baita Fermeda",
+      "kind": "Dining",
+      "osm": "way/127051060",
+      "sheet": "0",
+      "point": [
+        11.7368118,
+        46.5911044
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Piz Sella",
+      "kind": "Dining",
+      "osm": "way/1231665960",
+      "sheet": "0",
+      "point": [
+        11.750905,
+        46.531886
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Piz Seteur",
+      "kind": "Dining",
+      "osm": "node/11952338555",
+      "sheet": "0",
+      "point": [
+        11.7631267,
+        46.5262191
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Zallinger",
+      "kind": "Dining",
+      "osm": "way/97942516",
+      "sheet": "0",
+      "point": [
+        11.6878191,
+        46.5111544
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rifugio Resciesa",
+      "kind": "Dining",
+      "osm": "way/41875349",
+      "sheet": "0",
+      "point": [
+        11.6621492,
+        46.6004462
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Utia Seceda",
+      "kind": "Dining",
+      "osm": "node/9679415726",
+      "sheet": "0",
+      "point": [
+        11.724484,
+        46.598015
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Seiser Alm gondola valley station",
+      "kind": "Access",
+      "osm": "node/102561253",
+      "sheet": "0",
+      "point": [
+        11.5637402,
+        46.540206
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Mont Sëuc valley station",
+      "kind": "Access",
+      "osm": "node/411679826",
+      "sheet": "0",
+      "point": [
+        11.6712802,
+        46.5728649
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Ortisei–Seceda lift base",
+      "kind": "Access",
+      "osm": "node/1638308249",
+      "sheet": "0",
+      "point": [
+        11.6750721,
+        46.5764208
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Monte Pana chairlift parking",
+      "kind": "Parking",
+      "osm": "way/255994129",
+      "sheet": "guide",
+      "outline": [
+        [
+          11.7238693,
+          46.556686
+        ],
+        [
+          11.7239979,
+          46.5566668
+        ],
+        [
+          11.7241881,
+          46.5566214
+        ],
+        [
+          11.7245567,
+          46.5564869
+        ],
+        [
+          11.7245404,
+          46.5563777
+        ],
+        [
+          11.7246323,
+          46.5563013
+        ],
+        [
+          11.7246721,
+          46.5562497
+        ],
+        [
+          11.72465,
+          46.5562102
+        ],
+        [
+          11.7245749,
+          46.5561889
+        ],
+        [
+          11.7244202,
+          46.556277
+        ],
+        [
+          11.7242435,
+          46.5563256
+        ],
+        [
+          11.7240933,
+          46.5563955
+        ],
+        [
+          11.723921,
+          46.5565048
+        ],
+        [
+          11.7238503,
+          46.5565717
+        ],
+        [
+          11.7238693,
+          46.556686
+        ]
+      ],
+      "point": [
+        11.7242882,
+        46.5564375
+      ],
+      "precision": "lot"
+    }
+  ]
+}

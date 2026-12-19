@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.sugarloaf.com/mountain-info",
+    "sugarloaf-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/dfcf8f514a7b5fd6c62814f5939fd7b6ea9d24c1.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "sugarloaf-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Sugarloaf Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/372416479",
+      "sheet": "lodges0",
+      "point": [
+        -70.307754,
+        45.05369
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sugarloaf Inn",
+      "kind": "Lodging",
+      "osm": "way/828223741",
+      "sheet": "sugarloaf-0-p1",
+      "point": [
+        -70.3075859,
+        45.0571035
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sugarloaf Mountain Hotel",
+      "kind": "Lodging",
+      "osm": "way/372416481",
+      "sheet": "sugarloaf-0-p1",
+      "point": [
+        -70.3085034,
+        45.054299
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "grand-targhee-resort-3-p1": "https://www.grandtarghee.com/sites/default/files/2025-12/Download%20Base%20Area%20Map%20.pdf",
+    "grand-targhee-resort-0-p1": "https://www.grandtarghee.com/sites/default/files/2026-10/GRAND%20TARGHEE-01.1%2009242026forWEB_0.pdf"
+  },
+  "sourceLabels": {
+    "grand-targhee-resort-3-p1": "Undated map · p. 1",
+    "grand-targhee-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Snorkels Cafe",
+      "kind": "Dining",
+      "osm": "node/13648731393",
+      "sheet": "grand-targhee-resort-3-p1",
+      "point": [
+        -110.9576541,
+        43.7886583
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Rendezvous Lodge",
+      "kind": "Lodges",
+      "osm": "way/508537221",
+      "sheet": "grand-targhee-resort-3-p1",
+      "point": [
+        -110.957858,
+        43.788874
+      ],
+      "precision": "building",
+      "food": [
+        "Powder Cache",
+        "Wild Bill's Grill"
+      ],
+      "tenantSheets": {
+        "Powder Cache": "grand-targhee-resort-0-p1"
+      }
+    },
+    {
+      "name": "Targhee Lodge",
+      "kind": "Lodging",
+      "osm": "way/508537227",
+      "sheet": "grand-targhee-resort-3-p1",
+      "point": [
+        -110.9581864,
+        43.7884909
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Teewinot Lodge",
+      "kind": "Lodging",
+      "osm": "way/508537225",
+      "sheet": "grand-targhee-resort-3-p1",
+      "point": [
+        -110.9581199,
+        43.7877657
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Habitat Dirt + Snow",
+      "kind": "Services",
+      "osm": "node/14250266143",
+      "sheet": "grand-targhee-resort-3-p1",
+      "point": [
+        -110.95783,
+        43.7885
+      ],
+      "precision": "point"
+    }
+  ]
+}

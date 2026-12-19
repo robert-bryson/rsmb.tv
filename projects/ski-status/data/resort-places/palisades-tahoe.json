@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "palisades-tahoe-0-p1": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139"
+  },
+  "sourceLabels": {
+    "palisades-tahoe-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "High Camp",
+      "kind": "Lodges",
+      "osm": "way/81601784",
+      "sheet": "palisades-tahoe-0-p1",
+      "point": [
+        -120.2609721,
+        39.1950531
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Everline Resort & Spa",
+      "kind": "Lodging",
+      "osm": "way/385887763",
+      "sheet": "palisades-tahoe-0-p1",
+      "point": [
+        -120.2179347,
+        39.1988308
+      ],
+      "precision": "building"
+    }
+  ]
+}

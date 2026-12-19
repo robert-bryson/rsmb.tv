@@ -1,0 +1,88 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "alta-0-p1": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf"
+  },
+  "sourceLabels": {
+    "alta-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alf's Restaurant",
+      "kind": "Dining",
+      "osm": "way/328606382",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6196923,
+        40.5800321
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Watson Shelter",
+      "kind": "Dining",
+      "osm": "way/987472524",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6372575,
+        40.5805457
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Albion Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/328606383",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.628141,
+        40.590699
+      ],
+      "precision": "building",
+      "food": [
+        "Albion Grill",
+        "Alta Java"
+      ],
+      "services": [
+        "Alta Ski Shop"
+      ]
+    },
+    {
+      "name": "Peruvian Lodge",
+      "kind": "Lodging",
+      "osm": "way/232711109",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6424312,
+        40.5884348
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rustler Lodge",
+      "kind": "Lodging",
+      "osm": "way/475960160",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6333697,
+        40.5907555
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Snowpine Lodge",
+      "kind": "Lodging",
+      "osm": "node/8860785248",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.632325,
+        40.5911384
+      ],
+      "precision": "point"
+    }
+  ]
+}

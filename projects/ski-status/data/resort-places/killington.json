@@ -1,0 +1,100 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "killington-0-p1": "https://killington.com/client_media/files/mountain_maps/KillingtonWinterTrailMap2627.pdf",
+    "lodges3": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges2": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges4": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges1": "https://killington.com/transportation-parking-and-shuttles"
+  },
+  "sourceLabels": {
+    "killington-0-p1": "2026/27 map · p. 1",
+    "lodges3": "2026/27 directory",
+    "lodges2": "2026/27 directory",
+    "lodges4": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Waffle Cabin",
+      "kind": "Dining",
+      "osm": "way/1360124238",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.7834795,
+        43.6023958
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bear Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677467",
+      "sheet": "lodges3",
+      "point": [
+        -72.78356,
+        43.6020351
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "K-1 Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677020",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.803686,
+        43.617071
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Peak Lodge",
+      "kind": "Lodges",
+      "osm": "way/621294934",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.8178098,
+        43.6049589
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ramshead Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677031",
+      "sheet": "lodges2",
+      "point": [
+        -72.7986848,
+        43.6259894
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Skyeship Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677466",
+      "sheet": "lodges4",
+      "point": [
+        -72.7567431,
+        43.6143957
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Snowshed Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677023",
+      "sheet": "lodges1",
+      "point": [
+        -72.7966474,
+        43.6259589
+      ],
+      "precision": "building"
+    }
+  ]
+}

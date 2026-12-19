@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import areas from '../../projects/ski-status/data/areas.json';
 import corridors from '../../projects/ski-status/data/driving-corridors.json';
 import roadApproaches from '../../projects/ski-status/research/road-approaches.json';
-import { drivingBulletinMatches, drivingBulletinState, drivingDistanceMeters, normalizeDrivingDirection, normalizeDrivingRoad,
-    type DrivingBulletin, type DrivingSegment } from '../../shared/skiDriving';
+import { drivingBulletinMatches, drivingBulletinState, drivingDistanceMeters, normalizeCameraRoad, normalizeDrivingDirection, normalizeDrivingRoad,
+    type DrivingBulletin, type DrivingProvider, type DrivingSegment } from '../../shared/skiDriving';
 import { readDrivingCatalog } from '../../shared/skiDrivingCatalog';
-import { approachLine, drivingApproachReports, drivingCameraImage, drivingMapFeatures, roadReportState } from '../features/ski-status/drivingView';
+import { approachLine, drivingApproachReports, drivingCameraImage, drivingCameraProvider, drivingMapFeatures, nearestDrivingCameras, roadReportState, shortlistCamera } from '../features/ski-status/drivingView';
+import { skiAreas } from '../features/ski-status/catalog';
 import { skiResortAccess } from '../features/ski-status/resortAccessData';
 import type { SkiDriving } from '../features/ski-status/useSkiDriving';
 
@@ -161,11 +162,225 @@ describe('road bulletin scope and freshness', () => {
 describe('road cameras', () => {
     const camera = { id: '519', name: 'Whistler Village Gate', road: 'BC 99', point,
         source: 'https://www.drivebc.ca/cameras/519', image: 'https://www.drivebc.ca/images/519.jpg?t=10', imageUpdatedAt: checkedAt };
+    it('requires the exact 511 provider and lens and checks the age of dated Montana frames', () => {
+        const show = (provider: DrivingProvider, id: string, image: string, time = now) =>
+            drivingCameraImage({ provider, entry: { ...camera, id, image }, available: true }, time);
+        const idaho = 'https://511.idaho.gov/map/Cctv/518';
+        expect(show('itd', '381-518', idaho)).toContain(idaho);
+        expect(show('udot', '381-518', idaho)).toBeUndefined();
+        expect(show('itd', '381-519', idaho)).toBeUndefined();
+        expect(show('itd', '381-518', idaho + '?redirect=1')).toBeUndefined();
+        const mdt = 'https://mdt.mt.gov/other/WebAppData/External/RRS/RWIS/Lookout-Pass-150000-00-11-22-2026-04-55-1.jpg';
+        expect(show('mdt', '150000-00', mdt)).toBe(mdt);
+        expect(show('mdt', '150000-01', mdt)).toBeUndefined();
+        expect(show('mdt', '150000-00', mdt, now + 3600_000)).toBeUndefined();
+    });
+
+    it('checks the Alaska frame time and refuses images borrowed from another public camera', () => {
+        const image = 'https://dotdeswus2prodrwissto01.blob.core.windows.net/images/Vid-000351043-00-02-2026-11-22-11-55.jpg';
+        const entry = { ...camera, id: '43-2', image, imageUpdatedAt: new Date(checkedAt).toISOString() };
+        const show = (item = entry, time = now) => drivingCameraImage({ provider: 'alaska', entry: item, available: true }, time);
+        expect(show()).toBe(image);
+        expect(show({ ...entry, id: '43-1' })).toBeUndefined();
+        expect(show({ ...entry, image: image.replace('11-55', '11-51') })).toBeUndefined();
+        expect(show(entry, now + 3600_000)).toBeUndefined();
+        const ny = { ...camera, id: '34449-R1_071.flv.png', image: 'https://public.carsprogram.org/cameras/NYSDOT/R1_071.flv.png' };
+        expect(drivingCameraImage({ provider: '511ny', entry: ny, available: true }, now)).toContain(ny.image);
+        expect(drivingCameraImage({ provider: '511mn', entry: ny, available: true }, now)).toBeUndefined();
+    });
+
+    it('checks the station and lens before loading a Black Hills or DriveNC image', () => {
+        const show = (provider: DrivingProvider, id: string, image: string) =>
+            drivingCameraImage({ provider, entry: { ...camera, id, image }, available: true }, now);
+        const sd = 'https://sd.cdn.iteris-atis.com/camera_images/CSDDWD/0/latest.jpg';
+        expect(show('sd511', 'CSDDWD-0', sd)).toBe(sd + '?t=' + Math.floor(now / 60_000));
+        expect(show('sd511', 'CSDDWD-1', sd)).toBeUndefined();
+        expect(show('sd511', 'CSDKEY-0', sd)).toBeUndefined();
+        expect(show('sd511', 'CSDDWD-0', sd + '?other=1')).toBeUndefined();
+        const nc = 'https://www.drivenc.gov/map/Cctv/4797';
+        expect(show('drivenc', '4797-4797', nc)).toContain(nc);
+        expect(show('drivenc', '4797-4798', nc)).toBeUndefined();
+        expect(show('sd511', '4797-4797', nc)).toBeUndefined();
+    });
+
+    it('refreshes only approved WYDOT preview URLs while preserving the agency image reference', () => {
+        const image = 'https://www.wyoroad.info/web-cam/cache?ref=' + 'A'.repeat(118) + '==';
+        const entry = { ...camera, id: 'WYO22Wilson-east', source: 'https://www.wyoroad.info/highway/webcameras/view?site=WYO22Wilson', image };
+        const show = (url: string) => drivingCameraImage({ provider: 'wydot', entry: { ...entry, image: url }, available: true }, now);
+        expect(show(image)).toBe(image + '&t=' + Math.floor(now / 60_000));
+        for (const url of [image + '#a', image + '&url=other', image.replace('www.', 'test.'), image.replace('ref=', 'ref=../')]) {
+            expect(show(url)).toBeUndefined();
+        }
+        expect(drivingCameraImage({ provider: 'wydot', entry, available: false }, now)).toBeUndefined();
+        expect(drivingCameraImage({ provider: 'manitoba511', entry, available: true }, now)).toBeUndefined();
+    });
+
+    it('preserves Mi Drive image queries and rejects unrelated hosts, lens IDs and additional parameters', () => {
+        const show = (image: string) => drivingCameraImage({ provider: 'midrive', available: true,
+            entry: { ...camera, id: '2063', image, imageUpdatedAt: undefined } }, now);
+        const root = 'https://micamerasimages.net/';
+        const still = 'https://mdotjboss.state.mi.us/docs/drive/camfiles/rwis/2063.jpg';
+        const bucket = root + 'image-000705020-00-00.jpg?bucket=ftp';
+        const thumb = root + 'thumbs/internet_cam_025.flv.jpg?item=1';
+        const stamp = Math.floor(now / 60_000);
+        expect(show(bucket)).toBe(bucket + '&t=' + stamp);
+        expect(show(thumb)).toBe(thumb + '&t=' + stamp);
+        expect(show(still)).toBe(still + '?t=' + stamp);
+        for (const invalid of [still.replace('2063', '721'), still + '?extra', bucket + '&a=1', thumb + '#frag',
+            thumb.replace('.net/', '.net.example/'), bucket.replace('ftp', 'other'), root + '../a.jpg']) expect(show(invalid)).toBeUndefined();
+        expect(normalizeCameraRoad('M-64')).toBe(normalizeCameraRoad('MI 64'));
+        try {
+            vi.stubGlobal('location', { hostname: 'rsmb.tv' });
+            expect(show(bucket)).toBeUndefined();
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('selects camera-only coverage by resort region and matches different local highway prefixes', () => {
+        const provider = (id: string) => drivingCameraProvider(skiAreas.find(area => area.id === id)!);
+        expect(provider('killington')).toBe('newengland511');
+        expect(provider('solitude-mountain-resort')).toBe('udot');
+        expect(provider('banff-sunshine')).toBe('alberta511');
+        expect(provider('big-sky-resort')).toBe('mdt');
+        expect(provider('ski-land')).toBe('alaska');
+        expect(provider('blue-mountain-resort-on')).toBe('ontario511');
+        expect(provider('granite-peak')).toBe('511wi');
+        expect(provider('seven-springs-mountain-resort')).toBe('511pa');
+        expect(provider('gore-mountain')).toBe('511ny');
+        expect(provider('lutsen-mountains')).toBe('511mn');
+        expect(provider('jackson-hole-mountain-resort')).toBe('wydot');
+        expect(provider('asessippi-ski-area-resort')).toBe('manitoba511');
+        expect(provider('terry-peak')).toBe('sd511');
+        expect(provider('sugar-mountain-resort')).toBe('drivenc');
+        expect(provider('boyne-mountain')).toBe('midrive');
+        const area = skiAreas.find(a => a.id === 'mt-rose-ski-tahoe')!;
+        const catalog = readDrivingCatalog(corridors, roadApproaches, areas);
+        const data: SkiDriving = { catalog, now, catalogFailed: false, feedStatus: 'available', feed: { providers: {
+            nvroads: { reportsReady: false, camerasReady: true, cameras: {
+                file: 'cameras.json', data: { version: 1, provider: 'nvroads', checkedAt,
+                    entries: [{ ...camera, road: 'SR431', point: area.location.coordinates }] },
+            } },
+        } } };
+        expect(nearestDrivingCameras(data, area, area.location.coordinates, catalog.approaches[area.id][0])).toHaveLength(1);
+    });
+
+    it('prefers a current highway view at a shared Alaska station on the selected approach', () => {
+        const area = skiAreas.find(a => a.id === 'ski-land')!;
+        const catalog = readDrivingCatalog(corridors, roadApproaches, areas);
+        const lens = (number: number, minute: string, view?: string) => ({
+            id: '29-' + number, name: 'Cleary Summit', road: 'Steese Highway', point: area.location.coordinates, view,
+            source: 'https://roadweather.alaska.gov/', imageUpdatedAt: '2026-11-22T' + minute.replace('-', ':') + ':00.000Z',
+            image: 'https://dotdeswus2prodrwissto01.blob.core.windows.net/images/Vid-000351029-00-0' + number + '-2026-11-22-' + minute + '.jpg',
+        });
+        const entries = [lens(1, '10-01', 'north'), lens(2, '11-50'), lens(3, '11-50', 'south')];
+        const data: SkiDriving = { catalog, now, catalogFailed: false, feedStatus: 'available', feed: { providers: {
+            alaska: { reportsReady: false, camerasReady: true, cameras: {
+                file: 'cameras.json', data: { version: 1, provider: 'alaska', checkedAt, entries },
+            } },
+        } } };
+        expect(nearestDrivingCameras(data, area, area.location.coordinates, catalog.approaches[area.id][0])
+            .map(camera => camera.entry.id)).toEqual(['29-3', '29-2', '29-1']);
+    });
+
+    it('limits COtrip and TripCheck to reviewed paths and expires old Colorado images', () => {
+        const co = 'https://cocam.carsprogram.org/Snapshots/091N02220CAM1SEC.flv.png';
+        const or = 'https://www.tripcheck.com/roadcams/cams/Santiam%20Pass_pid519.JPG';
+        const display = (provider: DrivingProvider, image: string, time = now) =>
+            drivingCameraImage({ provider, entry: { ...camera, image }, available: true }, time);
+        expect(display('cotrip', co)).toContain(co);
+        expect(display('cotrip', co, now + 3600_000)).toBeUndefined();
+        expect(display('cotrip', co, now - 3600_000)).toBeUndefined();
+        expect(display('tripcheck', or)).toContain(or);
+        expect(display('tripcheck', or.replace('519', '518'))).toBeUndefined();
+        expect(display('tripcheck', or.replace('Pass', '%2Fother'))).toBeUndefined();
+        expect(display('tripcheck', co)).toBeUndefined();
+        expect(display('cotrip', or)).toBeUndefined();
+    });
     it('approves only the matching DriveBC path and only with a current image time', () => {
-        expect(drivingCameraImage(camera, now, true)).toBe(camera.image);
-        expect(drivingCameraImage({ ...camera, image: 'https://www.drivebc.ca/images/520.jpg' }, now, true)).toBeUndefined();
-        expect(drivingCameraImage({ ...camera, image: 'https://unapproved.example/images/519.jpg' }, now, true)).toBeUndefined();
-        expect(drivingCameraImage(camera, now + 60 * 60_000, true)).toBeUndefined();
-        expect(drivingCameraImage(camera, now, false)).toBeUndefined();
+        const view = { provider: 'drivebc', entry: camera, available: true } as const;
+        expect(drivingCameraImage(view, now)).toBe(camera.image);
+        for (const image of ['https://www.drivebc.ca/images/520.jpg', 'https://unapproved.example/images/519.jpg']) {
+            expect(drivingCameraImage({ ...view, entry: { ...camera, image } }, now)).toBeUndefined();
+        }
+        expect(drivingCameraImage(view, now + 60 * 60_000)).toBeUndefined();
+        expect(drivingCameraImage({ ...view, available: false }, now)).toBeUndefined();
+    });
+
+    it('only shows cameras on the selected resort approach, including roads with local names', () => {
+        const catalog = readDrivingCatalog(corridors, roadApproaches, areas);
+        const area = skiAreas.find(item => item.id === 'mammoth-mountain')!;
+        const route = catalog.approaches[area.id].find(item => item.roads.includes('CA 203 (Minaret Road)'))!;
+        const position: [number, number] = [-118.92, 37.64];
+        const local = { id: 'd9-1', road: 'SR-203', name: 'Mammoth Mountain', point: position, source: 'https://quickmap.dot.ca.gov/' };
+        const data: SkiDriving = { catalog, now, catalogFailed: false, feedStatus: 'available', feed: { providers: {
+            caltrans: { reportsReady: false, camerasReady: true, camerasStatus: 'available', cameras: {
+                file: 'cameras.json', data: { version: 1, provider: 'caltrans', checkedAt,
+                    entries: [local, { ...local, id: 'd9-2', road: 'US-395' }, { ...local, id: 'd9-3', point }] },
+            } },
+        } } };
+        expect(route).toBeDefined();
+        expect(nearestDrivingCameras(data, area, position, route).map(c => c.entry.id)).toEqual(['d9-1']);
+        expect(drivingApproachReports(data, area.id, position, route)).toEqual({ exact: [], nearby: [] });
+    });
+
+    it('checks beyond the route list for the closest usable shortlist image and falls back to the agency link', () => {
+        const area = skiAreas.find(item => item.id === 'mammoth-mountain')!;
+        const route = readDrivingCatalog(corridors, roadApproaches, areas).approaches[area.id].find(item => item.roads.includes('CA 203 (Minaret Road)'))!;
+        const destination: [number, number] = [-118.92, 37.64];
+        const local = { road: 'SR-203', name: 'Mammoth', point: destination, source: 'https://quickmap.dot.ca.gov/' };
+        const entries = Array.from({ length: 8 }, (_, i) => ({ ...local, id: 'd9-' + i }));
+        const data: SkiDriving = { catalog: undefined, now, catalogFailed: false, feedStatus: 'available', feed: { providers: {
+            caltrans: { reportsReady: false, camerasReady: true, camerasStatus: 'available', cameras: {
+                file: 'cameras.json', data: { version: 1, provider: 'caltrans', checkedAt, entries },
+            } },
+        } } };
+        expect(shortlistCamera(data, area, destination, route)?.entry.id).toBe('d9-0');
+        entries.push({ ...local, id: 'd9-8', point: [-118.93, 37.64],
+            source: 'https://cwwp2.dot.ca.gov/data/d9/cctv/image/sr203mammothmountain/sr203mammothmountain.jpg' });
+        expect(nearestDrivingCameras(data, area, destination, route)).toHaveLength(8);
+        expect(shortlistCamera(data, area, destination, route)?.entry.id).toBe('d9-8');
+    });
+
+    it('requires valid capture times on hosted sites and rejects stale or future images even on loopback', () => {
+        const source = 'https://images.wsdot.wa.gov/sw/012vc13051.jpg';
+        const preview = (imageUpdatedAt?: string) => drivingCameraImage({
+            provider: 'wsdot', available: true, entry: { ...camera, source, imageUpdatedAt },
+        }, now);
+        try {
+            expect(preview()).toContain(source);
+            for (const time of ['invalid', '2026-11-22T12:00:01Z', '2026-11-22T10:59:59Z']) expect(preview(time)).toBeUndefined();
+            vi.stubGlobal('location', { hostname: 'localhost.example.org' });
+            expect(preview()).toBeUndefined();
+            expect(preview(checkedAt)).toContain(source);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('limits new road image locations to published WSDOT directories and reviewed Caltrans districts', () => {
+        const caltrans = 'https://cwwp2.dot.ca.gov/data/d9/cctv/image/sr203mammothmountain/sr203mammothmountain.jpg';
+        const preview = (source: string) => drivingCameraImage({ provider: 'caltrans', entry: { ...camera, source }, available: true }, now);
+        expect(preview(caltrans)).toContain(caltrans);
+        expect(preview(caltrans.replace('/d9/', '/d7/'))).toBeUndefined();
+        expect(preview(caltrans.replace('/sr203mammothmountain/', '/different/'))).toBeUndefined();
+        const wa = 'https://images.wsdot.wa.gov/sw/012vc13051.jpg';
+        expect(drivingCameraImage({ provider: 'wsdot', entry: { ...camera, source: wa }, available: true }, now)).toContain(wa);
+    });
+
+    it('refreshes reviewed road images and rejects mismatched, unavailable or untrusted sources', () => {
+        const wa = 'https://images.wsdot.wa.gov/sc/090VC05200.jpg';
+        const ca = 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80atkingvalewb/hwy80atkingvalewb.jpg';
+        for (const [provider, source] of [['wsdot', wa], ['caltrans', ca]] as const) {
+            const view = { provider, entry: { ...camera, source }, available: true };
+            const url = drivingCameraImage(view, now);
+            expect(url).toBe(source + '?t=' + Math.floor(now / 60_000));
+            expect(drivingCameraImage(view, now + 60_000)).not.toBe(url);
+            expect(drivingCameraImage({ ...view, available: false }, now)).toBeUndefined();
+            for (const bad of [provider === 'wsdot' ? ca : wa, source + '?x', source + '/../../other.jpg',
+                source.replace('.gov/', '.gov.example/'), source.replace('https:', 'http:')]) {
+                expect(drivingCameraImage({ ...view, entry: { ...camera, source: bad } }, now)).toBeUndefined();
+            }
+        }
     });
 });

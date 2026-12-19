@@ -1,15 +1,15 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { drivingAreaProviders } from '../../../shared/skiDrivingCatalog';
 import { formatElevation, formatSkiStat, formatSnowDepth, formatWindSpeed, type SkiPassSelection, type SkiUnits } from './browse';
 import { passNames, skiAreaAccessPoint, skiingSuspension, type SkiArea } from './catalog';
 import { formatSkiDisplayStat } from './conditionEvidence';
 import { skiDayForecast, skiDayStatus, type Conditions } from './conditions';
-import { drivingApproachReports, drivingProviderZones, nearestDrivingCameras, roadReportState, selectedApproach } from './drivingView';
+import { drivingApproachReports, drivingProviderZones, shortlistCamera, roadReportState, selectedApproach } from './drivingView';
 import { localSkiDate, nextSkiWeekend, shiftSkiDate } from './localSkiDate';
 import { accessLabels, evaluatePass, passTerms, readSkiDate } from './passRules';
 import { skiResortAccess } from './resortAccessData';
 import { comparisonLimit } from './skiFilters';
-import { DrivingReport, DrivingTime } from './SkiDrivingContent';
+import { DrivingCameraDetails, DrivingReport, DrivingTime } from './SkiDrivingContent';
 import { AgencyRoadLink, ApproachRoadLinks, DrivingLink } from './SkiDrivingNotice';
 import { SkiIcon, SkiIconButton } from './SkiIcon';
 import { SkiLiftSummary, SkiStatusLabel } from './SkiStatusLabel';
@@ -34,6 +34,7 @@ interface Props {
     onRemove: (id: string) => void;
     onBrowse: () => void;
     onTable: () => void;
+    onRegions: () => void;
     onSelect: (id: string, control: HTMLElement) => void;
     onMountain: (id: string, control: HTMLElement) => void;
     onHover: (area?: SkiArea) => void;
@@ -101,7 +102,7 @@ function RoadCheck({ item, data }: { item: Candidate; data: SkiDriving }) {
     const checkedAt = provider && data.feed.providers[provider]?.reports?.data.checkedAt;
     const point = skiAreaAccessPoint(area);
     const reports = drivingApproachReports(data, area.id, point, approach).exact;
-    const camera = nearestDrivingCameras(data, area.id, arrival?.point ?? point, approach)[0];
+    const camera = shortlistCamera(data, area, arrival?.point ?? point, approach);
     return <>
         {state === 'checking' && <p>Checking roads…</p>}
         {state === 'stale' && <p>Road reports out of date</p>}
@@ -116,20 +117,35 @@ function RoadCheck({ item, data }: { item: Candidate; data: SkiDriving }) {
         {provider && <AgencyRoadLink provider={provider} />}
         <ApproachRoadLinks approach={approach} provider={provider} />
         {!provider && !approach.statusUrls?.length && <DrivingLink href={approach.source}>Check approach</DrivingLink>}
-        {camera && <p><DrivingLink href={camera.entry.source}>Road camera · {camera.entry.name}</DrivingLink>
-            <small>{camera.entry.imageUpdatedAt ? <>Image updated <DrivingTime value={camera.entry.imageUpdatedAt}
-                zone={drivingProviderZones[camera.provider]} /></> : 'Image time unknown'}</small></p>}
+        {camera && <div><strong>Road camera · {camera.entry.name}</strong>
+            <DrivingCameraDetails key={camera.entry.id} camera={camera} now={data.now} /></div>}
     </>;
 }
 
 export default function SkiShortlist({ visible, areas, results, units, conditions, driving, approaches, onApproach, passSelection, date, weekend,
-    highlighted, onDate, onRemove, onBrowse, onTable, onSelect, onMountain, onHover }: Props) {
+    highlighted, onDate, onRemove, onBrowse, onTable, onRegions, onSelect, onMountain, onHover }: Props) {
     const browseButton = useRef<HTMLButtonElement>(null);
     const list = useRef<HTMLElement>(null);
     const scrollTop = useRef(0);
     // WebKit resets the scroll position when the resort panel hides the list.
     useLayoutEffect(() => {
         if (visible && list.current) list.current.scrollTop = scrollTop.current;
+    }, [visible]);
+    // Road and status rows can grow after focus returns from the mountain.
+    // Keep the opener in view until the user moves on.
+    useEffect(() => {
+        const focused = document.activeElement;
+        if (!visible || !(focused instanceof HTMLElement) || !list.current?.contains(focused)) return;
+        const content = focused.closest('table, .ski-shortlist-cards');
+        if (!content) return;
+        const observer = new ResizeObserver(() => focused.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+        const stop = () => observer.disconnect();
+        observer.observe(content);
+        focused.addEventListener('blur', stop, { once: true });
+        return () => {
+            stop();
+            focused.removeEventListener('blur', stop);
+        };
     }, [visible]);
     const [order, setOrder] = useState<{ label: string; ascending: boolean }>();
     const candidates = areas.map(area => tripArea(area, conditions, date, driving, approaches[area.id]));
@@ -235,6 +251,7 @@ export default function SkiShortlist({ visible, areas, results, units, condition
             <h2 className="font-semibold">Shortlist <span aria-live="polite">{areas.length}/{comparisonLimit}</span></h2>
             <div className="ski-actions">
                 <button type="button" className="ski-control" onClick={onTable}>Full table</button>
+                <button type="button" className="ski-control" onClick={onRegions}>Compare regions</button>
                 <button ref={browseButton} type="button" className="ski-control" onClick={onBrowse}>Browse resorts</button>
             </div>
         </div>

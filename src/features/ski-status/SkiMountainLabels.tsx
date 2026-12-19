@@ -1,11 +1,17 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { Map as MapLibreMap } from '../../maps/maplibre';
 import { clamp, containsPoint, expandRect, overlaps, type TooltipPoint, type TooltipRect } from '../../maps/screenGeometry';
+import { mapObstacles } from './mapPreview';
 import { projectTrack, trackPosition } from './mountainMotion';
 import type { SkiUnits } from './browse';
 import type { MountainStatus } from './mountainStatus';
 import { compactMountain, landmarkTitle, mountainProjector, visibleLandmarks, type MountainView } from './mountainView';
+import { layoutCameraPins, type CameraPin } from './resortCameraMap';
 import { mountainColors } from './resortTerrainData';
+import { layoutPlaces, type PlaceOverlay } from './resortPlaces';
+import { SkiPlacePins } from './SkiResortPlaces';
+import { SkiCameraPins } from './SkiCameraPins';
+import type { MountainCameras } from './useMountainCameras';
 
 function rect(left: number, top: number, width: number, height: number): TooltipRect {
     return { left, top, right: left + width, bottom: top + height };
@@ -65,7 +71,7 @@ function labelLines(name: string, limit: number, context: CanvasRenderingContext
 }
 
 function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: boolean, network: boolean,
-    context: CanvasRenderingContext2D, preview: boolean) {
+    context: CanvasRenderingContext2D, preview: boolean, pins?: CameraPin[], sitesData?: PlaceOverlay['sites'], selected?: PlaceOverlay['selected']) {
     const { clientWidth: width, clientHeight: height } = map.getContainer();
     const small = preview || compactMountain(width, height);
     const screen = rect(0, 0, width, height);
@@ -75,16 +81,22 @@ function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: bo
     const landmarks = visibleLandmarks(view, peaks && !preview, network)
         .map(item => ({ ...item, ...project(item.point), marker: preview && item === view.landmarks[0] }))
         .filter(item => !item.covered && onMap(item));
-    const obstacles = landmarks.map(p => rect(p.x - 10, p.y - 10, 20, 20));
+    // The day lodge can also be the base landmark. Let the place button
+    // share that exact anchor so its directory is reachable by touch.
+    const obstacles = landmarks.filter(item => item.kind !== 'base' || !sitesData?.some(place =>
+        place.point[0] === item.point[0] && place.point[1] === item.point[1]))
+        .map(p => rect(p.x - 10, p.y - 10, 20, 20));
     const marker = landmarks.find(item => item.marker);
     if (marker) obstacles.push(rect(marker.x - 90, marker.y - 18, 180, 60));
     const container = map.getContainer();
     const canvas = container.getBoundingClientRect();
     const root = container.closest('.ski-map') ?? container;
-    for (const element of root.querySelectorAll('.maplibregl-ctrl-group, .ski-map-attribution, .ski-map-notices > *, .ski-mountain-modes')) {
+    for (const element of root.querySelectorAll(mapObstacles)) {
         const box = element.getBoundingClientRect();
         obstacles.push(rect(box.x - canvas.x, box.y - canvas.y, box.width, box.height));
     }
+    const sites = sitesData ? layoutPlaces(sitesData, selected, project, width, height, obstacles) : [];
+    const markers = pins ? layoutCameraPins(map, project, pins, width, height, obstacles) : [];
     const labels = landmarks.map((item, index) => {
         const title = landmarkTitle(item, units).toUpperCase();
         context.font = 'bold ' + (small ? 10 : 12) + 'px system-ui';
@@ -111,7 +123,7 @@ function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: bo
             arrows.push({ x, y, angle: angle * 180 / Math.PI + 90, name: lift.name });
         }
     }
-    return { labels, arrows, small };
+    return { labels, arrows, small, markers, sites, width, height };
 }
 
 interface Props {
@@ -121,6 +133,8 @@ interface Props {
     peaks: boolean;
     network: boolean;
     preview?: boolean;
+    cameras?: MountainCameras;
+    places?: PlaceOverlay;
     operations?: MountainStatus;
 }
 
@@ -139,13 +153,13 @@ export function SkiMountainCompass({ mapRef }: Pick<Props, 'mapRef'>) {
     </svg>;
 }
 
-export function SkiMountainLabels({ mapRef, view, units, peaks, network, operations, preview = false }: Props) {
+export function SkiMountainLabels({ mapRef, view, units, peaks, network, operations, cameras, places, preview = false }: Props) {
     const [frame, setFrame] = useState<ReturnType<typeof layout>>();
     useLayoutEffect(() => {
         const map = mapRef.current;
         const context = document.createElement('canvas').getContext('2d');
         if (!map || !context) return;
-        const update = () => setFrame(layout(map, view, units, peaks, network, context, preview));
+        const update = () => setFrame(layout(map, view, units, peaks, network, context, preview, cameras?.pins, places?.sites, places?.selected));
         update();
         // Refresh after terrain tiles settle, without measuring every repaint.
         const events = ['move', 'moveend', 'resize', 'idle'] as const;
@@ -158,9 +172,10 @@ export function SkiMountainLabels({ mapRef, view, units, peaks, network, operati
             observer?.disconnect();
             for (const event of events) map.off(event, update);
         };
-    }, [mapRef, view, units, peaks, network, preview]);
+    }, [mapRef, view, units, peaks, network, preview, cameras?.pins, places?.sites, places?.selected]);
     const liftColor = (name: string) => operations?.lift.get(name)?.status === 'closed' ? mountainColors.closed : mountainColors.lift;
-    return <svg className="ski-mountain-labels" role="img" aria-label={frame?.labels.map(item => item.title + ' ' + item.name).join(', ')}>
+    return <>
+        <svg className="ski-mountain-labels" role="img" aria-label={frame?.labels.map(item => item.title + ' ' + item.name).join(', ')}>
             {frame?.arrows.map(({ x, y, angle, name }, index) => <path key={index} transform={`translate(${x} ${y}) rotate(${angle})`}
                 d="M-5 3 0 -3 5 3" fill="none" stroke={liftColor(name)}
                 strokeWidth="3" strokeLinejoin="round"
@@ -187,5 +202,8 @@ export function SkiMountainLabels({ mapRef, view, units, peaks, network, operati
                     </g>}
                 </g>;
             })}
-    </svg>;
+        </svg>
+        {places && frame && <SkiPlacePins key={'places-' + view.id} overlay={places} markers={frame.sites} />}
+        {cameras && frame && <SkiCameraPins key={view.id} cameras={cameras} markers={frame.markers} />}
+    </>;
 }

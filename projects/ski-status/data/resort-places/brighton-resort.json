@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "brighton-resort-0-p1": "https://cdn.sanity.io/files/8ts88bij/brighton/f5251791e4be7a7700f556616794e9796b474d18.pdf"
+  },
+  "sourceLabels": {
+    "brighton-resort-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Brighton Center",
+      "kind": "Services",
+      "osm": "way/182573699",
+      "sheet": "brighton-resort-0-p1",
+      "point": [
+        -111.583745,
+        40.598337
+      ],
+      "precision": "building"
+    }
+  ]
+}

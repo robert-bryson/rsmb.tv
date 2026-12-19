@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://skihomewood.com/parking/",
+    "lodges1": "https://skihomewood.com/wp-content/uploads/2026/06/HW-Trail-Map-Sign-EDIT-2026.04.16-V1.png"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "The North Lodge",
+      "kind": "Lodges",
+      "osm": "way/598966431",
+      "sheet": "lodges0",
+      "point": [
+        -120.160508,
+        39.085579
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The South Lodge",
+      "kind": "Lodges",
+      "osm": "node/2635421032",
+      "sheet": "lodges1",
+      "point": [
+        -120.1603592,
+        39.0791377
+      ],
+      "precision": "point"
+    }
+  ]
+}

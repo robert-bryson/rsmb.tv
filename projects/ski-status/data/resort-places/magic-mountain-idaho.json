@@ -1,0 +1,110 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://visitsouthidaho.com/adventure/magic-mountain-resort/",
+    "parking0": "https://www.openstreetmap.org/way/1365443233"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Magic Mountain Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/341689333",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -114.285397,
+        42.188949
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Ski and tubing visitor lot",
+      "kind": "Parking",
+      "osm": "way/1365443233",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -114.2856566,
+          42.1886336
+        ],
+        [
+          -114.2856478,
+          42.188694
+        ],
+        [
+          -114.2856383,
+          42.1887587
+        ],
+        [
+          -114.285401,
+          42.188708
+        ],
+        [
+          -114.2851409,
+          42.1886066
+        ],
+        [
+          -114.2849675,
+          42.1883801
+        ],
+        [
+          -114.2848306,
+          42.1881096
+        ],
+        [
+          -114.2848215,
+          42.1879439
+        ],
+        [
+          -114.2849402,
+          42.1876126
+        ],
+        [
+          -114.2851227,
+          42.1873691
+        ],
+        [
+          -114.2852413,
+          42.1872812
+        ],
+        [
+          -114.2853372,
+          42.187217
+        ],
+        [
+          -114.2853662,
+          42.1872969
+        ],
+        [
+          -114.285401,
+          42.1873928
+        ],
+        [
+          -114.2853554,
+          42.1874706
+        ],
+        [
+          -114.2853965,
+          42.1876092
+        ],
+        [
+          -114.2856566,
+          42.1886336
+        ]
+      ],
+      "point": [
+        -114.2851583,
+        42.1879878
+      ],
+      "precision": "lot"
+    }
+  ]
+}

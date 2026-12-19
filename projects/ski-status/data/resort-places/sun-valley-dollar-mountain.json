@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "sun-valley-dollar-mountain-0-p1": "https://www.sunvalley.com/getmedia/98c2ed08-7882-42ce-8f76-87a3a74a0aef/Gary_Milliken_SUN-VALLEY-all-01-3-09222025forWEB.pdf"
+  },
+  "sourceLabels": {
+    "sun-valley-dollar-mountain-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Dollar Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/233440025",
+      "sheet": "sun-valley-dollar-mountain-0-p1",
+      "point": [
+        -114.346041,
+        43.690477
+      ],
+      "precision": "building"
+    }
+  ]
+}

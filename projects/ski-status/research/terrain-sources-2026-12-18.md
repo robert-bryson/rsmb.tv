@@ -2,6 +2,8 @@
 
 Checked on December 18, 2026. These IDs were in [areas.json](../data/areas.json) and absent from [resort-mountains.json](../data/resort-mountains.json) at the start of the review.
 
+The [follow-up review](terrain-follow-up-2026-12-18.md) covers the 14 remaining areas. It adds High Point and records the sources for the other 13.
+
 ## Interactive map
 
 Ten areas gained trail or lift lines. Coverage increased from 574 to 584 of 598 areas.
@@ -25,7 +27,7 @@ The archive gained 239 run features and two lift stations. The new resort views 
 The [OpenSkiData source](https://www.openskidata.org/#downloads) is dated December 13. The [supplements](../data/terrain-supplements.json) identify the selected features and 80 additional paths from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 For each path, append its numeric ID to `https://www.openstreetmap.org/way/`. Check its geometry against the December 17 snapshot at 21:20:51 UTC. Coordinates use longitude first. The three sections of Night Trail use the same spelling.
 
-## Areas without interactive lines
+## Areas without interactive lines after the first review
 
 | Areas | Evidence and next check |
 | --- | --- |

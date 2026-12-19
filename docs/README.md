@@ -61,6 +61,9 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-18 | [Ski-status code review and regression tests](reviews/2026-12-18-ski-status-code-review.md) |
+| 2026-12-18 | [Ski-status map popups on hover, click and tap](reviews/2026-12-18-ski-status-map-popups.md) |
+| 2026-12-18 | [Ski-status personal tracks, fitness connections and trail matching](reviews/2026-12-18-ski-status-fitness-tracks.md) |
 | 2026-12-18 | [Ski-status shortlist, map and terrain review](reviews/2026-12-18-ski-status-shortlist-terrain-review.md) |
 | 2026-12-18 | [Ski-status bundle sizes and Vite source maps](reviews/2026-12-18-ski-status-bundle.md) |
 | 2026-12-18 | [Ski-status season chart, lift reports and imagery review](reviews/2026-12-18-ski-status-season-and-map-review.md) |

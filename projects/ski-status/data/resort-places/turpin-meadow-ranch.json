@@ -1,0 +1,36 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "turpin-meadow-ranch-new130-p1": "https://turpinmeadowranch.com/wp-content/uploads/2026/12/Turpin-Meadow-Ranch-Nordic-Difficulty-Map-pdf-796x1030.jpg",
+    "operator-fd79489f2062": "https://turpinmeadowranch.com/dining/"
+  },
+  "sourceLabels": {
+    "turpin-meadow-ranch-new130-p1": "Undated map · p. 1",
+    "operator-fd79489f2062": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Turpin Meadow Ranch main lodge",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c0787121-f5b7-462a-bb08-b2a85244a27c#18/43.8550823/-110.2708288",
+      "point": [
+        -110.2708288,
+        43.8550823
+      ],
+      "precision": "site",
+      "sheet": "turpin-meadow-ranch-new130-p1",
+      "food": [
+        "Trails End Restaurant & Bar"
+      ],
+      "tenantSheets": {
+        "Trails End Restaurant & Bar": "operator-fd79489f2062"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.2736318,43.8530611,-110.2680258,43.8571035/900x900.jpg?collection=naip&item=wy_m_4311014_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2024-08-01"
+  }
+}

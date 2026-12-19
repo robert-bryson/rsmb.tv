@@ -84,6 +84,22 @@ function Parking({ areaId, arrival, units }: { areaId: string; arrival?: Driving
     </section>;
 }
 
+function RoadCameras({ data, area, approach, arrival }: {
+    data: SkiDriving; area: SkiArea; approach?: DrivingApproach; arrival?: DrivingArrival;
+}) {
+    const destination = arrival?.point ?? skiAreaAccessPoint(area);
+    const matching = approach && nearestDrivingCameras(data, area, destination, approach);
+    const cameras = matching?.length ? matching : nearestDrivingCameras(data, area, destination);
+    if (!cameras.length) return null;
+    const label = matching?.length ? 'Road cameras' : approach ? 'Nearby cameras on other roads' : 'Nearby road cameras';
+    return <details key={label} className="ski-driving-group">
+        <summary>{label} ({cameras.length})</summary>
+        <ul className="ski-driving-list">{cameras.map(camera => <li key={camera.entry.id}><h3>{camera.entry.name}</h3>
+            <DrivingCameraDetails camera={camera} now={data.now} />
+        </li>)}</ul>
+    </details>;
+}
+
 export default function SkiDrivingDetails({ area, units, data, approachId, onApproach, onFit }: {
     area: SkiArea; units: SkiUnits; data: SkiDriving; approachId?: string;
     onApproach: (id: string) => void;
@@ -100,6 +116,7 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
         <p>Approach records unavailable.</p>
         {provider && <p className="ski-driving-note"><AgencyRoadLink provider={provider} /></p>}
         <Parking areaId={area.id} units={units} />
+        <RoadCameras area={area} data={data} />
     </div>;
 
     const { arrivals } = catalog;
@@ -107,7 +124,6 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
     const destinationKey = (route: DrivingApproach) => route.arrivalId ?? route.to;
     const destinations = [...new Map(routes.map(route => [destinationKey(route), route])).values()];
     const routesToArrival = routes.filter(route => destinationKey(route) === destinationKey(approach));
-    const cameras = nearestDrivingCameras(data, area.id, arrival?.point ?? skiAreaAccessPoint(area), approach);
 
     return <div className="ski-driving-body">
         <div className="ski-driving-fields">
@@ -155,11 +171,6 @@ export default function SkiDrivingDetails({ area, units, data, approachId, onApp
             <DrivingLink href={approach.source}>Approach source</DrivingLink>
         </div>
         <Parking areaId={area.id} arrival={arrival} units={units} />
-        {cameras.length > 0 && <details className="ski-driving-group">
-            <summary>Road cameras ({cameras.length})</summary>
-            <ul className="ski-driving-list">{cameras.map(camera => <li key={camera.entry.id}><h3>{camera.entry.name}</h3>
-                <DrivingCameraDetails camera={camera} now={data.now} />
-            </li>)}</ul>
-        </details>}
+        <RoadCameras area={area} data={data} approach={approach} arrival={arrival} />
     </div>;
 }

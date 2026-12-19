@@ -1,0 +1,30 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "baldy-mountain-resort-1-p1": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp"
+  },
+  "sourceLabels": {
+    "baldy-mountain-resort-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Baldy Day Lodge",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.44413cab-92e8-48aa-8c3a-4894559f7eb4#18/49.1529148/-119.2362842",
+      "point": [
+        -119.2362842,
+        49.1529148
+      ],
+      "precision": "site",
+      "sheet": "baldy-mountain-resort-1-p1",
+      "food": [
+        "Day Lodge food service"
+      ]
+    }
+  ],
+  "imagery": {
+    "provider": "Esri World Imagery",
+    "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.2362842,49.1529148&level=18"
+  }
+}

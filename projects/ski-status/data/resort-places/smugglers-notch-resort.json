@@ -1,0 +1,602 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "smugglers-notch-resort-base13-p1": "https://www.smuggs.com/wp-content/uploads/2025/11/villagemap_w202526-3.pdf",
+    "smugglers-notch-resort-0-p1": "https://www.smuggs.com/wp-content/uploads/2024/11/trailmap_2425.pdf",
+    "parking1": "https://www.smuggs.com/resort-info/directions/"
+  },
+  "sourceLabels": {
+    "smugglers-notch-resort-base13-p1": "2025/26 map · p. 1",
+    "smugglers-notch-resort-0-p1": "2024/25 map · p. 1",
+    "parking1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "The Village Lodge",
+      "kind": "Lodges",
+      "osm": "way/979432329",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.786912,
+        44.588755
+      ],
+      "precision": "building",
+      "services": [
+        "Country Store"
+      ]
+    },
+    {
+      "name": "The Meeting House",
+      "kind": "Services",
+      "osm": "way/979432330",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7873239,
+        44.5891783
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Madonna & Sterling Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/51348233",
+      "sheet": "smugglers-notch-resort-0-p1",
+      "point": [
+        -72.7748049,
+        44.5723596
+      ],
+      "precision": "building",
+      "food": [
+        "Black Bear Tavern"
+      ],
+      "tenantSheets": {
+        "Black Bear Tavern": "smugglers-notch-resort-base13-p1"
+      }
+    },
+    {
+      "name": "Parking Lot 1",
+      "kind": "Parking",
+      "osm": "way/51348351",
+      "sheet": "smugglers-notch-resort-0-p1",
+      "outline": [
+        [
+          -72.7817454,
+          44.5703698
+        ],
+        [
+          -72.7817115,
+          44.5704483
+        ],
+        [
+          -72.7815787,
+          44.5705248
+        ],
+        [
+          -72.7812905,
+          44.5706114
+        ],
+        [
+          -72.7805023,
+          44.570712
+        ],
+        [
+          -72.7798921,
+          44.5707744
+        ],
+        [
+          -72.7795474,
+          44.5707965
+        ],
+        [
+          -72.7793129,
+          44.5707744
+        ],
+        [
+          -72.7791123,
+          44.570716
+        ],
+        [
+          -72.7790078,
+          44.5706234
+        ],
+        [
+          -72.7789936,
+          44.5705127
+        ],
+        [
+          -72.7790699,
+          44.5704222
+        ],
+        [
+          -72.779375,
+          44.5703799
+        ],
+        [
+          -72.7795078,
+          44.5704041
+        ],
+        [
+          -72.7797254,
+          44.570402
+        ],
+        [
+          -72.7803582,
+          44.570388
+        ],
+        [
+          -72.7807481,
+          44.5703397
+        ],
+        [
+          -72.7811436,
+          44.5702612
+        ],
+        [
+          -72.7814657,
+          44.5702068
+        ],
+        [
+          -72.7816267,
+          44.570239
+        ],
+        [
+          -72.7817171,
+          44.5702974
+        ],
+        [
+          -72.7817454,
+          44.5703698
+        ]
+      ],
+      "point": [
+        -72.780311,
+        44.5705016
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Parking Lot 2",
+      "kind": "Parking",
+      "osm": "way/1362611126",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -72.7808394,
+          44.572354
+        ],
+        [
+          -72.7809692,
+          44.5723132
+        ],
+        [
+          -72.7811034,
+          44.5722521
+        ],
+        [
+          -72.7809516,
+          44.5721612
+        ],
+        [
+          -72.7808262,
+          44.5720734
+        ],
+        [
+          -72.7806964,
+          44.5720625
+        ],
+        [
+          -72.7799307,
+          44.5721236
+        ],
+        [
+          -72.7793631,
+          44.5721471
+        ],
+        [
+          -72.77889,
+          44.572097
+        ],
+        [
+          -72.7786624,
+          44.5720545
+        ],
+        [
+          -72.7785312,
+          44.572045
+        ],
+        [
+          -72.7785221,
+          44.5721326
+        ],
+        [
+          -72.7783644,
+          44.5721271
+        ],
+        [
+          -72.7783679,
+          44.5720719
+        ],
+        [
+          -72.7780643,
+          44.572053
+        ],
+        [
+          -72.7780594,
+          44.5721037
+        ],
+        [
+          -72.7780454,
+          44.5721211
+        ],
+        [
+          -72.7780098,
+          44.572138
+        ],
+        [
+          -72.7779798,
+          44.572143
+        ],
+        [
+          -72.7778116,
+          44.5721186
+        ],
+        [
+          -72.7777544,
+          44.5720977
+        ],
+        [
+          -72.7777307,
+          44.5720595
+        ],
+        [
+          -72.7777279,
+          44.5720301
+        ],
+        [
+          -72.777739,
+          44.5719993
+        ],
+        [
+          -72.777568,
+          44.572053
+        ],
+        [
+          -72.7776267,
+          44.5721142
+        ],
+        [
+          -72.7776832,
+          44.5721594
+        ],
+        [
+          -72.7778591,
+          44.5721932
+        ],
+        [
+          -72.7780182,
+          44.5722176
+        ],
+        [
+          -72.7781375,
+          44.572228
+        ],
+        [
+          -72.7790385,
+          44.5722899
+        ],
+        [
+          -72.7791099,
+          44.5722318
+        ],
+        [
+          -72.7791526,
+          44.5722146
+        ],
+        [
+          -72.7793484,
+          44.5722211
+        ],
+        [
+          -72.7793906,
+          44.5722332
+        ],
+        [
+          -72.7794469,
+          44.5722763
+        ],
+        [
+          -72.7794774,
+          44.5723693
+        ],
+        [
+          -72.7795094,
+          44.5723879
+        ],
+        [
+          -72.7795764,
+          44.5724025
+        ],
+        [
+          -72.7797603,
+          44.5724133
+        ],
+        [
+          -72.7808394,
+          44.572354
+        ]
+      ],
+      "point": [
+        -72.7794857,
+        44.5722063
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Parking Lot 3",
+      "kind": "Parking",
+      "osm": "way/51348301",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "outline": [
+        [
+          -72.7776712,
+          44.5724728
+        ],
+        [
+          -72.7781111,
+          44.5725875
+        ],
+        [
+          -72.7784507,
+          44.5726527
+        ],
+        [
+          -72.7787095,
+          44.5726631
+        ],
+        [
+          -72.7789705,
+          44.5726462
+        ],
+        [
+          -72.7793154,
+          44.572682
+        ],
+        [
+          -72.7794232,
+          44.5727548
+        ],
+        [
+          -72.7797422,
+          44.5728339
+        ],
+        [
+          -72.7801777,
+          44.5728487
+        ],
+        [
+          -72.7805846,
+          44.5728396
+        ],
+        [
+          -72.7808679,
+          44.5728075
+        ],
+        [
+          -72.7810825,
+          44.5726393
+        ],
+        [
+          -72.7811085,
+          44.5725471
+        ],
+        [
+          -72.7809833,
+          44.5725009
+        ],
+        [
+          -72.7798886,
+          44.5725553
+        ],
+        [
+          -72.7794828,
+          44.5724918
+        ],
+        [
+          -72.7793336,
+          44.5725847
+        ],
+        [
+          -72.779032,
+          44.572551
+        ],
+        [
+          -72.778878,
+          44.572365
+        ],
+        [
+          -72.7780573,
+          44.5723412
+        ],
+        [
+          -72.7770539,
+          44.572271
+        ],
+        [
+          -72.7768344,
+          44.5724041
+        ],
+        [
+          -72.7770382,
+          44.5723811
+        ],
+        [
+          -72.7776712,
+          44.5724728
+        ]
+      ],
+      "point": [
+        -72.7802392,
+        44.5725599
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Owls 17-32",
+      "kind": "Lodging",
+      "osm": "way/1342571287",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7829041,
+        44.5950679
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 25-36",
+      "kind": "Lodging",
+      "osm": "way/1342571288",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7861707,
+        44.5935356
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 37-42",
+      "kind": "Lodging",
+      "osm": "way/1342571289",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7856903,
+        44.59319
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 43-48",
+      "kind": "Lodging",
+      "osm": "way/1342572238",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.785737,
+        44.5940918
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 49-60",
+      "kind": "Lodging",
+      "osm": "way/1342572239",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.785012,
+        44.5943197
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 61-70",
+      "kind": "Lodging",
+      "osm": "way/1342572240",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7843689,
+        44.5939365
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Owls 9-16",
+      "kind": "Lodging",
+      "osm": "way/1342572241",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7837669,
+        44.5944026
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Owls 1-8",
+      "kind": "Lodging",
+      "osm": "way/1342572242",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7842036,
+        44.5948986
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tamaracks 1-12",
+      "kind": "Lodging",
+      "osm": "way/1342572247",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7902604,
+        44.5924762
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kestrels 13-18",
+      "kind": "Lodging",
+      "osm": "way/1342572248",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7896981,
+        44.5933038
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kestrels 1-6",
+      "kind": "Lodging",
+      "osm": "way/1342572250",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7885731,
+        44.5930299
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Eagles 1-6",
+      "kind": "Lodging",
+      "osm": "way/1342572390",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7876274,
+        44.5926398
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Laurels 1-16",
+      "kind": "Lodging",
+      "osm": "way/1342771337",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.780814,
+        44.5870797
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Aspens 1-25",
+      "kind": "Lodging",
+      "osm": "way/1342771338",
+      "sheet": "smugglers-notch-resort-base13-p1",
+      "point": [
+        -72.7758338,
+        44.589287
+      ],
+      "precision": "building"
+    }
+  ]
+}

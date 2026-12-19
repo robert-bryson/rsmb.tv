@@ -67,6 +67,7 @@ describe('ski area mountain views', () => {
         ['crosscut-mountain-sports-center', 'Crosscut Loop'],
         ['enchanted-forest-xc', 'Little John'],
         ['garnet-hill-xc', 'Blue Jay'],
+        ['high-point-xc-ski-center', 'Cedar Swamp Trail'],
         ['plain-valley-ski-trails', 'Meadow Loop'],
         ['turpin-meadow-ranch', 'Willows Loop'],
     ])('keeps %s Nordic trails separate from nearby downhill facilities', (id, name) => {
@@ -75,6 +76,15 @@ describe('ski area mountain views', () => {
         expect(mountain.lifts).toHaveLength(0);
         expect(mountain.trails.map(trail => trail.name)).toContain(name);
         expect(new Set(mountain.trails.map(trail => trail.use))).toEqual(new Set(['nordic']));
+    });
+
+    it('maps only the verified part of High Point and keeps the full ski inventory separate', () => {
+        const id = 'high-point-xc-ski-center';
+        expect(skiAreas.find(area => area.id === id)).toMatchObject({ trailCount: 4, nordicKm: 15 });
+        const { trails, trailNames } = view(id);
+        expect(trailNames).toEqual(['Cedar Swamp Trail', 'Scenic View Trail']);
+        expect(trails.filter(trail => trail.name === 'Cedar Swamp Trail')).toHaveLength(6);
+        expect(trails.find(trail => trail.name === 'Scenic View Trail')?.path).toContainEqual([-74.66461, 41.3193]);
     });
 
     it('connects the lighted Catamount loop to the Hub trailhead', () => {
@@ -346,7 +356,8 @@ describe('reported mountain operations', () => {
         const row = report({ ...lift, updatedAt: undefined }, { ...trail, updatedAt: undefined });
         const status = mountainStatus(mountain, row, now);
         expect(status.lift.size).toBe(0);
-        expect(status.trail.get("Maggie's")).toEqual({ status: 'open', time: 'Dec 17, 2026, 10:00 AM', source: 'Operator' });
+        expect(status.trail.get("Maggie's")).toEqual({ status: 'open', time: 'Dec 17, 2026, 10:00 AM',
+            source: 'Operator', url: row.source.url });
         row.terrain!.source = { ...row.source, url: 'https://example.test/other' };
         expect(mountainStatus(mountain, row, now).trail.size).toBe(0);
         expect(mountainStatus(mountain, report({ ...lift, status: 'closed', updatedAt: '2026-12-17T16:59:59Z' }), now).lift.size).toBe(0);

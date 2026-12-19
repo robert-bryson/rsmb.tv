@@ -2,9 +2,9 @@
   "source": "https://tiles.openskimap.org/openskidata.gpkg",
   "buildTime": "2026-12-13T23:51:35.493Z",
   "sourceSha256": "85afd9766443cbc8b4996b96c726396dea2c082489d0c2bf81f85e1d12566a25",
-  "supplementsSha256": "199e4688099cfd8944c600cda0843572ea7ea03f3819afd2a568971c18ce8a04",
+  "supplementsSha256": "aa15217276923f6dbc64da240d54eeea49537eb79e6f93e7f7f1cdc606628c74",
   "osmTimestamp": "2026-12-17T21:20:51Z",
-  "archiveSha256": "fbf90a85a1716b851731745ed268cb9d9261e98d001898daaabcdaa640b54d03",
+  "archiveSha256": "edd8974b37d1743d270acac2d2a98f072403e6a0458a62473e7d9a1f344736ab",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "minZoom": 9,
   "detailMinZoom": 11,
@@ -12,9 +12,9 @@
   "maxZoom": 14,
   "counts": {
     "footprints": 457,
-    "lifts": 6413,
-    "runs": 49987,
-    "stations": 8665
+    "lifts": 6411,
+    "runs": 49995,
+    "stations": 8661
   },
   "groupsByArea": {
     "3-zinnen-dolomites": [
@@ -239,7 +239,7 @@
     ],
     "brides-les-bains": [
       491,
-      581
+      582
     ],
     "bridger-bowl": [
       430,
@@ -581,7 +581,7 @@
     ],
     "hakuba-cortina": [
       294,
-      582
+      583
     ],
     "hakuba-goryu": [
       327
@@ -594,7 +594,7 @@
     ],
     "hakuba-norikura-onsen": [
       254,
-      582
+      583
     ],
     "hakuba-sanosaka": [
       392
@@ -616,6 +616,9 @@
     ],
     "hidden-valley-ski-resort": [
       15
+    ],
+    "high-point-xc-ski-center": [
+      581
     ],
     "hilltop-ski-area": [
       196

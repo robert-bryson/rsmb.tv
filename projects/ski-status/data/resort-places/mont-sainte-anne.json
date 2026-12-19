@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mont-sainte-anne-1-p1": "https://mont-sainte-anne.com/wp-content/uploads/2024/01/Nord.pdf",
+    "mont-sainte-anne-0-p1": "https://mont-sainte-anne.com/wp-content/uploads/2020/11/sud-2.pdf"
+  },
+  "sourceLabels": {
+    "mont-sainte-anne-1-p1": "Undated map · p. 1",
+    "mont-sainte-anne-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Refuge du Versant Nord",
+      "kind": "Dining",
+      "osm": "way/391681269",
+      "sheet": "mont-sainte-anne-1-p1",
+      "point": [
+        -70.9398545,
+        47.0986598
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chalet Principal",
+      "kind": "Lodges",
+      "osm": "way/391681273",
+      "sheet": "mont-sainte-anne-0-p1",
+      "point": [
+        -70.906636,
+        47.075321
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chalet du Sommet",
+      "kind": "Lodges",
+      "osm": "way/391681263",
+      "sheet": "mont-sainte-anne-0-p1",
+      "point": [
+        -70.9304684,
+        47.0869534
+      ],
+      "precision": "building"
+    }
+  ]
+}

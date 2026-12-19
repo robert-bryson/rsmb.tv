@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-norquay-0-p1": "https://banffnorquay.com/wp-content/uploads/2026/01/25-26_trailmap.pdf"
+  },
+  "sourceLabels": {
+    "mt-norquay-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Cliffhouse Bistro",
+      "kind": "Dining",
+      "osm": "node/6472399685",
+      "sheet": "mt-norquay-0-p1",
+      "point": [
+        -115.611826,
+        51.1994081
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Cascade Lodge",
+      "kind": "Lodges",
+      "osm": "way/1264237933",
+      "sheet": "mt-norquay-0-p1",
+      "point": [
+        -115.598171,
+        51.203744
+      ],
+      "precision": "building"
+    }
+  ]
+}

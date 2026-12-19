@@ -1,0 +1,144 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "parking1": "https://sovereignlake.com/rates/day-tickets/ski-day-tickets/",
+    "parking0": "https://sovereignlake.com/conditions/mobile-slnc-maps/",
+    "lodges1": "https://sovereignlake.com/conditions/mobile-slnc-maps/"
+  },
+  "sourceLabels": {
+    "parking1": "2026/27 directory",
+    "parking0": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Lower Nordic lot",
+      "kind": "Parking",
+      "osm": "way/1137772328",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -119.1023252,
+          50.3609023
+        ],
+        [
+          -119.102456,
+          50.3606816
+        ],
+        [
+          -119.1023728,
+          50.36043
+        ],
+        [
+          -119.1013429,
+          50.3603154
+        ],
+        [
+          -119.1012503,
+          50.3603573
+        ],
+        [
+          -119.1012099,
+          50.3604399
+        ],
+        [
+          -119.1012025,
+          50.3607043
+        ],
+        [
+          -119.1015534,
+          50.3607235
+        ],
+        [
+          -119.1021866,
+          50.3608717
+        ],
+        [
+          -119.1023252,
+          50.3609023
+        ]
+      ],
+      "point": [
+        -119.1018185,
+        50.3606088
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Main lodge lot",
+      "kind": "Parking",
+      "osm": "way/81971526",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -119.1038337,
+          50.3617452
+        ],
+        [
+          -119.1037463,
+          50.3616706
+        ],
+        [
+          -119.1050489,
+          50.3613077
+        ],
+        [
+          -119.1052014,
+          50.3614835
+        ],
+        [
+          -119.1056418,
+          50.3622157
+        ],
+        [
+          -119.1049559,
+          50.3623815
+        ],
+        [
+          -119.1051584,
+          50.3627018
+        ],
+        [
+          -119.1050297,
+          50.3633314
+        ],
+        [
+          -119.1047293,
+          50.3629208
+        ],
+        [
+          -119.1045791,
+          50.3624965
+        ],
+        [
+          -119.1041285,
+          50.3619489
+        ],
+        [
+          -119.1038337,
+          50.3617452
+        ]
+      ],
+      "point": [
+        -119.1048229,
+        50.3623195
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Black Prince Cabin",
+      "kind": "Shelters",
+      "osm": "node/702355743",
+      "sheet": "lodges1",
+      "point": [
+        -119.0938838,
+        50.3796609
+      ],
+      "precision": "point"
+    }
+  ]
+}

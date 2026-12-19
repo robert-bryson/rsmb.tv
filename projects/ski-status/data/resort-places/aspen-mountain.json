@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "aspen-mountain-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627aspenmain-maplayeredfinalweb.pdf"
+  },
+  "sourceLabels": {
+    "aspen-mountain-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bonnie's",
+      "kind": "Dining",
+      "osm": "way/423510564",
+      "sheet": "aspen-mountain-0-p1",
+      "point": [
+        -106.8243838,
+        39.1617851
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Little Nell",
+      "kind": "Lodging",
+      "osm": "way/228725975",
+      "sheet": "aspen-mountain-0-p1",
+      "point": [
+        -106.817384,
+        39.1864193
+      ],
+      "precision": "building"
+    }
+  ]
+}

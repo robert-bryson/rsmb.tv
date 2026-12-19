@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { drivingAreaProviders, type DrivingApproach } from '../../shared/skiDrivingCatalog';
-import { approachLine, selectedApproach } from '../features/ski-status/drivingView';
+import { approachLine, drivingCameraProvider, selectedApproach } from '../features/ski-status/drivingView';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { IntentLink } from '../components/IntentLink';
 import { MapSkipLink } from '../components/MapSkipLink';
@@ -11,10 +11,13 @@ import {
 } from '../features/ski-status/browse';
 import { passFamilySchema, passNames, skiAreas, type SkiArea } from '../features/ski-status/catalog';
 import { matchesOperatingStatus, skiDayStatus, statusFilterLabels, type ResortStatus } from '../features/ski-status/conditions';
+import { markerFacts } from '../features/ski-status/markerFacts';
 import { readMarkerMode } from '../features/ski-status/mapAppearance';
-import { evaluatePass } from '../features/ski-status/passRules';
+import { evaluatePass, type PassProduct } from '../features/ski-status/passRules';
+import { compareRegions, readRegionPlan, writeRegionPlan } from '../features/ski-status/regionComparison';
+import { readImageryMode } from '../features/ski-status/resortImagery';
 import { resortTerrainGroups } from '../features/ski-status/resortTerrainData';
-import { SkiAreaDetails } from '../features/ski-status/SkiAreaDetails';
+import { ResortCameraControl, SkiAreaDetails } from '../features/ski-status/SkiAreaDetails';
 import { SkiAreaList } from '../features/ski-status/SkiAreaList';
 import { SkiAreaTable } from '../features/ski-status/SkiAreaTable';
 import { SkiColumnSettings } from '../features/ski-status/SkiColumnSettings';
@@ -47,6 +50,7 @@ import '../features/ski-status/skiFilters.css';
 const SkiStatusMap = lazy(moduleLoader(() => import('../features/ski-status/SkiStatusMap')));
 const SkiDrivingDetails = lazy(() => import('../features/ski-status/SkiDrivingDetails'));
 const SkiShortlist = lazy(() => import('../features/ski-status/SkiShortlist'));
+const SkiRegionComparison = lazy(() => import('../features/ski-status/SkiRegionComparison'));
 const areaById = new Map(skiAreas.map(area => [area.id, area]));
 const filterKeys = [...Object.values(skiLocationParams), 'pass', 'product', 'skiDate', 'tripDate', 'returnStatus', 'weekend', 'homeArea', 'skiing', 'night', 'seasonMonth'];
 
@@ -92,6 +96,8 @@ export default function SkiStatus() {
     const [nearby, setNearby] = useState<SkiArea>();
     const view = readSkiResultsView(searchParams);
     const shortlist = view === 'shortlist';
+    const regions = view === 'regions';
+    const comparing = shortlist || regions;
     const comparisonParam = searchParams.get('shortlist');
     const pinned = useMemo(() => readShortlist(comparisonParam), [comparisonParam]);
     const conditions = useSkiConditions(searchParams.has('area') || Boolean(nearby));
@@ -99,33 +105,44 @@ export default function SkiStatus() {
     const units = storedUnits === 'metric' ? 'metric' : 'imperial';
     const columnPreference = visibleSkiColumns(storedColumns).map(({ key }) => key);
     const wide = useMediaQuery('(min-width: 64rem)');
-    const compare = view === 'table' || shortlist;
+    const passMap = regions && !wide && searchParams.get('passMap') === '1';
+    const compare = view === 'table' || comparing;
     const showList = !compare && (wide || view === 'results');
 
     // Keep the filter set stable as the map camera settles.
     const filterParams = new URLSearchParams(searchParams);
     filterParams.delete('camera');
     filterParams.delete('imagery');
+    filterParams.delete('photoOpacity');
+    filterParams.delete('terrainScale');
     filterParams.delete('capture');
     filterParams.delete('shortlist');
+    filterParams.delete('passMap');
     const filterSearch = filterParams.toString();
     const filters = useMemo(() => readSkiFilters(new URLSearchParams(filterSearch), savedExclusions), [filterSearch, savedExclusions]);
     const { locations, passes, product, tripDate, skiDate, homeArea, skiing, night, seasonMonth, status } = filters;
+    const plan = useMemo(() => regions ? readRegionPlan(new URLSearchParams(filterSearch), filters) : undefined, [regions, filterSearch, filters]);
+    const comparison = useMemo(() => plan && compareRegions(plan, conditions.now, skiDate), [plan, conditions.now, skiDate]);
+    const comparedProduct = plan?.products[plan.active];
+    const comparisonKey = plan?.places.map(place => place.value).join(',');
     const homeAreaId = homeArea?.id;
     const sort = readSkiSort(searchParams);
     const catalogLookup = status === 'today' && query.trim().length > 0;
     const selectedArea = areaById.get(searchParams.get('area') ?? '');
-    const selected = selectedArea && (matchesSkiLocations(selectedArea, locations) || pinned.includes(selectedArea)) ? selectedArea : undefined;
+    const selected = selectedArea && (regions || matchesSkiLocations(selectedArea, locations) || pinned.includes(selectedArea)) ? selectedArea : undefined;
     const colorParam = searchParams.get('color');
     const defaultColors = tripDate ? 'dailySnow' : status === 'today' || shortlist ? 'operatingStatus' : 'default';
-    const colors = colorParam === null ? defaultColors : readMarkerMode(colorParam);
+    const colors = regions ? 'default' : colorParam === null ? defaultColors : readMarkerMode(colorParam);
     const mountain = selected && searchParams.get('mountain');
     const mountainMode = mountain === '2d' || mountain === '3d' ? mountain : undefined;
-    const showMap = view === 'map' || (wide && view !== 'table') || (shortlist && !!mountainMode);
+    const showMap = view === 'map' || passMap || (wide && view !== 'table') || (comparing && !!mountainMode);
     const [mapOpened, setMapOpened] = useState(showMap);
     if (showMap && !mapOpened) setMapOpened(true);
-    const imagery = mountainMode && searchParams.get('imagery');
-    const imageryMode = imagery === 'esri' || imagery === 'sentinel-2' ? imagery : 'terrain';
+    const imageryMode = mountainMode ? readImageryMode(searchParams.get('imagery')) : 'terrain';
+    const opacity = Number(searchParams.get('photoOpacity'));
+    const scale = Number(searchParams.get('terrainScale'));
+    const photoOpacity = imageryMode !== 'terrain' && [0.25, 0.5, 0.75].includes(opacity) ? opacity : 1;
+    const terrainScale = mountainMode === '3d' && [1.25, 1.5].includes(scale) ? scale : 1;
     const captureId = imageryMode === 'sentinel-2' ? searchParams.get('capture') ?? undefined : undefined;
     const terrainArea = mountainMode ? selected : nearby;
     const terrain = searchParams.get('terrain') === '1' ||
@@ -183,13 +200,16 @@ export default function SkiStatus() {
     const currentReports = scoped.filter(area => statuses.get(area.id) !== 'unknown').length;
     const [terrainRequest, setTerrainRequest] = useState<SkiTerrainRequest>();
     const restoreHiddenTerrain = useRef(false);
-    const [locationRequest, setLocationRequest] = useState<{ place: string }>();
+    const [locationRequest, setLocationRequest] = useState<{ place: string } | { results: true }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
     const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
     const showShortlist = shortlist && !detailsOpen && !mountainMode;
-    const mapAreas = shortlist && pinned.length ? pinned : status === 'today' ? scoped : matching;
-    const linkResults = showMap && (showList || showShortlist) && !detailsOpen;
-    const linkedAreas = shortlist ? pinned : displayed;
+    const regionHeader = regions && !detailsOpen && !mountainMode;
+    const showRegions = regionHeader && !passMap;
+    const showComparison = showShortlist || showRegions;
+    const mapAreas = comparison?.partners ?? (shortlist && pinned.length ? pinned : status === 'today' ? scoped : matching);
+    const linkResults = showMap && (showList || showComparison) && !detailsOpen;
+    const linkedAreas = comparing ? mapAreas : displayed;
     const [hoveredMarker, setHoveredMarker] = useState<SkiArea>();
     const [hoveredResult, setHoveredResult] = useState<SkiArea>();
     const [focusedResult, setFocusedResult] = useState<SkiArea>();
@@ -216,17 +236,18 @@ export default function SkiStatus() {
         ? drivingDisclosure.open : Boolean(approachId);
     const drivingVisible = driving && showMap;
     const provider = selected && drivingAreaProviders[selected.id];
-    const tripProviders = new Set(pinned.map(area => drivingAreaProviders[area.id]).filter(Boolean));
-    const tripProvider = tripProviders.size > 1 ? 'all' : [...tripProviders][0];
-    const drivingData = useSkiDriving(drivingVisible || (showShortlist && pinned.length > 0) || detailsOpen && drivingExpanded,
-        drivingVisible ? 'all' : showShortlist ? tripProvider : provider);
+    const drivingAreas = showShortlist ? pinned : selected && detailsOpen && drivingExpanded ? [selected] : [];
+    const requestedProviders = drivingAreas.flatMap(area => [drivingCameraProvider(area), drivingAreaProviders[area.id]])
+        .filter(id => id !== undefined);
+    const drivingData = useSkiDriving(drivingVisible || drivingAreas.length > 0, drivingVisible ? 'all' : requestedProviders);
     const routes = selected && drivingData.catalog?.approaches[selected.id];
     const drivingApproach = drivingVisible ? routes?.find(route => route.id === approachId) : undefined;
     const roadSources = { provider, approach: selectedApproach(routes, approachId) };
     const searchInput = useRef<HTMLInputElement>(null);
     const cameraReader = useRef<(() => string | undefined) | null>(null);
-    const shortlistCamera = useRef<string | null>(null);
+    const comparisonCamera = useRef<string | null>(null);
     const mapSection = useRef<HTMLElement>(null);
+    const [featureDock, setFeatureDock] = useState<HTMLDivElement | null>(null);
     const detailSection = useRef<HTMLElement>(null);
     const drivingSection = useRef<HTMLDetailsElement>(null);
     const resultsSection = useRef<HTMLElement>(null);
@@ -249,11 +270,11 @@ export default function SkiStatus() {
         const request = nextFocus.current;
         if (request === 'details' && detailSection.current) {
             detailSection.current.focus({ preventScroll: true });
-        } else if (request === 'opener' && (!selected || showShortlist)) {
+        } else if (request === 'opener' && (!selected || showComparison)) {
             const opener = sourceControl.current;
             const canvas = showMap && mapSection.current?.querySelector<HTMLCanvasElement>('canvas');
             const target = opener?.isConnected && opener.checkVisibility?.() !== false ? opener : canvas || searchInput.current;
-            target?.focus({ preventScroll: !showShortlist });
+            target?.focus({ preventScroll: !showComparison });
             sourceControl.current = null;
         } else if (request === 'map' && showMap) {
             (mapSection.current?.querySelector<HTMLCanvasElement>('canvas') ?? mapSection.current)?.focus({ preventScroll: true });
@@ -261,7 +282,7 @@ export default function SkiStatus() {
             resultsSection.current?.focus({ preventScroll: true });
         } else return;
         nextFocus.current = undefined;
-    }, [selected, detailsOpen, showMap, showList, compare, showShortlist, terrainRequest, locationRequest, drivingRequest, query]);
+    }, [selected, detailsOpen, showMap, showList, compare, showComparison, terrainRequest, locationRequest, drivingRequest, query, view]);
 
     function updateSkiParams(update: (params: URLSearchParams) => void, replace = false) {
         updateParams(params => {
@@ -269,7 +290,12 @@ export default function SkiStatus() {
             const restoreTerrain = params.has('mountain') && restoreHiddenTerrain.current;
             const previousArea = params.get('area');
             update(params);
-            if (!params.has('mountain')) params.delete('imagery');
+            if (params.get('view') !== 'regions') params.delete('passMap');
+            if (!params.has('mountain')) {
+                params.delete('imagery');
+                params.delete('terrainScale');
+            }
+            if (!params.has('imagery')) params.delete('photoOpacity');
             if (params.get('imagery') !== 'sentinel-2' || params.get('area') !== previousArea) params.delete('capture');
             if (restoreTerrain && !params.has('mountain')) params.set('skiTerrain', '0');
         }, { replace });
@@ -287,6 +313,18 @@ export default function SkiStatus() {
         });
     }
 
+    function changeComparison(key: string, value?: string) {
+        if (!plan) return;
+        updateSkiParams(params => {
+            // A short link can omit either choice. Pin the other defaults
+            // before editing, so changing one row never changes its neighbor.
+            writeRegionPlan(params, plan);
+            if (key === 'tripDate') writeTripDate(params, value);
+            else params.set(key, value ?? '');
+            if (!showMap && (key === 'placeA' || key === 'placeB')) params.delete('camera');
+        });
+    }
+
     function showDrivingDetails(area: string) {
         setDrivingDisclosure({ area, open: true });
         const section = drivingSection.current;
@@ -300,24 +338,55 @@ export default function SkiStatus() {
     }
 
     function setView(value: SkiResultsView) {
-        const openShortlist = value === 'shortlist' && (detailsOpen || mountainMode);
-        if (view === value && !openShortlist) return;
-        if (openShortlist) setTerrainRequest(undefined);
-        if (openShortlist && shortlist) nextFocus.current = 'opener';
+        const openPanel = (value === 'shortlist' || value === 'regions') && (detailsOpen || mountainMode);
+        if (view === value && !openPanel) return;
+        if (openPanel) setTerrainRequest(undefined);
+        if (openPanel && view === value) nextFocus.current = 'opener';
+        if (value === 'regions' && !regions) nextFocus.current = 'results';
         updateSkiParams(params => {
             params.set('view', value);
-            if (openShortlist) {
+            if (value === 'regions') params.delete('passMap');
+            if (value === 'regions' && !regions) writeRegionPlan(params, readRegionPlan(params, filters));
+            if (value === 'shortlist' && pinned.length && comparedProduct) {
+                writeSkiPassProduct(params, comparedProduct.id);
+                if (comparedProduct.requiresHomeArea && plan?.home) params.set('homeArea', plan.home);
+                else params.delete('homeArea');
+            }
+            if (openPanel) {
                 params.set('details', '0');
                 params.delete('mountain');
             }
             // On a phone the map is hidden again. It cannot publish the return
             // camera on moveend, so restore the link we opened the resort from.
-            if (openShortlist && shortlist && mountainMode && !wide) {
-                if (shortlistCamera.current) params.set('camera', shortlistCamera.current);
+            if (openPanel && view === value && mountainMode && !wide && !passMap) {
+                if (comparisonCamera.current) params.set('camera', comparisonCamera.current);
                 else params.delete('camera');
                 return;
             }
-            writeVisibleCamera(params);
+            // A phone opens the comparison without a visible map to publish a
+            // new fit. A shared link should frame the two regions on first use.
+            if (value === 'regions' && !regions && !wide) params.delete('camera');
+            else writeVisibleCamera(params);
+        });
+    }
+
+    function exploreRegion(column: number, pass?: PassProduct) {
+        if (!plan) return;
+        setTerrainRequest(undefined);
+        setDrivingRequest(undefined);
+        setLocationRequest({ results: true });
+        nextFocus.current = 'map';
+        updateSkiParams(params => {
+            writeRegionPlan(params, plan);
+            for (const key of [...filterKeys, 'q', 'mapArea', 'inView', 'area', 'details', 'mountain', 'approach', 'camera']) params.delete(key);
+            params.set('view', 'map');
+            params.set('status', 'all');
+            writeSkiLocations(params, 'include', plan.places[column].members);
+            writeSkiLocations(params, 'exclude', []);
+            if (plan.skiing) params.set('skiing', plan.skiing);
+            if (pass) writeSkiPassProduct(params, pass.id);
+            if (pass?.requiresHomeArea && plan.home) params.set('homeArea', plan.home);
+            if (skiDate) writeTripDate(params, skiDate, searchParams.get('weekend') === '1');
         });
     }
 
@@ -392,7 +461,7 @@ export default function SkiStatus() {
 
     function showTerrain(request: SkiTerrainRequest, control?: HTMLElement) {
         if (control) sourceControl.current = control;
-        if (!mountainMode && shortlist) shortlistCamera.current = cameraParam;
+        if (!mountainMode && comparing) comparisonCamera.current = cameraParam;
         if (!mountainMode) restoreHiddenTerrain.current = !resortTerrain;
         setLocationRequest(undefined);
         setDrivingRequest(undefined);
@@ -400,9 +469,10 @@ export default function SkiStatus() {
         nextFocus.current = 'map';
         updateSkiParams(params => {
             writeArea(params, request.id);
-            params.set('mountain', nearby?.id === request.id && camera?.pitch ? '3d' : '2d');
-            if (!shortlist) params.set('view', 'map');
-            params.delete('details');
+            params.set('mountain', request.mode ?? (nearby?.id === request.id && camera?.pitch ? '3d' : '2d'));
+            if (!comparing) params.set('view', 'map');
+            if (request.mode === '3d' && !wide && !passMap) params.set('details', '0');
+            else params.delete('details');
             params.delete('skiTerrain');
         });
     }
@@ -440,7 +510,7 @@ export default function SkiStatus() {
             updateSkiParams(params => {
                 params.delete('mountain');
                 params.set('details', '0');
-                if (shortlist) params.set('view', 'map');
+                if (comparing) params.set('view', 'map');
                 params.set('camera', value);
             }, true);
         } else updateParams(params => params.set('camera', value), { replace: true });
@@ -469,6 +539,7 @@ export default function SkiStatus() {
         const writeView = (params: URLSearchParams) => {
             params.set('status', status);
             params.set('view', view);
+            if (plan) writeRegionPlan(params, plan);
             writeSkiLocations(params, 'exclude', locations.exclude);
             if (visibleCamera) params.set('camera', visibleCamera);
         };
@@ -607,9 +678,30 @@ export default function SkiStatus() {
     return <main data-results-view={view} className="ski-status flex h-full min-w-0 flex-col overflow-hidden">
         <MapSkipLink targetId="ski-area-search" label="Skip to search" />
         {showMap && <MapSkipLink targetId="ski-results-map" label="Skip to map" />}
-        {(showList || showShortlist || view === 'table') && !detailsOpen && <MapSkipLink targetId="ski-results-pane" label="Skip to results" />}
+        {(showList || showComparison || view === 'table') && !detailsOpen && <MapSkipLink targetId="ski-results-pane" label="Skip to results" />}
         {detailsOpen && <MapSkipLink targetId="ski-area-details" label="Skip to resort details" />}
-        <header className="ski-header">
+        {regionHeader && <header className="ski-region-header">
+            <button type="button" className="ski-control" onClick={() => { nextFocus.current = 'map'; setView('map'); }}>
+                {wide && <SkiIcon name="back" />}Browse
+            </button>
+            <h1>{passMap ? 'Pass coverage' : 'Compare regions'}</h1>
+            {!wide && <button type="button" className="ski-control" onClick={() => {
+                nextFocus.current = passMap ? 'results' : 'map';
+                setParam('passMap', passMap ? undefined : '1');
+            }}>{passMap ? 'Compare' : 'Pass map'}</button>}
+            <div className="ski-actions">
+                <button type="button" className="ski-control" onClick={() => { nextFocus.current = 'results'; setView('shortlist'); }}>
+                    Shortlist ({pinned.length})
+                </button>
+                <button type="button" className="ski-control" onClick={() => { nextFocus.current = 'results'; setView('table'); }}>Full table</button>
+                <button type="button" className="ski-control" title="Change units" onClick={() => setUnits(units === 'metric' ? 'imperial' : 'metric')}>
+                    <span className="sr-only">Change units </span>
+                    {units === 'metric' ? 'm / ha' : 'ft / ac'}
+                </button>
+                <SkiShareButton getUrl={getShareUrl} />
+            </div>
+        </header>}
+        <header className="ski-header" hidden={regionHeader}>
             <div className="ski-topbar">
                 <div className="ski-brand">
                     <IntentLink to={SITE_URL} title="rsmb.tv home">rsmb.tv</IntentLink>
@@ -660,7 +752,7 @@ export default function SkiStatus() {
                     </button>
                     <button type="button" aria-label="Compare" aria-pressed={view === 'table' || showShortlist}
                         aria-description={pinned.length ? `${pinned.length} resorts on shortlist` : undefined}
-                        onClick={() => setView(pinned.length ? 'shortlist' : 'table')}><SkiIcon name="compare" />Compare
+                        onClick={() => setView(regions ? 'regions' : pinned.length ? 'shortlist' : 'table')}><SkiIcon name="compare" />Compare
                         {pinned.length > 0 && <span className="ski-shortlist-count">{pinned.length}</span>}
                     </button>
                 </nav>
@@ -705,12 +797,13 @@ export default function SkiStatus() {
                 }}>View {scoped[0].name} in Results</button>}
             {legacyArea && !showMap && <p className="text-sm text-slate-300">Open Map to set the area for this link.</p>}
         </header>
-        <div className="ski-workspace" data-sidebar={wide && (showList || detailsOpen) || undefined} data-shortlist={showShortlist || undefined}
+        <div className="ski-workspace" data-sidebar={wide && (showList || detailsOpen) || undefined} data-shortlist={showComparison || undefined}
             data-docked={!wide && detailsOpen && showMap || undefined}>
             <section ref={mapSection} id="ski-results-map" tabIndex={-1} aria-label="Map of ski areas" hidden={!showMap}
                 className="flex min-h-0 min-w-0 flex-col">
-                {selected && !detailsOpen && !showShortlist && <div className="ski-pane-heading ski-selected-summary">
+                {selected && !detailsOpen && !showComparison && !passMap && <div className="ski-pane-heading ski-selected-summary">
                     <p className="text-sm font-semibold">{selected.name}</p>
+                    {mountainMode && <ResortCameraControl area={selected} compact />}
                     {!mountainMode && query.trim() && <button type="button" className="ski-status-link text-sm" onClick={() => {
                         nextFocus.current = 'map';
                         setParam('q');
@@ -722,8 +815,10 @@ export default function SkiStatus() {
                 </div>}
                 <div className="min-h-0 flex-1">
                     {(mapOpened || showMap) && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
-                        <SkiStatusMap areas={mapAreas} fitResults={shortlist && pinned.length ? pinned : catalogLookup ? scoped : matching}
-                            shortlist={shortlist && pinned.length > 0} tripDate={tripDate}
+                        <SkiStatusMap featureDock={featureDock} areas={mapAreas} fitResults={comparison?.areas ?? (shortlist && pinned.length ? pinned : catalogLookup ? scoped : matching)}
+                            coverage={comparison?.coverage} coverageName={comparedProduct?.name} regionKey={comparisonKey}
+                            onCompareRegions={comparing ? undefined : () => setView('regions')}
+                            shortlist={shortlist && pinned.length > 0} tripDate={regions ? skiDate : tripDate}
                             hovered={hoveredMarker} onHover={setHoveredMarker} highlighted={highlighted}
                             searchResults={catalogLookup ? catalogMatches : searchResults}
                             searchReportsPending={status !== 'all' && !catalogLookup && conditions.reportsLoading}
@@ -732,29 +827,46 @@ export default function SkiStatus() {
                             selected={selected} colors={colors} units={units} passSelection={passSelection} statuses={statuses} conditions={conditions}
                             archive={archive}
                             terrain={terrain} snowDepth={snowDepth} resortTerrain={resortTerrain} peaks={peaks} visible={showMap} searchedArea={searchedArea}
-                            imageryMode={imageryMode} captureId={captureId}
+                            imageryMode={imageryMode} captureId={captureId} photoOpacity={photoOpacity} terrainScale={terrainScale}
                             layersModified={colors !== defaultColors || imageryMode !== 'terrain' || terrain || snowDepth || !resortTerrain || !peaks || driving}
-                            searchedAreaKey={searchedArea ? mapAreaParam : null} initializeArea={legacyArea}
+                            searchedAreaKey={searchedArea ? mapAreaParam : null} initializeArea={legacyArea && !regions}
                             terrainRequest={terrainRequest} locationRequest={locationRequest} willDockDetails={!wide && !detailsOpen}
                             mountainMode={mountainMode} onMountainMode={mode => {
-                                if (!mode && shortlist) return setView('shortlist');
+                                if (!mode && comparing) return setView(view);
                                 if (!mode) setTerrainRequest(undefined);
+                                if (!mode && terrainRequest?.mode === '3d' && !wide) return updateSkiParams(params => {
+                                    params.delete('mountain');
+                                    params.delete('details');
+                                });
                                 setParam('mountain', mode);
                             }}
                             driving={driving} drivingData={drivingData} drivingApproach={drivingApproach} drivingRequest={drivingRequest}
                             camera={camera} navigationKey={location.key} restoreHistoryCamera={restoreHistoryCamera}
                             cameraReader={cameraReader} mapRegion={mapSection} onCameraChange={commitMapCamera}
                             onSearchArea={commitMapArea} onClearArea={clearMapArea} onSelect={selectArea} onShowTerrain={showTerrain}
-                            onZoomLocation={zoomToLocation} onLayerChange={setParam} />
+                            onLayerChange={setParam} />
                     </Suspense></ErrorBoundary>}
                 </div>
             </section>
+            {plan && comparison && <aside id="ski-results-pane" tabIndex={-1} ref={resultsSection} aria-label="Compare regions" hidden={!showRegions}
+                className="ski-sidebar ski-region-pane min-h-0 min-w-0">
+                <ErrorBoundary fallback={<div className="ski-empty">Comparison unavailable. <button type="button" className="ski-control"
+                    onClick={() => setView('table')}>Full table</button></div>}>
+                    <Suspense fallback={<div className="ski-empty" role="status">Loading region comparison…</div>}>
+                        <SkiRegionComparison plan={plan} comparison={comparison} date={skiDate} units={units} onChange={changeComparison}
+                            highlighted={highlighted} onHover={hoverResult} onSelect={selectArea} onExplore={exploreRegion}
+                            onCoverage={(active, column) => updateSkiParams(params => writeRegionPlan(params, { ...plan, active, column }))}
+                            comparisonControl={area => <ComparisonButton area={area} pinned={pinned} onToggle={toggleComparison} />} />
+                    </Suspense>
+                </ErrorBoundary>
+            </aside>}
             {shortlist && <aside id="ski-results-pane" tabIndex={-1} ref={resultsSection} aria-label="Regional comparison" hidden={!showShortlist}
                 className="ski-sidebar min-h-0 min-w-0">
                 <ErrorBoundary fallback={<div className="ski-empty">Shortlist unavailable.
                     <button type="button" className="ski-control" onClick={() => setView('table')}>Full table</button></div>}>
                     <Suspense fallback={<p className="ski-empty" role="status">Loading shortlist…</p>}>
                         <SkiShortlist visible={showShortlist} areas={pinned} results={displayed} units={units} conditions={conditions} driving={drivingData}
+                            onRegions={() => setView('regions')}
                             approaches={tripApproaches} onApproach={rememberApproach}
                             passSelection={passSelection} date={skiDate} weekend={searchParams.get('weekend') === '1'}
                             onDate={(day, weekend) => updateSkiParams(params => writeTripDate(params, day, weekend))}
@@ -771,6 +883,7 @@ export default function SkiStatus() {
                     <h2 className="text-sm font-semibold">Compare ski areas</h2>
                     <div className="ski-actions">
                         <button type="button" className="ski-control" onClick={() => { nextFocus.current = 'results'; setView('shortlist'); }}>Shortlist{pinned.length ? ` (${pinned.length})` : ''}</button>
+                        <button type="button" className="ski-control" onClick={() => setView('regions')}>Compare regions</button>
                         <button type="button" className="ski-control" aria-haspopup="dialog" aria-controls="ski-columns"
                             onClick={() => columnsDialog.current?.showModal()}><SkiIcon name="columns" />Columns</button>
                         <button type="button" className="ski-control" disabled={legacyArea || !displayed.length}
@@ -796,11 +909,14 @@ export default function SkiStatus() {
                     onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
             </aside>}
             {selected && detailsOpen && <aside key={selected.id} className="ski-sidebar min-h-0 min-w-0 overflow-auto overscroll-y-contain">
-                <SkiAreaDetails area={selected} sectionRef={detailSection} units={units} onClose={closeDetails} conditions={conditions}
+                <div ref={setFeatureDock} className="ski-feature-dock" />
+                <SkiAreaDetails area={selected} facts={markerFacts(selected, colors, units, { ...conditions, tripDate: regions ? skiDate : tripDate },
+                    passSelection, comparison?.coverage.get(selected.id), comparedProduct?.name)} sectionRef={detailSection} units={units} onClose={closeDetails} conditions={conditions}
                     archive={archive?.get(selected.id)}
                     comparisonControl={<ComparisonButton area={selected} pinned={pinned} onToggle={toggleComparison} />} tripDate={tripDate}
-                    product={product} skiDate={skiDate} homeAreaId={homeAreaId} forecastPending={conditions.reportsLoading}
+                    product={comparedProduct ?? product} skiDate={skiDate} homeAreaId={plan ? plan.home : homeAreaId} forecastPending={conditions.reportsLoading}
                     onShowTerrain={() => showTerrain({ id: selected.id })} terrainMapped={canShowTerrain}
+                    onExplore3d={mountainMode || (nearby && showMap) ? undefined : () => showTerrain({ id: selected.id, mode: '3d' })}
                     onZoomLocation={zoomToLocation} onShowDriving={() => showDrivingDetails(selected.id)}
                     driving={<details id="ski-driving-access" ref={drivingSection} className="ski-driving-disclosure" open={drivingExpanded} onToggle={event => {
                         if (event.target === event.currentTarget) {

@@ -1,0 +1,59 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "zermatt-matterhorn-1-p1": "https://zermatt.a.bigcontent.io/v1/static/Winter-2026-2027#page=1"
+  },
+  "sourceLabels": {
+    "zermatt-matterhorn-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Fluhalp",
+      "kind": "Dining",
+      "osm": "way/296194839",
+      "sheet": "zermatt-matterhorn-1-p1",
+      "point": [
+        7.8109299,
+        46.0127444
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Zermatt Tourismus",
+      "kind": "Services",
+      "osm": "node/2409583081",
+      "sheet": "zermatt-matterhorn-1-p1",
+      "point": [
+        7.7475902,
+        46.0236965
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Gandegghütte",
+      "kind": "Shelters",
+      "osm": "way/332895975",
+      "sheet": "zermatt-matterhorn-1-p1",
+      "point": [
+        7.725649,
+        45.9641386
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hörnlihütte",
+      "kind": "Shelters",
+      "osm": "node/9070906905",
+      "sheet": "zermatt-matterhorn-1-p1",
+      "point": [
+        7.6770109,
+        45.9821974
+      ],
+      "precision": "point"
+    }
+  ]
+}

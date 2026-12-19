@@ -9,6 +9,7 @@ type Item = NonNullable<ResortReport['terrain']>['items'][number];
 interface Observation {
     status: Exclude<Item['status'], 'unknown'>;
     source: string;
+    url?: string;
     age?: ReturnType<typeof terrainItemAge>;
     time?: string;
     grade?: { label: string; color: string };
@@ -121,6 +122,10 @@ function matchedItems(view: MountainView, kind: Item['kind'], items: Item[]) {
         const direct = exact.get(key);
         if (!name || direct === null) continue;
         const item = matchLift ? matchLift(name, direct) : direct;
+        // Two Cortina rows say 5 Torri. Only the #4 chair matches both mapped
+        // stations. Even a partial feed containing only #5 must not color #4.
+        if (view.id === 'cortina-d-ampezzo' && kind === 'lift' && key === '5 torri'
+            && item?.id !== 'urn:odhactivitypoi:dss:lift:1_217') continue;
         if (item) matches.set(name, item);
     }
     return matches;
@@ -185,7 +190,7 @@ function inventory(view: MountainView, kind: Item['kind'], reports: NetworkRepor
         const ages = new Map(items.map(item => [item, terrainItemAge(item, report, now)] as const));
         const expired = items.every(item => ages.get(item) === 'stale');
         const times = new Map<string, string>();
-        const source = (report.terrain?.source ?? report.source).name;
+        const source = report.terrain?.source ?? report.source;
         for (const [name, item] of matchedItems(view, kind, items)) {
             if (item.status === 'unknown') continue;
             if (item.updatedAt ? Date.parse(item.updatedAt) > now : bulletin?.future) continue;
@@ -202,7 +207,7 @@ function inventory(view: MountainView, kind: Item['kind'], reports: NetworkRepor
             if (prior && !prior.age && age) continue;
             if (prior && Boolean(prior.age) === Boolean(age) && statusPriority[prior.status] >= statusPriority[item.status]) continue;
             if (observed && !times.has(observed)) times.set(observed, terrainObservationTime(observed, report));
-            const observation: Observation = { status: item.status, age, time: observed && times.get(observed), source };
+            const observation: Observation = { status: item.status, age, time: observed && times.get(observed), source: source.name, url: source.url };
             if (kind === 'trail' && item.difficulty) {
                 const color = reportedColors.get(nameKey(item.difficulty));
                 if (color) observation.grade = { label: item.difficulty, color };

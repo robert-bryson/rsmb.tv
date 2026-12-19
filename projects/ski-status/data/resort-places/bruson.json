@@ -1,0 +1,160 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bruson-basev-p1": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=1",
+    "bruson-basev-p2": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=2"
+  },
+  "sourceLabels": {
+    "bruson-basev-p1": "2026/27 map · p. 1",
+    "bruson-basev-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Le Châble–Mayens de Bruson",
+      "kind": "Access",
+      "osm": "way/208085044",
+      "sheet": "bruson-basev-p1",
+      "point": [
+        7.2145355,
+        46.0785184
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Le KOTI",
+      "kind": "Dining",
+      "osm": "node/317468948",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.21327,
+        46.081354
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Migros",
+      "kind": "Services",
+      "osm": "node/838253792",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.213234,
+        46.0813722
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Probé",
+      "kind": "Dining",
+      "osm": "node/838253864",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.222235,
+        46.0763154
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Michellod",
+      "kind": "Services",
+      "osm": "node/988921392",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2118532,
+        46.0805557
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "L'Escale",
+      "kind": "Dining",
+      "osm": "node/1014498846",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2146048,
+        46.0811291
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Giétroz",
+      "kind": "Dining",
+      "osm": "node/1137955240",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2130502,
+        46.0813137
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "k kiosk",
+      "kind": "Services",
+      "osm": "node/1630334923",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2147694,
+        46.078975
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "L'Alternatif",
+      "kind": "Dining",
+      "osm": "node/1649192238",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2138829,
+        46.0810601
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Office du tourisme",
+      "kind": "Services",
+      "osm": "node/5313480628",
+      "sheet": "bruson-basev-p1",
+      "point": [
+        7.2151745,
+        46.0786794
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "BnB Claudy et Elizabeth Michellod-Dutheil",
+      "kind": "Lodging",
+      "osm": "node/10771059105",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2171244,
+        46.0796321
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "A Larze",
+      "kind": "Lodging",
+      "osm": "way/880124177",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2182462,
+        46.0786906
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Espace Saint-Marc",
+      "kind": "Services",
+      "osm": "way/208124493",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2189862,
+        46.0763281
+      ],
+      "precision": "building"
+    }
+  ]
+}

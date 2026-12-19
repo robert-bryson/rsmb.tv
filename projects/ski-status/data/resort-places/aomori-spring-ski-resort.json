@@ -1,0 +1,136 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "aomori-spring-ski-resort-0-p1": "https://d3tm25asqtyj7x.cloudfront.net/documents/2606%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3ENG.pdf",
+    "parking0": "https://d3tm25asqtyj7x.cloudfront.net/documents/2606%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3ENG.pdf"
+  },
+  "sourceLabels": {
+    "aomori-spring-ski-resort-0-p1": "2026/27 map · p. 1",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Gondola building",
+      "kind": "Access",
+      "osm": "way/1306296010",
+      "sheet": "aomori-spring-ski-resort-0-p1",
+      "point": [
+        140.2822135,
+        40.6951359
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rockwood Hotel & Spa",
+      "kind": "Lodging",
+      "osm": "way/677031579",
+      "sheet": "aomori-spring-ski-resort-0-p1",
+      "point": [
+        140.2833365,
+        40.6952309
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Aomori Spring ski base parking",
+      "kind": "Parking",
+      "osm": "way/1306296011",
+      "sheet": "parking0",
+      "outline": [
+        [
+          140.2822268,
+          40.6954521
+        ],
+        [
+          140.2827181,
+          40.6955021
+        ],
+        [
+          140.2832051,
+          40.6955892
+        ],
+        [
+          140.2833987,
+          40.6956182
+        ],
+        [
+          140.2835356,
+          40.695579
+        ],
+        [
+          140.2832356,
+          40.6952973
+        ],
+        [
+          140.2830584,
+          40.6952103
+        ],
+        [
+          140.2827075,
+          40.6952054
+        ],
+        [
+          140.2825203,
+          40.6952248
+        ],
+        [
+          140.2822949,
+          40.695307
+        ],
+        [
+          140.2817929,
+          40.695257
+        ],
+        [
+          140.2818482,
+          40.6948845
+        ],
+        [
+          140.2819273,
+          40.6946135
+        ],
+        [
+          140.2808254,
+          40.6935353
+        ],
+        [
+          140.2799295,
+          40.694065
+        ],
+        [
+          140.2811503,
+          40.6952634
+        ],
+        [
+          140.2810847,
+          40.6952989
+        ],
+        [
+          140.2813718,
+          40.6953086
+        ],
+        [
+          140.2817462,
+          40.6952989
+        ],
+        [
+          140.282246,
+          40.6953425
+        ],
+        [
+          140.2822268,
+          40.6954521
+        ]
+      ],
+      "point": [
+        140.2811702,
+        40.6945767
+      ],
+      "precision": "lot"
+    }
+  ]
+}

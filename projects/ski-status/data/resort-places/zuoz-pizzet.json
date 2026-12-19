@@ -1,0 +1,164 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "zuoz-pizzet-base1-p1": "https://www.ssszuoz.ch/fileadmin/Bilder/Pistenplan_Zuoz-25-26_02_page-0002.jpg",
+    "zuoz-pizzet-basetown-p1": "https://api.engadin.ch/fileadmin/user_upload/engadin/PDF_Ortspl%C3%A4ne/Ortsplan_Zuoz.pdf#page=1",
+    "zuoz-pizzet-baseplan-p1": "https://www.zuoz.ch/fileadmin/user_upload/Zuoz_Dokumente/Dienstleistungen/Bauamt/ORTSPLAN_NEU_Definitiv_-_27.07.2023.pdf"
+  },
+  "sourceLabels": {
+    "zuoz-pizzet-base1-p1": "2025/26 map · p. 1",
+    "zuoz-pizzet-basetown-p1": "Undated map · p. 1",
+    "zuoz-pizzet-baseplan-p1": "2023 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Chastlatsch valley station",
+      "kind": "Access",
+      "osm": "node/642981714",
+      "sheet": "zuoz-pizzet-base1-p1",
+      "point": [
+        9.9552957,
+        46.5979587
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Chastlatsch parking",
+      "kind": "Parking",
+      "osm": "way/575606768",
+      "sheet": "zuoz-pizzet-base1-p1",
+      "outline": [
+        [
+          9.955511,
+          46.5976008
+        ],
+        [
+          9.9557596,
+          46.5974399
+        ],
+        [
+          9.9547946,
+          46.5968525
+        ],
+        [
+          9.9541108,
+          46.596403
+        ],
+        [
+          9.9540813,
+          46.5964214
+        ],
+        [
+          9.9539798,
+          46.5964815
+        ],
+        [
+          9.9552406,
+          46.5974426
+        ],
+        [
+          9.9554117,
+          46.5975662
+        ],
+        [
+          9.9554484,
+          46.5975918
+        ],
+        [
+          9.9554747,
+          46.5976004
+        ],
+        [
+          9.955511,
+          46.5976008
+        ]
+      ],
+      "point": [
+        9.9548513,
+        46.5970019
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Dorta",
+      "kind": "Dining",
+      "osm": "node/528206654",
+      "sheet": "zuoz-pizzet-basetown-p1",
+      "point": [
+        9.960938,
+        46.5984171
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Klarer",
+      "kind": "Dining",
+      "osm": "node/1965007571",
+      "sheet": "zuoz-pizzet-basetown-p1",
+      "point": [
+        9.9592558,
+        46.6019151
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Badilatti",
+      "kind": "Services",
+      "osm": "node/4929337494",
+      "sheet": "zuoz-pizzet-basetown-p1",
+      "point": [
+        9.9654012,
+        46.5973216
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Crusch Alva",
+      "kind": "Lodging",
+      "osm": "node/4932308535",
+      "sheet": "zuoz-pizzet-basetown-p1",
+      "point": [
+        9.9595497,
+        46.6019294
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Butia purila",
+      "kind": "Services",
+      "osm": "node/12138881527",
+      "sheet": "zuoz-pizzet-basetown-p1",
+      "point": [
+        9.9619588,
+        46.5972385
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Restaurant Purtum",
+      "kind": "Dining",
+      "osm": "node/13509521052",
+      "sheet": "zuoz-pizzet-baseplan-p1",
+      "point": [
+        9.9568149,
+        46.6015843
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Restaurant Pizzet",
+      "kind": "Dining",
+      "osm": "way/210549730",
+      "sheet": "zuoz-pizzet-baseplan-p1",
+      "point": [
+        9.9464063,
+        46.6007429
+      ],
+      "precision": "building"
+    }
+  ]
+}

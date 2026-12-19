@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "disentis-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2"
+  },
+  "sourceLabels": {
+    "disentis-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Pizzeria Stiva Ursus",
+      "kind": "Dining",
+      "osm": "node/7523583714",
+      "sheet": "disentis-0-p2",
+      "point": [
+        8.8410722,
+        46.6999835
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Catrina Lodge",
+      "kind": "Lodging",
+      "osm": "node/2690201700",
+      "sheet": "disentis-0-p2",
+      "point": [
+        8.8425069,
+        46.6980971
+      ],
+      "precision": "point"
+    }
+  ]
+}

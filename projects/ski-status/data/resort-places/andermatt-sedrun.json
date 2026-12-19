@@ -1,0 +1,61 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "andermatt-sedrun-0-p1": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=1",
+    "andermatt-sedrun-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2"
+  },
+  "sourceLabels": {
+    "andermatt-sedrun-0-p1": "2026/27 map · p. 1",
+    "andermatt-sedrun-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Bahnhof Andermatt",
+      "kind": "Access",
+      "osm": "way/645431058",
+      "sheet": "andermatt-sedrun-0-p1",
+      "point": [
+        8.5937343,
+        46.6375623
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alp-Hittä",
+      "kind": "Dining",
+      "osm": "way/92483327",
+      "sheet": "andermatt-sedrun-0-p2",
+      "point": [
+        8.6131028,
+        46.6423283
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "GÜTSCH by Markus Neff",
+      "kind": "Dining",
+      "osm": "node/12612372623",
+      "sheet": "andermatt-sedrun-0-p2",
+      "point": [
+        8.6216868,
+        46.6559974
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Restaurant Schneehüenerstock",
+      "kind": "Dining",
+      "osm": "way/659166940",
+      "sheet": "andermatt-sedrun-0-p2",
+      "point": [
+        8.6557424,
+        46.6695136
+      ],
+      "precision": "building"
+    }
+  ]
+}

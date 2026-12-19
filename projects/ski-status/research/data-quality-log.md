@@ -4692,3 +4692,1569 @@ The NAS copy is pending. The asset manifest is at `.cache/ski-status-nas/assets/
 The terrain file is at `.cache/ski-status-nas/assets/runtime/terrain/fbf90a85a1716b851731745ed268cb9d9261e98d001898daaabcdaa640b54d03/resort-terrain.pmtiles`.
 The snapshot checksum manifest is at `.cache/ski-status-nas/data-quality/batch-133-20261218T182243Z/sha256.json`.
 The next unranked case remains Dog Creek Lodge Nordic Center.
+
+## Batch 134 · 2026-12-18 · Alternate trail and lift sources
+
+Checked the remaining 14 areas from batch 133. See [sources and map checks](terrain-follow-up-2026-12-18.md) and the [guided and specialty review](guided-and-specialty-sources-2026-12-18.md).
+
+- Mapped terrain increased from 584 to 585 of 598 areas. High Point added seven sections on two Nordic routes. No lift lines changed.
+- The 2026/27 records increased from 624 maps at 400 areas to 631 maps at 401 areas.
+- Nordic distance coverage increased from 101 to 102 areas. All 584 earlier mountain views and all base records stayed the same.
+
+| Area | Result | Next check |
+| --- | --- | --- |
+| Cat Ski Mt. Bailey | The Forest Service identifies a Nordic route and a snowmobile route. Neither locates the guided descents. | Check for a public set of tracks verified by the operator. |
+| Chapleau Ski Club Nordic Trails | The province returned no lines for the club. The Nordic inventory still exceeds 11 km. | Check for a club map that separates Nordic and downhill routes. |
+| CMH Purcell | The 74 unassigned downhill lines in the search belong to Battle Abbey or Purcell Mountain Lodge. | Check for a public set of tracks verified by the operator. |
+| Dryden Ski Club Nordic Trails | Added four circuit distances and a Jackrabbit map. The club diagram shifts the chalet by about 200 m when fitted to roads. | Check for club tracks for the active winter circuits. |
+| Haymaker Nordic Center | Added a three-route map and four Nordic distances. The city layer covers a different area. | Check for a reusable course file from Haymaker. |
+| High Point XC Ski Center | Added seven segments on Cedar Swamp and Scenic View. Confirmed 15 km of Nordic trails and archived the diagram. | Check for winter tracks for the other loops and the links to the lodge. |
+| Kenora Nordic & Biathlon Club | Added the city guide and night trail distances. Two nearby provincial trails are outside the network. | Check for surveyed Nordic loops at Mount Evergreen. |
+| Mike Wiegele Helicopter Skiing | Linked the historical research maps. The study gives examples from two winters. | Check for a public set of tracks verified by the operator. |
+| North Cascade Heli | The gallery identifies two runs. The federal sample supplies no matching descent. | Check for a public set of tracks verified by the operator. |
+| Bügls – S-chanf | Confirmed the pony tow. The Swiss and cantonal transport layers did not locate both terminals. | Look for the two lift terminals on a new winter survey. |
+| Scotts Cobble Nordic Center | Linked the North South Connector. The club map identifies the winter system. | Check for reusable winter tracks that exclude bicycle routes. |
+| Snowstar | Confirmed six historical lift lines. The operator offers tubing only for 2026/27. | Check the next operating notice before mapping ski lifts. |
+| Steamboat Ski Touring Center | Added a trail map and four distances. The state Fish Creek paths lie west of the loop. | Check for a reusable course file from the touring center. |
+| Stoke Mountain | Confirmed indoor training belts. No outdoor ski network applies. | None for outdoor terrain. |
+
+### Checks and archive
+
+All 929 ski-status tests, 37 terrain tests and five Chromium checks passed. Type checking, focused lint and the whitespace check passed.
+The preview served both new map files and the terrain archive with the expected checksums.
+All 14 runtime icons matched their checksums. The batch added two map originals, zero icon originals and zero icon variants.
+Road records still cover 349 areas and 55 mountain passes.
+
+The NAS copy is pending. The local asset manifest is at `.cache/ski-status-nas/assets/manifests/20261218T185123Z.json`.
+The terrain file is at `.cache/ski-status-nas/assets/runtime/terrain/7f6a69d0ca9b4301a8eb2a2e8b27e8b7930bfb92ebbffd65de60c56f9e47e7f8/resort-terrain.pmtiles`.
+The snapshot checksum manifest is at `.cache/ski-status-nas/data-quality/batch-134-20261218T190027Z/sha256.json`.
+The next unranked case remains Dog Creek Lodge Nordic Center. Recheck the 13 areas without mapped lines when new winter sources appear.
+
+## Batch 135 · 2026-12-18 · Resort camera map
+
+Reviewed camera positions for ten resorts. The catalog grew from 853 to 854 cameras and from 68 to 71 supported players.
+The map uses 29 reviewed landmarks and 55 additional matches to named lift stations and lodges.
+Positions and viewing directions are approximate. A camera can pan or change its target.
+
+| Resort | Reviewed positions | Findings | Follow-up |
+| --- | ---: | --- | --- |
+| Heavenly Mountain Resort | 2 | Confirmed the Dipper and tram upper terminals and their individual viewer links. The tram faces roughly north. | Check for a Dipper heading and exact locations of the additional views on the operator page. |
+| Kicking Horse Mountain Resort | 4 | Matched the gondola summit, Stairway, plaza and Catamount. Confirmed six updated video IDs. | Check the remaining positions and headings when the operator identifies them. |
+| Crystal Mountain | 5 | Confirmed five terminal landmarks. The two arrows follow the published views toward Rainier and Snorting Elk. | Check the remaining camera locations and the headings of the three other terminal cameras. |
+| Fernie Alpine Resort | 4 | Matched four views, including two near Great Bear. Confirmed White Pass playback and two additional bowl players. | Check the exact bowl mounts and the Griz and Snow Plot sites. |
+| Kimberley Alpine Resort | 2 | Matched the village base and the top of North Star Express. | Check the third camera site and viewing directions. |
+| Wolf Creek Ski Area | 3 | Confirmed three Treasure Stoke views, including two sharing the lower terminal. | Recheck the headings if the operator changes the camera setup. |
+| Arapahoe Basin | 3 | Matched the summit shelter, Black Mountain Lodge and the top of Zuma. | Check the lodge heading and the other camera locations. |
+| Nakiska Ski Area | 2 | Confirmed the Gold and Silver upper stations. Added the Silver Chair player. | Check the remaining camera positions and headings. |
+| Bolton Valley Resort | 2 | Matched Vista Peak and the main base lodge. | Check for published headings at both sites. |
+| Middlebury Snowbowl | 2 | Confirmed the Sheehan and Worth loading areas. | Check for published headings at both sites. |
+
+The map covers 84 cameras across 48 resorts. Nineteen have in-app players and 14 have a viewing direction.
+All 1,020 tests passed, along with 21 Chromium and five WebKit checks. The live check covered Fernie’s Cedar Bowl preview and White Pass playback.
+Road records still cover 349 areas and 55 mountain passes. No trail maps, original icons, icon variants or camera media were added to the archive.
+The NAS copy is pending. The verified snapshot manifest is at `.cache/ski-status-nas/data-quality/batch-135-20261218T195626Z/sha256.json`.
+The next unranked case remains Dog Creek Lodge Nordic Center. Revisit camera sites when an operator publishes additional location or direction evidence.
+
+## Batch 136 · 2026-12-18 · Expanded camera coverage
+
+Checked positions at ten resorts and corrected provider links or availability at three more.
+The map grew from 84 cameras at 48 resorts to 161 at 66. Of those, 92 have reviewed positions and 69 match named lifts or lodges.
+Approximate directions increased from 14 to 53. They follow operator descriptions, visible landmarks and the mapped lift or trail geometry.
+The table counts all reviewed positions for each resort, including earlier checks. Camera mounts and bearings can change.
+
+| Resort | Pins | Directions | Findings | Follow-up |
+| --- | ---: | ---: | --- | --- |
+| Whistler Blackcomb | 6 | 4 | Confirmed seven operator players. Matched the two upper lodges, Glacier Express and three valley bases. The current list omits Whistler Peak and 7th Heaven. | Locate the snow stake and confirm the remaining upper headings. |
+| Heavenly Mountain Resort | 4 | 4 | Confirmed four players and assigned approximate directions at Dipper, the tram, the gondola deck and East Peak. | Recheck for changes to the lake and lift views. |
+| Sun Peaks Resort | 9 | 8 | Matched nine viewpoints. Confirmed the timestamped images bypass outdated cached copies. | Check the exact West Bowl mounts, the two square views and Rusty’s snow stake. |
+| Mt. Bachelor | 10 | 3 | Confirmed twelve working views. The image titles locate three cameras near the top of Outback. | Locate the Nordic and parking cameras and verify the remaining headings. |
+| Lake Louise Ski Resort | 10 | 7 | Matched ten views, including the two Ptarmigan views and a separate panorama. Confirmed snapshot and video playback. | Verify the exact patio mount and keep the rotating panorama without a heading. |
+| Banff Sunshine Village | 14 | 4 | Matched fourteen viewpoints. Confirmed the published lift snapshots. Left the offline Goat’s Eye video on the resort page. | Check for a replacement video and additional mount information. |
+| Keystone Resort | 4 | 3 | Confirmed the Dercum and North Peak bearings and five published player links. Matched four locations. | Verify the Lakeside and snow stake sites and the Bergman heading. |
+| Fernie Alpine Resort | 5 | 4 | Replaced the missing Snow Plot image with the published Bear’s Den still. Confirmed the snow stake on Griz Cam. | Check the Griz site and Bear’s Den heading. |
+| The Summit at Snoqualmie | 4 | 3 | Confirmed four working video feeds at West, Silver Fir and Central. Matched three sight lines. | Check the Central base direction. |
+| Alpental | 3 | 3 | Confirmed three working players and approximate directions near the base, transfer and summit. | Verify the mid-mountain mount when the resort publishes exact coordinates. |
+| Brundage Mountain Resort | — | — | The marina file was dated November. Kept three working mountain snapshots and linked out for the marina. | Check for a current marina image. |
+| Castle Mountain Resort | — | — | Confirmed that four image links redirect to the www host. Switched to the final URLs and confirmed all four render. | Recheck if the operator changes its image host. |
+| Cypress Mountain | — | — | Confirmed playback for Eagle and Plaza. The Lions player reported a removed video. | Check the operator for a replacement Lions stream. |
+
+The catalog grew from 854 to 876 records. The viewer now supports 204 views at 50 resorts, up from 71 at 22.
+There are 124 video players and 80 snapshot-only views. Four video players also have a snapshot option.
+The map now previews 55 videos and 41 snapshots, up from 19 videos. All 84 snapshot URLs loaded in Chromium. Tests sampled video playback.
+The app requests provider players and images directly. Independent redistribution terms remain unverified.
+Type checking, targeted lint, 1,026 automated tests, 17 Chromium checks and six WebKit checks passed.
+Road records still cover 349 areas and 55 mountain passes. No trail maps, icon originals, icon variants or camera media were archived.
+The NAS copy is pending. The verified local manifest is at `.cache/ski-status-nas/data-quality/batch-136-20261218T202906Z/sha256.json`.
+The next unranked case remains Dog Creek Lodge Nordic Center. Recheck missing mounts or offline players when an operator updates its camera page.
+
+## Batch 137 · 2026-12-18 · Map access to every in-app camera
+
+Checked 61 resort camera records. The catalog grew from 876 entries at 287 resorts to 914 at 290.
+The map now has 340 pins at 103 resorts, up from 161 at 66. Approximate directions grew from 53 to 165.
+Every in-app view is on the map, up from 96 of 204. The 276 current in-app views cover 67 resorts, up from 50.
+These include 185 video players, 90 snapshot-only views and one panorama. Four videos also have a snapshot.
+There are 157 in-app views with approximate headings. Thirteen use dashed pins for a general area. The menu reaches views behind terrain.
+The table shows all mapped viewpoints, the subset that can open in the app and the number of in-app views with a direction.
+
+| Resort | Pins | In app | With direction | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Whistler Blackcomb | 7 | 7 | 4 | Matched Roundhouse Lodge, Rendezvous Lodge, Pig Alley · 1,650 m and 4 other sites. | Look for published headings. |
+| Park City Mountain | 9 | 9 | 7 | Separated the two mountain snow plots and the opposite views from Crescent Ridge. | Recheck on a source change. |
+| Vail Mountain | 5 | 5 | 3 | Matched the Blue Sky stake separately from the four scenic views. | Look for published headings. |
+| Sun Peaks Resort | 11 | 11 | 9 | Matched Morrisey Express · upper terminal, Top of the World · Burfield unload, Top of the World · Juniper Ridge and 6 other sites. | Look for published headings. |
+| Mt. Bachelor | 12 | 12 | 5 | Matched West Village Lodge, Pine Marten Express · loading area, West Village · Pine Marten base and 6 other sites. | Look for published headings. |
+| Castle Mountain Resort | 4 | 4 | 1 | Separated the marked study plot, broad north sector and two Tamarack angles. | Narrow North Road. Look for published headings. |
+| Kicking Horse Mountain Resort | 7 | 7 | 4 | Matched Eagle’s Eye · gondola summit, Eagle’s Eye · summit ridge, Stairway to Heaven · upper terminal and 4 other sites. | Narrow Snow Plot. Look for published headings. |
+| Banff Sunshine Village | 21 | 20 | 8 | Distinguished the remote upper village from the entrance and matched the high views to their published sectors. | Narrow Storm Board, Divide Terrain Park. Look for published headings. |
+| Whitewater Mountain Resort | 2 | 2 | 2 | Matched Summit Chair · upper terminal, Whitewater main day lodge. | Recheck on a source change. |
+| Northstar California Resort | 4 | 4 | 1 | Matched Arrow · mid-mountain snow plot, Mount Pluto summit, Big Springs · mid-mountain and 1 other sites. | Look for published headings. |
+| Keystone Resort | 5 | 5 | 3 | Matched Dercum Mountain · River Run summit, River Run Gondola · loading area, Lakeside Village · Keystone Lake and 2 other sites. | Look for published headings. |
+| Revelstoke Mountain Resort | 2 | 2 | 2 | Matched Village · gondola plaza, The Stoke · upper terminal. | Recheck on a source change. |
+| Breckenridge Ski Resort | 3 | 3 | 2 | Matched Peak 9 · upper mountain, Peak 7 · Independence summit. | Look for published headings. |
+| Bogus Basin | 2 | 2 | 1 | Matched J. R. Simplot Lodge, Simplot Lodge · parking lot 1. | Look for published headings. |
+| Fernie Alpine Resort | 6 | 6 | 4 | Used the Griz snow camera station west of the lodge. Left the stake without a bearing. | Look for published headings. |
+| Kirkwood Mountain Resort | 3 | 3 | 2 | Matched Cornice Express · loading area, Red Cliffs Lodge, Solitude · upper snow plot. | Narrow Kirkwood Snow Stake. |
+| Discovery Ski Area | 4 | 4 | 0 | Matched Anaconda summit, Discovery Day Lodge arrival, Base lodge · patrol deck and 1 other sites. | Narrow Top Stake. Look for published headings. |
+| Mt. Hood Meadows | 8 | 8 | 2 | Checked the eight report images, including the Nordic lot and upper and lower Vista stations. | Narrow Snowstake. Look for published headings. |
+| Beaver Creek Resort | 9 | 9 | 3 | Matched Beaver Creek · mid-mountain snow plot, Spruce Saddle Lodge, Red Buffalo · summit and 6 other sites. | Look for published headings. |
+| Niseko United | 6 | 6 | 3 | Replaced the expired Ace Hill broadcast. Separated four mountain bases. | Look for published headings. |
+| Sierra-at-Tahoe Ski Resort | 4 | 3 | 2 | Matched Grandview, Plaza and West Bowl to live players. The summit links to the operator. | Look for published headings. |
+| Brundage Mountain Resort | 3 | 3 | 0 | Matched Bluebird Express · upper terminal, Base snow board · 6,050 ft, Bear Chair · upper terminal. | Look for published headings. |
+| Kimberley Alpine Resort | 3 | 3 | 3 | Matched Upper North Star · Vimy Ridge side, Village base, North Star Express · upper terminal. | Recheck on a source change. |
+| Marmot Basin | 3 | 3 | 2 | Matched Mid-mountain chalet, Caribou Chalet, Upper mountain · Canadian Rockies ridge. | Narrow Upper Mountain. |
+| Timberline Lodge Ski Area | 1 | 1 | 1 | Located the Summit Pass view in Government Camp. | Recheck on a source change. |
+| Purgatory Resort | 5 | 4 | 2 | Matched Purgatory Village Express #1 · lower terminal, Engineer · upper mountain snow plot, Purgatory Village Express #1 · upper terminal and 2 other sites. | Look for published headings. |
+| Tamarack Resort | 5 | 5 | 3 | Placed the lakeside and golf course views separately from the summit and lodge. | Look for published headings. |
+| Taos Ski Valley | 1 | 1 | 0 | Matched Lower mountain · Poco snow stake. | Narrow Poco Cam. |
+| Stevens Pass | 5 | 5 | 2 | Added five players. Used the snow station and distinguished the Jupiter and Skyline upper terminals from their loading areas. | Look for published headings. |
+| Falls Creek | 5 | 5 | 4 | Matched Cloud 9, Drover’s Dream · upper terminal, Towers · lower terminal and 2 other sites. | Look for published headings. |
+| Nakiska Ski Area | 6 | 6 | 5 | Matched Day lodge · rentals, Gold Chair · upper terminal, Big Bear · Gold base and 3 other sites. | Look for published headings. |
+| Kelly Canyon | 3 | 3 | 3 | Matched Gun Powder · summit, Skier’s Lane, Bunny Hill. | Recheck on a source change. |
+| Okemo Mountain Resort | 4 | 4 | 1 | Separated the summit plot, summit chair, Sugar House and Jackson Gore. | Look for published headings. |
+| Mount Snow | 4 | 4 | 3 | Added summit and stake players with two distinct base cameras. | Recheck on a source change. |
+| Cypress Mountain | 2 | 2 | 2 | Matched Eagle · upper terminal, Cypress plaza. | Recheck on a source change. |
+| Mont-Sainte-Anne | 5 | 5 | 5 | Matched Learning area · Mille-Pattes, South base, South summit and 2 other sites. | Recheck on a source change. |
+| Stowe Mountain Resort | 4 | 4 | 2 | Matched Spruce Peak Village, Mansfield · snow plot, Spruce Peak Village · center and 1 other sites. | Look for published headings. |
+| Hunter Mountain | 4 | 4 | 3 | Matched Main base, Midstation · F Lift, Hunter East base and 1 other sites. | Look for published headings. |
+| Attitash Mountain Resort | 3 | 3 | 1 | Matched Attitash base, Bear Peak base, Attitash · base deck. | Look for published headings. |
+| Smugglers' Notch Resort | 2 | 2 | 0 | Matched Village Green · Morse Mountain, Madonna and Sterling base. | Look for published headings. |
+| Afton Alps | 3 | 3 | 2 | Matched Nancy’s Nursery, Landing Zone · park base, Highlands Chalet. | Look for published headings. |
+| Hakuba Goryu | 4 | 4 | 1 | Replaced two retired upper streams with the operator’s single interactive panorama. Updated three lower players. | Look for published headings. |
+| Seven Springs Mountain Resort | 4 | 0 | 0 | The four linked players repeatedly returned blank frames. Kept operator links on the map. | Recheck operator playback. Look for published headings. |
+| Ragged Mountain Resort | 2 | 2 | 2 | Checked the Meetinghouse and Elmwood snapshots against the operator’s chair and park descriptions. | Recheck on a source change. |
+| Mount Sunapee | 3 | 3 | 1 | Matched Mount Sunapee summit, Spruce Lodge, Sunapee Express · base. | Look for published headings. |
+| Mont SUTTON | 1 | 1 | 0 | Updated the 400 m player. The operator broadcast was offline during verification. | Recheck operator playback. Look for published headings. |
+| Wildcat Mountain | 3 | 3 | 2 | Matched Wildcat base, Base lodge, Wildcat base · snow plot. | Narrow Wildcat Snowstake. |
+| Greek Peak Mountain Resort | 3 | 3 | 1 | Matched Ski lodge · base, Hope Lake Lodge, Greek Peak · base snow board. | Narrow Snowfall Cam. Look for published headings. |
+| Mt. Norquay | 4 | 4 | 1 | Matched Cascade · lower terminal, Cascade · upper terminal, Tube park · North American Lodge and 1 other sites. | Look for published headings. |
+| Madarao Mountain Resort | 1 | 1 | 0 | Matched Information Center · upper base. | Look for published headings. |
+| Buffalo Ski Club | 2 | 2 | 2 | Matched Tamarack Lodge, Sitzmarker · upper station. | Recheck on a source change. |
+| Mount St. Louis Moonstone | 11 | 11 | 7 | Matched eleven named feeds to current operator links, including four additional views. | Narrow Butternut Carpet. Look for published headings. |
+| Kashimayari Snow Resort | 2 | 1 | 0 | Identified central and upper views. The upper broadcast was unavailable and now links to the operator. | Narrow Summit. Recheck operator playback. Look for published headings. |
+| Pats Peak | 3 | 3 | 3 | Replaced the removed summit broadcast and distinguished the two learning and park views. | Recheck on a source change. |
+| Camden Snow Bowl | 1 | 1 | 1 | Matched Snow Bowl lodge. | Recheck on a source change. |
+| Cupid Valley | 1 | 1 | 0 | Matched Center House. | Look for published headings. |
+| Dry Hill Ski Area | 1 | 1 | 1 | Matched Dry Hill base lodge. | Recheck on a source change. |
+| Big Moose | 2 | 2 | 2 | Replaced the removed lift broadcast and checked the direction from the lift house. | Recheck on a source change. |
+| Crosscut Mountain Sports Center | 1 | 1 | 1 | Matched Nordic & Trail Center. | Recheck on a source change. |
+| Hardwood Ski and Bike | 2 | 2 | 0 | Matched Main chalet · courtyard, Chalet trailhead. | Narrow Trail conditions camera 2. Look for published headings. |
+| Mt.T by Hoshino Resorts | 1 | 1 | 0 | Used the operator’s live channel to follow replacement broadcasts. | Look for published headings. |
+
+Public station coordinates, lift and run geometry, operator descriptions and recognizable features in the images informed the positions and bearings.
+The map uses estimates near named structures or trails when a mount coordinate is missing. A camera may rotate or move.
+The browser requests the operator’s own players and images. Independent redistribution terms remain unverified. Availability can change.
+Type checking, targeted lint, 1,030 tests, 19 Chromium checks and eight WebKit checks passed. Live playback was sampled under the hosting policy.
+Road records remain unchanged at 349 areas and 55 passes. This review archived no trail maps, icon originals, variants or camera media.
+The NAS copy is pending. The verified local manifest is at `.cache/ski-status-nas/data-quality/batch-137-20261218T205653Z/sha256.json`.
+
+Next, check for restored broadcasts at Seven Springs, Mont Sutton and Kashimayari and for published sites in the remaining approximate sectors.
+The next unranked case remains Dog Creek Lodge Nordic Center.
+
+## Batch 138 · 2026-12-18 · Resort and road camera previews
+
+Checked 10 resort galleries. In-app coverage grew from 276 views at 67 resorts to 334 at 77.
+All are mapped. Of those, 184 have approximate bearings and 29 use dashed markers for a general area.
+The 387 resort map pins include 211 video players, 121 snapshot-only views, 2 interactive panoramas and 53 external links.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Palisades Tahoe | 7 | 7 | 1 | Added the seven Ozolio players and distinguished Alpine from Olympic Valley. | Narrow Palisades Scope at 8,200 ft, Far East, Alpine Race. Look for published headings. |
+| Big Sky Resort | 5 | 5 | 2 | Checked the tram and Everett’s against Lone Mountain and separated both snow plots. | Narrow Golf Course, Headwaters Snow Stake, Andesite Snow Stake. |
+| Deer Valley Resort | 10 | 10 | 7 | Verified two CamStreamer players and eight stills, including all three image hosts in the redirect chain. | Narrow Ontario Snow Stake. Look for published headings. |
+| RED Mountain Resort | 11 | 11 | 8 | Located the Granite, Red, Paradise, Grey and Topping Creek views using the lift and trail geometry. | Narrow Paradise Lodge Deck, Constella Cabins. Look for published headings. |
+| SilverStar Mountain Resort | 2 | 2 | 0 | Verified the village and snow plot images. | Narrow Village Cam. Look for published headings. |
+| Winter Park Resort | 5 | 5 | 3 | Verified five CamStreamer players and the Parry Peak view. Kept the town camera external. | Narrow Tubing Hill. Recheck remaining operator links for an available player or picture. |
+| Whitefish Mountain Resort | 4 | 4 | 2 | Verified the summit panorama, storm board and both plaza images. | Narrow Storm Cam. |
+| Snowbird | 7 | 7 | 2 | Checked the current gallery including the tram queue. Left the obscured Little Cloud feed on the operator page. | Narrow Powder Paradise. Recheck remaining operator links for an available player or picture. Look for published headings. |
+| Mount Washington Alpine Resort | 3 | 3 | 1 | Verified Alpine Lodge, Raven Lodge and the Marmot Metre board. | Look for published headings. |
+| Beaver Mountain | 4 | 4 | 1 | Verified the published IPCamLive players including parking. | Narrow Cabin Cam, Snow Depth Board, Parking Lot. |
+
+The local browser decoded all 31 new stills, WSDOT, DriveBC and Caltrans samples under the production image policy. Verified the I-90 hover image in 3D and sampled the resort players. Road previews use public snapshots with agency credit and keep the agency link. Check [WSDOT usage](https://wsdot.wa.gov/about/policies/use-travel-information) and [Caltrans CCTV](https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm).
+Operators control playback and image times. This review did not archive media or confirm separate redistribution rights.
+Road records remain unchanged at 349 areas and 55 passes. Type checking, targeted lint and git diff checks passed. 1034 tests passed across 57 files. 30 Chromium and WebKit checks passed.
+The NAS copy is pending. Verified local checkpoint at `.cache/ski-status-nas/data-quality/batch-138-20261218T212626Z/sha256.json`.
+
+## Batch 139 · 2026-12-18 · Additional panoramas, lift views and snow stakes
+
+Checked 10 resort galleries. In-app coverage grew from 334 views at 77 resorts to 352 at 86.
+All are mapped. Of those, 188 have approximate bearings and 32 use dashed markers for a general area.
+The 404 resort map pins include 217 video players, 125 snapshot-only views, 10 interactive panoramas and 52 external links.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Lake Louise Ski Resort | 10 | 10 | 7 | Embedded the Roundshot viewer at the Ptarmigan stop alongside the live and still cameras. | Look for published headings. |
+| Snowmass | 3 | 3 | 0 | Added the Sam’s Knob and Elk Camp summit panoramas with matching still previews and a snow stake player. | Recheck remaining operator links for an available player or picture. |
+| Crystal Mountain | 6 | 1 | 0 | Verified the summit panorama. The other published camera frames did not display in the test browser and keep their operator links. | Recheck remaining operator links for an available player or picture. Look for published headings. |
+| Powderhorn Mountain Resort | 1 | 1 | 1 | Verified the HDRelay image and matched the view up the main quad. | Recheck on a source change. |
+| Aspen Highlands | 4 | 4 | 2 | Matched the snow stake and Loge Peak panorama. Identified separate Highland Bowl and Maroon Bells still views. | Recheck remaining operator links for an available player or picture. |
+| Aspen Mountain | 2 | 2 | 0 | Checked the Silver Queen summit panorama, preview and neighboring snow plot. | Recheck remaining operator links for an available player or picture. |
+| Buttermilk | 2 | 2 | 0 | Added the resort camera gallery, summit panorama and snow stake video. The snow plot elevation varies between sources. | Narrow Buttermilk Snow Stake. Recheck remaining operator links for an available player or picture. |
+| Hakuba Iwatake Snow Field | 1 | 1 | 0 | Verified the Mountain Harbor Panomax around the upper gondola sector. | Narrow Iwatake Panomax. |
+| Destination Owls Head | 2 | 2 | 1 | Checked the summit and chalet players, with a slope direction from the terrace. | Look for published headings. |
+| Fairmont Hot Springs | 1 | 1 | 0 | Selected the ski hill picture separately from the hotel and golf course cameras. | Narrow Ski Hill #1. |
+
+The test browser decoded all nine new image paths under the production policy. Checked the panorama and still switch at Aspen Mountain, the Crystal and Lake Louise summit viewers, and a selection of IPCamLive feeds. The mobile road map switched between the Lorimer Road views. The local inventory contained 92 eligible images from three agencies at 68 sites.
+Operators control playback and image times. This review did not archive media or confirm separate redistribution rights.
+Road records remain unchanged at 349 areas and 55 passes. Type checking, targeted lint and git diff checks passed. 1034 tests passed across 57 files. 34 Chromium and WebKit checks passed.
+The NAS copy is pending. Verified local checkpoint at `.cache/ski-status-nas/data-quality/batch-139-20261218T213111Z/sha256.json`.
+
+## Batch 140 · 2026-12-18 · More in-app resort and road cameras
+
+Checked 10 resort galleries. In-app coverage grew from 352 views at 86 resorts to 423 at 96.
+All are mapped. Of those, 222 have approximate bearings and 49 use dashed markers for a general area.
+The 471 resort map pins include 246 video players, 165 snapshot-only views, 12 interactive panoramas and 48 external links.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Powder Mountain | 3 | 3 | 1 | Confirmed three lift-sector snapshots. Village Base showed an old image and the road feed showed an agency placeholder. The snow stake needs a location. | Narrow Lightning Ridge, Paradise. Recheck remaining operator links for an available player or picture. |
+| Mammoth Mountain | 11 | 11 | 4 | Confirmed eleven official players from the summit to Tamarack and the tubing park. The three dashed sites need more precise locations. | Narrow The Village, Tamarack XC Ski Center, Tube Park. Look for published headings. |
+| Jackson Hole Mountain Resort | 15 | 15 | 7 | Confirmed two panoramas, the Raymer video and twelve still views. Mountain View and Stilson need camera locations. | Narrow Cody Bowl, Casper Chair. Recheck remaining operator links for an available player or picture. Look for published headings. |
+| 49° North Mountain Resort | 3 | 3 | 2 | Confirmed the current operator gallery and three images. The lodge and Sunrise views can lag. Recheck their timestamps. | Look for published headings. |
+| Telluride Ski Resort | 4 | 4 | 2 | Confirmed the snow shelf player and three camera snapshots. The operator gives a southeast heading for Village. Narrow the See Forever site. | Narrow Pow Cam, See Forever. |
+| Bridger Bowl | 14 | 12 | 9 | Confirmed two live players and ten current stills. Retained dated links for Ridge North and Schlasman’s Base until their timestamps advance. | Narrow Alpine Apron, Alpine Cabin. Recheck remaining operator links for an available player or picture. Look for published headings. |
+| Loveland Ski Area | 5 | 5 | 3 | Confirmed five views. Four frames give coordinates. The snow gauge still needs a site. | Recheck remaining operator links for an available player or picture. Look for published headings. |
+| Mt. Spokane Ski & Snowboard Park | 8 | 8 | 3 | Confirmed eight players and the Lodge 2 and upper lift sites. The two terrain features have approximate locations. | Narrow Half Hitch, Hourglass. Look for published headings. |
+| Silver Mountain Resort | 4 | 4 | 2 | Confirmed four images including the view from Mountain House toward Kellogg Peak. KREM remains a link. | Narrow Kellogg Snow Stake. Recheck remaining operator links for an available player or picture. Look for published headings. |
+| White Pass Ski Area | 6 | 6 | 1 | Confirmed six Brownrice players. The base view looks across US 12. The Paradise Basin and snow stake markers identify sectors. | Narrow High Camp, Snow Stake, Couloir Express. Look for published headings. |
+
+WebKit decoded 43 resort images and 33 road images under the production image policy. Checked hover and selection in the local app at White Pass, Jackson Hole, Mammoth, Loveland and Mt. Spokane. Opened WSDOT, DriveBC and Caltrans images from the White Pass, Big White and Mammoth route panels.
+Operators control playback and image times. This review did not archive media or confirm separate redistribution rights.
+The local road camera inventory grew from 92 views at 68 sites to 780 at 485 sites. Of those, 576 have directions. At the December 18 check, 749 qualified for a preview.
+The new camera areas cover Washington passes, the British Columbia Interior and Vancouver Island, and five Caltrans districts. Live traffic report coverage is unchanged.
+The next camera review should check for stable Big White image URLs, current Copper Mountain embed terms and fresh frames on the deferred cameras.
+Road records remain unchanged at 349 areas and 55 passes. Type checking, targeted lint and git diff checks passed. 1041 tests passed across 57 files. 36 Chromium and WebKit checks passed.
+The NAS copy is pending. Verified local checkpoint at `.cache/ski-status-nas/data-quality/batch-140-20261218T221030Z/sha256.json`.
+
+## Batch 141 · 2026-12-18 · Big White, Copper Mountain and mountain roads
+
+Checked ten galleries. Added 65 in-app views across nine resorts, including 15 video players, 49 snapshots and one panorama.
+The app maps all 488 supported views across 105 resorts. Of these, 247 have approximate bearings and 65 use a dashed area marker.
+Including links, the map has 539 resort pins across 130 resorts and 257 directions.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Steamboat | 7 | 7 | 5 | Confirmed seven official YouTube players, including both snow stakes. | Recheck the live IDs if the operator changes streams. |
+| Snowbasin | 10 | 10 | 2 | Confirmed ten HDRelay and Prism views, including DeMoisy. The Strawberry preview uses a smaller panorama. | Locate the snow plot, Mt. Ogden view and base camera more precisely. |
+| Panorama | 8 | 8 | 5 | Confirmed eight pictures. The Goldie Plateau cameras face east, west and south. | Check the precise ridge mount and the remaining lift views. |
+| Schweitzer | 7 | 7 | 2 | Confirmed six video players and the Sky House panorama. Rowdy Grouse faces north. | Check the summit views in clear weather. |
+| Big White | 12 | 12 | 4 | Confirmed all twelve gallery panels. The collector follows rotating frame numbers. Image labels supply elevations. | Verify the powder plot, Cliff and Easy Street sites and recheck the gallery if its filenames change. |
+| Alta | 8 | 8 | 1 | Confirmed eight views and matched the Collins stake to the published study plot. | Narrow the six sector markers and confirm sight lines. |
+| Grand Targhee | 4 | 0 | 0 | Confirmed four mapped links. The SeeJH player limits where it can run. | Check for an approved player and locate the stake and valley camera. |
+| Copper Mountain | 7 | 6 | 2 | Confirmed all seven camera sites or sectors on the operator map. Six preview images loaded. The terrain park returned HTTP 404. | Recheck the Woodward preview, rotating views and operator terms before public use. |
+| Sun Valley · Bald Mountain | 5 | 5 | 3 | Confirmed five pictures, including both base approaches. | Check the bowls and snow plot camera sites. |
+| Sugar Bowl | 4 | 2 | 1 | Confirmed Mid Mtn and Mt. Disney on the resort’s public players. The Judah Lodge and Race Arena pins open the resort page. | Check the current powder stake and verify the mid-mountain mounting point. |
+
+Road coverage rose from 780 to 1,461 views and from 485 to 1,010 sites. Colorado contributed 488 views and Oregon 193. The 23:29 UTC refresh included 784 compass directions and 1,430 views eligible for previews.
+The displayed direction describes the camera. Lane names alone cannot establish a heading. Camera coverage does not change which approaches have live traffic reports.
+The popup shows elevation, an Open-Meteo temperature estimate and the camera heading when available. Confirmed the Mt. Bachelor Outback view, both Century Drive images and the Copper Mountain and Big White route panels.
+WebKit decoded all 49 resort snapshots and 36 sample road previews under the production policy. All 16 new player and panorama pages loaded. Operators control availability and capture times.
+Type checking, targeted lint, the diff check, 1,050 tests across 57 files and 38 Chromium and WebKit checks passed.
+The catalog still covers 349 areas with reviewed road approaches and 55 named passes. This batch archived no trail maps, icons, variants or webcam media.
+Next, check for a working Copper terrain park poster and an approved Grand Targhee viewer, then review the remaining California and Montana gallery links.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-141-20261218T233119Z/sha256.json`.
+
+## Batch 142 · 2026-12-18 · Resort players and highway cameras
+
+Checked ten resort galleries. Added 43 in-app views, including 27 video players, 14 snapshot-only views and two panoramas.
+All 531 in-app views at 114 resorts have map entries, up from 488 at 105. The number with a direction rose from 247 to 266. Dashed markers indicate 81 approximate areas.
+Including external links, the map has 580 pins at 135 resorts and 274 directions. The catalog has 999 camera records and 554 reviewed positions.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Bogus Basin | 6 | 6 | 1 | Confirmed six previews, including the summit and two more parking views. The snow marker combines video and a still. Lot 3 showed a December 11 image. | Recheck Lot 3 / Nordic for a recent image and locate the parking cameras more precisely. |
+| Montana Snowbowl | 1 | 1 | 1 | Confirmed the IPCamLive player and snapshot at the base facing NNW toward Grizzly. | Check whether the operator publishes a separate upper mountain view. |
+| Red Lodge Mountain | 4 | 2 | 1 | Confirmed two Angelcam players including the southwest view from the golf course. The Stache and Turnpike players stalled while connecting. | Retry both unavailable players and locate the Show Off Alley mount. |
+| Killington | 6 | 6 | 0 | Confirmed the K-1 panorama and preview, plus five HDRelay stills. Five markers identify approximate areas. | Verify the mounts and headings in clearer daylight. |
+| June Mountain | 3 | 3 | 2 | Confirmed three CamStreamer views with reported elevations and two bearings. | Check which direction the Chair J3 camera faces. |
+| Arapahoe Basin | 6 | 6 | 5 | Confirmed two resort stills, four HDRelay snapshots and five bearings. | Verify the snow stake location at mid-mountain. |
+| Solitude | 12 | 10 | 4 | Confirmed ten YouTube players and four directions. Summit Express and Honeycomb Return were unavailable. | Check for replacement broadcasts for both lift lines and confirm the remaining camera sites. |
+| Snow Summit | 4 | 4 | 2 | Confirmed four players and two directions. Miracle Mile and Westridge have approximate locations. | Verify the mounts for Miracle Mile and Westridge. |
+| Snow Valley | 4 | 3 | 1 | Confirmed the base and Slide Peak players and the panorama. The Peak broadcaster disabled embedded playback. | Recheck the Peak player when the operator changes the broadcast. |
+| Bear Mountain | 4 | 4 | 3 | Confirmed four players with elevations and three directions. The base preview opened facing south. | Verify the Peak viewing direction. |
+
+Road coverage grew from 1,461 to 2,484 views and from 1,010 to 1,579 sites. At 23:56 UTC, 1,202 views had compass directions and 2,453 qualified for a preview.
+Seven directories supplied 1,024 views. COtrip returned one fewer than the previous check. The new cameras do not change which roads have live traffic reports.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Idaho 511 | 306 | 143 | 162 | 306 | Matched printed image labels to station and lens IDs, including 243 elevations. |
+| Montana DOT | 305 | 79 | 188 | 304 | Matched weather stations to views, capture times and agency elevations. |
+| UDOT | 119 | 119 | 0 | 119 | Confirmed keyless camera coverage for the canyons and other ski approaches. |
+| Nevada 511 | 24 | 24 | 0 | 24 | Mount Rose Ski Area returned an agency offline image during the check. |
+| 511 Alberta | 69 | 23 | 68 | 69 | Confirmed individual lens labels and the Lake Louise route panel. |
+| AZ 511 | 74 | 58 | 0 | 74 | Retained station names without inferring camera orientation from traffic flow. |
+| New England 511 | 127 | 124 | 0 | 127 | Confirmed camera listings across three states and the Killington route panel. |
+
+WebKit decoded 18 resort images and 63 road samples with the hosting policy applied. All 29 tested video and panorama pages loaded. Agencies sometimes serve an offline notice as a valid image.
+Confirmed map hover and selection at eight resorts, including Bear Mountain and June Mountain. Checked road previews at Silver Mountain, Solitude, Big Sky, Lake Louise, Killington and Mount Rose.
+Type checking, targeted lint, the diff check, 1,057 automated tests across 57 files and 40 Chromium and WebKit checks passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. No trail maps, original icons, variants or webcam media were archived. No asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-142-20261219T000549Z/sha256.json`.
+Next up for batch 143 are the remaining Sierra and northeastern resort galleries. Retry unavailable feeds when operators publish replacement links or recent frames.
+
+## Batch 143 · 2026-12-18 · Ski area broadcasts and road previews
+
+Confirmed 38 additional in-app views at ten resorts that previously linked out. The additions include 35 players and three snapshot-only views. Twenty of the players also offer a still.
+All 569 in-app views at 124 resorts have map entries, up from 531 at 114. Of those views, 278 have approximate bearings, up from 266, and 94 use dashed markers for approximate areas.
+Including external links, the map has 619 resort pins at 143 resorts with 286 directions. The catalog has 1,015 camera records and 595 reviewed positions.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Great Divide | 1 | 1 | 0 | Confirmed the summit CamStreamer broadcast and marked the summit area. | Confirm the summit mount and check for a working public patio preview. |
+| Sugarloaf | 3 | 3 | 2 | Confirmed The Beach, Bullwinkle’s and Skyline players. The Beach and Skyline include approximate directions. | Check the restaurant view in daylight and recheck the two lift views for rotation. |
+| Mt. Rose Ski Tahoe | 5 | 5 | 4 | Confirmed five paired videos and stills, including four approximate headings. The lodge popup showed 8,260 ft and south. | Confirm the mid-mountain Slide Bowl mount and check the age of the north panorama with the operator. |
+| Monarch Mountain | 6 | 6 | 2 | Confirmed three Brownrice players, three webcam.io snapshots and two approximate headings. The snow boards use the resort reference point. | Locate the snow study plot and verify the ridge sight line from Pioneer. |
+| Lookout Pass | 4 | 3 | 0 | Confirmed four camera locations on the operator trail map. Three IPCamLive players and stills loaded. Chair 5 stayed on its connecting screen. | Retry Chair 5 and check the sight lines when the snow clears. |
+| Sunday River | 4 | 4 | 1 | Confirmed Jordan 8, Peak Lodge, Barker 6 and the golf course players. Included the Barker loading area direction. | Resolve the Jordan and golf course mounts and verify the Peak Lodge heading. |
+| Dodge Ridge | 3 | 3 | 0 | Confirmed summit, Waystation and base live players with published heights. The views pan across the mountain. | Check the summit mount. Leave rotating cameras without fixed directions. |
+| Ski Santa Fe | 3 | 2 | 2 | Confirmed Quad and Base players, stills and sight lines. The Millennium player reported an outage. | Retry the Millennium camera and locate its mount when it returns. |
+| Angel Fire | 8 | 7 | 1 | Confirmed seven videos with preview images, including Angel Express. Chile Unload looks down the lift line. The Chile base player reported an outage. | Retry the Chile base and confirm the new Angel Express mount once the lift geometry is updated. |
+| Loon Mountain | 4 | 4 | 0 | Confirmed four CamStreamer players. The Octagon view alternated between the building and the slopes. | Verify Kanc 8’s mount and check for stable sight lines on the other cameras. |
+
+Road coverage grew from 2,484 to 4,094 views and from 1,579 to 2,690 sites. The December 19 01:24 UTC inventory had 1,578 compass directions, up from 1,202. There were 4,061 eligible previews, up from 2,453.
+Six new sources supplied 1,610 views. Montana retained 305 views after a filename fix. These camera additions do not change live road report coverage.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Ontario 511 | 385 | 144 | 276 | 385 | Confirmed single directions from lens labels. The Mount Baldy panel loaded Highway 11. |
+| 511 Wisconsin | 200 | 200 | 0 | 200 | Confirmed Granite Peak previews at County NN. The station directory does not specify a fixed view heading. |
+| 511PA | 16 | 16 | 0 | 16 | Confirmed Seven Springs access to PA 31. Its updating picture showed the wrong year, so 511PA capture times are marked unverified. No I-99 preview met the Blue Knob route and distance filters. |
+| 511NY | 132 | 131 | 0 | 132 | Confirmed NYSDOT stills and video posters, including the Schroon camera near Gore. |
+| Minnesota 511 | 685 | 585 | 0 | 685 | Confirmed Minnesota public camera previews and the Lutsen route panel. |
+| Alaska DOT&PF | 192 | 35 | 100 | 189 | Confirmed UTC image times and individual lens names. Verified Ski Land and Eaglecrest previews. |
+| Montana DOT | 305 | 79 | 188 | 304 | Confirmed that files with unpadded minutes were being discarded. The corrected collector includes captures from the top of the hour. |
+
+WebKit decoded all 23 new resort stills and 72 sampled road images with the hosting policy applied. Confirmed hover and selection at all ten resorts, including snapshot and player switching at Mt. Rose.
+Checked road previews at Granite Peak, Ski Land, Eaglecrest, Gore, Lutsen, Mount Baldy in Ontario and Seven Springs. A valid image can contain an agency outage notice or an inaccurate timestamp.
+Type checking, targeted lint, the diff check, 1,064 automated tests across 57 files and 42 Chromium and WebKit checks passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. No trail maps, original icons, variants or webcam media were archived. No asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-143-20261219T012951Z/sha256.json`.
+Next up for batch 144 are the remaining California and New England operator galleries and Wyoming highway cameras. Recheck the Millennium lift, Chile Express base and Eagle Peak broadcasts when the operators restore service.
+
+## Batch 144 · 2026-12-18 · Resort cameras and mountain highway previews
+
+Confirmed 54 additional in-app camera listings across ten resorts, including the same lodge feed on Manning Park’s Nordic record. All 623 locally supported listings at 134 ski areas have map pins. There were previously 569 at 124 areas.
+The map has 668 pins at 151 ski areas. Of these, 314 have a heading and 45 open an external viewer. The in-app listings include 306 directions and 109 approximate areas. The local viewer supports 341 video players, 266 snapshot-only views and 16 panoramas. Thirty-four videos and nine panoramas also have a still preview.
+Grand Targhee and Bretton Woods contribute eight local players. Other hosts link to their operator pages. The table counts the alpine listing for Manning Park. The Nordic record uses one additional pin for the same main lodge camera.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Grand Targhee | 6 | 6 | 2 | Confirmed six SeeJH players for local viewing, including Dreamcatcher and the eastern view across Teton Valley. Moved Habitat to downtown Driggs. | Recheck player permissions before using another host. Refine the Driggs and base sites. |
+| Timberline Lodge | 9 | 9 | 3 | Confirmed nine lodge, lift, stake and shuttle images. FloodEast and FloodSouth show different views from Jeff Flood. | Locate the stake and confirm the Pucci and shuttle mounting points. |
+| Hoodoo | 21 | 21 | 20 | Confirmed 21 patrol stills, all with published elevations. Twenty have headings. The parking lot camera pans. | Check updated captions and overnight refresh schedules. Revisit the weekly tubing photo if it becomes current. |
+| Arizona Snowbowl | 3 | 3 | 1 | Confirmed three YouTube players and their operator elevations. The Arizona Gondola frame looks uphill. | Recheck broadcast IDs and the learning area camera site. |
+| Mt. Shasta Ski Park | 2 | 2 | 0 | Confirmed separate Base and Coyote HDRelay snapshots. The Douglas label had no separate working feed. | Look for a distinct Douglas feed and confirm the two mounts. |
+| Terry Peak | 2 | 2 | 1 | Confirmed both IPCamLive players and snapshots. The Stewart view looks downhill along the chairline. | Check the precise Stewart pole and the summit view in daylight. |
+| Pico Mountain | 2 | 2 | 2 | Confirmed two HDRelay stills, with approximate headings up the base slopes and toward Killington from Pico Peak. | Check the exact base mount and the horizon view in clear weather. |
+| Bretton Woods | 2 | 2 | 0 | Confirmed the two EarthCam players in the local app. The summit press page gives credit and restricted broadcast terms. | Refine the summit mount and recheck permissions before any hosted use. |
+| Le Massif | 3 | 3 | 0 | Confirmed a Camp Boule Skaping panorama and two summit snapshots. The daylight image can pause overnight. | Check the summit picture time and refine the two lodge-area sites. |
+| Manning Park | 4 | 4 | 0 | Confirmed four IPCamLive players with stills. The Nordic listing shares the Pinewoods camera. | Check the Bear Chair notice and refine the campground and novice-area mounts. |
+
+The local inventory grew from 4,094 views at 2,690 sites to 4,268 views at 2,800 sites. There were 1,632 headings and 4,220 eligible previews at collection. The three coverage changes added 173 road views and a Colorado view returned during refresh.
+Approach cameras keep priority. If none match, a separate nearby section identifies views on other roads. Ski areas without a recorded approach can also show nearby road cameras.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WYDOT | 89 | 25 | 54 | 89 | Matched published mileposts to measured highway lines at 25 sites. Omitted six outage images at two sites and a cabinet view. |
+| UDOT | 188 | 188 | 0 | 188 | Added 69 views, including Logan Canyon, Park City and Brian Head. The SR 14 summit showed an outage slate. |
+| Manitoba 511 | 15 | 15 | 0 | 15 | Added 15 western Manitoba views. Russell West is on a nearby road. Moon Lake returned an outage slate. |
+
+Confirmed all 20 camera inventories and compared all 89 Wyoming gallery images with the collected URLs. Two of the 173 added road views displayed agency outage notices. WebKit decoded 42 resort stills and 36 road samples under the site policy.
+Checked hover and selection at all ten resorts. Both Bretton Woods viewers showed images despite an EarthCam analytics error. Checked road previews at Jackson Hole, Snowy Range, Brian Head, Beaver Mountain and Asessippi.
+Type checking, targeted lint, the diff check, 1,075 tests across 58 files and 42 Chromium and WebKit checks passed.
+
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. No trail maps, original icons, variants or webcam media were archived. No asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-144-20261219T022605Z/sha256.json`.
+Next up for batch 145 are additional New England and California galleries, restored Wyoming and Utah stations and more roads with individual lens directions.
+
+## Batches 145–185 · December 18, 2026 · Visitor facilities
+
+Reviewed the 403 additional areas with a seasonal map reference in 41 groups. See the [methods and accuracy limits](visitor-facilities/README.md), [batch counts](visitor-facilities/batches.csv), [area queue](visitor-facilities/coverage.csv) and [source inventory](visitor-facilities/maps.csv). Quantities below cover only this expansion. Map and directory columns count menu entries. Pins include previously located sites. The name check uses known primary facilities.
+
+All groups passed the source rebuild, geometry checks, menu count and bounds tests. Browser checks covered one selection per area with data. Expand a group for individual results.
+
+<details><summary>Batch 145 · Group 1 · 9/10 areas with places · 72 pins · 65 beyond the primary · 5 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| whistler-blackcomb | 3 | 39 | 0 | 36 | 5 | miss | Check more labels |
+| la-thuile-espace-san-bernardo | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| park-city-mountain | 2 | 13 | 0 | 10 | 0 | — | Check more labels |
+| palisades-tahoe | 3 | 2 | 0 | 2 | 0 | — | Check more labels |
+| big-sky-resort | 4 | 1 | 2 | 3 | 0 | — | Check more labels |
+| vail-mountain | 3 | 8 | 0 | 7 | 0 | — | Check more labels |
+| powder-mountain | 2 | 2 | 1 | 3 | 0 | same-feature | Check more labels |
+| grandvalira | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| heavenly | 1 | 6 | 0 | 6 | 0 | — | Check more labels |
+| deer-valley-resort | 1 | 1 | 2 | 3 | 0 | same-feature | Check more labels |
+
+Next group starts with corralco-resort-de-montana.
+
+</details>
+
+<details><summary>Batch 146 · Group 2 · 8/10 areas with places · 34 pins · 29 beyond the primary · 3 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| corralco-resort-de-montana | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mt-bachelor | 1 | 0 | 2 | 2 | 0 | same-feature | Match base labels |
+| lake-louise | 2 | 3 | 0 | 3 | 0 | — | Check more labels |
+| red-mountain-resort | 3 | 4 | 1 | 5 | 0 | miss | Check more labels |
+| steamboat-ski-resort | 0 | 0 | 4 | 4 | 2 | — | Get winter sheet |
+| les-7-laux | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| castle-mountain-resort | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mammoth-mountain | 2 | 8 | 1 | 9 | 1 | same-feature | Check more labels |
+| kicking-horse | 3 | 6 | 1 | 7 | 0 | same-feature | Check more labels |
+| banff-sunshine | 4 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+
+Next group starts with snowmass.
+
+</details>
+
+<details><summary>Batch 147 · Group 3 · 10/10 areas with places · 57 pins · 50 beyond the primary · 7 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| snowmass | 2 | 5 | 0 | 5 | 0 | — | Check more labels |
+| silverstar-mountain-resort | 3 | 11 | 0 | 11 | 0 | — | Check more labels |
+| whitewater-mountain-resort | 5 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| northstar-california-resort | 3 | 17 | 0 | 17 | 0 | — | Check more labels |
+| keystone-resort | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| revelstoke | 2 | 3 | 0 | 3 | 0 | — | Check more labels |
+| winter-park-resort | 1 | 7 | 2 | 9 | 5 | — | Check more labels |
+| perisher | 3 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| snowbasin-resort | 1 | 4 | 0 | 4 | 0 | same-feature | Check more labels |
+| whitefish-mountain-resort | 3 | 2 | 2 | 4 | 2 | same-feature | Check more labels |
+
+Next group starts with panorama-mountain-resort.
+
+</details>
+
+<details><summary>Batch 148 · Group 4 · 10/10 areas with places · 71 pins · 64 beyond the primary · 7 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| panorama-mountain-resort | 2 | 6 | 0 | 6 | 0 | — | Check more labels |
+| breckenridge-ski-resort | 1 | 10 | 0 | 10 | 0 | — | Check more labels |
+| schweitzer-mountain-resort | 3 | 3 | 0 | 3 | 0 | — | Check more labels |
+| alta | 1 | 9 | 0 | 6 | 0 | miss | Check more labels |
+| grand-targhee-resort | 4 | 7 | 0 | 5 | 0 | — | Check more labels |
+| bogus-basin | 8 | 2 | 0 | 2 | 0 | — | Check more labels |
+| crystal-mountain | 3 | 10 | 0 | 9 | 1 | same-feature | Check more labels |
+| copper-mountain | 6 | 5 | 0 | 5 | 2 | — | Check more labels |
+| sun-valley-bald-mountain | 2 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| jackson-hole-mountain-resort | 4 | 23 | 0 | 23 | 4 | — | Check more labels |
+
+Next group starts with skicircus-saalbach.
+
+</details>
+
+<details><summary>Batch 149 · Group 5 · 9/10 areas with places · 51 pins · 46 beyond the primary · 6 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| skicircus-saalbach | 1 | 26 | 0 | 26 | 0 | — | Check more labels |
+| 49-north-mountain-resort | 1 | 0 | 2 | 2 | 0 | miss | Match base labels |
+| kirkwood-mountain-resort | 2 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| discovery-ski-area | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mt-hood-meadows | 4 | 7 | 0 | 7 | 4 | — | Check more labels |
+| telluride-ski-resort | 5 | 2 | 0 | 2 | 1 | — | Check more labels |
+| beaver-creek-resort | 2 | 5 | 0 | 5 | 1 | — | Check more labels |
+| bridger-bowl | 2 | 5 | 0 | 5 | 0 | ambiguous | Check more labels |
+| mission-ridge | 2 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| montana-snowbowl | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with niseko-united.
+
+</details>
+
+<details><summary>Batch 150 · Group 6 · 9/10 areas with places · 37 pins · 29 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| niseko-united | 3 | 19 | 0 | 19 | 0 | — | Check more labels |
+| sierra-at-tahoe-ski-resort | 1 | 2 | 1 | 3 | 0 | — | Check more labels |
+| brundage-mountain-resort | 5 | 1 | 0 | 1 | 0 | — | Check more labels |
+| kimberley-alpine-resort | 1 | 5 | 1 | 6 | 0 | — | Check more labels |
+| lost-trail | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| loveland-ski-area | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| pal-arinsal | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| marmot-basin | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| valle-nevado | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mt-spokane-ski-snowboard-park | 3 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+
+Next group starts with mount-washington-alpine-resort.
+
+</details>
+
+<details><summary>Batch 151 · Group 7 · 9/10 areas with places · 21 pins · 14 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| mount-washington-alpine-resort | 4 | 1 | 0 | 1 | 0 | same-feature | Check more labels |
+| timberline-lodge-ski-area | 2 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+| bear-valley-mountain-resort | 1 | 0 | 2 | 2 | 0 | — | Match base labels |
+| sugar-bowl-resort | 3 | 3 | 0 | 3 | 0 | — | Check more labels |
+| purgatory-resort | 3 | 6 | 0 | 5 | 0 | — | Check more labels |
+| red-lodge-mountain | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| alyeska-resort | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| tamarack-resort | 4 | 0 | 0 | 0 | 0 | — | Match base labels |
+| powderhorn-mountain-resort | 2 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| silver-mountain-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+
+Next group starts with wolf-creek-ski-area.
+
+</details>
+
+<details><summary>Batch 152 · Group 8 · 8/10 areas with places · 57 pins · 51 beyond the primary · 8 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| wolf-creek-ski-area | 4 | 0 | 0 | 0 | 0 | — | Match base labels |
+| crested-butte-mountain-resort | 1 | 12 | 0 | 9 | 0 | — | Check more labels |
+| killington | 1 | 3 | 4 | 7 | 0 | same-feature | Check more labels |
+| great-divide-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| june-mountain | 1 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| arapahoe-basin | 1 | 4 | 1 | 5 | 1 | — | Check more labels |
+| kitzbuehel | 1 | 15 | 0 | 15 | 0 | — | Check more labels |
+| white-pass-ski-area | 2 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| sugarloaf | 1 | 2 | 1 | 3 | 0 | same-feature | Check more labels |
+| taos-ski-valley | 3 | 16 | 0 | 14 | 7 | — | Check more labels |
+
+Next group starts with ischgl-samnaun.
+
+</details>
+
+<details><summary>Batch 153 · Group 9 · 7/10 areas with places · 40 pins · 37 beyond the primary · 13 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| ischgl-samnaun | 1 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| homewood-mountain-resort | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| kronplatz | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mt-rose-ski-tahoe | 4 | 1 | 0 | 1 | 0 | — | Check more labels |
+| solitude-mountain-resort | 3 | 3 | 1 | 4 | 0 | same-feature | Check more labels |
+| thredbo | 2 | 14 | 0 | 14 | 0 | — | Check more labels |
+| the-summit-at-snoqualmie | 4 | 3 | 0 | 3 | 2 | — | Check more labels |
+| soldier-mountain-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| monarch-mountain | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| stevens-pass | 2 | 22 | 0 | 15 | 11 | — | Check more labels |
+
+Next group starts with apex-mountain-resort.
+
+</details>
+
+<details><summary>Batch 154 · Group 10 · 7/10 areas with places · 18 pins · 15 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| apex-mountain-resort | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| falls-creek | 4 | 4 | 0 | 4 | 0 | — | Check more labels |
+| the-remarkables | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| pebble-creek-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| ordino-arcalis | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| brighton-resort | 2 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| aspen-highlands | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| lookout-pass | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| nakiska-ski-area | 2 | 7 | 0 | 5 | 2 | same-feature | Check more labels |
+| lutsen-mountains | 2 | 3 | 0 | 3 | 0 | — | Check more labels |
+
+Next group starts with shiga-kogen-mountain-resort.
+
+</details>
+
+<details><summary>Batch 155 · Group 11 · 8/10 areas with places · 17 pins · 12 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| shiga-kogen-mountain-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| mt-hood-skibowl | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| powder-king-mountain-resort | 1 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| aspen-mountain | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| mt-hutt | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| sunday-river | 2 | 2 | 0 | 1 | 0 | — | Check more labels |
+| dodge-ridge | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| beaver-mountain | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| alpental | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| megeve | 1 | 8 | 0 | 8 | 0 | — | Check more labels |
+
+Next group starts with china-peak.
+
+</details>
+
+<details><summary>Batch 156 · Group 12 · 8/10 areas with places · 12 pins · 6 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| china-peak | 1 | 1 | 0 | 1 | 0 | same-feature | Check more labels |
+| hoodoo-ski-area | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| hotham | 2 | 0 | 2 | 2 | 0 | same-feature | Match base labels |
+| kelly-canyon | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| arizona-snowbowl | 2 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| kvitfjell | 1 | 3 | 0 | 3 | 0 | — | Check more labels |
+| tremblant | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| zao-onsen-ski-resort | 1 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| moose-mountain-ski-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| ski-apache | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with mt-buller.
+
+</details>
+
+<details><summary>Batch 157 · Group 13 · 7/10 areas with places · 19 pins · 14 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| mt-buller | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| sunlight-mountain-resort | 3 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| kitzsteinhorn | 0 | 0 | 1 | 1 | 0 | miss | Get winter sheet |
+| beidahu-ski-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| hudson-bay-mountain | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| coronet-peak | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| eldora-mountain-resort | 1 | 1 | 1 | 2 | 0 | same-feature | Check more labels |
+| stratton-mountain-resort | 1 | 4 | 1 | 5 | 2 | same-feature | Check more labels |
+| hintertux-glacier | 1 | 5 | 0 | 5 | 0 | — | Check more labels |
+| okemo-mountain-resort | 2 | 4 | 0 | 4 | 0 | — | Check more labels |
+
+Next group starts with ski-santa-fe.
+
+</details>
+
+<details><summary>Batch 158 · Group 14 · 8/10 areas with places · 24 pins · 18 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| ski-santa-fe | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| hochfuegen-hochzillertal | 1 | 10 | 0 | 10 | 0 | — | Check more labels |
+| brian-head-resort | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| eagle-point | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| eaglecrest-ski-area | 2 | 1 | 1 | 2 | 0 | same-feature | Check more labels |
+| showdown-montana | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| mt-shasta-ski-park | 2 | 2 | 1 | 1 | 0 | same-feature | Check more labels |
+| mount-bohemia | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| sundance-mountain-resort | 5 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mount-snow | 2 | 7 | 1 | 7 | 0 | same-feature | Check more labels |
+
+Next group starts with baldy-mountain-resort.
+
+</details>
+
+<details><summary>Batch 159 · Group 15 · 6/10 areas with places · 16 pins · 10 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| baldy-mountain-resort | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| black-mountain-of-maine | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| cypress-mountain | 3 | 6 | 0 | 6 | 0 | same-feature | Check more labels |
+| saddleback | 2 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| terry-peak | 1 | 1 | 0 | 1 | 0 | same-feature | Check more labels |
+| lake-songhua-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| sugarbush-resort | 3 | 4 | 0 | 4 | 0 | — | Check more labels |
+| willamette-pass | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| ski-land | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mont-sainte-anne | 2 | 3 | 0 | 3 | 0 | — | Check more labels |
+
+Next group starts with hakuba-happo-one.
+
+</details>
+
+<details><summary>Batch 160 · Group 16 · 6/10 areas with places · 24 pins · 21 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| hakuba-happo-one | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| arai-mountain-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| rusutsu-resort | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| corviglia | 1 | 8 | 0 | 8 | 0 | — | Check more labels |
+| antelope-butte | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| arctic-valley | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| donner-ski-ranch | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| pomerelle-mountain-resort | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| snow-king-mountain | 0 | 0 | 1 | 1 | 0 | same-feature | Get winter sheet |
+| stowe | 2 | 10 | 0 | 10 | 0 | same-feature | Check more labels |
+
+Next group starts with tsugaike-mountain-resort.
+
+</details>
+
+<details><summary>Batch 161 · Group 17 · 9/10 areas with places · 15 pins · 9 beyond the primary · 3 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| tsugaike-mountain-resort | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| cooper | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| furano-ski-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| buttermilk | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| pico-mountain | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| nekoma-mountain | 2 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| bretton-woods | 3 | 2 | 1 | 3 | 0 | same-feature | Check more labels |
+| gore-mountain | 0 | 0 | 1 | 1 | 0 | — | Get winter sheet |
+| bluewood | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| bromont-montagne-dexperiences | 2 | 5 | 1 | 5 | 3 | same-feature | Check more labels |
+
+Next group starts with mont-edouard.
+
+</details>
+
+<details><summary>Batch 162 · Group 18 · 8/10 areas with places · 23 pins · 15 beyond the primary · 3 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| mont-edouard | 2 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| mt-abram | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| schmittenhoehe | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| the-highlands-at-harbor-springs | 3 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+| massif-du-sud | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| boyne-mountain | 3 | 12 | 0 | 12 | 3 | — | Check more labels |
+| le-massif | 1 | 1 | 0 | 1 | 0 | ambiguous | Check more labels |
+| granby-ranch | 1 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| loon-mountain-resort | 2 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| harper-mountain | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with jay-peak-resort.
+
+</details>
+
+<details><summary>Batch 163 · Group 19 · 8/10 areas with places · 44 pins · 38 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| jay-peak-resort | 3 | 9 | 0 | 8 | 0 | same-feature | Check more labels |
+| titus-mountain | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| beito-resort | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| levi-ski-resort | 1 | 5 | 0 | 5 | 0 | — | Check more labels |
+| blue-mountain-resort-on | 3 | 22 | 2 | 23 | 2 | — | Check more labels |
+| white-pine-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| manning-park | 4 | 1 | 1 | 2 | 0 | — | Check more labels |
+| togari-onsen-snow-resort | 2 | 2 | 0 | 2 | 0 | — | Check more labels |
+| kaunertal-glacier | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| station-touristique-stoneham | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with yuzawa-nakazato-snow-resort.
+
+</details>
+
+<details><summary>Batch 164 · Group 20 · 6/10 areas with places · 15 pins · 9 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| yuzawa-nakazato-snow-resort | 2 | 0 | 2 | 2 | 0 | same-feature | Match base labels |
+| kandatsu-snow-resort | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| hunter-mountain | 2 | 3 | 0 | 3 | 0 | — | Check more labels |
+| attitash-mountain-resort | 1 | 2 | 1 | 3 | 0 | — | Check more labels |
+| smugglers-notch-resort | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| hakuba-iwatake | 1 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| folgarida-marilleva | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| afton-alps | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| blue-knob-all-season-resort | 1 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| bolton-valley-resort | 3 | 2 | 1 | 3 | 0 | miss | Check more labels |
+
+Next group starts with devil-s-head-resort.
+
+</details>
+
+<details><summary>Batch 165 · Group 21 · 7/10 areas with places · 14 pins · 11 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| devil-s-head-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| loup-loup-ski-bowl | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| sandia-peak-ski-area | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| whitecap-mountains-resort | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| whiteface | 0 | 0 | 1 | 1 | 0 | — | Get winter sheet |
+| hakuba-goryu | 3 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| pitztal-glacier | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| sun-valley-dollar-mountain | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| cannon-mountain | 1 | 6 | 0 | 6 | 0 | — | Check more labels |
+| red-river-ski-summer-area | 3 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with seven-springs-mountain-resort.
+
+</details>
+
+<details><summary>Batch 166 · Group 22 · 8/10 areas with places · 27 pins · 22 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| seven-springs-mountain-resort | 2 | 2 | 0 | 2 | 0 | miss | Check more labels |
+| pajarito-mountain | 1 | 2 | 1 | 3 | 0 | same-feature | Check more labels |
+| mona-yongpyong | 3 | 0 | 2 | 2 | 0 | same-feature | Match base labels |
+| mountain-high | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| snowshoe-mountain | 2 | 9 | 2 | 11 | 2 | — | Check more labels |
+| waterville-valley-resort | 4 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+| burke-mountain-resort | 2 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| hochzeiger-bergbahnen-pitztal-ag | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| big-powderhorn | 1 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+| shames-mountain | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with ragged-mountain-resort.
+
+</details>
+
+<details><summary>Batch 167 · Group 23 · 7/10 areas with places · 19 pins · 15 beyond the primary · 4 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| ragged-mountain-resort | 2 | 0 | 2 | 2 | 0 | miss | Match base labels |
+| snowy-range-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| nub-s-nob | 4 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| takasu-snow-park | 1 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| hafjell | 1 | 4 | 0 | 4 | 0 | — | Check more labels |
+| mont-orford | 1 | 2 | 3 | 5 | 4 | — | Check more labels |
+| muica-snow-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| snow-summit | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| snow-valley-mountain-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mount-sunapee | 1 | 4 | 0 | 3 | 0 | inside-host | Check more labels |
+
+Next group starts with marble-mountain.
+
+</details>
+
+<details><summary>Batch 168 · Group 24 · 4/10 areas with places · 16 pins · 13 beyond the primary · 10 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| marble-mountain | 2 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| mont-sutton | 3 | 11 | 0 | 11 | 10 | miss | Check more labels |
+| gunstock-mountain-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mount-cain | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| wildcat-mountain | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| myoko-suginohara-ski-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| cherry-peak | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| greek-peak-mountain-resort | 3 | 3 | 0 | 3 | 0 | — | Check more labels |
+| sipapu-ski-summer-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| magic-mountain-ski-area | 2 | 1 | 1 | 1 | 0 | same-feature | Check more labels |
+
+Next group starts with sasquatch-mountain-resort.
+
+</details>
+
+<details><summary>Batch 169 · Group 25 · 9/10 areas with places · 26 pins · 18 beyond the primary · 5 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| sasquatch-mountain-resort | 2 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| asessippi-ski-area-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| bousquet-mountain-0 | 1 | 0 | 1 | 1 | 0 | — | Match base labels |
+| granite-peak | 1 | 2 | 0 | 2 | 0 | same-feature | Check more labels |
+| middlebury-snowbowl | 1 | 0 | 1 | 1 | 0 | — | Match base labels |
+| mount-baldy-ski-area | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| mt-seymour | 2 | 6 | 0 | 6 | 0 | — | Check more labels |
+| bear-mountain | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mt-norquay | 1 | 2 | 0 | 2 | 0 | inside-host | Check more labels |
+| madarao-mountain-resort | 1 | 9 | 2 | 11 | 5 | miss | Check more labels |
+
+Next group starts with buffalo-ski-club.
+
+</details>
+
+<details><summary>Batch 170 · Group 26 · 5/10 areas with places · 19 pins · 15 beyond the primary · 1 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| buffalo-ski-club | 1 | 3 | 0 | 3 | 0 | same-feature | Check more labels |
+| spirit-mountain | 3 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| mount-st-louis-moonstone | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| kashimayari | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mont-rigaud | 2 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| balme-vallorcine | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| whitepia-takasu | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| amihari-onsen-ski-resort | 1 | 0 | 2 | 2 | 1 | — | Match base labels |
+| pyha-ski-resort | 1 | 12 | 0 | 11 | 0 | — | Check more labels |
+| destination-owls-head | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with ruka-ski-resort.
+
+</details>
+
+<details><summary>Batch 171 · Group 27 · 6/10 areas with places · 25 pins · 20 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| ruka-ski-resort | 1 | 21 | 0 | 20 | 0 | — | Check more labels |
+| hakuba-cortina | 1 | 0 | 1 | 1 | 0 | — | Match base labels |
+| hakuba-norikura-onsen | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| magic-mountain-idaho | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mont-blanc-quebec | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| pats-peak | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| mont-ripley-ski-area | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| camden-snow-bowl | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| dartmouth-skiway | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| saskadena-six-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with searchmont-resort.
+
+</details>
+
+<details><summary>Batch 172 · Group 28 · 5/10 areas with places · 8 pins · 3 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| searchmont-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| hakuba-sanosaka | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| camp-fortune | 1 | 1 | 1 | 2 | 0 | — | Check more labels |
+| val-direne | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| big-rock-mountain | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| fairmont-hot-springs | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| powder-ridge-connecticut | 2 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| trollhaugen-ski-area | 1 | 3 | 0 | 3 | 0 | — | Check more labels |
+| hakuba-47 | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| cupid-valley | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with jigatake.
+
+</details>
+
+<details><summary>Batch 173 · Group 29 · 5/10 areas with places · 7 pins · 3 beyond the primary · 3 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| jigatake | 1 | 3 | 0 | 3 | 3 | — | Check more labels |
+| hidden-valley-ski-resort | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| powder-ridge | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mount-kato | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| frost-fire-park | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| brandywine | 4 | 0 | 0 | 0 | 0 | — | Match base labels |
+| cuchara | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| detroit-mountain | 3 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| mt-holiday | 0 | 0 | 1 | 1 | 0 | — | Get winter sheet |
+| boston-mills | 4 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with ski-saint-bruno.
+
+</details>
+
+<details><summary>Batch 174 · Group 30 · 6/10 areas with places · 14 pins · 12 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| ski-saint-bruno | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| paul-bunyan-ski-hill | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| hyland-hills | 1 | 0 | 1 | 1 | 0 | same-feature | Match base labels |
+| snowstar | 1 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| nutt-hill | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| 3-zinnen-dolomites | 1 | 6 | 1 | 7 | 0 | miss | Check more labels |
+| alpe-cimbra | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| alpe-lusia-san-pellegrino | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| alta-badia | 1 | 3 | 0 | 3 | 0 | — | Check more labels |
+| andermatt-gemsstock | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with andermatt-sedrun.
+
+</details>
+
+<details><summary>Batch 175 · Group 31 · 7/10 areas with places · 16 pins · 14 beyond the primary · 1 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| andermatt-sedrun | 1 | 4 | 0 | 4 | 0 | — | Check more labels |
+| aomori-spring-ski-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| bear-basin-nordic-center | 1 | 0 | 1 | 1 | 1 | — | Match base labels |
+| bear-valley-adventure-company | 1 | 3 | 1 | 4 | 0 | miss | Check more labels |
+| bergbahnen-hohsaas | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| bethel-village-trails | 2 | 0 | 1 | 1 | 0 | — | Match base labels |
+| big-moose | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| bjorkliden | 2 | 2 | 1 | 3 | 0 | — | Check more labels |
+| black-jack-cross-country-ski-club | 3 | 2 | 0 | 2 | 0 | — | Check more labels |
+| brevent-flegere | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with brides-les-bains.
+
+</details>
+
+<details><summary>Batch 176 · Group 32 · 6/10 areas with places · 40 pins · 36 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| brides-les-bains | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| bruson | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| caledonia-nordic-ski-club | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| canmore-ski-village | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| carters-xc-ski-center | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| catamount-outdoor-family-center | 1 | 0 | 1 | 1 | 1 | miss | Match base labels |
+| cervino-ski-paradise | 2 | 28 | 0 | 28 | 0 | — | Check more labels |
+| corvatsch | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| crans-montana | 1 | 6 | 1 | 7 | 0 | — | Check more labels |
+| crosscut-mountain-sports-center | 2 | 1 | 1 | 2 | 1 | miss | Check more labels |
+
+Next group starts with crystal-ridge.
+
+</details>
+
+<details><summary>Batch 177 · Group 33 · 6/10 areas with places · 15 pins · 13 beyond the primary · 1 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| crystal-ridge | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| devils-thumb-ranch | 2 | 5 | 1 | 6 | 1 | miss | Check more labels |
+| diavolezza-lagalb | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| disentis | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| domaine-skiable-des-contamines | 1 | 4 | 0 | 4 | 0 | miss | Check more labels |
+| dryden-ski-club-nordic | 1 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| dutch-hill-recreation-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| enchanted-forest-xc | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| engstligenalp | 0 | 0 | 1 | 1 | 0 | — | Get winter sheet |
+| galtuer | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+
+Next group starts with garnet-hill-xc.
+
+</details>
+
+<details><summary>Batch 178 · Group 34 · 2/10 areas with places · 2 pins · 0 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| garnet-hill-xc | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| grands-montets | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| hardwood-ski-and-bike | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| haymaker-nordic-center | 0 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| high-point-xc-ski-center | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| innsbruck-region | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| island-lake-cat-skiing | 0 | 0 | 1 | 1 | 0 | same-feature | Get winter sheet |
+| kappl | 0 | 0 | 0 | 0 | 0 | miss | Get winter sheet |
+| kenora-nordic-biathlon-club | 2 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| kimberley-nordic-club | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with la-tzoumaz.
+
+</details>
+
+<details><summary>Batch 179 · Group 35 · 7/10 areas with places · 51 pins · 49 beyond the primary · 1 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| la-tzoumaz | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| lech-am-arlberg | 2 | 6 | 0 | 6 | 0 | — | Check more labels |
+| les-houches | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| les-menuires | 2 | 39 | 0 | 36 | 0 | — | Check more labels |
+| leukerbad-torrent-ski-resort-gemmi-resort | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| madonna-di-campiglio | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mala-upa | 1 | 5 | 0 | 5 | 1 | — | Check more labels |
+| maloja | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| manning-park-xc | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| mayrhofen | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+
+Next group starts with mike-wiegele-heli.
+
+</details>
+
+<details><summary>Batch 180 · Group 36 · 6/10 areas with places · 13 pins · 9 beyond the primary · 1 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| mike-wiegele-heli | 0 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| monterosa-ski | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| mt-t | 2 | 1 | 0 | 1 | 0 | — | Check more labels |
+| murray-ridge-ski-area | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| nayoro-piyashiri-ski-resort | 1 | 0 | 1 | 1 | 0 | miss | Match base labels |
+| nendaz | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| nickel-plate-cross-country-ski-club | 3 | 0 | 2 | 2 | 1 | — | Match base labels |
+| norefjell-ski-resort | 1 | 3 | 0 | 3 | 0 | inside-host | Check more labels |
+| oberstdorf-kleinwalsertal-bergbahnen | 1 | 5 | 0 | 5 | 0 | — | Check more labels |
+| okunakayama-kogen | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with paganella-ski.
+
+</details>
+
+<details><summary>Batch 181 · Group 37 · 6/10 areas with places · 18 pins · 16 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| paganella-ski | 1 | 8 | 0 | 8 | 0 | miss | Check more labels |
+| palcall-tsumagoi-resort | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| pejo-3000 | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| petzen | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| pinzolo | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| plain-valley-ski-trails | 1 | 3 | 0 | 3 | 0 | — | Check more labels |
+| pontedilegno-tonale | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| portes-du-soleil | 11 | 0 | 0 | 0 | 0 | — | Match base labels |
+| quarry-road-trails | 1 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| rauriser-hochalmbahnen | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+
+Next group starts with riksgransen.
+
+</details>
+
+<details><summary>Batch 182 · Group 38 · 3/10 areas with places · 4 pins · 2 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| riksgransen | 1 | 1 | 1 | 2 | 0 | miss | Check more labels |
+| rio-pusteria-bressanone | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| saint-martin-de-belleville | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| san-martino-rolle-pass | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| scotts-cobble-nordic-center | 1 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| see | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| silverton-mountain | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| skiwelt | 1 | 0 | 0 | 0 | 0 | miss | Match base labels |
+| snowriver-mountain-resort-black-river-basin | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| snowriver-mountain-resort-jackson-creek-summit | 1 | 0 | 1 | 1 | 0 | — | Match base labels |
+
+Next group starts with sovereign-lake-nordic-club.
+
+</details>
+
+<details><summary>Batch 183 · Group 39 · 7/10 areas with places · 23 pins · 22 beyond the primary · 2 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| sovereign-lake-nordic-club | 3 | 0 | 3 | 3 | 2 | — | Match base labels |
+| spieljoch | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+| st-anton-am-arlberg | 1 | 6 | 0 | 6 | 0 | — | Check more labels |
+| st-christoph-am-arlberg | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| st-johann-in-tirol | 1 | 5 | 0 | 5 | 0 | — | Check more labels |
+| steamboat-ski-touring-center | 0 | 0 | 0 | 0 | 0 | — | Verify mountain view |
+| steinplatte | 1 | 3 | 0 | 3 | 0 | — | Check more labels |
+| stoten-i-salen | 1 | 2 | 0 | 2 | 0 | — | Check more labels |
+| stranda-ski-resort | 1 | 0 | 2 | 2 | 0 | miss | Match base labels |
+| stuben-am-arlberg | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+
+Next group starts with telemark-nordic-center.
+
+</details>
+
+<details><summary>Batch 184 · Group 40 · 6/10 areas with places · 10 pins · 5 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| telemark-nordic-center | 3 | 1 | 0 | 1 | 0 | miss | Check more labels |
+| thyon | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| tschiertschen-chur | 1 | 4 | 0 | 4 | 0 | — | Check more labels |
+| turpin-meadow-ranch | 3 | 0 | 0 | 0 | 0 | — | Match base labels |
+| val-di-fassa-carezza | 3 | 1 | 0 | 1 | 0 | — | Check more labels |
+| val-di-fiemme-obereggen | 1 | 0 | 0 | 0 | 0 | — | Match base labels |
+| verbier | 2 | 0 | 0 | 0 | 0 | — | Match base labels |
+| veysonnaz | 1 | 0 | 1 | 1 | 0 | — | Match base labels |
+| whitehorse-nordic-centre | 3 | 1 | 1 | 2 | 0 | — | Check more labels |
+| williams-lake-cross-country-ski-club | 2 | 0 | 1 | 1 | 0 | miss | Match base labels |
+
+Next group starts with zermatt-matterhorn.
+
+</details>
+
+<details><summary>Batch 185 · Group 41 · 2/3 areas with places · 5 pins · 5 beyond the primary · 0 lots · Checks passed</summary>
+
+| Area | Sheets | Map | Directory | Pins | Lots | Lodge check | Next review |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| zermatt-matterhorn | 1 | 4 | 0 | 4 | 0 | — | Check more labels |
+| zuers-am-arlberg | 1 | 1 | 0 | 1 | 0 | — | Check more labels |
+| zuoz-pizzet | 0 | 0 | 0 | 0 | 0 | — | Get winter sheet |
+
+Next review starts with unresolved labels at La Thuile.
+
+</details>
+
+### Visitor facilities run summary
+
+The 41 batches added 1,039 pins and 1,081 menu entries across 280 areas, including 94 outlined lots. The remaining 123 areas have no new pin. The 60 unique predictions among 135 lodge controls agreed at feature or building level. The other controls had two ambiguous results and 73 misses. The visual sample located 58 of 68 labels. See the methods for limitations. The 601 ski checks, clean-build test, 44 Python tests, type check, targeted lint and six Chromium and WebKit checks passed.
+
+Road coverage remains 716 approaches for 349 areas and 55 named passes. The local archive received 120 map files for 81 areas, zero original icons and zero icon variants. All 120 hashes and archive index entries were verified. The NAS copy is pending.
+
+Local staging uses `.cache/ski-status-nas/assets/manifests/20261219T023417Z.json` and `.cache/ski-status-nas/data-quality/batches-145-185-20261219T024110Z/sha256.json`. The pending archive destination is `N:\projects\ski-status\assets\manifests\20261219T023417Z.json`.
+
+## Batch 186 · 2026-12-18 · Resort galleries and mountain road cameras
+
+Added 36 in-app views at ten ski areas, bringing local coverage from 623 to 659 listings at 144 areas. Thirty-five of the new views have hover images. All 36 open on selection. The inventory includes 359 video players, 277 snapshot-only views, 18 panoramas and five photo histories.
+The map now has 701 pins at 160 ski areas, including 329 directions and 42 links to external viewers. Of the in-app listings, 321 include directions and 121 show only an approximate area. Fifty-one videos, eleven panoramas and five photo histories also have still images.
+Eldora playback is local. Other hosts use the stills. Bromont supplies dated frame identifiers. Bear Valley, Saddleback and Mountain High previews match the operator broadcast IDs. Provider images can lag the stream.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Bear Valley Mountain Resort | 2 | 2 | 1 | Added the base and summit broadcasts with matching preview images. The base looks uphill toward the southwest. | Confirm the summit camera’s heading. |
+| Lutsen Mountains | 1 | 1 | 0 | Used Roundshot’s coordinates and 496 m elevation on Eagle Mountain. Paired the 360° viewer with a still. | Check the last daylight capture overnight. The panorama has no fixed direction. |
+| Eldora | 3 | 3 | 1 | Paired three public posters with local HDRelay players. Verified playback for all three. Alpenglow looks up the lift line. | Check the exact snow board and lower mountain locations. |
+| Saddleback | 3 | 3 | 3 | Matched all three broadcasts to Kennebago, Rangeley and the base lodge. Estimated bearings toward the lakes, down Grey Ghost and up Wheeler. | Recheck player IDs when the resort changes broadcasts. |
+| Bluewood | 2 | 2 | 1 | Verified the two dated CameraFTP stills. The base looks uphill toward the summit. | Check the summit heading in daylight. |
+| Bromont | 6 | 6 | 4 | Added the summit panorama and five fixed photo histories. Skaping supplies coordinates and dated images. Four views have approximate bearings. | Recheck Cantons, Midi and Midi summit when their viewers come online. |
+| Stoneham | 4 | 4 | 1 | Matched the four gallery panels to the base and three summit areas. Included the daytime update window. | Check summit bearings and refine the expert sector location. |
+| Mountain High | 8 | 8 | 3 | Mapped eight West, East and North broadcasts and their previews. Added bearings for Upper Chisolm, Borderline and West Base. | Refine the park, learning area, tubing and North Lodge pins. |
+| Snowy Range | 5 | 5 | 1 | Matched five public stills to the snow board, base, Sundance, Chute and Colt sites. Added the uphill view from the base. | Check the four approximate sites against daylight scenes. |
+| Mt Seymour | 2 | 2 | 0 | Mapped the two operator broadcasts and paired Mystery Peak with the matching still. Omitted the generic snow board poster. | Confirm the stake location and a current hover image for it. |
+
+Road coverage grew from 4,268 views at 2,800 sites to 4,470 views at 2,950 sites across 22 providers. South Dakota, North Carolina and California gained 205 views. Colorado returned three fewer. Of the refreshed set, 1,681 views have directions and 4,427 meet the preview rules.
+Roadside collectors keep camera coverage separate from agency bulletins. A missing selected item stays closed after feed recovery.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| SD511 | 66 | 17 | 49 | 66 | Added 66 Black Hills views. Kept the zoom and road surface labels. Skipped five placeholder links. |
+| DriveNC | 80 | 80 | 0 | 80 | Added 80 public still endpoints. Five served an outage image. Excluded sign-in video and traffic direction. |
+| Caltrans | 167 | 160 | 0 | 167 | Gained 59 views across the Shasta, Sierra and Tahoe approaches. One of eight District 6 images showed a temporary outage. Report coverage is unchanged. |
+
+All 35 new resort preview images and 36 sampled road images decoded under the site policy. A separate check of 154 road images found five DriveNC and one Caltrans outage notice. They can recover under the same URL.
+Verified one hover and selection at each resort, all three Eldora players and road images at Terry Peak, Sugar Mountain and Cataloochee.
+Type checking, targeted lint, the diff check and 1,093 tests across 59 files passed. All 42 browser checks passed together in Chromium and WebKit. Earlier timing failures at Fernie and Big Bear also passed three isolated Chromium runs each.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. No trail maps, original icons, variants or webcam media were archived. No asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-186-20261219T030732Z/sha256.json`.
+Next camera checks include the Homewood replacement feed, the inactive Bromont and Jay Peak views and road image outages.
+
+## Batches 187–199 · December 18, 2026 · Base and village maps
+
+Revisited the 123 first-pass gaps in 13 groups, starting with the largest. See the [review](visitor-facilities/village-review/README.md), [batch scores](visitor-facilities/village-review/batches.csv), [area scores](visitor-facilities/village-review/coverage.csv) and [placement decisions](visitor-facilities/village-review/evidence.csv).
+
+A new pin lies beyond the primary marker or footprint. Linked pins reuse an existing location. Map and directory columns count menu entries. Every group passed the source, geometry, data and menu checks.
+
+<details><summary>Batch 187 · Group 1 · 9 gained locations · 1 existing only · 0 held · 10 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| la-thuile-espace-san-bernardo | 2 | 12 | 0 | 12 | 0 | 0 | Check current restaurant tenants against the 2024 town directory. Resolve the La Joux label before tracing a lot. |
+| les-7-laux | 1 | 14 | 0 | 13 | 1 | 0 | Update Prapoutel block names and verify the Pipay and Le Pleynet lots on a newer winter plan. |
+| castle-mountain-resort | 1 | 5 | 0 | 4 | 1 | 2 | Verify Castle Central, the north lot and overflow separately. Do not split Alpenland from the lodge without a feature. |
+| discovery-ski-area | 0 | 0 | 1 | 0 | 1 | 0 | Obtain a snowfront diagram to place the café and bar within Discovery Day Lodge. |
+| lost-trail | 1 | 1 | 0 | 1 | 0 | 1 | Confirm which building contains the ski lodge. Do not infer a separate overnight boundary. |
+| tamarack-resort | 1 | 4 | 0 | 4 | 0 | 4 | Find the northern Trillium row and village ticket counters. Only the southern row has an outline. |
+| wolf-creek-ski-area | 1 | 4 | 0 | 3 | 1 | 2 | Confirm the named lower lodges and the separate highway overflow polygons. |
+| great-divide-ski-area | 0 | 0 | 2 | 1 | 1 | 0 | Verify the approximate Base Lodge marker against a dated base plan. |
+| homewood-mountain-resort | 0 | 0 | 2 | 1 | 1 | 0 | Check whether North Base parking spans both adjacent polygons. |
+| soldier-mountain-ski-area | 0 | 1 | 1 | 1 | 1 | 1 | Verify the approximate Base Lodge marker against a dated base plan. |
+
+Next group starts with monarch-mountain.
+
+</details>
+
+<details><summary>Batch 188 · Group 2 · 5 gained locations · 3 existing only · 2 held · 2 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| monarch-mountain | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Monarch Lodge. |
+| pebble-creek-ski-area | 0 | 0 | 0 | 0 | 0 | 0 | Day lodge is identified by the resort. Obtain a building footprint or a surveyed position at Pebble Creek. |
+| ordino-arcalis | 0 | 2 | 0 | 1 | 1 | 0 | Check additional visitor facilities near L’Hortell on the next plan. |
+| lookout-pass | 1 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Historic Lodge marker against a dated base plan. |
+| powder-king-mountain-resort | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Powder King base. |
+| alpental | 0 | 0 | 5 | 1 | 1 | 1 | Obtain an Alpental lot plan for the upper and lower parking areas. |
+| zao-onsen-ski-resort | 4 | 3 | 0 | 2 | 1 | 0 | Check the shuttle points and individually numbered parking areas against winter signage. |
+| ski-apache | 0 | 0 | 2 | 1 | 1 | 1 | Verify the approximate Ski Apache main lodge marker against a dated base plan. |
+| mt-buller | 1 | 4 | 0 | 3 | 1 | 0 | Renew the 2025 sightseeing plan and verify other Buller Sports branches. |
+| sunlight-mountain-resort | 0 | 0 | 0 | 0 | 0 | 0 | The previous Sunlight feature is a resort outline. Identify the public lodge among the buildings south of the marker. |
+
+Next group starts with coronet-peak.
+
+</details>
+
+<details><summary>Batch 189 · Group 3 · 4 gained locations · 4 existing only · 2 held · 10 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| coronet-peak | 0 | 1 | 7 | 7 | 1 | 7 | Check car park codes against the current shuttle diagram and confirm the main building. |
+| mount-bohemia | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Basecamp Cafeteria Yurt. |
+| sundance-mountain-resort | 1 | 4 | 1 | 4 | 1 | 1 | Recheck the Mountain Camp facility and lot layout after construction. |
+| baldy-mountain-resort | 0 | 0 | 0 | 0 | 0 | 0 | Baldy Day Lodge has no eligible mapped building in the base survey. Verify an official coordinate. |
+| black-mountain-of-maine | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Black Mountain Ski Lodge. |
+| willamette-pass | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Willamette Pass Lodge marker against a dated base plan. |
+| ski-land | 0 | 1 | 0 | 1 | 0 | 1 | Locate the Cancer Care Lodge building on the upper site. |
+| arai-mountain-resort | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Village Station marker against a dated base plan. |
+| antelope-butte | 0 | 0 | 0 | 0 | 0 | 0 | Confirm which building contains the Antelope Butte day lodge. Neither candidate is named. |
+| arctic-valley | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Alpenglow Lodge. |
+
+Next group starts with donner-ski-ranch.
+
+</details>
+
+<details><summary>Batch 190 · Group 4 · 3 gained locations · 7 existing only · 0 held · 12 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| donner-ski-ranch | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Donner Day Lodge. |
+| furano-ski-resort | 0 | 1 | 0 | 0 | 1 | 0 | Verify the approximate Furano Ropeway Station marker against a dated base plan. |
+| mt-abram | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Mainside Lodge. |
+| schmittenhoehe | 0 | 0 | 6 | 6 | 0 | 6 | Inspect the separate areitXpress base before mapping its lots. |
+| titus-mountain | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Lower Lodge marker against a dated base plan. |
+| white-pine-resort | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate White Pine Base Lodge marker against a dated base plan. |
+| kandatsu-snow-resort | 1 | 1 | 0 | 0 | 1 | 0 | Verify the approximate Ground Base marker against a dated base plan. |
+| smugglers-notch-resort | 1 | 21 | 1 | 19 | 1 | 3 | Resolve the Village Center and Meeting House assignment for Morse Mountain Grille. Check the fourth upper lot. |
+| folgarida-marilleva | 1 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Daolasa gondola base. |
+| afton-alps | 0 | 7 | 0 | 6 | 1 | 3 | Obtain an outline for Alpine parking. Keep the upper and lower panels separate. |
+
+Next group starts with devil-s-head-resort.
+
+</details>
+
+<details><summary>Batch 191 · Group 5 · 7 gained locations · 3 existing only · 0 held · 3 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| devil-s-head-resort | 0 | 1 | 1 | 0 | 1 | 0 | Check additional visitor facilities near Devils Head Lodge on the next plan. |
+| loup-loup-ski-bowl | 0 | 0 | 2 | 1 | 1 | 1 | Verify the approximate Wolf Den Day Lodge marker against a dated base plan. |
+| whitecap-mountains-resort | 0 | 1 | 0 | 0 | 1 | 0 | Verify the approximate Whitecap Lodge marker against a dated base plan. |
+| hochzeiger-bergbahnen-pitztal-ag | 0 | 2 | 0 | 1 | 1 | 0 | Check additional visitor facilities near Mittelstation on the next plan. |
+| shames-mountain | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Shames Day Lodge marker against a dated base plan. |
+| snowy-range-ski-area | 0 | 0 | 2 | 1 | 1 | 1 | Verify the approximate Snowy Range day lodge marker against a dated base plan. |
+| muica-snow-resort | 0 | 0 | 1 | 1 | 0 | 0 | Check the new Day Ski Center by the hotel parking entrance. Do not reuse the hotel as the center. |
+| snow-valley-mountain-resort | 1 | 0 | 2 | 1 | 1 | 1 | Verify the approximate The Chalet marker against a dated base plan. |
+| gunstock-mountain-resort | 1 | 2 | 0 | 2 | 0 | 0 | Confirm current Welcome Center and historic lodge names on a newer winter plan. |
+| mount-cain | 1 | 2 | 0 | 2 | 0 | 0 | Resolve the main lodge, shop and cabin row. The shop point is west of the ticket booth while the north-up plan puts it east. |
+
+Next group starts with wildcat-mountain.
+
+</details>
+
+<details><summary>Batch 192 · Group 6 · 6 gained locations · 2 existing only · 2 held · 5 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| wildcat-mountain | 1 | 1 | 1 | 1 | 1 | 1 | Identify Lots B and C independently using the access road and northern entrance. |
+| myoko-suginohara-ski-resort | 0 | 0 | 2 | 1 | 1 | 1 | Verify the approximate Suginohara Gondola base marker against a dated base plan. |
+| cherry-peak | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Cherry Peak Lodge. |
+| sipapu-ski-summer-resort | 1 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Sipapu base lodge marker against a dated base plan. |
+| asessippi-ski-area-resort | 0 | 0 | 0 | 0 | 0 | 0 | Asessippi has a lodge on the winter sheet but no eligible building around the prior approximate site. |
+| kashimayari | 2 | 3 | 0 | 2 | 1 | 2 | Find the Central and Kurosawa lot outlines. Keep the Quad 6 lots separate. |
+| mont-rigaud | 0 | 2 | 0 | 2 | 0 | 0 | Check a building outline for the snack bar and shop near the existing public base. |
+| balme-vallorcine | 1 | 2 | 0 | 1 | 1 | 0 | Verify the divided Le Tour parking area separately from Vallorcine. |
+| whitepia-takasu | 5 | 0 | 0 | 0 | 0 | 0 | Five White Pia floors show indoor services but provide no geographic building control for Center House. |
+| destination-owls-head | 1 | 1 | 0 | 0 | 1 | 0 | Verify the approximate MTN Haus marker against a dated base plan. |
+
+Next group starts with magic-mountain-idaho.
+
+</details>
+
+<details><summary>Batch 193 · Group 7 · 4 gained locations · 3 existing only · 3 held · 4 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| magic-mountain-idaho | 0 | 0 | 2 | 1 | 1 | 1 | Verify the approximate Magic Mountain Base Lodge marker against a dated base plan. |
+| mont-blanc-quebec | 1 | 1 | 0 | 0 | 1 | 0 | Verify the approximate Versant Blanc Service Center marker against a dated base plan. |
+| camden-snow-bowl | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Snow Bowl Ski Lodge. |
+| saskadena-six-ski-area | 0 | 0 | 1 | 1 | 0 | 1 | Find a 2026/27 base plan for the directory entries near Resort lot. |
+| hakuba-sanosaka | 0 | 0 | 0 | 0 | 0 | 0 | Castor Plaza is listed but the base survey lacks a building or individual outlines for Sanosaka lots 1–4. |
+| val-direne | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Chalet principal marker against a dated base plan. |
+| big-rock-mountain | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Bigrock Mountain Lodge. |
+| powder-ridge-connecticut | 0 | 1 | 0 | 0 | 1 | 0 | Check additional visitor facilities near Fire at the Ridge on the next plan. |
+| cupid-valley | 1 | 0 | 0 | 0 | 0 | 0 | The plan numbers six lots. One polygon is near the old hot spring and cannot be assigned a reliable lot number. |
+| hidden-valley-ski-resort | 0 | 0 | 0 | 0 | 0 | 0 | The existing lodge marker lies on the middle footprint of a three-building row. Reconcile the order of A, B and C with the current Hidden Valley base plan. |
+
+Next group starts with powder-ridge.
+
+</details>
+
+<details><summary>Batch 194 · Group 8 · 2 gained locations · 5 existing only · 3 held · 2 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| powder-ridge | 1 | 0 | 0 | 0 | 0 | 0 | The main lodge is drawn on the Powder Ridge map. A geographic building or operator coordinate is missing. |
+| brandywine | 0 | 1 | 0 | 1 | 0 | 1 | Obtain a Brandywine-specific base plan. The shared Boston Mills diagram belongs to the other hill. |
+| cuchara | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Cuchara Mountain Park Day Lodge marker against a dated base plan. |
+| boston-mills | 0 | 1 | 0 | 0 | 1 | 0 | Check additional visitor facilities near Boston Mills Ski Lodge on the next plan. |
+| ski-saint-bruno | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Chalet principal marker against a dated base plan. |
+| paul-bunyan-ski-hill | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Paul Bunyan Ski Hill Lodge marker against a dated base plan. |
+| snowstar | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view for Snowstar. Obtain terrain and verify a lodge building before publication. |
+| nutt-hill | 1 | 0 | 0 | 0 | 0 | 0 | Nutt Hill has a new rendering but no mapped chalet footprint. Town businesses were excluded. |
+| aomori-spring-ski-resort | 0 | 2 | 1 | 2 | 1 | 1 | Check additional visitor facilities near Gondola building on the next plan. |
+| big-moose | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Base Lodge marker against a dated base plan. |
+
+Next group starts with brevent-flegere.
+
+</details>
+
+<details><summary>Batch 195 · Group 9 · 6 gained locations · 3 existing only · 1 held · 8 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| brevent-flegere | 1 | 6 | 3 | 8 | 1 | 4 | Verify Les Praz access and visitor facilities on a closer plan of the Flégère base. |
+| brides-les-bains | 1 | 3 | 0 | 2 | 1 | 0 | Identify the separate Résidence Cybèle blocks and Olympe parking area. |
+| bruson | 2 | 13 | 0 | 12 | 1 | 0 | Locate the P3 boundary at Curala. The named points alone do not define a lot. |
+| canmore-ski-village | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Canmore Ski Center. |
+| corvatsch | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Corvatsch Surlej valley station. |
+| diavolezza-lagalb | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Bernina Diavolezza valley station. |
+| dryden-ski-club-nordic | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Retain the Dryden chalet and parking candidates for a Nordic terrain import. |
+| dutch-hill-recreation-area | 0 | 1 | 0 | 1 | 0 | 1 | Check additional visitor facilities near Dutch Hill trailhead parking on the next plan. |
+| galtuer | 0 | 0 | 4 | 3 | 1 | 3 | Find a 2026/27 base plan for the directory entries near Liftkassa Wirl. |
+| garnet-hill-xc | 0 | 3 | 0 | 2 | 1 | 0 | Check the Log House restaurant node against the current lodge footprint. |
+
+Next group starts with grands-montets.
+
+</details>
+
+<details><summary>Batch 196 · Group 10 · 7 gained locations · 1 existing only · 2 held · 7 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| grands-montets | 1 | 2 | 0 | 1 | 1 | 1 | Check additional visitor facilities near Plan Joran gondola on the next plan. |
+| haymaker-nordic-center | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Separate Haymaker winter services from the golf course grill before publishing. |
+| high-point-xc-ski-center | 1 | 2 | 0 | 1 | 1 | 0 | Check additional visitor facilities near High Point Cross Country Ski Center on the next plan. |
+| innsbruck-region | 1 | 4 | 0 | 4 | 0 | 0 | Verify the other Ski plus City areas independently. This plan covers Stubai Glacier only. |
+| kappl | 0 | 0 | 3 | 2 | 1 | 2 | Find a 2026/27 base plan for the directory entries near Diasbahn valley station. |
+| kenora-nordic-biathlon-club | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Verify Mount Evergreen chalet and lot geometry on a current Nordic plan. |
+| kimberley-nordic-club | 0 | 0 | 4 | 3 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Kimberley Nordic Welcome Centre. |
+| la-tzoumaz | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near La Tzoumaz–Savoleyres valley station. |
+| leukerbad-torrent-ski-resort-gemmi-resort | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Torrent cable-car valley station. |
+| maloja | 0 | 0 | 2 | 2 | 0 | 2 | Check the current winter operating scope before placing lifts at Aela. |
+
+Next group starts with mike-wiegele-heli.
+
+</details>
+
+<details><summary>Batch 197 · Group 11 · 5 gained locations · 4 existing only · 1 held · 9 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| mike-wiegele-heli | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Check the Blue River village service building separately from guest accommodation. |
+| monterosa-ski | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Alagna–Pianalunga gondola. |
+| murray-ridge-ski-area | 0 | 0 | 1 | 0 | 1 | 0 | Verify the approximate Murray Ridge day lodge marker against a dated base plan. |
+| okunakayama-kogen | 0 | 0 | 4 | 3 | 1 | 2 | Find a 2026/27 base plan for the directory entries near Okunakayama Kogen Center House. |
+| palcall-tsumagoi-resort | 0 | 0 | 3 | 2 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Palcall Tsumagoi Center House and gondola. |
+| pejo-3000 | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Peio Fonti–Tarlenta gondola. |
+| pinzolo | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Pinzolo–Prà Rodont gondola. |
+| portes-du-soleil | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Morzine Pléney gondola. |
+| rio-pusteria-bressanone | 0 | 0 | 5 | 4 | 1 | 4 | Find a 2026/27 base plan for the directory entries near Plose gondola valley station. |
+| saint-martin-de-belleville | 1 | 10 | 0 | 9 | 1 | 1 | Check parking at La Duche and other village businesses against a newer dated plan. |
+
+Next group starts with scotts-cobble-nordic-center.
+
+</details>
+
+<details><summary>Batch 198 · Group 12 · 1 gained locations · 4 existing only · 5 held · 0 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| scotts-cobble-nordic-center | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Confirm Nordic terrain and separate the ski center from nearby lodging. |
+| see | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Medrigjochbahn valley station. |
+| silverton-mountain | 0 | 0 | 0 | 0 | 0 | 0 | Silverton describes a base tent. No verified tent point or closed skier parking area is available. |
+| skiwelt | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Salvenbahn I valley station. |
+| snowriver-mountain-resort-black-river-basin | 0 | 0 | 0 | 0 | 0 | 0 | Black River Chalet has only an approximate footprint outside the OSM survey. Seek a georeferenced resort base plan. |
+| spieljoch | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Spieljochbahn valley station. |
+| steamboat-ski-touring-center | 0 | 0 | 0 | 0 | 0 | 0 | No mountain view. Resolve touring center entrance and ski trails separately from adjacent buildings. |
+| stuben-am-arlberg | 0 | 0 | 1 | 0 | 1 | 0 | Find a 2026/27 base plan for the directory entries near Albonabahn I valley station. |
+| thyon | 1 | 15 | 0 | 14 | 1 | 0 | Refresh the 2020/21 Les Collons directory and confirm the Les Masses garage outline. |
+| turpin-meadow-ranch | 0 | 0 | 0 | 0 | 0 | 0 | Turpin Meadow restaurant point and prior lodge marker differ by 93 m. Verify the winter dining room before locating it. |
+
+Next group starts with val-di-fiemme-obereggen.
+
+</details>
+
+<details><summary>Batch 199 · Group 13 · 3 gained locations · 0 existing only · 0 held · 3 lots · Checks passed</summary>
+
+| Area | Sheets added | Map | Directory | New pins | Linked | Lots | Next check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| val-di-fiemme-obereggen | 0 | 0 | 2 | 1 | 1 | 1 | Find a 2026/27 base plan for the directory entries near Alpe Cermis Fondovalle gondola. |
+| verbier | 1 | 47 | 0 | 45 | 2 | 1 | Disambiguate Périn parking sections and same-name retail branches. Confirm the Médran terminal site. |
+| zuoz-pizzet | 3 | 9 | 0 | 9 | 0 | 1 | Verify the latest winter village plan and the Willy Sport rental shop at Chastlatsch. |
+
+Next held areas by acreage are Pebble Creek, Sunlight and Baldy.
+
+</details>
+
+### Village review summary
+
+The review added 340 entries on 334 pins, including 75 parking outlines. Of 123 areas, 62 gained locations, 40 gained entries only at existing markers and 21 remain open. Of 246 new locations, 188 have direct map evidence. The 88 linked pins include 32 retained approximate markers. The 54 non-approximate same-feature comparisons have a median offset of 2.8 m. The visual check located 32 of 45 selected labels. See the review for limitations.
+
+All 625 ski tests, 48 Python tests, the clean-build check, type checking, targeted lint, all 102 menu checks and six focused browser tests passed on the final runs. Road coverage remains 716 approaches across 349 areas and 55 named passes. No icon or icon variant was added.
+
+All 48 archive entries for 36 areas passed the checksum and index checks. The NAS copy is pending. Local staging uses `.cache/ski-status-nas/assets/manifests/20261219T031029Z.json` and `.cache/ski-status-nas/data-quality/batches-187-199-20261219T031931Z/sha256.json`.
+
+## Batches 200–202 · December 18, 2026 · Aerial verification of visitor facilities
+
+Checked the 21 [held areas](visitor-facilities/village-review/coverage.csv) in the existing acreage order. [Method and limits](visitor-facilities/aerial-review/README.md) · [Area scores](visitor-facilities/aerial-review/coverage.csv) · [Group totals](visitor-facilities/aerial-review/batches.csv) · [Evidence](visitor-facilities/aerial-review/review.json).
+
+New pins are additional to the corrected primary marker. Roof offsets compare the displayed lodge with the visually selected roof center. Blank measurements indicate a visual check only or no permanent lodge. All batches passed source, geometry and menu checks.
+
+<details><summary>Batch 200 · Group 1 · 401/412 areas · 7 new locations · 10 linked pins · Checks passed</summary>
+
+| Area | Imagery | Destinations | New pins | Linked | Parking outlines / approximate | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Pebble Creek Ski Area | USDA NAIP 2025 | 3 | 1 | 1 | 0 / 1 | 3.2 | Check winter parking limits and which annex houses rentals. |
+| Sunlight Mountain Resort | USDA NAIP 2023 | 5 | 1 | 1 | 0 / 1 | 5.1 | Check the open parking rows and food service on a new base plan. |
+| Baldy Mountain Resort | Esri World Imagery | 2 | 0 | 1 | 0 / 0 |  | Resolve the separate rental building and parking terraces on Mount Baldy Road. |
+| Antelope Butte | USDA NAIP 2024 | 4 | 1 | 1 | 0 / 1 | 13.6 → 0.7 | Check the seasonal parking edges and separate yurt before drawing a boundary. |
+| Asessippi Ski Area & Resort | Esri World Imagery | 8 | 0 | 1 | 0 / 0 |  | Confirm the parking perimeter and any changes to the floor directory. |
+| WhitePIA Takasu | GSI Japan | 6 | 0 | 1 | 0 / 0 |  | Confirm the outdoor lift window and rental wing before placing separate pins. |
+| White Resort Hakuba Sanosaka | GSI Japan | 5 | 0 | 1 | 0 / 0 |  | Separate lots 1 and 2 east of the railway from uphill lots 3 and 4. |
+| Cupid Valley | GSI Japan | 6 | 0 | 1 | 0 / 0 |  | Reconcile all six numbered lots with a dated winter plan before drawing them. |
+| Hidden Valley Ski Resort | USDA NAIP 2024 | 7 | 3 | 1 | 1 / 0 | 51.2 → 2.7 | Check the current lesson meeting place, seasonal tent and tubing-side parking edge. |
+| Powder Ridge | USDA NAIP 2025 | 3 | 1 | 1 | 0 / 1 | 3.9 | Check lot divisions and seasonal overflow on a dated parking plan. |
+
+The next group starts with Snowstar.
+
+</details>
+
+<details><summary>Batch 201 · Group 2 · 411/412 areas · 6 new locations · 8 linked pins · Checks passed</summary>
+
+| Area | Imagery | Destinations | New pins | Linked | Parking outlines / approximate | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Snowstar | USDA NAIP 2025 | 3 | 1 | 1 | 0 / 1 | 1.1 | Verify the other dining venues, welcome center and limits of overflow parking. |
+| Nutt Hill | USDA NAIP 2024 | 2 | 0 | 1 | 0 / 0 | 0.5 | Check the chalet renovation and visitor parking against new imagery. |
+| Dryden Ski Club Nordic Trails | Esri World Imagery | 1 | 0 | 1 | 0 / 0 |  | Verify the main lot edges and North Road trailhead on a winter aerial. |
+| Haymaker Nordic Center | USDA NAIP 2023 | 4 | 1 | 1 | 1 / 0 | 15.8 | Check the winter desk entrance and posted parking restrictions. No off-site shuttle use inferred. |
+| Kenora Nordic & Biathlon Club | Esri World Imagery | 3 | 0 | 1 | 0 / 0 |  | Resolve the two neighboring roofs and perimeter of chalet parking with the club. |
+| Mike Wiegele Helicopter Skiing | Esri World Imagery | 1 | 1 | 0 | 0 / 0 |  | Confirm the separate winter reception building with a numbered village plan. |
+| Scotts Cobble Nordic Center | USDA NAIP 2024 | 3 | 1 | 1 | 0 / 1 | 1.5 | Resolve the 141 and 144 Country Club Lane addresses and check everyday winter lot access outside races. |
+| Silverton Mountain | USDA NAIP 2023 | 1 | 1 | 0 | 0 / 1 |  | Obtain a dated winter base photo or operator point identifying the check-in tent and plowed visitor lot. |
+| Snowriver Mountain Resort – Black River Basin | USDA NAIP 2024 | 6 | 1 | 1 | 0 / 1 | 2.1 | Check winter parking edges and shuttle stop separately from Sugar Maple Chalet. |
+| Steamboat Ski Touring Center | USDA NAIP 2023 | 3 | 0 | 1 | 0 / 0 | 1.0 | Verify the exact winter entrance and guest parking rows beside the roundabout. |
+
+The next group starts with Turpin Meadow Ranch.
+
+</details>
+
+<details><summary>Batch 202 · Group 3 · 412/412 areas · 0 new locations · 1 linked pins · Checks passed</summary>
+
+| Area | Imagery | Destinations | New pins | Linked | Parking outlines / approximate | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Turpin Meadow Ranch | USDA NAIP 2024 | 2 | 0 | 1 | 0 / 0 | 1.4 | Confirm the winter rental counter and day visitor lot. Keep the conflicting restaurant node excluded. |
+
+The initial queue is covered. Revisit winter lot boundaries, desk locations and new operator plans as they become available.
+
+</details>
+
+### Aerial review summary
+
+All 412 areas with a map reference now have a visitor result. The last 21 gained 78 entries on 32 pins, with 13 additional locations across 11 areas. Nineteen pins use a primary location. Two parking lots have new outlines and eight have approximate points. Seven areas use base views without mapped runs. Hidden Valley and Antelope Butte received lodge corrections. On 12 U.S. roofs the median offset changed from 2.6 m to 1.8 m. The same imagery was used for review and comparison. Entrance accuracy remains unknown.
+
+The full rebuild, 53 Python tests, 652 ski tests, clean-build test, type checking, targeted lint, 78 browser selections, five local preview areas and eight focused browser checks passed. Road coverage remains 716 approaches for 349 areas and 55 named passes. No new trail maps, icons or icon variants were archived.
+
+All 13 dated aerial crops passed checksum verification. The NAS copy is pending. Local staging uses `.cache/ski-status-nas/assets/manifests/20261219T050249Z.json` and `.cache/ski-status-nas/data-quality/batches-200-202-20261219T050414Z/sha256.json`. The visual review is in `.cache/ski-status-nas/data-quality/batches-200-202-20261219T050414Z/aerial-review.html`.
+
+## Batch 203 · 2026-12-18 · Resort cameras, northern Michigan and Wyoming I-80
+
+Reviewed ten resort galleries. Local in-app coverage rose from 659 views at 144 ski areas to 683 at 153. All 683 have map entries, 332 have directions and 125 use approximate areas.
+The map now has 721 viewpoints at 167 ski areas. There are 339 headings and 38 external links. The local viewer supports 375 videos, 279 snapshot-only cameras, 22 panoramas and seven fixed photo histories.
+Paired previews cover 72 videos, 15 panoramas and seven photo histories. The Ozolio change also adds hover images to ten existing players at Mount Washington and Palisades Tahoe. Seven Springs stills and undated road pictures use local hosts only.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Revelstoke | 5 | 5 | 3 | Confirmed five Ozolio players and posters, four elevations and three directions. | Confirm the exact Ripper snow stake location and upper gondola heading. |
+| Pebble Creek | 1 | 1 | 1 | Confirmed the base broadcast and a live thumbnail facing uphill from the day lodge. | Check the deck direction against a clear daytime frame. |
+| Mont Édouard | 1 | 1 | 1 | Confirmed the base photo history, published location and southward view between the two lifts. | Recheck the image folder if the operator adds a second camera. |
+| Loup Loup | 2 | 2 | 0 | Confirmed both broadcasts and used the working standard resolution image for Lower Mountain. | Locate the lower camera building and confirm both directions. |
+| Seven Springs | 4 | 4 | 3 | Confirmed four local snapshots and three headings including the North Face base and tubing conveyors. | Recheck embedded playback and identify the summit heading. |
+| Burke | 3 | 3 | 2 | Confirmed three players, including Warren’s Way, and two uphill directions. | Recheck the summit direction and availability of stable preview images. |
+| Nub’s Nob | 2 | 2 | 1 | Confirmed the Front Side and Pintail Peak players and the uphill view from the main lodge. | Locate the Pintail Peak mount and check for stable posters. |
+| Sasquatch | 4 | 3 | 1 | Confirmed three working players and previews. The Yeti queue looks west. The green chair queue retains the operator link. | Retry the offline queue feed and check the summit when the lens clears. |
+| Mont Rigaud | 2 | 2 | 1 | Confirmed the base panorama and fixed summit photo, both with positions and previews. The summit faces downhill. | Recheck the view labels after any gallery change. |
+| Mont Blanc | 3 | 3 | 0 | Confirmed the base, summit and Faustin panoramas at the published coordinates. | Check the seasonal Faustin viewer if the operator changes the summer page. |
+
+The December 18 inventory grew from 4,470 road views at 2,950 sites to 4,641 at 3,062. It had 1,736 camera headings and 4,580 eligible local previews at collection time.
+Michigan and Wyoming contributed 170 new views at 111 sites. The remaining difference reflects the normal agency inventory refresh. Live road report coverage is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MDOT Mi Drive | 84 | 84 | 0 | 84 | Added 84 views across both peninsulas. Preserved 60 near-lane traffic descriptions separately from camera directions. |
+| WYDOT | 175 | 52 | 109 | 175 | Added 86 I-80 views at 27 stations, including 55 lens directions. Interpolated approximate locations from WYDOT mileposts and measured centerlines. |
+
+WebKit decoded all 21 resort preview images and 170 road images in the new listings. Verified hover and selection at all ten resorts. Checked the road lists at Boyne Mountain, Nub’s Nob and Snowy Range.
+Crowded camera and road popups now try diagonal positions before falling back to text. Rechecked the visible pictures at Loup Loup, Revelstoke and Seven Springs.
+Type checking, targeted lint, diff checks and 1,130 tests across 62 files passed. All 42 Chromium and WebKit checks passed together after updating the Burke playback test and the Stevens Pass camera readiness check.
+
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-203-20261219T050443Z/sha256.json`.
+Next camera checks include the disconnected Sasquatch queue, Seven Springs players, Michigan outage frames and the Arlington pavement lens.

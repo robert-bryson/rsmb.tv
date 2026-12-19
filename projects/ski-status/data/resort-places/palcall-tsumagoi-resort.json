@@ -1,0 +1,86 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://palcallresort.com/facility-guide/",
+    "lodges1": "https://palcallresort.com/facility-guide/",
+    "parking0": "https://palcallresort.com/faq/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Palcall Tsumagoi Center House and gondola",
+      "kind": "Services",
+      "osm": "way/375780716",
+      "sheet": "lodges0",
+      "point": [
+        138.4639659,
+        36.5571682
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Palcall Tsumagoi Resort Hotel",
+      "kind": "Lodging",
+      "osm": "node/1070117201",
+      "sheet": "lodges1",
+      "point": [
+        138.4640582,
+        36.556482
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Palcall ski base parking",
+      "kind": "Parking",
+      "osm": "way/502983724",
+      "sheet": "parking0",
+      "outline": [
+        [
+          138.4647757,
+          36.5544238
+        ],
+        [
+          138.4658003,
+          36.5542363
+        ],
+        [
+          138.4662965,
+          36.5547922
+        ],
+        [
+          138.4669831,
+          36.5569468
+        ],
+        [
+          138.4650493,
+          36.5572032
+        ],
+        [
+          138.4648132,
+          36.5562983
+        ],
+        [
+          138.4653282,
+          36.5562358
+        ],
+        [
+          138.4647757,
+          36.5544238
+        ]
+      ],
+      "point": [
+        138.4658814,
+        36.5557197
+      ],
+      "precision": "lot"
+    }
+  ]
+}

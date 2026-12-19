@@ -1,0 +1,155 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "whitefish-mountain-resort-0-p1": "https://skiwhitefish.com/assets/WMR_Frontside_2627.pdf",
+    "parking0": "https://skiwhitefish.com/parking/",
+    "parking1": "https://skiwhitefish.com/parking/"
+  },
+  "sourceLabels": {
+    "whitefish-mountain-resort-0-p1": "2026/27 map · p. 1",
+    "parking0": "2026/27 directory",
+    "parking1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Summit House",
+      "kind": "Dining",
+      "osm": "node/660122714",
+      "sheet": "whitefish-mountain-resort-0-p1",
+      "point": [
+        -114.3410434,
+        48.5023238
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/251068461",
+      "sheet": "whitefish-mountain-resort-0-p1",
+      "point": [
+        -114.350285,
+        48.480626
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Cedar Lot",
+      "kind": "Parking",
+      "osm": "way/903280030",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -114.3570559,
+          48.482525
+        ],
+        [
+          -114.3569156,
+          48.4827022
+        ],
+        [
+          -114.3564195,
+          48.48302
+        ],
+        [
+          -114.3565489,
+          48.4830901
+        ],
+        [
+          -114.3557728,
+          48.4835383
+        ],
+        [
+          -114.3552612,
+          48.4837137
+        ],
+        [
+          -114.3549496,
+          48.4837215
+        ],
+        [
+          -114.3548144,
+          48.4835773
+        ],
+        [
+          -114.3548732,
+          48.4834175
+        ],
+        [
+          -114.355808,
+          48.4830395
+        ],
+        [
+          -114.3561843,
+          48.4828212
+        ],
+        [
+          -114.3567846,
+          48.4825551
+        ],
+        [
+          -114.3570559,
+          48.482525
+        ]
+      ],
+      "point": [
+        -114.3560461,
+        48.4831233
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Dogwood Lot",
+      "kind": "Parking",
+      "osm": "way/903280029",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -114.3559903,
+          48.4828953
+        ],
+        [
+          -114.354832,
+          48.4833396
+        ],
+        [
+          -114.3547673,
+          48.483246
+        ],
+        [
+          -114.3547027,
+          48.4830395
+        ],
+        [
+          -114.3548967,
+          48.4829226
+        ],
+        [
+          -114.3550731,
+          48.4827862
+        ],
+        [
+          -114.3553788,
+          48.4827082
+        ],
+        [
+          -114.3557845,
+          48.4827589
+        ],
+        [
+          -114.3559903,
+          48.4828953
+        ]
+      ],
+      "point": [
+        -114.3551918,
+        48.4830239
+      ],
+      "precision": "lot"
+    }
+  ]
+}

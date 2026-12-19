@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { readSkiRoadApproaches } from './skiRoadApproaches.ts';
-import { drivingDirection, drivingLine, drivingPoint, drivingDistanceMeters, normalizeDrivingRoad,
+import { cameraListOrigins, drivingDirection, drivingLine, drivingPoint, drivingDistanceMeters, normalizeDrivingRoad,
     type DrivingDirection, type DrivingPoint, type DrivingProvider, type DrivingSegment } from './skiDriving.ts';
 import { httpsUrl, skiId } from '../src/features/ski-status/schemas.ts';
 
@@ -57,6 +57,16 @@ export const drivingProviderSources: Record<DrivingProvider, string> = {
     udot: 'https://cottonwoodcanyons.udot.utah.gov/road-information/',
     tripcheck: 'https://tripcheck.com/',
     caltrans: 'https://quickmap.dot.ca.gov/',
+    cotrip: 'https://www.cotrip.org/',
+    itd: cameraListOrigins.itd + '/', nvroads: cameraListOrigins.nvroads + '/',
+    alberta511: cameraListOrigins.alberta511 + '/', az511: cameraListOrigins.az511 + '/',
+    newengland511: cameraListOrigins.newengland511 + '/',
+    ontario511: cameraListOrigins.ontario511 + '/', '511wi': cameraListOrigins['511wi'] + '/', '511pa': cameraListOrigins['511pa'] + '/',
+    '511ny': 'https://511ny.org/', '511mn': 'https://511mn.org/', alaska: 'https://roadweather.alaska.gov/',
+    wydot: 'https://www.wyoroad.info/', manitoba511: cameraListOrigins.manitoba511 + '/',
+    sd511: 'https://www.sd511.org/', drivenc: cameraListOrigins.drivenc + '/',
+    midrive: 'https://mdotjboss.state.mi.us/MiDrive/map',
+    mdt: 'https://app.mdt.mt.gov/atms/public/cameras',
 };
 
 export const drivingPassReports: Readonly<Partial<Record<string, { provider: DrivingProvider; reportId: string }>>> = {

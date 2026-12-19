@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.eldora.com/tickets-passes/tickets/",
+    "eldora-mountain-resort-0-p1": "https://cms.eldora.com/sites/default/files/2025-11/Eldora_25.26_Alpine%20Map_Web.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "eldora-mountain-resort-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Indian Peaks Lodge",
+      "kind": "Lodges",
+      "osm": "way/154719907",
+      "sheet": "lodges0",
+      "point": [
+        -105.582937,
+        39.937204
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Nordic Center",
+      "kind": "Lodges",
+      "osm": "way/254093693",
+      "sheet": "eldora-mountain-resort-0-p1",
+      "point": [
+        -105.579496,
+        39.9359017
+      ],
+      "precision": "building"
+    }
+  ]
+}

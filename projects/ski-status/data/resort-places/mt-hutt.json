@@ -1,0 +1,26 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.mthutt.co.nz/mountain-info"
+  },
+  "sourceLabels": {
+    "lodges0": "2026 directory"
+  },
+  "places": [
+    {
+      "name": "Mt Hutt Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/110099668",
+      "sheet": "lodges0",
+      "point": [
+        171.539756,
+        -43.495474
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -9,7 +9,10 @@ type Collectors = {
     reports?: () => Promise<DrivingBulletin[]>;
     cameras?: () => Promise<DrivingCamera[]>;
 };
-export type DrivingCollectors = Partial<Record<DrivingProvider, Collectors>>;
+export type DrivingCollectors = Partial<Record<DrivingProvider, Collectors>> & {
+    bigWhiteFrames?: () => Promise<Record<string, string>>;
+    bromontFrames?: () => Promise<Record<string, string> | undefined>;
+};
 type FeedKind = keyof Collectors;
 type ProviderFeeds = NonNullable<DrivingManifest['providers'][DrivingProvider]>;
 const feedKinds = ['reports', 'cameras'] as const;
@@ -18,7 +21,7 @@ export function drivingDigest(bytes: Buffer) {
     return createHash('sha256').update(bytes).digest('hex');
 }
 
-export async function publishDriving(store: ConditionsStore, collectors: DrivingCollectors, clock = () => new Date()) {
+export async function publishDriving(store: ConditionsStore, collectors: DrivingCollectors, clock = () => new Date(), refreshCameras = false) {
     const old = await store.read(manifestName, drivingManifestLimit);
     if (old && old.body.length > drivingManifestLimit) throw Error('Driving manifest is too large');
     const previous = old && drivingManifestSchema.parse(decodeConditionsJson(old.body));
@@ -26,6 +29,10 @@ export async function publishDriving(store: ConditionsStore, collectors: Driving
     const previousTime = previous ? Date.parse(previous.updatedAt) : -Infinity;
     if (now < previousTime) throw Error('Driving publication time moved backward');
     const checkedAt = new Date(now).toISOString();
+    // Share the camera refresh schedule, independent of agency availability.
+    // Never advance the age of a previously observed gallery on failure.
+    const gallery = collectors.bigWhiteFrames?.().catch(() => undefined);
+    const bromont = collectors.bromontFrames?.().catch(() => undefined);
     // Wait for every write before the store removes the staging directory, even when a write fails.
     const results = await Promise.allSettled(drivingProviders.flatMap(provider => feedKinds.map(async kind => ({
         provider, kind,
@@ -37,8 +44,9 @@ export async function publishDriving(store: ConditionsStore, collectors: Driving
         const { provider, kind, feed } = result.value;
         (providers[provider] ??= {})[kind] = feed;
     }
+    const [bigWhiteFrames, bromontFrames] = await Promise.all([gallery, bromont]);
     const updatedAt = new Date(Math.max(now, +clock(), previousTime + 1)).toISOString();
-    const manifest = drivingManifestSchema.parse({ version: 1, updatedAt, providers });
+    const manifest = drivingManifestSchema.parse({ version: 1, updatedAt, providers, bigWhiteFrames, bromontFrames });
     await store.commit(Buffer.from(JSON.stringify(manifest)), old);
     return manifest;
 
@@ -51,7 +59,10 @@ export async function publishDriving(store: ConditionsStore, collectors: Driving
         if (kind === 'cameras' && previous?.file && previous.status === 'available') {
             const cached = await readCachedCameras(store, previous.file, provider, previousTime);
             if (!cached) previous = undefined;
-            else if (now >= Date.parse(cached.checkedAt) && now - Date.parse(cached.checkedAt) < drivingCameraRefreshMs(provider)) return previous;
+            else {
+                const age = now - Date.parse(cached.checkedAt);
+                if (!refreshCameras && age >= 0 && age < drivingCameraRefreshMs(provider)) return previous;
+            }
         }
         let bytes: Buffer;
         try {

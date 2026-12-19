@@ -1,0 +1,301 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "skicircus-saalbach-0-p1": "https://www.saalbach.com/en/download__9564855"
+  },
+  "sourceLabels": {
+    "skicircus-saalbach-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Asteralm",
+      "kind": "Dining",
+      "osm": "way/93190566",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6483149,
+        47.4003424
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bergeralm",
+      "kind": "Dining",
+      "osm": "way/325947946",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6647049,
+        47.4005302
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bergstadl",
+      "kind": "Dining",
+      "osm": "way/121635914",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6047939,
+        47.3672018
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Breitfußalm",
+      "kind": "Dining",
+      "osm": "node/904111943",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5755955,
+        47.356387
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Bärnalm",
+      "kind": "Dining",
+      "osm": "way/93190612",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6152138,
+        47.4037537
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ederalm",
+      "kind": "Dining",
+      "osm": "way/248036277",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.651862,
+        47.4005384
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ellmaualm",
+      "kind": "Dining",
+      "osm": "node/544213696",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5789707,
+        47.3488233
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Gerstreitalm",
+      "kind": "Dining",
+      "osm": "node/290886850",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5969778,
+        47.3690501
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hinterhagalm",
+      "kind": "Dining",
+      "osm": "way/103906373",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6396187,
+        47.395631
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hintermaisalm",
+      "kind": "Dining",
+      "osm": "way/121635889",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5889073,
+        47.36409
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hochwart Tenne",
+      "kind": "Dining",
+      "osm": "node/9422769555",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6755779,
+        47.3789337
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hochwartalm",
+      "kind": "Dining",
+      "osm": "node/291188570",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6837077,
+        47.3911592
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Limbergalm",
+      "kind": "Dining",
+      "osm": "node/330860655",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6477903,
+        47.3639311
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Luis Alm",
+      "kind": "Dining",
+      "osm": "way/462124351",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6159557,
+        47.4045555
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pfefferalm",
+      "kind": "Dining",
+      "osm": "way/232360557",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5855673,
+        47.3841419
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Reiteralm",
+      "kind": "Dining",
+      "osm": "way/129151605",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5995464,
+        47.3964988
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Roßwaldhütte",
+      "kind": "Dining",
+      "osm": "way/129255571",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.568541,
+        47.3893556
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Simalalm",
+      "kind": "Dining",
+      "osm": "way/121635919",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6465018,
+        47.3627499
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sonnalm",
+      "kind": "Dining",
+      "osm": "way/93190638",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6012853,
+        47.3907607
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Soul House",
+      "kind": "Dining",
+      "osm": "node/5424118321",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6350804,
+        47.3925224
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Spielberghaus",
+      "kind": "Dining",
+      "osm": "node/338818543",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6199218,
+        47.4165518
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Thurneralm",
+      "kind": "Dining",
+      "osm": "way/179476465",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6638361,
+        47.4028414
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Westgipfelhütte",
+      "kind": "Dining",
+      "osm": "way/91746742",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6227361,
+        47.3640551
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Wieseralm",
+      "kind": "Dining",
+      "osm": "way/129229821",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5882191,
+        47.3882047
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Wildenkarhütte",
+      "kind": "Dining",
+      "osm": "node/291179099",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.6850871,
+        47.4014122
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Winkler Alm",
+      "kind": "Dining",
+      "osm": "way/91571894",
+      "sheet": "skicircus-saalbach-0-p1",
+      "point": [
+        12.5821169,
+        47.3627472
+      ],
+      "precision": "building"
+    }
+  ]
+}

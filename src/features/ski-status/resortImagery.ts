@@ -3,7 +3,17 @@ import { readResponseBytes } from '../../../shared/readResponseBytes';
 import type { RasterSourceSpecification } from '../../maps/maplibre';
 import type { SkiArea } from './catalog';
 
-export type ImageryMode = 'terrain' | 'esri' | 'sentinel-2';
+export type ImageryMode = 'terrain' | 'naip' | 'mapterhorn' | 'esri' | 'sentinel-2';
+
+export function readImageryMode(value: string | null): ImageryMode {
+    return value === 'naip' || value === 'mapterhorn' || value === 'esri' || value === 'sentinel-2' ? value : 'terrain';
+}
+
+export const mapterhornImagery: RasterSourceSpecification = {
+    type: 'raster', tileSize: 512, maxzoom: 13,
+    tiles: ['https://tiles.mapterhorn.com/imagery/{z}/{x}/{y}.webp'],
+    attribution: '<a href="https://mapterhorn.com/attribution/">© Mapterhorn imagery</a>',
+};
 
 const arcgisKey = import.meta.env.VITE_ARCGIS_API_KEY?.trim();
 export const esriCredits = 'Esri, Maxar, Earthstar Geographics, and the GIS User Community';

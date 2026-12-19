@@ -1,0 +1,169 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "les-7-laux-base19-p1": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf"
+  },
+  "sourceLabels": {
+    "les-7-laux-base19-p1": "2020/21 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Colchiques",
+      "kind": "Lodging",
+      "osm": "way/63578917",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9926441,
+        45.2532503
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Perce-Neige",
+      "kind": "Lodging",
+      "osm": "way/63579066",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9931227,
+        45.2521151
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Les Ayes",
+      "kind": "Lodging",
+      "osm": "way/63579575",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9939571,
+        45.2565195
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Les Agnelins",
+      "kind": "Lodging",
+      "osm": "way/63579837",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9943757,
+        45.2565604
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Cottepens",
+      "kind": "Lodging",
+      "osm": "way/63579888",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9948675,
+        45.2566793
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Les Cortillets",
+      "kind": "Lodging",
+      "osm": "way/63580190",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9956636,
+        45.2567465
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Cabris",
+      "kind": "Lodging",
+      "osm": "way/31339891",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9931374,
+        45.2527256
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bouquetins",
+      "kind": "Lodging",
+      "osm": "way/63579442",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9925451,
+        45.2523939
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chamois",
+      "kind": "Lodging",
+      "osm": "way/63579687",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9926792,
+        45.2561291
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Edelweiss",
+      "kind": "Lodging",
+      "osm": "way/63578991",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9930935,
+        45.2554457
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Dôme",
+      "kind": "Lodging",
+      "osm": "way/63579422",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9927047,
+        45.2517312
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sapins",
+      "kind": "Lodging",
+      "osm": "way/63580046",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9931262,
+        45.2534007
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Centre 7",
+      "kind": "Services",
+      "osm": "way/63579186",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9933639,
+        45.2564155
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Prapoutel ticket office",
+      "kind": "Services",
+      "osm": "way/158666759",
+      "sheet": "les-7-laux-base19-p1",
+      "point": [
+        5.9957944,
+        45.2566267
+      ],
+      "precision": "building"
+    }
+  ]
+}

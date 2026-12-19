@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "sugar-bowl-resort-1-p1": "https://blog.sugarbowl.com/wp-content/uploads/2024site/pdf/maps/villageMap.pdf"
+  },
+  "sourceLabels": {
+    "sugar-bowl-resort-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Lodge",
+      "kind": "Lodges",
+      "osm": "way/271959659",
+      "sheet": "sugar-bowl-resort-1-p1",
+      "point": [
+        -120.3330704,
+        39.305593
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mid-Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/761191370",
+      "sheet": "sugar-bowl-resort-1-p1",
+      "point": [
+        -120.3338168,
+        39.2989335
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Village Hall",
+      "kind": "Lodges",
+      "osm": "way/304237089",
+      "sheet": "sugar-bowl-resort-1-p1",
+      "point": [
+        -120.3367893,
+        39.3048612
+      ],
+      "precision": "building"
+    }
+  ]
+}

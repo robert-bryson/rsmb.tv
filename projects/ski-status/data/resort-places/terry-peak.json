@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "terry-peak-0-p1": "https://terrypeak.com/client_media/images/tp_map_2026.png"
+  },
+  "sourceLabels": {
+    "terry-peak-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Stewart Lodge",
+      "kind": "Lodges",
+      "osm": "way/329911575",
+      "sheet": "terry-peak-0-p1",
+      "point": [
+        -103.840334,
+        44.334609
+      ],
+      "precision": "building"
+    }
+  ]
+}

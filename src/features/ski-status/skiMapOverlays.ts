@@ -3,9 +3,11 @@ import type {
     RasterDEMSourceSpecification, RasterLayerSpecification, RasterSourceSpecification, RasterTileSource,
 } from '../../maps/maplibre';
 import { mountainZoomTransition, resortDetailMinZoom, resortStationMinZoom, resortTerrainMinZoom } from './resortTerrainData';
+import { naipDetail, naipImagery } from './usgsImagery';
 
 export const reliefSource = 'ski-terrain-dem';
 export const imagerySource = 'ski-resort-imagery';
+export const naipDetailSource = 'ski-naip-detail';
 export const surfaceSource = 'ski-surface-dem';
 export const elevationLayer = 'ski-mountain-elevation';
 export const reliefLayer = 'ski-terrain-relief';
@@ -51,20 +53,23 @@ function elevationTint([low, high]: [number, number]): ExpressionSpecification {
 
 // Fade the shade with the zoom gesture, even when the camera does not stop
 // between the footprint and the first detailed tiles.
-function reliefStrength(value: number, detailZoom: number): ExpressionSpecification {
+function reliefStrength(value: number, detailZoom: number, closeOpacity?: number): ExpressionSpecification {
     // The same smoothstep as the camera, evaluated on the renderer's zoom.
-    return ['interpolate', ['cubic-bezier', 1 / 3, 0, 2 / 3, 1], ['zoom'], detailZoom - mountainZoomTransition, 0, detailZoom, value];
+    const closeStops = closeOpacity === undefined ? [] : [14, value, 14.5, closeOpacity];
+    return ['interpolate', ['cubic-bezier', 1 / 3, 0, 2 / 3, 1], ['zoom'], detailZoom - mountainZoomTransition, 0, detailZoom, value, ...closeStops];
 }
 
 function matchesStrength(opacity: unknown, detailZoom: number) {
     return Array.isArray(opacity) && opacity.at(-2) === detailZoom;
 }
 
-function syncMountainRelief(map: MapLibreMap, before: string, range: [number, number] | undefined, tilted: boolean, detailZoom: number) {
+function syncMountainRelief(map: MapLibreMap, before: string, range: [number, number] | undefined, tilted: boolean, detailZoom: number, exaggeration: number) {
     if (tilted && !map.getSource(surfaceSource)) {
         // Terrain displacement and hillshade need independent tile managers.
         map.addSource(surfaceSource, { ...reliefTiles, tileSize: 256 });
-        map.setTerrain({ source: surfaceSource, exaggeration: 1 });
+        map.setTerrain({ source: surfaceSource, exaggeration });
+    } else if (tilted && (map.getTerrain()?.exaggeration ?? 1) !== exaggeration) {
+        map.setTerrain({ source: surfaceSource, exaggeration });
     } else if (!tilted && map.getSource(surfaceSource)) {
         map.setTerrain(null);
         map.removeSource(surfaceSource);
@@ -143,8 +148,9 @@ export function watchImagery(map: MapLibreMap, source: RasterSourceSpecification
         const tiles = map.style?.tileManagers[imagerySource];
         if (!tiles || map.isMoving()) return;
         if (source.bounds && !map.getBounds().intersects(source.bounds)) report('outside');
+        else if (tiles.getRenderableIds().length) report('visible');
         else if (!tiles.loaded() && performance.now() < deadline) schedule();
-        else report(tiles.getRenderableIds().length ? 'visible' : 'failed');
+        else report('failed');
     }
     checkViewport();
     map.on('moveend', checkViewport);
@@ -161,29 +167,46 @@ interface MountainRelief {
     tilted?: boolean;
     detailZoom?: number;
     imagery?: RasterSourceSpecification;
+    exaggeration?: number;
+    photoOpacity?: number;
+}
+
+function syncPhotoLayer(map: MapLibreMap, id: string, source: RasterSourceSpecification | undefined, before: string,
+    opacity: ExpressionSpecification, duration: number) {
+    const current = map.getSource<RasterTileSource>(id);
+    // A new date or provider may change the coverage bounds and attribution.
+    if (current && current.serialize().tiles?.[0] !== source?.tiles?.[0]) {
+        map.removeLayer(id);
+        map.removeSource(id);
+    }
+    if (!source) return;
+    if (!map.getLayer(id)) {
+        map.addSource(id, source);
+        map.addLayer({
+            id, type: 'raster', source: id, minzoom: source.minzoom ?? 0,
+            paint: { 'raster-opacity': opacity, 'raster-fade-duration': duration, 'raster-saturation': -0.18, 'raster-brightness-max': 0.88 },
+        }, before);
+    } else if (JSON.stringify(map.getPaintProperty(id, 'raster-opacity')) !== JSON.stringify(opacity)) {
+        map.setPaintProperty(id, 'raster-opacity', opacity);
+    }
 }
 
 export function syncSkiMapOverlays(map: MapLibreMap, before: string, terrain: boolean, snowDepth: boolean, duration: number,
-    { range, tilted = false, detailZoom = resortDetailMinZoom, imagery }: MountainRelief = {}) {
+    { range, tilted = false, detailZoom = resortDetailMinZoom, imagery, exaggeration = 1, photoOpacity = 1 }: MountainRelief = {}) {
     const underSnow = map.getLayer(snowDepthLayer) ? snowDepthLayer : before;
     // Leave relief underneath for transparent pixels, scene edges and failed loads.
-    // Replace the source as well as the tiles when the date, bounds or credit changes.
-    const current = map.getSource<RasterTileSource>(imagerySource);
-    if (current && current.serialize().tiles?.[0] !== imagery?.tiles?.[0]) {
-        map.removeLayer(imagerySource);
-        map.removeSource(imagerySource);
-    }
-    if (imagery && !map.getLayer(imagerySource)) {
-        map.addSource(imagerySource, imagery);
-        map.addLayer({ id: imagerySource, type: 'raster', source: imagerySource,
-            paint: { 'raster-fade-duration': 0, 'raster-opacity': reliefStrength(1, detailZoom) } }, underSnow);
-    } else if (imagery && !matchesStrength(map.getPaintProperty(imagerySource, 'raster-opacity'), detailZoom)) {
-        map.setPaintProperty(imagerySource, 'raster-opacity', reliefStrength(1, detailZoom));
-    }
+    const aerial = imagery === naipImagery;
+    // At close range two overlaid photos with opacity p have a combined
+    // opacity of 1 - (1 - p)^2. Preserve the chosen mix with the relief.
+    const closeOpacity = 1 - Math.sqrt(1 - photoOpacity);
+    const opacity = reliefStrength(photoOpacity, detailZoom, aerial ? closeOpacity : undefined);
+    syncPhotoLayer(map, imagerySource, imagery, underSnow, opacity, 0);
+    syncPhotoLayer(map, naipDetailSource, aerial ? naipDetail : undefined, underSnow,
+        ['interpolate', ['linear'], ['zoom'], 14, 0, 14.5, closeOpacity], duration);
     const underImagery = imagery ? imagerySource : underSnow;
     if (!terrain && map.getLayer(elevationLayer)) map.removeLayer(elevationLayer);
     syncOverlay(map, reliefTiles, relief, terrain, underImagery);
-    syncMountainRelief(map, underImagery, terrain ? range : undefined, tilted, detailZoom);
+    syncMountainRelief(map, underImagery, terrain ? range : undefined, tilted, detailZoom, exaggeration);
     syncOverlay(map, snowDepthTiles, {
         id: snowDepthLayer, type: 'raster', source: snowDepthSource, minzoom: snowDepthMinZoom, maxzoom: snowDepthMaxZoom,
         paint: {

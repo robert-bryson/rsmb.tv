@@ -1,0 +1,127 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hochfuegen-hochzillertal-0-p1": "https://www.hochzillertal.com/fileadmin/Pistenplan-Busplan_2025-26_komplett.pdf#page=1",
+    "hochfuegen-hochzillertal-0-p2": "https://www.hochzillertal.com/fileadmin/Pistenplan-Busplan_2025-26_komplett.pdf#page=2"
+  },
+  "sourceLabels": {
+    "hochfuegen-hochzillertal-0-p1": "2025/26 map · p. 1",
+    "hochfuegen-hochzillertal-0-p2": "2025/26 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Firnhütte",
+      "kind": "Dining",
+      "osm": "way/416844562",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8448541,
+        47.2738056
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kaltenbacher Skihütte",
+      "kind": "Dining",
+      "osm": "way/86912996",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8397648,
+        47.2738709
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kashütte",
+      "kind": "Dining",
+      "osm": "way/835065658",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8341387,
+        47.2513141
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kristallhütte",
+      "kind": "Dining",
+      "osm": "node/331948842",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8385679,
+        47.2502008
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Marendalm",
+      "kind": "Dining",
+      "osm": "node/331956561",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8526326,
+        47.2645524
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Postalm",
+      "kind": "Dining",
+      "osm": "way/97224255",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8734267,
+        47.2881627
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Wedelhütte",
+      "kind": "Dining",
+      "osm": "node/613114549",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8106187,
+        47.2559582
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Zirmstadl",
+      "kind": "Dining",
+      "osm": "node/298876694",
+      "sheet": "hochfuegen-hochzillertal-0-p1",
+      "point": [
+        11.8444175,
+        47.2698608
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "First Mountain Zillertal",
+      "kind": "Lodging",
+      "osm": "way/178298791",
+      "sheet": "hochfuegen-hochzillertal-0-p2",
+      "point": [
+        11.8933397,
+        47.2597246
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "VAYA Zillertal",
+      "kind": "Lodging",
+      "osm": "way/141953512",
+      "sheet": "hochfuegen-hochzillertal-0-p2",
+      "point": [
+        11.8927685,
+        47.2638247
+      ],
+      "precision": "building"
+    }
+  ]
+}

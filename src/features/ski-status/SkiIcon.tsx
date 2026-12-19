@@ -1,6 +1,11 @@
 import { useState, type ComponentPropsWithRef } from 'react';
 
+// Filled, centered glyph for the small SVG and canvas map markers.
+export const cameraMarkerPath = 'M-6-4.5h6.5Q2-4.5 2-3v6Q2 4.5 .5 4.5H-6Q-7.5 4.5-7.5 3v-6Q-7.5-4.5-6-4.5ZM3.5-2 6.7-4Q7.5-4.5 7.5-3.5v7Q7.5 4.5 6.7 4L3.5 2Z';
+
 const paths = {
+    camera: 'M3 6h11v12H3zM14 10l7-4v12l-7-4z',
+    photo: 'M3 4h18v16H3zM3 16l6-6 6 6 3-3 3 3M17 8.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 1 0 3 0Z',
     back: 'm15 5-7 7 7 7',
     search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm5.5-2 5 5',
     filter: 'M3 4h18l-7 8v6l-4 2v-8L3 4Z',

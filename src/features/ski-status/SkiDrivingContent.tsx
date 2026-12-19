@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { drivingProviderNames, drivingTimeZone, type DrivingPoint } from '../../../shared/skiDriving';
 import type { DrivingArrival } from '../../../shared/skiDrivingCatalog';
-import { drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels, type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
+import { cameraViewLabel, drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels,
+    type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
 import { skiResortAccess } from './resortAccessData';
 import { DrivingLink } from './SkiDrivingNotice';
 
@@ -34,24 +35,37 @@ export function DrivingReport({ report: { entry, state, provider } }: { report: 
     </div>;
 }
 
-export function DrivingCameraDetails({ camera: { entry, provider, available }, now }: { camera: DrivingCameraView; now: number }) {
-    const [shown, setShown] = useState(false);
-    const [failedImage, setFailedImage] = useState<string>();
+type CameraProps = { camera: DrivingCameraView; now: number };
+
+export function DrivingSnapshot({ camera: { entry, provider }, image }: { camera: DrivingCameraView; image: string }) {
+    const [failed, setFailed] = useState<string>();
+    const credit = provider === 'wsdot' ? 'Camera image provided by WSDOT' : entry.credit ?? drivingProviderNames[provider];
+    if (failed === image) return <p role="status">Camera image unavailable.</p>;
+    return <figure className="ski-driving-snapshot">
+        <img src={image} alt={entry.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(image)} />
+        <figcaption className="ski-driving-note">{credit} · {entry.imageUpdatedAt
+            ? <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} />
+            : provider === '511pa' ? 'Capture time unverified. Camera clocks can be inaccurate.'
+            : 'Check the timestamp on the image.'}</figcaption>
+    </figure>;
+}
+
+export function DrivingCameraDetails({ camera, now, expanded = false }: CameraProps & { expanded?: boolean }) {
+    const { entry, provider } = camera;
+    const [shown, setShown] = useState(expanded);
     const id = useId();
-    const image = provider === 'drivebc' && drivingCameraImage(entry, now, available);
+    const image = drivingCameraImage(camera, now);
     return <div className="ski-driving-camera">
-        <p>{entry.road}{entry.view && ` · ${/^(north|south|east|west)$/.test(entry.view) ? 'Facing ' : ''}${entry.view}`}</p>
-        {entry.imageUpdatedAt && <p className="ski-driving-note">Image updated <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} /></p>}
+        {(entry.view || !entry.name.startsWith(entry.road + ' ')) && <p>{entry.road}
+            {entry.view && ` · ${cameraViewLabel(entry.view)}`}</p>}
+        {entry.imageUpdatedAt && !(image && shown) && <p className="ski-driving-note">Image updated <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} /></p>}
         <div className="ski-driving-actions">
             <DrivingLink href={entry.source}>View on {drivingProviderNames[provider]}</DrivingLink>
             {image && <button type="button" className="ski-control" aria-expanded={shown} aria-controls={id}
-                onClick={() => { setFailedImage(undefined); setShown(!shown); }}>{shown ? 'Hide image' : 'Show image'}</button>}
+                onClick={() => setShown(!shown)}>{shown ? 'Hide image' : 'Show image'}</button>}
         </div>
         {image && <div id={id} hidden={!shown}>
-            {shown && (failedImage === image ? <p role="status">Camera image unavailable.</p> : <figure>
-                <img src={image} alt={entry.name} referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
-                {entry.credit && <figcaption className="ski-driving-note">{entry.credit}</figcaption>}
-            </figure>)}
+            {shown && <DrivingSnapshot camera={camera} image={image} />}
         </div>}
     </div>;
 }
@@ -81,7 +95,7 @@ export function DrivingArrivalDetails({ arrival }: { arrival: DrivingArrival }) 
 
 export function DrivingFeatureDetails({ feature, now }: { feature: DrivingFeature; now: number }) {
     switch (feature.kind) {
-        case 'camera': return <DrivingCameraDetails camera={feature.camera} now={now} />;
+        case 'camera': return <DrivingCameraDetails key={feature.id} camera={feature.camera} now={now} expanded />;
         case 'parking': return <DrivingArrivalDetails arrival={feature.arrival} />;
         case 'report': return <DrivingReport report={feature.report} />;
         case 'pass': return <>

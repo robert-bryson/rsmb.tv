@@ -1,0 +1,140 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "silverstar-mountain-resort-1-p1": "https://cms.skisilverstar.com/sites/default/files/2025-10/2025-26-Village-Map-11x17%20optimised.pdf",
+    "silverstar-mountain-resort-0-p1": "https://cms.skisilverstar.com/sites/default/files/2025-10/25-26%20Web%20Map%20V2.pdf",
+    "silverstar-mountain-resort-2-p1": "https://cms.skisilverstar.com/sites/default/files/2026-02/2025-26SilverStar-XCNordicMap%20V3.pdf"
+  },
+  "sourceLabels": {
+    "silverstar-mountain-resort-1-p1": "2025/26 map · p. 1",
+    "silverstar-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "silverstar-mountain-resort-2-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Long John's Pub",
+      "kind": "Dining",
+      "osm": "node/6045601454",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.059306,
+        50.3593403
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Bulldog Grand Cafe",
+      "kind": "Dining",
+      "osm": "node/5102599900",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0588529,
+        50.3591752
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Paradise Camp",
+      "kind": "Lodges",
+      "osm": "way/207421334",
+      "sheet": "silverstar-mountain-resort-0-p1",
+      "point": [
+        -119.0424972,
+        50.3818136
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Firelight Lodge",
+      "kind": "Lodging",
+      "osm": "way/262123894",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0615582,
+        50.3575694
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lord Aberdeen Hotel",
+      "kind": "Lodging",
+      "osm": "node/5102599897",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0591496,
+        50.3594422
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Snowbird Lodge",
+      "kind": "Lodging",
+      "osm": "way/171711665",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0582834,
+        50.3607374
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Bulldog Hotel",
+      "kind": "Lodging",
+      "osm": "node/9210284574",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0587279,
+        50.3591929
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Vance Creek Hotel",
+      "kind": "Lodging",
+      "osm": "node/5464910721",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0586533,
+        50.3600861
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Lord Aberdeen Market",
+      "kind": "Services",
+      "osm": "node/5102599896",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0593001,
+        50.3595587
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Village Ski Shop",
+      "kind": "Services",
+      "osm": "node/5102599892",
+      "sheet": "silverstar-mountain-resort-1-p1",
+      "point": [
+        -119.0586795,
+        50.3599421
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Mountain View Cabin",
+      "kind": "Shelters",
+      "osm": "way/1027267811",
+      "sheet": "silverstar-mountain-resort-2-p1",
+      "point": [
+        -119.0491745,
+        50.3449967
+      ],
+      "precision": "building"
+    }
+  ]
+}

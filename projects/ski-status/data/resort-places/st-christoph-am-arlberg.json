@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "st-christoph-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+  },
+  "sourceLabels": {
+    "st-christoph-am-arlberg-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Verwallstube",
+      "kind": "Dining",
+      "osm": "node/1918372749",
+      "sheet": "st-christoph-am-arlberg-0-p2",
+      "point": [
+        10.2306932,
+        47.1302927
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Maiensee",
+      "kind": "Lodging",
+      "osm": "node/1684100961",
+      "sheet": "st-christoph-am-arlberg-0-p2",
+      "point": [
+        10.214938,
+        47.1277896
+      ],
+      "precision": "point"
+    }
+  ]
+}

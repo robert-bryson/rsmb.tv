@@ -1,0 +1,94 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kicking-horse-new7-p1": "https://kickinghorseresort.com/wp-content/uploads/2026/12/KHmap26-FOLDED-MAPv2-1.pdf",
+    "lodges0": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf"
+  },
+  "sourceLabels": {
+    "kicking-horse-new7-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Eagle's Eye",
+      "kind": "Dining",
+      "osm": "way/172464312",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0785647,
+        51.2744384
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Heaven's Door Yurt cafe",
+      "kind": "Dining",
+      "osm": "way/172464313",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0739579,
+        51.2830855
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kicking Horse Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/172464322",
+      "sheet": "lodges0",
+      "point": [
+        -117.04912,
+        51.297907
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Copper Horse Lodge",
+      "kind": "Lodging",
+      "osm": "node/348109279",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0511169,
+        51.3003749
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Palliser Lodge",
+      "kind": "Lodging",
+      "osm": "node/348110390",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0457577,
+        51.2954702
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Vagabond Lodge",
+      "kind": "Lodging",
+      "osm": "node/1589375896",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0511666,
+        51.2997509
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Winston Lodge",
+      "kind": "Lodging",
+      "osm": "node/348109258",
+      "sheet": "kicking-horse-new7-p1",
+      "point": [
+        -117.0510706,
+        51.3007081
+      ],
+      "precision": "point"
+    }
+  ]
+}

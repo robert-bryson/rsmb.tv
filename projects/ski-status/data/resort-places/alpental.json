@@ -1,0 +1,181 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.summitatsnoqualmie.com/directions",
+    "parking0": "https://www.summitatsnoqualmie.com/directions",
+    "operator-e92fa6edab6c": "https://www.summitatsnoqualmie.com/alpental/dining"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory",
+    "operator-e92fa6edab6c": "Operator directory"
+  },
+  "places": [
+    {
+      "name": "Alpental Lodge",
+      "kind": "Lodges",
+      "osm": "way/261585256",
+      "sheet": "lodges0",
+      "point": [
+        -121.425613,
+        47.444267
+      ],
+      "precision": "building",
+      "food": [
+        "Powder House",
+        "Backcountry Bar",
+        "Tiroler Stube"
+      ],
+      "tenantSheets": {
+        "Powder House": "operator-e92fa6edab6c",
+        "Backcountry Bar": "operator-e92fa6edab6c",
+        "Tiroler Stube": "operator-e92fa6edab6c"
+      }
+    },
+    {
+      "name": "Main Lot",
+      "kind": "Parking",
+      "osm": "way/122089679",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -121.4231227,
+          47.4445652
+        ],
+        [
+          -121.4229969,
+          47.444227
+        ],
+        [
+          -121.4230165,
+          47.4440815
+        ],
+        [
+          -121.4230835,
+          47.4439795
+        ],
+        [
+          -121.4231422,
+          47.4439209
+        ],
+        [
+          -121.4232009,
+          47.4439077
+        ],
+        [
+          -121.4233126,
+          47.443953
+        ],
+        [
+          -121.4234439,
+          47.4440324
+        ],
+        [
+          -121.4235752,
+          47.4441344
+        ],
+        [
+          -121.4236954,
+          47.4442062
+        ],
+        [
+          -121.4238602,
+          47.4442553
+        ],
+        [
+          -121.4240139,
+          47.4443101
+        ],
+        [
+          -121.4241061,
+          47.444363
+        ],
+        [
+          -121.4241927,
+          47.4444065
+        ],
+        [
+          -121.4242429,
+          47.4444726
+        ],
+        [
+          -121.4243128,
+          47.4445954
+        ],
+        [
+          -121.4243631,
+          47.4446974
+        ],
+        [
+          -121.4244637,
+          47.4447522
+        ],
+        [
+          -121.4245084,
+          47.4448297
+        ],
+        [
+          -121.4244609,
+          47.4449166
+        ],
+        [
+          -121.4243755,
+          47.4449924
+        ],
+        [
+          -121.4242495,
+          47.4450496
+        ],
+        [
+          -121.4240856,
+          47.4450777
+        ],
+        [
+          -121.4239085,
+          47.4450879
+        ],
+        [
+          -121.4237538,
+          47.4450895
+        ],
+        [
+          -121.4236598,
+          47.4450697
+        ],
+        [
+          -121.4235556,
+          47.4450185
+        ],
+        [
+          -121.4234681,
+          47.4449604
+        ],
+        [
+          -121.4233902,
+          47.4449004
+        ],
+        [
+          -121.4233333,
+          47.4448524
+        ],
+        [
+          -121.4232341,
+          47.4447213
+        ],
+        [
+          -121.4231227,
+          47.4445652
+        ]
+      ],
+      "point": [
+        -121.4236778,
+        47.4444986
+      ],
+      "precision": "lot"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges2": "https://www.kirkwood.com/-/aemasset/sitecore/kirkwood/maps/winter-2025-2026/20251202_KW_winter-trail_map_001.pdf"
+  },
+  "sourceLabels": {
+    "lodges2": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Red Cliffs Lodge",
+      "kind": "Lodges",
+      "osm": "way/95855914",
+      "sheet": "lodges2",
+      "point": [
+        -120.065114,
+        38.68472
+      ],
+      "precision": "building"
+    }
+  ]
+}

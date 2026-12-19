@@ -1,0 +1,82 @@
+.ski-dialog.ski-camera-dialog {
+    width: min(68rem, calc(100vw - 1rem));
+    max-height: calc(100dvh - 1rem);
+    overflow-wrap: anywhere;
+}
+.ski-camera-viewer { display: grid; min-width: 0; gap: 1rem; }
+.ski-camera-stage { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; }
+.ski-camera-stage h3 { font-size: 1rem; color: var(--ski-text); font-weight: 650; }
+.ski-camera-stage p, .ski-camera-list small { color: var(--ski-muted); font-size: 0.8125rem; }
+.ski-camera-stage iframe, .ski-camera-snapshot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    min-height: 200px;
+    border: none;
+    border-radius: var(--ski-radius);
+    background: #000;
+}
+.ski-camera-snapshot { position: relative; overflow: hidden; }
+.ski-camera-snapshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ski-camera-snapshot [role=status] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    background: var(--ski-panel);
+    color: var(--ski-muted);
+}
+.ski-camera-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.8rem; }
+.ski-camera-links a { display: inline-flex; min-height: var(--ski-target); align-items: center; }
+.ski-camera-list { display: flex; flex-direction: column; gap: 0.25rem; }
+.ski-camera-list :is(button, a) {
+    text-align: left;
+    min-height: var(--ski-target);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ski-line);
+    border-radius: var(--ski-radius);
+    color: var(--ski-text);
+    font-weight: 600;
+}
+.ski-camera-list small { display: block; font-weight: normal; }
+.ski-camera-list :is(button, a):hover { background: var(--ski-hover); }
+.ski-camera-list button[aria-pressed=true] { border-color: var(--ski-highlight); background: var(--ski-selected); }
+.ski-camera-pins {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: var(--ski-mountain-weight, 1);
+}
+.ski-camera-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    color: #ded4f5;
+    filter: drop-shadow(0 1px 1.5px #090712bf);
+}
+.ski-camera-symbol { position: absolute; overflow: visible; pointer-events: none; }
+.ski-camera-body { fill: #362b51; }
+.ski-camera-pin[data-area-only] .ski-camera-body { stroke-dasharray: 3.5 2.5; fill: #433e50; }
+.ski-camera-pin:is(:focus-visible, [data-preview]) { color: white; }
+.ski-camera-pin:is(:focus-visible, [data-preview]) .ski-camera-body { fill: #7143a0; }
+.ski-camera-preview p { font-size: 0.8125rem; color: var(--ski-muted); }
+.ski-camera-preview .ski-camera-snapshot { margin-top: 0.4rem; min-height: 0; }
+@media (min-width: 48rem) {
+    .ski-camera-viewer:has(.ski-camera-list) { grid-template-columns: minmax(0, 1fr) 15rem; }
+    .ski-camera-list { max-height: min(65dvh, 32rem); overflow: auto; padding: 0.2rem; }
+}
+@media (max-width: 47.99rem) {
+    .ski-camera-dialog .ski-dialog-content { padding: 0.55rem; }
+    .ski-camera-viewer > .ski-camera-list { flex-direction: row; overflow-x: auto; padding: 0.25rem; }
+    .ski-camera-list button { flex: none; max-width: 12rem; }
+    .ski-camera-viewer { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}

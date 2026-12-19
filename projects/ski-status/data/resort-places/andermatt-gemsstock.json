@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "andermatt-gemsstock-0-p1": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=1"
+  },
+  "sourceLabels": {
+    "andermatt-gemsstock-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bahnhof Andermatt",
+      "kind": "Access",
+      "osm": "way/645431058",
+      "sheet": "andermatt-gemsstock-0-p1",
+      "point": [
+        8.5937343,
+        46.6375623
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -398,7 +398,7 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-result-group { background: var(--ski-header); color: var(--ski-muted); font-size: 0.8125rem; font-weight: 650; }
 .ski-result-group h3 { padding: 0.45rem 0.85rem; }
 .ski-status-label { display: inline-grid; gap: 0.15rem; font-size: inherit; white-space: normal; }
-.ski-status-evidence { color: var(--ski-muted, #cbd5e1); font-size: 0.8125em; line-height: 1.35; }
+.ski-status-evidence { color: var(--ski-muted, #cbd5e1); font-size: 0.8125rem; line-height: 1.35; }
 .ski-status-link { color: var(--ski-link); text-decoration: underline; text-underline-offset: 0.18em; }
 .ski-result-actions > .ski-status-link, .ski-compare-name > .ski-status-link {
     display: inline-flex;
@@ -725,7 +725,7 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-result:not(:has(.ski-result-sort-stat)) .ski-result-actions { position: static; }
 .ski-result:not(:has(.ski-result-sort-stat)) .ski-result-actions > .ski-pin { position: absolute; right: 0.55rem; top: 0.4rem; z-index: 1; }
 .ski-result-actions a { position: relative; z-index: 1; }
-.ski-selected-summary p { flex: 1 1 8rem; overflow-wrap: anywhere; }
+.ski-selected-summary > p { flex: 1 1 6rem; overflow-wrap: anywhere; }
 .ski-selected-summary .ski-status-link { min-height: var(--ski-target); }
 .ski-selected-summary .ski-status-link span { display: block; font-size: 0.75rem; }
 .ski-shortlist-count {
@@ -839,7 +839,56 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     gap: 0.5rem;
     pointer-events: none;
 }
+.ski-map-actions:has(.ski-layer-panel) { z-index: 5; }
 .ski-map-actions .ski-control { pointer-events: auto; white-space: nowrap; }
+.ski-map .ski-compare-regions { color: var(--ski-link); background: var(--ski-header); }
+.ski-map .ski-area-group {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.45rem;
+    border-radius: 2rem;
+    border: 1.5px solid var(--ski-highlight);
+    background: #0e3546;
+    box-shadow: 0 0 0 3px #67e8f91a, 0 2px 5px #0009;
+    color: white;
+    font: 650 0.8125rem/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    cursor: zoom-in;
+}
+.ski-map .ski-area-group:is(:hover, :focus-visible) { color: #081823; background: var(--ski-highlight); z-index: 1; }
+.ski-map .ski-area-group[inert] { pointer-events: none; color: transparent; border-color: transparent; box-shadow: none; }
+.ski-map .ski-area-group:not([inert]) { z-index: 1; }
+.ski-map-coverage {
+    max-width: 20rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--ski-header);
+    border-radius: var(--ski-radius);
+    border: 1px solid var(--ski-line);
+    font-size: 0.8125rem;
+    color: var(--ski-muted);
+}
+.ski-map-coverage strong { color: var(--ski-text); }
+.ski-map-coverage span { display: block; }
+.ski-map-coverage time { white-space: nowrap; }
+.ski-map-coverage ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 0.55rem; }
+.ski-map-coverage li::before {
+    content: '';
+    display: inline-block;
+    margin-right: 0.25rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #78e5ad;
+}
+.ski-map-coverage li:nth-child(2)::before { background: #f0c478; }
+.ski-map-coverage li:nth-child(3)::before { background: #f89a9b; }
+.ski-map-coverage li:nth-child(4)::before { background: #abb9c6; }
+@container (max-height: 20rem) {
+    .ski-map .ski-compare-regions { display: none; }
+}
 .ski-map-search-tools { grid-area: 1 / 1; display: flex; align-items: start; flex-wrap: wrap; gap: 0.25rem; }
 .ski-map-status-key { position: relative; pointer-events: auto; }
 .ski-map-status-key summary { cursor: pointer; }
@@ -862,6 +911,29 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     width: auto;
     padding-inline: 0.65rem;
     box-shadow: var(--ski-panel-shadow);
+}
+.ski-mountain-tools, .ski-mountain-explore { display: flex; gap: 0.375rem; align-items: start; }
+.ski-mountain-tools { grid-area: 1 / 1; }
+.ski-mountain-explore .ski-input {
+    width: 6.25rem;
+    min-height: var(--ski-target);
+    font-weight: 600;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.ski-mountain-explore .ski-control { width: auto; padding-inline: 0.7rem; }
+.ski-mountain-explore .ski-control[aria-pressed="true"] { color: var(--ski-highlight); background: var(--ski-selected); border-color: var(--ski-selected-line); }
+@container (max-width: 40rem) {
+    .ski-mountain-tools .ski-mountain-back { width: var(--ski-target); padding: 0; }
+    .ski-mountain-tools .ski-mountain-back .ski-icon-button-label { display: none; }
+}
+@container (max-width: 31rem) {
+    .ski-mountain-explore { position: absolute; left: 0; top: calc(var(--ski-target) + 0.375rem); }
+    .ski-mountain-tools:has(~ .ski-layer-panel) .ski-mountain-explore { visibility: hidden; }
+}
+@container (max-height: 14rem) and (max-width: 31rem) {
+    .ski-mountain-explore .ski-control { display: none; }
+    .ski-mountain-explore .ski-input { width: 5.75rem; }
 }
 .ski-mountain-motion,
 .ski-mountain-labels {
@@ -1014,6 +1086,7 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-layer-heading h2 { font-size: 0.9375rem; font-weight: 650; }
 .ski-layer-content {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     min-block-size: 0;
     overflow: auto;
@@ -1027,7 +1100,7 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-camera-controls label { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.4rem; }
 .ski-camera-controls input { min-height: var(--ski-target); width: 100%; accent-color: var(--ski-highlight); }
 .ski-camera-controls label span { text-align: right; font-variant-numeric: tabular-nums; }
-.ski-layer-markers, .ski-layer-key { display: grid; gap: 0.35rem; }
+.ski-layer-markers, .ski-layer-key { display: grid; min-inline-size: 0; gap: 0.35rem; }
 .ski-layer-markers .ski-input { inline-size: 100%; font-size: 1rem; }
 .ski-layer-markers > label, .ski-layer-overlays legend, .ski-layer-key h3 { font-weight: 600; }
 .ski-layer-overlays { min-inline-size: 0; }
@@ -1132,6 +1205,11 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-status .maplibregl-canvas:focus-visible { outline-offset: -3px; }
 
 @container (max-width: 32rem) {
+    .ski-map:not(:has(.ski-map-notices > *)) .ski-compare-regions {
+        position: absolute;
+        left: 0;
+        top: calc(100cqh - 4.25rem);
+    }
     .ski-map .maplibregl-ctrl-top-right { top: auto; bottom: var(--ski-compact-zoom-bottom); }
     .ski-map .maplibregl-ctrl-top-right .maplibregl-ctrl-group { margin-top: 0; }
 }
@@ -1182,12 +1260,13 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 }
 
 @container (max-height: 11rem) and (min-width: 28rem) {
+    .ski-layer-content { padding-block: 0.375rem; }
     .ski-layer-markers {
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, max-content) minmax(7rem, 1fr);
         align-items: center;
         column-gap: 0.65rem;
     }
-    .ski-layer-markers .ski-layer-key-list { grid-column: 1 / -1; }
+    .ski-layer-markers :is(.ski-layer-note, .ski-layer-key-list) { grid-column: 1 / -1; }
 }
 
 .ski-dialog {
@@ -1473,7 +1552,8 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 .ski-driving-report-heading { color: var(--ski-muted); font-size: 0.8rem; }
 .ski-driving-report-heading strong { color: var(--ski-text); }
 .ski-driving-arrival { display: grid; gap: 0.35rem; }
-.ski-driving-camera img { display: block; width: min(100%, 25rem); border-radius: 0.35rem; }
+.ski-driving-snapshot { display: grid; gap: 0.3rem; }
+.ski-driving-snapshot img { display: block; width: min(100%, 25rem); border-radius: 0.35rem; }
 .ski-driving-feature-list { display: grid; gap: 0.25rem; }
 .ski-driving-feature-list .ski-control { width: 100%; text-align: start; justify-content: start; }
 .ski-driving-map-card {
@@ -1496,3 +1576,17 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
 }
 .ski-driving-map-heading { display: flex; align-items: start; justify-content: space-between; gap: 0.5rem; }
 .ski-driving-map-heading h2 { font-weight: 700; }
+.ski-driving-map-card .ski-driving-snapshot { margin-top: 0.35rem; }
+.ski-road-preview strong { display: block; }
+.ski-camera-conditions {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.35rem;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+}
+.ski-camera-conditions small { font-size: 0.6875rem; }
+.ski-road-preview .ski-driving-snapshot { display: flex; flex-direction: column; min-height: 0; }
+.ski-road-preview img { height: 12rem; min-height: 0; object-fit: contain; background: #071522; }
+.ski-road-preview .ski-driving-note { font-size: 0.75rem; }

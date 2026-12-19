@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mont-edouard-0-p1": "https://images.squarespace-cdn.com/content/v1/5ebec2555f0d06531312eeb2/1734547227193-VV6RPKGHQFI2F7KP3JV3/Capture+d%E2%80%99e%CC%81cran%2C+le+2024-12-18+a%CC%80+13.39.39.png"
+  },
+  "sourceLabels": {
+    "mont-edouard-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Chalet principal",
+      "kind": "Lodges",
+      "osm": "way/678848735",
+      "sheet": "mont-edouard-0-p1",
+      "point": [
+        -70.287557,
+        48.167816
+      ],
+      "precision": "building"
+    }
+  ]
+}

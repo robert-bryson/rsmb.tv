@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mountain-high-1-p1": "https://www.mthigh.com/site/mountain/events-and-activities/big-pines-map.pdf"
+  },
+  "sourceLabels": {
+    "mountain-high-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "North Lodge",
+      "kind": "Lodges",
+      "osm": "way/440777666",
+      "sheet": "mountain-high-1-p1",
+      "point": [
+        -117.6865825,
+        34.3847638
+      ],
+      "precision": "building"
+    }
+  ]
+}

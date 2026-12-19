@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Salvenbahn I valley station",
+      "kind": "Access",
+      "osm": "way/221480890",
+      "sheet": "lodges0",
+      "point": [
+        12.162135,
+        47.446663
+      ],
+      "precision": "building"
+    }
+  ]
+}

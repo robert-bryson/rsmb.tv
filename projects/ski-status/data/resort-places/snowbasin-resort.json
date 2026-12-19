@@ -1,0 +1,59 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "snowbasin-resort-0-p1": "https://www.snowbasin.com/getmedia/969afd05-b39b-4ecd-b123-6c0669d41d77/Winter-Trail-Map-2025-26-(22-5in-x-12in)-for-Ikon-reduced.pdf"
+  },
+  "sourceLabels": {
+    "snowbasin-resort-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Earl's Lodge",
+      "kind": "Lodges",
+      "osm": "way/136016447",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.856822,
+        41.216046
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "John Paul Lodge",
+      "kind": "Lodges",
+      "osm": "way/64126639",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8797716,
+        41.2043611
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Needles Lodge",
+      "kind": "Lodges",
+      "osm": "way/64126736",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8736743,
+        41.1935183
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Grizzly Center",
+      "kind": "Services",
+      "osm": "way/136016356",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8578076,
+        41.2159205
+      ],
+      "precision": "building"
+    }
+  ]
+}

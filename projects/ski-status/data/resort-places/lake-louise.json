@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lake-louise-0-p1": "https://www.skilouise.com/wp-content/uploads/2025/12/llsr-front-side-and-larch-trail-map-25-26-v1.jpg"
+  },
+  "sourceLabels": {
+    "lake-louise-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Banded Peak Base Camp",
+      "kind": "Dining",
+      "osm": "node/3497804450",
+      "sheet": "lake-louise-0-p1",
+      "point": [
+        -116.1614829,
+        51.442825
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Kuma Yama",
+      "kind": "Dining",
+      "osm": "node/14166828601",
+      "sheet": "lake-louise-0-p1",
+      "point": [
+        -116.1621617,
+        51.4417082
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Temple Lodge",
+      "kind": "Lodges",
+      "osm": "node/3667899893",
+      "sheet": "lake-louise-0-p1",
+      "point": [
+        -116.1137127,
+        51.4501025
+      ],
+      "precision": "point"
+    }
+  ]
+}

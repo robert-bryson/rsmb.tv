@@ -29,13 +29,23 @@ describe('ski-status visitor information', () => {
     });
 
     it.each([
-        ['haymaker-nordic-center', 'Haymaker-Nordic-Center'],
-        ['steamboat-ski-touring-center', 'Steamboat-Ski-Touring-Center'],
-    ])('links to the correct Nordic map for %s without an archive', (id, center) => {
+        ['haymaker-nordic-center', 'Haymaker-Nordic-Center', 'haymaker-nordic-center-73178'],
+        ['steamboat-ski-touring-center', 'Steamboat-Ski-Touring-Center', 'steamboat-ski-touring'],
+    ])('links to the correct Nordic maps for %s without an archive', (id, center, region) => {
         render(<SkiVisitorInformation area={resort(id)} />);
         expand('Trail maps');
         expect(screen.getByRole('link', { name: /on Nordic Pulse/ }))
             .toHaveAttribute('href', `https://nordic-pulse.com/ski-areas/US/CO/${center}`);
+        expect(screen.getByRole('link', { name: /on Trailforks/ }))
+            .toHaveAttribute('href', `https://www.trailforks.com/region/${region}/`);
+    });
+
+    it('identifies the Wiegele study maps as historical examples', () => {
+        render(<SkiVisitorInformation area={resort('mike-wiegele-heli')} />);
+        expand('Trail maps');
+        expect(screen.getByRole('link', { name: 'Historical maps of guided ski runs' }))
+            .toHaveAttribute('href', expect.stringContaining('ISSW16_O5.03.pdf#page=5'));
+        expect(screen.getByText(/Do not use these maps for navigation/)).toBeVisible();
     });
 
     it('identifies the Snowstar ski diagram as historical for the tubing-only season', () => {

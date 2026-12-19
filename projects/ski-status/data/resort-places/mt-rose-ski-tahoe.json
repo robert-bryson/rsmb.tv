@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-rose-ski-tahoe-3-p1": "https://skirose.com/wp-content/uploads/2022/06/MtROSE-slide-bowl-2023.pdf"
+  },
+  "sourceLabels": {
+    "mt-rose-ski-tahoe-3-p1": "2023 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Winters Creek Lodge",
+      "kind": "Lodges",
+      "osm": "way/497956668",
+      "sheet": "mt-rose-ski-tahoe-3-p1",
+      "point": [
+        -119.8697856,
+        39.3183697
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "eagle-point-0-p1": "https://www.eaglepointresort.com/wp-content/uploads/2024/09/eaglepoint-trail-map.pdf"
+  },
+  "sourceLabels": {
+    "eagle-point-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Skyline Lodge",
+      "kind": "Lodges",
+      "osm": "way/1111189810",
+      "sheet": "eagle-point-0-p1",
+      "point": [
+        -112.3737121,
+        38.3325306
+      ],
+      "precision": "building"
+    }
+  ]
+}

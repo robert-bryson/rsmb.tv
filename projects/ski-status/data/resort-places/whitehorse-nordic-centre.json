@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "whitehorse-nordic-centre-0s2-p17": "https://www.whitehorsenordiccentre.ca/_files/ugd/4ddcbf_0b3f6bc91bbd47468a9b4994fead6f12.pdf#page=17",
+    "lodges0": "https://www.whitehorsenordiccentre.ca/contact-us"
+  },
+  "sourceLabels": {
+    "whitehorse-nordic-centre-0s2-p17": "Undated map · p. 17",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Canada Games Centre",
+      "kind": "Services",
+      "osm": "way/367297256",
+      "sheet": "whitehorse-nordic-centre-0s2-p17",
+      "point": [
+        -135.0990568,
+        60.7311112
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mount McIntyre Recreation Centre",
+      "kind": "Services",
+      "osm": "way/368108836",
+      "sheet": "lodges0",
+      "point": [
+        -135.101177,
+        60.730489
+      ],
+      "precision": "building"
+    }
+  ]
+}

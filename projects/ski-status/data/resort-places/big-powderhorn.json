@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "big-powderhorn-0-p1": "https://bigpowderhorn.net/wp-content/uploads/2026/07/big-powderhorn-trail-map.pdf"
+  },
+  "sourceLabels": {
+    "big-powderhorn-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Caribou Lodge",
+      "kind": "Lodges",
+      "osm": "way/737321136",
+      "sheet": "big-powderhorn-0-p1",
+      "point": [
+        -90.0963885,
+        46.5088925
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Gun Barrel Lodge",
+      "kind": "Lodges",
+      "osm": "way/737321135",
+      "sheet": "big-powderhorn-0-p1",
+      "point": [
+        -90.095878,
+        46.509232
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Powdermill Inn",
+      "kind": "Lodging",
+      "osm": "way/961145258",
+      "sheet": "big-powderhorn-0-p1",
+      "point": [
+        -90.0826548,
+        46.5077798
+      ],
+      "precision": "site"
+    }
+  ]
+}

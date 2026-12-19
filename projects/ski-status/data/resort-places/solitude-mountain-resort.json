@@ -1,0 +1,61 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "solitude-mountain-resort-0-p1": "https://www.solitudemountain.com/-/media/Solitude/Trail-Map-PDFs/solitude_winter_trail_map_2627.pdf",
+    "lodges0": "https://blog.solitudemountain.com/2026/ambers-updates-solitude-opens-for-the-26-27-winter-season/"
+  },
+  "sourceLabels": {
+    "solitude-mountain-resort-0-p1": "2026/27 map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Honeycomb Grill",
+      "kind": "Dining",
+      "osm": "node/2372162405",
+      "sheet": "solitude-mountain-resort-0-p1",
+      "point": [
+        -111.592822,
+        40.6190136
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Thirsty Squirrel",
+      "kind": "Dining",
+      "osm": "node/4311840161",
+      "sheet": "solitude-mountain-resort-0-p1",
+      "point": [
+        -111.592049,
+        40.6189621
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Moonbeam Lodge",
+      "kind": "Lodges",
+      "osm": "way/130469745",
+      "sheet": "lodges0",
+      "point": [
+        -111.597663,
+        40.623435
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Inn at Solitude",
+      "kind": "Lodging",
+      "osm": "way/130469746",
+      "sheet": "solitude-mountain-resort-0-p1",
+      "point": [
+        -111.5923587,
+        40.6187446
+      ],
+      "precision": "building"
+    }
+  ]
+}

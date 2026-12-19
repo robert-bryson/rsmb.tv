@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/",
+    "lodges0": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Sunrise Lodge",
+      "kind": "Lodges",
+      "osm": "way/209711989",
+      "sheet": "lodges1",
+      "point": [
+        -121.661284,
+        43.9921566
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "West Village Lodge",
+      "kind": "Lodges",
+      "osm": "way/209711990",
+      "sheet": "lodges0",
+      "point": [
+        -121.678165,
+        44.002865
+      ],
+      "precision": "building"
+    }
+  ]
+}

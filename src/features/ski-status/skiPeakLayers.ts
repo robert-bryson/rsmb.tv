@@ -98,20 +98,50 @@ export function syncPeakLayers(map: MapLibreMap, enabled: boolean) {
     }, { labelZoom: 12, color: '#bac9cf', iconSize: 0.78, textSize: 11 }, trailMapPeakLayer);
 }
 
-export function mountainPeakLabel(map: MapLibreMap, point: ScreenPoint, units: SkiUnits) {
+export interface PeakHit {
+    key: string;
+    type: 'peak';
+    title: string;
+    point?: [number, number];
+    trailMap: boolean;
+    elevation?: number;
+}
+
+export function peakHits(map: MapLibreMap, point?: ScreenPoint) {
     const zoom = map.getZoom();
     const layers = peakLayers.filter(id => {
         const layer = map.getLayer(id);
         return layer && zoom >= layer.minzoom;
     });
-    if (!layers.length) return;
-    const feature = map.queryRenderedFeatures(point, { layers })[0];
-    const name: unknown = feature?.properties.name;
-    if (typeof name !== 'string') return;
-    const trailMap = feature.layer.id === trailMapPeakLayer;
-    const label = trailMap ? `${name} · Trail map` : name;
-    const value: unknown = trailMap ? feature.properties.elevationFt : feature.properties.elevation;
-    const elevation = typeof value === 'number' && Number.isFinite(value)
-        ? formatElevation(value, units, trailMap ? 'imperial' : 'metric') : undefined;
-    return elevation ? `${label}\n${elevation}` : label;
+    if (!layers.length) return [];
+    const features = point ? map.queryRenderedFeatures(point, { layers }) : map.queryRenderedFeatures({ layers });
+    const hits = new Map<string, PeakHit>();
+    for (const feature of features) {
+        const name: unknown = feature.properties.name;
+        if (typeof name !== 'string') continue;
+        const trailMap = feature.layer.id === trailMapPeakLayer;
+        const value: unknown = trailMap ? feature.properties.elevationFt : feature.properties.elevation;
+        const coordinates = feature.geometry?.type === 'Point' ? feature.geometry.coordinates as [number, number] : undefined;
+        const key = JSON.stringify([feature.layer.id, feature.id ?? coordinates, name]);
+        hits.set(key, { type: 'peak', title: name, key, point: coordinates, trailMap,
+            elevation: typeof value === 'number' && Number.isFinite(value) ? value : undefined });
+    }
+    return [...hits.values()];
+}
+
+function peakElevation(hit: PeakHit, units: SkiUnits) {
+    return hit.elevation === undefined ? undefined : formatElevation(hit.elevation, units, hit.trailMap ? 'imperial' : 'metric');
+}
+
+export function peakDescription(hit: PeakHit, units: SkiUnits) {
+    return [hit.trailMap ? 'Trail map' : 'Basemap', peakElevation(hit, units)].filter(Boolean).join(' · ');
+}
+
+export function peakLabel(hit: PeakHit, units: SkiUnits) {
+    return [hit.trailMap ? hit.title + ' · Trail map' : hit.title, peakElevation(hit, units)].filter(Boolean).join('\n');
+}
+
+export function mountainPeakLabel(map: MapLibreMap, point: ScreenPoint, units: SkiUnits) {
+    const hit = peakHits(map, point)[0];
+    return hit && peakLabel(hit, units);
 }

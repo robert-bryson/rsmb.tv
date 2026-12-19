@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.boltonvalley.com/plan-your-trip/getting-here/",
+    "bolton-valley-resort-1-p1": "https://www.boltonvalley.com/wp-content/uploads/2025/11/Bolton-BC-and-Nordic-map-2025-2026-web-a1-1.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "bolton-valley-resort-1-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/91536946",
+      "sheet": "lodges0",
+      "point": [
+        -72.849076,
+        44.421362
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Timberline Lodge",
+      "kind": "Lodges",
+      "osm": "way/242645101",
+      "sheet": "bolton-valley-resort-1-p1",
+      "point": [
+        -72.863983,
+        44.4100077
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bryant Camp",
+      "kind": "Shelters",
+      "osm": "node/8358928469",
+      "sheet": "bolton-valley-resort-1-p1",
+      "point": [
+        -72.8417947,
+        44.4325579
+      ],
+      "precision": "point"
+    }
+  ]
+}

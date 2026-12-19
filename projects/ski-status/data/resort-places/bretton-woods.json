@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bretton-woods-1-p1": "https://www.brettonwoods.com/content/uploads/2026/01/BW_NordicTrailMap_2526.pdf",
+    "lodges0": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+    "bretton-woods-0-p1": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf"
+  },
+  "sourceLabels": {
+    "bretton-woods-1-p1": "2025/26 map · p. 1",
+    "lodges0": "2026/27 directory",
+    "bretton-woods-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Latitude 44",
+      "kind": "Dining",
+      "osm": "node/2612399569",
+      "sheet": "bretton-woods-1-p1",
+      "point": [
+        -71.4679421,
+        44.2470216
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Bretton Woods Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/951691948",
+      "sheet": "lodges0",
+      "point": [
+        -71.46011,
+        44.259787
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rosebrook Lodge",
+      "kind": "Lodges",
+      "osm": "way/1005388560",
+      "sheet": "bretton-woods-0-p1",
+      "point": [
+        -71.4705498,
+        44.2449976
+      ],
+      "precision": "building"
+    }
+  ]
+}

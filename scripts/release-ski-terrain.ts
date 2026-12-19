@@ -51,11 +51,15 @@ export async function verifyRenderedSkiTerrain(page: Page, timeoutMs: number) {
     if (!canvas) throw new Error('Heavenly map canvas is unavailable.');
     const center = { x: canvas.x + canvas.width / 2, y: canvas.y + canvas.height / 2 };
     for (const { label, x, y } of heavenlyFeatures) {
-        const tooltip = page.getByText(label, { exact: true });
+        const tooltip = page.locator('.ski-preview').getByText(label, { exact: true });
         await expect.poll(async () => {
             await page.mouse.move(center.x, center.y);
             await page.mouse.move(center.x + x, center.y + y);
-            return tooltip.isVisible();
+            // Let the hover dwell complete before the next pass resets it.
+            return tooltip.waitFor({ state: 'visible', timeout: 750 }).then(() => true, () => false);
         }, { timeout: timeoutMs, message: `Heavenly terrain did not render ${label}.` }).toBe(true);
+        await tooltip.hover({ timeout: timeoutMs });
+        await page.keyboard.press('Escape');
+        await expect(tooltip).toBeHidden({ timeout: timeoutMs });
     }
 }

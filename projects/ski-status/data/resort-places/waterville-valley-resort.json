@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "waterville-valley-resort-1-p1": "https://static1.squarespace.com/static/62503704223b711a550b3e6f/t/6942bf44c2c4d10d5d1a9678/1765982020327/Uphill+Route+Map_2526.jpg",
+    "waterville-valley-resort-0-p1": "https://static1.squarespace.com/static/62503704223b711a550b3e6f/t/6917892081bdec22f24afe40/1763150112862/Alpine+Trail+Map+With+Night+Ski_Brochure+Front_2526.jpg",
+    "waterville-valley-resort-3-p1": "https://static1.squarespace.com/static/62503704223b711a550b3e6f/t/64038427b72de4659298d05b/1677952045093/Resort+Parking+Lot+Map_New.jpg"
+  },
+  "sourceLabels": {
+    "waterville-valley-resort-1-p1": "2025/26 map · p. 1",
+    "waterville-valley-resort-0-p1": "2025/26 map · p. 1",
+    "waterville-valley-resort-3-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Schwendi Hütte",
+      "kind": "Dining",
+      "osm": "way/236480689",
+      "sheet": "waterville-valley-resort-1-p1",
+      "point": [
+        -71.5491198,
+        43.9594101
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Waffle Cabin",
+      "kind": "Dining",
+      "osm": "way/1090485934",
+      "sheet": "waterville-valley-resort-0-p1",
+      "point": [
+        -71.528672,
+        43.9645618
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/255664435",
+      "sheet": "waterville-valley-resort-3-p1",
+      "point": [
+        -71.528008,
+        43.965323
+      ],
+      "precision": "building"
+    }
+  ]
+}

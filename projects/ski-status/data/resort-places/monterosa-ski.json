@@ -1,0 +1,77 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.monterosa2000.it/alagna.php",
+    "parking0": "https://www.alagna.it/parcheggi/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Alagna–Pianalunga gondola",
+      "kind": "Access",
+      "osm": "way/1392236082",
+      "sheet": "lodges0",
+      "point": [
+        7.9351294,
+        45.8532948
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Piazza Rolandi car park",
+      "kind": "Parking",
+      "osm": "way/208527308",
+      "sheet": "parking0",
+      "outline": [
+        [
+          7.9394551,
+          45.8516958
+        ],
+        [
+          7.9396549,
+          45.8517658
+        ],
+        [
+          7.9395967,
+          45.851899
+        ],
+        [
+          7.9394851,
+          45.8520534
+        ],
+        [
+          7.9392759,
+          45.8522855
+        ],
+        [
+          7.9389451,
+          45.8526619
+        ],
+        [
+          7.9386916,
+          45.8525548
+        ],
+        [
+          7.9387265,
+          45.852479
+        ],
+        [
+          7.9394551,
+          45.8516958
+        ]
+      ],
+      "point": [
+        7.9391888,
+        45.8521789
+      ],
+      "precision": "lot"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "la-thuile-espace-san-bernardo-base5-p2": "https://cms.lathuile.it/uploads/Cartina_A3_2024_12_DEF_2_f1709d56e1.pdf#page=2"
+  },
+  "sourceLabels": {
+    "la-thuile-espace-san-bernardo-base5-p2": "2024 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Bar du Lac",
+      "kind": "Dining",
+      "osm": "node/910361191",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.8858814,
+        45.6831495
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Lo Riondet",
+      "kind": "Dining",
+      "osm": "node/1647213422",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9138504,
+        45.7094153
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "La Crèche",
+      "kind": "Dining",
+      "osm": "node/3398012734",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9477923,
+        45.71881
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Lo Tata",
+      "kind": "Dining",
+      "osm": "node/3398012738",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9434686,
+        45.7121204
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Taverna Coppapan",
+      "kind": "Dining",
+      "osm": "node/3398012739",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9497313,
+        45.7094421
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le petit Skieur",
+      "kind": "Dining",
+      "osm": "node/10989407947",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9426194,
+        45.7116495
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Lo Ratrak",
+      "kind": "Dining",
+      "osm": "node/11508168442",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9383368,
+        45.6989834
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Foyer",
+      "kind": "Dining",
+      "osm": "way/136209081",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9252351,
+        45.6933909
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "il Punto Gi",
+      "kind": "Dining",
+      "osm": "way/136209109",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9393821,
+        45.7024806
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Le Miramonti",
+      "kind": "Lodging",
+      "osm": "way/152335061",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9471661,
+        45.717936
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sala manifestazioni Arly",
+      "kind": "Services",
+      "osm": "way/153360855",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9507186,
+        45.7140325
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Scuola Sci La Thuile",
+      "kind": "Services",
+      "osm": "way/153360856",
+      "sheet": "la-thuile-espace-san-bernardo-base5-p2",
+      "point": [
+        6.9478763,
+        45.7115189
+      ],
+      "precision": "building"
+    }
+  ]
+}

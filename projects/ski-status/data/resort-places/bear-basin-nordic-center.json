@@ -1,0 +1,56 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "parking0": "https://www.fs.usda.gov/r04/payette/recreation/bear-basin-trailhead"
+  },
+  "sourceLabels": {
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bear Basin Nordic trailhead lot",
+      "kind": "Parking",
+      "osm": "way/882092894",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -116.1532598,
+          44.9348276
+        ],
+        [
+          -116.1530285,
+          44.9348168
+        ],
+        [
+          -116.1528135,
+          44.9348182
+        ],
+        [
+          -116.1527445,
+          44.9348167
+        ],
+        [
+          -116.1528099,
+          44.9343402
+        ],
+        [
+          -116.1533445,
+          44.9343675
+        ],
+        [
+          -116.1532598,
+          44.9348276
+        ]
+      ],
+      "point": [
+        -116.1530406,
+        44.9345839
+      ],
+      "precision": "lot"
+    }
+  ]
+}

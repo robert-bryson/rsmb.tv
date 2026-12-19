@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
 import { parse } from 'yaml';
+import { cameraFrameSources, cameraImageSources } from '../../src/features/ski-status/resortCameras';
+import { alaskaImageRoot, cameraListOrigins, mdtImageRoot, michiganImages, michiganRwis, publicCameraRoots, wyomingImagePath } from '../../shared/skiDriving';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays';
+import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const npmInstallCommand = `npm install --global "$(node -p "require('./package.json').packageManager")"`;
@@ -307,12 +310,27 @@ describe('Amplify response headers', () => {
         expect(imageSources).toContain('https://tiles.mapterhorn.com');
         expect(imageSources).toContain('https://ibasemaps-api.arcgis.com');
         expect(imageSources).toContain('https://planetarycomputer.microsoft.com');
+        expect(policy?.match(/frame-src ([^;]+)/)?.[1]).toBe(["'self'", ...cameraFrameSources].join(' '));
+        expect(imageSources?.split(/\s+/)).toEqual(expect.arrayContaining(cameraImageSources));
+        expect(imageSources?.split(/\s+/)).toEqual(expect.arrayContaining([
+            'https://www.drivebc.ca/images/',
+            'https://www.tripcheck.com/roadcams/cams/',
+            mdtImageRoot, alaskaImageRoot, wyomingImagePath, michiganImages, michiganRwis, ...Object.values(publicCameraRoots),
+            ...Object.values(cameraListOrigins).map(origin => origin + '/map/Cctv/'),
+            'https://cocam.carsprogram.org/Cellular/', 'https://cocam.carsprogram.org/Snapshots/',
+            ...[2, 3, 6, 8, 9, 10].map(id => `https://cwwp2.dot.ca.gov/data/d${id}/cctv/image/`),
+            ...['nc', 'nw', 'sc', 'SC', 'sw', 'orflow', 'rweather', 'spokane'].map(region => `https://images.wsdot.wa.gov/${region}/`),
+        ]));
+        for (const sources of [imageSources, connectSources]) {
+            expect(sources?.split(/\s+/)).toEqual(expect.arrayContaining([naipEndpoint, usgsTiles]));
+        }
         expect(imageSources).toContain('https://tiles.openfreemap.org');
         expect(imageSources?.split(/\s+/)).toContain(snowDepthTileEndpoint);
         expect(connectSources).toContain('https://cloud.umami.is');
         expect(connectSources).toContain('https://gateway.umami.is');
         expect(connectSources).toContain('https://data.rcc-acis.org');
         expect(connectSources).toContain('https://data.rsmb.tv');
+        expect(connectSources?.split(/\s+/)).toContain('https://api.open-meteo.com/v1/forecast');
         expect(connectSources).toContain('https://demotiles.maplibre.org');
         expect(connectSources).toContain('https://tile.openstreetmap.org');
         expect(connectSources).toContain('https://tile.opentopomap.org');

@@ -1,0 +1,69 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://leukerbad.ch/en/skiing",
+    "parking0": "https://www.leukerbad.ch/anreise"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Torrent cable-car valley station",
+      "kind": "Access",
+      "osm": "way/208469810",
+      "sheet": "lodges0",
+      "point": [
+        7.6291162,
+        46.373873
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Parking Torrent-Bahnen",
+      "kind": "Parking",
+      "osm": "way/1094305737",
+      "sheet": "parking0",
+      "outline": [
+        [
+          7.6285531,
+          46.3742469
+        ],
+        [
+          7.6284448,
+          46.3742291
+        ],
+        [
+          7.6284669,
+          46.3741654
+        ],
+        [
+          7.6285894,
+          46.3738114
+        ],
+        [
+          7.6286008,
+          46.3737784
+        ],
+        [
+          7.6287092,
+          46.3737963
+        ],
+        [
+          7.6285531,
+          46.3742469
+        ]
+      ],
+      "point": [
+        7.628577,
+        46.3740126
+      ],
+      "precision": "lot"
+    }
+  ]
+}

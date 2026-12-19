@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "zuers-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+  },
+  "sourceLabels": {
+    "zuers-am-arlberg-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Trittkopf BBQ Station",
+      "kind": "Dining",
+      "osm": "way/302783799",
+      "sheet": "zuers-am-arlberg-0-p2",
+      "point": [
+        10.1847091,
+        47.161865
+      ],
+      "precision": "building"
+    }
+  ]
+}

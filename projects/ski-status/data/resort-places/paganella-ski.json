@@ -1,0 +1,103 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "paganella-ski-0-p1": "https://www.paganella.net/files/getbyid/3061"
+  },
+  "sourceLabels": {
+    "paganella-ski-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Albi de Mez",
+      "kind": "Dining",
+      "osm": "way/71393327",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.0239554,
+        46.146392
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Baita Lovara",
+      "kind": "Dining",
+      "osm": "node/12534798838",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        10.997615,
+        46.1471827
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Chalet Forst",
+      "kind": "Dining",
+      "osm": "node/12534798829",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        10.9963239,
+        46.1501275
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Chalet Malga Terlaga",
+      "kind": "Dining",
+      "osm": "way/71339813",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.021764,
+        46.1416285
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chalet Paganella 2",
+      "kind": "Dining",
+      "osm": "way/90576364",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.0150019,
+        46.1413642
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Malga Zambana",
+      "kind": "Dining",
+      "osm": "way/71394350",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.0283673,
+        46.1502717
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rifugio La Roda",
+      "kind": "Dining",
+      "osm": "way/228057067",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.036931,
+        46.1424517
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rifugio Dosso Larici",
+      "kind": "Shelters",
+      "osm": "way/191101601",
+      "sheet": "paganella-ski-0-p1",
+      "point": [
+        11.0433472,
+        46.1527201
+      ],
+      "precision": "building"
+    }
+  ]
+}

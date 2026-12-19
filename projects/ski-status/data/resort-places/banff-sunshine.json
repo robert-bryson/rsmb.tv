@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "banff-sunshine-3-p1": "https://live-skibanff.pantheonsite.io/sites/default/files/2026-10/Village%26BaseArea_0.pdf",
+    "banff-sunshine-0-p1": "https://www.skibanff.com/sites/default/files/2026-07/25_TrailMap_GoatsEye_web.pdf",
+    "banff-sunshine-1-p1": "https://www.skibanff.com/sites/default/files/2026-07/SSV25_TrailMap_LookOut_web.pdf"
+  },
+  "sourceLabels": {
+    "banff-sunshine-3-p1": "Undated map · p. 1",
+    "banff-sunshine-0-p1": "Undated map · p. 1",
+    "banff-sunshine-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Creekside Lodge",
+      "kind": "Lodges",
+      "osm": "way/51863595",
+      "sheet": "banff-sunshine-3-p1",
+      "point": [
+        -115.764118,
+        51.115037
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Goat's Eye Lodge",
+      "kind": "Lodges",
+      "osm": "way/258178484",
+      "sheet": "banff-sunshine-0-p1",
+      "point": [
+        -115.771636,
+        51.0951436
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sunshine Mountain Lodge",
+      "kind": "Lodging",
+      "osm": "way/56117045",
+      "sheet": "banff-sunshine-1-p1",
+      "point": [
+        -115.7838759,
+        51.0783218
+      ],
+      "precision": "building"
+    }
+  ]
+}

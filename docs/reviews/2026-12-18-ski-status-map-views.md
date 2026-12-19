@@ -45,6 +45,12 @@ For Nordic areas, lead with trailheads, open kilometers and dated grooming repor
 
 ### Continental · compare regions and passes
 
+**Implemented in the [region comparison](../../src/features/ski-status/SkiRegionComparison.tsx).**
+Open **Compare regions** from the map, shortlist or table. The [comparison calculations](../../src/features/ski-status/regionComparison.ts)
+use named boundaries and the chosen skiing type. [Map groups](../../src/features/ski-status/skiGroupLayout.ts) use distance.
+Selecting a count in the comparison changes the pass shown across both regions. Selecting a count on the map zooms in.
+On a phone, **Pass map** keeps the comparison available while you explore. [Usage and limits](../../projects/ski-status/readme.md#compare-regions-and-passes)
+
 Start with a flat, north-up overview. Keep the global extent available for international trips.
 At crowded scales, replace overlapping logos with counts. For a pass comparison, show included areas out of all partners.
 For **Ski today**, show areas reporting skiing and the number with current reports. Keep a selected resort visible and count it once.
@@ -137,10 +143,30 @@ Use reported motion only for current openings in a conditions view. Keep any ill
 | High-resolution aerial imagery | Where are the clearings, buildings and lifts? | Attribution and “Dates and seasons vary” for a mosaic. |
 | Dated satellite scene | What was visible on this date? | Capture date, resolution and cloud caveat. A scene-wide cloud estimate can miss an obscured mountain. |
 
-Offer 3D independently of imagery. Keep the same camera when changing backgrounds. Keep relief available underneath.
-The working tree already has [imagery controls](../../src/features/ski-status/SkiLayerPanel.tsx).
-The [imagery review](2026-12-18-ski-status-resort-imagery.md) found no local winter captures at 24 sampled aerial points.
-Prioritize access to recent cameras before another basemap.
+**Implemented in [mountain view](../../projects/ski-status/readme.md#mountain-view).** The resort panel offers **Cameras** and **Explore 3D**.
+The local [camera viewer](../../src/features/ski-status/SkiResortCameras.tsx) supports 683 listings across 153 ski areas, including 375 video players, 279 snapshot-only cameras, 22 interactive panoramas and seven fixed photo viewers.
+Grand Targhee and Bretton Woods account for eight players that open locally. Other hosts link to the operator galleries. Manning Park’s alpine and Nordic listings share the main lodge camera.
+The 291 resorts with camera records include operators that link to their own viewers. Check playback status and image time with the provider.
+The [camera overlay](../../src/features/ski-status/SkiCameraPins.tsx) places 721 viewpoints at 167 ski areas and indicates direction for 339.
+Every in-app feed appears on the map. Of those views, 332 include a direction and 125 use dashed markers for approximate areas.
+Hover or focus to preview a camera on a larger map. The popup shows elevation, an estimated temperature from Open-Meteo and the camera heading when known.
+When a preview image accompanies a player, hover shows that image. Crowded maps try diagonal positions before hiding the image. Select a round pin to open the player and see the site name. A further 38 pins link to operator pages.
+Revelstoke, Mount Washington and Palisades Tahoe use Ozolio posters for previews. Seven Springs offers four local snapshots. Burke opens the selected video on demand.
+Mont Édouard, Mont Rigaud and Mont Blanc show the latest available Skaping still before opening the photo viewer or panorama.
+Eldora opens HDRelay video locally and offers snapshots on other hosts. Bromont has a summit panorama and five photo histories with capture times.
+The expanded viewer requests a fresh snapshot every minute while visible. The operator controls when the camera takes the picture.
+
+Enable **Driving** to see square road cameras. Hover to preview an eligible agency snapshot or select the camera to keep the image open.
+The [road camera card](../../src/features/ski-status/SkiDrivingMapCard.tsx) lets visitors switch views at a shared location.
+The December 18 local inventory had 4,641 road views at 3,062 distinct sites. The latest additions include 84 northern Michigan cameras and 86 views along I-80 in Wyoming.
+The app showed 1,736 directions and 4,580 views qualified for local previews. Eligibility changes with agency updates. An agency can also show an offline image in place of a current picture.
+If no camera matches the selected approach, the route panel labels nearby views on other roads separately.
+The trip comparison and route details offer previews for cameras on nearby approach roads even when live road reports are unavailable.
+Check the agency timestamp before using an image. [Road data and coverage](../../projects/ski-status/readme.md#driving-data-and-coverage)
+
+**Go to…** frames named lifts, runs, landmarks and cameras while keeping manual tilt and rotation. The camera menu reaches views hidden by terrain or nearby pins and restores the camera layer when needed.
+[Layers](../../src/features/ski-status/SkiLayerPanel.tsx) controls vertical exaggeration and blends photos with relief without moving the camera.
+The [imagery review](2026-12-18-ski-status-resort-imagery.md) found no local winter captures at 24 sampled aerial points. Use cameras for current conditions.
 
 ## One date across all three views
 
@@ -188,10 +214,10 @@ Never silently broaden the search.
 | Choose **Show runs and lifts** or double-click a marker | Save the earlier camera. Fit the network, base and peaks. Use the existing uphill orientation for a clear face. | Focus the chosen resort. Offer **2D**, **3D**, **North up**, imagery and **Previous view**. |
 | Choose **Show approach on map** | Fit the chosen road section and entrance in 2D, north-up. Give road markers priority even at trail zoom. | Retain the resort and arrival. Provide a return to the mountain or the comparison that opened it. |
 
-Use label collisions and available map space to guide the fades. A phone and desktop can show the same choices at different zooms.
-Keep groups stable during a pan. Use separate entry and exit thresholds to prevent flicker near a boundary.
-For example, test switching to individual pins at 7 and regrouping below 6.5 in crowded areas.
-Keep isolated resorts visible throughout.
+The map builds a hierarchy for the current results in world coordinates. Panning keeps membership stable.
+Counts crossfade with smaller groups or pins over the last 0.4 zoom level before each split. Reversing direction follows the same curve.
+The more visible layer handles interaction. Isolated resorts remain visible. At zoom 7 every resort has its own pin.
+These transitions leave pitch, bearing, date, product and search scope under the skier's control.
 
 ### From a mountain back to the region
 

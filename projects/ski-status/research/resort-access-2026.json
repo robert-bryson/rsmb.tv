@@ -131,27 +131,81 @@
           {
             "name": "Cloud 9",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Cloud9.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Cloud 9",
+              "anchor": {
+                "lift": "Halley's Comet",
+                "terminal": "upper"
+              },
+              "bearing": 20,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "From the Cloud 9 area back toward the valley above the village."
+            }
           },
           {
             "name": "Drovers",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Drovers.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Drover’s Dream · upper terminal",
+              "anchor": {
+                "lift": "Drover's Dream",
+                "terminal": "upper"
+              },
+              "bearing": 155,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "Down the line toward Rocky Valley Lake."
+            }
           },
           {
             "name": "Towers",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/FALLStowers.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Towers · lower terminal",
+              "anchor": {
+                "lift": "Towers",
+                "terminal": "lower"
+              },
+              "bearing": 7,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "The line climbs uphill beside the slope."
+            }
           },
           {
             "name": "Main Street",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Mainstreet.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Main Street",
+              "anchor": {
+                "coordinates": [
+                  147.28019,
+                  -36.87233
+                ]
+              },
+              "bearing": 187,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "Looking toward the dam from the top of the mapped Main Street trail."
+            }
           },
           {
             "name": "Village",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Village.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Falls Creek Village",
+              "anchor": {
+                "lodge": true
+              },
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18"
+            }
           }
         ],
         "reuse": "Operator-page use. Independent embedding and rebroadcast terms remain unverified.",

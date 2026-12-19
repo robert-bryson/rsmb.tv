@@ -1,0 +1,103 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "megeve-0-p1": "https://forfait.megeve.com/hiver/wp-content/uploads/sites/7/2026/12/Plan-pistes-doc-Megeve-BD-26-27_compressed.pdf#page=1"
+  },
+  "sourceLabels": {
+    "megeve-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Chalet Lupo",
+      "kind": "Dining",
+      "osm": "way/68163243",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6218678,
+        45.8147484
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chalet Sauvage",
+      "kind": "Dining",
+      "osm": "node/13285172678",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6558771,
+        45.8573658
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Chez Marie",
+      "kind": "Dining",
+      "osm": "node/6324812818",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6628157,
+        45.848054
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Coucou café",
+      "kind": "Dining",
+      "osm": "node/13031654716",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6518445,
+        45.8201991
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "L'Alpage",
+      "kind": "Dining",
+      "osm": "node/3034992739",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6874223,
+        45.8643599
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "L'Alpette",
+      "kind": "Dining",
+      "osm": "way/228829387",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6170335,
+        45.8237187
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sous les Freddy's",
+      "kind": "Dining",
+      "osm": "node/12570689473",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6713237,
+        45.8569058
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Super Megeve",
+      "kind": "Dining",
+      "osm": "node/4292151790",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6134017,
+        45.8325671
+      ],
+      "precision": "point"
+    }
+  ]
+}

@@ -3,11 +3,12 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from '../maps/maplibre';
 import { SkiLayerPanel } from '../features/ski-status/SkiLayerPanel';
 import {
-    elevationLayer, imagerySource, reliefLayer, reliefSource, revealSkiMapOverlay, snowDepthLayer, snowDepthSource, surfaceSource,
+    elevationLayer, imagerySource, naipDetailSource, reliefLayer, reliefSource, revealSkiMapOverlay, snowDepthLayer, snowDepthSource, surfaceSource,
     syncSkiMapOverlays, watchImagery,
 } from '../features/ski-status/skiMapOverlays';
 import { highwayShieldLayer, regionalRoadLayer, skiGlobeStyle } from '../features/ski-status/skiMapStyle';
 import type { ResortImagery } from '../features/ski-status/useResortImagery';
+import { naipImagery } from '../features/ski-status/usgsImagery';
 import { view } from './helpers/skiMountains';
 
 function mountainPanel() {
@@ -187,7 +188,7 @@ describe('ski-status map layers', () => {
             expect(vi.getTimerCount()).toBe(0);
             tiles.getRenderableIds.mockReturnValue(['partial']);
             events.get('moveend')!();
-            vi.advanceTimersByTime(15_000);
+            vi.advanceTimersToNextTimer();
             expect(report).toHaveBeenLastCalledWith('visible');
             expect(vi.getTimerCount()).toBe(0);
             events.get('moveend')!();
@@ -197,6 +198,26 @@ describe('ski-status map layers', () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+
+    it('blends the aerial overview and close-up over relief without reloading the images', () => {
+        const { map, sources, renderer } = overlayMap();
+        const options = { imagery: naipImagery, tilted: true };
+        syncSkiMapOverlays(map, 'labels', true, false, 0, options);
+        const overview = sources.get(imagerySource);
+        const detail = sources.get(naipDetailSource);
+        expect(overview).toBeDefined();
+        expect(detail).toBeDefined();
+        syncSkiMapOverlays(map, 'labels', true, false, 0, { ...options, photoOpacity: 0.75, exaggeration: 1.25 });
+        expect(sources.get(imagerySource)).toBe(overview);
+        expect(sources.get(naipDetailSource)).toBe(detail);
+        expect(renderer.getPaintProperty(imagerySource, 'raster-opacity')).toEqual([
+            'interpolate', expect.any(Array), ['zoom'], 9.5, 0, 11, 0.75, 14, 0.75, 14.5, 0.5,
+        ]);
+        expect(renderer.getPaintProperty(naipDetailSource, 'raster-opacity')).toEqual(['interpolate', ['linear'], ['zoom'], 14, 0, 14.5, 0.5]);
+        expect(renderer.setTerrain).toHaveBeenLastCalledWith({ source: surfaceSource, exaggeration: 1.25 });
+        syncSkiMapOverlays(map, 'labels', true, false, 0);
+        expect([...sources.keys()]).toEqual([reliefSource]);
     });
 
     it('updates the elevation range without rebuilding the surface and restores ordinary relief on exit', () => {

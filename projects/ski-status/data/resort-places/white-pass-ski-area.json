@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "white-pass-ski-area-0-p1": "https://whitepass-cdn.nyc3.cdn.digitaloceanspaces.com/11MARKETING/MARKETINGtrailMAPS/May2026V3.jpg",
+    "lodges0": "https://skiwhitepass.com/the-mountain/hours-and-lifts"
+  },
+  "sourceLabels": {
+    "white-pass-ski-area-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "High Camp Lodge",
+      "kind": "Lodges",
+      "osm": "way/1303357031",
+      "sheet": "white-pass-ski-area-0-p1",
+      "point": [
+        -121.4042394,
+        46.6126573
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "White Pass Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/371839233",
+      "sheet": "lodges0",
+      "point": [
+        -121.391269,
+        46.637402
+      ],
+      "precision": "building"
+    }
+  ]
+}

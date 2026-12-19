@@ -1,0 +1,83 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kimberley-alpine-resort-0-p1": "https://skikimberley.com/wp-content/uploads/2024/04/Kimberley-Trail-Map-23-inside-production.pdf",
+    "lodges0": "https://skikimberley.com/discover-kimberley/resort-map/"
+  },
+  "sourceLabels": {
+    "kimberley-alpine-resort-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Kootenay Haus",
+      "kind": "Lodges",
+      "osm": "way/172466345",
+      "sheet": "kimberley-alpine-resort-0-p1",
+      "point": [
+        -116.030299,
+        49.6788528
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Spirit Resort",
+      "kind": "Lodging",
+      "osm": "way/230486575",
+      "sheet": "kimberley-alpine-resort-0-p1",
+      "point": [
+        -116.0046741,
+        49.6904311
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Northstar Mountain Village",
+      "kind": "Lodging",
+      "osm": "way/230492241",
+      "sheet": "kimberley-alpine-resort-0-p1",
+      "point": [
+        -116.0104636,
+        49.6910939
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Polaris Lodge",
+      "kind": "Lodging",
+      "osm": "way/172527161",
+      "sheet": "kimberley-alpine-resort-0-p1",
+      "point": [
+        -116.0045581,
+        49.6884441
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Trickle Creek Lodge",
+      "kind": "Lodging",
+      "osm": "way/172527171",
+      "sheet": "kimberley-alpine-resort-0-p1",
+      "point": [
+        -116.0052839,
+        49.689493
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski School",
+      "kind": "Services",
+      "osm": "way/172527193",
+      "sheet": "lodges0",
+      "point": [
+        -116.004765,
+        49.689083
+      ],
+      "precision": "building"
+    }
+  ]
+}

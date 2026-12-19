@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "cooper-0-p1": "https://www.skicooper.com/wp-content/uploads/2025/01/historic-ski-cooper.jpg"
+  },
+  "sourceLabels": {
+    "cooper-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Tennessee Pass Nordic Center",
+      "kind": "Dining",
+      "osm": "way/462175498",
+      "sheet": "cooper-0-p1",
+      "point": [
+        -106.3027316,
+        39.360209
+      ],
+      "precision": "building"
+    }
+  ]
+}

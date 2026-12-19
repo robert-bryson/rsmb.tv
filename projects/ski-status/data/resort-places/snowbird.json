@@ -1,0 +1,195 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "2": "https://cms.snowbird.com/sites/default/files/2026-11/snowbird_parking_map_2026_2027.jpg",
+    "1": "https://cms.snowbird.com/sites/default/files/2025-02/snowbird_winter_village_map_25.jpg",
+    "0": "https://cms.snowbird.com/sites/default/files/2026-10/TrailMap_1920x2318_2627.jpg"
+  },
+  "places": [
+    {
+      "name": "Snowbird Center",
+      "kind": "Lodges",
+      "osm": "way/256023700",
+      "sheet": "2",
+      "point": [
+        -111.65716,
+        40.58101
+      ],
+      "precision": "building",
+      "food": [
+        "The Forklift",
+        "General Gritts",
+        "Steak Pit",
+        "Baked & Brewed Café",
+        "Tram Car Pizza"
+      ],
+      "note": "Baked & Brewed Café and Tram Car Pizza are on level 2."
+    },
+    {
+      "name": "Creekside Lodge",
+      "kind": "Lodges",
+      "osm": "way/971866236",
+      "sheet": "2",
+      "point": [
+        -111.6680035,
+        40.5781816
+      ],
+      "precision": "building",
+      "food": [
+        "Creekside Café & Grill"
+      ]
+    },
+    {
+      "name": "The Cliff Lodge",
+      "kind": "Lodging",
+      "osm": "relation/17940113",
+      "sheet": "2",
+      "point": [
+        -111.6540883,
+        40.5826897
+      ],
+      "precision": "building",
+      "food": [
+        "The Aerie",
+        "The Atrium",
+        "SeventyOne"
+      ]
+    },
+    {
+      "name": "The Lodge at Snowbird",
+      "kind": "Lodging",
+      "osm": "way/152251469",
+      "sheet": "1",
+      "point": [
+        -111.6587988,
+        40.5812654
+      ],
+      "precision": "building",
+      "food": [
+        "Lodge Bistro"
+      ]
+    },
+    {
+      "name": "The Inn",
+      "kind": "Lodging",
+      "osm": "way/206197544",
+      "sheet": "1",
+      "point": [
+        -111.6602454,
+        40.5810884
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Iron Blosam Lodge",
+      "kind": "Lodging",
+      "osm": "way/206197545",
+      "sheet": "1",
+      "point": [
+        -111.6614707,
+        40.5807681
+      ],
+      "precision": "building",
+      "food": [
+        "The Wildflower"
+      ]
+    },
+    {
+      "name": "The Nest",
+      "kind": "Dining",
+      "osm": "way/564872333",
+      "sheet": "0",
+      "point": [
+        -111.659086,
+        40.5692097
+      ],
+      "precision": "site",
+      "note": "Rebuilt near the top of Mid-Gad. The mapped site still carries the old restaurant name."
+    },
+    {
+      "name": "Entry 1",
+      "kind": "Access",
+      "osm": "node/1650786266",
+      "sheet": "2",
+      "point": [
+        -111.6703774,
+        40.5782072
+      ],
+      "precision": "junction",
+      "note": "Gad Valley Drive · Creekside and the Gad Valley lots"
+    },
+    {
+      "name": "Entry 2",
+      "kind": "Access",
+      "osm": "node/83633515",
+      "sheet": "2",
+      "point": [
+        -111.6644909,
+        40.5803547
+      ],
+      "precision": "junction",
+      "note": "Snowbird Center Drive · Main and Pond lots"
+    },
+    {
+      "name": "Entry 3",
+      "kind": "Access",
+      "osm": "node/83548156",
+      "sheet": "2",
+      "point": [
+        -111.6610831,
+        40.5812768
+      ],
+      "precision": "junction",
+      "note": "Lodge Drive · lodging access"
+    },
+    {
+      "name": "Entry 4",
+      "kind": "Access",
+      "osm": "node/83652180",
+      "sheet": "2",
+      "point": [
+        -111.6568435,
+        40.58331
+      ],
+      "precision": "junction",
+      "note": "Bypass Road · Cliff Lodge"
+    },
+    {
+      "name": "Snowbird Center bus stop",
+      "kind": "Access",
+      "osm": "node/8551588711",
+      "sheet": "1",
+      "point": [
+        -111.657656,
+        40.581046
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Creekside uphill bus stop",
+      "kind": "Access",
+      "osm": "node/8670298709",
+      "sheet": "1",
+      "point": [
+        -111.667465,
+        40.578518
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Cliff Lodge uphill bus stop",
+      "kind": "Access",
+      "osm": "node/8877961431",
+      "sheet": "1",
+      "point": [
+        -111.653868,
+        40.583541
+      ],
+      "precision": "point"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "buffalo-ski-club-0-p1": "https://www.buffaloskicenter.com/wp-content/uploads/2019/11/BSC-map-111319.pdf"
+  },
+  "sourceLabels": {
+    "buffalo-ski-club-0-p1": "2019 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Buffalo Lodge",
+      "kind": "Lodges",
+      "osm": "way/1200906859",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6993908,
+        42.6729603
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sitzmarker Lodge",
+      "kind": "Lodges",
+      "osm": "node/2620026318",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6993925,
+        42.6771348
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Tamarack Lodge",
+      "kind": "Lodges",
+      "osm": "node/2620026360",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6906881,
+        42.6820582
+      ],
+      "precision": "point"
+    }
+  ]
+}

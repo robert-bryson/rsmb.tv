@@ -1,0 +1,64 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "dutch-hill-recreation-area-0-p1": "https://www.dhash4vt.org/_files/ugd/957b08_bd7e2bdf61824f8ca76beff1ef47e9ea.pdf"
+  },
+  "sourceLabels": {
+    "dutch-hill-recreation-area-0-p1": "2023 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Dutch Hill trailhead parking",
+      "kind": "Parking",
+      "osm": "way/1005296778",
+      "sheet": "dutch-hill-recreation-area-0-p1",
+      "outline": [
+        [
+          -73.0058973,
+          42.8197101
+        ],
+        [
+          -73.0058463,
+          42.8194229
+        ],
+        [
+          -73.0059724,
+          42.8190629
+        ],
+        [
+          -73.0061655,
+          42.8184057
+        ],
+        [
+          -73.0062942,
+          42.8180536
+        ],
+        [
+          -73.0062755,
+          42.8186182
+        ],
+        [
+          -73.0061306,
+          42.8191947
+        ],
+        [
+          -73.0060716,
+          42.8193521
+        ],
+        [
+          -73.0058973,
+          42.8197101
+        ]
+      ],
+      "point": [
+        -73.0061174,
+        42.8188818
+      ],
+      "precision": "lot"
+    }
+  ]
+}

@@ -83,8 +83,23 @@ The **Parking** row shows the lot for a verified arrival. Otherwise, open **All 
 Road reports and camera images have their own times. Check them again before you leave.
 
 Select **Share current view** beside the result count. Use the system share menu when it opens. The app can copy the link or show it in a dialog.
-The link saves the search, filters, result sort order, shortlist, trip date, selected area, view, map position and layers.
+The link saves the search, filters, result sort order, shortlist, region and pass choices, trip date, selected area, view, map position and layers.
 The browser saves units and columns.
+
+### Compare regions and passes
+
+Open **Compare regions** from the map, shortlist or full table. Pick two places, two pass products, a skiing type and a date.
+The comparison starts with your current choices when possible. The defaults are Colorado and New England, Ikon Base Pass and Ikon Pass, and conventional downhill areas.
+Each column uses the full catalog for that geography and skiing type. Panning, name searches and saved exclusions leave those totals alone.
+
+- Read each count as included areas out of the pass family's listed partners. Check the exceptions for blackouts, excluded products, discounts, unverified terms and other restrictions. **Today** uses the local date at each resort.
+- Select a count to map that product in both places. On a phone, switch between **Pass map** and **Compare**. **Fit regions** frames both places again.
+- Choose **View … partner rules** to see the shared day limits, filter by access, follow official links or pin an area with **+ Compare**. Open your **Shortlist** to apply the selected pass and check the pinned resorts for that day. Shared days form a single allowance. Confirm availability and operations with the resort.
+- Compare terrain medians, ranges and sample sizes across all qualifying areas. Acreage excludes lower bounds. Typical season appears when both places have records for at least three areas and at least half the areas in each place.
+- Select the ski area count under a place for all its areas, or **Map … pass matches** for the product search, including conditional matches. Both replace the current search filters and keep the date and shortlist. **Browse** returns to the existing search.
+
+A border resort counts once in each matching place and once on the combined map.
+For example, compare the two Ikon products on January 9 and January 16, 2027 to see how holiday blackouts change the results.
 
 ### Check build and data status
 
@@ -110,16 +125,23 @@ Open **Status key** to identify the operating status symbols.
 Clear the area from the map control, the **Map area** filter, or the empty results panel.
 Back, Forward, and shared links restore the map position and applied area. [Map area search research](../../docs/reviews/2026-11-21-ski-status-map-area-search.md)
 
-The map shows one marker per ski area. **Resort icons** shows the resort logo or a mountain symbol.
+At wide zooms, nearby areas share a count. Select it to zoom closer. The operating status layer shows areas reporting skiing out of current reports.
+A question mark next to the area count means none have a current report. On the pass comparison map, counts show included areas out of partners.
+These groups follow proximity and can cross a regional boundary. The selected resort stays separate.
+Groups split into individual pins by zoom level 7 and regroup as you zoom out. Manual rotation and tilt carry through the transition.
+**Resort icons** shows the resort logo or a mountain symbol.
 Icons grow as you zoom in. Resort names appear between zoom levels 7 and 9.5 where space permits.
 The operating status layer uses symbols and colors. A gold outline marks the selected area.
 
 When the map and **Results** appear side by side, hover over a row or use the Tab key to focus it.
 A cyan ring marks the matching resort on the map.
-Hover over a marker to bring its row into view and highlight it.
-These actions keep the current map position and selection.
+Pause over a marker to bring its row into view and highlight it. Moving across other markers quickly leaves the list in place.
+The preview uses the selected layer, including units, pass access or daily snow. Move onto it to read it, or press Escape to dismiss it.
+Hovering keeps the map position and selection. A group count previews what the numbers mean. Select the group to zoom in.
 
-Hover over a marker to preview the area. **Skiing status unknown** means the app has no verified operating report for today. Open **Check official conditions** in the preview for the operator's report.
+**Skiing status unknown** means the app has no verified operating report for today. Use **Check official conditions** in Results where an operator report is available.
+Select a marker or a row for resort details, source links and location zoom controls. One tap works on a phone.
+Use **Layers → Peaks and terrain in view** to inspect named features on the browsing map when available.
 
 #### Find the lodge and the entrance
 
@@ -133,6 +155,32 @@ The building can be far from the road. Use **Getting there** for directions.
 Weather forecasts use separate locations.
 
 #### Mountain view
+
+Select a resort and choose **Explore 3D** for a tilted view of the whole mountain. Use **Show runs and lifts** to start overhead.
+Look for **round purple camera pins** in 2D or 3D. Hover or focus a pin to see the viewpoint. Select it to open that camera.
+Turn on **Layers → Driving** to see **square road cameras** at zoom 11 and above. [Road previews](#driving-data-and-coverage)
+Arrows on round resort pins show approximate viewing directions and turn with the map. Road previews and cards show the agency’s camera direction when known.
+A short line connects an offset pin to its site when two cameras share a location or a label is nearby.
+A dashed pin marks an approximate area. The operator has identified the sector or elevation but the mounting point is uncertain.
+**Layers → Resort cameras** hides or restores the pins. Use **Go to… → Cameras** to find any in-app view, including cameras beyond the screen or behind a ridge.
+Choosing a camera restores the layer, centers the map on the site and opens the viewer. Your tilt and rotation stay the same.
+The **Cameras** list in resort details includes links to operator-only views.
+
+Pause over a pin or focus it to see the viewpoint. If the resort supplies a snapshot and space permits, the preview includes the image.
+Select the pin to load a player or open a panorama, gallery or full image.
+The preview shows elevation, estimated air temperature and viewing direction when available, for example **7,756 ft · ≈27 °F · Facing NE**.
+Switch units to see metres and Celsius. The full viewer retains the camera site and lift terminal.
+The app uses published camera heights first, followed by mapped lift endpoints or the terrain height from [Open-Meteo](https://open-meteo.com/en/docs).
+On preview, it sends the mapped camera coordinates and any known height to Open-Meteo. The ≈ symbol marks a current model estimate.
+It reuses estimates for up to 15 minutes and hides missing or outdated values. A dashed pin covers an approximate area.
+Try Silver Fir at [The Summit at Snoqualmie](https://www.summitatsnoqualmie.com/webcams), or compare the two views from the top of Ptarmigan at [Lake Louise](https://www.skilouise.com/mountain-cam/).
+Snapshots refresh once a minute while the viewer is open and the tab is visible. **Refresh snapshot** requests a new image immediately.
+The resort sets the capture schedule. Check the timestamp on the image or resort page to judge its age.
+
+Some players require a second tap to play. Try **Reload player** if a feed stalls.
+At [Fernie](https://skifernie.com/conditions/mountain-cam/), **Show snapshot** switches from the Cedar Bowl video to the operator’s still image.
+Use **Show video** to return. At Aspen Snowmass, hover to see the latest panoramic still and select the marker to explore the panorama.
+Choose **Show snapshot** or **Show panorama** to switch between the two. Cameras without an in-app feed link to the provider’s site.
 
 Turn on **Layers → Ski terrain**. Zoom in until you see runs and lifts.
 Keep the ski area near the center of the map.
@@ -153,10 +201,47 @@ When most lifts climb the same face, the map puts that direction at the top.
 A wide area can open with only the lift lines. Zoom in to see the runs.
 For an area without mapped trails, select **Show mountain view** to find the arrival point.
 Open **Visitor information → Trail maps** for the operator's map. The interactive map can show only part of the trail network.
-On a phone, close the details panel for more space. Select **Resort details** to open it again.
+On a phone, **Explore 3D** collapses the details panel for more space. The camera button stays beside the resort name.
+Select **Resort details** to open the panel again.
 
-In this fitted view, open **Layers → Resort imagery**. **Terrain** is the default in 2D and 3D.
+Use **Go to…** to find a base, peak, lift, run or visitor site.
+Select a line on the map to inspect it. At a crossing, choose a feature from the list.
+Select the center of a dining or camera symbol to open it.
+A drag or a pinch cancels the selection gesture.
 
+The report opens above the resort details. If the details panel is closed, the report opens on the map.
+You can pan or preview another line while the selection stays visible.
+Use **Show lift**, **Show run** or **Show on map** to return to the selection.
+For a mapped run, the outline includes matching sections in the loaded map tiles.
+A unique lift with a known route can show the full path between terminals.
+
+**Collapse report** keeps the name and status visible. **Close feature details** returns to the previous panel. A lift can be open while the resort has limited service.
+Check the source and time. **Last reported** describes older evidence. **Status unknown** means there is no verified match for that feature.
+
+Escape dismisses one item per press. Close an open menu or viewer first, then a preview, then the selected feature.
+Selecting empty map space also clears the feature. **Refit mountain** returns to the whole resort.
+
+Select **Layers → Resort places** to show buildings, parking and other visitor sites.
+The 412 areas with map references have 1,509 pins, 1,693 menu entries and 183 parking outlines.
+The [pilot](research/map-pilot/README.md) covered nine areas. The [first expansion](research/visitor-facilities/README.md) checked 403 more.
+The [village review](research/visitor-facilities/village-review/README.md) added 340 entries.
+The [aerial review](research/visitor-facilities/aerial-review/coverage.csv) added 78 entries for the remaining 21 areas.
+An approximate parking marker identifies a site. Check signs for entrances and winter restrictions.
+Choose a pin or use **Go to…** to find a café or service inside a building.
+The card gives the location type, links to the evidence and offers a **Places data** download.
+The expansion labels the map edition or directory source. Some sheets are older or undated.
+When a tenant and its building use different pages, **Source** opens the tenant evidence and **Building** opens the host evidence.
+Select a parking lot to see its outline, if available. Verify the entrance, access rules and hours with the resort.
+Press **Escape** to close the card. Focus returns to the original control if it is still visible.
+The selection leaves driving destinations unchanged.
+
+In 3D, **Layers → Vertical exaggeration** offers true height, 1.25× and 1.5×. Extra height makes small ridges easier to see and changes apparent steepness.
+
+**Terrain** is the default in 2D and 3D. Toggle **Aerial** or **Imagery** on the map, or choose a source in **Layers → Resort imagery**.
+Adjust **Photo opacity** to blend photos with shaded terrain. Shared links keep the source, opacity and 3D height setting.
+
+- **USDA aerial photography** covers the contiguous U.S. The [USGS overview](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) stays visible as you zoom in for [NAIP detail](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer). Capture dates vary. No key is needed.
+- **[Mapterhorn imagery](https://mapterhorn.com/data-access/)** offers a global mosaic without a key. Dates and resolution vary.
 - **Esri World Imagery** shows detailed aerial and satellite photography. The date and season can change across the map.
 - **Sentinel-2** opens the newest qualifying image. Use **Capture date** to look for winter snow. If clouds obscure the slopes, try a different day.
 
@@ -165,8 +250,8 @@ The search covers the past year. It includes images with at most 20% cloud cover
 The map shows the capture date in the ski area's time zone. Operating reports have separate timestamps.
 A shared link keeps the capture you select. If that capture leaves the catalog, select another date in **Layers**.
 The date disappears when you move outside the image.
-After 15 seconds, the map keeps any visible image tiles. The underlying map fills the gaps.
-If no tiles appear, select **Retry imagery**.
+The map shows the first available tiles and keeps the underlying map in the gaps.
+If no tiles appear within 15 seconds, select **Retry imagery**.
 **Previous view** closes the imagery layer.
 
 To enable Esri locally, set `VITE_ARCGIS_API_KEY` in `.env.local`. Restart Vite.
@@ -228,7 +313,7 @@ The map fits countries, states, and provinces using shared geographic bounds. Th
 Select the **Layers** icon next to **Fit results**. The panel opens next to the map controls.
 Layer changes apply immediately. You can pan or zoom the map while the panel is open.
 Press Escape or select **Close** to return focus to **Layers**.
-If a driving card and **Layers** are open together, Escape closes the card first.
+If a driving card and **Layers** are open together, Escape closes **Layers** first.
 Use **Map markers** to show resort icons, operating status, pass access, a mountain statistic or **Daily snow forecast**. Choosing a trip date defaults to forecast snow unless you picked another marker layer. A gray marker in a metric layer means that the value is unknown.
 
 Turn on **Driving** in **Layers** to show mountain passes and road reports. Zoom in to see cameras and parking entrances.
@@ -310,7 +395,7 @@ The map loads its markers before it requests the icons. The **Resort icons** lay
 | Base elevation | 552 |
 | Summit elevation | 536 |
 | Downhill trail length | 134 |
-| Nordic trail length | 101 |
+| Nordic trail length | 102 |
 | Highest lift terminal | 185 |
 | Lowest lift terminal | 145 |
 | Night skiable acreage | 10 |
@@ -330,8 +415,8 @@ Indy Pass profiles give acreage, elevations, and difficulty figures for individu
 | [Locations and mapped terrain](data/locations.json) | Terrain points, local time zones, and mapped values from the November 16 OpenSkiData build. Each point has source links. |
 | [Resort bases](data/resort-bases.json) | Visitor entrances verified against operator directions and lower lift stations matched from OpenSkiData. |
 | [Lodge points](data/resort-lodges.json) | Marker coordinates and sources for day lodges, trail centers and public skier services. See [Marker records](#marker-records). |
-| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts and lift stations for 584 areas. The index records checksums and shared terrain groups. |
-| [Reviewed terrain supplements](data/terrain-supplements.json) | Selected lift sections, stations, runs and OpenStreetMap paths. See the [review of 24 areas](research/terrain-sources-2026-12-18.md). |
+| [Resort terrain index](data/resort-terrain.json) and its [NAS archive](#local-assets) | Footprints, runs, lifts and lift stations for 585 areas. The index records checksums and shared terrain groups. |
+| [Reviewed terrain supplements](data/terrain-supplements.json) | Selected lift sections, stations, runs and OpenStreetMap paths. See the [first 24 checks](research/terrain-sources-2026-12-18.md) and [14 follow-up checks](research/terrain-follow-up-2026-12-18.md). |
 | [Resort peaks](data/resort-peaks.json) | Summit locations and evidence from official trail maps. |
 | [Runtime icon index](data/runtime-icons.json) | File paths and SHA-256 checksums for the icons in the app. |
 | [Pass memberships](data/passes-2026-27.json) | Family access for the 2026/27 season. The details show discounts and listings with unconfirmed access. Each entry links to a source. |
@@ -422,9 +507,10 @@ For example, the June Mountain marker identifies June Meadows Chalet. Drivers ar
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
 
-The December 18 review combined the December 13 [OpenSkiData snapshot](https://www.openskidata.org/#whats-in-the-data) with 80 [OpenStreetMap ways](https://www.openstreetmap.org/copyright) from December 17.
-The archive covers 584 of 598 areas. It contains 457 footprints, 49,987 run features, 6,413 lift features and 8,665 lift stations.
+The December 18 review combined the December 13 [OpenSkiData snapshot](https://www.openskidata.org/#whats-in-the-data) with 87 [OpenStreetMap ways](https://www.openstreetmap.org/copyright) from December 17.
+The archive covers 585 of 598 areas. It contains 457 footprints, 49,995 run features, 6,411 lift features and 8,661 lift stations.
 A trail or lift can have several segments. Two resorts can share a segment. Use the operator report to check current openings.
+Some maps show only part of a network. Open **Visitor information** and select **Trail maps** to see other routes and sources.
 
 1. Download the GeoPackage and its `metadata.json` from the same build. [OpenSkiData downloads](https://www.openskidata.org/#downloads)
 2. Install the Python bindings for GDAL and the Tippecanoe command. [Tippecanoe](https://github.com/felt/tippecanoe)
@@ -446,6 +532,7 @@ Use one method per area.
 
 - Set `runSector` to an OpenSkiData area ID for Nordic trails or guided snowcat runs. This adds only lines for the selected activity.
 - List individual OpenSkiData feature IDs in `runs`, `lifts` and `stations` for a resort that shares a larger network.
+- For a missing section of an existing Nordic or touring network, use `extensions`. Start at a confirmed upstream endpoint within 3 m. Review the route if any later vertex comes within 5 m of the network. This avoids adding a second copy when the upstream map changes. Keep the reviewed winter extent even when the underlying way continues farther.
 - For Nordic or touring routes absent from OpenSkiData, record each OpenStreetMap way in `ways`.
   Include a unique numeric ID, a name and at least two distinct points. Enter longitude first.
   Keep all points within 12 km of the resort. Check each route against the winter map. Exclude paths for other activities.
@@ -622,6 +709,9 @@ The catalog uses the published roster figures for vertical drop, lifts, trail co
 
 ## Local checks
 
+The [December map review](../../docs/reviews/2026-12-18-ski-status-code-review.md#verification) records the browser scenarios and coverage results.
+Repeat the [map tests](../../tests/e2e/ski-status.spec.ts) after changes to feature selection, focus, previews or camera feeds.
+
 Install the repository dependencies. Run `npm run dev` to start Vite. Open `/projects/ski-status/map` on the local server.
 If the trip media path is unavailable, start Vite directly for ski-status.
 
@@ -778,8 +868,9 @@ Use a separate access file for each local ski season. Vite checks the files and 
 The site includes the fields that **Visitor information** displays. Research notes stay in the repository.
 The panel shows map editions when the source gives them. Camera links open the published image, player, or operator page. [2026/27 resort access](research/resort-access-2026-27.json), [2026 resort access](research/resort-access-2026.json)
 
-On December 17, 2026, seasonal records covered 396 resorts with lodge information and 195 with checked winter access points.
-They covered 379 resorts with parking information, 400 with trail maps, 238 with adult day prices and 287 with webcams.
+On December 18, 2026, seasonal records covered 396 resorts with lodge information and 195 with checked winter access points.
+They covered 379 resorts with parking information, 412 with trail maps, 238 with adult day prices and 291 with webcams.
+Of these 412 resorts, 402 have map links in the 2026/27 file and 10 in the 2026 file.
 
 The [marker review](../../docs/reviews/2026-12-17-ski-status-marker-review.md) covered all 598 resorts.
 Of the 590 building records, 396 identify lodges or trail centers and 194 identify public skier services.
@@ -1669,7 +1760,7 @@ Use the [task list](TODO.md) to track remaining work. Verify the changes before 
 
 | Work | Acceptance check |
 | --- | --- |
-| Ski assets | Build from the HTTPS mirror. Run the release validator on the hosted preview. Check the revision and `previewJobId` in the report. Confirm that `skiTerrainRanges` is greater than zero. The validator checks the checksum, byte range responses, and both Heavenly tooltips. [Release validator](../../docs/release-validation.md), [PMTiles delivery](https://docs.protomaps.com/pmtiles/cloud-storage) |
+| Ski assets | Build from the HTTPS mirror. Run the release validator on the hosted preview. Check the revision and `previewJobId` in the report. Confirm that `skiTerrainRanges` is greater than zero. The validator checks the checksum, byte range responses, visibility, pointer access and Escape dismissal for both Heavenly terrain previews. [Release validator](../../docs/release-validation.md), [PMTiles delivery](https://docs.protomaps.com/pmtiles/cloud-storage) |
 | Pass products | Test shared days, reservations, access requirements, excluded products, blackout dates, and discounts. Match each included partner. Record exceptions. |
 | Discovery | Open a resort's report from **Results** on a phone. Pan the map. Check the results before and after **Search this area**. Test Back and Forward. Open a shared view at a different width. Check keyboard focus. Check the map position after a retry. |
 | Snow history | Check October through May in the north and April through November in the south. Check today's marker inside and outside each range. Test the month selection with a mouse, keyboard and touch. Check both measurements and the typical season. Verify the source links. Check the details at 320 pixels wide. |
@@ -1681,6 +1772,48 @@ Check the hosted preview and sync results before release. [Hosted checks](../../
 ## Driving access
 
 ### Access routes and webcams
+
+Camera pins use the [seasonal access records](research/resort-access-2026-27.json) and the [local lift and lodge geometry](../../src/features/ski-status/resortCameraMap.ts).
+For each reviewed camera, record a `position` with `site`, `source`, `checkedOn` and a single `anchor`.
+Use a named lift and its `upper` or `lower` terminal, the resort lodge, or verified longitude and latitude. A named anchor gives an approximate location.
+Only add a clockwise bearing in degrees from true north when a source identifies a direction or a target. Document how it was derived in `note`.
+The viewing arrow indicates direction only. Its width does not describe the camera’s optics.
+
+Where a record lacks a reviewed anchor, the app can match a named terminal or lodge from its location or title.
+For a camera with a lift name and height, the lift must be unique and exactly one terminal must be within 10 m of the published height.
+A scene description or height alone cannot place a camera. Check the operator’s location, the actual view and nearby mapped features.
+Use published station coordinates when a named snow camera matches a documented station. When only a sector can be established, mark the position `areaOnly: true` and record the reference in `note`.
+The map shows a dashed icon for these areas and omits the leader and direction. Every in-app feed must resolve to its own map entry. [Camera map tests](../../src/test/skiCameraMap.test.ts)
+
+The December 18 local review found 721 mapped viewpoints across 167 ski areas. Of those, 339 have directions and 38 open an external viewer.
+All 683 in-app views at 153 ski areas have map entries. Of these, 332 have directions and 125 show only an approximate area.
+The local total includes 375 video players, 279 snapshot-only views, 22 interactive panoramas and seven fixed photo viewers.
+Seventy-two video players, 15 panoramas and all seven photo viewers also offer a snapshot.
+Counts refer to listings. For example, Manning Park’s alpine and Nordic listings share the Pinewoods camera.
+For these paired views, hover or focus shows the still. Selecting the camera opens the player with a **Show snapshot** option.
+Those counts describe supported formats. Playback and capture times can change.
+
+The [viewer](../../src/features/ski-status/resortCameras.ts) recognizes [YouTube](https://support.google.com/youtube/answer/171780?hl=en),
+[Brownrice](https://support.brownrice.com/content/6/225/en/what-is-the-embed-code-for-my-webcam.html), CamStreamer, Ozolio, IPCamLive, Angelcam and three [Burke](https://www.skiburke.com/webcams) RTSP.ME players.
+Ozolio previews use the poster for the validated player ID. Burke’s temporary poster addresses stay inside its players.
+Panomax, Roundshot and Skaping panoramas use individually reviewed viewer addresses. A YouTube live preview must match the camera’s broadcast ID.
+The [Skaping catalog](../../shared/skiSkapingCameras.ts) lists the reviewed cameras at Bromont, Mont Édouard, Mont Rigaud and Mont Blanc.
+The collector checks the gallery and image path before it saves a dated frame identifier.
+The viewer uses this identifier for a preview. Select the camera to open the panorama or photo viewer.
+If the index is missing or at least 30 minutes old, the camera still opens on selection.
+On `localhost` and `127.0.0.1`, six [Grand Targhee](https://www.grandtarghee.com/mountain/reports-hours/webcams) views use SeeJH players
+and two [Bretton Woods](https://www.brettonwoods.com/live-cam-forecast/) views use EarthCam. Other hosts link to those galleries.
+The [Eldora gallery](https://www.eldora.com/the-mountain/current-conditions/webcams/) supplies three public HDRelay posters. Local selection uses the matching camera and profile to open the player. Other hosts show the poster.
+The [Santiam Pass Ski Patrol gallery](https://santiampsp.org/wx/weather4.htm) supplies camera elevations and directions at Hoodoo. Some views pause after dark. Check the frame timestamp.
+For [Big White](https://www.bigwhite.com/mountain-conditions/webcams), the driving collector reads the gallery on each run and saves only the current frame numbers for matching camera panels.
+The viewer looks up those numbers on demand even when Driving is off. Missing frames and indexes aged 30 minutes or more fall back to the operator page.
+The local viewer supports six [Copper Mountain](https://www.coppercolorado.com/the-mountain/webcams/) snapshots and four Seven Springs snapshots.
+Other hosts link to the resort gallery. Check the [operator terms](https://www.powdr.com/terms/) before public reuse.
+Keep signed video links out of the catalog.
+Use the operator’s stable embed URL when a live video ID can change. The provider serves the player or image directly to the browser.
+Check each new image path against the [hosting policy](../../customHttp.yml) in a browser, including redirects and cache behavior.
+Mark a known stale or removed feed `externalOnly` with a dated `availability` note so the viewer offers the resort page instead.
+Keep evidence about embedding and independent redistribution in the research record. No webcam media is archived.
 
 Collect winter road approaches during each resort review. Put the roads and named mountain passes in travel order.
 Record the winter entrance, parking rules, and official road status links. [Road approach procedure](.agents/skills/ski-status-data-quality/SKILL.md#road-approaches)
@@ -1700,13 +1833,49 @@ Each connector lists its OpenStreetMap way IDs. [Entrance catalog](data/driving-
 Use the operator's parking link for fees, reservations, accessible parking, drop-offs, and shuttles.
 Enter origin coordinates under **Straight-line distance**. The app measures the distance to the selected entrance on the device.
 
+Hover a square road camera for a snapshot. Select it to keep the image open. Where cameras share a location, use the selector to change views.
+Keyboard users can choose a camera from **Layers → Driving features in view**. In the route list, use **Road cameras → Show image**.
+The trip comparison offers **Show image** for the nearest eligible view on the selected approach. At equal distances, it prefers a current preview with a known heading.
+The route list shows up to eight cameras within 35 km of the destination on the named approach roads. A camera can be available even when the approach has no live reports.
+If none match, **Nearby cameras on other roads** lists alternatives within the same radius. Areas without a recorded approach use **Nearby road cameras**.
+**Compare** loads the road and camera feeds for the selected resorts. The **Driving** map layer requests all providers.
+The browser requests an image only for a preview or an open camera.
+The hosted map requires a reviewed image address and a capture time within the past hour.
+If the image is unavailable, open the agency link.
+
+On `localhost` and `127.0.0.1`, some agencies supply images without a capture time.
+Check the timestamp on the image. The inventory check time applies only to the camera list.
+The app requests a new image each minute for cameras that keep the same address.
+The app does not archive camera images.
+
 | Feed | Coverage |
 | --- | --- |
-| WSDOT | Read public alerts, Snoqualmie and Stevens Pass observations, and camera links. The app shows the alerts as advisories. Use the agency map for current closures and restrictions. [WSDOT traveler information](https://www.wsdot.wa.gov/traffic/api/) |
-| DriveBC | Read Highway 99 events and camera links. Select **Show image** to load an eligible image up to one hour old. [Open511 data and license](https://api.open511.gov.bc.ca/help), [Highway camera catalog](https://catalogue.data.gov.bc.ca/dataset/bc-highway-cams) |
-| UDOT | Read Cottonwood Canyons events and camera links when the collector has a developer key. [Developer API](https://www.udottraffic.utah.gov/help/endpoint/event), [Canyon road information](https://cottonwoodcanyons.udot.utah.gov/road-information/) |
-| ODOT TripCheck | Official road and camera links. Live collection requires a TripCheck subscription and a feed check. [TripCheck API](https://tripcheck.com/Pages/API) |
-| Caltrans | Read chain controls, closures, and camera links for I-80 and CA 89. The app uses the agency's start and end flags for current work. [Closure fields](https://cwwp2.dot.ca.gov/documentation/lcs/lcs-field-description.html), [QuickMap](https://quickmap.dot.ca.gov/) |
+| SD511 | [Black Hills cameras](https://www.sd511.org/) on I-90, US 85, US 16, US 16A, US 16B, US 18 and SD 79. Only the lens label supplies a viewing direction. Zoom and pavement views are labeled separately. |
+| DriveNC | [Western North Carolina cameras](https://www.drivenc.gov/list/cameras) along NC 105, US 321, US 421, US 74, I-26 and I-40. The viewer uses the public still image. Video requires sign-in. Traffic direction does not establish where the lens points. |
+| WSDOT | Public alerts and pass observations for Snoqualmie and Stevens. Additional cameras cover US 12, US 97, SR 20, SR 410 and approaches in eastern Washington. Headings come from camera descriptions and reviewed WSDOT direction labels. [Highway cameras](https://www.wsdot.wa.gov/traffic/api/HighwayCameras/kml.aspx), [Camera use](https://wsdot.wa.gov/about/policies/use-travel-information) |
+| DriveBC | Highway 99 events. Cameras also cover Vancouver Island, the Interior, the Kootenays and northern routes. Images must be at most one hour old. Remote cameras carry a transmission notice. Flagged delays, stale pictures and third-party credits retain the agency link. [Open511 data and license](https://api.open511.gov.bc.ca/help), [Highway camera catalog](https://catalogue.data.gov.bc.ca/dataset/bc-highway-cams) |
+| UDOT | [Public cameras](https://www.udottraffic.utah.gov/list/cameras) cover both Cottonwood Canyons, Park City, Ogden, Logan Canyon and the approaches to Brian Head without a key. A [developer key](https://www.udottraffic.utah.gov/help/endpoint/event) enables [Cottonwood Canyons](https://cottonwoodcanyons.udot.utah.gov/road-information/) events. |
+| WYDOT | [Station galleries](https://www.wyoroad.info/Highway/webcameras/all?route=NonInterstateCameras) cover Teton Pass, Jackson, the Bighorns, the Snowy Range and other mountain roads. [I-80 stations](https://www.wyoroad.info/Highway/webcameras/all?route=I80Cameras) cover Evanston to US 189 and Arlington through Laramie to Warren. [Station positions](scripts/wyoming-cameras.ts) approximate the published mileposts on [WYDOT highway lines](https://services3.arcgis.com/HVjI8GKrRtjcQ4Ry/ArcGIS/rest/services/WyDOT_Highways_OpenData/FeatureServer/0). Compass arrows use lens labels. |
+| MDOT Mi Drive | [Northern Michigan highway cameras](https://mdotjboss.state.mi.us/MiDrive/map) cover both peninsulas, including I-75, US 131, US 31, US 2 and M-28. The [collector](scripts/michigan-cameras.ts) matches station details to the map by ID, name and coordinates. Where the agency describes the nearest lane, the app labels traffic flow separately and omits the camera arrow. |
+| Manitoba 511 | [Public cameras](https://www.manitoba511.ca/list/cameras) cover western highways 1, 5, 10 and 16. Russell West is near the Asessippi approach. The station’s traffic direction does not establish the camera heading. |
+| Idaho 511 | [Idaho cameras](https://511.idaho.gov/list/cameras) include I-90 at Lookout Pass, SH-55 and the Wood River Valley. Match the station and image IDs to [reviewed camera labels](scripts/idaho-camera-views.ts) for elevations and headings. |
+| Montana DOT | Match the [station map](https://www.mdt.mt.gov/travinfo/weather/rwis.xml) to the [camera gallery](https://app.mdt.mt.gov/atms/public/cameras) for western Montana. Show recent images up to an hour old and use each lens label for direction. |
+| Nevada 511 | [Lake Tahoe and Mount Rose cameras](https://www.nvroads.com/list/cameras) on SR 431, SR 28, SR 207 and US 50. |
+| 511 Alberta | [Highway cameras](https://511.alberta.ca/list/cameras) on approaches to Banff, Lake Louise and Jasper. Use the agency’s individual view labels. |
+| Ontario 511 | [Ontario highway cameras](https://511on.ca/list/cameras) on the approaches to Collingwood, Barrie, the Ottawa Valley and northern ski areas. Only a single explicit lens heading sets the compass direction. |
+| Alaska DOT&PF | [Road Weather Information System](https://roadweather.alaska.gov/) views include Turnagain Pass, Cleary Summit and North Douglas Highway. Match each image to the station, lens and UTC capture minute. Images expire after an hour. |
+| 511 Wisconsin | [Wisconsin cameras](https://511wi.gov/list/cameras) near Wausau, the Baraboo Hills, the St. Croix Valley and southeast Wisconsin. |
+| 511PA | [Pennsylvania cameras](https://www.511pa.com/list/cameras) on approaches to the Poconos and Laurel Highlands. Check current conditions with the agency. The Laurel Ridge camera clock was inaccurate during review. |
+| 511NY | [NYSDOT map](https://511ny.org/) stills and video previews along I-87 and other Adirondack, Catskill and western New York routes. |
+| Minnesota 511 | [Minnesota map](https://511mn.org/) views along the North Shore, in the Iron Range and on approaches from the Twin Cities. Camera labels can refer to a traffic lane. Use only explicit viewing directions. |
+| AZ 511 | [Northern Arizona cameras](https://www.az511.gov/list/cameras) around Flagstaff, including I-17 and I-40. |
+| New England 511 | [Vermont, New Hampshire and Maine cameras](https://newengland511.org/list/cameras) include US 4 near Killington, VT 108 near Stowe and I-93. |
+| ODOT TripCheck | [Camera inventory](https://www.tripcheck.com/DynamicReports/Report/Cameras) for Oregon mountain approaches, including both Century Drive views at Mt. Bachelor, Mt. Hood, Santiam and Willamette passes. Match the published image ID and show [ODOT credit](https://tripcheck.com/Pages/Frequently-Asked-Questions). Live road reports still require a separate feed. |
+| CDOT COtrip | [Colorado highway cameras](https://www.cotrip.org/) along I-70, CO 91 and other mountain corridors. The app uses public CDOT stills and video posters up to an hour old. Only the individual view can establish a compass direction. The agency map provides road reports. |
+| Caltrans | District 3 chain controls and closures for I-80 and CA 89. Cameras in districts 2, 3, 6, 8, 9 and 10 include Mount Shasta, Tahoe, CA 168 toward China Peak, CA 41 and CA 120 toward Yosemite, Southern California and Mammoth. The location direction describes traffic flow and cannot establish the camera bearing. [CCTV fields](https://cwwp2.dot.ca.gov/documentation/cctv/cctv-field-description.htm), [Closure fields](https://cwwp2.dot.ca.gov/documentation/lcs/lcs-field-description.html), [QuickMap](https://quickmap.dot.ca.gov/) |
+
+The December 18 local inventory had 4,641 views at 3,062 sites across 23 providers. Of those, 1,736 had a camera direction and 4,580 qualified for a local preview at the time of collection.
+Eligibility changes as agencies update images. Check the agency map for closures and restrictions. WSDOT alerts appear as advisories.
 
 The app matches reports by road, direction, and affected section.
 **No matching reports** applies to the reviewed section and direction.
@@ -1733,11 +1902,21 @@ Set `VITE_SKI_DRIVING_LOCAL=0` to use the hosted feed. Run the local collector w
 node --import tsx/esm projects/ski-status/scripts/sync-driving.ts
 ```
 
+#### Deployment order
+
+The browser checks the manifest against a strict schema. Older versions can reject new provider names and gallery fields.
+Deploy the updated reader before you publish new fields. Save the previous manifest and its referenced files.
+Verify the public manifest and provider checksums with the new reader.
+For a rollback, restore a compatible manifest before you restore the previous reader.
+Use a later publication time for every change, including a rollback. An unchanged time requires identical content.
+
 The manifest gives each report and camera snapshot a SHA-256 checksum and a provider status.
 The collector rejects a WSDOT report if a record has an invalid ID, name, or point.
 If a collection fails, the manifest keeps the previous snapshot link when available. The app marks that snapshot **Last reported**.
-Each run checks reports. The collector reuses valid DriveBC camera snapshots for 30 minutes. It reuses other valid camera inventories for six hours.
-Set `UDOT_API_KEY` in the collector environment to enable Utah data. The browser loads snapshots from the data origin.
+Each run checks reports. The collector reuses valid COtrip, Alaska and Montana DOT camera inventories for 15 minutes, DriveBC for 30 minutes and the others for six hours.
+Pass `--refresh-cameras` to refresh camera inventories early, for example after changing the covered roads.
+The District 3 inventory is the baseline for Caltrans. If another district fails, its cameras return on a later successful refresh.
+Set `UDOT_API_KEY` in the collector environment to use the Utah developer API for cameras and events. Without a key the collector reads the public camera directory. The browser loads snapshots from the data origin.
 
 Follow the OIDC setup to deploy the role and run **Sync Ski Driving** on `main`. The workflow requests a run every five minutes. GitHub can delay a scheduled run. [OIDC setup](../../docs/github-actions-oidc.md#enable-ski-driving-sync), [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 

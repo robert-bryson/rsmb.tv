@@ -32,6 +32,11 @@ It stores JSON responses and shares pending requests for each URL.
 Flights, Temperature Records, Tornado Tracks, and Pins use the same cache.
 The old Flights path exports the same functions for compatibility.
 
+[Camera weather](../src/features/ski-status/SkiCameraConditions.tsx) uses the same [expiry and eviction rules](../src/data/expiryCache.ts) for completed estimates.
+Each preview owns its request. Leaving the camera stops the request.
+The reader limits each response to 8,192 bytes and checks the model time.
+A rate limit pauses new requests for 15 minutes across all camera previews.
+
 ```ts
 import { fetchWithCache } from '../data/fetchCache';
 

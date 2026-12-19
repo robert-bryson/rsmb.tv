@@ -1,0 +1,238 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "ruka-ski-resort-1-p1": "https://6778374.fs1.hubspotusercontent-eu1.net/hubfs/6778374/Ruka_rinnekarttataulu_24_25_1590x1390mm_paino.pdf"
+  },
+  "sourceLabels": {
+    "ruka-ski-resort-1-p1": "2024/25 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "BASE Eat & Heat",
+      "kind": "Dining",
+      "osm": "way/1332885067",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1555653,
+        66.1692697
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hanki Baari",
+      "kind": "Dining",
+      "osm": "node/6646939381",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1389815,
+        66.1672074
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Monomesta",
+      "kind": "Dining",
+      "osm": "node/693033956",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1561954,
+        66.1775569
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Pitäjän Pirtti",
+      "kind": "Dining",
+      "osm": "node/3041580142",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1399844,
+        66.1669077
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Pizzeria Ruka",
+      "kind": "Dining",
+      "osm": "way/182765762",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1443685,
+        66.1621022
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rax Pizzabuffet",
+      "kind": "Dining",
+      "osm": "node/603141098",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1739638,
+        66.1686579
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Riipisen riistaravintola",
+      "kind": "Dining",
+      "osm": "way/827682153",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1437553,
+        66.1635246
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Rukan Olkkari",
+      "kind": "Dining",
+      "osm": "node/1614392584",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1754126,
+        66.1679656
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "SkiBistro",
+      "kind": "Dining",
+      "osm": "node/4559329208",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1706641,
+        66.1699293
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Maston Tupa",
+      "kind": "Lodges",
+      "osm": "way/1146805662",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1708044,
+        66.1619383
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Royal Ruka",
+      "kind": "Lodging",
+      "osm": "node/564555318",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1536061,
+        66.1549263
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Ruka Ski Chalets",
+      "kind": "Lodging",
+      "osm": "node/6002574490",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1399555,
+        66.1664978
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "RukaValley",
+      "kind": "Lodging",
+      "osm": "way/827891614",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1702736,
+        66.1705642
+      ],
+      "precision": "building",
+      "food": [
+        "CAMP Kitchen&Bar"
+      ]
+    },
+    {
+      "name": "Rukatonttu",
+      "kind": "Lodging",
+      "osm": "node/1618992828",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1352895,
+        66.1724856
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Scandic Rukahovi",
+      "kind": "Lodging",
+      "osm": "way/219825022",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1403908,
+        66.1678218
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski-inn MastonAitio",
+      "kind": "Lodging",
+      "osm": "way/209825530",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.173183,
+        66.157252
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Kauppakeskus Kumpare",
+      "kind": "Services",
+      "osm": "way/219825018",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1379676,
+        66.167061
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kuusamo Safaris",
+      "kind": "Services",
+      "osm": "node/6669909584",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1283498,
+        66.1657976
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Pistevuokraamo",
+      "kind": "Services",
+      "osm": "node/6647008237",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.1410241,
+        66.1674244
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "RukaStore",
+      "kind": "Services",
+      "osm": "node/1618992823",
+      "sheet": "ruka-ski-resort-1-p1",
+      "point": [
+        29.139587,
+        66.1670949
+      ],
+      "precision": "point"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "plain-valley-ski-trails-0-p1": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf"
+  },
+  "sourceLabels": {
+    "plain-valley-ski-trails-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Beaver Valley Lodge",
+      "kind": "Lodging",
+      "osm": "way/968504490",
+      "sheet": "plain-valley-ski-trails-0-p1",
+      "point": [
+        -120.6583986,
+        47.7576163
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Mountain Springs Lodge",
+      "kind": "Lodging",
+      "osm": "node/4233521499",
+      "sheet": "plain-valley-ski-trails-0-p1",
+      "point": [
+        -120.6527526,
+        47.7671463
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Plain Hardware",
+      "kind": "Services",
+      "osm": "way/501778263",
+      "sheet": "plain-valley-ski-trails-0-p1",
+      "point": [
+        -120.6579461,
+        47.7586317
+      ],
+      "precision": "building"
+    }
+  ]
+}

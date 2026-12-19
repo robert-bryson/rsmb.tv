@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "zao-onsen-ski-resort-base5-p1": "https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1"
+  },
+  "sourceLabels": {
+    "zao-onsen-ski-resort-base5-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Zao Ropeway Sanroku Station",
+      "kind": "Access",
+      "osm": "way/310732765",
+      "sheet": "zao-onsen-ski-resort-base5-p1",
+      "point": [
+        140.395187,
+        38.161659
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Zao Onsen bus terminal",
+      "kind": "Access",
+      "osm": "way/310732755",
+      "sheet": "zao-onsen-ski-resort-base5-p1",
+      "point": [
+        140.3937007,
+        38.1674321
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Zao Chuo Ropeway Onsen Station",
+      "kind": "Access",
+      "osm": "way/310732763",
+      "sheet": "zao-onsen-ski-resort-base5-p1",
+      "point": [
+        140.3956679,
+        38.1648822
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "powder-mountain-0-p1": "https://images.prismic.io/powdermountain/aTneDXNYClf9oCZT_PM_2526_WinterTrailMap.jpg",
+    "lodges1": "https://powdermountain.com/getting-to-powder"
+  },
+  "sourceLabels": {
+    "powder-mountain-0-p1": "2025/26 map · p. 1",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Hidden Lake Lodge",
+      "kind": "Lodges",
+      "osm": "way/276094195",
+      "sheet": "powder-mountain-0-p1",
+      "point": [
+        -111.7645868,
+        41.3696597
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sundown Lodge",
+      "kind": "Lodges",
+      "osm": "way/276093038",
+      "sheet": "lodges1",
+      "point": [
+        -111.7869951,
+        41.376968
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Timberline Lodge",
+      "kind": "Lodges",
+      "osm": "way/276091699",
+      "sheet": "powder-mountain-0-p1",
+      "point": [
+        -111.780874,
+        41.378824
+      ],
+      "precision": "building"
+    }
+  ]
+}

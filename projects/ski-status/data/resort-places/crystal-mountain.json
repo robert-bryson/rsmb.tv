@@ -1,0 +1,165 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "crystal-mountain-0-p1": "https://www.crystalmountainresort.com/-/media/crystal/images/2526-images/trail-maps/crystal_winter_2627_trail_map_heinz_and_updated_kiehls.jpg?rev=d30db3a5f7a64502995871036e1e72e5",
+    "crystal-mountain-2-p1": "https://www.crystalmountainresort.com/-/media/crystal/images/2021-maps/2021-snowshoe-map-r3.pdf?rev=4e2c321e73f944529e383e64a9bf1b5f"
+  },
+  "sourceLabels": {
+    "crystal-mountain-0-p1": "2026/27 map · p. 1",
+    "crystal-mountain-2-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Midway Yurt",
+      "kind": "Dining",
+      "osm": "node/12720348188",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4882163,
+        46.9288334
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Snorting Elk Cellar",
+      "kind": "Dining",
+      "osm": "node/1889339106",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.475786,
+        46.9368241
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Summit House",
+      "kind": "Dining",
+      "osm": "way/178491542",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.5003315,
+        46.9350997
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Campbell Basin Lodge",
+      "kind": "Lodges",
+      "osm": "way/147068145",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.5017411,
+        46.9248848
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Commons Lodge",
+      "kind": "Lodges",
+      "osm": "way/1491977272",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.474361,
+        46.935285
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alpine Inn",
+      "kind": "Lodging",
+      "osm": "way/87090418",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4758591,
+        46.9366615
+      ],
+      "precision": "building",
+      "food": [
+        "Alpine Inn Restaurant"
+      ]
+    },
+    {
+      "name": "Quicksilver Lodge",
+      "kind": "Lodging",
+      "osm": "way/87090412",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4723134,
+        46.937351
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Village Inn",
+      "kind": "Lodging",
+      "osm": "way/87090429",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4725846,
+        46.9381225
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Upper C Lot",
+      "kind": "Parking",
+      "osm": "way/904613938",
+      "sheet": "crystal-mountain-2-p1",
+      "outline": [
+        [
+          -121.4723005,
+          46.9415624
+        ],
+        [
+          -121.4724645,
+          46.9411146
+        ],
+        [
+          -121.4725366,
+          46.9403488
+        ],
+        [
+          -121.4724513,
+          46.9400532
+        ],
+        [
+          -121.4726088,
+          46.9393859
+        ],
+        [
+          -121.4723661,
+          46.9393725
+        ],
+        [
+          -121.4722087,
+          46.9398965
+        ],
+        [
+          -121.4721824,
+          46.9403712
+        ],
+        [
+          -121.4720611,
+          46.9412621
+        ],
+        [
+          -121.4720184,
+          46.9415758
+        ],
+        [
+          -121.4723005,
+          46.9415624
+        ]
+      ],
+      "point": [
+        -121.4723466,
+        46.9404742
+      ],
+      "precision": "lot"
+    }
+  ]
+}

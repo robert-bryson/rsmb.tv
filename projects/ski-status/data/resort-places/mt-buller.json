@@ -1,0 +1,61 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-buller-basesight-p1": "https://www.mtbuller.com.au/hubfs/arv_buller_sightseer_map_2025_online-1.pdf?hsLang=en-au",
+    "mt-buller-0-p2": "https://www.mtbuller.com.au/hubfs/2026_mountain_map_wo_overlays.pdf?hsLang=en-au#page=2"
+  },
+  "sourceLabels": {
+    "mt-buller-basesight-p1": "2025 map · p. 1",
+    "mt-buller-0-p2": "2026 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Arlberg Hotel",
+      "kind": "Lodging",
+      "osm": "way/167144592",
+      "sheet": "mt-buller-basesight-p1",
+      "point": [
+        146.4435667,
+        -37.1460671
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski & Snowboard School",
+      "kind": "Services",
+      "osm": "way/167145019",
+      "sheet": "mt-buller-basesight-p1",
+      "point": [
+        146.447379,
+        -37.1467185
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tirol",
+      "kind": "Dining",
+      "osm": "way/167146082",
+      "sheet": "mt-buller-0-p2",
+      "point": [
+        146.4398735,
+        -37.1447699
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lift Ticket Office",
+      "kind": "Services",
+      "osm": "node/4007313440",
+      "sheet": "mt-buller-basesight-p1",
+      "point": [
+        146.4490478,
+        -37.1462152
+      ],
+      "precision": "point"
+    }
+  ]
+}

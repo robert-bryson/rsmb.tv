@@ -2,8 +2,12 @@
 
 December 18, 2026 · [Mountain view](../../projects/ski-status/readme.md#mountain-view) · [Earlier terrain study](2026-12-17-ski-status-terrain.md)
 
-**Terrain is the default.** Open **Layers → Resort imagery** in mountain view for two photographic options.
-[Esri World Imagery](https://developers.arcgis.com/maplibre-gl-js/maps/raster-tile-basemaps/display-multiple-basemap-layers/) offers the most detail of the two.
+**Terrain is the default.** Open **Layers → Resort imagery** in mountain view to change the background.
+The contiguous U.S. option pairs a [cached USGS overview](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer)
+with [USDA NAIP detail](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) from zoom level 14.
+[Mapterhorn](https://mapterhorn.com/data-access/) supplies a global mosaic. Both options work without an API key.
+
+[Esri World Imagery](https://developers.arcgis.com/maplibre-gl-js/maps/raster-tile-basemaps/display-multiple-basemap-layers/) is available with a configured key.
 It combines aerial photos and satellite images. None of the 24 [sampled points](#what-a-global-basemap-actually-shows) had a local winter capture.
 
 For winter snow, choose [Sentinel-2](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html). The map opens the newest qualifying capture.

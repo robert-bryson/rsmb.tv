@@ -1,0 +1,180 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "thyon-base7-p1": "https://www.thyon.ch/app/uploads/thyon/2022/06/thyon-plan-de-station-2020-2021-a3-web.pdf"
+  },
+  "sourceLabels": {
+    "thyon-base7-p1": "2020/21 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Les Masses chairlift",
+      "kind": "Access",
+      "osm": "way/1032003763",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3947436,
+        46.1776759
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "La Maya",
+      "kind": "Dining",
+      "osm": "node/1671032814",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3868597,
+        46.1803571
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Grenier",
+      "kind": "Dining",
+      "osm": "node/1671032851",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.386444,
+        46.182935
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Office Du Tourisme",
+      "kind": "Services",
+      "osm": "node/1671032862",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3862404,
+        46.1854616
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Theytaz Sports",
+      "kind": "Services",
+      "osm": "node/1671032951",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3864798,
+        46.1855388
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "La Luge",
+      "kind": "Dining",
+      "osm": "node/2138309867",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3846725,
+        46.1809329
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Genolet Sports",
+      "kind": "Services",
+      "osm": "node/5727504352",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3851852,
+        46.179497
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "La Cambuse",
+      "kind": "Dining",
+      "osm": "node/8040785468",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3838201,
+        46.18305
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hameau A",
+      "kind": "Lodging",
+      "osm": "way/203825218",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3852739,
+        46.1815886
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hameau B",
+      "kind": "Lodging",
+      "osm": "way/203826433",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3852795,
+        46.1817544
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hameau C",
+      "kind": "Lodging",
+      "osm": "way/203826443",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3851181,
+        46.1819693
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hameau D",
+      "kind": "Lodging",
+      "osm": "way/203826738",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3851014,
+        46.1821293
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Les Gentianes",
+      "kind": "Lodging",
+      "osm": "way/293874189",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3864961,
+        46.1822344
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Horizon",
+      "kind": "Lodging",
+      "osm": "way/325707174",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3867817,
+        46.1808791
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Les Cimes",
+      "kind": "Lodging",
+      "osm": "way/325707206",
+      "sheet": "thyon-base7-p1",
+      "point": [
+        7.3869411,
+        46.1794597
+      ],
+      "precision": "building"
+    }
+  ]
+}

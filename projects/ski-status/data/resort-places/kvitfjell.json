@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kvitfjell-0-p1": "https://fnugg.no/content/uploads/sites/13/2026/11/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg"
+  },
+  "sourceLabels": {
+    "kvitfjell-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Koia",
+      "kind": "Dining",
+      "osm": "way/454319841",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.1364241,
+        61.4698302
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Tyrihanstunet",
+      "kind": "Dining",
+      "osm": "node/649417485",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.1086415,
+        61.4527386
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Varden Restaurant",
+      "kind": "Dining",
+      "osm": "node/5660791243",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.091845,
+        61.434765
+      ],
+      "precision": "point"
+    }
+  ]
+}

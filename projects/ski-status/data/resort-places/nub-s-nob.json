@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.nubsnob.com/who-we-are/",
+    "nub-s-nob-1-p1": "https://www.nubsnob.com/wp-content/uploads/2025/10/Nordic-Map-26.jpg.webp"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "nub-s-nob-1-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Lodge",
+      "kind": "Lodges",
+      "osm": "way/992479734",
+      "sheet": "lodges0",
+      "point": [
+        -84.904766,
+        45.471382
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pintail Lodge",
+      "kind": "Lodges",
+      "osm": "way/1311861420",
+      "sheet": "nub-s-nob-1-p1",
+      "point": [
+        -84.9022272,
+        45.4594302
+      ],
+      "precision": "building"
+    }
+  ]
+}

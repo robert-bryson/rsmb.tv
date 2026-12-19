@@ -1,0 +1,39 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://www.yuzawa-nakazato.com/winter/access/",
+    "lodges0": "https://www.yuzawa-nakazato.com/winter/facilities/ski-center/"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Mountain Terrace",
+      "kind": "Lodges",
+      "osm": "way/1028358404",
+      "sheet": "lodges1",
+      "point": [
+        138.8488461,
+        36.9130969
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Nakazato Ski center",
+      "kind": "Lodges",
+      "osm": "way/680041851",
+      "sheet": "lodges0",
+      "point": [
+        138.849008,
+        36.909757
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "tremblant-0-p2": "https://medias.tremblant.ca/pdf/cartes/carte-sentiers-raquette-randonnee-alpine-tremblant.pdf#page=2"
+  },
+  "sourceLabels": {
+    "tremblant-0-p2": "2025/26 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Le Grand Manitou",
+      "kind": "Lodges",
+      "osm": "way/287963419",
+      "sheet": "tremblant-0-p2",
+      "point": [
+        -74.5534332,
+        46.2200814
+      ],
+      "precision": "building"
+    }
+  ]
+}

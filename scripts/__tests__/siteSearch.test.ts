@@ -82,6 +82,8 @@ describe('site search index', () => {
         for (const query of ['ski status latest', 'ski status checking', 'ski status unavailable']) {
             expect(searchSite([map], query)[0]?.excerpt, query).toBe(map.description);
         }
+        // A map legend is a list of alternatives, never a live report.
+        expect(map.content).toContain('Included\nConditional\nUnavailable\nUnknown');
         expect(searchSite([map], 'access unverified')[0].excerpt).not.toContain('for on .');
     });
 

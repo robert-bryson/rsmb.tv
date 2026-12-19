@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "alta-badia-0-p1": "https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf"
+  },
+  "sourceLabels": {
+    "alta-badia-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Club Moritzino",
+      "kind": "Dining",
+      "osm": "way/121606209",
+      "sheet": "alta-badia-0-p1",
+      "point": [
+        11.9066742,
+        46.5651499
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "La Ütia",
+      "kind": "Dining",
+      "osm": "way/121606192",
+      "sheet": "alta-badia-0-p1",
+      "point": [
+        11.9312955,
+        46.5532576
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "i Tablà",
+      "kind": "Dining",
+      "osm": "way/255567587",
+      "sheet": "alta-badia-0-p1",
+      "point": [
+        11.907196,
+        46.5517447
+      ],
+      "precision": "building"
+    }
+  ]
+}

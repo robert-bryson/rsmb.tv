@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "schweitzer-mountain-resort-1-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/maps/schweitzer-wintertrailmap-2025-26-2outbackbowl-web1920.jpg?rev=bb2172d506214f4aa545509e356bd914",
+    "schweitzer-mountain-resort-0-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/schweitzer-wintertrailmap-2025-26-1schweitzerbowl-lettersize.jpg?rev=e2018acaa4624aa89e02f4a603d741d5",
+    "schweitzer-mountain-resort-2-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/maps/schweitzer-wintertrailmap-2025-26-3nordic-web1920.jpg?rev=3fc1398fd64f430d98e8a37cf5517aee"
+  },
+  "sourceLabels": {
+    "schweitzer-mountain-resort-1-p1": "2025/26 map · p. 1",
+    "schweitzer-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "schweitzer-mountain-resort-2-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Outback Inn",
+      "kind": "Dining",
+      "osm": "way/328737134",
+      "sheet": "schweitzer-mountain-resort-1-p1",
+      "point": [
+        -116.608557,
+        48.3969928
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sky House",
+      "kind": "Lodges",
+      "osm": "way/1090589197",
+      "sheet": "schweitzer-mountain-resort-0-p1",
+      "point": [
+        -116.6341629,
+        48.3804804
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Ski & Ride Center",
+      "kind": "Services",
+      "osm": "way/328308331",
+      "sheet": "schweitzer-mountain-resort-2-p1",
+      "point": [
+        -116.6235768,
+        48.3680112
+      ],
+      "precision": "building"
+    }
+  ]
+}

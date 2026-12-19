@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "operator-e623c87e4bc1": "https://www.muikamachi.com/ski/facility.php"
+  },
+  "sourceLabels": {
+    "operator-e623c87e4bc1": "Operator directory"
+  },
+  "places": [
+    {
+      "name": "屋台村食堂 (Sanroku Lodge)",
+      "kind": "Dining",
+      "osm": "way/1057821143",
+      "sheet": "operator-e623c87e4bc1",
+      "point": [
+        138.8465486,
+        37.07096
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://skiblackmountain.org/about-1"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Black Mountain Ski Lodge",
+      "kind": "Lodges",
+      "osm": "way/242107175",
+      "sheet": "lodges0",
+      "point": [
+        -70.613395,
+        44.577052
+      ],
+      "precision": "building"
+    }
+  ]
+}

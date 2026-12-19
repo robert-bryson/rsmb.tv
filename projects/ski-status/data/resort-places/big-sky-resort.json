@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "big-sky-resort-0-p1": "https://cdn.sanity.io/files/8ts88bij/big-sky/b60b44b9f074e91b58345e424f3237dd7f5d60e7.pdf",
+    "lodges0": "https://www.bigskyresort.com/getting-here/base-areas",
+    "lodges2": "https://www.bigskyresort.com/getting-here/base-areas"
+  },
+  "sourceLabels": {
+    "big-sky-resort-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory",
+    "lodges2": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Moonlight Lodge",
+      "kind": "Lodges",
+      "osm": "way/209633073",
+      "sheet": "big-sky-resort-0-p1",
+      "point": [
+        -111.4216891,
+        45.2950764
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Snowcrest Lodge",
+      "kind": "Lodges",
+      "osm": "way/232702246",
+      "sheet": "lodges0",
+      "point": [
+        -111.401572,
+        45.284178
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Montage Big Sky",
+      "kind": "Lodging",
+      "osm": "node/14345664706",
+      "sheet": "lodges2",
+      "point": [
+        -111.3686727,
+        45.2594422
+      ],
+      "precision": "point"
+    }
+  ]
+}

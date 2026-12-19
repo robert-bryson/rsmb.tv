@@ -1,0 +1,27 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "furano-ski-resort-0-p1": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg"
+  },
+  "sourceLabels": {
+    "furano-ski-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Furano Ropeway Station",
+      "kind": "Access",
+      "osm": "way/1013917553",
+      "sheet": "furano-ski-resort-0-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        142.353669,
+        43.325411
+      ],
+      "precision": "site"
+    }
+  ]
+}

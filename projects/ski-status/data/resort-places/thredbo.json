@@ -1,0 +1,171 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "thredbo-0-p1": "https://cdn.thredbo.com.au/wp-content/uploads/2026/05/29115602/260325-1-Winter-2026-Tear-off-Trail_lowres.pdf#page=1",
+    "thredbo-0-p2": "https://cdn.thredbo.com.au/wp-content/uploads/2026/05/29115602/260325-1-Winter-2026-Tear-off-Trail_lowres.pdf#page=2"
+  },
+  "sourceLabels": {
+    "thredbo-0-p1": "2026 map · p. 1",
+    "thredbo-0-p2": "2026 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Valley Terminal",
+      "kind": "Access",
+      "osm": "way/231039866",
+      "sheet": "thredbo-0-p1",
+      "point": [
+        148.303664,
+        -36.5040585
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alpine Pizzeria",
+      "kind": "Dining",
+      "osm": "node/12037360330",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3046793,
+        -36.5044421
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Black Sallees",
+      "kind": "Dining",
+      "osm": "node/1377459332",
+      "sheet": "thredbo-0-p1",
+      "point": [
+        148.2907835,
+        -36.492707
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Cascades",
+      "kind": "Dining",
+      "osm": "node/4305903366",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3048386,
+        -36.5044981
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Eagles Nest",
+      "kind": "Dining",
+      "osm": "node/331385557",
+      "sheet": "thredbo-0-p1",
+      "point": [
+        148.2876643,
+        -36.4937704
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Friday Flat Bar & Bistro",
+      "kind": "Dining",
+      "osm": "node/7802408898",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.311222,
+        -36.4988783
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Izakaya By Yamagen",
+      "kind": "Dining",
+      "osm": "node/12037360331",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3048407,
+        -36.5044132
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Kareela Hutte",
+      "kind": "Dining",
+      "osm": "way/250489378",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.290919,
+        -36.4951573
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Merritts Mountain House",
+      "kind": "Dining",
+      "osm": "node/937449077",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3076564,
+        -36.4917419
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Schuss Bar",
+      "kind": "Dining",
+      "osm": "node/4305903367",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3050427,
+        -36.5044243
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Local Pub",
+      "kind": "Dining",
+      "osm": "node/12037360327",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3051137,
+        -36.5043812
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Thredbo Leisure Centre",
+      "kind": "Lodges",
+      "osm": "way/231040020",
+      "sheet": "thredbo-0-p2",
+      "point": [
+        148.3107017,
+        -36.5013289
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Thredbo Alpine Hotel",
+      "kind": "Lodging",
+      "osm": "node/2393545170",
+      "sheet": "thredbo-0-p1",
+      "point": [
+        148.3043153,
+        -36.5047753
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Thredboland",
+      "kind": "Services",
+      "osm": "way/230929369",
+      "sheet": "thredbo-0-p1",
+      "point": [
+        148.3110427,
+        -36.4993842
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mount-sunapee-0-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20251226_MS_winter-trail_map_001?fit=constrain%2C1&hei=2233&resMode=sharp2&wid=3075"
+  },
+  "sourceLabels": {
+    "mount-sunapee-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Spruce Lodge",
+      "kind": "Lodges",
+      "osm": "way/1036005227",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.078645,
+        43.332177
+      ],
+      "precision": "building",
+      "food": [
+        "Goosefeathers Pub"
+      ]
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "node/2612914595",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.0744562,
+        43.3140062
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Sunapee Lodge",
+      "kind": "Lodges",
+      "osm": "node/2612914175",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.0803943,
+        43.3306355
+      ],
+      "precision": "point"
+    }
+  ]
+}

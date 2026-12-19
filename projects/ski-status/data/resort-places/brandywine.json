@@ -1,0 +1,80 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "brandywine-new111-p1": "https://www.bmbw.com/-/aemasset/digital-experience-assets-library/local-resorts/boston-mills-brandywine/mountain-operations/winter-2026-2027/20261208_BMBW_winter-trail_map_002.pdf#page=1"
+  },
+  "sourceLabels": {
+    "brandywine-new111-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main lodge parking",
+      "kind": "Parking",
+      "osm": "way/498268543",
+      "sheet": "brandywine-new111-p1",
+      "outline": [
+        [
+          -81.5529126,
+          41.2851921
+        ],
+        [
+          -81.5519225,
+          41.285673
+        ],
+        [
+          -81.5532093,
+          41.2870961
+        ],
+        [
+          -81.5533943,
+          41.2872255
+        ],
+        [
+          -81.553573,
+          41.2872951
+        ],
+        [
+          -81.5537452,
+          41.2872879
+        ],
+        [
+          -81.5538856,
+          41.2872375
+        ],
+        [
+          -81.5546766,
+          41.2867773
+        ],
+        [
+          -81.5546447,
+          41.2866911
+        ],
+        [
+          -81.5541088,
+          41.2862596
+        ],
+        [
+          -81.5534274,
+          41.2856583
+        ],
+        [
+          -81.5529514,
+          41.2852038
+        ],
+        [
+          -81.5529126,
+          41.2851921
+        ]
+      ],
+      "point": [
+        -81.5532646,
+        41.2862436
+      ],
+      "precision": "lot"
+    }
+  ]
+}

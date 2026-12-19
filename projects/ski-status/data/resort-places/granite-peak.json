@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "granite-peak-0-p1": "https://www.skigranitepeak.com/sites/default/files/2025-11/GRANITE%20PEAK-01.6%2009292025forWEBkey.pdf"
+  },
+  "sourceLabels": {
+    "granite-peak-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Historic Chalet",
+      "kind": "Lodges",
+      "osm": "way/148285639",
+      "sheet": "granite-peak-0-p1",
+      "point": [
+        -89.682699,
+        44.928989
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sundance Chalet",
+      "kind": "Lodges",
+      "osm": "way/148285638",
+      "sheet": "granite-peak-0-p1",
+      "point": [
+        -89.6832415,
+        44.9291928
+      ],
+      "precision": "building"
+    }
+  ]
+}

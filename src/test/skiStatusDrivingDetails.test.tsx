@@ -6,6 +6,7 @@ import { skiAreas } from '../features/ski-status/catalog';
 import type { DrivingFeed } from '../features/ski-status/driving-feed';
 import { DrivingCameraDetails, DrivingReport } from '../features/ski-status/SkiDrivingContent';
 import SkiDrivingDetails from '../features/ski-status/SkiDrivingDetails';
+import { SkiDrivingMapCard } from '../features/ski-status/SkiDrivingMapCard';
 import type { SkiDriving } from '../features/ski-status/useSkiDriving';
 
 const checkedAt = '2026-11-22T12:00:00.000Z';
@@ -122,6 +123,26 @@ describe('driving access details', () => {
         expect(screen.getByRole('link', { name: 'DriveBC road information' })).toHaveAttribute('href', 'https://www.drivebc.ca/');
     });
 
+    it('labels nearby cameras separately when an approach has no matching lens or is missing', () => {
+        const area = skiAreas.find(a => a.id === 'asessippi-ski-area-resort')!;
+        const entry = {
+            id: '32-32', name: 'Russell West', road: 'Hwy 16', point: [-101.452824, 50.768306] as [number, number],
+            source: 'https://www.manitoba511.ca/list/cameras', image: 'https://www.manitoba511.ca/map/Cctv/32',
+        };
+        const feed: DrivingFeed = { providers: { manitoba511: {
+            reportsReady: false, camerasReady: true,
+            cameras: { file: 'cameras.json', data: { version: 1, provider: 'manitoba511', checkedAt, entries: [entry] } },
+        } } };
+        const props = { area, units: 'metric' as const, onApproach: vi.fn(), onFit: vi.fn() };
+        const { rerender } = render(<SkiDrivingDetails {...props} data={{ ...data, feed }} />);
+        expect(screen.queryByText('Road cameras (1)')).toBeNull();
+        fireEvent.click(screen.getByText('Nearby cameras on other roads (1)'));
+        expect(screen.getByText('Russell West')).toBeVisible();
+        expect(screen.queryByRole('img')).toBeNull();
+        rerender(<SkiDrivingDetails {...props} data={{ ...data, feed, catalog: { ...catalog, approaches: {} } }} />);
+        expect(screen.getByText('Nearby road cameras (1)')).toBeVisible();
+    });
+
     it('labels an approach without live reports or an official road link', () => {
         render(<SkiDrivingDetails area={zao} data={data} units="metric" onApproach={vi.fn()} onFit={vi.fn()} />);
         expect(screen.getByText('No live road reports for this approach.')).toBeVisible();
@@ -135,6 +156,33 @@ describe('driving access details', () => {
         } }} />);
         expect(screen.getByText('Closure', { exact: true })).toBeVisible();
         expect(within(screen.getByText('Planned end')).getByText(/Nov 22/)).toHaveAttribute('datetime', checkedAt);
+    });
+
+    it('offers every camera at a shared marker and loads only the chosen view', () => {
+        const entry = (id: string, view: string, point = camera.point) => ({
+            id, kind: 'camera', label: 'Village Gate', point,
+            camera: { provider: 'drivebc', available: true, entry: {
+                ...camera, id, view, point, image: `https://www.drivebc.ca/images/${id}.jpg?t=42`,
+            } },
+        } as const);
+        const features = [entry('519', 'north'), entry('520', 'south'), entry('521', 'west', [-123, 50])];
+        const props = { features, onSelect: vi.fn(), now, onClose: vi.fn() };
+        const { rerender } = render(<SkiDrivingMapCard feature={features[0]} {...props} />);
+        expect(screen.getByRole('img')).toHaveAttribute('src', camera.image);
+        const choose = screen.getByRole('combobox', { name: 'Camera at this location' });
+        expect(within(choose).getAllByRole('option')).toHaveLength(2);
+        expect(within(choose).getByRole('option', { name: 'Village Gate · Facing north' })).toBeInTheDocument();
+        expect(within(choose).getByRole('option', { name: 'Village Gate · Facing south' })).toBeInTheDocument();
+        choose.focus();
+        fireEvent.change(choose, { target: { value: '520' } });
+        expect(props.onSelect).toHaveBeenCalledWith('520');
+        rerender(<SkiDrivingMapCard feature={features[1]} {...props} />);
+        expect(choose).toHaveFocus();
+        expect(screen.getByRole('img')).toHaveAttribute('src', features[1].camera.entry.image);
+        expect(screen.getByText('BC 99 · Facing south')).toBeVisible();
+        rerender(<SkiDrivingMapCard feature={features[1]} {...props} features={[...features, entry('522', 'north')]} />);
+        expect(within(choose).getByRole('option', { name: 'Village Gate · Facing north · View 1' })).toBeInTheDocument();
+        expect(within(choose).getByRole('option', { name: 'Village Gate · Facing north · View 3' })).toBeInTheDocument();
     });
 
     it('makes an image request only on demand and lets the user retry a failed request', () => {

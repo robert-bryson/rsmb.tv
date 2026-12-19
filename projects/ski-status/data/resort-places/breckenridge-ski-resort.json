@@ -1,0 +1,125 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "breckenridge-ski-resort-0-p1": "https://www.breckenridge.com/-/aemasset/digital-experience-assets-library/destination-resorts/breckenridge/mountain-operations/winter-2026-2027/20261103_BR_winter-trail_map_001.pdf"
+  },
+  "sourceLabels": {
+    "breckenridge-ski-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Breckenridge Station",
+      "kind": "Access",
+      "osm": "way/131175642",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0475635,
+        39.4848025
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Pioneer Crossing",
+      "kind": "Dining",
+      "osm": "way/469585372",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0939819,
+        39.4821991
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "TenMile Station",
+      "kind": "Dining",
+      "osm": "way/174298754",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0593868,
+        39.4632765
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "The Maggie",
+      "kind": "Dining",
+      "osm": "node/7251951109",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0472127,
+        39.4760147
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "The Overlook",
+      "kind": "Dining",
+      "osm": "way/37353754",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0768261,
+        39.4628508
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Crystal Peak Lodge",
+      "kind": "Lodging",
+      "osm": "way/225853062",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0672934,
+        39.4850753
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Grand Lodge on Peak 7",
+      "kind": "Lodging",
+      "osm": "way/225852975",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0679417,
+        39.4864167
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "One Ski Hill Place",
+      "kind": "Lodging",
+      "osm": "way/174394365",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.066517,
+        39.480345
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Horizon Hut",
+      "kind": "Shelters",
+      "osm": "way/469268307",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.0873303,
+        39.492774
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Warming Hut",
+      "kind": "Shelters",
+      "osm": "way/302393038",
+      "sheet": "breckenridge-ski-resort-0-p1",
+      "point": [
+        -106.094,
+        39.4728145
+      ],
+      "precision": "building"
+    }
+  ]
+}

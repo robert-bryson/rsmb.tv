@@ -1,0 +1,81 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "cannon-mountain-0-p1": "https://admin.cannonmt.com/publicFiles/documents/2526_Cannon_TrailMap_Digital.jpg"
+  },
+  "sourceLabels": {
+    "cannon-mountain-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Cafe 4080",
+      "kind": "Dining",
+      "osm": "node/11721540026",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.6983102,
+        44.1582406
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Notchview Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/254037275",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.701033,
+        44.177424
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Peabody Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/254036858",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.7018723,
+        44.177352
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Brookside Learning Center",
+      "kind": "Services",
+      "osm": "way/254037333",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.7023458,
+        44.1776337
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mittersill Performance Center",
+      "kind": "Services",
+      "osm": "way/1263366426",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.7118905,
+        44.1793907
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "New England Ski Museum",
+      "kind": "Services",
+      "osm": "way/253848022",
+      "sheet": "cannon-mountain-0-p1",
+      "point": [
+        -71.6892777,
+        44.1705736
+      ],
+      "precision": "building"
+    }
+  ]
+}

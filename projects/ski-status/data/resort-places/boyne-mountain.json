@@ -1,0 +1,277 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "boyne-mountain-2-p1": "https://cdn.sanity.io/files/ud45da4u/boyne-mountain/3f9f716dc119075c8873b29d9d8236059dd6870b.pdf",
+    "boyne-mountain-0-p1": "https://cdn.sanity.io/files/ud45da4u/boyne-mountain/2e6da7da9636ee2658c93598780e7764f99525f5.pdf",
+    "boyne-mountain-1-p1": "https://cdn.sanity.io/files/ud45da4u/boyne-mountain/4d1e5b7acdac4db93b4465cf4539fbb92586cbe4.pdf"
+  },
+  "sourceLabels": {
+    "boyne-mountain-2-p1": "Undated map · p. 1",
+    "boyne-mountain-0-p1": "Undated map · p. 1",
+    "boyne-mountain-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Apres Ski Pub",
+      "kind": "Dining",
+      "osm": "node/11526062947",
+      "sheet": "boyne-mountain-2-p1",
+      "point": [
+        -84.9308371,
+        45.1640797
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Eagle's Nest",
+      "kind": "Dining",
+      "osm": "way/304550964",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.93789,
+        45.1613251
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Mountain Express Deli & Provisions",
+      "kind": "Dining",
+      "osm": "node/14102585276",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.9317296,
+        45.1642178
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Kitz Cabin",
+      "kind": "Lodges",
+      "osm": "way/1265803467",
+      "sheet": "boyne-mountain-1-p1",
+      "point": [
+        -84.9374682,
+        45.1565691
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Othmar Chalet",
+      "kind": "Lodges",
+      "osm": "way/1450767234",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.9290082,
+        45.1591185
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chalet Edelweiss",
+      "kind": "Lodging",
+      "osm": "way/304550953",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.9332115,
+        45.1631206
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Clock Tower Lodge",
+      "kind": "Lodging",
+      "osm": "node/2625964052",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.9320363,
+        45.1628106
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Avalanche Bay Waterpark Parking",
+      "kind": "Parking",
+      "osm": "way/1217859101",
+      "sheet": "boyne-mountain-2-p1",
+      "outline": [
+        [
+          -84.9278127,
+          45.1658366
+        ],
+        [
+          -84.9274287,
+          45.1655384
+        ],
+        [
+          -84.9283914,
+          45.1649083
+        ],
+        [
+          -84.9284374,
+          45.1649345
+        ],
+        [
+          -84.9284569,
+          45.1649295
+        ],
+        [
+          -84.9284887,
+          45.1649233
+        ],
+        [
+          -84.9285436,
+          45.1649233
+        ],
+        [
+          -84.9285949,
+          45.1649445
+        ],
+        [
+          -84.9294284,
+          45.1655322
+        ],
+        [
+          -84.9293311,
+          45.1655908
+        ],
+        [
+          -84.9293771,
+          45.1656295
+        ],
+        [
+          -84.9290214,
+          45.1658516
+        ],
+        [
+          -84.9289028,
+          45.1658628
+        ],
+        [
+          -84.9278127,
+          45.1658366
+        ]
+      ],
+      "point": [
+        -84.9284413,
+        45.1653855
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Day Parking",
+      "kind": "Parking",
+      "osm": "way/1217859094",
+      "sheet": "boyne-mountain-0-p1",
+      "outline": [
+        [
+          -84.9298454,
+          45.1622466
+        ],
+        [
+          -84.9286603,
+          45.1617758
+        ],
+        [
+          -84.9286725,
+          45.1617457
+        ],
+        [
+          -84.9286643,
+          45.1617199
+        ],
+        [
+          -84.9288381,
+          45.1614791
+        ],
+        [
+          -84.9301198,
+          45.1619951
+        ],
+        [
+          -84.9298454,
+          45.1622466
+        ]
+      ],
+      "point": [
+        -84.9293355,
+        45.1618629
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Premier Parking",
+      "kind": "Parking",
+      "osm": "way/1217859098",
+      "sheet": "boyne-mountain-2-p1",
+      "outline": [
+        [
+          -84.9305053,
+          45.1618708
+        ],
+        [
+          -84.9297197,
+          45.1615147
+        ],
+        [
+          -84.9299931,
+          45.1612388
+        ],
+        [
+          -84.9308397,
+          45.1616301
+        ],
+        [
+          -84.9307391,
+          45.1617196
+        ],
+        [
+          -84.9306964,
+          45.1616989
+        ],
+        [
+          -84.9306669,
+          45.1616996
+        ],
+        [
+          -84.9306456,
+          45.1617139
+        ],
+        [
+          -84.9305053,
+          45.1618708
+        ]
+      ],
+      "point": [
+        -84.9302425,
+        45.1615548
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Helga Haus Learning Center",
+      "kind": "Services",
+      "osm": "way/1446907567",
+      "sheet": "boyne-mountain-2-p1",
+      "point": [
+        -84.9320912,
+        45.165011
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Victor Warming House",
+      "kind": "Shelters",
+      "osm": "way/1444531437",
+      "sheet": "boyne-mountain-0-p1",
+      "point": [
+        -84.9367529,
+        45.1612076
+      ],
+      "precision": "building"
+    }
+  ]
+}

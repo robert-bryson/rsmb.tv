@@ -1,0 +1,93 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.alpecermis.it/ticket/",
+    "parking0": "https://www.alpecermis.it/ticket/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Alpe Cermis Fondovalle gondola",
+      "kind": "Access",
+      "osm": "way/58780468",
+      "sheet": "lodges0",
+      "point": [
+        11.4715753,
+        46.2831699
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alpe Cermis Fondovalle car park",
+      "kind": "Parking",
+      "osm": "way/1190587754",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.4714774,
+          46.284857
+        ],
+        [
+          11.4703513,
+          46.2849278
+        ],
+        [
+          11.4697829,
+          46.2849505
+        ],
+        [
+          11.4691753,
+          46.2849202
+        ],
+        [
+          11.4687663,
+          46.2848708
+        ],
+        [
+          11.4686885,
+          46.2847818
+        ],
+        [
+          11.4686832,
+          46.284628
+        ],
+        [
+          11.4687977,
+          46.2845671
+        ],
+        [
+          11.4696005,
+          46.2846391
+        ],
+        [
+          11.4697674,
+          46.2846003
+        ],
+        [
+          11.4706144,
+          46.2845594
+        ],
+        [
+          11.4714244,
+          46.2844945
+        ],
+        [
+          11.4714774,
+          46.284857
+        ]
+      ],
+      "point": [
+        11.4700721,
+        46.2847225
+      ],
+      "precision": "lot"
+    }
+  ]
+}

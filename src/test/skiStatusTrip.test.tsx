@@ -61,7 +61,7 @@ it('exports the selected day with the correct site, hours and license, without b
 const driving: SkiDriving = { catalog, now, catalogFailed: false, feedStatus: 'unavailable', feed: { providers: {} } };
 const shortlist = {
     ...common, visible: true, driving, results: skiAreas, passSelection: {}, approaches: {},
-    onApproach: vi.fn(), onDate: vi.fn(), onRemove: vi.fn(), onBrowse: vi.fn(), onTable: vi.fn(),
+    onApproach: vi.fn(), onDate: vi.fn(), onRemove: vi.fn(), onBrowse: vi.fn(), onTable: vi.fn(), onRegions: vi.fn(),
     onMountain: vi.fn(), onHover: vi.fn(), weekend: false,
 };
 

@@ -1,0 +1,210 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "afton-alps-0s1-p1": "https://www.aftonalps.com/-/aemasset/sitecore/afton-alps/maps/20220823_AA_BaseAreaMap_001.pdf"
+  },
+  "sourceLabels": {
+    "afton-alps-0s1-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alps Lodge",
+      "kind": "Lodges",
+      "osm": "way/1352621951",
+      "sheet": "afton-alps-0s1-p1",
+      "point": [
+        -92.788062,
+        44.857638
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alpine Lodge",
+      "kind": "Lodges",
+      "osm": "way/1352623360",
+      "sheet": "afton-alps-0s1-p1",
+      "point": [
+        -92.7904472,
+        44.8543576
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Meadows Lodge",
+      "kind": "Lodges",
+      "osm": "way/1352623367",
+      "sheet": "afton-alps-0s1-p1",
+      "point": [
+        -92.7801434,
+        44.8564451
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Highlands Lodge",
+      "kind": "Lodges",
+      "osm": "way/1552071552",
+      "sheet": "afton-alps-0s1-p1",
+      "point": [
+        -92.787549,
+        44.8505637
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alps parking",
+      "kind": "Parking",
+      "osm": "way/543987750",
+      "sheet": "afton-alps-0s1-p1",
+      "outline": [
+        [
+          -92.786929,
+          44.8572658
+        ],
+        [
+          -92.7869387,
+          44.8571616
+        ],
+        [
+          -92.7864291,
+          44.8570171
+        ],
+        [
+          -92.7861179,
+          44.8569221
+        ],
+        [
+          -92.7849914,
+          44.8570782
+        ],
+        [
+          -92.7844523,
+          44.8578841
+        ],
+        [
+          -92.7845836,
+          44.8580325
+        ],
+        [
+          -92.7849646,
+          44.8580555
+        ],
+        [
+          -92.785501,
+          44.85804
+        ],
+        [
+          -92.7868259,
+          44.8577359
+        ],
+        [
+          -92.7868421,
+          44.8572871
+        ],
+        [
+          -92.786929,
+          44.8572658
+        ]
+      ],
+      "point": [
+        -92.7857758,
+        44.8574888
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Meadows parking",
+      "kind": "Parking",
+      "osm": "way/543987741",
+      "sheet": "afton-alps-0s1-p1",
+      "outline": [
+        [
+          -92.7801581,
+          44.8573442
+        ],
+        [
+          -92.7802332,
+          44.8570706
+        ],
+        [
+          -92.778774,
+          44.8566523
+        ],
+        [
+          -92.7785219,
+          44.8567928
+        ],
+        [
+          -92.7783932,
+          44.8570476
+        ],
+        [
+          -92.7785005,
+          44.8571426
+        ],
+        [
+          -92.7800293,
+          44.857618
+        ],
+        [
+          -92.7801581,
+          44.8573442
+        ]
+      ],
+      "point": [
+        -92.7793538,
+        44.8571352
+      ],
+      "precision": "lot"
+    },
+    {
+      "name": "Highlands parking",
+      "kind": "Parking",
+      "osm": "way/543987738",
+      "sheet": "afton-alps-0s1-p1",
+      "outline": [
+        [
+          -92.7891542,
+          44.8508947
+        ],
+        [
+          -92.7892829,
+          44.8502938
+        ],
+        [
+          -92.7886654,
+          44.8502124
+        ],
+        [
+          -92.7881296,
+          44.8501417
+        ],
+        [
+          -92.7879847,
+          44.8504764
+        ],
+        [
+          -92.7879204,
+          44.8507654
+        ],
+        [
+          -92.7882004,
+          44.8507947
+        ],
+        [
+          -92.7891542,
+          44.8508947
+        ]
+      ],
+      "point": [
+        -92.7886051,
+        44.8505182
+      ],
+      "precision": "lot"
+    }
+  ]
+}

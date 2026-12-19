@@ -1,0 +1,105 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://nickelplatenordic.org/find-us/",
+    "parking0": "https://nickelplatenordic.org/find-us/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Nickel Plate Daylodge",
+      "kind": "Lodges",
+      "osm": "way/171556713",
+      "sheet": "lodges0",
+      "point": [
+        -119.953185,
+        49.383668
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Nickel Plate visitor parking",
+      "kind": "Parking",
+      "osm": "way/389342271",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -119.9553137,
+          49.3851989
+        ],
+        [
+          -119.955249,
+          49.3848653
+        ],
+        [
+          -119.9551739,
+          49.384572
+        ],
+        [
+          -119.9554904,
+          49.3845371
+        ],
+        [
+          -119.9558444,
+          49.3844917
+        ],
+        [
+          -119.9557693,
+          49.3842647
+        ],
+        [
+          -119.9562897,
+          49.3841983
+        ],
+        [
+          -119.9563487,
+          49.3844742
+        ],
+        [
+          -119.9561127,
+          49.3848409
+        ],
+        [
+          -119.9560697,
+          49.3849421
+        ],
+        [
+          -119.9560408,
+          49.3850788
+        ],
+        [
+          -119.9559142,
+          49.3852774
+        ],
+        [
+          -119.9557586,
+          49.3855009
+        ],
+        [
+          -119.9554206,
+          49.3855009
+        ],
+        [
+          -119.9553402,
+          49.385431
+        ],
+        [
+          -119.9553137,
+          49.3851989
+        ]
+      ],
+      "point": [
+        -119.955677,
+        49.3848496
+      ],
+      "precision": "lot"
+    }
+  ]
+}

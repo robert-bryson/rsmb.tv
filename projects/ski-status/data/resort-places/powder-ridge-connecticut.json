@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "powder-ridge-connecticut-new104-p1": "https://powderridgepark.com/wp-content/uploads/sites/7/2026/02/pr-winter-map-20260220a.webp"
+  },
+  "sourceLabels": {
+    "powder-ridge-connecticut-new104-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Fire at the Ridge",
+      "kind": "Dining",
+      "osm": "way/475394942",
+      "sheet": "powder-ridge-connecticut-new104-p1",
+      "point": [
+        -72.73646,
+        41.50168
+      ],
+      "precision": "building"
+    }
+  ]
+}

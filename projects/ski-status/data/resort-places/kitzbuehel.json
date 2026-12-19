@@ -1,0 +1,182 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kitzbuehel-0-p2": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf#page=2",
+    "kitzbuehel-0-p1": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf#page=1"
+  },
+  "sourceLabels": {
+    "kitzbuehel-0-p2": "2026/27 map · p. 2",
+    "kitzbuehel-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bergschenke Krin",
+      "kind": "Dining",
+      "osm": "node/4691936886",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3291754,
+        47.4282778
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "BichlAlm",
+      "kind": "Dining",
+      "osm": "way/142766426",
+      "sheet": "kitzbuehel-0-p1",
+      "point": [
+        12.4512946,
+        47.4405481
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Gasthaus z'Röhrmoos",
+      "kind": "Dining",
+      "osm": "node/4719354872",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.324624,
+        47.4386649
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Gauxerstadl",
+      "kind": "Dining",
+      "osm": "way/108331476",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3176815,
+        47.4049945
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hochbrunn",
+      "kind": "Dining",
+      "osm": "way/205502780",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3580029,
+        47.40557
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hocheckhütte",
+      "kind": "Dining",
+      "osm": "way/228963415",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3724752,
+        47.4275389
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Hochkitzbühel bei Tomschy",
+      "kind": "Dining",
+      "osm": "node/967973340",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3723597,
+        47.4266237
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Hornköpflhütte",
+      "kind": "Dining",
+      "osm": "way/207157148",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.4340005,
+        47.4668924
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Kitzalm",
+      "kind": "Dining",
+      "osm": "way/205594429",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3161952,
+        47.4163722
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Schi-Alm",
+      "kind": "Dining",
+      "osm": "node/4670131497",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3325174,
+        47.4356026
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Seidlalm",
+      "kind": "Dining",
+      "osm": "way/228971075",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3722788,
+        47.4378764
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Staudachstub'n",
+      "kind": "Dining",
+      "osm": "node/1938478192",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3360876,
+        47.4430547
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "s'Ochsal",
+      "kind": "Dining",
+      "osm": "node/5416366079",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3434227,
+        47.4185141
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Rasmushof",
+      "kind": "Lodging",
+      "osm": "way/226299091",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.3854336,
+        47.4448311
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Adlerhütte",
+      "kind": "Shelters",
+      "osm": "node/662483755",
+      "sheet": "kitzbuehel-0-p2",
+      "point": [
+        12.4083886,
+        47.4621236
+      ],
+      "precision": "point"
+    }
+  ]
+}

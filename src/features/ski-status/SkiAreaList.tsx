@@ -2,16 +2,16 @@ import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'rea
 import { columnLabel, columns, type BrowseConditions, matchesSkiPass, passFilterOptions, selectedSkiPasses,
     type SkiPassSelection, type SkiSort, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
-import { formatSkiDisplayStat, skiResultStatusGroup, tripForecastSummary } from './conditionEvidence';
+import { formatSkiDisplayStat, skiResultStatusGroup } from './conditionEvidence';
 import type { ResortReport, ResortStatus } from './conditions';
-import { markerModes, passAccessAppearance, type MarkerMode } from './mapAppearance';
+import { markerFacts } from './markerFacts';
+import type { MarkerMode } from './mapAppearance';
 import { skiResortIconCandidates } from './resortDetailsData';
 import { SkiAssetIcon } from './SkiAssetIcon';
 import { SkiIconButton } from './SkiIcon';
 import { SkiLocation } from './SkiLocation';
 import { SkiPassIcon } from './SkiPassIcon';
 import { SkiStatusLabel } from './SkiStatusLabel';
-import { localSkiDate } from './localSkiDate';
 import type { SkiArchive } from './useSkiArchive';
 
 const pageSize = 40;
@@ -56,7 +56,6 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
     const markerIndex = revealHighlight ? areas.findIndex(area => area.id === highlightedId) : -1;
     if (markerIndex >= visibleCount) setVisibleCount((Math.floor(markerIndex / pageSize) + 1) * pageSize);
     const sortField = visibleSortFields.has(sort.key) ? undefined : sortOptions.find(({ key }) => key === sort.key);
-    const mapMetric = colors === 'default' || colors === 'operatingStatus' || colors === 'pass' || colors === 'dailySnow' || colors === sort.key ? undefined : colors;
     const appliedPasses = selectedSkiPasses(passSelection);
     const sortAction = sort.direction === 'asc' ? 'Sort descending' : 'Sort ascending';
 
@@ -90,7 +89,7 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                     const group = groupByStatus && skiResultStatusGroup(status);
                     const previous = index > 0 && skiResultStatusGroup(statuses.get(areas[index - 1].id) ?? 'unknown');
                     const report = conditions.reports.get(area.id);
-                    const forecastDate = tripDate ?? (colors === 'dailySnow' && area.location.timeZone && localSkiDate(conditions.now, area.location.timeZone));
+                    const { metric, pass, forecast, productAccess, hideDaily } = markerFacts(area, colors, units, conditions, passSelection);
                     const selection = selectedId === area.id;
                     const highlighted = highlightedId === area.id;
                     const counts = tripDate || status === 'unknown' ? [] : [
@@ -99,11 +98,11 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                     ].filter(count => count !== undefined);
                     const matchingPasses = appliedPasses.length > 1
                         ? appliedPasses.filter(pass => matchesSkiPass(area, pass, passSelection?.product)) : [];
-                    const access = colors === 'pass' && !matchingPasses.length ? passAccessAppearance(area, passSelection) : undefined;
+                    const access = !matchingPasses.length && pass;
                     const { urls } = skiResortIconCandidates(area.id, archive?.get(area.id));
                     const metaId = `ski-result-${area.id}`;
                     const sortId = `${metaId}-sort`;
-                    const officialConditions = officialArea === area.id ? area.reportUrl : undefined;
+                    const officialConditions = officialArea === area.id || status === 'unknown' ? area.reportUrl : undefined;
                     return <Fragment key={area.id}>
                         {group && group !== previous && <li className="ski-result-group"><h3>{group}</h3></li>}
                         <li className="ski-result" data-selected={selection || undefined} data-highlighted={highlighted || undefined}
@@ -128,12 +127,13 @@ export function SkiAreaList({ areas, selectedId, statuses, conditions, colors, a
                                         </span>)}
                                     </span>}
                                 </span>
-                                {forecastDate && <span>{tripForecastSummary(area, forecastDate, units, conditions)}</span>}
-                                <SkiStatusLabel hideDaily={!!tripDate && sort.key !== 'operatingStatus'} area={area} status={status} report={report} now={conditions.now} />
+                                {forecast && <span>{forecast}</span>}
+                                {productAccess && <span>{productAccess}</span>}
+                                <SkiStatusLabel hideDaily={hideDaily && sort.key !== 'operatingStatus'} area={area} status={status} report={report} now={conditions.now} />
                                 {counts.length > 0 && <span className="flex flex-wrap gap-x-2">{counts.map(count => <span key={count}>{count}</span>)}</span>}
-                                {mapMetric && <span>{markerModes[mapMetric]} · {formatSkiDisplayStat(area, mapMetric, units, conditions) ?? 'Unknown'}</span>}
+                                {metric && colors !== sort.key && <span>{metric.label} · {metric.value}</span>}
                                 {access && <span className="flex items-center gap-1.5">
-                                    {access.family && <SkiPassIcon family={access.family} />}{access.label}{access.multiple && ' + other passes'}</span>}
+                                    {access.family && <SkiPassIcon family={access.family} />}{access.label}</span>}
                             </div>
                             {sortField && <dl id={sortId} className="ski-result-sort-stat">
                                 <dt>{columnLabel(sortField.key, sortField.label, tripDate)}</dt>

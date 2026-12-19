@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "greek-peak-mountain-resort-0-p1": "https://www.greekpeak.net/wp-content/uploads/2026/10/GPwintertrailmap26-27_full.png"
+  },
+  "sourceLabels": {
+    "greek-peak-mountain-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Hope Lake Lodge",
+      "kind": "Lodging",
+      "osm": "node/2622348480",
+      "sheet": "greek-peak-mountain-resort-0-p1",
+      "point": [
+        -76.1475886,
+        42.5123169
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Adventure Center",
+      "kind": "Services",
+      "osm": "node/4602169517",
+      "sheet": "greek-peak-mountain-resort-0-p1",
+      "point": [
+        -76.1514428,
+        42.5095712
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Cascades Indoor Waterpark",
+      "kind": "Services",
+      "osm": "way/835826129",
+      "sheet": "greek-peak-mountain-resort-0-p1",
+      "point": [
+        -76.1472239,
+        42.5131101
+      ],
+      "precision": "building"
+    }
+  ]
+}

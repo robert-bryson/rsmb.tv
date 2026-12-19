@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lutsen-mountains-0-p1": "https://www.lutsen.com/sites/default/files/2025-11/LUTSEN%20UE-02.9%2009292025forWEBkey.pdf"
+  },
+  "sourceLabels": {
+    "lutsen-mountains-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Charlie's Alpine Bistro",
+      "kind": "Dining",
+      "osm": "node/13650545406",
+      "sheet": "lutsen-mountains-0-p1",
+      "point": [
+        -90.7148166,
+        47.6640755
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Eagle Ridge Resort",
+      "kind": "Lodging",
+      "osm": "way/1489234718",
+      "sheet": "lutsen-mountains-0-p1",
+      "point": [
+        -90.7144274,
+        47.6621298
+      ],
+      "precision": "site"
+    },
+    {
+      "name": "Eagle Ridge Registration",
+      "kind": "Services",
+      "osm": "way/143938362",
+      "sheet": "lutsen-mountains-0-p1",
+      "point": [
+        -90.7138666,
+        47.6639165
+      ],
+      "precision": "building"
+    }
+  ]
+}

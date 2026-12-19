@@ -11,8 +11,7 @@ export type MountainConditions = Pick<SkiConditions, 'reports' | 'now' | 'report
 // Both a close zoom and an explicit mountain view need the same paths.
 // Keep the last network for a zoom back in. A late reply must never move
 // symbols or apply a report to the next resort under the camera.
-export function useMountainView(area: SkiArea | undefined, conditions: MountainConditions,
-    { detail, planning }: { detail: boolean; planning: boolean }) {
+export function useMountainGeometry(area?: SkiArea) {
     const id = area && areaTerrainGroups(area.id).length ? area.id : undefined;
     const [loaded, setLoaded] = useState<{ id: string; data: MountainNetwork | null }>();
     // Keep successful downloads. A failed preview can recover on reentry.
@@ -31,6 +30,12 @@ export function useMountainView(area: SkiArea | undefined, conditions: MountainC
 
     const view = useMemo(() => area && (!id || network !== undefined)
         ? mountainView(area, network ?? undefined) : undefined, [area, id, network]);
+    return { view, networkFailed: network === null, retryNetwork: () => setLoaded(undefined) };
+}
+
+export function useMountainView(area: SkiArea | undefined, conditions: MountainConditions,
+    { detail, planning }: { detail: boolean; planning: boolean }) {
+    const { view, networkFailed, retryNetwork } = useMountainGeometry(area);
     const { reports, now, reportsLoading, feed } = conditions;
     const operations = useMemo(() => view && mountainOperations(view, { reports, now }, planning), [view, reports, now, planning]);
     // The overview omits trail records, but includes every reporting area.
@@ -48,5 +53,5 @@ export function useMountainView(area: SkiArea | undefined, conditions: MountainC
         if (closures.length) return closures.some(item => item?.age) ? 'Last reported closed' : 'Closed';
     }, [detail, operations, view]);
 
-    return { view, operations, activePaths, closureLabel, networkFailed: network === null, retryNetwork: () => setLoaded(undefined) };
+    return { view, operations, activePaths, closureLabel, networkFailed, retryNetwork };
 }

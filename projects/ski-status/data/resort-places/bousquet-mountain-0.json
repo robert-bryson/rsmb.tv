@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://bousquetmountain.com/know-before-you-go/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bousquet Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/1237409026",
+      "sheet": "lodges0",
+      "point": [
+        -73.277058,
+        42.419133
+      ],
+      "precision": "building"
+    }
+  ]
+}

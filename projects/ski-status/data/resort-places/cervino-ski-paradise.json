@@ -1,0 +1,325 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "cervino-ski-paradise-access18-p1": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=1",
+    "cervino-ski-paradise-access18-p2": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=2"
+  },
+  "sourceLabels": {
+    "cervino-ski-paradise-access18-p1": "Undated map · p. 1",
+    "cervino-ski-paradise-access18-p2": "Undated map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Al Solito Posto",
+      "kind": "Dining",
+      "osm": "node/10709294814",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299033,
+        45.9352277
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Au Chamois",
+      "kind": "Dining",
+      "osm": "node/13091832501",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6304579,
+        45.9368637
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Baita Cretaz",
+      "kind": "Dining",
+      "osm": "node/1778184935",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6324277,
+        45.9396565
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Birdy Bakery",
+      "kind": "Dining",
+      "osm": "node/4695877626",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6290869,
+        45.9334026
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Foyer des Guides",
+      "kind": "Dining",
+      "osm": "node/13345585731",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6345646,
+        45.8850345
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Giuggi's Bistrot",
+      "kind": "Dining",
+      "osm": "node/13091818992",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299713,
+        45.9365282
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Jour et Nuit",
+      "kind": "Dining",
+      "osm": "node/6679530328",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299079,
+        45.9363224
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "La Grotta",
+      "kind": "Dining",
+      "osm": "node/2681280865",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6305499,
+        45.9374438
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "La Luge",
+      "kind": "Dining",
+      "osm": "node/2427764031",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6138377,
+        45.907371
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Bistrot de l'Abbe",
+      "kind": "Dining",
+      "osm": "node/9789746378",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6312733,
+        45.9346017
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Blason",
+      "kind": "Dining",
+      "osm": "node/13091818990",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.629747,
+        45.9356365
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Le Moulin",
+      "kind": "Dining",
+      "osm": "node/12098744685",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6238705,
+        45.8879062
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Les Skieurs d'Antan",
+      "kind": "Dining",
+      "osm": "way/166491255",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6379464,
+        45.9351594
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Lo Yeti",
+      "kind": "Dining",
+      "osm": "node/13091832504",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.630575,
+        45.9363904
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Ymeletrob",
+      "kind": "Dining",
+      "osm": "node/13086906623",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6295369,
+        45.9371291
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Art Hotel Grivola",
+      "kind": "Lodging",
+      "osm": "node/5365479125",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6295708,
+        45.9368492
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Aux Pieds du Roi",
+      "kind": "Lodging",
+      "osm": "way/166438442",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6290147,
+        45.9383465
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Bucaneve",
+      "kind": "Lodging",
+      "osm": "node/13091818997",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6288953,
+        45.9372703
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Chalet Francois",
+      "kind": "Lodging",
+      "osm": "way/166437920",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6315543,
+        45.9346541
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Chateau des Dames",
+      "kind": "Lodging",
+      "osm": "way/166491263",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6313887,
+        45.9350349
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Da Compagnoni",
+      "kind": "Lodging",
+      "osm": "way/166491276",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.630377,
+        45.9353666
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Excelsior Planet",
+      "kind": "Lodging",
+      "osm": "way/348025118",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6298283,
+        45.9373663
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Jumeaux",
+      "kind": "Lodging",
+      "osm": "node/5365479127",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6291435,
+        45.9373152
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Les Neiges d'Antan",
+      "kind": "Lodging",
+      "osm": "way/610259510",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6177819,
+        45.9060637
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Residence Cervino 2",
+      "kind": "Lodging",
+      "osm": "way/168112525",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6331326,
+        45.8847406
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Samovar Guest House",
+      "kind": "Lodging",
+      "osm": "node/5365479124",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6305363,
+        45.9350354
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Serenella",
+      "kind": "Lodging",
+      "osm": "node/13086906611",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299556,
+        45.9354572
+      ],
+      "precision": "point"
+    },
+    {
+      "name": "Antico Forno Flamini",
+      "kind": "Services",
+      "osm": "node/13322090505",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6159608,
+        45.9084652
+      ],
+      "precision": "point"
+    }
+  ]
+}

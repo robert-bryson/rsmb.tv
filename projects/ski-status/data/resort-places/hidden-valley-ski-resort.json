@@ -1,0 +1,112 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "hidden-valley-ski-resort-0-p1": "https://www.hiddenvalleyski.com/-/aemasset/sitecore/hidden-valley/maps/winter-2025-2026/20251121_HI_winter-trail_map_001.pdf#page=1",
+    "hidden-valley-ski-resort-new105-p1": "https://www.hiddenvalleyski.com/-/aemasset/sitecore/hidden-valley/maps/20220107_HI_baseareamap_001.pdf"
+  },
+  "sourceLabels": {
+    "hidden-valley-ski-resort-0-p1": "2025/26 map · p. 1",
+    "hidden-valley-ski-resort-new105-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Lodge",
+      "kind": "Lodges",
+      "precision": "building",
+      "point": [
+        -90.6507517,
+        38.5358693
+      ],
+      "osm": "way/442464622",
+      "sheet": "hidden-valley-ski-resort-0-p1",
+      "services": [
+        "Guest services"
+      ],
+      "tenantSheets": {
+        "Guest services": "hidden-valley-ski-resort-new105-p1",
+        "Main Lodge dining": "hidden-valley-ski-resort-new105-p1"
+      },
+      "food": [
+        "Main Lodge dining"
+      ]
+    },
+    {
+      "name": "Rental Building",
+      "kind": "Services",
+      "precision": "building",
+      "point": [
+        -90.650778,
+        38.5354092
+      ],
+      "osm": "way/442464620",
+      "sheet": "hidden-valley-ski-resort-new105-p1"
+    },
+    {
+      "name": "Tubing Park Lodge",
+      "kind": "Lodges",
+      "precision": "building",
+      "point": [
+        -90.6509221,
+        38.5349452
+      ],
+      "osm": "way/442464621",
+      "sheet": "hidden-valley-ski-resort-0-p1",
+      "services": [
+        "Tubing tickets"
+      ],
+      "tenantSheets": {
+        "Tubing tickets": "hidden-valley-ski-resort-new105-p1"
+      }
+    },
+    {
+      "name": "Main Lodge parking",
+      "kind": "Parking",
+      "outline": [
+        [
+          -90.6502077,
+          38.5356221
+        ],
+        [
+          -90.6502479,
+          38.5359431
+        ],
+        [
+          -90.6500387,
+          38.5362956
+        ],
+        [
+          -90.6493923,
+          38.535983
+        ],
+        [
+          -90.6495398,
+          38.5355109
+        ],
+        [
+          -90.6498858,
+          38.5354396
+        ],
+        [
+          -90.6502077,
+          38.5356221
+        ]
+      ],
+      "precision": "lot",
+      "point": [
+        -90.6498334,
+        38.5358676
+      ],
+      "osm": "way/442464617",
+      "sheet": "hidden-valley-ski-resort-new105-p1"
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.6533619,38.5333878,-90.6481941,38.5374302/900x900.jpg?collection=naip&item=mo_m_3809027_SE_15_30_20240702&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2024-07-02"
+  },
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

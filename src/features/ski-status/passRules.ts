@@ -122,6 +122,10 @@ export function matchesPassProduct(status: keyof typeof accessLabels) {
     return status === 'included' || status === 'discount' || status === 'home-area-required' || status === 'lodging-required';
 }
 
+export function hasPassFamily(area: SkiArea, product: PassProduct) {
+    return area.passes.some(item => item.family === product.family);
+}
+
 export function evaluatePass(product: PassProduct, area: SkiArea, now: number, skiDate?: string, homeAreaId?: string): {
     date?: string; status: keyof typeof accessLabels; rule?: PassRule; totalDays?: number;
 } {

@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "val-di-fassa-carezza-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  "sourceLabels": {
+    "val-di-fassa-carezza-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Canazei–Pecol gondola",
+      "kind": "Access",
+      "osm": "way/59275431",
+      "sheet": "val-di-fassa-carezza-0-p1",
+      "point": [
+        11.7747887,
+        46.4743643
+      ],
+      "precision": "building"
+    }
+  ]
+}

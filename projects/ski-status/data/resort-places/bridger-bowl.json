@@ -1,0 +1,72 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bridger-bowl-0-p1": "https://cdn.sanity.io/files/fkchcud5/production/c8582cb8317a3c79e9ec406158b7a325865cd9fc.pdf",
+    "bridger-bowl-1-p1": "https://cdn.sanity.io/files/fkchcud5/production/4ebf056ba215b922b2ff7b79feca6ca9a3d93260.pdf"
+  },
+  "sourceLabels": {
+    "bridger-bowl-0-p1": "2025/26 map · p. 1",
+    "bridger-bowl-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Deer Park Chalet",
+      "kind": "Dining",
+      "osm": "way/97510393",
+      "sheet": "bridger-bowl-0-p1",
+      "point": [
+        -110.9115961,
+        45.8162682
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Jim Bridger Lodge",
+      "kind": "Lodges",
+      "osm": "way/97510391",
+      "sheet": "bridger-bowl-1-p1",
+      "point": [
+        -110.89759,
+        45.817621
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Saddle Peak Lodge",
+      "kind": "Lodges",
+      "osm": "way/97510394",
+      "sheet": "bridger-bowl-1-p1",
+      "point": [
+        -110.896616,
+        45.8173233
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Alpine Cabin",
+      "kind": "Shelters",
+      "osm": "way/835837712",
+      "sheet": "bridger-bowl-0-p1",
+      "point": [
+        -110.9105721,
+        45.8259919
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Snowflake Hut",
+      "kind": "Shelters",
+      "osm": "way/1307619766",
+      "sheet": "bridger-bowl-1-p1",
+      "point": [
+        -110.8950155,
+        45.8157751
+      ],
+      "precision": "building"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "revelstoke-0-p1": "https://www.revelstokemountainresort.com/site/assets/files/2840/27-map_2.pdf",
+    "revelstoke-1-p1": "https://www.revelstokemountainresort.com/site/assets/files/19486/village_map_-_60x48_-_print.pdf"
+  },
+  "sourceLabels": {
+    "revelstoke-0-p1": "2026/27 map · p. 1",
+    "revelstoke-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mackenzie Outpost",
+      "kind": "Dining",
+      "osm": "way/172816196",
+      "sheet": "revelstoke-0-p1",
+      "point": [
+        -118.1269826,
+        50.969134
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Revelation Lodge",
+      "kind": "Lodges",
+      "osm": "way/172813803",
+      "sheet": "revelstoke-0-p1",
+      "point": [
+        -118.1505295,
+        50.9545767
+      ],
+      "precision": "building"
+    },
+    {
+      "name": "Sutton Place Hotel Revelstoke Mountain Resort",
+      "kind": "Lodging",
+      "osm": "node/9212456110",
+      "sheet": "revelstoke-1-p1",
+      "point": [
+        -118.1642354,
+        50.9582747
+      ],
+      "precision": "point"
+    }
+  ]
+}

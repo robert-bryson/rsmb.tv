@@ -1,0 +1,26 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.spieljochbahn.at/service/kontakt-anreise/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Spieljochbahn valley station",
+      "kind": "Access",
+      "osm": "way/497674747",
+      "sheet": "lodges0",
+      "point": [
+        11.8431077,
+        47.3389412
+      ],
+      "precision": "building"
+    }
+  ]
+}
