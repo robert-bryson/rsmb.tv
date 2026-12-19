@@ -16,6 +16,7 @@ vi.mock('../features/ski-status/conditions-feed', () => ({ loadConditionsFeed: v
 
 afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
     localStorage.removeItem('ski-status-excluded-locations');
     localStorage.removeItem('ski-status-units');
 });
@@ -29,6 +30,11 @@ function openFilters() {
     Object.defineProperty(dialog, 'showModal', { value: () => { dialog.open = true; } });
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
     return within(dialog);
+}
+
+async function selectedResorts() {
+    // The first comparison loads SkiShortlist and its dependencies on demand.
+    return within(await screen.findByRole('region', { name: 'Selected resorts' }, { timeout: 5_000 }));
 }
 
 it('compares local weekend forecasts separately from reports and restores Ski today', async () => {
@@ -54,7 +60,7 @@ it('compares local weekend forecasts separately from reports and restores Ski to
     render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&status=today&shortlist=winter-park-resort,copper-mountain&product=ikon-base']}>
         <SkiStatus /><CurrentSearch />
     </MemoryRouter>);
-    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    const list = await selectedResorts();
     expect(await list.findByText('Open today')).toBeVisible();
     expect(list.getByText('3 / 8')).toBeVisible();
     expect(list.getByText(/Current service is unverified/)).toBeVisible();
@@ -86,7 +92,7 @@ it('opens the full table after removing the last pin and restores focus when ret
     render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&shortlist=alta&q=alta']}>
         <SkiStatus />
     </MemoryRouter>);
-    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    const list = await selectedResorts();
     fireEvent.click(list.getByRole('button', { name: 'Remove Alta Ski Area from comparison' }));
     fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
     const table = within(await screen.findByRole('region', { name: 'Compare ski areas' }));
@@ -104,7 +110,7 @@ it('deduplicates a shared shortlist and limits it to three known resorts', async
     render(<MemoryRouter initialEntries={['/projects/ski-status/map?view=shortlist&shortlist=alta,missing,alta,snowbird,heavenly,stevens-pass']}>
         <SkiStatus />
     </MemoryRouter>);
-    const list = within(await screen.findByRole('region', { name: 'Selected resorts' }));
+    const list = await selectedResorts();
     expect(list.getByText('3/3')).toBeVisible();
     expect(list.queryByText('Stevens Pass')).toBeNull();
 });
@@ -179,6 +185,8 @@ it.each([
     { view: 'map', expected: 'Results' },
     { view: 'table', expected: 'Compare' },
 ])('shows the filtered matches from $view on a narrow screen', async ({ view, expected }) => {
+    // jsdom's default viewport matches the 64rem desktop breakpoint.
+    vi.stubGlobal('matchMedia', (media: string) => Object.assign(new EventTarget(), { media, matches: false }));
     render(<MemoryRouter initialEntries={[`/projects/ski-status/map?view=${view}&status=all&q=whaleback`]}>
         <SkiStatus />
     </MemoryRouter>);

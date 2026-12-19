@@ -277,7 +277,7 @@ describe('dependency installation contracts', () => {
         const manifest = JSON.parse(readRepoFile('package.json'));
         expect(manifest.dependencies.react).toBe(manifest.dependencies['react-dom']);
         expect(manifest.devDependencies.vitest).toBe(manifest.devDependencies['@vitest/coverage-v8']);
-        expect(manifest.overrides).not.toHaveProperty('react-router');
+        expect(manifest.overrides ?? {}).not.toHaveProperty('react-router');
         expect(manifest.devDependencies.typescript).toMatch(/^~6\.0\.\d+$/);
     });
 

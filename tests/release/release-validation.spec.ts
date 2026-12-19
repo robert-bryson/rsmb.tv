@@ -92,7 +92,7 @@ if (location.pathname === '/projects/flights/map') {
     const map = document.querySelector('[data-map-state]');
     map.innerHTML = '<button type="button">Zoom in</button><button type="button">Layers</button>'
         + '<dialog aria-label="Map layers"><label><input type="checkbox">Ski terrain</label><button type="button" aria-label="Close">×</button></dialog>'
-        + '<canvas class="maplibregl-canvas" width="680" height="400"></canvas><output></output>';
+        + '<canvas class="maplibregl-canvas" width="680" height="400"></canvas><div class="ski-preview"><output></output></div>';
     let zoomClicks = 0;
     let terrainLoaded = false;
     map.querySelector('button').onclick = () => zoomClicks++;
@@ -109,6 +109,9 @@ if (location.pathname === '/projects/flights/map') {
     };
     const canvas = map.querySelector('canvas');
     const tooltip = map.querySelector('output');
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') tooltip.textContent = '';
+    });
     canvas.onmousemove = event => {
         if (!terrainLoaded || zoomClicks !== 4) return;
         if (event.offsetX < canvas.width / 2) tooltip.textContent = 'Heavenly Gondola · gondola';

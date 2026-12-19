@@ -19,8 +19,20 @@ export class ResilientFullscreenControl extends FullscreenControl {
     override onAdd(map: Map) {
         const container = super.onAdd(map);
         this.button = container.querySelector('button');
+        if (this.active) map.cooperativeGestures.disable();
         this.updateButton();
         return container;
+    }
+
+    override onRemove() {
+        this.button = null;
+        super.onRemove();
+    }
+
+    override _exitFullscreen() {
+        // MapLibre 6.23 exits during onRemove. Renderer replacement keeps the
+        // fullscreen target mounted, so only exit from an attached button.
+        if (this.button) super._exitFullscreen();
     }
 }
 

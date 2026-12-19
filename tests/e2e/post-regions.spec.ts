@@ -83,15 +83,16 @@ test('post filter review regressions: the scrollbar and scroll area retain focus
     const panel = page.getByRole('region', { name: 'Post filters' });
     await panel.evaluate(node => { node.style.scrollbarGutter = 'stable'; });
     await panel.getByRole('link').first().focus();
-    // WPE WebKit uses overlay scrollbars; Chromium exposes a native gutter.
-    if (browserName === 'chromium') {
+    // WPE WebKit and Chromium on macOS can use overlay scrollbars.
+    if (browserName === 'chromium' && process.platform !== 'darwin') {
         await expect.poll(() => panel.evaluate(node => (node as HTMLElement).offsetWidth - node.clientWidth)).toBeGreaterThan(2);
     }
     const bounds = (await panel.boundingBox())!;
     await page.mouse.click(bounds.x + bounds.width - 7, bounds.y + bounds.height - 25);
     await expect(panel).toBeVisible();
     await expect(panel).toBeFocused();
-    await page.keyboard.press('Tab');
+    // macOS WebKit includes links in the focus order with Option+Tab.
+    await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
     await expect(panel.getByRole('link').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();

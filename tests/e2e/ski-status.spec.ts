@@ -1467,7 +1467,7 @@ test('shows batch visitor records in resort details on a narrow screen', async (
     await expect(parking).toContainText('A valid Parks Canada pass is required.');
 
     await visitor.getByText('Webcams', { exact: true }).click();
-    await expect(visitor.getByRole('link', { name: 'Village from Wardens Cabin' })).toHaveAttribute('href', 'https://www.skibanff.com/webcams');
+    await expect(visitor.getByRole('link', { name: 'Village from Wardens Cabin' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=fiQYxVCs_1I');
     await expect(visitor.getByRole('link', { name: 'Aurora Cam', exact: true })).toHaveAttribute('href', 'https://cameras.skibanff.com/dynamic/10m');
     await expect(visitor.locator('iframe, video, img')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -1479,7 +1479,7 @@ test('shows batch visitor records in resort details on a narrow screen', async (
     const patsPeak = resort(page, 'Pats Peak').getByRole('region', { name: 'Visitor information', exact: true });
     await patsPeak.getByText('Webcams', { exact: true }).click();
     await expect(patsPeak.getByRole('link', { name: 'Pats Peak Live', exact: true }))
-        .toHaveAttribute('href', 'https://www.youtube.com/watch?v=KFjl8wPJvyg');
+        .toHaveAttribute('href', 'https://www.youtube.com/watch?v=1sZh5sKGcJg');
 });
 
 test('uses NAS icon previews in results and details and opens archived trail maps', async ({ page }) => {

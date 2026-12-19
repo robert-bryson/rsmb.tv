@@ -299,15 +299,24 @@ for (const [width, renderer] of [[390, 'webgl'], [1280, 'webgl'], [1280, 'svg']]
         await page.goto('/projects/tornado-tracks/map?start=2025&end=2025&mode=trends&state=KS&track=test-track');
         await expect(page.getByRole('heading', { name: 'Test County, KS', exact: true })).toBeVisible();
         const stateSelector = page.getByRole('combobox', { name: 'State', exact: true });
-        await stateSelector.focus();
-        await stateSelector.press('Home');
-        await expect(stateSelector).toHaveValue('');
-        await expect.poll(() => new URL(page.url()).searchParams.get('state')).toBeNull();
-        await stateSelector.press('ArrowDown');
-        await stateSelector.press('Enter');
-        await expect(page).toHaveURL(/state=AL/);
-        expect(new URL(page.url()).searchParams.get('track')).toBeNull();
-        expect(new URL(page.url()).searchParams.get('mode')).toBe('trends');
+        const changeStateByKeyboard = async () => {
+            await stateSelector.focus();
+            // macOS native popups handle Home and arrows outside the browser.
+            // Type ahead to All states and then Alabama on that platform.
+            const mac = process.platform === 'darwin';
+            await stateSelector.press(mac ? 'a' : 'Home');
+            await expect(stateSelector).toHaveValue('');
+            await expect.poll(() => new URL(page.url()).searchParams.get('state')).toBeNull();
+            if (mac) await stateSelector.pressSequentially('la');
+            else {
+                await stateSelector.press('ArrowDown');
+                await stateSelector.press('Enter');
+            }
+            await expect(page).toHaveURL(/state=AL/);
+            expect(new URL(page.url()).searchParams.get('track')).toBeNull();
+            expect(new URL(page.url()).searchParams.get('mode')).toBe('trends');
+        };
+        await changeStateByKeyboard();
         await stateSelector.selectOption('KS');
         await expect(page.getByText('A · Annual count vs selection')).toBeVisible();
         await expect(page.getByText('Loading tornado tracks...', { exact: true })).toHaveCount(0);
@@ -322,15 +331,7 @@ for (const [width, renderer] of [[390, 'webgl'], [1280, 'webgl'], [1280, 'svg']]
         await page.getByText('View annual track data', { exact: true }).click();
         const annualData = page.getByRole('table', { name: 'Annual track data', exact: true });
         await expect(annualData.getByRole('row', { name: '2023 7 7 0 0.0 No', exact: true })).toBeVisible();
-        await stateSelector.focus();
-        await stateSelector.press('Home');
-        await expect(stateSelector).toHaveValue('');
-        await expect.poll(() => new URL(page.url()).searchParams.get('state')).toBeNull();
-        await stateSelector.press('ArrowDown');
-        await stateSelector.press('Enter');
-        await expect(page).toHaveURL(/state=AL/);
-        expect(new URL(page.url()).searchParams.get('track')).toBeNull();
-        expect(new URL(page.url()).searchParams.get('mode')).toBe('trends');
+        await changeStateByKeyboard();
         await expect(page.getByText('No tracks match the selected years, state, region, and EF filters.', { exact: true })).toBeVisible();
         await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
         await expect(page.locator('#tornado-summary-panel h2')).toHaveText('11 tracks');

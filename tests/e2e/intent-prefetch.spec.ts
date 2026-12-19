@@ -63,56 +63,62 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
+async function expectSharedPreload(page: Page, path: string, imageURL: RegExp, selector: string) {
+    const requests: string[] = [];
+    page.on('request', request => {
+        if (imageURL.test(request.url())) requests.push(request.url());
+    });
+    let releaseScript!: () => void;
+    let releaseImage!: () => void;
+    const script = new Promise<void>(resolve => { releaseScript = resolve; });
+    const response = new Promise<void>(resolve => { releaseImage = resolve; });
+    await page.route(/\/assets\/index-[^/]+\.js$/, async route => {
+        await script;
+        await route.continue();
+    });
+    // Routing disables the browser cache. Keep the preload in flight until the
+    // app mounts its image so the test measures sharing without a cache hit.
+    await page.route(imageURL, async route => {
+        await response;
+        await route.fallback();
+    });
+    try {
+        const early = page.waitForRequest(imageURL);
+        await page.goto(path, { waitUntil: 'commit' });
+        const selected = (await early).url();
+        await expect(page.locator('#root img')).toHaveCount(0);
+        releaseScript();
+        const image = page.locator(selector).first();
+        await image.waitFor({ state: 'attached' });
+        releaseImage();
+        await expect.poll(() => image.evaluate(element => {
+            const img = element as HTMLImageElement;
+            return img.complete && img.naturalWidth > 0 ? img.currentSrc : '';
+        })).toBe(selected);
+        expect(requests).toEqual([selected]);
+    } finally {
+        releaseScript();
+        releaseImage();
+    }
+}
+
 for (const width of [390, 1280]) {
     test(`homepage image preload starts before the app and shares its download at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         test.skip(!await page.evaluate(() => 'imageSrcset' in document.createElement('link')),
             'This browser does not support responsive image preloads.');
-        const requests: string[] = [];
-        page.on('request', request => requests.push(request.url()));
-        let release!: () => void;
-        const blocked = new Promise<void>(resolve => { release = resolve; });
-        await page.route(/\/assets\/index-[^/]+\.js$/, async route => { await blocked; await route.continue(); });
-        const imageRequest = page.waitForRequest(request => /\/images\/previews\/through-routes-[^/]+\.avif$/.test(request.url()));
-        try {
-            await page.goto('/', { waitUntil: 'commit' });
-            const source = (await imageRequest).url();
-            await expect(page.locator('#root img')).toHaveCount(0);
-            release();
-            const image = page.locator('picture img').first();
-            await expect.poll(() => image.evaluate(element => {
-                const image = element as HTMLImageElement;
-                return image.complete && image.naturalWidth > 0 ? image.currentSrc : '';
-            })).toBe(source);
-            expect(requests.filter(url => url === source)).toHaveLength(1);
-        } finally {
-            release();
-        }
+        await expectSharedPreload(page, '/', /\/images\/previews\/through-routes-[^/]+\.avif$/, 'picture img');
     });
 }
 
 for (const width of [390, 1280]) for (const density of [1, 2]) {
     test(`article hero preload precedes JavaScript and shares its request at ${width}px density ${density}`, async ({ browser, baseURL }) => {
         const context = await browser.newContext({ baseURL, viewport: { width, height: 900 }, deviceScaleFactor: density });
-        const page = await context.newPage();
-        await fixtureAssets(page);
-        let release!: () => void;
-        const gate = new Promise<void>(resolve => { release = resolve; });
-        const requests: string[] = [];
-        page.on('request', request => requests.push(request.url()));
-        await page.route(/\/assets\/index-[^/]+\.js$/, async route => { await gate; await route.continue(); });
         try {
-            const early = page.waitForRequest(request => /\/test-trip\/photo-1(?:-\d+)?\.svg$/.test(new URL(request.url()).pathname));
-            await page.goto('/trips/coastal-test', { waitUntil: 'commit' });
-            const selected = (await early).url();
-            await expect(page.locator('#root img')).toHaveCount(0);
-            release();
-            await expect.poll(() => page.locator('.trip-hero img').evaluate(element => {
-                const image = element as HTMLImageElement;
-                return image.complete && image.naturalWidth ? image.currentSrc : '';
-            })).toBe(selected);
-            expect(requests.filter(url => url === selected)).toHaveLength(1);
-        } finally { release(); await context.close(); }
+            const page = await context.newPage();
+            await fixtureAssets(page);
+            await expectSharedPreload(page, '/trips/coastal-test', /\/test-trip\/photo-1(?:-\d+)?\.svg$/, '.trip-hero img');
+        } finally { await context.close(); }
     });
 }
 
