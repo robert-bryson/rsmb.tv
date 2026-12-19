@@ -2,16 +2,17 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); });
 
-test('search match review: native summary keeps its keyboard order', async ({ page }) => {
+test('search match review: native summary keeps its keyboard order', async ({ page, browserName }) => {
     await page.goto('/tests/e2e/fixtures/search-match.html?case=summary');
     await page.getByRole('link', { name: 'Find passage', exact: true }).click();
     const summary = page.locator('summary');
     await expect(summary).toBeFocused();
     await expect(summary).not.toHaveAttribute('tabindex');
     expect(await summary.evaluate(node => node.tabIndex)).toBe(0);
-    await page.keyboard.press('Tab');
+    const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+    await page.keyboard.press(tab);
     await expect(page.getByRole('button', { name: 'Next control' })).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press(`Shift+${tab}`);
     await expect(summary).toBeFocused();
 });
 
@@ -31,7 +32,10 @@ for (const mode of ['code', 'nested']) test(`search match review: the passage is
         if (!range) return false;
         const target = range.getBoundingClientRect();
         const area = node.getBoundingClientRect();
-        return target.left >= area.left && target.right <= area.right && target.top >= area.top && target.bottom <= area.bottom;
+        // scrollWidth rounds to whole pixels, while text can end at a fractional pixel.
+        const atEnd = node.scrollLeft + node.clientWidth >= node.scrollWidth;
+        const rightVisible = target.right <= area.right || (atEnd && target.right - area.right < 1);
+        return target.left >= area.left && rightVisible && target.top >= area.top && target.bottom <= area.bottom;
     })).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

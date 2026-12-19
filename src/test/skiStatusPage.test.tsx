@@ -14,7 +14,11 @@ vi.mock('../features/ski-status/SkiStatusMap', () => ({
 
 vi.mock('../features/ski-status/conditions-feed', () => ({ loadConditionsFeed: vi.fn().mockResolvedValue({}) }));
 
-afterEach(() => { vi.useRealTimers(); localStorage.removeItem('ski-status-excluded-locations'); });
+afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    localStorage.removeItem('ski-status-excluded-locations');
+});
 
 it('opens the full catalog on the phone map and keeps Ski today one tap away', async () => {
     render(<MemoryRouter initialEntries={['/projects/ski-status/map']}><SkiStatus /></MemoryRouter>);
@@ -86,6 +90,8 @@ it.each([
     { view: 'map', expected: 'Results' },
     { view: 'table', expected: 'Compare' },
 ])('shows the filtered matches from $view on a narrow screen', async ({ view, expected }) => {
+    // jsdom's default viewport matches the 64rem desktop breakpoint.
+    vi.stubGlobal('matchMedia', (media: string) => Object.assign(new EventTarget(), { media, matches: false }));
     render(<MemoryRouter initialEntries={[`/projects/ski-status/map?view=${view}&status=all&q=whaleback`]}>
         <SkiStatus />
     </MemoryRouter>);
