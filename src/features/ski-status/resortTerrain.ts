@@ -251,7 +251,8 @@ export function syncResortTerrain(map: MapLibreMap, before: string, groups: numb
     if (!installed || reload) {
         if (!focused && map.getZoom() < resortTerrainMinZoom) return;
         map.addSource(resortTerrainSource, {
-            type: 'vector', url: pmtilesSourceUrl(skiTerrainArchiveUrl, reload), minzoom: manifest.minZoom, maxzoom: manifest.maxZoom,
+            type: 'vector', url: pmtilesSourceUrl(skiTerrainArchiveUrl, reload), promoteId: 'sourceId',
+            minzoom: manifest.minZoom, maxzoom: manifest.maxZoom,
             attribution: '<a href="https://www.openskidata.org/">OpenSkiData</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
         });
     }

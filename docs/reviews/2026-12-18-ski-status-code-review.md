@@ -80,9 +80,13 @@ The picker kept only one section. The animation path can also represent a differ
 Only an explicit selection queries the other loaded tiles. A unique lift can use its complete route.
 [The importer](../../projects/ski-status/scripts/build-resort-terrain.py) writes a source identifier for future archives.
 
-**Limit.** The existing archive lacks those identifiers. The fallback uses the terrain group, feature type, name, activity, grade and lift type.
+**Original limit.** The archive at review time lacked those identifiers. The fallback uses the terrain group, feature type, name, activity, grade and lift type.
 Two lines with identical attributes can still share an outline. Unloaded tiles do not contribute to the outline.
 [Geometry tests](../../src/test/skiMapPreview.test.ts) cover separate IDs, grades, activities, fragments and stations.
+
+**December 18 follow-up.** The [rebuilt archive and browser fixture](../../projects/ski-status/readme.md#runs-and-lifts-at-resort-zoom) carry IDs on all four layers.
+The [selection tests](../../tests/e2e/ski-status.spec.ts) check that the outline excludes a second run with the same name, activity and grade.
+The outline still uses only the tiles loaded at selection time.
 
 ### 3. A selection could lose the correct lift report
 

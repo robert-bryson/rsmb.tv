@@ -74,7 +74,7 @@ describe('ski-status terrain overlay', () => {
         renderer.getZoom.mockReturnValue(resortTerrainMinZoom);
         syncResortTerrain(map, markers, [1]);
         expect(renderer.addSource).toHaveBeenCalledWith(resortTerrainSource, expect.objectContaining({
-            minzoom: resortTerrainMinZoom, url: expect.stringMatching(/^pmtiles:\/\/http/),
+            promoteId: 'sourceId', minzoom: resortTerrainMinZoom, url: expect.stringMatching(/^pmtiles:\/\/http/),
         }));
         const installed = [...renderer.addLayer.mock.calls];
         expect(installed.some(([layer]) => layer.id === resortFootprintLayer)).toBe(true);

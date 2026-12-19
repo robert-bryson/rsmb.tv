@@ -2938,6 +2938,92 @@ test('offers both crossing features, holds the selection while previewing anothe
     await renderer.dispose();
 });
 
+for (const touch of [false, true]) {
+    test.describe(touch ? 'Touch terrain selection' : 'Desktop terrain selection', () => {
+        test.use({ hasTouch: touch, isMobile: touch, viewport: touch ? { width: 390, height: 844 } : { width: 1280, height: 800 } });
+
+        test('selects a lift and a split run by archive ID', { tag: '@ski-webkit' }, async ({ page }) => {
+            await prepare(page);
+            const now = '2026-12-17T18:00:00Z';
+            await page.clock.setFixedTime(new Date(now));
+            await serveReports(page, now, [heavenlyReport(now)]);
+            const renderer = await captureMap(page);
+            const canvas = page.locator('canvas.maplibregl-canvas');
+            const card = page.getByRole('region', { name: 'Selected map feature' });
+            const preview = page.locator('.ski-area-popup-hover');
+            const activate = (locator: Locator) => touch ? locator.tap() : locator.click();
+            async function atZoom(zoom: number) {
+                // Keep both targets in view so two taps cannot become a double-tap at the map center.
+                await renderer.evaluate((map, zoom) => { map.jumpTo({ center: [-119.918339, 38.925587], zoom, bearing: 0, pitch: 0 }); }, zoom);
+                await expect.poll(() => renderer.evaluate(map => map.loaded() && !!map.getLayer('ski-resort-lifts')
+                    && map.isSourceLoaded('ski-resort-terrain'))).toBe(true);
+                return renderer.evaluate(map => {
+                    function target(name: string, layer: string, point: [number, number]) {
+                        const { x, y } = map.project(point);
+                        const hit = map.queryRenderedFeatures([x, y], { layers: [layer] }).find(feature => feature.properties.name === name);
+                        if (!hit) throw new Error('Missing rendered terrain for ' + name);
+                        return { name, position: { x, y }, id: hit.id, sourceId: hit.properties.sourceId as string };
+                    }
+                    return {
+                        lift: target('Sky Express', 'ski-resort-lifts', [-119.914608, 38.922915]),
+                        run: target("Maggie's", 'ski-resort-runs', [-119.922069, 38.928259]),
+                    };
+                });
+            }
+
+            async function select({ name, position }: { name: string; position: { x: number; y: number } }) {
+                if (touch) {
+                    await canvas.tap({ position });
+                    await expect(preview).toBeHidden();
+                } else {
+                    await canvas.hover({ position });
+                    await expect(preview).toContainText(name);
+                    await canvas.click({ position });
+                }
+                await expect(card.getByRole('heading', { name, exact: true })).toBeVisible();
+                await expect(card).toContainText('Test operator');
+                await expect(card).toContainText('Open');
+                await expect(card).toBeInViewport({ ratio: 0.99 });
+            }
+
+            const { lift, run } = await atZoom(13.05);
+            expect(lift.sourceId).toMatch(/^lifts_linestring:.+/);
+            expect(run.sourceId).toMatch(/^runs_linestring:.+/);
+            expect(lift.id).toBe(lift.sourceId);
+            expect(run.id).toBe(run.sourceId);
+            await select(lift);
+            await activate(card.getByRole('button', { name: 'Close feature details' }));
+            await expect(card).toBeHidden();
+
+            // Two easy downhill runs at Heavenly share this name. One crosses tile boundaries.
+            await select(run);
+            const paths = await renderer.evaluate(async (map, id) => {
+                const runs = map.querySourceFeatures('ski-resort-terrain', { sourceLayer: 'runs' })
+                    .filter(({ properties: p }) => p.name === "Maggie's" && p.use === 'downhill' && p.difficulty === 'easy');
+                const parts = runs.filter(feature => feature.properties.sourceId === id);
+                const expected = parts.flatMap(({ geometry }) => geometry.type === 'LineString' ? [geometry.coordinates]
+                    : geometry.type === 'MultiLineString' ? geometry.coordinates : []);
+                const selected = await map.getSource<GeoJSONSource>('ski-highlighted-line')?.getData();
+                if (selected?.type !== 'Feature' || selected.geometry?.type !== 'MultiLineString') throw new Error('Missing run highlight');
+                return { ids: new Set(runs.map(feature => feature.properties.sourceId)).size, fragments: parts.length,
+                    expected: expected.map(path => JSON.stringify(path)).sort(),
+                    actual: selected.geometry.coordinates.map(path => JSON.stringify(path)).sort() };
+            }, run.sourceId);
+            expect(paths.ids).toBeGreaterThan(1);
+            expect(paths.fragments).toBeGreaterThan(1);
+            expect(paths.actual).toEqual(paths.expected);
+            const closer = await atZoom(14.05);
+            expect(closer.lift.id).toBe(lift.id);
+            expect(closer.run.id).toBe(run.id);
+            await activate(card.getByRole('button', { name: 'Show run' }));
+            await expect(card).toContainText("Maggie's");
+            await activate(card.getByRole('button', { name: 'Close feature details' }));
+            await expect.poll(() => renderer.evaluate(map => !!map.getSource('ski-highlighted-line'))).toBe(false);
+            await renderer.dispose();
+        });
+    });
+}
+
 test.describe('touch lift inspection', () => {
     test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
     for (const [width, height] of [[320, 568], [844, 390]]) {

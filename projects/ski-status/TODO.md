@@ -209,7 +209,7 @@ See the [map views plan](../../docs/reviews/2026-12-18-ski-status-map-views.md#b
   Repeat the [coverage command](readme.md#local-checks). Use the [47-file comparison](../../docs/reviews/2026-12-16-ski-status-trial-review.md#verification) as the baseline.
   Report browser results separately. Vitest excludes the browser renderer interactions.
 - [ ] Confirm pass access and discounts at the start of each season. Check the countries in each shared ski area. [Pass rules](readme.md#pass-access-by-product-and-date)
-- [ ] Check missing and shared terrain after each build. Review changes to base points. Update the browser fixture when its terrain groups change. [Terrain importer](readme.md#runs-and-lifts-at-resort-zoom)
+- [ ] Check missing and shared terrain after each build. Review changes to base points. Refresh the browser fixture if the tile fields or either sample area's data changes. [Terrain importer](readme.md#runs-and-lifts-at-resort-zoom)
 - [ ] Verify field scope, local ski dates, and reuse terms before you add a scheduled feed. Compare its values with the operator's report. [Report rules](readme.md#report-and-forecast-rules)
 
 ## Research

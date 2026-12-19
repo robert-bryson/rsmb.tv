@@ -61,6 +61,13 @@ def validate_snapshot(path, metadata):
             changed = datetime.fromisoformat(changes[layer].replace('Z', '+00:00'))
             if not start <= changed <= end:
                 raise ValueError(f'GeoPackage layer {layer} is outside the source build times.')
+            # One row can span several tiles. It needs a unique identity in
+            # its source layer before the tiler splits the geometry.
+            if layer != AREA_POINTS and connection.execute(f'''
+                SELECT 1 FROM "{layer}" GROUP BY feature_id
+                HAVING feature_id IS NULL OR trim(feature_id) = '' OR count(*) > 1 LIMIT 1
+            ''').fetchone():
+                raise ValueError(f'GeoPackage layer {layer} has a missing or duplicate feature ID.')
         for label, (layers, expected) in expected_counts.items():
             actual = sum(connection.execute(f'SELECT COUNT(*) FROM "{layer}"').fetchone()[0] for layer in layers)
             if actual != expected:
@@ -700,10 +707,7 @@ def write_tiles(db, matched, areas, work, attribution, supplements):
                     if not owners:
                         continue
 
-                    props = {'name': feature['name']} if feature['name'] else {}
-                    if layer != 'footprints':
-                        # Keep the same identity when Tippecanoe clips a line at a tile boundary.
-                        props['sourceId'] = f"{source_name}:{feature['feature_id']}"
+                    props = {'name': feature['name'], 'sourceId': f"{source_name}:{feature['feature_id']}"}
                     owners_by_use = {None: owners}
                     if layer == 'runs':
                         owners_by_use = run_owners(owners, areas, uses)

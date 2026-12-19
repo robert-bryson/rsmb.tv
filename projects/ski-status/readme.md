@@ -212,7 +212,8 @@ A drag or a pinch cancels the selection gesture.
 The report opens above the resort details. If the details panel is closed, the report opens on the map.
 You can pan or preview another line while the selection stays visible.
 Use **Show lift**, **Show run** or **Show on map** to return to the selection.
-For a mapped run, the outline includes matching sections in the loaded map tiles.
+For a mapped run, the outline includes all sections of that feature in the tiles loaded at selection time.
+Other runs with the same name keep their own outlines.
 A unique lift with a known route can show the full path between terminals.
 
 **Collapse report** keeps the name and status visible. **Close feature details** returns to the previous panel. A lift can be open while the resort has limited service.
@@ -507,10 +508,16 @@ For example, the June Mountain marker identifies June Meadows Chalet. Drivers ar
 
 OpenSkiMap uses OpenSkiData. OpenSkiData combines OpenStreetMap ski features with Skimap.org area records. It adds place names from Who’s On First and elevations from Mapterhorn. Ski-status builds its tiles from the downloadable data under ODbL. [OpenSkiData source and license](https://www.openskidata.org/#license)
 
-The December 18 review combined the December 13 [OpenSkiData snapshot](https://www.openskidata.org/#whats-in-the-data) with 87 [OpenStreetMap ways](https://www.openstreetmap.org/copyright) from December 17.
+The December 18 build combined the December 13 [OpenSkiData snapshot](https://www.openskidata.org/#whats-in-the-data) with 88 [OpenStreetMap ways](https://www.openstreetmap.org/copyright) from December 17, including one extension at Nelson Nordic.
 The archive covers 585 of 598 areas. It contains 457 footprints, 49,995 run features, 6,411 lift features and 8,661 lift stations.
 A trail or lift can have several segments. Two resorts can share a segment. Use the operator report to check current openings.
 Some maps show only part of a network. Open **Visitor information** and select **Trail maps** to see other routes and sources.
+
+Each footprint, lift, run and station has a string `sourceId`. MapLibre uses this value as the feature ID.
+The importer uses `<source layer>:<feature_id>` for OpenSkiData and `osm:way/<way ID>` for supplemental ways.
+It rejects empty or duplicate IDs in each source layer before it makes the tiles.
+All parts of a feature keep the same ID across tiles and zoom levels. A new source ID in a later snapshot changes the map ID.
+The operator report still matches each lift or run by resort, type and name.
 
 1. Download the GeoPackage and its `metadata.json` from the same build. [OpenSkiData downloads](https://www.openskidata.org/#downloads)
 2. Install the Python bindings for GDAL and the Tippecanoe command. [Tippecanoe](https://github.com/felt/tippecanoe)
@@ -521,7 +528,7 @@ Some maps show only part of a network. Open **Visitor information** and select *
    ```
 
 4. Review missing and shared area matches. Check the [supplement rules](#partial-networks). Compare the base points with the previous file.
-5. Update the browser terrain fixture if the Heavenly or Lake Louise groups change. Run the archive tests. [Terrain fixture](#terrain-fixture)
+5. Update the [terrain fixture](#terrain-fixture) if the tile fields change or if the data for Heavenly or Lake Louise changes. Run the archive tests.
 6. Keep the full PMTiles file on the NAS. Commit the index, `resort-mountains.json`, bases, and any changes to `locations.json` or `terrain-supplements.json` together.
 
 #### Partial networks
@@ -780,17 +787,26 @@ The full archive check verifies the checksum and opens the Heavenly tooltips.
 With the full archive, the Sunlight test checks that only polygons receive a fill.
 The Whaleback test checks the zoom instruction for short routes.
 The fixture contains only Heavenly and Lake Louise geometry from OpenSkiData. It keeps the source credits and ODbL license. [OpenSkiData license](https://www.openskidata.org/#license)
+The [browser tests](../../tests/e2e/ski-status.spec.ts) select Sky Express and Maggie's with a mouse and with touch input.
+They compare the feature IDs at zooms 13 and 14. They check that the highlight includes each loaded section of Maggie's and excludes a second run with the same name and grade.
 
-If either area's terrain group changes, run these commands from the repository root. Use Tippecanoe's `tile-join`.
+To refresh the fixture, run these commands from the repository root.
+Tippecanoe's `tile-join` records its arguments in the file. Use relative file names to keep local paths out of the metadata.
 
 ```bash
+(
+set -e
 asset_root="${SKI_ASSETS_ROOT:-/mnt/n/projects/ski-status/assets}"
 index='./projects/ski-status/data/resort-terrain.json'
 checksum=$(node -p 'require(process.argv[1]).archiveSha256' "$index")
 filter=$(node -p 'const { groupsByArea } = require(process.argv[1]); JSON.stringify({ "*": ["in", "group", ...groupsByArea.heavenly, ...groupsByArea["lake-louise"]] })' "$index")
-tile-join --force --no-tile-size-limit --feature-filter="$filter" \
-  --output=tests/fixtures/ski-status/terrain.pmtiles \
-  "$asset_root/runtime/terrain/$checksum/resort-terrain.pmtiles"
+work=$(mktemp -d)
+trap 'rm -f "$work/resort-terrain.pmtiles" "$work/terrain.pmtiles" && rmdir "$work"' EXIT
+cp "$asset_root/runtime/terrain/$checksum/resort-terrain.pmtiles" "$work/"
+(cd "$work" && tile-join --no-tile-size-limit --feature-filter="$filter" \
+  --output=terrain.pmtiles resort-terrain.pmtiles)
+cp "$work/terrain.pmtiles" tests/fixtures/ski-status/terrain.pmtiles
+)
 ```
 
 ### Lighthouse

@@ -168,7 +168,7 @@ class TerrainSnapshotTest(unittest.TestCase):
             db.execute('CREATE TABLE gpkg_contents (table_name TEXT, last_change TEXT)')
             for layer in ('ski_areas_point', 'ski_areas_multipolygon', 'lifts_linestring', 'runs_linestring',
                           'runs_multipolygon', 'spots_point'):
-                db.execute(f'CREATE TABLE {layer} (id INTEGER PRIMARY KEY)')
+                db.execute(f"CREATE TABLE {layer} (id INTEGER PRIMARY KEY, feature_id TEXT DEFAULT 'test-id')")
                 db.execute(f'INSERT INTO {layer} DEFAULT VALUES')
                 db.execute('INSERT INTO gpkg_contents VALUES (?, ?)', (layer, stamp))
         self.metadata = {
@@ -179,6 +179,16 @@ class TerrainSnapshotTest(unittest.TestCase):
 
     def test_accepts_matching_snapshot(self):
         terrain.validate_snapshot(self.path, self.metadata)
+
+    def test_rejects_missing_and_duplicate_feature_ids_with_matching_counts(self):
+        for identifier in (None, '', '  ', 'test-id'):
+            with self.subTest(identifier=identifier):
+                with closing(sqlite3.connect(self.path)) as db, db:
+                    db.execute('INSERT OR REPLACE INTO runs_linestring VALUES (2, ?)', (identifier,))
+                self.metadata['files']['geoPackage'] = self.path.stat().st_size
+                self.metadata['counts']['runs'] = 3
+                with self.assertRaisesRegex(ValueError, 'runs_linestring has a missing or duplicate feature ID'):
+                    terrain.validate_snapshot(self.path, self.metadata)
 
     def test_parses_cross_border_country_codes_and_activity_lists(self):
         self.assertEqual(terrain.values('FR; IT'), {'FR', 'IT'})
