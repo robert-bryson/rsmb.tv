@@ -24,6 +24,8 @@ function TripGalleryContent({ galleryId }: { galleryId: string }) {
         const top = collapseTop.current;
         collapseTop.current = null;
         if (top === null || !toggleRef.current) return;
+        // WebKit does not always focus a button on a pointer click.
+        toggleRef.current.focus({ preventScroll: true });
         // Collapsing removes rows above the focused control. Keep the reader
         // at that control even when native scroll anchoring cannot retain it.
         const delta = toggleRef.current.getBoundingClientRect().top - top;

@@ -367,7 +367,8 @@ describe('trip story primitives', () => {
         try {
             fireEvent.click(button);
             expect(scrollBy).not.toHaveBeenCalled();
-            button.focus();
+            // A pointer click can leave focus outside the gallery.
+            expect(button).not.toHaveFocus();
             fireEvent.click(button);
             expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: -9000, behavior: 'instant' });
             expect(button).toHaveFocus();
