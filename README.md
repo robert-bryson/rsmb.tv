@@ -163,7 +163,7 @@ The `typescript` package stays on the latest supported 6.0 patch series to meet 
 `npm run typecheck` invokes that package's compiler entry directly.
 This avoids the shared `tsc` command name also supplied by TypeScript 7.
 The separate `@typescript/native` alias supplies TypeScript 7. The lint and typecheck commands do not use it.
-The ESLint adapter at 8.76.0 accepts the stable TypeScript 7.1 release for the native alias.
+The ESLint adapter at 8.77.0 accepts the stable TypeScript 7.1 release for the native alias.
 Do not replace the lint compiler with TypeScript 7 until the adapter supports it.
 
 After an update, run these checks:
@@ -197,7 +197,7 @@ Infrastructure CI validates all Terraform files. It tests mail, storage, and wor
 ### Lint dependency checks
 
 ESLint, `@eslint/config-array` and `@typescript-eslint/typescript-estree` now accept
-the patched minimatch 11 release directly. The lockfile resolves 11.0.19.
+the patched minimatch 11 release directly.
 The compatibility suite checks each consumer's pattern expansion limit, file discovery,
 ignored paths and TypeScript project selection.
 

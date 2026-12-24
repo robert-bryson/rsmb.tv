@@ -4348,7 +4348,10 @@ test('centers the resort selected while the background style is being retried', 
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     const alta = resortPoint('alta');
     await expect.poll(() => renderer.evaluate(map => map.getCenter().lng)).toBeCloseTo(alta[0], 3);
-    await expect.poll(() => renderer.evaluate(map => map.getZoom())).toBeGreaterThanOrEqual(9);
+    // A globe camera round trip can return the adjacent float below zoom 9.
+    const minimumZoom = 9;
+    await expect.poll(() => renderer.evaluate(map => map.getZoom()))
+        .toBeGreaterThanOrEqual(minimumZoom - minimumZoom * Number.EPSILON);
     await renderer.dispose();
 });
 
