@@ -1,0 +1,84 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "domaine-skiable-des-contamines-0-p1": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf#page=1"
+  },
+  "sourceLabels": {
+    "domaine-skiable-des-contamines-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Auberge du Télé",
+      "kind": "Dining",
+      "osm": "node/13062022745",
+      "sheet": "domaine-skiable-des-contamines-0-p1",
+      "point": [
+        6.7232906,
+        45.8115773
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46728&TILECOL=67983&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French footprint and the mapped restaurant agree next to the lift."
+      }
+    },
+    {
+      "name": "Chez Gaston",
+      "kind": "Dining",
+      "osm": "way/193358501",
+      "sheet": "domaine-skiable-des-contamines-0-p1",
+      "point": [
+        6.673732,
+        45.7833081
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46743&TILECOL=67965&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Ferme de la Ruelle",
+      "kind": "Dining",
+      "osm": "way/187384172",
+      "sheet": "domaine-skiable-des-contamines-0-p1",
+      "point": [
+        6.6528965,
+        45.7780995
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46746&TILECOL=67958&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Kouzna",
+      "kind": "Dining",
+      "osm": "node/7828834586",
+      "sheet": "domaine-skiable-des-contamines-0-p1",
+      "point": [
+        6.6960155,
+        45.7877172
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46741&TILECOL=67973&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

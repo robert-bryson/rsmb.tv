@@ -1,0 +1,331 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mont-orford-0-p1": "https://montorford.com/upload/pdf/Carte_2025-26-FR.pdf",
+    "parking1": "https://montorford.com/en-ca/winter/alpine-skiing/my-first-visit-2/",
+    "parking2": "https://montorford.com/en-ca/winter/alpine-skiing/my-first-visit-2/"
+  },
+  "sourceLabels": {
+    "mont-orford-0-p1": "2025/26 map · p. 1",
+    "parking1": "2026/27 directory",
+    "parking2": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Parking P1",
+      "kind": "Parking",
+      "osm": "way/47634750",
+      "sheet": "mont-orford-0-p1",
+      "outline": [
+        [
+          -72.220558,
+          45.3181214
+        ],
+        [
+          -72.220448,
+          45.3180538
+        ],
+        [
+          -72.2201842,
+          45.3178847
+        ],
+        [
+          -72.219961,
+          45.3176906
+        ],
+        [
+          -72.2198078,
+          45.3175886
+        ],
+        [
+          -72.2196232,
+          45.3174535
+        ],
+        [
+          -72.2195844,
+          45.3174067
+        ],
+        [
+          -72.2206041,
+          45.317147
+        ],
+        [
+          -72.2209177,
+          45.3177399
+        ],
+        [
+          -72.2208418,
+          45.3178348
+        ],
+        [
+          -72.2207549,
+          45.3179532
+        ],
+        [
+          -72.220558,
+          45.3181214
+        ]
+      ],
+      "point": [
+        -72.220369,
+        45.3176342
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.220369,45.3176342&level=16"
+      }
+    },
+    {
+      "name": "Parking P2",
+      "kind": "Parking",
+      "osm": "way/47634731",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -72.218682,
+          45.3183114
+        ],
+        [
+          -72.2187598,
+          45.3182256
+        ],
+        [
+          -72.2189243,
+          45.3180669
+        ],
+        [
+          -72.2192654,
+          45.3177637
+        ],
+        [
+          -72.2194462,
+          45.3178822
+        ],
+        [
+          -72.2197294,
+          45.3180932
+        ],
+        [
+          -72.219919,
+          45.318033
+        ],
+        [
+          -72.2201987,
+          45.3182312
+        ],
+        [
+          -72.2205763,
+          45.3185066
+        ],
+        [
+          -72.2203293,
+          45.3187699
+        ],
+        [
+          -72.2197991,
+          45.3192668
+        ],
+        [
+          -72.2195653,
+          45.3192971
+        ],
+        [
+          -72.2189522,
+          45.3191067
+        ],
+        [
+          -72.2186279,
+          45.3189457
+        ],
+        [
+          -72.2185692,
+          45.3188209
+        ],
+        [
+          -72.2185522,
+          45.3187007
+        ],
+        [
+          -72.218682,
+          45.3183114
+        ]
+      ],
+      "point": [
+        -72.2195815,
+        45.3185304
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2195815,45.3185304&level=16"
+      }
+    },
+    {
+      "name": "Parking P3",
+      "kind": "Parking",
+      "osm": "way/57351332",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -72.2206958,
+          45.3190739
+        ],
+        [
+          -72.2208537,
+          45.3193094
+        ],
+        [
+          -72.2208052,
+          45.3196242
+        ],
+        [
+          -72.2209923,
+          45.3196653
+        ],
+        [
+          -72.2209286,
+          45.3203436
+        ],
+        [
+          -72.2208677,
+          45.3204747
+        ],
+        [
+          -72.2209973,
+          45.3206355
+        ],
+        [
+          -72.221246,
+          45.3207459
+        ],
+        [
+          -72.2217213,
+          45.3208714
+        ],
+        [
+          -72.2219707,
+          45.320782
+        ],
+        [
+          -72.2226684,
+          45.3201479
+        ],
+        [
+          -72.2226865,
+          45.3198464
+        ],
+        [
+          -72.2225691,
+          45.3198052
+        ],
+        [
+          -72.2225806,
+          45.3193903
+        ],
+        [
+          -72.2214961,
+          45.3190889
+        ],
+        [
+          -72.2213475,
+          45.3189658
+        ],
+        [
+          -72.2211535,
+          45.3189081
+        ],
+        [
+          -72.2207506,
+          45.3189679
+        ],
+        [
+          -72.2206958,
+          45.3190739
+        ]
+      ],
+      "point": [
+        -72.2218276,
+        45.3198898
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2218276,45.3198898&level=16"
+      }
+    },
+    {
+      "name": "Parking P6",
+      "kind": "Parking",
+      "osm": "way/436806308",
+      "sheet": "parking2",
+      "outline": [
+        [
+          -72.2075449,
+          45.311133
+        ],
+        [
+          -72.2081327,
+          45.3111301
+        ],
+        [
+          -72.2083645,
+          45.3110544
+        ],
+        [
+          -72.2083893,
+          45.3112058
+        ],
+        [
+          -72.208232,
+          45.311331
+        ],
+        [
+          -72.2082356,
+          45.3120056
+        ],
+        [
+          -72.2075614,
+          45.3120005
+        ],
+        [
+          -72.2075449,
+          45.311133
+        ]
+      ],
+      "point": [
+        -72.2078928,
+        45.31153
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2078928,45.31153&level=17"
+      }
+    },
+    {
+      "name": "Location d'équipement",
+      "kind": "Services",
+      "osm": "node/4346673569",
+      "sheet": "mont-orford-0-p1",
+      "point": [
+        -72.2209549,
+        45.3180163
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2209549,45.3180163&level=17"
+      }
+    }
+  ]
+}

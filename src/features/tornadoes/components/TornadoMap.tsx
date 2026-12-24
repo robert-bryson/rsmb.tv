@@ -1,3 +1,4 @@
+import { mapShareUrl } from '../../../utils/shortLinks';
 import { useMapInteraction } from '../../../hooks/useMapInteraction';
 import { trackAnalyticsEvent } from '../../../utils/analytics';
 import { cartoVectorStyle } from '../../../maps/cartoBasemaps';
@@ -508,7 +509,7 @@ export function TornadoMap() {
     }, [setMode, setSelectedTrack, trackInteraction]);
 
     const handleShare = useCallback(() => {
-        const url = window.location.href;
+        const url = mapShareUrl(window.location.href);
         const pathname = window.location.pathname;
         const onCopied = () => {
             trackAnalyticsEvent('share-action', { feature: 'tornado-tracks', method: 'clipboard', outcome: 'copied' }, pathname);

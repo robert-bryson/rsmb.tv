@@ -1,0 +1,1079 @@
+{
+  "manifest": "manifests/20261223T182853Z.json",
+  "bases": [
+    {
+      "area": "kronplatz",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Ried gondola",
+        "osm": "node/1573070001",
+        "sector": "Perca",
+        "tenants": [
+          {
+            "name": "Perca ski pass office",
+            "kind": "Services",
+            "source": "large-base-28-1"
+          },
+          {
+            "name": "Rentasport Perca ski rental",
+            "kind": "Services",
+            "source": "large-base-28-2"
+          },
+          {
+            "name": "Ried ski depot",
+            "kind": "Services",
+            "source": "large-base-28-3"
+          },
+          {
+            "name": "Café Treff Ried",
+            "kind": "Dining",
+            "source": "large-base-28-4"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Perca / Plan de Corones railway station",
+          "sector": "Perca",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/7435118507",
+          "group": "geo15_rail28",
+          "osmTimestamp": "2026-03-05T19:59:39Z",
+          "source": "large-base-28-5",
+          "point": [
+            11.9782873,
+            46.7904503
+          ],
+          "view": "4c1985c8df7d043ffd881b564a0505cdbfe16793e9abb2652c29ddc75ee6583f",
+          "observation": "The railway platform and footbridge are beside the lower terminal. The lift point, café and rental reference all fall inside the Via Stazione 2 roof.",
+          "mappedName": "Bahnhof Percha/Kronplatz - Stazione di Perca/Plan de Corones"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/1573070001",
+          "source": "large-base-28-2",
+          "point": [
+            11.977834,
+            46.790524
+          ],
+          "destination": "Rentasport Perca ski rental"
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Perca platform and shop entrances",
+          "nextCheck": "Check the winter pedestrian plan for the accessible platform entrance and individual doors at Via Stazione 2.",
+          "sources": [
+            "large-base-28-5",
+            "large-base-28-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-28-1": {
+          "url": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+          "label": "Visitor guide",
+          "sha256": "bbdea1407de68d0fd99db1b9a38c2ef46dad5dc1a375f05a341d41a49a248f0b"
+        },
+        "large-base-28-2": {
+          "url": "https://www.rentandgo.it/noleggio/perca-plan-de-corones/rentasport-kronplatz-perca-ried",
+          "label": "Visitor guide",
+          "sha256": "f44f2df31dc0dc75fd6cab99e064dec6dea90c32d98aa37ee00cb763bb808a84"
+        },
+        "large-base-28-3": {
+          "url": "https://www.bruneck.com/it/info/deposito-sci-percha_81094",
+          "label": "Visitor guide",
+          "sha256": "5f9f08450ab475865a84757d78b8f3f56d2f6ab9a2872f5f3e2fb1aef262e33c"
+        },
+        "large-base-28-4": {
+          "url": "https://www.bruneck.com/en/info/cafe-treff-ried_4363",
+          "label": "Visitor guide",
+          "sha256": "5e5697f5513fbfe693fefabd276f874d2c6ff1ce229d1b5019629329026fa3c2"
+        },
+        "large-base-28-5": {
+          "url": "https://www.kronplatz.com/it/pianificare-prenotare/mobilita-locale/treno-dello-sci",
+          "label": "Visitor guide",
+          "sha256": "68311c9853c249af0c76e50fcfd5f018f646469e43791dcbf0b9357978a598c6"
+        }
+      },
+      "extracts": {
+        "geo15_rail28": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.9741694,46.7875461,11.9820504,46.7929421",
+          "sha256": "a32f22e151de8187be8c0051d750c25ebd1f0bf89c8285e9cc088f944b68a042"
+        }
+      },
+      "hostFootprint": {
+        "osm": "way/151077812",
+        "group": "geo15_rail28",
+        "osmTimestamp": "2022-11-22T13:11:28Z",
+        "point": [
+          11.9779521,
+          46.7903079
+        ],
+        "outline": [
+          [
+            11.9783308,
+            46.7903296
+          ],
+          [
+            11.9782977,
+            46.790267
+          ],
+          [
+            11.9781058,
+            46.7900167
+          ],
+          [
+            11.977812,
+            46.7901038
+          ],
+          [
+            11.9775425,
+            46.790346
+          ],
+          [
+            11.9777189,
+            46.7905991
+          ],
+          [
+            11.9782311,
+            46.7904476
+          ],
+          [
+            11.9783757,
+            46.7904025
+          ],
+          [
+            11.9783308,
+            46.7903296
+          ]
+        ]
+      }
+    },
+    {
+      "area": "kronplatz",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Piculin gondola",
+        "osm": "node/354932042",
+        "sector": "Piculin",
+        "tenants": [
+          {
+            "name": "Piculin ski pass office",
+            "kind": "Services",
+            "source": "large-base-29-1"
+          },
+          {
+            "name": "Pic Ant ski rental",
+            "kind": "Services",
+            "source": "large-base-29-2"
+          },
+          {
+            "name": "Pic Ant ski depot",
+            "kind": "Services",
+            "source": "large-base-29-2"
+          },
+          {
+            "name": "Pic Ant ski service",
+            "kind": "Services",
+            "source": "large-base-29-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Piculin ski bus to Alta Badia",
+          "sector": "Piculin",
+          "kind": "Access",
+          "precision": "site",
+          "osm": "node/1617545749",
+          "group": "geo15_rail29",
+          "osmTimestamp": "2025-01-04T15:44:41Z",
+          "source": "large-base-29-3",
+          "point": [
+            11.8931303,
+            46.6918687
+          ],
+          "view": "376f3eace1dfba4c29339ec5a6e8da66d32da8082c45ede53a36bce34c968b44",
+          "observation": "The stop is on the forecourt southeast of the gondola. The signed boarding bay cannot be distinguished from adjacent parking rows.",
+          "mappedName": "Picolin, Furnadoia - Pikolein, Kabinenbahn - Piccolino, Cabinovia"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/354932042",
+          "source": "large-base-29-2",
+          "point": [
+            11.89306,
+            46.692018
+          ],
+          "destination": "Pic Ant ski rental"
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Piculin skier parking and shop doors",
+          "nextCheck": "Confirm the signed public spaces separately from customer parking. The rental marker and gondola share the outline at Piculin 55. Check the individual doors.",
+          "sources": [
+            "large-base-29-4",
+            "large-base-29-2",
+            "large-base-29-3"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-29-1": {
+          "url": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+          "label": "Visitor guide",
+          "sha256": "bbdea1407de68d0fd99db1b9a38c2ef46dad5dc1a375f05a341d41a49a248f0b"
+        },
+        "large-base-29-2": {
+          "url": "https://www.picant.it/de//",
+          "label": "Visitor guide",
+          "sha256": "84ee00beac4bfce31dd744df9b1ec8cb59b69f720d91fd586e08b234b5926a19"
+        },
+        "large-base-29-3": {
+          "url": "https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers",
+          "label": "Visitor guide",
+          "sha256": "16d1c633a7707c88e483c5c7f0d401832cb211ae56c09b8f28acb6c82904c121"
+        },
+        "large-base-29-4": {
+          "url": "https://www.picant.it/it/credits-skiservice-pic-ant",
+          "label": "Visitor guide",
+          "sha256": "8242fade12646b8fc39edca8daeb1e7ed3e5284d3220854b0e042ca784565e84"
+        }
+      },
+      "extracts": {
+        "geo15_rail29": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.8888914,46.6896574,11.8967582,46.6950534",
+          "sha256": "fec2e0ef58ebdedf942a27aac31485d0344113781182cd7fbdf2cf54b9ba9e01"
+        }
+      },
+      "hostFootprint": {
+        "osm": "way/238217692",
+        "group": "geo15_rail29",
+        "osmTimestamp": "2023-07-17T09:42:39Z",
+        "point": [
+          11.8928058,
+          46.6922193
+        ],
+        "outline": [
+          [
+            11.8925982,
+            46.692353
+          ],
+          [
+            11.8925785,
+            46.692406
+          ],
+          [
+            11.8925752,
+            46.692459
+          ],
+          [
+            11.8925867,
+            46.6925098
+          ],
+          [
+            11.8926229,
+            46.6925594
+          ],
+          [
+            11.8926706,
+            46.6926
+          ],
+          [
+            11.8927347,
+            46.6926293
+          ],
+          [
+            11.8927956,
+            46.6926474
+          ],
+          [
+            11.8928564,
+            46.6926519
+          ],
+          [
+            11.8929354,
+            46.6926496
+          ],
+          [
+            11.8930127,
+            46.6926293
+          ],
+          [
+            11.893085,
+            46.6925944
+          ],
+          [
+            11.8931261,
+            46.6925594
+          ],
+          [
+            11.8931524,
+            46.692521
+          ],
+          [
+            11.8927397,
+            46.6923902
+          ],
+          [
+            11.8927561,
+            46.6923631
+          ],
+          [
+            11.8929929,
+            46.6924342
+          ],
+          [
+            11.8930209,
+            46.6923913
+          ],
+          [
+            11.8927726,
+            46.692318
+          ],
+          [
+            11.892789,
+            46.6922966
+          ],
+          [
+            11.8928301,
+            46.6922977
+          ],
+          [
+            11.8928811,
+            46.6922413
+          ],
+          [
+            11.8934041,
+            46.6918578
+          ],
+          [
+            11.8932939,
+            46.6917867
+          ],
+          [
+            11.8927152,
+            46.6922051
+          ],
+          [
+            11.8926673,
+            46.6922514
+          ],
+          [
+            11.8926311,
+            46.6922424
+          ],
+          [
+            11.8925637,
+            46.6923405
+          ],
+          [
+            11.8925982,
+            46.692353
+          ]
+        ]
+      }
+    },
+    {
+      "area": "kronplatz",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Ruis gondola",
+        "osm": "node/325696901",
+        "sector": "Passo Furcia"
+      },
+      "additions": [
+        {
+          "name": "Hotel Jú Furcia",
+          "sector": "Passo Furcia",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/232415603",
+          "group": "geo15_rail30",
+          "osmTimestamp": "2020-08-18T08:46:18Z",
+          "source": "large-base-30-1",
+          "point": [
+            11.9648435,
+            46.723144
+          ],
+          "view": "eccc0c7a2839b99894b389ec4f36407dccf028ef25dc6d82034a7c8053fdac5e",
+          "observation": "The outline on the wooded side of the pass road contains the hotel point at Via Furcia 29. The restaurant across the road is separate.",
+          "outline": [
+            [
+              11.9645083,
+              46.7230889
+            ],
+            [
+              11.9651628,
+              46.7230573
+            ],
+            [
+              11.9651661,
+              46.7230881
+            ],
+            [
+              11.9651782,
+              46.7232002
+            ],
+            [
+              11.9645254,
+              46.7232306
+            ],
+            [
+              11.9645083,
+              46.7230889
+            ]
+          ]
+        },
+        {
+          "name": "Alpine Hotel Gran Fodá",
+          "sector": "Passo Furcia",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/311150062",
+          "group": "geo15_rail30",
+          "osmTimestamp": "2023-06-20T12:05:29Z",
+          "source": "large-base-30-2",
+          "point": [
+            11.9613611,
+            46.7249192
+          ],
+          "view": "947e381a9182d66af0e9de360e8e29720c08898e9237c096c712f2c2e4b51d61",
+          "observation": "The isolated roof at Furcia 23 is on the spur west of the pass. The hotel listing does not confirm a public restaurant.",
+          "outline": [
+            [
+              11.9611136,
+              46.7249451
+            ],
+            [
+              11.9611927,
+              46.7249817
+            ],
+            [
+              11.9612783,
+              46.7250225
+            ],
+            [
+              11.9614231,
+              46.7250153
+            ],
+            [
+              11.9615867,
+              46.7250084
+            ],
+            [
+              11.9615627,
+              46.7248159
+            ],
+            [
+              11.961319,
+              46.7248314
+            ],
+            [
+              11.9612762,
+              46.7248647
+            ],
+            [
+              11.9612381,
+              46.7248475
+            ],
+            [
+              11.9611136,
+              46.7249451
+            ]
+          ]
+        },
+        {
+          "name": "Pré da Peres lower station",
+          "sector": "Passo Furcia",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/354930556",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-30-3",
+          "point": [
+            11.9651741,
+            46.7228182
+          ],
+          "view": "1fcfe962ebfef74e270583774408569e0c965a1345119c4e55deb365a8941080",
+          "observation": "The loading point is on the slope side of the road east of the hotel, distinct from the Costa lift.",
+          "mappedName": "Pré da Peres"
+        },
+        {
+          "name": "Costa chairlift",
+          "sector": "Passo Furcia",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/354932676",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-30-3",
+          "point": [
+            11.9633065,
+            46.7229927
+          ],
+          "view": "45b3d235f9060171097ece567e78d38060bb2ba599a400454089940253b3fa44",
+          "observation": "The loading point lies at the detached lift structure in the meadow west of Pré da Peres.",
+          "mappedName": "Costa"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/311150062",
+          "source": "large-base-30-2",
+          "point": [
+            11.961496353149414,
+            46.724853515625
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Passo Furcia dining and winter arrivals",
+          "nextCheck": "Check a signed winter plan. The Picio Pré guide points uphill from Furcia Center, sources disagree about public dining at Gran Fodá, and the bus guide covers summer. Confirm the ticket kiosk and winter parking too.",
+          "sources": [
+            "large-base-30-4",
+            "large-base-30-5",
+            "large-base-30-2",
+            "large-base-30-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-30-1": {
+          "url": "https://www.furcia.info/en/skiing/",
+          "label": "Visitor guide",
+          "sha256": "d3ed3091ec927b417c38a4c0b23182cf6279f637b553a576a996d64f0805cf56"
+        },
+        "large-base-30-2": {
+          "url": "https://www.suedtirol.info/en/en/accommodation/pdp-enquiry.BDBC037C4620E3B5EFDF70A1E00DE87B.alpine-hotel-gran-foda.san-vigilio",
+          "label": "Visitor guide",
+          "sha256": "27810a22551b97d81894d145a2762ab08c30e3d960212b6cbd5e813d87b449e7"
+        },
+        "large-base-30-3": {
+          "url": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter",
+          "label": "Visitor guide",
+          "sha256": "91ae0a23f39d5af224d64d230f7104a7b6abfddf7f90cffd40e58fcf640e0d98"
+        },
+        "large-base-30-4": {
+          "url": "https://www.kronplatz.com/en/experience/alpine-refuges",
+          "label": "Visitor guide",
+          "sha256": "c85b1ddddeb176c540550a214583f9d5a54f6212e9d3fb3000067d4438f3198f"
+        },
+        "large-base-30-5": {
+          "url": "https://www.suedtirol.info/en/en/experiences-and-events/plp-experiences/experiences-south-tyrol/pdp-experience.smgpoi07daf49b7262b243e97374653e3f34cf.picio-pre-restaurant.san-vigilio",
+          "label": "Visitor guide",
+          "sha256": "f23e2cb9e1ebb20f20b5256701b9ece47038ec569c6f21ef0afcedeaee98aae0"
+        },
+        "large-base-30-6": {
+          "url": "https://www.suedtirol.info/de/de/information/mobilitaet/paesse-in-suedtirol/furkelpass",
+          "label": "Visitor guide",
+          "sha256": "e6a3815e467d810dc9206d879f8a1d5ef7e8393dbcec448e747c5dd8fdee8bdf"
+        }
+      },
+      "extracts": {
+        "geo15_rail30": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.9601622,46.7220944,11.9680336,46.7274904",
+          "sha256": "d17900e5d4d34f6d6be4658d83bdf7f90d520d8b5b81b093f230955636140a05"
+        }
+      }
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Zao Onsen bus terminal",
+        "osm": "way/310732755",
+        "sector": "Zao Onsen",
+        "tenants": [
+          {
+            "name": "Zao Onsen tourist information desk",
+            "kind": "Services",
+            "source": "large-base-31-1"
+          },
+          {
+            "name": "Bus terminal coin lockers",
+            "kind": "Services",
+            "source": "large-base-31-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Gokan no Yu Tsuruya",
+          "sector": "Zao Onsen",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/854848628",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-31-3",
+          "point": [
+            140.3942625,
+            38.167599
+          ],
+          "view": "e01eb44867ba6ba471850e64d808b506418ca882785a5ba36a8abf52ab875342",
+          "observation": "The hotel faces the terminal across the road. Use the main hotel as the shared location for bath access.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3940872,
+              38.1675454
+            ],
+            [
+              140.3942663,
+              38.1677169
+            ],
+            [
+              140.3942903,
+              38.1677015
+            ],
+            [
+              140.3943352,
+              38.1677446
+            ],
+            [
+              140.3943806,
+              38.1677153
+            ],
+            [
+              140.3944378,
+              38.1677372
+            ],
+            [
+              140.3944557,
+              38.1677083
+            ],
+            [
+              140.3944153,
+              38.1676928
+            ],
+            [
+              140.3944329,
+              38.1676815
+            ],
+            [
+              140.3943852,
+              38.1676359
+            ],
+            [
+              140.3944062,
+              38.1676223
+            ],
+            [
+              140.3942297,
+              38.1674534
+            ],
+            [
+              140.3940872,
+              38.1675454
+            ]
+          ],
+          "mappedName": "五感の湯つるや",
+          "tenants": [
+            {
+              "name": "Tsuruya day-use hot springs",
+              "kind": "Services",
+              "source": "large-base-31-4"
+            }
+          ]
+        },
+        {
+          "name": "Restaurant Kikuchi",
+          "sector": "Zao Onsen",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/759535053",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-31-5",
+          "point": [
+            140.394639,
+            38.1672569
+          ],
+          "view": "4a0109b4e9bb52d5e05ba6ceea5c1adcef5209dbd526219d091762fd72c79a78",
+          "observation": "The small restaurant roof east of the bus terminal matches the address at Zao Onsen 710.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3945653,
+              38.1673084
+            ],
+            [
+              140.3947132,
+              38.1673079
+            ],
+            [
+              140.3947127,
+              38.1672054
+            ],
+            [
+              140.3945648,
+              38.1672059
+            ],
+            [
+              140.3945653,
+              38.1673084
+            ]
+          ],
+          "mappedName": "食事処きくち"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/310732755",
+          "source": "large-base-31-1",
+          "point": [
+            140.393666,
+            38.167443
+          ],
+          "destination": "Zao Onsen tourist information desk"
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Zao Onsen taxi and parking access",
+          "nextCheck": "Confirm public pickup and parking beside the terminal. The tourism office lists its desk inside the terminal despite a second point across the street.",
+          "sources": [
+            "large-base-31-6",
+            "large-base-31-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-31-1": {
+          "url": "https://yamagatakanko.com/attractions/detail_7322.html",
+          "label": "Visitor guide",
+          "sha256": "3859da39dafe206d487114d2894e0ef221d96286674ca12eb038cded4c3a02e1"
+        },
+        "large-base-31-2": {
+          "url": "https://ekinavi-net.jp/ja/kotsu/zao-onsen/",
+          "label": "Visitor guide",
+          "sha256": "da863c896011fd46845e6bd24a53d6d7f89454eb669412513eb252a1828ea33e"
+        },
+        "large-base-31-3": {
+          "url": "https://www.tsuruyahotel.co.jp/access/",
+          "label": "Visitor guide",
+          "sha256": "015deafc0fd6adc47085c20152f79644218c19666719d86fc7987b4732fc6623"
+        },
+        "large-base-31-4": {
+          "url": "https://www.tsuruyahotel.co.jp/faq/",
+          "label": "Visitor guide",
+          "sha256": "c538d50734392bd57b343e43c0f87070760638edd1d7d3687d82dabff10b24ce"
+        },
+        "large-base-31-5": {
+          "url": "https://zao-spa.or.jp/english/foods/",
+          "label": "Visitor guide",
+          "sha256": "a52fbc42c29eb4e03ace591551772320aab7159504700da461f4196e79713f4f"
+        },
+        "large-base-31-6": {
+          "url": "https://yamagatakanko.com/transport/detail_13116.html",
+          "label": "Visitor guide",
+          "sha256": "66dc9363115a2cda33b50d7bbad84b4c7d01d9664c75e4d306e6b7ae794d2faf"
+        }
+      },
+      "extracts": {},
+      "hostFootprint": {
+        "osm": "way/310732755",
+        "group": "base-as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3937007,
+          38.1674321
+        ],
+        "outline": [
+          [
+            140.3935299,
+            38.1674732
+          ],
+          [
+            140.3936603,
+            38.1672954
+          ],
+          [
+            140.3938714,
+            38.1673911
+          ],
+          [
+            140.393741,
+            38.1675689
+          ],
+          [
+            140.3935299,
+            38.1674732
+          ]
+        ],
+        "mappedName": "蔵王温泉バスターミナル"
+      }
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Sky Cable Uwanodai Station",
+        "osm": "way/310732759",
+        "sector": "Uwanodai"
+      },
+      "additions": [
+        {
+          "name": "Zao Base Center Jupeer",
+          "sector": "Uwanodai",
+          "kind": "Lodges",
+          "precision": "building",
+          "osm": "way/310732757",
+          "group": "geo16_jp0",
+          "osmTimestamp": "2026-09-16T13:35:12Z",
+          "source": "large-base-32-1",
+          "point": [
+            140.3979577,
+            38.1702546
+          ],
+          "view": "dd0a38774d108e7544237dcf74a605ac43014059d182c2d5c0b52fc255c60dec",
+          "observation": "The long curved roof south of Sky Cable contains the prefecture’s marker. The mapped ski school at number 18 has the same phone number as the school inside Jupeer. The chairlift equipment at the south end is separate.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3979864,
+              38.1705928
+            ],
+            [
+              140.3981473,
+              38.1705494
+            ],
+            [
+              140.3980792,
+              38.1704228
+            ],
+            [
+              140.3980522,
+              38.1702862
+            ],
+            [
+              140.3980303,
+              38.1701662
+            ],
+            [
+              140.3980314,
+              38.1700648
+            ],
+            [
+              140.3980509,
+              38.1699178
+            ],
+            [
+              140.3978681,
+              38.1699164
+            ],
+            [
+              140.3978579,
+              38.1700704
+            ],
+            [
+              140.3978604,
+              38.1702044
+            ],
+            [
+              140.3978752,
+              38.1702906
+            ],
+            [
+              140.3979137,
+              38.170453
+            ],
+            [
+              140.3979864,
+              38.1705928
+            ]
+          ],
+          "mappedName": "蔵王スキー学校",
+          "tenants": [
+            {
+              "name": "Jupeer ticket counter",
+              "kind": "Services",
+              "source": "large-base-32-2"
+            },
+            {
+              "name": "Jupeer information desk",
+              "kind": "Services",
+              "source": "large-base-32-2"
+            },
+            {
+              "name": "Pocket ski rental",
+              "kind": "Services",
+              "source": "large-base-32-2"
+            },
+            {
+              "name": "Zao Ski School reception",
+              "kind": "Services",
+              "source": "large-base-32-3"
+            },
+            {
+              "name": "Jupeer coin lockers",
+              "kind": "Services",
+              "source": "large-base-32-4"
+            },
+            {
+              "name": "Restaurant Cheery",
+              "kind": "Dining",
+              "source": "large-base-32-5"
+            },
+            {
+              "name": "Zao Ken",
+              "kind": "Dining",
+              "source": "large-base-32-6"
+            },
+            {
+              "name": "Ume-chan Hompo",
+              "kind": "Dining",
+              "source": "large-base-32-6"
+            },
+            {
+              "name": "Habu Soba",
+              "kind": "Dining",
+              "source": "large-base-32-6"
+            }
+          ]
+        },
+        {
+          "name": "Best Rental Pro Shop",
+          "sector": "Uwanodai",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/5461796061",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-32-7",
+          "point": [
+            140.3975482,
+            38.1706253
+          ],
+          "view": "dd0a38774d108e7544237dcf74a605ac43014059d182c2d5c0b52fc255c60dec",
+          "observation": "The shop point sits on the red roof across the access lane from the Sky Cable building.",
+          "imagery": "GSI Japan",
+          "mappedName": "ベストレンタルプロショップ"
+        },
+        {
+          "name": "G-Square",
+          "sector": "Uwanodai",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/484655981",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-32-8",
+          "point": [
+            140.3977685,
+            38.1713625
+          ],
+          "view": "9a1d9b02f0de2fe38ecf87f74d719e4786966e587196c98aed5f7d28b9e13b54",
+          "observation": "The narrow lodge roof is on the western edge of the piste north of the Sky Cable station.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3977074,
+              38.1714391
+            ],
+            [
+              140.3978527,
+              38.1714241
+            ],
+            [
+              140.3978295,
+              38.171286
+            ],
+            [
+              140.3976843,
+              38.1713011
+            ],
+            [
+              140.3977074,
+              38.1714391
+            ]
+          ],
+          "mappedName": "G-SQUARE"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/310732757",
+          "source": "large-base-32-1",
+          "point": [
+            140.397926,
+            38.170048
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Uwanodai ski schools and food outlets",
+          "nextCheck": "Check the signed entrance to the separate Heim school and a current floor plan for the smoothie counter and JURI. The operator pages list different outlets.",
+          "sources": [
+            "large-base-32-3",
+            "large-base-32-2",
+            "large-base-32-6",
+            "large-base-32-9"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-32-1": {
+          "url": "https://yamagatakanko.com/attractions/detail_12116.html",
+          "label": "Visitor guide",
+          "sha256": "3834fada5b9d2a1d5e89dbf7653b66a0650179aa873b2b68d336174c067b7366"
+        },
+        "large-base-32-2": {
+          "url": "https://www.jupeer-zao.com/jupeer/",
+          "label": "Visitor guide",
+          "sha256": "c03dc8f650358b809354d162c6d822111f50b08901547fe3a9a2b7ccf1d76f62"
+        },
+        "large-base-32-3": {
+          "url": "https://zaomountainresort.com/school/",
+          "label": "Visitor guide",
+          "sha256": "286432e37441d4fd10882709d70e0e6ff11dfb3ad685d90b9ce4957399f88b02"
+        },
+        "large-base-32-4": {
+          "url": "https://ekinavi-net.jp/ja/kotsu/zao-onsen/",
+          "label": "Visitor guide",
+          "sha256": "da863c896011fd46845e6bd24a53d6d7f89454eb669412513eb252a1828ea33e"
+        },
+        "large-base-32-5": {
+          "url": "https://www.jupeer-zao.com/jupeer/restaurant/",
+          "label": "Visitor guide",
+          "sha256": "738d982f5653d9bc50329aa244409b744ada5fa2402146d395a6d517e4e015fa"
+        },
+        "large-base-32-6": {
+          "url": "https://www.jupeer-zao.com/gourmet/",
+          "label": "Visitor guide",
+          "sha256": "e1c026f456f08e31625c8df70cf4c2b8aed62ebdd981d530f7de7e634ee0d17d"
+        },
+        "large-base-32-7": {
+          "url": "https://zaomountainresort.com/author/best/",
+          "label": "Visitor guide",
+          "sha256": "92734893aa1af84a700d00a0be6117fa98cabc848e979509f4976d3cb954f036"
+        },
+        "large-base-32-8": {
+          "url": "https://zaomountainresort.com/author/g_square/",
+          "label": "Visitor guide",
+          "sha256": "0caac8264a32ab5d035872a2d9bbb42cd30365136f08aa1206eac70aabae1eb3"
+        },
+        "large-base-32-9": {
+          "url": "https://zaomountainresort.com/restaurant/",
+          "label": "Visitor guide",
+          "sha256": "39ca99322cf8ac5be4e0c905d335f9eec95d80129b24c646181cb8faff42007c"
+        }
+      },
+      "extracts": {
+        "geo16_jp0": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=140.3949549,38.1684725,140.4010177,38.1732389",
+          "sha256": "25268c3e1bb29b60b35aea766b93b323e1a0e202598c72995238963f88006db6"
+        }
+      }
+    }
+  ]
+}

@@ -138,7 +138,8 @@ test('failed clipboard APIs offer manual copying without reporting success', asy
         });
         document.execCommand = () => false;
     });
-    await page.goto('/projects/flights/map?paths=0&stats=0&year=2024');
+    await page.goto('/flights?paths=0&stats=0&year=2024');
+    await expect(page).toHaveURL(url => url.pathname === '/projects/flights/map' && url.searchParams.get('year') === '2024');
     let manualUrl = '';
     page.once('dialog', async dialog => {
         manualUrl = dialog.defaultValue();
@@ -146,6 +147,7 @@ test('failed clipboard APIs offer manual copying without reporting success', asy
     });
     const share = page.getByRole('button', { name: 'Copy current view URL to clipboard' });
     await share.click();
+    expect(new URL(manualUrl).pathname).toBe('/flights');
     expect(new URL(manualUrl).searchParams.get('year')).toBe('2024');
     await expect(share).toHaveAttribute('title', 'Copy URL to share');
 });

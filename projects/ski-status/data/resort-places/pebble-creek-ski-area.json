@@ -1,0 +1,55 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "lodges0": "https://pebblecreekskiarea.com/the-mountain/",
+    "operator-649d6568949c": "https://pebblecreekskiarea.com/the-mountain/",
+    "pebble-creek-ski-area-0-p1": "https://pebblecreekskiarea.com/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "operator-649d6568949c": "Visitor information",
+    "pebble-creek-ski-area-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Pebble Creek Day Lodge",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.9749213f-47c6-4625-b88f-1d5551b643f2#18/42.7785425/-112.159285",
+      "point": [
+        -112.159285,
+        42.7785425
+      ],
+      "precision": "site",
+      "sheet": "lodges0",
+      "food": [
+        "Restaurant / Cafeteria"
+      ],
+      "tenantSheets": {
+        "Restaurant / Cafeteria": "operator-649d6568949c"
+      }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -112.1600683,
+        42.7784751
+      ],
+      "sheet": "pebble-creek-ski-area-0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow.",
+        "source": "https://pebblecreekskiarea.com/the-mountain/things-to-know/"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1620388,42.7765213,-112.1565313,42.7805637/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2025-07-28"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-seymour-1-p1": "https://nrs.objectstore.gov.bc.ca/kuwyyf/mount_seymour_parking_map_62573de964.pdf",
+    "mt-seymour-0-p1": "https://mtseymour.ca/sites/default/files/2024-10/Trail%20Map%2024_25.pdf"
+  },
+  "sourceLabels": {
+    "mt-seymour-1-p1": "Undated map · p. 1",
+    "mt-seymour-0-p1": "2024/25 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Enquist Lodge",
+      "kind": "Lodges",
+      "osm": "way/397371940",
+      "sheet": "mt-seymour-1-p1",
+      "point": [
+        -122.9503988,
+        49.362136
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9503988,49.362136&level=17"
+      }
+    },
+    {
+      "name": "Three Peaks Lodge",
+      "kind": "Lodges",
+      "osm": "way/57118113",
+      "sheet": "mt-seymour-1-p1",
+      "point": [
+        -122.948329,
+        49.365391
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.948329,49.365391&level=17"
+      }
+    },
+    {
+      "name": "Alpine Activity Centre",
+      "kind": "Services",
+      "osm": "way/57118116",
+      "sheet": "mt-seymour-0-p1",
+      "point": [
+        -122.9482334,
+        49.3649092
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9482334,49.3649092&level=17"
+      }
+    },
+    {
+      "name": "Guest Services",
+      "kind": "Services",
+      "osm": "way/57118120",
+      "sheet": "mt-seymour-0-p1",
+      "point": [
+        -122.9478487,
+        49.3661644
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9478487,49.3661644&level=17"
+      }
+    },
+    {
+      "name": "Guest Services Hut",
+      "kind": "Services",
+      "osm": "way/928570663",
+      "sheet": "mt-seymour-0-p1",
+      "point": [
+        -122.9484291,
+        49.3650546
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9484291,49.3650546&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "A separate small hut is visible between the larger buildings beside the lot."
+      }
+    },
+    {
+      "name": "The Yurt",
+      "kind": "Services",
+      "osm": "way/397371937",
+      "sheet": "mt-seymour-0-p1",
+      "point": [
+        -122.9499902,
+        49.3625375
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/89622/41542",
+        "observation": "The round white roof matches the mapped yurt at the trail junction.",
+        "support": "https://mtseymour.ca/groups/group-spaces"
+      }
+    }
+  ]
+}

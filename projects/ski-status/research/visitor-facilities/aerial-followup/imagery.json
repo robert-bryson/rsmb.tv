@@ -1,0 +1,223 @@
+{
+  "checkedOn": "2026-12-18",
+  "localServices": {
+    "blue-mountain-resort-on/node/12805291574": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-8940393.038,5543582.404,-8940098.593,5543876.849&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+    "pyha-ski-resort/way/1319050331": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3031782.408,10166758.622,3032284.826,10167261.04",
+    "ruka-ski-resort/way/1332885067": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3245340.13,9923085.112,3245825.236,9923570.218",
+    "ruka-ski-resort/way/1146805662": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3247036.609,9921065.537,3247521.574,9921550.502",
+    "ruka-ski-resort/way/827891614": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3246977.438,9923441.768,3247462.569,9923926.898",
+    "bolton-valley-resort/node/8358928469": "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2016_2020_SP_NOCACHE/ImageServer/exportImage?bbox=-8108794.119,5532544.736,-8108628.87,5532709.985&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image"
+  },
+  "photos": {
+    "vail-mountain-72": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3649979,39.6377397,-106.3597485,39.6417821/900x900.jpg?collection=naip&item=co_m_3910622_sw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-08-25",
+      "resolutionM": 0.6,
+      "sha256": "d2fe70d72997c441bdfdde537bd6fd041aef297cbf21671528709ba7509914fe"
+    },
+    "heavenly-80": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9289976,38.9237596,-119.9238014,38.927802/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20220813&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-08-13",
+      "resolutionM": 0.6,
+      "sha256": "6f83111f347453844da3205e9d2e0d3ce359352d29e205b20ca37e888fe62ed2"
+    },
+    "northstar-california-resort-187": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.12392,39.2726658,-120.118698,39.2767082/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-07-21",
+      "resolutionM": 0.6,
+      "sha256": "cc7f10384d3cc885f02afc3c022ba11204342778e9a9595ec979910c380338da"
+    },
+    "northstar-california-resort-188": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1237579,39.2727836,-120.1185359,39.276826/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-07-21",
+      "resolutionM": 0.6,
+      "sha256": "0ff4266386d71c0b5179f2be5a8a368e1ee92bc3e18ac0495583a78de8b9f989"
+    },
+    "crystal-mountain-280": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.491176,46.9268122,-121.4852566,46.9308546/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-18",
+      "resolutionM": 0.6,
+      "sha256": "8d065eae99944de9f46314725a419627a8945aae9f908b05c0ae43a62b8d42cd"
+    },
+    "crystal-mountain-285": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4752736,46.9353298,-121.4693532,46.9393722/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-18",
+      "resolutionM": 0.6,
+      "sha256": "147a00a686ce2707a85ff94af3aa332b8a0dea7989acce79979ffaa49d76a44a"
+    },
+    "jackson-hole-mountain-resort-325": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8306185,43.5859222,-110.8250375,43.5899646/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-07-19",
+      "resolutionM": 0.6,
+      "sha256": "368e928e4d6f14d2d1d79b0e147ebb18caf5c8e632f800fdff2bf23da5f8a769"
+    },
+    "snowbird-333": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6617468,40.5671885,-111.6564252,40.5712309/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-11-21",
+      "resolutionM": 0.6,
+      "sha256": "4f6f205a62e2a4d2f1537e1f4508859dd8d1f1a56c61f689e3cd822c19c5c979"
+    },
+    "mt-hood-meadows-373": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6772369,45.3400176,-121.6714857,45.34406/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_030_20220824&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-08-24",
+      "resolutionM": 0.3,
+      "sha256": "5af40378ff60fe87ce1704762e5eec36dcec2776f362c3bce625c18a73f0c618"
+    },
+    "lost-trail-442": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9548326,45.6899578,-113.9490454,45.6940002/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_060_20230915_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-15",
+      "resolutionM": 0.6,
+      "sha256": "8e9c8ff99e9b9ef115707ab12cce1917b1fcdbdc2ae0ca12752ad8cae4fb3dc1"
+    },
+    "purgatory-resort-466": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8168821,37.6283082,-107.8117779,37.6323506/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_060_20210824&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-08-24",
+      "resolutionM": 0.6,
+      "sha256": "1d2808e3ff21327cb91ac0200ad7f08c91a79fbd6e6ee0ff06be30fe76ed91e7"
+    },
+    "killington-495": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7862707,43.6003746,-72.7806883,43.604417/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-06-22",
+      "resolutionM": 0.3,
+      "sha256": "0255802ded2ec9dbaf17a20ac88f583d7a4878db96dbfbd99dcde6f0971f94a9"
+    },
+    "homewood-mountain-resort-550": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-07-21",
+      "resolutionM": 0.6,
+      "sha256": "de6c6f8e94bcdd2391e380a6e4b59837519f249665a5e7a68e8c04911e16a866"
+    },
+    "solitude-mountain-resort-557": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5947118,40.6169409,-111.5893862,40.6209833/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-11-21",
+      "resolutionM": 0.6,
+      "sha256": "8ae0b0cb3b10f048492bc4443b0dde2ad15efd5148fed8053e29124fc4e6dc69"
+    },
+    "stevens-pass-585": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0980392,47.743257,-121.0920276,47.7472994/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-23",
+      "resolutionM": 0.6,
+      "sha256": "4c8c2cf5ab32c201cb1a5ec48519f509d559444fb0ed52c68838dff6b7ea4da3"
+    },
+    "stevens-pass-586": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.098262,47.7428119,-121.0922504,47.7468543/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-23",
+      "resolutionM": 0.6,
+      "sha256": "2c53e59e72e90d020505d09c0ba813417f605fcf94dfe057bb014df20dd1a3a3"
+    },
+    "stevens-pass-592": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0892276,47.7447008,-121.0832158,47.7487432/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-23",
+      "resolutionM": 0.6,
+      "sha256": "668118e6ae365176a4c52f770047f3467d39865ee3ae6ed499eb120c859fba74"
+    },
+    "stevens-pass-593": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0901814,47.7435688,-121.0841696,47.7476112/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-23",
+      "resolutionM": 0.6,
+      "sha256": "d6e7b4b858b6cd0218e0ce97a20e1a491469b47e5d1f75392e36f5d92e2d700d"
+    },
+    "lutsen-mountains-619": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-15",
+      "resolutionM": 0.3,
+      "sha256": "dbfb0bdc57c6439b5722f174a6eac0a91be341e56c0a770a67b1d37e53bc933b"
+    },
+    "sundance-mountain-resort-741": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5806929,40.3861901,-111.5753857,40.3902325/900x900.jpg?collection=naip&item=ut_m_4011136_sw_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-11-21",
+      "resolutionM": 0.6,
+      "sha256": "f554b8d9bcd845292e6cc7ec1fe5888e0ef4f3874c1a34f1a59b5a322f8a669b"
+    },
+    "boyne-mountain-848": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9396194,45.1591864,-84.9338864,45.1632288/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20220909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-09-09",
+      "resolutionM": 0.6,
+      "sha256": "f7236fb934c288842047e0fd42bdcc49d5b0671168e9d925d3e114bab56c157f"
+    },
+    "blue-knob-all-season-resort-943": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5629783,40.2898146,-78.5576785,40.293857/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20191010_20191204&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2019-10-10",
+      "resolutionM": 0.6,
+      "sha256": "6bdd64cd3b3b5d3284cddabb63c9b137f5cc7a8f369508ff821369afe0f7b1ca"
+    },
+    "bolton-valley-resort-946": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8446252,44.4305367,-72.8389642,44.4345791/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20230622_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-06-22",
+      "resolutionM": 0.3,
+      "sha256": "c4dec6b9179f6dc307546960e7a294eb58eb427d8485e9c55bb9a57583f20044"
+    },
+    "pajarito-mountain-973": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3977529,35.8846899,-106.3927633,35.8887323/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-06-14",
+      "resolutionM": 0.6,
+      "sha256": "9f6c669e41a2a69dd3691c22809ee910757fc0dbb3a0874947886f508b93bd93"
+    },
+    "pajarito-mountain-974": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3929027,35.8923721,-106.3879127,35.8964145/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-06-14",
+      "resolutionM": 0.6,
+      "sha256": "5e87b251820a0c8b48e550e39897a8ed40beaf8185d3603aa1988b401cbc23dd"
+    },
+    "big-powderhorn-1000": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0855915,46.5057586,-90.0797181,46.509801/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20220904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-09-04",
+      "resolutionM": 0.6,
+      "sha256": "08de67900d25f8cc471fccec6d99c3f3a52495a3c92820be7d9b39f7d110bc13"
+    },
+    "bear-basin-nordic-center-1201": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1557047,44.9328771,-116.1499943,44.9369195/900x900.jpg?collection=naip&item=id_m_4411607_se_11_060_20230629_20231127&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-06-29",
+      "resolutionM": 0.6,
+      "sha256": "29e49f804e92639a7ed75bf3e7d66142b4853848927ca646c6d2c7ffef1a97f3"
+    },
+    "bear-valley-adventure-company-1205": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20220811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-08-11",
+      "resolutionM": 0.6,
+      "sha256": "f5724c3563eed829150242f15c1ffafe0cadd6779e3da2d77ec196a5a6977bb4"
+    },
+    "bear-valley-adventure-company-1206": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20220811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-08-11",
+      "resolutionM": 0.6,
+      "sha256": "830d33c692daf6236733202c4260b537eb297ce3957714288a3e8c709a3e15c5"
+    },
+    "plain-valley-ski-trails-1439": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6557597,47.7651251,-120.6497455,47.7691675/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20210709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-09",
+      "resolutionM": 0.6,
+      "sha256": "26b1d6a105f31d51dc317c85910399ed38fe57d9d52d8aa3f7969d2b1c7ec03d"
+    }
+  }
+}

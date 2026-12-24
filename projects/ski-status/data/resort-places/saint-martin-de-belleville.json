@@ -1,0 +1,290 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "saint-martin-de-belleville-base9-p1": "https://static.st-martin-belleville.com/files/plan-village-saint-martin-fr-en.pdf"
+  },
+  "sourceLabels": {
+    "saint-martin-de-belleville-base9-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Saint-Martin 1 gondola",
+      "kind": "Access",
+      "osm": "way/181946999",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5045641,
+        45.3767064
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Intersport - Front de Neige",
+      "kind": "Services",
+      "osm": "node/6079036046",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.504109,
+        45.376575
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Sport 2000",
+      "kind": "Services",
+      "osm": "node/10816452828",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5041513,
+        45.3772522
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46954&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Proxi",
+      "kind": "Services",
+      "osm": "node/10816489344",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5039366,
+        45.3771992
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French building layer includes the store along the inside bend."
+      }
+    },
+    {
+      "name": "SIMPLE & MEILLEUR",
+      "kind": "Dining",
+      "osm": "node/13668840542",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5056942,
+        45.3764064
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Cochet",
+      "kind": "Parking",
+      "osm": "way/108164721",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "outline": [
+        [
+          6.5042314,
+          45.3759826
+        ],
+        [
+          6.5041849,
+          45.3758853
+        ],
+        [
+          6.5042362,
+          45.3757102
+        ],
+        [
+          6.5042472,
+          45.3755891
+        ],
+        [
+          6.5041885,
+          45.3754372
+        ],
+        [
+          6.5040806,
+          45.3752882
+        ],
+        [
+          6.5039826,
+          45.3751984
+        ],
+        [
+          6.5038918,
+          45.3750916
+        ],
+        [
+          6.5039062,
+          45.3749014
+        ],
+        [
+          6.5039759,
+          45.3747521
+        ],
+        [
+          6.5040749,
+          45.3746362
+        ],
+        [
+          6.5042105,
+          45.3745975
+        ],
+        [
+          6.5043389,
+          45.3746181
+        ],
+        [
+          6.5043645,
+          45.3747005
+        ],
+        [
+          6.5043902,
+          45.3748113
+        ],
+        [
+          6.5046688,
+          45.3751204
+        ],
+        [
+          6.5048668,
+          45.3753239
+        ],
+        [
+          6.5049328,
+          45.3753908
+        ],
+        [
+          6.5049306,
+          45.3755742
+        ],
+        [
+          6.5048783,
+          45.3756996
+        ],
+        [
+          6.5046639,
+          45.3758367
+        ],
+        [
+          6.5046135,
+          45.3758029
+        ],
+        [
+          6.5044022,
+          45.3759211
+        ],
+        [
+          6.5043913,
+          45.3759484
+        ],
+        [
+          6.5042953,
+          45.3759669
+        ],
+        [
+          6.50429,
+          45.3759682
+        ],
+        [
+          6.5042314,
+          45.3759826
+        ]
+      ],
+      "point": [
+        6.5044579,
+        45.3752901
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=23478&TILECOL=33952&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Skiset - Togosports",
+      "kind": "Services",
+      "osm": "way/181943210",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5045485,
+        45.3788398
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46954&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Maison du Tourisme",
+      "kind": "Services",
+      "osm": "way/181947668",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5038534,
+        45.3797683
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46953&TILECOL=67903&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Lodji",
+      "kind": "Lodging",
+      "osm": "way/987284770",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5035279,
+        45.3769781
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67903&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Rissole",
+      "kind": "Services",
+      "osm": "way/181947636",
+      "sheet": "saint-martin-de-belleville-base9-p1",
+      "point": [
+        6.5046269,
+        45.3791702
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46953&TILECOL=67904&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

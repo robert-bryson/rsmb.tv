@@ -4,8 +4,13 @@
  * Build-time site metadata utilities live in scripts/siteMetadata.js (Node).
  */
 
-export const SITE_URL = 'https://rsmb.tv';
+export const SITE_URL = 'https://www.rsmb.tv';
+export const SHARE_ORIGIN = 'https://rsmb.tv';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+export function articlePath(post: { slug: string; format?: string }) {
+    return `/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}`;
+}
 
 /** Schema.org Person reference for the site author. */
 export const AUTHOR_PERSON = {

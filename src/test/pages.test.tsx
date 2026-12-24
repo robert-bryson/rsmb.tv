@@ -65,8 +65,8 @@ describe('Home page', () => {
         const jsonLd = getJsonLdByType('WebSite');
         expect(jsonLd).toMatchObject({
             name: 'rsmb',
-            url: 'https://rsmb.tv',
-            author: { '@type': 'Person', name: 'Robby Bryson', url: 'https://rsmb.tv' },
+            url: 'https://www.rsmb.tv',
+            author: { '@type': 'Person', name: 'Robby Bryson', url: 'https://www.rsmb.tv' },
         });
     });
 });
@@ -83,7 +83,7 @@ describe('About page', () => {
 
         expect(jsonLd).toMatchObject({
             name: 'About Robby Bryson',
-            url: 'https://rsmb.tv/about',
+            url: 'https://www.rsmb.tv/about',
             mainEntity: { '@type': 'Person', name: 'Robby Bryson' },
         });
     });
@@ -103,13 +103,13 @@ describe('Projects page', () => {
 
         expect(jsonLd).toMatchObject({
             name: 'Projects',
-            url: 'https://rsmb.tv/projects',
+            url: 'https://www.rsmb.tv/projects',
         });
         const items = jsonLd!.mainEntity.itemListElement;
         expect(items).toHaveLength(projects.length);
         items.forEach((item, index) => {
             expect(item.position).toBe(index + 1);
-            expect(item.item.url).toBe(`https://rsmb.tv/projects/${projects[index].slug}`);
+            expect(item.item.url).toBe(`https://www.rsmb.tv/projects/${projects[index].slug}`);
         });
     });
 });
@@ -128,7 +128,7 @@ describe('Posts page', () => {
 
         expect(jsonLd).toMatchObject({
             name: 'Posts',
-            url: 'https://rsmb.tv/posts',
+            url: 'https://www.rsmb.tv/posts',
         });
 
         const posts = getAllPosts();
@@ -137,7 +137,7 @@ describe('Posts page', () => {
             expect(entry.position).toBe(index + 1);
             expect(entry.name).toBe(posts[index].title);
             expect(entry.url).toBe(
-                `https://rsmb.tv/${posts[index].format === 'trip' ? 'trips' : 'blog'}/${posts[index].slug}`,
+                `https://www.rsmb.tv/${posts[index].format === 'trip' ? 'trips' : 'blog'}/${posts[index].slug}`,
             );
         });
     });

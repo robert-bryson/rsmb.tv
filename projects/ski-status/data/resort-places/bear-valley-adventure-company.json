@@ -1,0 +1,96 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bear-valley-adventure-company-0-p1": "https://www.bvadventures.com/s/BearValleyWinterMap.pdf",
+    "lodges0": "https://www.bvadventures.com/directions"
+  },
+  "sourceLabels": {
+    "bear-valley-adventure-company-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Meadow Café",
+      "kind": "Dining",
+      "osm": "node/4611258612",
+      "sheet": "bear-valley-adventure-company-0-p1",
+      "point": [
+        -120.039074,
+        38.459049
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0416552,38.4570278,-120.0364928,38.4610702/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Two images show the isolated café roof at the meadow edge beside its named listing."
+      }
+    },
+    {
+      "name": "Bear Valley Adventure Company",
+      "kind": "Services",
+      "osm": "way/374492357",
+      "sheet": "lodges0",
+      "point": [
+        -120.04229,
+        38.4621
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0448713,38.4600788,-120.0397087,38.4641212/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30"
+      }
+    },
+    {
+      "name": "Bjornloppet Hut",
+      "kind": "Shelters",
+      "osm": "way/1104527509",
+      "sheet": "bear-valley-adventure-company-0-p1",
+      "point": [
+        -120.0379525,
+        38.4444083
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30",
+        "observation": "Moved 2.8 m southeast to the small roof beside Scenic Vista. USGS surveys from 2017 and 2021 place its center within half a meter of each other.",
+        "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+        "method": "lidar"
+      },
+      "osmTimestamp": "2026-12-18T21:21:19Z"
+    },
+    {
+      "name": "Equipe Hut",
+      "kind": "Shelters",
+      "osm": "node/4681012598",
+      "sheet": "bear-valley-adventure-company-0-p1",
+      "point": [
+        -120.0533879,
+        38.4504719
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30",
+        "observation": "The pin is inside the small mapped cabin. The rectangular structure and shifting shadow recur in the 2018, 2022 and 2024 views by Equipe Trail.",
+        "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour"
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+batch,area,sector,category,before,added,after
+1,portes-du-soleil,Morzine · Pléney,Access,1,0,1
+1,portes-du-soleil,Morzine · Pléney,Parking,0,2,2
+1,portes-du-soleil,Morzine · Pléney,Lodges,0,0,0
+1,portes-du-soleil,Morzine · Pléney,Services,0,4,4
+1,portes-du-soleil,Morzine · Pléney,Dining,1,0,1
+1,portes-du-soleil,Morzine · Pléney,Lodging,0,1,1
+1,portes-du-soleil,Morzine · Pléney,Shelters,0,0,0
+1,portes-du-soleil,Morzine · Nyon,Access,1,1,2
+1,portes-du-soleil,Morzine · Nyon,Parking,1,1,2
+1,portes-du-soleil,Morzine · Nyon,Lodges,0,0,0
+1,portes-du-soleil,Morzine · Nyon,Services,0,1,1
+1,portes-du-soleil,Morzine · Nyon,Dining,0,0,0
+1,portes-du-soleil,Morzine · Nyon,Lodging,0,0,0
+1,portes-du-soleil,Morzine · Nyon,Shelters,0,0,0
+1,portes-du-soleil,Les Gets · Chavannes,Access,1,1,2
+1,portes-du-soleil,Les Gets · Chavannes,Parking,0,1,1
+1,portes-du-soleil,Les Gets · Chavannes,Lodges,0,0,0
+1,portes-du-soleil,Les Gets · Chavannes,Services,1,2,3
+1,portes-du-soleil,Les Gets · Chavannes,Dining,0,0,0
+1,portes-du-soleil,Les Gets · Chavannes,Lodging,0,0,0
+1,portes-du-soleil,Les Gets · Chavannes,Shelters,0,0,0
+1,portes-du-soleil,Morgins,Access,1,0,1
+1,portes-du-soleil,Morgins,Parking,0,2,2
+1,portes-du-soleil,Morgins,Lodges,0,0,0
+1,portes-du-soleil,Morgins,Services,1,1,2
+1,portes-du-soleil,Morgins,Dining,0,0,0
+1,portes-du-soleil,Morgins,Lodging,0,0,0
+1,portes-du-soleil,Morgins,Shelters,0,0,0
+1,skiwelt,Ellmau,Access,1,0,1
+1,skiwelt,Ellmau,Parking,1,1,2
+1,skiwelt,Ellmau,Lodges,0,0,0
+1,skiwelt,Ellmau,Services,0,3,3
+1,skiwelt,Ellmau,Dining,0,2,2
+1,skiwelt,Ellmau,Lodging,0,0,0
+1,skiwelt,Ellmau,Shelters,0,0,0
+1,skiwelt,Westendorf,Access,1,0,1
+1,skiwelt,Westendorf,Parking,1,0,1
+1,skiwelt,Westendorf,Lodges,0,0,0
+1,skiwelt,Westendorf,Services,0,5,5
+1,skiwelt,Westendorf,Dining,0,0,0
+1,skiwelt,Westendorf,Lodging,0,0,0
+1,skiwelt,Westendorf,Shelters,0,0,0
+1,skiwelt,Scheffau,Access,1,0,1
+1,skiwelt,Scheffau,Parking,1,2,3
+1,skiwelt,Scheffau,Lodges,0,0,0
+1,skiwelt,Scheffau,Services,0,3,3
+1,skiwelt,Scheffau,Dining,0,2,2
+1,skiwelt,Scheffau,Lodging,0,0,0
+1,skiwelt,Scheffau,Shelters,0,0,0
+2,grandvalira,Encamp,Access,1,0,1
+2,grandvalira,Encamp,Parking,0,1,1
+2,grandvalira,Encamp,Lodges,0,0,0
+2,grandvalira,Encamp,Services,1,4,5
+2,grandvalira,Encamp,Dining,0,1,1
+2,grandvalira,Encamp,Lodging,0,1,1
+2,grandvalira,Encamp,Shelters,0,0,0
+2,grandvalira,Canillo,Access,1,0,1
+2,grandvalira,Canillo,Parking,0,0,0
+2,grandvalira,Canillo,Lodges,0,0,0
+2,grandvalira,Canillo,Services,1,5,6
+2,grandvalira,Canillo,Dining,0,1,1
+2,grandvalira,Canillo,Lodging,0,1,1
+2,grandvalira,Canillo,Shelters,0,0,0
+2,grandvalira,Grau Roig,Access,0,1,1
+2,grandvalira,Grau Roig,Parking,1,0,1
+2,grandvalira,Grau Roig,Lodges,0,1,1
+2,grandvalira,Grau Roig,Services,1,1,2
+2,grandvalira,Grau Roig,Dining,0,1,1
+2,grandvalira,Grau Roig,Lodging,0,0,0
+2,grandvalira,Grau Roig,Shelters,0,0,0
+2,mayrhofen,Schwendau · Horbergbahn,Access,1,0,1
+2,mayrhofen,Schwendau · Horbergbahn,Parking,1,1,2
+2,mayrhofen,Schwendau · Horbergbahn,Lodges,0,0,0
+2,mayrhofen,Schwendau · Horbergbahn,Services,0,2,2
+2,mayrhofen,Schwendau · Horbergbahn,Dining,0,1,1
+2,mayrhofen,Schwendau · Horbergbahn,Lodging,0,0,0
+2,mayrhofen,Schwendau · Horbergbahn,Shelters,0,0,0
+2,mayrhofen,Mayrhofen · Penkenbahn,Access,1,0,1
+2,mayrhofen,Mayrhofen · Penkenbahn,Parking,0,1,1
+2,mayrhofen,Mayrhofen · Penkenbahn,Lodges,0,0,0
+2,mayrhofen,Mayrhofen · Penkenbahn,Services,1,2,3
+2,mayrhofen,Mayrhofen · Penkenbahn,Dining,0,0,0
+2,mayrhofen,Mayrhofen · Penkenbahn,Lodging,0,1,1
+2,mayrhofen,Mayrhofen · Penkenbahn,Shelters,0,0,0
+2,mayrhofen,Mayrhofen · Ahornbahn,Access,1,0,1
+2,mayrhofen,Mayrhofen · Ahornbahn,Parking,1,0,1
+2,mayrhofen,Mayrhofen · Ahornbahn,Lodges,0,0,0
+2,mayrhofen,Mayrhofen · Ahornbahn,Services,0,2,2
+2,mayrhofen,Mayrhofen · Ahornbahn,Dining,0,2,2
+2,mayrhofen,Mayrhofen · Ahornbahn,Lodging,0,1,1
+2,mayrhofen,Mayrhofen · Ahornbahn,Shelters,0,0,0
+3,alta-badia,La Villa,Access,1,0,1
+3,alta-badia,La Villa,Parking,0,1,1
+3,alta-badia,La Villa,Lodges,0,0,0
+3,alta-badia,La Villa,Services,1,3,4
+3,alta-badia,La Villa,Dining,0,0,0
+3,alta-badia,La Villa,Lodging,0,1,1
+3,alta-badia,La Villa,Shelters,0,0,0
+3,alta-badia,San Cassiano,Access,1,0,1
+3,alta-badia,San Cassiano,Parking,0,2,2
+3,alta-badia,San Cassiano,Lodges,0,0,0
+3,alta-badia,San Cassiano,Services,1,2,3
+3,alta-badia,San Cassiano,Dining,0,0,0
+3,alta-badia,San Cassiano,Lodging,0,0,0
+3,alta-badia,San Cassiano,Shelters,0,0,0
+3,val-di-fassa-carezza,Campitello,Access,1,0,1
+3,val-di-fassa-carezza,Campitello,Parking,1,0,1
+3,val-di-fassa-carezza,Campitello,Lodges,0,0,0
+3,val-di-fassa-carezza,Campitello,Services,0,2,2
+3,val-di-fassa-carezza,Campitello,Dining,0,1,1
+3,val-di-fassa-carezza,Campitello,Lodging,0,1,1
+3,val-di-fassa-carezza,Campitello,Shelters,0,0,0
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Access,1,0,1
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Parking,0,0,0
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Lodges,0,0,0
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Services,0,4,4
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Dining,0,2,2
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Lodging,1,0,1
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,Shelters,0,0,0
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Access,1,0,1
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Parking,0,2,2
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Lodges,0,0,0
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Services,1,4,5
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Dining,0,1,1
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Lodging,0,1,1
+3,ischgl-samnaun,Ischgl · Pardatschgrat,Shelters,0,0,0
+3,val-di-fiemme-obereggen,Pampeago,Access,1,1,2
+3,val-di-fiemme-obereggen,Pampeago,Parking,0,2,2
+3,val-di-fiemme-obereggen,Pampeago,Lodges,0,0,0
+3,val-di-fiemme-obereggen,Pampeago,Services,1,3,4
+3,val-di-fiemme-obereggen,Pampeago,Dining,0,0,0
+3,val-di-fiemme-obereggen,Pampeago,Lodging,0,1,1
+3,val-di-fiemme-obereggen,Pampeago,Shelters,0,0,0
+4,alpe-cimbra,Lavarone · Bertoldi,Access,1,0,1
+4,alpe-cimbra,Lavarone · Bertoldi,Parking,0,4,4
+4,alpe-cimbra,Lavarone · Bertoldi,Lodges,0,0,0
+4,alpe-cimbra,Lavarone · Bertoldi,Services,1,1,2
+4,alpe-cimbra,Lavarone · Bertoldi,Dining,0,0,0
+4,alpe-cimbra,Lavarone · Bertoldi,Lodging,0,1,1
+4,alpe-cimbra,Lavarone · Bertoldi,Shelters,0,0,0
+4,deer-valley-resort,East Village,Access,2,1,3
+4,deer-valley-resort,East Village,Parking,0,0,0
+4,deer-valley-resort,East Village,Lodges,0,0,0
+4,deer-valley-resort,East Village,Services,0,0,0
+4,deer-valley-resort,East Village,Dining,0,2,2
+4,deer-valley-resort,East Village,Lodging,0,1,1
+4,deer-valley-resort,East Village,Shelters,0,0,0
+4,palisades-tahoe,Everline,Access,0,1,1
+4,palisades-tahoe,Everline,Parking,0,0,0
+4,palisades-tahoe,Everline,Lodges,0,0,0
+4,palisades-tahoe,Everline,Services,1,4,5
+4,palisades-tahoe,Everline,Dining,0,5,5
+4,palisades-tahoe,Everline,Lodging,1,0,1
+4,palisades-tahoe,Everline,Shelters,0,0,0
+4,kronplatz,Olang,Access,1,0,1
+4,kronplatz,Olang,Parking,1,0,1
+4,kronplatz,Olang,Lodges,0,0,0
+4,kronplatz,Olang,Services,0,3,3
+4,kronplatz,Olang,Dining,0,0,0
+4,kronplatz,Olang,Lodging,0,0,0
+4,kronplatz,Olang,Shelters,0,0,0
+4,zao-onsen-ski-resort,Nakamori,Access,1,0,1
+4,zao-onsen-ski-resort,Nakamori,Parking,0,0,0
+4,zao-onsen-ski-resort,Nakamori,Lodges,0,0,0
+4,zao-onsen-ski-resort,Nakamori,Services,1,4,5
+4,zao-onsen-ski-resort,Nakamori,Dining,0,3,3
+4,zao-onsen-ski-resort,Nakamori,Lodging,0,1,1
+4,zao-onsen-ski-resort,Nakamori,Shelters,0,0,0

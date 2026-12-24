@@ -1,0 +1,1740 @@
+[
+  {
+    "area": "whistler-blackcomb",
+    "feature": "node/1599206135",
+    "name": "Merlin’s",
+    "origin": [
+      -122.9483868,
+      50.1156239
+    ],
+    "point": [
+      -122.9483868,
+      50.1156239
+    ],
+    "outcome": "confirmed",
+    "note": "The day lodge outline supports this location near its east wall.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 0.7,
+        "afterM": 0.7
+      },
+      {
+        "source": "buildings",
+        "feature": "d7d45d27-f39a-48e4-8eb2-cafc3341bb2c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.1,
+        "afterM": 4.1,
+        "name": "Daylodge"
+      }
+    ],
+    "listing": {
+      "name": "Merlin's Bar & Grill",
+      "point": [
+        -122.9486203,
+        50.11568
+      ],
+      "id": "fcee1ec7-7554-434a-8929-ab70ee78fec9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13686668.773,6466207.034,-13686434.852,6466440.955&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_whistler_xc100mm_utm10_2009&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.9494375,50.1149502,-122.9473361,50.1162976"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212203/part-00122-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "whistler-blackcomb",
+    "feature": "way/295166836",
+    "name": "Fairmont Chateau Whistler",
+    "origin": [
+      -122.94504,
+      50.1172569
+    ],
+    "point": [
+      -122.94504,
+      50.1172569
+    ],
+    "outcome": "deferred",
+    "note": "The hotel grounds include courts and a gap between wings.",
+    "nextCheck": "Check the hotel floor plan for the lobby wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -56.0,
+        "afterM": -56.0
+      },
+      {
+        "source": "buildings",
+        "feature": "fd4dbcb0-80b0-4af6-9924-3b9e6c468ae0",
+        "geometry": "OpenStreetMap",
+        "beforeM": -2.9,
+        "afterM": -2.9
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13686296.213,6466490.524,-13686062.284,6466724.454&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_whistler_xc100mm_utm10_2009&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.9460907,50.1165832,-122.9439893,50.1179306"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212203/part-00122-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "whistler-blackcomb",
+    "feature": "way/682492536",
+    "name": "Pan Pacific Whistler Village Centre",
+    "origin": [
+      -122.9542437,
+      50.1158636
+    ],
+    "point": [
+      -122.9542437,
+      50.1158636
+    ],
+    "outcome": "confirmed",
+    "note": "Both building outlines contain the hotel pin.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      },
+      {
+        "source": "buildings",
+        "feature": "d6a0ebfe-1241-4344-8862-aa73c4c9ab4d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.9,
+        "afterM": 11.9,
+        "name": "Pan Pacific Whistler Village Centre"
+      }
+    ],
+    "listing": {
+      "name": "Pan Pacific Whistler Village Centre",
+      "point": [
+        -122.954151,
+        50.1157625
+      ],
+      "id": "23c9f760-0dd0-4be2-8318-97d1f853e775",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13687320.761,6466248.645,-13687086.838,6466482.568&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_whistler_xc100mm_utm10_2009&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.9552944,50.1151899,-122.953193,50.1165373"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212203/part-00122-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "whistler-blackcomb",
+    "feature": "node/7901808970",
+    "name": "Sundial Boutique Hotel",
+    "origin": [
+      -122.9541636,
+      50.1139759
+    ],
+    "point": [
+      -122.9542336,
+      50.1138861
+    ],
+    "outcome": "corrected",
+    "note": "The hotel listing and two outlines place the hotel farther inside the same roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -2.7,
+        "afterM": 8.4,
+        "ring": [
+          [
+            -122.9540813,
+            50.1139271
+          ],
+          [
+            -122.954249,
+            50.1139725
+          ],
+          [
+            -122.9542508,
+            50.1139724
+          ],
+          [
+            -122.9543288,
+            50.1139494
+          ],
+          [
+            -122.9544227,
+            50.1139748
+          ],
+          [
+            -122.9545156,
+            50.1139696
+          ],
+          [
+            -122.954542,
+            50.1139295
+          ],
+          [
+            -122.9546173,
+            50.1139073
+          ],
+          [
+            -122.9546106,
+            50.1138579
+          ],
+          [
+            -122.9546408,
+            50.113812
+          ],
+          [
+            -122.9544564,
+            50.1137621
+          ],
+          [
+            -122.9544265,
+            50.1137203
+          ],
+          [
+            -122.9544244,
+            50.1137053
+          ],
+          [
+            -122.9544629,
+            50.1136939
+          ],
+          [
+            -122.9544404,
+            50.1136625
+          ],
+          [
+            -122.9543262,
+            50.1136689
+          ],
+          [
+            -122.9543197,
+            50.1136708
+          ],
+          [
+            -122.9543031,
+            50.113696
+          ],
+          [
+            -122.9540492,
+            50.1137102
+          ],
+          [
+            -122.9539944,
+            50.1137264
+          ],
+          [
+            -122.9539723,
+            50.11376
+          ],
+          [
+            -122.9539767,
+            50.1137925
+          ],
+          [
+            -122.9540813,
+            50.1139271
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "5322989b-80af-4132-ab87-e2ae75df1ec7",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.6,
+        "afterM": 9.8,
+        "ring": [
+          [
+            -122.9545748,
+            50.1138602
+          ],
+          [
+            -122.9546124,
+            50.1138706
+          ],
+          [
+            -122.9544944,
+            50.1140357
+          ],
+          [
+            -122.9544514,
+            50.1140219
+          ],
+          [
+            -122.9544461,
+            50.1140357
+          ],
+          [
+            -122.9542369,
+            50.1139738
+          ],
+          [
+            -122.9542047,
+            50.1140219
+          ],
+          [
+            -122.953974,
+            50.11396
+          ],
+          [
+            -122.9540008,
+            50.1139187
+          ],
+          [
+            -122.9539043,
+            50.1138878
+          ],
+          [
+            -122.9539204,
+            50.1138568
+          ],
+          [
+            -122.9538882,
+            50.1138465
+          ],
+          [
+            -122.9539043,
+            50.1138155
+          ],
+          [
+            -122.9538935,
+            50.1138086
+          ],
+          [
+            -122.9538935,
+            50.1137674
+          ],
+          [
+            -122.9539633,
+            50.1137261
+          ],
+          [
+            -122.9540116,
+            50.1137398
+          ],
+          [
+            -122.954033,
+            50.1137089
+          ],
+          [
+            -122.9540491,
+            50.1137123
+          ],
+          [
+            -122.9540598,
+            50.113702
+          ],
+          [
+            -122.9541457,
+            50.113702
+          ],
+          [
+            -122.9541939,
+            50.1137433
+          ],
+          [
+            -122.9541886,
+            50.1137536
+          ],
+          [
+            -122.9542154,
+            50.1137639
+          ],
+          [
+            -122.9542369,
+            50.113733
+          ],
+          [
+            -122.9545909,
+            50.1138396
+          ],
+          [
+            -122.9545748,
+            50.1138602
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Sundial Hotel",
+      "point": [
+        -122.9542154,
+        50.1138878
+      ],
+      "id": "6916c3fc-87c4-4376-a7a3-117759c20afb",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13687311.84,6465920.95,-13687077.926,6466154.863&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_whistler_xc100mm_utm10_2009&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.9552142,50.1133022,-122.953113,50.1146496"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212203/part-00122-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "la-thuile-espace-san-bernardo",
+    "feature": "node/11508168442",
+    "name": "Lo Ratrak",
+    "origin": [
+      6.9383368,
+      45.6989834
+    ],
+    "point": [
+      6.9383368,
+      45.6989834
+    ],
+    "outcome": "confirmed",
+    "note": "The small standalone roof and restaurant listing agree.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 2.1,
+        "afterM": 2.1
+      },
+      {
+        "source": "buildings",
+        "feature": "1bf5fce4-a4de-4bb8-ab5f-ec32b983d231",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.8,
+        "afterM": 3.8
+      }
+    ],
+    "listing": {
+      "name": "Lo Ratrak",
+      "point": [
+        6.9383651,
+        45.6989899
+      ],
+      "id": "b7448f3a-283e-4466-9698-c1c6b928fb37",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=772264.736,5732134.238,772479.504,5732349.006&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221221/part-00112-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "park-city-mountain",
+    "feature": "node/2402837925",
+    "name": "Jupiter Java",
+    "origin": [
+      -111.5076833,
+      40.6510569
+    ],
+    "point": [
+      -111.5076833,
+      40.6510569
+    ],
+    "outcome": "deferred",
+    "note": "A shadowed passage separates the shops here.",
+    "nextCheck": "Check the current plaza tenant plan for the coffee counter.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "15",
+        "geometry": "ms",
+        "beforeM": -1.2,
+        "afterM": -1.2
+      },
+      {
+        "source": "buildings",
+        "feature": "eaf7afd7-5f0d-4e91-b96c-37fa22a6e731",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.0,
+        "afterM": 3.0,
+        "name": "Marriott's MountainSide"
+      }
+    ],
+    "address": {
+      "label": "1315 LOWELL AVE",
+      "point": [
+        -111.5075227,
+        40.6510473
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.5085713%2C40.6503832%2C-111.5067953%2C40.6517306&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        314,
+        44,
+        179
+      ],
+      "after": [
+        314,
+        44,
+        179
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5097568,40.6492226,-111.5044286,40.6532651/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5085713,40.6503832,-111.5067953,40.6517306/512x512.jpg?collection=naip&item=ut_m_4011120_se_12_060_20210924&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "park-city-mountain",
+    "feature": "way/992345959",
+    "name": "Pendry Park City",
+    "origin": [
+      -111.555546,
+      40.6836163
+    ],
+    "point": [
+      -111.555546,
+      40.6836163
+    ],
+    "outcome": "deferred",
+    "note": "The pin falls in the shared hotel courtyard.",
+    "nextCheck": "Find the reception wing on a Pendry site plan.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -19.3,
+        "afterM": -19.3
+      },
+      {
+        "source": "buildings",
+        "feature": "e7644e19-3297-42ba-8b38-281a5dfc9947",
+        "geometry": "OpenStreetMap",
+        "beforeM": 28.4,
+        "afterM": 28.4,
+        "name": "Pendry Park City"
+      }
+    ],
+    "listing": {
+      "name": "Pendry Park City",
+      "point": [
+        -111.5561897,
+        40.6838111
+      ],
+      "id": "c43361e7-a438-4a83-9da6-08537340e61a",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "2417 W HIGH MOUNTAIN RD VACANT PARCEL",
+      "point": [
+        -111.5560621,
+        40.6837591
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.5564345%2C40.6829426%2C-111.5546575%2C40.68429&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        350,
+        73,
+        1
+      ],
+      "after": [
+        350,
+        73,
+        1
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5564345,40.6829426,-111.5546575,40.68429/512x512.jpg?collection=naip&item=ut_m_4011120_se_12_060_20210924&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "park-city-mountain",
+    "feature": "way/890896662",
+    "name": "YOTELPAD Park City",
+    "origin": [
+      -111.5545546,
+      40.685407
+    ],
+    "point": [
+      -111.5545546,
+      40.685407
+    ],
+    "outcome": "confirmed",
+    "note": "The named building contains the pin. The second outline follows the offset roof edge.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -0.5,
+        "afterM": -0.5
+      },
+      {
+        "source": "buildings",
+        "feature": "7cb18310-fb07-41bb-9fe0-411e8bf32467",
+        "geometry": "OpenStreetMap",
+        "beforeM": 8.9,
+        "afterM": 8.9,
+        "name": "YOTELPAD Park City"
+      }
+    ],
+    "listing": {
+      "name": "YotelPAD Park City",
+      "point": [
+        -111.5542263,
+        40.6850762
+      ],
+      "id": "1b74985d-9e79-4890-ab91-314d905b8636",
+      "provider": "microsoft"
+    },
+    "address": {
+      "label": "2670 W CANYONS RESORT DR VACANT PARCEL",
+      "point": [
+        -111.5543993,
+        40.6853638
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.5554431%2C40.6847333%2C-111.5536661%2C40.6860807&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5554431,40.6847333,-111.5536661,40.6860807/512x512.jpg?collection=naip&item=ut_m_4011120_se_12_060_20210924&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "park-city-mountain",
+    "feature": "node/6512157106",
+    "name": "RockResorts Spa",
+    "origin": [
+      -111.556944,
+      40.6832122
+    ],
+    "point": [
+      -111.5565095,
+      40.6861231
+    ],
+    "outcome": "corrected",
+    "note": "The resort places the spa inside Grand Summit Hotel. This pin marks the hotel.",
+    "sources": [
+      "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/spa.aspx"
+    ],
+    "address": {
+      "label": "3551 N ESCALA CT BUILDING",
+      "point": [
+        -111.5570757,
+        40.6827537
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.5578325%2C40.6825385%2C-111.5560555%2C40.6838859&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        332,
+        89,
+        0
+      ],
+      "after": null
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5578325,40.6825385,-111.5560555,40.6838859/512x512.jpg?collection=naip&item=ut_m_4011120_se_12_060_20210924&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "host": "way/226669782"
+  },
+  {
+    "area": "vail-mountain",
+    "feature": "way/983278084",
+    "name": "Buffalo's",
+    "origin": [
+      -106.3573357,
+      39.6050221
+    ],
+    "point": [
+      -106.3573357,
+      39.6050221
+    ],
+    "outcome": "confirmed",
+    "note": "The two summit building outlines agree at the restaurant.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 6.5,
+        "afterM": 6.5
+      },
+      {
+        "source": "buildings",
+        "feature": "66677fc9-20ee-4cef-af80-d28d149e7b8d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.0,
+        "afterM": 7.0,
+        "name": "Buffalo's"
+      }
+    ],
+    "listing": {
+      "name": "Buffalo's Roadhouse Grill",
+      "point": [
+        -106.3573766,
+        39.6049318
+      ],
+      "id": "0ddba8fc-e0ab-480c-bb11-f261b5ee7707",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CO_Central_Western_2016_LAS_2018/ept.json",
+      "before": [
+        138,
+        0,
+        0
+      ],
+      "after": [
+        138,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3598691,39.6030274,-106.3546223,39.6070698/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3582102,39.6043484,-106.3564612,39.6056958/512x512.jpg?collection=naip&item=co_m_3910630_nw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101020/part-00090-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "vail-mountain",
+    "feature": "node/13340820370",
+    "name": "Rocky's Roadhouse",
+    "origin": [
+      -106.3571557,
+      39.6050751
+    ],
+    "point": [
+      -106.3571557,
+      39.6050751
+    ],
+    "outcome": "deferred",
+    "note": "The pin is beside the restaurant block and could mark seasonal service.",
+    "nextCheck": "Find a winter photo showing the named stand.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": -6.2,
+        "afterM": -6.2
+      },
+      {
+        "source": "buildings",
+        "feature": "66677fc9-20ee-4cef-af80-d28d149e7b8d",
+        "geometry": "OpenStreetMap",
+        "beforeM": -7.0,
+        "afterM": -7.0,
+        "name": "Buffalo's"
+      }
+    ],
+    "lidar": {
+      "survey": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CO_Central_Western_2016_LAS_2018/ept.json",
+      "before": [
+        172,
+        49,
+        0
+      ],
+      "after": [
+        172,
+        49,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3598691,39.6030274,-106.3546223,39.6070698/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3580302,39.6044014,-106.3562812,39.6057488/512x512.jpg?collection=naip&item=co_m_3910630_nw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101020/part-00090-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "grandvalira",
+    "feature": "node/1568150111",
+    "name": "l'Abarset",
+    "origin": [
+      1.6452286,
+      42.5782538
+    ],
+    "point": [
+      1.645192,
+      42.5781819
+    ],
+    "outcome": "corrected",
+    "note": "The restaurant sits on the El Tarter building beside the road. Both outlines cover the new pin.",
+    "sources": [
+      "https://www.grandvalira.com/en/leisure-dining/restaurants/labarset"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -2.0,
+        "afterM": 5.2,
+        "ring": [
+          [
+            1.6452735,
+            42.5781441
+          ],
+          [
+            1.6452494,
+            42.5782387
+          ],
+          [
+            1.6449825,
+            42.5782018
+          ],
+          [
+            1.6449903,
+            42.5781712
+          ],
+          [
+            1.645125,
+            42.5781899
+          ],
+          [
+            1.6451414,
+            42.5781258
+          ],
+          [
+            1.6452735,
+            42.5781441
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "f5d9f36a-5bd1-4c26-9a41-424c8616ee31",
+        "geometry": "OpenStreetMap",
+        "beforeM": -1.0,
+        "afterM": 5.9,
+        "ring": [
+          [
+            1.6450042,
+            42.5780659
+          ],
+          [
+            1.6449881,
+            42.5781093
+          ],
+          [
+            1.6448271,
+            42.5780738
+          ],
+          [
+            1.6447949,
+            42.5781528
+          ],
+          [
+            1.6452616,
+            42.5782515
+          ],
+          [
+            1.6453099,
+            42.5781291
+          ],
+          [
+            1.6450042,
+            42.5780659
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "L'Abarset",
+      "point": [
+        1.6449773,
+        42.5783621
+      ],
+      "id": "898c1126-838a-45b8-b8d9-455e27e00a14",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=183044.157,5247894.662,183247.863,5248098.368&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Andorra/quadkey=120222210/part-00061-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sun-peaks-resort",
+    "feature": "way/85736356",
+    "name": "Sun Peaks Grand Hotel & Conference Centre",
+    "origin": [
+      -119.8834824,
+      50.8849355
+    ],
+    "point": [
+      -119.8834824,
+      50.8849355
+    ],
+    "outcome": "confirmed",
+    "note": "The village address and hotel outline agree on this wing.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "1aea1da6-b5d3-4c56-bc0e-f48830e713c5",
+        "geometry": "OpenStreetMap",
+        "beforeM": 10.2,
+        "afterM": 10.2,
+        "name": "Sun Peaks Grand Hotel & Conference Centre"
+      }
+    ],
+    "listing": {
+      "name": "Sun Peaks Grand Hotel & Conference Centre",
+      "point": [
+        -119.8832738,
+        50.8848694
+      ],
+      "id": "c0599a3e-59a4-4d58-8924-c08da5be8244",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "3240 Village Way",
+      "point": [
+        -119.8828594,
+        50.8851339
+      ],
+      "url": "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Resort_Municipality_Sun_Peaks_Address/FeatureServer/1/query?f=json&geometry=-119.8845503%2C50.8842618%2C-119.8824145%2C50.8856092&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13345629.755,6600703.788,-13345106.676,6601226.867&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212123/part-00083-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sun-peaks-resort",
+    "feature": "way/1425607495",
+    "name": "Pinnacle Lodge",
+    "origin": [
+      -119.8894593,
+      50.8813988
+    ],
+    "point": [
+      -119.8892742,
+      50.8814257
+    ],
+    "outcome": "corrected",
+    "note": "The municipal address and two outlines place the lodge east of the original pin.",
+    "sources": [
+      "https://www.sunpeaksresort.com/explore/business-directory/pinnacle-lodge-vi-resorts-by-westgate"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": -2.8,
+        "afterM": 3.5,
+        "ring": [
+          [
+            -119.8894132,
+            50.8815187
+          ],
+          [
+            -119.8894542,
+            50.8814243
+          ],
+          [
+            -119.8891672,
+            50.8813747
+          ],
+          [
+            -119.8891808,
+            50.8813432
+          ],
+          [
+            -119.8891209,
+            50.8813329
+          ],
+          [
+            -119.8891018,
+            50.881377
+          ],
+          [
+            -119.8890559,
+            50.8813691
+          ],
+          [
+            -119.8890361,
+            50.8814147
+          ],
+          [
+            -119.8891294,
+            50.8814308
+          ],
+          [
+            -119.8891137,
+            50.881467
+          ],
+          [
+            -119.8894132,
+            50.8815187
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "8dd2fc2c-6ec7-4dbe-9f30-49bba0451cb7",
+        "geometry": "OpenStreetMap",
+        "beforeM": -1.3,
+        "afterM": 4.0,
+        "ring": [
+          [
+            -119.8890728,
+            50.8812988
+          ],
+          [
+            -119.8892444,
+            50.8813394
+          ],
+          [
+            -119.8892498,
+            50.8813293
+          ],
+          [
+            -119.8893732,
+            50.8813597
+          ],
+          [
+            -119.8893678,
+            50.8813665
+          ],
+          [
+            -119.8894483,
+            50.8813834
+          ],
+          [
+            -119.8894,
+            50.8814748
+          ],
+          [
+            -119.8893356,
+            50.8814613
+          ],
+          [
+            -119.8893249,
+            50.8814748
+          ],
+          [
+            -119.8890942,
+            50.8814241
+          ],
+          [
+            -119.8891103,
+            50.8813902
+          ],
+          [
+            -119.8890728,
+            50.8813801
+          ],
+          [
+            -119.8890781,
+            50.881397
+          ],
+          [
+            -119.8889226,
+            50.8814342
+          ],
+          [
+            -119.8888904,
+            50.8813801
+          ],
+          [
+            -119.8887724,
+            50.8814071
+          ],
+          [
+            -119.8887402,
+            50.881353
+          ],
+          [
+            -119.8887616,
+            50.8813462
+          ],
+          [
+            -119.888708,
+            50.8812548
+          ],
+          [
+            -119.8888958,
+            50.8812108
+          ],
+          [
+            -119.8889387,
+            50.8812819
+          ],
+          [
+            -119.889003,
+            50.8812684
+          ],
+          [
+            -119.889046,
+            50.8813428
+          ],
+          [
+            -119.8890728,
+            50.8812988
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Pinnacle Lodge",
+      "point": [
+        -119.889341,
+        50.8813564
+      ],
+      "id": "fe6da819-11ce-467d-9e89-ed69be40c529",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "2503 Eagle Crt",
+      "point": [
+        -119.8893195,
+        50.8813127
+      ],
+      "url": "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Resort_Municipality_Sun_Peaks_Address/FeatureServer/1/query?f=json&geometry=-119.8905272%2C50.8807251%2C-119.8883914%2C50.8820725&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13346295.08,6600079.777,-13345772.041,6600602.816&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212123/part-00083-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "lake-louise",
+    "feature": "node/3667899893",
+    "name": "Temple Lodge",
+    "origin": [
+      -116.1137127,
+      51.4501025
+    ],
+    "point": [
+      -116.1137127,
+      51.4501025
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the lodge near the terrace.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 1.7,
+        "afterM": 1.7
+      },
+      {
+        "source": "buildings",
+        "feature": "371634e2-bab8-4496-90d7-2fafaa3f0b28",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.5,
+        "afterM": 3.5
+      }
+    ],
+    "listing": {
+      "name": "Temple Lodge",
+      "point": [
+        -116.1134183,
+        51.449992
+      ],
+      "id": "d9c73b8b-0225-4e9e-aa10-dda42e284bfe",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12925984.136,6701036.414,-12925454.608,6701565.942&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213030/part-00127-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kicking-horse",
+    "feature": "way/172464312",
+    "name": "Eagle's Eye",
+    "origin": [
+      -117.0785647,
+      51.2744384
+    ],
+    "point": [
+      -117.0785647,
+      51.2744384
+    ],
+    "outcome": "confirmed",
+    "note": "The roof matches the summit building on the plan. The automated outline is offset downhill.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -6.1,
+        "afterM": -6.1
+      },
+      {
+        "source": "buildings",
+        "feature": "67758155-7f7c-425a-a45f-622f5606397a",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.4,
+        "afterM": 3.4,
+        "name": "Eagle's Eye"
+      }
+    ],
+    "listing": {
+      "name": "Eagles Eye Restaurant",
+      "point": [
+        -117.0785147,
+        51.2744745
+      ],
+      "id": "8a8c5a3d-8827-49d6-bff7-7ae561254c32",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13033389.956,6669719.274,-13032862.455,6670246.776&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213021/part-00078-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kicking-horse",
+    "feature": "node/348109279",
+    "name": "Copper Horse Lodge",
+    "origin": [
+      -117.0511169,
+      51.3003749
+    ],
+    "point": [
+      -117.0513899,
+      51.300339
+    ],
+    "outcome": "corrected",
+    "note": "The 1587 Cache Close lodge sits west of its parking apron.",
+    "sources": [
+      "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+      "https://www.copperhorselodge.ca/getting-here"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": -14.3,
+        "afterM": 4.5,
+        "ring": [
+          [
+            -117.0515347,
+            51.300261
+          ],
+          [
+            -117.0513327,
+            51.3002543
+          ],
+          [
+            -117.0513192,
+            51.3004132
+          ],
+          [
+            -117.0515212,
+            51.3004199
+          ],
+          [
+            -117.0515347,
+            51.300261
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "220c51bf-1801-44f6-95c7-0eb13d84f30f",
+        "geometry": "OpenStreetMap",
+        "beforeM": -9.1,
+        "afterM": 5.6,
+        "ring": [
+          [
+            -117.0512742,
+            51.3003816
+          ],
+          [
+            -117.0512474,
+            51.3003816
+          ],
+          [
+            -117.0512474,
+            51.3002542
+          ],
+          [
+            -117.0514673,
+            51.3002508
+          ],
+          [
+            -117.0514727,
+            51.3004453
+          ],
+          [
+            -117.0512795,
+            51.3004487
+          ],
+          [
+            -117.0512742,
+            51.3003816
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Copper Horse Lodge",
+      "point": [
+        -117.0512152,
+        51.3003212
+      ],
+      "id": "8a62f373-256c-430f-8d0c-4312ac36dbd9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13030190.684,6674479.592,-13029950.776,6674719.501&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213021/part-00078-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kicking-horse",
+    "feature": "node/1589375896",
+    "name": "Vagabond Lodge",
+    "origin": [
+      -117.0511666,
+      51.2997509
+    ],
+    "point": [
+      -117.0513677,
+      51.2996162
+    ],
+    "outcome": "corrected",
+    "note": "The 1581 Cache Close lodge sits southwest of the driveway pin.",
+    "sources": [
+      "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+      "https://www.vagabondlodge.ca/info"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "10",
+        "geometry": "ms",
+        "beforeM": -12.0,
+        "afterM": 6.0,
+        "ring": [
+          [
+            -117.0514278,
+            51.2994945
+          ],
+          [
+            -117.051234,
+            51.2995342
+          ],
+          [
+            -117.0513427,
+            51.2997417
+          ],
+          [
+            -117.0516043,
+            51.2996882
+          ],
+          [
+            -117.0515163,
+            51.29952
+          ],
+          [
+            -117.0514484,
+            51.2995339
+          ],
+          [
+            -117.0514278,
+            51.2994945
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "9380918b-b1cb-475f-94c7-b69e43e5e0e7",
+        "geometry": "OpenStreetMap",
+        "beforeM": -6.6,
+        "afterM": 6.9,
+        "ring": [
+          [
+            -117.0512742,
+            51.2997544
+          ],
+          [
+            -117.0511186,
+            51.2995498
+          ],
+          [
+            -117.0513707,
+            51.299476
+          ],
+          [
+            -117.0515263,
+            51.2996806
+          ],
+          [
+            -117.0512742,
+            51.2997544
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Vagabond",
+      "point": [
+        -117.0510811,
+        51.2995867
+      ],
+      "id": "9dacfb66-d7ac-4b16-b897-74edc19da97b",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13030196.215,6674368.496,-13029956.31,6674608.401&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213021/part-00078-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kicking-horse",
+    "feature": "node/348109258",
+    "name": "Winston Lodge",
+    "origin": [
+      -117.0510706,
+      51.3007081
+    ],
+    "point": [
+      -117.0512717,
+      51.3008428
+    ],
+    "outcome": "corrected",
+    "note": "The 1593 Cache Close lodge sits northwest of its parking area.",
+    "sources": [
+      "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+      "https://www.winstonlodge.com/about"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": -11.0,
+        "afterM": 4.7,
+        "ring": [
+          [
+            -117.0511943,
+            51.3007691
+          ],
+          [
+            -117.0512071,
+            51.3008877
+          ],
+          [
+            -117.0513006,
+            51.3008837
+          ],
+          [
+            -117.0513062,
+            51.3009355
+          ],
+          [
+            -117.0514557,
+            51.3009291
+          ],
+          [
+            -117.0514457,
+            51.3008373
+          ],
+          [
+            -117.0515525,
+            51.3008328
+          ],
+          [
+            -117.051544,
+            51.3007543
+          ],
+          [
+            -117.0511943,
+            51.3007691
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "54a7d5e0-47f6-4af4-ab25-f53c284dabbd",
+        "geometry": "OpenStreetMap",
+        "beforeM": -8.7,
+        "afterM": 3.3,
+        "ring": [
+          [
+            -117.0514137,
+            51.3011061
+          ],
+          [
+            -117.0513654,
+            51.3010692
+          ],
+          [
+            -117.0513225,
+            51.3010893
+          ],
+          [
+            -117.0511991,
+            51.3009954
+          ],
+          [
+            -117.051242,
+            51.3009753
+          ],
+          [
+            -117.0512098,
+            51.3009484
+          ],
+          [
+            -117.0511723,
+            51.3007539
+          ],
+          [
+            -117.051301,
+            51.3007439
+          ],
+          [
+            -117.0513171,
+            51.3008344
+          ],
+          [
+            -117.0515209,
+            51.300821
+          ],
+          [
+            -117.0515317,
+            51.3008679
+          ],
+          [
+            -117.0513278,
+            51.3008847
+          ],
+          [
+            -117.05136,
+            51.3009149
+          ],
+          [
+            -117.0514029,
+            51.3008948
+          ],
+          [
+            -117.0515209,
+            51.3009887
+          ],
+          [
+            -117.0514834,
+            51.3010088
+          ],
+          [
+            -117.0515317,
+            51.3010457
+          ],
+          [
+            -117.0514137,
+            51.3011061
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Winston Lodge",
+      "point": [
+        -117.0513064,
+        51.3009753
+      ],
+      "id": "e9cd2062-1bb9-43a9-97e4-0e960747864a",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13030185.531,6674538.916,-13029945.621,6674778.826&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213021/part-00078-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowmass",
+    "feature": "node/10625182496",
+    "name": "Ullrhof",
+    "origin": [
+      -106.9634614,
+      39.1893065
+    ],
+    "point": [
+      -106.9634614,
+      39.1893065
+    ],
+    "outcome": "confirmed",
+    "note": "The restaurant roof extends to this side of the terrace.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 0.8,
+        "afterM": 0.8
+      },
+      {
+        "source": "buildings",
+        "feature": "db9ad13f-ab8c-40d0-acae-a93fcbfc255b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.3,
+        "afterM": 7.3
+      }
+    ],
+    "listing": {
+      "name": "Ullrhof",
+      "point": [
+        -106.963411,
+        39.189196
+      ],
+      "id": "7ad5b613-20d4-480f-93b1-926c04b866dc",
+      "provider": "microsoft"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9660692,39.1872853,-106.9608536,39.1913277/900x900.jpg?collection=naip&item=co_m_3910649_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9643307,39.1886328,-106.9625921,39.1899802/512x512.jpg?collection=naip&item=co_m_3910649_sw_13_060_20210906&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100133/part-00118-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "silverstar-mountain-resort",
+    "feature": "way/262123894",
+    "name": "Firelight Lodge",
+    "origin": [
+      -119.0615582,
+      50.3575694
+    ],
+    "point": [
+      -119.0615582,
+      50.3575694
+    ],
+    "outcome": "confirmed",
+    "note": "The hotel outline and roof agree along the inside of the bend.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "10",
+        "geometry": "ms",
+        "beforeM": -53.7,
+        "afterM": -53.7
+      },
+      {
+        "source": "buildings",
+        "feature": "918628b1-50d1-4c54-ab72-6c4082cc6437",
+        "geometry": "OpenStreetMap",
+        "beforeM": 10.2,
+        "afterM": 10.2,
+        "name": "Firelight Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Firelight Lodge",
+      "point": [
+        -119.0616381,
+        50.3576049
+      ],
+      "id": "3320fe95-b346-4bd7-bf71-15e4ff1ae0cb",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13253989.588,6508314.841,-13253754.476,6508549.953&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212310/part-00130-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "silverstar-mountain-resort",
+    "feature": "node/5102599892",
+    "name": "Village Ski Shop",
+    "origin": [
+      -119.0586795,
+      50.3599421
+    ],
+    "point": [
+      -119.0586795,
+      50.3599421
+    ],
+    "outcome": "confirmed",
+    "note": "The village block contains the shop pin near the southeast wall.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "7",
+        "geometry": "ms",
+        "beforeM": -1.5,
+        "afterM": -1.5
+      },
+      {
+        "source": "buildings",
+        "feature": "526ed16f-6d6e-4bfc-b15a-9ad943e625cf",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.9,
+        "afterM": 4.9
+      }
+    ],
+    "listing": {
+      "name": "Village Ski Shop",
+      "point": [
+        -119.0585643,
+        50.3600553
+      ],
+      "id": "36cba766-ac15-43db-bf0d-83dbff40c574",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13253669.138,6508728.843,-13253434.015,6508963.966&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212310/part-00130-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

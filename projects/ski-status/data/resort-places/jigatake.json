@@ -1,0 +1,225 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "jigatake-0-p1": "https://jiigatake.com/wp/wp-content/uploads/2025/09/25-26_%E7%88%BA%E3%82%AC%E5%B2%B3%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4_%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97_%E5%8D%98%E7%8B%AC_v01-3.jpg"
+  },
+  "sourceLabels": {
+    "jigatake-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Parking P1",
+      "kind": "Parking",
+      "osm": "way/324162820",
+      "sheet": "jigatake-0-p1",
+      "outline": [
+        [
+          137.8036627,
+          36.5579816
+        ],
+        [
+          137.8035309,
+          36.5580821
+        ],
+        [
+          137.8033618,
+          36.55815
+        ],
+        [
+          137.8032265,
+          36.5577861
+        ],
+        [
+          137.8031961,
+          36.55749
+        ],
+        [
+          137.8033246,
+          36.5574384
+        ],
+        [
+          137.8034024,
+          36.557729
+        ],
+        [
+          137.8035038,
+          36.5578594
+        ],
+        [
+          137.8035816,
+          36.5578675
+        ],
+        [
+          137.8036627,
+          36.5579816
+        ]
+      ],
+      "point": [
+        137.8033413,
+        36.5577942
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.5577942/137.8033413/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Japanese national orthophoto shows a cleared strip within the lot outline beneath the larger roof.",
+        "source": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231417/102436.jpg"
+      }
+    },
+    {
+      "name": "Parking P2",
+      "kind": "Parking",
+      "osm": "way/312074382",
+      "sheet": "jigatake-0-p1",
+      "outline": [
+        [
+          137.8058467,
+          36.560553
+        ],
+        [
+          137.8052642,
+          36.5601573
+        ],
+        [
+          137.8049657,
+          36.5603016
+        ],
+        [
+          137.8047571,
+          36.560034
+        ],
+        [
+          137.8045919,
+          36.5594404
+        ],
+        [
+          137.8047629,
+          36.5593729
+        ],
+        [
+          137.8048759,
+          36.5594776
+        ],
+        [
+          137.8050991,
+          36.5594939
+        ],
+        [
+          137.8055424,
+          36.5597174
+        ],
+        [
+          137.805783,
+          36.5599595
+        ],
+        [
+          137.8058873,
+          36.5601713
+        ],
+        [
+          137.8058786,
+          36.5604157
+        ],
+        [
+          137.8058467,
+          36.560553
+        ]
+      ],
+      "point": [
+        137.805261,
+        36.5599629
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.805261,36.5599629&level=18",
+        "observation": "The snow-season view shows rows of parked vehicles within the western P2 boundary."
+      }
+    },
+    {
+      "name": "Parking P3",
+      "kind": "Parking",
+      "osm": "way/312074383",
+      "sheet": "jigatake-0-p1",
+      "outline": [
+        [
+          137.8060026,
+          36.5606118
+        ],
+        [
+          137.8060026,
+          36.560174
+        ],
+        [
+          137.805937,
+          36.5599534
+        ],
+        [
+          137.8057006,
+          36.5596718
+        ],
+        [
+          137.8054891,
+          36.5594763
+        ],
+        [
+          137.8056919,
+          36.5593645
+        ],
+        [
+          137.8060078,
+          36.5593878
+        ],
+        [
+          137.8062976,
+          36.5595112
+        ],
+        [
+          137.8066222,
+          36.5596974
+        ],
+        [
+          137.8066424,
+          36.5599791
+        ],
+        [
+          137.8064628,
+          36.5601606
+        ],
+        [
+          137.8062918,
+          36.5603841
+        ],
+        [
+          137.8061005,
+          36.5606099
+        ],
+        [
+          137.8060026,
+          36.5606118
+        ]
+      ],
+      "point": [
+        137.8062904,
+        36.5599881
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.8062904,36.5599881&level=18",
+        "observation": "The eastern P3 vehicle rows are distinct from P2 across the curved access road."
+      }
+    }
+  ]
+}

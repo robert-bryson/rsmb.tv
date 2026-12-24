@@ -64,8 +64,8 @@ describe('trip publication contracts', () => {
         const root = createContentFixture([published, illustrated, draft], { manifests: [manifest], mode });
         fs.writeFileSync(path.join(root, 'index.html'), `<html><head><title>Site</title>
             <meta name="robots" content="max-image-preview:large" />
-            <meta name="description" content="Site" /><meta property="og:image" content="https://rsmb.tv/og/home.svg" />
-            <link rel="canonical" href="https://rsmb.tv/" /></head><body><script type="module">
+            <meta name="description" content="Site" /><meta property="og:image" content="https://www.rsmb.tv/og/home.svg" />
+            <link rel="canonical" href="https://www.rsmb.tv/" /></head><body><script type="module">
             import { summaries } from 'virtual:trip-content'; globalThis.trips = summaries;
             </script></body></html>`);
         const result = await build({ configFile: false, root, mode, plugins: [tripContentPlugin()], logLevel: 'silent', build: { write: false } });
@@ -87,14 +87,21 @@ describe('trip publication contracts', () => {
             expect(graph['@graph']?.[0] ?? graph).toEqual(metadata.jsonLd);
         }
         for (const [alias, pathname] of Object.entries(siteAliases)) {
-            expect(assets[`${alias.slice(1)}.html`]).toContain(`href="https://rsmb.tv${pathname}"`);
+            expect(assets[`${alias.slice(1)}.html`]).toContain(`href="https://www.rsmb.tv${pathname}"`);
         }
+        for (const [slug, path] of [['coast', 'trips/coast'], ['illustrated', 'blog/illustrated'],
+            ['pins-of-inaccessibility', 'projects/pins-of-inaccessibility/map'], ['bookend', 'projects/bookend']]) {
+            expect(assets[`${slug}.html`]).toBe(assets[`${path}.html`]);
+            expect(assets[`${slug}/index.html`]).toBe(assets[`${path}.html`]);
+        }
+        expect(assets['unfinished.html']).toBeUndefined();
+        expect(assets['unfinished/index.html']).toBeUndefined();
         expect(assets['trips/coast.html']).toBe(assets['blog/coast.html']);
         expect(assets['trips/coast/index.html']).toBe(assets['trips/coast.html']);
         expect(assets['blog/coast/index.html']).toBe(assets['blog/coast.html']);
         expect(assets['trips/coast.html']).toContain('<title>Coast &amp; mountains — rsmb</title>');
-        expect(assets['trips/coast.html']).toContain('href="https://rsmb.tv/trips/coast"');
-        expect(assets['trips/coast.html']).toContain(`content="https://rsmb.tv${manifest.photos.find(photo => photo.id === manifest.hero)!.src}"`);
+        expect(assets['trips/coast.html']).toContain('href="https://www.rsmb.tv/trips/coast"');
+        expect(assets['trips/coast.html']).toContain(`content="https://www.rsmb.tv${manifest.photos.find(photo => photo.id === manifest.hero)!.src}"`);
         expect(assets['blog/illustrated.html']).toContain('<meta property="og:image" content="https://example.com/coast.jpg"');
         expect(assets['blog/illustrated.html']).toContain('<meta name="twitter:image" content="https://example.com/coast.jpg"');
         expect(assets['blog/illustrated.html']).toContain('<meta property="og:image:alt" content="Coast &amp; mountains"');
@@ -105,7 +112,7 @@ describe('trip publication contracts', () => {
                 expect(html.match(/name="robots"/g)).toHaveLength(1);
             }
             expect(assets['trips/unfinished.html']).toBe(assets['blog/unfinished.html']);
-            expect(assets['trips/unfinished.html']).toContain('content="https://rsmb.tv/og/blog/unfinished.png"');
+            expect(assets['trips/unfinished.html']).toContain('content="https://www.rsmb.tv/og/blog/unfinished.png"');
         } else {
             expect(assets['index.html']).not.toContain('noindex');
             expect(assets).not.toHaveProperty('trips/unfinished.html');
@@ -373,7 +380,7 @@ describe('trip publication contracts', () => {
             slug: 'coastal-test', title, description: '<Coast> & mountains', date: '2026-05-01', tags: [], format: 'trip',
         });
         expect(html).toContain('&lt;Coast&gt; &amp; mountains');
-        expect(html).toContain('href="https://rsmb.tv/trips/coastal-test"');
+        expect(html).toContain('href="https://www.rsmb.tv/trips/coastal-test"');
         expect(html.match(/<script/g)).toHaveLength(1);
         const schema = html.match(/data-prerendered>(.*?)<\/script>/s)?.[1];
         expect(JSON.parse(schema!)['@graph']).toEqual(expect.arrayContaining([expect.objectContaining({ headline: title, '@type': 'BlogPosting' })]));

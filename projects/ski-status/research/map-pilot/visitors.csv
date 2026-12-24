@@ -1,0 +1,72 @@
+sheet,category,name,exact,osm,level
+white2,day base,Happy Valley Day Lodge,0,way/171474883,building
+white2,day base,Black Forest Day Lodge,0,way/463370462,building
+white2,day base,Ridge Day Lodge,0,way/171475425,building
+white3,day base,Village Centre Mall,1,way/171473705,building
+white3,access,Mountain Check-in,0,,
+white3,dining,The Woods,1,way/171473690,building
+white3,dining,The BullWheel,1,way/171436332,building
+white3,dining,Clocktower Coffee Co.,1,way/171473705,building
+white3,dining,Black Diamond Bar & Grill,1,way/171435740,building
+white3,dining,Toasty,1,way/171473706,building
+white3,dining,Snowshoe Sam’s,1,way/171473706,building
+white3,dining,Sopra Italian Kitchen,1,way/171473706,building
+white3,dining,Fourth Ace Bar & Smokehouse,1,way/171473516,building
+white3,dining,Fat Marmot,1,way/171435433,building
+white3,dining,Alpine Burger Co.,0,way/171474883,building
+white3,dining,Kettle Valley Steakhouse,1,way/171474883,building
+white3,dining,The Moose Lounge,1,way/171474883,building
+white3,dining,Spuds,0,way/171475425,building
+white3,dining,6° Bistro,1,,
+white3,dining,Sasquatch Sushi,1,,
+white3,dining,Cabin Kitchen + Bar,1,,
+white3,dining,Underground Pizza,1,,
+white2,parking,Black Forest parking,0,way/463370463,lot
+white2,parking,Happy Valley parking,0,way/463370464,lot
+white0,parking,Gem Lake parking,0,way/463370469,lot
+white0,parking,Ridge parking,0,way/1535107407,lot
+peaks2,day base,Village Day Lodge,0,way/85736406,building
+peaks2,day base,The Annex Food + Drink Day Lodge,0,way/85737993,building
+peaks2,day base,East Village Centre,0,way/341340505,building
+peaks2,dining,Café Soleil,0,way/85736406,building
+peaks2,dining,Masa’s Bar + Grill,0,way/85736406,building
+peaks2,dining,The Magic Cattle Guard Diner,0,node/12963720634,point
+peaks2,dining,Ohana Deli Market & Meals To-Go,0,node/12963720631,point
+peaks2,dining,Bolacco Café,0,way/85736398,building
+peaks2,dining,Bottom’s Bar & Grill,0,way/85736398,building
+peaks2,dining,Vertical Café,0,way/85736398,building
+peaks2,dining,Capones Italian Kitchen,0,way/85736389,building
+peaks2,dining,Chez Joe Poutine,0,way/85736389,building
+peaks2,dining,Mountain High Pizza,0,way/85736389,building
+peaks2,dining,Oya Restaurant,0,way/85736389,building
+peaks2,dining,Tod Mountain Café,0,way/85736389,building
+peaks2,dining,Mantles Restaurant & Lounge,0,way/85736356,building
+peaks2,dining,The Steakhouse,0,way/85736359,building
+peaks2,dining,Baby Doh’s Mountain Fair,0,way/85738014,building
+peaks2,dining,Fondue Stube,1,way/85738014,building
+peaks2,dining,Morrisey’s Public House,0,way/85736361,building
+peaks2,dining,Rocky Mountain Chocolate Factory,0,way/85736361,building
+peaks2,dining,Cahilty Creek Kitchen & Taproom,0,way/85736373,building
+peaks2,dining,5Forty Café,0,way/85738001,building
+peaks2,dining,Powder Hounds Restaurant,1,way/85738001,building
+peaks2,dining,Umbrella Café,0,way/1175512742,building
+peaks2,dining,That Churro Place,0,way/1175512742,building
+peaks2,parking,P1,1,way/1482080989,lot
+peaks2,parking,P2,1,way/85737997,lot
+peaks2,parking,P3,1,way/85736410,lot
+peaks2,parking,P5,1,way/658913348,lot
+peaks2,parking,P6,1,,
+bird2,day base,Snowbird Center,0,way/256023700,building
+bird2,day base,Creekside,1,way/971866236,building
+bird2,access,Entry 1,1,node/1650786266,junction
+bird2,access,Entry 2,1,node/83633515,junction
+bird2,access,Entry 3,1,node/83548156,junction
+bird2,access,Entry 4,1,node/83652180,junction
+bird2,parking,Upper Gad,1,,
+bird2,parking,Lower Gad,1,,
+bird2,parking,Pond Lot,1,,
+bird2,parking,Main Lot,1,,
+bird2,parking,Superior Lot,1,,
+bird2,parking,Batch Lot,1,,
+bird2,parking,Tower Lot,1,,
+bird2,parking,Snowbird Center Valet,1,,

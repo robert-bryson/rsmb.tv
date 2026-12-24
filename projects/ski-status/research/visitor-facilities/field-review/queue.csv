@@ -1,0 +1,5 @@
+group,area,currentName,currentFeature,result,basis,nextCheck
+1,homewood-mountain-resort,Quail Village (South Base),node/2635421032,site,former lodge,Look for a signed Quail winter arrival point or an operator plan identifying the current skier entrance.
+1,the-remarkables,Ice Bar,node/11118425345,site,seasonal site,Confirm the blocks serve the Ice Bar with an operator waypoint or a dated winter image showing the deployed cabins.
+2,lutsen-mountains,Eagle Ridge Resort,way/1489234718,site,lodging buildings,Check guest entry doors against a labeled arrival plan. Confirm the remaining building letters before adding them.
+2,leukerbad-torrent-ski-resort-gemmi-resort,Parking Torrent-Bahnen,way/1094305737,site,garage parcel,"Check both ramp signs for public day parking, entry direction and restrictions, or obtain the operator’s vehicle access plan."

@@ -1,9 +1,21 @@
 import { useState, type ComponentPropsWithRef } from 'react';
 
+// Filled, centered glyph for the small SVG and canvas map markers.
+export const cameraMarkerPath = 'M-6-4.5h6.5Q2-4.5 2-3v6Q2 4.5 .5 4.5H-6Q-7.5 4.5-7.5 3v-6Q-7.5-4.5-6-4.5ZM3.5-2 6.7-4Q7.5-4.5 7.5-3.5v7Q7.5 4.5 6.7 4L3.5 2Z';
+
 const paths = {
+    camera: 'M3 6h11v12H3zM14 10l7-4v12l-7-4z',
+    photo: 'M3 4h18v16H3zM3 16l6-6 6 6 3-3 3 3M17 8.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 1 0 3 0Z',
     back: 'm15 5-7 7 7 7',
     search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm5.5-2 5 5',
     filter: 'M3 4h18l-7 8v6l-4 2v-8L3 4Z',
+    pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+    ticket: 'M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Zm12 0v2m0 4v2m0 4v2',
+    mountain: 'm2 19 8-15 5 9 3-5 5 11H2Zm5-9 3 2 3-2',
+    reset: 'M4 10a8 8 0 1 1 2 8M4 4v6h6',
+    plus: 'M5 12h14M12 5v14',
+    minus: 'M5 12h14',
+    forward: 'M4 12h16m-6-6 6 6-6 6',
     share: 'M12 16V3m-4 4 4-4 4 4M7 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2',
     close: 'm6 6 12 12M18 6 6 18',
     check: 'm5 12 4 4L19 6',

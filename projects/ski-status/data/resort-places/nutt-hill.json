@@ -1,0 +1,36 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "lodges0": "https://nutthillwinterpark.com/pages/faqs",
+    "operator-911ad4bdb4f7": "https://nutthillwinterpark.com/pages/faqs"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "operator-911ad4bdb4f7": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Nutt Hill Chalet",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.a245c78b-b4d7-4d24-a2fc-f3f7c40d1f73#18/43.7505769/-87.990582",
+      "point": [
+        -87.990582,
+        43.7505769
+      ],
+      "precision": "site",
+      "sheet": "lodges0",
+      "food": [
+        "Chalet snack bar"
+      ],
+      "tenantSheets": {
+        "Chalet snack bar": "operator-911ad4bdb4f7"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.9933801,43.7485557,-87.9877839,43.7525981/900x900.jpg?collection=naip&item=wi_m_4308717_nw_16_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2024-09-12"
+  }
+}

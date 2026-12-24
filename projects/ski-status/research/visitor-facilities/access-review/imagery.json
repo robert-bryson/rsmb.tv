@@ -1,0 +1,63 @@
+{
+  "the-remarkables": [
+    {
+      "file": "curvey.jpg",
+      "url": "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8173008,-45.0636804,168.8237008,-45.0590804&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=1600,1624&format=jpg&f=image",
+      "sha256": "c5a18a59dcfdfe487054f8968c805ce8a4983464a770fdf0a970c75979654666"
+    }
+  ],
+  "bjorkliden": [
+    {
+      "file": "rakkas-office.jpg",
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=720&HEIGHT=720&SRS=EPSG:3006&BBOX=650995.19,7592367.44,651139.19,7592511.44",
+      "sha256": "08092eb474d52209f0aeeb597f5e63d7d4f5f23f1541e687bf60249c2ca2db5e"
+    }
+  ],
+  "leukerbad-torrent-ski-resort-gemmi-resort": [
+    {
+      "file": "leu19-00.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273252/185733.jpeg",
+      "sha256": "c89562ea126848be1a1d3bb7ca474850f262fba61e7b829172c8bab3914d9549"
+    },
+    {
+      "file": "leu19-01.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273252/185734.jpeg",
+      "sha256": "cf9f8f08c5d7122cdde9f4b690e41bbb0ffa40c7d1e72eec676c713cc92ffd69"
+    },
+    {
+      "file": "leu19-02.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273252/185735.jpeg",
+      "sha256": "8e6a824fd162071356e6a51abe0de26e25ff681850f428a7b4d85b2d5d75c7a9"
+    },
+    {
+      "file": "leu19-10.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273253/185733.jpeg",
+      "sha256": "8aad57661cf338e5e097137b68127cd77d01726d921248ebd7224f3d5766779f"
+    },
+    {
+      "file": "leu19-11.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273253/185734.jpeg",
+      "sha256": "867418fc5df5d485fe6cca55508423a15246561dd73491aa00c1d1dcf4bedc02"
+    },
+    {
+      "file": "leu19-12.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273253/185735.jpeg",
+      "sha256": "46d32f3a07af41cd048622b1c59c79ee89263a8b208afae5ddf96fb78ea919f9"
+    },
+    {
+      "file": "leu19-20.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273254/185733.jpeg",
+      "sha256": "a694a870f7c5223cf26b8f7ef631ada9d4a40f56ba3c8975233e38d38fa631ad"
+    },
+    {
+      "file": "leu19-21.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273254/185734.jpeg",
+      "sha256": "607f08340b9ba98c1e8431ba684ca55e0bcea2a8cd998cd99a41b4d21c7703e1"
+    },
+    {
+      "file": "leu19-22.jpg",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273254/185735.jpeg",
+      "sha256": "1759b5c9624bad5b885e17ef0ab591b81cf1208be5a868564aa776e99d0e76d9"
+    }
+  ]
+}

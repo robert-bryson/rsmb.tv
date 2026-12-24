@@ -1,0 +1,118 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://camdensnowbowl.com/winter-policies/",
+    "parking0": "https://camdensnowbowl.com/ski-trail-map/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Snow Bowl Ski Lodge",
+      "kind": "Lodges",
+      "osm": "node/6286722604",
+      "sheet": "lodges0",
+      "point": [
+        -69.1345176,
+        44.2166777
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-06"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The independent outline covers the lodge above the parking area."
+      }
+    },
+    {
+      "name": "Snow Bowl base parking",
+      "kind": "Parking",
+      "osm": "way/255074456",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -69.1344384,
+          44.2169708
+        ],
+        [
+          -69.1343377,
+          44.2170146
+        ],
+        [
+          -69.1338313,
+          44.2172352
+        ],
+        [
+          -69.1331868,
+          44.2165156
+        ],
+        [
+          -69.1330888,
+          44.2164486
+        ],
+        [
+          -69.1329533,
+          44.2164118
+        ],
+        [
+          -69.1326593,
+          44.2163471
+        ],
+        [
+          -69.1328693,
+          44.2161273
+        ],
+        [
+          -69.1330327,
+          44.2161708
+        ],
+        [
+          -69.1331261,
+          44.2161809
+        ],
+        [
+          -69.1332195,
+          44.2161575
+        ],
+        [
+          -69.1333083,
+          44.2161106
+        ],
+        [
+          -69.1335558,
+          44.2159734
+        ],
+        [
+          -69.1339348,
+          44.2164017
+        ],
+        [
+          -69.1344384,
+          44.2169708
+        ]
+      ],
+      "point": [
+        -69.1336902,
+        44.2166043
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-06"
+      }
+    }
+  ]
+}

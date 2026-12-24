@@ -125,6 +125,8 @@ jobs:
         run: npm run test:release-validation
 
       - name: Browser smoke tests
+        env:
+          PLAYWRIGHT_SPLIT_TERRAIN: '1'
         run: npm run test:e2e
 
       - name: Map controls and trip layout in WebKit
@@ -133,6 +135,9 @@ jobs:
           tests/e2e/pins-map.spec.ts tests/e2e/ui-polish-regressions.spec.ts
           tests/e2e/trip-headings.spec.ts tests/e2e/trip-galleries.spec.ts
           tests/e2e/post-rendering.spec.ts --project=webkit
+
+      - name: Ski-status smoke tests in WebKit
+        run: PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=webkit --grep @ski-webkit
 
       - name: Production accessibility, navigation, intent prefetch, and page recovery
         run: PLAYWRIGHT_WEBKIT=1 npm run test:page-recovery

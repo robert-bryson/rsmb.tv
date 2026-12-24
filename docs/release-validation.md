@@ -18,6 +18,12 @@ If CI fails, the workflow skips the release job. The previous deployment continu
 The validator checks the deployed site.
 
 - It requests `deployment.json` directly at the start and end. Both responses must give the same commit ID and Amplify job ID. A redirect fails the check.
+- It checks the Flights and Bookend HTTP redirects without following them. The Flights redirect must retain its year filter.
+- It reads the initial HTML for the Pins overview and map with and without trailing slashes. It checks titles, images, and canonical URLs.
+- It selects the newest article and trip in the JSON feed.
+  It compares both forms of each short link with the canonical page. One form has a final slash.
+  The title, preview image, Open Graph type, and canonical URL must agree.
+  For a temporary redirect, it also checks the destination and the generated HTML file.
 - It opens the homepage, About, Posts, Projects, Flights, the temperature maps, Tornado Tracks, and ski-status directly.
 - It checks the response type for JavaScript, CSS, JSON, GeoJSON, and images. An HTML response at an asset URL fails the check.
 - It checks the response headers for documents and requested assets against `customHttp.yml`.
@@ -63,6 +69,37 @@ Amplify uses this mirror when the NAS files are unavailable.
 The build checks each SHA-256 checksum. A missing file, a file over its size limit, or a checksum error stops the build.
 Follow the asset procedure to prepare the mirror. [Ski-status asset procedure](../projects/ski-status/readme.md#release-assets)
 Apply the Terraform rewrite before you validate the hosted preview. It lets Amplify serve the `.pmtiles` archive as a data file. [Rewrite configuration](../infra/main.tf), [AWS rewrite rules](https://docs.aws.amazon.com/amplify/latest/userguide/redirect-rewrite-examples.html#redirects-for-single-page-web-apps-spa)
+
+## Camera policy
+
+The browser applies two content security policies to each document.
+The [HTTP policy](../customHttp.yml) limits the camera hosts.
+The [build plugin](../scripts/camera-policy.ts) adds the approved image and player paths to the HTML.
+Both policies apply to a request. [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/#multiple-policies)
+
+1. Add each approved public path to the [camera sources](../shared/skiCameraSources.ts).
+2. Add a new host to the matching `img-src` or `frame-src` list in `customHttp.yml`.
+3. Keep cameras for personal use out of both public lists.
+4. Run `npx --no-install vitest run scripts/__tests__/amplifyConfig.test.ts scripts/__tests__/productionBuild.test.ts`.
+5. Run `npm run test:release-validation` with the default Node header limit.
+
+The common response headers must use less than 14 KiB.
+This leaves space for content, cache, and hosting headers.
+The HTML policy must follow the character encoding declaration and precede resource links.
+
+## Short link deployment
+
+The [routing configuration](../infra/main.tf) applies to preview and production. A site build generates article shortcuts and project HTML.
+After a project change, check the public destination before applying the generated redirects.
+Check both hosts after deployment. The preview cannot test the bare-domain CloudFront function.
+
+The December 23 routing update kept the existing production build.
+Temporary rules send the four published trip names to their collection pages.
+The bare domain sends Pins requests to the existing HTML files to bypass cached homepage responses.
+Before the next Terraform apply, publish the generated pages.
+Check the Pins overview and map on both hosts, with and without a final slash.
+Check the files for `boise-2024`, `kalaloch-2024`, `ocean-shores-2024`, and `pch-2024`.
+The next apply replaces those temporary rules with the generated project redirects and normal article lookup.
 
 ## Activation
 

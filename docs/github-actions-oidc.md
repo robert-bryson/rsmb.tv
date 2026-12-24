@@ -43,10 +43,16 @@ Each ski workflow runs when its role variable is set.
 ### Enable ski-status sync
 
 1. Verify the Terraform deployment. Set `AWS_SKI_STATUS_SYNC_ROLE_ARN` to the `ski-status` ARN from the Terraform output.
-2. Run **Sync Ski Status** from `main`. Leave `dry_run` off to publish the data. Turn it on to test the providers and run the verifier against a temporary HTTP server.
-3. Check the job summary and the `ski-conditions-run` artifact. In the data bucket, check `manifest.json`, the report and forecast files, and the history entry.
-4. Verify the public manifest and snapshots from production and preview origins. Confirm that the separate scheduled verification job succeeds.
-5. Check the archived manifest in `previousManifest` after the next publication.
+2. Run [Sync Ski Status](../.github/workflows/sync-ski-status.yml) on the candidate branch with `dry_run=true`.
+   The verifier reads the candidate files from a temporary HTTP server. This run cannot publish data.
+3. Check the commit ID, job summary and `ski-conditions-run` artifact.
+   Compare the results with the [release criteria](../projects/ski-status/TODO.md#hosted-data-feeds).
+4. To publish with GitHub Actions, run the workflow from `main` with `dry_run` off.
+   Keep this publisher disabled while Lambda publishes the feed.
+5. Check `manifest.json` and both snapshots in the data bucket. Hosted runs omit public diagnostic history.
+   Use the workflow artifact for poll details. The scheduled collector keeps its journal private.
+6. Verify the public files from the production and preview origins. Check the separate scheduled verification job.
+7. After the next publication, follow `previousManifest` to the archived manifest.
 
 [Ski-status publication](../projects/ski-status/readme.md#conditions-publication)
 

@@ -1,12 +1,14 @@
 import type { FeatureCollection, Point } from 'geojson';
 import type { ExpressionSpecification, Map as MapLibreMap } from '../../maps/maplibre';
 import { passFamilySchema, skiAreaMapPoint, skiAreas, type SkiArea } from './catalog';
-import type { ResortStatus } from './conditions';
-import { markerAppearance, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
-import type { SkiPassSelection } from './browse';
+import { skiDayForecast, type Conditions, type ResortStatus } from './conditions';
+import { markerAppearance, metricMarker, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
+import { formatSnowDepth, type SkiPassSelection, type SkiUnits } from './browse';
 import { passIconUrls } from './passIcons';
 import { skiResortIconCandidates } from './resortDetailsData';
 import { skiMapMaxZoom, skiMapMinZoom } from './skiMapArea';
+import { regionZoom, splitInterval } from './skiGroupLayout';
+import type { AccessStatus } from './regionComparison';
 import type { SkiArchive } from './useSkiArchive';
 
 export const sourceId = 'ski-areas';
@@ -44,14 +46,44 @@ const pointRadius = markerSizeAtZoom(width => 0.5 + width * 0.24);
 const selectedRadius = markerSizeAtZoom(width => selectedMarkerWidth(width) / 2 + 0.75);
 const resortNameMinZoom = 7;
 
-export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection): FeatureCollection<Point> {
+// Every leaf fades in during the same interval that its last group fades out.
+// Zoom has to be the outer interpolation in a MapLibre paint expression.
+function markerOpacity(hideIcons = false): ExpressionSpecification {
+    const stops: (number | ExpressionSpecification)[] = [];
+    function visibility(level: number): ExpressionSpecification {
+        const visible: ExpressionSpecification = ['<=', ['get', 'appear'], level];
+        return ['case', hideIcons ? ['all', visible, ['!', showResortIcon]] : visible, 1, 0];
+    }
+    for (let level = 0; level <= regionZoom; level++) {
+        stops.push(level - splitInterval, visibility(level - 1), level, visibility(level));
+    }
+    return ['interpolate', ['linear'], ['zoom'], ...stops];
+}
+
+function coverageColor(access: AccessStatus) {
+    if (access === 'included') return '#78e5ad';
+    if (access === 'unknown') return '#abb9c6';
+    if (access === 'blackout' || access === 'excluded' || access === 'outside-dates' || access === 'home-area') return '#f89a9b';
+    return '#f0c478';
+}
+
+export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection,
+    forecast?: { conditions: Conditions; units: SkiUnits; date?: string }, appear?: ReadonlyMap<string, number>,
+    coverage?: ReadonlyMap<string, AccessStatus>): FeatureCollection<Point> {
     return { type: 'FeatureCollection', features: areas.map(area => {
         const status = statuses.get(area.id) ?? 'unknown';
-        const appearance = mode === 'operatingStatus' ? statusMarkers[status] : markerAppearance(area, mode, passes);
+        const daily = mode === 'dailySnow' && forecast ? skiDayForecast(forecast.conditions, area, forecast.date) : undefined;
+        const snow = daily?.day.snowfallCm;
+        const name = forecast && daily && snow !== undefined
+            ? `${area.name} · ${formatSnowDepth(snow, forecast.units)}${daily.day.hours !== 24 ? ` / ${daily.day.hours} h` : ''}` : area.name;
+        const access = coverage?.get(area.id);
+        const appearance = access ? { color: coverageColor(access) } : mode === 'operatingStatus' ? statusMarkers[status]
+            : mode === 'dailySnow' ? metricMarker(mode, snow) : markerAppearance(area, mode, passes);
         return {
             type: 'Feature', id: area.id,
             properties: {
-                areaId: area.id, name: area.name, markerMode: mode, color: appearance.color, passBadge: 'passBadge' in appearance ? appearance.passBadge : '',
+                areaId: area.id, name, appear: appear?.get(area.id) ?? skiMapMinZoom, markerMode: access ? 'coverage' : mode,
+                color: appearance.color, passBadge: 'passBadge' in appearance ? appearance.passBadge : '',
                 statusIcon: mode === 'operatingStatus' ? `${statusImagePrefix}${status}` : '',
             },
             geometry: { type: 'Point', coordinates: skiAreaMapPoint(area) },
@@ -63,7 +95,7 @@ export function drawImage(map: MapLibreMap, id: string, size: number, draw: (con
     const pixelRatio = 2;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = size * pixelRatio;
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
     context.scale(pixelRatio, pixelRatio);
     if (draw(context) === false) return;
@@ -214,7 +246,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
     addMountainImage(map);
     const hasResortIcons = map.hasImage(mountainImage);
     // Keep the circle hit areas for precise pointer and touch selection behind the icons.
-    const circleOpacity: number | ExpressionSpecification = hasResortIcons ? ['case', showResortIcon, 0, 1] : 1;
+    const circleOpacity = markerOpacity(hasResortIcons);
     map.addLayer({
         id: pointLayer, type: 'circle', source: sourceId,
         paint: {
@@ -242,6 +274,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
     addStatusImages(map);
     map.addLayer({
         id: statusLayer, type: 'symbol', source: sourceId,
+        paint: { 'icon-opacity': markerOpacity() },
         layout: {
             'icon-image': ['image', ['get', 'statusIcon']], 'icon-size': resortIconScale,
             'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'viewport',
@@ -266,6 +299,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
         for (const [id, source, selected] of [[resortIconLayer, sourceId, false], [selectedResortIconLayer, selectionSource, true]] as const) {
             map.addLayer({
                 id, type: 'symbol', source, filter: showResortIcon,
+                paint: { 'icon-opacity': selected ? 1 : markerOpacity() },
                 layout: {
                     'icon-image': mountainImage, 'icon-size': selected ? selectedIconScale : resortIconScale,
                     'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-padding': 0, 'icon-rotation-alignment': 'viewport',
@@ -332,7 +366,7 @@ export function addPassBadges(map: MapLibreMap, images: Awaited<ReturnType<typeo
     const pixelRatio = 2;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = passBadgeSize * pixelRatio;
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
 
     context.scale(pixelRatio, pixelRatio);
@@ -351,6 +385,7 @@ export function addPassBadges(map: MapLibreMap, images: Awaited<ReturnType<typeo
         const selected = id === selectedPassBadgeLayer;
         map.addLayer({
             id, type: 'symbol', source: selected ? selectionSource : sourceId,
+            paint: { 'icon-opacity': selected ? 1 : markerOpacity() },
             layout: {
                 'icon-image': ['image', ['concat', prefix, ['get', 'passBadge']]],
                 'icon-size': selected ? selectedIconScale : resortIconScale,

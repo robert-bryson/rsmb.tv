@@ -1,0 +1,345 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "niseko-united-access4-p1": "https://annupuri.info/en/gelande/img/gelande_map_en.pdf",
+    "niseko-united-0-p1": "https://www.niseko.ne.jp/ja/wp-content/uploads/2020/08/2026-27_NU_Trail-Map_EN.pdf",
+    "niseko-united-1-p1": "https://www.grand-hirafu.jp/datas/files/2026/10/07/983fbe900f181d7ff43696aacb99e3d429827cbc.pdf"
+  },
+  "sourceLabels": {
+    "niseko-united-access4-p1": "Undated map · p. 1",
+    "niseko-united-0-p1": "2026/27 map · p. 1",
+    "niseko-united-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "BBQ House Moku-moku tei",
+      "kind": "Dining",
+      "osm": "way/194743392",
+      "sheet": "niseko-united-access4-p1",
+      "point": [
+        140.6415047,
+        42.8491411
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/42.8491411/140.6415047/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "observation": "The plan shows a separate roof across the car park from Iroha. One business listing falls inside it. A second is near the hotel. Check the entrance locally.",
+        "support": "https://www.chuo-bus.co.jp/mokumokutei/"
+      },
+      "osmTimestamp": "2026-12-18T21:21:19Z"
+    },
+    {
+      "name": "HANA1 Cafe",
+      "kind": "Dining",
+      "osm": "node/5442187779",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6996932,
+        42.8914961
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8914961/140.6996932/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The winter directory and signed storefront show the café beside the boarding area for Hanazono Lift 1. The pin marks the stand area.",
+        "source": "https://niseko.co.jp/shops/hana-1-cafe/?season=winter"
+      }
+    },
+    {
+      "name": "Hanazono EDGE",
+      "kind": "Dining",
+      "osm": "way/1109634242",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6996882,
+        42.8917311
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8917311/140.6996882/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "NEST813",
+      "kind": "Dining",
+      "osm": "node/13657961273",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.6801486,
+        42.8677617
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8677617/140.6801486/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Nook Annupuri",
+      "kind": "Dining",
+      "osm": "node/4741169629",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6454315,
+        42.8491792
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8491792/140.6454315/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Paradise Hut",
+      "kind": "Dining",
+      "osm": "way/690319493",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6524011,
+        42.8562636
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8562636/140.6524011/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "The Lookout Cafe",
+      "kind": "Dining",
+      "osm": "way/194602111",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6663186,
+        42.8618814
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8618814/140.6663186/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The sloping roof matches the isolated mapped café and nearby listing."
+      }
+    },
+    {
+      "name": "望羊荘",
+      "kind": "Dining",
+      "osm": "way/193442735",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.6933849,
+        42.8680366
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8680366/140.6933849/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Grand Hirafu .Base",
+      "kind": "Lodges",
+      "osm": "way/193442713",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.698427,
+        42.861985
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.861985/140.698427/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "HANAZONO 308",
+      "kind": "Lodges",
+      "osm": "way/193450666",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6999224,
+        42.8931649
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8931649/140.6999224/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Mountain Center Annex",
+      "kind": "Lodges",
+      "osm": "way/757759236",
+      "sheet": "niseko-united-1-p1",
+      "point": [
+        140.7011888,
+        42.8638395
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8638395/140.7011888/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Rest House Ace Hill",
+      "kind": "Lodges",
+      "osm": "way/194602133",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6801354,
+        42.8683569
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8683569/140.6801354/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "AYA Niseko",
+      "kind": "Lodging",
+      "osm": "way/1092609217",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.7028538,
+        42.8576406
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8576406/140.7028538/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Higashiyama Niseko Village, a Ritz-Carlton Reserve",
+      "kind": "Lodging",
+      "osm": "way/1106776584",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6828615,
+        42.8435821
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8435821/140.6828615/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Hilton Niseko Village",
+      "kind": "Lodging",
+      "osm": "way/616199591",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6848109,
+        42.8465144
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8465144/140.6848109/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Ikoi-no Yuyado Iroha",
+      "kind": "Lodging",
+      "osm": "node/1957047186",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6414158,
+        42.8499893
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8499893/140.6414158/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the Japanese hotel listing support the entrance wing."
+      }
+    },
+    {
+      "name": "Moxy Niseko Village",
+      "kind": "Lodging",
+      "osm": "node/14493597901",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6841829,
+        42.8478328
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/42.8478328/140.6841829/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "observation": "The builder’s October 2026 photos show the finished U-shaped hotel. The pin falls on the wing beside the parking rows in the earlier GSI construction image.",
+        "support": "https://www.iwatachizaki.jp/photo/index_detail.php?id=320",
+        "method": "construction"
+      }
+    },
+    {
+      "name": "Niseko Northern Resort",
+      "kind": "Lodging",
+      "osm": "node/1957047041",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.644448,
+        42.8502636
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8502636/140.644448/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Hirafu Welcome Center",
+      "kind": "Services",
+      "osm": "way/193442798",
+      "sheet": "niseko-united-0-p1",
+      "point": [
+        140.6986674,
+        42.8626002
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8626002/140.6986674/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

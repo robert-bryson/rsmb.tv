@@ -1,0 +1,139 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://arcticvalley.org/contact/directions-arctic-valley/",
+    "parking0": "https://arcticvalley.org/contact/directions-arctic-valley/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Alpenglow Lodge",
+      "kind": "Lodges",
+      "osm": "way/1125376105",
+      "sheet": "lodges0",
+      "point": [
+        -149.532453,
+        61.246587
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.532453,61.246587&level=17"
+      }
+    },
+    {
+      "name": "Upper lodge parking",
+      "kind": "Parking",
+      "osm": "way/363381091",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -149.5344434,
+          61.2468118
+        ],
+        [
+          -149.5336962,
+          61.2470221
+        ],
+        [
+          -149.5336247,
+          61.2470911
+        ],
+        [
+          -149.5332253,
+          61.2470334
+        ],
+        [
+          -149.5331857,
+          61.2469918
+        ],
+        [
+          -149.5330176,
+          61.2469753
+        ],
+        [
+          -149.5328566,
+          61.2469419
+        ],
+        [
+          -149.5325499,
+          61.2467829
+        ],
+        [
+          -149.5325453,
+          61.246714
+        ],
+        [
+          -149.5330155,
+          61.2466789
+        ],
+        [
+          -149.5330994,
+          61.2468939
+        ],
+        [
+          -149.5331736,
+          61.2469115
+        ],
+        [
+          -149.5332871,
+          61.2468602
+        ],
+        [
+          -149.5331521,
+          61.2464415
+        ],
+        [
+          -149.5334445,
+          61.2462835
+        ],
+        [
+          -149.534127,
+          61.2462417
+        ],
+        [
+          -149.5341766,
+          61.24657
+        ],
+        [
+          -149.5344186,
+          61.2467103
+        ],
+        [
+          -149.53443,
+          61.2467591
+        ],
+        [
+          -149.5344325,
+          61.2467691
+        ],
+        [
+          -149.534436,
+          61.2467835
+        ],
+        [
+          -149.5344434,
+          61.2468118
+        ]
+      ],
+      "point": [
+        -149.5337837,
+        61.2466664
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.5337837,61.2466664&level=17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "togari-onsen-snow-resort-1-p1": "https://togari.jp/winter/core_w/wp-content/uploads/2025/12/TOGARI_Field-Map-2025_JP.pdf"
+  },
+  "sourceLabels": {
+    "togari-onsen-snow-resort-1-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "戸狩温泉 暁の湯",
+      "kind": "Services",
+      "osm": "way/706115976",
+      "sheet": "togari-onsen-snow-resort-1-p1",
+      "point": [
+        138.3888029,
+        36.9303843
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.9303843/138.3888029/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "戸狩温泉 望の湯",
+      "kind": "Services",
+      "osm": "way/706114542",
+      "sheet": "togari-onsen-snow-resort-1-p1",
+      "point": [
+        138.3938076,
+        36.9374045
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.9374045/138.3938076/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

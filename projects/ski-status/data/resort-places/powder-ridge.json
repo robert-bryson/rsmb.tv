@@ -1,0 +1,55 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "lodges0": "https://powderridge.com/ski-ride/trail-map/",
+    "operator-7063fc263a32": "https://powderridge.com/eat/ridge-view-kitchen/",
+    "powder-ridge-base0-p1": "https://powderridge.com/wp-content/uploads/2016/08/powder_ridge_map.jpg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "operator-7063fc263a32": "Visitor information",
+    "powder-ridge-base0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Powder Ridge Lodge",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c761f6d2-523f-4e27-8246-e9b4f8275c50#18/45.3437643/-94.3053581",
+      "point": [
+        -94.3053581,
+        45.3437643
+      ],
+      "precision": "site",
+      "sheet": "lodges0",
+      "food": [
+        "Ridge View Kitchen"
+      ],
+      "tenantSheets": {
+        "Ridge View Kitchen": "operator-7063fc263a32"
+      }
+    },
+    {
+      "name": "Base parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -94.3046679,
+        45.3426818
+      ],
+      "sheet": "powder-ridge-base0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "deferred",
+        "note": "The pin marks the large east lot. The equipment drop-off is at the entrance. Follow current signs for main and overflow parking.",
+        "source": "https://powderridge.com/about-us-amenities/frequently-asked-questions/"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3082338,45.3417431,-94.3024824,45.3457855/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2025-09-26"
+  }
+}

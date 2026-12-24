@@ -131,27 +131,81 @@
           {
             "name": "Cloud 9",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Cloud9.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Cloud 9",
+              "anchor": {
+                "lift": "Halley's Comet",
+                "terminal": "upper"
+              },
+              "bearing": 20,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "From the Cloud 9 area back toward the valley above the village."
+            }
           },
           {
             "name": "Drovers",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Drovers.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Drover’s Dream · upper terminal",
+              "anchor": {
+                "lift": "Drover's Dream",
+                "terminal": "upper"
+              },
+              "bearing": 155,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "Down the line toward Rocky Valley Lake."
+            }
           },
           {
             "name": "Towers",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/FALLStowers.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Towers · lower terminal",
+              "anchor": {
+                "lift": "Towers",
+                "terminal": "lower"
+              },
+              "bearing": 7,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "The line climbs uphill beside the slope."
+            }
           },
           {
             "name": "Main Street",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Mainstreet.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Main Street",
+              "anchor": {
+                "coordinates": [
+                  147.28019,
+                  -36.87233
+                ]
+              },
+              "bearing": 187,
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18",
+              "note": "Looking toward the dam from the top of the mapped Main Street trail."
+            }
           },
           {
             "name": "Village",
             "feedUrl": "https://www.skifalls.com.au/Portals/0/WebCams/Live/Village.jpg?w=2000",
-            "format": "image"
+            "format": "image",
+            "position": {
+              "site": "Falls Creek Village",
+              "anchor": {
+                "lodge": true
+              },
+              "source": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+              "checkedOn": "2026-12-18"
+            }
           }
         ],
         "reuse": "Operator-page use. Independent embedding and rebroadcast terms remain unverified.",
@@ -220,7 +274,68 @@
           "source": "https://www.mthotham.com.au/mountain/explore/trail-maps",
           "checkedOn": "2026-11-22"
         }
-      ]
+      ],
+      "webcams": {
+        "source": "https://www.mthotham.com.au/mountain/conditions/snow-cams",
+        "checkedOn": "2026-12-20",
+        "cameras": [
+          {
+            "name": "Hotham · Summit 360",
+            "format": "Roundshot panorama",
+            "embedUrl": "https://mthotham.roundshot.com/",
+            "elevationFt": 5850,
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Hotham · Summit 360",
+              "anchor": {
+                "coordinates": [
+                  147.141609,
+                  -36.979567
+                ]
+              },
+              "source": "https://mthotham.roundshot.com/settings.json",
+              "checkedOn": "2026-12-20",
+              "note": "Roundshot publishes the location and altitude. The panorama rotates."
+            }
+          },
+          {
+            "name": "Whiskey Flat",
+            "format": "JPEG",
+            "feedUrl": "https://www.mthotham.com.au/Portals/0/webcams/WFwest.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Whiskey Flat cross-country area",
+              "anchor": {
+                "coordinates": [
+                  147.1835,
+                  -37.00409
+                ]
+              },
+              "areaOnly": true,
+              "source": "https://mapcarta.com/N282395288",
+              "checkedOn": "2026-12-20",
+              "note": "The resort identifies Whiskey Flat. Use the locality until the camera mount is confirmed."
+            }
+          },
+          {
+            "name": "Hotham Heights",
+            "externalOnly": true,
+            "availability": "Last image dated December 11. Check the operator page for updates.",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Hotham Central · Basin",
+              "anchor": {
+                "lodge": true
+              },
+              "bearing": 90,
+              "source": "https://www.ski.com.au/snowcams/australia/vic/hotham/hotham-central1.html",
+              "checkedOn": "2026-12-20",
+              "note": "The caption identifies the view east over the Basin toward the Village chair and Hotham Heights."
+            }
+          }
+        ],
+        "reuse": "The Summit panorama shows capture times. Whiskey Flat can retain its last daylight frame. Seven other stills were dated December 11 and four displayed an outage graphic. Independent embedding and redistribution terms remain unverified."
+      }
     },
     "mt-buller": {
       "checkedOn": "2026-11-22",
@@ -261,7 +376,169 @@
           "source": "https://www.mtbuller.com.au/winter/trails",
           "checkedOn": "2026-11-22"
         }
-      ]
+      ],
+      "webcams": {
+        "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+        "checkedOn": "2026-12-20",
+        "cameras": [
+          {
+            "name": "Bourke Street",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/B71JeiWjnHU",
+            "feedUrl": "https://i.ytimg.com/vi/B71JeiWjnHU/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Bourke Street Express base",
+              "anchor": {
+                "lift": "Bourke Street Express",
+                "terminal": "lower"
+              },
+              "bearing": 269,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The view from the village shows the chair climbing Bourke Street toward the ridge. The mapped chair provides the heading."
+            }
+          },
+          {
+            "name": "Skyline terrain park",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/WMx2m-O6eug",
+            "feedUrl": "https://i.ytimg.com/vi/WMx2m-O6eug/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Skyline base",
+              "anchor": {
+                "lift": "Skyline",
+                "terminal": "lower"
+              },
+              "bearing": 275,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The chair and its towers recede uphill alongside the terrain park. The Skyline lift gives the heading."
+            }
+          },
+          {
+            "name": "Village",
+            "format": "JPEG",
+            "feedUrl": "https://mtbuller.idnetwork.com.au/cams-mt-buller/VillageCam.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Mt Buller Village",
+              "anchor": {
+                "lodge": true
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The village view identifies the sector. The roof location is unconfirmed."
+            }
+          },
+          {
+            "name": "Village Toboggan Park",
+            "format": "JPEG",
+            "feedUrl": "https://mtbuller.idnetwork.com.au/cams-mt-buller/VillageTobogganCam.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Village toboggan area",
+              "anchor": {
+                "lodge": true
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The operator names the village toboggan park. Use a village reference."
+            }
+          },
+          {
+            "name": "Little Buller Spur",
+            "format": "JPEG",
+            "feedUrl": "https://mtbuller.idnetwork.com.au/cams-mt-buller/LBSCam.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Little Buller Spur · Wombat sector",
+              "anchor": {
+                "lift": "Wombat",
+                "terminal": "upper"
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The Wombat lift serves Little Buller Spur. The sector is known but the camera pole is unconfirmed."
+            }
+          },
+          {
+            "name": "Shakey Knees",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/YTswOT7V-M4",
+            "feedUrl": "https://i.ytimg.com/vi/YTswOT7V-M4/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Shakey Knees sector",
+              "anchor": {
+                "lift": "Shakey Knees",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The stream shows the named run. Use its chair sector only."
+            }
+          },
+          {
+            "name": "Burnt Hut",
+            "format": "JPEG",
+            "feedUrl": "https://mtbuller.idnetwork.com.au/cams-mt-buller/BurntHutCam.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Burnt Hut · Bonza sector",
+              "anchor": {
+                "lift": "Bonza",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The Bonza loading sector marks the Burnt Hut area."
+            }
+          },
+          {
+            "name": "Standard Run",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/cc-CwLyLnDg",
+            "feedUrl": "https://i.ytimg.com/vi/cc-CwLyLnDg/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Standard Run · southern slopes",
+              "anchor": {
+                "lift": "Bull Run",
+                "terminal": "upper"
+              },
+              "areaOnly": true,
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The camera title identifies Standard Run on the south side. The upper Bull Run sector provides the reference."
+            }
+          },
+          {
+            "name": "Summit",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/QcVwHZ62XUI",
+            "feedUrl": "https://i.ytimg.com/vi/QcVwHZ62XUI/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Mt Buller summit",
+              "anchor": {
+                "lift": "Summit",
+                "terminal": "upper"
+              },
+              "source": "https://www.mtbuller.com.au/winter/weather/web-cams",
+              "checkedOn": "2026-12-20",
+              "note": "The camera shows the summit ridge. The Summit chair upper station anchors the view. No fixed direction is published."
+            }
+          }
+        ],
+        "reuse": "Mt Buller publishes five live broadcasts and four separate stills. Independent embedding and redistribution terms remain unverified."
+      }
     },
     "mt-hutt": {
       "checkedOn": "2026-11-22",
@@ -357,27 +634,237 @@
         "checkedOn": "2026-11-21"
       },
       "webcams": {
+        "source": "https://www.perisher.com.au/reports-cams/cams",
+        "checkedOn": "2026-12-20",
         "cameras": [
           {
             "name": "Front Valley",
-            "location": "Perisher Valley"
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xfront.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Village 8 base",
+              "anchor": {
+                "lift": "Village 8 Express",
+                "terminal": "lower"
+              },
+              "bearing": 299,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The chair in the middle of Front Valley runs uphill from the village. The mapped Village 8 line gives the heading."
+            }
           },
           {
-            "name": "Blue Cow",
-            "location": "Blue Cow"
+            "name": "Village Eight",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xv8.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Village 8 upper terminal",
+              "anchor": {
+                "lift": "Village 8 Express",
+                "terminal": "upper"
+              },
+              "bearing": 119,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The menu labels this Top of V8. The camera looks down the lift cable toward the base."
+            }
+          },
+          {
+            "name": "Happy Valley",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xhappy.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Happy Valley T-Bar sector",
+              "anchor": {
+                "lift": "Happy Valley T-Bar",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The operator names Happy Valley. The T-bar sector represents the slope, not a known camera mount."
+            }
+          },
+          {
+            "name": "Snow stake",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/XSnowstake.jpg",
+            "elevationFt": 5906,
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Perisher snow study area",
+              "anchor": {
+                "coordinates": [
+                  148.399353,
+                  -36.395235
+                ]
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/perisher-news/perisher-now/1404-perisher-snow-stake",
+              "checkedOn": "2026-12-20",
+              "note": "Perisher gives 1,800 m and a northerly slope aspect. Neither identifies the mount or its lens direction. Use the resort reference only."
+            }
+          },
+          {
+            "name": "Mt Kosciuszko",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xkosci.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Perisher high country",
+              "anchor": {
+                "coordinates": [
+                  148.399353,
+                  -36.395235
+                ]
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The operator labels the distant peak. No mounting point is given, so use the ski area reference."
+            }
+          },
+          {
+            "name": "Centre Valley",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xcv.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Centre Valley sector",
+              "anchor": {
+                "lift": "Leichhardt Quad",
+                "terminal": "upper"
+              },
+              "areaOnly": true,
+              "source": "https://apps.planningportal.nsw.gov.au/prweb/PRRestService/DocMgmt/v1/PublicDocuments/DATA-WORKATTACH-FILE%20PEC-DPE-EP-WORK%20PAN-245055%2120220815T012119.229%20GMT#page=15",
+              "checkedOn": "2026-12-20",
+              "note": "Centre Valley lies between Leichhardt and Lawson. The pin is a sector reference only."
+            }
+          },
+          {
+            "name": "Blue Cow live",
+            "format": "YouTube",
+            "embedUrl": "https://www.youtube.com/embed/yr09mo1sbq0",
+            "feedUrl": "https://i.ytimg.com/vi/yr09mo1sbq0/hqdefault_live.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Blue Cow sector",
+              "anchor": {
+                "lift": "Terminal Quad Chair",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The official live video looks out from the Blue Cow sector. Use the Terminal Quad loading area as a reference."
+            }
+          },
+          {
+            "name": "Top of Freedom",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xcowt.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Freedom Quad upper terminal",
+              "anchor": {
+                "lift": "Freedom Quad Chair",
+                "terminal": "upper"
+              },
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The operator identifies the top of Freedom. The broad valley view leaves the heading uncertain."
+            }
           },
           {
             "name": "Smiggin Holes",
-            "location": "Smiggin Holes"
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xsmiggin.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Smiggin snow front",
+              "anchor": {
+                "lift": "Kaaten Triple Chair",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The Kaaten loading area represents the Smiggin snow front."
+            }
           },
           {
             "name": "Guthega",
-            "location": "Guthega"
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xguthegamain.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Guthega base sector",
+              "anchor": {
+                "lift": "Freedom Quad Chair",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The Freedom base marks the Guthega sector. The still does not establish the precise mount."
+            }
+          },
+          {
+            "name": "Blue Cow",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xbluecow.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Blue Cow sector",
+              "anchor": {
+                "lift": "Summit Quad Chair",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The Summit Quad loading area represents Blue Cow. This is distinct from the unavailable summit still."
+            }
+          },
+          {
+            "name": "Excelerator",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xexcelerator.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Blue Cow · Ridge sector",
+              "anchor": {
+                "lift": "Ridge Quad Chair",
+                "terminal": "upper"
+              },
+              "areaOnly": true,
+              "source": "https://dpe-files-production.s3.ap-southeast-2.amazonaws.com/s3fs-public/part4/105798/SEE%20-%20Statement%20of%20Environmental%20Effects%20%28including%20Appendix%20A%29.pdf#page=9",
+              "checkedOn": "2026-12-20",
+              "note": "The snowmaking plan places Excelerator beside the Ridge Quad. The upper station is a sector reference."
+            }
+          },
+          {
+            "name": "Mt Perisher",
+            "format": "JPEG",
+            "feedUrl": "https://www.perisher.com.au/images/snowcams/Xmtp.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Mt Perisher 6 base",
+              "anchor": {
+                "lift": "Mt Perisher 6",
+                "terminal": "lower"
+              },
+              "bearing": 274,
+              "source": "https://www.perisher.com.au/reports-cams/cams",
+              "checkedOn": "2026-12-20",
+              "note": "The still looks up the main lift line toward the ridge. The mapped Mt Perisher 6 line gives the heading."
+            }
           }
         ],
-        "reuse": "Operator-page use. Independent embedding and rebroadcast terms remain unverified.",
-        "source": "https://www.perisher.com.au/file-not-found",
-        "checkedOn": "2026-11-21"
+        "reuse": "The official gallery pairs public stills with its Blue Cow broadcast. The summit still displays a no-signal notice. Independent embedding and redistribution terms remain unverified."
       },
       "trailMaps": [
         {
@@ -501,16 +988,107 @@
         "checkedOn": "2026-11-21"
       },
       "webcams": {
+        "source": "https://www.thredbo.com.au/weather/snow-cams/",
+        "checkedOn": "2026-12-20",
         "cameras": [
           {
-            "name": "Thredbo snow cams",
-            "view": "Operator snow camera gallery"
+            "name": "Kosciuszko Walking Track",
+            "format": "JPEG",
+            "feedUrl": "https://thredbo-services-prod-s3-sftp-server-public.s3.ap-southeast-2.amazonaws.com/webcams/EaglesNest02.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Eagles Nest",
+              "anchor": {
+                "lift": "Kosciusko",
+                "terminal": "upper"
+              },
+              "source": "https://www.thredbo.com.au/weather/snow-cams/",
+              "checkedOn": "2026-12-20",
+              "note": "The Eagles Nest image is from the top of the Kosciuszko chair. The walking track name alone does not fix its bearing."
+            }
+          },
+          {
+            "name": "Central Spur",
+            "format": "JPEG",
+            "feedUrl": "https://thredbo-services-prod-s3-sftp-server-public.s3.ap-southeast-2.amazonaws.com/webcams/EaglesNest01.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Eagles Nest",
+              "anchor": {
+                "lift": "Kosciusko",
+                "terminal": "upper"
+              },
+              "bearing": 64,
+              "source": "https://www.thredbo.com.au/weather/snow-cams/",
+              "checkedOn": "2026-12-20",
+              "note": "Thredbo specifies Eagles Nest looking across Central Spur. The line to the Antons and Sponars sector gives an east-northeast view."
+            }
+          },
+          {
+            "name": "Alpine Coaster",
+            "format": "JPEG",
+            "feedUrl": "https://thredbo-services-prod-s3-sftp-server-public.s3.ap-southeast-2.amazonaws.com/webcams/Coaster01.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Valley Terminal coaster sector",
+              "anchor": {
+                "lift": "Kosciusko",
+                "terminal": "lower"
+              },
+              "areaOnly": true,
+              "source": "https://www.thredbo.com.au/weather/snow-cams/",
+              "checkedOn": "2026-12-20",
+              "note": "The track is above Valley Terminal. The lower station marks the coaster sector."
+            }
+          },
+          {
+            "name": "Kosciuszko Chairlift · Lower Super Trail",
+            "format": "JPEG",
+            "feedUrl": "https://thredbo-services-prod-s3-sftp-server-public.s3.ap-southeast-2.amazonaws.com/webcams/KosciuszkoExpress01.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Kosciuszko chair base",
+              "anchor": {
+                "lift": "Kosciusko",
+                "terminal": "lower"
+              },
+              "bearing": 308,
+              "source": "https://www.thredbo.com.au/weather/snow-cams/",
+              "checkedOn": "2026-12-20",
+              "note": "The base image shows the lower trail with the chair climbing away. The mapped lift line gives the approximate heading."
+            }
+          },
+          {
+            "name": "Friday Flat · beginner slope",
+            "format": "JPEG",
+            "feedUrl": "https://thredbo-services-prod-s3-sftp-server-public.s3.ap-southeast-2.amazonaws.com/webcams/FridayFlat01.jpg",
+            "checkedOn": "2026-12-20",
+            "position": {
+              "site": "Friday Flat Ski Centre",
+              "anchor": {
+                "lodge": true
+              },
+              "bearing": 283,
+              "source": "https://www.thredbo.com.au/weather/snow-cams/",
+              "checkedOn": "2026-12-20",
+              "note": "The ski school looks up the beginner slope from the snow front toward Easy Does It. Use the mapped lift axis."
+            }
           }
         ],
-        "reuse": "Operator-page use. Independent embedding and rebroadcast terms remain unverified.",
-        "source": "https://www.thredbo.com.au/weather/snow-cams/",
-        "checkedOn": "2026-11-21"
+        "reuse": "Thredbo publishes five public images with named subjects. Summer views include the walking track and coaster. Independent embedding and redistribution terms remain unverified."
       }
+    },
+    "valle-nevado": {
+      "checkedOn": "2026-12-14",
+      "trailMaps": [
+        {
+          "coverage": "Valle Nevado runs, lifts, ski-area boundary and visitor facilities",
+          "assetUrl": "https://www.vallenevado.com/wp-content/uploads/2026/05/3MAPA_compressed.pdf",
+          "season": "2026",
+          "source": "https://www.vallenevado.com/es/montana/mapas/invierno/",
+          "checkedOn": "2026-12-14"
+        }
+      ]
     }
   }
 }

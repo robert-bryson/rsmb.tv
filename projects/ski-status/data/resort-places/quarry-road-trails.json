@@ -1,0 +1,32 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "quarry-road-trails-0-p1": "https://quarryroad.org/s/Quarry-Road-Trail-Map-2027-for-Web.pdf"
+  },
+  "sourceLabels": {
+    "quarry-road-trails-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Outdoor Center",
+      "kind": "Services",
+      "osm": "node/12614283203",
+      "sheet": "quarry-road-trails-0-p1",
+      "point": [
+        -69.658018,
+        44.5826609
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.6608558,44.5806397,-69.6551802,44.5846821/900x900.jpg?collection=naip&item=me_m_4406927_ne_19_030_20231113_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-11-13"
+      }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "jay-peak-resort-2-p2": "https://jaypeakresort.com/sites/default/files/2025-04/Base%2BHotel-Map_Website_0.pdf#page=2",
+    "jay-peak-resort-2-p1": "https://jaypeakresort.com/sites/default/files/2025-04/Base%2BHotel-Map_Website_0.pdf#page=1",
+    "jay-peak-resort-1-p1": "https://jaypeakresort.com/sites/default/files/inline-files/JPR_Nordic_Map_Letter.pdf",
+    "jay-peak-resort-0-p1": "https://jaypeakresort.com/sites/default/files/2026-02/JPR_TrailMap_Winter_2025%2B2026_ToPRINT.pdf"
+  },
+  "sourceLabels": {
+    "jay-peak-resort-2-p2": "Undated map · p. 2",
+    "jay-peak-resort-2-p1": "Undated map · p. 1",
+    "jay-peak-resort-1-p1": "Undated map · p. 1",
+    "jay-peak-resort-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mountain Dick's Pizza",
+      "kind": "Dining",
+      "osm": "node/4436518190",
+      "sheet": "jay-peak-resort-2-p2",
+      "point": [
+        -72.5053414,
+        44.9385346
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "The Foundry Pub & Grille",
+      "kind": "Dining",
+      "osm": "node/11737416745",
+      "sheet": "jay-peak-resort-2-p2",
+      "point": [
+        -72.5051442,
+        44.9383483
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Tramside Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/200238255",
+      "sheet": "jay-peak-resort-2-p1",
+      "point": [
+        -72.505972,
+        44.938865
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Stateside Hotel & Base Lodge",
+      "kind": "Lodging",
+      "osm": "way/199995744",
+      "sheet": "jay-peak-resort-2-p1",
+      "point": [
+        -72.5047046,
+        44.929361
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070683,44.9279332,-72.5013584,44.9319757/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Tram Haus Lodge",
+      "kind": "Lodging",
+      "osm": "way/234132987",
+      "sheet": "jay-peak-resort-1-p1",
+      "point": [
+        -72.5066261,
+        44.9391475
+      ],
+      "precision": "building",
+      "food": [
+        "Alice's Table"
+      ],
+      "tenantSheets": {
+        "Alice's Table": "jay-peak-resort-2-p2"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Ice Haus Arena",
+      "kind": "Services",
+      "osm": "way/234132989",
+      "sheet": "jay-peak-resort-0-p1",
+      "point": [
+        -72.5026685,
+        44.93736
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5055238,44.9353388,-72.4998132,44.9393812/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Jay Peak Provisions & General Store",
+      "kind": "Services",
+      "osm": "way/200238254",
+      "sheet": "jay-peak-resort-2-p2",
+      "point": [
+        -72.5054308,
+        44.9389355
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Mountain Kids Adventure Center",
+      "kind": "Services",
+      "osm": "way/304462911",
+      "sheet": "jay-peak-resort-2-p1",
+      "point": [
+        -72.5037221,
+        44.9305479
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070683,44.9279332,-72.5013584,44.9319757/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    }
+  ]
+}

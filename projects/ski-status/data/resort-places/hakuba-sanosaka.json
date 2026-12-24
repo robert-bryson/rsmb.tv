@@ -1,0 +1,42 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "hakuba-sanosaka-new101-p1": "https://sanosaka.jp/wp/wp-content/uploads/2026/12/gelendemap_1210.jpg",
+    "operator-b1186a8b209d": "https://sanosaka.jp/restaurant/"
+  },
+  "sourceLabels": {
+    "hakuba-sanosaka-new101-p1": "Undated map · p. 1",
+    "operator-b1186a8b209d": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Castor Plaza",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.decfe9f4-e289-4304-b52b-cc44af8759d0#18/36.6293172/137.8416328",
+      "point": [
+        137.8416328,
+        36.6293172
+      ],
+      "precision": "site",
+      "sheet": "hakuba-sanosaka-new101-p1",
+      "food": [
+        "Castor Plaza restaurant (2F)"
+      ],
+      "tenantSheets": {
+        "Castor Plaza restaurant (2F)": "operator-b1186a8b209d",
+        "Equipment rentals": "operator-b1186a8b209d",
+        "Changing rooms and lockers": "operator-b1186a8b209d"
+      },
+      "services": [
+        "Equipment rentals",
+        "Lift tickets",
+        "Changing rooms and lockers"
+      ]
+    }
+  ],
+  "imagery": {
+    "provider": "GSI Japan",
+    "url": "https://maps.gsi.go.jp/#18/36.6293172/137.8416328/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+  }
+}

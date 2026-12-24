@@ -41,8 +41,8 @@ describe('public discovery artifacts', () => {
         const before = structuredClone(posts);
         const outputs = [buildRssXml(posts, 'Thu, 09 Apr 2026 00:00:00 GMT'), buildSitemapXml(posts, { routes: [] })];
         for (const xml of outputs) {
-            expect(xml).toContain('https://rsmb.tv/blog/legacy-post');
-            expect(xml).toContain('https://rsmb.tv/trips/published-trip');
+            expect(xml).toContain('https://www.rsmb.tv/blog/legacy-post');
+            expect(xml).toContain('https://www.rsmb.tv/trips/published-trip');
             expect(xml).not.toContain('private-draft');
             expect(xml).not.toContain('Unpublished journey');
             expect(xml).not.toContain('Unreviewed source notes');
@@ -129,7 +129,7 @@ describe('buildRssXml', () => {
             'Wed, 08 Apr 2026 21:55:30 GMT',
         );
 
-        expect(xml).toContain('<link>https://rsmb.tv/trips/coastal-loop</link>');
+        expect(xml).toContain('<link>https://www.rsmb.tv/trips/coastal-loop</link>');
         expect(xml).toContain('<guid>https://rsmb.tv/trips/coastal-loop</guid>');
     });
 
@@ -209,9 +209,9 @@ describe('buildSitemapXml', () => {
             }
         );
 
-        expect(xml).toContain('<loc>https://rsmb.tv/about</loc>');
+        expect(xml).toContain('<loc>https://www.rsmb.tv/about</loc>');
         expect(xml).toContain('<lastmod>2026-04-17</lastmod>');
-        expect(xml).toContain('<loc>https://rsmb.tv/blog/building-through-routes</loc>');
+        expect(xml).toContain('<loc>https://www.rsmb.tv/blog/building-through-routes</loc>');
         expect(xml).toContain('<lastmod>2026-04-08</lastmod>');
     });
 
@@ -221,7 +221,7 @@ describe('buildSitemapXml', () => {
             { routes: [], resolveRouteDate: vi.fn() },
         );
 
-        expect(xml).toContain('<loc>https://rsmb.tv/trips/coastal-loop</loc>');
+        expect(xml).toContain('<loc>https://www.rsmb.tv/trips/coastal-loop</loc>');
     });
 
     it('writes a sitemap file from route sources and returns the output summary', () => {
@@ -254,8 +254,8 @@ describe('buildSitemapXml', () => {
         const xml = fs.readFileSync(outputPath, 'utf-8');
 
         expect(result).toEqual({ outPath: outputPath, count: 2 });
-        expect(xml).toContain('<loc>https://rsmb.tv/about</loc>');
+        expect(xml).toContain('<loc>https://www.rsmb.tv/about</loc>');
         expect(xml).toContain('<lastmod>2026-04-17</lastmod>');
-        expect(xml).toContain('<loc>https://rsmb.tv/blog/building-through-routes</loc>');
+        expect(xml).toContain('<loc>https://www.rsmb.tv/blog/building-through-routes</loc>');
     });
 });

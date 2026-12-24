@@ -1,0 +1,151 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mount-snow-0-p1": "https://www.mountsnow.com/-/aemasset/sitecore/mount-snow/maps/winter-2025-2026/20251103_SO_winter-trail_map_001.pdf",
+    "lodges1": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation",
+    "mount-snow-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/MountSnowBaseArea2324?hei=1242&resMode=sharp2&wid=1920"
+  },
+  "sourceLabels": {
+    "mount-snow-0-p1": "2025/26 map · p. 1",
+    "lodges1": "2026/27 directory",
+    "mount-snow-1-p1": "2023/24 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Snow Barn",
+      "kind": "Dining",
+      "osm": "way/439399298",
+      "sheet": "mount-snow-0-p1",
+      "point": [
+        -72.8900226,
+        42.9645721
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8927847,42.9625509,-72.8872605,42.9665933/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
+    },
+    {
+      "name": "Waffle Cabin",
+      "kind": "Dining",
+      "osm": "way/1227668848",
+      "sheet": "mount-snow-0-p1",
+      "point": [
+        -72.8911262,
+        42.9595516
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both aerials show the small cabin at the path junction beside the lot."
+      }
+    },
+    {
+      "name": "Carinthia Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/255718060",
+      "sheet": "lodges1",
+      "point": [
+        -72.8906764,
+        42.9582228
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
+    },
+    {
+      "name": "Main Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/255720183",
+      "sheet": "mount-snow-0-p1",
+      "point": [
+        -72.894391,
+        42.967911
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The covered link between the main lodge wings lies within both polygons."
+      }
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "way/101265270",
+      "sheet": "mount-snow-0-p1",
+      "point": [
+        -72.9202572,
+        42.9601853
+      ],
+      "precision": "building",
+      "food": [
+        "The Bullwheel"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9230191,42.9581641,-72.9174953,42.9622065/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
+    },
+    {
+      "name": "Discovery Center",
+      "kind": "Services",
+      "osm": "way/439399290",
+      "sheet": "mount-snow-1-p1",
+      "point": [
+        -72.8962734,
+        42.9689174
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
+    },
+    {
+      "name": "Training Center",
+      "kind": "Services",
+      "osm": "way/439399289",
+      "sheet": "mount-snow-1-p1",
+      "point": [
+        -72.8944267,
+        42.9686933
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
+    }
+  ]
+}

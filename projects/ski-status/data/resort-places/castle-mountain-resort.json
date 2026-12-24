@@ -1,0 +1,164 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "castle-mountain-resort-base1-p1": "https://www.skicastle.ca/wp-content/uploads/2021/11/CMR_BaseVillageWinterMap_2022_PRINT.pdf"
+  },
+  "sourceLabels": {
+    "castle-mountain-resort-base1-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Castle Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/263844614",
+      "sheet": "castle-mountain-resort-base1-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -114.414382,
+        49.318567
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.414382,49.318567&level=17"
+      }
+    },
+    {
+      "name": "T-Bar Pub",
+      "kind": "Dining",
+      "osm": "node/7755350362",
+      "sheet": "castle-mountain-resort-base1-p1",
+      "point": [
+        -114.4143566,
+        49.3181802
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4143566,49.3181802&level=17"
+      }
+    },
+    {
+      "name": "Castle Ski Lodge & Hostel",
+      "kind": "Lodging",
+      "osm": "way/263844615",
+      "sheet": "castle-mountain-resort-base1-p1",
+      "point": [
+        -114.4126729,
+        49.318692
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4126729,49.318692&level=17"
+      }
+    },
+    {
+      "name": "Main parking (day lodge side)",
+      "kind": "Parking",
+      "osm": "way/52549823",
+      "sheet": "castle-mountain-resort-base1-p1",
+      "outline": [
+        [
+          -114.4142358,
+          49.3195486
+        ],
+        [
+          -114.4132488,
+          49.3187513
+        ],
+        [
+          -114.4131844,
+          49.3185625
+        ],
+        [
+          -114.4139247,
+          49.3184016
+        ],
+        [
+          -114.4139033,
+          49.3184646
+        ],
+        [
+          -114.4141503,
+          49.3190608
+        ],
+        [
+          -114.4144598,
+          49.3195249
+        ],
+        [
+          -114.4142358,
+          49.3195486
+        ]
+      ],
+      "point": [
+        -114.4138203,
+        49.3189751
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4138203,49.3189751&level=16"
+      }
+    },
+    {
+      "name": "Main parking (pub side)",
+      "kind": "Parking",
+      "osm": "way/52549833",
+      "sheet": "castle-mountain-resort-base1-p1",
+      "outline": [
+        [
+          -114.4128626,
+          49.3181709
+        ],
+        [
+          -114.4121471,
+          49.3173695
+        ],
+        [
+          -114.4126987,
+          49.317085
+        ],
+        [
+          -114.4131755,
+          49.3169158
+        ],
+        [
+          -114.4138818,
+          49.3181639
+        ],
+        [
+          -114.4139247,
+          49.3184016
+        ],
+        [
+          -114.4131844,
+          49.3185625
+        ],
+        [
+          -114.4128626,
+          49.3181709
+        ]
+      ],
+      "point": [
+        -114.4130592,
+        49.3177391
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4130592,49.3177391&level=16"
+      }
+    }
+  ]
+}

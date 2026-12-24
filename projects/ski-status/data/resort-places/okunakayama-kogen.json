@@ -1,0 +1,157 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.okunakayamakogen.jp/winter-season/course-guide/",
+    "lodges1": "https://www.okunakayamakogen.jp/access/",
+    "parking0": "https://www.openstreetmap.org/way/510640551",
+    "parking1": "https://www.openstreetmap.org/way/510640552"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory",
+    "parking0": "2026/27 directory",
+    "parking1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Okunakayama Kogen Center House",
+      "kind": "Lodges",
+      "osm": "way/426752610",
+      "sheet": "lodges0",
+      "point": [
+        141.1912942,
+        40.083147
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.083147/141.1912942/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Asaake-no-Yu",
+      "kind": "Services",
+      "osm": "way/437240176",
+      "sheet": "lodges1",
+      "point": [
+        141.190349,
+        40.0810178
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0810178/141.190349/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Center House car park",
+      "kind": "Parking",
+      "osm": "way/510640551",
+      "sheet": "parking0",
+      "outline": [
+        [
+          141.1917923,
+          40.0832189
+        ],
+        [
+          141.1912172,
+          40.0826751
+        ],
+        [
+          141.1915387,
+          40.0824994
+        ],
+        [
+          141.1921488,
+          40.0831202
+        ],
+        [
+          141.192081,
+          40.0832289
+        ],
+        [
+          141.1917923,
+          40.0832189
+        ]
+      ],
+      "point": [
+        141.1916572,
+        40.0828642
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0828642/141.1916572/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Asaake-no-Yu car park",
+      "kind": "Parking",
+      "osm": "way/510640552",
+      "sheet": "parking1",
+      "outline": [
+        [
+          141.1900538,
+          40.0814034
+        ],
+        [
+          141.1909088,
+          40.0811023
+        ],
+        [
+          141.1910597,
+          40.0814319
+        ],
+        [
+          141.1908564,
+          40.0815674
+        ],
+        [
+          141.1908432,
+          40.0817163
+        ],
+        [
+          141.1907667,
+          40.0819539
+        ],
+        [
+          141.1907295,
+          40.0820627
+        ],
+        [
+          141.1905589,
+          40.0820945
+        ],
+        [
+          141.1903556,
+          40.0818736
+        ],
+        [
+          141.1902484,
+          40.0817732
+        ],
+        [
+          141.1900538,
+          40.0814034
+        ]
+      ],
+      "point": [
+        141.190505,
+        40.0815984
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0815984/141.190505/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

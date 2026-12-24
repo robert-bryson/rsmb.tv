@@ -1,0 +1,1269 @@
+[
+  {
+    "area": "whistler-blackcomb",
+    "name": "Fairmont Chateau Whistler",
+    "feature": "way/295166836",
+    "origin": [
+      -122.94504,
+      50.1172569
+    ],
+    "outcome": "corrected",
+    "scope": "building",
+    "note": "The front drive leads to reception in the south wing. The pin marks that wing, well southwest of the conference rooms.",
+    "point": [
+      -122.9463009,
+      50.1167089
+    ],
+    "references": [
+      {
+        "url": "https://www.chateau-whistler.com/stay/accessibility/",
+        "sha256": "beff69580bf75f450278ac192bd022c896e10259cc1dba3250e776994b1695e4",
+        "file": "wh1.html"
+      },
+      {
+        "url": "https://www.electrofed.com/wp-content/uploads/2022/03/Fairmont-Chateau-Whistler-Floor-Plan.pdf",
+        "sha256": "f69cbb60915e715320042ac956c8993589b3c66b5fad2e0f9751962d0a2abcc2",
+        "file": "f1.pdf"
+      },
+      {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_whistler_xc100mm_utm10_2009&STYLES=&WIDTH=1024&HEIGHT=1024&SRS=EPSG:4326&BBOX=-122.9477018,50.1155501,-122.9423782,50.1189637",
+        "sha256": "f1d4bab3c1485dcded2e924ab1bc90f35e152c539d73277a1075fd5184869efb",
+        "file": "wide1.jpg"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13686475.559,6466311.178,-13685882.938,6466903.8&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "42c79e26a8d22057f937c34e9ac435157ae71b1b3fedd7ad8497f3e0e9dba7b8",
+        "file": "a1.jpg"
+      },
+      {
+        "url": "https://www.fairmont.com/en/hotels/whistler/fairmont-chateau-whistler/location-contact.html",
+        "sha256": "a9075c6845a4ea27cc9b428a63078284ba48d34fceb6bada40a294771a023672",
+        "file": "f1b.html"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "31aabc62-505f-4732-8274-87406fcb99d5",
+        "ring": [
+          [
+            -122.9452246,
+            50.1170903
+          ],
+          [
+            -122.9451388,
+            50.1171453
+          ],
+          [
+            -122.9451066,
+            50.1171281
+          ],
+          [
+            -122.9449886,
+            50.1172038
+          ],
+          [
+            -122.9448062,
+            50.11708
+          ],
+          [
+            -122.9449242,
+            50.1170043
+          ],
+          [
+            -122.9449081,
+            50.116994
+          ],
+          [
+            -122.9449993,
+            50.1169389
+          ],
+          [
+            -122.9450154,
+            50.1169493
+          ],
+          [
+            -122.9452622,
+            50.1167945
+          ],
+          [
+            -122.9452515,
+            50.1167876
+          ],
+          [
+            -122.945348,
+            50.1167257
+          ],
+          [
+            -122.9453588,
+            50.1167326
+          ],
+          [
+            -122.9456055,
+            50.1165778
+          ],
+          [
+            -122.9455948,
+            50.1165709
+          ],
+          [
+            -122.9456806,
+            50.1165124
+          ],
+          [
+            -122.9457074,
+            50.116533
+          ],
+          [
+            -122.9457235,
+            50.1165227
+          ],
+          [
+            -122.9457611,
+            50.1165537
+          ],
+          [
+            -122.945804,
+            50.1165537
+          ],
+          [
+            -122.945804,
+            50.1165296
+          ],
+          [
+            -122.9458201,
+            50.1165296
+          ],
+          [
+            -122.9458255,
+            50.1163851
+          ],
+          [
+            -122.9459435,
+            50.1163886
+          ],
+          [
+            -122.9459381,
+            50.1164299
+          ],
+          [
+            -122.9460669,
+            50.1164299
+          ],
+          [
+            -122.9460669,
+            50.1164574
+          ],
+          [
+            -122.9461849,
+            50.1164608
+          ],
+          [
+            -122.9461849,
+            50.1165055
+          ],
+          [
+            -122.9462922,
+            50.116509
+          ],
+          [
+            -122.9462922,
+            50.1164608
+          ],
+          [
+            -122.9468501,
+            50.1164677
+          ],
+          [
+            -122.9472953,
+            50.1161787
+          ],
+          [
+            -122.9473865,
+            50.1162407
+          ],
+          [
+            -122.9474133,
+            50.1162269
+          ],
+          [
+            -122.9475743,
+            50.1163404
+          ],
+          [
+            -122.9475689,
+            50.1164058
+          ],
+          [
+            -122.946893,
+            50.1168323
+          ],
+          [
+            -122.9465282,
+            50.116822
+          ],
+          [
+            -122.9465282,
+            50.1167429
+          ],
+          [
+            -122.9464209,
+            50.1167429
+          ],
+          [
+            -122.9464209,
+            50.1168185
+          ],
+          [
+            -122.946319,
+            50.1168185
+          ],
+          [
+            -122.946319,
+            50.1169802
+          ],
+          [
+            -122.9461634,
+            50.1169802
+          ],
+          [
+            -122.9461634,
+            50.116822
+          ],
+          [
+            -122.9460615,
+            50.116822
+          ],
+          [
+            -122.9460561,
+            50.1168839
+          ],
+          [
+            -122.9454875,
+            50.1172244
+          ],
+          [
+            -122.9454231,
+            50.1172176
+          ],
+          [
+            -122.9452246,
+            50.1170903
+          ]
+        ],
+        "beforeM": -6.9,
+        "afterM": 9.4
+      }
+    ]
+  },
+  {
+    "area": "park-city-mountain",
+    "name": "Jupiter Java",
+    "feature": "node/2402837925",
+    "origin": [
+      -111.5076833,
+      40.6510569
+    ],
+    "outcome": "corrected",
+    "scope": "building",
+    "note": "The winter directory places the counter on the Payday side of the plaza. Both roof outlines and lidar support the revised position inside that frontage.",
+    "point": [
+      -111.5076123,
+      40.65103
+    ],
+    "references": [
+      {
+        "url": "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/dining/jupiter-java.aspx",
+        "sha256": "f376a451394f7953b04c96cddeaf1fef2174b59709580989a72728e0b8268c13",
+        "file": "pc5.html"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "ms",
+        "source": "ms",
+        "feature": "15",
+        "ring": [
+          [
+            -111.5072052,
+            40.6504094
+          ],
+          [
+            -111.5078447,
+            40.6501689
+          ],
+          [
+            -111.5076412,
+            40.6498575
+          ],
+          [
+            -111.5076131,
+            40.649854
+          ],
+          [
+            -111.5074551,
+            40.6499134
+          ],
+          [
+            -111.507524,
+            40.6500189
+          ],
+          [
+            -111.5074583,
+            40.6500436
+          ],
+          [
+            -111.5074483,
+            40.6500902
+          ],
+          [
+            -111.5074214,
+            40.6500869
+          ],
+          [
+            -111.5071686,
+            40.650182
+          ],
+          [
+            -111.5071532,
+            40.6502537
+          ],
+          [
+            -111.5071245,
+            40.6502098
+          ],
+          [
+            -111.5070493,
+            40.6502381
+          ],
+          [
+            -111.507035,
+            40.6503049
+          ],
+          [
+            -111.5070914,
+            40.6503912
+          ],
+          [
+            -111.5069941,
+            40.6504278
+          ],
+          [
+            -111.5069883,
+            40.6504551
+          ],
+          [
+            -111.5069922,
+            40.650461
+          ],
+          [
+            -111.5057801,
+            40.650917
+          ],
+          [
+            -111.5059135,
+            40.6511211
+          ],
+          [
+            -111.50706,
+            40.6506899
+          ],
+          [
+            -111.5071801,
+            40.6508736
+          ],
+          [
+            -111.507306,
+            40.6508263
+          ],
+          [
+            -111.5073525,
+            40.6508974
+          ],
+          [
+            -111.5072768,
+            40.6509258
+          ],
+          [
+            -111.5071591,
+            40.6509114
+          ],
+          [
+            -111.5071104,
+            40.6511394
+          ],
+          [
+            -111.507637,
+            40.6512041
+          ],
+          [
+            -111.5077134,
+            40.6508463
+          ],
+          [
+            -111.5074713,
+            40.6508165
+          ],
+          [
+            -111.5072052,
+            40.6504094
+          ]
+        ],
+        "beforeM": -1.2,
+        "afterM": 5.2
+      },
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "eaf7afd7-5f0d-4e91-b96c-37fa22a6e731",
+        "ring": [
+          [
+            -111.5070623,
+            40.6502462
+          ],
+          [
+            -111.507529,
+            40.6500142
+          ],
+          [
+            -111.5074325,
+            40.6498718
+          ],
+          [
+            -111.5076309,
+            40.6497863
+          ],
+          [
+            -111.5079153,
+            40.6501445
+          ],
+          [
+            -111.5072715,
+            40.6504619
+          ],
+          [
+            -111.5075397,
+            40.6507713
+          ],
+          [
+            -111.5075183,
+            40.6507835
+          ],
+          [
+            -111.5075397,
+            40.6508079
+          ],
+          [
+            -111.5077704,
+            40.6508527
+          ],
+          [
+            -111.5077007,
+            40.6511335
+          ],
+          [
+            -111.5075719,
+            40.6511172
+          ],
+          [
+            -111.5075505,
+            40.6511782
+          ],
+          [
+            -111.5073574,
+            40.6511782
+          ],
+          [
+            -111.5071321,
+            40.6511294
+          ],
+          [
+            -111.5072072,
+            40.6508649
+          ],
+          [
+            -111.5070945,
+            40.6508404
+          ],
+          [
+            -111.507057,
+            40.650987
+          ],
+          [
+            -111.5069389,
+            40.6509666
+          ],
+          [
+            -111.5069765,
+            40.6508323
+          ],
+          [
+            -111.5069121,
+            40.6507428
+          ],
+          [
+            -111.5070194,
+            40.6506899
+          ],
+          [
+            -111.5068531,
+            40.6504741
+          ],
+          [
+            -111.5071481,
+            40.6503358
+          ],
+          [
+            -111.5070623,
+            40.6502462
+          ]
+        ],
+        "beforeM": 3.0,
+        "afterM": 9.5
+      }
+    ],
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "before": [
+        314,
+        44,
+        179
+      ],
+      "after": [
+        289,
+        0,
+        265
+      ]
+    }
+  },
+  {
+    "area": "park-city-mountain",
+    "name": "Pendry Park City",
+    "feature": "way/992345959",
+    "origin": [
+      -111.555546,
+      40.6836163
+    ],
+    "outcome": "corrected",
+    "scope": "building",
+    "note": "Check-in is in Building 1 at the High Mountain Road arrival drive. The pin marks the west wing beside the courtyard.",
+    "point": [
+      -111.5560317,
+      40.683796
+    ],
+    "references": [
+      {
+        "url": "https://gastronomicslc.com/pendry-park-city-what-you-need-to-know/",
+        "sha256": "8838073a523055e623aea262a1a8fc30393943490e79aa329cf84f115325947e",
+        "file": "park6.html"
+      },
+      {
+        "url": "https://gastronomicslc.com/wp-content/uploads/2022/08/DSC09216-1024x768.jpg",
+        "sha256": "e37406fc3bb74e9e2e4e8b3b2456e39160358d21971b9e28f3fea0aaea50ab9e",
+        "file": "3build6.jpg"
+      },
+      {
+        "url": "https://www.pendry.com/park-city/faqs/"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "ms",
+        "source": "ms",
+        "feature": "10",
+        "ring": [
+          [
+            -111.5563188,
+            40.6838491
+          ],
+          [
+            -111.5562984,
+            40.6837879
+          ],
+          [
+            -111.5563828,
+            40.6837717
+          ],
+          [
+            -111.5563257,
+            40.6836009
+          ],
+          [
+            -111.5562425,
+            40.6836169
+          ],
+          [
+            -111.5562045,
+            40.6835029
+          ],
+          [
+            -111.5559474,
+            40.6835523
+          ],
+          [
+            -111.5559809,
+            40.6836526
+          ],
+          [
+            -111.5559403,
+            40.6836424
+          ],
+          [
+            -111.5558668,
+            40.6836565
+          ],
+          [
+            -111.5558772,
+            40.6836874
+          ],
+          [
+            -111.5558534,
+            40.6836814
+          ],
+          [
+            -111.55581,
+            40.6836898
+          ],
+          [
+            -111.5557852,
+            40.6837461
+          ],
+          [
+            -111.5557721,
+            40.6837486
+          ],
+          [
+            -111.5557336,
+            40.6838363
+          ],
+          [
+            -111.5557626,
+            40.6838436
+          ],
+          [
+            -111.5557271,
+            40.6839244
+          ],
+          [
+            -111.5557395,
+            40.6839616
+          ],
+          [
+            -111.556265,
+            40.6838607
+          ],
+          [
+            -111.5562621,
+            40.68386
+          ],
+          [
+            -111.5563188,
+            40.6838491
+          ]
+        ],
+        "beforeM": -23.7,
+        "afterM": 11.8
+      },
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "e7644e19-3297-42ba-8b38-281a5dfc9947",
+        "ring": [
+          [
+            -111.556372,
+            40.6837663
+          ],
+          [
+            -111.5562969,
+            40.6837908
+          ],
+          [
+            -111.5563184,
+            40.6838477
+          ],
+          [
+            -111.5557337,
+            40.6839901
+          ],
+          [
+            -111.5557122,
+            40.6839819
+          ],
+          [
+            -111.5557122,
+            40.6839697
+          ],
+          [
+            -111.555621,
+            40.6839372
+          ],
+          [
+            -111.555621,
+            40.6839331
+          ],
+          [
+            -111.5554816,
+            40.6838721
+          ],
+          [
+            -111.5552562,
+            40.683803
+          ],
+          [
+            -111.5552455,
+            40.6838152
+          ],
+          [
+            -111.5549129,
+            40.6837257
+          ],
+          [
+            -111.5548325,
+            40.6836687
+          ],
+          [
+            -111.5548325,
+            40.6832497
+          ],
+          [
+            -111.5553313,
+            40.6832538
+          ],
+          [
+            -111.5553313,
+            40.6832416
+          ],
+          [
+            -111.5560019,
+            40.6832456
+          ],
+          [
+            -111.5560073,
+            40.6832497
+          ],
+          [
+            -111.5560716,
+            40.6832497
+          ],
+          [
+            -111.5561306,
+            40.6833107
+          ],
+          [
+            -111.5561897,
+            40.6834735
+          ],
+          [
+            -111.5562326,
+            40.6836077
+          ],
+          [
+            -111.5563399,
+            40.6836077
+          ],
+          [
+            -111.556372,
+            40.6837663
+          ]
+        ],
+        "beforeM": 28.4,
+        "afterM": 12.9
+      }
+    ],
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "before": [
+        350,
+        73,
+        1
+      ],
+      "after": [
+        322,
+        0,
+        305
+      ]
+    }
+  },
+  {
+    "area": "vail-mountain",
+    "name": "Rocky's Roadhouse",
+    "feature": "node/13340820370",
+    "origin": [
+      -106.3571557,
+      39.6050751
+    ],
+    "outcome": "deferred",
+    "scope": "seasonal stand",
+    "note": "The winter photo shows the deck outside Buffalo’s. The roadhouse is associated with that deck, but its service window is unclear.",
+    "nextCheck": "Find a current winter photo showing the Rocky’s sign and which side of the deck serves food.",
+    "point": [
+      -106.3571557,
+      39.6050751
+    ],
+    "references": [
+      {
+        "url": "https://www.realvail.com/vail-mountain-launches-four-new-improved-guest-experiences/a12378/",
+        "sha256": "ccf2f2e177dec1d2c0f1c407ec76c39ac4e5c4cea55f9ae146a098977d96008e",
+        "file": "v10.html"
+      },
+      {
+        "url": "https://www.vail.com/explore-the-resort/during-your-stay/dining/buffalos.aspx",
+        "sha256": "5e656b2806f4dac089a447c81795374689abf3c1440b9d6343b46c30d434127d",
+        "file": "s10.html"
+      },
+      {
+        "url": "https://scene7.vailresorts.com/is/image/vailresorts/20250206_VL_Ritter_001:Featured-Stories?resMode=sharp2&w=526&h=350",
+        "sha256": "ee6981d0f3bdbc7bc4000158fffd79a5774723b9a3724bf74c66f6433b28e680",
+        "file": "buff10.jpg"
+      },
+      {
+        "url": "https://303magazine.com/2022/03/spring-break-vail/",
+        "sha256": "a8653e7f4de463ef0db32b20ba19829308a8f52e0da11f314e76b6518d8d39f6",
+        "file": "v10b.html"
+      },
+      {
+        "url": "https://images.303magazine.com/uploads/2022/03/Henrys_Hut.jpg",
+        "sha256": "79ba16b329129275ee57c0dca5cc9277b78b43e1312b440732d6916187ad65ec",
+        "file": "hut10.jpg"
+      }
+    ],
+    "lidar": {
+      "survey": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+      "before": [
+        172,
+        49,
+        0
+      ],
+      "after": [
+        172,
+        49,
+        0
+      ]
+    }
+  },
+  {
+    "area": "northstar-california-resort",
+    "name": "Frites",
+    "feature": "node/8276598437",
+    "origin": [
+      -120.1212677,
+      39.2749472
+    ],
+    "outcome": "confirmed",
+    "scope": "kiosk",
+    "note": "The signed Frites kiosk matches the small structure beside the skating rink on the winter directory.",
+    "point": [
+      -120.1212677,
+      39.2749472
+    ],
+    "references": [
+      {
+        "url": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/frites.aspx",
+        "sha256": "a22fd9af13eaa74dbf21957dc4ec59d4c65bbdc8ebc20ab03faf68b0b8ada713",
+        "file": "n25.html"
+      },
+      {
+        "url": "https://scene7.vailresorts.com/is/image/vailresorts/20250122_NS_Hamill_002:Featured-Content-AND-Sliding-Cards-AND-Container-Long-Amount?resMode=sharp2&w=855&h=480",
+        "sha256": "33bdad4066ddf293107ca0bc59b42608a58a025b3f37a56523218c9a547d9433",
+        "file": "frites25.jpg"
+      }
+    ]
+  },
+  {
+    "area": "northstar-california-resort",
+    "name": "Day Lockers",
+    "feature": "node/8276588221",
+    "origin": [
+      -120.121339,
+      39.2747838
+    ],
+    "outcome": "confirmed",
+    "scope": "facility",
+    "note": "The day lockers are under the Village Overlook beside the skating rink and skate rentals. The marker shows the complex.",
+    "point": [
+      -120.121339,
+      39.2747838
+    ],
+    "references": [
+      {
+        "url": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/guest-services.aspx",
+        "sha256": "267497547b710acd7e13a10b31c4461af0cda11ee09458fb7b8e430aa41d1f11",
+        "file": "guest26.html"
+      },
+      {
+        "url": "https://northstarcalifornia.zendesk.com/hc/en-us/articles/10768280729371-Where-are-the-restrooms"
+      }
+    ]
+  },
+  {
+    "area": "snowbird",
+    "name": "Cliff Lodge uphill bus stop",
+    "feature": "node/8877961431",
+    "origin": [
+      -111.653868,
+      40.583541
+    ],
+    "outcome": "corrected",
+    "scope": "pickup area",
+    "note": "The 2026/27 Alta Town Shuttle picks up at the Cliff Lodge portico. Follow signs at the covered hotel drive. UTA route 994 does not list a stop here.",
+    "label": "Cliff Lodge portico (Alta Town Shuttle)",
+    "point": [
+      -111.6536669,
+      40.5827954
+    ],
+    "references": [
+      {
+        "url": "https://www.alta.com/getting-here/alta-resort-shuttle",
+        "sha256": "c4b9eb113f19ca6a77f6130f9dec29c72e6b4fa2943fa42da1fe6e323d324920",
+        "file": "alta48.html"
+      },
+      {
+        "url": "https://storage.googleapis.com/juniper-media-library/130/2026/10/Alta%20Town%20Shuttle%20Schedule2627.pdf",
+        "sha256": "2daed4924dab484362344e34bf2753682a49d88a94ab3d7dc310b5fa9bc11c76",
+        "file": "alta48.pdf"
+      },
+      {
+        "url": "https://www.townofalta.utah.gov/transportation-parking/",
+        "sha256": "43c428e116513ba273bc6c3ac9a82aa55acb7cafa7ce068f440f4cb4a8c246d0",
+        "file": "alta48town.html"
+      },
+      {
+        "url": "https://www.snowbird.com/cliff-lodge-floorplans/",
+        "sha256": "0d71062ba93e10180271d58a8db6220dc92ccce08c99e83eadc14ec6c6e50c9b",
+        "file": "cliff-lodge-floorplans.pdf"
+      },
+      {
+        "url": "https://cms.snowbird.com/sites/default/files/2026-11/snowbird_parking_map_2026_2027.jpg",
+        "sha256": "ed9984155bf13ae56f3e543a96d4863b39fc3232df329cd1c07de48f2891c81b",
+        "file": "pkA48.jpg"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6564702,40.5815647,-111.6512658,40.5855173/940x940.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "fd59b65188e417ebfee91db5744e9cb8df65408b4b88f59bb5d5dc5bd1bb7d25",
+        "file": "snow48.jpg"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "ad03c8fd-4e65-410b-b6fd-f1b6e6a2594b",
+        "ring": [
+          [
+            -111.6537416,
+            40.5827847
+          ],
+          [
+            -111.6537952,
+            40.5827847
+          ],
+          [
+            -111.6538274,
+            40.5827725
+          ],
+          [
+            -111.6538435,
+            40.5827562
+          ],
+          [
+            -111.6539133,
+            40.5826421
+          ],
+          [
+            -111.6538864,
+            40.5825769
+          ],
+          [
+            -111.6539669,
+            40.5825484
+          ],
+          [
+            -111.6540259,
+            40.5824588
+          ],
+          [
+            -111.6541708,
+            40.582414
+          ],
+          [
+            -111.6542619,
+            40.5822632
+          ],
+          [
+            -111.6545784,
+            40.5821614
+          ],
+          [
+            -111.6545999,
+            40.5821247
+          ],
+          [
+            -111.6545784,
+            40.582084
+          ],
+          [
+            -111.6548198,
+            40.5820106
+          ],
+          [
+            -111.6548735,
+            40.5820269
+          ],
+          [
+            -111.6551846,
+            40.5819251
+          ],
+          [
+            -111.6552222,
+            40.5819903
+          ],
+          [
+            -111.6552383,
+            40.5819862
+          ],
+          [
+            -111.6552919,
+            40.5820025
+          ],
+          [
+            -111.6551793,
+            40.5822143
+          ],
+          [
+            -111.6551471,
+            40.5822021
+          ],
+          [
+            -111.6551149,
+            40.5822103
+          ],
+          [
+            -111.6544551,
+            40.5824058
+          ],
+          [
+            -111.6542459,
+            40.5827684
+          ],
+          [
+            -111.654278,
+            40.5828295
+          ],
+          [
+            -111.6543585,
+            40.582854
+          ],
+          [
+            -111.6541815,
+            40.5829069
+          ],
+          [
+            -111.6539347,
+            40.583351
+          ],
+          [
+            -111.6539562,
+            40.5833795
+          ],
+          [
+            -111.6537201,
+            40.5834569
+          ],
+          [
+            -111.6536611,
+            40.583351
+          ],
+          [
+            -111.6538328,
+            40.5830414
+          ],
+          [
+            -111.6537201,
+            40.5830088
+          ],
+          [
+            -111.6538006,
+            40.5828703
+          ],
+          [
+            -111.6534358,
+            40.5827562
+          ],
+          [
+            -111.6535431,
+            40.5827195
+          ],
+          [
+            -111.6537416,
+            40.5827847
+          ]
+        ],
+        "beforeM": -13.5,
+        "afterM": 3.4
+      }
+    ]
+  },
+  {
+    "area": "niseko-united",
+    "name": "HANA1 Cafe",
+    "feature": "node/5442187779",
+    "origin": [
+      140.6996932,
+      42.8914961
+    ],
+    "outcome": "confirmed",
+    "scope": "kiosk",
+    "note": "The winter directory and signed storefront show the café beside the boarding area for Hanazono Lift 1. The pin marks the stand area.",
+    "point": [
+      140.6996932,
+      42.8914961
+    ],
+    "references": [
+      {
+        "url": "https://niseko.co.jp/shops/hana-1-cafe/?season=winter",
+        "sha256": "2d55a34a8bc5b6856caafffb3acc3f2f71db99cd4e961b4dc636079282dcc40b",
+        "file": "jp53.html"
+      },
+      {
+        "url": "https://niseko.co.jp/wp/wp-content/uploads/2025/02/hana1cafe-1600x900.jpg",
+        "sha256": "d13e0692be15568ba41a2c24479f683391e18a8705fe96d5d941e41740ed9a9c",
+        "file": "stand53.jpg"
+      },
+      {
+        "url": "https://hanazononiseko.com/en/events/spring-bbq-days-at-hana-1-cafe",
+        "sha256": "0a6794a3e28fa9a72b4a98a4ef08a3edc3143f5f07bf3b4211cb27b0cd24e640",
+        "file": "s53.html"
+      }
+    ]
+  },
+  {
+    "area": "homewood-mountain-resort",
+    "name": "Quail Village (South Base)",
+    "feature": "node/2635421032",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "outcome": "deferred",
+    "scope": "winter access",
+    "note": "The winter map identifies Quail Village near the South Carpet. The resort directs drivers to Madden Village and does not specify a South Base arrival point.",
+    "nextCheck": "Confirm winter pedestrian access at Quail Village from a signed arrival plan or a dated entrance photo.",
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "references": [
+      {
+        "url": "https://skihomewood.com/parking/",
+        "sha256": "ac74b9f42603bec4afe42cb0b6b9fda6c879d3e5ac9e13e41b1940c25a3bbaf3",
+        "file": "s76.html"
+      },
+      {
+        "url": "https://skihomewood.com/snowreport/",
+        "sha256": "c38899e3325cce5b97ca668622528eab56765f04f837d6d28429ab8ff45c9b83",
+        "file": "report76.html"
+      },
+      {
+        "url": "https://skihomewood.com/webcams/",
+        "sha256": "0a538f4f2697e7da39c72abaaeca45baf48b9baf95468ac07634220edd7d6450",
+        "file": "webcam76.html"
+      }
+    ]
+  },
+  {
+    "area": "the-remarkables",
+    "name": "Ice Bar",
+    "feature": "node/11118425345",
+    "origin": [
+      168.8216578,
+      -45.0616996
+    ],
+    "outcome": "deferred",
+    "scope": "seasonal stand",
+    "note": "The winter photo shows the bar on an open snow terrace. The resort places it partway down Curvey Basin. The portable bar may shift within the site.",
+    "nextCheck": "Obtain a winter image tied to fixed landmarks or a current operator waypoint for the bar itself.",
+    "point": [
+      168.8216578,
+      -45.0616996
+    ],
+    "references": [
+      {
+        "url": "https://www.theremarkables.co.nz/mountain-info"
+      },
+      {
+        "url": "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/",
+        "sha256": "f64afe1ffcf3b69df1db6565719b04fb1b4c0eedfb3a0d7e81f2d67d7a588293",
+        "file": "s82.html"
+      },
+      {
+        "url": "https://live.staticflickr.com/65535/55254341753_bc93f2ec67_b.jpg",
+        "sha256": "37df1012d40a9ec5a58067605630db9911efeff88ba9291efeef5522adad21d4",
+        "file": "ice82.jpg"
+      }
+    ]
+  },
+  {
+    "area": "pebble-creek-ski-area",
+    "name": "Main base parking",
+    "feature": "",
+    "origin": [
+      -112.1600683,
+      42.7784751
+    ],
+    "outcome": "deferred",
+    "scope": "parking",
+    "note": "The winter map shows skiers parking in rows below the lodge and ticket windows. The marked gravel strip matches one row, but its winter limits are unclear.",
+    "nextCheck": "Check a signed winter site plan for the end of the west parking row and any overflow restrictions.",
+    "point": [
+      -112.1600683,
+      42.7784751
+    ],
+    "references": [
+      {
+        "url": "https://pebblecreekskiarea.com/the-mountain/",
+        "sha256": "5a3a26619f60599e74cab18a62b97338f78e60c19ba4c7b10ad860dd21677fed",
+        "file": "s83.html"
+      },
+      {
+        "url": "https://pebblecreekskiarea.com/contact-us/",
+        "sha256": "1f0fe8ca0034314adef3f8331a2be78b29f51e352d940d685a0620c53099faaf",
+        "file": "parking83.html"
+      },
+      {
+        "url": "https://pebblecreekskiarea.com/the-mountain/webcam/",
+        "sha256": "03bf14ed1be51dc0b7ed760513d36f3ac565c5bff0b0b623ef5aaadad3a17ce2",
+        "file": "webcam83.html"
+      }
+    ]
+  },
+  {
+    "area": "lutsen-mountains",
+    "name": "Eagle Ridge Resort",
+    "feature": "way/1489234718",
+    "origin": [
+      -90.7144074,
+      47.6618783
+    ],
+    "outcome": "confirmed",
+    "scope": "lodging grounds",
+    "note": "The lodging grounds are between buildings D and E. The resort confirms check-in at the ticket office, 450 Ski Hill Road.",
+    "related": "Eagle Ridge Registration",
+    "point": [
+      -90.7144074,
+      47.6618783
+    ],
+    "references": [
+      {
+        "url": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+        "sha256": "5fd2468bdf8d2f9a3ae6eb79724286314b4322c92388f8dcf58f8496da95a475",
+        "file": "lt88.html"
+      },
+      {
+        "url": "https://www.lutsen.com/mountain-info/trail-map-mountain-stats",
+        "sha256": "5d207897312cc67be47137dff86380d90cf0fb892cdcba13a73b21b1e972396f",
+        "file": "s88foot.html"
+      }
+    ]
+  }
+]

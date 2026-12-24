@@ -60,7 +60,10 @@ Add an `icon` target for each missing mark you check. When you defer a mark, rec
 
 Check these fields for each resort. Use the resort's local ski season. Record the season, check date, and direct source for each fact. Verify it again if the operator or user reports a change. Keep camera playback and temporary closures tied to their check date. Record follow-ups for open items.
 
-- **Main lodge and map pin**. Verify the primary public winter lodge name and location. Compare the current marker with operator directions or a base map. Record other public bases. Update `data/resort-bases.json` when a source verifies a new visitor point. Use longitude and latitude for a precise point. [Map placement](../../../readme.md#map-display)
+- **Main lodge**. Verify the public winter facility on the operator's map. Store the marker in `data/resort-lodges.json`.
+  Use longitude first. Keep the record if the lodge and entrance share coordinates. [Marker records](../../../readme.md#marker-records)
+- **Winter access**. Check the visitor entrance against operator directions. Update `data/resort-bases.json` and the seasonal `mapPin` together.
+  Record other public facilities in `lodges`. The order of this list does not select the marker.
 - **Webcams**. List the cameras on the operator's page. Record the camera position or elevation and the view if available. Save the public page and any verified public stream or embed URL. Record the format. Give the published terms for embedding and rebroadcast. [Access routes and webcams](../../../readme.md#access-routes-and-webcams)
 - **Parking**. Record published lot locations, visitor or permit rules, reservations, and free or paid periods. Record currency, times, and restrictions for each rate. Check overflow and shuttle service. Leave rates and rules blank when the operator gives only locations.
 

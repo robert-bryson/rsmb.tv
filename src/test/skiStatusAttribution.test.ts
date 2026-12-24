@@ -23,7 +23,8 @@ it('lets the disclosure own its state and keeps downloads when the provider chan
         const downloads = [...disclosure.querySelectorAll('a[download]')];
         expect(disclosure.open).toBe(false);
         expect(downloads.map(link => link.getAttribute('download'))).toEqual([
-            'ski-status-locations.json', 'ski-status-resort-bases.json', 'ski-status-resort-terrain.pmtiles',
+            'ski-status-locations.json', 'ski-status-resort-bases.json', 'ski-status-resort-lodges.json',
+            'ski-status-resort-mountains.json', 'ski-status-resort-terrain.pmtiles',
         ]);
 
         disclosure.open = true;
@@ -32,12 +33,19 @@ it('lets the disclosure own its state and keeps downloads when the provider chan
         };
         listeners.get('styledata')?.({ dataType: 'style' });
         expect(disclosure.textContent).toContain('Tile provider');
+        expect(disclosure.textContent).toContain('Overture Maps Foundation');
+        expect(disclosure.textContent).toContain('USGS NAIP');
+        expect(disclosure.textContent).toContain('GSI Japan');
         expect([...disclosure.querySelectorAll('a[download]')]).toEqual(downloads);
         expect(disclosure.open).toBe(true);
         listeners.get('dragstart')?.();
         expect(disclosure.open).toBe(false);
 
         disclosure.open = true;
+        const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+        downloads[0].dispatchEvent(enter);
+        expect(enter.defaultPrevented).toBe(false);
+        expect(disclosure.open).toBe(true);
         const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
         downloads[0].dispatchEvent(escape);
         expect(escape.defaultPrevented).toBe(true);

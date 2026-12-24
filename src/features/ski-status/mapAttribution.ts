@@ -1,18 +1,23 @@
 import baseDownload from '../../../projects/ski-status/data/resort-bases.json?url';
 import locationDownload from '../../../projects/ski-status/data/locations.json?url';
+import lodgeDownload from '../../../projects/ski-status/data/resort-lodges.json?url';
+import mountainDownload from '../../../projects/ski-status/data/resort-mountains.json?url';
 import { AttributionControl, type IControl } from '../../maps/maplibre';
 import { escapeHtml } from '../../utils/escapeHtml';
-import { locationAttribution, locationLicense } from './catalog';
+import { locationAttribution, locationLicense, lodgeAttribution } from './catalog';
 import { skiTerrainArchiveUrl } from './resortTerrainData';
 
 const credits = {
     MapLibre: 'https://maplibre.org/',
     ...locationAttribution,
+    ...lodgeAttribution,
     ODbL: locationLicense,
 };
 const downloads = [
     { label: 'Catalog points', url: locationDownload, filename: 'ski-status-locations.json' },
     { label: 'Base points', url: baseDownload, filename: 'ski-status-resort-bases.json' },
+    { label: 'Lodge points', url: lodgeDownload, filename: 'ski-status-resort-lodges.json' },
+    { label: 'Mountain views', url: mountainDownload, filename: 'ski-status-resort-mountains.json' },
     { label: 'Terrain data', url: skiTerrainArchiveUrl, filename: 'ski-status-resort-terrain.pmtiles' },
 ];
 

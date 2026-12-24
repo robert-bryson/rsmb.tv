@@ -1,0 +1,89 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hafjell-0-p1": "https://www.alpinco.com/sites/cb_alpincoweb/files/Hafjell_Kart_2026_Web.jpg"
+  },
+  "sourceLabels": {
+    "hafjell-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Gaiastova",
+      "kind": "Dining",
+      "osm": "node/2387545574",
+      "sheet": "hafjell-0-p1",
+      "point": [
+        10.512145,
+        61.226375
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.512145,61.226375&level=18",
+        "observation": "The curved turf roof follows the building by Gaiaheisen. A second listing places Gaiastova on this complex.",
+        "support": "https://www.gaiastova.no/"
+      }
+    },
+    {
+      "name": "Skavlen",
+      "kind": "Dining",
+      "osm": "node/5661486702",
+      "sheet": "hafjell-0-p1",
+      "point": [
+        10.4901718,
+        61.2438972
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.4901718,61.2438972&level=18",
+        "observation": "Kartverket’s 1 m elevation grids show a roof about 7 m above the ground at the pin, near the gondola summit. The terrace entrance is unverified.",
+        "support": "https://www.skavlen.no/praktisk-info",
+        "method": "lidar"
+      }
+    },
+    {
+      "name": "Vidsyn",
+      "kind": "Dining",
+      "osm": "way/1004846956",
+      "sheet": "hafjell-0-p1",
+      "point": [
+        10.5133561,
+        61.2317548
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.5133561,61.2317548&level=17"
+      }
+    },
+    {
+      "name": "Ilsetra",
+      "kind": "Lodging",
+      "osm": "node/503695433",
+      "sheet": "hafjell-0-p1",
+      "point": [
+        10.525111,
+        61.222032
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.525111,61.222032&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named hotel location and mapped building agree despite the incomplete automated outline."
+      }
+    }
+  ]
+}

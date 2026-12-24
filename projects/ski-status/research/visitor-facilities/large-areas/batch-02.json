@@ -1,0 +1,2995 @@
+[
+  {
+    "area": "alta-badia",
+    "checkedOn": "2026-12-21",
+    "sectors": {
+      "Piz La Ila": "mountain",
+      "Piz Sorega": "mountain",
+      "Pralongià plateau": "mountain",
+      "Corvara · Boé": "base",
+      "Corvara · Col Alto": "base",
+      "La Villa": "base",
+      "San Cassiano": "base",
+      "Colfosco": "base",
+      "Boé": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Club Moritzino",
+        "sector": "Piz La Ila"
+      },
+      {
+        "name": "La Ütia",
+        "sector": "Piz Sorega"
+      },
+      {
+        "name": "i Tablà",
+        "sector": "Pralongià plateau"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Boé gondola",
+        "sector": "Corvara · Boé",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/224065479",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8715103,
+          46.5487447
+        ],
+        "view": "ee87f63c9cb88ead5c8675e21586fcb736a5998c5d4e4f40e0b7b8c30bde7bd0",
+        "observation": "The lower terminal is beside the parking rows. The pass office lists the ropeway address.",
+        "mappedName": "Boè",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Corvara ski pass office",
+            "source": "large-2"
+          }
+        ],
+        "comparison": [
+          11.8716,
+          46.5488
+        ],
+        "referenceSource": "large-2"
+      },
+      {
+        "name": "Boé parking west",
+        "sector": "Corvara · Boé",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/42161381",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8710831,
+          46.5489808
+        ],
+        "view": "fa76622e4b4938bf982b53f9bc9a787c8e6f64a719345688723f21be5fdddf60",
+        "observation": "The pin marks the larger group of spaces west of the gondola.",
+        "outline": [
+          [
+            11.8705195,
+            46.5487285
+          ],
+          [
+            11.8705315,
+            46.5488058
+          ],
+          [
+            11.8704882,
+            46.5488092
+          ],
+          [
+            11.8705025,
+            46.5488841
+          ],
+          [
+            11.8706182,
+            46.5489867
+          ],
+          [
+            11.8706829,
+            46.5490587
+          ],
+          [
+            11.8707347,
+            46.5490997
+          ],
+          [
+            11.8709894,
+            46.5492969
+          ],
+          [
+            11.8710483,
+            46.5492596
+          ],
+          [
+            11.871089,
+            46.5492518
+          ],
+          [
+            11.8711368,
+            46.549256
+          ],
+          [
+            11.8712635,
+            46.5493051
+          ],
+          [
+            11.8713118,
+            46.5492987
+          ],
+          [
+            11.8715848,
+            46.5489412
+          ],
+          [
+            11.871572,
+            46.5489037
+          ],
+          [
+            11.8715425,
+            46.5488174
+          ],
+          [
+            11.8712253,
+            46.548876
+          ],
+          [
+            11.8711136,
+            46.548894
+          ],
+          [
+            11.8710224,
+            46.5486675
+          ],
+          [
+            11.8708708,
+            46.5486566
+          ],
+          [
+            11.8706321,
+            46.5486754
+          ],
+          [
+            11.8706356,
+            46.548719
+          ],
+          [
+            11.8705195,
+            46.5487285
+          ]
+        ]
+      },
+      {
+        "name": "Boé roadside parking",
+        "sector": "Corvara · Boé",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/42161380",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8718205,
+          46.5490401
+        ],
+        "view": "8f2fc313dcdbb0fdf5fd779b2fcc30356296f8ad1a8b0615813d87959a922e37",
+        "observation": "The narrow strip along the road is separate from the west lot.",
+        "outline": [
+          [
+            11.8717785,
+            46.5489739
+          ],
+          [
+            11.871523,
+            46.5493144
+          ],
+          [
+            11.8714834,
+            46.5494269
+          ],
+          [
+            11.8716199,
+            46.5494453
+          ],
+          [
+            11.8717666,
+            46.549246
+          ],
+          [
+            11.8719358,
+            46.5490067
+          ],
+          [
+            11.8719015,
+            46.5489963
+          ],
+          [
+            11.8718667,
+            46.5489788
+          ],
+          [
+            11.8719321,
+            46.5489284
+          ],
+          [
+            11.8719714,
+            46.5488542
+          ],
+          [
+            11.8720622,
+            46.548646
+          ],
+          [
+            11.8719822,
+            46.548635
+          ],
+          [
+            11.8719427,
+            46.5487573
+          ],
+          [
+            11.8718756,
+            46.5488675
+          ],
+          [
+            11.8717785,
+            46.5489739
+          ]
+        ]
+      },
+      {
+        "name": "Col Alto gondola",
+        "sector": "Corvara · Col Alto",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/183901431",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.876536,
+          46.5475359
+        ],
+        "view": "adbca3c0de62a9d2f79a34caccdfc758cf736fbd2a61f180049170b532668f2a",
+        "observation": "The terminal roof faces the village road.",
+        "mappedName": "Col Alto",
+        "outline": [
+          [
+            11.8763056,
+            46.5475754
+          ],
+          [
+            11.8763777,
+            46.5476148
+          ],
+          [
+            11.8764118,
+            46.5476333
+          ],
+          [
+            11.8765764,
+            46.5477202
+          ],
+          [
+            11.876674,
+            46.5476369
+          ],
+          [
+            11.8767034,
+            46.5476543
+          ],
+          [
+            11.8768017,
+            46.5476467
+          ],
+          [
+            11.8767914,
+            46.547571
+          ],
+          [
+            11.8767876,
+            46.547543
+          ],
+          [
+            11.8765086,
+            46.5473967
+          ],
+          [
+            11.8764443,
+            46.5473881
+          ],
+          [
+            11.8763748,
+            46.5473515
+          ],
+          [
+            11.8762918,
+            46.5474313
+          ],
+          [
+            11.8762831,
+            46.547458
+          ],
+          [
+            11.8763056,
+            46.5475754
+          ]
+        ]
+      },
+      {
+        "name": "Piz La Ila gondola",
+        "sector": "La Villa",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/119392869",
+        "group": "geo5_11",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.9010287,
+          46.5810028
+        ],
+        "view": "60e3762edb402fee187f3646228d9d3da0a430272335814867192d8118e811d4",
+        "observation": "The ski pass office lists the valley station address. Both labels use its roof.",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "La Villa ski pass office",
+            "source": "large-5"
+          }
+        ],
+        "outline": [
+          [
+            11.9008711,
+            46.581113
+          ],
+          [
+            11.9008879,
+            46.5810587
+          ],
+          [
+            11.9008398,
+            46.5810507
+          ],
+          [
+            11.9008445,
+            46.5810384
+          ],
+          [
+            11.9008057,
+            46.5810323
+          ],
+          [
+            11.9008171,
+            46.5809976
+          ],
+          [
+            11.9008542,
+            46.5810031
+          ],
+          [
+            11.900862,
+            46.5809775
+          ],
+          [
+            11.9009055,
+            46.5809833
+          ],
+          [
+            11.9009329,
+            46.5809097
+          ],
+          [
+            11.9009852,
+            46.5809167
+          ],
+          [
+            11.9010163,
+            46.5808287
+          ],
+          [
+            11.901193,
+            46.5808589
+          ],
+          [
+            11.9011628,
+            46.5809425
+          ],
+          [
+            11.9012215,
+            46.580954
+          ],
+          [
+            11.9011932,
+            46.5810292
+          ],
+          [
+            11.90134,
+            46.5810494
+          ],
+          [
+            11.9012895,
+            46.581177
+          ],
+          [
+            11.9008711,
+            46.581113
+          ]
+        ]
+      },
+      {
+        "name": "Piz Sorega gondola",
+        "sector": "San Cassiano",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/223530229",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9377485,
+          46.56755
+        ],
+        "view": "2ad4cb0a8a036cbf6e661004386129eecbd06def1918629f88203ae4b198f9e7",
+        "observation": "The ski pass office lists the valley station. The pin marks the gondola departure.",
+        "mappedName": "Piz Sorega",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "San Cassiano ski pass office",
+            "source": "large-6"
+          }
+        ],
+        "comparison": [
+          11.9377,
+          46.5678
+        ],
+        "referenceSource": "large-6"
+      },
+      {
+        "name": "Colfosco valley station",
+        "sector": "Colfosco",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/42205332",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8532329,
+          46.5502442
+        ],
+        "view": "ce4caf250d0951e787623236db0d0c446c29ed4b96ded8f406ebe4a4d7014450",
+        "observation": "The lower lift building sits beside the junction of the snow routes.",
+        "mappedName": "Colfosco Valley Station",
+        "outline": [
+          [
+            11.8531568,
+            46.5503406
+          ],
+          [
+            11.8532689,
+            46.5503496
+          ],
+          [
+            11.8533067,
+            46.5501659
+          ],
+          [
+            11.8532813,
+            46.5501439
+          ],
+          [
+            11.8532238,
+            46.5501388
+          ],
+          [
+            11.853192,
+            46.5501557
+          ],
+          [
+            11.8531568,
+            46.5503406
+          ]
+        ]
+      },
+      {
+        "name": "Piz Boé Alpine Lounge",
+        "sector": "Boé",
+        "kind": "Dining",
+        "source": "large-7",
+        "precision": "site",
+        "osm": "way/42213610",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8623818,
+          46.52635
+        ],
+        "view": "28c689c0604f271ca31e18bbb9ffc256d7dbd38462e67e5ac632596ee0e0d2cb",
+        "observation": "The operator and restaurant points are on opposite sides of the small summit complex. Check signs at the upper station.",
+        "mappedName": "Pizza Boe",
+        "outline": [
+          [
+            11.8624742,
+            46.5263694
+          ],
+          [
+            11.8624206,
+            46.5262891
+          ],
+          [
+            11.8622894,
+            46.5263307
+          ],
+          [
+            11.8623431,
+            46.5264109
+          ],
+          [
+            11.8624742,
+            46.5263694
+          ]
+        ],
+        "comparison": [
+          11.862638,
+          46.526612
+        ]
+      },
+      {
+        "name": "Ütia Bioch",
+        "sector": "Pralongià plateau",
+        "kind": "Dining",
+        "source": "large-8",
+        "precision": "building",
+        "osm": "way/42316314",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9096585,
+          46.5470891
+        ],
+        "view": "033ab8060174f5b593cd27508f3baf18f26c4f75fefe6304bcc8fbf74ae874e6",
+        "observation": "The hut roof is beside the open terrace at the trail junction.",
+        "mappedName": "Ütia de Bioch",
+        "outline": [
+          [
+            11.9096367,
+            46.5469706
+          ],
+          [
+            11.9096872,
+            46.547049
+          ],
+          [
+            11.9098097,
+            46.5470117
+          ],
+          [
+            11.9099043,
+            46.5471587
+          ],
+          [
+            11.9097437,
+            46.5472076
+          ],
+          [
+            11.9097016,
+            46.547142
+          ],
+          [
+            11.9095845,
+            46.5471777
+          ],
+          [
+            11.9095657,
+            46.5471484
+          ],
+          [
+            11.9095071,
+            46.5471662
+          ],
+          [
+            11.909423,
+            46.5470357
+          ],
+          [
+            11.9096367,
+            46.5469706
+          ]
+        ],
+        "comparison": [
+          11.909695,
+          46.547056
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.altabadia.org/en/open-lifts-snow-report-dolomites",
+        "label": "Visitor guide",
+        "sha256": "b245d6000c17ba619ffcb626a2a88058b7201fdd079721648f060fb4dde0d922"
+      },
+      "large-2": {
+        "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-corvara",
+        "label": "Visitor guide",
+        "sha256": "fbe4d794de5a0b85d624ca6623ef7c550ee2c1a140799465d75e20d5a3328899"
+      },
+      "large-3": {
+        "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe",
+        "label": "Visitor guide",
+        "sha256": "ee008110e56fe88312294d17958577f54f08ad7b8f0821f4511382e89d682703"
+      },
+      "large-4": {
+        "url": "https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf",
+        "label": "Undated map",
+        "sha256": "380841c520f941b04b796a4e0ec28515e29cf536ce3b3bf1290e7484cc6a0b6c"
+      },
+      "large-5": {
+        "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-la-villa",
+        "label": "Visitor guide",
+        "sha256": "65f6359b1d70fbf69cbcd9f6106969662731b62fa55341cd34bbc177e37a9443"
+      },
+      "large-6": {
+        "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-san-cassiano",
+        "label": "Visitor guide",
+        "sha256": "43d16fbfe731b5863ad178bcfc646c10f48a0588c30dc1dc18f7d5b933f9e924"
+      },
+      "large-7": {
+        "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/piz-boe-alpine-lounge",
+        "label": "Visitor guide",
+        "sha256": "f4657d60d5fbcbff9266b8f06ac580b93eb09122b508da425cc26d9ca2cbc00f"
+      },
+      "large-8": {
+        "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bioch",
+        "label": "Visitor guide",
+        "sha256": "8f9c042eb1a7522b0387b63ea28c2517b810aab4a9b477c94da29264a4d6d60d"
+      },
+      "large-9": {
+        "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-colfosco",
+        "label": "Visitor guide",
+        "sha256": "a50c2a23bd0d57182f02099fa1ded5c6d6d726def1bfde1a23183e24acbbd01d"
+      },
+      "large-10": {
+        "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-service-lift-col-alto",
+        "label": "Visitor guide",
+        "sha256": "dbeb3fee66e6061137271e7817df93e7ffcd3a78b1c6eb27288add10b34d3d29"
+      }
+    },
+    "extracts": {
+      "geo5_11": {
+        "sha256": "8057c5e7514ce1589fcced2b081a72cff398807570be253bdb9f4e9452171270",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.58095%2C11.90107%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.58095%2C11.90107%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.58095%2C11.90107%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.58095%2C11.90107%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.58095%2C11.90107%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.58095%2C11.90107%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Colfosco pass office",
+        "nextCheck": "Match Strada Sotdlijia 13 to a public counter before linking it to a gondola.",
+        "sources": [
+          "large-9"
+        ]
+      },
+      {
+        "target": "Col Alto ski service",
+        "nextCheck": "Check the storefront at Strada Col Alt 99. The directory point is away from the station roof.",
+        "sources": [
+          "large-10"
+        ]
+      },
+      {
+        "target": "Boé parking numbers",
+        "nextCheck": "Verify the individual P4 through P10 signs before numbering the lots.",
+        "sources": [
+          "large-3"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "val-di-fassa-carezza",
+    "checkedOn": "2026-12-21",
+    "sectors": {
+      "Canazei": "base",
+      "Campitello": "base",
+      "Alba": "base",
+      "Pozza di Fassa": "base",
+      "Nova Levante": "base",
+      "Carezza · Paolina": "base",
+      "Passo Pordoi": "base",
+      "Col Rodella": "mountain",
+      "Belvedere": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Canazei–Pecol gondola",
+        "sector": "Canazei"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Canazei ski pass office",
+        "sector": "Canazei",
+        "kind": "Services",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/59276373",
+        "group": "geo6_39",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.7749922,
+          46.4742228
+        ],
+        "view": "e2bc924b02427bb6a5fbc6f93f180a247bc2221e1af17c21b142a0d4410ad179",
+        "observation": "The operator waypoint falls on this small roof beside the gondola building.",
+        "outline": [
+          [
+            11.7751192,
+            46.4742633
+          ],
+          [
+            11.7751053,
+            46.4741508
+          ],
+          [
+            11.7748608,
+            46.4741748
+          ],
+          [
+            11.7748844,
+            46.4742948
+          ],
+          [
+            11.7751192,
+            46.4742633
+          ]
+        ],
+        "comparison": [
+          11.774953805349,
+          46.474209364652
+        ]
+      },
+      {
+        "name": "Canazei gondola parking",
+        "sector": "Canazei",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/321830494",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.775022,
+          46.4740027
+        ],
+        "view": "71bcb2b325d83afd021fa1e6f864c305481c4077e45c09f47febe822d5b392b7",
+        "observation": "The pin falls on the parking beside the pass office.",
+        "outline": [
+          [
+            11.7749808,
+            46.4738524
+          ],
+          [
+            11.7751746,
+            46.4738392
+          ],
+          [
+            11.7751823,
+            46.4741316
+          ],
+          [
+            11.7748676,
+            46.4741663
+          ],
+          [
+            11.7748377,
+            46.4740197
+          ],
+          [
+            11.7749788,
+            46.4739319
+          ],
+          [
+            11.7749808,
+            46.4738524
+          ]
+        ]
+      },
+      {
+        "name": "Col Rodella 3S gondola",
+        "sector": "Campitello",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "site",
+        "osm": "way/1464341739",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.746714,
+          46.4745173
+        ],
+        "view": "249e8d3fc8d476a11959ee0bf70c33d17831d7ab9caf0c65752b343c56852660",
+        "observation": "The aerial view shows the station site in deep shade. Use signs for the rebuilt gondola entrance.",
+        "mappedName": "Cabinovia Trifune 3S Campitello-Col Rodella",
+        "outline": [
+          [
+            11.7465908,
+            46.4747349
+          ],
+          [
+            11.7468994,
+            46.4747101
+          ],
+          [
+            11.7468381,
+            46.4742998
+          ],
+          [
+            11.7465276,
+            46.4743243
+          ],
+          [
+            11.7465908,
+            46.4747349
+          ]
+        ]
+      },
+      {
+        "name": "Col Rodella public parking",
+        "sector": "Campitello",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/208117209",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7464634,
+          46.4752122
+        ],
+        "view": "7125ea24bf088467ae28aa4db58ca511d92c90db5a21a06ba3df7632ae6a0338",
+        "observation": "The parking rows are north of the terminal. The separate permit area is excluded.",
+        "mappedName": "Partenza Col Rodella",
+        "outline": [
+          [
+            11.7459132,
+            46.4749568
+          ],
+          [
+            11.7460193,
+            46.4753131
+          ],
+          [
+            11.7456313,
+            46.4754876
+          ],
+          [
+            11.7458773,
+            46.4757611
+          ],
+          [
+            11.7459794,
+            46.4757776
+          ],
+          [
+            11.7465296,
+            46.4755098
+          ],
+          [
+            11.747163,
+            46.4750477
+          ],
+          [
+            11.7469472,
+            46.4749211
+          ],
+          [
+            11.7462532,
+            46.4746518
+          ],
+          [
+            11.7461736,
+            46.4746468
+          ],
+          [
+            11.7461238,
+            46.4746581
+          ],
+          [
+            11.7460811,
+            46.4746898
+          ],
+          [
+            11.7460656,
+            46.4747491
+          ],
+          [
+            11.7460488,
+            46.4748768
+          ],
+          [
+            11.7460243,
+            46.4749079
+          ],
+          [
+            11.7459675,
+            46.4749435
+          ],
+          [
+            11.7459132,
+            46.4749568
+          ]
+        ]
+      },
+      {
+        "name": "Alba–Col dei Rossi cable car",
+        "sector": "Alba",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/3705559087",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7889485,
+          46.4576454
+        ],
+        "view": "becb8129ce08f491d0ad275800fb79391b899cd7f458b546ac653c07d41a1b30",
+        "observation": "The cable car leaves from the eastern terminal beside the Ciampac gondola.",
+        "mappedName": "Alba"
+      },
+      {
+        "name": "Alba–Ciampac gondola",
+        "sector": "Alba",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/626852263",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7886914,
+          46.4579431
+        ],
+        "view": "77a384627f1b2bfa71cd26066459710891aa24fa5ebc4457a5990beed8eae85b",
+        "observation": "The gondola and cable car have adjacent lower terminals.",
+        "mappedName": "Alba"
+      },
+      {
+        "name": "Alba ski pass office",
+        "sector": "Alba",
+        "kind": "Services",
+        "source": "large-5",
+        "precision": "point",
+        "osm": "node/9809544972",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7885189,
+          46.4581372
+        ],
+        "view": "755952f0517462d79bd1f6c4f882c5c1571179e6a241365ec8c2aa5f05a87c6e",
+        "observation": "The ticket point matches the operator waypoint on the parking side of the lifts.",
+        "mappedName": "Skipass",
+        "comparison": [
+          11.788539215431,
+          46.458153622794
+        ]
+      },
+      {
+        "name": "Alba lift parking",
+        "sector": "Alba",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/84648072",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7883286,
+          46.4580269
+        ],
+        "view": "541c77505b548369537206f4960b6777be79b9f727e813c2a28f672f476e8b2f",
+        "observation": "The lot follows the access road along the lower stations.",
+        "outline": [
+          [
+            11.7870975,
+            46.4585371
+          ],
+          [
+            11.7869725,
+            46.4587303
+          ],
+          [
+            11.7868908,
+            46.4588455
+          ],
+          [
+            11.7868593,
+            46.4589595
+          ],
+          [
+            11.7870031,
+            46.4589747
+          ],
+          [
+            11.7876159,
+            46.4587781
+          ],
+          [
+            11.7878854,
+            46.4586803
+          ],
+          [
+            11.7883694,
+            46.4584875
+          ],
+          [
+            11.7886389,
+            46.4582697
+          ],
+          [
+            11.7885732,
+            46.4582245
+          ],
+          [
+            11.7884284,
+            46.4581234
+          ],
+          [
+            11.7885844,
+            46.4580174
+          ],
+          [
+            11.7884459,
+            46.4579206
+          ],
+          [
+            11.788478,
+            46.4578987
+          ],
+          [
+            11.7883573,
+            46.4578187
+          ],
+          [
+            11.7884949,
+            46.4577202
+          ],
+          [
+            11.7885004,
+            46.4576774
+          ],
+          [
+            11.7885883,
+            46.457629
+          ],
+          [
+            11.7885373,
+            46.45758
+          ],
+          [
+            11.7879625,
+            46.4570791
+          ],
+          [
+            11.7877077,
+            46.4574445
+          ],
+          [
+            11.7882431,
+            46.457731
+          ],
+          [
+            11.7882875,
+            46.4577548
+          ],
+          [
+            11.7881044,
+            46.4579441
+          ],
+          [
+            11.7881513,
+            46.4579734
+          ],
+          [
+            11.7878333,
+            46.4582371
+          ],
+          [
+            11.7878048,
+            46.4582607
+          ],
+          [
+            11.7879446,
+            46.4583313
+          ],
+          [
+            11.7876841,
+            46.4585531
+          ],
+          [
+            11.7872379,
+            46.458307
+          ],
+          [
+            11.7870975,
+            46.4585371
+          ]
+        ]
+      },
+      {
+        "name": "Pozza–Buffaure gondola",
+        "sector": "Pozza di Fassa",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/725415798",
+        "group": "geo6_31",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.6983512,
+          46.4278218
+        ],
+        "view": "b883858e0373736f0f0207c093db902c7316e3a81e900fde8f61fc11815372cd",
+        "observation": "The lower terminal faces the access road.",
+        "mappedName": "Pozza"
+      },
+      {
+        "name": "Nova Levante gondola",
+        "sector": "Nova Levante",
+        "kind": "Access",
+        "source": "large-6",
+        "precision": "site",
+        "osm": "way/394926964",
+        "group": "geo6_46",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5458921,
+          46.4322927
+        ],
+        "view": "2eb54e7d18916201bde9285f68eec07c925e780921a188f00c95b90f625d50ff",
+        "observation": "Trees and shadow obscure the lower station beside the road. The mapped roof contains the lift endpoint.",
+        "outline": [
+          [
+            11.5460437,
+            46.432381
+          ],
+          [
+            11.5460898,
+            46.432305
+          ],
+          [
+            11.5457406,
+            46.4322044
+          ],
+          [
+            11.5456945,
+            46.4322804
+          ],
+          [
+            11.5460437,
+            46.432381
+          ]
+        ]
+      },
+      {
+        "name": "Paolina chairlift",
+        "sector": "Carezza · Paolina",
+        "kind": "Access",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/29883850",
+        "group": "geo6_28",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5918943,
+          46.4079533
+        ],
+        "view": "5ad0527f781fb0f595ebe97fe9eb47d375dd045609809e175f5267c453707e33",
+        "observation": "The loading area is beside the road above the parking rows.",
+        "mappedName": "Paolina"
+      },
+      {
+        "name": "Paolina public parking",
+        "sector": "Carezza · Paolina",
+        "kind": "Parking",
+        "source": "large-7",
+        "precision": "lot",
+        "osm": "way/1230108822",
+        "group": "geo6_28",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5903708,
+          46.4068961
+        ],
+        "view": "a25a33f0978e6e65443330c8f5242804adae54bb610450bfe46a6e96cd613946",
+        "observation": "The smaller public lot follows the bend beside the road.",
+        "mappedName": "Paolina Public",
+        "outline": [
+          [
+            11.5902555,
+            46.4070322
+          ],
+          [
+            11.5901903,
+            46.4069557
+          ],
+          [
+            11.5901709,
+            46.40688
+          ],
+          [
+            11.5901759,
+            46.4068035
+          ],
+          [
+            11.5902229,
+            46.4067547
+          ],
+          [
+            11.5903351,
+            46.4067322
+          ],
+          [
+            11.5905125,
+            46.4067193
+          ],
+          [
+            11.5907751,
+            46.406734
+          ],
+          [
+            11.5907827,
+            46.4067652
+          ],
+          [
+            11.5907695,
+            46.4068027
+          ],
+          [
+            11.5905507,
+            46.4069034
+          ],
+          [
+            11.5905106,
+            46.4069673
+          ],
+          [
+            11.5904887,
+            46.4070728
+          ],
+          [
+            11.5903162,
+            46.4070428
+          ],
+          [
+            11.5902555,
+            46.4070322
+          ]
+        ]
+      },
+      {
+        "name": "Paolina 2 parking",
+        "sector": "Carezza · Paolina",
+        "kind": "Parking",
+        "source": "large-7",
+        "precision": "lot",
+        "osm": "relation/19761142",
+        "group": "geo6_28",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5922202,
+          46.4069764
+        ],
+        "view": "2ede49bf499afaf0f3b1bf39eda3e7bfe08a4874391ae605548c2f3a224f0457",
+        "observation": "This long parking strip is separate from the camper area.",
+        "mappedName": "Paolina 2",
+        "outline": [
+          [
+            11.5937156,
+            46.4071793
+          ],
+          [
+            11.5937186,
+            46.4068311
+          ],
+          [
+            11.5933649,
+            46.4068426
+          ],
+          [
+            11.5924849,
+            46.4068756
+          ],
+          [
+            11.5911345,
+            46.4067734
+          ],
+          [
+            11.5909909,
+            46.406848
+          ],
+          [
+            11.5907404,
+            46.4069561
+          ],
+          [
+            11.590699,
+            46.4070044
+          ],
+          [
+            11.5906962,
+            46.4070581
+          ],
+          [
+            11.5906944,
+            46.4070936
+          ],
+          [
+            11.5909195,
+            46.4071156
+          ],
+          [
+            11.5909422,
+            46.4071116
+          ],
+          [
+            11.5909423,
+            46.4071116
+          ],
+          [
+            11.5910168,
+            46.4070986
+          ],
+          [
+            11.5913851,
+            46.4070706
+          ],
+          [
+            11.5919352,
+            46.4070798
+          ],
+          [
+            11.5921615,
+            46.4070963
+          ],
+          [
+            11.5922034,
+            46.4071166
+          ],
+          [
+            11.5930033,
+            46.4071093
+          ],
+          [
+            11.5933893,
+            46.4071489
+          ],
+          [
+            11.5937156,
+            46.4071793
+          ]
+        ]
+      },
+      {
+        "name": "Sass Pordoi cable car",
+        "sector": "Passo Pordoi",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/29916899",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8105866,
+          46.4887325
+        ],
+        "view": "4db489000d68eefdd6bfa58e34a6cf28f43b07d415fd9a0c820df1a56b3dd56d",
+        "observation": "The station roof is at the uphill edge of the pass.",
+        "mappedName": "Sass Pordoi"
+      },
+      {
+        "name": "Rifugio Des Alpes",
+        "sector": "Col Rodella",
+        "kind": "Dining",
+        "source": "large-8",
+        "precision": "building",
+        "osm": "way/65400061",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7516228,
+          46.4966886
+        ],
+        "view": "dc04df6df6db9e62ecf914afa1983a6c0e12f09613245b82c9bfb7f7fead28c1",
+        "observation": "The large roof is beside the upper station.",
+        "mappedName": "Rifugio Des Alpes",
+        "outline": [
+          [
+            11.7516803,
+            46.4968394
+          ],
+          [
+            11.7514169,
+            46.4966281
+          ],
+          [
+            11.7515715,
+            46.4965379
+          ],
+          [
+            11.7518266,
+            46.4967493
+          ],
+          [
+            11.7516803,
+            46.4968394
+          ]
+        ],
+        "comparison": [
+          11.751681107557,
+          46.496708927427
+        ]
+      },
+      {
+        "name": "Rifugio Salei",
+        "sector": "Col Rodella",
+        "kind": "Dining",
+        "source": "large-9",
+        "precision": "building",
+        "osm": "way/95420782",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7520351,
+          46.5036876
+        ],
+        "view": "002c63ce9ea5a703a01c374547d0c71c601b85f29bc74adc8160d00cc3182bca",
+        "observation": "The restaurant occupies the roof at the intersection of the tracks below the ridge.",
+        "mappedName": "Rifugio Salei",
+        "outline": [
+          [
+            11.7520268,
+            46.5035348
+          ],
+          [
+            11.7519942,
+            46.5035559
+          ],
+          [
+            11.7518307,
+            46.5036621
+          ],
+          [
+            11.7518139,
+            46.503673
+          ],
+          [
+            11.7520434,
+            46.5038404
+          ],
+          [
+            11.7522562,
+            46.5037021
+          ],
+          [
+            11.7520268,
+            46.5035348
+          ]
+        ],
+        "comparison": [
+          11.752259731293,
+          46.503734148054
+        ]
+      },
+      {
+        "name": "Rifugio Fredarola",
+        "sector": "Belvedere",
+        "kind": "Dining",
+        "source": "large-10",
+        "precision": "building",
+        "osm": "way/199516790",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8148164,
+          46.4774012
+        ],
+        "view": "d8e53e7dab315636cafb2c9102d07cbc6c8e40cbc53c0046ff281648ba51138b",
+        "observation": "The mapping follows the hut roof. The directory waypoint is on the adjacent slope.",
+        "mappedName": "Rifugio Fredarola Harbor",
+        "outline": [
+          [
+            11.8146404,
+            46.4774188
+          ],
+          [
+            11.8145666,
+            46.4774404
+          ],
+          [
+            11.8146022,
+            46.4774988
+          ],
+          [
+            11.814648,
+            46.4774857
+          ],
+          [
+            11.8146594,
+            46.4775041
+          ],
+          [
+            11.8149338,
+            46.4774245
+          ],
+          [
+            11.8148569,
+            46.4772984
+          ],
+          [
+            11.8147345,
+            46.4773341
+          ],
+          [
+            11.8147586,
+            46.4773736
+          ],
+          [
+            11.8147057,
+            46.477389
+          ],
+          [
+            11.8147195,
+            46.4774116
+          ],
+          [
+            11.8146486,
+            46.4774323
+          ],
+          [
+            11.8146404,
+            46.4774188
+          ]
+        ],
+        "comparison": [
+          11.8146811,
+          46.477990431932
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.fassa.com/it/servizi/ufficio-skipass-canazei",
+        "label": "Visitor guide",
+        "sha256": "567d632a611d5f857755a100affbd898298e8d7b15c5a4d80c655416cc6dfa02"
+      },
+      "large-2": {
+        "url": "https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa",
+        "label": "Visitor guide",
+        "sha256": "2d23fda05de211e975898b09e6e37f0e3ca35b7821de76dcd20b7e2f68a9d41d"
+      },
+      "large-3": {
+        "url": "https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella",
+        "label": "Visitor guide",
+        "sha256": "5d84fb800b5c143db4542c2ddf37dab9d0b024e9178232ef684647dd154fef31"
+      },
+      "large-4": {
+        "url": "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf",
+        "label": "2026/27 map",
+        "sha256": "c5de39161bf6cb1dd3e0b5f7a78d9250cf9b904a92da4af715955d86c236a180"
+      },
+      "large-5": {
+        "url": "https://www.fassa.com/it/servizi/ufficio-skipass-alba-di-canazei",
+        "label": "Visitor guide",
+        "sha256": "3ef48d97743c5ae840627a848355b659a42e6e469f7cc9aa8720c5deea17df5b"
+      },
+      "large-6": {
+        "url": "https://carezza.it/en/lift-systems/lift-systems/tickets-prices",
+        "label": "Visitor guide",
+        "sha256": "44db4f57b38aeb3569b7e98713b84cbc6ef3ebd75bbd379f6820b31ca2c4e91b"
+      },
+      "large-7": {
+        "url": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf",
+        "label": "Visitor plan",
+        "sha256": "07df1dd3a1092f8a132e6bc4c4537a12d95e07f9d32fa193319b7fd4bdd3b3a1"
+      },
+      "large-8": {
+        "url": "https://www.fassa.com/it/servizi/rifugio-des-alpes",
+        "label": "Visitor guide",
+        "sha256": "a5c83dca179feaf0df91a95622773b3baaca5fa054767407eb2410e28fc7039e"
+      },
+      "large-9": {
+        "url": "https://www.fassa.com/it/servizi/rifugio-salei",
+        "label": "Visitor guide",
+        "sha256": "5ae6a85fc52030c9e4dfe3db36028c30468ae78ddbfee31e7e7f6cef6af3f9e2"
+      },
+      "large-10": {
+        "url": "https://www.fassa.com/it/servizi/rifugio-fredarola",
+        "label": "Visitor guide",
+        "sha256": "ea5c27cd588db8a05d30231684f2c4bf02e9a4109bcbe0b8cf7cb7e8620cc4c8"
+      }
+    },
+    "extracts": {
+      "geo6_39": {
+        "sha256": "310f6d4f9f4d2f7d10f277c63c4a2c8dfc4ea9442fef8480b2bffef2e18a54b4",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.474364%2C11.774789%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.474364%2C11.774789%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.474364%2C11.774789%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.474364%2C11.774789%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.474364%2C11.774789%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.474364%2C11.774789%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo6_31": {
+        "sha256": "1f2fc49ae71a3315fe3c30ca622bcc37e17c7ac8fa66e0f29761debdb44cd987",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.427822%2C11.698351%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo6_46": {
+        "sha256": "0690de835737fcffd81313c7ee50e01f4a4c84bab9ede870f9d41220732a1fcf",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.432287%2C11.545844%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo6_28": {
+        "sha256": "8b484f2b83fb035bd2220852ec723a61406dad818400651bdc1ff14ac047cee1",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.407953%2C11.591894%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.407953%2C11.591894%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.407953%2C11.591894%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.407953%2C11.591894%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.407953%2C11.591894%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.407953%2C11.591894%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Campitello arrival",
+        "nextCheck": "Verify the new passenger entrance on an image taken after installation of the 3S lift.",
+        "sources": [
+          "large-2"
+        ]
+      },
+      {
+        "target": "Frommer Alm parking",
+        "nextCheck": "Identify the public section covered by the winter parking schedule.",
+        "sources": [
+          "large-7"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "shiga-kogen-mountain-resort",
+    "checkedOn": "2026-12-21",
+    "sectors": {
+      "Hasuike": "base",
+      "Hoppo Onsen": "base",
+      "Higashitateyama": "mountain",
+      "Takamagahara": "base",
+      "Ichinose": "base",
+      "Terakoya": "mountain",
+      "Yakebitaiyama · East": "base",
+      "Yakebitaiyama · South": "base",
+      "Yakebitaiyama · West": "base",
+      "Okushiga Kogen": "base",
+      "Yokoteyama": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Shiga Kogen Yama no Eki",
+        "sector": "Hasuike",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Alpina Sports rental",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Yama no Eki lift tickets",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Yama no Eki bus tickets",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Yama no Eki lockers and changing rooms",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Yama no Kitchen",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Yama no Baiten gift shop",
+            "source": "large-1"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Yama no Eki parking",
+        "sector": "Hasuike",
+        "kind": "Parking",
+        "source": "large-1",
+        "precision": "lot",
+        "osm": "way/349795993",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.4916754,
+          36.7204189
+        ],
+        "view": "a727b6e68d983250647d35ead9ebe016790e04d09aef24fe9341f8532d2884a8",
+        "observation": "The parking strip adjoins the bus terminal building.",
+        "outline": [
+          [
+            138.4911511,
+            36.7208026
+          ],
+          [
+            138.4913513,
+            36.7209193
+          ],
+          [
+            138.4914622,
+            36.7208193
+          ],
+          [
+            138.4920845,
+            36.720211
+          ],
+          [
+            138.491913,
+            36.7201925
+          ],
+          [
+            138.4919434,
+            36.7200491
+          ],
+          [
+            138.4921333,
+            36.7200702
+          ],
+          [
+            138.4918041,
+            36.7199184
+          ],
+          [
+            138.4916616,
+            36.7201555
+          ],
+          [
+            138.4916326,
+            36.7201436
+          ],
+          [
+            138.4914057,
+            36.72055
+          ],
+          [
+            138.4911511,
+            36.7208026
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Shiga Kogen Visitor Center",
+        "sector": "Hasuike",
+        "kind": "Services",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/311115367",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.4906332,
+          36.7197701
+        ],
+        "view": "e42a2765cab35d0cf21a17bab676c00b211c984b29c444fa1a388c300bb4853a",
+        "observation": "The visitor center is on the second floor of the 98 Hall building.",
+        "mappedName": "志賀高原総合会館98",
+        "outline": [
+          [
+            138.4910898,
+            36.7199104
+          ],
+          [
+            138.4911232,
+            36.7197864
+          ],
+          [
+            138.4911555,
+            36.7196663
+          ],
+          [
+            138.4905427,
+            36.7195603
+          ],
+          [
+            138.4906594,
+            36.7194507
+          ],
+          [
+            138.4905551,
+            36.7193793
+          ],
+          [
+            138.4899642,
+            36.7199341
+          ],
+          [
+            138.4902956,
+            36.7201609
+          ],
+          [
+            138.4906446,
+            36.7198333
+          ],
+          [
+            138.4910898,
+            36.7199104
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Higashitateyama gondola",
+        "sector": "Hoppo Onsen",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/255524073",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5071909,
+          36.7244976
+        ],
+        "view": "e4872405c89f340ec6588e48f0d0e48a1a7d09a4757dd66894d3fb5b70da2852",
+        "observation": "The valley station sits against the forest at Hoppo Onsen.",
+        "mappedName": "発哺温泉山麓",
+        "outline": [
+          [
+            138.5073221,
+            36.7244642
+          ],
+          [
+            138.507498,
+            36.7244672
+          ],
+          [
+            138.507498,
+            36.7244994
+          ],
+          [
+            138.5074979,
+            36.7245608
+          ],
+          [
+            138.5073456,
+            36.7245598
+          ],
+          [
+            138.5072606,
+            36.7245325
+          ],
+          [
+            138.5072176,
+            36.7246008
+          ],
+          [
+            138.5071775,
+            36.7246627
+          ],
+          [
+            138.5068568,
+            36.7245446
+          ],
+          [
+            138.5069783,
+            36.7243324
+          ],
+          [
+            138.5073221,
+            36.7244642
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Higashitateyama summit station",
+        "sector": "Higashitateyama",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/255524055",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5204077,
+          36.7294656
+        ],
+        "view": "7cbe6edddba1438c6bb70232d233c1417d026758b5833b39d0eb7d4752e57715",
+        "observation": "Stand Café Alpina is on the first floor and The Roof Top Dining is upstairs.",
+        "mappedName": "東館山頂",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Stand Café Alpina",
+            "source": "large-4"
+          },
+          {
+            "kind": "Dining",
+            "name": "The Roof Top Dining",
+            "source": "large-4"
+          }
+        ],
+        "outline": [
+          [
+            138.5202345,
+            36.7295555
+          ],
+          [
+            138.5202694,
+            36.7294902
+          ],
+          [
+            138.5202286,
+            36.7294762
+          ],
+          [
+            138.5202675,
+            36.7294035
+          ],
+          [
+            138.5202135,
+            36.729385
+          ],
+          [
+            138.5202357,
+            36.7293411
+          ],
+          [
+            138.5202647,
+            36.7292891
+          ],
+          [
+            138.5203673,
+            36.7293243
+          ],
+          [
+            138.5203799,
+            36.7293006
+          ],
+          [
+            138.5206244,
+            36.7293845
+          ],
+          [
+            138.5204868,
+            36.7296421
+          ],
+          [
+            138.5202345,
+            36.7295555
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Restaurant Dakekanba",
+        "sector": "Takamagahara",
+        "kind": "Dining",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/310225433",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5082665,
+          36.7312801
+        ],
+        "view": "65789015b1fa73fd67fcb9f802220a7417d9dc9450e5aba261d37507bedc38ab",
+        "observation": "The building across from the lifts also has a free rest area.",
+        "mappedName": "レストラン「だけかんぱ」",
+        "outline": [
+          [
+            138.5082811,
+            36.7315316
+          ],
+          [
+            138.5084447,
+            36.73148
+          ],
+          [
+            138.5082623,
+            36.7310286
+          ],
+          [
+            138.5080799,
+            36.7310802
+          ],
+          [
+            138.5082811,
+            36.7315316
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Restaurant & Café Hi Happy",
+        "sector": "Ichinose",
+        "kind": "Dining",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/310225431",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5130288,
+          36.7394962
+        ],
+        "view": "bbfdac5f19f08290fb9d965ca8ce7b4d32fe6aebfb8fbfc6f3e7a12a547450de",
+        "observation": "The restaurant building faces the roadway on the edge of the slopes.",
+        "mappedName": "レストラン Hi HAPPY",
+        "outline": [
+          [
+            138.5132364,
+            36.7395755
+          ],
+          [
+            138.5130683,
+            36.7392974
+          ],
+          [
+            138.5128468,
+            36.7393834
+          ],
+          [
+            138.5129062,
+            36.7394818
+          ],
+          [
+            138.5128202,
+            36.7395152
+          ],
+          [
+            138.5129289,
+            36.7396949
+          ],
+          [
+            138.5132364,
+            36.7395755
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Rest House Terakoya",
+        "sector": "Terakoya",
+        "kind": "Dining",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/310225432",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5275429,
+          36.7311438
+        ],
+        "view": "23214a2f0c605d383354536643655b6c2dde117d71825b94cc9e72a0bf44eb4a",
+        "observation": "The isolated roof is on the edge of the forest.",
+        "mappedName": "レストハウス寺子屋",
+        "outline": [
+          [
+            138.5277436,
+            36.7311517
+          ],
+          [
+            138.5275491,
+            36.730984
+          ],
+          [
+            138.5273399,
+            36.7311345
+          ],
+          [
+            138.5275485,
+            36.7313037
+          ],
+          [
+            138.5277436,
+            36.7311517
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Yakebitaiyama No. 1 gondola",
+        "sector": "Yakebitaiyama · East",
+        "kind": "Access",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/1070163052",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5293803,
+          36.751595
+        ],
+        "view": "e78fbdacd8bb45199203ddb29f255f14ce0d41727cdb3064394e875031e418a8",
+        "observation": "The lower terminal is above the bend in the access road.",
+        "mappedName": "焼額第１ゴンドラ山麓駅",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Shiga Kogen Prince Hotel East",
+        "sector": "Yakebitaiyama · East",
+        "kind": "Lodging",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/1164586241",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5283599,
+          36.7507122
+        ],
+        "view": "bc2acf9951a4f581d491048eacdb42c275c0936df35850f6ae9ebbe773f1a953",
+        "observation": "The east wing is the long angled building beside the parking area.",
+        "mappedName": "志賀高原プリンスホテル東館",
+        "outline": [
+          [
+            138.5279394,
+            36.7502401
+          ],
+          [
+            138.5279844,
+            36.7502194
+          ],
+          [
+            138.5279682,
+            36.7501967
+          ],
+          [
+            138.5280484,
+            36.7501599
+          ],
+          [
+            138.5285505,
+            36.7508625
+          ],
+          [
+            138.5286779,
+            36.7508041
+          ],
+          [
+            138.5289236,
+            36.7511479
+          ],
+          [
+            138.5286694,
+            36.7512645
+          ],
+          [
+            138.5284977,
+            36.7510243
+          ],
+          [
+            138.5285906,
+            36.7509817
+          ],
+          [
+            138.5285632,
+            36.7509433
+          ],
+          [
+            138.5284717,
+            36.7509853
+          ],
+          [
+            138.5279394,
+            36.7502401
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Shiga Kogen Prince Hotel South",
+        "sector": "Yakebitaiyama · South",
+        "kind": "Lodging",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/1070163011",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5249344,
+          36.7472523
+        ],
+        "view": "16c346e5e7dac17133496dbb88eefb0eced7b27dea170d50cc4bdd74110e9ea9",
+        "observation": "The south wing follows the curve of the parking apron.",
+        "mappedName": "志賀高原プリンスホテル南館",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Shiga Kogen Prince Hotel West",
+        "sector": "Yakebitaiyama · West",
+        "kind": "Lodging",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/1070163014",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5166923,
+          36.7452387
+        ],
+        "view": "951dfbab365c023baa78090f9397392ba11b0e62865ca6fba0189b21415f9b45",
+        "observation": "The west wing fronts its own large parking area.",
+        "mappedName": "志賀高原プリンスホテル西館",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Okushiga gondola",
+        "sector": "Okushiga Kogen",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/1070200267",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5351149,
+          36.7663654
+        ],
+        "view": "e10d3f09f322dd2677f5128aee5369e749275a371060b0242cd195da0674c289",
+        "observation": "The lower station has a red roof facing the open parking area.",
+        "mappedName": "大洞駅",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Yokote Sancho Hütte",
+        "sector": "Yokoteyama",
+        "kind": "Dining",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/14141868273",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          138.5241738,
+          36.6709668
+        ],
+        "view": "ce12cb9ec7a27a651325a0b81d243e2baaf97d6f0521dcf5b76f46bb8c2dbe38",
+        "observation": "The summit hut has a bakery and dining room.",
+        "mappedName": "横手山頂ヒュッテ",
+        "imagery": "GSI Japan"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html",
+        "label": "Visitor guide",
+        "sha256": "603a46a20d3b76b7264ae4a0e6f32e965c7d28e7732dd179b46c5b0f5cb10927"
+      },
+      "large-2": {
+        "url": "https://visitor-center.shigakogen.gr.jp/about/",
+        "label": "Visitor guide",
+        "sha256": "18da37b3e81aa07f3ca02fe7e17ddfd5bc898cba8ff22833ae2224e72e2fc822"
+      },
+      "large-3": {
+        "url": "https://www.shigakogen-ski.or.jp/lift/index.php",
+        "label": "Visitor guide",
+        "sha256": "759c5830e35a5ebd0a353507cbb482956e95fb81e9ce7a248fe64bcb2211ca58"
+      },
+      "large-4": {
+        "url": "https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html",
+        "label": "Visitor guide",
+        "sha256": "d2adc2be1843860a0707fcbfc62737c23f260bafc5b8d9bd90ffcde7bc8baf7a"
+      },
+      "large-5": {
+        "url": "https://www.shigakogen-ski.or.jp/restaurant/2026/11/01/hihappy/",
+        "label": "Visitor guide",
+        "sha256": "e5f2145e94619b6c64e6b49657aab6ffe07f02d62b5120c389626bb9d9387b6b"
+      },
+      "large-6": {
+        "url": "https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html",
+        "label": "Visitor guide",
+        "sha256": "a9c600b1cdc982ebd04b3b5b6514cdb43eefee2d11e8da1f5fb8a87f119951e0"
+      },
+      "large-7": {
+        "url": "https://www.shigakogen.gr.jp/english/facility/stay/206",
+        "label": "Visitor guide",
+        "sha256": "bf35c9ea2252028ce495bd99fe93945b79fed26b37e90dcafbdda87c6b52217c"
+      },
+      "large-8": {
+        "url": "https://shigakogen-ski.or.jp/pdf/restaurant_list_eng.pdf",
+        "label": "Visitor plan",
+        "sha256": "7e5d2de397cd7e639ca491e40f9fba69c5703bce3320c7acabc5149de9adaa75"
+      }
+    },
+    "extracts": {},
+    "followUp": [
+      {
+        "target": "Prince Hotel parking",
+        "nextCheck": "Distinguish the three hotel lots from the No. 1 gondola parking boundary.",
+        "sources": [
+          "large-6"
+        ]
+      },
+      {
+        "target": "Ichinose lunch venues",
+        "nextCheck": "Check current room assignments before using the 2025/26 coupon list.",
+        "sources": [
+          "large-8"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "ischgl-samnaun",
+    "checkedOn": "2026-12-21",
+    "sectors": {
+      "Paznauner Thaya": "mountain",
+      "Salaas": "mountain",
+      "Ischgl · Silvretta": "base",
+      "Ischgl · Pardatschgrat": "base",
+      "Ischgl · Fimba": "base",
+      "Samnaun · Ravaisch": "base",
+      "Idalp": "mountain",
+      "Höllboden": "mountain",
+      "Alp Trida": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Paznauner Thaya",
+        "sector": "Paznauner Thaya"
+      },
+      {
+        "name": "Salaas",
+        "sector": "Salaas"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Silvrettabahn A1",
+        "sector": "Ischgl · Silvretta",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/247908090",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.288008,
+          47.0101374
+        ],
+        "view": "208603946823676e12fe1faf47356f1da9e3177dbdd3ec70f545d7f6e0ad72db",
+        "observation": "The station includes a rental and ski service shop. Both labels use the terminal.",
+        "mappedName": "Silvrettabahn A1",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Silvretta Sports at Silvrettabahn",
+            "source": "large-2"
+          }
+        ],
+        "comparison": [
+          10.288307368755,
+          47.009916568657
+        ],
+        "referenceSource": "large-2"
+      },
+      {
+        "name": "Silvretta West P1",
+        "sector": "Ischgl · Silvretta",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/137093967",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.286558,
+          47.0106619
+        ],
+        "view": "c9a91d589ba5c25823cccbe9fd55c5d5dece0167aea854e30a5c72a2805c6f90",
+        "observation": "The west lot is the long strip beside the meadow.",
+        "mappedName": "Silvrettaparkplatz West P1",
+        "outline": [
+          [
+            10.2859105,
+            47.0108536
+          ],
+          [
+            10.2868729,
+            47.0100629
+          ],
+          [
+            10.2872806,
+            47.0103665
+          ],
+          [
+            10.2873299,
+            47.0104024
+          ],
+          [
+            10.2871693,
+            47.0105087
+          ],
+          [
+            10.2862016,
+            47.011261
+          ],
+          [
+            10.2859105,
+            47.0108536
+          ]
+        ]
+      },
+      {
+        "name": "Silvretta East P2",
+        "sector": "Ischgl · Silvretta",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/54793985",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.2875435,
+          47.0116826
+        ],
+        "view": "405291d2e659ac3dcfe0070c3a0f1562eec3e8868866f55a875c75a8d184a399",
+        "observation": "The east lot sits across the road from the west parking rows.",
+        "mappedName": "Silvrettaparkplatz Ost (P2)",
+        "outline": [
+          [
+            10.2878032,
+            47.0109307
+          ],
+          [
+            10.2879051,
+            47.0110379
+          ],
+          [
+            10.2879793,
+            47.011172
+          ],
+          [
+            10.2880749,
+            47.0113447
+          ],
+          [
+            10.2882482,
+            47.0116577
+          ],
+          [
+            10.2886546,
+            47.0123273
+          ],
+          [
+            10.2885148,
+            47.0124345
+          ],
+          [
+            10.2880787,
+            47.0123146
+          ],
+          [
+            10.287506,
+            47.012098
+          ],
+          [
+            10.2872175,
+            47.0119497
+          ],
+          [
+            10.2868224,
+            47.0116817
+          ],
+          [
+            10.2878032,
+            47.0109307
+          ]
+        ]
+      },
+      {
+        "name": "Pardatschgratbahn A2",
+        "sector": "Ischgl · Pardatschgrat",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/1560449011",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.2945027,
+          47.0126825
+        ],
+        "view": "6c7c32c256ba6f7039b71a93c18baccf4bb04b67701f20269f5717f8afd129f0",
+        "observation": "The rental shop and ski depot share the lower station building.",
+        "mappedName": "Pardatschgratbahn",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Silvretta Sports at Pardatschgratbahn",
+            "source": "large-4"
+          }
+        ],
+        "comparison": [
+          10.294098258019,
+          47.012972610899
+        ],
+        "referenceSource": "large-4"
+      },
+      {
+        "name": "Fimbabahn A3",
+        "sector": "Ischgl · Fimba",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/247908235",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.2937278,
+          47.011564
+        ],
+        "view": "d64a595fa12aaa94a6b27e1bb953275847af7eea4b35a8f1df0567530bdeb884",
+        "observation": "The lower terminal is separate from the nearby Pardatschgratbahn.",
+        "mappedName": "Fimbabahn"
+      },
+      {
+        "name": "Twinliner valley station",
+        "sector": "Samnaun · Ravaisch",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/138957401",
+        "group": "geo8_25",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          10.3747282,
+          46.9514102
+        ],
+        "view": "5091180b13c9b476d5c0bcb63ffc6bfe4bb771eb08733a5148e24c78be25428a",
+        "observation": "The cabin leaves from the terminal beside the bridge.",
+        "outline": [
+          [
+            10.3745763,
+            46.951259
+          ],
+          [
+            10.3746767,
+            46.9512623
+          ],
+          [
+            10.3747437,
+            46.9512742
+          ],
+          [
+            10.3748047,
+            46.9512887
+          ],
+          [
+            10.3748881,
+            46.9513104
+          ],
+          [
+            10.3749807,
+            46.951346
+          ],
+          [
+            10.3748836,
+            46.9515341
+          ],
+          [
+            10.3748586,
+            46.9515287
+          ],
+          [
+            10.3748406,
+            46.9515615
+          ],
+          [
+            10.3748008,
+            46.9515503
+          ],
+          [
+            10.3747914,
+            46.9515588
+          ],
+          [
+            10.3745441,
+            46.9515071
+          ],
+          [
+            10.3745297,
+            46.9514957
+          ],
+          [
+            10.3745056,
+            46.9514894
+          ],
+          [
+            10.3745153,
+            46.9514554
+          ],
+          [
+            10.3744918,
+            46.9514484
+          ],
+          [
+            10.3745763,
+            46.951259
+          ]
+        ]
+      },
+      {
+        "name": "Idalp Panorama Restaurant",
+        "sector": "Idalp",
+        "kind": "Dining",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/51031829",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.3174462,
+          46.9824597
+        ],
+        "view": "5f5702cd29094730048551d62bc7a2b9918856fc0e6dbc9e4d387dd952bb2240",
+        "observation": "The pin marks the large restaurant roof at the lift interchange.",
+        "mappedName": "Idalp-Panorama",
+        "outline": [
+          [
+            10.3176034,
+            46.9822688
+          ],
+          [
+            10.3175262,
+            46.9822312
+          ],
+          [
+            10.3174357,
+            46.9822115
+          ],
+          [
+            10.3173408,
+            46.9822116
+          ],
+          [
+            10.3172504,
+            46.9822315
+          ],
+          [
+            10.3171733,
+            46.9822693
+          ],
+          [
+            10.3170317,
+            46.9821938
+          ],
+          [
+            10.3169403,
+            46.9822736
+          ],
+          [
+            10.3170248,
+            46.9823187
+          ],
+          [
+            10.316774,
+            46.9825375
+          ],
+          [
+            10.3171266,
+            46.9827256
+          ],
+          [
+            10.317364,
+            46.9825185
+          ],
+          [
+            10.3175868,
+            46.9826183
+          ],
+          [
+            10.3175774,
+            46.982628
+          ],
+          [
+            10.3176823,
+            46.982675
+          ],
+          [
+            10.3176916,
+            46.9826653
+          ],
+          [
+            10.3177877,
+            46.9827084
+          ],
+          [
+            10.3178566,
+            46.9826368
+          ],
+          [
+            10.3178811,
+            46.9826478
+          ],
+          [
+            10.3180523,
+            46.98247
+          ],
+          [
+            10.3178787,
+            46.9823922
+          ],
+          [
+            10.3178896,
+            46.9823809
+          ],
+          [
+            10.3177689,
+            46.9823268
+          ],
+          [
+            10.317758,
+            46.9823381
+          ],
+          [
+            10.3176034,
+            46.9822688
+          ]
+        ],
+        "comparison": [
+          10.317674875259,
+          46.982473853972
+        ]
+      },
+      {
+        "name": "Alpenhaus",
+        "sector": "Idalp",
+        "kind": "Dining",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/51031836",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.3159487,
+          46.982142
+        ],
+        "view": "2cde1ba46d385f9b05e48a85b869470e3408f3386bcedbd531fc485d37ecb8bc",
+        "observation": "The restaurant occupies the separate roof west of the panorama complex.",
+        "mappedName": "Alpenhaus",
+        "outline": [
+          [
+            10.3159135,
+            46.982104
+          ],
+          [
+            10.3162007,
+            46.9819585
+          ],
+          [
+            10.3162243,
+            46.9819801
+          ],
+          [
+            10.3162679,
+            46.981958
+          ],
+          [
+            10.3163327,
+            46.9820175
+          ],
+          [
+            10.3163182,
+            46.9820249
+          ],
+          [
+            10.3163905,
+            46.9820912
+          ],
+          [
+            10.3159273,
+            46.982326
+          ],
+          [
+            10.3155755,
+            46.9821775
+          ],
+          [
+            10.3155942,
+            46.9821565
+          ],
+          [
+            10.3156849,
+            46.9820542
+          ],
+          [
+            10.3156674,
+            46.9820461
+          ],
+          [
+            10.315706,
+            46.9820075
+          ],
+          [
+            10.3159135,
+            46.982104
+          ]
+        ],
+        "comparison": [
+          10.316162109375,
+          46.982096901049
+        ]
+      },
+      {
+        "name": "Bergrestaurant Höllboden",
+        "sector": "Höllboden",
+        "kind": "Dining",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/247908421",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.3120354,
+          46.9748904
+        ],
+        "view": "f90d0c851ac3cfaa3bdd45ead5fb4770c9bdeb0e4a0e48daed74ca6211474a58",
+        "observation": "The restaurant is beside the lifts on the mountain. A separate village business has a similar name.",
+        "mappedName": "Höllboden",
+        "comparison": [
+          10.311988592148,
+          46.974959912191
+        ]
+      },
+      {
+        "name": "Bergrestaurant Alp Trida",
+        "sector": "Alp Trida",
+        "kind": "Dining",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/138957789",
+        "group": "geo8_23",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          10.3730398,
+          46.9786716
+        ],
+        "view": "11f0309f45df79e5a8cae485828339ddf6abbf9a74016bf9ef29d4500a9890cf",
+        "observation": "The main restaurant is west of the lift complex.",
+        "mappedName": "Alp Trida",
+        "outline": [
+          [
+            10.3732479,
+            46.9788538
+          ],
+          [
+            10.3733403,
+            46.978566
+          ],
+          [
+            10.3732214,
+            46.9785482
+          ],
+          [
+            10.3728712,
+            46.9784894
+          ],
+          [
+            10.3728552,
+            46.9785354
+          ],
+          [
+            10.3728197,
+            46.9785299
+          ],
+          [
+            10.3727391,
+            46.9787755
+          ],
+          [
+            10.3732479,
+            46.9788538
+          ]
+        ]
+      },
+      {
+        "name": "Skihaus Alp Trida",
+        "sector": "Alp Trida",
+        "kind": "Dining",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/324007508",
+        "group": "geo8_23",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          10.3749,
+          46.9785522
+        ],
+        "view": "2ed6ec853f0bcf110de8ad85d1e5b7fdb0aa00906b08d38bed72bd25943a11d3",
+        "observation": "The small separate roof is east of the lower terminal.",
+        "mappedName": "Skihaus Alp Trida"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf",
+        "label": "2026/27 map",
+        "sha256": "714d059d735edea039b09dd310fe33c868fb4ddb864675c9214a12ad9506cb62"
+      },
+      "large-2": {
+        "url": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/silvretta-sports-silvrettabahn-talstation-skiverleih-depot-shop-service_infra_100004925",
+        "label": "Visitor guide",
+        "sha256": "6347cf951cbddff9b488ab26973db5e7e955d918fed83c0198c7cf9ec5e91be9"
+      },
+      "large-3": {
+        "url": "https://www.ischgl.com/de/reise-planen/mobilitaet/parken",
+        "label": "Visitor guide",
+        "sha256": "324f6b553ab3469382e15b9a19290a3fe38357e466a49ed9e4510755cd4f0117"
+      },
+      "large-4": {
+        "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-pardatschgratbahn-talstation-ski-rental-depot-shop-service_infra_100006255",
+        "label": "Visitor guide",
+        "sha256": "0f1e6e05ec3796f7aec28dddf4b8b9fef4ce2498fee843832b2363abf1bd5b47"
+      },
+      "large-5": {
+        "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756",
+        "label": "Visitor guide",
+        "sha256": "fedabeded03d1706eaf13e54fa009c3c61a7ac778eb49c4d1ca8c8f3dfa276cd"
+      },
+      "large-6": {
+        "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100005219",
+        "label": "Visitor guide",
+        "sha256": "2b5160381b08b7c5f74e6e478a674df5dd914df89289d82ee0daefe1875a832c"
+      },
+      "large-7": {
+        "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-h-llboden_infra_100002612",
+        "label": "Visitor guide",
+        "sha256": "e732a7a2abee6afdfb68f7fa950e04c0302e4dab77fbde3cd2fade0fd1cddaf2"
+      },
+      "large-8": {
+        "url": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+        "label": "Visitor guide",
+        "sha256": "5901b3476f4ba9a748015a5356617449df794f638ae3c0cc557f3f5ae2278957"
+      }
+    },
+    "extracts": {
+      "geo8_25": {
+        "sha256": "cbbb0ad881ea4f561d4dedd69c17a530fc73819c1885a6114326c6fd429a2d5c",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.951401%2C10.374724%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo8_23": {
+        "sha256": "9727fad1c554fed5d3b3b9b1c39107de85a3295100a08f8f78cd36b7095c176e",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.978633%2C10.373894%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.978633%2C10.373894%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.978633%2C10.373894%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.978633%2C10.373894%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.978633%2C10.373894%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.978633%2C10.373894%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Ravaisch public parking",
+        "nextCheck": "Find a signed winter lot plan. Several mapped polygons cross the bus stop or terminal driveway.",
+        "sources": [
+          "large-8"
+        ]
+      },
+      {
+        "target": "Parking Lounge",
+        "nextCheck": "Confirm the access ramp and garage extent near Pardatschgratbahn.",
+        "sources": [
+          "large-3"
+        ]
+      }
+    ]
+  }
+]

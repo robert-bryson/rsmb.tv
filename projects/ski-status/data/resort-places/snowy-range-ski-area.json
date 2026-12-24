@@ -1,0 +1,86 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://snowyrangeski.com/hours-and-directions/",
+    "parking0": "https://snowyrangeski.com/faqs-safety/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Snowy Range day lodge",
+      "kind": "Lodges",
+      "osm": "way/258407857",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -106.183464,
+        41.341206
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1867069,41.3396125,-106.1813227,41.343655/900x900.jpg?collection=naip&item=wy_m_4110647_ne_13_060_20240827&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-27"
+      }
+    },
+    {
+      "name": "Main day parking",
+      "kind": "Parking",
+      "osm": "way/247560678",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -106.1845264,
+          41.3427279
+        ],
+        [
+          -106.185323,
+          41.3424974
+        ],
+        [
+          -106.1845721,
+          41.3416097
+        ],
+        [
+          -106.1844807,
+          41.3416526
+        ],
+        [
+          -106.183974,
+          41.3413952
+        ],
+        [
+          -106.1837645,
+          41.3415124
+        ],
+        [
+          -106.1839969,
+          41.3417184
+        ],
+        [
+          -106.1845264,
+          41.3427279
+        ]
+      ],
+      "point": [
+        -106.1845656,
+        41.3420615
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1867069,41.3396125,-106.1813227,41.343655/900x900.jpg?collection=naip&item=wy_m_4110647_ne_13_060_20240827&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-27"
+      }
+    }
+  ]
+}

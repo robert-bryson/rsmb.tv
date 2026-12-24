@@ -5,16 +5,18 @@ import mdx from '@mdx-js/rollup'
 import rehypeShiki from '@shikijs/rehype'
 import remarkFrontmatter from 'remark-frontmatter'
 import { remarkTripChapters } from './scripts/remark-trip-chapters.ts'
-import tailwindcss from '@tailwindcss/vite'
+import { tailwindWithSourceMaps } from './scripts/tailwind-source-maps.ts'
 import { tripContentPlugin } from './scripts/trip-content-plugin.ts'
 import { globeWebglPlugin } from './scripts/globe-webgl-plugin.ts'
 import { publicAssetsPlugin } from './scripts/public-assets-plugin.ts'
 import { siteSearchPlugin } from './scripts/site-search-plugin.ts'
-import { skiConditionsDevPlugin, skiDrivingDevPlugin } from './scripts/ski-conditions-dev-plugin.ts'
+import { skiDrivingDevPlugin } from './scripts/ski-conditions-dev-plugin.ts'
 import { skiDrivingDataPlugin } from './scripts/ski-driving-data-plugin.ts'
 import { skiAssetsRoot } from './scripts/ski-asset-files.ts'
 import { skiAssetsPlugin } from './scripts/ski-assets-plugin.ts'
+import { skiMountainDataPlugin } from './scripts/ski-mountain-data-plugin.ts'
 import { skiVisitorDataPlugin } from './scripts/ski-visitor-data-plugin.ts'
+import { cameraPolicyPlugin } from './scripts/camera-policy.ts'
 import packageMetadata from './package.json' with { type: 'json' }
 
 const buildDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -50,6 +52,7 @@ export default defineConfig(({ mode, command }) => {
     }),
     react(),
     globeWebglPlugin(),
+    cameraPolicyPlugin(),
     tripContentPlugin(),
     siteSearchPlugin(),
     publicAssetsPlugin(),
@@ -58,31 +61,36 @@ export default defineConfig(({ mode, command }) => {
       releaseUrl: process.env.SKI_ASSETS_BASE_URL ?? localEnv.SKI_ASSETS_BASE_URL,
       includeInBuild: command === 'build' && mode !== 'trip-test' && mode !== 'test',
     }),
+    skiMountainDataPlugin(),
     skiVisitorDataPlugin(),
     skiDrivingDataPlugin(),
-    skiConditionsDevPlugin(skiConditionsMode),
     skiDrivingDevPlugin(skiDrivingMode === '1', process.env.UDOT_API_KEY ?? localEnv.UDOT_API_KEY),
-    tailwindcss(),
+    tailwindWithSourceMaps(),
   ],
   assetsInclude: ['**/*.glb'],
   optimizeDeps: {
     exclude: ['maplibre-gl'],
   },
+  dev: {
+    sourcemap: { css: true },
+  },
   css: {
-    // Tailwind 4.3 reads this option when generating CSS source maps.
-    devSourcemap: true,
     transformer: 'lightningcss',
   },
   server: {
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.collector/**', '**/.cache/ski-status-private/**'] },
     watch: {
-      ignored: ['**/coverage/**', '**/test-results/**', '**/test-results-trips/**', '**/playwright-report/**'],
+      ignored: ['**/.collector/**', '**/coverage/**', '**/test-results/**', '**/test-results-trips/**', '**/playwright-report/**'],
     },
   },
   build: {
     copyPublicDir: mode !== 'trip-test',
     sourcemap: 'hidden',
     chunkSizeWarningLimit: 1400,
-
+    rolldownOptions: {
+      // Cache the catalog separately. Only the ski route imports this entry.
+      input: { index: 'index.html', 'ski-catalog': 'src/features/ski-status/catalog.ts' },
+    },
   },
   test: {
     globals: true,

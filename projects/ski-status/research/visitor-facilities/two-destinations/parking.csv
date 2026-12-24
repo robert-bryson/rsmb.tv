@@ -1,0 +1,25 @@
+batch,area,sector,before,added,after,outlines,entrances,garages,names,review
+1,portes-du-soleil,Morzine · Pléney,0,2,2,0,2,0,Pléney parking entrance | Office du Tourisme parking entrance,Two underground garage access points. No surface boundary inferred.
+1,portes-du-soleil,Morzine · Nyon,1,1,2,2,0,0,Nyon parking by the cable car | Nyon south parking,Second public surface section south of the cable car. The earlier lot remains separate.
+1,portes-du-soleil,Les Gets · Chavannes,0,1,1,0,1,0,Chavannes underground parking entrance,The published Chavannes garage waypoint agrees with the mapped entrance under the slope.
+1,portes-du-soleil,Morgins,0,2,2,2,0,0,Morgins P6 | Morgins P5,P5 and P6 have separate references inside mapped lots. The P3 limit remains unresolved.
+1,skiwelt,Ellmau,1,1,2,2,0,0,Hartkaiserbahn P3 | Hartkaiserbahn P1,Added station P1 alongside P3. No outline drawn over underground spaces.
+1,skiwelt,Westendorf,1,0,1,1,0,0,Alpenrosenbahn day parking,Day parking is already mapped. The additional multi-day area needs a public winter rule.
+1,skiwelt,Scheffau,1,2,3,2,1,0,Brandstadlbahn P1 | Brandstadlbahn parking garage entrance | Brandstadlbahn P3,Added P3 and the garage entrance. Retained P1. Unnumbered overflow lots held.
+2,grandvalira,Encamp,0,1,1,0,0,1,Funicamp underground parking,The town and map agree on the underground garage. A separate surface lot reference misses the polygon.
+2,grandvalira,Canillo,0,0,0,0,0,0,,"The lower garage is listed, but the unnamed entrance is separated from the published waypoint."
+2,grandvalira,Grau Roig,1,0,1,1,0,0,Cubil parking,Retained Cubil. The Antenes lots are farther east and need separate boundaries.
+2,mayrhofen,Schwendau · Horbergbahn,1,1,2,2,0,0,Horbergbahn day parking | Horbergbahn east parking,"Added the eastern public strip. Excluded bus-only parking, overlapping outlines and the narrow strip across the field."
+2,mayrhofen,Mayrhofen · Penkenbahn,0,1,1,0,1,0,Sozialzentrum parking garage entrance,No parking directly at Penkenbahn. The public Sozialzentrum garage is a separate walk to the north.
+2,mayrhofen,Mayrhofen · Ahornbahn,1,0,1,1,0,0,Ahornbahn day parking,Kept the verified day lot. No extra public boundary inferred from nearby hotel parking.
+3,alta-badia,La Villa,0,1,1,1,0,0,Piz La Ila parking on Strada Colz,The ski area directory points into a paid lot on Strada Colz northeast of the gondola. Closer hotel spaces are excluded.
+3,alta-badia,San Cassiano,0,2,2,2,0,0,Piz Sorega parking northwest | Piz Sorega parking southeast,"Two closed outer sections of one parking relation, split by a line of trees. No outline spans the gap."
+3,val-di-fassa-carezza,Campitello,1,0,1,1,0,0,Col Rodella public parking,Retained the public lot. The permit area and reserved hotel garage are separate.
+3,shiga-kogen-mountain-resort,Yakebitaiyama · East,0,0,0,0,0,0,,The hotel plan shows indoor facilities. The day and guest parking boundaries are unresolved.
+3,ischgl-samnaun,Ischgl · Pardatschgrat,0,2,2,1,1,0,Florianparkplatz P3 | Florian garage entrance,Florian surface parking and the separate garage entrance have distinct features. The Parking Lounge has multiple ramps including a permit-only entry.
+3,val-di-fiemme-obereggen,Pampeago,0,2,2,2,0,0,Pampeago Parking 1 | Pampeago Parking 2,Parking 1 and 2 show vehicles on the mapped surfaces. Sections 3 and 4 need winter bay limits.
+4,alpe-cimbra,Lavarone · Bertoldi,0,4,4,4,0,0,P2 Cimone parking | P3 Tennis parking | P1 Triangolo parking west | P1 Triangolo parking east,"The public car parks at Cimone, Tennis and Triangolo have four distinct surface sections. Camper Moar is separate."
+4,deer-valley-resort,East Village,0,0,0,0,0,0,,The resort lists day parking and shuttles. The old lot crosses newer construction and the access road in imagery.
+4,palisades-tahoe,Everline,0,0,0,0,0,0,,"The resort accepts day self-parking and valet visitors. Trees obscure the split between parking, valet circulation and guest-only stalls."
+4,kronplatz,Olang,1,0,1,1,0,0,Olang gondola parking,The public directory point is in the existing Olang gondola lot. The southern surface is separate and has no confirmed visitor designation.
+4,zao-onsen-ski-resort,Nakamori,0,0,0,0,0,0,,"The station and Center Plaza advertise parking. The closest polygons include permit and customer spaces, and the plaza boundary is unclear."

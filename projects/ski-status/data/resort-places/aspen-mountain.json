@@ -1,0 +1,54 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "aspen-mountain-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627aspenmain-maplayeredfinalweb.pdf"
+  },
+  "sourceLabels": {
+    "aspen-mountain-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bonnie's",
+      "kind": "Dining",
+      "osm": "way/423510564",
+      "sheet": "aspen-mountain-0-p1",
+      "point": [
+        -106.8243838,
+        39.1617851
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8269906,39.1597639,-106.821777,39.1638063/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped building and aerials agree at the terrace side of the restaurant."
+      }
+    },
+    {
+      "name": "The Little Nell",
+      "kind": "Lodging",
+      "osm": "way/228725975",
+      "sheet": "aspen-mountain-0-p1",
+      "point": [
+        -106.817384,
+        39.1864193
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8208192,39.1843619,-106.8156038,39.1884044/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    }
+  ]
+}

@@ -1,0 +1,757 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.alpecermis.it/ticket/",
+    "parking0": "https://www.alpecermis.it/ticket/",
+    "large-1": "https://www.alpecermis.it/ticket/",
+    "large-2": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf",
+    "large-3": "https://eggental.com/it/info/parcheggio-a-valle-di-obereggen_2403",
+    "large-4": "https://www.latemar.it/en/contacts/",
+    "large-5": "https://www.latemar.it/predazzo/",
+    "large-6": "https://www.alpecermis.it/funivie-alpe-cermis/rifugi-in-quota/il-paion/",
+    "large-7": "https://obereggen.com/en/ropeways/winter/skihuts_restaurants",
+    "large-8": "https://www.latemar.it/pampeago/",
+    "large-9": "https://obereggen.com/en/ropeways/winter/rental-skidepot-skiservice",
+    "large-pair-19-1": "https://www.latemar.it/en/skibus-and-shuttlebus/",
+    "large-pair-19-2": "https://www.sporthotelpampeago.it/en/",
+    "large-pair-19-3": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf",
+    "large-pair-19-4": "https://www.latemar.it/en/ski-rental/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory",
+    "large-1": "Visitor guide",
+    "large-2": "2026/27 map",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-pair-19-1": "Visitor guide",
+    "large-pair-19-2": "Visitor guide",
+    "large-pair-19-3": "2026/27 map",
+    "large-pair-19-4": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Alpe Cermis Fondovalle gondola",
+      "kind": "Access",
+      "osm": "way/58780468",
+      "sheet": "lodges0",
+      "point": [
+        11.4715753,
+        46.2831699
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/92963/139425",
+        "observation": "The clear mosaic matches the three-wing valley station at the gondola endpoint."
+      },
+      "sector": "Fondovalle",
+      "services": [
+        "Fondovalle ticket office"
+      ],
+      "tenantSheets": {
+        "Fondovalle ticket office": "large-1"
+      }
+    },
+    {
+      "name": "Alpe Cermis Fondovalle car park",
+      "kind": "Parking",
+      "osm": "way/1190587754",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.4714774,
+          46.284857
+        ],
+        [
+          11.4703513,
+          46.2849278
+        ],
+        [
+          11.4697829,
+          46.2849505
+        ],
+        [
+          11.4691753,
+          46.2849202
+        ],
+        [
+          11.4687663,
+          46.2848708
+        ],
+        [
+          11.4686885,
+          46.2847818
+        ],
+        [
+          11.4686832,
+          46.284628
+        ],
+        [
+          11.4687977,
+          46.2845671
+        ],
+        [
+          11.4696005,
+          46.2846391
+        ],
+        [
+          11.4697674,
+          46.2846003
+        ],
+        [
+          11.4706144,
+          46.2845594
+        ],
+        [
+          11.4714244,
+          46.2844945
+        ],
+        [
+          11.4714774,
+          46.284857
+        ]
+      ],
+      "point": [
+        11.4700721,
+        46.2847225
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.4700721,46.2847225&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The parking outline follows the narrow strip parallel to the road."
+      },
+      "sector": "Fondovalle"
+    },
+    {
+      "name": "Cavalese gondola",
+      "kind": "Access",
+      "osm": "way/58779165",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.46493,
+        46.2852153
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.46493,46.2852153&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The town terminal and ticket counter are uphill from Fondovalle."
+      },
+      "sector": "Cavalese",
+      "services": [
+        "Cavalese ticket office"
+      ],
+      "tenantSheets": {
+        "Cavalese ticket office": "large-1"
+      }
+    },
+    {
+      "name": "Cavalese gondola parking",
+      "kind": "Parking",
+      "osm": "way/25163770",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.4648173,
+        46.2856884
+      ],
+      "precision": "lot",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.4648173,46.2856884&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The parking apron is on the town side of the terminal."
+      },
+      "outline": [
+        [
+          11.4642765,
+          46.2860119
+        ],
+        [
+          11.4643751,
+          46.2860077
+        ],
+        [
+          11.4646696,
+          46.285972
+        ],
+        [
+          11.4648198,
+          46.285994
+        ],
+        [
+          11.4648638,
+          46.2859363
+        ],
+        [
+          11.4650733,
+          46.2860056
+        ],
+        [
+          11.4652949,
+          46.2860328
+        ],
+        [
+          11.4653905,
+          46.2860234
+        ],
+        [
+          11.4654391,
+          46.2858891
+        ],
+        [
+          11.4655264,
+          46.2855959
+        ],
+        [
+          11.4655202,
+          46.2855417
+        ],
+        [
+          11.4654892,
+          46.2855
+        ],
+        [
+          11.4653711,
+          46.2854504
+        ],
+        [
+          11.4650377,
+          46.285412
+        ],
+        [
+          11.464751,
+          46.2853439
+        ],
+        [
+          11.4646547,
+          46.2853731
+        ],
+        [
+          11.464419,
+          46.2855527
+        ],
+        [
+          11.4641723,
+          46.2855777
+        ],
+        [
+          11.4640363,
+          46.2859897
+        ],
+        [
+          11.4642765,
+          46.2860119
+        ]
+      ],
+      "sector": "Cavalese"
+    },
+    {
+      "name": "Oberholz chairlift",
+      "kind": "Access",
+      "osm": "way/292600469",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5270548,
+        46.3834186
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5270548,46.3834186&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station sits beside the curved base building."
+      },
+      "sector": "Obereggen"
+    },
+    {
+      "name": "Ochsenweide gondola",
+      "kind": "Access",
+      "osm": "way/292600471",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5249733,
+        46.3828564
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5249733,46.3828564&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The valley terminal is just across the road from the main parking area."
+      },
+      "sector": "Obereggen"
+    },
+    {
+      "name": "Obereggen valley parking",
+      "kind": "Parking",
+      "osm": "way/40446714",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5249174,
+        46.383437
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5249174,46.383437&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped lot follows the curve opposite the Ochsenweide terminal."
+      },
+      "outline": [
+        [
+          11.5254244,
+          46.3836597
+        ],
+        [
+          11.525432,
+          46.3835186
+        ],
+        [
+          11.5255768,
+          46.3834724
+        ],
+        [
+          11.5255658,
+          46.3834261
+        ],
+        [
+          11.5257918,
+          46.3834213
+        ],
+        [
+          11.5257875,
+          46.3833758
+        ],
+        [
+          11.5257039,
+          46.3833208
+        ],
+        [
+          11.5255833,
+          46.3832782
+        ],
+        [
+          11.5254813,
+          46.3832482
+        ],
+        [
+          11.5253763,
+          46.3832298
+        ],
+        [
+          11.5252547,
+          46.3832142
+        ],
+        [
+          11.5250394,
+          46.383229
+        ],
+        [
+          11.5249458,
+          46.3832529
+        ],
+        [
+          11.5244364,
+          46.383399
+        ],
+        [
+          11.5242665,
+          46.383437
+        ],
+        [
+          11.5242912,
+          46.3834738
+        ],
+        [
+          11.524312,
+          46.3835283
+        ],
+        [
+          11.5243238,
+          46.3836576
+        ],
+        [
+          11.5245796,
+          46.3835991
+        ],
+        [
+          11.5247167,
+          46.3835777
+        ],
+        [
+          11.5248164,
+          46.383575
+        ],
+        [
+          11.5249686,
+          46.3835867
+        ],
+        [
+          11.5252942,
+          46.38365
+        ],
+        [
+          11.5254244,
+          46.3836597
+        ]
+      ],
+      "sector": "Obereggen"
+    },
+    {
+      "name": "Stalimen–Gardonè gondola",
+      "kind": "Access",
+      "osm": "node/282715923",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6020491,
+        46.3277214
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6020491,46.3277214&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lift leaves from the south end of the complex."
+      },
+      "sector": "Predazzo · Stalimen"
+    },
+    {
+      "name": "Latemar Predazzo ski pass office",
+      "kind": "Services",
+      "osm": "node/13097656289",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6019108,
+        46.3280897
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6019108,46.3280897&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The ticket point is on the parking side of the terminal."
+      },
+      "sector": "Predazzo · Stalimen"
+    },
+    {
+      "name": "Stalimen parking",
+      "kind": "Parking",
+      "osm": "way/663151874",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6022867,
+        46.3283882
+      ],
+      "precision": "lot",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6022867,46.3283882&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This section adjoins the ticket office and the gondola."
+      },
+      "outline": [
+        [
+          11.6021292,
+          46.3288742
+        ],
+        [
+          11.6023557,
+          46.3288338
+        ],
+        [
+          11.6025521,
+          46.328642
+        ],
+        [
+          11.6025451,
+          46.3285357
+        ],
+        [
+          11.6024874,
+          46.3285297
+        ],
+        [
+          11.6024239,
+          46.3279021
+        ],
+        [
+          11.6022242,
+          46.3280136
+        ],
+        [
+          11.6021279,
+          46.3281131
+        ],
+        [
+          11.6019929,
+          46.328279
+        ],
+        [
+          11.6021333,
+          46.3284218
+        ],
+        [
+          11.6020956,
+          46.3284893
+        ],
+        [
+          11.6020443,
+          46.3286163
+        ],
+        [
+          11.6021292,
+          46.3288742
+        ]
+      ],
+      "sector": "Predazzo · Stalimen"
+    },
+    {
+      "name": "Monte Agnello chairlift",
+      "kind": "Access",
+      "osm": "node/325140257",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5410551,
+        46.3419112
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5410551,46.3419112&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The loading station faces the slope across from the ticket office."
+      },
+      "sector": "Pampeago"
+    },
+    {
+      "name": "Pampeago ski pass office",
+      "kind": "Services",
+      "osm": "node/6397206521",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5405746,
+        46.342235
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5405746,46.342235&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The ticket counter is in the complex above the parking rows."
+      },
+      "sector": "Pampeago"
+    },
+    {
+      "name": "Rifugio Paion del Cermis",
+      "kind": "Dining",
+      "osm": "way/335980497",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.5039473,
+        46.2421693
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5039473,46.2421693&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hut sits beside the upper lift area."
+      },
+      "sector": "Cermis"
+    },
+    {
+      "name": "Oberholz Hut",
+      "kind": "Dining",
+      "osm": "node/13009445957",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5425777,
+        46.3716402
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5425777,46.3716402&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant building sits next to the upper lift station."
+      },
+      "sector": "Latemar"
+    },
+    {
+      "name": "Pampeago Parking 1",
+      "kind": "Parking",
+      "osm": "way/230751468",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5405751,
+        46.3416616
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-19-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5405751,46.3416616&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped parking section nearest the lift contains several rows of cars and is separate from the access road."
+      },
+      "outline": [
+        [
+          11.5401543,
+          46.341702
+        ],
+        [
+          11.5406552,
+          46.3419497
+        ],
+        [
+          11.540996,
+          46.3416212
+        ],
+        [
+          11.5404951,
+          46.3413735
+        ],
+        [
+          11.5401543,
+          46.341702
+        ]
+      ],
+      "sector": "Pampeago"
+    },
+    {
+      "name": "Pampeago Parking 2",
+      "kind": "Parking",
+      "osm": "way/230751469",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.539968,
+        46.3414423
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-19-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.539968,46.3414423&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The second named lot west of the first has visible parked vehicles along the uphill edge."
+      },
+      "outline": [
+        [
+          11.5396098,
+          46.3414634
+        ],
+        [
+          11.5401231,
+          46.3416662
+        ],
+        [
+          11.5403262,
+          46.3414211
+        ],
+        [
+          11.539813,
+          46.3412183
+        ],
+        [
+          11.5396098,
+          46.3414634
+        ]
+      ],
+      "sector": "Pampeago"
+    },
+    {
+      "name": "Sport Hotel Pampeago",
+      "kind": "Lodging",
+      "osm": "way/203462704",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5396427,
+        46.3419422
+      ],
+      "precision": "building",
+      "sheet": "large-pair-19-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5396427,46.3419422&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is on the opposite side of the approach from the car parks. Guest services use its footprint."
+      },
+      "sector": "Pampeago",
+      "services": [
+        "Sport Hotel Pampeago ski storage",
+        "Sport Hotel Pampeago indoor pool",
+        "Sport Hotel Pampeago sauna"
+      ],
+      "tenantSheets": {
+        "Sport Hotel Pampeago ski storage": "large-pair-19-2",
+        "Sport Hotel Pampeago indoor pool": "large-pair-19-2",
+        "Sport Hotel Pampeago sauna": "large-pair-19-2"
+      }
+    },
+    {
+      "name": "Latemar lower station",
+      "kind": "Access",
+      "osm": "node/325138727",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5408574,
+        46.3423766
+      ],
+      "precision": "point",
+      "sheet": "large-pair-19-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5408574,46.3423766&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This station north of the ticket office matches the lower end of the Latemar lift."
+      },
+      "sector": "Pampeago"
+    }
+  ]
+}

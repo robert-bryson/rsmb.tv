@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "sasquatch-mountain-resort-0-p1": "https://sasquatchmountain.ca/newsite/wp-content/uploads/2025/05/Trail-Map.pdf"
+  },
+  "sourceLabels": {
+    "sasquatch-mountain-resort-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/958334454",
+      "sheet": "sasquatch-mountain-resort-0-p1",
+      "point": [
+        -121.936307,
+        49.380101
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.936307,49.380101&level=17"
+      }
+    }
+  ]
+}

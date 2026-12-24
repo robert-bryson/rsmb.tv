@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Nayoro Onsen Sunpillar",
+      "kind": "Services",
+      "osm": "way/564237694",
+      "sheet": "lodges0",
+      "point": [
+        142.515101,
+        44.401765
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/44.401765/142.515101/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

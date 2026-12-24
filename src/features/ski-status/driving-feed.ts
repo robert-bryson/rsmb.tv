@@ -44,13 +44,17 @@ async function snapshot<T extends DrivingReports | DrivingCameras>(
     return { file, data };
 }
 
+export async function loadDrivingManifest(signal: AbortSignal) {
+    return drivingManifestSchema.parse(decodeConditionsJson(await readFile('manifest.json', signal, drivingManifestLimit)));
+}
+
 export async function loadDrivingFeed(previous: DrivingFeed, requested: readonly DrivingProvider[], signal: AbortSignal): Promise<DrivingFeed> {
     signal.throwIfAborted();
-    const manifest = drivingManifestSchema.parse(decodeConditionsJson(await readFile('manifest.json', signal, drivingManifestLimit)));
+    const manifest = await loadDrivingManifest(signal);
     const published = Date.parse(manifest.updatedAt);
     const previousTime = previous.manifest && Date.parse(previous.manifest.updatedAt);
     if (previousTime !== undefined && (published < previousTime || (published === previousTime
-        && JSON.stringify(manifest.providers) !== JSON.stringify(previous.manifest?.providers)))) throw Error('Road feed publication is older than expected');
+        && JSON.stringify(manifest) !== JSON.stringify(previous.manifest)))) throw Error('Road feed publication is older than expected');
     const results = await Promise.all(requested.map(async provider => {
         const info = manifest.providers[provider];
         const before = previous.providers[provider];

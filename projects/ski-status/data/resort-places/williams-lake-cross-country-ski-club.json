@@ -1,0 +1,33 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://wlnordic.ca/about"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bull Mountain Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/910646540",
+      "sheet": "lodges0",
+      "point": [
+        -122.131529,
+        52.241212
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/43152/21069",
+        "observation": "The alternate view resolves the light rectangular lodge roof at the junction of the access road and trail clearing.",
+        "support": "https://wlnordic.ca/about"
+      }
+    }
+  ]
+}

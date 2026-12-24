@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { articlePath, SITE_URL } from '../src/utils/siteMetadata.ts';
 import {
     filterPublishedPosts,
     formatIsoDate,
@@ -19,7 +20,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.join(__dirname, '..');
 const POSTS_PATH = path.join(REPO_ROOT, 'src/content/posts.json');
 const OUTPUT_PATH = path.join(REPO_ROOT, 'public/sitemap.xml');
-const SITE_URL = 'https://rsmb.tv';
 const PAGE_METADATA_SOURCES = ['src/content/sitePages.json', 'src/content/projects.ts'];
 
 // Static routes with their priorities
@@ -85,7 +85,7 @@ export function buildSitemapXml(posts, {
 
     const postUrls = filterPublishedPosts(posts).map(
         (post) => `  <url>
-    <loc>${SITE_URL}/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}</loc>
+    <loc>${SITE_URL}${articlePath(post)}</loc>
     <lastmod>${post.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

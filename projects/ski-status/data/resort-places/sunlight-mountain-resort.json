@@ -1,0 +1,58 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "sunlight-mountain-resort-0-p1": "https://sunlightmtn.com/wp-content/uploads/2025/10/sunlight_trailmap_24-25_v2-min-scaled.jpg",
+    "parking0": "https://sunlightmtn.com/explore/parking-shuttles/"
+  },
+  "sourceLabels": {
+    "sunlight-mountain-resort-0-p1": "2024/25 map · p. 1",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Sunlight main lodge",
+      "kind": "Lodges",
+      "note": "The resort boundary covers multiple buildings. This point is on the lodge roof.",
+      "precision": "site",
+      "point": [
+        -107.33883,
+        39.39985
+      ],
+      "osm": "way/930759680",
+      "sheet": "sunlight-mountain-resort-0-p1",
+      "services": [
+        "Ticket office",
+        "Guest services"
+      ],
+      "food": [
+        "Base lodge dining"
+      ]
+    },
+    {
+      "name": "Base lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -107.337557,
+        39.3998455
+      ],
+      "sheet": "parking0",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces.",
+        "source": "https://sunlightmtn.com/explore/parking-shuttles/"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3414457,39.3978288,-107.3362143,39.4018712/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2023-09-24"
+  },
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

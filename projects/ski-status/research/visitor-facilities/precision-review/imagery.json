@@ -1,0 +1,144 @@
+{
+  "checkedOn": "2026-12-18",
+  "photos": {
+    "snowbird-333-2018-09-09": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6617468,40.5671885,-111.6564252,40.5712309/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20180909_20181209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2018-09-09",
+      "resolutionM": 0.6,
+      "sha256": "7d443ee98e4b6ec43f50ac04605c20d0e4c6895bc47140f0817236991cd593d6"
+    },
+    "lost-trail-442-2025-08-30": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9548326,45.6899578,-113.9490454,45.6940002/900x900.jpg?collection=naip&item=id_m_4511317_nw_12_030_20250830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-30",
+      "resolutionM": 0.3,
+      "sha256": "b8b6cdad2f472b9a110a602ff4c4f99a2b1015fab8471b0fddafe61bfc960f44"
+    },
+    "purgatory-resort-466-2019-09-13": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8168821,37.6283082,-107.8117779,37.6323506/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_060_20190913_20191120&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2019-09-13",
+      "resolutionM": 0.6,
+      "sha256": "717c86bccfd3a35dd2e88636c87098876993f18519a4b78ae40d99bf24af8e61"
+    },
+    "homewood-mountain-resort-550-2020-07-24": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20200724&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2020-07-24",
+      "resolutionM": 0.6,
+      "sha256": "988aeab581333aa5ddc87c1bcb7395a152c35e951610f8250a7f2f005cf88bde"
+    },
+    "lutsen-mountains-619-2021-07-03": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20210703&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-07-03",
+      "resolutionM": 0.6,
+      "sha256": "d9ac694710154937af139256b3ea09ff2608a9b211dbac7b5678798e0cd23cd2"
+    },
+    "boyne-mountain-848-2022-08-12": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9396194,45.1591864,-84.9338864,45.1632288/900x900.jpg?collection=naip&item=mi_m_4508449_sw_16_060_20220812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-08-12",
+      "resolutionM": 0.6,
+      "sha256": "f7236fb934c288842047e0fd42bdcc49d5b0671168e9d925d3e114bab56c157f"
+    },
+    "boyne-mountain-848-2020-08-07": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9396194,45.1591864,-84.9338864,45.1632288/900x900.jpg?collection=naip&item=mi_m_4508449_sw_16_060_20200807&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2020-08-07",
+      "resolutionM": 0.6,
+      "sha256": "8616d58e4471fdb77579412346ad0ca549100cf47ff43ae133d5430d2ff95fa0"
+    },
+    "boyne-mountain-848-2018-09-08": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9396194,45.1591864,-84.9338864,45.1632288/900x900.jpg?collection=naip&item=mi_m_4508449_sw_16_060_20180908_20181211&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2018-09-08",
+      "resolutionM": 0.6,
+      "sha256": "ca05bf04a92ae14e90cf4ce38a3281c5860b6712b016d3d1177b8f26bcb4e80c"
+    },
+    "big-powderhorn-1000-2020-08-01": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0855915,46.5057586,-90.0797181,46.509801/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20200801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2020-08-01",
+      "resolutionM": 0.6,
+      "sha256": "ae66e67469d4984a51f279bd6fe5905fb2d886b284701e77c05cd85a5c1353b2"
+    },
+    "big-powderhorn-1000-2018-07-23": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0855915,46.5057586,-90.0797181,46.509801/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20180723_20181211&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2018-07-23",
+      "resolutionM": 0.6,
+      "sha256": "cf1198bf5d68021fa0b5dd01ed2bf8e7dbc02d3c1f6af5ff1fdc77c14e8dcf1a"
+    },
+    "bear-valley-adventure-company-1205-2020-07-30": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20200730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2020-07-30",
+      "resolutionM": 0.6,
+      "sha256": "ac790340def13d60434397f6cda9195df5e4dc5d9656eece8b00a8300d2d5c86"
+    },
+    "bear-valley-adventure-company-1205-2018-08-20": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20180820_20190209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2018-08-20",
+      "resolutionM": 0.6,
+      "sha256": "bc805df9a88005d8cdd02488b71ab059898983873bfb54f88d4347fc25096507"
+    },
+    "bear-valley-adventure-company-1205-2014-06-20": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_1_20140620_20141113&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2014-06-20",
+      "resolutionM": 1.0,
+      "sha256": "4cb53dc9cdefacd838b7bc623f21c333241be621e78809464435c9bc1dcb8523"
+    },
+    "bear-valley-adventure-company-1206-2020-07-30": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20200730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2020-07-30",
+      "resolutionM": 0.6,
+      "sha256": "46999117f25817d9d9950d96f4b0d6ce1ae1691bd836cf17a4dae002a2f29ecd"
+    },
+    "bear-valley-adventure-company-1206-2018-08-20": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20180820_20190209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2018-08-20",
+      "resolutionM": 0.6,
+      "sha256": "5417e4f671e58135936d3f500de78f46fb14bdf5b595de4be8a1d4cd2d8a7d8f"
+    },
+    "bear-valley-adventure-company-1206-2014-06-20": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_1_20140620_20141113&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2014-06-20",
+      "resolutionM": 1.0,
+      "sha256": "00cf9fef4a9a0abbc785c834387dc2b0a52452db1db761785d4a85b7d775ab79"
+    }
+  },
+  "plans": {
+    "niseko": {
+      "file": "moxy.pdf",
+      "sha256": "6f55a7174c0037693ad4e0ee4e718351495fa297082bca6f324cd68c2448b4f4",
+      "url": "https://www.niseko-village.com/ja/wp-content/uploads/2026/11/Winte-Guide.pdf"
+    },
+    "purgatory": {
+      "file": "pg.pdf",
+      "sha256": "608982a8ae80b56641fcad46c0c6c8d220c170d88e2b92ab8295009f8f8de855",
+      "url": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/Purgatory_Winter21-22_BaseAreaPlazaMap-1.pdf"
+    },
+    "busk": {
+      "file": "nel2.pdf",
+      "sha256": "297736f246fd43dc0d99342b49e66fc0b3bd4d2b91e28e108f837e8758e8e30d",
+      "url": "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf"
+    },
+    "clearwater": {
+      "file": "nel1.pdf",
+      "sha256": "cf30d503fbcff2719283805d461cc1c8ea569294944ea1dec4a3eec608f90118",
+      "url": "https://api.nordic-pulse.com/static/uploads/1793021083247-57517.pdf"
+    },
+    "stoten": {
+      "file": "s1.pdf",
+      "sha256": "91e571635eb3b8af5d188d53e40006d083dfd5567bea0d887c4f8c7f3a06f6b3",
+      "url": "https://www.stoten.se/wp-content/uploads/2025/07/stoten_ski_lodge_soltorget.pdf"
+    }
+  }
+}

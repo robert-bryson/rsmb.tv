@@ -1,0 +1,227 @@
+{
+  "white0": {
+    "area": "big-white-ski-resort",
+    "coverage": "Alpine trails, chairs, lodges and parking",
+    "edition": "2026/27",
+    "source": "https://www.bigwhite.com/explore/mountain-info/maps",
+    "assetUrl": "https://www.bigwhite.com/sites/default/files/inline-files/BWSR-Alpine-Trail-Map-2026-27-WEB.pdf",
+    "sha256": "860e8748336d7f5736c501e8a0b7026c261a0df6071492eeb3da243fac1c35a3",
+    "file": "trail-maps/big-white-ski-resort/2026-27/BWSR-Alpine-Trail-Map-2026-27-WEB.pdf"
+  },
+  "white1": {
+    "area": "big-white-ski-resort",
+    "coverage": "Nordic, fat-bike and wilderness routes",
+    "edition": "2025/26",
+    "source": "https://www.bigwhite.com/explore/mountain-info/maps",
+    "assetUrl": "https://www.bigwhite.com/sites/default/files/inline-files/Nordic-Trail-Map-2025-26-WEB.pdf",
+    "sha256": "67dea90ca4b517c46cd396336b03213f91aeaaccf2613801a2c52bfb1416b5d4",
+    "file": "trail-maps/big-white-ski-resort/2025-26/Nordic-Trail-Map-2025-26-WEB.pdf"
+  },
+  "white2": {
+    "area": "big-white-ski-resort",
+    "coverage": "Village, day lodges, walking routes, shuttle stops and parking",
+    "edition": "2026/27",
+    "source": "https://www.bigwhite.com/explore/mountain-info/maps",
+    "assetUrl": "https://www.bigwhite.com/sites/default/files/inline-files/Village-Map-2026-27-Accommodation.pdf",
+    "sha256": "a569926a842b4637c8d32818cd33f77b218da7901ee54202006756c095e750c9",
+    "file": "trail-maps/big-white-ski-resort/2026-27/Village-Map-2026-27-Accommodation.pdf"
+  },
+  "white3": {
+    "area": "big-white-ski-resort",
+    "coverage": "Village dining, shops and services directory",
+    "edition": "2026/27",
+    "source": "https://www.bigwhite.com/explore/mountain-info/maps",
+    "assetUrl": "https://www.bigwhite.com/sites/default/files/inline-files/Village-Map-2026-27-Stores-Restaurants.pdf",
+    "sha256": "44ec95e968f18441b63e6b0d33542c281407b794a9d5ce774ae8c34e0b506c51",
+    "file": "trail-maps/big-white-ski-resort/2026-27/Village-Map-2026-27-Stores-Restaurants.pdf"
+  },
+  "peaks0": {
+    "area": "sun-peaks-resort",
+    "coverage": "Alpine map, three mountains and West Bowl inset",
+    "edition": "2026/27",
+    "source": "https://www.sunpeaksresort.com/ski-ride/the-mountain/trail-maps-stats",
+    "assetUrl": "https://www.sunpeaksresort.com/sites/default/files/2026-10/SPR-Alpine-Map-2026-27-Web.pdf",
+    "sha256": "17813076427a3bd2ab90720d7447a96cea2ff15fa73c52296ddd76ea0fa8258f",
+    "file": "trail-maps/sun-peaks-resort/2026-27/SPR-Alpine-Map-2026-27-Web.pdf"
+  },
+  "peaks1": {
+    "area": "sun-peaks-resort",
+    "coverage": "Nordic network, adventure routes and services",
+    "edition": "2026/27",
+    "source": "https://www.sunpeaksresort.com/ski-ride/the-mountain/trail-maps-stats",
+    "assetUrl": "https://www.sunpeaksresort.com/sites/default/files/2026-10/SPR-Nordic-Map-2026-27-Web.pdf",
+    "sha256": "0f631b3d5706f51d9576712d2e4dc82074aa7b868ae8ecf86bb61def807aec11",
+    "file": "trail-maps/sun-peaks-resort/2026-27/SPR-Nordic-Map-2026-27-Web.pdf"
+  },
+  "peaks2": {
+    "area": "sun-peaks-resort",
+    "coverage": "Winter village access, ski routes, winter parking and day lodge",
+    "edition": "2026/27",
+    "source": "https://www.sunpeaksresort.com/explore/getting-here-around/village-map",
+    "assetUrl": "https://www.sunpeaksresort.com/sites/default/files/2026-10/SPR-Village-Map-Winter-2026_27-Web.pdf",
+    "sha256": "56a7603afc899e249d311c8bf4a9382dd073c317af81bc4f42e10bce86d2fd90",
+    "file": "trail-maps/sun-peaks-resort/2026-27/SPR-Village-Map-Winter-2026_27-Web.pdf"
+  },
+  "bird0": {
+    "area": "snowbird",
+    "coverage": "Full Snowbird ski area including Mineral Basin",
+    "edition": "2026/27",
+    "source": "https://www.snowbird.com/the-mountain/maps/winter-trail-map/",
+    "assetUrl": "https://cms.snowbird.com/sites/default/files/2026-10/TrailMap_1920x2318_2627.jpg",
+    "sha256": "a6edf368d80f5d305acbc21737ad8e245977e472eb91997aafe20c25280e24b2",
+    "file": "trail-maps/snowbird/2026-27/TrailMap_1920x2318_2627.jpg"
+  },
+  "bird1": {
+    "area": "snowbird",
+    "coverage": "Snowbird village, lodges and services",
+    "edition": "undated",
+    "source": "https://www.snowbird.com/the-mountain/maps/winter-village-map/",
+    "assetUrl": "https://cms.snowbird.com/sites/default/files/2025-02/snowbird_winter_village_map_25.jpg",
+    "sha256": "f0d1986a39f879d82326b064d1653bb3005d7db08b83edfcbb5cbcf31ba5cc44",
+    "file": "trail-maps/snowbird/undated/snowbird_winter_village_map_25.jpg"
+  },
+  "bird2": {
+    "area": "snowbird",
+    "coverage": "Winter parking and numbered entrances",
+    "edition": "2026/27",
+    "source": "https://www.snowbird.com/the-mountain/parking/parking-overview/",
+    "assetUrl": "https://cms.snowbird.com/sites/default/files/2026-11/snowbird_parking_map_2026_2027.jpg",
+    "sha256": "ed9984155bf13ae56f3e543a96d4863b39fc3232df329cd1c07de48f2891c81b",
+    "file": "trail-maps/snowbird/2026-27/snowbird_parking_map_2026_2027.jpg"
+  },
+  "fire0": {
+    "area": "angel-fire-resort",
+    "coverage": "Downhill terrain and lifts including the new Angel Express",
+    "edition": "2026/27",
+    "source": "https://www.angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/mountain-stats/trail-map/",
+    "assetUrl": "https://www.angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg",
+    "sha256": "dee4bf567d60b7d32cb7939be9616832484b29af170a8dbb659e236337551984",
+    "file": "trail-maps/angel-fire-resort/2026-27/AFR_mapART_w2627_102826_legend-A60webv3.jpg"
+  },
+  "fire1": {
+    "area": "angel-fire-resort",
+    "coverage": "Base access, winter services and skier facilities",
+    "edition": "2026/27",
+    "source": "https://www.angelfireresort.com/mountain-stats/",
+    "assetUrl": "https://www.angelfireresort.com/wp-content/uploads/2026/11/WTR_Base-Area-Map_26-27.jpg",
+    "sha256": "862345cfe37f30f24778dbbdb4ea86cfa90349d54188f9663c0547de74345f19",
+    "file": "trail-maps/angel-fire-resort/2026-27/WTR_Base-Area-Map_26-27.jpg"
+  },
+  "baker0": {
+    "area": "mt-baker-ski-area",
+    "coverage": "Two public bases, Chair 8, Raven Hut and complete downhill terrain",
+    "edition": "2026/27",
+    "source": "https://www.mtbaker.us/the-mountain/trail-map/",
+    "assetUrl": "https://www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf",
+    "sha256": "d256ae7ee3e59d30b006378f287935da719c4d0652db2e2e6c03e4e3af6567ea",
+    "file": "trail-maps/mt-baker-ski-area/2026-27/Baker_Map_2026-27.pdf"
+  },
+  "cortina0": {
+    "area": "cortina-d-ampezzo",
+    "coverage": "Cortina and surrounding sectors, numbered lifts and ski routes",
+    "edition": "2026/27",
+    "source": "https://www.dolomitisuperski.com/en/live-info/ski-map",
+    "assetUrl": "https://www.dolomitisuperski.com/dam/jcr%3Ab588ab66-e995-4fc6-8c8f-541aad80eb23/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf",
+    "sha256": "f28edbae4f33ae4c979260a26a3768432b8f1cde1509a861b0f679695b76bc7c",
+    "file": "trail-maps/cortina-d-ampezzo/2026-27/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  "cortina1": {
+    "area": "cortina-d-ampezzo",
+    "coverage": "Local ski areas, buses and mountain hut directory",
+    "edition": "undated",
+    "source": "https://skipasscortina.com/",
+    "assetUrl": "https://skipasscortina.com/Doc/Pdf/Cortina_Skimap_web.pdf",
+    "sha256": "7427708c0c0fe8e3dd041ca1e760407a136ff83d045cb9fdc80f528d11f57ae7",
+    "file": "trail-maps/cortina-d-ampezzo/undated/Cortina_Skimap_web.pdf"
+  },
+  "gardena0": {
+    "area": "val-gardena-alpe-di-siusi",
+    "coverage": "2026/27 ski panorama of Val Gardena, Alpe di Siusi and the neighboring Sellaronda connections",
+    "edition": "2026/27",
+    "source": "https://www.dolomitisuperski.com/en/live-info/ski-map",
+    "assetUrl": "https://www.dolomitisuperski.com/dam/jcr%3Ab8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "sha256": "50d80c5931a11a17787474848f72085396f34ea60e528c63d1f967b8b2532759",
+    "file": "trail-maps/val-gardena-alpe-di-siusi/2026-27/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  "nelson0": {
+    "area": "nelson-nordic-ski-club",
+    "coverage": "Full Nordic trail network, grades, distance tables, huts and public entrances",
+    "edition": "2026/27",
+    "source": "https://nelsonnordicski.ca/trails-facilities",
+    "assetUrl": "https://api.nordic-pulse.com/static/uploads/2026-10-26T13-22-34-285_Overview_-_digital.png",
+    "sha256": "52c7f2ccb68b70921288a2456c4a77a1388e8f6eca73f7f4902a153940a102f6",
+    "file": "trail-maps/nelson-nordic-ski-club/2026-27/Overview-digital.png"
+  },
+  "nelson1": {
+    "area": "nelson-nordic-ski-club",
+    "coverage": "Apex stadium, lit loop, terrain park and Cottonwood access",
+    "edition": "undated",
+    "source": "https://nelsonnordicski.ca/trails-facilities",
+    "assetUrl": "https://api.nordic-pulse.com/static/uploads/1793021098519-974803.pdf",
+    "sha256": "831b1c3f8fc2a3a83810bf3b54dc2c39e1efbfc7ed5c156a7685c3231290da80",
+    "file": "trail-maps/nelson-nordic-ski-club/undated/Apex-digital.pdf"
+  },
+  "nelson2": {
+    "area": "nelson-nordic-ski-club",
+    "coverage": "Busk trailhead, Camp Busk and Euphrates routes",
+    "edition": "undated",
+    "source": "https://nelsonnordicski.ca/trails-facilities",
+    "assetUrl": "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf",
+    "sha256": "297736f246fd43dc0d99342b49e66fc0b3bd4d2b91e28e108f837e8758e8e30d",
+    "file": "trail-maps/nelson-nordic-ski-club/undated/Busk-digital.pdf"
+  },
+  "nelson3": {
+    "area": "nelson-nordic-ski-club",
+    "coverage": "Clearwater climb, loops and warming hut",
+    "edition": "undated",
+    "source": "https://nelsonnordicski.ca/trails-facilities",
+    "assetUrl": "https://api.nordic-pulse.com/static/uploads/1793021083247-57517.pdf",
+    "sha256": "cf30d503fbcff2719283805d461cc1c8ea569294944ea1dec4a3eec608f90118",
+    "file": "trail-maps/nelson-nordic-ski-club/undated/Clearwater-digital.pdf"
+  },
+  "nelson4": {
+    "area": "nelson-nordic-ski-club",
+    "coverage": "Designated snowshoe route and shared access",
+    "edition": "undated",
+    "source": "https://nelsonnordicski.ca/trails-facilities",
+    "assetUrl": "https://api.nordic-pulse.com/static/uploads/1793021062894-807401.pdf",
+    "sha256": "c4368aabaedb45b1c0260a2f549316f3d4f0c352bd82d6e45541d214ccea8311",
+    "file": "trail-maps/nelson-nordic-ski-club/undated/Snowshoe-digital.pdf"
+  },
+  "fernie0": {
+    "area": "fernie-alpine-resort",
+    "coverage": "Alpine trails, five bowls, extreme-terrain and village insets",
+    "edition": "undated",
+    "source": "https://skifernie.com/discover-fernie/resort-map/",
+    "assetUrl": "https://skifernie.com/wp-content/uploads/2025/12/18311437874-far-Mapside-2026web.pdf",
+    "sha256": "89df54b4bf159ac4fc66ee8746f01bbee38ada71786521c91ac2ca43fb6d75ae",
+    "file": "trail-maps/fernie-alpine-resort/undated/18311437874-far-Mapside-2026web.pdf"
+  },
+  "fernie1": {
+    "area": "fernie-alpine-resort",
+    "coverage": "Base village, skier services, dining and drop-off areas",
+    "edition": "undated",
+    "source": "https://skifernie.com/discover-fernie/resort-map/",
+    "assetUrl": "https://skifernie.com/wp-content/uploads/2023/10/Fernie-Base-Area-Map_Working-File-22-01.jpg",
+    "sha256": "562d534733c03f64cdcb986130dffa1943ae66f29bbcad1f02f42b492f69757d",
+    "file": "trail-maps/fernie-alpine-resort/undated/Fernie-Base-Area-Map_Working-File-22-01.jpg"
+  },
+  "fernie2": {
+    "area": "fernie-alpine-resort",
+    "coverage": "Nordic, snowshoe and winter fat-bike trails",
+    "edition": "2024/25",
+    "source": "https://skifernie.com/discover-fernie/resort-map/",
+    "assetUrl": "https://skifernie.com/wp-content/uploads/2024/12/2024-25-Multi-Use-Trails-Map.pdf",
+    "sha256": "3aaefd2161521b9b4e0cbdf26f7de341cb6424841e6e8cf32716b4eb12837eba",
+    "file": "trail-maps/fernie-alpine-resort/2024-25/2024-25-Multi-Use-Trails-Map.pdf"
+  },
+  "fernie3": {
+    "area": "fernie-alpine-resort",
+    "coverage": "Operator GIS exhibit showing operational and ownership boundaries",
+    "edition": "undated",
+    "source": "https://skifernie.com/discover-fernie/resort-map/",
+    "assetUrl": "https://skifernie.com/wp-content/uploads/2021/06/FAR_Operational_Boundaries.pdf",
+    "sha256": "3d58814dbf611dc4c48af316e26e2927c5547a62778b7431a3c784c16375a650",
+    "file": "trail-maps/fernie-alpine-resort/undated/FAR_Operational_Boundaries.pdf"
+  }
+}

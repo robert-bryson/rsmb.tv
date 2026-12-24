@@ -1,0 +1,244 @@
+[
+  {
+    "area": "the-remarkables",
+    "name": "Ice Bar",
+    "feature": "node/11118425345",
+    "origin": [
+      168.8216578,
+      -45.0616996
+    ],
+    "point": [
+      168.8216578,
+      -45.0616996
+    ],
+    "scope": "seasonal counter",
+    "outcome": "deferred",
+    "note": "The seasonal counter sits on a snow terrace off Curvey Basin. The photo shows the chairlift beside it, but the cabins can move within the site.",
+    "evidence": "A wide winter view shows a lift tower, the serving cabin and seating. The January 2025 summer image shows supports on the flat. Neither fixes the counter on the snow relative to those supports.",
+    "nextCheck": "Check a winter orthophoto showing the cabin in place or a surveyed waypoint from the operator.",
+    "references": [
+      {
+        "url": "https://lochlanspence.github.io/interactive-ski-map/",
+        "file": "rinteractive.html",
+        "kind": "reference",
+        "sha256": "bb64fd9ed79efb13dd9cc9ce1341a597f7ee1e2d537f79b5baea222a570345d0",
+        "format": "html"
+      },
+      {
+        "url": "https://lochlanspence.github.io/interactive-ski-map/static/media/ice-bar-wide-shot.3c1ede1bce5731cceb72.jpeg",
+        "file": "ri7-5.jpg",
+        "kind": "photo",
+        "sha256": "ebd07d2cec25cfba3012e6de5e5e16991355e91c2b00f7c1762bc839e666cefd",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://images.squarespace-cdn.com/content/v1/56677a4669492e8025100981/1629849240604-NBRUB839QIYSURWHK262/TheRemarkables_Ice_Bar.jpeg",
+        "file": "ri7-2.jpg",
+        "kind": "photo",
+        "sha256": "a15c005a34bf7e8c560d889cb015c06ed0b2d3731109cc28fed6867c225e8ef7",
+        "format": "webp"
+      },
+      {
+        "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/335815/508008",
+        "file": "wb82-2026.jpg",
+        "kind": "aerial",
+        "sha256": "7966c24fe7ada0c65e931239aeca815d07e044b6339ec0bb623a7c51f181607a",
+        "format": "jpeg",
+        "metadata": "info82z4.json",
+        "captured": "2025-01-15"
+      },
+      {
+        "url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r12/MapServer/4/query?geometry=168.8216578,-45.0616996&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&f=json",
+        "file": "info82z4.json",
+        "kind": "reference",
+        "sha256": "2fa80f0acc8deeb8487643cdb409765816e281d23b5b3153fbbb39cdb2280727",
+        "format": "json"
+      },
+      {
+        "url": "https://www.theremarkables.co.nz/mountain-info"
+      },
+      {
+        "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0018/29160/D.06A-DOC-Concession-No-96118-SKI-Remarkables-Ski-AreaRedacted.pdf#page=72"
+      }
+    ]
+  },
+  {
+    "area": "pebble-creek-ski-area",
+    "name": "Main base parking",
+    "feature": "",
+    "origin": [
+      -112.1600683,
+      42.7784751
+    ],
+    "point": [
+      -112.1600683,
+      42.7784751
+    ],
+    "scope": "parking row",
+    "outcome": "confirmed",
+    "note": "The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow.",
+    "evidence": "The event photo shows cars in the rows behind the lodge. The lodge, two rows and access road match the ski plan and 2025 aerial. October 2017 imagery shows early snow only. No parking perimeter or overflow rules inferred.",
+    "readings": [
+      {
+        "file": "new83.jpg",
+        "pixel": [
+          425,
+          512
+        ],
+        "point": [
+          -112.1602711,
+          42.7784751
+        ],
+        "mark": "West gravel edge"
+      },
+      {
+        "file": "new83.jpg",
+        "pixel": [
+          580,
+          512
+        ],
+        "point": [
+          -112.1599098,
+          42.7784751
+        ],
+        "mark": "East gravel edge"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://pebblecreekskiarea.com/the-mountain/things-to-know/",
+        "file": "pcpol.html",
+        "kind": "reference",
+        "sha256": "56d5c844b41137a0bf1d8ad1939bce57cbce81125163c5f250193c9897026af3",
+        "format": "html"
+      },
+      {
+        "url": "https://pebblecreekskiarea.com/media/fpafsw1t/dsc_7572-scaled.jpg",
+        "file": "pbi7-3.jpg",
+        "kind": "photo",
+        "sha256": "2ad15a52339ad13ff4dcfce3e934d8df356a4ee0ea0403aa3f92fb82f744beb4",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://bloximages.chicago2.vip.townnews.com/idahostatejournal.com/content/tncms/assets/v3/editorial/f/2f/f2fcb16e-9a65-4ce6-b20a-79ae2eeb0c36/695715482efac.image.png",
+        "file": "pbi7-0.jpg",
+        "kind": "photo",
+        "sha256": "2ae0399081801abfe2cea35832451efe1198b4c16acb207bd829dd5d70b3b567",
+        "format": "png"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1612616,42.7775992,-112.158875,42.779351/1024x1024.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "new83.jpg",
+        "kind": "aerial",
+        "sha256": "53fc4103a9343cc8d87f74992bda3b526085945ac1192674b8a66fc84caa803d",
+        "format": "jpeg",
+        "captured": "2025-07-28"
+      },
+      {
+        "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/239/18/96544/49399",
+        "file": "way83-2018-18.jpg",
+        "kind": "aerial",
+        "sha256": "e6148ee73416a6f15c0a927bd895b1708bfb895195088adbcc5415ddbc5bc3a4",
+        "format": "jpeg",
+        "metadata": "info83z5.json",
+        "captured": "2017-10-15"
+      },
+      {
+        "url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2018_r16/MapServer/5/query?geometry=-112.1600683,42.7784751&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&f=json",
+        "file": "info83z5.json",
+        "kind": "reference",
+        "sha256": "d69290813159eb4bec8cdfc6b69954ef4d60f2cf65c3530eeaf367ea2a5e6185",
+        "format": "json"
+      }
+    ]
+  },
+  {
+    "area": "powder-ridge",
+    "name": "Base parking",
+    "feature": "",
+    "origin": [
+      -94.3046679,
+      45.3426818
+    ],
+    "point": [
+      -94.3046679,
+      45.3426818
+    ],
+    "scope": "winter lot assignment",
+    "outcome": "deferred",
+    "note": "The pin is in the large lot east of the entrance drive. The ski map shows two more lots to the west. Follow signs for the main lot and overflow.",
+    "evidence": "The operator map and Minnesota imagery distinguish three parking areas. The tubing notice is dated 2016 and concerns event pickup. It cannot establish which lot the resort fills first today.",
+    "nextCheck": "Check a winter traffic sign at the entrance median or a current arrival diagram explicitly marking main and overflow.",
+    "readings": [
+      {
+        "file": "new177.jpg",
+        "pixel": [
+          407,
+          512
+        ],
+        "point": [
+          -94.305048,
+          45.3426818
+        ],
+        "mark": "West gravel edge"
+      },
+      {
+        "file": "new177.jpg",
+        "pixel": [
+          666,
+          512
+        ],
+        "point": [
+          -94.3041105,
+          45.3426818
+        ],
+        "mark": "East gravel edge"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://powderridge.com/ski-ride/trail-map/",
+        "file": "prtrail.html",
+        "kind": "reference",
+        "sha256": "b159a62cd0405521f65e273b4e9494516fbdaec0ff3536d453ca4e29dd1bab14",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/wp-content/uploads/2023/09/Powder-Ridge-Trail-Map.jpg",
+        "file": "prplan.jpg",
+        "kind": "plan",
+        "sha256": "b9d60bdc483678b1aea7a9fb68e106a53a033207fda1ce3ce64bf7b01c8660e9",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://powderridge.com/directions-to-powder-ridge/",
+        "file": "prdir.html",
+        "kind": "reference",
+        "sha256": "7e68cb9739ce07c63b2e0d4101fab257555c3db489c38cd31dbd0bcd5a526739",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/cosmic-tubing-participants-for-this-friday-jan-22nd/",
+        "file": "prtube.html",
+        "kind": "reference",
+        "sha256": "9ecd7530d50867de7a1ceffeb4fdf786d63ea675029203e7b1464bde8303b1f7",
+        "format": "html"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3065211,45.3413792,-94.3028147,45.3439844/1024x1024.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "new177.jpg",
+        "kind": "aerial",
+        "sha256": "1fa9e52ff3ccda5596d1a1bc3a070c0fa8686ec9ecec8666c68e359d93155be6",
+        "format": "jpeg",
+        "captured": "2025-09-26"
+      },
+      {
+        "url": "https://imageserver.gisdata.mn.gov/cgi-bin/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=nw14&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-94.3061696,45.3416263,-94.3031662,45.3437373",
+        "file": "mnnw14.jpg",
+        "kind": "aerial",
+        "sha256": "6c145ccf22a5e0ce2ff8a95f5e85b87786c01e11e03703ba5a399012a60cda8d",
+        "format": "jpeg"
+      }
+    ]
+  }
+]

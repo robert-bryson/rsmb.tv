@@ -1,0 +1,36 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "manning-park-xc-0-p2": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf#page=2"
+  },
+  "sourceLabels": {
+    "manning-park-xc-0-p2": "2020/21 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Nordic Centre",
+      "kind": "Lodges",
+      "osm": "way/270636128",
+      "sheet": "manning-park-xc-0-p2",
+      "point": [
+        -120.787472,
+        49.063134
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.787472,49.063134&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines cover the narrow building beside the access road."
+      }
+    }
+  ]
+}

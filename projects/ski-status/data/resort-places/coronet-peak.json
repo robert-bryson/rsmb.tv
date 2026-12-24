@@ -1,0 +1,510 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "coronet-peak-1-p1": "https://www.coronetpeak.co.nz/_cf/h/cdn.prod.website-files.com/69d83bba1fb7149e2578fd8b/6a222afc1f5c118ec5323f6d_cp-base-area-map.pdf",
+    "parking0": "https://www.coronetpeak.co.nz/getting-here-guide"
+  },
+  "sourceLabels": {
+    "coronet-peak-1-p1": "Undated map · p. 1",
+    "parking0": "2026 directory"
+  },
+  "places": [
+    {
+      "name": "Coronet Peak Base Building",
+      "kind": "Lodges",
+      "osm": "way/537531889",
+      "sheet": "coronet-peak-1-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        168.736466,
+        -44.927045
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.736466,-44.927045&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The district orthophoto and base building outline agree on this corner beside the terrace."
+      }
+    },
+    {
+      "name": "Carpark 1",
+      "kind": "Parking",
+      "osm": "way/297323777",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7342548,
+          -44.9274897
+        ],
+        [
+          168.7349841,
+          -44.9275461
+        ],
+        [
+          168.7350218,
+          -44.927416
+        ],
+        [
+          168.7347739,
+          -44.9273693
+        ],
+        [
+          168.7346891,
+          -44.9271988
+        ],
+        [
+          168.7346144,
+          -44.9271062
+        ],
+        [
+          168.7340773,
+          -44.9269541
+        ],
+        [
+          168.7339559,
+          -44.9269475
+        ],
+        [
+          168.7337691,
+          -44.9269541
+        ],
+        [
+          168.7339699,
+          -44.9270731
+        ],
+        [
+          168.7341287,
+          -44.9271227
+        ],
+        [
+          168.7342548,
+          -44.9274897
+        ]
+      ],
+      "point": [
+        168.7344422,
+        -44.9272468
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7344422,-44.9272468&level=17"
+      }
+    },
+    {
+      "name": "Carpark 4",
+      "kind": "Parking",
+      "osm": "way/949520988",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7352586,
+          -44.9281364
+        ],
+        [
+          168.7352961,
+          -44.9284403
+        ],
+        [
+          168.7353873,
+          -44.9288808
+        ],
+        [
+          168.735854,
+          -44.9288884
+        ],
+        [
+          168.7362188,
+          -44.9284972
+        ],
+        [
+          168.7362081,
+          -44.92822
+        ],
+        [
+          168.7361705,
+          -44.9280833
+        ],
+        [
+          168.7352908,
+          -44.9280035
+        ],
+        [
+          168.7352586,
+          -44.9281364
+        ]
+      ],
+      "point": [
+        168.735757,
+        -44.9284459
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.735757,-44.9284459&level=17"
+      }
+    },
+    {
+      "name": "Carpark 3",
+      "kind": "Parking",
+      "osm": "way/1300657513",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7322595,
+          -44.9283192
+        ],
+        [
+          168.732387,
+          -44.9280278
+        ],
+        [
+          168.7324253,
+          -44.9280182
+        ],
+        [
+          168.7326016,
+          -44.9277947
+        ],
+        [
+          168.7328697,
+          -44.9275513
+        ],
+        [
+          168.733076,
+          -44.9274813
+        ],
+        [
+          168.7332736,
+          -44.9274689
+        ],
+        [
+          168.7333459,
+          -44.9274751
+        ],
+        [
+          168.7333124,
+          -44.92758
+        ],
+        [
+          168.7331395,
+          -44.9276374
+        ],
+        [
+          168.7330196,
+          -44.9277398
+        ],
+        [
+          168.7327956,
+          -44.9278672
+        ],
+        [
+          168.7327022,
+          -44.9279558
+        ],
+        [
+          168.7326545,
+          -44.9281031
+        ],
+        [
+          168.7325152,
+          -44.9282318
+        ],
+        [
+          168.7322595,
+          -44.9283192
+        ]
+      ],
+      "point": [
+        168.7326453,
+        -44.927894
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7326453,-44.927894&level=17"
+      }
+    },
+    {
+      "name": "Carpark 5",
+      "kind": "Parking",
+      "osm": "way/1300657512",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7313193,
+          -44.9287583
+        ],
+        [
+          168.7313545,
+          -44.9286922
+        ],
+        [
+          168.7317143,
+          -44.9286726
+        ],
+        [
+          168.7320787,
+          -44.9285643
+        ],
+        [
+          168.732316,
+          -44.9284472
+        ],
+        [
+          168.7324629,
+          -44.9284223
+        ],
+        [
+          168.7326099,
+          -44.9283399
+        ],
+        [
+          168.7328442,
+          -44.9281838
+        ],
+        [
+          168.7329621,
+          -44.9281654
+        ],
+        [
+          168.7330692,
+          -44.9282141
+        ],
+        [
+          168.7327584,
+          -44.9284699
+        ],
+        [
+          168.732639,
+          -44.9285393
+        ],
+        [
+          168.7324813,
+          -44.9285567
+        ],
+        [
+          168.732293,
+          -44.9286857
+        ],
+        [
+          168.7321445,
+          -44.9287442
+        ],
+        [
+          168.7318505,
+          -44.9287756
+        ],
+        [
+          168.7315688,
+          -44.928794
+        ],
+        [
+          168.7313193,
+          -44.9287583
+        ]
+      ],
+      "point": [
+        168.7324958,
+        -44.9284797
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7324958,-44.9284797&level=16"
+      }
+    },
+    {
+      "name": "Carpark 2",
+      "kind": "Parking",
+      "osm": "way/297323778",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7316396,
+          -44.9278501
+        ],
+        [
+          168.731789,
+          -44.9280419
+        ],
+        [
+          168.7321393,
+          -44.9277576
+        ],
+        [
+          168.7322467,
+          -44.9275129
+        ],
+        [
+          168.7325829,
+          -44.9272583
+        ],
+        [
+          168.7327977,
+          -44.9271789
+        ],
+        [
+          168.7327323,
+          -44.9271194
+        ],
+        [
+          168.7323868,
+          -44.9271955
+        ],
+        [
+          168.7321439,
+          -44.9272947
+        ],
+        [
+          168.7318591,
+          -44.9275327
+        ],
+        [
+          168.7316396,
+          -44.9278501
+        ]
+      ],
+      "point": [
+        168.7320215,
+        -44.9275806
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7320215,-44.9275806&level=16"
+      }
+    },
+    {
+      "name": "Carpark 6",
+      "kind": "Parking",
+      "osm": "way/1300657511",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7307156,
+          -44.9288841
+        ],
+        [
+          168.7307526,
+          -44.9288004
+        ],
+        [
+          168.7311036,
+          -44.9288079
+        ],
+        [
+          168.7315603,
+          -44.9288653
+        ],
+        [
+          168.7320753,
+          -44.9288141
+        ],
+        [
+          168.7321265,
+          -44.928929
+        ],
+        [
+          168.731899,
+          -44.9289814
+        ],
+        [
+          168.7316838,
+          -44.9289864
+        ],
+        [
+          168.7311777,
+          -44.928949
+        ],
+        [
+          168.7307156,
+          -44.9288841
+        ]
+      ],
+      "point": [
+        168.7314462,
+        -44.9288934
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7314462,-44.9288934&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The long parking strip is visible between the hairpin and the slope."
+      }
+    },
+    {
+      "name": "Carpark 7",
+      "kind": "Parking",
+      "osm": "way/1300657510",
+      "sheet": "parking0",
+      "outline": [
+        [
+          168.7245039,
+          -44.9319553
+        ],
+        [
+          168.724429,
+          -44.9317664
+        ],
+        [
+          168.724677,
+          -44.9315063
+        ],
+        [
+          168.7260927,
+          -44.9310309
+        ],
+        [
+          168.7262237,
+          -44.9311452
+        ],
+        [
+          168.7261184,
+          -44.9313506
+        ],
+        [
+          168.7253884,
+          -44.9317184
+        ],
+        [
+          168.7252831,
+          -44.9318228
+        ],
+        [
+          168.7245039,
+          -44.9319553
+        ]
+      ],
+      "point": [
+        168.7252759,
+        -44.9314931
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7252759,-44.9314931&level=16"
+      }
+    }
+  ]
+}

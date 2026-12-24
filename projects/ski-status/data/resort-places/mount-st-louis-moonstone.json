@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mount-st-louis-moonstone-0-p1": "https://mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf"
+  },
+  "sourceLabels": {
+    "mount-st-louis-moonstone-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mount St. Louis Base Chalet",
+      "kind": "Lodges",
+      "osm": "way/1151977057",
+      "sheet": "mount-st-louis-moonstone-0-p1",
+      "point": [
+        -79.666907,
+        44.6231625
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-79.666907,44.6231625&level=17"
+      }
+    }
+  ]
+}

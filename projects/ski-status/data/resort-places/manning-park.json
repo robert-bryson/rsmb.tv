@@ -1,0 +1,49 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "manning-park-1-p2": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf#page=2",
+    "lodges1": "https://manningpark.com/winter-activities/"
+  },
+  "sourceLabels": {
+    "manning-park-1-p2": "2020/21 map · p. 2",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Daylodge",
+      "kind": "Lodges",
+      "osm": "way/330742494",
+      "sheet": "manning-park-1-p2",
+      "point": [
+        -120.916901,
+        49.067868
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.916901,49.067868&level=17"
+      }
+    },
+    {
+      "name": "Alpine Guest Services",
+      "kind": "Services",
+      "osm": "way/1548033753",
+      "sheet": "lodges1",
+      "point": [
+        -120.9169775,
+        49.0683734
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.9169775,49.0683734&level=17"
+      }
+    }
+  ]
+}

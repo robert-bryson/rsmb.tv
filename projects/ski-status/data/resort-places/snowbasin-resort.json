@@ -1,0 +1,83 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "snowbasin-resort-0-p1": "https://www.snowbasin.com/getmedia/969afd05-b39b-4ecd-b123-6c0669d41d77/Winter-Trail-Map-2025-26-(22-5in-x-12in)-for-Ikon-reduced.pdf"
+  },
+  "sourceLabels": {
+    "snowbasin-resort-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Earl's Lodge",
+      "kind": "Lodges",
+      "osm": "way/136016447",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.856822,
+        41.216046
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
+    },
+    {
+      "name": "John Paul Lodge",
+      "kind": "Lodges",
+      "osm": "way/64126639",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8797716,
+        41.2043611
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8824581,41.2023399,-111.8770851,41.2063823/900x900.jpg?collection=naip&item=ut_m_4111149_ne_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
+    },
+    {
+      "name": "Needles Lodge",
+      "kind": "Lodges",
+      "osm": "way/64126736",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8736743,
+        41.1935183
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8763603,41.1914971,-111.8709883,41.1955395/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
+    },
+    {
+      "name": "Grizzly Center",
+      "kind": "Services",
+      "osm": "way/136016356",
+      "sheet": "snowbasin-resort-0-p1",
+      "point": [
+        -111.8578076,
+        41.2159205
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
+    }
+  ]
+}

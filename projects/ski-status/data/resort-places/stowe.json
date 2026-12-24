@@ -1,0 +1,192 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "stowe-0s1-p1": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261030_ST_main-base-winter_map_001.pdf",
+    "stowe-0s0-p1": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261116_ST_WinterTrailMap-2page_001.pdf#page=1"
+  },
+  "sourceLabels": {
+    "stowe-0s1-p1": "2026/27 map · p. 1",
+    "stowe-0s0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Gondola Base",
+      "kind": "Access",
+      "osm": "way/448606064",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7875976,
+        44.5311605
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7888261,44.528088,-72.7831555,44.5321305/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Cliff House",
+      "kind": "Dining",
+      "osm": "way/48465635",
+      "sheet": "stowe-0s0-p1",
+      "point": [
+        -72.8143107,
+        44.5376305
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8171463,44.5356093,-72.8114751,44.5396517/900x900.jpg?collection=naip&item=vt_m_4407226_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Mansfield Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/46372052",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.784384,
+        44.529058
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7888261,44.528088,-72.7831555,44.5321305/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Midway Lodge",
+      "kind": "Lodges",
+      "osm": "way/49961399",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7902787,
+        44.53161
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.793114,44.5295888,-72.7874434,44.5336312/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Spruce Camp Base Lodge",
+      "kind": "Lodges",
+      "osm": "node/2614093402",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7811928,
+        44.5309565
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "One Spruce Peak",
+      "kind": "Lodging",
+      "osm": "way/1336916820",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7822819,
+        44.5311172
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "The Lodge at Spruce Peak",
+      "kind": "Lodging",
+      "osm": "node/2614098448",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7812721,
+        44.5301253
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "The Treehouse",
+      "kind": "Lodging",
+      "osm": "way/1557901002",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7794124,
+        44.5281692
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7823152,44.5265025,-72.7766449,44.5305449/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Adventure Center",
+      "kind": "Services",
+      "osm": "way/1336916818",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7798433,
+        44.5307282
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes contain the Adventure Center roof alongside the plaza."
+      }
+    },
+    {
+      "name": "Spruce Peak Performing Arts",
+      "kind": "Services",
+      "osm": "way/232910539",
+      "sheet": "stowe-0s1-p1",
+      "point": [
+        -72.7795477,
+        44.5288782
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7823152,44.5265025,-72.7766449,44.5305449/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    }
+  ]
+}

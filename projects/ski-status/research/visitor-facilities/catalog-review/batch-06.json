@@ -1,0 +1,864 @@
+[
+  {
+    "area": "lutsen-mountains",
+    "feature": "node/13650545406",
+    "name": "Charlie's Alpine Bistro",
+    "origin": [
+      -90.7148166,
+      47.6640755
+    ],
+    "point": [
+      -90.7148166,
+      47.6640755
+    ],
+    "outcome": "confirmed",
+    "note": "The September 2025 orthophoto shows the replacement restaurant on the former Papa Charlie’s site.",
+    "sources": [
+      "https://www.krausanderson.com/news/kraus-anderson-completes-papa-charlies-event-center/"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 7.3,
+        "afterM": 7.3
+      },
+      {
+        "source": "buildings",
+        "feature": "42dd6277-013d-456f-9938-90f4e8d2297a",
+        "geometry": "Microsoft ML Buildings",
+        "beforeM": -12.5,
+        "afterM": -12.5
+      }
+    ],
+    "address": {
+      "label": "457 Ski Hill PAPA CHARLIE'S",
+      "point": [
+        -90.7147557,
+        47.6640702
+      ],
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-90.715817%2C47.6634018%2C-90.7138162%2C47.6647492&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=anumber%2Cst_name%2Cloc_desc&returnGeometry=true"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.715817,47.6634018,-90.7138162,47.6647492/512x512.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021331130/part-00022-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "origin": [
+      -90.7144074,
+      47.6618783
+    ],
+    "point": [
+      -90.7144074,
+      47.6618783
+    ],
+    "outcome": "deferred",
+    "note": "The address points support the lodging grounds between buildings D and E. Registration is separate.",
+    "nextCheck": "Obtain a signed resort arrival plan for the lodging paths.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -10.7,
+        "afterM": -10.7
+      },
+      {
+        "source": "buildings",
+        "feature": "ae849183-20ec-4393-8499-185a3af4843f",
+        "geometry": "OpenStreetMap",
+        "beforeM": -10.9,
+        "afterM": -10.9
+      }
+    ],
+    "listing": {
+      "name": "Eagle Ridge Resort at Lutsen Mountain",
+      "point": [
+        -90.7142776,
+        47.6627861
+      ],
+      "id": "cef69245-995d-4fb9-b3fd-763f2f64cdc8",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "445 Ski Hill EAGLE RIDGE RESORT",
+      "point": [
+        -90.7142752,
+        47.6616988
+      ],
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-90.7154077%2C47.6612046%2C-90.7134071%2C47.662552&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=anumber%2Cst_name%2Cloc_desc&returnGeometry=true"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7154077,47.6612046,-90.7134071,47.662552/512x512.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021331130/part-00022-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mt-hood-skibowl",
+    "feature": "way/368567701",
+    "name": "Historic Warming Hut",
+    "origin": [
+      -121.777841,
+      45.2928105
+    ],
+    "point": [
+      -121.777841,
+      45.2928105
+    ],
+    "outcome": "confirmed",
+    "note": "The hut footprint and listing agree on this isolated roof.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "573ab84f-0231-4492-b5d9-4f453eb53612",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.6,
+        "afterM": 3.6,
+        "name": "Historic Warming Hut"
+      }
+    ],
+    "listing": {
+      "name": "Warming Hut",
+      "point": [
+        -121.7778093,
+        45.2927657
+      ],
+      "id": "17428807-09ec-460d-b596-92039221db48",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7807141,45.2907893,-121.7749679,45.2948317/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7787987,45.2921368,-121.7768833,45.2934842/512x512.jpg?collection=naip&item=or_m_4512142_se_10_030_20220714&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230232/part-00058-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mt-hood-skibowl",
+    "feature": "way/672697596",
+    "name": "Collins Lake Resort",
+    "origin": [
+      -121.7608118,
+      45.303618
+    ],
+    "point": [
+      -121.7608118,
+      45.303618
+    ],
+    "outcome": "deferred",
+    "note": "A driveway between multiple rental buildings accounts for the site pin.",
+    "nextCheck": "Check the operator map for guest registration and building numbers.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": -3.4,
+        "afterM": -3.4
+      },
+      {
+        "source": "buildings",
+        "feature": "c9bc75c5-a2e2-4117-bb97-bd2e575b5eb7",
+        "geometry": "OpenStreetMap",
+        "beforeM": -4.1,
+        "afterM": -4.1
+      }
+    ],
+    "listing": {
+      "name": "Kid-friendly Collins Lake Resort Chalet",
+      "point": [
+        -121.7610615,
+        45.304267
+      ],
+      "id": "a7df857b-fb33-4799-b071-2f73c890eefc",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7636855,45.3015968,-121.7579381,45.3056392/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7617697,45.3029443,-121.7598539,45.3042917/512x512.jpg?collection=naip&item=or_m_4512142_se_10_030_20220714&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230232/part-00058-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "aspen-mountain",
+    "feature": "way/423510564",
+    "name": "Bonnie's",
+    "origin": [
+      -106.8243838,
+      39.1617851
+    ],
+    "point": [
+      -106.8243838,
+      39.1617851
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped building and aerials agree at the terrace side of the restaurant.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -1.6,
+        "afterM": -1.6
+      },
+      {
+        "source": "buildings",
+        "feature": "bf24c3fc-368a-4592-b6a9-ebcf30704943",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.3,
+        "afterM": 9.3,
+        "name": "Bonnie's"
+      }
+    ],
+    "listing": {
+      "name": "Bonnie's",
+      "point": [
+        -106.8242848,
+        39.1618701
+      ],
+      "id": "c7f4362b-c811-4573-851e-b98f49ea59f2",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8269906,39.1597639,-106.821777,39.1638063/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8252527,39.1611114,-106.8235149,39.1624588/512x512.jpg?collection=naip&item=co_m_3910650_sw_13_060_20210907&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101022/part-00009-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "alpental",
+    "feature": "way/261585256",
+    "name": "Alpental Lodge",
+    "origin": [
+      -121.425613,
+      47.444267
+    ],
+    "point": [
+      -121.425613,
+      47.444267
+    ],
+    "outcome": "confirmed",
+    "note": "The lodge wings meet at this mapped position on both outlines.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 1.8,
+        "afterM": 1.8
+      },
+      {
+        "source": "buildings",
+        "feature": "efdd73c1-a849-4db7-a491-419396c9e26c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.7,
+        "afterM": 1.7,
+        "name": "Alpental Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Alpental",
+      "point": [
+        -121.4258337,
+        47.4442561
+      ],
+      "id": "63bae809-c0df-4c05-86e0-90af8be8f9f5",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.427634,47.4423616,-121.4216568,47.446404/900x900.jpg?collection=naip&item=wa_m_4712137_ne_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4266092,47.4435933,-121.4246168,47.4449407/512x512.jpg?collection=naip&item=wa_m_4712137_ne_10_060_20210725&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230033/part-00155-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "megeve",
+    "feature": "way/68163243",
+    "name": "Chalet Lupo",
+    "origin": [
+      6.6218678,
+      45.8147484
+    ],
+    "point": [
+      6.6218678,
+      45.8147484
+    ],
+    "outcome": "confirmed",
+    "note": "The French building layer and chalet listing agree with the outlined corner within a metre.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000300601269",
+        "geometry": "ign",
+        "beforeM": -0.5,
+        "afterM": -0.5
+      },
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": -1.1,
+        "afterM": -1.1
+      },
+      {
+        "source": "buildings",
+        "feature": "b633cab6-912d-4ddf-a79d-8a6d38fc3ffd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.5,
+        "afterM": 1.5,
+        "name": "Chalet Lupo"
+      }
+    ],
+    "listing": {
+      "name": "Chalet Lupo",
+      "point": [
+        6.6219127,
+        45.8147577
+      ],
+      "id": "c207b08f-caa3-4aa1-a549-c27efd559488",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=737035.345,5750604.45,737250.559,5750819.664&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=737035.345,5750604.45,737250.559,5750819.664&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=737013.823,5750582.928,737272.08,5750841.185,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221221/part-00048-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "megeve",
+    "feature": "node/3034992739",
+    "name": "L'Alpage",
+    "origin": [
+      6.6874223,
+      45.8643599
+    ],
+    "point": [
+      6.6873191,
+      45.8644946
+    ],
+    "outcome": "corrected",
+    "note": "The national address point for 1690 Route des Communailles leads to the chalet north of the road. Its roof matches the cadastral plan.",
+    "sources": [
+      "https://lalpage-restaurant-saint-gervais-les-bains.eatbu.com/?lang=fr",
+      "https://data.geopf.fr/geocodage/search?q=1690%20route%20des%20communailles%2074170&limit=1"
+    ],
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000298841654",
+        "geometry": "ign",
+        "beforeM": -7.2,
+        "afterM": 2.7,
+        "ring": [
+          [
+            6.6872531,
+            45.8644592
+          ],
+          [
+            6.6872659,
+            45.8644967
+          ],
+          [
+            6.6872301,
+            45.8645014
+          ],
+          [
+            6.6872543,
+            45.8645746
+          ],
+          [
+            6.6871969,
+            45.8645845
+          ],
+          [
+            6.6872125,
+            45.8646246
+          ],
+          [
+            6.6873491,
+            45.8646021
+          ],
+          [
+            6.6873374,
+            45.8645628
+          ],
+          [
+            6.6873771,
+            45.8645579
+          ],
+          [
+            6.6873514,
+            45.864483
+          ],
+          [
+            6.6874026,
+            45.864476
+          ],
+          [
+            6.6873896,
+            45.8644358
+          ],
+          [
+            6.687373,
+            45.8644382
+          ],
+          [
+            6.6873593,
+            45.8644071
+          ],
+          [
+            6.6872546,
+            45.8644249
+          ],
+          [
+            6.6872645,
+            45.864457
+          ],
+          [
+            6.6872531,
+            45.8644592
+          ]
+        ]
+      },
+      {
+        "source": "ms",
+        "feature": "14",
+        "geometry": "ms",
+        "beforeM": -5.5,
+        "afterM": 3.0,
+        "ring": [
+          [
+            6.6874334,
+            45.8644086
+          ],
+          [
+            6.6874699,
+            45.8645066
+          ],
+          [
+            6.6874258,
+            45.8645145
+          ],
+          [
+            6.6874535,
+            45.864589
+          ],
+          [
+            6.6874121,
+            45.8645965
+          ],
+          [
+            6.6874274,
+            45.8646375
+          ],
+          [
+            6.6872314,
+            45.8646729
+          ],
+          [
+            6.6872066,
+            45.8646064
+          ],
+          [
+            6.6872644,
+            45.8645959
+          ],
+          [
+            6.6872257,
+            45.8644919
+          ],
+          [
+            6.687286,
+            45.864481
+          ],
+          [
+            6.6872701,
+            45.864438
+          ],
+          [
+            6.6874334,
+            45.8644086
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "2865d150-13cb-40dd-b17c-1e7338efa098",
+        "geometry": "OpenStreetMap",
+        "beforeM": -7.1,
+        "afterM": 3.3,
+        "ring": [
+          [
+            6.6872782,
+            45.8645039
+          ],
+          [
+            6.687246,
+            45.8645114
+          ],
+          [
+            6.6872674,
+            45.8645824
+          ],
+          [
+            6.6872084,
+            45.8645936
+          ],
+          [
+            6.6872245,
+            45.8646347
+          ],
+          [
+            6.687364,
+            45.8646085
+          ],
+          [
+            6.6873533,
+            45.8645712
+          ],
+          [
+            6.6873908,
+            45.8645674
+          ],
+          [
+            6.687364,
+            45.8644927
+          ],
+          [
+            6.6874176,
+            45.8644852
+          ],
+          [
+            6.6874015,
+            45.8644442
+          ],
+          [
+            6.6873854,
+            45.8644479
+          ],
+          [
+            6.6873747,
+            45.8644143
+          ],
+          [
+            6.6872674,
+            45.8644329
+          ],
+          [
+            6.6872782,
+            45.8644666
+          ],
+          [
+            6.6872674,
+            45.8644666
+          ],
+          [
+            6.6872782,
+            45.8645039
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "L'Alpage - Les communailles - St Gervais les Bains",
+      "point": [
+        6.6885281,
+        45.8643956
+      ],
+      "id": "a17e8ab8-6fdf-452d-9f1b-547c310a8515",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=744332.742,5758531.676,744548.148,5758747.082&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=744332.742,5758531.676,744548.148,5758747.082&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=744311.202,5758510.135,744569.689,5758768.622,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221221/part-00048-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "megeve",
+    "feature": "node/12570689473",
+    "name": "Sous les Freddy's",
+    "origin": [
+      6.6713237,
+      45.8569058
+    ],
+    "point": [
+      6.6713237,
+      45.8569058
+    ],
+    "outcome": "confirmed",
+    "note": "The chalet outline and imagery agree along the southeast wall.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000298558058",
+        "geometry": "ign",
+        "beforeM": 0.9,
+        "afterM": 0.9
+      },
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 0.2,
+        "afterM": 0.2
+      },
+      {
+        "source": "buildings",
+        "feature": "193c0fd9-9854-4cb5-96be-9f3c567d3020",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.8,
+        "afterM": 1.8
+      }
+    ],
+    "listing": {
+      "name": "Sous les freddy's",
+      "point": [
+        6.6709757,
+        45.856726
+      ],
+      "id": "48cc0b00-d613-45dc-9d74-6281c25dc954",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=742540.669,5757340.163,742756.046,5757555.54&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=742540.669,5757340.163,742756.046,5757555.54&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=742519.131,5757318.625,742777.583,5757577.078,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221221/part-00048-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kvitfjell",
+    "feature": "node/649417485",
+    "name": "Tyrihanstunet",
+    "origin": [
+      10.1086415,
+      61.4527386
+    ],
+    "point": [
+      10.1086415,
+      61.4527386
+    ],
+    "outcome": "deferred",
+    "note": "Several small roofs surround the courtyard. The directory point falls west of the pin.",
+    "nextCheck": "Check an operator plan naming the dining hut.",
+    "sources": [
+      "https://www.tyrihanstunet.no/"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "10",
+        "geometry": "ms",
+        "beforeM": -2.9,
+        "afterM": -2.9
+      },
+      {
+        "source": "buildings",
+        "feature": "8627879c-e3e3-4d28-a14d-500dce1a7ff9",
+        "geometry": "Microsoft ML Buildings",
+        "beforeM": -5.3,
+        "afterM": -5.3
+      }
+    ],
+    "listing": {
+      "name": "Tyrihanstunet",
+      "point": [
+        10.1081139,
+        61.4528267
+      ],
+      "id": "185bf1c2-01e8-4298-9cb5-13477a1af9f9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125131.882,8730370.938,1125445.766,8730684.822&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Norway/quadkey=120021110/part-00028-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cortina-d-ampezzo",
+    "feature": "way/200336784",
+    "name": "Rifugio Pomedes",
+    "origin": [
+      12.0777474,
+      46.5363659
+    ],
+    "point": [
+      12.0777474,
+      46.5363659
+    ],
+    "outcome": "confirmed",
+    "note": "The refuge listing and mapped roof agree on the side facing the open slope.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 0.5,
+        "afterM": 0.5
+      },
+      {
+        "source": "buildings",
+        "feature": "2f23abb1-4c8e-426e-9377-2a53b139a457",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.3,
+        "afterM": 6.3,
+        "name": "Rifugio Pomedes"
+      }
+    ],
+    "listing": {
+      "name": "Rifugio Pomedes",
+      "point": [
+        12.0776707,
+        46.5363292
+      ],
+      "id": "0c99bf18-6690-4386-a4fa-26b53fcc0d2d",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1344379.662,5866613.799,1344597.719,5866831.856&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230203/part-00008-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "ski-apache",
+    "feature": "way/63080973",
+    "name": "Ski Apache main lodge",
+    "origin": [
+      -105.788937,
+      33.397342
+    ],
+    "point": [
+      -105.788937,
+      33.397342
+    ],
+    "outcome": "confirmed",
+    "note": "Both aerials show the connector between the two lodge wings here.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -0.1,
+        "afterM": -0.1
+      },
+      {
+        "source": "buildings",
+        "feature": "969814b5-05d9-4b82-8b35-a786ef75ee55",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.9,
+        "afterM": 5.9
+      }
+    ],
+    "listing": {
+      "name": "Ski Apache",
+      "point": [
+        -105.7887429,
+        33.3973121
+      ],
+      "id": "85d5e0eb-6884-4200-b054-d2aa533ae4fd",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7908528,33.3950614,-105.7860108,33.3991039/900x900.jpg?collection=naip&item=nm_m_3310534_se_13_030_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.789744,33.3966683,-105.78813,33.3980157/512x512.jpg?collection=naip&item=nm_m_3310534_se_13_060_20220527&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023103203/part-00131-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sunlight-mountain-resort",
+    "feature": "",
+    "name": "Base lot",
+    "origin": [
+      -107.337557,
+      39.3998455
+    ],
+    "point": [
+      -107.337557,
+      39.3998455
+    ],
+    "outcome": "deferred",
+    "note": "The parking aisle is visible between tree rows. Winter lot edges remain approximate.",
+    "nextCheck": "Check the operator plan for marked winter parking limits.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3414457,39.3978288,-107.3362143,39.4018712/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.338923,39.39879,-107.336191,39.400901/512x512.jpg?collection=naip&item=co_m_3910738_sw_13_060_20210812&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100131/part-00029-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "hudson-bay-mountain",
+    "feature": "way/91374065",
+    "name": "Panorama Lodge",
+    "origin": [
+      -127.268936,
+      54.765265
+    ],
+    "point": [
+      -127.268936,
+      54.765265
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped outline fits the long roof at the junction with the front wing.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -41.2,
+        "afterM": -41.2
+      },
+      {
+        "source": "buildings",
+        "feature": "6dc88507-eb38-423b-b3a7-aadf0e5d9cfb",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.2,
+        "afterM": 2.2,
+        "name": "Panorama Lodge"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14167799.147,7316155.471,-14167227.152,7316727.467&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021201030/part-00024-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

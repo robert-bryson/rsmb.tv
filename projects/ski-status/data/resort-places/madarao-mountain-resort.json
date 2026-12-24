@@ -1,0 +1,360 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "madarao-mountain-resort-new100-p1": "https://www.madarao.jp/system/wp-content/uploads/2025/09/map2026_2027_sizeB4_20261008.pdf",
+    "parking2": "https://www.madarao.jp/ski/access",
+    "parking3": "https://www.madarao.jp/ski/access"
+  },
+  "sourceLabels": {
+    "madarao-mountain-resort-new100-p1": "2026/27 map · p. 1",
+    "parking2": "2026/27 directory",
+    "parking3": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Aki's Pub & Café",
+      "kind": "Dining",
+      "osm": "node/4673908192",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.2888959,
+        36.8502799
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.8502799/138.2888959/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Aki’s Burger in Tirol",
+      "kind": "Dining",
+      "osm": "way/993979184",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.2862861,
+        36.8491103
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.2862861,36.8491103&level=18",
+        "observation": "A continuous red roof matches the long Tirol footprint across the seam in the other mosaic."
+      }
+    },
+    {
+      "name": "Trois Cinq",
+      "kind": "Dining",
+      "osm": "way/994090751",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.2844185,
+        36.8516983
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.2844185,36.8516983&level=18",
+        "observation": "The red square roof matches the restaurant by the trail junction."
+      }
+    },
+    {
+      "name": "Heidi",
+      "kind": "Lodges",
+      "osm": "way/993913518",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.284015,
+        36.851289
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.851289/138.284015/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Hotel Tangram",
+      "kind": "Lodging",
+      "osm": "way/997090833",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.2629481,
+        36.8537987
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.8537987/138.2629481/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Madarao Kogen Hotel",
+      "kind": "Lodging",
+      "osm": "way/1573382700",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "point": [
+        138.290402,
+        36.8518738
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.8518738/138.290402/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Parking P7",
+      "kind": "Parking",
+      "osm": "way/997054351",
+      "sheet": "parking2",
+      "outline": [
+        [
+          138.2878087,
+          36.8469605
+        ],
+        [
+          138.2875098,
+          36.8467699
+        ],
+        [
+          138.2875162,
+          36.8462859
+        ],
+        [
+          138.2875192,
+          36.8460598
+        ],
+        [
+          138.2885606,
+          36.8460038
+        ],
+        [
+          138.2886447,
+          36.846953
+        ],
+        [
+          138.2878087,
+          36.8469605
+        ]
+      ],
+      "point": [
+        138.2880583,
+        36.8464821
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.8464821/138.2880583/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Parking P8",
+      "kind": "Parking",
+      "osm": "way/997054348",
+      "sheet": "parking3",
+      "outline": [
+        [
+          138.2835098,
+          36.8526367
+        ],
+        [
+          138.2836452,
+          36.8528721
+        ],
+        [
+          138.283752,
+          36.8529353
+        ],
+        [
+          138.2844239,
+          36.8522003
+        ],
+        [
+          138.2842931,
+          36.852088
+        ],
+        [
+          138.2840648,
+          36.8519719
+        ],
+        [
+          138.2835098,
+          36.8526367
+        ]
+      ],
+      "point": [
+        138.2839275,
+        36.8524536
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.2839275,36.8524536&level=18",
+        "observation": "The second view shows the cleared parking strip between the road and the trees."
+      }
+    },
+    {
+      "name": "Parking P2",
+      "kind": "Parking",
+      "osm": "way/998086945",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "outline": [
+        [
+          138.2916207,
+          36.8527748
+        ],
+        [
+          138.2918728,
+          36.85291
+        ],
+        [
+          138.2919292,
+          36.8528478
+        ],
+        [
+          138.292074,
+          36.8528585
+        ],
+        [
+          138.2921213,
+          36.8526685
+        ],
+        [
+          138.292364,
+          36.85269
+        ],
+        [
+          138.292364,
+          36.852573
+        ],
+        [
+          138.292364,
+          36.8524797
+        ],
+        [
+          138.2923211,
+          36.8523101
+        ],
+        [
+          138.2922675,
+          36.8522275
+        ],
+        [
+          138.2921535,
+          36.852221
+        ],
+        [
+          138.2916207,
+          36.8527748
+        ]
+      ],
+      "point": [
+        138.292093,
+        36.8525655
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.8525655/138.292093/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Parking P3",
+      "kind": "Parking",
+      "osm": "way/998086949",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "outline": [
+        [
+          138.2924763,
+          36.8529301
+        ],
+        [
+          138.2926308,
+          36.8529593
+        ],
+        [
+          138.2924641,
+          36.8534083
+        ],
+        [
+          138.2923462,
+          36.8536132
+        ],
+        [
+          138.2922486,
+          36.8535807
+        ],
+        [
+          138.2923503,
+          36.8533399
+        ],
+        [
+          138.2924763,
+          36.8529301
+        ]
+      ],
+      "point": [
+        138.2924431,
+        36.8532716
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.8532716/138.2924431/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Parking P5",
+      "kind": "Parking",
+      "osm": "way/998086947",
+      "sheet": "madarao-mountain-resort-new100-p1",
+      "outline": [
+        [
+          138.2928436,
+          36.8541334
+        ],
+        [
+          138.2928919,
+          36.8540368
+        ],
+        [
+          138.2951959,
+          36.8546442
+        ],
+        [
+          138.2951664,
+          36.8547472
+        ],
+        [
+          138.2928436,
+          36.8541334
+        ]
+      ],
+      "point": [
+        138.2940307,
+        36.854392
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#16/36.854392/138.2940307/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

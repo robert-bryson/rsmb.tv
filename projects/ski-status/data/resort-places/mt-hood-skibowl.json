@@ -1,0 +1,65 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mt-hood-skibowl-new48-p1": "https://skibowl.com/wp-content/uploads/2026/11/4x8-Trail-Map-26_27-WEB-ONLY-scaled.png"
+  },
+  "sourceLabels": {
+    "mt-hood-skibowl-new48-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Historic Warming Hut",
+      "kind": "Dining",
+      "osm": "way/368567701",
+      "sheet": "mt-hood-skibowl-new48-p1",
+      "point": [
+        -121.777841,
+        45.2928105
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7807141,45.2907893,-121.7749679,45.2948317/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut footprint and listing agree on this isolated roof."
+      }
+    },
+    {
+      "name": "Collins Lake Resort front desk",
+      "kind": "Lodging",
+      "osm": "way/672697596",
+      "sheet": "mt-hood-skibowl-new48-p1",
+      "point": [
+        -121.7580854,
+        45.3039962
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7636855,45.3015968,-121.7579381,45.3056392/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The chalet front desk is in the first unit at 88149 E Creek Ridge Road. Oregon address points and two aerials place it in the northeast end unit near the entrance.",
+        "source": "https://www.collinslakeresort.com/faq/",
+        "previous": [
+          -121.7608118,
+          45.303618
+        ],
+        "previousName": "Collins Lake Resort"
+      }
+    }
+  ]
+}

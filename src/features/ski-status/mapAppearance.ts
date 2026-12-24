@@ -1,4 +1,4 @@
-import { formatArea, formatElevation, matchesSkiPass, selectedSkiPasses, type SkiPassSelection, type SkiUnits } from './browse';
+import { formatArea, formatElevation, formatSnowDepth, matchesSkiPass, selectedSkiPasses, type SkiPassSelection, type SkiUnits } from './browse';
 import { passFamilySchema, passNames, type PassFamily, type SkiArea } from './catalog';
 import { skiDayStatus, statusLabels, type Conditions, type ResortStatus } from './conditions';
 
@@ -6,6 +6,7 @@ export const markerModes = {
     default: 'Resort icons',
     pass: 'Pass access',
     operatingStatus: 'Operating status',
+    dailySnow: 'Daily snow forecast',
     acres: 'Skiable area',
     verticalFt: 'Vertical drop',
     summitFt: 'Summit elevation',
@@ -39,6 +40,7 @@ const indyDiscount = { ...discountOnly, label: 'Indy discount' };
 const unconfirmedPass = { color: unknown.color, label: 'No confirmed access' };
 const numericColors = ['#bae6fd', '#38bdf8', '#818cf8', '#e879f9'] as const;
 const thresholds = {
+    dailySnow: [2.54, 7.62, 15.24],
     acres: [250, 1_000, 2_500],
     verticalFt: [1_000, 2_000, 3_000],
     summitFt: [3_000, 6_000, 9_000],
@@ -55,7 +57,7 @@ export function markerLegend(mode: MarkerMode, units: SkiUnits, indyDiscounts = 
         return [...passFamilySchema.options.map(family => ({ color: passColors[family], label: passNames[family], family })),
             { color: multiplePassColor, label: 'Multiple passes', multiple: true }, discountOnly, unconfirmedPass];
     }
-    const format = mode === 'acres' ? formatArea : formatElevation;
+    const format = mode === 'acres' ? formatArea : mode === 'dailySnow' ? formatSnowDepth : formatElevation;
     const [low, middle, high] = thresholds[mode].map(value => format(value, units));
     const labels = [`Under ${low}`, `${low} to under ${middle}`, `${middle} to under ${high}`, `${high} and up`];
     return [...numericColors.map((color, index) => ({ color, label: labels[index] })), unknown];
@@ -77,16 +79,18 @@ export function passAccessAppearance(area: SkiArea, selection?: SkiPassSelection
     return { color: multiple ? multiplePassColor : passColors[family], label: passNames[family], family, multiple };
 }
 
-export function markerAppearance(area: SkiArea, mode: MarkerMode, passSelection?: SkiPassSelection, conditions?: Conditions): MarkerAppearance {
+export function metricMarker(mode: keyof typeof thresholds, value?: number, lowerBound = false): MarkerAppearance {
+    const cutoffs = thresholds[mode];
+    if (value === undefined || (lowerBound && value < cutoffs[2])) return { color: unknown.color };
+    return { color: numericColors[cutoffs.filter(cutoff => value >= cutoff).length] };
+}
+
+export function markerAppearance(area: SkiArea, mode: Exclude<MarkerMode, 'dailySnow'>, passSelection?: SkiPassSelection, conditions?: Conditions): MarkerAppearance {
     if (mode === 'default') return { color: resortMarkerColor };
     if (mode === 'operatingStatus') return { color: statusMarkers[skiDayStatus(conditions?.reports.get(area.id), conditions?.now ?? 0, area.location.timeZone)].color };
     if (mode === 'pass') {
         const { color, family, multiple } = passAccessAppearance(area, passSelection);
         return family ? { color, passBadge: passBadgeId(family, Boolean(multiple)) } : { color };
     }
-    const value = area[mode];
-    if (value === undefined) return { color: unknown.color };
-    const cutoffs = thresholds[mode];
-    if (mode === 'acres' && area.acresQualifier === 'lower-bound' && value < cutoffs[2]) return { color: unknown.color };
-    return { color: numericColors[cutoffs.filter(cutoff => value >= cutoff).length] };
+    return metricMarker(mode, area[mode], mode === 'acres' && area.acresQualifier === 'lower-bound');
 }

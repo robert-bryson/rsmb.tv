@@ -1,0 +1,11 @@
+area,survey,project,captured,samples,nearby,heightM,selected,eastM,northM,roofLon,roofLat,pinToRoofM,riseA,riseB,faceResidualM,location,checkM
+homewood-mountain-resort,USGS Placer County · 2012-06-21,USGS Placer County 2012,2012-06-21,6168,16,6.77,,,,,,,,,,Quail Village (South Base),
+homewood-mountain-resort,USGS Sierra Nevada · 2022-08-03,USGS Sierra Nevada 2022,2022-08-03,46134,100,0.01,,,,,,,,,,Quail Village (South Base),
+lutsen-mountains,USGS Rainy Lake · 2021-04-29,USGS Rainy Lake 2020,2021-04-29,155140,60,0.02,,,,,,,,,,Eagle Ridge Resort,
+boyne-mountain,USGS Charlevoix · 2018-05-08,USGS Charlevoix 2018,2018-05-08,1572,21,0.01,227,2.47,-1.83,-84.9367215,45.1611911,3.1,0.85,-0.77,0.15,Victor Warming House,
+hafjell,Kartverket NHM 1 m,Kartverket NHM 1 m,,3132,4,7.38,387,-2.23,-0.01,10.4901303,61.2438971,2.2,,,,Skavlen,
+bear-valley-adventure-company,USGS Sierra Nevada · 2021-11-18,USGS Sierra Nevada 2022,2021-11-18,5245,92,0.03,209,2.09,-1.9,-120.0379525,38.4444083,2.8,0.86,-0.63,0.1,Bjornloppet Hut,
+bear-valley-adventure-company,USGS Alpine · 2017-08-24,USGS Alpine 2017,2017-08-24,901,16,0.17,28,2.2,-1.56,-120.0379512,38.4444113,2.7,,,,Bjornloppet Hut,0.4
+black-jack-cross-country-ski-club,LidarBC Kootenay-Columbia · 2018-07-16,LidarBC Kootenay-Columbia 2018,2018-07-16,30805,70,-0.01,344,-12.56,8.01,-117.8437192,49.1471621,14.9,0.81,-0.85,0.03,Johan's Cabin,
+nelson-nordic-ski-club,LidarBC Kootenay-Columbia · 2018-07-13,LidarBC Kootenay-Columbia 2018,2018-07-13,15847,52,19.27,110,-6.3,-7.33,-117.2222788,49.3879582,9.7,1.74,-1.67,0.09,Euphrates A-Frame,
+nelson-nordic-ski-club,LidarBC Kootenay-Columbia · 2018-07-13,LidarBC Kootenay-Columbia 2018,2018-07-13,29911,74,7.54,84,3.61,-10.34,-117.1706533,49.3853188,10.9,1.99,-2.19,0.11,Clearwater A-Frame,

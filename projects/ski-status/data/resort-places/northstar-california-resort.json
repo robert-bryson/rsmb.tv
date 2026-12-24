@@ -1,0 +1,338 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "northstar-california-resort-1-p1": "https://www.northstarcalifornia.com/-/aemasset/digital-experience-assets-library/regional-west-resorts/northstar/mountain-operations/winter-2026-2027/20261106_NS_village-winter_directory_001.pdf",
+    "northstar-california-resort-0-p2": "https://www.northstarcalifornia.com/-/aemasset/sitecore/northstar/maps/winter-2025-2026/20251022_NS_winter-trail_map_001.pdf#page=2",
+    "northstar-california-resort-0-p1": "https://www.northstarcalifornia.com/-/aemasset/sitecore/northstar/maps/winter-2025-2026/20251022_NS_winter-trail_map_001.pdf#page=1",
+    "northstar-california-resort-2-p1": "https://www.northstarcalifornia.com/-/aemasset/sitecore/northstar/maps/20221215_NS_XC_TrailMap_Caboose_001.pdf"
+  },
+  "sourceLabels": {
+    "northstar-california-resort-1-p1": "2026/27 map · p. 1",
+    "northstar-california-resort-0-p2": "2025/26 map · p. 2",
+    "northstar-california-resort-0-p1": "2025/26 map · p. 1",
+    "northstar-california-resort-2-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Cabana Bar",
+      "kind": "Dining",
+      "osm": "node/8280035135",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1211469,
+        39.2748048
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/99927/43602",
+        "observation": "A small structure sits by the rink in the alternate view. Confirm seasonal bar service locally.",
+        "support": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/overlook-bar.aspx"
+      }
+    },
+    {
+      "name": "Coffeebar",
+      "kind": "Dining",
+      "osm": "node/12549329697",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1217302,
+        39.2756926
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The café pin sits on the corner of the north village block."
+      }
+    },
+    {
+      "name": "Euro Snack",
+      "kind": "Dining",
+      "osm": "node/8264920183",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1206688,
+        39.2747103
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The snack counter is on the southwest side of the mapped building."
+      }
+    },
+    {
+      "name": "Frites",
+      "kind": "Dining",
+      "osm": "node/8276598437",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1212677,
+        39.2749472
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The signed Frites kiosk matches the small structure beside the skating rink on the winter directory.",
+        "source": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/frites.aspx"
+      }
+    },
+    {
+      "name": "Los Arcos",
+      "kind": "Dining",
+      "osm": "node/8279849972",
+      "sheet": "northstar-california-resort-0-p2",
+      "point": [
+        -120.1206405,
+        39.2755423
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Petra",
+      "kind": "Dining",
+      "osm": "node/8276596949",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.120613,
+        39.2753976
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Rubicon Pizza Company",
+      "kind": "Dining",
+      "osm": "node/8264991783",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1211441,
+        39.2752566
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "The Lodge at Big Springs",
+      "kind": "Lodges",
+      "osm": "way/186651244",
+      "sheet": "northstar-california-resort-0-p2",
+      "point": [
+        -120.1261167,
+        39.2641641
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1279686,39.2615755,-120.1227474,39.2656179/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "The Ritz-Carlton, Lake Tahoe",
+      "kind": "Lodging",
+      "osm": "way/186651247",
+      "sheet": "northstar-california-resort-0-p1",
+      "point": [
+        -120.1276434,
+        39.2671007
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1302541,39.2650795,-120.1250327,39.2691219/900x900.jpg?collection=naip&item=ca_m_3912047_se_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Timber Creek Lodge",
+      "kind": "Lodging",
+      "osm": "way/1355980418",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1204144,
+        39.2756372
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Cross Country, Telemark & Snowshoe Center",
+      "kind": "Services",
+      "osm": "way/186651293",
+      "sheet": "northstar-california-resort-2-p1",
+      "point": [
+        -120.1245993,
+        39.2630293
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1279686,39.2615755,-120.1227474,39.2656179/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Day Lockers",
+      "kind": "Services",
+      "osm": "node/8276588221",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.121339,
+        39.2747838
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The day lockers are under the Village Overlook beside the skating rink and skate rentals. The marker shows the complex.",
+        "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/guest-services.aspx"
+      }
+    },
+    {
+      "name": "My Epic Gear Member Services",
+      "kind": "Services",
+      "osm": "node/11660960645",
+      "sheet": "northstar-california-resort-0-p2",
+      "point": [
+        -120.1204554,
+        39.2739807
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Northstar Logo Co",
+      "kind": "Services",
+      "osm": "node/8276581694",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1211041,
+        39.2755207
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Northstar Sports Village Rentals",
+      "kind": "Services",
+      "osm": "node/12549329686",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1197186,
+        39.2748735
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    },
+    {
+      "name": "Surefoot",
+      "kind": "Services",
+      "osm": "node/8280054939",
+      "sheet": "northstar-california-resort-1-p1",
+      "point": [
+        -120.1213553,
+        39.2756994
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines meet along the shop frontage."
+      }
+    },
+    {
+      "name": "Caboose Hut",
+      "kind": "Shelters",
+      "osm": "node/2669093654",
+      "sheet": "northstar-california-resort-2-p1",
+      "point": [
+        -120.1121365,
+        39.2552158
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1147468,39.2531946,-120.1095262,39.257237/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1267 @@
+{
+  "manifest": "manifests/20261223T181357Z.json",
+  "bases": [
+    {
+      "area": "val-di-fassa-carezza",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Pozza–Buffaure gondola",
+        "osm": "node/725415798",
+        "sector": "Pozza di Fassa",
+        "tenants": [
+          {
+            "name": "Buffaure gondola ticket office",
+            "kind": "Services",
+            "source": "large-base-10-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Buffaure gondola parking",
+          "sector": "Pozza di Fassa",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/58532254",
+          "group": "geo6_31",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-10-2",
+          "point": [
+            11.6982017,
+            46.4274635
+          ],
+          "view": "23aa9f3ca862dfd9abc5ce82358daf332a0f9d251c9d3b2ac0f8fb76360e97a0",
+          "observation": "The surface section in front of the gondola is distinct from the narrow roadside bays.",
+          "outline": [
+            [
+              11.6970623,
+              46.4282519
+            ],
+            [
+              11.6971328,
+              46.4282871
+            ],
+            [
+              11.6972191,
+              46.4283303
+            ],
+            [
+              11.6972957,
+              46.4283741
+            ],
+            [
+              11.6980101,
+              46.4278509
+            ],
+            [
+              11.6980101,
+              46.4277848
+            ],
+            [
+              11.6982823,
+              46.4275611
+            ],
+            [
+              11.6983675,
+              46.4274911
+            ],
+            [
+              11.6982534,
+              46.4274438
+            ],
+            [
+              11.6983737,
+              46.4273289
+            ],
+            [
+              11.6985417,
+              46.4274037
+            ],
+            [
+              11.6985796,
+              46.4273614
+            ],
+            [
+              11.6989149,
+              46.4269872
+            ],
+            [
+              11.6989957,
+              46.4267979
+            ],
+            [
+              11.6990037,
+              46.4265835
+            ],
+            [
+              11.6988664,
+              46.4265529
+            ],
+            [
+              11.6987574,
+              46.4266865
+            ],
+            [
+              11.6985635,
+              46.4269621
+            ],
+            [
+              11.6983172,
+              46.4272516
+            ],
+            [
+              11.69799,
+              46.4275746
+            ],
+            [
+              11.697776,
+              46.4277555
+            ],
+            [
+              11.697675,
+              46.4278307
+            ],
+            [
+              11.697255,
+              46.4281257
+            ],
+            [
+              11.6970623,
+              46.4282519
+            ]
+          ]
+        },
+        {
+          "name": "Hotel Garnì San Nicolò",
+          "sector": "Pozza di Fassa",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/58532502",
+          "group": "geo6_31",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-10-3",
+          "point": [
+            11.6976143,
+            46.4283042
+          ],
+          "view": "e8d4f6f85b69572f06e8309e65fb3d6576a68724034639be5b0d717f59a1bb68",
+          "observation": "The hotel is just up the street from the loading area.",
+          "outline": [
+            [
+              11.6974165,
+              46.4283317
+            ],
+            [
+              11.6975983,
+              46.4284431
+            ],
+            [
+              11.6978129,
+              46.4282767
+            ],
+            [
+              11.6976311,
+              46.4281653
+            ],
+            [
+              11.6974711,
+              46.4282885
+            ],
+            [
+              11.6974165,
+              46.4283317
+            ]
+          ],
+          "mappedName": "Albergo 'S. Nicolò'"
+        },
+        {
+          "name": "Ta Mongo",
+          "sector": "Pozza di Fassa",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/738926326",
+          "group": "geo6_31",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-10-4",
+          "point": [
+            11.6974711,
+            46.4282885
+          ],
+          "view": "b0bd6dfa43abe57cb6bc262fb1e957f1576792d22d8046f7fb0bfceb01851b76",
+          "observation": "The pub is in the row of buildings along the main parking apron.",
+          "mappedName": "Birreria Ta Mongo"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/738926326",
+          "source": "large-base-10-4",
+          "point": [
+            11.697389886413,
+            46.428298040607
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Pozza village pass office",
+          "nextCheck": "Keep the separately listed village office distinct from the Buffaure counter. Check its entrance on a village plan.",
+          "sources": [
+            "large-base-10-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-10-1": {
+          "url": "https://www.fassa.com/en/services/skipass-office-pozza-di-fassa",
+          "label": "Visitor guide",
+          "sha256": "7f6478e25003e87e0ee646f2a5f1cd48b58e5628648af4369af8e7c16c00f985"
+        },
+        "large-base-10-2": {
+          "url": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac",
+          "label": "Visitor guide",
+          "sha256": "1279a4c2af85e7b299d08fcbdf52e1cc0994ae9595f5e2bb05c385282c710837"
+        },
+        "large-base-10-3": {
+          "url": "https://www.hotelsannicolo.it/",
+          "label": "Visitor guide",
+          "sha256": "270dde96abe1c4822a56530f20867280db60401ff4cd0ba16f34da07db2cdfa8"
+        },
+        "large-base-10-4": {
+          "url": "https://www.fassa.com/it/servizi/ta-mongo",
+          "label": "Visitor guide",
+          "sha256": "0d8ad2dc46de756c320a4fa74fbbaf5db17e6739f3bcce594e5eb55ee8c7ae20"
+        }
+      },
+      "extracts": {
+        "geo6_31": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.427822%2C11.698351%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.427822%2C11.698351%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "1f2fc49ae71a3315fe3c30ca622bcc37e17c7ac8fa66e0f29761debdb44cd987"
+        }
+      }
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Nova Levante gondola",
+        "osm": "way/394926964",
+        "sector": "Nova Levante",
+        "tenants": [
+          {
+            "name": "Nova Levante ski pass office",
+            "kind": "Services",
+            "source": "large-base-11-1"
+          },
+          {
+            "name": "Laurin I valley ski depot",
+            "kind": "Services",
+            "source": "large-base-11-2"
+          }
+        ]
+      },
+      "additions": [],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Nova Levante public parking",
+          "nextCheck": "Distinguish the operator lot from the adjacent Seehauser customer lot. Check the entrance in a winter view.",
+          "sources": [
+            "large-base-11-3",
+            "large-base-11-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-11-1": {
+          "url": "https://carezza.it/it/impianti-di-risalita/sciare-a-carezza/biglietti-prezzi",
+          "label": "Visitor guide",
+          "sha256": "6d0f7720be8bc71c160939ea0d67943f7ec8226c555efbac3fce7d534e229a54"
+        },
+        "large-base-11-2": {
+          "url": "https://eggental.com/it/info/deposito-sci-stazione-a-valle-cabinovia-nova-levante-laurin-i_6211",
+          "label": "Visitor guide",
+          "sha256": "9cc2e95f7d83b92260b3a75dd88bf0cbaebc285db30bc9d7e93adc79b24cdfe2"
+        },
+        "large-base-11-3": {
+          "url": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+          "label": "Visitor guide",
+          "sha256": "9b664d95ca88454bddbde299a53d9e72354b9d5c80f4dc1a5463b5ad603d7b92"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Sass Pordoi cable car",
+        "osm": "node/29916899",
+        "sector": "Passo Pordoi"
+      },
+      "additions": [
+        {
+          "name": "Hotel Col di Lana",
+          "sector": "Passo Pordoi",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/199516792",
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-12-1",
+          "point": [
+            11.8114977,
+            46.4877015
+          ],
+          "view": "f3f5e07d24981576da91062473d5c63e0f2a4f9598145fcc890ed2ae75c129bf",
+          "observation": "The hotel roof faces the pass road near the cable car. The restaurant uses this building.",
+          "outline": [
+            [
+              11.8112664,
+              46.4876286
+            ],
+            [
+              11.8113171,
+              46.4877217
+            ],
+            [
+              11.8112869,
+              46.487729
+            ],
+            [
+              11.8113476,
+              46.4878284
+            ],
+            [
+              11.8117045,
+              46.4877306
+            ],
+            [
+              11.8116539,
+              46.4876335
+            ],
+            [
+              11.8116327,
+              46.4876374
+            ],
+            [
+              11.8115987,
+              46.4875755
+            ],
+            [
+              11.81148,
+              46.4876136
+            ],
+            [
+              11.8114535,
+              46.4875746
+            ],
+            [
+              11.8112664,
+              46.4876286
+            ]
+          ],
+          "mappedName": "Hotel Col di Lana",
+          "tenants": [
+            {
+              "name": "Ristorante Hotel Col di Lana",
+              "kind": "Dining",
+              "source": "large-base-12-1"
+            }
+          ]
+        },
+        {
+          "name": "Hotel Savoia",
+          "sector": "Passo Pordoi",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/199516793",
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-12-2",
+          "point": [
+            11.8131691,
+            46.4871641
+          ],
+          "view": "7b649a276dd30047e4a1d61b583b41164fc068a43174193bb743909dd3ba675a",
+          "observation": "The restaurant listing gives Passo Pordoi 9 and places it inside the hotel farther along the pass road.",
+          "outline": [
+            [
+              11.8130903,
+              46.4873327
+            ],
+            [
+              11.8132997,
+              46.4873203
+            ],
+            [
+              11.8132625,
+              46.4869956
+            ],
+            [
+              11.8130481,
+              46.4870073
+            ],
+            [
+              11.8130544,
+              46.4870562
+            ],
+            [
+              11.8130433,
+              46.4870571
+            ],
+            [
+              11.8130711,
+              46.4872827
+            ],
+            [
+              11.8130839,
+              46.4872827
+            ],
+            [
+              11.8130903,
+              46.4873327
+            ]
+          ],
+          "mappedName": "Hotel Savoia",
+          "tenants": [
+            {
+              "name": "Ristorante Hotel Savoia",
+              "kind": "Dining",
+              "source": "large-base-12-2"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/199516792",
+          "source": "large-base-12-1",
+          "point": [
+            11.811370253563,
+            46.487761080605
+          ],
+          "destination": "Ristorante Hotel Col di Lana"
+        },
+        {
+          "osm": "way/199516793",
+          "source": "large-base-12-2",
+          "point": [
+            11.813156604767,
+            46.48729570356
+          ],
+          "destination": "Ristorante Hotel Savoia"
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Passo Pordoi cable car parking",
+          "nextCheck": "A mapped outline includes a field in the aerial view. Obtain the winter bay limits before drawing a lot.",
+          "sources": [
+            "large-base-12-3"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-12-1": {
+          "url": "https://www.fassa.com/it/servizi/ristorante-hotel-col-di-lana",
+          "label": "Visitor guide",
+          "sha256": "fe0264dc6e63e32072d6cff637a2540941e595e7f97a0af071623c50cbcd7b1f"
+        },
+        "large-base-12-2": {
+          "url": "https://www.fassa.com/it/servizi/ristorante-hotel-savoia",
+          "label": "Visitor guide",
+          "sha256": "41a890b12a8b1c3f76341bdc859e0ca6bf37307b630c33a2be5319f0648c156e"
+        },
+        "large-base-12-3": {
+          "url": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+          "label": "Visitor guide",
+          "sha256": "ae5283687976defc9994da500b68f3c1fb7ec4f08e66fc943a0461c97bd0a03a"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Higashitateyama gondola",
+        "osm": "way/255524073",
+        "sector": "Hoppo Onsen"
+      },
+      "additions": [
+        {
+          "name": "Hotel Iwasuge",
+          "sector": "Hoppo Onsen",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/1347038593",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-13-1",
+          "point": [
+            138.5084181,
+            36.7244711
+          ],
+          "view": "e996b6396316a90497a464bc275d6c5e66e932c91f4c753c07aa358b2bdcde77",
+          "observation": "The hotel occupies the roof east of the Higashitateyama terminal. Guest facilities use its building pin.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              138.5083055,
+              36.7242573
+            ],
+            [
+              138.5082632,
+              36.7242421
+            ],
+            [
+              138.5082043,
+              36.724317
+            ],
+            [
+              138.5082066,
+              36.7243555
+            ],
+            [
+              138.5082331,
+              36.7244123
+            ],
+            [
+              138.5081839,
+              36.7245091
+            ],
+            [
+              138.5082411,
+              36.7246212
+            ],
+            [
+              138.5084983,
+              36.7247001
+            ],
+            [
+              138.5086587,
+              36.7244275
+            ],
+            [
+              138.5083055,
+              36.7242573
+            ]
+          ],
+          "mappedName": "岩菅ホテル",
+          "tenants": [
+            {
+              "name": "Iwasuge dining room",
+              "kind": "Dining",
+              "source": "large-base-13-1"
+            },
+            {
+              "name": "Iwasuge guest ski lockers",
+              "kind": "Services",
+              "source": "large-base-13-1"
+            },
+            {
+              "name": "Iwasuge hot spring baths",
+              "kind": "Services",
+              "source": "large-base-13-1"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Hoppo Onsen parking",
+          "nextCheck": "Match the gondola parking and the bus stop parking separately. The hotel also has guest spaces.",
+          "sources": [
+            "large-base-13-2",
+            "large-base-13-3",
+            "large-base-13-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-13-1": {
+          "url": "https://www.hoteliwasuge.jp/about.php",
+          "label": "Visitor guide",
+          "sha256": "2f1f8e7b6ebe2acc41c6981849db72edb15998c00f780cc9f46809379bcd0d06"
+        },
+        "large-base-13-2": {
+          "url": "https://shigakogen-ski.or.jp/lift/higashitateyama/",
+          "label": "Visitor guide",
+          "sha256": "6472f7cc9a3a6e288ebb25e554fb169530b7c5b4bf0557e442c57ce401c6bb4d"
+        },
+        "large-base-13-3": {
+          "url": "https://shigakogen.gr.jp/facility/viewspot/104",
+          "label": "Visitor guide",
+          "sha256": "c1dd391b56fc56d4425497d9838b744599df1be7fd0e4b208e61c6549f73f7a5"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Restaurant Dakekanba",
+        "osm": "way/310225433",
+        "sector": "Takamagahara",
+        "tenants": [
+          {
+            "name": "Takamagahara free rest area",
+            "kind": "Services",
+            "source": "large-base-14-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Shiga Park Hotel",
+          "sector": "Takamagahara",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/1065058430",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-14-2",
+          "point": [
+            138.5061736,
+            36.7302504
+          ],
+          "view": "306ae0b6603a107d02c2a7c0a6c8cc192eb77ba5ef76b3f4b1f800fd54ac3142",
+          "observation": "The hotel is on the wooded side of the approach road southwest of the base lifts.",
+          "imagery": "GSI Japan",
+          "mappedName": "志賀パークホテル",
+          "tenants": [
+            {
+              "name": "Shiga Park ski and snowboard rental",
+              "kind": "Services",
+              "source": "large-base-14-2"
+            },
+            {
+              "name": "Shiga Park Hotel baths",
+              "kind": "Services",
+              "source": "large-base-14-2"
+            }
+          ]
+        },
+        {
+          "name": "Takamagahara Quad",
+          "sector": "Takamagahara",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1070200074",
+          "group": "geo7_jp14sing",
+          "osmTimestamp": "2022-08-19T13:28:59Z",
+          "source": "large-base-14-3",
+          "point": [
+            138.5086586,
+            36.7312082
+          ],
+          "view": "65789015b1fa73fd67fcb9f802220a7417d9dc9450e5aba261d37507bedc38ab",
+          "observation": "The lower station faces the restaurant building across the snowfront.",
+          "imagery": "GSI Japan"
+        },
+        {
+          "name": "Takamagahara No. 3 Pair",
+          "sector": "Takamagahara",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1070200082",
+          "group": "geo7_jp14sing",
+          "osmTimestamp": "2022-08-19T13:28:59Z",
+          "source": "large-base-14-3",
+          "point": [
+            138.5087545,
+            36.7313887
+          ],
+          "view": "65789015b1fa73fd67fcb9f802220a7417d9dc9450e5aba261d37507bedc38ab",
+          "observation": "The shorter chair starts beside the quad at the foot of the slope.",
+          "imagery": "GSI Japan"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Takamagahara parking and patrol",
+          "nextCheck": "Identify public winter bays apart from hotel spaces. The area directory does not specify a patrol entrance.",
+          "sources": [
+            "large-base-14-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-14-1": {
+          "url": "https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html",
+          "label": "Visitor guide",
+          "sha256": "d2adc2be1843860a0707fcbfc62737c23f260bafc5b8d9bd90ffcde7bc8baf7a"
+        },
+        "large-base-14-2": {
+          "url": "https://shiga-park.co.jp/facilities/facilities-about",
+          "label": "Visitor guide",
+          "sha256": "1e717f50aa765cbf139cc1307baaa522520bee7c1458c9266793fd964ea2333b"
+        },
+        "large-base-14-3": {
+          "url": "https://www.shigakogen-ski.or.jp/lift/index.php",
+          "label": "Visitor guide",
+          "sha256": "759c5830e35a5ebd0a353507cbb482956e95fb81e9ce7a248fe64bcb2211ca58"
+        },
+        "large-base-14-4": {
+          "url": "https://shigakogen-ski.or.jp/lift/takamagahara/",
+          "label": "Visitor guide",
+          "sha256": "2e9a48bedf12f3a4c7fa99b3502662c9700f538e8a0d5b09bb27e7002aa2b853"
+        }
+      },
+      "extracts": {
+        "geo7_jp14sing": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.5049001,36.7285821,138.5116329,36.7339781",
+          "sha256": "ee29fda8849af2577470ceceb915ad874ad18881621a21724144900f60860b9d"
+        }
+      }
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Restaurant & Café Hi Happy",
+        "osm": "way/310225431",
+        "sector": "Ichinose"
+      },
+      "additions": [
+        {
+          "name": "Chalet Shiga",
+          "sector": "Ichinose",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/311115380",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-15-1",
+          "point": [
+            138.5140668,
+            36.739771
+          ],
+          "view": "bbfdac5f19f08290fb9d965ca8ce7b4d32fe6aebfb8fbfc6f3e7a12a547450de",
+          "observation": "This building is in the hotel row facing the road. The facility list places the rental shop and bar inside.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              138.5139667,
+              36.7399869
+            ],
+            [
+              138.5137839,
+              36.7397298
+            ],
+            [
+              138.5141669,
+              36.739555
+            ],
+            [
+              138.5143496,
+              36.7398121
+            ],
+            [
+              138.5139667,
+              36.7399869
+            ]
+          ],
+          "mappedName": "シャレー志賀",
+          "tenants": [
+            {
+              "name": "HEAD Sports Station Chalet Shiga",
+              "kind": "Services",
+              "source": "large-base-15-2"
+            },
+            {
+              "name": "Chalet Shiga ski lockers",
+              "kind": "Services",
+              "source": "large-base-15-2"
+            },
+            {
+              "name": "Chalet Shiga baths and sauna",
+              "kind": "Services",
+              "source": "large-base-15-2"
+            },
+            {
+              "name": "Chalet Shiga laundromat",
+              "kind": "Services",
+              "source": "large-base-15-2"
+            },
+            {
+              "name": "Snow King Beer Bar",
+              "kind": "Dining",
+              "source": "large-base-15-2"
+            }
+          ]
+        },
+        {
+          "name": "Hotel Kodama",
+          "sector": "Ichinose",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/311115382",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-15-3",
+          "point": [
+            138.5137337,
+            36.7392916
+          ],
+          "view": "bbfdac5f19f08290fb9d965ca8ce7b4d32fe6aebfb8fbfc6f3e7a12a547450de",
+          "observation": "The named hotel is next to Chalet Shiga along the same road.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              138.5137545,
+              36.7396022
+            ],
+            [
+              138.5135601,
+              36.7392786
+            ],
+            [
+              138.5136084,
+              36.73926
+            ],
+            [
+              138.5135032,
+              36.739085
+            ],
+            [
+              138.5137724,
+              36.7389811
+            ],
+            [
+              138.5139013,
+              36.7391957
+            ],
+            [
+              138.5138531,
+              36.7392143
+            ],
+            [
+              138.5140238,
+              36.7394983
+            ],
+            [
+              138.5137545,
+              36.7396022
+            ]
+          ],
+          "mappedName": "ホテルこだま",
+          "tenants": [
+            {
+              "name": "Hotel Kodama ski and snowboard rental",
+              "kind": "Services",
+              "source": "large-base-15-3"
+            }
+          ]
+        },
+        {
+          "name": "Ichinose Quad",
+          "sector": "Ichinose",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1070200019",
+          "group": "geo7_jp15sing",
+          "osmTimestamp": "2021-06-28T05:04:54Z",
+          "source": "large-base-15-4",
+          "point": [
+            138.5135701,
+            36.7387384
+          ],
+          "view": "8b6d8b6941333662231d77252d7503a1b35448535ad836bab415fc8b3ca6273d",
+          "observation": "The lift terminal is on the family slope side of the road.",
+          "imagery": "GSI Japan"
+        },
+        {
+          "name": "Ichinose Diamond Quad",
+          "sector": "Ichinose",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/3148416835",
+          "group": "geo7_jp15sing",
+          "osmTimestamp": "2025-01-02T01:50:05Z",
+          "source": "large-base-15-4",
+          "point": [
+            138.5127563,
+            36.7403326
+          ],
+          "view": "f593920813dd42920ad1d749766b98dd12fcc3058c572c76fd559b87ca421841",
+          "observation": "The station building sits on the Diamond side of the base.",
+          "imagery": "GSI Japan"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Ichinose parking, patrol and clinic",
+          "nextCheck": "Separate the hotel-only strip from visitor lots. Check the Family patrol post and Diamond clinic against a marked plan.",
+          "sources": [
+            "large-base-15-5",
+            "large-base-15-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-15-1": {
+          "url": "https://chalet-shiga.com/en/about/",
+          "label": "Visitor guide",
+          "sha256": "59a5530d6a47a373187327916d3a9c2d295bbee1a7983967682457836404530e"
+        },
+        "large-base-15-2": {
+          "url": "https://chalet-shiga.com/en/facility/",
+          "label": "Visitor guide",
+          "sha256": "5054c2aaab164a7dbbc4a447f0d5b540ce6e1f5daaf8a41d6ac4b01f170013f1"
+        },
+        "large-base-15-3": {
+          "url": "https://shigakogen.gr.jp/facility/stay/33",
+          "label": "Visitor guide",
+          "sha256": "b587b74a086c19571905c5f83358f45f45e1ff2a57733c037fa22823aa86172e"
+        },
+        "large-base-15-4": {
+          "url": "https://www.shigakogen-ski.or.jp/lift/index.php",
+          "label": "Visitor guide",
+          "sha256": "759c5830e35a5ebd0a353507cbb482956e95fb81e9ce7a248fe64bcb2211ca58"
+        },
+        "large-base-15-5": {
+          "url": "https://shigakogen-ski.or.jp/lift/ichinosefamily/",
+          "label": "Visitor guide",
+          "sha256": "0b3ebf5372309d0620e175bf4ff3cc5f1fdd17fe1b973738a9b10ff67d9e6c0a"
+        },
+        "large-base-15-6": {
+          "url": "https://shigakogen-ski.or.jp/lift/ichinosediamond/",
+          "label": "Visitor guide",
+          "sha256": "68e690807363e197e50809f69270b9fc2dacfe211c431fc01b5f9614284fae96"
+        }
+      },
+      "extracts": {
+        "geo7_jp15sing": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.5096621,36.7367982,138.5163955,36.7421942",
+          "sha256": "96c3fedd1f8f0e0fbc98522ebc5ed8c872f99933a6f3acb5eb168602ac60ff1f"
+        }
+      }
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Shiga Kogen Prince Hotel South",
+        "osm": "node/1070163011",
+        "sector": "Yakebitaiyama · South",
+        "tenants": [
+          {
+            "name": "Restaurant Mizubasho",
+            "kind": "Dining",
+            "source": "large-base-16-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Yakebitaiyama No. 2 Gondola",
+          "sector": "Yakebitaiyama · South",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1070163059",
+          "group": "geo7_jp16sing",
+          "osmTimestamp": "2022-08-19T13:28:59Z",
+          "source": "large-base-16-2",
+          "point": [
+            138.5241434,
+            36.7468275
+          ],
+          "view": "16c346e5e7dac17133496dbb88eefb0eced7b27dea170d50cc4bdd74110e9ea9",
+          "observation": "The southern terminal adjoins the hotel wing. The Japanese directory puts rentals and the izakaya on the first floor of the terminal.",
+          "imagery": "GSI Japan",
+          "tenants": [
+            {
+              "name": "Yakebitaiyama South ski rental",
+              "kind": "Services",
+              "source": "large-base-16-3"
+            },
+            {
+              "name": "Izakaya YAKEBI",
+              "kind": "Dining",
+              "source": "large-base-16-4"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "No. 2 Gondola parking",
+          "nextCheck": "Identify the day skier section separately from hotel parking.",
+          "sources": [
+            "large-base-16-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-16-1": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/mizubasho/",
+          "label": "Visitor guide",
+          "sha256": "2341d3dccc4ced7eb77603aa34a33f8504c9d787dbbae585bb8f19d71ddfc12b"
+        },
+        "large-base-16-2": {
+          "url": "https://www.shigakogen-ski.or.jp/lift/index.php",
+          "label": "Visitor guide",
+          "sha256": "759c5830e35a5ebd0a353507cbb482956e95fb81e9ce7a248fe64bcb2211ca58"
+        },
+        "large-base-16-3": {
+          "url": "https://www.princehotels.co.jp/shiga/facility/skirental/",
+          "label": "Visitor guide",
+          "sha256": "6de637f9da89cc3a5403a6921ad49722d0f775253c11509f0c0b6464fef80db5"
+        },
+        "large-base-16-4": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/",
+          "label": "Visitor guide",
+          "sha256": "96b0d4ce071684a48623c7590deb76abd693bad3d3838b7f6d55e589457aae3d"
+        },
+        "large-base-16-5": {
+          "url": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+          "label": "Visitor guide",
+          "sha256": "4c2d6300c2c4946b7699840d7569ec909a9c21b052b3e9a827fa709da2205f3d"
+        }
+      },
+      "extracts": {
+        "geo7_jp16sing": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.5215673,36.7445543,138.5283015,36.7499503",
+          "sha256": "9d0df77828d8e27b4ec538ff95199c1a7a18ce5f96ac8dcd4d5090eedf465661"
+        }
+      }
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Shiga Kogen Prince Hotel West",
+        "osm": "node/1070163014",
+        "sector": "Yakebitaiyama · West",
+        "tenants": [
+          {
+            "name": "Restaurant Westside",
+            "kind": "Dining",
+            "source": "large-base-17-1"
+          },
+          {
+            "name": "Lounge Slalom",
+            "kind": "Dining",
+            "source": "large-base-17-2"
+          },
+          {
+            "name": "Yakebitaiyama West ski rental",
+            "kind": "Services",
+            "source": "large-base-17-3"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Yakebitaiyama No. 2 High-Speed Lift",
+          "sector": "Yakebitaiyama · West",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1070163022",
+          "group": "geo7_jp17sing",
+          "osmTimestamp": "2026-08-30T12:22:13Z",
+          "source": "large-base-17-4",
+          "point": [
+            138.5153358,
+            36.7438863
+          ],
+          "view": "2a3272bde239d4ca1e21aaa14629439bde5eedb53a89dd9569acea1749d73aa7",
+          "observation": "The lower station is beside the tree line southwest of the West building.",
+          "imagery": "GSI Japan"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "West day parking and adjacent food court",
+          "nextCheck": "Check the boundary between hotel and public parking and the separate building beside the West wing.",
+          "sources": [
+            "large-base-17-5",
+            "large-base-17-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-17-1": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/westside/",
+          "label": "Visitor guide",
+          "sha256": "ef2ebcceb9d06ceabaa58978ff6c64377f86aff7ec716cfe414266d14980f795"
+        },
+        "large-base-17-2": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/",
+          "label": "Visitor guide",
+          "sha256": "96b0d4ce071684a48623c7590deb76abd693bad3d3838b7f6d55e589457aae3d"
+        },
+        "large-base-17-3": {
+          "url": "https://www.princehotels.co.jp/ski/shiga/winter/info/",
+          "label": "Visitor guide",
+          "sha256": "85933fdbcab782609afabcd7eb291c5b7f99c46aad2bd21918ecd9b7610114f4"
+        },
+        "large-base-17-4": {
+          "url": "https://www.shigakogen-ski.or.jp/lift/index.php",
+          "label": "Visitor guide",
+          "sha256": "759c5830e35a5ebd0a353507cbb482956e95fb81e9ce7a248fe64bcb2211ca58"
+        },
+        "large-base-17-5": {
+          "url": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+          "label": "Visitor guide",
+          "sha256": "4c2d6300c2c4946b7699840d7569ec909a9c21b052b3e9a827fa709da2205f3d"
+        }
+      },
+      "extracts": {
+        "geo7_jp17sing": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.5133253,36.7425407,138.5200593,36.7479367",
+          "sha256": "fe07a65e83be6f617cbca347aca9ee90c07f4048ec8a8c34426fae133566269d"
+        }
+      }
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Okushiga gondola",
+        "osm": "node/1070200267",
+        "sector": "Okushiga Kogen",
+        "tenants": [
+          {
+            "name": "Okushiga gondola ticket counter",
+            "kind": "Services",
+            "source": "large-base-18-1"
+          },
+          {
+            "name": "Okushiga gondola coin lockers",
+            "kind": "Services",
+            "source": "large-base-18-1"
+          },
+          {
+            "name": "Okushiga gondola changing room",
+            "kind": "Services",
+            "source": "large-base-18-1"
+          },
+          {
+            "name": "Okushiga gondola rest area",
+            "kind": "Services",
+            "source": "large-base-18-1"
+          },
+          {
+            "name": "Okushiga gondola shop",
+            "kind": "Services",
+            "source": "large-base-18-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Okushiga gondola parking",
+          "sector": "Okushiga Kogen",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/939091063",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-18-1",
+          "point": [
+            138.5353544,
+            36.7674111
+          ],
+          "view": "e10d3f09f322dd2677f5128aee5369e749275a371060b0242cd195da0674c289",
+          "observation": "The parking area extends north from the lower station. The resort distinguishes it from the smaller hotel area lot.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              138.534738,
+              36.7682914
+            ],
+            [
+              138.5350379,
+              36.7675608
+            ],
+            [
+              138.5351324,
+              36.7672449
+            ],
+            [
+              138.5350995,
+              36.766929
+            ],
+            [
+              138.5351529,
+              36.7666723
+            ],
+            [
+              138.5352597,
+              36.7666065
+            ],
+            [
+              138.5355103,
+              36.7665308
+            ],
+            [
+              138.535572,
+              36.7666492
+            ],
+            [
+              138.5355761,
+              36.7668204
+            ],
+            [
+              138.5356295,
+              36.7670244
+            ],
+            [
+              138.5356336,
+              36.7672416
+            ],
+            [
+              138.5356213,
+              36.7675213
+            ],
+            [
+              138.5355514,
+              36.7676859
+            ],
+            [
+              138.5351283,
+              36.7680577
+            ],
+            [
+              138.534738,
+              36.7682914
+            ]
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Okushiga rental and ski school",
+          "nextCheck": "The school and rental operators use other buildings. Locate the Center House and St. Christoph before assigning their services.",
+          "sources": [
+            "large-base-18-1",
+            "large-base-18-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-18-1": {
+          "url": "https://shigakogen-ski.or.jp/lift/okushigakogen/",
+          "label": "Visitor guide",
+          "sha256": "648dcfcc31fe50fffe7e007124dae4091b159b7ee24125afe3b89f6495be5301"
+        },
+        "large-base-18-2": {
+          "url": "https://okushigakogenresort.com/winter/restaurant/",
+          "label": "Visitor guide",
+          "sha256": "c2636b1b1721c768a2e9873403ce836114bcf07b994b07ca5f00b72f36b10817"
+        }
+      },
+      "extracts": {}
+    }
+  ]
+}

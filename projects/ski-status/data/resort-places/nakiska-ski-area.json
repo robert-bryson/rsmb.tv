@@ -1,0 +1,259 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "nakiska-ski-area-new46-p1": "https://skinakiska.com/wp-content/uploads/2026/12/Nakiska-Trail-Map-2026-01.png",
+    "nakiska-ski-area-0-p1": "https://skinakiska.com/wp-content/uploads/2025/12/NAKISKA-TRAIL-MAP25.pdf"
+  },
+  "sourceLabels": {
+    "nakiska-ski-area-new46-p1": "Undated map · p. 1",
+    "nakiska-ski-area-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mid-Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/184249260",
+      "sheet": "nakiska-ski-area-new46-p1",
+      "point": [
+        -115.1789975,
+        50.9522825
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1789975,50.9522825&level=17"
+      }
+    },
+    {
+      "name": "Nakiska Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/1327131488",
+      "sheet": "nakiska-ski-area-new46-p1",
+      "point": [
+        -115.151722,
+        50.942528
+      ],
+      "precision": "building",
+      "food": [
+        "Finish Line Lounge",
+        "Nakiska Cafeteria"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.151722,50.942528&level=17"
+      }
+    },
+    {
+      "name": "North Parking Lot",
+      "kind": "Parking",
+      "osm": "way/184249543",
+      "sheet": "nakiska-ski-area-new46-p1",
+      "outline": [
+        [
+          -115.1486581,
+          50.9412434
+        ],
+        [
+          -115.148539,
+          50.9413902
+        ],
+        [
+          -115.1484329,
+          50.9415859
+        ],
+        [
+          -115.148363,
+          50.9417637
+        ],
+        [
+          -115.1481922,
+          50.9422856
+        ],
+        [
+          -115.1481559,
+          50.9424503
+        ],
+        [
+          -115.148143,
+          50.9426672
+        ],
+        [
+          -115.1481663,
+          50.9430162
+        ],
+        [
+          -115.1507411,
+          50.9429621
+        ],
+        [
+          -115.1507546,
+          50.9428352
+        ],
+        [
+          -115.1507688,
+          50.941998
+        ],
+        [
+          -115.1506133,
+          50.9419558
+        ],
+        [
+          -115.1505372,
+          50.9418371
+        ],
+        [
+          -115.150312,
+          50.941718
+        ],
+        [
+          -115.1501205,
+          50.9417082
+        ],
+        [
+          -115.1501257,
+          50.941649
+        ],
+        [
+          -115.1501438,
+          50.941444
+        ],
+        [
+          -115.1501153,
+          50.9413804
+        ],
+        [
+          -115.1500118,
+          50.9413315
+        ],
+        [
+          -115.1486581,
+          50.9412434
+        ]
+      ],
+      "point": [
+        -115.1489808,
+        50.9419105
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1489808,50.9419105&level=18",
+        "observation": "Moved off the wooded divider to a mapped parking aisle in the south half of the north lot. Follow posted signs for vehicle entry.",
+        "support": "https://skinakiska.com/wp-content/uploads/2026/12/Nakiska-Trail-Map-2026-01.png"
+      }
+    },
+    {
+      "name": "South Parking Lot",
+      "kind": "Parking",
+      "osm": "way/184249538",
+      "sheet": "nakiska-ski-area-new46-p1",
+      "outline": [
+        [
+          -115.1519322,
+          50.9394128
+        ],
+        [
+          -115.1518115,
+          50.9394156
+        ],
+        [
+          -115.149955,
+          50.9397277
+        ],
+        [
+          -115.1508738,
+          50.9411428
+        ],
+        [
+          -115.150969,
+          50.9411208
+        ],
+        [
+          -115.1510092,
+          50.9411912
+        ],
+        [
+          -115.1510587,
+          50.9412362
+        ],
+        [
+          -115.1511685,
+          50.9412489
+        ],
+        [
+          -115.1514485,
+          50.9412408
+        ],
+        [
+          -115.1515949,
+          50.9412166
+        ],
+        [
+          -115.1516718,
+          50.9414046
+        ],
+        [
+          -115.1519353,
+          50.9413503
+        ],
+        [
+          -115.1523105,
+          50.9412373
+        ],
+        [
+          -115.1525411,
+          50.9411485
+        ],
+        [
+          -115.1526308,
+          50.9411105
+        ],
+        [
+          -115.1527095,
+          50.9410517
+        ],
+        [
+          -115.1527095,
+          50.9409825
+        ],
+        [
+          -115.1519322,
+          50.9394128
+        ]
+      ],
+      "point": [
+        -115.1514113,
+        50.9404087
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1514113,50.9404087&level=15"
+      }
+    },
+    {
+      "name": "Ski Rentals",
+      "kind": "Services",
+      "osm": "way/184249269",
+      "sheet": "nakiska-ski-area-0-p1",
+      "point": [
+        -115.1523884,
+        50.9421657
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1523884,50.9421657&level=17"
+      }
+    }
+  ]
+}

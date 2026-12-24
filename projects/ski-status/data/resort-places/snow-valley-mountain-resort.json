@@ -1,0 +1,187 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.bigbearmountainresort.com/transportation",
+    "parking0": "https://www.bigbearmountainresort.com/transportation/parking/day"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Snow Valley Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/122553673",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -117.035573,
+        34.224857
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The orthophoto and outline put the pin well inside the long roof. Lidar returns also separate it from the lot."
+      }
+    },
+    {
+      "name": "Snow Valley Upper Lot",
+      "kind": "Parking",
+      "osm": "way/104596002",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -117.0414543,
+          34.2238969
+        ],
+        [
+          -117.0409584,
+          34.2240695
+        ],
+        [
+          -117.0401737,
+          34.2241583
+        ],
+        [
+          -117.0395188,
+          34.2240801
+        ],
+        [
+          -117.0387983,
+          34.2241102
+        ],
+        [
+          -117.0384199,
+          34.2241794
+        ],
+        [
+          -117.0381572,
+          34.2243348
+        ],
+        [
+          -117.037414,
+          34.2250045
+        ],
+        [
+          -117.036867,
+          34.2252998
+        ],
+        [
+          -117.0364147,
+          34.2254091
+        ],
+        [
+          -117.0361331,
+          34.2254179
+        ],
+        [
+          -117.0348222,
+          34.2252566
+        ],
+        [
+          -117.0336502,
+          34.2251385
+        ],
+        [
+          -117.0336372,
+          34.2247964
+        ],
+        [
+          -117.0345554,
+          34.224587
+        ],
+        [
+          -117.0351938,
+          34.2246579
+        ],
+        [
+          -117.0352319,
+          34.2250439
+        ],
+        [
+          -117.0362342,
+          34.2250382
+        ],
+        [
+          -117.0362857,
+          34.2249886
+        ],
+        [
+          -117.0362755,
+          34.2244511
+        ],
+        [
+          -117.0362936,
+          34.2242149
+        ],
+        [
+          -117.0367435,
+          34.2239344
+        ],
+        [
+          -117.0374587,
+          34.2236398
+        ],
+        [
+          -117.0388274,
+          34.2233821
+        ],
+        [
+          -117.0399588,
+          34.22337
+        ],
+        [
+          -117.0405802,
+          34.223331
+        ],
+        [
+          -117.0409987,
+          34.2232867
+        ],
+        [
+          -117.0415216,
+          34.2233618
+        ],
+        [
+          -117.0417335,
+          34.2233997
+        ],
+        [
+          -117.0418381,
+          34.2235684
+        ],
+        [
+          -117.0416497,
+          34.2237636
+        ],
+        [
+          -117.0414543,
+          34.2238969
+        ]
+      ],
+      "point": [
+        -117.0372104,
+        34.2243523
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
+    }
+  ]
+}

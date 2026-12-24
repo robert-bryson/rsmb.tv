@@ -122,6 +122,10 @@ export function matchesPassProduct(status: keyof typeof accessLabels) {
     return status === 'included' || status === 'discount' || status === 'home-area-required' || status === 'lodging-required';
 }
 
+export function hasPassFamily(area: SkiArea, product: PassProduct) {
+    return area.passes.some(item => item.family === product.family);
+}
+
 export function evaluatePass(product: PassProduct, area: SkiArea, now: number, skiDate?: string, homeAreaId?: string): {
     date?: string; status: keyof typeof accessLabels; rule?: PassRule; totalDays?: number;
 } {
@@ -134,14 +138,29 @@ export function evaluatePass(product: PassProduct, area: SkiArea, now: number, s
     }) ?? seasons[0];
     const rule = season?.rules.get(area.id);
     if (!season) return { date: day, status: 'outside-dates' };
-    if (!rule) return { date: day, status: 'unknown' };
+    const excludedHome = product.requiresHomeArea && homeAreaId === area.id;
+    if (!rule) return { date: day, status: excludedHome ? 'home-area' : 'unknown' };
     const details = { date: day, rule, totalDays: season.totalDays };
     if (rule.validDates && !rule.validDates.some(range => includesDate(range, day))) return { ...details, status: 'outside-dates' };
     if (rule.blackouts?.some(range => includesDate(range, day)) ||
         (rule.weekdays && !rule.weekdays.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))) return { ...details, status: 'blackout' };
     if (product.requiresHomeArea && rule.access !== 'excluded') {
         if (!homeAreaId) return { ...details, status: 'home-area-required' };
-        if (homeAreaId === area.id) return { ...details, status: 'home-area' };
+        if (excludedHome) return { ...details, status: 'home-area' };
     }
     return { ...details, status: rule.lodgingRequired ? 'lodging-required' : rule.access };
+}
+
+export function passTerms({ rule, totalDays }: ReturnType<typeof evaluatePass>) {
+    const terms: string[] = [];
+    if (!rule) return terms;
+    if (rule.days !== undefined) {
+        const days = rule.days === 'unlimited' ? 'Unlimited days' : `${rule.days} days`;
+        terms.push(rule.shared ? `${days} shared across ${rule.shared}` : days);
+    }
+    if (totalDays) terms.push(`${totalDays} days total across this product`);
+    if (rule.consecutiveDays) terms.push('Use days consecutively');
+    if (rule.reservation === 'required') terms.push('Advance reservation required');
+    if (rule.reservation === 'check') terms.push('Check partner reservation requirements');
+    return terms;
 }

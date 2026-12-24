@@ -1,0 +1,853 @@
+[
+  {
+    "area": "frost-fire-park",
+    "feature": "way/656372486",
+    "name": "Frost Fire Park Lodge",
+    "origin": [
+      -98.068687,
+      48.91199
+    ],
+    "point": [
+      -98.068687,
+      48.91199
+    ],
+    "outcome": "confirmed",
+    "note": "Classified building returns and the lodge listing support the corner under the trees.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 0.6,
+        "afterM": 0.6
+      },
+      {
+        "source": "buildings",
+        "feature": "1638cd76-21a2-477d-97f3-e820a4be3290",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.9,
+        "afterM": 4.9,
+        "name": "Frost Fire Park Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Frost Fire Park",
+      "point": [
+        -98.0687392,
+        48.9119906
+      ],
+      "id": "ee5c73fc-d7c2-404d-a890-ffd7cb0d3d49",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "ND_3DEPProcessing_3_D22",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ND_3DEPProcessing_3_D22/ept.json",
+      "before": [
+        19,
+        0,
+        14
+      ],
+      "after": [
+        19,
+        0,
+        14
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0717624,48.9099688,-98.0656116,48.9140112/900x900.jpg?collection=naip&item=nd_m_4809808_sw_14_060_20230917_20231116&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0697121,48.9113163,-98.0676619,48.9126637/512x512.jpg?collection=naip&item=nd_m_4809808_sw_14_060_20220904&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021330100/part-00043-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowstar",
+    "feature": "",
+    "name": "Main parking",
+    "origin": [
+      -90.7454936,
+      41.4246417
+    ],
+    "point": [
+      -90.7454936,
+      41.4246417
+    ],
+    "outcome": "deferred",
+    "note": "The large paved lot is visible. Snow storage and circulation limits are unclear.",
+    "nextCheck": "Request an operator plan of winter parking limits.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7488781,41.4232224,-90.7434869,41.4272648/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7469013,41.4235862,-90.7440859,41.4256972/512x512.jpg?collection=naip&item=il_m_4109034_se_15_030_20230707_20230929&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021333332/part-00032-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "alta-badia",
+    "feature": "way/255567587",
+    "name": "i Tablà",
+    "origin": [
+      11.907196,
+      46.5517447
+    ],
+    "point": [
+      11.907196,
+      46.5517447
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines and the restaurant listing agree on the hillside building.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 4.0,
+        "afterM": 4.0
+      },
+      {
+        "source": "buildings",
+        "feature": "c90e5162-62f2-46a9-933c-172e3d202a2f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.4,
+        "afterM": 5.4,
+        "name": "i Tablà"
+      }
+    ],
+    "listing": {
+      "name": "i Tabla",
+      "point": [
+        11.9071037,
+        46.5516633
+      ],
+      "id": "7507e865-5c78-40bc-bc4b-a9e3a6480074",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1325393.936,5869102.818,1325612.055,5869320.937&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230202/part-00176-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "andermatt-gemsstock",
+    "feature": "way/645431058",
+    "name": "Bahnhof Andermatt",
+    "origin": [
+      8.5937343,
+      46.6375623
+    ],
+    "point": [
+      8.5937343,
+      46.6375623
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss cadastral outline includes the planted station roof. Both Andermatt maps use this station.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "e8879026-3fd9-4c3e-8e44-a953c8331919",
+        "geometry": "OpenStreetMap",
+        "beforeM": 15.8,
+        "afterM": 15.8,
+        "name": "Bahnhof Andermatt"
+      }
+    ],
+    "listing": {
+      "name": "Bahnhof Andermatt",
+      "point": [
+        8.5933095,
+        46.6368996
+      ],
+      "id": "e26ff66f-4215-45ff-86c0-985cd9c726a0",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Bahnhofplatz 5",
+      "point": [
+        8.593336,
+        46.637501
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=8.5937343%2C46.6375623&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=8.5927531%2C46.6368886%2C8.5947155%2C46.638236&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221300/part-00108-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "andermatt-sedrun",
+    "feature": "way/645431058",
+    "name": "Bahnhof Andermatt",
+    "origin": [
+      8.5937343,
+      46.6375623
+    ],
+    "point": [
+      8.5937343,
+      46.6375623
+    ],
+    "outcome": "confirmed",
+    "note": "This is the same station roof and address as the Gemsstock map.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "e8879026-3fd9-4c3e-8e44-a953c8331919",
+        "geometry": "OpenStreetMap",
+        "beforeM": 15.8,
+        "afterM": 15.8,
+        "name": "Bahnhof Andermatt"
+      }
+    ],
+    "listing": {
+      "name": "Bahnhof Andermatt",
+      "point": [
+        8.5933095,
+        46.6368996
+      ],
+      "id": "e26ff66f-4215-45ff-86c0-985cd9c726a0",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Bahnhofplatz 5",
+      "point": [
+        8.593336,
+        46.637501
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=8.5937343%2C46.6375623&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=8.5927531%2C46.6368886%2C8.5947155%2C46.638236&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2688368.119,1165721.937,2688518.119,1165871.937"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221300/part-00108-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "andermatt-sedrun",
+    "feature": "way/92483327",
+    "name": "Alp-Hittä",
+    "origin": [
+      8.6131028,
+      46.6423283
+    ],
+    "point": [
+      8.6131028,
+      46.6423283
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss register and the cadastral map match the chalet beside the track.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "aed90821-4dd0-4399-a38d-76e71c0447f3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.7,
+        "afterM": 7.7,
+        "name": "Alp-Hittä"
+      }
+    ],
+    "address": {
+      "label": "Nätschen 2",
+      "point": [
+        8.612967,
+        46.642478
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=8.6131028%2C46.6423283&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=8.6121215%2C46.6416546%2C8.6140841%2C46.643002&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2689843.081,1166273.71,2689993.081,1166423.71&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2689843.081,1166273.71,2689993.081,1166423.71",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2689843.081,1166273.71,2689993.081,1166423.71&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2689843.081,1166273.71,2689993.081,1166423.71"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221300/part-00108-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "aomori-spring-ski-resort",
+    "feature": "way/1306296010",
+    "name": "Gondola building",
+    "origin": [
+      140.2822135,
+      40.6951359
+    ],
+    "point": [
+      140.2822135,
+      40.6951359
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the wide aerial agree at the gondola roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 4.9,
+        "afterM": 4.9
+      },
+      {
+        "source": "buildings",
+        "feature": "64ac1372-4d56-4e2b-a964-6758746525e2",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.6,
+        "afterM": 4.6
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15615926.951,4967260.12,15616362.198,4967695.367&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=133000111/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4611258612",
+    "name": "Meadow Café",
+    "origin": [
+      -120.039074,
+      38.459049
+    ],
+    "point": [
+      -120.039074,
+      38.459049
+    ],
+    "outcome": "confirmed",
+    "note": "Two images show the isolated café roof at the meadow edge beside its named listing.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "086c4f69-7a10-4408-a790-573c87be75f0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.7,
+        "afterM": 2.7,
+        "name": "Meadow Cafe"
+      }
+    ],
+    "listing": {
+      "name": "Meadow Cafe",
+      "point": [
+        -120.0390995,
+        38.4591211
+      ],
+      "id": "491312b5-ed01-477e-a2c7-1c6d7bc51237",
+      "provider": "foursquare"
+    },
+    "lidar": {
+      "survey": "CA_SierraNevada_5_2022",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept.json",
+      "before": [
+        565,
+        0,
+        0
+      ],
+      "after": [
+        565,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0416552,38.4570278,-120.0364928,38.4610702/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0399344,38.4583753,-120.0382136,38.4597227/512x512.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20220811&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010301/part-00059-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "black-jack-cross-country-ski-club",
+    "feature": "node/3841348061",
+    "name": "Torresan's Cabin",
+    "origin": [
+      -117.81694,
+      49.1311756
+    ],
+    "point": [
+      -117.81694,
+      49.1311756
+    ],
+    "outcome": "deferred",
+    "note": "A small roof is visible roughly eight metres west of the point. No second footprint identifies it.",
+    "nextCheck": "Locate a georeferenced club track or cabin waypoint.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13115436.389,6297033.909,-13115207.146,6297263.151&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213222/part-00064-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "brides-les-bains",
+    "feature": "way/775419183",
+    "name": "L’Atelier du Reve",
+    "origin": [
+      6.5635897,
+      45.4537265
+    ],
+    "point": [
+      6.5635897,
+      45.4537265
+    ],
+    "outcome": "confirmed",
+    "note": "French building data and the mapped footprint agree at the end of the row.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000216582578",
+        "geometry": "ign",
+        "beforeM": 1.8,
+        "afterM": 1.8
+      },
+      {
+        "source": "ms",
+        "feature": "13",
+        "geometry": "ms",
+        "beforeM": 3.1,
+        "afterM": 3.1
+      },
+      {
+        "source": "buildings",
+        "feature": "02b78771-a162-4f12-a1aa-2e34615eea93",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.7,
+        "afterM": 4.7,
+        "name": "L’Atelier du Reve"
+      }
+    ],
+    "listing": {
+      "name": "L'atelier du rêve",
+      "point": [
+        6.5625018,
+        45.4539182
+      ],
+      "id": "4f247700-cadb-46ba-99c0-02171ff99b28",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=730548.547,5693129.605,730762.379,5693343.437&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=730548.547,5693129.605,730762.379,5693343.437&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=730527.164,5693108.222,730783.762,5693364.82,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bruson",
+    "feature": "node/988921392",
+    "name": "Michellod",
+    "origin": [
+      7.2118532,
+      46.0805557
+    ],
+    "point": [
+      7.2118532,
+      46.0805557
+    ],
+    "outcome": "confirmed",
+    "note": "The register and both footprints support this corner shop.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "56",
+        "geometry": "ms",
+        "beforeM": 1.2,
+        "afterM": 1.2
+      },
+      {
+        "source": "buildings",
+        "feature": "3c51c2e1-3047-4658-b734-103bd0012cf2",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.3,
+        "afterM": 1.3
+      }
+    ],
+    "listing": {
+      "name": "Michellod",
+      "point": [
+        7.211768,
+        46.0805615
+      ],
+      "id": "5b856767-e19f-41c0-be3d-163d4d6e9200",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Chemin de l'Abbaye 1",
+      "point": [
+        7.211783,
+        46.08058
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.2118532%2C46.0805557&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.2108819%2C46.079882%2C7.2128245%2C46.0812294&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2582380.143,1103177.103,2582530.143,1103327.103&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582380.143,1103177.103,2582530.143,1103327.103",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2582380.143,1103177.103,2582530.143,1103327.103&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582380.143,1103177.103,2582530.143,1103327.103"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bruson",
+    "feature": "node/1014498846",
+    "name": "L'Escale",
+    "origin": [
+      7.2146048,
+      46.0811291
+    ],
+    "point": [
+      7.2146955,
+      46.0813357
+    ],
+    "outcome": "corrected",
+    "note": "The hotel gives Route de Verbier 22. The registered address and restaurant listing identify the building north of the former pin.",
+    "sources": [
+      "https://www.hotel-lescale.ch/contact"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "11",
+        "geometry": "ms",
+        "beforeM": -15.8,
+        "afterM": 4.0,
+        "ring": [
+          [
+            7.214605,
+            46.0813654
+          ],
+          [
+            7.214716,
+            46.0812487
+          ],
+          [
+            7.21483,
+            46.0813009
+          ],
+          [
+            7.214719,
+            46.0814175
+          ],
+          [
+            7.214605,
+            46.0813654
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "155c4ad9-84dc-4607-9f04-09f64f9301fc",
+        "geometry": "OpenStreetMap",
+        "beforeM": -15.5,
+        "afterM": 3.4,
+        "ring": [
+          [
+            7.2147399,
+            46.0813987
+          ],
+          [
+            7.2148418,
+            46.0812834
+          ],
+          [
+            7.2147292,
+            46.0812387
+          ],
+          [
+            7.2146273,
+            46.0813541
+          ],
+          [
+            7.2147399,
+            46.0813987
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Restaurant l'Escale",
+      "point": [
+        7.214756,
+        46.0813094
+      ],
+      "id": "0c9eb1e7-f822-47b8-aef7-f53674ba94f7",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Route de Verbier 22",
+      "point": [
+        7.214676,
+        46.081377
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.2146048%2C46.0811291&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.2136335%2C46.0804554%2C7.2155761%2C46.0818028&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2582593.19,1103240.231,2582743.19,1103390.231&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582593.19,1103240.231,2582743.19,1103390.231",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2582593.19,1103240.231,2582743.19,1103390.231&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582593.19,1103240.231,2582743.19,1103390.231"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bruson",
+    "feature": "node/1630334923",
+    "name": "k kiosk",
+    "origin": [
+      7.2147694,
+      46.078975
+    ],
+    "point": [
+      7.2147694,
+      46.078975
+    ],
+    "outcome": "confirmed",
+    "note": "The register and both shapes place the kiosk within the station block.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "14",
+        "geometry": "ms",
+        "beforeM": 3.5,
+        "afterM": 3.5
+      },
+      {
+        "source": "buildings",
+        "feature": "129881b9-372f-4fee-a269-1d8bb30a151d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.0,
+        "afterM": 3.0
+      }
+    ],
+    "listing": {
+      "name": "k kiosk",
+      "point": [
+        7.214402,
+        46.0788982
+      ],
+      "id": "30364593-850d-40b4-8e81-30e46aec857e",
+      "provider": "alltheplaces"
+    },
+    "address": {
+      "label": "Place de Curala 1",
+      "point": [
+        7.214769,
+        46.078994
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.2147694%2C46.078975&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.2137981%2C46.0783013%2C7.2157407%2C46.0796487&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2582605.236,1103000.731,2582755.236,1103150.731&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582605.236,1103000.731,2582755.236,1103150.731",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2582605.236,1103000.731,2582755.236,1103150.731&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582605.236,1103000.731,2582755.236,1103150.731"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bruson",
+    "feature": "node/1649192238",
+    "name": "L'Alternatif",
+    "origin": [
+      7.2138829,
+      46.0810601
+    ],
+    "point": [
+      7.213844,
+      46.0811859
+    ],
+    "outcome": "corrected",
+    "note": "The café gives Route de Verbier 13. The register, cadastral plan and venue listing identify the building beyond the stairs.",
+    "sources": [
+      "https://alternatif-cafe-concert-lechable.ch/contact"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "54",
+        "geometry": "ms",
+        "beforeM": -9.3,
+        "afterM": 3.4,
+        "ring": [
+          [
+            7.213959,
+            46.0812495
+          ],
+          [
+            7.2137898,
+            46.081329
+          ],
+          [
+            7.2136846,
+            46.0812211
+          ],
+          [
+            7.2138537,
+            46.0811417
+          ],
+          [
+            7.213959,
+            46.0812495
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "71882c24-7233-4145-be3a-4bb68af4cf3c",
+        "geometry": "OpenStreetMap",
+        "beforeM": -1.9,
+        "afterM": 9.2,
+        "ring": [
+          [
+            7.2134364,
+            46.0814769
+          ],
+          [
+            7.2136724,
+            46.0813578
+          ],
+          [
+            7.2139567,
+            46.081235
+          ],
+          [
+            7.2139621,
+            46.0812387
+          ],
+          [
+            7.214123,
+            46.0811643
+          ],
+          [
+            7.2139621,
+            46.0810676
+          ],
+          [
+            7.213887,
+            46.0810973
+          ],
+          [
+            7.2138172,
+            46.0810192
+          ],
+          [
+            7.2131199,
+            46.0813541
+          ],
+          [
+            7.2132862,
+            46.0815178
+          ],
+          [
+            7.2134364,
+            46.0814769
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "L'Alternatif Cafe Concert",
+      "point": [
+        7.2138655,
+        46.0812313
+      ],
+      "id": "59005c11-b69b-4e21-91d1-57547ca2e9e1",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Route de Verbier 13",
+      "point": [
+        7.213903,
+        46.081098
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.2138829%2C46.0810601&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.2129116%2C46.0803864%2C7.2148542%2C46.0817338&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2582537.322,1103232.721,2582687.322,1103382.721&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582537.322,1103232.721,2582687.322,1103382.721",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2582537.322,1103232.721,2582687.322,1103382.721&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582537.322,1103232.721,2582687.322,1103382.721"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bruson",
+    "feature": "node/10771059105",
+    "name": "BnB Claudy et Elizabeth Michellod-Dutheil",
+    "origin": [
+      7.2171244,
+      46.0796321
+    ],
+    "point": [
+      7.2171244,
+      46.0796321
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss address and both building layers support the guesthouse here.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "42",
+        "geometry": "ms",
+        "beforeM": 0.4,
+        "afterM": 0.4
+      },
+      {
+        "source": "buildings",
+        "feature": "14a5919a-c013-4290-a22e-ee0f703d2461",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.0,
+        "afterM": 2.0
+      }
+    ],
+    "listing": {
+      "name": "BnB Claudy et Elizabeth Michellod Dutheil",
+      "point": [
+        7.2172344,
+        46.0796126
+      ],
+      "id": "64f3e2c4-8cb9-4133-9afa-4278e44d0ef6",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Route de Corberaye 22",
+      "point": [
+        7.217124,
+        46.079632
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.2171244%2C46.0796321&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.2161531%2C46.0789584%2C7.2180957%2C46.0803058&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2582787.632,1103073.259,2582937.632,1103223.259&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582787.632,1103073.259,2582937.632,1103223.259",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2582787.632,1103073.259,2582937.632,1103223.259&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2582787.632,1103073.259,2582937.632,1103223.259"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

@@ -35,6 +35,11 @@ describe('ski-status terrain archive', () => {
         const tiles = new PMTiles(source);
         const header = await tiles.getHeader();
         expect(header).toMatchObject({ minZoom: manifest.minZoom, maxZoom: manifest.maxZoom, tileType: TileType.Mvt });
+        expect(await tiles.getMetadata()).toMatchObject({
+            vector_layers: expect.arrayContaining(Object.keys(manifest.counts).map(id => expect.objectContaining({
+                id, fields: expect.objectContaining({ sourceId: 'String' }),
+            }))),
+        });
         const result = await tiles.getZxy(13, 1367, 3132);
         expect(result?.data.byteLength).toBeGreaterThan(0);
     }

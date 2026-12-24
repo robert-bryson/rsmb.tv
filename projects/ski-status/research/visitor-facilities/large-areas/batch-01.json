@@ -1,0 +1,3372 @@
+[
+  {
+    "area": "portes-du-soleil",
+    "checkedOn": "2026-12-20",
+    "sectors": {
+      "Morzine · Pléney": "base",
+      "Morzine · Super Morzine": "base",
+      "Morzine · Nyon": "base",
+      "Les Prodains": "base",
+      "Les Gets · Chavannes": "base",
+      "Champéry · Village": "base",
+      "Champéry · Grand Paradis": "base",
+      "Morgins": "base"
+    },
+    "existing": [
+      {
+        "name": "Morzine Pléney gondola",
+        "sector": "Morzine · Pléney"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Le Tremplin",
+        "sector": "Morzine · Pléney",
+        "kind": "Dining",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/9942134308",
+        "group": "base-eu3",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7016057,
+          46.1801656
+        ],
+        "view": "708326872926a651d23cb62c081c07b615fde5509ecf48d6853d652266397e8e",
+        "observation": "The restaurant is in the hotel by the gondola. The directory point falls at the edge of the same building.",
+        "mappedName": "Le Tremplin",
+        "comparison": [
+          6.701611,
+          46.180143
+        ]
+      },
+      {
+        "name": "Super Morzine gondola",
+        "sector": "Morzine · Super Morzine",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/225313589",
+        "group": "base-eu3",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7034914,
+          46.1835305
+        ],
+        "view": "fa8e0674c3a6e6691c04bee087e83192fba6f6f91a62fc1a3d5b353225567400",
+        "observation": "The station spans the gap between the village street and the footbridge.",
+        "mappedName": "Super-Morzine",
+        "outline": [
+          [
+            6.7034127,
+            46.1835417
+          ],
+          [
+            6.7033567,
+            46.1835154
+          ],
+          [
+            6.70343,
+            46.183445
+          ],
+          [
+            6.7034709,
+            46.1834049
+          ],
+          [
+            6.7035445,
+            46.1834149
+          ],
+          [
+            6.7036,
+            46.1834224
+          ],
+          [
+            6.7035763,
+            46.1834648
+          ],
+          [
+            6.7035654,
+            46.1834812
+          ],
+          [
+            6.7036079,
+            46.1835028
+          ],
+          [
+            6.7035887,
+            46.1835279
+          ],
+          [
+            6.7036162,
+            46.1835415
+          ],
+          [
+            6.703745,
+            46.1836055
+          ],
+          [
+            6.7036938,
+            46.1836561
+          ],
+          [
+            6.703558,
+            46.1835887
+          ],
+          [
+            6.7035573,
+            46.1835891
+          ],
+          [
+            6.7035374,
+            46.1836105
+          ],
+          [
+            6.7034127,
+            46.1835417
+          ]
+        ],
+        "comparison": [
+          6.703574,
+          46.183435
+        ]
+      },
+      {
+        "name": "Nyon cable car",
+        "sector": "Morzine · Nyon",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/364631146",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7155772,
+          46.1669618
+        ],
+        "view": "f715a577c9fe9c81f52349058992971974b7632d8f770c971e157ba73f6cc696",
+        "observation": "The lower terminal sits across the road from the car park.",
+        "mappedName": "Nyon"
+      },
+      {
+        "name": "Nyon parking by the cable car",
+        "sector": "Morzine · Nyon",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/1319352356",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7151526,
+          46.1665047
+        ],
+        "view": "95938ef6d753e8eb3d45b04a6a2851c0fabfac22b230168e4812e502e38832ab",
+        "observation": "This outline covers the strip closest to the lift. More parking extends up the valley.",
+        "mappedName": "Parking de Nyon",
+        "outline": [
+          [
+            6.7160441,
+            46.1659645
+          ],
+          [
+            6.7162026,
+            46.166085
+          ],
+          [
+            6.7161035,
+            46.1661597
+          ],
+          [
+            6.7158866,
+            46.1663231
+          ],
+          [
+            6.7158363,
+            46.1663591
+          ],
+          [
+            6.7157781,
+            46.1663972
+          ],
+          [
+            6.7156487,
+            46.1664772
+          ],
+          [
+            6.7154191,
+            46.1666192
+          ],
+          [
+            6.715162,
+            46.1667733
+          ],
+          [
+            6.7147808,
+            46.1669933
+          ],
+          [
+            6.714705,
+            46.1670449
+          ],
+          [
+            6.7146474,
+            46.1670433
+          ],
+          [
+            6.7145917,
+            46.1670419
+          ],
+          [
+            6.7145616,
+            46.1669162
+          ],
+          [
+            6.7145428,
+            46.1668397
+          ],
+          [
+            6.7145215,
+            46.1666793
+          ],
+          [
+            6.7145562,
+            46.1666171
+          ],
+          [
+            6.7146006,
+            46.166579
+          ],
+          [
+            6.7147198,
+            46.1664908
+          ],
+          [
+            6.7147493,
+            46.1664796
+          ],
+          [
+            6.7147815,
+            46.166474
+          ],
+          [
+            6.7148995,
+            46.1664703
+          ],
+          [
+            6.7149639,
+            46.1664629
+          ],
+          [
+            6.7150485,
+            46.1664415
+          ],
+          [
+            6.7151865,
+            46.1664016
+          ],
+          [
+            6.7152938,
+            46.1663514
+          ],
+          [
+            6.7160441,
+            46.1659645
+          ]
+        ]
+      },
+      {
+        "name": "Prodains Express",
+        "sector": "Les Prodains",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/2340863508",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7559532,
+          46.1889283
+        ],
+        "view": "9d8ca2c905a06b0837f09f80ff5af3f3dca752cccdd620a65759b9f256dda8a0",
+        "observation": "The station is below Avoriaz, across from the short-stay lot.",
+        "mappedName": "Prodains Express"
+      },
+      {
+        "name": "Prodains P0",
+        "sector": "Les Prodains",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/100977577",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7559883,
+          46.1893984
+        ],
+        "view": "b31150ba0ec618c92b06de400eba418ae4340ba40a6ebd94af7fbdd666bfc449",
+        "observation": "The narrow short-stay section is on the station side of the parking area.",
+        "mappedName": "Parking Courte Durée",
+        "outline": [
+          [
+            6.7564778,
+            46.1893082
+          ],
+          [
+            6.7564626,
+            46.1893609
+          ],
+          [
+            6.7564565,
+            46.1893686
+          ],
+          [
+            6.7564454,
+            46.1893796
+          ],
+          [
+            6.7564344,
+            46.1893868
+          ],
+          [
+            6.7564199,
+            46.1893931
+          ],
+          [
+            6.7564044,
+            46.1893984
+          ],
+          [
+            6.7563852,
+            46.1894028
+          ],
+          [
+            6.7559817,
+            46.1894785
+          ],
+          [
+            6.7559383,
+            46.1894772
+          ],
+          [
+            6.7556095,
+            46.1895319
+          ],
+          [
+            6.7555685,
+            46.1893852
+          ],
+          [
+            6.7559015,
+            46.1893435
+          ],
+          [
+            6.7559512,
+            46.189339
+          ],
+          [
+            6.7564736,
+            46.1892649
+          ],
+          [
+            6.7564778,
+            46.1893082
+          ]
+        ]
+      },
+      {
+        "name": "Prodains P1",
+        "sector": "Les Prodains",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/100977584",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.7576343,
+          46.1887989
+        ],
+        "view": "872cb3a7baff8d46f84046ecc8666b27a1c5996014ad3f5239e46309267ce9f2",
+        "observation": "The larger long-stay section follows the bend farther up the valley.",
+        "mappedName": "Parking Longue Durée",
+        "outline": [
+          [
+            6.7567986,
+            46.1893625
+          ],
+          [
+            6.7567956,
+            46.1892205
+          ],
+          [
+            6.7567872,
+            46.1891104
+          ],
+          [
+            6.7568183,
+            46.1890406
+          ],
+          [
+            6.7568588,
+            46.1889891
+          ],
+          [
+            6.7571183,
+            46.1887905
+          ],
+          [
+            6.757156,
+            46.1887529
+          ],
+          [
+            6.7571781,
+            46.1887019
+          ],
+          [
+            6.7571877,
+            46.1883088
+          ],
+          [
+            6.7572006,
+            46.1882726
+          ],
+          [
+            6.7572372,
+            46.1882501
+          ],
+          [
+            6.7572984,
+            46.1882372
+          ],
+          [
+            6.7573689,
+            46.1882353
+          ],
+          [
+            6.7574308,
+            46.1882427
+          ],
+          [
+            6.757722,
+            46.18836
+          ],
+          [
+            6.7577584,
+            46.1883803
+          ],
+          [
+            6.7578254,
+            46.1884176
+          ],
+          [
+            6.757913,
+            46.1884737
+          ],
+          [
+            6.757933,
+            46.188495
+          ],
+          [
+            6.7579861,
+            46.1885514
+          ],
+          [
+            6.7581039,
+            46.1887174
+          ],
+          [
+            6.7581436,
+            46.1887733
+          ],
+          [
+            6.7582252,
+            46.1888913
+          ],
+          [
+            6.7582706,
+            46.1889909
+          ],
+          [
+            6.7583034,
+            46.1890728
+          ],
+          [
+            6.758234,
+            46.1890841
+          ],
+          [
+            6.7580244,
+            46.1891183
+          ],
+          [
+            6.7577806,
+            46.1891581
+          ],
+          [
+            6.7576254,
+            46.1891834
+          ],
+          [
+            6.7575438,
+            46.1892005
+          ],
+          [
+            6.7573229,
+            46.1892467
+          ],
+          [
+            6.7570856,
+            46.1892963
+          ],
+          [
+            6.7569965,
+            46.189315
+          ],
+          [
+            6.7569179,
+            46.1893344
+          ],
+          [
+            6.7567986,
+            46.1893625
+          ]
+        ]
+      },
+      {
+        "name": "Chavannes gondola",
+        "sector": "Les Gets · Chavannes",
+        "kind": "Access",
+        "source": "large-5",
+        "precision": "point",
+        "osm": "node/629062139",
+        "group": "eu11",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.6687291,
+          46.1569639
+        ],
+        "view": "f0c88c55a820b711303d2c50f06c308b1da8df1f04d42f0047c5521243d4fa54",
+        "observation": "The ticket office is below the gondola departure. Use the station as a meeting point.",
+        "mappedName": "TC Chavannes",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Chavannes central ticket office",
+            "source": "large-5"
+          }
+        ]
+      },
+      {
+        "name": "Champéry–Croix de Culet cable car",
+        "sector": "Champéry · Village",
+        "kind": "Access",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/256405742",
+        "group": "geo1_31",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          6.8711105,
+          46.1749219
+        ],
+        "view": "df855af1586837f882c5c3fa7177b09defd3791a26a8f9e716f957ccd4550cb4",
+        "observation": "The cable car leaves from the smaller of the adjacent station roofs beside the tracks.",
+        "outline": [
+          [
+            6.8709027,
+            46.1750069
+          ],
+          [
+            6.8712855,
+            46.1750081
+          ],
+          [
+            6.8712858,
+            46.1749709
+          ],
+          [
+            6.8713175,
+            46.174971
+          ],
+          [
+            6.8713179,
+            46.1749067
+          ],
+          [
+            6.8712868,
+            46.1749066
+          ],
+          [
+            6.8712873,
+            46.1748368
+          ],
+          [
+            6.8709038,
+            46.1748357
+          ],
+          [
+            6.8709027,
+            46.1750069
+          ]
+        ]
+      },
+      {
+        "name": "Grand Paradis chairlift",
+        "sector": "Champéry · Grand Paradis",
+        "kind": "Access",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/1627739351",
+        "group": "geo1_94",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          6.8595968,
+          46.1638794
+        ],
+        "view": "952ef4ae37b59179f892052a9b8b862b58a04f7d9b69c733e5532c620eb0985d",
+        "observation": "Ticket sales are at the foot of the lift. This marks the loading area by the car park.",
+        "mappedName": "Grand Paradis",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Grand Paradis ticket office",
+            "source": "large-7"
+          }
+        ],
+        "comparison": [
+          6.859417,
+          46.163786
+        ]
+      },
+      {
+        "name": "Grand Paradis parking",
+        "sector": "Champéry · Grand Paradis",
+        "kind": "Parking",
+        "source": "large-7",
+        "precision": "lot",
+        "osm": "way/39460184",
+        "group": "geo1_94",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          6.8600751,
+          46.1641487
+        ],
+        "view": "e1e9acb1ada42300a8cf6baa76228ae5a4ff1c8c9357a1e7243ffdf30f5dd71f",
+        "observation": "The lot follows the road just east of the lift.",
+        "mappedName": "Parking du Grand Paradis",
+        "outline": [
+          [
+            6.8599378,
+            46.1645113
+          ],
+          [
+            6.8600469,
+            46.1646604
+          ],
+          [
+            6.8600688,
+            46.1647856
+          ],
+          [
+            6.8601797,
+            46.1648562
+          ],
+          [
+            6.8602598,
+            46.1648682
+          ],
+          [
+            6.8603214,
+            46.1648628
+          ],
+          [
+            6.8603579,
+            46.1636134
+          ],
+          [
+            6.8602049,
+            46.1634851
+          ],
+          [
+            6.8601337,
+            46.1634292
+          ],
+          [
+            6.859725,
+            46.1636311
+          ],
+          [
+            6.8598335,
+            46.1643087
+          ],
+          [
+            6.8599378,
+            46.1645113
+          ]
+        ]
+      },
+      {
+        "name": "Morgins gondola",
+        "sector": "Morgins",
+        "kind": "Access",
+        "source": "large-8",
+        "precision": "site",
+        "osm": "node/617262",
+        "group": "geo1_66",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          6.858124,
+          46.2366924
+        ],
+        "view": "7b0bd4bcfff0bb86b25dec21fd8e2b34fac9aee21eda2114921bb7ac432c71e7",
+        "observation": "The image shows construction at the valley station. Use this as a general location for the gondola and ticket counters.",
+        "mappedName": "Foilleuse",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Morgins ticket office",
+            "source": "large-9"
+          }
+        ],
+        "comparison": [
+          6.858097,
+          46.236563
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.morzine-avoriaz.com/restaurant/restaurant-le-tremplin/",
+        "label": "Visitor guide",
+        "sha256": "9be67d289897ab33daa598d63a425878d306d8e92969b352e50ac790fa1c12cb"
+      },
+      "large-2": {
+        "url": "https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/",
+        "label": "Visitor guide",
+        "sha256": "2bcddd1b4566816674f111beb0d3aea71e80d18c73b34a8f138bfe58782ac5fc"
+      },
+      "large-3": {
+        "url": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+        "label": "Visitor guide",
+        "sha256": "3cbb3429fedd02231bc9f53df030adc78be0c303a561af5666b3e24d5e71b339"
+      },
+      "large-4": {
+        "url": "https://www.avoriaz.com/sejourner/acces-et-transport/telepherique-des-prodains/",
+        "label": "Visitor guide",
+        "sha256": "1c7f139bc42cfa2ad1b3f6337d9af869d45827cc9f6653563a7f2b943521dfb3"
+      },
+      "large-5": {
+        "url": "https://pass.lesgets.com/retrait-forfait/",
+        "label": "Visitor guide",
+        "sha256": "62ff1f1924a36778d4f17081f587740fb232ba3deda79a1c2170561338e59f7e"
+      },
+      "large-6": {
+        "url": "https://www.regiondentsdumidi.ch/files/PDS_PLAN-HIVER-2026-27_RDDM.pdf",
+        "label": "2026/27 map",
+        "sha256": "bfbb9cc95866a8131be0e7545eeda2889fa2632b6b754c3317003d806d7799f9"
+      },
+      "large-7": {
+        "url": "https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/",
+        "label": "Visitor guide",
+        "sha256": "59aa1d24e8f2ee4cf28b4100f577f3864822f65fe8a3edbdea8630212575cbd2"
+      },
+      "large-8": {
+        "url": "https://www.regiondentsdumidi.ch/fr/590620-telecabine-de-morgins-7063/",
+        "label": "Visitor guide",
+        "sha256": "cc1f14227dbf7777aaef153274be5fc97e000d936c102a8e94ab6eda3f0f80c2"
+      },
+      "large-9": {
+        "url": "https://www.regiondentsdumidi.ch/fr/589604-caisses-de-la-telecabine-de-morgins-24925/",
+        "label": "Visitor guide",
+        "sha256": "29b6100c0085fd0a77438347188770eb522e81160042742718ba2d80ad44a7e3"
+      },
+      "large-10": {
+        "url": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_CHATEL.pdf",
+        "label": "2026/27 map",
+        "sha256": "9898b84f3d63342517be243a684161fee4c798501ca51db7441a887a70c93a60"
+      }
+    },
+    "extracts": {
+      "geo1_31": {
+        "sha256": "0d84e487a5afb430a5a46277710b8bff767304ea07f04ea2d920e0e8be725378",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.174979%2C6.871209%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo1_94": {
+        "sha256": "8320d3934959e1e114f3f242b61af5f8588491208930a7adf90ef4f500541fbf",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.163879%2C6.859597%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.163879%2C6.859597%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.163879%2C6.859597%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.163879%2C6.859597%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.163879%2C6.859597%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.163879%2C6.859597%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo1_66": {
+        "sha256": "f5975e4fd2f6bbf4d84fc85694d9bb1cfe0472012a2bcda1ef57c450fe12c3bb",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.236692%2C6.858124%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Pléney underground parking",
+        "nextCheck": "Find the signed ramp. The surface lot beside the gondola does not match the published underground garage.",
+        "sources": [
+          "large-3"
+        ]
+      },
+      {
+        "target": "Châtel and Les Crosets",
+        "nextCheck": "Check village plans for separate arrival points and public lots.",
+        "sources": [
+          "large-10",
+          "large-6"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "skiwelt",
+    "checkedOn": "2026-12-20",
+    "sectors": {
+      "Hopfgarten": "base",
+      "Ellmau": "base",
+      "Söll": "base",
+      "Westendorf": "base",
+      "Scheffau": "base",
+      "Brixen im Thale": "base",
+      "Itter": "base",
+      "Hohe Salve": "mountain",
+      "Hochsöll": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Salvenbahn I valley station",
+        "sector": "Hopfgarten"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Hartkaiserbahn valley station",
+        "sector": "Ellmau",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/361330920",
+        "group": "geo2_39",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2930948,
+          47.5078611
+        ],
+        "view": "a4124c02912d701818d7fda486c2f1975b7df4cee2a8906acf37c51030611979",
+        "observation": "The large angular roof adjoins the parking rows.",
+        "mappedName": "Talstation Hartkaiserbahn",
+        "outline": [
+          [
+            12.2932606,
+            47.5083018
+          ],
+          [
+            12.292666,
+            47.5078841
+          ],
+          [
+            12.292748,
+            47.5078211
+          ],
+          [
+            12.2926376,
+            47.5077467
+          ],
+          [
+            12.2927309,
+            47.5076838
+          ],
+          [
+            12.2928104,
+            47.5077286
+          ],
+          [
+            12.2929478,
+            47.507638
+          ],
+          [
+            12.2931318,
+            47.5077655
+          ],
+          [
+            12.2932089,
+            47.5077151
+          ],
+          [
+            12.2936598,
+            47.5074205
+          ],
+          [
+            12.2937213,
+            47.507433
+          ],
+          [
+            12.2936942,
+            47.507482
+          ],
+          [
+            12.2935284,
+            47.5077952
+          ],
+          [
+            12.2932606,
+            47.5083018
+          ]
+        ]
+      },
+      {
+        "name": "Hartkaiserbahn P3",
+        "sector": "Ellmau",
+        "kind": "Parking",
+        "source": "large-1",
+        "precision": "lot",
+        "osm": "way/147390604",
+        "group": "geo2_39",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2935104,
+          47.5082637
+        ],
+        "view": "3eb59d123d33f64d057fb213cf66f65d18720294affb4947145d0d9e9e370013",
+        "observation": "P3 is the surface section beside the station. The operator waypoint is in this part of the car park.",
+        "mappedName": "P3",
+        "outline": [
+          [
+            12.292666,
+            47.5078841
+          ],
+          [
+            12.2932606,
+            47.5083018
+          ],
+          [
+            12.2935284,
+            47.5077952
+          ],
+          [
+            12.2936942,
+            47.507482
+          ],
+          [
+            12.2939164,
+            47.5075354
+          ],
+          [
+            12.293875,
+            47.5075935
+          ],
+          [
+            12.294037,
+            47.5076406
+          ],
+          [
+            12.2943173,
+            47.5076921
+          ],
+          [
+            12.2943002,
+            47.5078104
+          ],
+          [
+            12.2942662,
+            47.5079507
+          ],
+          [
+            12.2941157,
+            47.5080408
+          ],
+          [
+            12.293833,
+            47.5081836
+          ],
+          [
+            12.2936633,
+            47.5083297
+          ],
+          [
+            12.2935116,
+            47.5085588
+          ],
+          [
+            12.293361,
+            47.5090454
+          ],
+          [
+            12.293244,
+            47.5090378
+          ],
+          [
+            12.2928541,
+            47.5090099
+          ],
+          [
+            12.2928128,
+            47.5085904
+          ],
+          [
+            12.2927366,
+            47.5081288
+          ],
+          [
+            12.2927141,
+            47.5080354
+          ],
+          [
+            12.292666,
+            47.5078841
+          ]
+        ],
+        "comparison": [
+          12.29314,
+          47.5084
+        ]
+      },
+      {
+        "name": "Hexenwasser gondola",
+        "sector": "Söll",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/9937613388",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.1983076,
+          47.4962888
+        ],
+        "view": "d9fa109185a984e9e58feb938872bc0e69d19b96b30c0dc987c90f06f25c2d3d",
+        "observation": "The pin marks the lower terminal with the planted roof.",
+        "mappedName": "Gondelbahn Hexenwasser"
+      },
+      {
+        "name": "Hexenwasser P1",
+        "sector": "Söll",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/26221469",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.1996705,
+          47.4979055
+        ],
+        "view": "525d5e8b10ed0a19b74e13940e82319ce657f3f5bc8ecbb34981cbada5fbc570",
+        "observation": "The pin falls on the parking rows northeast of the station. The mapped edge also includes a verge.",
+        "mappedName": "P1 Gondelbahn Hexenwasser",
+        "outline": [
+          [
+            12.1985609,
+            47.498799
+          ],
+          [
+            12.1985196,
+            47.4989288
+          ],
+          [
+            12.1986018,
+            47.4989408
+          ],
+          [
+            12.1986917,
+            47.4989097
+          ],
+          [
+            12.1989917,
+            47.4988851
+          ],
+          [
+            12.1992537,
+            47.4985275
+          ],
+          [
+            12.1993194,
+            47.4984961
+          ],
+          [
+            12.2009098,
+            47.498843
+          ],
+          [
+            12.2009027,
+            47.4986831
+          ],
+          [
+            12.2008373,
+            47.4983661
+          ],
+          [
+            12.2007278,
+            47.4981058
+          ],
+          [
+            12.2006282,
+            47.4980015
+          ],
+          [
+            12.20059,
+            47.4979219
+          ],
+          [
+            12.200573,
+            47.4978597
+          ],
+          [
+            12.2005547,
+            47.4977986
+          ],
+          [
+            12.2005221,
+            47.4977042
+          ],
+          [
+            12.2004838,
+            47.4976194
+          ],
+          [
+            12.2002581,
+            47.4974
+          ],
+          [
+            12.1997518,
+            47.4972519
+          ],
+          [
+            12.1996,
+            47.4971528
+          ],
+          [
+            12.1995073,
+            47.4971245
+          ],
+          [
+            12.1993138,
+            47.4969728
+          ],
+          [
+            12.1991912,
+            47.4969258
+          ],
+          [
+            12.1991818,
+            47.4968815
+          ],
+          [
+            12.1990502,
+            47.4968703
+          ],
+          [
+            12.1989788,
+            47.4969236
+          ],
+          [
+            12.198882,
+            47.4972238
+          ],
+          [
+            12.1988304,
+            47.4974463
+          ],
+          [
+            12.1988023,
+            47.4977527
+          ],
+          [
+            12.1986431,
+            47.498272
+          ],
+          [
+            12.1984139,
+            47.4987647
+          ],
+          [
+            12.1985609,
+            47.498799
+          ]
+        ]
+      },
+      {
+        "name": "Sporthaus Edinger ski rental",
+        "sector": "Söll",
+        "kind": "Services",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/3658217871",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.198267,
+          47.4967966
+        ],
+        "view": "fb64133b1dd516998d6e35bce1219b025f674595ae0a6ad5eec24645cc2448ab",
+        "observation": "The shop is in the building directly north of the valley station.",
+        "mappedName": "Sporthaus Edinger"
+      },
+      {
+        "name": "Alpenrosenbahn valley station",
+        "sector": "Westendorf",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/27117555",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.2140594,
+          47.4274775
+        ],
+        "view": "3bb668bc8dfcf303f588e130e5a8eb38e0349d0060d01926357e9bc7075adfe1",
+        "observation": "The lower terminal sits at the uphill edge of the parking area.",
+        "mappedName": "Alpenrosenbahn I"
+      },
+      {
+        "name": "Alpenrosenbahn day parking",
+        "sector": "Westendorf",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/68926348",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.2144431,
+          47.428098
+        ],
+        "view": "2f78908107a4267d1c505f84f2db5f9120e7dbdb983dd73de950dbe4e8061b60",
+        "observation": "The outline covers the day lot north of the station.",
+        "mappedName": "Alpenrosenbahn - Eintagesbesucher",
+        "outline": [
+          [
+            12.213716,
+            47.4278795
+          ],
+          [
+            12.2141658,
+            47.4277263
+          ],
+          [
+            12.2145553,
+            47.4275936
+          ],
+          [
+            12.2146122,
+            47.4277347
+          ],
+          [
+            12.2147682,
+            47.4279022
+          ],
+          [
+            12.2148649,
+            47.4278552
+          ],
+          [
+            12.2151286,
+            47.428159
+          ],
+          [
+            12.2140284,
+            47.4286023
+          ],
+          [
+            12.2140057,
+            47.4285497
+          ],
+          [
+            12.2139482,
+            47.4284167
+          ],
+          [
+            12.2138907,
+            47.4282836
+          ],
+          [
+            12.2138332,
+            47.4281506
+          ],
+          [
+            12.2137757,
+            47.4280175
+          ],
+          [
+            12.213716,
+            47.4278795
+          ]
+        ]
+      },
+      {
+        "name": "Brandstadlbahn valley station",
+        "sector": "Scheffau",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/1585509153",
+        "group": "geo2_54",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2489512,
+          47.5200198
+        ],
+        "view": "ce91c4c0c3237f985f758b0bb5bb7f4eb1afc35b2f7e18e763eae44495e10c4e",
+        "observation": "The station point is at the west end of the lower terminal.",
+        "mappedName": "Brandstadl I"
+      },
+      {
+        "name": "Brandstadlbahn P1",
+        "sector": "Scheffau",
+        "kind": "Parking",
+        "source": "large-2",
+        "precision": "lot",
+        "osm": "way/395178788",
+        "group": "geo2_54",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2484637,
+          47.5198879
+        ],
+        "view": "38d08a3b9ffc9edc38d7240af48c1892584e35c0b9f61b26b87eb51aa7f4e2e1",
+        "observation": "The parking rows run along the road beside the gondola.",
+        "mappedName": "Bergbahn Scheffau P1",
+        "outline": [
+          [
+            12.2503281,
+            47.5197563
+          ],
+          [
+            12.250264,
+            47.5198087
+          ],
+          [
+            12.2502579,
+            47.5201158
+          ],
+          [
+            12.2502026,
+            47.5201365
+          ],
+          [
+            12.2500704,
+            47.520149
+          ],
+          [
+            12.2500059,
+            47.520178
+          ],
+          [
+            12.2499936,
+            47.5202943
+          ],
+          [
+            12.2504853,
+            47.5203627
+          ],
+          [
+            12.2506358,
+            47.5204146
+          ],
+          [
+            12.2508048,
+            47.5204395
+          ],
+          [
+            12.2508786,
+            47.5204188
+          ],
+          [
+            12.2509401,
+            47.5203752
+          ],
+          [
+            12.2509831,
+            47.5203171
+          ],
+          [
+            12.2510751,
+            47.5203306
+          ],
+          [
+            12.2511828,
+            47.5203848
+          ],
+          [
+            12.2511768,
+            47.5203924
+          ],
+          [
+            12.2514001,
+            47.5204983
+          ],
+          [
+            12.2514537,
+            47.5204493
+          ],
+          [
+            12.251468,
+            47.5204562
+          ],
+          [
+            12.2515279,
+            47.5204023
+          ],
+          [
+            12.2515153,
+            47.5203963
+          ],
+          [
+            12.2515637,
+            47.5203458
+          ],
+          [
+            12.251997,
+            47.5204624
+          ],
+          [
+            12.2519797,
+            47.5205208
+          ],
+          [
+            12.2515802,
+            47.5205317
+          ],
+          [
+            12.2512511,
+            47.520551
+          ],
+          [
+            12.2510104,
+            47.5206166
+          ],
+          [
+            12.2506264,
+            47.5206256
+          ],
+          [
+            12.2506016,
+            47.5206081
+          ],
+          [
+            12.2504533,
+            47.5206192
+          ],
+          [
+            12.2503693,
+            47.5206185
+          ],
+          [
+            12.2496006,
+            47.5206483
+          ],
+          [
+            12.2492521,
+            47.5206363
+          ],
+          [
+            12.2489431,
+            47.520608
+          ],
+          [
+            12.2486274,
+            47.5205437
+          ],
+          [
+            12.2480809,
+            47.5203789
+          ],
+          [
+            12.2477317,
+            47.5202891
+          ],
+          [
+            12.2469468,
+            47.5200403
+          ],
+          [
+            12.2467914,
+            47.5199754
+          ],
+          [
+            12.2466818,
+            47.5199297
+          ],
+          [
+            12.2465856,
+            47.5196902
+          ],
+          [
+            12.2464393,
+            47.5194845
+          ],
+          [
+            12.2463264,
+            47.5194638
+          ],
+          [
+            12.246175,
+            47.5194588
+          ],
+          [
+            12.2460485,
+            47.5195027
+          ],
+          [
+            12.2459062,
+            47.5193786
+          ],
+          [
+            12.2460691,
+            47.5192749
+          ],
+          [
+            12.2462319,
+            47.5192064
+          ],
+          [
+            12.2464624,
+            47.5191524
+          ],
+          [
+            12.2467144,
+            47.5191275
+          ],
+          [
+            12.2469619,
+            47.5191447
+          ],
+          [
+            12.2471692,
+            47.5192437
+          ],
+          [
+            12.2474211,
+            47.5193164
+          ],
+          [
+            12.2477622,
+            47.5194015
+          ],
+          [
+            12.2480787,
+            47.5194554
+          ],
+          [
+            12.2482985,
+            47.5194866
+          ],
+          [
+            12.2484898,
+            47.5195106
+          ],
+          [
+            12.2489484,
+            47.5196069
+          ],
+          [
+            12.2490461,
+            47.5195734
+          ],
+          [
+            12.2491358,
+            47.5195779
+          ],
+          [
+            12.2492464,
+            47.5195467
+          ],
+          [
+            12.2493822,
+            47.5195279
+          ],
+          [
+            12.2494554,
+            47.5195177
+          ],
+          [
+            12.2496828,
+            47.5195239
+          ],
+          [
+            12.249901,
+            47.5195301
+          ],
+          [
+            12.2500423,
+            47.5195716
+          ],
+          [
+            12.2501683,
+            47.5195924
+          ],
+          [
+            12.2502605,
+            47.5196194
+          ],
+          [
+            12.2503158,
+            47.5196692
+          ],
+          [
+            12.2503281,
+            47.5197563
+          ]
+        ]
+      },
+      {
+        "name": "Hochbrixen gondola",
+        "sector": "Brixen im Thale",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/148676838",
+        "group": "geo2_51",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2433324,
+          47.4495086
+        ],
+        "view": "acd176e6b8d5fd34251332ce759763764a385773bb96eb583ead954f8c750a8e",
+        "observation": "Sport Fuchs lists the gondola building as its winter rental location.",
+        "mappedName": "Sport Fuchs - SPORT 2000 rent",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Sport Fuchs ski rental",
+            "source": "large-4"
+          }
+        ],
+        "outline": [
+          [
+            12.2433425,
+            47.449705
+          ],
+          [
+            12.243618,
+            47.4494728
+          ],
+          [
+            12.2433806,
+            47.449344
+          ],
+          [
+            12.2433222,
+            47.4493123
+          ],
+          [
+            12.2430467,
+            47.4495445
+          ],
+          [
+            12.2432377,
+            47.4496481
+          ],
+          [
+            12.2433425,
+            47.449705
+          ]
+        ]
+      },
+      {
+        "name": "SkiWeltbahn valley station",
+        "sector": "Brixen im Thale",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/329576914",
+        "group": "geo2_51",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2439273,
+          47.4489567
+        ],
+        "view": "c8d12dd0d13af9accbc549e4be6c1d87c341d8d4f8d4cbf7e30fddb74c5b6ddc",
+        "observation": "The gondola leaves from the opposite side of the road from Hochbrixen.",
+        "mappedName": "SkiWeltbahn"
+      },
+      {
+        "name": "Salvistabahn valley station",
+        "sector": "Itter",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/3946944930",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.1629748,
+          47.4858127
+        ],
+        "view": "777807bf3f0567b5c3d0b510b5d8ad52ccd8717ebfbcbfb7ffe387553e21d867",
+        "observation": "The terminal roof is at the edge of the meadow beside the parking lot.",
+        "mappedName": "Salvistabahn Talstation"
+      },
+      {
+        "name": "Gipfelalm Hohe Salve",
+        "sector": "Hohe Salve",
+        "kind": "Dining",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/138647958",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.2038308,
+          47.4651173
+        ],
+        "view": "61e70592d735995cf12a40bffc58250d6b8b50cf3fcc0980d6b3eccf5815cbb4",
+        "observation": "The main roof is part of the summit complex.",
+        "mappedName": "Gipfelalm Hohe Salve",
+        "outline": [
+          [
+            12.2036123,
+            47.4651994
+          ],
+          [
+            12.2036464,
+            47.4651766
+          ],
+          [
+            12.2036403,
+            47.4651465
+          ],
+          [
+            12.2036183,
+            47.4651327
+          ],
+          [
+            12.2035958,
+            47.4650001
+          ],
+          [
+            12.2037369,
+            47.464989
+          ],
+          [
+            12.2037345,
+            47.4649737
+          ],
+          [
+            12.2038492,
+            47.4649665
+          ],
+          [
+            12.2038505,
+            47.4649815
+          ],
+          [
+            12.2039737,
+            47.4649756
+          ],
+          [
+            12.203989,
+            47.4650389
+          ],
+          [
+            12.2040326,
+            47.4650505
+          ],
+          [
+            12.2040479,
+            47.4651276
+          ],
+          [
+            12.2038129,
+            47.4651426
+          ],
+          [
+            12.2038242,
+            47.4652226
+          ],
+          [
+            12.2038022,
+            47.4652243
+          ],
+          [
+            12.2038005,
+            47.4652461
+          ],
+          [
+            12.2037516,
+            47.4652453
+          ],
+          [
+            12.2037199,
+            47.4652675
+          ],
+          [
+            12.2036633,
+            47.465268
+          ],
+          [
+            12.2036161,
+            47.4652351
+          ],
+          [
+            12.2036123,
+            47.4651994
+          ]
+        ]
+      },
+      {
+        "name": "Gründlalm",
+        "sector": "Hochsöll",
+        "kind": "Dining",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/139599324",
+        "group": "eu12",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.1977119,
+          47.4796474
+        ],
+        "view": "09c41aa843012fd744723ecd94389c4445a852cab88e87817a443a0388bbebc1",
+        "observation": "The restaurant roof is beside the curved access track.",
+        "mappedName": "Bergrestaurant Gründlalm",
+        "outline": [
+          [
+            12.1977971,
+            47.4797649
+          ],
+          [
+            12.1978609,
+            47.4795802
+          ],
+          [
+            12.1975428,
+            47.4795299
+          ],
+          [
+            12.1975151,
+            47.4796102
+          ],
+          [
+            12.1975947,
+            47.4796227
+          ],
+          [
+            12.1975586,
+            47.4797273
+          ],
+          [
+            12.1977971,
+            47.4797649
+          ]
+        ],
+        "comparison": [
+          12.1977334,
+          47.4796231
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.skiwelt.at/en/ellmau/info/car-park-ellmau-hartkaiserbahn.html",
+        "label": "Visitor guide",
+        "sha256": "00b81cc2e7ea809b905aa6e101849d35abd93bf939d3ebe91d6cb9cc38fa9da9"
+      },
+      "large-2": {
+        "url": "https://www.skiwelt.at/en/arrival-by-car.html",
+        "label": "Visitor guide",
+        "sha256": "21b869371528a5b6f9b7a156fbe3cfe75beab0dd8791391dc5b82f92377c7dd5"
+      },
+      "large-3": {
+        "url": "https://www.skiwelt.at/en/sporthaus-edinger.html",
+        "label": "Visitor guide",
+        "sha256": "05be7bea5e9171f3bff74058b0cc1b02825985dd026660c3987db1b1f17a3377"
+      },
+      "large-4": {
+        "url": "https://www.skiwelt.at/de/sport-fuchs.html",
+        "label": "Visitor guide",
+        "sha256": "92213ee2e4ea62e4a80c986104dea76515f6ad933f3f9ec4ede8763f76279aa4"
+      },
+      "large-5": {
+        "url": "https://www.skiwelt.at/de/info/gipfelalm-Hohe-Salve.html",
+        "label": "Visitor guide",
+        "sha256": "cbc3c00eb08215e2460612fe069ba917f952df782a25b0a045e08efb0b9a6c70"
+      },
+      "large-6": {
+        "url": "https://www.skiwelt.at/de/soell/info/gruendlalm.html",
+        "label": "Visitor guide",
+        "sha256": "f519adb451cce3c59e804d6f909ec81e2251ffaddac5be41cb31760eee57710f"
+      },
+      "large-7": {
+        "url": "https://www.skiwelt.at/en/hopfgarten/info/car-park-p1-bergbahnen-hopfgarten-salvena.html",
+        "label": "Visitor guide",
+        "sha256": "34b479beee67e4a88d71f021a5d0f8c9d380b0cd6bafeec429013ba06471afa2"
+      }
+    },
+    "extracts": {
+      "geo2_39": {
+        "sha256": "9492ae99ebe62446e8513870e5ddf96d2daa72e28d7adf47d98aeab1811ae238",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.507844%2C12.293131%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo2_54": {
+        "sha256": "98efe0c09600d24ccb6de128cb00fe584cb70ddb4bef61e74847d411e4b3264c",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.52002%2C12.248951%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo2_51": {
+        "sha256": "ef30896065de35bb08e6e3fe18d8bb108163bd293c4790a79b5bd02f86e2c2bb",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.449475%2C12.243309%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Hopfgarten P1 Salvena",
+        "nextCheck": "Match the garage entrance to a level plan. The closest mapped surface lot belongs to a hotel.",
+        "sources": [
+          "large-7"
+        ]
+      },
+      {
+        "target": "Going and Ki-West",
+        "nextCheck": "Check the separate arrival areas and parking boundaries.",
+        "sources": [
+          "large-2"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "grandvalira",
+    "checkedOn": "2026-12-20",
+    "sectors": {
+      "Encamp": "base",
+      "El Tarter": "base",
+      "Canillo": "base",
+      "Soldeu": "base",
+      "Pas de la Casa": "base",
+      "Grau Roig": "base",
+      "El Tarter · Riba Escorxada": "mountain",
+      "Grau Roig · Pessons": "mountain",
+      "Encamp · Solanelles": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Funicamp",
+        "sector": "Encamp",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Viladomat Funicamp",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "l'Abarset",
+        "sector": "El Tarter"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Canillo gondola",
+        "sector": "Canillo",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/542627594",
+        "group": "geo3_50",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6013515,
+          42.5658129
+        ],
+        "view": "fd8987c6722de475026fa52791e67ce18a24f5a8cb31e99da93d1ada2460b914",
+        "observation": "The gondola building spans the street corner. Pic Negre 9 is inside.",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Pic Negre 9 ski rental",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            1.6013043,
+            42.5659683
+          ],
+          [
+            1.6012371,
+            42.5659363
+          ],
+          [
+            1.6010606,
+            42.5658514
+          ],
+          [
+            1.6011275,
+            42.5657868
+          ],
+          [
+            1.6011884,
+            42.565728
+          ],
+          [
+            1.6012538,
+            42.5656648
+          ],
+          [
+            1.6013203,
+            42.5656974
+          ],
+          [
+            1.601466,
+            42.5656344
+          ],
+          [
+            1.6016425,
+            42.5657721
+          ],
+          [
+            1.601428,
+            42.5659914
+          ],
+          [
+            1.6013457,
+            42.5659447
+          ],
+          [
+            1.6013043,
+            42.5659683
+          ]
+        ]
+      },
+      {
+        "name": "El Tarter gondola",
+        "sector": "El Tarter",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/664061747",
+        "group": "geo3_47",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.646087,
+          42.57851
+        ],
+        "view": "4cf02d81b85535a31c268f8e72442a0c9e12accc6b9139a09233a2c62c460427",
+        "observation": "The oval valley terminal is on the south edge of the lot."
+      },
+      {
+        "name": "El Tarter gondola parking",
+        "sector": "El Tarter",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/143299087",
+        "group": "eu0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          1.6468606,
+          42.5789597
+        ],
+        "view": "69fbe7e0b9971d128457006e200a0d456605b1534c2fde460f2658872d746d04",
+        "observation": "This surface lot adjoins the curved gondola building.",
+        "outline": [
+          [
+            1.6477609,
+            42.5786204
+          ],
+          [
+            1.6478747,
+            42.5788124
+          ],
+          [
+            1.648037,
+            42.5791114
+          ],
+          [
+            1.6480548,
+            42.5791441
+          ],
+          [
+            1.6480169,
+            42.5791964
+          ],
+          [
+            1.6478747,
+            42.5792348
+          ],
+          [
+            1.6476519,
+            42.5793116
+          ],
+          [
+            1.6474717,
+            42.5794373
+          ],
+          [
+            1.647343,
+            42.5795244
+          ],
+          [
+            1.6472183,
+            42.5796024
+          ],
+          [
+            1.6471311,
+            42.5796647
+          ],
+          [
+            1.6470574,
+            42.5796656
+          ],
+          [
+            1.646926,
+            42.5796518
+          ],
+          [
+            1.6468093,
+            42.5796261
+          ],
+          [
+            1.646706,
+            42.5795797
+          ],
+          [
+            1.646592,
+            42.5794938
+          ],
+          [
+            1.6464163,
+            42.5793714
+          ],
+          [
+            1.6462594,
+            42.5792637
+          ],
+          [
+            1.6461655,
+            42.5791956
+          ],
+          [
+            1.6459885,
+            42.5790801
+          ],
+          [
+            1.64579,
+            42.5789724
+          ],
+          [
+            1.6454025,
+            42.5787621
+          ],
+          [
+            1.6451061,
+            42.5786159
+          ],
+          [
+            1.6451624,
+            42.5784648
+          ],
+          [
+            1.6453242,
+            42.5783591
+          ],
+          [
+            1.6456345,
+            42.5782737
+          ],
+          [
+            1.6458718,
+            42.5782705
+          ],
+          [
+            1.645892,
+            42.5783562
+          ],
+          [
+            1.6457364,
+            42.5783987
+          ],
+          [
+            1.6455783,
+            42.5785332
+          ],
+          [
+            1.6459351,
+            42.5787193
+          ],
+          [
+            1.6459623,
+            42.5787154
+          ],
+          [
+            1.6461521,
+            42.578688
+          ],
+          [
+            1.6462227,
+            42.5786054
+          ],
+          [
+            1.646417,
+            42.5783191
+          ],
+          [
+            1.6465328,
+            42.5783268
+          ],
+          [
+            1.6466865,
+            42.5783369
+          ],
+          [
+            1.6467437,
+            42.5783361
+          ],
+          [
+            1.6468067,
+            42.578333
+          ],
+          [
+            1.6471541,
+            42.5782993
+          ],
+          [
+            1.6474385,
+            42.5782644
+          ],
+          [
+            1.6475902,
+            42.5782539
+          ],
+          [
+            1.6477609,
+            42.5786204
+          ]
+        ]
+      },
+      {
+        "name": "Soldeu gondola",
+        "sector": "Soldeu",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/53278175",
+        "group": "geo3_36",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6683711,
+          42.5761147
+        ],
+        "view": "a1a62feb134f644b0e7147c098dfbabe246b5d6c717865ef5205a1ec64d22bb5",
+        "observation": "The pin marks the lower end of the gondola line at the village complex."
+      },
+      {
+        "name": "Pas de la Casa chairlift",
+        "sector": "Pas de la Casa",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/664651846",
+        "group": "geo3_6",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.7329659,
+          42.5409044
+        ],
+        "view": "d7983d357a6557c77603e19f2aa89ceb64a235404f31d1e8f2c1200b8a9df2f2",
+        "observation": "The chairlift loading point faces the village across the snow front."
+      },
+      {
+        "name": "Cubil parking",
+        "sector": "Grau Roig",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/174888991",
+        "group": "geo3_gr",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6968293,
+          42.5324593
+        ],
+        "view": "7a370cf22d6c9a7b809f661bf0f4f56d6b818aadebd4d151ce70004e9fc5a7f4",
+        "observation": "This section of the car park is alongside the Cubil rental building.",
+        "outline": [
+          [
+            1.696034,
+            42.5318516
+          ],
+          [
+            1.6967916,
+            42.5316517
+          ],
+          [
+            1.6972261,
+            42.5323073
+          ],
+          [
+            1.6973708,
+            42.5325962
+          ],
+          [
+            1.6973682,
+            42.5327829
+          ],
+          [
+            1.6970345,
+            42.5328716
+          ],
+          [
+            1.6971889,
+            42.5331869
+          ],
+          [
+            1.696681,
+            42.533267
+          ],
+          [
+            1.6966507,
+            42.5330145
+          ],
+          [
+            1.696034,
+            42.5318516
+          ]
+        ]
+      },
+      {
+        "name": "Viladomat Ríbuls ski rental",
+        "sector": "Grau Roig",
+        "kind": "Services",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/12033527427",
+        "group": "geo3_gr",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6959499,
+          42.5320113
+        ],
+        "view": "18453f7130b0d6022426aa199c28195afebbfb9770460c4093e8ad277c746d7a",
+        "observation": "The shop is in the building on the west side of the Cubil lot.",
+        "mappedName": "Viladomat Ríbuls Grau Roig"
+      },
+      {
+        "name": "L’Arrosseria Pi de Migdia",
+        "sector": "El Tarter · Riba Escorxada",
+        "kind": "Dining",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/385225376",
+        "group": "eu0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          1.643381,
+          42.568511
+        ],
+        "view": "36044029ec0f3a9868d731a0cba4d21dfd5730b14929524b76ad75a362f7ed56",
+        "observation": "The restaurant is above the village, beside the slopes.",
+        "mappedName": "Restaurant L'Arrosseria Pi de Migdia Grandvalira",
+        "outline": [
+          [
+            1.6431618,
+            42.5686271
+          ],
+          [
+            1.6431103,
+            42.5684213
+          ],
+          [
+            1.6435904,
+            42.5683561
+          ],
+          [
+            1.6436418,
+            42.5685613
+          ],
+          [
+            1.6435398,
+            42.5685751
+          ],
+          [
+            1.6435499,
+            42.5686155
+          ],
+          [
+            1.6434481,
+            42.5686293
+          ],
+          [
+            1.6434548,
+            42.5686563
+          ],
+          [
+            1.6433828,
+            42.568666
+          ],
+          [
+            1.6433751,
+            42.5686353
+          ],
+          [
+            1.6432727,
+            42.5686492
+          ],
+          [
+            1.6432637,
+            42.5686133
+          ],
+          [
+            1.6431618,
+            42.5686271
+          ]
+        ]
+      },
+      {
+        "name": "Refugi del Llac de Pessons",
+        "sector": "Grau Roig · Pessons",
+        "kind": "Dining",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/1894423912",
+        "group": "geo3_pe",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6878845,
+          42.5260011
+        ],
+        "view": "ee1054cc0de6157d5cf7ea3633afefb3439fb53aa5c26006569934a439642938",
+        "observation": "The restaurant is in the lakeside building on the north shore.",
+        "mappedName": "Restaurant Refugi del Llac de Pessons"
+      },
+      {
+        "name": "Racó de Solanelles",
+        "sector": "Encamp · Solanelles",
+        "kind": "Dining",
+        "source": "large-7",
+        "precision": "building",
+        "osm": "way/330829054",
+        "group": "geo3_so",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.6612518,
+          42.5422675
+        ],
+        "view": "4f0eaac6705740aee5ef91892982c183b59c86461971e8135595bc77b6623388",
+        "observation": "The mapped restaurant point is at the west edge of this roof east of the Funicamp arrival.",
+        "outline": [
+          [
+            1.6614279,
+            42.5424727
+          ],
+          [
+            1.6613356,
+            42.5424151
+          ],
+          [
+            1.6610399,
+            42.5422744
+          ],
+          [
+            1.6611306,
+            42.5422341
+          ],
+          [
+            1.6610821,
+            42.5421661
+          ],
+          [
+            1.6612808,
+            42.5420624
+          ],
+          [
+            1.6613152,
+            42.5421223
+          ],
+          [
+            1.6613856,
+            42.5422226
+          ],
+          [
+            1.6615045,
+            42.5423079
+          ],
+          [
+            1.6616187,
+            42.5423701
+          ],
+          [
+            1.6614279,
+            42.5424727
+          ]
+        ]
+      },
+      {
+        "name": "Viladomat Solanelles",
+        "sector": "Encamp · Solanelles",
+        "kind": "Services",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/12033533209",
+        "group": "geo3_so",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          1.660443,
+          42.5423032
+        ],
+        "view": "fdaaa0fe6952792dc6a234b6ef819f2a33238f01ef3fa86644e9d5825946a48f",
+        "observation": "The rental shop is at the upper Funicamp complex, separate from the Encamp village branch.",
+        "mappedName": "Viladomat Solanelles"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard",
+        "label": "Visitor guide",
+        "sha256": "370af368836e2d7c8fcdba1d8bee1598678abcbe17c2ee61a4104b798815e0ba"
+      },
+      "large-2": {
+        "url": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf",
+        "label": "Visitor plan",
+        "sha256": "2d7a298aad20dadfe1971f4a2b1903d3debbe6036167d496af048246ec76bbe2"
+      },
+      "large-3": {
+        "url": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
+        "label": "Undated map",
+        "sha256": "85169f714102cf2c04c3bfa73dce6b4f5ebbf52e6081138daa7559ccdba143ab"
+      },
+      "large-4": {
+        "url": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+        "label": "Visitor guide",
+        "sha256": "562dd52ac2d527c132f3693a98917334f5819d6c4b1377d932da05296bdd4d62"
+      },
+      "large-5": {
+        "url": "https://www.grandvalira.com/en/leisure-dining/restaurants/arrosseria-pi-de-migdia",
+        "label": "Visitor guide",
+        "sha256": "2cee22d0edac8639c0403593ee51ce95b3bb27547a9f340b6a4e5aa628e12d14"
+      },
+      "large-6": {
+        "url": "https://www.grandvalira.com/en/leisure-dining/restaurants/llac-de-pessons",
+        "label": "Visitor guide",
+        "sha256": "09a6837599ce47731e55bb25133323455de51faa6f99fe36bacb74f6b0a8ff4c"
+      },
+      "large-7": {
+        "url": "https://www.grandvalira.com/en/leisure-dining/restaurants/solanelles",
+        "label": "Visitor guide",
+        "sha256": "8b37ca5d28603c664dfc5b1b61dfdc3c7f35ceb9694ec8a86068e8e1e1669cb9"
+      }
+    },
+    "extracts": {
+      "geo3_50": {
+        "sha256": "2b9a78ffac52f2add67acdb9e34a5101fdf7de4a0c98d4b31e49f7b12d6a1c98",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.565819%2C1.60145%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.565819%2C1.60145%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.565819%2C1.60145%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.565819%2C1.60145%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.565819%2C1.60145%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.565819%2C1.60145%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_47": {
+        "sha256": "0d3204c37f90c52c229018d6f94a95c195229ecec2259f7255f574bd2e8d38c7",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.57851%2C1.646087%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.57851%2C1.646087%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.57851%2C1.646087%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.57851%2C1.646087%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.57851%2C1.646087%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.57851%2C1.646087%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_36": {
+        "sha256": "b3c3367228ffe4ac1a1a84ca4d3f3e553f80dffa20beadfee0891774a37f9a0a",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.576115%2C1.668371%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_6": {
+        "sha256": "8027d84240131a30f5832232dd5fbed10857ce50ef0320574a0671894c982357",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.540904%2C1.732966%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_gr": {
+        "sha256": "e106e89be4039d35b06cbd7e36c6eee84084b236e85ce04617f78554516b5e38",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.530423%2C1.69673%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_pe": {
+        "sha256": "ff2fdca5f65f71406bf9d0eb9ac17d0125380719fc842c102682d60e3260636f",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.5249%2C1.6884%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.5249%2C1.6884%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.5249%2C1.6884%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.5249%2C1.6884%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.5249%2C1.6884%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.5249%2C1.6884%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo3_so": {
+        "sha256": "fac88855db1af42184278a6fc3e97b1d3dfc03ba82f905977885b6744bf786ec",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.542629%2C1.660841%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.542629%2C1.660841%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.542629%2C1.660841%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.542629%2C1.660841%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.542629%2C1.660841%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.542629%2C1.660841%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Avet and Basers garages",
+        "nextCheck": "Find the signed vehicle entrances under the Soldeu platform.",
+        "sources": [
+          "large-4"
+        ]
+      },
+      {
+        "target": "Grau Roig medical centre",
+        "nextCheck": "Confirm the current winter service and entrance independently of the mapped medical building.",
+        "sources": [
+          "large-3"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "mayrhofen",
+    "checkedOn": "2026-12-20",
+    "sectors": {
+      "Schwendau · Horbergbahn": "base",
+      "Mayrhofen · Penkenbahn": "base",
+      "Mayrhofen · Ahornbahn": "base",
+      "Hochschwendberg": "base",
+      "Penken": "mountain",
+      "Horberg": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Horbergbahn public valley entrance",
+        "sector": "Schwendau · Horbergbahn"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Horbergbahn day parking",
+        "sector": "Schwendau · Horbergbahn",
+        "kind": "Parking",
+        "source": "large-1",
+        "precision": "lot",
+        "osm": "way/96638799",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8575538,
+          47.1902976
+        ],
+        "view": "c38b62f73059d40d88625160e15713526a1df0adf785c5c8fa3e8e5e100b0827",
+        "observation": "This section of the parking area is directly beside the station.",
+        "mappedName": "Horbergbahn",
+        "outline": [
+          [
+            11.8572785,
+            47.1911677
+          ],
+          [
+            11.8571732,
+            47.1910251
+          ],
+          [
+            11.8564346,
+            47.1900014
+          ],
+          [
+            11.8564725,
+            47.1899217
+          ],
+          [
+            11.8574811,
+            47.1894275
+          ],
+          [
+            11.8576607,
+            47.1894797
+          ],
+          [
+            11.8577221,
+            47.1895332
+          ],
+          [
+            11.8577639,
+            47.1895156
+          ],
+          [
+            11.8578345,
+            47.1895814
+          ],
+          [
+            11.858053,
+            47.1895467
+          ],
+          [
+            11.8581558,
+            47.1896262
+          ],
+          [
+            11.8583043,
+            47.1901729
+          ],
+          [
+            11.8584201,
+            47.1902201
+          ],
+          [
+            11.8585527,
+            47.1904827
+          ],
+          [
+            11.8587108,
+            47.1904485
+          ],
+          [
+            11.8587502,
+            47.1906224
+          ],
+          [
+            11.8582891,
+            47.1907576
+          ],
+          [
+            11.8578041,
+            47.1909633
+          ],
+          [
+            11.857679,
+            47.191006
+          ],
+          [
+            11.8572785,
+            47.1911677
+          ]
+        ]
+      },
+      {
+        "name": "Penkenbahn valley station",
+        "sector": "Mayrhofen · Penkenbahn",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/236173117",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8605869,
+          47.1633698
+        ],
+        "view": "fc7e70ed9837402e9081c28897ae395ed70aa38aef056c7b2de8f249beffa2ef",
+        "observation": "The lower terminal is on Hauptstraße. There is no parking at this station.",
+        "mappedName": "Talstation Penkenbahn",
+        "outline": [
+          [
+            11.8608861,
+            47.1631252
+          ],
+          [
+            11.8602651,
+            47.1632921
+          ],
+          [
+            11.8602498,
+            47.1634615
+          ],
+          [
+            11.8603996,
+            47.1636144
+          ],
+          [
+            11.8610575,
+            47.1633026
+          ],
+          [
+            11.8608861,
+            47.1631252
+          ]
+        ]
+      },
+      {
+        "name": "Penkenbahn ticket office",
+        "sector": "Mayrhofen · Penkenbahn",
+        "kind": "Services",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/598618366",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.860413,
+          47.1631497
+        ],
+        "view": "6ff4fc41203825015e3dd555ca67d324c9d558a8f8229cd67f7c4fd884e2af70",
+        "observation": "The ticket building is immediately south of the main gondola roof.",
+        "mappedName": "Talstation Penkenbahn Kassen",
+        "outline": [
+          [
+            11.8605663,
+            47.1631746
+          ],
+          [
+            11.8602649,
+            47.163251
+          ],
+          [
+            11.8602761,
+            47.1631268
+          ],
+          [
+            11.8604932,
+            47.1630484
+          ],
+          [
+            11.8605663,
+            47.1631746
+          ]
+        ]
+      },
+      {
+        "name": "Ahornbahn valley station",
+        "sector": "Mayrhofen · Ahornbahn",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/129120739",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.85971,
+          47.1603836
+        ],
+        "view": "198a3961c661f7feef98daca2b3e36bfd4135489aa3ab3dcac7b348fcb8e3349",
+        "observation": "The terminal is on the west side of the day parking rows.",
+        "mappedName": "Talstation Ahornbahn",
+        "outline": [
+          [
+            11.8596132,
+            47.1602336
+          ],
+          [
+            11.8598935,
+            47.1602908
+          ],
+          [
+            11.8599251,
+            47.1602963
+          ],
+          [
+            11.8598937,
+            47.1603576
+          ],
+          [
+            11.8598499,
+            47.1604711
+          ],
+          [
+            11.8599433,
+            47.1603984
+          ],
+          [
+            11.8601704,
+            47.1602235
+          ],
+          [
+            11.8601994,
+            47.1602416
+          ],
+          [
+            11.8602225,
+            47.1602547
+          ],
+          [
+            11.8598519,
+            47.1605437
+          ],
+          [
+            11.8598034,
+            47.1605107
+          ],
+          [
+            11.8597393,
+            47.1605291
+          ],
+          [
+            11.8596908,
+            47.1605318
+          ],
+          [
+            11.8596171,
+            47.1605212
+          ],
+          [
+            11.8595763,
+            47.1604975
+          ],
+          [
+            11.8595317,
+            47.1604487
+          ],
+          [
+            11.8595259,
+            47.1604038
+          ],
+          [
+            11.8596132,
+            47.1602336
+          ]
+        ]
+      },
+      {
+        "name": "Ahornbahn day parking",
+        "sector": "Mayrhofen · Ahornbahn",
+        "kind": "Parking",
+        "source": "large-1",
+        "precision": "lot",
+        "osm": "way/122671522",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8606761,
+          47.1604751
+        ],
+        "view": "1b7e14129f4d2580a30f61f9a75b2c91f36d6f54d972767098bee4cbe7ffe8fc",
+        "observation": "The marked rows lie east of the cable car.",
+        "outline": [
+          [
+            11.8597429,
+            47.1606798
+          ],
+          [
+            11.8597623,
+            47.1607801
+          ],
+          [
+            11.8598469,
+            47.160861
+          ],
+          [
+            11.8602619,
+            47.1610317
+          ],
+          [
+            11.8606346,
+            47.1610577
+          ],
+          [
+            11.8610202,
+            47.1608033
+          ],
+          [
+            11.8609745,
+            47.1607728
+          ],
+          [
+            11.8612873,
+            47.1605626
+          ],
+          [
+            11.8616369,
+            47.1602573
+          ],
+          [
+            11.8609788,
+            47.1598925
+          ],
+          [
+            11.8604864,
+            47.1602658
+          ],
+          [
+            11.86022,
+            47.1602888
+          ],
+          [
+            11.8597911,
+            47.1606017
+          ],
+          [
+            11.8597429,
+            47.1606798
+          ]
+        ]
+      },
+      {
+        "name": "Möslbahn valley station",
+        "sector": "Hochschwendberg",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/769045963",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8188804,
+          47.2059558
+        ],
+        "view": "59e8c0ad9f926a69798a893acedebe2e2307ca4efd2e0738a9c3163788328eae",
+        "observation": "The station sits alongside the uphill road.",
+        "mappedName": "Talstation Möslbahn",
+        "outline": [
+          [
+            11.8191418,
+            47.2057957
+          ],
+          [
+            11.8189447,
+            47.2058476
+          ],
+          [
+            11.8188756,
+            47.2057483
+          ],
+          [
+            11.8187651,
+            47.2057883
+          ],
+          [
+            11.8188182,
+            47.2058876
+          ],
+          [
+            11.8184033,
+            47.2059966
+          ],
+          [
+            11.8185139,
+            47.2061632
+          ],
+          [
+            11.819248,
+            47.205942
+          ],
+          [
+            11.8191418,
+            47.2057957
+          ]
+        ]
+      },
+      {
+        "name": "Panorahma Restaurant",
+        "sector": "Penken",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/141122856",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8085441,
+          47.1710341
+        ],
+        "view": "1bfefa0512ed3a2a4dee146a5d31025868c505ab95c66ffaed4f3e03c4a11385",
+        "observation": "The restaurant roof is beside the junction of the mountain tracks.",
+        "mappedName": "Penken Panorahma Restaurant",
+        "outline": [
+          [
+            11.8083449,
+            47.1710791
+          ],
+          [
+            11.8086817,
+            47.1711418
+          ],
+          [
+            11.8087432,
+            47.1709891
+          ],
+          [
+            11.8084065,
+            47.1709264
+          ],
+          [
+            11.8083449,
+            47.1710791
+          ]
+        ]
+      },
+      {
+        "name": "Penkenjochhaus",
+        "sector": "Penken",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/141195792",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8000353,
+          47.1685414
+        ],
+        "view": "e947b838a15f0b46eff0dbf5bd38b690bf1935b48d0a5d2ad9a6e755b497de1e",
+        "observation": "The house stands west of the Penkentenne, beside the path junction.",
+        "mappedName": "Penkenjochhaus",
+        "outline": [
+          [
+            11.7998375,
+            47.1686367
+          ],
+          [
+            11.8001606,
+            47.1686353
+          ],
+          [
+            11.8001587,
+            47.1684462
+          ],
+          [
+            11.79991,
+            47.1684473
+          ],
+          [
+            11.7999109,
+            47.1685418
+          ],
+          [
+            11.7998365,
+            47.1685421
+          ],
+          [
+            11.7998375,
+            47.1686367
+          ]
+        ]
+      },
+      {
+        "name": "Penkentenne",
+        "sector": "Penken",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/141195977",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8009647,
+          47.1686694
+        ],
+        "view": "6d283bedc726b943b78fd2a5a72e8b2a38bd7a48901561795f07f1545bb6f3e2",
+        "observation": "This separate roof is east of the Penkenjochhaus.",
+        "mappedName": "Penkentenne",
+        "outline": [
+          [
+            11.8011175,
+            47.1688042
+          ],
+          [
+            11.8011725,
+            47.1686523
+          ],
+          [
+            11.8011307,
+            47.1686453
+          ],
+          [
+            11.8011529,
+            47.1685838
+          ],
+          [
+            11.8008657,
+            47.1685346
+          ],
+          [
+            11.8008013,
+            47.1685633
+          ],
+          [
+            11.8007375,
+            47.1687407
+          ],
+          [
+            11.8011175,
+            47.1688042
+          ]
+        ]
+      },
+      {
+        "name": "Schneekarhütte",
+        "sector": "Horberg",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/139080669",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7925241,
+          47.1899653
+        ],
+        "view": "dc164eff4f61164ad9c062cccc2ed84731f11de4a2394cb85c1093ac23d57519",
+        "observation": "The pin falls on the main roof of the mountain hut.",
+        "mappedName": "Schneekar-Hütte",
+        "outline": [
+          [
+            11.792338,
+            47.1900723
+          ],
+          [
+            11.7925616,
+            47.190164
+          ],
+          [
+            11.7926736,
+            47.1900148
+          ],
+          [
+            11.7926897,
+            47.1900203
+          ],
+          [
+            11.7927697,
+            47.1898973
+          ],
+          [
+            11.7925475,
+            47.1898176
+          ],
+          [
+            11.7925276,
+            47.1898398
+          ],
+          [
+            11.7925201,
+            47.1898185
+          ],
+          [
+            11.7924709,
+            47.1898247
+          ],
+          [
+            11.7924827,
+            47.1898065
+          ],
+          [
+            11.7924756,
+            47.1897833
+          ],
+          [
+            11.7924514,
+            47.1897691
+          ],
+          [
+            11.7924238,
+            47.1897666
+          ],
+          [
+            11.7923997,
+            47.1897733
+          ],
+          [
+            11.7923792,
+            47.1897966
+          ],
+          [
+            11.7923862,
+            47.1898202
+          ],
+          [
+            11.7924085,
+            47.1898411
+          ],
+          [
+            11.7923213,
+            47.1899673
+          ],
+          [
+            11.7922326,
+            47.1899427
+          ],
+          [
+            11.7922043,
+            47.1899865
+          ],
+          [
+            11.7922944,
+            47.190013
+          ],
+          [
+            11.7923617,
+            47.1900349
+          ],
+          [
+            11.792338,
+            47.1900723
+          ]
+        ]
+      },
+      {
+        "name": "Unterbergalm",
+        "sector": "Horberg",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/371684540",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7968353,
+          47.1962835
+        ],
+        "view": "f6f2a7443cdeb999e539a6895c428ba5071bf403391f19dd4a9f1b3136f08279",
+        "observation": "The hut is beside the curve in the access track.",
+        "mappedName": "Unterbergalm",
+        "outline": [
+          [
+            11.7969109,
+            47.1964017
+          ],
+          [
+            11.7970015,
+            47.1962419
+          ],
+          [
+            11.7969378,
+            47.1962252
+          ],
+          [
+            11.7969444,
+            47.1962136
+          ],
+          [
+            11.7967598,
+            47.1961652
+          ],
+          [
+            11.7966625,
+            47.1963367
+          ],
+          [
+            11.7969109,
+            47.1964017
+          ]
+        ]
+      },
+      {
+        "name": "Bergrestaurant Horberg",
+        "sector": "Horberg",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/357331196",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8101456,
+          47.1826957
+        ],
+        "view": "d13a0996850c1d9b12d840684cb4393627f2b95995a5beb94e9a641847d7d400",
+        "observation": "The dining area is in the building at the top of the Horbergbahn.",
+        "mappedName": "Restaurant Horberg"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+        "label": "Visitor guide",
+        "sha256": "d198afeb791d3aefd58bacd9b906c51400b763c251e9e7336709a7aba733f6e5"
+      },
+      "large-2": {
+        "url": "https://www.mayrhofen.at/de/service-providers/ticketautomat-penkenbahn",
+        "label": "Visitor guide",
+        "sha256": "c82e8bdabe787bfda174e738ea825c4e8f55d18cee3206af4ff38821dcc77f93"
+      },
+      "large-3": {
+        "url": "https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts",
+        "label": "Visitor guide",
+        "sha256": "a7445748a67df2e5ba22fd606c0a5c59422d6b12ec5d9c3e426dcbc94e05ef49"
+      },
+      "large-4": {
+        "url": "https://www.mayrhofen.at/en/products/bruendl-sports-ahornbahn-valley-station",
+        "label": "Visitor guide",
+        "sha256": "bc3236193db84fd1b2690a2ed4d29f75a722ebddf596761da56217b8dba51b47"
+      }
+    },
+    "extracts": {},
+    "followUp": [
+      {
+        "target": "Bründl Sports at Ahornbahn",
+        "nextCheck": "Find the pickup door. The mapped rental point falls at the parking edge.",
+        "sources": [
+          "large-4"
+        ]
+      },
+      {
+        "target": "Möslbahn parking",
+        "nextCheck": "Distinguish the customer garage from the roadside strip on a winter arrival plan.",
+        "sources": [
+          "large-1"
+        ]
+      }
+    ]
+  }
+]

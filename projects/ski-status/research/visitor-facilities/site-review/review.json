@@ -1,0 +1,582 @@
+[
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720634",
+    "currentFeature": "node/12963720634",
+    "name": "The Magic Cattle Guard Diner",
+    "origin": [
+      -119.9076937,
+      50.8784704
+    ],
+    "result": "site",
+    "basis": "unit",
+    "observation": "The diner lists unit 12 at 1240 Alpine Road. The four-bay plan and unit 9 at the other end support the east building. The storefront is approximate.",
+    "sources": [
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=34",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=182",
+      "https://peakswest.ca/commercial/",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Resort_Municipality_Sun_Peaks_Address/FeatureServer/1",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Sun_Peaks_Mountain_Resort_Parcels/FeatureServer",
+      "https://www.sunpeaksresort.com/index.php/events-things-to-do/dining-apres/magic-cattle-guard-diner"
+    ],
+    "nextCheck": "Find a labeled, current storefront plan for units 9–12 in the east building.",
+    "point": [
+      -119.9076937,
+      50.8784704
+    ]
+  },
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720631",
+    "currentFeature": "node/12963720631",
+    "name": "Ohana Deli Market & Meals To-Go",
+    "origin": [
+      -119.9080629,
+      50.8784066
+    ],
+    "result": "site",
+    "basis": "unit",
+    "observation": "Ohana lists unit 8 at 1240 Alpine Road. The four-bay plan and nearby units 5 and 6 support the angled middle building. The storefront is approximate.",
+    "sources": [
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=34",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=182",
+      "https://peakswest.ca/commercial/",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Resort_Municipality_Sun_Peaks_Address/FeatureServer/1",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Sun_Peaks_Mountain_Resort_Parcels/FeatureServer",
+      "https://www.ohanasunpeaks.com/visit-us"
+    ],
+    "nextCheck": "Find a labeled, current storefront plan for units 5–8 in the middle building.",
+    "point": [
+      -119.9080629,
+      50.8784066
+    ]
+  },
+  {
+    "group": 1,
+    "area": "niseko-united",
+    "feature": "node/14493597901",
+    "currentFeature": "node/14493597901",
+    "name": "Moxy Niseko Village",
+    "origin": [
+      140.6841829,
+      42.8478328
+    ],
+    "result": "aligned",
+    "basis": "construction",
+    "observation": "The builder’s October 2026 photos show the finished U-shaped hotel. The pin falls on the wing beside the parking rows in the earlier GSI construction image.",
+    "sources": [
+      "https://www.iwatachizaki.jp/photo/index_detail.php?id=320",
+      "https://iwatachizaki.jp/result/detail/1596.html",
+      "https://www.ytlhotels.com/wp-content/uploads/2026/09/Moxy-Niseko-Village-Opening-Release.pdf",
+      "https://maps.gsi.go.jp/#18/42.8478328/140.6841829/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+      "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233514/96475.jpg",
+      "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233515/96475.jpg",
+      "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233514/96476.jpg",
+      "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233515/96476.jpg"
+    ],
+    "outline": [
+      [
+        140.68347216,
+        42.84806202
+      ],
+      [
+        140.68390667,
+        42.84828226
+      ],
+      [
+        140.68441629,
+        42.84772771
+      ],
+      [
+        140.68398714,
+        42.8475232
+      ],
+      [
+        140.68383694,
+        42.84766872
+      ],
+      [
+        140.68411052,
+        42.84780244
+      ],
+      [
+        140.68383694,
+        42.84808562
+      ],
+      [
+        140.68359017,
+        42.84795976
+      ],
+      [
+        140.68347216,
+        42.84806202
+      ]
+    ],
+    "zoom": 18,
+    "tileOrigin": [
+      233514,
+      96474
+    ],
+    "point": [
+      140.6841829,
+      42.8478328
+    ],
+    "support": "https://www.iwatachizaki.jp/photo/index_detail.php?id=320"
+  },
+  {
+    "group": 1,
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "currentFeature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "result": "site",
+    "basis": "former building",
+    "observation": "The 2012 laser survey shows a roof here. In 2022 the same spot was at ground level. Quail Village marks the former lodge site. Check current access with Homewood.",
+    "sources": [
+      "https://skihomewood.com/parking/",
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept.json",
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept.json"
+    ],
+    "surveys": [
+      "homewood-mountain-resort-221",
+      "homewood-mountain-resort-263"
+    ],
+    "nextCheck": "Check for a new winter South Base access plan after construction.",
+    "point": [
+      -120.1603592,
+      39.0791377
+    ]
+  },
+  {
+    "group": 1,
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "currentFeature": "node/11118425345",
+    "name": "Ice Bar",
+    "origin": [
+      168.8215008,
+      -45.0616804
+    ],
+    "result": "site",
+    "basis": "seasonal",
+    "observation": "The concession places two portable cabins on the flat above Colosseum near Curvey Basin. The district photo shows bare ground. The winter setup can move.",
+    "sources": [
+      "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0018/29160/D.06A-DOC-Concession-No-96118-SKI-Remarkables-Ski-AreaRedacted.pdf#page=72",
+      "https://www.theremarkables.co.nz/mountain-info"
+    ],
+    "nextCheck": "Check a dated winter installation photo or a current resort waypoint for the cabins.",
+    "point": [
+      168.8215008,
+      -45.0616804
+    ]
+  },
+  {
+    "group": 1,
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "currentFeature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "origin": [
+      -90.7144274,
+      47.6621298
+    ],
+    "result": "site",
+    "basis": "grounds",
+    "observation": "The pin marks the lodging grounds near the parking aisle. Check in at 450 Ski Hill Road, at Eagle Ridge Registration about 200 m north.",
+    "sources": [
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+      "https://static1.squarespace.com/static/5e7a324590664f18b1bfea0c/t/690e4ac455664f01b7d8eaa0/1762544324475/lutsentrailmap202526.pdf",
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept.json",
+      "https://www.openstreetmap.org/way/143938362",
+      "https://www.openstreetmap.org/way/1489203539"
+    ],
+    "surveys": [
+      "lutsen-mountains-741"
+    ],
+    "nextCheck": "Check block entrances on a guest arrival map. Keep the registration building separate.",
+    "point": [
+      -90.7144274,
+      47.6621298
+    ]
+  },
+  {
+    "group": 1,
+    "area": "boyne-mountain",
+    "feature": "way/1444531437",
+    "currentFeature": "way/1444531437",
+    "name": "Victor Warming House",
+    "origin": [
+      -84.9367529,
+      45.1612076
+    ],
+    "result": "corrected",
+    "basis": "lidar",
+    "observation": "Moved 3.1 m southeast to the pitched roof between Victor and Hemlock. The 2018 USGS laser survey shows it beneath the tree cover in the summer photos.",
+    "sources": [
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_Charlevoix_2018_LAS_2019/ept.json",
+      "https://www.boynemountain.com/mountain-maps",
+      "https://www.openstreetmap.org/way/1444531437"
+    ],
+    "trails": [
+      "Victor",
+      "Hemlock"
+    ],
+    "surveys": [
+      "boyne-mountain-1663"
+    ],
+    "point": [
+      -84.9367215,
+      45.1611911
+    ]
+  },
+  {
+    "group": 1,
+    "area": "hakuba-iwatake",
+    "feature": "way/1208245393",
+    "currentFeature": "way/1208245393",
+    "name": "CHAVATY",
+    "origin": [
+      137.8378734,
+      36.7214338
+    ],
+    "result": "aligned",
+    "basis": "footprint",
+    "observation": "Japan’s GSI building outline and two mapped doors agree with this café pin. The resort identifies the terrace at Hitotoki-no-Mori. The photo predates completion.",
+    "sources": [
+      "https://iwatake-mountain-resort.com/hakuba_hitotoki-no_mori",
+      "https://www.snownavi.com/green/44944",
+      "https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/16/57860/25571.pbf",
+      "https://github.com/gsi-cyberjapan/optimal_bvmap"
+    ],
+    "outline": [
+      [
+        137.83783614635468,
+        36.7214652239804
+      ],
+      [
+        137.83790856599808,
+        36.72142652524542
+      ],
+      [
+        137.83787101507187,
+        36.7213813766966
+      ],
+      [
+        137.83779859542847,
+        36.72141900048911
+      ],
+      [
+        137.83783614635468,
+        36.7214652239804
+      ]
+    ],
+    "tile": [
+      16,
+      57860,
+      25571
+    ],
+    "point": [
+      137.8378734,
+      36.7214338
+    ]
+  },
+  {
+    "group": 1,
+    "area": "hafjell",
+    "feature": "node/5661486702",
+    "currentFeature": "node/5661486702",
+    "name": "Skavlen",
+    "origin": [
+      10.4901718,
+      61.2438972
+    ],
+    "result": "aligned",
+    "basis": "lidar",
+    "observation": "Kartverket’s 1 m elevation grids show a roof about 7 m above the ground at the pin, near the gondola summit. The terrace entrance is unverified.",
+    "sources": [
+      "https://hoydedata.no/arcgis/rest/services/NHM_DOM_25832/ImageServer/exportImage?bbox=579883.6412481688%2C6790776.03301466%2C580063.6412481688%2C6790956.03301466&bboxSR=25832&imageSR=25832&format=tiff&pixelType=F32&size=180%2C180&interpolation=RSP_NearestNeighbor&compression=None&f=image",
+      "https://hoydedata.no/arcgis/rest/services/NHM_DTM_25832/ImageServer/exportImage?bbox=579883.6412481688%2C6790776.03301466%2C580063.6412481688%2C6790956.03301466&bboxSR=25832&imageSR=25832&format=tiff&pixelType=F32&size=180%2C180&interpolation=RSP_NearestNeighbor&compression=None&f=image",
+      "https://www.skavlen.no/praktisk-info"
+    ],
+    "surveys": [
+      "hafjell-no"
+    ],
+    "point": [
+      10.4901718,
+      61.2438972
+    ]
+  },
+  {
+    "group": 1,
+    "area": "ruka-ski-resort",
+    "feature": "way/1332885067",
+    "currentFeature": "way/1332885067",
+    "name": "BASE Eat & Heat",
+    "origin": [
+      29.1555653,
+      66.1692697
+    ],
+    "result": "aligned",
+    "basis": "footprint",
+    "observation": "The pin is 8 m inside the Finnish National Land Survey’s building outline at Saarua. The map supports the restaurant building. The aerial predates the terrace.",
+    "sources": [
+      "https://www.baseeatheat.fi/",
+      "https://www.ruka.fi/fi/hiihtokeskus/uutinen/saaruan-huipulle-saunaravintola",
+      "https://www.maanmittauslaitos.fi/inspire-kyselypalvelut-wfs",
+      "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/bu_mtk_polygon?request=GetFeature&service=WFS&version=2.0.0&typeNames=bu-core2d%3ABuilding&srsName=EPSG%3A3067&bbox=597084.3857796593%2C7340364.799419851%2C597254.3857796593%2C7340534.799419851%2CEPSG%3A3067&count=40"
+    ],
+    "outline": [
+      [
+        29.15533306,
+        66.16933366
+      ],
+      [
+        29.15575755,
+        66.16937749
+      ],
+      [
+        29.15586723,
+        66.1692037
+      ],
+      [
+        29.15544274,
+        66.16915987
+      ],
+      [
+        29.15539607,
+        66.16923383
+      ],
+      [
+        29.1553617,
+        66.16923027
+      ],
+      [
+        29.15534535,
+        66.16925617
+      ],
+      [
+        29.15537972,
+        66.16925971
+      ],
+      [
+        29.15533306,
+        66.16933366
+      ]
+    ],
+    "buildingId": "2277756901",
+    "version": "2025-03-26",
+    "horizontalAccuracyM": 3,
+    "point": [
+      29.1555653,
+      66.1692697
+    ]
+  },
+  {
+    "group": 1,
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4693108012",
+    "currentFeature": "way/1104527509",
+    "name": "Bjornloppet Hut",
+    "origin": [
+      -120.0379764,
+      38.4444254
+    ],
+    "result": "corrected",
+    "basis": "lidar",
+    "observation": "Moved 2.8 m southeast to the small roof beside Scenic Vista. USGS surveys from 2017 and 2021 place its center within half a meter of each other.",
+    "sources": [
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept.json",
+      "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept.json",
+      "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+      "https://www.openstreetmap.org/way/1104527509"
+    ],
+    "trails": [
+      "19. Scenic Vista, Scenic Vista"
+    ],
+    "surveys": [
+      "bear-valley-adventure-company-263",
+      "bear-valley-adventure-company-1339"
+    ],
+    "point": [
+      -120.0379525,
+      38.4444083
+    ]
+  },
+  {
+    "group": 2,
+    "area": "bjorkliden",
+    "feature": "primary",
+    "currentFeature": "primary",
+    "name": "Ski-pass centre by Rakkasliften",
+    "origin": [
+      18.678961,
+      68.404113
+    ],
+    "result": "site",
+    "basis": "lift",
+    "observation": "The piste key and preseason pass page both point to Rakkasliften. Three small roofs lie within 22 m of the lower lift. The ticket window remains approximate.",
+    "sources": [
+      "https://bjorkliden.com/en/experiences/skiing-trails/skipass/",
+      "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/skidpass-arctic-skipass/",
+      "https://bjorkliden.com/en/experiences/sportshop-rental/",
+      "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
+      "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=420&HEIGHT=420&SRS=EPSG:3006&BBOX=650930.32,7592325.01,651142.32,7592537.01"
+    ],
+    "nextCheck": "Check an annotated ticket office or pickup-machine photo at the lower station.",
+    "point": [
+      18.678961,
+      68.404113
+    ]
+  },
+  {
+    "group": 2,
+    "area": "black-jack-cross-country-ski-club",
+    "feature": "node/3117489092",
+    "currentFeature": "node/3117489092",
+    "name": "Johan's Cabin",
+    "origin": [
+      -117.843547,
+      49.1470901
+    ],
+    "result": "corrected",
+    "basis": "lidar",
+    "observation": "Moved 14.9 m northwest to the pitched roof at the edge of the clearing by Gibbard’s. The club map places the cabin here but its symbol spans several dozen metres.",
+    "sources": [
+      "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f011_2_4_3_xyes_12_utm11_2018.laz",
+      "https://www.skiblackjack.ca/s/Black-Jack-Ski-Club-Biathlon-2022.pdf",
+      "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/LiDAR_BC_S3_Public/FeatureServer/4/query?f=json&geometry=-117.8440963%2C49.1467308%2C-117.8429977%2C49.1474494&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=%2A&outSR=4326"
+    ],
+    "trails": [
+      "Gibbard's"
+    ],
+    "surveys": [
+      "black-jack-cross-country-ski-club-bc"
+    ],
+    "point": [
+      -117.8437192,
+      49.1471621
+    ]
+  },
+  {
+    "group": 2,
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "currentFeature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "result": "site",
+    "basis": "ramps",
+    "observation": "Two short drives reach the garage outline from Ringstrasse. Neither the aerial view nor the address records distinguish entry from exit. The pin marks the garage area.",
+    "sources": [
+      "https://alpstravel.guide/en/parking/torrent-leukerbad-parking",
+      "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=70&mapExtent=7.628%2C46.3735%2C7.629%2C46.3745&imageDisplay=300%2C300%2C96&returnGeometry=true&lang=de",
+      "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273253/185734.jpeg",
+      "https://www.openstreetmap.org/way/1094305738",
+      "https://www.openstreetmap.org/way/1094305739",
+      "https://www.openstreetmap.org/node/1367091387"
+    ],
+    "drives": [
+      [
+        [
+          7.6284644,
+          46.3737917
+        ],
+        [
+          7.6285894,
+          46.3738114
+        ]
+      ],
+      [
+        [
+          7.6284669,
+          46.3741654
+        ],
+        [
+          7.6283381,
+          46.3741477
+        ]
+      ]
+    ],
+    "nextCheck": "Check a signed ramp photo or official entrance plan before routing vehicles.",
+    "point": [
+      7.628577,
+      46.3740126
+    ]
+  },
+  {
+    "group": 2,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394824",
+    "currentFeature": "node/8410394824",
+    "name": "Euphrates A-Frame",
+    "origin": [
+      -117.222192,
+      49.3880241
+    ],
+    "result": "corrected",
+    "basis": "lidar",
+    "observation": "Moved 9.7 m southwest to a steep A-frame roof visible beneath the trees in LidarBC. It is about 12 m from Euphrates trail. The club map’s line points to the trail turnaround.",
+    "sources": [
+      "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f034_4_4_4_xyes_12_utm11_2018.laz",
+      "https://nelsonnordicski.ca/trails-facilities",
+      "https://api.nordic-pulse.com/static/uploads/1784147136621_Euphrates_Hut_exterior-800-orig.jpg",
+      "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf"
+    ],
+    "trails": [
+      "Euphrates"
+    ],
+    "surveys": [
+      "nelson-nordic-ski-club-bc-1399"
+    ],
+    "point": [
+      -117.2222788,
+      49.3879582
+    ]
+  },
+  {
+    "group": 2,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394825",
+    "currentFeature": "node/8410394825",
+    "name": "Clearwater A-Frame",
+    "origin": [
+      -117.170703,
+      49.3854118
+    ],
+    "result": "corrected",
+    "basis": "lidar",
+    "observation": "Moved 10.9 m southeast to a steep A-frame beside Clearwater trail. A skier’s independent 2016 hut waypoint falls within 5 m of the roof in the 2018 survey.",
+    "sources": [
+      "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f035_3_3_2_xyes_12_utm11_2018.laz",
+      "https://nelsonnordicski.ca/trails-facilities",
+      "https://sonnybou.ca/ssbou2016/nelsonnordicskiclub.html",
+      "https://sonnybou.ca/ssbou2016/nelsonnordicskiclub.zip",
+      "https://api.nordic-pulse.com/static/uploads/1793021083247-57517.pdf"
+    ],
+    "trails": [
+      "Clearwater"
+    ],
+    "waypoint": [
+      -117.17060096561909,
+      49.385292967781425
+    ],
+    "waypointDate": "2016-12-26",
+    "surveys": [
+      "nelson-nordic-ski-club-bc-1400"
+    ],
+    "point": [
+      -117.1706533,
+      49.3853188
+    ],
+    "support": "https://sonnybou.ca/ssbou2016/nelsonnordicskiclub.html"
+  }
+]

@@ -1,0 +1,714 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here",
+    "large-1": "https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services",
+    "large-2": "https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide",
+    "large-3": "https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here",
+    "large-4": "https://www.nationalparks.nsw.gov.au/things-to-do/snow-sports-facilities/perisher/visitor-info",
+    "large-5": "https://www.perisher.com.au/images/2025/Trail_Maps/20109_PSR_FA2_WebsiteTrailMaps_Guthega_A0_Feb25_LR.pdf",
+    "large-6": "https://www.perisher.com.au/images/village_guide/Village%20Maps%20-%20Perisher%20green.pdf",
+    "large-7": "https://www.perisher.com.au/images/2025/Trail_Maps/UpdatedTrailMap26.jpg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026 directory",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Undated map",
+    "large-6": "Visitor plan",
+    "large-7": "2026 map"
+  },
+  "places": [
+    {
+      "name": "Perisher Centre",
+      "kind": "Lodges",
+      "osm": "way/231158829",
+      "sheet": "lodges0",
+      "point": [
+        148.41077,
+        -36.404187
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.41077,-36.404187&level=17"
+      },
+      "sector": "Perisher Valley",
+      "services": [
+        "Perisher Valley rentals",
+        "Adis Waxatorium",
+        "Slopestyle",
+        "Perisher Sports",
+        "Perisher Snow Dome",
+        "Mountain Air Gifts at Perisher Centre",
+        "Perisher Centre parents room"
+      ],
+      "tenantSheets": {
+        "Perisher Valley rentals": "large-1",
+        "Adis Waxatorium": "large-1",
+        "Slopestyle": "large-1",
+        "Perisher Sports": "large-1",
+        "Perisher Snow Dome": "large-1",
+        "Mountain Air Gifts at Perisher Centre": "large-1",
+        "Perisher Centre parents room": "large-1",
+        "Brunelli’s Café": "large-2",
+        "Base Grind": "large-2",
+        "JAX Bar": "large-2",
+        "Ski Rock Café": "large-2",
+        "Snow Gums Restaurant & Bar": "large-2",
+        "Sundance Bakery": "large-2"
+      },
+      "food": [
+        "Brunelli’s Café",
+        "Base Grind",
+        "JAX Bar",
+        "Ski Rock Café",
+        "Snow Gums Restaurant & Bar",
+        "Sundance Bakery"
+      ]
+    },
+    {
+      "name": "Perisher Valley Skitube terminal",
+      "kind": "Access",
+      "osm": "way/231158652",
+      "osmTimestamp": "2013-07-25T00:35:58Z",
+      "point": [
+        148.4118225,
+        -36.4051944
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.4118225,-36.4051944&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The platforms and passenger services share this building. The medical centre, pharmacy and post office are upstairs."
+      },
+      "sector": "Perisher Valley",
+      "services": [
+        "Sotero Medical Centre",
+        "Perisher Pharmacy",
+        "Perisher Valley Post Office",
+        "FoodWorks supermarket",
+        "4Site Oversnow Transport",
+        "Skitube parents room",
+        "Mountain Air Gifts at Skitube"
+      ],
+      "tenantSheets": {
+        "Sotero Medical Centre": "large-1",
+        "Perisher Pharmacy": "large-1",
+        "Perisher Valley Post Office": "large-1",
+        "FoodWorks supermarket": "large-1",
+        "4Site Oversnow Transport": "large-1",
+        "Skitube parents room": "large-1",
+        "Mountain Air Gifts at Skitube": "large-1",
+        "Aldo’s Café & Pizzeria": "large-2",
+        "Tube Takeaway": "large-2"
+      },
+      "food": [
+        "Aldo’s Café & Pizzeria",
+        "Tube Takeaway"
+      ]
+    },
+    {
+      "name": "Perisher Valley day parking",
+      "kind": "Parking",
+      "osm": "way/231158830",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.4135028,
+        -36.4040216
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.4135028,-36.4040216&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The day lot adjoins the Skitube terminal."
+      },
+      "outline": [
+        [
+          148.4123193,
+          -36.4048662
+        ],
+        [
+          148.412951,
+          -36.4044098
+        ],
+        [
+          148.4131434,
+          -36.4044133
+        ],
+        [
+          148.4133702,
+          -36.4044595
+        ],
+        [
+          148.4136171,
+          -36.4045185
+        ],
+        [
+          148.4136723,
+          -36.4045306
+        ],
+        [
+          148.4139441,
+          -36.4043959
+        ],
+        [
+          148.4143395,
+          -36.4042339
+        ],
+        [
+          148.4147325,
+          -36.404091
+        ],
+        [
+          148.4152178,
+          -36.4039015
+        ],
+        [
+          148.415179,
+          -36.4037986
+        ],
+        [
+          148.4150771,
+          -36.4036068
+        ],
+        [
+          148.4149866,
+          -36.4035132
+        ],
+        [
+          148.4148187,
+          -36.4034497
+        ],
+        [
+          148.4144978,
+          -36.4033796
+        ],
+        [
+          148.4141781,
+          -36.4033118
+        ],
+        [
+          148.4138065,
+          -36.4031933
+        ],
+        [
+          148.4135081,
+          -36.403177
+        ],
+        [
+          148.4133081,
+          -36.4032317
+        ],
+        [
+          148.4131081,
+          -36.4032693
+        ],
+        [
+          148.4129021,
+          -36.4032954
+        ],
+        [
+          148.412627,
+          -36.4032815
+        ],
+        [
+          148.4122761,
+          -36.4033506
+        ],
+        [
+          148.4121972,
+          -36.40354
+        ],
+        [
+          148.412101,
+          -36.4038474
+        ],
+        [
+          148.4120866,
+          -36.4042899
+        ],
+        [
+          148.4120838,
+          -36.4045406
+        ],
+        [
+          148.4123193,
+          -36.4048662
+        ]
+      ],
+      "sector": "Perisher Valley"
+    },
+    {
+      "name": "Smiggins day parking",
+      "kind": "Parking",
+      "osm": "way/30104659",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.4273591,
+        -36.3917725
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.4273591,-36.3917725&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The day lot faces the slopes and the arcade."
+      },
+      "outline": [
+        [
+          148.4274056,
+          -36.3930615
+        ],
+        [
+          148.4270013,
+          -36.3930919
+        ],
+        [
+          148.4269973,
+          -36.3926561
+        ],
+        [
+          148.4269958,
+          -36.3924875
+        ],
+        [
+          148.426991,
+          -36.3919646
+        ],
+        [
+          148.426988,
+          -36.3916317
+        ],
+        [
+          148.4273162,
+          -36.3913149
+        ],
+        [
+          148.4273599,
+          -36.3912827
+        ],
+        [
+          148.4276649,
+          -36.3910581
+        ],
+        [
+          148.4277366,
+          -36.3910052
+        ],
+        [
+          148.4282468,
+          -36.3908124
+        ],
+        [
+          148.4284328,
+          -36.3907421
+        ],
+        [
+          148.4286257,
+          -36.3906692
+        ],
+        [
+          148.428758,
+          -36.3906192
+        ],
+        [
+          148.4288177,
+          -36.390601
+        ],
+        [
+          148.4290227,
+          -36.3905383
+        ],
+        [
+          148.4291916,
+          -36.3904866
+        ],
+        [
+          148.4293009,
+          -36.3904532
+        ],
+        [
+          148.4294315,
+          -36.3905154
+        ],
+        [
+          148.4294649,
+          -36.3905462
+        ],
+        [
+          148.4294082,
+          -36.3905848
+        ],
+        [
+          148.4293529,
+          -36.3906224
+        ],
+        [
+          148.4292242,
+          -36.3907099
+        ],
+        [
+          148.4291765,
+          -36.3907423
+        ],
+        [
+          148.4290687,
+          -36.390819
+        ],
+        [
+          148.4289074,
+          -36.3909338
+        ],
+        [
+          148.4287981,
+          -36.3910116
+        ],
+        [
+          148.4287645,
+          -36.3910355
+        ],
+        [
+          148.4286106,
+          -36.391145
+        ],
+        [
+          148.4284638,
+          -36.3912496
+        ],
+        [
+          148.4283163,
+          -36.3913545
+        ],
+        [
+          148.428158,
+          -36.3914672
+        ],
+        [
+          148.428078,
+          -36.3915241
+        ],
+        [
+          148.4280094,
+          -36.3915729
+        ],
+        [
+          148.4278565,
+          -36.3916817
+        ],
+        [
+          148.4277024,
+          -36.3917914
+        ],
+        [
+          148.4276212,
+          -36.3918491
+        ],
+        [
+          148.4275317,
+          -36.3919113
+        ],
+        [
+          148.427497,
+          -36.3919354
+        ],
+        [
+          148.4274299,
+          -36.3920086
+        ],
+        [
+          148.4273923,
+          -36.3920775
+        ],
+        [
+          148.4273585,
+          -36.3922031
+        ],
+        [
+          148.4273463,
+          -36.392311
+        ],
+        [
+          148.4273485,
+          -36.3924294
+        ],
+        [
+          148.4273506,
+          -36.3925418
+        ],
+        [
+          148.4273693,
+          -36.3927773
+        ],
+        [
+          148.4274056,
+          -36.3930615
+        ]
+      ],
+      "sector": "Smiggin Holes"
+    },
+    {
+      "name": "Smiggins Hotel",
+      "kind": "Lodging",
+      "osm": "way/257406651",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.4263947,
+        -36.3926938
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.4263947,-36.3926938&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Rentals and Smiggs Diggs are in the arcade below the hotel. The burger bar is on the deck."
+      },
+      "sector": "Smiggin Holes",
+      "services": [
+        "Smiggins rentals"
+      ],
+      "tenantSheets": {
+        "Smiggins rentals": "large-1",
+        "Smiggs Diggs": "large-2",
+        "Smiggins Hotel Burger Bar": "large-2",
+        "Smiggins Hotel Bistro": "large-2"
+      },
+      "food": [
+        "Smiggs Diggs",
+        "Smiggins Hotel Burger Bar",
+        "Smiggins Hotel Bistro"
+      ]
+    },
+    {
+      "name": "Blue Cow Skitube terminal",
+      "kind": "Access",
+      "osm": "way/231158651",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.3930543,
+        -36.386087
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3930543,-36.386087&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Subarista is downstairs. The bistro and other dining venues are upstairs."
+      },
+      "sector": "Blue Cow",
+      "food": [
+        "Blue Cow Bistro",
+        "Subarista Café",
+        "Holy Cow Café",
+        "Stamping Ground Café",
+        "Top Spot Bar",
+        "The BBQ"
+      ],
+      "tenantSheets": {
+        "Blue Cow Bistro": "large-2",
+        "Subarista Café": "large-2",
+        "Holy Cow Café": "large-2",
+        "Stamping Ground Café": "large-2",
+        "Top Spot Bar": "large-2",
+        "The BBQ": "large-2"
+      }
+    },
+    {
+      "name": "Guthega day parking",
+      "kind": "Parking",
+      "osm": "way/231658508",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.375332,
+        -36.3775246
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.375332,-36.3775246&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The day row follows the bend above the mountain centre."
+      },
+      "outline": [
+        [
+          148.3750501,
+          -36.3777645
+        ],
+        [
+          148.3751703,
+          -36.3776621
+        ],
+        [
+          148.3753038,
+          -36.3775809
+        ],
+        [
+          148.3754706,
+          -36.3775096
+        ],
+        [
+          148.3755744,
+          -36.377487
+        ],
+        [
+          148.3757696,
+          -36.377468
+        ],
+        [
+          148.3759408,
+          -36.3774691
+        ],
+        [
+          148.3761925,
+          -36.3774955
+        ],
+        [
+          148.3762206,
+          -36.3774503
+        ],
+        [
+          148.3760962,
+          -36.377362
+        ],
+        [
+          148.3759995,
+          -36.3773093
+        ],
+        [
+          148.3759184,
+          -36.3772862
+        ],
+        [
+          148.3758254,
+          -36.3772847
+        ],
+        [
+          148.3757138,
+          -36.3772917
+        ],
+        [
+          148.375604,
+          -36.3773168
+        ],
+        [
+          148.3754537,
+          -36.3773866
+        ],
+        [
+          148.3753052,
+          -36.3774705
+        ],
+        [
+          148.3751705,
+          -36.3775654
+        ],
+        [
+          148.3750526,
+          -36.3776658
+        ],
+        [
+          148.3749908,
+          -36.3777301
+        ],
+        [
+          148.3750501,
+          -36.3777645
+        ]
+      ],
+      "sector": "Guthega"
+    },
+    {
+      "name": "Guthega Mountain Centre",
+      "kind": "Lodges",
+      "osm": "way/231659357",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.3752946,
+        -36.3778447
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3752946,-36.3778447&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The café and day facilities share the building below the day parking row."
+      },
+      "sector": "Guthega",
+      "food": [
+        "Basecamp Café"
+      ],
+      "tenantSheets": {
+        "Basecamp Café": "large-2"
+      }
+    },
+    {
+      "name": "Guthega Inn",
+      "kind": "Lodging",
+      "osm": "way/250080082",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.3730019,
+        -36.3822074
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3730019,-36.3822074&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The inn and restaurant share the building on Mount Tate Road."
+      },
+      "sector": "Guthega",
+      "food": [
+        "Guthega Inn Restaurants & Bar"
+      ],
+      "tenantSheets": {
+        "Guthega Inn Restaurants & Bar": "large-2"
+      }
+    },
+    {
+      "name": "Pretty Valley Kiosk",
+      "kind": "Dining",
+      "osm": "node/1694592826",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.4067384,
+        -36.3982936
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.4067384,-36.3982936&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The kiosk is beside the slope at the edge of the trees."
+      },
+      "sector": "Pretty Valley"
+    }
+  ]
+}

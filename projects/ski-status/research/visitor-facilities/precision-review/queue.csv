@@ -1,0 +1,17 @@
+group,area,currentName,currentFeature,result,basis,nextCheck
+1,sun-peaks-resort,The Magic Cattle Guard Diner,node/12963720634,site,unit,Check the storefront on a newer orthophoto or a unit plan.
+1,sun-peaks-resort,Ohana Deli Market & Meals To-Go,node/12963720631,site,unit,Check the storefront on a newer orthophoto or a unit plan.
+1,niseko-united,Moxy Niseko Village,node/14493597901,site,site,Check the roof and arrival drive on post-opening imagery.
+1,homewood-mountain-resort,Quail Village (South Base),node/2635421032,site,site,Check an updated South Base plan before identifying a new facility.
+1,the-remarkables,Ice Bar,node/11118425345,site,site,Check the winter setup against a dated on-snow photo or a resort waypoint.
+1,lutsen-mountains,Eagle Ridge Resort,way/1489234718,site,site,Confirm the arrival point for each lodging block on a current guest plan.
+2,boyne-mountain,Victor Warming House,way/1444531437,site,site,Look for a leaf-off survey or a geolocated winter photo between the runs.
+2,hakuba-iwatake,CHAVATY,way/1208245393,site,site,Check the finished terrace in newer Nagano imagery.
+2,hafjell,Skavlen,node/5661486702,site,topographic,Check the roof and access terrace in newer photography.
+2,ruka-ski-resort,BASE Eat & Heat,way/1332885067,site,topographic,Verify the terrace and roof extent when the orthophoto updates.
+2,bear-valley-adventure-company,Bjornloppet Hut,way/1104527509,site,mapped,Confirm the small roof with a club waypoint or winter survey.
+2,bjorkliden,Ski-pass centre by Rakkasliften,primary,site,lift,Confirm the building used for pass pickup at the lower end of Rakkasliften.
+2,black-jack-cross-country-ski-club,Johan's Cabin,node/3117489092,site,site,Obtain a cabin waypoint from the club or a leaf-off view of the clearing.
+2,leukerbad-torrent-ski-resort-gemmi-resort,Parking Torrent-Bahnen,way/1094305737,site,site,Locate a signed ramp on an operator access plan or a verified entrance waypoint.
+2,nelson-nordic-ski-club,Euphrates A-Frame,node/8410394824,site,site,Check a club GPS waypoint or leaf-off image before relocating the shelter.
+2,nelson-nordic-ski-club,Clearwater A-Frame,node/8410394825,site,site,Check a club GPS waypoint or leaf-off image before relocating the shelter.

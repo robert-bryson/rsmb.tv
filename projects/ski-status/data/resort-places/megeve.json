@@ -1,0 +1,163 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "megeve-0-p1": "https://forfait.megeve.com/hiver/wp-content/uploads/sites/7/2026/12/Plan-pistes-doc-Megeve-BD-26-27_compressed.pdf#page=1"
+  },
+  "sourceLabels": {
+    "megeve-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Chalet Lupo",
+      "kind": "Dining",
+      "osm": "way/68163243",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6218678,
+        45.8147484
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46727&TILECOL=67946&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French building layer and chalet listing agree with the outlined corner within a metre."
+      }
+    },
+    {
+      "name": "Chalet Sauvage",
+      "kind": "Dining",
+      "osm": "node/13285172678",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6558771,
+        45.8573658
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46705&TILECOL=67959&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Chez Marie",
+      "kind": "Dining",
+      "osm": "node/6324812818",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6628157,
+        45.848054
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46709&TILECOL=67961&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Coucou café",
+      "kind": "Dining",
+      "osm": "node/13031654716",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6518445,
+        45.8201991
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46724&TILECOL=67957&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "L'Alpage",
+      "kind": "Dining",
+      "osm": "node/3034992739",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6873191,
+        45.8644946
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46701&TILECOL=67970&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The national address point for 1690 Route des Communailles leads to the chalet north of the road. Its roof matches the cadastral plan.",
+        "source": "https://lalpage-restaurant-saint-gervais-les-bains.eatbu.com/?lang=fr",
+        "previous": [
+          6.6874223,
+          45.8643599
+        ]
+      }
+    },
+    {
+      "name": "L'Alpette",
+      "kind": "Dining",
+      "osm": "way/228829387",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6170335,
+        45.8237187
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46722&TILECOL=67945&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Sous les Freddy's",
+      "kind": "Dining",
+      "osm": "node/12570689473",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6713237,
+        45.8569058
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46705&TILECOL=67964&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The chalet outline and imagery agree along the southeast wall."
+      }
+    },
+    {
+      "name": "Super Megeve",
+      "kind": "Dining",
+      "osm": "node/4292151790",
+      "sheet": "megeve-0-p1",
+      "point": [
+        6.6134017,
+        45.8325671
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46718&TILECOL=67943&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

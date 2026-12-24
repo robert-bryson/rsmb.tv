@@ -1,0 +1,116 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "st-anton-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+  },
+  "sourceLabels": {
+    "st-anton-am-arlberg-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Kapall Restaurant",
+      "kind": "Dining",
+      "osm": "way/181123121",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.2497778,
+        47.14803
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46022/69267.jpeg"
+      }
+    },
+    {
+      "name": "Rendl Restaurant",
+      "kind": "Dining",
+      "osm": "node/1684100760",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.2682213,
+        47.10481
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46045/69274.jpeg"
+      }
+    },
+    {
+      "name": "Rendlbeach",
+      "kind": "Dining",
+      "osm": "node/5309567005",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.2676925,
+        47.1045812
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46045/69274.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant pin sits on the separate terrace building by the station."
+      }
+    },
+    {
+      "name": "Valluga View",
+      "kind": "Dining",
+      "osm": "node/5318918359",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.2132933,
+        47.1546631
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46018/69254.jpeg"
+      }
+    },
+    {
+      "name": "Verwallstube",
+      "kind": "Dining",
+      "osm": "node/1918372749",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.2306932,
+        47.1302927
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46031/69260.jpeg"
+      }
+    },
+    {
+      "name": "Ulmer Hütte",
+      "kind": "Shelters",
+      "osm": "way/210661236",
+      "sheet": "st-anton-am-arlberg-0-p2",
+      "point": [
+        10.209212,
+        47.1470622
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46022/69253.jpeg"
+      }
+    }
+  ]
+}

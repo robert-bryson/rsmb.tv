@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FEED_SITE, loadFeedPosts, postUrl } from './feedMetadata.js';
+import { FEED_SITE, loadFeedPosts, postId, postUrl } from './feedMetadata.js';
 import { filterPublishedPosts, sortByDateDescending } from './siteMetadata.js';
 
-/** Publish summaries, with canonical URLs as stable item identities. */
+/** Keep stable item IDs separate from canonical links. */
 export function buildJsonFeed(posts) {
     return {
         version: 'https://jsonfeed.org/version/1.1',
@@ -17,7 +17,7 @@ export function buildJsonFeed(posts) {
         icon: `${FEED_SITE.url}/icon-512.png`,
         favicon: `${FEED_SITE.url}/icon-192.png`,
         items: sortByDateDescending(filterPublishedPosts(posts)).map(post => ({
-            id: postUrl(post),
+            id: postId(post),
             url: postUrl(post),
             title: post.title,
             content_text: post.description,

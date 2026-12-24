@@ -1,0 +1,176 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "0": "https://api.nordic-pulse.com/static/uploads/2026-10-26T13-22-34-285_Overview_-_digital.png"
+  },
+  "places": [
+    {
+      "name": "Apex Day Lodge",
+      "kind": "Lodges",
+      "osm": "node/8410373909",
+      "sheet": "0",
+      "point": [
+        -117.21138,
+        49.4091087
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.21138,49.4091087&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The club places its day lodge at the back of the Apex parking area. The roof is visible through the trees.",
+        "source": "https://nelsonnordicski.ca/trails-facilities"
+      }
+    },
+    {
+      "name": "Euphrates A-Frame",
+      "kind": "Shelters",
+      "osm": "node/8410394824",
+      "sheet": "0",
+      "point": [
+        -117.2222788,
+        49.3879582
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.222192,49.3880241&level=18",
+        "observation": "Moved 9.7 m southwest to a steep A-frame roof visible beneath the trees in LidarBC. It is about 12 m from Euphrates trail. The club map’s line points to the trail turnaround.",
+        "support": "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf",
+        "method": "lidar"
+      }
+    },
+    {
+      "name": "Clearwater A-Frame",
+      "kind": "Shelters",
+      "osm": "node/8410394825",
+      "sheet": "0",
+      "point": [
+        -117.1706533,
+        49.3853188
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.170703,49.3854118&level=18",
+        "observation": "Moved 10.9 m southeast to a steep A-frame beside Clearwater trail. A skier’s independent 2016 hut waypoint falls within 5 m of the roof in the 2018 survey.",
+        "support": "https://sonnybou.ca/ssbou2016/nelsonnordicskiclub.html",
+        "method": "lidar"
+      }
+    },
+    {
+      "name": "Apex parking",
+      "kind": "Parking",
+      "osm": "way/905644000",
+      "sheet": "0",
+      "outline": [
+        [
+          -117.211338,
+          49.4096375
+        ],
+        [
+          -117.210654,
+          49.4092379
+        ],
+        [
+          -117.210705,
+          49.4091663
+        ],
+        [
+          -117.2109437,
+          49.4092082
+        ],
+        [
+          -117.2113085,
+          49.4094403
+        ],
+        [
+          -117.2113648,
+          49.4095485
+        ],
+        [
+          -117.211338,
+          49.4096375
+        ]
+      ],
+      "point": [
+        -117.2110914,
+        49.4094019
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.2110914,49.4094019&level=17"
+      }
+    },
+    {
+      "name": "Busk Camp parking",
+      "kind": "Parking",
+      "osm": "way/905644001",
+      "sheet": "0",
+      "outline": [
+        [
+          -117.2043072,
+          49.4046841
+        ],
+        [
+          -117.2041805,
+          49.405154
+        ],
+        [
+          -117.2037218,
+          49.4051836
+        ],
+        [
+          -117.2036682,
+          49.4047264
+        ],
+        [
+          -117.2037728,
+          49.4047526
+        ],
+        [
+          -117.2038693,
+          49.404756
+        ],
+        [
+          -117.2039257,
+          49.4047403
+        ],
+        [
+          -117.2039241,
+          49.4046886
+        ],
+        [
+          -117.204197,
+          49.4046854
+        ],
+        [
+          -117.2043072,
+          49.4046841
+        ]
+      ],
+      "point": [
+        -117.2039662,
+        49.4049338
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.2039662,49.4049338&level=17"
+      }
+    }
+  ]
+}

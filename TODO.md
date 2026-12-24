@@ -17,7 +17,7 @@ Hosted checks require a deployed build. Device checks require the named physical
 | --- | --- | --- |
 | Next local validation | [Automated checks](#automated-checks) | Local test environment |
 | Before the next hosted release | [Release checks](#next-release-checks) and [Pins hosting](#hosted-release) | Deployed origin and analytics account |
-| Before the ski-status release | [Ski-status release checks](projects/ski-status/TODO.md#release-checks) | Asset mirror, hosted preview, and AWS roles |
+| Before the ski-status release | [Ski-status release plan](projects/ski-status/TODO.md#release-checks) | Catalog discovery, phone test, branch checks, hosted preview and feed verification |
 | Before closing device checks | [Physical devices](#physical-devices) | Named hardware or assistive technology |
 | Before publishing a story | [Content publication](#content-publication) and [source checks](#published-story-checks) | Owner confirmation and source files |
 | Before historical signal publication | [Temperature publication](#historical-signal-publication) | Approved data and methodology |

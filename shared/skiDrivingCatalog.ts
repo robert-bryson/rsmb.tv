@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { readSkiRoadApproaches } from './skiRoadApproaches.ts';
-import { drivingDirection, drivingLine, drivingPoint, drivingDistanceMeters, normalizeDrivingRoad,
+import { cameraListOrigins, drivingDirection, drivingLine, drivingPoint, drivingDistanceMeters, normalizeDrivingRoad,
     type DrivingDirection, type DrivingPoint, type DrivingProvider, type DrivingSegment } from './skiDriving.ts';
 import { httpsUrl, skiId } from '../src/features/ski-status/schemas.ts';
 
@@ -57,6 +57,28 @@ export const drivingProviderSources: Record<DrivingProvider, string> = {
     udot: 'https://cottonwoodcanyons.udot.utah.gov/road-information/',
     tripcheck: 'https://tripcheck.com/',
     caltrans: 'https://quickmap.dot.ca.gov/',
+    cotrip: 'https://www.cotrip.org/',
+    itd: cameraListOrigins.itd + '/', nvroads: cameraListOrigins.nvroads + '/',
+    alberta511: cameraListOrigins.alberta511 + '/', az511: cameraListOrigins.az511 + '/',
+    newengland511: cameraListOrigins.newengland511 + '/',
+    ontario511: cameraListOrigins.ontario511 + '/', '511wi': cameraListOrigins['511wi'] + '/', '511pa': cameraListOrigins['511pa'] + '/',
+    '511ny': 'https://511ny.org/', '511mn': 'https://511mn.org/', alaska: 'https://roadweather.alaska.gov/',
+    wydot: 'https://www.wyoroad.info/', manitoba511: cameraListOrigins.manitoba511 + '/',
+    trafficScotland: 'https://www.traffic.gov.scot/traffic-cameras', snowgate: 'https://www.snowgatecameras.co.uk/',
+    tirol: 'https://verkehrsinformation.tirol.gv.at/web/html/wc.html',
+    nddot: 'https://travel.dot.nd.gov/', goky: 'https://goky.ky.gov/',
+    in511: 'https://511in.org/', kandrive: 'https://www.kandrive.gov/',
+    ak511: cameraListOrigins.ak511 + '/', pei511: cameraListOrigins.pei511 + '/',
+    yukon511: cameraListOrigins.yukon511 + '/', mass511: 'https://mass511.com/', ia511: 'https://www.511ia.org/',
+    ne511: 'https://www.511.nebraska.gov/', vdot: 'https://511.vdot.virginia.gov/',
+    ctroads: cameraListOrigins.ctroads + '/cctv', nb511: cameraListOrigins.nb511 + '/',
+    ns511: cameraListOrigins.ns511 + '/', nl511: cameraListOrigins.nl511 + '/', sk511: cameraListOrigins.sk511 + '/',
+    sd511: 'https://www.sd511.org/', drivenc: cameraListOrigins.drivenc + '/',
+    nmroads: 'https://nmroads.com/',
+    mobilitat: 'https://www.mobilitat.ad/totes-les-cameres',
+    fintraffic: 'https://liikennetilanne.fintraffic.fi/kartta/?lang=en',
+    midrive: 'https://mdotjboss.state.mi.us/MiDrive/map',
+    mdt: 'https://app.mdt.mt.gov/atms/public/cameras',
 };
 
 export const drivingPassReports: Readonly<Partial<Record<string, { provider: DrivingProvider; reportId: string }>>> = {

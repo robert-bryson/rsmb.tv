@@ -1,5 +1,23 @@
 [
   {
+    "id": "aiguille-croche",
+    "name": "Aiguille Croche",
+    "coordinates": [
+      6.659205,
+      45.800544
+    ],
+    "elevationFt": 8159,
+    "elevationSource": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf",
+    "locationSource": "https://data.geopf.fr/geocodage/search?q=Aiguille+Croche&index=poi&lon=6.659205&lat=45.800544",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "domaine-skiable-des-contamines",
+        "source": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf"
+      }
+    ]
+  },
+  {
     "id": "alberta-peak",
     "name": "Alberta Peak",
     "coordinates": [
@@ -69,6 +87,22 @@
     ]
   },
   {
+    "id": "blackwall-peak-bc",
+    "name": "Blackwall Peak",
+    "coordinates": [
+      -120.768333,
+      49.097778
+    ],
+    "locationSource": "https://apps.gov.bc.ca/pub/bcgnws/names/5707.html",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "manning-park-xc",
+        "source": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf"
+      }
+    ]
+  },
+  {
     "id": "ca-qc-mont-alfred-desrochers",
     "name": "Mont Alfred-DesRochers",
     "coordinates": [
@@ -102,6 +136,240 @@
     ]
   },
   {
+    "id": "ch-gr-aela-maloja",
+    "name": "L’Äla (Aela)",
+    "coordinates": [
+      9.7085762,
+      46.3942871
+    ],
+    "elevationFt": 7083,
+    "elevationSource": "https://www.bregaglia.ch/images/Skigebiet_Aela_Maloja_Casaccia.jpg",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Aela&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "maloja",
+        "source": "https://www.bregaglia.ch/images/Skigebiet_Aela_Maloja_Casaccia.jpg"
+      }
+    ]
+  },
+  {
+    "id": "ch-gr-piz-corvatsch",
+    "name": "Piz Corvatsch",
+    "coordinates": [
+      9.8161116,
+      46.4083443
+    ],
+    "elevationFt": 11322,
+    "elevationSource": "https://www.corvatsch-diavolezza.ch/fileadmin/user_upload/corvatsch_diavolezza_lagalb/dokumente/snowsafari_engadin.pdf#page=1",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Piz+Corvatsch&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "corvatsch",
+        "source": "https://www.corvatsch-diavolezza.ch/fileadmin/user_upload/corvatsch_diavolezza_lagalb/dokumente/snowsafari_engadin.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "id": "ch-gr-sass-queder",
+    "name": "Sass Queder",
+    "coordinates": [
+      9.9726353,
+      46.410717
+    ],
+    "elevationFt": 10059,
+    "elevationSource": "https://www.corvatsch-diavolezza.ch/fileadmin/user_upload/corvatsch_diavolezza_lagalb/dokumente/tour-operators_ita.pdf#page=6",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Sass+Queder&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "diavolezza-lagalb",
+        "source": "https://www.corvatsch-diavolezza.ch/fileadmin/user_upload/corvatsch_diavolezza_lagalb/dokumente/tour-operators_ita.pdf#page=6"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-bella-lui",
+    "name": "Bella Lui",
+    "coordinates": [
+      7.4883332,
+      46.3492775
+    ],
+    "elevationFt": 8343,
+    "elevationSource": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Bella+Lui&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "crans-montana",
+        "source": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-jegihorn-saas-grund",
+    "name": "Jegihorn",
+    "coordinates": [
+      7.970324,
+      46.1514893
+    ],
+    "elevationFt": 10518,
+    "elevationSource": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Jegihorn&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "bergbahnen-hohsaas",
+        "source": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-mont-bonvin",
+    "name": "Mont Bonvin",
+    "coordinates": [
+      7.5077348,
+      46.364666
+    ],
+    "elevationFt": 9826,
+    "elevationSource": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Mont+Bonvin&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "crans-montana",
+        "source": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-petit-mont-bonvin",
+    "name": "Petit Mont Bonvin",
+    "coordinates": [
+      7.5262337,
+      46.3501244
+    ],
+    "elevationFt": 7913,
+    "elevationSource": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Petit+Mont+Bonvin&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "crans-montana",
+        "source": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-six-blanc-bruson",
+    "name": "Six Blanc",
+    "coordinates": [
+      7.1852007,
+      46.0374451
+    ],
+    "elevationFt": 8022,
+    "elevationSource": "https://verbier4vallees.ch/V4V-Website/Documents/Cartes/plan_pistes.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Six+Blanc&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "bruson",
+        "source": "https://verbier4vallees.ch/V4V-Website/Documents/Cartes/plan_pistes.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ch-vs-weissmies",
+    "name": "Weissmies",
+    "coordinates": [
+      8.0119801,
+      46.1276817
+    ],
+    "elevationFt": 13179,
+    "elevationSource": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf",
+    "locationSource": "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Weissmies&type=locations&origins=gazetteer&sr=2056&limit=6",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "bergbahnen-hohsaas",
+        "source": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cima-paganella",
+    "name": "Cima Paganella",
+    "coordinates": [
+      11.0374405,
+      46.1432672
+    ],
+    "elevationFt": 6972,
+    "elevationSource": "https://www.paganella.net/files/getbyid/3061",
+    "locationSource": "https://www.openstreetmap.org/node/26863482",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "paganella-ski",
+        "source": "https://www.paganella.net/files/getbyid/3061"
+      }
+    ]
+  },
+  {
+    "id": "cima-presanella",
+    "name": "Cima Presanella",
+    "coordinates": [
+      10.6641189,
+      46.2199321
+    ],
+    "locationSource": "https://www.openstreetmap.org/node/26862710",
+    "checkedOn": "2026-12-14",
+    "elevationFt": 11667,
+    "elevationSource": "https://www.pontedilegnotonale.com/media/bc0g20e1/skimap_26_27_eng_v2_web.pdf",
+    "trailMaps": [
+      {
+        "areaId": "pontedilegno-tonale",
+        "source": "https://www.pontedilegnotonale.com/media/bc0g20e1/skimap_26_27_eng_v2_web.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cimon-della-pala",
+    "name": "Cimon della Pala",
+    "coordinates": [
+      11.8239713,
+      46.2849069
+    ],
+    "locationSource": "https://www.openstreetmap.org/node/722739688",
+    "checkedOn": "2026-12-14",
+    "elevationFt": 10446,
+    "elevationSource": "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf",
+    "trailMaps": [
+      {
+        "areaId": "san-martino-rolle-pass",
+        "source": "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "corno-bianco-weisshorn",
+    "name": "Corno Bianco / Weißhorn",
+    "coordinates": [
+      11.4437455,
+      46.354387
+    ],
+    "locationSource": "https://www.openstreetmap.org/node/1424202627",
+    "checkedOn": "2026-12-14",
+    "elevationFt": 7602,
+    "elevationSource": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf",
+    "trailMaps": [
+      {
+        "areaId": "val-di-fiemme-obereggen",
+        "source": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf"
+      }
+    ]
+  },
+  {
     "id": "de-moisy-peak",
     "name": "De Moisy Peak",
     "coordinates": [
@@ -115,6 +383,42 @@
       {
         "areaId": "snowbasin-resort",
         "source": "https://www.snowbasin.com/getmedia/969afd05-b39b-4ecd-b123-6c0669d41d77/Winter-Trail-Map-2025-26-(22-5in-x-12in)-for-Ikon-reduced.pdf"
+      }
+    ]
+  },
+  {
+    "id": "doss-del-sabion",
+    "name": "Doss del Sabion",
+    "coordinates": [
+      10.806582,
+      46.1674851
+    ],
+    "elevationFt": 6890,
+    "elevationSource": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf",
+    "locationSource": "https://www.openstreetmap.org/node/206124143",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "pinzolo",
+        "source": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+      }
+    ]
+  },
+  {
+    "id": "gitschberg-monte-cuzzo",
+    "name": "Gitschberg / Monte Cuzzo",
+    "coordinates": [
+      11.686882,
+      46.8595389
+    ],
+    "locationSource": "https://www.openstreetmap.org/node/301549910",
+    "checkedOn": "2026-12-14",
+    "elevationFt": 8241,
+    "elevationSource": "https://www.dolomitisuperski.com/dam/jcr%3Ac7cda9cb-8d46-4a75-8206-d19bbe5a4529/10_Gitschberg_Jochtal_Brixen_DSS_Karte_fuer_web_2025-2026.pdf",
+    "trailMaps": [
+      {
+        "areaId": "rio-pusteria-bressanone",
+        "source": "https://www.dolomitisuperski.com/dam/jcr%3Ac7cda9cb-8d46-4a75-8206-d19bbe5a4529/10_Gitschberg_Jochtal_Brixen_DSS_Karte_fuer_web_2025-2026.pdf"
       }
     ]
   },
@@ -151,6 +455,42 @@
         "areaId": "red-lodge-mountain",
         "source": "https://www.redlodgemountain.com/wp-content/uploads/RLM-2025-26-Map.pdf",
         "forecast": true
+      }
+    ]
+  },
+  {
+    "id": "grover-hill-me",
+    "name": "Grover Hill",
+    "coordinates": [
+      -70.7703968,
+      44.371846
+    ],
+    "elevationFt": 1214,
+    "elevationSource": "https://epqs.nationalmap.gov/v1/json?x=-70.7703968&y=44.371846&units=Feet&wkid=4326&includeDate=true",
+    "locationSource": "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/581044",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "bethel-village-trails",
+        "source": "https://woodsandtrails.org/wp-content/uploads/2024/12/2024-25-Ski-Trails.pdf"
+      }
+    ]
+  },
+  {
+    "id": "hogevard-norefjell",
+    "name": "Høgevard",
+    "coordinates": [
+      9.46728,
+      60.29741
+    ],
+    "elevationFt": 4787,
+    "elevationSource": "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg",
+    "locationSource": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=H%C3%B8gevarde",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "norefjell-ski-resort",
+        "source": "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg"
       }
     ]
   },
@@ -309,6 +649,42 @@
     ]
   },
   {
+    "id": "langedalsegga-strandafjellet",
+    "name": "Langedalsegga",
+    "coordinates": [
+      6.81107,
+      62.27983
+    ],
+    "elevationFt": 3225,
+    "elevationSource": "https://www.strandafjellet.no/sites/cb_strandafjellet/files/Strandafjellet_piste_1.5.2_web1920px.jpg",
+    "locationSource": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Langedalsegga",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "stranda-ski-resort",
+        "source": "https://www.strandafjellet.no/sites/cb_strandafjellet/files/Strandafjellet_piste_1.5.2_web1920px.jpg"
+      }
+    ]
+  },
+  {
+    "id": "le-brevent",
+    "name": "Le Brévent",
+    "coordinates": [
+      6.837519,
+      45.933848
+    ],
+    "elevationFt": 8284,
+    "elevationSource": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/53/43/43395893/Plan_Hiver_BVT-FLG-27.pdf",
+    "locationSource": "https://data.geopf.fr/geocodage/search?q=Le+Br%C3%A9vent&index=poi&lon=6.837519&lat=45.933848",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "brevent-flegere",
+        "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/53/43/43395893/Plan_Hiver_BVT-FLG-27.pdf"
+      }
+    ]
+  },
+  {
     "id": "lone-mountain-big-sky",
     "name": "Lone Mountain",
     "coordinates": [
@@ -362,6 +738,42 @@
     ]
   },
   {
+    "id": "marker-hill-co",
+    "name": "Marker Hill",
+    "coordinates": [
+      -105.7691311,
+      39.9801003
+    ],
+    "elevationFt": 9081,
+    "elevationSource": "https://epqs.nationalmap.gov/v1/json?x=-105.7691311&y=39.9801003&units=Feet&wkid=4326&includeDate=true",
+    "locationSource": "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/180970",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "devils-thumb-ranch",
+        "source": "https://www.devilsthumbranch.com/wp-content/uploads/2025/10/DTR-WinterTrailMap-2024-25.pdf"
+      }
+    ]
+  },
+  {
+    "id": "matterhorn-cervino",
+    "name": "Matterhorn / Monte Cervino",
+    "coordinates": [
+      7.6586024,
+      45.9764263
+    ],
+    "elevationFt": 14692,
+    "elevationSource": "https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf",
+    "locationSource": "https://www.openstreetmap.org/node/26863664",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "cervino-ski-paradise",
+        "source": "https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf"
+      }
+    ]
+  },
+  {
     "id": "mont-brome-qc",
     "name": "Mont Brome",
     "coordinates": [
@@ -374,6 +786,64 @@
       {
         "areaId": "bromont-montagne-dexperiences",
         "source": "https://www.bromontmontagne.com/wp-content/uploads/2026/01/Carte_Ski_Web_10x6-2026-VF.pdf"
+      }
+    ]
+  },
+  {
+    "id": "monte-spinale",
+    "name": "Monte Spinale",
+    "coordinates": [
+      10.847831,
+      46.2227384
+    ],
+    "elevationFt": 6900,
+    "elevationSource": "https://www.campigliodolomiti.it/eventi/locandine/Bulletin-Campiglio_2025_per-sito.pdf#page=4",
+    "locationSource": "https://www.openstreetmap.org/node/323258540",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "madonna-di-campiglio",
+        "source": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+      }
+    ]
+  },
+  {
+    "id": "monte-vigo",
+    "name": "Monte Vigo",
+    "coordinates": [
+      10.8273595,
+      46.2753183
+    ],
+    "elevationFt": 7149,
+    "elevationSource": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf",
+    "locationSource": "https://www.openstreetmap.org/node/648548891",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "folgarida-marilleva",
+        "source": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+      },
+      {
+        "areaId": "madonna-di-campiglio",
+        "source": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+      }
+    ]
+  },
+  {
+    "id": "monte-vioz",
+    "name": "Monte Vioz",
+    "coordinates": [
+      10.6329753,
+      46.4015457
+    ],
+    "elevationFt": 11959,
+    "elevationSource": "https://www.sat.tn.it/wp-content/uploads/2020/08/2012_2_rifugi_sat.pdf#page=73",
+    "locationSource": "https://www.openstreetmap.org/node/898165602",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "pejo-3000",
+        "source": "https://www.skipejo.it/wp-content/uploads/2018/11/PF-plastigrafia-impianti-2018.pdf"
       }
     ]
   },
@@ -498,6 +968,24 @@
     ]
   },
   {
+    "id": "mount-iwaki",
+    "name": "Mount Iwaki",
+    "coordinates": [
+      140.30305555555557,
+      40.655833333333334
+    ],
+    "elevationFt": 5331,
+    "elevationSource": "https://cyberjapandata.gsi.go.jp/3d/mountain/mountain.html",
+    "locationSource": "https://cyberjapandata.gsi.go.jp/3d/mountain/mountain.html",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "aomori-spring-ski-resort",
+        "source": "https://d3tm25asqtyj7x.cloudfront.net/documents/2606%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97%E4%B8%80%E9%83%A8%E4%BF%AE%E6%AD%A3ENG.pdf"
+      }
+    ]
+  },
+  {
     "id": "mount-judah",
     "name": "Mount Judah",
     "coordinates": [
@@ -584,6 +1072,24 @@
     ]
   },
   {
+    "id": "mount-tanigawa-okinomimi",
+    "name": "Mount Tanigawa / Oki-no-mimi",
+    "coordinates": [
+      138.92999999999998,
+      36.83722222222222
+    ],
+    "elevationFt": 6486,
+    "elevationSource": "https://cyberjapandata.gsi.go.jp/3d/mountain/mountain.html",
+    "locationSource": "https://cyberjapandata.gsi.go.jp/3d/mountain/mountain.html",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "mt-t",
+        "source": "https://tanigawadake-joch.com/cms/wp-content/themes/joch/common/images/home_map.png"
+      }
+    ]
+  },
+  {
     "id": "mount-tod",
     "name": "Mount Tod",
     "coordinates": [
@@ -655,6 +1161,42 @@
     ]
   },
   {
+    "id": "piramide-vincent",
+    "name": "Piramide Vincent",
+    "coordinates": [
+      7.8613073,
+      45.908111
+    ],
+    "elevationFt": 13829,
+    "elevationSource": "https://balteus.lovevda.it/it/banca-dati/7/alpinismo/gressoney-la-trinite/piramide-vincent/2683",
+    "locationSource": "https://www.openstreetmap.org/node/917996634",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "monterosa-ski",
+        "source": "https://www.gressoneymonterosa.it/sites/default/files/field_blocco_redazionale/allegati/9423/paragrafi/52242/Cartella%20stampa.pdf#page=26"
+      }
+    ]
+  },
+  {
+    "id": "pointe-de-la-masse",
+    "name": "Pointe de la Masse",
+    "coordinates": [
+      6.508468,
+      45.297434
+    ],
+    "elevationFt": 9199,
+    "elevationSource": "https://static.lesmenuires.com/files/plan-pistes-menuires-saint-martin-fr-en.pdf",
+    "locationSource": "https://data.geopf.fr/geocodage/search?q=Pointe+de+la+Masse&index=poi&lon=6.508468&lat=45.297434",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "les-menuires",
+        "source": "https://static.lesmenuires.com/files/plan-pistes-menuires-saint-martin-fr-en.pdf"
+      }
+    ]
+  },
+  {
     "id": "rams-head-killington",
     "name": "Rams Head",
     "coordinates": [
@@ -667,6 +1209,44 @@
       {
         "areaId": "killington",
         "source": "https://killington.com/client_media/files/mountain_maps/KillingtonWinterTrailMap2627.pdf"
+      }
+    ]
+  },
+  {
+    "id": "roaldshornet-strandafjellet",
+    "name": "Roaldshornet",
+    "coordinates": [
+      6.83965,
+      62.3116
+    ],
+    "elevationFt": 4035,
+    "elevationSource": "https://www.strandafjellet.no/sites/cb_strandafjellet/files/Strandafjellet_piste_1.5.2_web1920px.jpg",
+    "locationSource": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Roaldshornet",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "stranda-ski-resort",
+        "source": "https://www.strandafjellet.no/sites/cb_strandafjellet/files/Strandafjellet_piste_1.5.2_web1920px.jpg"
+      }
+    ]
+  },
+  {
+    "id": "roc-des-trois-marches",
+    "name": "Roc des Trois Marches",
+    "coordinates": [
+      6.5764,
+      45.341461
+    ],
+    "locationSource": "https://data.geopf.fr/geocodage/search?q=Roc+des+Trois+Marches&index=poi&lon=6.57&lat=45.338",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "saint-martin-de-belleville",
+        "source": "https://static.st-martin-belleville.com/files/plan-pistes-menuires-saint-martin-fr-en.pdf"
+      },
+      {
+        "areaId": "les-menuires",
+        "source": "https://static.lesmenuires.com/files/plan-pistes-menuires-saint-martin-fr-en.pdf"
       }
     ]
   },
@@ -689,6 +1269,28 @@
     ]
   },
   {
+    "id": "sassolungo-langkofel",
+    "name": "Sassolungo / Langkofel",
+    "coordinates": [
+      11.7353107,
+      46.5249417
+    ],
+    "locationSource": "https://www.openstreetmap.org/node/1838701719",
+    "checkedOn": "2026-12-14",
+    "elevationFt": 10436,
+    "elevationSource": "https://www.dolomitisuperski.com/dam/jcr%3Ab8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "trailMaps": [
+      {
+        "areaId": "val-di-fassa-carezza",
+        "source": "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+      },
+      {
+        "areaId": "val-gardena-alpe-di-siusi",
+        "source": "https://www.dolomitisuperski.com/dam/jcr%3Ab8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+      }
+    ]
+  },
+  {
     "id": "scott-peak-alpine",
     "name": "Scott Peak",
     "coordinates": [
@@ -702,6 +1304,24 @@
       {
         "areaId": "palisades-tahoe",
         "source": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/alpine-front-side-trail.pdf?rev=d16a1e2f47a24af8991e4924d5f4f7d2"
+      }
+    ]
+  },
+  {
+    "id": "silver-star-mountain-bc",
+    "name": "Silver Star Mountain",
+    "coordinates": [
+      -119.063611,
+      50.369444
+    ],
+    "elevationFt": 6201,
+    "elevationSource": "https://sovereignlake.com/wp-content/uploads/2018/02/XCountry_Avenza_Map_18-1.pdf",
+    "locationSource": "https://apps.gov.bc.ca/pub/bcgnws/names/20474.html",
+    "checkedOn": "2026-12-14",
+    "trailMaps": [
+      {
+        "areaId": "sovereign-lake-nordic-club",
+        "source": "https://sovereignlake.com/wp-content/uploads/2018/02/XCountry_Avenza_Map_18-1.pdf"
       }
     ]
   },
@@ -848,6 +1468,22 @@
       {
         "areaId": "telluride-ski-resort",
         "source": "https://tellurideskiresort.com/wp-content/uploads/palmyra-23.24.png"
+      }
+    ]
+  },
+  {
+    "id": "us-co-storm-peak",
+    "name": "Storm Peak",
+    "coordinates": [
+      -107.647561,
+      37.859163
+    ],
+    "locationSource": "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/187571",
+    "checkedOn": "2026-12-09",
+    "trailMaps": [
+      {
+        "areaId": "silverton-mountain",
+        "source": "https://silvertonmountain.com/wp-content/uploads/2023/12/silverton-map-scaled.jpg"
       }
     ]
   },
@@ -1066,22 +1702,6 @@
     ]
   },
   {
-    "id": "us-co-storm-peak",
-    "name": "Storm Peak",
-    "coordinates": [
-      -107.647561,
-      37.859163
-    ],
-    "locationSource": "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/187571",
-    "checkedOn": "2026-12-09",
-    "trailMaps": [
-      {
-        "areaId": "silverton-mountain",
-        "source": "https://silvertonmountain.com/wp-content/uploads/2023/12/silverton-map-scaled.jpg"
-      }
-    ]
-  },
-  {
     "id": "us-ut-brian-head",
     "name": "Brian Head",
     "coordinates": [
@@ -1282,25 +1902,6 @@
     ]
   },
   {
-    "id": "whitehorn-mountain-lake-louise",
-    "name": "Whitehorn Mountain",
-    "coordinates": [
-      -116.1414,
-      51.4675
-    ],
-    "elevationFt": 8652,
-    "elevationSource": "https://www.skilouise.com/wp-content/uploads/2023/01/LLSR-2023-TRAIL-MAP-FRONT-SIDE-V2.pdf",
-    "locationSource": "https://www.openstreetmap.org/node/2689320589",
-    "checkedOn": "2026-12-09",
-    "trailMaps": [
-      {
-        "areaId": "lake-louise",
-        "source": "https://www.skilouise.com/wp-content/uploads/2023/01/LLSR-2023-TRAIL-MAP-FRONT-SIDE-V2.pdf",
-        "forecast": true
-      }
-    ]
-  },
-  {
     "id": "whistler-mountain",
     "name": "Whistler Mountain",
     "coordinates": [
@@ -1315,6 +1916,25 @@
       {
         "areaId": "whistler-blackcomb",
         "source": "https://www.whistlerblackcomb.com/-/aemasset/digital-experience-assets-library/destination-resorts/whistler-blackcomb/mountain-operations/winter-2026-2027/20261123_WB_winter-trail_map_001.pdf",
+        "forecast": true
+      }
+    ]
+  },
+  {
+    "id": "whitehorn-mountain-lake-louise",
+    "name": "Whitehorn Mountain",
+    "coordinates": [
+      -116.1414,
+      51.4675
+    ],
+    "elevationFt": 8652,
+    "elevationSource": "https://www.skilouise.com/wp-content/uploads/2023/01/LLSR-2023-TRAIL-MAP-FRONT-SIDE-V2.pdf",
+    "locationSource": "https://www.openstreetmap.org/node/2689320589",
+    "checkedOn": "2026-12-09",
+    "trailMaps": [
+      {
+        "areaId": "lake-louise",
+        "source": "https://www.skilouise.com/wp-content/uploads/2023/01/LLSR-2023-TRAIL-MAP-FRONT-SIDE-V2.pdf",
         "forecast": true
       }
     ]

@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "harper-mountain-0-p1": "https://harpermountain.com/wp-content/uploads/2020/10/Map-Only-Web-Download.pdf"
+  },
+  "sourceLabels": {
+    "harper-mountain-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Lodge",
+      "kind": "Lodges",
+      "osm": "way/134726496",
+      "sheet": "harper-mountain-0-p1",
+      "point": [
+        -120.13829,
+        50.723644
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.13829,50.723644&level=17"
+      }
+    }
+  ]
+}

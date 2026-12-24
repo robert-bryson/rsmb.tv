@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.skipejo.it/wp-content/uploads/2018/11/PF-plastigrafia-impianti-2018.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Peio Fonti–Tarlenta gondola",
+      "kind": "Access",
+      "osm": "way/240117049",
+      "sheet": "lodges0",
+      "point": [
+        10.6624695,
+        46.3560387
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.6624695,46.3560387&level=17"
+      }
+    }
+  ]
+}

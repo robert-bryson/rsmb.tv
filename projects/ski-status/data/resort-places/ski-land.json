@@ -1,0 +1,61 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "ski-land-0-p1": "https://skilandfairbanks.com/wp-content/uploads/2023/08/SkiLandMap-14401080-23-24.png"
+  },
+  "sourceLabels": {
+    "ski-land-0-p1": "2023/24 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Upper ski-area parking",
+      "kind": "Parking",
+      "osm": "way/1018881650",
+      "sheet": "ski-land-0-p1",
+      "outline": [
+        [
+          -147.4104382,
+          65.045609
+        ],
+        [
+          -147.4104382,
+          65.0453607
+        ],
+        [
+          -147.4100833,
+          65.0452661
+        ],
+        [
+          -147.4090652,
+          65.0454474
+        ],
+        [
+          -147.409168,
+          65.0457311
+        ],
+        [
+          -147.4095229,
+          65.0457508
+        ],
+        [
+          -147.4104382,
+          65.045609
+        ]
+      ],
+      "point": [
+        -147.4097628,
+        65.0455084
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Fairbanks North Star Borough",
+        "url": "https://gisportal.fnsb.gov/image/rest/services/Imagery_2023_Pict_Fairbanks/MapServer/export?bbox=-16409839.375,9620187.011,-16409341.62,9620684.766&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image"
+      }
+    }
+  ]
+}

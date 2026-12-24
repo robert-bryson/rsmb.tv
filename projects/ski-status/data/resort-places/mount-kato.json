@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://mountkato.com/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Mount Kato Chalet",
+      "kind": "Lodges",
+      "osm": "way/461449889",
+      "sheet": "lodges0",
+      "point": [
+        -94.033246,
+        44.13312
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.0360621,44.1310988,-94.0304299,44.1351412/900x900.jpg?collection=naip&item=mn_m_4409456_se_15_060_20250701&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-07-01"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines include the long chalet at the edge of the lot."
+      }
+    }
+  ]
+}

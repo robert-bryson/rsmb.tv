@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "operator-c602138c6b31": "https://www.wiegele.com/properties/blue-river-resort"
+  },
+  "sourceLabels": {
+    "operator-c602138c6b31": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Powder Max Dining Room",
+      "kind": "Dining",
+      "note": "In the lakeside main lodge at Blue River.",
+      "precision": "point",
+      "point": [
+        -119.3028071,
+        52.1131694
+      ],
+      "osm": "node/6637452936",
+      "sheet": "operator-c602138c6b31"
+    }
+  ],
+  "imagery": {
+    "provider": "Esri World Imagery",
+    "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.3036395,52.1131119&level=17"
+  },
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

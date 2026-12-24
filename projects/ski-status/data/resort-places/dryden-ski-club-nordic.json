@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "dryden-ski-club-nordic-0-p1": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf#page=1"
+  },
+  "sourceLabels": {
+    "dryden-ski-club-nordic-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Dryden Ski Club chalet",
+      "kind": "Lodges",
+      "note": "Shared downhill and Nordic trailhead at the end of Ski Hill Road.",
+      "precision": "building",
+      "point": [
+        -92.786548,
+        49.90255
+      ],
+      "osm": "way/307452471",
+      "sheet": "dryden-ski-club-nordic-0-p1"
+    }
+  ],
+  "imagery": {
+    "provider": "Esri World Imagery",
+    "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-92.786548,49.90255&level=18"
+  },
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

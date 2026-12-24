@@ -1,0 +1,1077 @@
+[
+  {
+    "area": "sun-valley-dollar-mountain",
+    "feature": "way/233440025",
+    "name": "Dollar Mountain Lodge",
+    "origin": [
+      -114.346041,
+      43.690477
+    ],
+    "point": [
+      -114.346041,
+      43.690477
+    ],
+    "outcome": "confirmed",
+    "note": "The lodge listing and both outlines agree at the joined roofs.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": 13.3,
+        "afterM": 13.3
+      },
+      {
+        "source": "buildings",
+        "feature": "34e946bc-aa30-4cdb-ae7f-ac08e46586cc",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.8,
+        "afterM": 12.8,
+        "name": "Dollar Mountain Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Carol's Dollar Mountain Lodge",
+      "point": [
+        -114.3461001,
+        43.6905287
+      ],
+      "id": "6425ecce-1cf5-44cb-9fe6-f9a95c14796e",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3488363,43.6884558,-114.3432457,43.6924982/900x900.jpg?collection=naip&item=id_m_4311422_nw_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3469728,43.6898033,-114.3451092,43.6911507/512x512.jpg?collection=naip&item=id_m_4311422_nw_11_060_20230726_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021233121/part-00092-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "red-river-ski-summer-area",
+    "feature": "way/846884938",
+    "name": "Youth Center",
+    "origin": [
+      -105.4124485,
+      36.7063656
+    ],
+    "point": [
+      -105.4124485,
+      36.7063656
+    ],
+    "outcome": "confirmed",
+    "note": "The youth building is visible as a separate roof beside the larger lodge.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 3.4,
+        "afterM": 3.4
+      },
+      {
+        "source": "buildings",
+        "feature": "ffa7230b-bfe2-4bd5-a7a9-bd0ef9358e3a",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.4,
+        "afterM": 5.4,
+        "name": "Youth Center"
+      }
+    ],
+    "lidar": {
+      "survey": "NM_USFSEnchantedCircle_1_D24",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NM_USFSEnchantedCircle_1_D24/ept.json",
+      "before": [
+        336,
+        6,
+        0
+      ],
+      "after": [
+        336,
+        6,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4151714,36.7042846,-105.4101291,36.708327/900x900.jpg?collection=naip&item=nm_m_3610521_ne_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4132889,36.7056919,-105.4116081,36.7070393/512x512.jpg?collection=naip&item=nm_m_3610521_ne_13_060_20220613&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101232/part-00086-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "seven-springs-mountain-resort",
+    "feature": "way/1566325469",
+    "name": "Helen's",
+    "origin": [
+      -79.3002573,
+      40.0230193
+    ],
+    "point": [
+      -79.3002573,
+      40.0230193
+    ],
+    "outcome": "confirmed",
+    "note": "The named building and the restaurant listing agree under the trees.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -47.5,
+        "afterM": -47.5
+      },
+      {
+        "source": "buildings",
+        "feature": "2951de2b-9d9a-4998-a630-bb7eb13822ab",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.2,
+        "afterM": 4.2,
+        "name": "Helen's"
+      }
+    ],
+    "listing": {
+      "name": "Helen's Restaurant",
+      "point": [
+        -79.300223,
+        40.022989
+      ],
+      "id": "dd3bc548-3f61-47b2-aaec-dbd530a091b7",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "PA_WesternPA_1_2019",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/PA_WesternPA_1_2019/ept.json",
+      "before": [
+        191,
+        0,
+        0
+      ],
+      "after": [
+        191,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.3015645,40.0210569,-79.2962858,40.0250994/900x900.jpg?collection=naip&item=pa_m_4007962_se_17_060_20220509&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.3011371,40.0223456,-79.2993775,40.023693/512x512.jpg?collection=naip&item=pa_m_4007962_se_17_060_20190925_20191204&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032001113/part-00079-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowshoe-mountain",
+    "feature": "way/321600400",
+    "name": "Allegheny Springs",
+    "origin": [
+      -79.9947147,
+      38.4107949
+    ],
+    "point": [
+      -79.9947147,
+      38.4107949
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the hotel wing alongside the courtyard.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 11.3,
+        "afterM": 11.3
+      },
+      {
+        "source": "buildings",
+        "feature": "d466d140-a475-4420-a152-86d1e6c8be47",
+        "geometry": "OpenStreetMap",
+        "beforeM": 10.3,
+        "afterM": 10.3,
+        "name": "Allegheny Springs"
+      }
+    ],
+    "listing": {
+      "name": "Snowshoe Resort- Allegheny Springs :)",
+      "point": [
+        -79.9950975,
+        38.4108861
+      ],
+      "id": "a79eed35-36bc-40cf-9db7-359a9c27f63e",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.998269,38.4095031,-79.9931101,38.4135456/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9955745,38.4101212,-79.9938549,38.4114686/512x512.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20200921&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032001310/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowshoe-mountain",
+    "feature": "node/4020734143",
+    "name": "Corduroy Inn",
+    "origin": [
+      -79.9969707,
+      38.4160326
+    ],
+    "point": [
+      -79.9969707,
+      38.4160326
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines support the inn beside its covered driveway.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 2.0,
+        "afterM": 2.0
+      },
+      {
+        "source": "buildings",
+        "feature": "e644049d-7f26-4aaf-98a9-51d3020341d2",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.6,
+        "afterM": 5.6
+      }
+    ],
+    "listing": {
+      "name": "Corduroy Inn and Lodge, Trademark Collection By Wyndham",
+      "point": [
+        -79.9971145,
+        38.4160141
+      ],
+      "id": "be80af3b-db83-49a9-9e83-80c7877b4820",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.999325,38.4128406,-79.9941657,38.416883/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9978306,38.4153589,-79.9961108,38.4167063/512x512.jpg?collection=naip&item=wv_m_3808040_se_17_060_20200921&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032001310/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowshoe-mountain",
+    "feature": "node/3283561938",
+    "name": "Top of the World Rentals",
+    "origin": [
+      -79.9931859,
+      38.4015956
+    ],
+    "point": [
+      -79.9931859,
+      38.4015956
+    ],
+    "outcome": "confirmed",
+    "note": "The rental shop falls on the southeast side of the mapped building.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 7.3,
+        "afterM": 7.3
+      },
+      {
+        "source": "buildings",
+        "feature": "662bcc0f-eebe-4796-807e-af2074b0aacd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.4,
+        "afterM": 2.4,
+        "name": "Top of the World"
+      }
+    ],
+    "listing": {
+      "name": "Top of the World",
+      "point": [
+        -79.9933755,
+        38.4017977
+      ],
+      "id": "bb6e660c-f722-4f8e-be40-33fa5861a98b",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9940456,38.4009219,-79.9923262,38.4022693/512x512.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20200921&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032001310/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "waterville-valley-resort",
+    "feature": "way/1090485934",
+    "name": "Waffle Cabin",
+    "origin": [
+      -71.528672,
+      43.9645618
+    ],
+    "point": [
+      -71.528672,
+      43.9645618
+    ],
+    "outcome": "confirmed",
+    "note": "The second aerial shows the small mapped cabin beside the lift. The distant directory match was excluded.",
+    "sources": [
+      "https://www.waterville.com/blog/ski-day-breakfast-guide"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -24.1,
+        "afterM": -24.1
+      },
+      {
+        "source": "buildings",
+        "feature": "28c94f45-2654-4027-898a-e73830615cf3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 0.9,
+        "afterM": 0.9,
+        "name": "Waffle Cabin"
+      }
+    ],
+    "listing": {
+      "name": "Waffle Cabin",
+      "point": [
+        -71.5275675,
+        43.9648665
+      ],
+      "id": "d86957cb-4a9b-47ec-8479-d02b348f855d",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.5311482,43.9629212,-71.5255318,43.9669636/900x900.jpg?collection=naip&item=nh_m_4307104_ne_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.529608,43.9638881,-71.527736,43.9652355/512x512.jpg?collection=naip&item=nh_m_4307104_ne_19_030_20230623_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233030/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "ragged-mountain-resort",
+    "feature": "relation/20146754",
+    "name": "Elmwood Lodge",
+    "origin": [
+      -71.841859,
+      43.484819
+    ],
+    "point": [
+      -71.841859,
+      43.4847561
+    ],
+    "outcome": "corrected",
+    "note": "Both images show a narrow roof south of the row of trees. The revised pin is inside the mapped lodge.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -0.9,
+        "afterM": 2.0,
+        "ring": [
+          [
+            -71.8421008,
+            43.4848085
+          ],
+          [
+            -71.8421063,
+            43.4847802
+          ],
+          [
+            -71.84208,
+            43.4847775
+          ],
+          [
+            -71.8420848,
+            43.4847532
+          ],
+          [
+            -71.8421367,
+            43.4847432
+          ],
+          [
+            -71.8421196,
+            43.484696
+          ],
+          [
+            -71.8420722,
+            43.4846911
+          ],
+          [
+            -71.8420769,
+            43.4847041
+          ],
+          [
+            -71.8420343,
+            43.4847122
+          ],
+          [
+            -71.8420092,
+            43.484643
+          ],
+          [
+            -71.8419098,
+            43.484662
+          ],
+          [
+            -71.8419322,
+            43.4847239
+          ],
+          [
+            -71.8418089,
+            43.4847475
+          ],
+          [
+            -71.8416747,
+            43.4847336
+          ],
+          [
+            -71.841687,
+            43.4846706
+          ],
+          [
+            -71.8414758,
+            43.4846488
+          ],
+          [
+            -71.841531,
+            43.4848008
+          ],
+          [
+            -71.8415383,
+            43.4847634
+          ],
+          [
+            -71.8415779,
+            43.4847675
+          ],
+          [
+            -71.8415958,
+            43.4848169
+          ],
+          [
+            -71.8415373,
+            43.4848108
+          ],
+          [
+            -71.8415364,
+            43.4848084
+          ],
+          [
+            -71.8414904,
+            43.4848172
+          ],
+          [
+            -71.8415463,
+            43.4849713
+          ],
+          [
+            -71.8416719,
+            43.4849843
+          ],
+          [
+            -71.8417056,
+            43.4848131
+          ],
+          [
+            -71.8417939,
+            43.4847962
+          ],
+          [
+            -71.8417969,
+            43.4848046
+          ],
+          [
+            -71.8419391,
+            43.4848193
+          ],
+          [
+            -71.8419459,
+            43.4848381
+          ],
+          [
+            -71.8421008,
+            43.4848085
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "6dab6216-8734-4ab1-a0ac-1de30dcef7c3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.8,
+        "afterM": 3.3,
+        "name": "Elmwood Lodge",
+        "ring": [
+          [
+            -71.8421638,
+            43.4848433
+          ],
+          [
+            -71.8421477,
+            43.4848199
+          ],
+          [
+            -71.8420243,
+            43.4848549
+          ],
+          [
+            -71.8420082,
+            43.4848355
+          ],
+          [
+            -71.8416917,
+            43.4848355
+          ],
+          [
+            -71.8416971,
+            43.4849795
+          ],
+          [
+            -71.8415201,
+            43.4849834
+          ],
+          [
+            -71.8415147,
+            43.4849951
+          ],
+          [
+            -71.8414879,
+            43.4850028
+          ],
+          [
+            -71.8414718,
+            43.4849951
+          ],
+          [
+            -71.8414611,
+            43.4849834
+          ],
+          [
+            -71.8414718,
+            43.4849639
+          ],
+          [
+            -71.8414932,
+            43.48496
+          ],
+          [
+            -71.8414932,
+            43.4847226
+          ],
+          [
+            -71.8414503,
+            43.4847226
+          ],
+          [
+            -71.8414503,
+            43.4846954
+          ],
+          [
+            -71.8414932,
+            43.4846915
+          ],
+          [
+            -71.8414986,
+            43.4846642
+          ],
+          [
+            -71.8415737,
+            43.4846603
+          ],
+          [
+            -71.8415737,
+            43.484637
+          ],
+          [
+            -71.8416166,
+            43.484637
+          ],
+          [
+            -71.8416166,
+            43.4846564
+          ],
+          [
+            -71.8416864,
+            43.4846564
+          ],
+          [
+            -71.8416917,
+            43.4847265
+          ],
+          [
+            -71.8419331,
+            43.4847265
+          ],
+          [
+            -71.841917,
+            43.4846564
+          ],
+          [
+            -71.842019,
+            43.4846448
+          ],
+          [
+            -71.8420297,
+            43.4846876
+          ],
+          [
+            -71.842137,
+            43.4846525
+          ],
+          [
+            -71.8422282,
+            43.4848238
+          ],
+          [
+            -71.8421638,
+            43.4848433
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.8449812,43.4828088,-71.8394098,43.4868512/900x900.jpg?collection=naip&item=nh_m_4307134_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.8427876,43.4841453,-71.8409304,43.4854927/512x512.jpg?collection=naip&item=nh_m_4307134_nw_19_030_20230823_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233023/part-00032-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "takasu-snow-park",
+    "feature": "way/409191082",
+    "name": "TAKASU TERRACE",
+    "origin": [
+      136.8489874,
+      35.998237
+    ],
+    "point": [
+      136.8489874,
+      35.998237
+    ],
+    "outcome": "confirmed",
+    "note": "The station roof and the terrace outline agree along the snow side.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "eaedd365-9d53-4825-9640-5f7aa8aa895e",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.7,
+        "afterM": 3.7,
+        "name": "TAKASU TERRACE"
+      }
+    ],
+    "listing": {
+      "name": "Takasu Terrace",
+      "point": [
+        136.8487877,
+        35.9982245
+      ],
+      "id": "e70872b9-a1e9-4d7f-988c-4e5c282ae299",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15233755.646,4300174.842,15234163.54,4300582.735&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=133002012/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "hafjell",
+    "feature": "node/503695433",
+    "name": "Ilsetra",
+    "origin": [
+      10.525111,
+      61.222032
+    ],
+    "point": [
+      10.525111,
+      61.222032
+    ],
+    "outcome": "confirmed",
+    "note": "The named hotel location and mapped building agree despite the incomplete automated outline.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "14",
+        "geometry": "ms",
+        "beforeM": -4.0,
+        "afterM": -4.0
+      },
+      {
+        "source": "buildings",
+        "feature": "5cdd5676-81ae-4796-a5d9-a05e5a4f94d5",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.1,
+        "afterM": 6.1
+      }
+    ],
+    "listing": {
+      "name": "Ilsetra Hotel",
+      "point": [
+        10.5251437,
+        61.2220128
+      ],
+      "id": "ee2b2be2-262f-42ef-a8d4-0ad4415e1f5a",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1171494.207,8676828.427,1171805.787,8677140.007&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Norway/quadkey=120021112/part-00051-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snow-valley-mountain-resort",
+    "feature": "way/122553673",
+    "name": "Snow Valley Base Lodge",
+    "origin": [
+      -117.035573,
+      34.224857
+    ],
+    "point": [
+      -117.035573,
+      34.224857
+    ],
+    "outcome": "confirmed",
+    "note": "The orthophoto and outline put the pin well inside the long roof. Lidar returns also separate it from the lot.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "eaf907bb-7ee1-44ea-b845-dc59a8bc1e69",
+        "geometry": "OpenStreetMap",
+        "beforeM": 13.3,
+        "afterM": 13.3
+      }
+    ],
+    "lidar": {
+      "survey": "CA_FEMAR9Southeast_1_D24",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_FEMAR9Southeast_1_D24/ept.json",
+      "before": [
+        520,
+        0,
+        0
+      ],
+      "after": [
+        520,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0363878,34.2241833,-117.0347582,34.2255307/512x512.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20220531&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "marble-mountain",
+    "feature": "node/2626354397",
+    "name": "Marble Mountain Main Lodge",
+    "origin": [
+      -57.8314614,
+      48.9481945
+    ],
+    "point": [
+      -57.8310921,
+      48.9481226
+    ],
+    "outcome": "corrected",
+    "note": "The resort places Knotty Pine Lounge in the base lodge. Its listing and the resort listing both fall in the larger eastern building.",
+    "sources": [
+      "https://skimarble.com/amenities/"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": -9.8,
+        "afterM": 15.4,
+        "ring": [
+          [
+            -57.8313026,
+            48.9480034
+          ],
+          [
+            -57.8310889,
+            48.9479424
+          ],
+          [
+            -57.8310813,
+            48.9479427
+          ],
+          [
+            -57.8309934,
+            48.9479191
+          ],
+          [
+            -57.8309332,
+            48.9479221
+          ],
+          [
+            -57.8308996,
+            48.94793
+          ],
+          [
+            -57.8309051,
+            48.9479763
+          ],
+          [
+            -57.8308242,
+            48.9479951
+          ],
+          [
+            -57.8307817,
+            48.9480632
+          ],
+          [
+            -57.8307158,
+            48.9480786
+          ],
+          [
+            -57.8307002,
+            48.9481035
+          ],
+          [
+            -57.8307057,
+            48.9481496
+          ],
+          [
+            -57.8307263,
+            48.9481877
+          ],
+          [
+            -57.8307392,
+            48.9482955
+          ],
+          [
+            -57.8307628,
+            48.9483019
+          ],
+          [
+            -57.8307654,
+            48.9483244
+          ],
+          [
+            -57.8307882,
+            48.9483664
+          ],
+          [
+            -57.8310209,
+            48.9483545
+          ],
+          [
+            -57.8310415,
+            48.9483214
+          ],
+          [
+            -57.8311232,
+            48.9483023
+          ],
+          [
+            -57.8311464,
+            48.9482652
+          ],
+          [
+            -57.8312971,
+            48.94823
+          ],
+          [
+            -57.83133,
+            48.9481774
+          ],
+          [
+            -57.8313278,
+            48.9481592
+          ],
+          [
+            -57.831302,
+            48.9481115
+          ],
+          [
+            -57.8312985,
+            48.9480818
+          ],
+          [
+            -57.8313109,
+            48.948062
+          ],
+          [
+            -57.8313043,
+            48.9480067
+          ],
+          [
+            -57.8313026,
+            48.9480034
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "db245754-f000-45f6-8a48-e66e4790453b",
+        "geometry": "OpenStreetMap",
+        "beforeM": -5.2,
+        "afterM": 14.5,
+        "ring": [
+          [
+            -57.8308189,
+            48.9483755
+          ],
+          [
+            -57.8308135,
+            48.9483086
+          ],
+          [
+            -57.8307116,
+            48.9483121
+          ],
+          [
+            -57.8306955,
+            48.9480584
+          ],
+          [
+            -57.8308028,
+            48.9480549
+          ],
+          [
+            -57.8307974,
+            48.947995
+          ],
+          [
+            -57.8309101,
+            48.9479915
+          ],
+          [
+            -57.8309047,
+            48.9479175
+          ],
+          [
+            -57.8310174,
+            48.947914
+          ],
+          [
+            -57.8310227,
+            48.9479598
+          ],
+          [
+            -57.8311354,
+            48.9479563
+          ],
+          [
+            -57.8311354,
+            48.9479915
+          ],
+          [
+            -57.831232,
+            48.9479915
+          ],
+          [
+            -57.831232,
+            48.9480303
+          ],
+          [
+            -57.8313339,
+            48.9480267
+          ],
+          [
+            -57.8313392,
+            48.9480972
+          ],
+          [
+            -57.831291,
+            48.9480972
+          ],
+          [
+            -57.8312963,
+            48.9481536
+          ],
+          [
+            -57.8313875,
+            48.94815
+          ],
+          [
+            -57.8313929,
+            48.9482522
+          ],
+          [
+            -57.8312963,
+            48.9482557
+          ],
+          [
+            -57.8313017,
+            48.9482945
+          ],
+          [
+            -57.8312105,
+            48.948298
+          ],
+          [
+            -57.8312105,
+            48.9483332
+          ],
+          [
+            -57.8310549,
+            48.9483403
+          ],
+          [
+            -57.8310603,
+            48.9483685
+          ],
+          [
+            -57.8308189,
+            48.9483755
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Marble Mountain Resort",
+      "point": [
+        -57.8310388,
+        48.9481536
+      ],
+      "id": "518e1ce4-b69e-4199-ae2f-6ce49cc839cb",
+      "provider": "meta"
+    },
+    "tenant": {
+      "name": "The Knotty Pine Lounge",
+      "id": "9096dce6-0ba8-458e-9fc6-d214397f431d",
+      "point": [
+        -57.8311676,
+        48.948062
+      ]
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6438248.476,6265596.011,-6437289.194,6266555.293&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030303323/part-00129-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "previousLodge": {
+      "coordinates": [
+        -57.831461,
+        48.948194
+      ],
+      "name": "Marble Mountain Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/2626354397"
+    }
+  }
+]

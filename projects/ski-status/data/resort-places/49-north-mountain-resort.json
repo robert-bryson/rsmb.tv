@@ -1,0 +1,51 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.ski49n.com/images/uploads/files/2026-27-TrailMap49North_1.jpg",
+    "lodges1": "https://new.ski49n.com/images/uploads/files/nordic_full_page.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Calispel Creek Lodge",
+      "kind": "Lodges",
+      "osm": "way/452588665",
+      "sheet": "lodges0",
+      "point": [
+        -117.562988,
+        48.301092
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5660264,48.2990708,-117.5599496,48.3031132/900x900.jpg?collection=naip&item=wa_m_4811744_sw_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-02"
+      }
+    },
+    {
+      "name": "49 North Nordic Center",
+      "kind": "Services",
+      "osm": "node/13396576686",
+      "sheet": "lodges1",
+      "point": [
+        -117.5558646,
+        48.3040548
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5589032,48.3020336,-117.552826,48.306076/900x900.jpg?collection=naip&item=wa_m_4811744_se_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-02"
+      }
+    }
+  ]
+}

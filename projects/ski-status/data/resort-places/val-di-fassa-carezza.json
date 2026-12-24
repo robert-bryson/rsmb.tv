@@ -1,0 +1,1050 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "val-di-fassa-carezza-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf",
+    "large-1": "https://www.fassa.com/it/servizi/ufficio-skipass-canazei",
+    "large-2": "https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa",
+    "large-3": "https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella",
+    "large-4": "https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf",
+    "large-5": "https://www.fassa.com/it/servizi/ufficio-skipass-alba-di-canazei",
+    "large-6": "https://carezza.it/en/lift-systems/lift-systems/tickets-prices",
+    "large-7": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf",
+    "large-8": "https://www.fassa.com/it/servizi/rifugio-des-alpes",
+    "large-9": "https://www.fassa.com/it/servizi/rifugio-salei",
+    "large-10": "https://www.fassa.com/it/servizi/rifugio-fredarola",
+    "large-base-10-1": "https://www.fassa.com/en/services/skipass-office-pozza-di-fassa",
+    "large-base-10-2": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac",
+    "large-base-10-3": "https://www.hotelsannicolo.it/",
+    "large-base-10-4": "https://www.fassa.com/it/servizi/ta-mongo",
+    "large-base-11-1": "https://carezza.it/it/impianti-di-risalita/sciare-a-carezza/biglietti-prezzi",
+    "large-base-11-2": "https://eggental.com/it/info/deposito-sci-stazione-a-valle-cabinovia-nova-levante-laurin-i_6211",
+    "large-base-11-3": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+    "large-base-12-1": "https://www.fassa.com/it/servizi/ristorante-hotel-col-di-lana",
+    "large-base-12-2": "https://www.fassa.com/it/servizi/ristorante-hotel-savoia",
+    "large-base-12-3": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+    "large-pair-16-1": "https://www.fassa.com/en/accommodation/park-hotel-fedora",
+    "large-pair-16-2": "https://www.fedorahp.com/servizi-2",
+    "large-pair-16-3": "https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa",
+    "large-pair-16-4": "https://www.fassa.com/it/servizi/ufficio-skipass-campitello-di-fassa"
+  },
+  "sourceLabels": {
+    "val-di-fassa-carezza-0-p1": "2026/27 map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "2026/27 map",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor plan",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-10": "Visitor guide",
+    "large-base-10-1": "Visitor guide",
+    "large-base-10-2": "Visitor guide",
+    "large-base-10-3": "Visitor guide",
+    "large-base-10-4": "Visitor guide",
+    "large-base-11-1": "Visitor guide",
+    "large-base-11-2": "Visitor guide",
+    "large-base-11-3": "Visitor guide",
+    "large-base-12-1": "Visitor guide",
+    "large-base-12-2": "Visitor guide",
+    "large-base-12-3": "Visitor guide",
+    "large-pair-16-1": "Visitor guide",
+    "large-pair-16-2": "Visitor guide",
+    "large-pair-16-3": "Visitor guide",
+    "large-pair-16-4": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Canazei–Pecol gondola",
+      "kind": "Access",
+      "osm": "way/59275431",
+      "sheet": "val-di-fassa-carezza-0-p1",
+      "point": [
+        11.7747887,
+        46.4743643
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7747887,46.4743643&level=17"
+      },
+      "sector": "Canazei"
+    },
+    {
+      "name": "Canazei ski pass office",
+      "kind": "Services",
+      "osm": "way/59276373",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.7749922,
+        46.4742228
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7749922,46.4742228&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The operator waypoint falls on this small roof beside the gondola building."
+      },
+      "sector": "Canazei"
+    },
+    {
+      "name": "Canazei gondola parking",
+      "kind": "Parking",
+      "osm": "way/321830494",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.775022,
+        46.4740027
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.775022,46.4740027&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The pin falls on the parking beside the pass office."
+      },
+      "outline": [
+        [
+          11.7749808,
+          46.4738524
+        ],
+        [
+          11.7751746,
+          46.4738392
+        ],
+        [
+          11.7751823,
+          46.4741316
+        ],
+        [
+          11.7748676,
+          46.4741663
+        ],
+        [
+          11.7748377,
+          46.4740197
+        ],
+        [
+          11.7749788,
+          46.4739319
+        ],
+        [
+          11.7749808,
+          46.4738524
+        ]
+      ],
+      "sector": "Canazei"
+    },
+    {
+      "name": "Col Rodella 3S gondola",
+      "kind": "Access",
+      "osm": "way/1464341739",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.746714,
+        46.4745173
+      ],
+      "precision": "site",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.746714,46.4745173&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The aerial view shows the station site in deep shade. Use signs for the rebuilt gondola entrance."
+      },
+      "sector": "Campitello"
+    },
+    {
+      "name": "Col Rodella public parking",
+      "kind": "Parking",
+      "osm": "way/208117209",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7464634,
+        46.4752122
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7464634,46.4752122&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The parking rows are north of the terminal. The separate permit area is excluded."
+      },
+      "outline": [
+        [
+          11.7459132,
+          46.4749568
+        ],
+        [
+          11.7460193,
+          46.4753131
+        ],
+        [
+          11.7456313,
+          46.4754876
+        ],
+        [
+          11.7458773,
+          46.4757611
+        ],
+        [
+          11.7459794,
+          46.4757776
+        ],
+        [
+          11.7465296,
+          46.4755098
+        ],
+        [
+          11.747163,
+          46.4750477
+        ],
+        [
+          11.7469472,
+          46.4749211
+        ],
+        [
+          11.7462532,
+          46.4746518
+        ],
+        [
+          11.7461736,
+          46.4746468
+        ],
+        [
+          11.7461238,
+          46.4746581
+        ],
+        [
+          11.7460811,
+          46.4746898
+        ],
+        [
+          11.7460656,
+          46.4747491
+        ],
+        [
+          11.7460488,
+          46.4748768
+        ],
+        [
+          11.7460243,
+          46.4749079
+        ],
+        [
+          11.7459675,
+          46.4749435
+        ],
+        [
+          11.7459132,
+          46.4749568
+        ]
+      ],
+      "sector": "Campitello"
+    },
+    {
+      "name": "Alba–Col dei Rossi cable car",
+      "kind": "Access",
+      "osm": "node/3705559087",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7889485,
+        46.4576454
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7889485,46.4576454&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The cable car leaves from the eastern terminal beside the Ciampac gondola."
+      },
+      "sector": "Alba"
+    },
+    {
+      "name": "Alba–Ciampac gondola",
+      "kind": "Access",
+      "osm": "node/626852263",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7886914,
+        46.4579431
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7886914,46.4579431&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The gondola and cable car have adjacent lower terminals."
+      },
+      "sector": "Alba"
+    },
+    {
+      "name": "Alba ski pass office",
+      "kind": "Services",
+      "osm": "node/9809544972",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7885189,
+        46.4581372
+      ],
+      "precision": "point",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7885189,46.4581372&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The ticket point matches the operator waypoint on the parking side of the lifts."
+      },
+      "sector": "Alba"
+    },
+    {
+      "name": "Alba lift parking",
+      "kind": "Parking",
+      "osm": "way/84648072",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7883286,
+        46.4580269
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7883286,46.4580269&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The lot follows the access road along the lower stations."
+      },
+      "outline": [
+        [
+          11.7870975,
+          46.4585371
+        ],
+        [
+          11.7869725,
+          46.4587303
+        ],
+        [
+          11.7868908,
+          46.4588455
+        ],
+        [
+          11.7868593,
+          46.4589595
+        ],
+        [
+          11.7870031,
+          46.4589747
+        ],
+        [
+          11.7876159,
+          46.4587781
+        ],
+        [
+          11.7878854,
+          46.4586803
+        ],
+        [
+          11.7883694,
+          46.4584875
+        ],
+        [
+          11.7886389,
+          46.4582697
+        ],
+        [
+          11.7885732,
+          46.4582245
+        ],
+        [
+          11.7884284,
+          46.4581234
+        ],
+        [
+          11.7885844,
+          46.4580174
+        ],
+        [
+          11.7884459,
+          46.4579206
+        ],
+        [
+          11.788478,
+          46.4578987
+        ],
+        [
+          11.7883573,
+          46.4578187
+        ],
+        [
+          11.7884949,
+          46.4577202
+        ],
+        [
+          11.7885004,
+          46.4576774
+        ],
+        [
+          11.7885883,
+          46.457629
+        ],
+        [
+          11.7885373,
+          46.45758
+        ],
+        [
+          11.7879625,
+          46.4570791
+        ],
+        [
+          11.7877077,
+          46.4574445
+        ],
+        [
+          11.7882431,
+          46.457731
+        ],
+        [
+          11.7882875,
+          46.4577548
+        ],
+        [
+          11.7881044,
+          46.4579441
+        ],
+        [
+          11.7881513,
+          46.4579734
+        ],
+        [
+          11.7878333,
+          46.4582371
+        ],
+        [
+          11.7878048,
+          46.4582607
+        ],
+        [
+          11.7879446,
+          46.4583313
+        ],
+        [
+          11.7876841,
+          46.4585531
+        ],
+        [
+          11.7872379,
+          46.458307
+        ],
+        [
+          11.7870975,
+          46.4585371
+        ]
+      ],
+      "sector": "Alba"
+    },
+    {
+      "name": "Pozza–Buffaure gondola",
+      "kind": "Access",
+      "osm": "node/725415798",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6983512,
+        46.4278218
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6983512,46.4278218&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower terminal faces the access road."
+      },
+      "sector": "Pozza di Fassa",
+      "services": [
+        "Buffaure gondola ticket office"
+      ],
+      "tenantSheets": {
+        "Buffaure gondola ticket office": "large-base-10-1"
+      }
+    },
+    {
+      "name": "Nova Levante gondola",
+      "kind": "Access",
+      "osm": "way/394926964",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5458921,
+        46.4322927
+      ],
+      "precision": "site",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5458921,46.4322927&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "Trees and shadow obscure the lower station beside the road. The mapped roof contains the lift endpoint."
+      },
+      "sector": "Nova Levante",
+      "services": [
+        "Nova Levante ski pass office",
+        "Laurin I valley ski depot"
+      ],
+      "tenantSheets": {
+        "Nova Levante ski pass office": "large-base-11-1",
+        "Laurin I valley ski depot": "large-base-11-2"
+      }
+    },
+    {
+      "name": "Paolina chairlift",
+      "kind": "Access",
+      "osm": "node/29883850",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5918943,
+        46.4079533
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5918943,46.4079533&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The loading area is beside the road above the parking rows."
+      },
+      "sector": "Carezza · Paolina"
+    },
+    {
+      "name": "Paolina public parking",
+      "kind": "Parking",
+      "osm": "way/1230108822",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5903708,
+        46.4068961
+      ],
+      "precision": "lot",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5903708,46.4068961&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The smaller public lot follows the bend beside the road."
+      },
+      "outline": [
+        [
+          11.5902555,
+          46.4070322
+        ],
+        [
+          11.5901903,
+          46.4069557
+        ],
+        [
+          11.5901709,
+          46.40688
+        ],
+        [
+          11.5901759,
+          46.4068035
+        ],
+        [
+          11.5902229,
+          46.4067547
+        ],
+        [
+          11.5903351,
+          46.4067322
+        ],
+        [
+          11.5905125,
+          46.4067193
+        ],
+        [
+          11.5907751,
+          46.406734
+        ],
+        [
+          11.5907827,
+          46.4067652
+        ],
+        [
+          11.5907695,
+          46.4068027
+        ],
+        [
+          11.5905507,
+          46.4069034
+        ],
+        [
+          11.5905106,
+          46.4069673
+        ],
+        [
+          11.5904887,
+          46.4070728
+        ],
+        [
+          11.5903162,
+          46.4070428
+        ],
+        [
+          11.5902555,
+          46.4070322
+        ]
+      ],
+      "sector": "Carezza · Paolina"
+    },
+    {
+      "name": "Paolina 2 parking",
+      "kind": "Parking",
+      "osm": "relation/19761142",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.5922202,
+        46.4069764
+      ],
+      "precision": "lot",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5922202,46.4069764&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "This long parking strip is separate from the camper area."
+      },
+      "outline": [
+        [
+          11.5937156,
+          46.4071793
+        ],
+        [
+          11.5937186,
+          46.4068311
+        ],
+        [
+          11.5933649,
+          46.4068426
+        ],
+        [
+          11.5924849,
+          46.4068756
+        ],
+        [
+          11.5911345,
+          46.4067734
+        ],
+        [
+          11.5909909,
+          46.406848
+        ],
+        [
+          11.5907404,
+          46.4069561
+        ],
+        [
+          11.590699,
+          46.4070044
+        ],
+        [
+          11.5906962,
+          46.4070581
+        ],
+        [
+          11.5906944,
+          46.4070936
+        ],
+        [
+          11.5909195,
+          46.4071156
+        ],
+        [
+          11.5909422,
+          46.4071116
+        ],
+        [
+          11.5909423,
+          46.4071116
+        ],
+        [
+          11.5910168,
+          46.4070986
+        ],
+        [
+          11.5913851,
+          46.4070706
+        ],
+        [
+          11.5919352,
+          46.4070798
+        ],
+        [
+          11.5921615,
+          46.4070963
+        ],
+        [
+          11.5922034,
+          46.4071166
+        ],
+        [
+          11.5930033,
+          46.4071093
+        ],
+        [
+          11.5933893,
+          46.4071489
+        ],
+        [
+          11.5937156,
+          46.4071793
+        ]
+      ],
+      "sector": "Carezza · Paolina"
+    },
+    {
+      "name": "Sass Pordoi cable car",
+      "kind": "Access",
+      "osm": "node/29916899",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8105866,
+        46.4887325
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8105866,46.4887325&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The station roof is at the uphill edge of the pass."
+      },
+      "sector": "Passo Pordoi"
+    },
+    {
+      "name": "Rifugio Des Alpes",
+      "kind": "Dining",
+      "osm": "way/65400061",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7516228,
+        46.4966886
+      ],
+      "precision": "building",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7516228,46.4966886&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The large roof is beside the upper station."
+      },
+      "sector": "Col Rodella"
+    },
+    {
+      "name": "Rifugio Salei",
+      "kind": "Dining",
+      "osm": "way/95420782",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7520351,
+        46.5036876
+      ],
+      "precision": "building",
+      "sheet": "large-9",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7520351,46.5036876&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The restaurant occupies the roof at the intersection of the tracks below the ridge."
+      },
+      "sector": "Col Rodella"
+    },
+    {
+      "name": "Rifugio Fredarola",
+      "kind": "Dining",
+      "osm": "way/199516790",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8148164,
+        46.4774012
+      ],
+      "precision": "building",
+      "sheet": "large-10",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8148164,46.4774012&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The mapping follows the hut roof. The directory waypoint is on the adjacent slope."
+      },
+      "sector": "Belvedere"
+    },
+    {
+      "name": "Buffaure gondola parking",
+      "kind": "Parking",
+      "osm": "way/58532254",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6982017,
+        46.4274635
+      ],
+      "precision": "lot",
+      "sheet": "large-base-10-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6982017,46.4274635&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The surface section in front of the gondola is distinct from the narrow roadside bays."
+      },
+      "outline": [
+        [
+          11.6970623,
+          46.4282519
+        ],
+        [
+          11.6971328,
+          46.4282871
+        ],
+        [
+          11.6972191,
+          46.4283303
+        ],
+        [
+          11.6972957,
+          46.4283741
+        ],
+        [
+          11.6980101,
+          46.4278509
+        ],
+        [
+          11.6980101,
+          46.4277848
+        ],
+        [
+          11.6982823,
+          46.4275611
+        ],
+        [
+          11.6983675,
+          46.4274911
+        ],
+        [
+          11.6982534,
+          46.4274438
+        ],
+        [
+          11.6983737,
+          46.4273289
+        ],
+        [
+          11.6985417,
+          46.4274037
+        ],
+        [
+          11.6985796,
+          46.4273614
+        ],
+        [
+          11.6989149,
+          46.4269872
+        ],
+        [
+          11.6989957,
+          46.4267979
+        ],
+        [
+          11.6990037,
+          46.4265835
+        ],
+        [
+          11.6988664,
+          46.4265529
+        ],
+        [
+          11.6987574,
+          46.4266865
+        ],
+        [
+          11.6985635,
+          46.4269621
+        ],
+        [
+          11.6983172,
+          46.4272516
+        ],
+        [
+          11.69799,
+          46.4275746
+        ],
+        [
+          11.697776,
+          46.4277555
+        ],
+        [
+          11.697675,
+          46.4278307
+        ],
+        [
+          11.697255,
+          46.4281257
+        ],
+        [
+          11.6970623,
+          46.4282519
+        ]
+      ],
+      "sector": "Pozza di Fassa"
+    },
+    {
+      "name": "Hotel Garnì San Nicolò",
+      "kind": "Lodging",
+      "osm": "way/58532502",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6976143,
+        46.4283042
+      ],
+      "precision": "building",
+      "sheet": "large-base-10-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6976143,46.4283042&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is just up the street from the loading area."
+      },
+      "sector": "Pozza di Fassa"
+    },
+    {
+      "name": "Ta Mongo",
+      "kind": "Dining",
+      "osm": "node/738926326",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.6974711,
+        46.4282885
+      ],
+      "precision": "point",
+      "sheet": "large-base-10-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6974711,46.4282885&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The pub is in the row of buildings along the main parking apron."
+      },
+      "sector": "Pozza di Fassa"
+    },
+    {
+      "name": "Hotel Col di Lana",
+      "kind": "Lodging",
+      "osm": "way/199516792",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8114977,
+        46.4877015
+      ],
+      "precision": "building",
+      "sheet": "large-base-12-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8114977,46.4877015&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel roof faces the pass road near the cable car. The restaurant uses this building."
+      },
+      "sector": "Passo Pordoi",
+      "food": [
+        "Ristorante Hotel Col di Lana"
+      ],
+      "tenantSheets": {
+        "Ristorante Hotel Col di Lana": "large-base-12-1"
+      }
+    },
+    {
+      "name": "Hotel Savoia",
+      "kind": "Lodging",
+      "osm": "way/199516793",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8131691,
+        46.4871641
+      ],
+      "precision": "building",
+      "sheet": "large-base-12-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8131691,46.4871641&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant listing gives Passo Pordoi 9 and places it inside the hotel farther along the pass road."
+      },
+      "sector": "Passo Pordoi",
+      "food": [
+        "Ristorante Hotel Savoia"
+      ],
+      "tenantSheets": {
+        "Ristorante Hotel Savoia": "large-base-12-2"
+      }
+    },
+    {
+      "name": "Park Hotel Fedora",
+      "kind": "Lodging",
+      "osm": "node/9556318135",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7448732,
+        46.4755967
+      ],
+      "precision": "site",
+      "sheet": "large-pair-16-1",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7448732,46.4755967&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel directory and mapped point agree west of the gondola. Deep shadow obscures the roof in this image. Guest facilities use the approximate hotel location."
+      },
+      "sector": "Campitello",
+      "food": [
+        "Park Hotel Fedora restaurant"
+      ],
+      "tenantSheets": {
+        "Park Hotel Fedora restaurant": "large-pair-16-2",
+        "Fedora indoor pool": "large-pair-16-2",
+        "Fedora sauna": "large-pair-16-2"
+      },
+      "services": [
+        "Fedora indoor pool",
+        "Fedora sauna"
+      ]
+    }
+  ]
+}

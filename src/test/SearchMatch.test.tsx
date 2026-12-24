@@ -197,23 +197,29 @@ describe('search match landing', () => {
         expect(scroll).not.toHaveBeenCalled();
     });
 
-    it.each([0, 8000])('cleans up a metadata-only match when unmounted after %i ms', async elapsed => {
-        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    it.each([false, true])('cancels metadata-only search on unmount (timeout elapsed: %s)', async elapsed => {
         const { unmount } = await mount('<p>Other text.</p>');
+        // The first animation frame starts the search deadline. Ignore router and test-harness timers.
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        const start = vi.spyOn(window, 'setTimeout');
+        const cancel = vi.spyOn(window, 'clearTimeout');
         flush();
+        const deadline = start.mock.calls.findIndex(([, delay]) => delay === 8000);
+        expect(deadline).toBeGreaterThanOrEqual(0);
         expect(screen.getByRole('main')).toHaveFocus();
         if (elapsed) {
-            act(() => vi.advanceTimersByTime(elapsed));
+            act(() => vi.advanceTimersByTime(8000));
             resize();
             expect(frames.size).toBe(0);
-            expect(vi.getTimerCount()).toBe(0);
         }
-        expect(scroll).not.toHaveBeenCalled();
         unmount();
+        expect(cancel).toHaveBeenCalledWith(start.mock.results[deadline].value);
         // jsdom schedules focus repair for the frame after removing the focused main.
         act(() => vi.advanceTimersByTime(17));
         expect(vi.getTimerCount()).toBe(0);
+        resize();
         expect(frames.size).toBe(0);
+        expect(scroll).not.toHaveBeenCalled();
     });
 
     it('bounds layout correction and restores existing focus attributes on unmount', async () => {

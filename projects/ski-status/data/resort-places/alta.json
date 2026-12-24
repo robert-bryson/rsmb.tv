@@ -1,0 +1,129 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "alta-0-p1": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf"
+  },
+  "sourceLabels": {
+    "alta-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alf's Restaurant",
+      "kind": "Dining",
+      "osm": "way/328606382",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6196923,
+        40.5800321
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6223535,40.5780109,-111.6170311,40.5820533/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-30"
+      }
+    },
+    {
+      "name": "Watson Shelter",
+      "kind": "Dining",
+      "osm": "way/987472524",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6372575,
+        40.5805457
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6399188,40.5785245,-111.6345962,40.5825669/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
+    },
+    {
+      "name": "Albion Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/328606383",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.628141,
+        40.590699
+      ],
+      "precision": "building",
+      "food": [
+        "Albion Grill",
+        "Alta Java"
+      ],
+      "services": [
+        "Alta Ski Shop"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6308027,40.5886778,-111.6254793,40.5927202/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
+    },
+    {
+      "name": "Peruvian Lodge",
+      "kind": "Lodging",
+      "osm": "way/232711109",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6424312,
+        40.5884348
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6450928,40.5864136,-111.6397696,40.590456/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lodge and street address agree on the long poolside building."
+      }
+    },
+    {
+      "name": "Rustler Lodge",
+      "kind": "Lodging",
+      "osm": "way/475960160",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.6333697,
+        40.5907555
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
+    },
+    {
+      "name": "Snowpine Lodge",
+      "kind": "Lodging",
+      "osm": "node/8860785248",
+      "sheet": "alta-0-p1",
+      "point": [
+        -111.632325,
+        40.5911384
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
+    }
+  ]
+}

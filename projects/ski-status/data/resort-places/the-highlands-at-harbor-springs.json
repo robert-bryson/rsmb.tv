@@ -1,0 +1,73 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "the-highlands-at-harbor-springs-0-p1": "https://cdn.sanity.io/files/ud45da4u/the-highlands/2b808578555a4836d020ceb9c975fea82cfbef39.pdf",
+    "the-highlands-at-harbor-springs-2-p2": "https://cdn.sanity.io/files/ud45da4u/the-highlands/c93cf71aa8b4f9e05144bc1f985b11a220d375e7.pdf#page=2"
+  },
+  "sourceLabels": {
+    "the-highlands-at-harbor-springs-0-p1": "Undated map · p. 1",
+    "the-highlands-at-harbor-springs-2-p2": "Undated map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/1312350421",
+      "sheet": "the-highlands-at-harbor-springs-0-p1",
+      "point": [
+        -84.935364,
+        45.469211
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9375623,45.4671434,-84.9317981,45.4711858/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
+    },
+    {
+      "name": "Bartley House",
+      "kind": "Lodging",
+      "osm": "way/934144100",
+      "sheet": "the-highlands-at-harbor-springs-2-p2",
+      "point": [
+        -84.9345724,
+        45.4680087
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9375623,45.4671434,-84.9317981,45.4711858/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
+    },
+    {
+      "name": "Heather Highlands Inn",
+      "kind": "Lodging",
+      "osm": "way/1312350411",
+      "sheet": "the-highlands-at-harbor-springs-0-p1",
+      "point": [
+        -84.9339964,
+        45.4703205
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9375623,45.4671434,-84.9317981,45.4711858/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines and the inn listing place the pin on the long wing."
+      }
+    }
+  ]
+}

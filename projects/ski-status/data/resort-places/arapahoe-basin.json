@@ -1,0 +1,192 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "arapahoe-basin-0-p1": "https://www.arapahoebasin.com/uploaded/trailmaps/a%20basin%20map%202025.pdf",
+    "parking0": "https://www.arapahoebasin.com/parking/"
+  },
+  "sourceLabels": {
+    "arapahoe-basin-0-p1": "Undated map · p. 1",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Steilhang Hut",
+      "kind": "Dining",
+      "osm": "way/1216124775",
+      "sheet": "arapahoe-basin-0-p1",
+      "point": [
+        -105.871112,
+        39.627499
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8737362,39.6254778,-105.8684878,39.6295202/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    },
+    {
+      "name": "il Rifugio",
+      "kind": "Dining",
+      "osm": "way/403401024",
+      "sheet": "arapahoe-basin-0-p1",
+      "point": [
+        -105.8751643,
+        39.6250397
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8777884,39.6230185,-105.8725402,39.6270609/900x900.jpg?collection=naip&item=co_m_3910526_nw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    },
+    {
+      "name": "Black Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/403401196",
+      "sheet": "arapahoe-basin-0-p1",
+      "point": [
+        -105.8700511,
+        39.6342188
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8726756,39.6321976,-105.8674266,39.63624/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    },
+    {
+      "name": "Early Riser Lot",
+      "kind": "Parking",
+      "osm": "way/37353339",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -105.8754223,
+          39.6419041
+        ],
+        [
+          -105.8750892,
+          39.6417099
+        ],
+        [
+          -105.8749159,
+          39.6416662
+        ],
+        [
+          -105.874564,
+          39.6416794
+        ],
+        [
+          -105.8741434,
+          39.6416728
+        ],
+        [
+          -105.8736284,
+          39.6416397
+        ],
+        [
+          -105.8733795,
+          39.6416331
+        ],
+        [
+          -105.8730705,
+          39.6416464
+        ],
+        [
+          -105.8727701,
+          39.6416992
+        ],
+        [
+          -105.8725727,
+          39.6417389
+        ],
+        [
+          -105.8725727,
+          39.6419768
+        ],
+        [
+          -105.8723495,
+          39.6420561
+        ],
+        [
+          -105.8724268,
+          39.6423205
+        ],
+        [
+          -105.8725067,
+          39.6426197
+        ],
+        [
+          -105.8726961,
+          39.6426274
+        ],
+        [
+          -105.8732861,
+          39.6423506
+        ],
+        [
+          -105.8734812,
+          39.6423259
+        ],
+        [
+          -105.8736799,
+          39.6423007
+        ],
+        [
+          -105.8743408,
+          39.6419636
+        ],
+        [
+          -105.8747614,
+          39.6418843
+        ],
+        [
+          -105.8750446,
+          39.6418975
+        ],
+        [
+          -105.8754223,
+          39.6419041
+        ]
+      ],
+      "point": [
+        -105.8731926,
+        39.6421303
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8750761,39.6401029,-105.8698265,39.6441454/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    },
+    {
+      "name": "Kids Center",
+      "kind": "Services",
+      "osm": "way/585364159",
+      "sheet": "arapahoe-basin-0-p1",
+      "point": [
+        -105.8723342,
+        39.6419483
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8750761,39.6401029,-105.8698265,39.6441454/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    }
+  ]
+}

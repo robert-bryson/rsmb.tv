@@ -1,0 +1,5 @@
+group,area,currentName,currentFeature,result,basis,nextCheck
+1,homewood-mountain-resort,Quail Village (South Base),node/2635421032,site,former building,Look for a current South Base skier entrance or reopening plan once the construction notice changes.
+1,the-remarkables,Ice Bar,node/11118425345,site,seasonal,Check the next winter setup against an operator waypoint or a dated aerial image with the cabins in place.
+2,lutsen-mountains,Eagle Ridge Resort,way/1489234718,site,walkway,Confirm individual building entrances against a labeled guest arrival plan.
+2,leukerbad-torrent-ski-resort-gemmi-resort,Parking Torrent-Bahnen,way/1094305737,site,ramps,Confirm which Ringstrasse ramp admits public parking with a current operator plan or readable entry signage.

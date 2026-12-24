@@ -1,0 +1,461 @@
+{
+  "release": "2026-12-16.0",
+  "sources": {
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  "features": {
+    "ddd88466-4099-4a08-a9db-b9331182ad9f": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Horstman Hut",
+      "point": [
+        -122.8844619,
+        50.0917841
+      ],
+      "sourceId": "106841905271850"
+    },
+    "3cff5f36-3b9a-4bcd-a3b4-759e9fd8fd30": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Steins Beers & Brats",
+      "point": [
+        -119.9263662,
+        38.9257507
+      ],
+      "sourceId": "319845241995058"
+    },
+    "e64129ec-dfd2-4868-8320-b84e8f3a065b": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "The Magic Cattle Guard Diner",
+      "point": [
+        -119.9077249,
+        50.8782526
+      ],
+      "sourceId": "108088577293013"
+    },
+    "ccc120c3-a69f-46d3-b8c5-655b16f60d38": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Ohana Deli and Market",
+      "point": [
+        -119.9079716,
+        50.8782695
+      ],
+      "sourceId": "102391834496192"
+    },
+    "39c371e4-f576-4bec-bf81-f692bd9e4c54": {
+      "type": "places",
+      "provider": "foursquare",
+      "license": "Apache-2.0",
+      "name": "Rink Bar",
+      "point": [
+        -120.1210409,
+        39.274881
+      ],
+      "sourceId": "5a48196409e283441f9ecb5e"
+    },
+    "aa80e2c4-de43-4f99-ac70-b6506a9a9aff": {
+      "type": "places",
+      "provider": "foursquare",
+      "license": "Apache-2.0",
+      "name": "Panorama Central Check In",
+      "point": [
+        -116.2380499,
+        50.4602293
+      ],
+      "sourceId": "4b7b733bf964a5201d642fe3"
+    },
+    "049b1f1a-a521-46a9-831c-e2bde4f07e68": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Black Forest Day Lodge",
+      "point": [
+        -118.9136446,
+        49.7248433
+      ],
+      "sourceId": "1152140578131219"
+    },
+    "70acb71d-1e59-4001-8a0d-6962d39f7f3d": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Quicksilver Lodge",
+      "point": [
+        -121.4724237,
+        46.9374
+      ],
+      "sourceId": "139661882772402"
+    },
+    "0fb81789-f618-4e3a-8de5-6d7480c33414": {
+      "type": "places",
+      "provider": "microsoft",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Jackson Hole General Store",
+      "point": [
+        -110.8277661,
+        43.5879837
+      ],
+      "sourceId": "2251799821043127"
+    },
+    "aecbaa6f-df78-4b4c-a008-f1b6daa7ba48": {
+      "type": "places",
+      "provider": "microsoft",
+      "license": "CDLA-Permissive-2.0",
+      "name": "The Nest",
+      "point": [
+        -111.659106,
+        40.5689965
+      ],
+      "sourceId": "562949961027048"
+    },
+    "60c18335-5b9f-495b-8f58-2f6bea2e4ca7": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Mazot Hut",
+      "point": [
+        -121.6741097,
+        45.3421882
+      ],
+      "sourceId": "152297064836347"
+    },
+    "df9a696c-39e8-49e4-8859-d4a2f8882e66": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Mokumokutei Barbecue House",
+      "point": [
+        140.6414849,
+        42.8491986
+      ],
+      "sourceId": "246333382216095"
+    },
+    "4e14dea1-dec6-4b55-9658-afbeeb6aef7c": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "バーベキューハウス 木々亭",
+      "point": [
+        140.6407124,
+        42.8501583
+      ],
+      "sourceId": "1828810800715014"
+    },
+    "f88f67ab-96fd-4e55-94d5-3d2accc82942": {
+      "type": "places",
+      "provider": "alltheplaces",
+      "license": "CC0-1.0",
+      "name": "Moxy Niseko Village",
+      "point": [
+        140.6841588,
+        42.8479126
+      ],
+      "sourceId": "bFlD8FF8rzJgj-sw7cgcbpIGp7g="
+    },
+    "84279d0c-45df-4ea5-baaa-82dd45c6937c": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "The Thirsty Squirrel",
+      "point": [
+        -111.5920991,
+        40.6189692
+      ],
+      "sourceId": "455031357887417"
+    },
+    "8033910a-3aa2-4b6a-b4c3-9bd57e290d7a": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Ice Bar @ Remarkable",
+      "point": [
+        168.8217705,
+        -45.0615899
+      ],
+      "sourceId": "215443905251058"
+    },
+    "d39ede5d-17ac-4231-a77d-ee3e36594e16": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Hotham Central",
+      "point": [
+        147.1426445,
+        -36.9818235
+      ],
+      "sourceId": "179357672117363"
+    },
+    "630b5688-2edd-40e3-97a5-1310d7ab36db": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Rifugio Lagazuoi",
+      "point": [
+        12.0081317,
+        46.527712
+      ],
+      "sourceId": "129151370483385"
+    },
+    "cd5f9bb5-ff47-4dd3-92ac-a466b8b1b0f1": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Restaurant Col Drusciè",
+      "point": [
+        12.1041226,
+        46.5430338
+      ],
+      "sourceId": "1181601431866174"
+    },
+    "87474479-0009-4fd9-9f22-9f8bd5c720f1": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Chavaty Hakuba",
+      "point": [
+        137.8380239,
+        36.7214115
+      ],
+      "sourceId": "102814672287260"
+    },
+    "40a2f372-403d-4cb8-a27c-b62cf6589f83": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Powdermill Inn Bessemer",
+      "point": [
+        -90.0821829,
+        46.5076971
+      ],
+      "sourceId": "106077042388948"
+    },
+    "58f8a1b1-ca6c-4e76-abcb-fb3c473f888f": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Gaiastova",
+      "point": [
+        10.5120009,
+        61.226191
+      ],
+      "sourceId": "188007894559067"
+    },
+    "2ec671e1-b1ea-47df-8b43-1c89f4b92933": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Skavlen Restaurant",
+      "point": [
+        10.490157,
+        61.2438636
+      ],
+      "sourceId": "540037149346037"
+    },
+    "ba389910-934f-4cbc-9787-f27406f2426a": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Aki’s Burger in Tirol",
+      "point": [
+        138.2860816,
+        36.8490455
+      ],
+      "sourceId": "103025984507110"
+    },
+    "7a5dd982-b91b-4e79-a767-44bdfe1535b5": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "レストラン トワサンク",
+      "point": [
+        138.2843274,
+        36.851458
+      ],
+      "sourceId": "1874829729274825"
+    },
+    "65977ebe-2426-41b1-a799-7cc8c2d84953": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "BASE Eat&Heat",
+      "point": [
+        29.1552418,
+        66.1693183
+      ],
+      "sourceId": "441603182360735"
+    },
+    "23bedecd-9623-4ed0-9fae-b2c3e39c7019": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "The Snow Bar",
+      "point": [
+        18.6789948,
+        68.4013365
+      ],
+      "sourceId": "152288634828459"
+    },
+    "0759fa6a-2b73-459e-8358-bca8d2ec38ee": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Hotell Fjället",
+      "point": [
+        18.6753631,
+        68.4069912
+      ],
+      "sourceId": "101382411396997"
+    },
+    "033c4cc1-eaf9-4e15-84c6-45f9ed0c8810": {
+      "type": "buildings",
+      "provider": "osm",
+      "license": "ODbL-1.0",
+      "name": "",
+      "point": [
+        7.2151959,
+        46.0786535
+      ],
+      "ring": [
+        [
+          7.2152174,
+          46.0785893
+        ],
+        [
+          7.2151315,
+          46.0786972
+        ],
+        [
+          7.2151744,
+          46.0787158
+        ],
+        [
+          7.2152603,
+          46.0786117
+        ],
+        [
+          7.2152174,
+          46.0785893
+        ]
+      ],
+      "sourceId": "w548725958@7"
+    },
+    "f5a0da2b-3b50-4efc-9c31-3046de88bd75": {
+      "type": "places",
+      "provider": "foursquare",
+      "license": "Apache-2.0",
+      "name": "Restaurant Au Chamois",
+      "point": [
+        7.6304448,
+        45.936919
+      ],
+      "sourceId": "4f083837e4b000dd752be782"
+    },
+    "37a4c027-3d4a-4cd0-b999-8e0ceb11c5fd": {
+      "type": "places",
+      "provider": "brightquery",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Hotel Da Compagnoni",
+      "point": [
+        7.6305521,
+        45.9353409
+      ],
+      "sourceId": "33190319095"
+    },
+    "23f595bd-f85d-488d-b9ee-cd29ab518ac4": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Kimberley Nordic Club",
+      "point": [
+        -116.0071331,
+        49.6823953
+      ],
+      "sourceId": "230147370498823"
+    },
+    "6a2bc5e9-bbec-4de1-91bf-13e341bed989": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Emmis Mosthütte",
+      "point": [
+        14.7847599,
+        46.5331888
+      ],
+      "sourceId": "195225400501856"
+    },
+    "a135feba-1fd8-4ea5-b489-5948ff106fc2": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Mountain Springs Lodge",
+      "point": [
+        -120.6532663,
+        47.7676786
+      ],
+      "sourceId": "358106852045",
+      "address": "19115 Chiwawa Loop Road"
+    },
+    "17bdcf5b-aeea-4787-9807-84e5aced57fd": {
+      "type": "buildings",
+      "provider": "osm",
+      "license": "ODbL-1.0",
+      "name": "Black Prince cabin",
+      "point": [
+        -119.0938729,
+        50.3796644
+      ],
+      "ring": [
+        [
+          -119.09383,
+          50.3797294
+        ],
+        [
+          -119.0937924,
+          50.3796165
+        ],
+        [
+          -119.0939158,
+          50.3795994
+        ],
+        [
+          -119.0939534,
+          50.3797123
+        ],
+        [
+          -119.09383,
+          50.3797294
+        ]
+      ],
+      "sourceId": "w908289487@2"
+    },
+    "5b322805-eeae-4210-8a59-7638f54d6f6b": {
+      "type": "places",
+      "provider": "brightquery",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Thyon Région Tourisme",
+      "point": [
+        7.3862404,
+        46.1854833
+      ],
+      "sourceId": "33591715082"
+    },
+    "efcc6d15-3377-4d63-a73b-49adbb79a2ca": {
+      "type": "places",
+      "provider": "meta",
+      "license": "CDLA-Permissive-2.0",
+      "name": "Ovovie Cermis",
+      "point": [
+        11.4716417,
+        46.2832322
+      ],
+      "sourceId": "334098280718520"
+    }
+  }
+}

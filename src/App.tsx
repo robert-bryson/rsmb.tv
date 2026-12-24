@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useSearchParams } from 'react-router-dom';
-import { Suspense, lazy, useLayoutEffect } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import { pageLoaders } from './navigation/pageLoaders';
 import { intentPrefetch } from './navigation/intentPrefetch';
 import { Layout } from './components/Layout';
@@ -10,6 +10,8 @@ import { RouteOrientation } from './components/RouteOrientation';
 import { MapPerformance } from './components/MapPerformance';
 import siteAliases from './content/siteAliases.json';
 import { canonicalPathname } from './utils/siteMetadata';
+import { shortLinkTarget } from './utils/shortLinks';
+import { getPostBySlug } from './content/posts';
 import { Home } from './pages/Home';
 
 const About = lazy(pageLoaders['/about']);
@@ -76,9 +78,18 @@ function LoadingFallback() {
   );
 }
 
+function ExternalRedirect({ href }: { href: string }) {
+  useEffect(() => { window.location.replace(href); }, [href]);
+  return <a href={href}>Open project</a>;
+}
+
 function AppRoutes() {
   const location = useLocation();
-  const pathname = canonicalPathname(location.pathname);
+  const cleanPath = canonicalPathname(location.pathname);
+  const pathname = shortLinkTarget(cleanPath, getPostBySlug) ?? cleanPath;
+  if (pathname.startsWith('https://')) {
+    return <ExternalRedirect href={pathname + location.search + location.hash} />;
+  }
   if (pathname !== location.pathname) {
     return <Navigate to={{ pathname, search: location.search, hash: location.hash }} state={location.state} replace />;
   }

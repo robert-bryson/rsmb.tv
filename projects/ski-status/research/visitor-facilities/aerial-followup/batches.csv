@@ -1,0 +1,8 @@
+group,first,last,areas,locations,pins,primary,lots,beforeConflicts,beforeUnclear,aligned,corrected,site,edge,unclear,conflict,needsFollowUp,paired,measured,medianM,p90M
+1,whistler-blackcomb,jackson-hole-mountain-resort,10,14,13,1,1,1,13,11,1,2,0,0,0,2,7,3,1.0,1.5
+2,snowbird,stevens-pass,10,14,13,2,4,2,12,8,1,2,3,0,0,5,11,2,1.4,2.2
+3,the-remarkables,bromont-montagne-dexperiences,10,11,11,4,2,0,11,7,0,2,2,0,0,4,2,0,,
+4,boyne-mountain,mount-cain,10,13,13,1,0,0,13,9,0,3,1,0,0,4,6,3,1.8,2.9
+5,mt-seymour,bruson,10,18,16,2,3,1,17,13,0,3,2,0,0,5,3,1,2.5,2.5
+6,cervino-ski-paradise,stoten-i-salen,10,13,13,0,3,0,13,7,1,4,1,0,0,5,1,0,,
+7,thyon,williams-lake-cross-country-ski-club,3,3,3,2,0,0,3,3,0,0,0,0,0,0,0,0,,

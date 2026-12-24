@@ -1,0 +1,159 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "killington-0-p1": "https://killington.com/client_media/files/mountain_maps/KillingtonWinterTrailMap2627.pdf",
+    "lodges3": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges2": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges4": "https://killington.com/transportation-parking-and-shuttles",
+    "lodges1": "https://killington.com/transportation-parking-and-shuttles"
+  },
+  "sourceLabels": {
+    "killington-0-p1": "2026/27 map · p. 1",
+    "lodges3": "2026/27 directory",
+    "lodges2": "2026/27 directory",
+    "lodges4": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Waffle Cabin",
+      "kind": "Dining",
+      "osm": "way/1360124238",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.7834795,
+        43.6023958
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7862707,43.6003746,-72.7806883,43.604417/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-06-22",
+        "observation": "The 2023 survey and Vermont’s spring imagery show the cabin between the lift and Bear Mountain lodge. Confirm seasonal service before visiting.",
+        "support": "https://www.wafflecabin.com/vt/killington-resort/"
+      }
+    },
+    {
+      "name": "Bear Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677467",
+      "sheet": "lodges3",
+      "point": [
+        -72.78356,
+        43.6020351
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7863109,43.6001942,-72.7807286,43.6042367/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the imagery show the east side of the lodge here."
+      }
+    },
+    {
+      "name": "K-1 Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677020",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.8035185,
+        43.617336
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8064779,43.6150498,-72.8008941,43.6190922/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The resort documents the rebuilt K-1 lodge. The August 2025 orthophoto places its roof northeast of the old foundation.",
+        "source": "https://killington.com/our-history",
+        "previous": [
+          -72.803686,
+          43.617071
+        ]
+      }
+    },
+    {
+      "name": "Peak Lodge",
+      "kind": "Lodges",
+      "osm": "way/621294934",
+      "sheet": "killington-0-p1",
+      "point": [
+        -72.8178098,
+        43.6049589
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8206011,43.6029377,-72.8150185,43.6069801/900x900.jpg?collection=naip&item=vt_m_4307226_nw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Ramshead Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677031",
+      "sheet": "lodges2",
+      "point": [
+        -72.7986848,
+        43.6259894
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8004584,43.6239529,-72.7948738,43.6279954/900x900.jpg?collection=naip&item=vt_m_4307218_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Skyeship Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677466",
+      "sheet": "lodges4",
+      "point": [
+        -72.7567431,
+        43.6143957
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7595348,43.6123745,-72.7539514,43.6164169/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Snowshed Lodge",
+      "kind": "Lodges",
+      "osm": "way/255677023",
+      "sheet": "lodges1",
+      "point": [
+        -72.7966474,
+        43.6259589
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8004584,43.6239529,-72.7948738,43.6279954/900x900.jpg?collection=naip&item=vt_m_4307218_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    }
+  ]
+}

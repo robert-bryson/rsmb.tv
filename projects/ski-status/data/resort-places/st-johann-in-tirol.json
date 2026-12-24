@@ -1,0 +1,95 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "st-johann-in-tirol-0-p1": "https://www.bergbahnen-stjohann.at/media/pistenplan.pdf"
+  },
+  "sourceLabels": {
+    "st-johann-in-tirol-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Baßgeigeralm",
+      "kind": "Dining",
+      "osm": "way/118900257",
+      "sheet": "st-johann-in-tirol-0-p1",
+      "point": [
+        12.4180027,
+        47.4991457
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45833/70057.jpeg"
+      }
+    },
+    {
+      "name": "Grander Schupf",
+      "kind": "Dining",
+      "osm": "node/1348214739",
+      "sheet": "st-johann-in-tirol-0-p1",
+      "point": [
+        12.4453175,
+        47.5066163
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45829/70067.jpeg"
+      }
+    },
+    {
+      "name": "Hochfeldalm",
+      "kind": "Dining",
+      "osm": "node/1681241991",
+      "sheet": "st-johann-in-tirol-0-p1",
+      "point": [
+        12.4242736,
+        47.5057308
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45830/70059.jpeg"
+      }
+    },
+    {
+      "name": "Müllneralm",
+      "kind": "Dining",
+      "osm": "way/101038648",
+      "sheet": "st-johann-in-tirol-0-p1",
+      "point": [
+        12.4167366,
+        47.4954135
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45835/70056.jpeg"
+      }
+    },
+    {
+      "name": "Rolba Run Stüberl",
+      "kind": "Dining",
+      "osm": "way/99503319",
+      "sheet": "st-johann-in-tirol-0-p1",
+      "point": [
+        12.4212191,
+        47.5161571
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45824/70058.jpeg"
+      }
+    }
+  ]
+}

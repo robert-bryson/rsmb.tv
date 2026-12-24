@@ -1,0 +1,108 @@
+.ski-region-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--ski-header);
+    border-bottom: 1px solid var(--ski-line);
+}
+.ski-region-header h1 { font-weight: 650; font-size: 1.125rem; margin-right: auto; }
+.ski-region-pane { overflow: auto; container-type: inline-size; overscroll-behavior: contain; scroll-padding-top: 8rem; }
+.ski-regions {
+    padding: 0.75rem 1rem 2rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.ski-regions .ski-input { display: block; width: 100%; padding-inline: 0.5rem; font: inherit; }
+.ski-regions h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.875rem 0 0.5rem;
+    font-weight: 650;
+    font-size: 1rem;
+}
+.ski-region-note, .ski-regions small, .ski-regions h2 span {
+    display: block;
+    color: var(--ski-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+.ski-region-note { margin-block: 0.55rem; }
+.ski-region-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.ski-region-controls { display: grid; gap: 0.5rem; grid-template-columns: minmax(9rem, 1fr) auto minmax(0, 2fr); align-items: end; }
+.ski-region-controls label { color: var(--ski-muted); }
+.ski-region-controls .ski-input { margin-top: 0.25rem; }
+.ski-region-controls button[aria-pressed="true"] { color: var(--ski-highlight); border-color: var(--ski-selected-line); }
+.ski-region-places {
+    position: sticky;
+    top: 0;
+    padding-block: 0.5rem 0.125rem;
+    border-bottom: 1px solid var(--ski-line);
+    background: var(--ski-background);
+    z-index: 1;
+}
+.ski-region-places > div { display: flex; flex-direction: column; gap: 0.25rem; }
+.ski-region-places select { font-weight: 650; }
+.ski-region-explore { display: flex; align-items: center; align-self: start; gap: 0.375rem; margin-top: auto; min-height: 2.4rem; color: var(--ski-link); }
+.ski-region-explore .ski-icon { width: 1rem; height: 1rem; }
+.ski-pass-choice { display: flex; gap: 0.625rem; align-items: center; margin-block: 0.75rem 0.375rem; }
+.ski-pass-choice select { flex: 1; }
+.ski-coverage-cell {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--ski-line);
+    border-radius: var(--ski-radius);
+    background: var(--ski-header);
+}
+.ski-coverage-cell:hover { background: var(--ski-hover); }
+.ski-coverage-cell[aria-pressed="true"] { background: var(--ski-selected); border-color: var(--ski-highlight); }
+.ski-coverage-cell strong { font-size: 1.375rem; line-height: 1.1; }
+.ski-coverage-cell strong span { font-weight: 500; font-size: 0.875rem; }
+.ski-coverage-track { margin-block: 0.275rem; width: 100%; border-radius: 0.25rem; height: 0.325rem; background-color: #415768; }
+.ski-coverage-track span { display: block; height: 100%; background-color: #78e5ad; border-radius: inherit; }
+.ski-regions [data-access="included"] { color: #78e5ad; }
+.ski-regions [data-access="blackout"] { color: #ffa79d; }
+.ski-regions :is([data-access="discount"], [data-access="unknown"]) { color: #f0c478; }
+.ski-region-metric { padding-block: 0.5rem; border-top: 1px solid var(--ski-line); }
+.ski-region-metric h3 { color: var(--ski-muted); margin-bottom: 0.2rem; }
+.ski-region-metric strong { font-size: 1rem; }
+.ski-shared-days { padding-inline-start: 0.75rem; border-left: 2px solid var(--ski-highlight); margin-block: 0.65rem; }
+.ski-region-partners li {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: start;
+    border-bottom: 1px solid var(--ski-line);
+    padding: 0.65rem 0.125rem;
+    color: var(--ski-muted);
+}
+.ski-region-partners li[data-highlighted] { background-color: var(--ski-selected); }
+.ski-region-partners a, .ski-region-partners summary { color: var(--ski-link); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.ski-partner-name { color: var(--ski-text); font-weight: 650; text-align: left; padding-block: 0.275rem; }
+.ski-partner-name:hover { text-decoration: underline; }
+.ski-region-partners .ski-pin { flex-shrink: 0; }
+@media (max-width: 38rem) {
+    .ski-region-header { gap: 0.35rem; padding: 0.375rem 0.5rem; }
+    .ski-region-header h1 { font-size: 1rem; margin-inline: auto; }
+    .ski-region-header .ski-actions { width: 100%; justify-content: space-between; gap: 0.25rem; }
+    .ski-region-header .ski-control { font-size: 0.8125rem; padding-inline: 0.45rem; }
+}
+@container (max-width: 27rem) {
+    .ski-regions { padding: 0.5rem 0.55rem 1rem; }
+    .ski-region-grid { gap: 0.375rem; }
+    .ski-region-controls { grid-template-columns: minmax(0, 1fr) auto; }
+    .ski-region-controls label:last-child { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; }
+    .ski-region-controls label:last-child .ski-input { margin: 0; width: auto; flex: 1; }
+    .ski-coverage-cell { padding: 0.55rem; }
+    .ski-regions small, .ski-region-note { font-size: 0.75rem; }
+    .ski-coverage-cell strong span { font-size: 0.8125rem; }
+}

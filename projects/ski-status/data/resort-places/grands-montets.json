@@ -1,0 +1,217 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "grands-montets-basev-p1": "https://www.chamonix.com/sites/default/files/media/brochures/Plan_Argentiere_2022.pdf#page=1"
+  },
+  "sourceLabels": {
+    "grands-montets-basev-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Plan Joran gondola",
+      "kind": "Access",
+      "osm": "way/305162725",
+      "sheet": "grands-montets-basev-p1",
+      "point": [
+        6.9282173,
+        45.9790112
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46641&TILECOL=68058&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Parking des Grands Montets",
+      "kind": "Parking",
+      "osm": "way/48918139",
+      "sheet": "grands-montets-basev-p1",
+      "outline": [
+        [
+          6.9251409,
+          45.9790875
+        ],
+        [
+          6.9252822,
+          45.979213
+        ],
+        [
+          6.9253397,
+          45.9792591
+        ],
+        [
+          6.9253924,
+          45.9793014
+        ],
+        [
+          6.9254611,
+          45.9792694
+        ],
+        [
+          6.9256604,
+          45.9791765
+        ],
+        [
+          6.9258374,
+          45.9790603
+        ],
+        [
+          6.9258927,
+          45.979024
+        ],
+        [
+          6.9260525,
+          45.9788917
+        ],
+        [
+          6.9259875,
+          45.9787176
+        ],
+        [
+          6.926082,
+          45.9785991
+        ],
+        [
+          6.9261874,
+          45.9785381
+        ],
+        [
+          6.9262607,
+          45.9784956
+        ],
+        [
+          6.9263003,
+          45.9784727
+        ],
+        [
+          6.9263042,
+          45.9784458
+        ],
+        [
+          6.9262947,
+          45.9784174
+        ],
+        [
+          6.9262708,
+          45.9783906
+        ],
+        [
+          6.9262513,
+          45.9783814
+        ],
+        [
+          6.9261968,
+          45.9783557
+        ],
+        [
+          6.9261799,
+          45.9783495
+        ],
+        [
+          6.9260966,
+          45.9783188
+        ],
+        [
+          6.9260255,
+          45.9782926
+        ],
+        [
+          6.9259974,
+          45.9783099
+        ],
+        [
+          6.9259712,
+          45.9783178
+        ],
+        [
+          6.9258363,
+          45.9783587
+        ],
+        [
+          6.9257887,
+          45.9782864
+        ],
+        [
+          6.9256914,
+          45.978194
+        ],
+        [
+          6.9254518,
+          45.9780592
+        ],
+        [
+          6.9253851,
+          45.9780276
+        ],
+        [
+          6.9251073,
+          45.9779489
+        ],
+        [
+          6.9248406,
+          45.977888
+        ],
+        [
+          6.9246629,
+          45.9778475
+        ],
+        [
+          6.9244994,
+          45.9778102
+        ],
+        [
+          6.9242144,
+          45.9777451
+        ],
+        [
+          6.924125,
+          45.9777247
+        ],
+        [
+          6.9240986,
+          45.9777922
+        ],
+        [
+          6.9240807,
+          45.9778161
+        ],
+        [
+          6.92407,
+          45.9779632
+        ],
+        [
+          6.9243181,
+          45.978228
+        ],
+        [
+          6.9246734,
+          45.9786715
+        ],
+        [
+          6.9248232,
+          45.9788342
+        ],
+        [
+          6.9251409,
+          45.9790875
+        ]
+      ],
+      "point": [
+        6.9253885,
+        45.9785131
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=23320&TILECOL=34028&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

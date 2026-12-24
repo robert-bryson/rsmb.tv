@@ -1,0 +1,108 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "1": "https://www.angelfireresort.com/wp-content/uploads/2026/11/WTR_Base-Area-Map_26-27.jpg",
+    "0": "https://www.angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg"
+  },
+  "places": [
+    {
+      "name": "Village Haus",
+      "kind": "Lodges",
+      "osm": "way/1182661872",
+      "sheet": "1",
+      "point": [
+        -105.272803,
+        36.387011
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
+    },
+    {
+      "name": "The Lodge",
+      "kind": "Lodging",
+      "osm": "way/1150327481",
+      "sheet": "1",
+      "point": [
+        -105.2730513,
+        36.3876812
+      ],
+      "precision": "building",
+      "food": [
+        "Legends Grill",
+        "The Lift Café"
+      ],
+      "note": "The Lift Café is on level 1. Legends Grill is on level 2.",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
+    },
+    {
+      "name": "Lift ticket office",
+      "kind": "Services",
+      "osm": "way/1119742983",
+      "sheet": "1",
+      "point": [
+        -105.2723275,
+        36.3866588
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes cover the small ticket building along the approach."
+      }
+    },
+    {
+      "name": "El Jefe",
+      "kind": "Dining",
+      "osm": "way/1182661874",
+      "sheet": "1",
+      "point": [
+        -105.271634,
+        36.3869239
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
+    },
+    {
+      "name": "Summit Haus",
+      "kind": "Dining",
+      "osm": "way/820071661",
+      "sheet": "0",
+      "point": [
+        -105.2366601,
+        36.3760128
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2391705,36.3739916,-105.2341497,36.378034/900x900.jpg?collection=naip&item=nm_m_3610539_sw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
+    }
+  ]
+}

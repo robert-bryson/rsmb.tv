@@ -1,0 +1,645 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "big-sky-resort-0-p1": "https://cdn.sanity.io/files/8ts88bij/big-sky/b60b44b9f074e91b58345e424f3237dd7f5d60e7.pdf",
+    "lodges0": "https://www.bigskyresort.com/getting-here/base-areas",
+    "lodges2": "https://www.bigskyresort.com/getting-here/base-areas",
+    "large-1": "https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg",
+    "large-2": "https://www.bigskyresort.com/dining/vista-hall",
+    "large-3": "https://cdn.sanity.io/images/8ts88bij/big-sky/3d5ff4da43c44ab439972cf992825998d91a2012-4375x2036.png",
+    "large-4": "https://www.bigskyresort.com/lodging/hotels/huntley-lodge",
+    "large-5": "https://www.bigskyresort.com/dining/mocha",
+    "large-6": "https://www.bigskyresort.com/lodging/hotels/summit-hotel",
+    "large-7": "https://www.bigskyresort.com/lodging/hotels/village-center",
+    "large-8": "https://www.bigskyresort.com/getting-here/base-areas",
+    "large-9": "https://www.bigskyresort.com/shopping/madison-mercantile",
+    "large-10": "https://www.bigskyresort.com/dining/headwaters-grille",
+    "large-11": "https://cdn.sanity.io/files/8ts88bij/big-sky/35b0e06e97ccfbad9181e88f20167775c6c36287.pdf",
+    "large-12": "https://www.bigskyresort.com/dining/everetts-8800",
+    "large-base-25-1": "https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2",
+    "large-base-25-2": "https://bigskyrealestategroup.com/moonlight-lodge/",
+    "large-base-26-1": "https://spanishpeaks.com/montage-big-sky/",
+    "large-base-26-2": "https://www.bigskyresort.com/getting-here/base-areas"
+  },
+  "sourceLabels": {
+    "big-sky-resort-0-p1": "Undated map · p. 1",
+    "lodges0": "2026/27 directory",
+    "lodges2": "2026/27 directory",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-10": "Visitor guide",
+    "large-11": "Visitor plan",
+    "large-12": "Visitor guide",
+    "large-base-25-1": "Visitor plan",
+    "large-base-25-2": "Visitor guide",
+    "large-base-26-1": "Visitor guide",
+    "large-base-26-2": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Moonlight Lodge",
+      "kind": "Lodges",
+      "osm": "way/209633073",
+      "sheet": "big-sky-resort-0-p1",
+      "point": [
+        -111.4216891,
+        45.2950764
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4245624,45.2930552,-111.4188158,45.2970976/900x900.jpg?collection=naip&item=mt_m_4511145_se_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-02"
+      },
+      "sector": "Moonlight",
+      "services": [
+        "Moonlight members’ lounge",
+        "Moonlight members’ slopeside lockers",
+        "Moonlight members’ ski valet",
+        "Moonlight members’ pool and fitness centre"
+      ],
+      "tenantSheets": {
+        "Moonlight members’ lounge": "large-base-25-1",
+        "Moonlight members’ slopeside lockers": "large-base-25-1",
+        "Moonlight members’ ski valet": "large-base-25-1",
+        "Moonlight members’ pool and fitness centre": "large-base-25-1",
+        "Moonlight Tavern (members and guests)": "large-base-25-1"
+      },
+      "food": [
+        "Moonlight Tavern (members and guests)"
+      ]
+    },
+    {
+      "name": "Snowcrest Lodge",
+      "kind": "Lodges",
+      "osm": "way/232702246",
+      "sheet": "lodges0",
+      "point": [
+        -111.401572,
+        45.284178
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4044447,45.2821568,-111.3986993,45.2861992/900x900.jpg?collection=naip&item=mt_m_4511145_se_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-02"
+      },
+      "sector": "Mountain Village",
+      "services": [
+        "Big Sky Sports Rentals at Snowcrest",
+        "Big Sky Sports Demo Center",
+        "Mountain Sports",
+        "Adult lessons meeting area",
+        "Lone Peak Playhouse at Mountain Village"
+      ],
+      "tenantSheets": {
+        "Big Sky Sports Rentals at Snowcrest": "large-1",
+        "Big Sky Sports Demo Center": "large-1",
+        "Mountain Sports": "large-1",
+        "Adult lessons meeting area": "large-1",
+        "Lone Peak Playhouse at Mountain Village": "large-1",
+        "Yeti Dogs": "large-1"
+      },
+      "food": [
+        "Yeti Dogs"
+      ]
+    },
+    {
+      "name": "Montage Big Sky",
+      "kind": "Lodging",
+      "osm": "node/14345664706",
+      "sheet": "lodges2",
+      "point": [
+        -111.3686727,
+        45.2594422
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.3715442,45.257421,-111.3658012,45.2614634/900x900.jpg?collection=naip&item=mt_m_4511146_sw_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-02"
+      },
+      "sector": "Montage",
+      "food": [
+        "Cortina",
+        "Alpenglow",
+        "Wildflower Market",
+        "Beartooth Pub & Rec",
+        "Backcast Bar & Grill",
+        "Rivalry Room"
+      ],
+      "tenantSheets": {
+        "Cortina": "large-base-26-1",
+        "Alpenglow": "large-base-26-1",
+        "Wildflower Market": "large-base-26-1",
+        "Beartooth Pub & Rec": "large-base-26-1",
+        "Backcast Bar & Grill": "large-base-26-1",
+        "Rivalry Room": "large-base-26-1",
+        "Spa Montage Big Sky": "large-base-26-1"
+      },
+      "services": [
+        "Spa Montage Big Sky"
+      ]
+    },
+    {
+      "name": "The Exchange",
+      "kind": "Lodges",
+      "osm": "way/232593604",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4007021,
+        45.2842293
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4007021,45.2842293&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The village map labels this former mall building The Exchange. Vista Hall is upstairs."
+      },
+      "sector": "Mountain Village",
+      "food": [
+        "Hungry Moose Market",
+        "Montana Jack",
+        "Westward Social",
+        "Vista Hall",
+        "Café + Bakery",
+        "3 Forks Deli",
+        "Deluxe Grill",
+        "Taqueria",
+        "Stone Fired Pizza",
+        "Sushi + Bowls",
+        "Vista Bar"
+      ],
+      "tenantSheets": {
+        "Hungry Moose Market": "large-1",
+        "Montana Jack": "large-1",
+        "Westward Social": "large-1",
+        "Vista Hall": "large-1",
+        "Café + Bakery": "large-2",
+        "3 Forks Deli": "large-2",
+        "Deluxe Grill": "large-2",
+        "Taqueria": "large-2",
+        "Stone Fired Pizza": "large-2",
+        "Sushi + Bowls": "large-2",
+        "Vista Bar": "large-2",
+        "Big Sky Cap Co.": "large-1",
+        "Big Sky Candy Bar": "large-1",
+        "Big Sky Sports": "large-1",
+        "Lone Peak Logo": "large-1",
+        "Ski & Snowboard Tuning & Repair": "large-1"
+      },
+      "services": [
+        "Big Sky Cap Co.",
+        "Big Sky Candy Bar",
+        "Big Sky Sports",
+        "Lone Peak Logo",
+        "Ski & Snowboard Tuning & Repair"
+      ]
+    },
+    {
+      "name": "Exchange Lot",
+      "kind": "Parking",
+      "osm": "way/232654653",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.3999616,
+        45.2845061
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.3999616,45.2845061&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The paid lot faces The Exchange. Follow signs for drop-off and parking."
+      },
+      "outline": [
+        [
+          -111.4001226,
+          45.2850532
+        ],
+        [
+          -111.4003404,
+          45.2848646
+        ],
+        [
+          -111.4003697,
+          45.2848308
+        ],
+        [
+          -111.4003825,
+          45.2847912
+        ],
+        [
+          -111.4003837,
+          45.2846734
+        ],
+        [
+          -111.4003263,
+          45.2846726
+        ],
+        [
+          -111.4003287,
+          45.2845547
+        ],
+        [
+          -111.4002233,
+          45.2844756
+        ],
+        [
+          -111.4002221,
+          45.2843142
+        ],
+        [
+          -111.4000816,
+          45.2843158
+        ],
+        [
+          -111.4000816,
+          45.2842227
+        ],
+        [
+          -111.4001671,
+          45.2842235
+        ],
+        [
+          -111.4001577,
+          45.2841156
+        ],
+        [
+          -111.4001249,
+          45.284062
+        ],
+        [
+          -111.400064,
+          45.2840085
+        ],
+        [
+          -111.3999891,
+          45.2839706
+        ],
+        [
+          -111.3999703,
+          45.2839656
+        ],
+        [
+          -111.3999469,
+          45.2839805
+        ],
+        [
+          -111.3998169,
+          45.283959
+        ],
+        [
+          -111.3995476,
+          45.2840991
+        ],
+        [
+          -111.3994902,
+          45.2841395
+        ],
+        [
+          -111.3994504,
+          45.284301
+        ],
+        [
+          -111.3995159,
+          45.2843034
+        ],
+        [
+          -111.3996623,
+          45.2845103
+        ],
+        [
+          -111.4001226,
+          45.2850532
+        ]
+      ],
+      "sector": "Mountain Village"
+    },
+    {
+      "name": "Huntley Lodge",
+      "kind": "Lodging",
+      "osm": "way/174360629",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4014629,
+        45.2857618
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4014629,45.2857618&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The guest services and restaurants listed here share the hotel complex."
+      },
+      "sector": "Mountain Village",
+      "food": [
+        "Mocha in the Huntley",
+        "Chet’s Bar & Grill"
+      ],
+      "tenantSheets": {
+        "Mocha in the Huntley": "large-5",
+        "Chet’s Bar & Grill": "large-4",
+        "Huntley Trading Post": "large-1",
+        "Big Sky Sports Huntley Rental": "large-1",
+        "Solace Spa & Recovery Lounge": "large-1"
+      },
+      "services": [
+        "Huntley Trading Post",
+        "Big Sky Sports Huntley Rental",
+        "Solace Spa & Recovery Lounge"
+      ]
+    },
+    {
+      "name": "Summit Hotel",
+      "kind": "Lodging",
+      "osm": "way/231656270",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.400547,
+        45.2834541
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.400547,45.2834541&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel fronts the plaza by the Ramcharger lift."
+      },
+      "sector": "Mountain Village",
+      "food": [
+        "Carabiner",
+        "Peaks Chophouse & Wine Lounge"
+      ],
+      "tenantSheets": {
+        "Carabiner": "large-1",
+        "Peaks Chophouse & Wine Lounge": "large-1",
+        "Provisions": "large-1",
+        "Big Sky Sports Summit Performance Rental": "large-1"
+      },
+      "services": [
+        "Provisions",
+        "Big Sky Sports Summit Performance Rental"
+      ]
+    },
+    {
+      "name": "Village Center Hotel",
+      "kind": "Lodging",
+      "osm": "way/232792696",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4018517,
+        45.2849463
+      ],
+      "precision": "building",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4018517,45.2849463&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The shops and cafés face the village plaza."
+      },
+      "sector": "Mountain Village",
+      "food": [
+        "M by The Alinea Group",
+        "Treeline Coffee"
+      ],
+      "tenantSheets": {
+        "M by The Alinea Group": "large-1",
+        "Treeline Coffee": "large-1",
+        "Peak Pros": "large-1",
+        "Rider’s Room": "large-1",
+        "Ski valet": "large-1"
+      },
+      "services": [
+        "Peak Pros",
+        "Rider’s Room",
+        "Ski valet"
+      ]
+    },
+    {
+      "name": "Arrowhead Mall",
+      "kind": "Lodges",
+      "osm": "way/232792699",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.3995737,
+        45.2836571
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.3995737,45.2836571&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The Cabin is in this separate building beyond the Summit Hotel."
+      },
+      "sector": "Mountain Village",
+      "food": [
+        "The Cabin",
+        "Scissorbills"
+      ],
+      "tenantSheets": {
+        "The Cabin": "large-1",
+        "Scissorbills": "large-1"
+      }
+    },
+    {
+      "name": "Madison Base",
+      "kind": "Lodges",
+      "osm": "node/6030568881",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        -111.432353,
+        45.3106704
+      ],
+      "precision": "site",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.432353,45.3106704&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "These businesses share the base area by the south edge of the lot. Individual counters have no verified doorway pins."
+      },
+      "sector": "Madison",
+      "services": [
+        "Madison Mercantile",
+        "Big Sky Sports Madison Rental & Repair",
+        "Lone Peak Playhouse at Madison"
+      ],
+      "tenantSheets": {
+        "Madison Mercantile": "large-9",
+        "Headwaters Grille": "large-10",
+        "Big Sky Sports Madison Rental & Repair": "large-1",
+        "Lone Peak Playhouse at Madison": "large-1"
+      },
+      "food": [
+        "Headwaters Grille"
+      ]
+    },
+    {
+      "name": "Madison Base Lot",
+      "kind": "Parking",
+      "osm": "way/629308181",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4326044,
+        45.3113289
+      ],
+      "precision": "lot",
+      "sheet": "large-11",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4326044,45.3113289&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lot occupies the clearing immediately north of the Madison buildings."
+      },
+      "outline": [
+        [
+          -111.4330233,
+          45.3119508
+        ],
+        [
+          -111.4329736,
+          45.3119567
+        ],
+        [
+          -111.4327693,
+          45.3119005
+        ],
+        [
+          -111.4325632,
+          45.3119257
+        ],
+        [
+          -111.4323965,
+          45.3118989
+        ],
+        [
+          -111.4322655,
+          45.3118661
+        ],
+        [
+          -111.4321666,
+          45.3117953
+        ],
+        [
+          -111.4319569,
+          45.3113894
+        ],
+        [
+          -111.4319015,
+          45.3112981
+        ],
+        [
+          -111.4318216,
+          45.3112407
+        ],
+        [
+          -111.4318579,
+          45.3110322
+        ],
+        [
+          -111.4316077,
+          45.3108902
+        ],
+        [
+          -111.4317339,
+          45.3107011
+        ],
+        [
+          -111.4320253,
+          45.3107571
+        ],
+        [
+          -111.4322115,
+          45.3107365
+        ],
+        [
+          -111.4323038,
+          45.3107407
+        ],
+        [
+          -111.4327825,
+          45.3108657
+        ],
+        [
+          -111.4328833,
+          45.3109149
+        ],
+        [
+          -111.4332317,
+          45.3112478
+        ],
+        [
+          -111.4333481,
+          45.3114136
+        ],
+        [
+          -111.4333592,
+          45.3115612
+        ],
+        [
+          -111.4333211,
+          45.3117269
+        ],
+        [
+          -111.4332166,
+          45.3118255
+        ],
+        [
+          -111.4330233,
+          45.3119508
+        ]
+      ],
+      "sector": "Madison"
+    },
+    {
+      "name": "Everett’s 8800",
+      "kind": "Dining",
+      "osm": "way/556032598",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.3951249,
+        45.2724485
+      ],
+      "precision": "building",
+      "sheet": "large-12",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.3951249,45.2724485&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant roof adjoins the Ramcharger summit."
+      },
+      "sector": "Andesite Mountain"
+    }
+  ]
+}

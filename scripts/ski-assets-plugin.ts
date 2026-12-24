@@ -19,6 +19,7 @@ const assetTypes = new Map([
 const loopback = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const maxIconBytes = 1024 * 1024;
 const maxTerrainBytes = 64 * 1024 * 1024;
+const releaseBatchSize = 16;
 
 function runtimeAssetLimit(file: string) {
     return file.endsWith('.pmtiles') ? maxTerrainBytes : maxIconBytes;
@@ -207,10 +208,14 @@ export function skiAssetsPlugin({ root, releaseUrl, includeInBuild }: { root: st
         async buildStart() {
             if (!includeInBuild) return;
             const base = releaseAssetBase(releaseUrl);
-            await Promise.all([...skiRuntimeFiles].map(async ([file, { localFile, sha256 }]) => {
-                const source = verifySkiAsset(file, await loadReleaseAsset(root, base, file, localFile), sha256);
-                this.emitFile({ type: 'asset', fileName: skiAssetUrl(file).slice(1), source });
-            }));
+            // A cold build would otherwise open hundreds of connections to the same mirror.
+            const files = [...skiRuntimeFiles];
+            for (let i = 0; i < files.length; i += releaseBatchSize) {
+                await Promise.all(files.slice(i, i + releaseBatchSize).map(async ([file, { localFile, sha256 }]) => {
+                    const source = verifySkiAsset(file, await loadReleaseAsset(root, base, file, localFile), sha256);
+                    this.emitFile({ type: 'asset', fileName: skiAssetUrl(file).slice(1), source });
+                }));
+            }
         },
     };
 }

@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bernina Diavolezza valley station",
+      "kind": "Access",
+      "osm": "way/336935180",
+      "sheet": "lodges0",
+      "point": [
+        9.9834511,
+        46.4409867
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69170/46398.jpeg"
+      }
+    }
+  ]
+}

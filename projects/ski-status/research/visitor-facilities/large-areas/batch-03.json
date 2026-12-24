@@ -1,0 +1,3551 @@
+[
+  {
+    "area": "val-di-fiemme-obereggen",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Fondovalle": "base",
+      "Cavalese": "base",
+      "Obereggen": "base",
+      "Predazzo · Stalimen": "base",
+      "Pampeago": "base",
+      "Cermis": "mountain",
+      "Latemar": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Alpe Cermis Fondovalle gondola",
+        "sector": "Fondovalle",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Fondovalle ticket office",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Alpe Cermis Fondovalle car park",
+        "sector": "Fondovalle"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Cavalese gondola",
+        "sector": "Cavalese",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/58779165",
+        "group": "base-eu5",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.46493,
+          46.2852153
+        ],
+        "view": "05d33e5883bca388876c72a7cf25298f10198f154dfa615ddb61206c78175cdf",
+        "observation": "The town terminal and ticket counter are uphill from Fondovalle.",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Cavalese ticket office",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            11.4650942,
+            46.2853955
+          ],
+          [
+            11.465099,
+            46.285265
+          ],
+          [
+            11.4652682,
+            46.2852664
+          ],
+          [
+            11.4652668,
+            46.285221
+          ],
+          [
+            11.4651411,
+            46.2851658
+          ],
+          [
+            11.4650366,
+            46.2851898
+          ],
+          [
+            11.4649534,
+            46.285035
+          ],
+          [
+            11.4646357,
+            46.2851377
+          ],
+          [
+            11.4646451,
+            46.2851618
+          ],
+          [
+            11.4645822,
+            46.2851782
+          ],
+          [
+            11.4646811,
+            46.2853307
+          ],
+          [
+            11.4648354,
+            46.2852918
+          ],
+          [
+            11.4648785,
+            46.2853268
+          ],
+          [
+            11.4650942,
+            46.2853955
+          ]
+        ]
+      },
+      {
+        "name": "Cavalese gondola parking",
+        "sector": "Cavalese",
+        "kind": "Parking",
+        "source": "large-1",
+        "precision": "lot",
+        "osm": "way/25163770",
+        "group": "base-eu5",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.4648173,
+          46.2856884
+        ],
+        "view": "dec37e62c2130c75bd9a85ef0bad70bab60d62f5e083ab0257e3a8f20394826f",
+        "observation": "The parking apron is on the town side of the terminal.",
+        "outline": [
+          [
+            11.4642765,
+            46.2860119
+          ],
+          [
+            11.4643751,
+            46.2860077
+          ],
+          [
+            11.4646696,
+            46.285972
+          ],
+          [
+            11.4648198,
+            46.285994
+          ],
+          [
+            11.4648638,
+            46.2859363
+          ],
+          [
+            11.4650733,
+            46.2860056
+          ],
+          [
+            11.4652949,
+            46.2860328
+          ],
+          [
+            11.4653905,
+            46.2860234
+          ],
+          [
+            11.4654391,
+            46.2858891
+          ],
+          [
+            11.4655264,
+            46.2855959
+          ],
+          [
+            11.4655202,
+            46.2855417
+          ],
+          [
+            11.4654892,
+            46.2855
+          ],
+          [
+            11.4653711,
+            46.2854504
+          ],
+          [
+            11.4650377,
+            46.285412
+          ],
+          [
+            11.464751,
+            46.2853439
+          ],
+          [
+            11.4646547,
+            46.2853731
+          ],
+          [
+            11.464419,
+            46.2855527
+          ],
+          [
+            11.4641723,
+            46.2855777
+          ],
+          [
+            11.4640363,
+            46.2859897
+          ],
+          [
+            11.4642765,
+            46.2860119
+          ]
+        ]
+      },
+      {
+        "name": "Oberholz chairlift",
+        "sector": "Obereggen",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/292600469",
+        "group": "geo9_20",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5270548,
+          46.3834186
+        ],
+        "view": "520c75b6286e60cf609133ec8452df5ceeb17d9814c6ed50a358b7a58a70b770",
+        "observation": "The lower station sits beside the curved base building.",
+        "outline": [
+          [
+            11.5269201,
+            46.3834631
+          ],
+          [
+            11.5269959,
+            46.3835133
+          ],
+          [
+            11.5271897,
+            46.383374
+          ],
+          [
+            11.5271139,
+            46.3833238
+          ],
+          [
+            11.5269201,
+            46.3834631
+          ]
+        ]
+      },
+      {
+        "name": "Ochsenweide gondola",
+        "sector": "Obereggen",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/292600471",
+        "group": "geo9_20",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5249733,
+          46.3828564
+        ],
+        "view": "801ba174bc4a99d39bc113658456b920faa0a2b3d0ebfb117b4250a5c8ad3488",
+        "observation": "The valley terminal is just across the road from the main parking area.",
+        "outline": [
+          [
+            11.5250632,
+            46.3827956
+          ],
+          [
+            11.5249929,
+            46.3827705
+          ],
+          [
+            11.5248903,
+            46.3829103
+          ],
+          [
+            11.52489,
+            46.3829271
+          ],
+          [
+            11.5249003,
+            46.3829364
+          ],
+          [
+            11.5249149,
+            46.3829412
+          ],
+          [
+            11.5249394,
+            46.3829423
+          ],
+          [
+            11.5249569,
+            46.382935
+          ],
+          [
+            11.5250632,
+            46.3827956
+          ]
+        ]
+      },
+      {
+        "name": "Obereggen valley parking",
+        "sector": "Obereggen",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/40446714",
+        "group": "geo9_20",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5249174,
+          46.383437
+        ],
+        "view": "871e3c53bc4699560df61b95cc1404b869be05c09d104d5212501fd8f0851e5d",
+        "observation": "The mapped lot follows the curve opposite the Ochsenweide terminal.",
+        "mappedName": "Obereggen Latemar Skicenter",
+        "outline": [
+          [
+            11.5254244,
+            46.3836597
+          ],
+          [
+            11.525432,
+            46.3835186
+          ],
+          [
+            11.5255768,
+            46.3834724
+          ],
+          [
+            11.5255658,
+            46.3834261
+          ],
+          [
+            11.5257918,
+            46.3834213
+          ],
+          [
+            11.5257875,
+            46.3833758
+          ],
+          [
+            11.5257039,
+            46.3833208
+          ],
+          [
+            11.5255833,
+            46.3832782
+          ],
+          [
+            11.5254813,
+            46.3832482
+          ],
+          [
+            11.5253763,
+            46.3832298
+          ],
+          [
+            11.5252547,
+            46.3832142
+          ],
+          [
+            11.5250394,
+            46.383229
+          ],
+          [
+            11.5249458,
+            46.3832529
+          ],
+          [
+            11.5244364,
+            46.383399
+          ],
+          [
+            11.5242665,
+            46.383437
+          ],
+          [
+            11.5242912,
+            46.3834738
+          ],
+          [
+            11.524312,
+            46.3835283
+          ],
+          [
+            11.5243238,
+            46.3836576
+          ],
+          [
+            11.5245796,
+            46.3835991
+          ],
+          [
+            11.5247167,
+            46.3835777
+          ],
+          [
+            11.5248164,
+            46.383575
+          ],
+          [
+            11.5249686,
+            46.3835867
+          ],
+          [
+            11.5252942,
+            46.38365
+          ],
+          [
+            11.5254244,
+            46.3836597
+          ]
+        ],
+        "comparison": [
+          11.5251,
+          46.3833
+        ]
+      },
+      {
+        "name": "Stalimen–Gardonè gondola",
+        "sector": "Predazzo · Stalimen",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/282715923",
+        "group": "geo9_43",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.6020491,
+          46.3277214
+        ],
+        "view": "c0472322fd199b66304c19399d869124c1709570d26e78da09fe22b14e52124f",
+        "observation": "The lift leaves from the south end of the complex.",
+        "mappedName": "Stalimen"
+      },
+      {
+        "name": "Latemar Predazzo ski pass office",
+        "sector": "Predazzo · Stalimen",
+        "kind": "Services",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/13097656289",
+        "group": "geo9_43",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.6019108,
+          46.3280897
+        ],
+        "view": "e7ba4f44d58a257ce7479fec8414a57e2b173b620fd1f62a3aa2d84256845e22",
+        "observation": "The ticket point is on the parking side of the terminal.",
+        "mappedName": "Latemar Predazzo"
+      },
+      {
+        "name": "Stalimen parking",
+        "sector": "Predazzo · Stalimen",
+        "kind": "Parking",
+        "source": "large-5",
+        "precision": "lot",
+        "osm": "way/663151874",
+        "group": "geo9_43",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.6022867,
+          46.3283882
+        ],
+        "view": "6f09dd7197364ffa2d16132dacefd43e8e719fca9ddd25edf3aaba2508f9bc0d",
+        "observation": "This section adjoins the ticket office and the gondola.",
+        "outline": [
+          [
+            11.6021292,
+            46.3288742
+          ],
+          [
+            11.6023557,
+            46.3288338
+          ],
+          [
+            11.6025521,
+            46.328642
+          ],
+          [
+            11.6025451,
+            46.3285357
+          ],
+          [
+            11.6024874,
+            46.3285297
+          ],
+          [
+            11.6024239,
+            46.3279021
+          ],
+          [
+            11.6022242,
+            46.3280136
+          ],
+          [
+            11.6021279,
+            46.3281131
+          ],
+          [
+            11.6019929,
+            46.328279
+          ],
+          [
+            11.6021333,
+            46.3284218
+          ],
+          [
+            11.6020956,
+            46.3284893
+          ],
+          [
+            11.6020443,
+            46.3286163
+          ],
+          [
+            11.6021292,
+            46.3288742
+          ]
+        ]
+      },
+      {
+        "name": "Monte Agnello chairlift",
+        "sector": "Pampeago",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/325140257",
+        "group": "geo9_13",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5410551,
+          46.3419112
+        ],
+        "view": "1346ad6252b5745f3375cf6819937e0f649420e7056457973a89f07745e694de",
+        "observation": "The loading station faces the slope across from the ticket office.",
+        "mappedName": "Monte Agnello"
+      },
+      {
+        "name": "Pampeago ski pass office",
+        "sector": "Pampeago",
+        "kind": "Services",
+        "source": "large-4",
+        "precision": "point",
+        "osm": "node/6397206521",
+        "group": "geo9_13",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5405746,
+          46.342235
+        ],
+        "view": "6163a86b59cdc841003dd053a1c58304e7bbcd769e31d8abfb0bfd47fb7eb31f",
+        "observation": "The ticket counter is in the complex above the parking rows.",
+        "mappedName": "Ufficio Skipass"
+      },
+      {
+        "name": "Rifugio Paion del Cermis",
+        "sector": "Cermis",
+        "kind": "Dining",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/335980497",
+        "group": "eu14",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.5039473,
+          46.2421693
+        ],
+        "view": "07b2fd7a97fd878cd23774257adab83a3293176f89083e80026378a9e5d13fdd",
+        "observation": "The hut sits beside the upper lift area.",
+        "mappedName": "Rifugio Paion del Cermis",
+        "outline": [
+          [
+            11.5041167,
+            46.2421288
+          ],
+          [
+            11.5041078,
+            46.2422772
+          ],
+          [
+            11.5038339,
+            46.2422693
+          ],
+          [
+            11.5038394,
+            46.2421776
+          ],
+          [
+            11.50378,
+            46.2421759
+          ],
+          [
+            11.5037869,
+            46.2420613
+          ],
+          [
+            11.503885,
+            46.2420642
+          ],
+          [
+            11.5038829,
+            46.242099
+          ],
+          [
+            11.5040103,
+            46.2421027
+          ],
+          [
+            11.5040089,
+            46.2421257
+          ],
+          [
+            11.5041167,
+            46.2421288
+          ]
+        ]
+      },
+      {
+        "name": "Oberholz Hut",
+        "sector": "Latemar",
+        "kind": "Dining",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/13009445957",
+        "group": "geo9_ob",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5425777,
+          46.3716402
+        ],
+        "view": "ec645217eb3891bebb4a39f639dd08c59cfcd5676575ad2491f4df620a196f77",
+        "observation": "The restaurant building sits next to the upper lift station.",
+        "mappedName": "Oberholz Hütte"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.alpecermis.it/ticket/",
+        "label": "Visitor guide",
+        "sha256": "0b34664ba696753093ceb8f1bfdabcd3b2af322f7def7cd1a6b2dfec763ba89e"
+      },
+      "large-2": {
+        "url": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf",
+        "label": "2026/27 map",
+        "sha256": "625cf0e39d0a3771b85d1a21c1201fd2e747917d6a4553426138fecf876fde79"
+      },
+      "large-3": {
+        "url": "https://eggental.com/it/info/parcheggio-a-valle-di-obereggen_2403",
+        "label": "Visitor guide",
+        "sha256": "873ae82a52c39ee1bea695bdbc3c40ccd6f6353b9f8fa195437779e09ec86c16"
+      },
+      "large-4": {
+        "url": "https://www.latemar.it/en/contacts/",
+        "label": "Visitor guide",
+        "sha256": "1d38d4d38b1d71cc2033c1d031142e8e94d0a4c12d10a685a20c0b6b1394eb8a"
+      },
+      "large-5": {
+        "url": "https://www.latemar.it/predazzo/",
+        "label": "Visitor guide",
+        "sha256": "b22c69cf87604d023ef87ee12ad6ade06926573ae0959f1dd7e83ca033c8bffe"
+      },
+      "large-6": {
+        "url": "https://www.alpecermis.it/funivie-alpe-cermis/rifugi-in-quota/il-paion/",
+        "label": "Visitor guide",
+        "sha256": "9935b0a3e69904f68d736ceb72b02f394435093e051fd8e70d477a738d97101e"
+      },
+      "large-7": {
+        "url": "https://obereggen.com/en/ropeways/winter/skihuts_restaurants",
+        "label": "Visitor guide",
+        "sha256": "b9f3e3460f76fb5682fbe4b7850f3f08f9d57e3a48f8d95cf97ebd30f66521f6"
+      },
+      "large-8": {
+        "url": "https://www.latemar.it/pampeago/",
+        "label": "Visitor guide",
+        "sha256": "abe13c0e0cd5f3ad89bc7fe6c1cf9f5d8f62f7961f8738bdc6bec2892c4103d2"
+      },
+      "large-9": {
+        "url": "https://obereggen.com/en/ropeways/winter/rental-skidepot-skiservice",
+        "label": "Visitor guide",
+        "sha256": "9e577475f1ac6e402492da4997f949e4f6151950bf27cc5e5c9f86d6495ab7ec"
+      }
+    },
+    "extracts": {
+      "geo9_20": {
+        "sha256": "969d9861affb68f92f81e9f54abf20eaaca4afdfb76b067eca2e375934975caa",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.383472%2C11.526991%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.383472%2C11.526991%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.383472%2C11.526991%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.383472%2C11.526991%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.383472%2C11.526991%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.383472%2C11.526991%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo9_43": {
+        "sha256": "8ca94f929b84244cebeb0703e0ddd85c74a2bf14aee6519f374702d7a21d4ea3",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.327721%2C11.602049%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.327721%2C11.602049%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.327721%2C11.602049%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.327721%2C11.602049%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.327721%2C11.602049%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.327721%2C11.602049%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo9_13": {
+        "sha256": "0ac07e25f813f300e69a3d29e02d15c6209a28be3c7adb1957e7e3fcb0d2a2d2",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.341911%2C11.541055%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo9_ob": {
+        "sha256": "1d5d8154bdc3eac215d4dbaf07ed20c19823f8f3b094b6afd560bb9f142ba003",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.371711%2C11.542808%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.371711%2C11.542808%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.371711%2C11.542808%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.371711%2C11.542808%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.371711%2C11.542808%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.371711%2C11.542808%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Pampeago parking",
+        "nextCheck": "Verify the public winter sections of the three numbered lots.",
+        "sources": [
+          "large-8"
+        ]
+      },
+      {
+        "target": "Obereggen services",
+        "nextCheck": "Check shop assignments against a floor plan before adding rentals.",
+        "sources": [
+          "large-9"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "perisher",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Perisher Valley": "base",
+      "Smiggin Holes": "base",
+      "Blue Cow": "mountain",
+      "Guthega": "base",
+      "Pretty Valley": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Perisher Centre",
+        "sector": "Perisher Valley",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Perisher Valley rentals",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Adis Waxatorium",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Slopestyle",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Perisher Sports",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Perisher Snow Dome",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Mountain Air Gifts at Perisher Centre",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Perisher Centre parents room",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Brunelli’s Café",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Base Grind",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "JAX Bar",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Ski Rock Café",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Snow Gums Restaurant & Bar",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Sundance Bakery",
+            "source": "large-2"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Perisher Valley Skitube terminal",
+        "sector": "Perisher Valley",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/231158652",
+        "group": "geo10_ski",
+        "osmTimestamp": "2013-07-25T00:35:58Z",
+        "point": [
+          148.4118225,
+          -36.4051944
+        ],
+        "view": "2132c4ca2bd77abaf43654109985bcd8ebc31b20ba81788c31643c91faec215c",
+        "observation": "The platforms and passenger services share this building. The medical centre, pharmacy and post office are upstairs.",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Sotero Medical Centre",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Perisher Pharmacy",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Perisher Valley Post Office",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "FoodWorks supermarket",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "4Site Oversnow Transport",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Skitube parents room",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Mountain Air Gifts at Skitube",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Aldo’s Café & Pizzeria",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Tube Takeaway",
+            "source": "large-2"
+          }
+        ],
+        "outline": [
+          [
+            148.4115753,
+            -36.4054099
+          ],
+          [
+            148.411582,
+            -36.4049686
+          ],
+          [
+            148.4116236,
+            -36.4049691
+          ],
+          [
+            148.4118388,
+            -36.4048003
+          ],
+          [
+            148.4120696,
+            -36.4049909
+          ],
+          [
+            148.412066,
+            -36.4052173
+          ],
+          [
+            148.4121243,
+            -36.4052179
+          ],
+          [
+            148.412121,
+            -36.4054224
+          ],
+          [
+            148.4120627,
+            -36.4054218
+          ],
+          [
+            148.4118501,
+            -36.4055886
+          ],
+          [
+            148.4118269,
+            -36.4055695
+          ],
+          [
+            148.4116572,
+            -36.4055677
+          ],
+          [
+            148.4116594,
+            -36.4054334
+          ],
+          [
+            148.411631,
+            -36.40541
+          ],
+          [
+            148.4115753,
+            -36.4054099
+          ]
+        ]
+      },
+      {
+        "name": "Perisher Valley day parking",
+        "sector": "Perisher Valley",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/231158830",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.4135028,
+          -36.4040216
+        ],
+        "view": "1e610be84a04b3368f22a08f105d6a345c7c38e8dc2f11aa1a76a553c252dd20",
+        "observation": "The day lot adjoins the Skitube terminal.",
+        "outline": [
+          [
+            148.4123193,
+            -36.4048662
+          ],
+          [
+            148.412951,
+            -36.4044098
+          ],
+          [
+            148.4131434,
+            -36.4044133
+          ],
+          [
+            148.4133702,
+            -36.4044595
+          ],
+          [
+            148.4136171,
+            -36.4045185
+          ],
+          [
+            148.4136723,
+            -36.4045306
+          ],
+          [
+            148.4139441,
+            -36.4043959
+          ],
+          [
+            148.4143395,
+            -36.4042339
+          ],
+          [
+            148.4147325,
+            -36.404091
+          ],
+          [
+            148.4152178,
+            -36.4039015
+          ],
+          [
+            148.415179,
+            -36.4037986
+          ],
+          [
+            148.4150771,
+            -36.4036068
+          ],
+          [
+            148.4149866,
+            -36.4035132
+          ],
+          [
+            148.4148187,
+            -36.4034497
+          ],
+          [
+            148.4144978,
+            -36.4033796
+          ],
+          [
+            148.4141781,
+            -36.4033118
+          ],
+          [
+            148.4138065,
+            -36.4031933
+          ],
+          [
+            148.4135081,
+            -36.403177
+          ],
+          [
+            148.4133081,
+            -36.4032317
+          ],
+          [
+            148.4131081,
+            -36.4032693
+          ],
+          [
+            148.4129021,
+            -36.4032954
+          ],
+          [
+            148.412627,
+            -36.4032815
+          ],
+          [
+            148.4122761,
+            -36.4033506
+          ],
+          [
+            148.4121972,
+            -36.40354
+          ],
+          [
+            148.412101,
+            -36.4038474
+          ],
+          [
+            148.4120866,
+            -36.4042899
+          ],
+          [
+            148.4120838,
+            -36.4045406
+          ],
+          [
+            148.4123193,
+            -36.4048662
+          ]
+        ]
+      },
+      {
+        "name": "Smiggins day parking",
+        "sector": "Smiggin Holes",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/30104659",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.4273591,
+          -36.3917725
+        ],
+        "view": "c3794a4a54f775ffd68c5f3e96b2590803d7326b0a9dd34e28be68e0a7309ed6",
+        "observation": "The day lot faces the slopes and the arcade.",
+        "mappedName": "Smiggins Day Carpark",
+        "outline": [
+          [
+            148.4274056,
+            -36.3930615
+          ],
+          [
+            148.4270013,
+            -36.3930919
+          ],
+          [
+            148.4269973,
+            -36.3926561
+          ],
+          [
+            148.4269958,
+            -36.3924875
+          ],
+          [
+            148.426991,
+            -36.3919646
+          ],
+          [
+            148.426988,
+            -36.3916317
+          ],
+          [
+            148.4273162,
+            -36.3913149
+          ],
+          [
+            148.4273599,
+            -36.3912827
+          ],
+          [
+            148.4276649,
+            -36.3910581
+          ],
+          [
+            148.4277366,
+            -36.3910052
+          ],
+          [
+            148.4282468,
+            -36.3908124
+          ],
+          [
+            148.4284328,
+            -36.3907421
+          ],
+          [
+            148.4286257,
+            -36.3906692
+          ],
+          [
+            148.428758,
+            -36.3906192
+          ],
+          [
+            148.4288177,
+            -36.390601
+          ],
+          [
+            148.4290227,
+            -36.3905383
+          ],
+          [
+            148.4291916,
+            -36.3904866
+          ],
+          [
+            148.4293009,
+            -36.3904532
+          ],
+          [
+            148.4294315,
+            -36.3905154
+          ],
+          [
+            148.4294649,
+            -36.3905462
+          ],
+          [
+            148.4294082,
+            -36.3905848
+          ],
+          [
+            148.4293529,
+            -36.3906224
+          ],
+          [
+            148.4292242,
+            -36.3907099
+          ],
+          [
+            148.4291765,
+            -36.3907423
+          ],
+          [
+            148.4290687,
+            -36.390819
+          ],
+          [
+            148.4289074,
+            -36.3909338
+          ],
+          [
+            148.4287981,
+            -36.3910116
+          ],
+          [
+            148.4287645,
+            -36.3910355
+          ],
+          [
+            148.4286106,
+            -36.391145
+          ],
+          [
+            148.4284638,
+            -36.3912496
+          ],
+          [
+            148.4283163,
+            -36.3913545
+          ],
+          [
+            148.428158,
+            -36.3914672
+          ],
+          [
+            148.428078,
+            -36.3915241
+          ],
+          [
+            148.4280094,
+            -36.3915729
+          ],
+          [
+            148.4278565,
+            -36.3916817
+          ],
+          [
+            148.4277024,
+            -36.3917914
+          ],
+          [
+            148.4276212,
+            -36.3918491
+          ],
+          [
+            148.4275317,
+            -36.3919113
+          ],
+          [
+            148.427497,
+            -36.3919354
+          ],
+          [
+            148.4274299,
+            -36.3920086
+          ],
+          [
+            148.4273923,
+            -36.3920775
+          ],
+          [
+            148.4273585,
+            -36.3922031
+          ],
+          [
+            148.4273463,
+            -36.392311
+          ],
+          [
+            148.4273485,
+            -36.3924294
+          ],
+          [
+            148.4273506,
+            -36.3925418
+          ],
+          [
+            148.4273693,
+            -36.3927773
+          ],
+          [
+            148.4274056,
+            -36.3930615
+          ]
+        ]
+      },
+      {
+        "name": "Smiggins Hotel",
+        "sector": "Smiggin Holes",
+        "kind": "Lodging",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/257406651",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.4263947,
+          -36.3926938
+        ],
+        "view": "521b12f2f1e375cc0a71df53cfac36145197cfd0c587b4eda3e1427aa5b801ed",
+        "observation": "Rentals and Smiggs Diggs are in the arcade below the hotel. The burger bar is on the deck.",
+        "mappedName": "Smiggins Hotel",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Smiggins rentals",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Smiggs Diggs",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Smiggins Hotel Burger Bar",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Smiggins Hotel Bistro",
+            "source": "large-2"
+          }
+        ],
+        "outline": [
+          [
+            148.425835,
+            -36.3925464
+          ],
+          [
+            148.4259692,
+            -36.3926096
+          ],
+          [
+            148.4259559,
+            -36.392632
+          ],
+          [
+            148.4260527,
+            -36.3926709
+          ],
+          [
+            148.4260708,
+            -36.3926505
+          ],
+          [
+            148.4264239,
+            -36.3928131
+          ],
+          [
+            148.4263634,
+            -36.3929902
+          ],
+          [
+            148.4265146,
+            -36.3930262
+          ],
+          [
+            148.4266331,
+            -36.392668
+          ],
+          [
+            148.4266814,
+            -36.3926768
+          ],
+          [
+            148.4266971,
+            -36.3926291
+          ],
+          [
+            148.426656,
+            -36.3926223
+          ],
+          [
+            148.4266778,
+            -36.3925697
+          ],
+          [
+            148.4267225,
+            -36.3925804
+          ],
+          [
+            148.4267322,
+            -36.3925464
+          ],
+          [
+            148.4266947,
+            -36.3925376
+          ],
+          [
+            148.4267104,
+            -36.3924675
+          ],
+          [
+            148.4265629,
+            -36.392448
+          ],
+          [
+            148.4265532,
+            -36.3924675
+          ],
+          [
+            148.4265085,
+            -36.3924588
+          ],
+          [
+            148.4264674,
+            -36.392595
+          ],
+          [
+            148.4259632,
+            -36.3923614
+          ],
+          [
+            148.425835,
+            -36.3925464
+          ]
+        ]
+      },
+      {
+        "name": "Blue Cow Skitube terminal",
+        "sector": "Blue Cow",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/231158651",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.3930543,
+          -36.386087
+        ],
+        "view": "354c1f9876c14743e3e49babcd35ae597340aaebdd01b91354a4d79713845c07",
+        "observation": "Subarista is downstairs. The bistro and other dining venues are upstairs.",
+        "mappedName": "Blue Cow",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Blue Cow Bistro",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Subarista Café",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Holy Cow Café",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Stamping Ground Café",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Top Spot Bar",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "The BBQ",
+            "source": "large-2"
+          }
+        ],
+        "outline": [
+          [
+            148.3928549,
+            -36.3858401
+          ],
+          [
+            148.3927917,
+            -36.3861544
+          ],
+          [
+            148.3928514,
+            -36.3861622
+          ],
+          [
+            148.392838,
+            -36.3862285
+          ],
+          [
+            148.3928975,
+            -36.3862362
+          ],
+          [
+            148.3928847,
+            -36.3862998
+          ],
+          [
+            148.3930153,
+            -36.3863168
+          ],
+          [
+            148.3931458,
+            -36.3863338
+          ],
+          [
+            148.3931692,
+            -36.3862173
+          ],
+          [
+            148.3932745,
+            -36.386231
+          ],
+          [
+            148.3933419,
+            -36.3858954
+          ],
+          [
+            148.3930181,
+            -36.3858533
+          ],
+          [
+            148.3930165,
+            -36.3858611
+          ],
+          [
+            148.3928549,
+            -36.3858401
+          ]
+        ]
+      },
+      {
+        "name": "Guthega day parking",
+        "sector": "Guthega",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/231658508",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.375332,
+          -36.3775246
+        ],
+        "view": "fb7de401286fdda64b3d7f63d200ba88cb5a2dfb134b4cc921652c28f62a97ac",
+        "observation": "The day row follows the bend above the mountain centre.",
+        "mappedName": "Guthega Day Parking",
+        "outline": [
+          [
+            148.3750501,
+            -36.3777645
+          ],
+          [
+            148.3751703,
+            -36.3776621
+          ],
+          [
+            148.3753038,
+            -36.3775809
+          ],
+          [
+            148.3754706,
+            -36.3775096
+          ],
+          [
+            148.3755744,
+            -36.377487
+          ],
+          [
+            148.3757696,
+            -36.377468
+          ],
+          [
+            148.3759408,
+            -36.3774691
+          ],
+          [
+            148.3761925,
+            -36.3774955
+          ],
+          [
+            148.3762206,
+            -36.3774503
+          ],
+          [
+            148.3760962,
+            -36.377362
+          ],
+          [
+            148.3759995,
+            -36.3773093
+          ],
+          [
+            148.3759184,
+            -36.3772862
+          ],
+          [
+            148.3758254,
+            -36.3772847
+          ],
+          [
+            148.3757138,
+            -36.3772917
+          ],
+          [
+            148.375604,
+            -36.3773168
+          ],
+          [
+            148.3754537,
+            -36.3773866
+          ],
+          [
+            148.3753052,
+            -36.3774705
+          ],
+          [
+            148.3751705,
+            -36.3775654
+          ],
+          [
+            148.3750526,
+            -36.3776658
+          ],
+          [
+            148.3749908,
+            -36.3777301
+          ],
+          [
+            148.3750501,
+            -36.3777645
+          ]
+        ]
+      },
+      {
+        "name": "Guthega Mountain Centre",
+        "sector": "Guthega",
+        "kind": "Lodges",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/231659357",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.3752946,
+          -36.3778447
+        ],
+        "view": "fb7de401286fdda64b3d7f63d200ba88cb5a2dfb134b4cc921652c28f62a97ac",
+        "observation": "The café and day facilities share the building below the day parking row.",
+        "mappedName": "Guthega Ski Centre",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Basecamp Café",
+            "source": "large-2"
+          }
+        ],
+        "outline": [
+          [
+            148.3751056,
+            -36.3777709
+          ],
+          [
+            148.3753261,
+            -36.3776303
+          ],
+          [
+            148.3754885,
+            -36.3777953
+          ],
+          [
+            148.3753964,
+            -36.377854
+          ],
+          [
+            148.3754761,
+            -36.3779351
+          ],
+          [
+            148.3755264,
+            -36.377903
+          ],
+          [
+            148.3755904,
+            -36.377968
+          ],
+          [
+            148.3754477,
+            -36.378059
+          ],
+          [
+            148.3753837,
+            -36.377994
+          ],
+          [
+            148.3754373,
+            -36.3779598
+          ],
+          [
+            148.3753575,
+            -36.3778788
+          ],
+          [
+            148.3752679,
+            -36.3779359
+          ],
+          [
+            148.3751056,
+            -36.3777709
+          ]
+        ]
+      },
+      {
+        "name": "Guthega Inn",
+        "sector": "Guthega",
+        "kind": "Lodging",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/250080082",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.3730019,
+          -36.3822074
+        ],
+        "view": "9b2b1c885c6dd262d16509cab58116c1b9fe578c6fbeda5f6dee6ed5a0bd2897",
+        "observation": "The inn and restaurant share the building on Mount Tate Road.",
+        "mappedName": "Guthega Inn",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Guthega Inn Restaurants & Bar",
+            "source": "large-2"
+          }
+        ],
+        "outline": [
+          [
+            148.3731832,
+            -36.3821295
+          ],
+          [
+            148.3730354,
+            -36.382419
+          ],
+          [
+            148.3728614,
+            -36.3823584
+          ],
+          [
+            148.3729335,
+            -36.3822463
+          ],
+          [
+            148.3728584,
+            -36.3822117
+          ],
+          [
+            148.3729603,
+            -36.3819958
+          ],
+          [
+            148.3730974,
+            -36.3820344
+          ],
+          [
+            148.3731832,
+            -36.3821295
+          ]
+        ]
+      },
+      {
+        "name": "Pretty Valley Kiosk",
+        "sector": "Pretty Valley",
+        "kind": "Dining",
+        "source": "large-2",
+        "precision": "point",
+        "osm": "node/1694592826",
+        "group": "oc0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          148.4067384,
+          -36.3982936
+        ],
+        "view": "6318513b40f2875ac793ce509b754b7f51de70bdce747b21b3a978e6f5c989ce",
+        "observation": "The kiosk is beside the slope at the edge of the trees.",
+        "mappedName": "Pretty Valley Kiosk"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services",
+        "label": "Visitor guide",
+        "sha256": "582c168c97a091e2bd09f2dd4e5cbfd49a138dd08d33e4369c0163f1ad28958e"
+      },
+      "large-2": {
+        "url": "https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide",
+        "label": "Visitor guide",
+        "sha256": "1575aa2a24a153fe5fac3399159421883e7a7239840a5e4b414153f20c028f4a"
+      },
+      "large-3": {
+        "url": "https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here",
+        "label": "Visitor guide",
+        "sha256": "62e27852d0f3e571e7ef9e3fab6d373a51f4715b8d9ea0607a90e5ccb5d40bfc"
+      },
+      "large-4": {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/snow-sports-facilities/perisher/visitor-info",
+        "label": "Visitor guide",
+        "sha256": "466eb54f88c5643fd3504d28d281904cb54fa2201d260a88569a2e088027d172"
+      },
+      "large-5": {
+        "url": "https://www.perisher.com.au/images/2025/Trail_Maps/20109_PSR_FA2_WebsiteTrailMaps_Guthega_A0_Feb25_LR.pdf",
+        "label": "Undated map",
+        "sha256": "73bc8559685be86e924426584fbd88b01d32e82fecf38774368465e6ae6b3e11"
+      },
+      "large-6": {
+        "url": "https://www.perisher.com.au/images/village_guide/Village%20Maps%20-%20Perisher%20green.pdf",
+        "label": "Visitor plan",
+        "sha256": "83c4bfb514da921510c9c2c91c353eb819f77731a21267134dc60376b13d9184"
+      },
+      "large-7": {
+        "url": "https://www.perisher.com.au/images/2025/Trail_Maps/UpdatedTrailMap26.jpg",
+        "label": "2026 map",
+        "sha256": "597acd23247994e8bc94f5d9b590a0a73d2027847ad32e9d3590ef4b126b0a8a"
+      }
+    },
+    "extracts": {
+      "geo10_ski": {
+        "sha256": "61c8ee7a6894b2a47bb9da5c957d8ccda44802164358dde5e186f6b46efcb5fa",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=148.4092534,-36.4058501,148.4155106,-36.4008139"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Perisher ski patrol",
+        "nextCheck": "Resolve the post by the church on the older village plan against the patrol symbols on the current trail map.",
+        "sources": [
+          "large-6",
+          "large-7"
+        ]
+      },
+      {
+        "target": "Bullocks Flat",
+        "nextCheck": "Check transport coverage beyond the ski map extent before adding the remote terminal and its rentals.",
+        "sources": [
+          "large-1",
+          "large-3"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "alpe-cimbra",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Ortesino": "mountain",
+      "Fondo Grande": "base",
+      "Fondo Piccolo": "base",
+      "Serrada": "base",
+      "Costa": "base",
+      "Fiorentini": "base",
+      "Lavarone · Bertoldi": "base",
+      "Dosso Martinella": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Malga Ortesino",
+        "sector": "Ortesino"
+      }
+    ],
+    "additions": [
+      {
+        "name": "Fondo Grande–Sommo Alto chairlift",
+        "sector": "Fondo Grande",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/354915621",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1913842,
+          45.8922706
+        ],
+        "view": "8854ff97a30110048c1f4c229cf7b6708f53c18e15d1ff7d7d36f631b4f0c6e1",
+        "observation": "The chairlift departs beside the ski school.",
+        "mappedName": "Fondo Grande"
+      },
+      {
+        "name": "Scuola Italiana Sci Folgaria",
+        "sector": "Fondo Grande",
+        "kind": "Services",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/71335698",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1911414,
+          45.8925377
+        ],
+        "view": "57ef3f0c0772a33087fbefe1cba83dde6dd3cfb870e134d3fc19946fa37f2867",
+        "observation": "The school occupies the small building beside the lift.",
+        "mappedName": "Scuola Italiana Sci Folgaria",
+        "outline": [
+          [
+            11.1910621,
+            45.8926138
+          ],
+          [
+            11.191225,
+            45.8926115
+          ],
+          [
+            11.1912207,
+            45.8924615
+          ],
+          [
+            11.1910578,
+            45.8924638
+          ],
+          [
+            11.1910621,
+            45.8926138
+          ]
+        ]
+      },
+      {
+        "name": "Sport Max ski rental",
+        "sector": "Fondo Grande",
+        "kind": "Services",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/14493682705",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1911855,
+          45.8928665
+        ],
+        "view": "e48b9565323e9112c31aaddea2a1da15094192e32ef22d1a7b6dd59406f40312",
+        "observation": "The shop is below Hotel Kube at Fondo Grande 52.",
+        "mappedName": "Sport Max"
+      },
+      {
+        "name": "Conca d’Oro Dal Baffo",
+        "sector": "Fondo Grande",
+        "kind": "Dining",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/71335703",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1918376,
+          45.892697
+        ],
+        "view": "a561a0edf1f13aa369cad3e04b9fdd0e47b377d4d48fc51d599df090cada6708",
+        "observation": "The restaurant building sits on the village side of the ski school.",
+        "mappedName": "Dal Baffo",
+        "outline": [
+          [
+            11.191807,
+            45.8928244
+          ],
+          [
+            11.192023,
+            45.8927019
+          ],
+          [
+            11.1918682,
+            45.8925696
+          ],
+          [
+            11.1916522,
+            45.8926921
+          ],
+          [
+            11.191807,
+            45.8928244
+          ]
+        ]
+      },
+      {
+        "name": "Fondo Grande parking on SP143",
+        "sector": "Fondo Grande",
+        "kind": "Parking",
+        "source": "large-5",
+        "precision": "lot",
+        "osm": "way/71335750",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1889899,
+          45.8935508
+        ],
+        "view": "b7fc293a89b26d36592d8381b56fea88d56eda63fab510fe151a42c44c76d4df",
+        "observation": "The published parking waypoint is inside this lot northwest of the lift.",
+        "outline": [
+          [
+            11.1886733,
+            45.893812
+          ],
+          [
+            11.188862,
+            45.8937464
+          ],
+          [
+            11.1890999,
+            45.8937492
+          ],
+          [
+            11.1894814,
+            45.8935779
+          ],
+          [
+            11.1892024,
+            45.8932896
+          ],
+          [
+            11.1884395,
+            45.8935836
+          ],
+          [
+            11.1886733,
+            45.893812
+          ]
+        ],
+        "comparison": [
+          11.18909844,
+          45.89343467
+        ]
+      },
+      {
+        "name": "Fondo Piccolo–Cima Spill chairlift",
+        "sector": "Fondo Piccolo",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/3337233437",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1955602,
+          45.8821809
+        ],
+        "view": "2d44f6d5427d9efc6f1e5eceebd23b7e9f670f6aad876e801154e3fcf616b708",
+        "observation": "The loading point is at the edge of the woods.",
+        "mappedName": "Fondo Piccolo"
+      },
+      {
+        "name": "Serrada–Dosso Martinella chairlift",
+        "sector": "Serrada",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/811756937",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1577289,
+          45.8909232
+        ],
+        "view": "584b92829b17207fa9944faf81f295aad4a50f978cc06ce22c6d71538ae3efc7",
+        "observation": "The lift starts beside the long lower building.",
+        "mappedName": "Serrada"
+      },
+      {
+        "name": "Costa ski pass office",
+        "sector": "Costa",
+        "kind": "Services",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/267743568",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1926031,
+          45.9187309
+        ],
+        "view": "5a055bb91ec63eccecdb632c32b83ab19b012c08aa564b1e88034922fbb967d8",
+        "observation": "The ticket kiosk is by the approach to the Costa lifts.",
+        "mappedName": "Ski lift pass",
+        "outline": [
+          [
+            11.1925413,
+            45.9187665
+          ],
+          [
+            11.1925883,
+            45.918676
+          ],
+          [
+            11.192665,
+            45.9186952
+          ],
+          [
+            11.1926454,
+            45.9187329
+          ],
+          [
+            11.1926179,
+            45.9187859
+          ],
+          [
+            11.1925413,
+            45.9187665
+          ]
+        ]
+      },
+      {
+        "name": "Coston ski pass office",
+        "sector": "Fiorentini",
+        "kind": "Services",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/11536541991",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.2583035,
+          45.8993403
+        ],
+        "view": "3fe34dc8ab49242908ea1eb666365fda5ead94fc046978ab9aeb3a67d3bd11d7",
+        "observation": "The ticket point is at the tree line beside the loading area.",
+        "mappedName": "Biglietteria Skipass Coston - Fiorentini"
+      },
+      {
+        "name": "Bertoldi–Tablat chairlift",
+        "sector": "Lavarone · Bertoldi",
+        "kind": "Access",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/1118530193",
+        "group": "geo11_be",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.2646508,
+          45.9497532
+        ],
+        "view": "0533a8f6895db0179e6fe14cae0e2aa83b1ac69755395576315449fcacfaf17f",
+        "observation": "The valley terminal faces the village across the road.",
+        "mappedName": "Tablat"
+      },
+      {
+        "name": "Test-One Sport",
+        "sector": "Lavarone · Bertoldi",
+        "kind": "Services",
+        "source": "large-8",
+        "precision": "point",
+        "osm": "node/9427725972",
+        "group": "geo11_be",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.2643351,
+          45.9494275
+        ],
+        "view": "ab547e8072256b3fe485edef1bba5c4b05052866a8e7e66bda0d8be14beb1cb5",
+        "observation": "The rental and storage shop is in the retail building at Bertoldi 55.",
+        "mappedName": "Test-One"
+      },
+      {
+        "name": "Rifugio Baita Tonda",
+        "sector": "Dosso Martinella",
+        "kind": "Dining",
+        "source": "large-9",
+        "precision": "building",
+        "osm": "way/37014394",
+        "group": "eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1754848,
+          45.8878794
+        ],
+        "view": "2cb35daa9c996b56d05a2f580c9197f5cd723d3851e433da9beb9863e8d787b1",
+        "observation": "The mountain hut stands at the junction of the upper tracks.",
+        "mappedName": "Rifugio Baita Tonda",
+        "outline": [
+          [
+            11.1753818,
+            45.887862
+          ],
+          [
+            11.1753488,
+            45.8878527
+          ],
+          [
+            11.1753774,
+            45.8878158
+          ],
+          [
+            11.1754157,
+            45.8877882
+          ],
+          [
+            11.175473,
+            45.8877764
+          ],
+          [
+            11.1755233,
+            45.8877755
+          ],
+          [
+            11.1755736,
+            45.8877781
+          ],
+          [
+            11.1756164,
+            45.8877947
+          ],
+          [
+            11.1756541,
+            45.8878254
+          ],
+          [
+            11.1756765,
+            45.8878689
+          ],
+          [
+            11.1755933,
+            45.8878763
+          ],
+          [
+            11.1755812,
+            45.8879129
+          ],
+          [
+            11.175551,
+            45.8879313
+          ],
+          [
+            11.1755098,
+            45.8879368
+          ],
+          [
+            11.1754991,
+            45.8879834
+          ],
+          [
+            11.175435,
+            45.8879725
+          ],
+          [
+            11.1753839,
+            45.8879317
+          ],
+          [
+            11.1753724,
+            45.887898
+          ],
+          [
+            11.1753818,
+            45.887862
+          ]
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.alpecimbra.it/en/homepage/lift/12-0.html",
+        "label": "Visitor guide",
+        "sha256": "eb6689cb6799dbaeb730cf0315c3d157dc004afa627e81ffd315e630b7886871"
+      },
+      "large-2": {
+        "url": "https://www.alpecimbra.it/en/alpe-cimbra-ski-area/skiing-schools/italian-ski-school-folgaria/93-587.html",
+        "label": "Visitor guide",
+        "sha256": "700863e96ae71a9975d02e20e250de067539bf2d22b4fecc811359bd5b1202ec"
+      },
+      "large-3": {
+        "url": "https://www.sportmaxfolgaria.it/",
+        "label": "Visitor guide",
+        "sha256": "3c1ab1b5abf236d2e2d44b0040e4999a43775c28ce6413792d152e16096f3afb"
+      },
+      "large-4": {
+        "url": "https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/ristorante-conca-d-oro-dal-baffo/744-9377.html",
+        "label": "Visitor guide",
+        "sha256": "f7847a5d980889344e1d15517207bda4b8cbe8efd9a96f4a4f69c09d7ed8a5ee"
+      },
+      "large-5": {
+        "url": "https://www.pleinairclub.it/listing/area-di-sosta/trentino-alto-adige/parcheggio-fondo-grande/",
+        "label": "Visitor guide",
+        "sha256": "ce53c356593b31ec3825071cd955b61624e658c0f6f88c184cf724c8044537b1"
+      },
+      "large-6": {
+        "url": "https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html",
+        "label": "Visitor guide",
+        "sha256": "c871c00ffd9fbefa0e1b59aa76c4f82e96556d1cf163645f797257b70b7727ec"
+      },
+      "large-7": {
+        "url": "https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/bertoldi/744-8655.html",
+        "label": "Visitor guide",
+        "sha256": "e1fb31301ea4a16430b7f5e85823cecf90708d9c68294c0829f1f027808ef710"
+      },
+      "large-8": {
+        "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/deposito-sci/91-1580.html",
+        "label": "Visitor guide",
+        "sha256": "5f8bd00759cb8901d7b8a90c58e517c36300086bdf1a9aefc5c3c2eafa3fa69b"
+      },
+      "large-9": {
+        "url": "https://www.alpecimbra.it/it/homepage/rifugio-baita-tonda/1517-36796.html",
+        "label": "Visitor guide",
+        "sha256": "d1b5d2572ed9a22f4292ac71f9bb61d94e5dcc66a2e7b95fde3dbeae031024df"
+      }
+    },
+    "extracts": {
+      "geo11_be": {
+        "sha256": "ee7506aa689abe1ab01ea32fd92fc25add97c6646011048553985a16d5bd48cc",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C45.9502%2C11.26607%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Bamenity%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Bshop%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Btourism%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Bertoldi parking",
+        "nextCheck": "Check signs for day skier access at P2 Cimone and P3 Tennis before publishing either outline.",
+        "sources": [
+          "large-7"
+        ]
+      },
+      {
+        "target": "Fondo Piccolo and Serrada tickets",
+        "nextCheck": "Locate the individual counters within each base.",
+        "sources": [
+          "large-6"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "big-sky-resort",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Moonlight": "base",
+      "Mountain Village": "base",
+      "Montage": "base",
+      "Madison": "base",
+      "Andesite Mountain": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Moonlight Lodge",
+        "sector": "Moonlight"
+      },
+      {
+        "name": "Snowcrest Lodge",
+        "sector": "Mountain Village",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports Rentals at Snowcrest",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports Demo Center",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Mountain Sports",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Adult lessons meeting area",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Lone Peak Playhouse at Mountain Village",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Yeti Dogs",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Montage Big Sky",
+        "sector": "Montage"
+      }
+    ],
+    "additions": [
+      {
+        "name": "The Exchange",
+        "sector": "Mountain Village",
+        "kind": "Lodges",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/232593604",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4007021,
+          45.2842293
+        ],
+        "view": "c2fb7fed5f96156cde1282d06175206ef008d3f85ac5980d07ce686e10162cf9",
+        "observation": "The village map labels this former mall building The Exchange. Vista Hall is upstairs.",
+        "mappedName": "Mountain Mall",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Hungry Moose Market",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Montana Jack",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Westward Social",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Vista Hall",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Café + Bakery",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "3 Forks Deli",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Deluxe Grill",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Taqueria",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Stone Fired Pizza",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Sushi + Bowls",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Vista Bar",
+            "source": "large-2"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Cap Co.",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Candy Bar",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Lone Peak Logo",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Ski & Snowboard Tuning & Repair",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -111.400844,
+            45.2845361
+          ],
+          [
+            -111.4003835,
+            45.2845402
+          ],
+          [
+            -111.4003832,
+            45.2844497
+          ],
+          [
+            -111.4003524,
+            45.2844497
+          ],
+          [
+            -111.4003473,
+            45.2842227
+          ],
+          [
+            -111.4003405,
+            45.2839703
+          ],
+          [
+            -111.4004625,
+            45.2839685
+          ],
+          [
+            -111.4004624,
+            45.2839186
+          ],
+          [
+            -111.4007946,
+            45.2839183
+          ],
+          [
+            -111.400795,
+            45.2841231
+          ],
+          [
+            -111.4010559,
+            45.2841228
+          ],
+          [
+            -111.4010575,
+            45.2843065
+          ],
+          [
+            -111.4009496,
+            45.2843057
+          ],
+          [
+            -111.400947,
+            45.2843627
+          ],
+          [
+            -111.400837,
+            45.2843628
+          ],
+          [
+            -111.400844,
+            45.2845361
+          ]
+        ]
+      },
+      {
+        "name": "Exchange Lot",
+        "sector": "Mountain Village",
+        "kind": "Parking",
+        "source": "large-3",
+        "precision": "lot",
+        "osm": "way/232654653",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.3999616,
+          45.2845061
+        ],
+        "view": "0c64be3a62fea3d2fbcefd46d226df8a368be6ca22b5570e46e9a6f90e3b0e8d",
+        "observation": "The paid lot faces The Exchange. Follow signs for drop-off and parking.",
+        "outline": [
+          [
+            -111.4001226,
+            45.2850532
+          ],
+          [
+            -111.4003404,
+            45.2848646
+          ],
+          [
+            -111.4003697,
+            45.2848308
+          ],
+          [
+            -111.4003825,
+            45.2847912
+          ],
+          [
+            -111.4003837,
+            45.2846734
+          ],
+          [
+            -111.4003263,
+            45.2846726
+          ],
+          [
+            -111.4003287,
+            45.2845547
+          ],
+          [
+            -111.4002233,
+            45.2844756
+          ],
+          [
+            -111.4002221,
+            45.2843142
+          ],
+          [
+            -111.4000816,
+            45.2843158
+          ],
+          [
+            -111.4000816,
+            45.2842227
+          ],
+          [
+            -111.4001671,
+            45.2842235
+          ],
+          [
+            -111.4001577,
+            45.2841156
+          ],
+          [
+            -111.4001249,
+            45.284062
+          ],
+          [
+            -111.400064,
+            45.2840085
+          ],
+          [
+            -111.3999891,
+            45.2839706
+          ],
+          [
+            -111.3999703,
+            45.2839656
+          ],
+          [
+            -111.3999469,
+            45.2839805
+          ],
+          [
+            -111.3998169,
+            45.283959
+          ],
+          [
+            -111.3995476,
+            45.2840991
+          ],
+          [
+            -111.3994902,
+            45.2841395
+          ],
+          [
+            -111.3994504,
+            45.284301
+          ],
+          [
+            -111.3995159,
+            45.2843034
+          ],
+          [
+            -111.3996623,
+            45.2845103
+          ],
+          [
+            -111.4001226,
+            45.2850532
+          ]
+        ]
+      },
+      {
+        "name": "Huntley Lodge",
+        "sector": "Mountain Village",
+        "kind": "Lodging",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/174360629",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4014629,
+          45.2857618
+        ],
+        "view": "9040546b1dd9fccee718ff7eab7c9bc8a76bc830f1239d1927c0a692d058a016",
+        "observation": "The guest services and restaurants listed here share the hotel complex.",
+        "mappedName": "The Huntley Lodge",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Mocha in the Huntley",
+            "source": "large-5"
+          },
+          {
+            "kind": "Dining",
+            "name": "Chet’s Bar & Grill",
+            "source": "large-4"
+          },
+          {
+            "kind": "Services",
+            "name": "Huntley Trading Post",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports Huntley Rental",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Solace Spa & Recovery Lounge",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -111.400966,
+            45.2859227
+          ],
+          [
+            -111.4005419,
+            45.2862528
+          ],
+          [
+            -111.4002062,
+            45.2860196
+          ],
+          [
+            -111.4005517,
+            45.2857988
+          ],
+          [
+            -111.400549,
+            45.2856665
+          ],
+          [
+            -111.400336,
+            45.2856665
+          ],
+          [
+            -111.400334,
+            45.2855126
+          ],
+          [
+            -111.400613,
+            45.2855104
+          ],
+          [
+            -111.4005368,
+            45.2854803
+          ],
+          [
+            -111.4004111,
+            45.2854005
+          ],
+          [
+            -111.4003999,
+            45.285412
+          ],
+          [
+            -111.4002629,
+            45.2853199
+          ],
+          [
+            -111.4002741,
+            45.2853048
+          ],
+          [
+            -111.4001342,
+            45.2852123
+          ],
+          [
+            -111.400268,
+            45.2851207
+          ],
+          [
+            -111.4002128,
+            45.285089
+          ],
+          [
+            -111.4003447,
+            45.2849876
+          ],
+          [
+            -111.4004111,
+            45.285025
+          ],
+          [
+            -111.4004602,
+            45.2849826
+          ],
+          [
+            -111.4006196,
+            45.285056
+          ],
+          [
+            -111.4007566,
+            45.2851523
+          ],
+          [
+            -111.4007362,
+            45.2851667
+          ],
+          [
+            -111.4008681,
+            45.2852631
+          ],
+          [
+            -111.4008405,
+            45.2852832
+          ],
+          [
+            -111.4009785,
+            45.285376
+          ],
+          [
+            -111.4009907,
+            45.2855177
+          ],
+          [
+            -111.4010142,
+            45.2855422
+          ],
+          [
+            -111.4012,
+            45.2855429
+          ],
+          [
+            -111.4012006,
+            45.2855012
+          ],
+          [
+            -111.4011524,
+            45.2854993
+          ],
+          [
+            -111.401155,
+            45.2850332
+          ],
+          [
+            -111.401202,
+            45.2850332
+          ],
+          [
+            -111.4012047,
+            45.2849935
+          ],
+          [
+            -111.4013093,
+            45.2849945
+          ],
+          [
+            -111.4013079,
+            45.2850332
+          ],
+          [
+            -111.4014916,
+            45.2850416
+          ],
+          [
+            -111.4015018,
+            45.2855024
+          ],
+          [
+            -111.4018949,
+            45.285503
+          ],
+          [
+            -111.4019107,
+            45.2858306
+          ],
+          [
+            -111.4015249,
+            45.2858274
+          ],
+          [
+            -111.4014219,
+            45.2857687
+          ],
+          [
+            -111.4012819,
+            45.2857668
+          ],
+          [
+            -111.401265,
+            45.2860824
+          ],
+          [
+            -111.4017454,
+            45.2864249
+          ],
+          [
+            -111.4017006,
+            45.2864562
+          ],
+          [
+            -111.4017233,
+            45.2864735
+          ],
+          [
+            -111.4016541,
+            45.2865269
+          ],
+          [
+            -111.4016295,
+            45.2865082
+          ],
+          [
+            -111.4015886,
+            45.286541
+          ],
+          [
+            -111.4010115,
+            45.2861727
+          ],
+          [
+            -111.401019,
+            45.2857297
+          ],
+          [
+            -111.4009685,
+            45.2857334
+          ],
+          [
+            -111.400966,
+            45.2859227
+          ]
+        ]
+      },
+      {
+        "name": "Summit Hotel",
+        "sector": "Mountain Village",
+        "kind": "Lodging",
+        "source": "large-6",
+        "precision": "building",
+        "osm": "way/231656270",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.400547,
+          45.2834541
+        ],
+        "view": "1deb724ac454ae0e91cc5cb772b57a0de4dda321dbb4d6f4915bdd394687b001",
+        "observation": "The hotel fronts the plaza by the Ramcharger lift.",
+        "mappedName": "Summit Condominium Hotel",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Carabiner",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Peaks Chophouse & Wine Lounge",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Provisions",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports Summit Performance Rental",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -111.4010766,
+            45.2837044
+          ],
+          [
+            -111.4009462,
+            45.2836211
+          ],
+          [
+            -111.4010501,
+            45.2835364
+          ],
+          [
+            -111.4008022,
+            45.2833914
+          ],
+          [
+            -111.4008491,
+            45.2833419
+          ],
+          [
+            -111.4006482,
+            45.2832175
+          ],
+          [
+            -111.4006973,
+            45.283178
+          ],
+          [
+            -111.400499,
+            45.283042
+          ],
+          [
+            -111.3999043,
+            45.2834504
+          ],
+          [
+            -111.4000092,
+            45.2835281
+          ],
+          [
+            -111.400094,
+            45.2834715
+          ],
+          [
+            -111.400068,
+            45.2834522
+          ],
+          [
+            -111.400131,
+            45.2834101
+          ],
+          [
+            -111.4001582,
+            45.2834303
+          ],
+          [
+            -111.4001868,
+            45.2834112
+          ],
+          [
+            -111.4002129,
+            45.2834344
+          ],
+          [
+            -111.4001062,
+            45.2835085
+          ],
+          [
+            -111.3999959,
+            45.2835865
+          ],
+          [
+            -111.400187,
+            45.2837048
+          ],
+          [
+            -111.400285,
+            45.2836363
+          ],
+          [
+            -111.4004022,
+            45.2835544
+          ],
+          [
+            -111.4008607,
+            45.2838662
+          ],
+          [
+            -111.4010766,
+            45.2837044
+          ]
+        ]
+      },
+      {
+        "name": "Village Center Hotel",
+        "sector": "Mountain Village",
+        "kind": "Lodging",
+        "source": "large-7",
+        "precision": "building",
+        "osm": "way/232792696",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4018517,
+          45.2849463
+        ],
+        "view": "8d670604e9773b604e4c88659e4c38b4d7cdd05f7ed786f8fa85f7674eadc5b9",
+        "observation": "The shops and cafés face the village plaza.",
+        "mappedName": "Village Center",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "M by The Alinea Group",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Treeline Coffee",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Peak Pros",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Rider’s Room",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Ski valet",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -111.4016845,
+            45.2845476
+          ],
+          [
+            -111.4018222,
+            45.2845429
+          ],
+          [
+            -111.402019,
+            45.2846572
+          ],
+          [
+            -111.4020912,
+            45.2852251
+          ],
+          [
+            -111.4020575,
+            45.2852787
+          ],
+          [
+            -111.4020008,
+            45.2852986
+          ],
+          [
+            -111.401971,
+            45.2853298
+          ],
+          [
+            -111.401884,
+            45.2853322
+          ],
+          [
+            -111.4018346,
+            45.2853496
+          ],
+          [
+            -111.4016778,
+            45.2852619
+          ],
+          [
+            -111.4016978,
+            45.2852416
+          ],
+          [
+            -111.4016845,
+            45.2851056
+          ],
+          [
+            -111.4016179,
+            45.2851087
+          ],
+          [
+            -111.4016134,
+            45.2850415
+          ],
+          [
+            -111.4016601,
+            45.28504
+          ],
+          [
+            -111.4016067,
+            45.2846351
+          ],
+          [
+            -111.4015557,
+            45.2846117
+          ],
+          [
+            -111.4015534,
+            45.2845836
+          ],
+          [
+            -111.4015934,
+            45.2845507
+          ],
+          [
+            -111.4016445,
+            45.2845445
+          ],
+          [
+            -111.4016845,
+            45.2845476
+          ]
+        ]
+      },
+      {
+        "name": "Arrowhead Mall",
+        "sector": "Mountain Village",
+        "kind": "Lodges",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/232792699",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.3995737,
+          45.2836571
+        ],
+        "view": "304da6e6d198a291fff4f82b435aeec77d6955456ada8ba3796f5c86f829cbfd",
+        "observation": "The Cabin is in this separate building beyond the Summit Hotel.",
+        "mappedName": "Arrowhead Mall",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "The Cabin",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Scissorbills",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -111.3998272,
+            45.2836489
+          ],
+          [
+            -111.3997275,
+            45.2835724
+          ],
+          [
+            -111.3996859,
+            45.2835992
+          ],
+          [
+            -111.3995657,
+            45.2835069
+          ],
+          [
+            -111.3993155,
+            45.2836683
+          ],
+          [
+            -111.3994257,
+            45.2837528
+          ],
+          [
+            -111.3994817,
+            45.2837167
+          ],
+          [
+            -111.3995109,
+            45.2837391
+          ],
+          [
+            -111.3994736,
+            45.2837632
+          ],
+          [
+            -111.3995309,
+            45.2838072
+          ],
+          [
+            -111.3996049,
+            45.2837594
+          ],
+          [
+            -111.3996281,
+            45.2837772
+          ],
+          [
+            -111.3998272,
+            45.2836489
+          ]
+        ]
+      },
+      {
+        "name": "Madison Base",
+        "sector": "Madison",
+        "kind": "Lodges",
+        "source": "large-8",
+        "precision": "site",
+        "osm": "node/6030568881",
+        "group": "geo12_mad",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          -111.432353,
+          45.3106704
+        ],
+        "view": "41bfc7b5ad12f84d0403c6da905dfd13c2e140d3d6cb33d75bf47f9b16df5c78",
+        "observation": "These businesses share the base area by the south edge of the lot. Individual counters have no verified doorway pins.",
+        "mappedName": "Madison Base",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Madison Mercantile",
+            "source": "large-9"
+          },
+          {
+            "kind": "Dining",
+            "name": "Headwaters Grille",
+            "source": "large-10"
+          },
+          {
+            "kind": "Services",
+            "name": "Big Sky Sports Madison Rental & Repair",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Lone Peak Playhouse at Madison",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Madison Base Lot",
+        "sector": "Madison",
+        "kind": "Parking",
+        "source": "large-11",
+        "precision": "lot",
+        "osm": "way/629308181",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4326044,
+          45.3113289
+        ],
+        "view": "42d0ed9821b1b2ea288f1c2ec4e467f069ad828c1ad9a28c769d072e313e641b",
+        "observation": "The lot occupies the clearing immediately north of the Madison buildings.",
+        "outline": [
+          [
+            -111.4330233,
+            45.3119508
+          ],
+          [
+            -111.4329736,
+            45.3119567
+          ],
+          [
+            -111.4327693,
+            45.3119005
+          ],
+          [
+            -111.4325632,
+            45.3119257
+          ],
+          [
+            -111.4323965,
+            45.3118989
+          ],
+          [
+            -111.4322655,
+            45.3118661
+          ],
+          [
+            -111.4321666,
+            45.3117953
+          ],
+          [
+            -111.4319569,
+            45.3113894
+          ],
+          [
+            -111.4319015,
+            45.3112981
+          ],
+          [
+            -111.4318216,
+            45.3112407
+          ],
+          [
+            -111.4318579,
+            45.3110322
+          ],
+          [
+            -111.4316077,
+            45.3108902
+          ],
+          [
+            -111.4317339,
+            45.3107011
+          ],
+          [
+            -111.4320253,
+            45.3107571
+          ],
+          [
+            -111.4322115,
+            45.3107365
+          ],
+          [
+            -111.4323038,
+            45.3107407
+          ],
+          [
+            -111.4327825,
+            45.3108657
+          ],
+          [
+            -111.4328833,
+            45.3109149
+          ],
+          [
+            -111.4332317,
+            45.3112478
+          ],
+          [
+            -111.4333481,
+            45.3114136
+          ],
+          [
+            -111.4333592,
+            45.3115612
+          ],
+          [
+            -111.4333211,
+            45.3117269
+          ],
+          [
+            -111.4332166,
+            45.3118255
+          ],
+          [
+            -111.4330233,
+            45.3119508
+          ]
+        ]
+      },
+      {
+        "name": "Everett’s 8800",
+        "sector": "Andesite Mountain",
+        "kind": "Dining",
+        "source": "large-12",
+        "precision": "building",
+        "osm": "way/556032598",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.3951249,
+          45.2724485
+        ],
+        "view": "ba13458ca1bf80f576bd383b1aae66ff9aea02b3db5ff4123ad99bde0eb97a4f",
+        "observation": "The restaurant roof adjoins the Ramcharger summit.",
+        "mappedName": "Everett's 8800",
+        "outline": [
+          [
+            -111.395138,
+            45.2726135
+          ],
+          [
+            -111.3951554,
+            45.2724875
+          ],
+          [
+            -111.395271,
+            45.2724875
+          ],
+          [
+            -111.3952869,
+            45.2723593
+          ],
+          [
+            -111.3951507,
+            45.2723504
+          ],
+          [
+            -111.395157,
+            45.2722958
+          ],
+          [
+            -111.3949273,
+            45.2722835
+          ],
+          [
+            -111.3949115,
+            45.2724318
+          ],
+          [
+            -111.3949733,
+            45.2724362
+          ],
+          [
+            -111.3949812,
+            45.2726012
+          ],
+          [
+            -111.395138,
+            45.2726135
+          ]
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg",
+        "label": "Visitor guide",
+        "sha256": "fa46a88397f497d041093c93b7c0f1a70c1d00d4f0cb8f2b219f76c6294ac546"
+      },
+      "large-2": {
+        "url": "https://www.bigskyresort.com/dining/vista-hall",
+        "label": "Visitor guide",
+        "sha256": "40af737b93ce08443c08507ac9b1b93b1a6c65519787e56850a0b45070c9f9c6"
+      },
+      "large-3": {
+        "url": "https://cdn.sanity.io/images/8ts88bij/big-sky/3d5ff4da43c44ab439972cf992825998d91a2012-4375x2036.png",
+        "label": "Visitor guide",
+        "sha256": "d3331003162d69ef5f4910e71caaf8af6fcbe799518eef9d87074e76fd043c8a"
+      },
+      "large-4": {
+        "url": "https://www.bigskyresort.com/lodging/hotels/huntley-lodge",
+        "label": "Visitor guide",
+        "sha256": "4f8a427be30e70b3acda217a60c89cf045869067d541a008b42b86b65b1149eb"
+      },
+      "large-5": {
+        "url": "https://www.bigskyresort.com/dining/mocha",
+        "label": "Visitor guide",
+        "sha256": "19d42f72f9435f6d7adc42792bb6aaa814fd4f33e19b73e197fe649b5fb6c900"
+      },
+      "large-6": {
+        "url": "https://www.bigskyresort.com/lodging/hotels/summit-hotel",
+        "label": "Visitor guide",
+        "sha256": "659bff1a6bf93924596b88060dff39bece2374a5f9ef545786ee97a3f21956d5"
+      },
+      "large-7": {
+        "url": "https://www.bigskyresort.com/lodging/hotels/village-center",
+        "label": "Visitor guide",
+        "sha256": "2d48df002bb55495ddc66c545348bb435c3f5c4f5fd66958f0e7af6614f4b55f"
+      },
+      "large-8": {
+        "url": "https://www.bigskyresort.com/getting-here/base-areas",
+        "label": "Visitor guide",
+        "sha256": "fc18a6545104e4b0bfbcc776d213b8a0321c7406a83c8e8863d9af33318576ef"
+      },
+      "large-9": {
+        "url": "https://www.bigskyresort.com/shopping/madison-mercantile",
+        "label": "Visitor guide",
+        "sha256": "609fb7e7c6dc890ee38cff1e7dad1f28e4bbf08e5e0e9cb351a18cd84fcc4565"
+      },
+      "large-10": {
+        "url": "https://www.bigskyresort.com/dining/headwaters-grille",
+        "label": "Visitor guide",
+        "sha256": "3378ff33b3a16cad4f96e20875a2b9e4fa171845931cb68017c45b5a8ca0fc98"
+      },
+      "large-11": {
+        "url": "https://cdn.sanity.io/files/8ts88bij/big-sky/35b0e06e97ccfbad9181e88f20167775c6c36287.pdf",
+        "label": "Visitor plan",
+        "sha256": "4015f54c7f83def29399518dea2d4981afd91b5e82d686e7061918b40733ed47"
+      },
+      "large-12": {
+        "url": "https://www.bigskyresort.com/dining/everetts-8800",
+        "label": "Visitor guide",
+        "sha256": "63381b5b4c3252d006b58699a42935c9c82f66b374e64921a1ded0f6b2718043"
+      }
+    },
+    "extracts": {
+      "geo12_mad": {
+        "sha256": "d56032f2ec73b52622848114702acdab1e1baeee478ecfd9897d2ec63486e529",
+        "url": "https://ovp.dresel.systems/api-na/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Bamenity%5D%3Bnwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Bshop%5D%3Bnwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Btourism%5D%3Bnwr%28around%3A320%2C45.3113289%2C-111.4326044%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Mountain Village free and carpool lots",
+        "nextCheck": "Get the new striping plan. The older mapped outlines span several named sections.",
+        "sources": [
+          "large-3",
+          "large-11"
+        ]
+      },
+      {
+        "target": "Madison counters",
+        "nextCheck": "Obtain a close-up Madison directory that distinguishes the mercantile from the grill.",
+        "sources": [
+          "large-8"
+        ]
+      }
+    ]
+  }
+]

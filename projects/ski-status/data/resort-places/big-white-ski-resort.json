@@ -1,0 +1,525 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "3": "https://www.bigwhite.com/sites/default/files/inline-files/Village-Map-2026-27-Stores-Restaurants.pdf",
+    "2": "https://www.bigwhite.com/sites/default/files/inline-files/Village-Map-2026-27-Accommodation.pdf",
+    "0": "https://www.bigwhite.com/sites/default/files/inline-files/BWSR-Alpine-Trail-Map-2026-27-WEB.pdf"
+  },
+  "places": [
+    {
+      "name": "Happy Valley Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/171474883",
+      "sheet": "3",
+      "point": [
+        -118.921228,
+        49.717917
+      ],
+      "precision": "building",
+      "food": [
+        "Alpine Burger Co.",
+        "Kettle Valley Steakhouse",
+        "The Moose Lounge"
+      ],
+      "services": [
+        "Washrooms"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.921228,49.717917&level=17"
+      }
+    },
+    {
+      "name": "Ridge Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/171475425",
+      "sheet": "3",
+      "point": [
+        -118.9329902,
+        49.7163589
+      ],
+      "precision": "building",
+      "food": [
+        "Spuds"
+      ],
+      "services": [
+        "Rentals",
+        "Washrooms"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9329902,49.7163589&level=17"
+      }
+    },
+    {
+      "name": "Black Forest Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/463370462",
+      "sheet": "2",
+      "point": [
+        -118.9135417,
+        49.7245033
+      ],
+      "precision": "building",
+      "services": [
+        "Rentals",
+        "Washrooms"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44607/22240",
+        "observation": "The alternate mosaic shows a square roof matching the lodge footprint beside Black Forest Express. The operator also lists the lodge.",
+        "support": "https://www.bigwhite.com/explore/food-dining/restaurants-food-trucks-market/vista-black-forest-day-lodge"
+      }
+    },
+    {
+      "name": "Village Centre Mall",
+      "kind": "Services",
+      "osm": "way/171473705",
+      "sheet": "3",
+      "point": [
+        -118.9264314,
+        49.7215763
+      ],
+      "precision": "building",
+      "food": [
+        "Clocktower Coffee Co."
+      ],
+      "services": [
+        "Tickets",
+        "Activities Desk",
+        "Rentals",
+        "Repairs & tuning",
+        "Ski & Board School",
+        "Kids Centre",
+        "Washrooms"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9264314,49.7215763&level=17"
+      }
+    },
+    {
+      "name": "Black Forest parking",
+      "kind": "Parking",
+      "osm": "way/463370463",
+      "sheet": "2",
+      "outline": [
+        [
+          -118.9134603,
+          49.7242448
+        ],
+        [
+          -118.9128541,
+          49.724009
+        ],
+        [
+          -118.9123928,
+          49.7238391
+        ],
+        [
+          -118.9120656,
+          49.7238703
+        ],
+        [
+          -118.9117544,
+          49.7240575
+        ],
+        [
+          -118.9115023,
+          49.7243523
+        ],
+        [
+          -118.9115667,
+          49.7245847
+        ],
+        [
+          -118.9117222,
+          49.7247095
+        ],
+        [
+          -118.9133423,
+          49.724706
+        ],
+        [
+          -118.9134151,
+          49.7244121
+        ],
+        [
+          -118.9134603,
+          49.7242448
+        ]
+      ],
+      "point": [
+        -118.9125107,
+        49.7242743
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44608/22241",
+        "observation": "The gravel parking area follows the broad clearing beside the day lodge. Check the signed winter limits.",
+        "support": "https://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free"
+      }
+    },
+    {
+      "name": "Happy Valley parking",
+      "kind": "Parking",
+      "osm": "way/463370464",
+      "sheet": "2",
+      "outline": [
+        [
+          -118.9220201,
+          49.7176874
+        ],
+        [
+          -118.922038,
+          49.7175027
+        ],
+        [
+          -118.9217805,
+          49.7170691
+        ],
+        [
+          -118.9213567,
+          49.7166529
+        ],
+        [
+          -118.9212387,
+          49.716535
+        ],
+        [
+          -118.9218717,
+          49.716209
+        ],
+        [
+          -118.9227193,
+          49.7163512
+        ],
+        [
+          -118.9235079,
+          49.7162887
+        ],
+        [
+          -118.9241891,
+          49.7162957
+        ],
+        [
+          -118.924688,
+          49.7161743
+        ],
+        [
+          -118.9250314,
+          49.7162124
+        ],
+        [
+          -118.9253532,
+          49.7163963
+        ],
+        [
+          -118.9257556,
+          49.7167431
+        ],
+        [
+          -118.9259979,
+          49.7169866
+        ],
+        [
+          -118.9241422,
+          49.7174782
+        ],
+        [
+          -118.9237417,
+          49.7175524
+        ],
+        [
+          -118.9231298,
+          49.7176251
+        ],
+        [
+          -118.922587,
+          49.7176695
+        ],
+        [
+          -118.9220201,
+          49.7176874
+        ]
+      ],
+      "point": [
+        -118.9237911,
+        49.7169308
+      ],
+      "precision": "lot",
+      "note": "Shared lot. The overnight permit section is only part of this area.",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9237911,49.7169308&level=15"
+      }
+    },
+    {
+      "name": "Gem Lake parking",
+      "kind": "Parking",
+      "osm": "way/463370469",
+      "sheet": "0",
+      "outline": [
+        [
+          -118.9814945,
+          49.7458625
+        ],
+        [
+          -118.9807132,
+          49.7445641
+        ],
+        [
+          -118.9797672,
+          49.7429922
+        ],
+        [
+          -118.9786836,
+          49.7432903
+        ],
+        [
+          -118.9793059,
+          49.7441084
+        ],
+        [
+          -118.979735,
+          49.7441916
+        ],
+        [
+          -118.9803787,
+          49.7455089
+        ],
+        [
+          -118.9805075,
+          49.7460704
+        ],
+        [
+          -118.981119,
+          49.7460011
+        ],
+        [
+          -118.9814516,
+          49.7459457
+        ],
+        [
+          -118.9814945,
+          49.7458625
+        ]
+      ],
+      "point": [
+        -118.9802972,
+        49.7445313
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9802972,49.7445313&level=15"
+      }
+    },
+    {
+      "name": "Ridge parking",
+      "kind": "Parking",
+      "osm": "way/1535107407",
+      "sheet": "0",
+      "outline": [
+        [
+          -118.9338484,
+          49.7162557
+        ],
+        [
+          -118.9335522,
+          49.7158978
+        ],
+        [
+          -118.9340887,
+          49.7156619
+        ],
+        [
+          -118.9345093,
+          49.7156897
+        ],
+        [
+          -118.9350328,
+          49.7158229
+        ],
+        [
+          -118.9351315,
+          49.7159033
+        ],
+        [
+          -118.9338484,
+          49.7162557
+        ]
+      ],
+      "point": [
+        -118.9342661,
+        49.7159588
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9342661,49.7159588&level=16"
+      }
+    },
+    {
+      "name": "The Woods",
+      "kind": "Dining",
+      "osm": "way/171473690",
+      "sheet": "3",
+      "point": [
+        -118.9262293,
+        49.7221618
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9262293,49.7221618&level=17"
+      }
+    },
+    {
+      "name": "White Crystal Inn",
+      "kind": "Lodging",
+      "osm": "way/171436332",
+      "sheet": "3",
+      "point": [
+        -118.9252466,
+        49.7220466
+      ],
+      "precision": "building",
+      "food": [
+        "The BullWheel"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9252466,49.7220466&level=17"
+      }
+    },
+    {
+      "name": "Chateau Big White",
+      "kind": "Lodging",
+      "osm": "way/171435740",
+      "sheet": "3",
+      "point": [
+        -118.9284776,
+        49.7215047
+      ],
+      "precision": "building",
+      "food": [
+        "Black Diamond Bar & Grill"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9284776,49.7215047&level=17"
+      }
+    },
+    {
+      "name": "Snowshoe Sam’s",
+      "kind": "Dining",
+      "osm": "way/171473706",
+      "sheet": "3",
+      "point": [
+        -118.9289673,
+        49.7218582
+      ],
+      "precision": "building",
+      "food": [
+        "Toasty",
+        "Sopra Italian Kitchen"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9289673,49.7218582&level=17"
+      }
+    },
+    {
+      "name": "The Market",
+      "kind": "Services",
+      "osm": "way/171473664",
+      "sheet": "3",
+      "point": [
+        -118.9278022,
+        49.7219466
+      ],
+      "precision": "building",
+      "services": [
+        "Wine Store"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9278022,49.7219466&level=17"
+      }
+    },
+    {
+      "name": "Snow Ghost Inn",
+      "kind": "Lodging",
+      "osm": "way/171473516",
+      "sheet": "3",
+      "point": [
+        -118.9311612,
+        49.7212907
+      ],
+      "precision": "building",
+      "food": [
+        "Fourth Ace Bar & Smokehouse"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9311612,49.7212907&level=17"
+      }
+    },
+    {
+      "name": "Inn at Big White",
+      "kind": "Lodging",
+      "osm": "way/171435433",
+      "sheet": "3",
+      "point": [
+        -118.929193,
+        49.7210005
+      ],
+      "precision": "building",
+      "food": [
+        "The Fat Marmot"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.929193,49.7210005&level=17"
+      }
+    },
+    {
+      "name": "Urban Retreat Hostel",
+      "kind": "Lodging",
+      "osm": "way/171473855",
+      "sheet": "2",
+      "point": [
+        -118.929521,
+        49.7241358
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.929521,49.7241358&level=17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hunter-mountain-0s0-p1": "https://www.huntermtn.com/-/aemasset/sitecore/hunter/maps/winter-2025-2026/20251122_HU_winter-trail_map_001.pdf#page=1"
+  },
+  "sourceLabels": {
+    "hunter-mountain-0s0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/48386107",
+      "sheet": "hunter-mountain-0s0-p1",
+      "point": [
+        -74.210845,
+        42.204537
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2135736,42.2025158,-74.2081164,42.2065582/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "way/1473232424",
+      "sheet": "hunter-mountain-0s0-p1",
+      "point": [
+        -74.2300591,
+        42.2007401
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2327875,42.1987189,-74.2273307,42.2027613/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
+    },
+    {
+      "name": "Kaatskill Mountain Club",
+      "kind": "Lodging",
+      "osm": "node/2622427137",
+      "sheet": "hunter-mountain-0s0-p1",
+      "point": [
+        -74.216029,
+        42.2045965
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2187576,42.2025753,-74.2133004,42.2066177/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
+    }
+  ]
+}

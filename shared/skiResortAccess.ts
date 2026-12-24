@@ -30,9 +30,20 @@ const liftTickets = z.object({
     source: httpsUrl, checkedOn: z.iso.date(), product: label, currency,
     rates: rate.array().min(1), note: label.optional(),
 });
+const cameraPosition = z.object({
+    site: label, bearing: z.number().min(0).lt(360).optional(), areaOnly: z.literal(true).optional(),
+    anchor: z.union([
+        z.strictObject({ lift: label, terminal: z.enum(['upper', 'lower']) }),
+        z.strictObject({ lodge: z.literal(true) }),
+        z.strictObject({ coordinates: skiCoordinates }),
+    ]),
+    checkedOn: z.iso.date(), source: httpsUrl,
+});
 const camera = z.object({
     name: label, location: label.optional(), view: label.optional(), availability: label.optional(),
+    elevationFt: z.number().positive().max(30000).optional(),
     source: httpsUrl.optional(), feedUrl: httpsUrl.optional(), embedUrl: httpsUrl.optional(),
+    position: cameraPosition.optional(), externalOnly: z.boolean().optional(),
 });
 const webcams = z.object({ ...checkedSource, cameras: camera.array().min(1) });
 const accessNote = z.object({ ...checkedSource, description: label });

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchLakeLouiseReport, lakeLouiseReport } from '../../projects/ski-status/scripts/lake-louise-source';
-import { reportStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
+import { mergeResortReports, reportStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-20T17:40:05Z';
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -49,6 +49,17 @@ describe('Lake Louise operations report', () => {
             { id: 'trail:1', name: 'Wiwaxy', kind: 'trail', status: 'open' },
             { id: 'trail:2', name: 'Bald Eagle', kind: 'trail', status: 'on-hold' },
         ]);
+    });
+
+    it('withdraws a dated opening when the last lift closes without declaring a resort closure', () => {
+        const earlier = lakeLouiseReport(xml, retrievedAt);
+        const corrected = lakeLouiseReport(xml.replace('11:40:00', '12:40:00').replace('lifts="1"', 'lifts="0"')
+            .replace('Glacier Express" status="Open"', 'Glacier Express" status="Closed"'), '2026-11-20T18:40:05Z');
+        expect(corrected).toMatchObject({ reportedOn: '2026-11-20', validThrough: earlier.validThrough,
+            lifts: { open: 0, total: 2 }, status: 'unknown' });
+        const now = Date.parse(corrected.retrievedAt);
+        expect(mergeResortReports(earlier, corrected, now)).toBe(corrected);
+        expect(mergeResortReports(corrected, earlier, now)).toBe(corrected);
     });
 
     it('expires the daily operations at midnight Alberta time', () => {

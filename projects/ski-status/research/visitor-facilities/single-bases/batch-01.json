@@ -1,0 +1,1884 @@
+{
+  "manifest": "manifests/20261223T180818Z.json",
+  "bases": [
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Super Morzine gondola",
+        "osm": "way/225313589",
+        "sector": "Morzine · Super Morzine",
+        "tenants": [
+          {
+            "name": "Super Morzine ticket office",
+            "kind": "Services",
+            "source": "large-base-1-1"
+          },
+          {
+            "name": "Super Morzine ticket machine",
+            "kind": "Services",
+            "source": "large-base-1-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Intersport Super Morzine",
+          "sector": "Morzine · Super Morzine",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/7631858553",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-1-3",
+          "point": [
+            6.7032883,
+            46.1833347
+          ],
+          "view": "1fadce500d35ce3585b61d3912e063d63c78bfc27e4429addb7d762ca844d082",
+          "observation": "The shop at 9 Taille de Mas de la Passerelle faces the lower station.",
+          "mappedName": "Intersport"
+        },
+        {
+          "name": "La Flamme",
+          "sector": "Morzine · Super Morzine",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/672801727",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-1-4",
+          "point": [
+            6.7031065,
+            46.1833968
+          ],
+          "view": "abb72abfca9c0f78737731ff50d91ca7d14f4cd345f7c38027c8b78bdec93005",
+          "observation": "The restaurant and ski rental occupy different buildings on the approach to the gondola.",
+          "mappedName": "La Flamme"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/7631858553",
+          "source": "large-base-1-3",
+          "point": [
+            6.703221,
+            46.183309
+          ]
+        },
+        {
+          "osm": "node/672801727",
+          "source": "large-base-1-4",
+          "point": [
+            6.70304,
+            46.183437
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Super Morzine parking",
+          "nextCheck": "Verify the public parking entrance independently of the neighboring sports center lots.",
+          "sources": [
+            "large-base-1-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-1-1": {
+          "url": "https://www.avoriaz.com/fiche/caisse-vente-de-forfaits-morzine---centre-village---gare-inferieure-de-la-telecabine-de-super-morzine/",
+          "label": "Visitor guide",
+          "sha256": "f7795a6552fa445603190094eb0c6efc145f78e57eec444659a65fb51733be80"
+        },
+        "large-base-1-2": {
+          "url": "https://www.avoriaz.com/fiche/caisse-automatique-vente-de-forfaits-gare-inferieure-de-la-telecabine-de-super-morzine/",
+          "label": "Visitor guide",
+          "sha256": "0d68ce5e9247d45c3cf5efaeaea9a2e6ce4010abc531b2555b129ceb7472f481"
+        },
+        "large-base-1-3": {
+          "url": "https://www.morzine-avoriaz.com/commerce-service/intersport-morzine-super-morzine/",
+          "label": "Visitor guide",
+          "sha256": "b2370c1c050e7f4c86921ba1f0a5f06f489d9a578da69a86228484763fbaf003"
+        },
+        "large-base-1-4": {
+          "url": "https://www.morzine-avoriaz.com/restaurant/la-flamme/",
+          "label": "Visitor guide",
+          "sha256": "bd9137125a5b5d83e14bd521d6fac5f280be0c110b312d1f7c020a7eb8147e00"
+        },
+        "large-base-1-5": {
+          "url": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+          "label": "Visitor guide",
+          "sha256": "50a151e479b7f6c75b2d4c2537905519d18586a6c04d97e8b515cee835c8dcb5"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Champéry–Croix de Culet cable car",
+        "osm": "way/256405742",
+        "sector": "Champéry · Village",
+        "tenants": [
+          {
+            "name": "Champéry cable car ticket office",
+            "kind": "Services",
+            "source": "large-base-2-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Champéry cable car parking",
+          "sector": "Champéry · Village",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/246108104",
+          "group": "geo1_31",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-2-2",
+          "point": [
+            6.8695588,
+            46.1748364
+          ],
+          "view": "b44c53375039042870a5d8d47baa402bb364020a6acc602a7df34a02a151ed08",
+          "observation": "The lot is west of the cable car and railway station. The published parking point is inside the outline.",
+          "outline": [
+            [
+              6.8693449,
+              46.1752277
+            ],
+            [
+              6.8693988,
+              46.1752354
+            ],
+            [
+              6.8694599,
+              46.1752361
+            ],
+            [
+              6.8695264,
+              46.1752267
+            ],
+            [
+              6.8702,
+              46.175096
+            ],
+            [
+              6.8702633,
+              46.1749953
+            ],
+            [
+              6.8701948,
+              46.174836
+            ],
+            [
+              6.8701759,
+              46.1748401
+            ],
+            [
+              6.869978,
+              46.1744367
+            ],
+            [
+              6.8696617,
+              46.1745442
+            ],
+            [
+              6.8696858,
+              46.1745762
+            ],
+            [
+              6.8688719,
+              46.1748615
+            ],
+            [
+              6.8691131,
+              46.1750923
+            ],
+            [
+              6.8692607,
+              46.1751964
+            ],
+            [
+              6.8692991,
+              46.1752165
+            ],
+            [
+              6.8693449,
+              46.1752277
+            ]
+          ],
+          "mappedName": "Parking du Téléphérique"
+        },
+        {
+          "name": "Le Petit Baroudeur Backpacker",
+          "sector": "Champéry · Village",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/275620521",
+          "group": "geo1_31",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-2-3",
+          "point": [
+            6.8710313,
+            46.1753162
+          ],
+          "view": "6740c0088e35443a58a58c74e44d55be1c1f1b6ac9bd78d41d29d64a49a2d163",
+          "observation": "The hostel, sports shop and restaurant share Route de la Fin 11 just north of the cable car.",
+          "outline": [
+            [
+              6.8711367,
+              46.1754594
+            ],
+            [
+              6.8708823,
+              46.1754395
+            ],
+            [
+              6.8709259,
+              46.175173
+            ],
+            [
+              6.8711803,
+              46.175193
+            ],
+            [
+              6.8711367,
+              46.1754594
+            ]
+          ],
+          "tenants": [
+            {
+              "name": "Borgeat Sports ski rental",
+              "kind": "Services",
+              "source": "large-base-2-4"
+            },
+            {
+              "name": "Café Restaurant Le Gueullhi",
+              "kind": "Dining",
+              "source": "large-base-2-5"
+            }
+          ]
+        },
+        {
+          "name": "Champéry railway station",
+          "sector": "Champéry · Village",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/339478753",
+          "group": "geo1_31",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-2-6",
+          "point": [
+            6.8713721,
+            46.1750001
+          ],
+          "view": "cbbc3868ceb910f36677e97063723ea2f8f48f330a2ae6a9b323ebb5cd26e865",
+          "observation": "The station point is on the railway line just east of the cable car building.",
+          "mappedName": "Champéry"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/256405742",
+          "source": "large-base-2-1",
+          "point": [
+            6.871129,
+            46.174984
+          ],
+          "destination": "Champéry cable car ticket office"
+        },
+        {
+          "osm": "way/246108104",
+          "source": "large-base-2-2",
+          "point": [
+            6.869705,
+            46.174893
+          ]
+        },
+        {
+          "osm": "way/275620521",
+          "source": "large-base-2-3",
+          "point": [
+            6.870943,
+            46.175416
+          ]
+        },
+        {
+          "osm": "node/339478753",
+          "source": "large-base-2-6",
+          "point": [
+            6.87109,
+            46.174931
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Champéry station toilets",
+          "nextCheck": "Confirm that the separately mapped toilets are public and identify their entrance.",
+          "sources": [
+            "large-base-2-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-2-1": {
+          "url": "https://www.regiondentsdumidi.ch/fr/7057592-caisses-du-telepherique-66777/",
+          "label": "Visitor guide",
+          "sha256": "43cf7ecfb96e04eeee219c003990dd90a5c0e192ffb31cfcfb728a1f37d293cc"
+        },
+        "large-base-2-2": {
+          "url": "https://www.regiondentsdumidi.ch/fr/551655-parking-champery-telepherique-5642/",
+          "label": "Visitor guide",
+          "sha256": "dc6d482c5484ee97887a1f30b608c7647ba774e4bb266679607a8b5c2b082585"
+        },
+        "large-base-2-3": {
+          "url": "https://www.regiondentsdumidi.ch/fr/597105-le-petit-baroudeur-backpacker-7390/",
+          "label": "Visitor guide",
+          "sha256": "065f373f997e9310d16da0c5f8107351f50fdb32adfc5988a18a23f0fd3e0f0e"
+        },
+        "large-base-2-4": {
+          "url": "https://www.regiondentsdumidi.ch/fr/546013-borgeat-sports-location-5447/",
+          "label": "Visitor guide",
+          "sha256": "a74b78d3b06b30b839ceb91d738ba6bc78e8381be51ce56deeb131093a546a34"
+        },
+        "large-base-2-5": {
+          "url": "https://www.regiondentsdumidi.ch/fr/396366-cafe-restaurant-le-gueullhi-759/",
+          "label": "Visitor guide",
+          "sha256": "b430cc624927f9c2a51c7db24a35a3368f3a3ed5ceff4c3ad0ccc89b1009fdde"
+        },
+        "large-base-2-6": {
+          "url": "https://www.regiondentsdumidi.ch/fr/6880488-arret-de-train-champery-63832/",
+          "label": "Visitor guide",
+          "sha256": "9e41a855cc5baf1853f6efa49632d5d1ca082c7624908eaf4645bfd53c52803c"
+        }
+      },
+      "extracts": {
+        "geo1_31": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.174979%2C6.871209%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.174979%2C6.871209%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "0d84e487a5afb430a5a46277710b8bff767304ea07f04ea2d920e0e8be725378"
+        }
+      },
+      "hostFootprint": {
+        "osm": "way/256405742",
+        "group": "geo1_31",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          6.8711105,
+          46.1749219
+        ],
+        "outline": [
+          [
+            6.8709027,
+            46.1750069
+          ],
+          [
+            6.8712855,
+            46.1750081
+          ],
+          [
+            6.8712858,
+            46.1749709
+          ],
+          [
+            6.8713175,
+            46.174971
+          ],
+          [
+            6.8713179,
+            46.1749067
+          ],
+          [
+            6.8712868,
+            46.1749066
+          ],
+          [
+            6.8712873,
+            46.1748368
+          ],
+          [
+            6.8709038,
+            46.1748357
+          ],
+          [
+            6.8709027,
+            46.1750069
+          ]
+        ]
+      }
+    },
+    {
+      "area": "skiwelt",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Salvenbahn I valley station",
+        "osm": "way/221480890",
+        "sector": "Hopfgarten",
+        "tenants": [
+          {
+            "name": "Salvenbahn ticket office",
+            "kind": "Services",
+            "source": "large-base-3-1"
+          },
+          {
+            "name": "Salvenbahn ticket machines",
+            "kind": "Services",
+            "source": "large-base-3-1"
+          },
+          {
+            "name": "Intersport Oberhauser ski rental",
+            "kind": "Services",
+            "source": "large-base-3-2"
+          },
+          {
+            "name": "Intersport Oberhauser ski depot",
+            "kind": "Services",
+            "source": "large-base-3-2"
+          },
+          {
+            "name": "Kurz ski rental",
+            "kind": "Services",
+            "source": "large-base-3-3"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Das Hohe Salve Sportresort",
+          "sector": "Hopfgarten",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/137570499",
+          "group": "base-eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-3-4",
+          "point": [
+            12.1615009,
+            47.446779
+          ],
+          "view": "4e7edc7d22080b4489e5ba0693b0b5d3cfba2b90aaac1199a9cc316906239b10",
+          "observation": "The hotel is across the forecourt at Meierhofgasse 26.",
+          "outline": [
+            [
+              12.1612865,
+              47.4467557
+            ],
+            [
+              12.1613857,
+              47.4466926
+            ],
+            [
+              12.1615151,
+              47.4466102
+            ],
+            [
+              12.1616187,
+              47.4466862
+            ],
+            [
+              12.1615832,
+              47.446706
+            ],
+            [
+              12.1617702,
+              47.4468409
+            ],
+            [
+              12.1617324,
+              47.4468652
+            ],
+            [
+              12.1616073,
+              47.4469478
+            ],
+            [
+              12.1614237,
+              47.4468071
+            ],
+            [
+              12.1613859,
+              47.4468304
+            ],
+            [
+              12.1612865,
+              47.4467557
+            ]
+          ],
+          "mappedName": "Hohe Salve Sportresort"
+        },
+        {
+          "name": "Rundell Café Bar",
+          "sector": "Hopfgarten",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/3126231729",
+          "group": "base-eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-3-5",
+          "point": [
+            12.161404,
+            47.446283
+          ],
+          "view": "d28ee4e9c20f6ea3d4e8c4b2f0626c87299c41418fb3f462e2aa8057734c8af5",
+          "observation": "The café is at the edge of the meadow by the valley station.",
+          "mappedName": "Rundell Cafe Après Ski Bar"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/221480890",
+          "source": "large-base-3-1",
+          "point": [
+            12.1620376,
+            47.44668589
+          ],
+          "destination": "Salvenbahn ticket office"
+        },
+        {
+          "osm": "way/137570499",
+          "source": "large-base-3-4",
+          "point": [
+            12.1615561,
+            47.4468588
+          ]
+        },
+        {
+          "osm": "node/3126231729",
+          "source": "large-base-3-5",
+          "point": [
+            12.16142606,
+            47.44623764
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Hopfgarten P1 Salvena",
+          "nextCheck": "Verify the garage ramp on a parking plan. The adjacent open lot does not locate the garage.",
+          "sources": [
+            "large-base-3-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-3-1": {
+          "url": "https://kitzskiwelttour.skiwelt.at/en/hopfgarten/info/ticketoffice-hopfgarten.html",
+          "label": "Visitor guide",
+          "sha256": "0c9c318fd75f6bc6f5d5320c90ca8bd0baeb5ce034b15b0d5d2181fa5b60c2ad"
+        },
+        "large-base-3-2": {
+          "url": "https://www.skiwelt.at/en/hopfgarten/info/intersport-oberhauser-rental-at-the-valley-station-1.html",
+          "label": "Visitor guide",
+          "sha256": "6c8927d25f8ffb2c3e2615d2d3ccba40df6f89ebb23b01f1871bd99e8ccba7b6"
+        },
+        "large-base-3-3": {
+          "url": "https://www.skiwelt.at/en/ski-rental-kurz.html",
+          "label": "Visitor guide",
+          "sha256": "ec3a9de5efc78d8c0be91dd1c147b3fd80fcd23f0b50c9f605c4d90d769b83b4"
+        },
+        "large-base-3-4": {
+          "url": "https://www.skiwelt.at/de/unterkuenfte/details/hotel-das-hohe-salve-sportresort.html",
+          "label": "Visitor guide",
+          "sha256": "c7f9653e068cb6e7067d536d8b8bd73b919a417ad74a0610fc5e49faeda02d5a"
+        },
+        "large-base-3-5": {
+          "url": "https://www.skiwelt.at/en/hopfgarten/info/after-sports-cafe-bar-rundell.html",
+          "label": "Visitor guide",
+          "sha256": "5318bb3302293f09abecfc7b0133bb85080636dc92b4fda8352ff7554071b83a"
+        },
+        "large-base-3-6": {
+          "url": "https://www.skiwelt.at/en/hopfgarten/info/car-park-p1-bergbahnen-hopfgarten-salvena.html",
+          "label": "Visitor guide",
+          "sha256": "34b479beee67e4a88d71f021a5d0f8c9d380b0cd6bafeec429013ba06471afa2"
+        }
+      },
+      "extracts": {},
+      "hostFootprint": {
+        "osm": "way/221480890",
+        "group": "base-eu4",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.1620353,
+          47.4466651
+        ],
+        "outline": [
+          [
+            12.1619372,
+            47.4465751
+          ],
+          [
+            12.161911,
+            47.4464752
+          ],
+          [
+            12.1619041,
+            47.446449
+          ],
+          [
+            12.1621495,
+            47.4464195
+          ],
+          [
+            12.1621877,
+            47.446565
+          ],
+          [
+            12.1620368,
+            47.4465831
+          ],
+          [
+            12.1623761,
+            47.4467341
+          ],
+          [
+            12.1623454,
+            47.4467656
+          ],
+          [
+            12.1625458,
+            47.4468548
+          ],
+          [
+            12.1625195,
+            47.4468818
+          ],
+          [
+            12.1624914,
+            47.4469107
+          ],
+          [
+            12.1622957,
+            47.4468236
+          ],
+          [
+            12.1622657,
+            47.4468544
+          ],
+          [
+            12.1618468,
+            47.4466679
+          ],
+          [
+            12.1619372,
+            47.4465751
+          ]
+        ],
+        "mappedName": "Salvenbahn I"
+      }
+    },
+    {
+      "area": "skiwelt",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Salvistabahn valley station",
+        "osm": "node/3946944930",
+        "sector": "Itter"
+      },
+      "additions": [
+        {
+          "name": "Salvista Stadl",
+          "sector": "Itter",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/222867745",
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-4-1",
+          "point": [
+            12.1624732,
+            47.4857038
+          ],
+          "view": "ccc1df9a73fff423029e0436839bf177324beb2b2282002f92b69cb433015440",
+          "observation": "The café and rental shop both list Alte Bundesstraße 3 at the lower terminal.",
+          "outline": [
+            [
+              12.1626145,
+              47.4857016
+            ],
+            [
+              12.1625064,
+              47.4857967
+            ],
+            [
+              12.1624622,
+              47.4857738
+            ],
+            [
+              12.1623529,
+              47.485717
+            ],
+            [
+              12.1623318,
+              47.4857061
+            ],
+            [
+              12.1624399,
+              47.4856109
+            ],
+            [
+              12.1626145,
+              47.4857016
+            ]
+          ],
+          "mappedName": "Salvistastadl",
+          "tenants": [
+            {
+              "name": "Sport Fuchs Itter ski rental",
+              "kind": "Services",
+              "source": "large-base-4-2"
+            },
+            {
+              "name": "Sport Fuchs Itter ski depot",
+              "kind": "Services",
+              "source": "large-base-4-2"
+            }
+          ]
+        },
+        {
+          "name": "Salvistabahn station parking",
+          "sector": "Itter",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/303116740",
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-4-3",
+          "point": [
+            12.1620423,
+            47.4860008
+          ],
+          "view": "1a708c4e950826c1959fba627f577af8265b10240c26381ffa808c170c73a958",
+          "observation": "The marked parking strip borders the lower station. The second lot farther west has no individual label.",
+          "outline": [
+            [
+              12.1629425,
+              47.4862271
+            ],
+            [
+              12.1628545,
+              47.4861649
+            ],
+            [
+              12.1624966,
+              47.4859934
+            ],
+            [
+              12.1621352,
+              47.4858388
+            ],
+            [
+              12.1610237,
+              47.4853795
+            ],
+            [
+              12.1609631,
+              47.4855465
+            ],
+            [
+              12.1608662,
+              47.4857069
+            ],
+            [
+              12.1612451,
+              47.4858681
+            ],
+            [
+              12.1620473,
+              47.4861932
+            ],
+            [
+              12.1621356,
+              47.4862275
+            ],
+            [
+              12.1618304,
+              47.4865025
+            ],
+            [
+              12.1621986,
+              47.486622
+            ],
+            [
+              12.1623754,
+              47.486401
+            ],
+            [
+              12.1626879,
+              47.4864976
+            ],
+            [
+              12.1628131,
+              47.4863069
+            ],
+            [
+              12.1629425,
+              47.4862271
+            ]
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/303116740",
+          "source": "large-base-4-3",
+          "point": [
+            12.16232463,
+            47.48588334
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Itter west parking and station lot entrance",
+          "nextCheck": "Check the separate area west of the station for public winter use. The published point is 3.4 m beyond the station lot boundary. Verify the marked entrance.",
+          "sources": [
+            "large-base-4-3"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-4-1": {
+          "url": "https://www.skiwelt.at/en/info/salvistastadl-itter/",
+          "label": "Visitor guide",
+          "sha256": "38c95cb3d2a3cccb4add2bbc4ffaf3fee3fe1e74e8a6a4134d3da35fcdfc215b"
+        },
+        "large-base-4-2": {
+          "url": "https://www.skiwelt.at/en/itter/info/ski-rent-itter-sport-fuchs.html",
+          "label": "Visitor guide",
+          "sha256": "8f42185e93ab935674c5589ada0ed7ea53dea63d95e9076059b3512f2ff0654d"
+        },
+        "large-base-4-3": {
+          "url": "https://www.skiwelt.at/en/itter/info/parking-place-at-the-gondelstation-salvistabahn-itter.html",
+          "label": "Visitor guide",
+          "sha256": "d3bf7c6d8b65cf1677cf434b6c59e4c6413c3a6d620da257bcbaa56d9326a6c6"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "grandvalira",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Soldeu gondola",
+        "osm": "node/53278175",
+        "sector": "Soldeu"
+      },
+      "additions": [
+        {
+          "name": "Sport Hotel Village",
+          "sector": "Soldeu",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/398297654",
+          "group": "geo3_36",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-5-1",
+          "point": [
+            1.6687885,
+            42.5761133
+          ],
+          "view": "978884c1e10f7c573dd522f53f87b609599d8ef7c431719077f757e849de8653",
+          "observation": "The hotel extends along the main road above the gondola. The dining room and bar share this roof.",
+          "outline": [
+            [
+              1.6691004,
+              42.5759382
+            ],
+            [
+              1.6696465,
+              42.5757408
+            ],
+            [
+              1.6695608,
+              42.5756033
+            ],
+            [
+              1.6695351,
+              42.575597
+            ],
+            [
+              1.6688306,
+              42.5758509
+            ],
+            [
+              1.668773,
+              42.5758714
+            ],
+            [
+              1.6685762,
+              42.5759026
+            ],
+            [
+              1.668542,
+              42.575836
+            ],
+            [
+              1.6685126,
+              42.5758205
+            ],
+            [
+              1.6684718,
+              42.5758259
+            ],
+            [
+              1.6684579,
+              42.5758474
+            ],
+            [
+              1.6684603,
+              42.5758644
+            ],
+            [
+              1.6684646,
+              42.5758905
+            ],
+            [
+              1.6684958,
+              42.5759695
+            ],
+            [
+              1.668408,
+              42.5759874
+            ],
+            [
+              1.6684529,
+              42.576117
+            ],
+            [
+              1.6682781,
+              42.5761489
+            ],
+            [
+              1.6682878,
+              42.5761767
+            ],
+            [
+              1.668133,
+              42.5762047
+            ],
+            [
+              1.6681664,
+              42.5762816
+            ],
+            [
+              1.668182,
+              42.5762783
+            ],
+            [
+              1.668196,
+              42.5763255
+            ],
+            [
+              1.6681511,
+              42.5763371
+            ],
+            [
+              1.6681435,
+              42.5764432
+            ],
+            [
+              1.6680962,
+              42.5764522
+            ],
+            [
+              1.6681074,
+              42.5766295
+            ],
+            [
+              1.668352,
+              42.5765573
+            ],
+            [
+              1.6683336,
+              42.5765258
+            ],
+            [
+              1.6685883,
+              42.5764104
+            ],
+            [
+              1.6687987,
+              42.5763043
+            ],
+            [
+              1.6691096,
+              42.5761695
+            ],
+            [
+              1.6691367,
+              42.5761321
+            ],
+            [
+              1.6691144,
+              42.5760953
+            ],
+            [
+              1.6691185,
+              42.576058
+            ],
+            [
+              1.6690718,
+              42.5759854
+            ],
+            [
+              1.6691004,
+              42.5759382
+            ]
+          ],
+          "mappedName": "Sporthotel Village",
+          "tenants": [
+            {
+              "name": "Sport Hotel Village buffet",
+              "kind": "Dining",
+              "source": "large-base-5-2"
+            },
+            {
+              "name": "Sport Hotel Village café bar",
+              "kind": "Dining",
+              "source": "large-base-5-2"
+            }
+          ]
+        },
+        {
+          "name": "Sol i Neu Club Hermitage",
+          "sector": "Soldeu",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/761782609",
+          "group": "geo3_36",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-5-3",
+          "point": [
+            1.6678402,
+            42.5760509
+          ],
+          "view": "4dbaf92de4a63cc8f37f4a3c2b59c72f2af2f11cd81949c4db206e9e138f625f",
+          "observation": "The restaurant has its own roof near the cable car at the edge of the ski platform.",
+          "outline": [
+            [
+              1.6677532,
+              42.5759586
+            ],
+            [
+              1.6677445,
+              42.5760156
+            ],
+            [
+              1.6676999,
+              42.5760128
+            ],
+            [
+              1.6676801,
+              42.5761204
+            ],
+            [
+              1.6679738,
+              42.5761432
+            ],
+            [
+              1.6679985,
+              42.5759774
+            ],
+            [
+              1.6677532,
+              42.5759586
+            ]
+          ],
+          "mappedName": "Restaurant Sol i Neu Club Hermitage"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Soldeu lockers and Avet garage",
+          "nextCheck": "Separate the Espiolets lockers from the village station and locate the garage ramp below the platform.",
+          "sources": [
+            "large-base-5-4",
+            "large-base-5-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-5-1": {
+          "url": "https://www.hotelvillage.sporthotels.ad/",
+          "label": "Visitor guide",
+          "sha256": "9ca85b16fe2b6eef9e15bea660b5ef85e1365a80aa36c70101a9f4291f3110bb"
+        },
+        "large-base-5-2": {
+          "url": "https://www.hotelvillage.sporthotels.ad/hotel-andorra/gastronomia.html",
+          "label": "Visitor guide",
+          "sha256": "19cadbfcee0a2f5e721f0244842906c2a88a2dc16be2c6d23af80aef0ed45eb5"
+        },
+        "large-base-5-3": {
+          "url": "https://www.hotelhermitage.sporthotels.ad/gastronomia-andorra/los-restaurantes/restaurante-sol-i-neu.html",
+          "label": "Visitor guide",
+          "sha256": "a8f1dc5f610ecf6b11f9318c6e5d672ffe8ac37702cfbca48d27ebaf2f0568f0"
+        },
+        "large-base-5-4": {
+          "url": "https://www.grandvalira.com/en/services/ski-lockers",
+          "label": "Visitor guide",
+          "sha256": "fd89dc635ea29ef34efe4876a2dfbbd512d4f8be055f657d8a5137eaa3e6ae97"
+        },
+        "large-base-5-5": {
+          "url": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf",
+          "label": "Visitor plan",
+          "sha256": "2d7a298aad20dadfe1971f4a2b1903d3debbe6036167d496af048246ec76bbe2"
+        }
+      },
+      "extracts": {
+        "geo3_36": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.576115%2C1.668371%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.576115%2C1.668371%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "b3c3367228ffe4ac1a1a84ca4d3f3e553f80dffa20beadfee0891774a37f9a0a"
+        }
+      }
+    },
+    {
+      "area": "grandvalira",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Pas de la Casa chairlift",
+        "osm": "node/664651846",
+        "sector": "Pas de la Casa"
+      },
+      "additions": [
+        {
+          "name": "Hotel Kandahar",
+          "sector": "Pas de la Casa",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/781535618",
+          "group": "geo3_6",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-6-1",
+          "point": [
+            1.7320231,
+            42.5411493
+          ],
+          "view": "5643d7f9429a8b51d4d02a988baab666f8cbde822ec7f461fb25b7a3ac5476ae",
+          "observation": "The hotel fronts the slopes. The restaurant, ski room and spa are hotel facilities.",
+          "outline": [
+            [
+              1.7321441,
+              42.5413166
+            ],
+            [
+              1.7322083,
+              42.5412291
+            ],
+            [
+              1.7320513,
+              42.5410187
+            ],
+            [
+              1.7319333,
+              42.5409821
+            ],
+            [
+              1.7318891,
+              42.5410118
+            ],
+            [
+              1.7318569,
+              42.5410938
+            ],
+            [
+              1.7319806,
+              42.5412632
+            ],
+            [
+              1.7321441,
+              42.5413166
+            ]
+          ],
+          "mappedName": "Hotel Kandahar",
+          "tenants": [
+            {
+              "name": "Kandahar guest ski storage",
+              "kind": "Services",
+              "source": "large-base-6-2"
+            },
+            {
+              "name": "Kandahar spa",
+              "kind": "Services",
+              "source": "large-base-6-2"
+            },
+            {
+              "name": "Hotel Kandahar restaurant",
+              "kind": "Dining",
+              "source": "large-base-6-2"
+            }
+          ]
+        },
+        {
+          "name": "Farmàcia de les Pistes",
+          "sector": "Pas de la Casa",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/690708653",
+          "group": "geo3_6",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-base-6-3",
+          "point": [
+            1.7338899,
+            42.5413859
+          ],
+          "view": "00f801b2f4a2e0e523598c0794e7f06ea79d20f2eebb94af858995e97e102020",
+          "observation": "The named pharmacy is on the row of shops on Avinguda d’Encamp. The directory lists number 9.",
+          "mappedName": "Farmàcia de les Pistes"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Pas de la Casa rentals and Els Pioners lockers",
+          "nextCheck": "Check the shop entrance after the visible building work and locate the new locker building.",
+          "sources": [
+            "large-base-6-4",
+            "large-base-6-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-6-1": {
+          "url": "https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra",
+          "label": "Visitor guide",
+          "sha256": "57e865b2865d92f35217366aa6380187b60f6cea0af5fd9d58f37738a964dfc8"
+        },
+        "large-base-6-2": {
+          "url": "https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra/services",
+          "label": "Visitor guide",
+          "sha256": "ef5eead76e7bbc2a9e87439abf9d50a83b41ec6601a6f8289c06996de89054dc"
+        },
+        "large-base-6-3": {
+          "url": "https://www.govern.ad/documents/d/guest/farmacies_guardia_desembre_2026#page=1",
+          "label": "Visitor plan",
+          "sha256": "6c102136ec19103fed09708de4813b3d60f80083a3c3a9ce7736061dac0a4f30"
+        },
+        "large-base-6-4": {
+          "url": "https://www.precisionski-rent.com/en/resorts/pas-de-la-case/viladomat-pas-de-la-casa",
+          "label": "Visitor guide",
+          "sha256": "78727d9260bc140d0369e4a12bdc9d6cb893acc3e3f0b27367aff2f6f04b19bb"
+        },
+        "large-base-6-5": {
+          "url": "https://www.grandvalira.com/en/services/ski-lockers",
+          "label": "Visitor guide",
+          "sha256": "fd89dc635ea29ef34efe4876a2dfbbd512d4f8be055f657d8a5137eaa3e6ae97"
+        }
+      },
+      "extracts": {
+        "geo3_6": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.540904%2C1.732966%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.540904%2C1.732966%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "8027d84240131a30f5832232dd5fbed10857ce50ef0320574a0671894c982357"
+        }
+      }
+    },
+    {
+      "area": "mayrhofen",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Möslbahn valley station",
+        "osm": "way/769045963",
+        "sector": "Hochschwendberg",
+        "tenants": [
+          {
+            "name": "Sport Fankhauser ski rental",
+            "kind": "Services",
+            "source": "large-base-7-1"
+          },
+          {
+            "name": "Möslbahn ski depot",
+            "kind": "Services",
+            "source": "large-base-7-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Hotel Bergkristall",
+          "sector": "Hochschwendberg",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/140152798",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-7-3",
+          "point": [
+            11.8176515,
+            47.2063039
+          ],
+          "view": "d058e0cf0999079229caaf230201c126154b5bfd0ed3d45e02fead7c5e84da8c",
+          "observation": "The hotel is west of the Möslbahn station. The restaurant uses the same address.",
+          "outline": [
+            [
+              11.8175979,
+              47.2064339
+            ],
+            [
+              11.8178433,
+              47.2063392
+            ],
+            [
+              11.8177301,
+              47.2062039
+            ],
+            [
+              11.8176304,
+              47.2062424
+            ],
+            [
+              11.8175731,
+              47.2061739
+            ],
+            [
+              11.8174275,
+              47.2062301
+            ],
+            [
+              11.8175979,
+              47.2064339
+            ]
+          ],
+          "mappedName": "Hotel BergKristall",
+          "tenants": [
+            {
+              "name": "Bergkristall restaurant",
+              "kind": "Dining",
+              "source": "large-base-7-4"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/769045963",
+          "source": "large-base-7-1",
+          "point": [
+            11.8183456,
+            47.2061628
+          ],
+          "destination": "Sport Fankhauser ski rental"
+        },
+        {
+          "osm": "way/140152798",
+          "source": "large-base-7-3",
+          "point": [
+            11.8176680803299,
+            47.2063224712461
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Möslbahn garage and rental entrances",
+          "nextCheck": "Locate the signed garage entrance. The Sport Fankhauser listing falls 11.6 m outside the station outline. The mapped shop is inside. Verify the shop door before moving it off the shared station pin.",
+          "sources": [
+            "large-base-7-1",
+            "large-base-7-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-7-1": {
+          "url": "https://www.mayrhofen.at/de/service-providers/skicenter-moeslbahn-talstation",
+          "label": "Visitor guide",
+          "sha256": "9cf68b1e5e024e5a1d1e0b0b57a1e5b2708a8f616e200a567466e430633c0fe3"
+        },
+        "large-base-7-2": {
+          "url": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+          "label": "Visitor guide",
+          "sha256": "56d250b1db17cc6f0e0695da121ff984fac6a3ebdcdbcd7653d113efe795ab67"
+        },
+        "large-base-7-3": {
+          "url": "https://www.mayrhofen.at/de/service-providers/hotel-bergkristall-38816",
+          "label": "Visitor guide",
+          "sha256": "ed640b5ff8381f3210eaf80c581c12f32bebd4a484bb42d28d35ec557ce737cf"
+        },
+        "large-base-7-4": {
+          "url": "https://www.mayrhofen.at/de/service-providers/hotel-bergkristall",
+          "label": "Visitor guide",
+          "sha256": "ff85f448e9bfb565ef68fab9ba0942ae58f53d14ef6a790ea5b698777d5a4506"
+        },
+        "large-base-7-5": {
+          "url": "https://www.mayrhofen.at/de/service-providers/parkplatz-moeslbahn",
+          "label": "Visitor guide",
+          "sha256": "4b8477234fbc08bede5307f1c7c3224d7d12626bdd1732835df99f83208af3cf"
+        }
+      },
+      "extracts": {},
+      "hostFootprint": {
+        "osm": "way/769045963",
+        "group": "eu9",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8188804,
+          47.2059558
+        ],
+        "outline": [
+          [
+            11.8191418,
+            47.2057957
+          ],
+          [
+            11.8189447,
+            47.2058476
+          ],
+          [
+            11.8188756,
+            47.2057483
+          ],
+          [
+            11.8187651,
+            47.2057883
+          ],
+          [
+            11.8188182,
+            47.2058876
+          ],
+          [
+            11.8184033,
+            47.2059966
+          ],
+          [
+            11.8185139,
+            47.2061632
+          ],
+          [
+            11.819248,
+            47.205942
+          ],
+          [
+            11.8191418,
+            47.2057957
+          ]
+        ],
+        "mappedName": "Talstation Möslbahn"
+      }
+    },
+    {
+      "area": "alta-badia",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Col Alto gondola",
+        "osm": "way/183901431",
+        "sector": "Corvara · Col Alto"
+      },
+      "additions": [
+        {
+          "name": "Hotel La Perla",
+          "sector": "Corvara · Col Alto",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/120671698",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-8-1",
+          "point": [
+            11.8767151,
+            46.5472288
+          ],
+          "view": "83f54b92bc9c5f9089fa995f6d5c0081724967db5a9fc726b80894cdb3c3f11f",
+          "observation": "The spa is inside the hotel at Strada Col Alt 105 across from the lift.",
+          "outline": [
+            [
+              11.876746,
+              46.5472664
+            ],
+            [
+              11.8769288,
+              46.547403
+            ],
+            [
+              11.8771241,
+              46.5472793
+            ],
+            [
+              11.8769809,
+              46.5471723
+            ],
+            [
+              11.8769384,
+              46.5471992
+            ],
+            [
+              11.8767449,
+              46.5470547
+            ],
+            [
+              11.8766316,
+              46.5471264
+            ],
+            [
+              11.8765649,
+              46.5470766
+            ],
+            [
+              11.8763511,
+              46.547212
+            ],
+            [
+              11.8765716,
+              46.5473767
+            ],
+            [
+              11.876746,
+              46.5472664
+            ]
+          ],
+          "mappedName": "La Perla",
+          "tenants": [
+            {
+              "name": "Salus per Aquam spa",
+              "kind": "Services",
+              "source": "large-base-8-1"
+            },
+            {
+              "name": "La Stüa de Michil",
+              "kind": "Dining",
+              "source": "large-base-8-2"
+            },
+            {
+              "name": "Bistrot Music Club & Bar La Perla",
+              "kind": "Dining",
+              "source": "large-base-8-3"
+            }
+          ]
+        },
+        {
+          "name": "Sport Alfredo Col Alt",
+          "sector": "Corvara · Col Alto",
+          "kind": "Services",
+          "precision": "site",
+          "osm": "way/235162258",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-8-4",
+          "point": [
+            11.8757792,
+            46.546849
+          ],
+          "view": "6f2672d331fc1ea407fa946c73c5cd29101b0e1b03a8a037aeaef60feda2fc35",
+          "observation": "Several connected structures carry the shop name. The pin marks the complex nearest the published location at number 102.",
+          "outline": [
+            [
+              11.8758083,
+              46.5467546
+            ],
+            [
+              11.8757541,
+              46.5467712
+            ],
+            [
+              11.8756592,
+              46.5468002
+            ],
+            [
+              11.8757504,
+              46.5469435
+            ],
+            [
+              11.8759004,
+              46.5469001
+            ],
+            [
+              11.8758577,
+              46.5468326
+            ],
+            [
+              11.8758083,
+              46.5467546
+            ]
+          ],
+          "mappedName": "Sport Alfredo"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/120671698",
+          "source": "large-base-8-1",
+          "point": [
+            11.8767,
+            46.5472
+          ],
+          "destination": "Salus per Aquam spa"
+        },
+        {
+          "osm": "way/235162258",
+          "source": "large-base-8-4",
+          "point": [
+            11.8759,
+            46.5469
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Col Alto ski service, Posta Zirm and L’Murin",
+          "nextCheck": "Resolve the ski shop at number 99 and check individual restaurant entrances. The Taverna waypoint is 75 m from the hotel pin.",
+          "sources": [
+            "large-base-8-5",
+            "large-base-8-6",
+            "large-base-8-7"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-8-1": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/hotel-la-perla-salus-per-aquam",
+          "label": "Visitor guide",
+          "sha256": "bea5ce2ec46dae059a2bfa749ff763bef4a1b884bbfe0d921ef9f9a7d9d89ed7"
+        },
+        "large-base-8-2": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-stuea-de-michil-simone-cantafio",
+          "label": "Visitor guide",
+          "sha256": "a714735e941e3f37f38593773be1268f5b66d0b04c2b1e443d1d101606e3b496"
+        },
+        "large-base-8-3": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-music-club-bar-la-perla",
+          "label": "Visitor guide",
+          "sha256": "f6a57b43b0efcba93009b06dccfcbe1c193c71b118a877ce7d13ed72474a616a"
+        },
+        "large-base-8-4": {
+          "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/sport-alfredo",
+          "label": "Visitor guide",
+          "sha256": "6942dcc8f1f45a425fd02b0a2cfc4be706241db1ec8dfe2e51570406c8dd64db"
+        },
+        "large-base-8-5": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-service-lift-col-alto",
+          "label": "Visitor guide",
+          "sha256": "58a3b725f5f59e69782f255d5f78c0c1896bd70c8e9a69db14953f8fb50d9e69"
+        },
+        "large-base-8-6": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/posta-zirm-taverna",
+          "label": "Visitor guide",
+          "sha256": "74e8597b1340879f4ee7c4261ed80f24441d9932b07517c99b1236b9c7a06e9c"
+        },
+        "large-base-8-7": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/lmurin-hotel-la-perla",
+          "label": "Visitor guide",
+          "sha256": "0f30340ca0a4537f49b348ad825fc53b402289c2f61d6a66b509dce09a787119"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "alta-badia",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Colfosco valley station",
+        "osm": "way/42205332",
+        "sector": "Colfosco"
+      },
+      "additions": [
+        {
+          "name": "Bistro La Scola",
+          "sector": "Colfosco",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/5471423417",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-9-1",
+          "point": [
+            11.854164,
+            46.5504398
+          ],
+          "view": "302f3e69f33d7a9156a031d41561ae72abdbff6142303a06c82cbb970db04331",
+          "observation": "The mapped bistro sits beside the practice slopes. The ski school describes attached rental and storage facilities.",
+          "mappedName": "La Scola",
+          "tenants": [
+            {
+              "name": "La Scola ski rental",
+              "kind": "Services",
+              "source": "large-base-9-2"
+            },
+            {
+              "name": "La Scola ski depot",
+              "kind": "Services",
+              "source": "large-base-9-2"
+            }
+          ]
+        },
+        {
+          "name": "Pera Ciaslat ski pass office parking",
+          "sector": "Colfosco",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/42158558",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-9-3",
+          "point": [
+            11.8563878,
+            46.5506239
+          ],
+          "view": "0fa5407d072dc0b745faaf8560d7972115409a74db796627dfdb422825629e07",
+          "observation": "The directory parking point falls in the large lot in front of the pass office.",
+          "outline": [
+            [
+              11.8570823,
+              46.5508121
+            ],
+            [
+              11.8572639,
+              46.5507062
+            ],
+            [
+              11.8572511,
+              46.5506107
+            ],
+            [
+              11.8572279,
+              46.5505917
+            ],
+            [
+              11.8571878,
+              46.5505778
+            ],
+            [
+              11.8571296,
+              46.5505649
+            ],
+            [
+              11.8570285,
+              46.5505614
+            ],
+            [
+              11.8568826,
+              46.5505631
+            ],
+            [
+              11.8568313,
+              46.5505596
+            ],
+            [
+              11.8567686,
+              46.5505545
+            ],
+            [
+              11.8566912,
+              46.5505422
+            ],
+            [
+              11.8566018,
+              46.5505196
+            ],
+            [
+              11.8565243,
+              46.5504889
+            ],
+            [
+              11.856423,
+              46.5504582
+            ],
+            [
+              11.8563366,
+              46.5504418
+            ],
+            [
+              11.8562323,
+              46.5504356
+            ],
+            [
+              11.8561339,
+              46.5504377
+            ],
+            [
+              11.8560326,
+              46.55045
+            ],
+            [
+              11.8559501,
+              46.5504618
+            ],
+            [
+              11.8558014,
+              46.5504796
+            ],
+            [
+              11.8558015,
+              46.5505714
+            ],
+            [
+              11.8555263,
+              46.5505666
+            ],
+            [
+              11.8555213,
+              46.5506476
+            ],
+            [
+              11.8555209,
+              46.5508065
+            ],
+            [
+              11.8559434,
+              46.5508102
+            ],
+            [
+              11.8560885,
+              46.5508094
+            ],
+            [
+              11.8570823,
+              46.5508121
+            ]
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/5471423417",
+          "source": "large-base-9-1",
+          "point": [
+            11.854211,
+            46.550403
+          ]
+        },
+        {
+          "osm": "way/42158558",
+          "source": "large-base-9-3",
+          "point": [
+            11.8563,
+            46.5506
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Colfosco ski school and pass windows",
+          "nextCheck": "Match the separate school office and ski pass counter to specific doors along Strada Sotdlijia.",
+          "sources": [
+            "large-base-9-4",
+            "large-base-9-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-9-1": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistro-la-scola",
+          "label": "Visitor guide",
+          "sha256": "5b8f0338642a3de4947ba55d7ec0b8d1aaa44c919c8e18fca81e289a2800d61a"
+        },
+        "large-base-9-2": {
+          "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/scuola-sci-e-snowboard-colfosco",
+          "label": "Visitor guide",
+          "sha256": "12c463b51644e2c10a892ca7d83dc2554198d289f0b3fff96c2096fc4eeebb12"
+        },
+        "large-base-9-3": {
+          "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-ufficio-skipass-colfosco-pera-ciaslat",
+          "label": "Visitor guide",
+          "sha256": "75aeb586ec11705508301851efc1bc8ec8c8cbc0e0153c9b030fd889fa9d1641"
+        },
+        "large-base-9-4": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-colfosco",
+          "label": "Visitor guide",
+          "sha256": "1d8df9ff82ed340c62e6b6a9d2bff7f24633beec136336eb890998004e7e6fd9"
+        }
+      },
+      "extracts": {}
+    }
+  ]
+}

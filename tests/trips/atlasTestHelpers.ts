@@ -6,6 +6,12 @@ type CameraSnapshot = { center: number[]; zoom: number; bearing: number; pitch: 
 
 export const atlas = '/projects/adv-atlas/map';
 
+export function expectedAtlasShareUrl(page: Page) {
+    const url = new URL(page.url());
+    url.pathname = '/adv-atlas';
+    return url.href;
+}
+
 /** Compare browse state exactly while allowing the new shareable viewport fields. */
 export async function expectAtlasUrl(page: Page, query: Record<string, string> = {}) {
     await expect.poll(() => {

@@ -4,6 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from '@playwright/test';
+import { JSDOM } from 'jsdom';
+import { staticPageMetadata } from '../src/utils/pageMetadata.ts';
+import { projectLinks, shortPathPattern } from '../src/utils/shortLinks.ts';
+import { SITE_URL } from '../src/utils/siteMetadata.ts';
 import terrain from '../projects/ski-status/data/resort-terrain.json' with { type: 'json' };
 import { skiAssetUrl, skiTerrainFile } from '../shared/skiAssets.ts';
 import { recentRecordsSchema, stateRecordsSchema, countyRecordsSchema } from '../shared/temperatureSchemas.ts';
@@ -68,6 +72,56 @@ export function assertTornadoGeometry(data, pathname) {
             || (point ? !position(geometry.coordinates) : !Array.isArray(geometry.coordinates)
                 || geometry.coordinates.length < 2 || !geometry.coordinates.every(position));
     })) throw new Error(`Invalid tornado geometry: ${pathname}`);
+}
+
+// Request the same HTML a link-preview bot sees. React can mask a homepage rewrite.
+async function verifyHostedLinks(request, base, timeout, feed) {
+    const get = path => request.get(new URL(path, base).href, { timeout, maxRedirects: 0 });
+    for (const path of ['/flights?year=2025', '/bookend']) {
+        const url = new URL(path, base);
+        const expected = new URL(projectLinks.get(url.pathname), base);
+        expected.search = url.search;
+        const response = await get(path);
+        const location = response.headers().location;
+        if (response.status() !== 302 || !location || new URL(location, base).href !== expected.href) {
+            throw new Error(`Wrong redirect for ${path}: HTTP ${response.status()} to ${location ?? '(missing)'}`);
+        }
+    }
+    async function verifyMetadata(path, { title, ogUrl, ogImage, ogType }) {
+        let response = await get(path);
+        // Older releases may still have exact redirects. Check the file that will replace each one.
+        const location = response.headers().location;
+        if (ogType === 'article' && path !== new URL(ogUrl).pathname && response.status() === 302 && location
+            && new URL(location, base).href === new URL(new URL(ogUrl).pathname, base).href) {
+            response = await get(path + (path.endsWith('/') ? 'index.html' : '.html'));
+        }
+        const html = JSDOM.fragment(await response.text());
+        const pageTitle = title === 'rsmb' ? title : `${title} — rsmb`;
+        const og = key => html.querySelector(`meta[property="og:${key}"]`)?.getAttribute('content');
+        if (response.status() !== 200 || html.querySelector('title')?.textContent !== pageTitle
+            || html.querySelector('link[rel="canonical"]')?.getAttribute('href') !== ogUrl
+            || og('title') !== pageTitle || og('url') !== ogUrl || og('type') !== (ogType ?? 'website')
+            || !og('image') || (ogImage && og('image') !== ogImage)) {
+            throw new Error(`Wrong initial HTML metadata for ${path} (HTTP ${response.status()})`);
+        }
+        return og('image');
+    }
+    for (const route of ['/projects/pins-of-inaccessibility', '/projects/pins-of-inaccessibility/map']) {
+        for (const path of [route, route + '/']) await verifyMetadata(path, staticPageMetadata(route));
+    }
+    // The release runner has no private post registry. Sample the latest published item in each collection.
+    for (const collection of ['blog', 'trips']) {
+        const item = feed.items.find(item => new URL(item.url).pathname.startsWith(`/${collection}/`));
+        if (!item) continue;
+        const canonical = new URL(item.url).pathname;
+        const shortcut = canonical.slice(collection.length + 1);
+        if (!shortPathPattern.test(shortcut) || item.url !== SITE_URL + canonical) {
+            throw new Error(`Unexpected article URL in feed: ${item.url}`);
+        }
+        const article = { title: item.title, ogUrl: item.url, ogType: 'article' };
+        const ogImage = await verifyMetadata(canonical, article);
+        for (const path of [shortcut, shortcut + '/']) await verifyMetadata(path, { ...article, ogImage });
+    }
 }
 
 /** Validate an actual hosted preview, including its response policy and workers. */
@@ -153,6 +207,8 @@ export async function validateReleasePreview({ baseURL, revision, jobId, browser
             report.previewJobId = assertDeploymentIdentity(deployment, revision, report.previewJobId ?? jobId);
         }
         await verifyRevision();
+        const feed = await getJSON(new URL('/feed.json', base).href, { maxRedirects: 0 });
+        await verifyHostedLinks(context.request, base, timeoutMs, feed);
         for (const route of RELEASE_ROUTES) {
             if (route === SKI_TERRAIN_ROUTE) {
                 await page.setViewportSize({ width: 1280, height: 900 });

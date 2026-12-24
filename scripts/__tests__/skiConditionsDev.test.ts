@@ -2,8 +2,8 @@
 import { resolve } from 'node:path';
 import type { Connect, ViteDevServer } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { skiConditionsDevPlugin } from '../ski-conditions-dev-plugin';
-import { skiConditionsRefreshWaitMs } from '../../shared/skiConditionsCache';
+import { scotlandFrame, scotlandImages } from '../traffic-scotland-image';
+import { skiDrivingDevPlugin } from '../ski-conditions-dev-plugin';
 
 const { collect, stat } = vi.hoisted(() => ({
     collect: vi.fn<(...args: unknown[]) => Promise<void>>(),
@@ -19,13 +19,13 @@ vi.mock('node:child_process', async importOriginal => ({
 
 const root = process.cwd();
 const now = Date.parse('2026-11-21T16:00:00Z');
-const manifest = '/.cache/ski-status/manifest.json';
-const collector = ['--import', 'tsx/esm', 'projects/ski-status/scripts/sync-conditions.ts'];
+const manifest = '/.cache/ski-driving/manifest.json';
+const collector = ['--import', 'tsx/esm', 'projects/ski-status/scripts/sync-driving.ts'];
 
 function configure(mode = '1') {
     const use = vi.fn<(middleware: Connect.NextHandleFunction) => void>();
     const warn = vi.fn();
-    const plugin = skiConditionsDevPlugin(mode);
+    const plugin = skiDrivingDevPlugin(mode === '1');
     const setup = plugin.configureServer;
     if (typeof setup !== 'function') throw Error('Missing ski conditions middleware');
     const server = { config: { root, logger: { warn } }, middlewares: { use } } as unknown as ViteDevServer;
@@ -38,7 +38,49 @@ function configure(mode = '1') {
     return { use, warn, request };
 }
 
-describe('local ski conditions', () => {
+describe('local Traffic Scotland previews', () => {
+    const first = Buffer.from([0xff, 0xd8, 1, 0xff, 0xd9]);
+    const second = Buffer.from([0xff, 0xd8, 2, 0xff, 0xd9]);
+    const lens = (id: number, jpeg: Buffer) =>
+        `<div class="camera-image" style="display: none;" tid="${id}"><img src="data:image/jpeg;base64,${jpeg.toString('base64')}" /></div>`;
+    const html = lens(175, second) + lens(174, first);
+
+    it('selects the exact published lens and drops missing or invalid frames', () => {
+        expect(scotlandFrame(html, '174')).toEqual(first);
+        expect(scotlandFrame(html, '175')).toEqual(second);
+        expect(scotlandFrame(html, '17')).toBeUndefined();
+        expect(scotlandFrame(lens(1, Buffer.from('<html>')), '1')).toBeUndefined();
+        expect(scotlandFrame(lens(1, Buffer.from([5])), '1')).toBeUndefined();
+    });
+
+    it('shares concurrent requests to the same station and restricts the server to its fixed upstream', async () => {
+        const mock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(html));
+        const serve = scotlandImages();
+        function request(id: string, host = '127.0.0.1:5173') {
+            return new Promise<[number, Buffer | undefined]>((done, fail) => {
+                const url = '/.cache/ski-driving/traffic-scotland/' + id;
+                const response = { writeHead: (status: number) => ({ end: (data?: Buffer) => done([status, data]) }) };
+                serve({ headers: { host }, method: 'GET', url } as Parameters<typeof serve>[0],
+                    response as unknown as Parameters<typeof serve>[1], () => fail(Error('unexpected route')));
+            });
+        }
+        try {
+            expect(await request('100-174', 'example.org')).toEqual([404, undefined]);
+            expect(await request('100-174/extra')).toEqual([404, undefined]);
+            expect(mock).not.toHaveBeenCalled();
+            expect(await Promise.all([request('100-174?t=100'), request('100-175')])).toEqual([[200, first], [200, second]]);
+            expect(mock).toHaveBeenCalledTimes(1);
+            expect(mock).toHaveBeenCalledWith('https://www.traffic.gov.scot/tsis/camerahtml?sid=100',
+                expect.objectContaining({ redirect: 'error' }));
+            mock.mockRejectedValueOnce(Error('offline'));
+            expect(await request('100-175')).toEqual([502, undefined]);
+        } finally {
+            mock.mockRestore();
+        }
+    });
+});
+
+describe('local ski feed middleware', () => {
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['Date'] });
         vi.setSystemTime(now);
@@ -54,7 +96,7 @@ describe('local ski conditions', () => {
         await request(manifest, 'HEAD');
         expect(stat).not.toHaveBeenCalled();
         await request(`${manifest}?version=1`);
-        expect(stat).toHaveBeenCalledWith(resolve(root, '.cache/ski-status/manifest.json'));
+        expect(stat).toHaveBeenCalledWith(resolve(root, '.cache/ski-driving/manifest.json'));
         expect(collect).not.toHaveBeenCalled();
     });
 
@@ -67,7 +109,7 @@ describe('local ski conditions', () => {
         const served = vi.fn();
         const first = request().then(served);
         const second = request().then(served);
-        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, collector, { cwd: root }));
+        await vi.waitFor(() => expect(collect).toHaveBeenCalledWith(process.execPath, collector, expect.objectContaining({ cwd: root })));
         expect(collect).toHaveBeenCalledTimes(1);
         expect(served).not.toHaveBeenCalled();
         finish();
@@ -96,7 +138,7 @@ describe('local ski conditions', () => {
         collect.mockReturnValue(new Promise<void>(resolve => { finish = resolve; }));
         const served = vi.fn();
         const pending = request().then(served);
-        await vi.advanceTimersByTimeAsync(skiConditionsRefreshWaitMs - 1);
+        await vi.advanceTimersByTimeAsync(17_000 - 1);
         expect(served).not.toHaveBeenCalled();
         await vi.advanceTimersByTimeAsync(1);
         await pending;
@@ -111,13 +153,13 @@ describe('local ski conditions', () => {
         expect(vi.getTimerCount()).toBe(0);
     });
 
-    it('selects the Rockies cache explicitly and skips local refreshes in hosted mode', async () => {
+    it('never starts an operator collection from a browser request', async () => {
         expect(configure('0').use).not.toHaveBeenCalled();
-        const { request } = configure('rockies');
-        stat.mockResolvedValue({ mtimeMs: now - 2 * 60 * 60_000 });
-        await request(manifest);
-        expect(collect).not.toHaveBeenCalled();
+        const { request } = configure();
+        stat.mockRejectedValue(Object.assign(Error('No manifest'), { code: 'ENOENT' }));
+        await request('/.cache/ski-status/manifest.json');
         await request('/.cache/ski-status-rockies/manifest.json');
-        expect(collect).toHaveBeenCalledWith(process.execPath, [...collector, '--rockies-pilot'], { cwd: root });
+        expect(collect).not.toHaveBeenCalled();
+        expect(stat).not.toHaveBeenCalled();
     });
 });

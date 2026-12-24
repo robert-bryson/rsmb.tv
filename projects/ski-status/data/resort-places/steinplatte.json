@@ -1,0 +1,63 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "steinplatte-0-p1": "https://www.steinplatte.tirol/media/steinplatte-tariffolder-630x432mm-2026-27-de-en-web.pdf"
+  },
+  "sourceLabels": {
+    "steinplatte-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Möseralm",
+      "kind": "Dining",
+      "osm": "way/453083736",
+      "sheet": "steinplatte-0-p1",
+      "point": [
+        12.5758859,
+        47.6273671
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45764/70114.jpeg"
+      }
+    },
+    {
+      "name": "Seegatterl Alm",
+      "kind": "Dining",
+      "osm": "way/256694395",
+      "sheet": "steinplatte-0-p1",
+      "point": [
+        12.5424649,
+        47.6570254
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.5424649,47.6570254&level=17"
+      }
+    },
+    {
+      "name": "Stallenalm",
+      "kind": "Dining",
+      "osm": "way/105013926",
+      "sheet": "steinplatte-0-p1",
+      "point": [
+        12.5655288,
+        47.6150947
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45771/70110.jpeg"
+      }
+    }
+  ]
+}

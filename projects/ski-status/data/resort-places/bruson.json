@@ -1,0 +1,262 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bruson-basev-p1": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=1",
+    "bruson-basev-p2": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=2"
+  },
+  "sourceLabels": {
+    "bruson-basev-p1": "2026/27 map · p. 1",
+    "bruson-basev-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Le Châble–Mayens de Bruson",
+      "kind": "Access",
+      "osm": "way/208085044",
+      "sheet": "bruson-basev-p1",
+      "point": [
+        7.2145355,
+        46.0785184
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46589.jpeg"
+      }
+    },
+    {
+      "name": "Le KOTI",
+      "kind": "Dining",
+      "osm": "node/317468948",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.21327,
+        46.081354
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46587.jpeg"
+      }
+    },
+    {
+      "name": "Migros",
+      "kind": "Services",
+      "osm": "node/838253792",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.213234,
+        46.0813722
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46587.jpeg"
+      }
+    },
+    {
+      "name": "Le Probé",
+      "kind": "Dining",
+      "osm": "node/838253864",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.222235,
+        46.0763154
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68165/46590.jpeg"
+      }
+    },
+    {
+      "name": "Michellod",
+      "kind": "Services",
+      "osm": "node/988921392",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2118532,
+        46.0805557
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68161/46588.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The register and both footprints support this corner shop."
+      }
+    },
+    {
+      "name": "L'Escale",
+      "kind": "Dining",
+      "osm": "node/1014498846",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2146955,
+        46.0813357
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46587.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The hotel gives Route de Verbier 22. The registered address and restaurant listing identify the building north of the former pin.",
+        "source": "https://www.hotel-lescale.ch/contact",
+        "previous": [
+          7.2146048,
+          46.0811291
+        ]
+      }
+    },
+    {
+      "name": "Le Giétroz",
+      "kind": "Dining",
+      "osm": "node/1137955240",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2130502,
+        46.0813137
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46587.jpeg"
+      }
+    },
+    {
+      "name": "k kiosk",
+      "kind": "Services",
+      "osm": "node/1630334923",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2147694,
+        46.078975
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46588.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The register and both shapes place the kiosk within the station block."
+      }
+    },
+    {
+      "name": "L'Alternatif",
+      "kind": "Dining",
+      "osm": "node/1649192238",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.213844,
+        46.0811859
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68162/46587.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The café gives Route de Verbier 13. The register, cadastral plan and venue listing identify the building beyond the stairs.",
+        "source": "https://alternatif-cafe-concert-lechable.ch/contact",
+        "previous": [
+          7.2138829,
+          46.0810601
+        ]
+      }
+    },
+    {
+      "name": "Office du tourisme",
+      "kind": "Services",
+      "osm": "node/5313480628",
+      "sheet": "bruson-basev-p1",
+      "point": [
+        7.2151745,
+        46.0786794
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/272651/186356.jpeg",
+        "observation": "The pin is inside the narrow kiosk footprint on Place de Curala. The closer Swiss view shows its roof and shadow beside the parking row. Confirm the counter on arrival.",
+        "support": "https://www.verbier.ch/offices-du-tourisme/"
+      }
+    },
+    {
+      "name": "BnB Claudy et Elizabeth Michellod-Dutheil",
+      "kind": "Lodging",
+      "osm": "node/10771059105",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2171244,
+        46.0796321
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68163/46588.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss address and both building layers support the guesthouse here."
+      }
+    },
+    {
+      "name": "A Larze",
+      "kind": "Lodging",
+      "osm": "way/880124177",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2182462,
+        46.0786906
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68164/46589.jpeg"
+      }
+    },
+    {
+      "name": "Espace Saint-Marc",
+      "kind": "Services",
+      "osm": "way/208124493",
+      "sheet": "bruson-basev-p2",
+      "point": [
+        7.2189862,
+        46.0763281
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68164/46590.jpeg"
+      }
+    }
+  ]
+}

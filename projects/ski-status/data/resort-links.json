@@ -338,9 +338,37 @@
     "ski-land": "Skiland"
   },
   "googleMaps": {
+    "bear-basin-nordic-center": {
+      "url": "https://maps.app.goo.gl/VcKsVKocCLcwZGJR6",
+      "source": "https://payettelakesskiclub.org/pages/bear-basin-nordic-center"
+    },
     "bear-mountain": {
       "url": "https://www.google.com/maps/search/?api=1&query=Bear+Mountain+Ski+Resort%2C+43101+Goldmine+Drive%2C+Big+Bear+Lake%2C+CA",
       "source": "https://www.bigbearmountainresort.com/transportation"
+    },
+    "bear-valley-adventure-company": {
+      "url": "https://www.google.com/maps/place/1+Bear+Valley+Rd,+Bear+Valley,+CA+95223/@38.4615272,-120.0444774,17z/data=!3m1!4b1!4m5!3m4!1s0x8097563d40e45821:0xb6daf45fa7944033!8m2!3d38.461523!4d-120.0422834?hl=en",
+      "source": "https://www.bvadventures.com/directions"
+    },
+    "bear-valley-mountain-resort": {
+      "url": "https://www.google.com/maps/place/Bear+Valley+Mountain+Resort/@38.4926093,-120.046841,17z/data=!3m1!4b1!4m9!3m8!1s0x8099fd7f44821d43:0x147fe28c3b7a7f5b!5m2!4m1!1i2!8m2!3d38.4926051!4d-120.0442661!16zL20vMDJzank5?entry=tts&g_ep=EgoyMDI0MDkxMS4wKgBIAVAD",
+      "source": "https://www.bearvalley.com/parking-shuttles"
+    },
+    "bethel-village-trails": {
+      "url": "https://www.google.com/maps/place/Inland+Woods+%2B+Trails+Trail+Center/@44.4024409,-70.7904762,17z/data=!4m6!3m5!1s0x4cb3c593759ded8f:0x58ebb03215426eba!8m2!3d44.4024409!4d-70.7904762",
+      "source": "https://woodsandtrails.org/winter-trails-center-2/"
+    },
+    "big-sky-resort": {
+      "url": "https://maps.app.goo.gl/vupxDXTHNPcsfrxe9",
+      "source": "https://www.bigskyresort.com/getting-here/parking"
+    },
+    "carters-xc-ski-center": {
+      "url": "https://www.google.com/maps/place/786+Intervale+Rd,+Bethel,+ME+04217/@44.4661288,-70.7883815,17z/data=!3m1!4b1!4m5!3m4!1s0x4cb3db91e9789f9b:0x5ad348bdd832ec9a!8m2!3d44.466429!4d-70.786116",
+      "source": "https://www.cartersxcski.com/contact"
+    },
+    "crosscut-mountain-sports-center": {
+      "url": "https://maps.app.goo.gl/cyEVvwbd5ig6AXec8",
+      "source": "https://www.crosscutmt.org/hours-parking"
     },
     "crystal-mountain": {
       "url": "https://www.google.com/maps/dir//Crystal+Mountain+Resort+33914+Crystal+Mountain+Blvd+Enumclaw,+WA+98022/data=!4m5!4m4!1m0!1m2!1m1!1s0x5490b9cdfca91a49:0x1367b65ca6218669",
@@ -354,6 +382,14 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Hunter+Mountain+Resort%2C+64+Klein+Ave%2C+Hunter%2C+NY+12442",
       "source": "https://www.huntermtn.com/explore-the-resort/about-the-resort/getting-here.aspx"
     },
+    "june-mountain": {
+      "url": "https://www.google.com/maps/place/37%C2%B046'10.6%22N+119%C2%B005'27.6%22W/@37.7693868,-119.0907683,16z/data=!4m5!3m4!1s0x0:0x84bb4138e14e265d!8m2!3d37.7696!4d-119.091?coh=164777&entry=tt&shorturl=1",
+      "source": "https://www.junemountain.com/plan-your-trip/getting-here"
+    },
+    "kimberley-nordic-club": {
+      "url": "https://maps.app.goo.gl/Hrj1TyWrR5unZedF6",
+      "source": "https://www.kimberleynordic.org/gettingtoknc"
+    },
     "mammoth-mountain": {
       "url": "https://www.google.com/maps/search/?api=1&query=Mammoth+Mountain+Main+Lodge%2C+10001+Minaret+Road%2C+Mammoth+Lakes%2C+CA",
       "source": "https://www.mammothmountain.com/on-the-mountain/base-lodges"
@@ -361,6 +397,18 @@
     "mount-snow": {
       "url": "https://www.google.com/maps/search/?api=1&query=Mount+Snow+Resort%2C+39+Mount+Snow+Road%2C+West+Dover%2C+VT",
       "source": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx"
+    },
+    "nelson-nordic-ski-club": {
+      "url": "https://www.google.com/maps?q=49.409235,-117.2111472",
+      "source": "https://nelsonnordicski.ca/trails-facilities"
+    },
+    "nickel-plate-cross-country-ski-club": {
+      "url": "https://www.google.com/maps/search/?api=1&query=Nickel+Plate+Nordic+Centre",
+      "source": "https://nickelplatenordic.org/find-us/"
+    },
+    "powder-mountain": {
+      "url": "https://maps.app.goo.gl/5aCkSgJ1B1MWBKNT9",
+      "source": "https://powdermountain.com/getting-to-powder"
     },
     "snow-summit": {
       "url": "https://www.google.com/maps/search/?api=1&query=Snow+Summit%2C+880+Summit+Blvd%2C+Big+Bear+Lake%2C+CA",
@@ -370,45 +418,29 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Snow+Valley+Mountain+Resort%2C+35100+CA-18%2C+Running+Springs%2C+CA",
       "source": "https://www.bigbearmountainresort.com/transportation"
     },
-    "sugarloaf": {
-      "url": "https://www.google.com/maps?q=45.054082,-70.308677&t=m&z=19",
-      "source": "https://www.sugarloaf.com/experience/directions"
-    },
-    "whiteface": {
-      "url": "https://www.google.com/maps/place/whiteface+ski+resort/data=!4m5!3m4!1s0x0:0xf352b10f2264c391!8m2!3d44.3538743!4d-73.8617384",
-      "source": "https://whiteface.com/plan-your-visit/directions/"
-    },
-    "big-sky-resort": {
-      "url": "https://maps.app.goo.gl/vupxDXTHNPcsfrxe9",
-      "source": "https://www.bigskyresort.com/getting-here/parking"
-    },
-    "powder-mountain": {
-      "url": "https://maps.app.goo.gl/5aCkSgJ1B1MWBKNT9",
-      "source": "https://powdermountain.com/getting-to-powder"
-    },
-    "bear-valley-mountain-resort": {
-      "url": "https://www.google.com/maps/place/Bear+Valley+Mountain+Resort/@38.4926093,-120.046841,17z/data=!3m1!4b1!4m9!3m8!1s0x8099fd7f44821d43:0x147fe28c3b7a7f5b!5m2!4m1!1i2!8m2!3d38.4926051!4d-120.0442661!16zL20vMDJzank5?entry=tts&g_ep=EgoyMDI0MDkxMS4wKgBIAVAD",
-      "source": "https://www.bearvalley.com/parking-shuttles"
+    "soldier-mountain-ski-area": {
+      "url": "https://www.google.com/maps?q=Soldier+Mountain,+1043+Soldier+Creek+Rd,+Fairfield,+ID+83327&ftid=0x54abe3c3b5f22b71:0x822b59b5847094b4&hl=en-US&gl=us&coh=183435&entry=gps&lucs=,47074634,47071704&g_ep=CAISBjYuODEuMRgAINeCAyoSLDQ3MDc0NjM0LDQ3MDcxNzA0QgJVUw%3D%3D&g_st=i",
+      "source": "https://soldiermountain.com/contact/"
     },
     "sugar-bowl-resort": {
       "url": "https://www.google.com/maps/place/Mt+Judah+Lodge/@39.3065239,-120.3353385,569m/data=!3m2!1e3!5s0x809be7f8322631df:0x65b652c764fd3fb4!4m5!3m4!1s0x809be7f831f944e1:0x1ef8b2f2bc2232d6!8m2!3d39.305593!4d-120.3330704?shorturl=1",
       "source": "https://www.sugarbowl.com/directions"
     },
+    "sugarloaf": {
+      "url": "https://www.google.com/maps?q=45.054082,-70.308677&t=m&z=19",
+      "source": "https://www.sugarloaf.com/experience/directions"
+    },
     "tamarack-resort": {
       "url": "https://www.google.com/maps/place/850+Village+Dr,+Donnelly,+ID+83615/@44.6697212,-116.1261319,17z/data=!3m1!4b1!4m6!3m5!1s0x54a60cda41177e91:0xaca31d4bb8a1f97f!8m2!3d44.6697174!4d-116.123557!16s%2Fg%2F11gdky0485?entry=tts&g_ep=EgoyMDI2MDYxMC4wIPu8ASoASAFQAw%3D%3D&skid=53e9eb6c-8c85-4b52-a841-63d96ec88d1a",
       "source": "https://tamarackidaho.com/getting-here"
-    },
-    "june-mountain": {
-      "url": "https://www.google.com/maps/place/37%C2%B046'10.6%22N+119%C2%B005'27.6%22W/@37.7693868,-119.0907683,16z/data=!4m5!3m4!1s0x0:0x84bb4138e14e265d!8m2!3d37.7696!4d-119.091?coh=164777&entry=tt&shorturl=1",
-      "source": "https://www.junemountain.com/plan-your-trip/getting-here"
     },
     "white-pass-ski-area": {
       "url": "https://www.google.com/maps/place/White+Pass+Ski+Resort/@46.6370506,-121.3937731,17z/data=!3m2!4b1!5s0x54973b0fabf486e3:0xdf4be958f1498184!3m4!1s0x54973b0fabf486e3:0xdf4be958f1498184!8m2!3d46.6370506!4d-121.3915844",
       "source": "https://skiwhitepass.com/the-mountain/getting-here-around"
     },
-    "soldier-mountain-ski-area": {
-      "url": "https://www.google.com/maps?q=Soldier+Mountain,+1043+Soldier+Creek+Rd,+Fairfield,+ID+83327&ftid=0x54abe3c3b5f22b71:0x822b59b5847094b4&hl=en-US&gl=us&coh=183435&entry=gps&lucs=,47074634,47071704&g_ep=CAISBjYuODEuMRgAINeCAyoSLDQ3MDc0NjM0LDQ3MDcxNzA0QgJVUw%3D%3D&g_st=i",
-      "source": "https://soldiermountain.com/contact/"
+    "whiteface": {
+      "url": "https://www.google.com/maps/place/whiteface+ski+resort/data=!4m5!3m4!1s0x0:0xf352b10f2264c391!8m2!3d44.3538743!4d-73.8617384",
+      "source": "https://whiteface.com/plan-your-visit/directions/"
     }
   },
   "iconSources": {
@@ -436,6 +468,7 @@
     "arapahoe-basin": "https://www.arapahoebasin.com/img/80th/ab_est1946_logo_1c_white_rgb.svg",
     "arctic-valley": "https://arcticvalley.org/wp/wp-content/uploads/2016/11/cropped-arctic-valley.png",
     "arizona-snowbowl": "https://www.snowbowl.ski/wp-content/uploads/sites/9/fbrfg/apple-touch-icon.png",
+    "asessippi-ski-area-resort": "https://asessippi.com/wp-content/uploads/2021/04/Asessippi-OG-greyREV2.png",
     "aspen-highlands": "https://www.aspensnowmass.com/-/media/aspen-snowmass/images/mobile-apps/app-icon.png?h=126&w=126&hash=34B9CA3EDB5D9AE3261A4F276507E081",
     "aspen-mountain": "https://www.aspensnowmass.com/-/media/aspen-snowmass/images/mobile-apps/app-icon.png?h=126&w=126&hash=34B9CA3EDB5D9AE3261A4F276507E081",
     "attitash-mountain-resort": "https://www.attitash.com/Assets/images/sites/attitashmountain/favicon.ico",
@@ -462,6 +495,7 @@
     "big-powderhorn": "https://bigpowderhorn.net/wp-content/uploads/2026/09/cropped-BigPowderhorn_Icon-Full-Color-192x192.png",
     "big-rock-mountain": "https://bigrockmaine.com/wp-content/uploads/2026/09/Big-Rock-Favicon-200x200.png",
     "big-sky-resort": "https://cdn.sanity.io/images/8ts88bij/big-sky/608467fc614dd26b52b3a76a37ae425e60a511f5-1024x1024.svg?w=180&fm=png&fit=min",
+    "big-snow-american-dream": "https://www.bigsnowamericandream.com/wp-content/uploads/2020/12/cropped-big-snow-icon-1-192x192.png",
     "big-white-ski-resort": "https://www.bigwhite.com/sites/default/files/big-white-favicon64-w1.ico",
     "bjorkliden": "https://www.indyskipass.com/sites/default/files/2025-08/Bjorkliden%20%281%29.svg",
     "black-jack-cross-country-ski-club": "https://images.squarespace-cdn.com/content/v1/57aa2ab13e00bec4dc948284/1546903285381-ECI6J627CKGL8CJYCBYR/favicon.ico?format=100w",
@@ -471,7 +505,9 @@
     "blue-mountain-resort": "https://www.skibluemt.com/wp-content/uploads/2022/08/cropped-android-chrome-512x512-1-180x180.png",
     "blue-mountain-resort-on": "https://www.bluemountain.ca/public/blue_mountain/images/favicon.png",
     "bluewood": "https://bluewood.com/wp-content/uploads/2020/08/cropped-Artboard-1-192x192.png",
+    "bogus-basin": "https://media.bogusbasin.org/uploads/2022/02/17192641/BB-white.svg",
     "bolton-valley-resort": "https://www.boltonvalley.com/wp-content/uploads/2019/11/bolton-valley-icon.png",
+    "bosques-de-monterreal": "https://www.instagram.com/bosquesdemonterreal/",
     "boston-mills": "https://www.bmbw.com/Assets/images/sites/bostonmillsbrandywine/favicon.ico",
     "bottineau-winter-park": "https://www.indyskipass.com/sites/default/files/2023-11/bwplogo_color%20-%20MTNstandard%2092.png",
     "bousquet-mountain-0": "https://bousquetmountain.com/wp-content/uploads/2025/11/cropped-BM-favicon-circle-1-192x192.png",
@@ -482,7 +518,9 @@
     "brevent-flegere": "https://www.datocms-assets.com/144591/1730198391-web-app-manifest-192x192.png",
     "brian-head-resort": "https://www.brianhead.com/wp-content/uploads/sites/7/fbrfg/apple-touch-icon.png",
     "brides-les-bains": "https://www.brides-les-bains.com/wp-content/uploads/fbrfg/favicon-32x32.png?v=GvbXe7rAvM",
+    "bridger-bowl": "https://bridgerbowl.com/favicon-2026.ico",
     "brighton-resort": "https://cdn.sanity.io/images/8ts88bij/brighton/d4e591476cb5eaa68d1fdbaff24b8a0e0e89d64f-1024x1024.svg",
+    "bristol-mountain": "https://www.bristolmountain.com/wp-content/uploads/2015/11/Favicon.png",
     "bromont-montagne-dexperiences": "https://www.bromontmontagne.com/wp-content/uploads/fbrfg/apple-touch-icon.png",
     "bruce-mound-winter-sports-area": "https://www.indyskipass.com/sites/default/files/2024-10/Bruce%20Mound%20logo.png",
     "brundage-mountain-resort": "https://brundage.com/content/uploads/2026/07/cropped-Brundage-Favicon-Black-White-192x192.png",
@@ -504,12 +542,14 @@
     "cannon-mountain": "https://www.cannonmt.com/_next/static/media/favicon.e82abdcd.png",
     "carters-xc-ski-center": "https://www.indyskipass.com/sites/default/files/2026-03/carters.png",
     "castle-mountain-resort": "https://www.skicastle.ca/wp-content/uploads/2026/10/cropped-castle_favicon-300x300.png",
+    "cat-ski-mount-bailey": "https://swsmtns.com/wp-content/uploads/2023/12/Mt-Bailey-FAQ.pdf",
     "cataloochee-ski-area": "https://www.indyskipass.com/sites/default/files/2023-11/Cat_Logo_Hi%20-%20Chandler%20Ooms.jpg",
     "catamount-mountain-resort": "https://www.indyskipass.com/sites/default/files/2023-11/Catmount-logo.svg",
     "catamount-outdoor-family-center": "https://www.indyskipass.com/sites/default/files/2023-11/Big%20Logo%20-%20John%20Atkinson.jpg",
     "cazenovia-ski-club": "https://www.indyskipass.com/sites/default/files/2024-10/Cazenovia%20Ski%20Club%20logo%202.png",
     "centre-vorlage": "https://www.indyskipass.com/sites/default/files/2025-08/centre%20vorlage.png",
     "cervino-ski-paradise": "https://cervinia.it/assets/img/logo-vert.svg",
+    "chapleau-ski-club-nordic": "https://www.facebook.com/ChapleauSkiClub/",
     "cherry-peak": "https://static.wixstatic.com/media/5e19fa_4a763d98d70c4150af2e4a62b19267b0~mv2.png",
     "chestnut-mountain-resort": "https://www.indyskipass.com/sites/default/files/2023-11/Chestnut-logo.svg",
     "china-peak": "https://www.skichinapeak.com/Content/images/logo.png",
@@ -553,12 +593,14 @@
     "donner-ski-ranch": "https://images.squarespace-cdn.com/content/v1/581b7797cd0f68b05009ce5e/d0a971bb-2270-4c9c-acc9-2b0d026ae0b8/favicon.ico?format=100w",
     "dry-hill-ski-area": "https://www.indyskipass.com/sites/default/files/2023-11/DRY%20HILL%20LOGO.png",
     "dryden-ski-club-nordic": "https://static.wixstatic.com/media/730782_f8546a3641074c64b0c9bf26779c9347.png",
+    "dutch-hill-recreation-area": "https://static.wixstatic.com/media/957b08_9d04f10c0d9a4002aa31f1f9810aa27e~mv2.png",
     "dynaland": "https://www.indyskipass.com/sites/default/files/2024-09/Dynaland%20Logo.png",
     "eagle-point": "https://www.eaglepointresort.com/wp-content/uploads/2023/06/Favicon.png",
     "eaglecrest-ski-area": "https://skieaglecrest.com/wp-content/uploads/2019/08/Favicon-114x114.png",
     "eastman-cross-country": "https://www.indyskipass.com/sites/default/files/2026-08/eastman%20cross%20country%20logo.jpg",
     "echo-mountain": "https://www.indyskipass.com/sites/default/files/2023-11/ECHO-Primary_Logo%20%2810%29%20-%20Luke%20Martin.png",
     "eldora-mountain-resort": "https://www.eldora.com/icons/icon-192x192.png?v=3edf01278a21a5ff42c5177bf847ba25",
+    "elk-mountain": "https://www.elkskier.com/wp-content/uploads/2025/10/cropped-Logo_of_Elk_Mountain_Ski_Area-1-192x192.jpg",
     "elm-creek-park-reserve": "https://www.indyskipass.com/sites/default/files/2026-08/Elm%20Creek%20Logo.png",
     "enchanted-forest-xc": "https://www.indyskipass.com/sites/default/files/2023-11/Enchanted-Forest-Logo.png",
     "engstligenalp": "https://www.indyskipass.com/sites/default/files/2026-08/Engstligenalp_Logo_RGB_Schwarz.png",
@@ -626,6 +668,7 @@
     "hyland-hills": "https://www.indyskipass.com/sites/default/files/2025-08/hyland%20hills%20ski.png",
     "innsbruck-region": "https://www.indyskipass.com/sites/default/files/2026-04/innsbruck-region_logo_red_4c.jpg",
     "ischgl-samnaun": "https://www.ischgl.com/dist/build/android-chrome-192x192-CZpkiHcj.png",
+    "island-lake-cat-skiing": "https://www.islandlakelodge.com/themes/custom/breeze_stack/favicon.ico",
     "jack-frost-mountain": "https://www.jfbb.com/Assets/images/sites/jackfrostbigboulder/favicon.ico",
     "jackson-hole-mountain-resort": "https://www.jacksonhole.com/icons/apple-touch-icon.png",
     "jackson-xc": "https://www.indyskipass.com/sites/default/files/2023-11/jacksonxclogo.jpg",
@@ -669,6 +712,7 @@
     "leukerbad-torrent-ski-resort-gemmi-resort": "https://www.indyskipass.com/sites/default/files/2025-08/Screenshot%202025-08-27%20at%207.22.36%E2%80%AFPM_0.png",
     "levi-ski-resort": "https://www.indyskipass.com/sites/default/files/2025-09/levi.jpg",
     "liberty-mountain-resort": "https://www.libertymountainresort.com/Assets/images/sites/libertymountain/favicon.ico",
+    "liberty-mountain-snowflex-centre": "https://www.liberty.edu/icon.svg",
     "little-ski-hill": "https://www.indyskipass.com/sites/default/files/2025-08/PLSC%20Logo_FULL%20COLOR%20jpg.jpg",
     "little-switzerland": "https://www.littleswitz.com/themes/custom/switz/images/favicon/apple-touch-icon.png",
     "loch-lomond": "https://www.indyskipass.com/sites/default/files/2023-11/Loch_Logo_Final-White%20-%20Jason%20Gerry.jpg",
@@ -679,6 +723,7 @@
     "loup-loup-ski-bowl": "https://www.indyskipass.com/sites/default/files/2023-11/louplouplogo.jpg",
     "loveland-ski-area": "https://skiloveland.com/wp-content/uploads/2018/12/favicon2.png",
     "lutsen-mountains": "https://www.lutsen.com/themes/custom/lutsen/images/favicon/favicon.svg",
+    "mad-river-glen": "https://www.madriverglen.com/wp-content/uploads/2024/04/mrg.png",
     "mad-river-mountain": "https://www.skimadriver.com/Assets/images/sites/madrivermountain/favicon.ico",
     "madarao-mountain-resort": "https://www.madarao.jp/apple-touch-icon.png",
     "madonna-di-campiglio": "https://www.ski.it/imgfiles/apple-touch-icon.png",
@@ -722,6 +767,7 @@
     "monterosa-ski": "https://monterosaski.eu/sites/default/files/styles/logo_testata/public/homepage/logo/18630/35813/logo_monterosa_ski_orizzontale.png?itok=FHxY5JaT",
     "moose-mountain-ski-resort": "https://shredthemoose.com/wp-content/uploads/2017/08/moose-logo-color.jpg",
     "mount-baldy-ski-area": "https://irp.cdn-website.com/e783c84a/dms3rep/multi/opt/mount-baldy-logo-white-300x119-1920w.png",
+    "mount-bohemia": "https://www.mtbohemia.com/wp-content/uploads/2020/04/cropped-mount-bohemia-favicon-192x192.png",
     "mount-cain": "https://www.mountcain.com/wp-content/uploads/2021/10/cropped-cain_icon-192x192.png",
     "mount-kato": "https://mountkato.com/assets/image/icon/mk/favicon.ico",
     "mount-racey-ski-resort": "https://www.indyskipass.com/sites/default/files/2023-11/Yubari-Mt-Racey-Logo.png",
@@ -738,6 +784,7 @@
     "mt-eyak": "https://www.indyskipass.com/sites/default/files/2024-07/MTEyak-logo.png",
     "mt-holiday": "https://www.indyskipass.com/sites/default/files/2024-10/Mt.%20Holiday%20logo.png",
     "mt-hood-meadows": "https://www.skihood.com/favicon-32x32.png",
+    "mt-hood-skibowl": "https://skibowl.com/wp-content/uploads/2023/09/cropped-Mt-Hood-Skibowl-Logo-Square-1-192x192.png",
     "mt-hutt": "https://www.mthutt.co.nz/_cf/h/cdn.prod.website-files.com/695d64b1a2835538730848d1/69cb3fe99b2ee33ff7dce95d_Vector.png",
     "mt-la-crosse": "https://www.indyskipass.com/sites/default/files/2025-08/images.png",
     "mt-norquay": "https://banffnorquay.com/wp-content/uploads/2020/11/Norquay-Logo-Mark.svg",
@@ -822,6 +869,7 @@
     "rauriser-hochalmbahnen": "https://www.indyskipass.com/sites/default/files/2025-03/HABAG%20Logo%20CMYK%20positiv%200514.jpg",
     "red-lodge-mountain": "https://www.redlodgemountain.com/wp-content/uploads/cropped-rlm-favicon-192x192.png",
     "red-mountain-resort": "https://www.redresort.com/wp-content/uploads/2020/09/favicon-180x180-1.png",
+    "red-river-ski-summer-area": "https://www.redriverskiarea.com/assets/theme/red/img/apple-touch-icon-152x152-precomposed.png",
     "revelstoke": "https://www.revelstokemountainresort.com/favicons/apple-touch-icon.png",
     "rikert-nordic-center": "https://www.indyskipass.com/sites/default/files/2023-11/Rickert-XC-Logo.png",
     "riksgransen": "https://www.indyskipass.com/sites/default/files/2025-08/riksgransen-RGB.png",
@@ -908,6 +956,7 @@
     "stratton-mountain-resort": "https://blog.stratton.com/wp-content/uploads/2017/08/cropped-170818_favicon_512x512-270x270.jpg",
     "stuben-am-arlberg": "https://www.stuben-arlberg.at/sites/default/files/favicons/favicon.svg",
     "sugar-bowl-resort": "https://www.sugarbowl.com/favicon.svg",
+    "sugar-mountain-resort": "https://skisugar.com/wp-content/uploads/2013/12/favicon.png",
     "sugarbush-resort": "https://www.sugarbush.com/public/sugarbush/images/favicon.png",
     "sugarloaf": "https://cdn.sanity.io/images/k8yfdmw9/sugarloaf/6fc5126147ed1a3812794b8b4caad75c30d8471a-1024x1024.svg",
     "sun-peaks-resort": "https://www.sunpeaksresort.com/themes/custom/sunpeaksresort/images/favicon/apple-touch-icon.png",
@@ -919,6 +968,7 @@
     "sundown-mountain": "https://www.indyskipass.com/sites/default/files/2023-11/sundown%20logo.svg",
     "sunlight-mountain-resort": "https://sunlightmtn.com/wp-content/uploads/2025/10/favicon-96x96-1.png",
     "swain-resort": "https://www.indyskipass.com/sites/default/files/2023-11/Swain-logo.svg",
+    "tahoe-donner-downhill-ski-resort": "https://www.tahoedonner.com/wp-content/uploads/2021/12/cropped-TahoeDonner_Logo_Color.cmyk_.UPDATE-Favicon_512x512-192x192.png",
     "takasu-snow-park": "https://www.takasu.gr.jp/favicon.ico",
     "tamarack-resort": "https://tamarackidaho.com/favicon.ico",
     "taos-ski-valley": "https://www.skitaos.com/favicon.ico",
@@ -959,6 +1009,7 @@
     "veysonnaz": "https://static.mycity.travel/manage/uploads/9/66/284658/1/general-conditions-ski-safari.pdf",
     "washigatake-ski-resort": "https://www.indyskipass.com/sites/default/files/2024-09/Washigatake%20Ski%20Resort%20logo%201.png",
     "waterville-valley-resort": "https://images.squarespace-cdn.com/content/v1/62503704223b711a550b3e6f/b8c838f8-6871-41cd-a1be-dbe5ef9e6bc7/favicon.ico?format=100w",
+    "welch-village": "https://www.welchvillage.com/images/web-app-manifest-512x512.png",
     "west-mountain-ski-resort": "https://westmountain.com/wp-content/uploads/2021/08/cropped-cropped-WM_512x512_Favicon-01-180x180.png",
     "whaleback": "https://images.squarespace-cdn.com/content/v1/651486c2cf0e630db2238cfb/a8485e36-fae8-4349-8258-b4c0410b6ce9/favicon.ico?format=100w",
     "whistler-blackcomb": "https://www.whistlerblackcomb.com/Assets/images/sites/whistlerblackcomb/favicon.ico",
@@ -968,6 +1019,7 @@
     "white-pine-touring-nordic-center": "https://www.indyskipass.com/sites/default/files/2023-11/whitepinetouringlogo.svg",
     "whitecap-mountains-resort": "https://whitecapresort.com/images/whitecap_mountain_logo_footer.png",
     "whiteface": "https://www.indyskipass.com/sites/default/files/2026-10/whiteface%20logo.png",
+    "whitefish-mountain-resort": "https://skiwhitefish.com/wp-content/uploads/2023/09/stumpy.png",
     "whitehorse-nordic-centre": "https://www.indyskipass.com/sites/default/files/2024-10/Whitehorse%20Nordic%20Centre%20logo.png",
     "whitepia-takasu": "https://www.indyskipass.com/sites/default/files/2024-09/WhitePIA%20Takasu%20logo.png",
     "whitetail-resort": "https://www.skiwhitetail.com/Assets/images/sites/whitetail/favicon.ico",

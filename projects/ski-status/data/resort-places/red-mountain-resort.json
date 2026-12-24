@@ -1,0 +1,99 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://www.redresort.com/hours/",
+    "red-mountain-resort-0-p1": "https://rr-assets.b-cdn.net/wp-content/uploads/2020/09/RED-Trail-Map-25-26-Web.pdf",
+    "red-mountain-resort-new4-p1": "https://www.redresort.com/wp-content/uploads/2024/10/redresort-base-area-facilities-map-2425-web-jpg.avif"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "red-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "red-mountain-resort-new4-p1": "2024/25 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Paradise Lodge",
+      "kind": "Lodges",
+      "osm": "way/101303260",
+      "sheet": "lodges1",
+      "point": [
+        -117.8657399,
+        49.1004659
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8657399,49.1004659&level=17"
+      }
+    },
+    {
+      "name": "Nowhere Special",
+      "kind": "Lodging",
+      "osm": "node/6802859965",
+      "sheet": "red-mountain-resort-0-p1",
+      "point": [
+        -117.8179653,
+        49.1038904
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8179653,49.1038904&level=17"
+      }
+    },
+    {
+      "name": "Red Shutter Inn",
+      "kind": "Lodging",
+      "osm": "node/9215198726",
+      "sheet": "red-mountain-resort-new4-p1",
+      "point": [
+        -117.8199349,
+        49.1045534
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8199349,49.1045534&level=17"
+      }
+    },
+    {
+      "name": "Silvertip Lodge",
+      "kind": "Lodging",
+      "osm": "way/172856975",
+      "sheet": "red-mountain-resort-new4-p1",
+      "point": [
+        -117.8215437,
+        49.1052267
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8215437,49.1052267&level=17"
+      }
+    },
+    {
+      "name": "The Crescent",
+      "kind": "Lodging",
+      "osm": "way/1355779367",
+      "sheet": "red-mountain-resort-new4-p1",
+      "point": [
+        -117.8192031,
+        49.1035718
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8192031,49.1035718&level=17"
+      }
+    }
+  ]
+}

@@ -4,13 +4,16 @@
  * Deduplicates in-flight requests to prevent duplicate network calls.
  */
 
+import { createExpiryCache, MAX_CACHE_ENTRIES } from './expiryCache';
+export { MAX_CACHE_ENTRIES };
+
 interface CacheEntry<T> {
     data: T;
     timestamp: number;
     expiresAt: number;
 }
 
-const cache = new Map<string, CacheEntry<unknown>>();
+const cache = createExpiryCache<CacheEntry<unknown>>();
 const pendingRequests = new Map<string, Promise<unknown>>();
 const activeRequestTokens = new Map<string, symbol>();
 
@@ -18,25 +21,6 @@ const activeRequestTokens = new Map<string, symbol>();
 const DEFAULT_TTL_MS = 5 * 60 * 1000;
 // Default request timeout: 30 seconds
 const DEFAULT_TIMEOUT_MS = 30 * 1000;
-export const MAX_CACHE_ENTRIES = 32;
-let expiryTimer: ReturnType<typeof setTimeout> | undefined;
-
-function pruneCache() {
-    const now = Date.now();
-    for (const [url, entry] of cache) {
-        if (entry.expiresAt <= now) cache.delete(url);
-    }
-    while (cache.size > MAX_CACHE_ENTRIES) cache.delete(cache.keys().next().value!);
-}
-
-function scheduleExpiry() {
-    clearTimeout(expiryTimer);
-    expiryTimer = undefined;
-    const nextExpiry = Math.min(...Array.from(cache.values(), entry => entry.expiresAt));
-    if (Number.isFinite(nextExpiry)) {
-        expiryTimer = setTimeout(() => { pruneCache(); scheduleExpiry(); }, Math.min(2_147_483_647, Math.max(1, nextExpiry - Date.now())));
-    }
-}
 
 /** Retained entry counts for diagnostics; pending requests are never evicted. */
 export function getCacheStats() {
@@ -63,14 +47,11 @@ export async function fetchWithCache<T>(
     } = {}
 ): Promise<T> {
     const { ttl = DEFAULT_TTL_MS, forceRefresh = false, timeout = DEFAULT_TIMEOUT_MS, priority } = options;
-    pruneCache();
 
     // Check cache first
     if (!forceRefresh) {
         const cached = cache.get(url);
         if (cached && Date.now() - cached.timestamp < ttl) {
-            cache.delete(url);
-            cache.set(url, cached);
             return cached.data as T;
         }
     }
@@ -100,14 +81,11 @@ export async function fetchWithCache<T>(
 
             if (activeRequestTokens.get(url) === requestToken) {
                 const timestamp = Date.now();
-                cache.delete(url);
                 cache.set(url, {
                     data,
                     timestamp,
                     expiresAt: timestamp + (Number.isNaN(ttl) ? DEFAULT_TTL_MS : Math.max(0, ttl)),
                 });
-                pruneCache();
-                scheduleExpiry();
             }
 
             return data as T;
@@ -128,8 +106,6 @@ export async function fetchWithCache<T>(
  * Clear all cached data
  */
 export function clearCache(): void {
-    clearTimeout(expiryTimer);
-    expiryTimer = undefined;
     cache.clear();
     pendingRequests.clear();
     activeRequestTokens.clear();
@@ -142,14 +118,12 @@ export function invalidateCache(url: string): void {
     cache.delete(url);
     pendingRequests.delete(url);
     activeRequestTokens.delete(url);
-    scheduleExpiry();
 }
 
 /** Discard only the response a validator rejected, preserving newer refreshes and pending readers. */
 export function discardCachedValue(url: string, value: unknown): void {
     if (cache.get(url)?.data !== value) return;
     cache.delete(url);
-    scheduleExpiry();
 }
 
 /**

@@ -106,6 +106,11 @@ describe('initializeUmamiAnalytics', () => {
         expect(JSON.stringify(performance)).not.toMatch(/private|sensitive|secret/i)
     })
 
+    it('groups a short map URL with its destination while stripping filters', () => {
+        expect(sanitizeAnalyticsPayload('event', { url: '/flights/?airport=SEA#view' }))
+            .toMatchObject({ url: '/projects/flights/map' })
+    })
+
     it('accepts the pins map feature without recording its selected geography', () => {
         expect(sanitizeAnalyticsPayload('event', {
             name: 'map-ready', url: '/projects/pins-of-inaccessibility/map?pin=county-51610',

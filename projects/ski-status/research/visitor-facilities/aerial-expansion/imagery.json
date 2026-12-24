@@ -1,0 +1,2830 @@
+{
+  "checkedOn": "2026-12-18",
+  "localServices": {
+    "FNSB": "https://gisportal.fnsb.gov/image/rest/services/Imagery_2023_Pict_Fairbanks/MapServer/export?bbox=-16409839.375,9620187.011,-16409341.62,9620684.766&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+    "ON": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-8860269.913,5545780.039,-8859975.396,5546074.556&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image"
+  },
+  "photos": {
+    "park-city-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5097568,40.6492226,-111.5044286,40.6532651/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "9a16680681fe6be1a470375006622bc526c1d1c9c6ae6b3f523ad6870b6a836a"
+    },
+    "park-city-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "451836049f341fb136990f79f27e2614545ead720e850609dfa84e4e569bac84"
+    },
+    "park-city-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "3689b411797a5c0c9f9d0318456008a999b37aa9b177aab0a4396e57413a37f9"
+    },
+    "palisades-tahoe-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.2387461,39.1940078,-120.2335299,39.1980502/900x900.jpg?collection=naip&item=ca_m_3912055_nw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "95bb029ef3cb871b0a3907a668d530cca8c635269a3660f7ff7b5bc6b6059490"
+    },
+    "palisades-tahoe-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.2635801,39.1930319,-120.2583641,39.1970743/900x900.jpg?collection=naip&item=ca_m_3912054_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "d2998c47e64928cf33e465ff30700fe9c444c4f10ab1c5a003640558c984cf70"
+    },
+    "palisades-tahoe-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.2205429,39.1968096,-120.2153265,39.200852/900x900.jpg?collection=naip&item=ca_m_3912055_nw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "d1633b86c1cb32c3bc4aa39c69a8606eaf5ded077d21c8e30f4903988d86d742"
+    },
+    "big-sky-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4044447,45.2821568,-111.3986993,45.2861992/900x900.jpg?collection=naip&item=mt_m_4511145_se_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-02",
+      "resolutionM": 0.3,
+      "sha256": "196bce86949367b7a0859128c99358df95c5e2c4202c07e2a017adff9bc145d9"
+    },
+    "big-sky-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4245624,45.2930552,-111.4188158,45.2970976/900x900.jpg?collection=naip&item=mt_m_4511145_se_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-02",
+      "resolutionM": 0.3,
+      "sha256": "4c15db8c07290f746bd11ddc8f37d95a9a12bb44efd00556b3de998c8ca898b5"
+    },
+    "big-sky-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.3715442,45.257421,-111.3658012,45.2614634/900x900.jpg?collection=naip&item=mt_m_4511146_sw_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-02",
+      "resolutionM": 0.3,
+      "sha256": "c868952212f33a59c79e2dbaa1cff66f15ab0a6e8cb33fe930d4cba722ba0a03"
+    },
+    "vail-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3767597,39.6373518,-106.3715103,39.6413942/900x900.jpg?collection=naip&item=co_m_3910622_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "3269dddcf67acabf7de59900860be972949b2bd0a0f7728004491df6b9c741e4"
+    },
+    "vail-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3598691,39.6030274,-106.3546223,39.6070698/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "e7ff0aea2306bb88118da048c4d681e42578929adeb728b594e659e86a63618a"
+    },
+    "vail-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3888348,39.6162947,-106.383587,39.6203371/900x900.jpg?collection=naip&item=co_m_3910629_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "867a310630d8b7c2ec2087fa63487166b8771f852ffbf9217e09191af4cf0aa9"
+    },
+    "vail-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3706373,39.6128698,-106.3653897,39.6169122/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "a9b4adf87ae2a5194b5024890661e53aaa4529f607ea35945a58fe8afa0b8a5c"
+    },
+    "vail-mountain-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3350233,39.6043375,-106.3297765,39.6083799/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "0fab8d1cfca67c5d3d4e50f64a14835e2b9e5a257e4ca9689c64476a4c638d28"
+    },
+    "vail-mountain-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3649979,39.6377397,-106.3597485,39.6417821/900x900.jpg?collection=naip&item=co_m_3910622_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "db4d3a5b9ba9acf9e299dc2f355bf0999de6d2495aacbb5ac9b1fa8437771709"
+    },
+    "powder-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7835677,41.3768028,-111.7781803,41.3808452/900x900.jpg?collection=naip&item=ut_m_4111134_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "e0cab4d622fd577abd8262cfd2be5691b4eb2136c2b1aefaa4ec55dbf9fc5f81"
+    },
+    "powder-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7672801,41.3676385,-111.7618935,41.3716809/900x900.jpg?collection=naip&item=ut_m_4111142_ne_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "b2a056bbcf833bc4b3e14800dc1360fbb4683f6eb4bb5b3b2f73e6cc4b3d8537"
+    },
+    "powder-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7896887,41.3749468,-111.7843015,41.3789892/900x900.jpg?collection=naip&item=ut_m_4111134_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "87e2d61d65de9c800e4958a84f6dfe4a91940226c6330f8370850e989659888c"
+    },
+    "heavenly-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9429434,38.9328618,-119.9377466,38.9369042/900x900.jpg?collection=naip&item=ca_m_3811901_sw_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "1406e4856eba5c6e91eb071614c82f0d8951c1a5d9e00341a904740589d2abc0"
+    },
+    "heavenly-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9185339,38.9221553,-119.9133379,38.9261977/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "2d296774eff1b1e898de8b1e366c9e9199bdcdfdf4f964c8495f3bae76da1d26"
+    },
+    "heavenly-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9289976,38.9237596,-119.9238014,38.927802/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "bb8448400a13cc508ab6024fefcd4c4e7795557b5edbf4f716cfb9545c5da10a"
+    },
+    "heavenly-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.8992108,38.9398688,-119.8940134,38.9439112/900x900.jpg?collection=naip&item=ca_m_3811901_ne_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "4d816c6ac851d83a2b649b1e224ca0a1ca194ade750607bd504caedd06725a67"
+    },
+    "heavenly-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9334064,38.9274777,-119.92821,38.9315201/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "20377163519935d856e36f748c8956990dd046efab53d64604a6e77f24ea3a99"
+    },
+    "heavenly-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.912584,38.934451,-119.907387,38.9384934/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "3e8053f59ade570f7e44f4a2fe3c11e2a64e8fafaa2aa277346cd59c039e84bd"
+    },
+    "heavenly-6": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9455557,38.954562,-119.9403573,38.9586044/900x900.jpg?collection=naip&item=ca_m_3811901_nw_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "dcc377d0f6917fe63017531312b783c0ec8cc501155e2992bde7242bdf35e651"
+    },
+    "deer-valley-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4809255,40.6353028,-111.4755985,40.6393452/900x900.jpg?collection=naip&item=ut_m_4011121_sw_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "bbaee0088938053a379508fc668e29d2cc3a523927bc1f18ab20cb7f7229bf0a"
+    },
+    "deer-valley-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5126375,40.6131766,-111.5073123,40.617219/900x900.jpg?collection=naip&item=ut_m_4011128_ne_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "709a5cbeb153efac68ac8846298d26de303d1ea49a07c1aeb5a2b3f6ef48cfa8"
+    },
+    "deer-valley-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4907031,40.6199838,-111.4853773,40.6240262/900x900.jpg?collection=naip&item=ut_m_4011129_nw_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-09",
+      "resolutionM": 0.6,
+      "sha256": "4915c3dab7df3617d525ef99f70afd55be4e90f29deaa867a37c47d27141bcd4"
+    },
+    "mt-bachelor-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6809749,44.0008438,-121.6753551,44.0048862/900x900.jpg?collection=naip&item=or_m_4412159_se_10_060_20240814&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-14",
+      "resolutionM": 0.6,
+      "sha256": "d51157715ddc48470c3baef1c9b2f3ddcc1ce29f6156e673038f5adb3ac80f03"
+    },
+    "mt-bachelor-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6640934,43.9901354,-121.6584746,43.9941778/900x900.jpg?collection=naip&item=or_m_4312103_ne_10_060_20241006&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-06",
+      "resolutionM": 0.6,
+      "sha256": "515645030417c734f487e9a56875711eb6d125d65d364ec2cd9d440cb232e6c5"
+    },
+    "steamboat-ski-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8086769,40.4541384,-106.8033642,40.4581809/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "efae72a196238c7bd9e80512f3857a6fcd29bbd936635679ea027d2106dede44"
+    },
+    "steamboat-ski-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7599089,40.4535601,-106.7545963,40.4576025/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "9729ec27f04391a3fa6ad1f9b858ec6d38ef6089aae05caa5c596493fe924e4d"
+    },
+    "steamboat-ski-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7764098,40.4514929,-106.7710974,40.4555353/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "3bd572963678807ba06980197c38fa3eb207143dacd1b709ef936cd366c927cc"
+    },
+    "steamboat-ski-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8110668,40.4535846,-106.8057542,40.457627/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "d1bb4899bba3506d1f21196207a60847a0fee315830d9cbcc7d9127896a90841"
+    },
+    "mammoth-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0402548,37.6493003,-119.0351491,37.6533427/900x900.jpg?collection=naip&item=ca_m_3711924_se_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-13",
+      "resolutionM": 0.6,
+      "sha256": "91cc0cfd449b4fe6a4d8ab43fb86dbdbac6a31f160f2b5feec155af04e39dae0"
+    },
+    "mammoth-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-118.9872143,37.6491248,-118.9821085,37.6531673/900x900.jpg?collection=naip&item=ca_m_3711817_sw_11_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-12",
+      "resolutionM": 0.6,
+      "sha256": "822164e488a93b218543bfd3fb83d7fad3282817a84bc1648c73f21320c5afee"
+    },
+    "mammoth-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0044496,37.6427922,-118.9993444,37.6468346/900x900.jpg?collection=naip&item=ca_m_3711924_se_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-13",
+      "resolutionM": 0.6,
+      "sha256": "1c3154b55384308b83d933781c5b62699cad7a6dccfb66c5bff22a412e0655a9"
+    },
+    "mammoth-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-118.9929826,37.6339553,-118.987878,37.6379977/900x900.jpg?collection=naip&item=ca_m_3711817_sw_11_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-12",
+      "resolutionM": 0.6,
+      "sha256": "cf515ef3fbb796d5b18331cb1ce17b94fa781093b7f72f563bbf26565c820bf9"
+    },
+    "snowmass-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9513445,39.2062728,-106.9461275,39.2103152/900x900.jpg?collection=naip&item=co_m_3910649_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "6aacbeb7cc16b3c56f29995fd138605889e896e21215f061f4693b2b022e1189"
+    },
+    "snowmass-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9380131,39.1854548,-106.9327977,39.1894972/900x900.jpg?collection=naip&item=co_m_3910649_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "8c05b17bdc3e4219baaee00c05e282307b8a5d02b41ce8a20d769d43c4f5f1ed"
+    },
+    "snowmass-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9560388,39.1794389,-106.9508238,39.1834813/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "ea13d7de5acdeedf46c573843db12fdd7a36fec39b1f9761936299032ac7a5fb"
+    },
+    "snowmass-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9756904,39.185542,-106.970475,39.1895844/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "96d245a9d939f7dfc4579af0dd9ceffa2048324fdbae5b8fed29a2c35f530230"
+    },
+    "snowmass-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9231814,39.2109706,-106.917964,39.215013/900x900.jpg?collection=naip&item=co_m_3910649_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "60f5e916de683287623c87b0c0f8c2f5daf7d358ebd73851022772277368192b"
+    },
+    "snowmass-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9660692,39.1872853,-106.9608536,39.1913277/900x900.jpg?collection=naip&item=co_m_3910649_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "3fa6beb66f6810191629347ae53acb4b5624476696b597330d9e3f12e062a546"
+    },
+    "northstar-california-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "f06c09797e9e41046cd1f1e89ec3264ad9a96311f56d04bcfaf7b224f5268d8a"
+    },
+    "northstar-california-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1279686,39.2615755,-120.1227474,39.2656179/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "fa150e675fa4888c078350a5366eea34269f736076faaf7bb36f6355346f8c65"
+    },
+    "northstar-california-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1302541,39.2650795,-120.1250327,39.2691219/900x900.jpg?collection=naip&item=ca_m_3912047_se_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "c7b86fcadd3ee419efb264add78ffbe4fef718bea7b2826a3ee82a72a1432e72"
+    },
+    "northstar-california-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1147468,39.2531946,-120.1095262,39.257237/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "d0738b682f8959fa28b148944aff2ef7739669a717fd275656fc0fc5bfa0393f"
+    },
+    "keystone-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9444974,39.6037578,-105.9392506,39.6078002/900x900.jpg?collection=naip&item=co_m_3910525_nw_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "78e63cc5f359216d14590f745a698ea106e944577cd017672dc5dd079ae8d994"
+    },
+    "keystone-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9539726,39.5627583,-105.9487288,39.5668007/900x900.jpg?collection=naip&item=co_m_3910525_nw_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "1b67c67aaf6f6f233c2b2dd0131e82b00fc860925978d50d1941cd4430b9118b"
+    },
+    "keystone-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9443992,39.5775112,-105.9391544,39.5815536/900x900.jpg?collection=naip&item=co_m_3910525_nw_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "284b9697b2ab9fd9cc71069e4b58e044643db1add800f211e255f732179c4b1d"
+    },
+    "winter-park-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7653865,39.8833079,-105.7601184,39.8873504/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "ec640120aa095810f9646cf97e7ad297667e39dff1f2881048e8e5e1b98d4e0e"
+    },
+    "winter-park-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7758806,39.8559492,-105.7706146,39.8599916/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "b3f4fcf536508d8fff5b1426ee62735af2718945afaeb9751fea78ed3c72e837"
+    },
+    "winter-park-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7792108,39.8837048,-105.7739426,39.8877472/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "4e84c59e065647f8888246ded9f93a233fce93b6db82e6579c6c1f630c08c548"
+    },
+    "winter-park-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7786493,39.872875,-105.7733819,39.8769174/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "54f6eeb882801af21039995fbbaee613b9de890ce2a80fb32aabd4853647c384"
+    },
+    "winter-park-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.75614,39.8659078,-105.7508732,39.8699502/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "a5fe931c683a68d9c5dd98497f75e6bf0654e36495c9dd22d5db8f24b8dd4c68"
+    },
+    "winter-park-resort-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7619471,39.872816,-105.7566797,39.8768584/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "53cce66793064efded2dee41c2435bd0ac50bf41230427217381f684eeefe25e"
+    },
+    "winter-park-resort-6": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7611123,39.8679856,-105.7558453,39.872028/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "f49328dff5204dd95f675d8eb6ccd1aaf416916b11e4a8ef9fa0acb3de77ef4b"
+    },
+    "snowbasin-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "bd038b7656eb6dcd258df8f7349d2c63371fc57a44aaacd6533ebb7a8d546e1f"
+    },
+    "snowbasin-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8824581,41.2023399,-111.8770851,41.2063823/900x900.jpg?collection=naip&item=ut_m_4111149_ne_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "45698d043739b33425e51ebc4c36a656142015914a1ef5218e80478ba6f50450"
+    },
+    "snowbasin-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8763603,41.1914971,-111.8709883,41.1955395/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "c7c8d9c4865eefd91489cf3fa233044429bb03a2d90530aa909dd0f9e28cfef6"
+    },
+    "whitefish-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3533342,48.4786048,-114.3472358,48.4826472/900x900.jpg?collection=naip&item=mt_m_4811438_nw_11_030_20250825&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-25",
+      "resolutionM": 0.3,
+      "sha256": "6c04b49bff7229dfbd6d7745305a5cc39b78c5c4c77bcf2833cb1a035223e50f"
+    },
+    "whitefish-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3440939,48.5003026,-114.3379929,48.504345/900x900.jpg?collection=naip&item=mt_m_4811430_sw_11_030_20250825&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-25",
+      "resolutionM": 0.3,
+      "sha256": "3ad39335e1cbbb1eeba2d13a35edf385769772bb05597738a5576c321ebb9dc0"
+    },
+    "whitefish-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3586683,48.4810524,-114.3525696,48.4850948/900x900.jpg?collection=naip&item=mt_m_4811438_nw_11_030_20250825&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-25",
+      "resolutionM": 0.3,
+      "sha256": "36fc96ac808e54464f7cb96650efa1cb2b6a3da116baa0bd7166c83816e7d9e0"
+    },
+    "breckenridge-ski-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0691357,39.4783238,-106.0638983,39.4823662/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "6c5635c33b9e0049590e385a43f0bdf153a8f81a8b8cde1e7f67459ec438582a"
+    },
+    "breckenridge-ski-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0501823,39.4827813,-106.0449447,39.4868237/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "073fbd1a0e34fe22b3c101f5fd40624e0ca83b489a5355472f0f10738177db2d"
+    },
+    "breckenridge-ski-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0966007,39.4801779,-106.0913631,39.4842203/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "208838ec0d1ce1a7a8fd01c64df6b56be0e87af559c4426e9f6a2aa5cca98252"
+    },
+    "breckenridge-ski-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0620048,39.4612553,-106.0567688,39.4652977/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "09e4d05cfb80207ea7bcdcb6195f1be8ccc14b43289b6eaf8fa35d1657784126"
+    },
+    "breckenridge-ski-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0498312,39.4739935,-106.0445942,39.4780359/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "fd075af85e9cc0faa705409f5821ad7a6a805a7829e405bf270da92a83008d1b"
+    },
+    "breckenridge-ski-resort-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0794441,39.4608296,-106.0742081,39.464872/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "757b45900f913da4cc9fb335fc340aed63b4e6d884e3b791f96bf721b495253c"
+    },
+    "breckenridge-ski-resort-6": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0702364,39.4837248,-106.0649987,39.4877672/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "cf8706b76d777054735496b6bd60473d8eb4892ed14f4322140ea90df65aa8b2"
+    },
+    "breckenridge-ski-resort-7": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0899494,39.4907528,-106.0847112,39.4947952/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "f8bafcedd6ab5ab70fc9e5b473919796c7aa7d3a0ff9d943a673f47719b4c22a"
+    },
+    "breckenridge-ski-resort-8": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0966184,39.4707933,-106.0913816,39.4748357/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "e991436bc2482d5eb520b186b78d900dbfe2b0b382bfcf631d5709e4ba8f8c3d"
+    },
+    "schweitzer-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6261973,48.3659909,-116.6201125,48.3700333/900x900.jpg?collection=naip&item=id_m_4811644_nw_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-22",
+      "resolutionM": 0.3,
+      "sha256": "61f873c36b62eb2c4cd74befdb2267a57f7d6359f994cbcf04a80aee583de90b"
+    },
+    "schweitzer-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6116011,48.3949716,-116.6055129,48.399014/900x900.jpg?collection=naip&item=id_m_4811636_sw_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-22",
+      "resolutionM": 0.3,
+      "sha256": "7a6810efa28e81fd40b30525a81a97bcf54f22937955f258dec54c8d571418ed"
+    },
+    "schweitzer-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6372061,48.3784592,-116.6311197,48.3825016/900x900.jpg?collection=naip&item=id_m_4811635_se_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-22",
+      "resolutionM": 0.3,
+      "sha256": "b24024e7938e81ece469a828408f9b69d68742734a3ddc1f620845483c216231"
+    },
+    "alta-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6308027,40.5886778,-111.6254793,40.5927202/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "3c74883b43f660507cfd0c499ead4f67438764cc2a3159d706ce4233994d23dc"
+    },
+    "alta-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6223535,40.5780109,-111.6170311,40.5820533/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "ff47ed3ce75a066fb00fc22ef4ee3c464a7a35de9e71283b6b010098d2e41eec"
+    },
+    "alta-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6399188,40.5785245,-111.6345962,40.5825669/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "2647256437853a695f6c2b2c6c93b618435ac5ae42adf9d07650c9f5f880a946"
+    },
+    "alta-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6450928,40.5864136,-111.6397696,40.590456/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "8b1d2e6857973afade71c75c11067ec136c20f3f777c06079b3a9b340553e4a5"
+    },
+    "alta-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "27deadbb4a137bd036803a550b85760629266cbaeb8dfcb4aa2ca39e68bf12d1"
+    },
+    "grand-targhee-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-12",
+      "resolutionM": 0.6,
+      "sha256": "d13e405e7ec698dcc7389f81f5068c485493d56891d988b0f51ce9124ca7fc6b"
+    },
+    "bogus-basin-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1059137,43.7625078,-116.1003163,43.7665502/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.3,
+      "sha256": "616902070bb73cdaab035914620bc5aa334d666dea73173468365b53904a907c"
+    },
+    "bogus-basin-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1047579,43.7693129,-116.0991599,43.7733553/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.3,
+      "sha256": "ff7f3950b44e4962a737324b82185cb7fc2c881868a14c838ca3ac9e7b7d139b"
+    },
+    "crystal-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "e491ebaaba1284a6293ea62d6358f47edbf6f5b1195f97a25e035017b9d699f9"
+    },
+    "crystal-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.491176,46.9268122,-121.4852566,46.9308546/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "09c1181bcce721f2dbd1e10c15d7bae25237350c1b5c6427f213edea2918adff"
+    },
+    "crystal-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5032916,46.9330785,-121.4973714,46.9371209/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "636526446efb267f73267317d30b43763f57590b20a964ab1b83f20c5ca7c579"
+    },
+    "crystal-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5047006,46.9228636,-121.4987816,46.926906/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "f9cfcfde3272715d82cb54a1d1f5754390ca7b09c46d84336c939d76a71aaf94"
+    },
+    "crystal-mountain-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "6fc5203b9b03652884e6f3814c21a5c13bd7fa23c5d0229a4f7e2f8734d6989f"
+    },
+    "copper-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1594854,39.4981068,-106.1542466,39.5021492/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "8ca0c59ecaecd75f6f6ed8ffdca87d4f8b4215d63eb203dc41ecfa53a96a1e09"
+    },
+    "copper-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1768777,39.4871423,-106.1716397,39.4911847/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "609a9ed07916b437386f4a1da5f9c318408f331198810859b9ae643ca555a703"
+    },
+    "copper-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1587505,39.4817932,-106.1535129,39.4858356/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "81dd0a044c9c232c7644b7322e390ee1ff2b1f65a770c5c4bd3c08ebf989a8ab"
+    },
+    "copper-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1434611,39.4987643,-106.1382221,39.5028067/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "f25bae79332e366ba5109571a52c8d6616f5f51d413b3a4a5d34f8b502117438"
+    },
+    "copper-mountain-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1395331,39.4954319,-106.1342945,39.4994743/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "d787c5d21928158af395914c1f6e2c79a1bd857346213e2bafac345c2caf68f1"
+    },
+    "copper-mountain-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1536131,39.5001032,-106.1483741,39.5041456/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-31",
+      "resolutionM": 0.3,
+      "sha256": "d777911e6825081c519a466cf84ae2f08f358d845878d8f170f15a7111e85bdd"
+    },
+    "sun-valley-bald-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3701863,43.6685288,-114.3645977,43.6725712/900x900.jpg?collection=naip&item=id_m_4311422_sw_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-06",
+      "resolutionM": 0.3,
+      "sha256": "50039ab40d7f7df9e3965076398390efafff09e09161f2fde658acd52637d40e"
+    },
+    "sun-valley-bald-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.4048647,43.681945,-114.3992747,43.6859874/900x900.jpg?collection=naip&item=id_m_4311421_se_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-06",
+      "resolutionM": 0.3,
+      "sha256": "9be16fa7df68a256fe2c293523e286ca147e85c1eb96f1cd2988fbfde5719eb6"
+    },
+    "jackson-hole-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "e919c6d59f95f6bb198a25e3570d31ed985255ac220a271aee629854c4a690a6"
+    },
+    "jackson-hole-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8418584,43.595237,-110.8362766,43.5992794/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "5defbf335fd8b3cad1499a1775f1954c255ce9672f5f7253032075bf77cfa09e"
+    },
+    "jackson-hole-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8735241,43.5949531,-110.8679423,43.5989955/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "ba78682bee5279a71088756d4d764c868a1056eb0026f9338175a27bd1d87e4e"
+    },
+    "jackson-hole-mountain-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8568033,43.5995374,-110.8512211,43.6035798/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "0e03fdf073702722296c80136536f5180b100599684dcd65fc36a98b08261fdf"
+    },
+    "jackson-hole-mountain-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "e203f08b1d144f21832b652597cd07f37f65cfde7bcf6cb7782ccc7813015482"
+    },
+    "jackson-hole-mountain-resort-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8235558,43.5862769,-110.8179748,43.5903193/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "312b0aeac5bf201966c8359d12c849a0e744709f44d86ba5e34af580bc8b70c2"
+    },
+    "jackson-hole-mountain-resort-6": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8305409,43.5843632,-110.82496,43.5884057/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "c5019136cbf64a3784190d21645700eeb8b0e6d16df37e3d1f61b5aff8adb4ed"
+    },
+    "snowbird-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "c940aaa9761d8816997af74f8cb6d5188b4cd63637668930384138f27071ac71"
+    },
+    "snowbird-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6715824,40.5763286,-111.66626,40.580371/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "0b6266a811c1b6d6d91e912f7a21121c25e983a5996ce50fa56170452f93bf8e"
+    },
+    "snowbird-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "0271f60658f46457997cd4e99db40397eacd61c20f38d03df5179109f7a90707"
+    },
+    "snowbird-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6617468,40.5671885,-111.6564252,40.5712309/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "38f8cbb493239332dafbec5c9670ef548fa060586da843a7639c749cc0bf71c4"
+    },
+    "snowbird-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6671522,40.5783335,-111.6618296,40.5823759/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "570f4cda3fa4c8a128dd4e40c71528f45ef332f2bcd27fd9707ab3412c7225d5"
+    },
+    "snowbird-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6565294,40.5815198,-111.6512066,40.5855622/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "029e4fff24e9346d7845f0b1a2e58650d110fc3f3a4e855ea168970a5d1d7533"
+    },
+    "49-north-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5660264,48.2990708,-117.5599496,48.3031132/900x900.jpg?collection=naip&item=wa_m_4811744_sw_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-02",
+      "resolutionM": 0.6,
+      "sha256": "a9ab19c0bc2ba1df24f539a773f7d01665ebbe1d380071b3a74f86a24f9ebc51"
+    },
+    "49-north-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5589032,48.3020336,-117.552826,48.306076/900x900.jpg?collection=naip&item=wa_m_4811744_se_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-02",
+      "resolutionM": 0.6,
+      "sha256": "ff501ffbd0102316d61d774cd0ec01eef493b12fddef725271051d3a11317f96"
+    },
+    "kirkwood-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0677033,38.6826988,-120.0625247,38.6867412/900x900.jpg?collection=naip&item=ca_m_3812024_sw_10_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-28",
+      "resolutionM": 0.6,
+      "sha256": "061fec43387ed5a54cda518771dfa7eb861c325400bfb8fdfe95a84b96158e53"
+    },
+    "discovery-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.2413739,46.2475938,-113.2355281,46.2516362/900x900.jpg?collection=naip&item=mt_m_4611355_nw_12_030_20250918&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-18",
+      "resolutionM": 0.3,
+      "sha256": "330d3f26e56f86cff287bb7457d610b207e31c747c9bfafd650d10e56a0380b4"
+    },
+    "mt-hood-meadows-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.66698,45.3290309,-121.6612298,45.3330734/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "5f8c5566b32db0b33d0ebc4ef50102f90b1b71680f8f485de9f51ef7fc3a78b2"
+    },
+    "mt-hood-meadows-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6772369,45.3400176,-121.6714857,45.34406/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "e074f29f7f2eb660e3ac9124b6eef37e26705e43c84dc42948b197b24871709f"
+    },
+    "mt-hood-meadows-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6378038,45.3235776,-121.6320542,45.3276201/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "e015a10d1443b4dcec80710941c14794092cc3860e4ea55dd58518a7c8bd669a"
+    },
+    "mt-hood-meadows-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6632992,45.3221922,-121.6575498,45.3262346/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "8686c2ff340b89cd0a6c682f246073354186acccca6eeb8ae3d8fa35608349ab"
+    },
+    "mt-hood-meadows-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6323639,45.3207285,-121.6266145,45.3247709/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "a4dcefd27402957d0887e3c46e1fc468f16f647b2dddb7dfdabc4434c611799b"
+    },
+    "telluride-ski-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8490379,37.9357273,-107.8439124,37.9397698/900x900.jpg?collection=naip&item=co_m_3710702_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-08",
+      "resolutionM": 0.3,
+      "sha256": "8e8ea161744750e59c60f6740af10a9d9d029bf12c0614c8c89dcd194b6577b3"
+    },
+    "telluride-ski-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8219472,37.9349579,-107.8168216,37.9390003/900x900.jpg?collection=naip&item=co_m_3710702_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-08",
+      "resolutionM": 0.3,
+      "sha256": "d6db1ed69031c2f3251648162ee1074cfe40662042ef462e65edc73fe4c50f52"
+    },
+    "beaver-creek-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5194493,39.6016878,-106.5142027,39.6057302/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "9884976230a00bcb3edea2557e2fa53dcd904d5e291904b95c69cd0970057595"
+    },
+    "beaver-creek-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5105816,39.5973593,-106.5053352,39.6014017/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "f4ed30a9c824043aee80feea083c709855bba9cbc00b761493bca01f69981c40"
+    },
+    "beaver-creek-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5331339,39.5795942,-106.5278889,39.5836366/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "a83dcc5dca48036e924ef767fd3ffeb04bdb147cdb25614dd0dfe1d9ef8a3521"
+    },
+    "beaver-creek-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5115933,39.5815509,-106.5063481,39.5855933/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "e36e7a60078ea7488bac91aeee10e8c6063bf669d8df6a1286b030582794c067"
+    },
+    "beaver-creek-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5291085,39.6298494,-106.5238597,39.6338918/900x900.jpg?collection=naip&item=co_m_3910620_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "64cf0226989ac84058631a2c3b40fdca31ffe2f1853b549ca48fdcd93b155776"
+    },
+    "beaver-creek-resort-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5430664,39.5925159,-106.5378204,39.5965583/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "9f13fb047b4d851c554698275b35c1f4ad1d77e9689cd027a8389cacc818a1ea"
+    },
+    "bridger-bowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8992028,45.8146768,-110.8934027,45.8187193/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "9c23ff851a8980e202c086c8ac473ced2b7441c6041469df61bb06a90d57e537"
+    },
+    "bridger-bowl-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9144961,45.814247,-110.9086961,45.8182894/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "07938370bc7518e685df226bc1621f779da3d2c00d1a63511c80dc03fffd9876"
+    },
+    "bridger-bowl-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9134726,45.8239707,-110.9076716,45.8280131/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "d82e10c7021a2cafe3d13f48b88c17fceaa799ad302ea674a60ba741913f9c55"
+    },
+    "mission-ridge-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.4023067,47.2899126,-120.3963467,47.293955/900x900.jpg?collection=naip&item=wa_m_4712045_se_10_060_20230718_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "b798024bf8ff4fd3084b34035ea91159d002c3a66fc143c8ed34299de5c7f36e"
+    },
+    "montana-snowbowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.0020575,47.0127718,-113.9961285,47.0168142/900x900.jpg?collection=naip&item=mt_m_4711357_sw_12_030_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.3,
+      "sha256": "c2c791034d7df61b394e7eedbb214388981db60ccbbd278de50240cf87352cd8"
+    },
+    "sierra-at-tahoe-ski-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0830945,38.7983148,-120.0779075,38.8023572/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "9a08a9a04e8fb9e45a60f68232361fed89fe1698f62a5923ee5ed52b8de70591"
+    },
+    "sierra-at-tahoe-ski-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0654702,38.7939723,-120.0602836,38.7980147/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "dd3c7a0c12c12c01fdf5ef73b7d072758df151f7694be52ba6b0de75844cdabe"
+    },
+    "sierra-at-tahoe-ski-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.100828,38.7991129,-120.095641,38.8031553/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "55db2c4ca2797db8998f73cf4bee6330bf5169e57f41954c3418e8fa38a26927"
+    },
+    "brundage-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1584187,45.0027718,-116.1527013,45.0068142/900x900.jpg?collection=naip&item=id_m_4511663_se_11_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-20",
+      "resolutionM": 0.3,
+      "sha256": "cfacff5aa2e72c635d49a5d2066509ec6ab4f7b324c3861fa7e2a4b0ea955c87"
+    },
+    "lost-trail-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9547816,45.6905533,-113.9489943,45.6945958/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-24",
+      "resolutionM": 0.3,
+      "sha256": "3df1f7dd5568caf9e5ad9b749be6b47569c2a19c4b02ae28f06890d0fb215c5a"
+    },
+    "loveland-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9000433,39.6790468,-105.8947907,39.6830892/900x900.jpg?collection=naip&item=co_m_3910517_se_13_030_20230830_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-30",
+      "resolutionM": 0.3,
+      "sha256": "6a5c8aaf5717f775411b72627394351808bc2140b224ae1cfe11b2e0663f38f0"
+    },
+    "mt-spokane-ski-snowboard-park-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0994651,47.9193688,-117.0934329,47.9234112/900x900.jpg?collection=naip&item=wa_m_4711708_sw_11_060_20230701_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-01",
+      "resolutionM": 0.6,
+      "sha256": "475fa79be5c250e76c53d9b83b71d6ea0877d596cc178af990be6ff45b79affd"
+    },
+    "mt-spokane-ski-snowboard-park-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.1021016,47.913277,-117.0960702,47.9173194/900x900.jpg?collection=naip&item=wa_m_4711708_sw_11_060_20230701_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-01",
+      "resolutionM": 0.6,
+      "sha256": "37652f59ab91b3776827fd20d9b6a05a1336f5e39e1ac121e104e15339fda9a0"
+    },
+    "mt-spokane-ski-snowboard-park-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.1152368,47.9216924,-117.1092044,47.9257348/900x900.jpg?collection=naip&item=wa_m_4711708_sw_11_060_20230701_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-01",
+      "resolutionM": 0.6,
+      "sha256": "b08f6e6c72dc457446bff843ec750b0a42d7aa4524129c0ff9bf3e4c84787cda"
+    },
+    "timberline-lodge-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.71382,45.3287536,-121.7080699,45.332796/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "caf409bb6b9f3f2f624f7459ddc578e89dafc0fcd9f5a997f85dcca6e56a1c86"
+    },
+    "timberline-lodge-ski-area-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7123596,45.3425793,-121.706608,45.3466217/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "a3e24d03aaa36f03d718eb00ba768434b15fc1ae8e779ac6e410f4f2cfe17455"
+    },
+    "bear-valley-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0468485,38.4905839,-120.0416837,38.4946263/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "13d9c4fec98b7f92de83909fa871a42a5d88cf26b39b0dafede05a239b122056"
+    },
+    "bear-valley-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0429208,38.4631855,-120.037758,38.4672279/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "6b17783861fa7c3e02dca9ac84a5f5b9d997470b5817a0d461854220ebd69112"
+    },
+    "sugar-bowl-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3356825,39.3035718,-120.3304583,39.3076142/900x900.jpg?collection=naip&item=ca_m_3912046_sw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "cac39a37ce5e40aee6bf09b1625d918e6d32e25871375d4e8dc38c4707f43dc8"
+    },
+    "sugar-bowl-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3364287,39.2969123,-120.3312049,39.3009547/900x900.jpg?collection=naip&item=ca_m_3912046_sw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "b5f27b0244c29002b2cd3f4358f8752e0030e9807e8313a540561bf73aa1728d"
+    },
+    "sugar-bowl-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3394014,39.30284,-120.3341772,39.3068824/900x900.jpg?collection=naip&item=ca_m_3912046_sw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "86cc690943c9d3ee1c6d3621834c4aa10fcbe1f29c4452bbb794995200faf5f6"
+    },
+    "purgatory-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8174798,37.6286407,-107.8123755,37.6326832/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-08",
+      "resolutionM": 0.3,
+      "sha256": "bb5aec385b04a11b233c4116f718cd37f8cfdfe4428c685a53e733a1361dd01b"
+    },
+    "purgatory-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8477858,37.6203658,-107.842682,37.6244082/900x900.jpg?collection=naip&item=co_m_3710726_nw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-08",
+      "resolutionM": 0.3,
+      "sha256": "852fef76dc9f890977a06976a4ab477718dbff03d7801237ce497e61b01b485e"
+    },
+    "red-lodge-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.3391813,45.1889026,-109.3334453,45.192945/900x900.jpg?collection=naip&item=mt_m_4510954_nw_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "66d2b9c7df910a8e5bb5cc0daa7faf917267926c0494435e43494e531e41e86d"
+    },
+    "red-lodge-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.3539697,45.1853967,-109.3482341,45.1894391/900x900.jpg?collection=naip&item=mt_m_4510954_sw_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "783a32c83650570f4ad824226aea229389f73c0962907a82e7cad439cb4f7f93"
+    },
+    "tamarack-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1256973,44.6675621,-116.1200132,44.6716045/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.3,
+      "sha256": "19a18e01a290d6c1908156f0c03577ab72fb11bb7b1dd51022b9e588121260aa"
+    },
+    "tamarack-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1240289,44.6695924,-116.1183445,44.6736348/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.3,
+      "sha256": "c6c1a4cc1101dc24d05e1fb05e3c07338dbd104ffe17bb43badf6e2f03fc13ab"
+    },
+    "tamarack-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1159562,44.6694632,-116.1102718,44.6735056/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.3,
+      "sha256": "f41bfcc0e31d5e1bc5bab43998395e4cb68f43c4ccc80abf24a15372d0e28b6c"
+    },
+    "powderhorn-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "a4f6339bbc754cf546b39b795732a8f4bfc0091b604a7c3a7a49a3d30123a188"
+    },
+    "silver-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1220569,47.4970141,-116.1160735,47.5010565/900x900.jpg?collection=naip&item=id_m_4711640_nw_11_030_20250725&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-07-25",
+      "resolutionM": 0.3,
+      "sha256": "eb209ec971d8da53346f5566c183eaaef4426532874e4d5c0eb7f08cb93603bb"
+    },
+    "wolf-creek-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7956661,37.4707788,-106.7905726,37.4748212/900x900.jpg?collection=naip&item=co_m_3710634_ne_13_030_20230929_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-29",
+      "resolutionM": 0.3,
+      "sha256": "93044deac1fcdf16795a32a09e572bdc8b17661b4dbe701b248d176d23c13c5e"
+    },
+    "crested-butte-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-25",
+      "resolutionM": 0.3,
+      "sha256": "cc19e719c7e0bf2f95249b25746de82955f2822bb93e84ade62f4e07b168d694"
+    },
+    "crested-butte-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9547004,38.9058265,-106.9495056,38.9098689/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-25",
+      "resolutionM": 0.3,
+      "sha256": "5f4b736835872e486ca3643206c8f2cf2abb5a5cf812a3705fc7d83a315e8793"
+    },
+    "crested-butte-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9697353,38.8986341,-106.964541,38.9026765/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-25",
+      "resolutionM": 0.3,
+      "sha256": "f5fd49914472195874f05cb39122053d83eb830e25f101c17ab010ffec54186f"
+    },
+    "killington-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8064779,43.6150498,-72.8008941,43.6190922/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "7c9d9e2431a2fdc526fc74b3f2b847fa41f3eafa19c1658ba55cb13df7a58d0a"
+    },
+    "killington-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7863109,43.6001942,-72.7807286,43.6042367/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "43c3b2884f28671f92713f64c36903e59c7c35ef3f0b711f423e18c504c61233"
+    },
+    "killington-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8206011,43.6029377,-72.8150185,43.6069801/900x900.jpg?collection=naip&item=vt_m_4307226_nw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "b7f155ebd83727a7c600f9e53ae99f7700b0921a87c6a7a026f900c8e3775b2a"
+    },
+    "killington-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8004584,43.6239529,-72.7948738,43.6279954/900x900.jpg?collection=naip&item=vt_m_4307218_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "1ffe08dda594124bd4391be9f1a8f4901a7bfaa2be59e4aa7d37b8c81da94e41"
+    },
+    "killington-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7595348,43.6123745,-72.7539514,43.6164169/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "974ab79c00f224bda57264457e61501515741c9381ba146ab2fff5ab2e652d30"
+    },
+    "great-divide-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.316395,46.7510358,-112.310495,46.7550782/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-01",
+      "resolutionM": 0.3,
+      "sha256": "d8bc5f6f1a7efa7912a960d19bf0225e505cf036529b0811752ac3db05a0540a"
+    },
+    "great-divide-ski-area-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.3205946,46.7533577,-112.3146942,46.7574001/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-01",
+      "resolutionM": 0.3,
+      "sha256": "b5ff5d0708f9bd97d2bd5910d1a39bfc23947eef6b7ee2b3d757a8451e57645a"
+    },
+    "june-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0866737,37.7599838,-119.0815603,37.7640262/900x900.jpg?collection=naip&item=ca_m_3711916_sw_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-13",
+      "resolutionM": 0.6,
+      "sha256": "95b64b2e9efcfafeb0492b80fbd2fe653cbdd070d6f9868192d8108af9b50c25"
+    },
+    "june-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0932283,37.7658852,-119.0881145,37.7699276/900x900.jpg?collection=naip&item=ca_m_3711916_sw_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-13",
+      "resolutionM": 0.6,
+      "sha256": "94388b08f31611062aaec797e11854922b1318b7098b9bea3b2eac4636ba027c"
+    },
+    "arapahoe-basin-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8750761,39.6401029,-105.8698265,39.6441454/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "727471ffa5dd588ddcdb5722352ad13333e4abbe85a0e6def2ce76694a25c0b8"
+    },
+    "arapahoe-basin-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8737362,39.6254778,-105.8684878,39.6295202/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "2851f0b89b90e711b721cf213862dfa542dcf88419d4dd9156c4e5c34ea85219"
+    },
+    "arapahoe-basin-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8777884,39.6230185,-105.8725402,39.6270609/900x900.jpg?collection=naip&item=co_m_3910526_nw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "a6487562ca9677e3d4145ed4b3dc09dec672ac497721550991eeb730c29955c8"
+    },
+    "arapahoe-basin-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8726756,39.6321976,-105.8674266,39.63624/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "b460f65a9a859265f1270524fef5a7d443cd7fa039b82e9ac448e0878ef66515"
+    },
+    "white-pass-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.3942127,46.6353808,-121.3883253,46.6394232/900x900.jpg?collection=naip&item=wa_m_4612121_se_10_060_20230718_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "214085f3a48f698874cc6e1975011f273f4d4ee1255fb125520e3635b0c4114f"
+    },
+    "white-pass-ski-area-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4071818,46.6106361,-121.401297,46.6146785/900x900.jpg?collection=naip&item=wa_m_4612129_ne_10_060_20230703_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-03",
+      "resolutionM": 0.6,
+      "sha256": "7126855346747778b4a49d896040b69f07dbd7488561d55dd75684ef0fd320f9"
+    },
+    "sugarloaf-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.3109898,45.0519733,-70.3052676,45.0560157/900x900.jpg?collection=naip&item=me_m_4507062_se_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-02",
+      "resolutionM": 0.3,
+      "sha256": "bff6f3b7118f7c9986935853e98590ebda73b195b3a2e06025da3613f6f6e1d1"
+    },
+    "sugarloaf-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.3104472,45.0550823,-70.3047246,45.0591247/900x900.jpg?collection=naip&item=me_m_4507062_se_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-02",
+      "resolutionM": 0.3,
+      "sha256": "61c89f66fbc6dc2cf32feade942f2220b2eafe367944611daffd788e19f41002"
+    },
+    "taos-ski-valley-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "d2fc83a1b1352017872d4aaa2887da88beccd5026cdbfe5007fcf46a91a10784"
+    },
+    "taos-ski-valley-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4413392,36.5749783,-105.4363055,36.5790208/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "647ef53917ac48f71ecd0e65bae3ac3f17e236d6bb3db8131881a5c606d62ac4"
+    },
+    "taos-ski-valley-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4556442,36.5945747,-105.4506092,36.5986171/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "9d154a04e68116138d3cba6aef56cbc54fc4ae4ba46bb0ad71484160a73ee954"
+    },
+    "taos-ski-valley-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4588531,36.594926,-105.4538181,36.5989684/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "f7298a4b532f1cf428ace42ff2c438f056524d5bd9112ea7558e8eb91a30419b"
+    },
+    "homewood-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.163112,39.0835578,-120.157904,39.0876002/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "3b3e6e0248e68455b5475e598ef3f2ac80b7ceea0b22f67cf10c979f9daaf55b"
+    },
+    "homewood-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-12",
+      "resolutionM": 0.6,
+      "sha256": "3f1acf62a7d6018ceaba4b1726817c9926079853f2d80e2a1075cef591c305d5"
+    },
+    "mt-rose-ski-tahoe-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.887969,39.3264528,-119.882743,39.3304952/900x900.jpg?collection=naip&item=nv_m_3911941_ne_11_060_20240921&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-21",
+      "resolutionM": 0.6,
+      "sha256": "4f8017d7124080de9e2e00369ebf6355a895f6891215a4124aa55b33ef3fe432"
+    },
+    "mt-rose-ski-tahoe-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.8723982,39.3163485,-119.867173,39.3203909/900x900.jpg?collection=naip&item=nv_m_3911942_nw_11_060_20240611&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-11",
+      "resolutionM": 0.6,
+      "sha256": "1a854d2fa4777d51917c7d7175a05e43b80f9f070fe219fd737ee329fd6b3fe7"
+    },
+    "solitude-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.600326,40.6214138,-111.595,40.6254562/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "9e202a9485e93181b661ae9d4a9678b0c32fe83b252ca2d48a9bbbf6e0dfb18a"
+    },
+    "solitude-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5950983,40.6168579,-111.5897727,40.6209003/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "823baefc1a93aeb1af0e29baad8743d8dca0f1954b32c804d14b351a4ca3c0b1"
+    },
+    "the-summit-at-snoqualmie-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4191325,47.4222968,-121.4131575,47.4263392/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "70a10a48420ce5b890391bab5d9a849878b0b5688e40a2ea645a255919cf02b9"
+    },
+    "the-summit-at-snoqualmie-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4103693,47.3987128,-121.4043971,47.4027552/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "91c2ced77787cf72abc27e2f0ed11ca57c3506dbc9f68ffaeb6166ea70f5f1bc"
+    },
+    "the-summit-at-snoqualmie-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4093187,47.4039605,-121.4033458,47.4080029/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "b52f021ba036f2229c165c9a351b4490f6f913239c8fd7c7ed9d087964d3d5af"
+    },
+    "soldier-mountain-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.8323707,43.4840181,-114.8267992,43.4880606/900x900.jpg?collection=naip&item=id_m_4311434_nw_11_030_20250723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-07-23",
+      "resolutionM": 0.3,
+      "sha256": "4ecd94d6307725e191b2d77a98a93835eaaea730b2577de1987724d829e4a0eb"
+    },
+    "monarch-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3349291,38.5102048,-106.3297629,38.5142472/900x900.jpg?collection=naip&item=co_m_3810630_sw_13_030_20230809_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-09",
+      "resolutionM": 0.3,
+      "sha256": "cd0dbf743c76d333ed4fe4ed3b8493183483fa2593fd08cc1fd7e2ede3b4ae5b"
+    },
+    "stevens-pass-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-29",
+      "resolutionM": 0.6,
+      "sha256": "c4921c63815479cd2d0fc6e76c4f6c833faf26bcff5e2e6164cc9d314a580ec3"
+    },
+    "stevens-pass-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0980426,47.7429359,-121.092031,47.7469783/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-29",
+      "resolutionM": 0.6,
+      "sha256": "9ecf4a2af8c033fd05a2267d8d1dbe43a6df3578ab5e49fdc46eb46ee83f2dd6"
+    },
+    "stevens-pass-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0897045,47.7441348,-121.0836927,47.7481772/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-29",
+      "resolutionM": 0.6,
+      "sha256": "664f5671e724e22c1526c1841273634a9be9498a980a5d5070df978b2c12d976"
+    },
+    "stevens-pass-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0935005,47.7417529,-121.0874889,47.7457953/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-29",
+      "resolutionM": 0.6,
+      "sha256": "9c3356356ef838238ac30a6ef20c050f28a836a53a750e5c1d843b807fc1e06c"
+    },
+    "brighton-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.586407,40.5963158,-111.581083,40.6003582/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "a0ca24215a101104582cd78925e9070f6928da5c1aa9bdf069000e639c28a8a5"
+    },
+    "aspen-highlands-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8589918,39.1798877,-106.8537768,39.1839301/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "97aa52a7bf7576be8de3c049c37535bc099e786e4c61d0c91fec1966db47dcf5"
+    },
+    "aspen-highlands-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8729994,39.1493675,-106.8677866,39.1534099/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "59ea1c41c12db7afb98dc5f84ee2ac8788d6224e8e563c297942933cc521cb32"
+    },
+    "aspen-highlands-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8684329,39.1575115,-106.8632195,39.1615539/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "52c649ec9a3ad430945d8a521408977dbf069ff3d6715f22582f7c6d61bb0c4e"
+    },
+    "lookout-pass-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.7002953,47.4540878,-115.6943167,47.4581302/900x900.jpg?collection=naip&item=mt_m_4711535_nw_11_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-24",
+      "resolutionM": 0.3,
+      "sha256": "a19e9be5becae7a8e2331698d2e918a867b10064cf48a235bc5dfd58722b743d"
+    },
+    "lutsen-mountains-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-27",
+      "resolutionM": 0.6,
+      "sha256": "70d46ed98594fa623fb1492d149fca3750a379e910f8d0cab4db361baeb6b6a9"
+    },
+    "mt-baker-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6570381,48.8605729,-121.6508933,48.8646153/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-21",
+      "resolutionM": 0.6,
+      "sha256": "04103e359b344bbc5a79f478441e2ac40b2cd53599c02cabb79ac5ae735f9992"
+    },
+    "mt-baker-ski-area-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6820156,48.8597635,-121.675871,48.8638059/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-21",
+      "resolutionM": 0.6,
+      "sha256": "3c4eb5153a1457fb0eb7dacb6f9378c0ad5cd3d27bb96437580f0e407f916638"
+    },
+    "mt-baker-ski-area-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6634857,48.8557543,-121.6573415,48.8597967/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-21",
+      "resolutionM": 0.6,
+      "sha256": "b74d92fc4915af44bff13eae82369d508156d9a20f86d743008502caac444153"
+    },
+    "mt-hood-skibowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7763546,45.2999318,-121.7706074,45.3039742/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "433ffca6311139a78bbbc9cbd407e2cbe6224004812db182625b0bfd08dcc9db"
+    },
+    "mt-hood-skibowl-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7807141,45.2907893,-121.7749679,45.2948317/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "716a6e40860a53535b05b9e955ae6c287aa17e1fc136efc18d3d2883be2d65ae"
+    },
+    "mt-hood-skibowl-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7636855,45.3015968,-121.7579381,45.3056392/900x900.jpg?collection=naip&item=or_m_4512142_se_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-28",
+      "resolutionM": 0.6,
+      "sha256": "8a15be264f0ed06746d1f01445d0b975e7c97de496883252c2f8d7e51a5491f1"
+    },
+    "aspen-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8208192,39.1843619,-106.8156038,39.1884044/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "1034addb8895413f8c10032e790026fbaf97c4c927739cebdf059fca59e21ef4"
+    },
+    "aspen-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8269906,39.1597639,-106.821777,39.1638063/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "2cffcae611655585cd10a257f47148dbb3a75354d119d28950acc177d4908d18"
+    },
+    "sunday-river-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.8597525,44.4715938,-70.8540875,44.4756362/900x900.jpg?collection=naip&item=me_m_4407034_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-27",
+      "resolutionM": 0.3,
+      "sha256": "45c864560b3fc0a7102453391f8c1ccc4100dcc5088cc060cf4ec97bb649f011"
+    },
+    "dodge-ridge-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9593356,38.1876818,-119.9541924,38.1917242/900x900.jpg?collection=naip&item=ca_m_3811949_nw_11_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "3b30bb1a2676f41bd441c16239e3b9c8643529fb041acf5955e7fb2aa2765939"
+    },
+    "beaver-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5441574,41.9661268,-111.5387206,41.9701692/900x900.jpg?collection=naip&item=id_m_4111104_ne_12_030_20250630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-30",
+      "resolutionM": 0.3,
+      "sha256": "0d15516291bdc9de20d52173697a9b12a87fefc3defaa454712099706e71bc9e"
+    },
+    "alpental-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.427634,47.4423616,-121.4216568,47.446404/900x900.jpg?collection=naip&item=wa_m_4712137_ne_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-18",
+      "resolutionM": 0.6,
+      "sha256": "d62eba97a2c5a3586db505bb0c656687a41457bf79e5f056b3186f8db9a38b01"
+    },
+    "china-peak-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.1594157,37.2334848,-119.1543383,37.2375272/900x900.jpg?collection=naip&item=ca_m_3711955_ne_11_060_20240729&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-29",
+      "resolutionM": 0.6,
+      "sha256": "a3a5c3bd0e7d8b96c0fc2bb5a3ea332cb6f0deb4421116b91de6b15fbc4be054"
+    },
+    "hoodoo-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.8742794,44.4066898,-121.8686206,44.4107322/900x900.jpg?collection=naip&item=or_m_4412134_sw_10_060_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-07",
+      "resolutionM": 0.6,
+      "sha256": "72b5dc42538d0553c060c5503f19225b51f29ddb199e8aeb59bf0765780c85c6"
+    },
+    "kelly-canyon-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6325262,43.6440738,-111.6269398,43.6481162/900x900.jpg?collection=naip&item=id_m_4311119_se_12_030_20250629&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-29",
+      "resolutionM": 0.3,
+      "sha256": "c2abbc24d006439fb10a3c3981dd4f01bebc405ef97bb5440281f760ee5f2b33"
+    },
+    "arizona-snowbowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7127495,35.3288818,-111.7077945,35.3329242/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.6,
+      "sha256": "236726c76f5457c90fbe044e450f88490d3b6508d14268d3b7f01a82ef5564ce"
+    },
+    "arizona-snowbowl-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7082911,35.3286476,-111.7033361,35.33269/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-18",
+      "resolutionM": 0.6,
+      "sha256": "fb330e2cc847b706acd1e9d59fb6c62073909082a8fb1521be5f6dd7abb6c595"
+    },
+    "ski-apache-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7908528,33.3950614,-105.7860108,33.3991039/900x900.jpg?collection=naip&item=nm_m_3310534_se_13_030_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-07",
+      "resolutionM": 0.3,
+      "sha256": "b59ef6e9dfd8143ed6fc66eaed897aae3485157e80da6cabb3f9cd5bf922e969"
+    },
+    "eldora-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.5838526,39.9345316,-105.5785804,39.9385741/900x900.jpg?collection=naip&item=co_m_3910504_sw_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "18f09477aafc4dcc44ed838e10397e16f880db168f68661c195e148299c3871c"
+    },
+    "stratton-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9107628,43.1114178,-72.9052252,43.1154602/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "9ba877a7da513567af30b865e4ae246dc41570d36576576bf430e3abb1e41e98"
+    },
+    "stratton-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9232716,43.0939098,-72.9177356,43.0979522/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "a9e7903ea70dde056d5c9bdb96a49260d6aa367674170b63a4db7e77e192e4cb"
+    },
+    "stratton-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.913649,43.1036708,-72.9081122,43.1077132/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "4a55dc8d7d58560510fccf64a66d8cbbc99c1ec2f097806cbfbdac5da3d67a83"
+    },
+    "stratton-mountain-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9041158,43.1103317,-72.8985784,43.1143741/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "c954388158f1436fb69679f68500a0576b5b5b7450f014b048568bb6e07229ce"
+    },
+    "stratton-mountain-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8948674,43.1057419,-72.8893304,43.1097843/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "5ad58739eb5e4a75ed9facecadc70df0c418fe6a0fad9fc2847e16bb514bbacb"
+    },
+    "okemo-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7198969,43.3997968,-72.7143331,43.4038392/900x900.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "6ab68a0021b0d988749d573efd9f18a8a1257e37f44d5a6d7e075e7192ec87fd"
+    },
+    "okemo-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7251351,43.404674,-72.7195709,43.4087164/900x900.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "69ef91c1db1d1aec11068abef12fcb4cee0b68ed4729120ed02ee987fc19f101"
+    },
+    "okemo-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7203076,43.4217286,-72.7147417,43.425771/900x900.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "aaa941c19759b50a9e0d38c929862f70db8e38483f238eaa8c194c7d0bd6cc1b"
+    },
+    "ski-santa-fe-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8037909,35.7943438,-105.7988071,35.7983862/900x900.jpg?collection=naip&item=nm_m_3510510_se_13_030_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-07",
+      "resolutionM": 0.3,
+      "sha256": "58b91cdc8daf10d21091510f1d021a0cc24b08b7637abd48c33ae817788f5f7f"
+    },
+    "brian-head-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.8525316,37.7001018,-112.8474224,37.7041442/900x900.jpg?collection=naip&item=ut_m_3711218_nw_12_060_20240705&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-05",
+      "resolutionM": 0.6,
+      "sha256": "bebcb0348dc29fdfa30c911cf22c334a537ad5137e5ac635f51824148ca1fbaf"
+    },
+    "brian-head-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.8548849,37.7035552,-112.8497755,37.7075976/900x900.jpg?collection=naip&item=ut_m_3711218_nw_12_060_20240705&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-05",
+      "resolutionM": 0.6,
+      "sha256": "ae7ed042f1aff327bc9b9bd7c1ff924a974fea850f4856ab1ef8138b833e91ca"
+    },
+    "eagle-point-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.3762888,38.3305094,-112.3711354,38.3345518/900x900.jpg?collection=naip&item=ut_m_3811246_nw_12_060_20240702&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-02",
+      "resolutionM": 0.6,
+      "sha256": "3d698148f2e28464e98ebd4cd85154390e1d198486ca948186e40bf8e005c019"
+    },
+    "showdown-montana-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7032797,46.8360968,-110.6973703,46.8401392/900x900.jpg?collection=naip&item=mt_m_4611011_nw_12_030_20250818&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-18",
+      "resolutionM": 0.3,
+      "sha256": "71c2b98c1b8e8c7e74a488c57248264e4e5dbae7f2f7969dc58f4f065d64a5ab"
+    },
+    "mt-shasta-ski-park-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.2061473,41.3190808,-122.2007647,41.3231232/900x900.jpg?collection=naip&item=ca_m_4112247_nw_10_060_20240722&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-22",
+      "resolutionM": 0.6,
+      "sha256": "967e05c9a7baa96783ce64e8d92f2c74ce467d8408cf56fda12efc192b10a003"
+    },
+    "angel-fire-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "775323475824c4cfd759f742a801cd9fc026ec3067248f42f6241f02f347bbb0"
+    },
+    "angel-fire-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2391705,36.3739916,-105.2341497,36.378034/900x900.jpg?collection=naip&item=nm_m_3610539_sw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "5d3f5bd523f337c501d05731e3870946aee6a08db1b6ced7999130255e24cfd7"
+    },
+    "mount-bohemia-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0239348,47.3860276,-88.017964,47.39007/900x900.jpg?collection=naip&item=mi_m_4708840_se_16_060_20240726&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-26",
+      "resolutionM": 0.6,
+      "sha256": "b401568a52a20990350b504baf0fecddde994c58d5ae22b48527b7625ca0ad25"
+    },
+    "sundance-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5809103,40.3864376,-111.575603,40.3904801/900x900.jpg?collection=naip&item=ut_m_4011136_sw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "95d88533a1254b8fa0e195b55034c0547e91419f3bfd3b76ee7bdd1ae1628211"
+    },
+    "sundance-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5812583,40.3899533,-111.5759507,40.3939958/900x900.jpg?collection=naip&item=ut_m_4011136_sw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-30",
+      "resolutionM": 0.6,
+      "sha256": "7b7e2491474cef525bb12b77d8e100f9c463623997882a2d397a9d529fb226d2"
+    },
+    "mount-snow-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "b4af79686f6f16c2af1d82dc6d153dfbc7b6895febe1bd840a649c67b52a5e50"
+    },
+    "mount-snow-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8927847,42.9625509,-72.8872605,42.9665933/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "3bfc58275a6f5dd51305bd194d76196a612457d30d0e85648ffef7d4b861f014"
+    },
+    "mount-snow-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "d169b45e04011218fb42ec90d649d030cbc7e448ee7ed42e0715e30d5c40f29f"
+    },
+    "mount-snow-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9230191,42.9581641,-72.9174953,42.9622065/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "b3f5dfa94780c87041b759350175cc0ca96c5c200824539ef5e1a3351f6eb131"
+    },
+    "black-mountain-of-maine-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.6162326,44.5750308,-70.6105574,44.5790732/900x900.jpg?collection=naip&item=me_m_4407028_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-27",
+      "resolutionM": 0.3,
+      "sha256": "c10580ee43a9caa7e5bdce459b19b5e375b67485ff4d8d0638eca24878fe2aaf"
+    },
+    "saddleback-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.5300507,44.9440958,-70.5243393,44.9481382/900x900.jpg?collection=naip&item=me_m_4407004_ne_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-10-02",
+      "resolutionM": 0.3,
+      "sha256": "137456964cb282302f06b009a55e80a6db610ff389ed204acb2dafad3aafb7b0"
+    },
+    "terry-peak-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.8431598,44.3325878,-103.8375082,44.3366302/900x900.jpg?collection=naip&item=sd_m_4410342_nw_13_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-20",
+      "resolutionM": 0.3,
+      "sha256": "d0241ed939be6fc3bb6dda75fdc286c16a64fec5039722663796e2c590e5b42b"
+    },
+    "sugarbush-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.898773,44.1332464,-72.8931406,44.1372888/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "153db9fd7abb1380ec32550757d2f12ac59c577fd0cc64eda29d1c1bce10b11a"
+    },
+    "sugarbush-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.922278,44.1648986,-72.9166424,44.168941/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "a91a59a750213a26f29b6332194b2190fe33ae49022a1be7981cac0485015c14"
+    },
+    "sugarbush-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9185606,44.1263225,-72.9129288,44.1303649/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "eee602194c8353e8a6adbf1e8d560ea1873bf68173f92e60460a390816feeb8d"
+    },
+    "willamette-pass-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.0392881,43.5986448,-122.0337059,43.6026872/900x900.jpg?collection=naip&item=or_m_4312232_ne_10_060_20240930&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-30",
+      "resolutionM": 0.6,
+      "sha256": "a03570c0070ca852ea30819b65ff387f7822888f342f7568ec36f529bc298260"
+    },
+    "donner-ski-ranch-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3394529,39.3242028,-120.3342271,39.3282452/900x900.jpg?collection=naip&item=ca_m_3912046_nw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "e9d79b5e084384bf1a77049e9127aa899d20dfe43835eca2e0aee4ef39cdc1ef"
+    },
+    "pomerelle-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.6106383,42.3159798,-113.6051713,42.3200222/900x900.jpg?collection=naip&item=id_m_4211344_nw_12_030_20250727&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-07-27",
+      "resolutionM": 0.3,
+      "sha256": "30e447f2751d77237f2781f0c070af4f23656e46783cb234668b9a43ff1025d9"
+    },
+    "snow-king-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7589842,43.4709188,-110.7534138,43.4749612/900x900.jpg?collection=naip&item=wy_m_4311034_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "6ce53957a2ab3eac3acdd9bb4b42882fd66e9a16932f4293356547d1f63b8e08"
+    },
+    "stowe-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7888261,44.528088,-72.7831555,44.5321305/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "1acc474cb76d13c36ca30e9b6c6842294f641410d89ae6b652079f067cf0e088"
+    },
+    "stowe-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8171463,44.5356093,-72.8114751,44.5396517/900x900.jpg?collection=naip&item=vt_m_4407226_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "29a96d96eaa6e3d9358364964415330a3c397cd9d7e6f655311b3f627d75d36c"
+    },
+    "stowe-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.793114,44.5295888,-72.7874434,44.5336312/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "1cf539a6b9ebe08964a26c7c9c5e4fb4204d5223664de5152a78715d73e21aef"
+    },
+    "stowe-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "36f7bf85bce16eb42d8329716aeb114ca45e4dde66ec98e6f4d07299464d3f61"
+    },
+    "stowe-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7823152,44.5265025,-72.7766449,44.5305449/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "2c7d667db67fc682bed91163cfbea6dc8621b2619765872d2e32fa563b48eb1f"
+    },
+    "cooper-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3045195,39.3581828,-106.2992911,39.3622252/900x900.jpg?collection=naip&item=co_m_3910646_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "4bb5b0476a7b44cb35e115e375a5376e04c11405985b8a7a95aac812eacd3006"
+    },
+    "buttermilk-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8626407,39.203501,-106.8574239,39.2075434/900x900.jpg?collection=naip&item=co_m_3910650_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-07",
+      "resolutionM": 0.3,
+      "sha256": "ad9c9043798f977a79fcf529b08dd31b98e3278970e33d48ea2580ef8143f1d4"
+    },
+    "pico-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8460059,43.6596278,-72.8404181,43.6636702/900x900.jpg?collection=naip&item=vt_m_4307218_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "637bf7ea5523f7ee4eb9dca5d6e1ba5f5ca717102812ff41dd1f22df63680240"
+    },
+    "bretton-woods-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4629322,44.2577658,-71.4572878,44.2618082/900x900.jpg?collection=naip&item=nh_m_4407145_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "d4e0c3ee1f0ff4c386db4f6429a1a15ffa9a6d2c0603a5c15ac4d151a559f85c"
+    },
+    "bretton-woods-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4720675,44.2439884,-71.4664244,44.2480308/900x900.jpg?collection=naip&item=nh_m_4407153_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "d806538cdd9f38d9cbd98c1bb85522bafbe7bdd72cc4d359909efc5e1ea8da68"
+    },
+    "gore-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.0098785,43.6712518,-74.0042895,43.6752942/900x900.jpg?collection=naip&item=ny_m_4307424_se_18_060_20241005&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-05",
+      "resolutionM": 0.6,
+      "sha256": "6cb62f634a13544cb51f2087c48822c15fe24b7c2a70843c3c28b325cbc3f1b3"
+    },
+    "bluewood-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.854014,46.0804638,-117.848186,46.0845062/900x900.jpg?collection=naip&item=wa_m_4611758_nw_11_060_20230715_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-15",
+      "resolutionM": 0.6,
+      "sha256": "d45a3d6361f06dbc08b254e6047152ee41ca29b51022d8c9e29cde486f5e1377"
+    },
+    "mt-abram-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.70962,44.3777768,-70.703964,44.3818192/900x900.jpg?collection=naip&item=me_m_4407035_sw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-27",
+      "resolutionM": 0.3,
+      "sha256": "0a9349b588708cf4d12c397d708d52abe975b4c36076940697b0984f1bcc70a6"
+    },
+    "the-highlands-at-harbor-springs-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9375623,45.4671434,-84.9317981,45.4711858/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "3572bab2bd7f58164da1efd7f0934b015b4bee8681936ab0057a2325bc7cfee8"
+    },
+    "boyne-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "9744ad4892b1d0fa71f70c3f82d1f92da41dc499e18a2792eab54de8006c391c"
+    },
+    "boyne-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.940188,45.1592451,-84.9344549,45.1632876/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "cf8535038f37399312bc5486e9c6be5724e49243af7abea61141cc80f91f7299"
+    },
+    "boyne-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9403345,45.1545479,-84.9346019,45.1585903/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "19e323da9813f41defeeb3fdac27372dddf48915187c449773d395a5f5e56366"
+    },
+    "boyne-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9324918,45.1583154,-84.9267589,45.1623579/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "d65861a05d127c457951add5e708b633af307a740c260a51089d8d4b7bd4b27f"
+    },
+    "boyne-mountain-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9331329,45.163177,-84.9273996,45.1672195/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "727732d739fe5869de18d661842fa77adde260a789f437506edc99858b12b22d"
+    },
+    "granby-ranch-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9085754,40.042757,-105.9032949,40.0467995/900x900.jpg?collection=naip&item=co_m_4010557_se_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "36e710afb34e3af72912f97802f55d09cb58519593144b46c8928cde7a25adbc"
+    },
+    "loon-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6324345,44.0545458,-71.6268095,44.0585882/900x900.jpg?collection=naip&item=nh_m_4407159_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "c3d597ac3b4313f13280ace566f778350311b0d0ccc096c63f72475cd82f74b8"
+    },
+    "loon-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6544974,44.045614,-71.6488732,44.0496564/900x900.jpg?collection=naip&item=nh_m_4407159_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "b1f4de5ed04eeab866396343a156559e644996ffedc3f6ad696623689b7d8c18"
+    },
+    "jay-peak-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5087405,44.9367267,-72.5030298,44.9407691/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "a01418c882d0d722ca8818319587a571dae49d31eecb30e6427974c6b1c35dca"
+    },
+    "jay-peak-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070683,44.9279332,-72.5013584,44.9319757/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "b4f6af2edae7a9c0194c1c3636111f91a5c1cada8b17a1b12001d9a1d765cdb5"
+    },
+    "jay-peak-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5055238,44.9353388,-72.4998132,44.9393812/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "1a7c2ee4b4372fc428c168c5480b255d7acdbe8fda1e8d9eff356d509828c116"
+    },
+    "titus-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2381687,44.7613448,-74.2324753,44.7653872/900x900.jpg?collection=naip&item=ny_m_4407415_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-28",
+      "resolutionM": 0.6,
+      "sha256": "08debb07a13a33cac8be2d6ad43d013d50632b908f33570e1f0dafb0243ce710"
+    },
+    "white-pine-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.7606337,42.9757008,-109.7551083,42.9797432/900x900.jpg?collection=naip&item=wy_m_4210902_ne_12_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-21",
+      "resolutionM": 0.6,
+      "sha256": "4ad223ddd6e76b00f8ddf20820519a597c1b6e36b7a5a73de15d28fc4a573a54"
+    },
+    "hunter-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2135736,42.2025158,-74.2081164,42.2065582/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-28",
+      "resolutionM": 0.6,
+      "sha256": "9017d7b1202add5a35570ac90c978bd60af43c8f97dde9ade7296d2c4e8b52d9"
+    },
+    "hunter-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2327875,42.1987189,-74.2273307,42.2027613/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-28",
+      "resolutionM": 0.6,
+      "sha256": "b5dc04f92b972f7fd400f47a088fddf293f445e4dabc3f191c1a71aca5a7f427"
+    },
+    "hunter-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2187576,42.2025753,-74.2133004,42.2066177/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-28",
+      "resolutionM": 0.6,
+      "sha256": "d9c129c741d38b7b10dde947dd9d08520a67a9ceee833a90ae7f6c704c452cc2"
+    },
+    "attitash-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.233665,44.0805967,-71.2280376,44.0846392/900x900.jpg?collection=naip&item=nh_m_4407163_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "53b1c705c0be64995bf6262677ddd13e1c8c4da29e387cfb3d11f6a5b845d3e9"
+    },
+    "attitash-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.251469,44.0765398,-71.245842,44.0805822/900x900.jpg?collection=naip&item=nh_m_4407163_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "be57140f2ccc4229e77ef68dba07497ac14c208998d51df2dff376f9e033ef4f"
+    },
+    "smugglers-notch-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7899561,44.5869454,-72.7842798,44.5909879/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "288b0a39676c7373a86e128f900e36d0df7c2509aa892414e61349c8109dd534"
+    },
+    "smugglers-notch-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7776422,44.5703384,-72.7719676,44.5743808/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "c4f7d6968073169002190fd21999ee5adcf4b10a87a8939f7545e941dd864e01"
+    },
+    "smugglers-notch-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7827356,44.5695095,-72.7770611,44.573552/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "1edf2a670a6a9432afe28ffe879e406d0f3d1baf04a1381128f38b4f23b451ca"
+    },
+    "smugglers-notch-resort-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "02882944cf7e0a64f65bcad962af36eafc52ec6f1c4e8a66b98d64993e93f32a"
+    },
+    "smugglers-notch-resort-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7917822,44.5908688,-72.7861056,44.5949112/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "3eb1bf08abc5a302f8cc76ba12dc8a86499ec35dee5a36c556879a4ca4310b6b"
+    },
+    "smugglers-notch-resort-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.783652,44.5850585,-72.777976,44.5891009/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "d284df607c5f05313a5fae847ed20ad0141c6625d95108f27e4fbd66afe8f4ac"
+    },
+    "smugglers-notch-resort-6": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.778672,44.5872658,-72.7729956,44.5913082/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "38a539548b6dedf4f2869c819b6f8ed40e357324508d65869dab1423e9f8777a"
+    },
+    "afton-alps-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7897702,44.8555422,-92.7840676,44.8595846/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-28",
+      "resolutionM": 0.6,
+      "sha256": "6604af5c872363b8ebb6a617762d3fd4179c4502e0e8fe768d1e0f7a4f275d81"
+    },
+    "afton-alps-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7932984,44.8523364,-92.787596,44.8563788/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-28",
+      "resolutionM": 0.6,
+      "sha256": "aee00db7adb3ad8ce168232d06acae85eddcab5549b7cfa53aaf75d9c2d37252"
+    },
+    "afton-alps-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7825999,44.8547689,-92.7768973,44.8588114/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-28",
+      "resolutionM": 0.6,
+      "sha256": "d2bdb662e7444ed7679d29e1a445a15841d3bd7b0154b2b8933e1e75193abb1a"
+    },
+    "afton-alps-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.790928,44.8485197,-92.7852261,44.8525622/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-28",
+      "resolutionM": 0.6,
+      "sha256": "10a4e69cb2f63dc347da4de1ad71ee9af14c76b803371ff73bcba54d4fa59ad1"
+    },
+    "blue-knob-all-season-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5657017,40.2864888,-78.5604023,40.2905312/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-06-30",
+      "resolutionM": 0.6,
+      "sha256": "f8622fcffa2010ccc6a3c123f1c8713e1d1198b0a3b9e039961b383ba86d7d51"
+    },
+    "blue-knob-all-season-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5629783,40.2898146,-78.5576785,40.293857/900x900.jpg?collection=naip&item=pa_m_4007844_se_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-06-30",
+      "resolutionM": 0.6,
+      "sha256": "96348722657ab151fedb3ff590754e919aa730fdf7266a3d355f0271fb58d20a"
+    },
+    "bolton-valley-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.851906,44.4193408,-72.846246,44.4233832/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "31071b5ad109adaaf31c632994ce4d05800080212e4184c6752d41e384859927"
+    },
+    "bolton-valley-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8668124,44.4079865,-72.8611536,44.4120289/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "286e230236619e70d52f0cc0cdac77a573ed48b49d38e638da1d0f5a8cdf6fc3"
+    },
+    "bolton-valley-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8446252,44.4305367,-72.8389642,44.4345791/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-15",
+      "resolutionM": 0.3,
+      "sha256": "8c8a3806b0132f377f45439293aa817cee5ba8d64713ad92688b72826b8dbc6e"
+    },
+    "devil-s-head-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6303667,43.4157968,-89.6248013,43.4198392/900x900.jpg?collection=naip&item=wi_m_4308935_se_16_060_20240928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-28",
+      "resolutionM": 0.6,
+      "sha256": "83ccf894352110895d2a8bca55c63bfe4dbefaa1e06c625e1a91e33677da8ccb"
+    },
+    "loup-loup-ski-bowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9146056,48.392642,-119.9085175,48.3966845/900x900.jpg?collection=naip&item=wa_m_4811933_se_11_060_20230722_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-07-22",
+      "resolutionM": 0.6,
+      "sha256": "036427315a7ab737fdedc51b9c0e4af00eefb44346cadb93408539819a16fc53"
+    },
+    "sandia-peak-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.4158455,35.2049175,-106.4108981,35.2089599/900x900.jpg?collection=naip&item=nm_m_3510653_ne_13_030_20240523&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-05-23",
+      "resolutionM": 0.3,
+      "sha256": "a0d072abb5f04cbfa5d70e7606d1594de308ca1bde2a843e0a48dcc10528a8e5"
+    },
+    "whitecap-mountains-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3998771,46.405022,-90.3940145,46.4090644/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-09",
+      "resolutionM": 0.6,
+      "sha256": "1db5bd9243a961ac732e65049829f10a333376cd6ae2fcc6cf3b309b6dadcc68"
+    },
+    "whiteface-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.8643197,44.3516108,-73.8586663,44.3556532/900x900.jpg?collection=naip&item=ny_m_4407342_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-28",
+      "resolutionM": 0.6,
+      "sha256": "fcb2d1dbb23e7124a8bc28d1464c19c91ab2e26d9515988d09f00bb70bcc1ad1"
+    },
+    "whiteface-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.8621916,44.3553953,-73.8565378,44.3594377/900x900.jpg?collection=naip&item=ny_m_4407342_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-28",
+      "resolutionM": 0.6,
+      "sha256": "64c829d811d17280c7a861294e4f4067f2d75829c5533e9c96789da5616e9760"
+    },
+    "sun-valley-dollar-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3488363,43.6884558,-114.3432457,43.6924982/900x900.jpg?collection=naip&item=id_m_4311422_nw_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-06",
+      "resolutionM": 0.3,
+      "sha256": "580b5f0bdaa9a5bdddbae9f6cbc0cdd23c61e57586ee567cc70073642abeb28f"
+    },
+    "cannon-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7045077,44.1754716,-71.6988711,44.1795141/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "b490cec5759bd08fae9e4370942ff6b3538de9a54a1a362a8cf0a51d7530952c"
+    },
+    "cannon-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7011275,44.1562194,-71.6954929,44.1602618/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "9fc4d26781c9e9848715d8f16274e775f237fb9998c1d599b8f644b86a323593"
+    },
+    "cannon-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7147088,44.1773695,-71.7090722,44.1814119/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "4ee1dc202f8db0c295eff83fe6fac68b5f0595c98feae907dbe555e8f25640d0"
+    },
+    "cannon-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6920956,44.1685524,-71.6864598,44.1725948/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "2906993b23f93de1297e40114af32426e536cde338d86344dc6e626290da90b6"
+    },
+    "red-river-ski-summer-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4151714,36.7042846,-105.4101291,36.708327/900x900.jpg?collection=naip&item=nm_m_3610521_ne_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "e11b6aa97ae1339fe49165c9ba2493d80df4b7bd9905fb57c0553a3518b78779"
+    },
+    "seven-springs-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.3015645,40.0210569,-79.2962858,40.0250994/900x900.jpg?collection=naip&item=pa_m_4007962_se_17_060_20220509&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-05-09",
+      "resolutionM": 0.6,
+      "sha256": "7e8f414162b7197ca1dd33776509463ff6ce866be01a9175e93181f131bb6273"
+    },
+    "seven-springs-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.3102414,40.0220006,-79.3049626,40.026043/900x900.jpg?collection=naip&item=pa_m_4007962_se_17_060_20220509&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-05-09",
+      "resolutionM": 0.6,
+      "sha256": "377acb7bb313b1a806e336d71e78fc9074e26fc26264faadd68f8dfe58b68b99"
+    },
+    "pajarito-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3930494,35.8925829,-106.3880593,35.8966254/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_030_20240710&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-10",
+      "resolutionM": 0.3,
+      "sha256": "70c03f6398193a27a7b9f894d88d10623ea19ae97efaf664a62fe41eff2c3515"
+    },
+    "pajarito-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3977529,35.8846899,-106.3927633,35.8887323/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_030_20240710&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-10",
+      "resolutionM": 0.3,
+      "sha256": "134a24cadf7e17c168df12098c2f101967fef405d2865dfe96716c6d5d3206ed"
+    },
+    "mountain-high-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.6939859,34.3748998,-117.6890881,34.3789422/900x900.jpg?collection=naip&item=ca_m_3411735_sw_11_060_20240803&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-03",
+      "resolutionM": 0.6,
+      "sha256": "3f3be6a0c7609ec925e7b372a3154de8e51603267a854120926b18aaec63f2c7"
+    },
+    "mountain-high-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.6890317,34.3827426,-117.6841333,34.386785/900x900.jpg?collection=naip&item=ca_m_3411735_se_11_060_20240509&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-05-09",
+      "resolutionM": 0.6,
+      "sha256": "ca9a0b2ca9c44e581b6ade2c19d768d8f102345a8c35b08a4457239481bce58a"
+    },
+    "snowshoe-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.999325,38.4128406,-79.9941657,38.416883/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-09",
+      "resolutionM": 0.6,
+      "sha256": "184a7d88466a669ce5e93995ff17efee538fb0054c0c12dc48f9556e5ea251d9"
+    },
+    "snowshoe-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-80.0181496,38.421797,-80.0129898,38.4258394/900x900.jpg?collection=naip&item=wv_m_3808040_se_17_060_20221010&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-10",
+      "resolutionM": 0.6,
+      "sha256": "d6182d4eb864a9c08bbd67cb05828bbc7b4c7c07e9a7ab862b8cc2396b74f58c"
+    },
+    "snowshoe-mountain-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9932331,38.4441827,-79.9880717,38.4482251/900x900.jpg?collection=naip&item=wv_m_3807933_nw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-09",
+      "resolutionM": 0.6,
+      "sha256": "3ca06c3b1ad1fd8e7c3990f7cdf792113f38216113f32aa4e716d0d7e33f7640"
+    },
+    "snowshoe-mountain-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.986123,38.4131382,-79.9809638,38.4171806/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-09",
+      "resolutionM": 0.6,
+      "sha256": "d39c60169bc40a3dd2fd54f6c7c8368826047a569c11b657f0577e006b455be2"
+    },
+    "snowshoe-mountain-4": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.998269,38.4095031,-79.9931101,38.4135456/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-09",
+      "resolutionM": 0.6,
+      "sha256": "25e92e27915a4d96dec09a59f90d669aec8578bf6f0a3d307e45e77e4c8dfe69"
+    },
+    "snowshoe-mountain-5": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2022-10-09",
+      "resolutionM": 0.6,
+      "sha256": "f8e954fd827af8a580e5272e2cf0581017dd9d682cf384a7f1e7952b16f5d2e6"
+    },
+    "waterville-valley-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.5311482,43.9629212,-71.5255318,43.9669636/900x900.jpg?collection=naip&item=nh_m_4307104_ne_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "36db07fae5fb036308f9fe105c631bc06f432e32ffa83356b336d6ccab3ebe61"
+    },
+    "waterville-valley-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.5519277,43.9573889,-71.5463119,43.9614313/900x900.jpg?collection=naip&item=nh_m_4307104_ne_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "35f450b3ff574b61a1ef5653b6684ab1f62506711b37382e73327c5958156313"
+    },
+    "burke-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.9190301,44.5856198,-71.9133539,44.5896622/900x900.jpg?collection=naip&item=vt_m_4407125_ne_19_030_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.3,
+      "sha256": "1cd9fc402097ab5f3c5f93844b4799b1319ecb88c5523440b2ea1e16ec27c572"
+    },
+    "burke-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.9045934,44.5822048,-71.8989176,44.5862472/900x900.jpg?collection=naip&item=vt_m_4407125_ne_19_030_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.3,
+      "sha256": "e977fb1d18a77a8a6ae77f04113a2f2a33d92f8fb107cf423ef05435d55e4472"
+    },
+    "big-powderhorn-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.09907,46.507041,-90.0931965,46.5110835/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-04",
+      "resolutionM": 0.6,
+      "sha256": "59fb1d2e438d693b4e5b9d75d987e42688d5259a487615c5601d9ba07622ce91"
+    },
+    "big-powderhorn-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0855915,46.5057586,-90.0797181,46.509801/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-04",
+      "resolutionM": 0.6,
+      "sha256": "de4a27f1b95a9cce755586e5b37aa0053b42be57c6eb39afb20e3967fddeae69"
+    },
+    "ragged-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.8449812,43.4828088,-71.8394098,43.4868512/900x900.jpg?collection=naip&item=nh_m_4307134_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "b1d6f744390b30907fb33b7eb5fa6b7fae7354c6f8d960615b204c0e177cce57"
+    },
+    "snowy-range-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1867069,41.3396125,-106.1813227,41.343655/900x900.jpg?collection=naip&item=wy_m_4110647_ne_13_060_20240827&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-27",
+      "resolutionM": 0.6,
+      "sha256": "bffc322c915a9549a72a986314de929fd87295c5c322135ed0e83705dea79346"
+    },
+    "nub-s-nob-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9076482,45.4693608,-84.9018838,45.4734032/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "c7ccd179292a879f07e4571d593489628afbb871604e0ff224725138fcc80cc0"
+    },
+    "nub-s-nob-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9051088,45.457409,-84.8993456,45.4614514/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "5bdf114c845b326e6f564f3c4589b4649e610b2381583851cecd145e1012c592"
+    },
+    "snow-summit-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.8910365,34.2342736,-116.8861468,34.2383161/900x900.jpg?collection=naip&item=ca_m_3411649_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "8b07e0ce46ccc613bf026adbb781e7c13a2951095fab931fbf731ddf0198658f"
+    },
+    "snow-valley-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "84131e92935ddd223c35642385f592b6650799242501643000776fd02738c21b"
+    },
+    "mount-sunapee-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.0822983,43.329385,-72.076741,43.3334275/900x900.jpg?collection=naip&item=nh_m_4307248_nw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "85375d4f8e3ecde4c21437c9b372d6dfd07f3db1abf7c57bbcec6af47cc311cd"
+    },
+    "mount-sunapee-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.0772341,43.311985,-72.0716783,43.3160274/900x900.jpg?collection=naip&item=nh_m_4307248_nw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "9f18d5ff1d4038e8518768593c259926eb9771ee6ec1e2fc7cb32b9100ebb145"
+    },
+    "gunstock-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.3685768,43.539857,-71.363,43.5438995/900x900.jpg?collection=naip&item=nh_m_4307130_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "6dcafb32950f752a12922f7c115be71f947709a630036546138b803467200bdc"
+    },
+    "gunstock-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.3814334,43.5244249,-71.375858,43.5284673/900x900.jpg?collection=naip&item=nh_m_4307129_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "77b427f108ea80ea63bd7ffb81413b4a26718b206b0cb918bd14983408aa4018"
+    },
+    "wildcat-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.2423037,44.2622926,-71.2366589,44.2663351/900x900.jpg?collection=naip&item=nh_m_4407147_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "f5bd180f3d19b0b29578e68ff644a4b93c68f355908346bcca8dc1bfcb6e91de"
+    },
+    "cherry-peak-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7599765,41.9244772,-111.7545432,41.9285197/900x900.jpg?collection=naip&item=ut_m_4111102_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-06-24",
+      "resolutionM": 0.6,
+      "sha256": "5dc44d2c735b914a4a9c5f855cdf7009137fe3eb2818e25d6064af7f39b2e258"
+    },
+    "greek-peak-mountain-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-76.1474168,42.5064068,-76.1419332,42.5104492/900x900.jpg?collection=naip&item=ny_m_4207631_se_18_060_20241018&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-18",
+      "resolutionM": 0.6,
+      "sha256": "d03e3a5b22ce47e2a6713286104d20fb5cc8941eb232eb9f3586184c91461cf2"
+    },
+    "greek-peak-mountain-resort-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-76.1501483,42.5106923,-76.1446642,42.5147347/900x900.jpg?collection=naip&item=ny_m_4207631_se_18_060_20241018&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-18",
+      "resolutionM": 0.6,
+      "sha256": "231ebb1b69b383e3c78c8ec74f569de09f598d0534c9d076fc1993de5367a546"
+    },
+    "greek-peak-mountain-resort-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-76.1541847,42.50755,-76.1487009,42.5115924/900x900.jpg?collection=naip&item=ny_m_4207631_se_18_060_20241018&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-18",
+      "resolutionM": 0.6,
+      "sha256": "09ee929e689111465f330e58ca883b60cbf3f9ace7ed488088a56b25127b7cf6"
+    },
+    "sipapu-ski-summer-resort-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.5507043,36.1521711,-105.5456977,36.1562135/900x900.jpg?collection=naip&item=nm_m_3610552_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "0e5d8391b79744453593bb8c68e5cda313b65c1533cd6474ea70b4d1ea3827d9"
+    },
+    "magic-mountain-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7753818,43.1997048,-72.7698362,43.2037472/900x900.jpg?collection=naip&item=vt_m_4307250_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "6f121bc3b47c90630f7a3e6bba48bc675673e61114f78d70e3c8a130efc1cd08"
+    },
+    "bousquet-mountain-0-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.2797959,42.4171118,-73.2743201,42.4211542/900x900.jpg?collection=naip&item=me_m_4207338_se_18_060_20250803&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-03",
+      "resolutionM": 0.6,
+      "sha256": "08edc1a244d8a03948af5bb3f50f795cdd9cdb76073c56a1ccdbd13db8b2f10c"
+    },
+    "granite-peak-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6858251,44.9270697,-89.6801154,44.9311121/900x900.jpg?collection=naip&item=wi_m_4408903_se_16_060_20240929&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-29",
+      "resolutionM": 0.6,
+      "sha256": "461b85873333348c6dfcbb5f7988ed0de7addd7819663476a4d55884f3c5ad63"
+    },
+    "middlebury-snowbowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9604609,43.9371358,-72.9548471,43.9411782/900x900.jpg?collection=naip&item=vt_m_4307201_nw_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "10c6fccb486b0aee32217c936dad6d6862c1f04e393522c7fc4347712f339c35"
+    },
+    "bear-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.8632463,34.2256624,-116.8583571,34.2297048/900x900.jpg?collection=naip&item=ca_m_3411650_nw_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "6eb46c2df818cff972a1bbb233c36a36e528ae8138ab733e21fec7e9e462e1d6"
+    },
+    "bear-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.8572136,34.2176902,-116.8523248,34.2217326/900x900.jpg?collection=naip&item=ca_m_3411650_nw_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-16",
+      "resolutionM": 0.6,
+      "sha256": "a018403dbbdf27f4dde2d31dbff65f46d98ddc1e73b30d9d5f75fb5e8463728e"
+    },
+    "buffalo-ski-club-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.6934376,42.680037,-78.6879386,42.6840794/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-05-31",
+      "resolutionM": 0.6,
+      "sha256": "9fde176226cd33577ca3888c925056860c5826f7c9ac70f5a6f91654649199bb"
+    },
+    "buffalo-ski-club-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021399,42.6709391,-78.6966417,42.6749815/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-05-31",
+      "resolutionM": 0.6,
+      "sha256": "7fd56635fab9426d55f5b2c31bbd853197212c2806abe948431f5a83dba3587e"
+    },
+    "buffalo-ski-club-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021418,42.6751136,-78.6966432,42.679156/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-05-31",
+      "resolutionM": 0.6,
+      "sha256": "a53422d98a59b9d39034314acc54e8fdb5e039bf3784e07cb1ef2e9a61bfe49c"
+    },
+    "spirit-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2195733,46.7158716,-92.2136771,46.719914/900x900.jpg?collection=naip&item=mn_m_4609223_nw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-27",
+      "resolutionM": 0.6,
+      "sha256": "54d18ba3e635400bdb9d6226a78ec41f8d40c7c75243cd8f21ff1f77f150792a"
+    },
+    "spirit-mountain-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2087334,46.7135177,-92.2028374,46.7175601/900x900.jpg?collection=naip&item=mn_m_4609223_nw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-27",
+      "resolutionM": 0.6,
+      "sha256": "ff48620457953ba421fd46c93740b1dbf4a84a21d409615c72121ee779c6af1c"
+    },
+    "magic-mountain-idaho-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.2880055,42.1864472,-114.2825498,42.1904896/900x900.jpg?collection=naip&item=id_m_4211454_ne_11_030_20250619&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-19",
+      "resolutionM": 0.3,
+      "sha256": "1e1f71185ae6953a6008b8ab39ad27216c1d382eaf32618c8a6f3f2b78d63ee2"
+    },
+    "pats-peak-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.798963,43.1604468,-71.793421,43.1644892/900x900.jpg?collection=naip&item=nh_m_4307150_se_19_060_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.6,
+      "sha256": "ef98419003c2ef4c886510c32d2984c3a2d6cf6d07a13e1ece2dbff6fb5f4288"
+    },
+    "mont-ripley-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.5630638,47.1259388,-88.5571222,47.1299812/900x900.jpg?collection=naip&item=mi_m_4708852_se_16_060_20240726&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-26",
+      "resolutionM": 0.6,
+      "sha256": "5e614a7db031a5e6145cf01682d98c6c97d61a883a2bd33bed4039af9b73e8d4"
+    },
+    "camden-snow-bowl-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-06",
+      "resolutionM": 0.3,
+      "sha256": "aebfbe9cee66645b311876d302ce65c1c5ac3d4695742f8aa46b4798088fa192"
+    },
+    "dartmouth-skiway-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.1024518,43.7857948,-72.0968522,43.7898372/900x900.jpg?collection=naip&item=nh_m_4307216_sw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-20",
+      "resolutionM": 0.6,
+      "sha256": "f23fefa1e58b9084c1b2b3390049bc900cd46e0bf52dc6dfd5a71fb4e546dbc7"
+    },
+    "saskadena-six-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5463033,43.6631217,-72.5407151,43.6671641/900x900.jpg?collection=naip&item=vt_m_4307220_se_18_030_20250812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-12",
+      "resolutionM": 0.3,
+      "sha256": "a7dcfd42dc6c5197599ab1af5e50715e6154c1d8cce0a65fc2a1eb6277225ecb"
+    },
+    "big-rock-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-67.8321751,46.520266,-67.8263001,46.5243085/900x900.jpg?collection=naip&item=me_m_4606726_sw_19_030_20231106_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-11-06",
+      "resolutionM": 0.3,
+      "sha256": "a60f4fc833629920af68a8e7ccd91f10b4185a7f5ef798ea49c34d6981ac2293"
+    },
+    "powder-ridge-connecticut-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7391588,41.4996588,-72.7337612,41.5037012/900x900.jpg?collection=naip&item=ct_m_4107227_sw_18_060_20250802&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-02",
+      "resolutionM": 0.6,
+      "sha256": "d1074c612ce55bfc70828bc7b026d52741a50351b964f4f9992be6bb1c17f1ef"
+    },
+    "trollhaugen-ski-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.6204167,45.3489364,-92.6146645,45.3529789/900x900.jpg?collection=naip&item=wi_m_4509244_nw_15_060_20240831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-31",
+      "resolutionM": 0.6,
+      "sha256": "0e702df331f4d70587394cd183988e56756978632fe9edc74eca0b5a469533a6"
+    },
+    "mount-kato-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.0360621,44.1310988,-94.0304299,44.1351412/900x900.jpg?collection=naip&item=mn_m_4409456_se_15_060_20250701&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-07-01",
+      "resolutionM": 0.6,
+      "sha256": "3f2b68fee70e91b17b8962d3d6cd58e8f03fd44937cdddea335c81875a7264f5"
+    },
+    "frost-fire-park-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0717624,48.9099688,-98.0656116,48.9140112/900x900.jpg?collection=naip&item=nd_m_4809808_sw_14_060_20230917_20231116&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-17",
+      "resolutionM": 0.6,
+      "sha256": "7d360ecf91ba08bef4bcc04c139b3ae5f3bb8ce9e576f5f53950afa0079ec161"
+    },
+    "brandywine-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5555361,41.2834991,-81.5501565,41.2875415/900x900.jpg?collection=naip&item=oh_m_4108144_se_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-02",
+      "resolutionM": 0.6,
+      "sha256": "4e686f1239e2fcda15a9f0343d5aa172cd85c398b109d449d270759aef19cdaa"
+    },
+    "cuchara-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1262776,37.3477568,-105.1211924,37.3517992/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-09",
+      "resolutionM": 0.3,
+      "sha256": "de681ba320d10f8a1527547f166a661839327a7debb123509ee2476e16a410db"
+    },
+    "detroit-mountain-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.7862193,46.8110698,-95.7803127,46.8151122/900x900.jpg?collection=naip&item=mn_m_4609510_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-26",
+      "resolutionM": 0.6,
+      "sha256": "7a3326ea856a310ee5181f0b1eb2d30b73f5013a72ea0e1b5dd8a17f068c9b66"
+    },
+    "mt-holiday-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-85.5172817,44.7414868,-85.5115903,44.7455292/900x900.jpg?collection=naip&item=mi_m_4408520_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-17",
+      "resolutionM": 0.6,
+      "sha256": "365134a8532d5bc5261bfc9db4f36dce9ce6df5f716cd2675b4236a237780362"
+    },
+    "boston-mills-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.566936,41.2628128,-81.561558,41.2668552/900x900.jpg?collection=naip&item=oh_m_4108144_sw_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-06-02",
+      "resolutionM": 0.6,
+      "sha256": "75a42806c85c5088b521291ea0979c020e7f1e07f2d247317eb4cc1fff6e2382"
+    },
+    "paul-bunyan-ski-hill-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.5271774,45.3235918,-88.5214278,45.3276342/900x900.jpg?collection=naip&item=wi_m_4508844_ne_16_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-12",
+      "resolutionM": 0.6,
+      "sha256": "95e8a229d5ea2e821476d3e10d2cd8e3fb198ecc8bf5e7f9af8e4f6795b64b89"
+    },
+    "hyland-hills-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-93.3665167,44.8416498,-93.3608153,44.8456922/900x900.jpg?collection=naip&item=mn_m_4409314_nw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-16",
+      "resolutionM": 0.6,
+      "sha256": "f508a9d533825d6038aea7f49151d2a73e3ba7ec2fc62fec56662208d7d3dedf"
+    },
+    "bear-basin-nordic-center-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1558002,44.9327199,-116.1500899,44.9367623/900x900.jpg?collection=naip&item=id_m_4411607_se_11_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-20",
+      "resolutionM": 0.3,
+      "sha256": "d64f8d1ccf768645d097f15bfbc94f4bc46479755e48aeb5a1345c91a8979e46"
+    },
+    "bear-valley-adventure-company-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0448713,38.4600788,-120.0397087,38.4641212/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "6963b2d5dad02a1303202f101a8bc9e0a5ec543fb981a1bf048be07bf1340ac2"
+    },
+    "bear-valley-adventure-company-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0416552,38.4570278,-120.0364928,38.4610702/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "397fa355a38640b52d2bf3c3e4547038e915cac7b5a2d52a148964958840342a"
+    },
+    "bear-valley-adventure-company-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0405357,38.4423802,-120.0353743,38.4464226/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "f96de49f5122a54e1aefff28b77b2f9d76ba829861ec3c6db8543f886ef97ebc"
+    },
+    "bear-valley-adventure-company-3": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0559688,38.4484507,-120.050807,38.4524931/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "72c19573e26d122a551e7a6c094dd7d6194f1ec2b8e9af7133bcb577bd7a68a0"
+    },
+    "bethel-village-trails-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7932586,44.4006086,-70.7876004,44.404651/900x900.jpg?collection=naip&item=me_m_4407034_se_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-27",
+      "resolutionM": 0.3,
+      "sha256": "00104d3cba86adf20d4ee159191b17f693b913b324f7feea140a4f8885355a51"
+    },
+    "big-moose-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.704909,45.5047008,-69.699141,45.5087432/900x900.jpg?collection=naip&item=me_m_4506927_sw_19_060_20211006&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2021-10-06",
+      "resolutionM": 0.6,
+      "sha256": "69748b210004a923bbef3fd887a2b334a948fc2a72549d2f9041b34be8ff0319"
+    },
+    "carters-xc-ski-center-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7890202,44.4643308,-70.7833558,44.4683732/900x900.jpg?collection=naip&item=me_m_4407034_ne_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-27",
+      "resolutionM": 0.3,
+      "sha256": "b4ce80914ce1205ae72b5805a5d76bf0012438b894e0d073e8eee41738df7fe6"
+    },
+    "catamount-outdoor-family-center-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.05178,44.4460971,-73.0461174,44.4501396/900x900.jpg?collection=naip&item=vt_m_4407340_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-11",
+      "resolutionM": 0.3,
+      "sha256": "b309f7199ab403a6c878dd99bb4c05ca7981fb420872a5dbc9fb6b95331c7fc6"
+    },
+    "crosscut-mountain-sports-center-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8869889,45.8259827,-110.8811877,45.8300251/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-31",
+      "resolutionM": 0.3,
+      "sha256": "5ffe6771daff6e159173cce6c4bcbf34caf0627cf5582393df3c51939cf6b941"
+    },
+    "crystal-ridge-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0181021,42.9181168,-88.0125819,42.9221592/900x900.jpg?collection=naip&item=wi_m_4208808_se_16_060_20241002&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-02",
+      "resolutionM": 0.6,
+      "sha256": "256e9daebf0e952b07728394158a9d7e837db56dab04ecb670af3a6680cba252"
+    },
+    "devils-thumb-ranch-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7864181,39.9652529,-105.7811437,39.9692953/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "41c0b593f47525443eac37a087eb609438a6244de95447023eb6822a3a4c3b89"
+    },
+    "devils-thumb-ranch-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7787032,39.9661399,-105.7734286,39.9701823/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "3d1d6ce05f89136bcca32bf7a79cc30b2fe0ce8f5b33762e9f521ba96cd11a45"
+    },
+    "devils-thumb-ranch-2": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7796389,39.9690586,-105.7743641,39.973101/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-21",
+      "resolutionM": 0.3,
+      "sha256": "00d61f8aa14141d63bda66be71f237eabd3f14959b487c8320d82511cc2002a9"
+    },
+    "dutch-hill-recreation-area-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.0088729,42.8168606,-73.0033619,42.820903/900x900.jpg?collection=naip&item=vt_m_4207316_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-10",
+      "resolutionM": 0.3,
+      "sha256": "8f680bcb6f8eb7f7cd7dec88c35da96b07f493222b1afffad50d4f378372582a"
+    },
+    "enchanted-forest-xc-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.3504449,36.6981268,-105.3454031,36.7021692/900x900.jpg?collection=naip&item=nm_m_3610522_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-04",
+      "resolutionM": 0.3,
+      "sha256": "bfc03b2e0b0a2afdee6fa51d8b85eec8ae3216fb5b451022de749c8e00b9fc59"
+    },
+    "garnet-hill-xc-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.1090735,43.7092177,-74.1034811,43.7132601/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-04",
+      "resolutionM": 0.6,
+      "sha256": "b6d0d6c21a7b2ff20aa3f22edf6f044de56b0ec6300aa68c69d42a3fe0098ec8"
+    },
+    "garnet-hill-xc-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.0809424,43.7223648,-74.0753486,43.7264072/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-10-04",
+      "resolutionM": 0.6,
+      "sha256": "ea721f253560b02076c559a71f91f4b013ae9e3f647da58474648726b0fe745b"
+    },
+    "high-point-xc-ski-center-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6704542,41.3181028,-74.6650718,41.3221452/900x900.jpg?collection=naip&item=nj_m_4107443_ne_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-09",
+      "resolutionM": 0.6,
+      "sha256": "8a01d272584a3c3cc8febaf90d517f653ca3c2f33c88d1dd43a4e47fb2b13266"
+    },
+    "high-point-xc-ski-center-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6741638,41.3035868,-74.6687826,41.3076292/900x900.jpg?collection=naip&item=nj_m_4107443_se_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-08-09",
+      "resolutionM": 0.6,
+      "sha256": "02624a22eb8a87c3115538ce4dc22610360191124a5234655c53144caa7ecc5c"
+    },
+    "plain-valley-ski-trails-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6611789,47.7561028,-120.6551658,47.7601452/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "43e7bb715c6927e7e1e6c995bc7d68cc9eadee2ca5f2140b02731861091b91a3"
+    },
+    "plain-valley-ski-trails-1": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6557597,47.7651251,-120.6497455,47.7691675/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-08-02",
+      "resolutionM": 0.6,
+      "sha256": "e409864db54a817f8d2cdc2643ebf7aebac6252a3d9588f62552925b12a617e6"
+    },
+    "quarry-road-trails-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.6608558,44.5806397,-69.6551802,44.5846821/900x900.jpg?collection=naip&item=me_m_4406927_ne_19_030_20231113_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-11-13",
+      "resolutionM": 0.3,
+      "sha256": "cfaf0d2fda2c54a45f8f6325829f7242076b18aa4d2293e21935599cf045a05f"
+    },
+    "snowriver-mountain-resort-jackson-creek-summit-0": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.9739569,46.498302,-89.9680843,46.5023444/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-04",
+      "resolutionM": 0.6,
+      "sha256": "9525334f983ea8c0b014746f44d3e4ddcf0e7acb55ddeacfda78be7e9ff107b6"
+    },
+    "donner-ski-ranch-basecheck": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3333326,39.3160988,-120.3281074,39.3201412/900x900.jpg?collection=naip&item=ca_m_3912046_nw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-30",
+      "resolutionM": 0.6,
+      "sha256": "b7eb773607bd12a75d8210a2eab1592b68625b403faf217540b2d1cd51574559"
+    }
+  }
+}

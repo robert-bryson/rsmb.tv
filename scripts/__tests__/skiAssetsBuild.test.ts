@@ -65,6 +65,29 @@ describe('ski-status release asset packaging', () => {
         expect(files.map(file => [file.fileName, Buffer.from(file.source).toString()])).toEqual([[outputName, bytes]]);
     });
 
+    it('limits concurrent mirror requests while packaging the complete index', async () => {
+        const icon = skiRuntimeFiles.get(publicFile)!;
+        const extra = Array.from({ length: 36 }, (_, i) => publicFile.replace('ikon.png', `icon-${i}.png`));
+        let active = 0;
+        let peak = 0;
+        for (const file of extra) skiRuntimeFiles.set(file, icon);
+        try {
+            vi.stubGlobal('fetch', vi.fn(async () => {
+                peak = Math.max(peak, ++active);
+                await new Promise(resolve => setTimeout(resolve, 15));
+                active--;
+                return new Response(bytes);
+            }));
+            const files = await buildAssets('https://example.test/ski/');
+            expect(peak).toBeLessThanOrEqual(16);
+            expect(files.map(file => file.fileName).sort()).toEqual(
+                [...skiRuntimeFiles.keys()].map(file => skiAssetUrl(file).slice(1)).sort(),
+            );
+        } finally {
+            for (const file of extra) skiRuntimeFiles.delete(file);
+        }
+    });
+
     it('cancels an oversized mirror response before it finishes', async () => {
         const cancel = vi.fn();
         let chunks = 0;

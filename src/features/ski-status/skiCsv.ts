@@ -1,6 +1,5 @@
-import { conditionColumns, formatSkiStat, plannedOpening, visibleSkiColumns, type ColumnKey, type SkiUnits } from './browse';
-import { locationAttribution, locationLicense, type SkiArea } from './catalog';
-import { areaForecast, type Conditions } from './conditions';
+import { browseForecast, columnLabel, conditionColumns, type BrowseConditions, formatSkiStat, plannedOpening, visibleSkiColumns, type ColumnKey, type SkiUnits } from './browse';
+import { locationAttribution, locationLicense, skiingSuspension, type SkiArea } from './catalog';
 
 const identityFields = new Set<ColumnKey>(['name', 'region', 'skiing']);
 const liveFields = new Set<ColumnKey>([...conditionColumns.map(({ key }) => key), 'opensOn']);
@@ -10,7 +9,9 @@ function csvCell(value = '') {
     return `"${safe.replaceAll('"', '""')}"`;
 }
 
-function exportSource(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
+function exportSource(area: SkiArea, key: ColumnKey, conditions?: BrowseConditions) {
+    // Seasonal notices replace these display values and carry no export permission.
+    if ((key === 'skiing' || key === 'nightSkiing') && skiingSuspension(area)) return;
     if (identityFields.has(key)) return { url: area.website };
     if (key.startsWith('mapped')) {
         const mapped = area.location.mappedTerrain;
@@ -18,16 +19,18 @@ function exportSource(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
     }
     if (liveFields.has(key)) {
         const source = key === 'opensOn' ? plannedOpening(area, conditions)?.source
-            : key.startsWith('forecast') ? areaForecast(conditions, area.id)?.source : conditions?.reports.get(area.id)?.source;
+            : key.startsWith('forecast') ? browseForecast(area, conditions)?.forecast.source : conditions?.reports.get(area.id)?.source;
         return source?.exportable ? source : undefined;
     }
     const source = area.statSources?.find(citation => citation.fields.some(field => field === key) && citation.exportLicense);
     if (source) return { url: source.source, license: source.exportLicense };
 }
 
-export function skiAreaCsv(areas: readonly SkiArea[], preferences: readonly ColumnKey[], units: SkiUnits, conditions?: Conditions) {
+export function skiAreaCsv(areas: readonly SkiArea[], preferences: readonly ColumnKey[], units: SkiUnits, conditions?: BrowseConditions) {
     const columns = visibleSkiColumns(preferences).filter(({ key }) => identityFields.has(key) || areas.some(area => exportSource(area, key, conditions)));
-    const header = [...columns.map(({ label }) => label), 'Report time', 'Snow measurement date', 'Forecast issued', 'Forecast from', 'Forecast through',
+    const forecastPeriod = conditions?.tripDate ? ['Forecast date', 'Forecast hours'] : ['Forecast from', 'Forecast through'];
+    const header = [...columns.map(({ key, label }) => columnLabel(key, label, conditions?.tripDate)),
+        'Report time', 'Snow measurement date', 'Forecast issued', ...forecastPeriod,
         'Forecast location', 'Sources', 'Data licenses', 'Attribution'];
     const rows = areas.map(area => {
         const sources = new Set<string>();
@@ -52,11 +55,13 @@ export function skiAreaCsv(areas: readonly SkiArea[], preferences: readonly Colu
             return value;
         });
         const report = exportedReport ? conditions?.reports.get(area.id) : undefined;
-        const forecast = exportedForecast ? areaForecast(conditions, area.id) : undefined;
+        const data = exportedForecast ? browseForecast(area, conditions) : undefined;
+        const forecast = data?.forecast;
+        const period = data?.day ? [data.day.date, String(data.day.hours)] : [forecast?.startsAt, forecast?.endsAt];
         if (exportedTerrain) {
             for (const [name, url] of Object.entries(locationAttribution)) credits.add(`${name} (${url})`);
         }
-        return [...values, report?.reportedAt ?? report?.reportedOn, report?.snowReportedOn, forecast?.issuedAt, forecast?.startsAt, forecast?.endsAt,
+        return [...values, report?.reportedAt ?? report?.reportedOn, report?.snowReportedOn, forecast?.issuedAt, ...period,
             forecast?.location, [...sources].join(' | '), [...licenses].join(' | '), [...credits].join(' | ')];
     });
     return [header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';

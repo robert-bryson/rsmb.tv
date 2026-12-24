@@ -1,0 +1,4 @@
+group,areas,checked,confirmed,corrected,deferred,parking,cumulative,unchecked,catalogConfirmed,catalogCorrected,catalogOpen
+1,2,2,0,0,2,1,2,4,221,38,6
+2,2,2,0,0,2,1,4,2,221,38,6
+3,2,2,0,1,1,1,6,0,221,39,5

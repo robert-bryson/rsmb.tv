@@ -1,0 +1,242 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "crystal-mountain-0-p1": "https://www.crystalmountainresort.com/-/media/crystal/images/2526-images/trail-maps/crystal_winter_2627_trail_map_heinz_and_updated_kiehls.jpg?rev=d30db3a5f7a64502995871036e1e72e5",
+    "crystal-mountain-2-p1": "https://www.crystalmountainresort.com/-/media/crystal/images/2021-maps/2021-snowshoe-map-r3.pdf?rev=4e2c321e73f944529e383e64a9bf1b5f"
+  },
+  "sourceLabels": {
+    "crystal-mountain-0-p1": "2026/27 map · p. 1",
+    "crystal-mountain-2-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Midway Yurt",
+      "kind": "Dining",
+      "osm": "node/12720348188",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4882163,
+        46.9288334
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.4882163,46.9288334&level=18",
+        "observation": "The alternate view shows the round roof on a square pad at the base of Rainier Express. Both summer surveys show the clearing.",
+        "support": "https://www.crystalmountainresort.com/things-to-do/event-calendar/25over-the-top-rail-jam"
+      }
+    },
+    {
+      "name": "Snorting Elk Cellar",
+      "kind": "Dining",
+      "osm": "node/1889339106",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4758255,
+        46.9366624
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The hotel identifies the cellar beneath Alpine Inn. The venue listing also falls inside this wing.",
+        "source": "https://www.crystalhotels.com/dining",
+        "previous": [
+          -121.475786,
+          46.9368241
+        ]
+      }
+    },
+    {
+      "name": "Summit House",
+      "kind": "Dining",
+      "osm": "way/178491542",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.5003315,
+        46.9350997
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5032916,46.9330785,-121.4973714,46.9371209/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
+    },
+    {
+      "name": "Campbell Basin Lodge",
+      "kind": "Lodges",
+      "osm": "way/147068145",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.5017411,
+        46.9248848
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5047006,46.9228636,-121.4987816,46.926906/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
+    },
+    {
+      "name": "Mountain Commons Lodge",
+      "kind": "Lodges",
+      "osm": "way/1491977272",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.474361,
+        46.935285
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named outline matches the new base lodge. The resort dates its opening to 2024 and older imagery shows construction.",
+        "source": "https://www.crystalmountainresort.com/discover-crystal/about-crystal"
+      }
+    },
+    {
+      "name": "Alpine Inn",
+      "kind": "Lodging",
+      "osm": "way/87090418",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4758591,
+        46.9366615
+      ],
+      "precision": "building",
+      "food": [
+        "Alpine Inn Restaurant"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
+    },
+    {
+      "name": "Quicksilver Lodge",
+      "kind": "Lodging",
+      "osm": "way/87090412",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4723134,
+        46.937351
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4752736,46.9353298,-121.4693532,46.9393722/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-18",
+        "observation": "The July 2021 photo shows the long lodge roof beneath the shadow in the 2023 survey."
+      }
+    },
+    {
+      "name": "Village Inn",
+      "kind": "Lodging",
+      "osm": "way/87090429",
+      "sheet": "crystal-mountain-0-p1",
+      "point": [
+        -121.4725846,
+        46.9381225
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
+    },
+    {
+      "name": "Upper C Lot",
+      "kind": "Parking",
+      "osm": "way/904613938",
+      "sheet": "crystal-mountain-2-p1",
+      "outline": [
+        [
+          -121.4723005,
+          46.9415624
+        ],
+        [
+          -121.4724645,
+          46.9411146
+        ],
+        [
+          -121.4725366,
+          46.9403488
+        ],
+        [
+          -121.4724513,
+          46.9400532
+        ],
+        [
+          -121.4726088,
+          46.9393859
+        ],
+        [
+          -121.4723661,
+          46.9393725
+        ],
+        [
+          -121.4722087,
+          46.9398965
+        ],
+        [
+          -121.4721824,
+          46.9403712
+        ],
+        [
+          -121.4720611,
+          46.9412621
+        ],
+        [
+          -121.4720184,
+          46.9415758
+        ],
+        [
+          -121.4723005,
+          46.9415624
+        ]
+      ],
+      "point": [
+        -121.4723466,
+        46.9404742
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The parking outline follows the narrow cleared strip beside the tree line."
+      }
+    }
+  ]
+}
