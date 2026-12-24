@@ -4,7 +4,7 @@ import type { Plugin } from 'vite';
 
 const reviewedSources = {
     'three-globe': 'c68fef93a3b7052ab75d49c10821bf2eccf4bf265da93021ff45d082d847baa9',
-    'three-render-objects': '9bed4e600fc58248cbbad8212098ca1a0ab50352d403867f6280fda1b27591dc',
+    'three-render-objects': '4bcf39bb39bd0683b475c4a1c78f4a9b818e76460af93590b747154f02a8c49d',
 } as const;
 
 export function specializeGlobeSource(code: string, id: string) {
@@ -18,6 +18,14 @@ export function specializeGlobeSource(code: string, id: string) {
     }
     const output = new MagicString(code);
     if (dependency === 'three-globe') {
+        // Only the optional hex-bin and hex-polygon layers use H3. Flights renders
+        // points and arcs. Fail explicitly if a future layer requires that library.
+        const h3Import = "import { latLngToCell, cellToLatLng, cellToBoundary, polygonToCells } from 'h3-js';";
+        const h3Start = code.indexOf(h3Import);
+        output.overwrite(h3Start, h3Start + h3Import.length,
+            `function unsupportedHexLayer() { throw new Error('The Flights renderer does not support H3 layers'); }
+const latLngToCell = unsupportedHexLayer, cellToLatLng = unsupportedHexLayer,
+    cellToBoundary = unsupportedHexLayer, polygonToCells = unsupportedHexLayer;`);
         const kernelStart = code.indexOf('const computeGeoKde = async ');
         const kernelEnd = code.indexOf('  return kdeVals;\n};', kernelStart);
         output.overwrite(kernelStart, kernelEnd + '  return kdeVals;\n};'.length,

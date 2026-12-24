@@ -54,6 +54,8 @@ it('keeps the WebGL build within budget and maps production errors to the origin
     expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /three\.(webgpu|tsl)\.js$/.test(id))).toEqual([]);
     expect(chunks.flatMap(chunk => Object.keys(chunk.modules)).filter(id => /\/(?:Trackball|Fly)Controls\.js$/.test(id))).toEqual([]);
 
+    expect(Object.keys(flights!.modules).some(id => id.includes('/h3-js/'))).toBe(false);
+
     // globe.gl currently exposes only the WebGL renderer. An upstream change requires adapter review.
     const globeSource = fs.readFileSync('node_modules/globe.gl/dist/globe.gl.mjs', 'utf8');
     expect(globeSource).not.toContain('useWebGPU');

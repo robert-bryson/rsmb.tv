@@ -13,8 +13,11 @@ describe('reviewed WebGL build adapter', () => {
         expect(result.code).not.toContain("from 'three/tsl'");
         expect(result.map.sourcesContent).toEqual([original]);
         expect(result.map.mappings).not.toBe('');
-        if (dependency === 'three-globe') expect(result.code).toContain('coords.map(point => getGeoKDE(point, data, options))');
-        else {
+        if (dependency === 'three-globe') {
+            expect(result.code).toContain('coords.map(point => getGeoKDE(point, data, options))');
+            expect(result.code).not.toContain("from 'h3-js'");
+            expect(result.code).toContain("throw new Error('The Flights renderer does not support H3 layers')");
+        } else {
             expect(result.code).toContain('new (three.WebGLRenderer)');
             expect(result.code).toContain('new OrbitControls(state.camera, state.renderer.domElement)');
             expect(result.code).not.toContain('TrackballControls');
