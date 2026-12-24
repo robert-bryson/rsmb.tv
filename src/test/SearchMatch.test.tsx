@@ -214,6 +214,9 @@ describe('search match landing', () => {
         }
         unmount();
         expect(cancel).toHaveBeenCalledWith(start.mock.results[deadline].value);
+        // jsdom schedules focus repair for the frame after removing the focused main.
+        act(() => vi.advanceTimersByTime(17));
+        expect(vi.getTimerCount()).toBe(0);
         resize();
         expect(frames.size).toBe(0);
         expect(scroll).not.toHaveBeenCalled();

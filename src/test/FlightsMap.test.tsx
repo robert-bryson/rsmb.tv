@@ -610,6 +610,14 @@ describe('route previews after filtering', () => {
 });
 
 describe('renderer layers and selection', () => {
+    it('draws points and arcs without requiring the optional H3 layers', () => {
+        renderMap();
+        expect(renderedPoints().length).toBeGreaterThan(0);
+        expect(renderedArcs().length).toBeGreaterThan(0);
+        expect(renderer.props.hexBinPointsData).toBeUndefined();
+        expect(renderer.props.hexPolygonsData).toBeUndefined();
+    });
+
     it('keeps geometry, point materials, and airport labels stable when animation is toggled', () => {
         renderMap();
         const before = { ...renderer.props };
