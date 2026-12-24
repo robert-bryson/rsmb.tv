@@ -38,7 +38,7 @@ jobs:
       - run: npm install --global "$(node -p "require('./package.json').packageManager")"
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh chromium
-        timeout-minutes: 10
+        timeout-minutes: 7
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_RELEASE_ROLE_ARN }}
@@ -119,7 +119,7 @@ jobs:
 
       - name: Install Playwright browsers
         run: bash scripts/install-ci-browsers.sh chromium webkit
-        timeout-minutes: 10
+        timeout-minutes: 7
 
       - name: Hosted release validator integration
         run: npm run test:release-validation

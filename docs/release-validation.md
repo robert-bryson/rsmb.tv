@@ -32,7 +32,10 @@ Chromium can omit HTTP Strict Transport Security (HSTS) when it reuses a cached 
 The test for repeated worker loads uses a fixture server with direct HTTP requests. [Playwright route reference](https://playwright.dev/docs/api/class-browsercontext#browser-context-route)
 
 CI installs browser dependencies through `scripts/install-ci-browsers.sh`.
-GitHub's Ubuntu runners use the primary Ubuntu archive. The installation checks package signatures and has a ten-minute limit.
+GitHub's Ubuntu runners use the primary Ubuntu archive and verify package signatures.
+Each install attempt has three minutes, including the system package downloads.
+If setup fails or times out, the same runner waits ten seconds and retries once.
+The whole step has a seven-minute limit. Browser tests run separately.
 
 ## Release proof
 
