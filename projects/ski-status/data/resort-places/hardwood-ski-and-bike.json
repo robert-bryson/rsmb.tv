@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hardwood-ski-and-bike-0-p1": "https://hardwoodskiandbike.ca/wp-content/uploads/2023/12/Dec-23-map-update.png"
+  },
+  "sourceLabels": {
+    "hardwood-ski-and-bike-0-p1": "2023 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Hardwood Ski and Bike main chalet",
+      "kind": "Lodges",
+      "osm": "way/195234526",
+      "sheet": "hardwood-ski-and-bike-0-p1",
+      "point": [
+        -79.591836,
+        44.51781
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Ontario Imagery",
+        "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-8860269.913,5545780.039,-8859975.396,5546074.556&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image"
+      }
+    }
+  ]
+}

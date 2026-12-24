@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SkiAreaDetails } from '../features/ski-status/SkiAreaDetails';
@@ -10,7 +11,8 @@ import { SkiShareButton } from '../features/ski-status/SkiShareButton';
 import { defaultSkiColumns } from '../features/ski-status/browse';
 import { skiAreas } from '../features/ski-status/catalog';
 import type { BaseForecast, ResortReport } from '../features/ski-status/conditions';
-import { skiResortIcon, skiSnowHistory } from '../features/ski-status/resortDetailsData';
+import { skiResortIcon } from '../features/ski-status/resortDetailsData';
+import { skiSnowHistory } from '../features/ski-status/snowHistory';
 
 const listDefaults = {
     conditions: { reports: new Map(), forecasts: new Map(), now: 0 }, statuses: new Map(),
@@ -55,6 +57,29 @@ it('prevents stale area searches during a move and keeps an empty settled view a
 });
 
 describe('ski-status results and comparison', () => {
+    it('links only the matching resort and keeps hover separate from selection and touch', () => {
+        const areas = skiAreas.filter(area => area.name === 'Crystal Mountain');
+        const michigan = areas.find(area => area.region === 'MI')!;
+        const washington = areas.find(area => area.region === 'WA')!;
+        const onHover = vi.fn();
+        const onSelect = vi.fn();
+        render(<SkiAreaList {...listDefaults} areas={areas} colors="default" selectedId={michigan.id}
+            highlightedId={washington.id} onHover={onHover} onSelect={onSelect} />);
+        const selected = screen.getByRole('button', { name: 'Crystal Mountain', description: /, MI/ });
+        const highlighted = screen.getByRole('button', { name: 'Crystal Mountain', description: /, WA/ });
+        expect(selected.closest('li')).not.toHaveAttribute('data-highlighted');
+        expect(highlighted.closest('li')).toHaveAttribute('data-highlighted', 'true');
+        expect(selected).toHaveAttribute('aria-pressed', 'true');
+        expect(highlighted).toHaveAttribute('aria-pressed', 'false');
+        fireEvent.pointerEnter(selected, { pointerType: 'touch' });
+        expect(onHover).not.toHaveBeenCalled();
+        fireEvent.pointerEnter(highlighted, { pointerType: 'mouse' });
+        expect(onHover).toHaveBeenCalledWith(washington);
+        fireEvent.pointerLeave(highlighted, { pointerType: 'mouse' });
+        expect(onHover).toHaveBeenLastCalledWith();
+        expect(onSelect).not.toHaveBeenCalled();
+    });
+
     it('identifies same-name resorts and passes the selecting control for focus restoration', () => {
         const areas = skiAreas.filter(area => area.name === 'Crystal Mountain');
         const onSelect = vi.fn();
@@ -141,8 +166,8 @@ describe('ski-status results and comparison', () => {
         const row = within(screen.getByRole('listitem'));
         expect(row.getByText('Lifts open / total')).toBeVisible();
         expect(row.getByText('2 / 6', { exact: true })).toBeVisible();
-        expect(row.queryByText('2 / 6 lifts open')).toBeNull();
-        expect(row.getByText('10 / 120 trails open')).toBeVisible();
+        expect(row.queryByText(/2 \/ 6 lifts open/)).toBeNull();
+        expect(row.getByText('Reported 10 / 120 trails open')).toBeVisible();
     });
 
     it('shows map access labels and logos alongside the resort results', () => {
@@ -185,7 +210,8 @@ describe('ski-status results and comparison', () => {
 });
 
 describe('ski-status share control', () => {
-    const url = 'https://rsmb.tv/projects/ski-status/map?view=results&q=whaleback';
+    const viewUrl = 'https://www.rsmb.tv/projects/ski-status/map?view=results&q=whaleback';
+    const url = 'https://rsmb.tv/ski-status?view=results&q=whaleback';
     const shareButton = () => screen.getByRole('button', { name: 'Share current view' });
     function navigatorApis(share?: ReturnType<typeof vi.fn>, writeText?: ReturnType<typeof vi.fn>) {
         vi.stubGlobal('navigator', Object.defineProperties(Object.create(navigator), {
@@ -199,7 +225,7 @@ describe('ski-status share control', () => {
         vi.useFakeTimers();
         const copy = vi.fn().mockResolvedValue(undefined);
         navigatorApis(undefined, copy);
-        render(<SkiShareButton getUrl={() => url} />);
+        render(<SkiShareButton getUrl={() => viewUrl} />);
         await act(async () => fireEvent.click(shareButton()));
         expect(copy).toHaveBeenCalledExactlyOnceWith(url);
         expect(shareButton()).toHaveAccessibleName('Share current view');
@@ -214,7 +240,7 @@ describe('ski-status share control', () => {
         const native = vi.fn(() => new Promise<void>((_resolve, reject) => { cancel = reject; }));
         const copy = vi.fn();
         navigatorApis(native, copy);
-        render(<SkiShareButton getUrl={() => url} />);
+        render(<SkiShareButton getUrl={() => viewUrl} />);
         await act(async () => { fireEvent.click(shareButton()); fireEvent.click(shareButton()); });
         expect(native).toHaveBeenCalledExactlyOnceWith({ title: 'ski-status', url });
         await act(async () => { cancel(new DOMException('Cancelled', 'AbortError')); });
@@ -228,7 +254,7 @@ describe('ski-status share control', () => {
         const original = Object.getOwnPropertyDescriptor(prototype, 'showModal');
         Object.defineProperty(prototype, 'showModal', { configurable: true, value(this: HTMLDialogElement) { this.open = true; } });
         try {
-            render(<SkiShareButton getUrl={() => url} />);
+            render(<SkiShareButton getUrl={() => viewUrl} />);
             await act(async () => fireEvent.click(shareButton()));
             const link = screen.getByRole<HTMLInputElement>('textbox', { name: 'Copy this link' });
             expect(link).toHaveValue(url);
@@ -255,7 +281,36 @@ describe('ski-status column settings', () => {
     });
 });
 
+async function renderSeason(ui: ReactElement) {
+    const result = render(ui);
+    await screen.findByRole('heading', { name: 'Season and snowfall' });
+    return result;
+}
+
 describe('ski-status area details', () => {
+    it('identifies the selected operator and regional fallback with the source age', () => {
+        const time = '2026-12-16T15:00:00Z';
+        const show = (areaId: string, name: string) => {
+            const area = skiAreas.find(row => row.id === areaId)!;
+            const report: ResortReport = { areaId: area.id, status: 'limited', reportedAt: time, retrievedAt: time,
+                source: { name, url: 'https://example.test/report', exportable: false } };
+            return <SkiAreaDetails area={area} units="metric" onClose={vi.fn()}
+                conditions={{ now: Date.parse(time) + 7200000, forecasts: new Map(), reports: new Map([[area.id, report]]) }} />;
+        };
+        const { rerender } = render(show('banff-sunshine', 'Banff Sunshine'));
+        expect(screen.getByText(/Direct from resort/)).toHaveTextContent('Banff Sunshine report · 2 h old');
+        rerender(show('loveland-ski-area', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report · 2 h old');
+        rerender(show('alta', 'Ski Utah'));
+        expect(screen.getByText(/Association report/)).toHaveTextContent('Ski Utah report');
+        rerender(show('alta', 'OnTheSnow'));
+        expect(screen.getByText(/Regional fallback/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('kicking-horse', 'OnTheSnow'));
+        expect(screen.getByText(/Regional report/)).toHaveTextContent('OnTheSnow report');
+        rerender(show('big-sky-resort', 'Big Sky'));
+        expect(screen.getByText(/Via Report Pal/)).toHaveTextContent('Big Sky report');
+    });
+
     const northernMonths = ['October', 'November', 'December', 'January', 'February', 'March', 'April', 'May'];
 
     function openSnowSources(scope: ReturnType<typeof within> = screen) {
@@ -271,9 +326,9 @@ describe('ski-status area details', () => {
         expect(group.getAllByRole('link')).toHaveLength(1);
     });
 
-    it('shows snowfall, sourced depth, and the typical season together in the selected units', () => {
+    it('shows snowfall, sourced depth, and the typical season together in the selected units', async () => {
         const sunshine = skiAreas.find(area => area.id === 'banff-sunshine')!;
-        render(<SkiAreaDetails area={sunshine} units="metric" onClose={vi.fn()}
+        await renderSeason(<SkiAreaDetails area={sunshine} units="metric" onClose={vi.fn()}
             conditions={{ reports: new Map(), forecasts: new Map(), now: Date.parse('2026-11-20T18:00:00Z') }} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
         expect(season.getByRole('link', { name: '723 cm' })).toHaveAttribute('href', expect.stringContaining('historical-snowfall'));
@@ -290,18 +345,18 @@ describe('ski-status area details', () => {
         expect(november.getByRole('cell', { name: 'Unavailable' })).toBeVisible();
         expect(november.getByRole('cell', { name: 'In season' })).toBeVisible();
         const novemberRadio = season.getByRole('radio', { name: 'November' });
-        expect(novemberRadio).toHaveAccessibleDescription('Average monthly snowfall 137 cm. Survey snow depth Unavailable. In season.');
+        expect(novemberRadio).toHaveAccessibleDescription('Today, November 20. Average monthly snowfall 137 cm. Survey snow depth Unavailable. In season.');
         expect(novemberRadio.closest('label')?.querySelector('.ski-snow-depth-point')).toBeNull();
         expect(novemberRadio.closest('label')?.querySelector('.ski-snow-season-track')).toHaveAttribute('data-typical', 'true');
         const january = within(history.getByRole('row', { name: /January/ }));
         expect(january.getByRole('link', { name: '102 cm' })).toHaveAttribute('href', expect.stringContaining('janmsc.pdf'));
     });
 
-    it('keeps the October–May view when the opening date changes', () => {
+    it('keeps the October–May view when the opening date changes', async () => {
         const aspen = skiAreas.find(area => area.id === 'aspen-highlands')!;
         const conditions = { reports: new Map(), forecasts: new Map(), now: Date.parse('2026-11-21T18:00:00Z') };
         const props = { area: aspen, units: 'metric', onClose: vi.fn() } as const;
-        const { rerender } = render(<SkiAreaDetails {...props} conditions={conditions} />);
+        const { rerender } = await renderSeason(<SkiAreaDetails {...props} conditions={conditions} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
         expect(season.getByText('Dec 12')).toHaveAttribute('datetime', '2026-12-12');
         fireEvent.click(season.getByText('Monthly values', { exact: true }));
@@ -321,9 +376,9 @@ describe('ski-status area details', () => {
         expect(monthlyRows()).toEqual(northernMonths);
     });
 
-    it('uses one zero-based scale for both measures and retains measured zeroes', () => {
+    it('uses one zero-based scale for both measures and retains measured zeroes', async () => {
         const hakuba = skiAreas.find(area => area.id === 'hakuba-happo-one')!;
-        const { container } = render(<SkiAreaDetails area={hakuba} units="metric" onClose={vi.fn()} />);
+        const { container } = await renderSeason(<SkiAreaDetails area={hakuba} units="metric" onClose={vi.fn()} />);
         fireEvent.click(screen.getByText('Monthly values', { exact: true }));
         const history = within(screen.getByRole('table', { name: 'Monthly snow and season (cm)' }));
         const tickLabels = [...container.querySelectorAll('.ski-snow-axis span')].map(tick => Number(tick.textContent));
@@ -336,6 +391,7 @@ describe('ski-status area details', () => {
         expect(parseFloat(januaryColumn!.querySelector<HTMLElement>('.ski-snow-depth-point')!.style.bottom)).toBeCloseTo(82 / tickLabels[0] * 100);
         const october = within(history.getByRole('row', { name: /October/ }));
         expect(october.getAllByRole('cell', { name: '0 cm' })).toHaveLength(2);
+        expect(screen.getByRole('radio', { name: 'October' })).toBeChecked();
         const octoberColumn = screen.getByRole('radio', { name: 'October' }).closest('label');
         expect(octoberColumn?.querySelector('.ski-snow-bar')).toHaveAttribute('data-zero', 'true');
         expect(octoberColumn?.querySelector('.ski-snow-depth-point')).toBeInTheDocument();
@@ -345,9 +401,9 @@ describe('ski-status area details', () => {
         expect(sources.getByText(/Hakuba, Nagano weather station/)).toBeVisible();
     });
 
-    it('keeps missing months on the axis without drawing zero measurements', () => {
+    it('keeps missing months on the axis without drawing zero measurements', async () => {
         const dryHill = skiAreas.find(area => area.id === 'dry-hill-ski-area')!;
-        const { container } = render(<SkiAreaDetails area={dryHill} units="metric" onClose={vi.fn()} />);
+        const { container } = await renderSeason(<SkiAreaDetails area={dryHill} units="metric" onClose={vi.fn()} />);
         const labels = [...container.querySelectorAll('.ski-snow-month')].map(month => month.textContent);
         expect(labels).toEqual(northernMonths.map(month => month.slice(0, 3)));
         const may = screen.getByRole('radio', { name: 'May' });
@@ -355,33 +411,95 @@ describe('ski-status area details', () => {
         expect(may.closest('label')?.querySelector('.ski-snow-bar')).toBeNull();
     });
 
-    it('shows the southern season timeline when monthly snow observations are unavailable', () => {
+    it('shows April–November around the typical southern season even without monthly snow observations', async () => {
         const valleNevado = skiAreas.find(area => area.id === 'valle-nevado')!;
-        const { container } = render(<SkiAreaDetails area={valleNevado} units="metric" onClose={vi.fn()} />);
+        // Still July 16 at 11:30 pm in Santiago.
+        const conditions = { ...listDefaults.conditions, now: Date.parse('2026-07-17T03:30:00Z') };
+        const { container } = await renderSeason(<SkiAreaDetails area={valleNevado} units="metric" onClose={vi.fn()} conditions={conditions} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
-        expect(season.getAllByRole('radio').map(radio => radio.getAttribute('aria-label')))
-            .toEqual(['June', 'July', 'August', 'September', 'October']);
+        const months = ['April', 'May', 'June', 'July', 'August', 'September', 'October', 'November'];
+        expect(season.getAllByRole('radio').map(radio => radio.getAttribute('aria-label'))).toEqual(months);
         expect(container.querySelector('.ski-snow-axis')).toBeNull();
         expect(container.querySelectorAll('.ski-snow-season-track[data-typical]')).toHaveLength(5);
+        expect(season.getByRole('radio', { name: 'April' })).toHaveAccessibleDescription(/outside season/i);
         expect(season.getByRole('radio', { name: 'June' })).toHaveAccessibleDescription(/snowfall unavailable.*depth unavailable.*in season/i);
+        const july = season.getByRole('radio', { name: 'July', current: 'date' });
+        expect(july).toBeChecked();
+        expect(july).toHaveAccessibleDescription(/Today, July 16/);
+        const marker = july.closest('label')!.querySelector('.ski-snow-today');
+        expect(marker).toHaveAttribute('datetime', '2026-07-16');
+        expect(marker).toHaveStyle({ left: '50%' });
+        fireEvent.click(season.getByText('Monthly values', { exact: true }));
+        expect(season.getAllByRole('rowheader').map(header => header.textContent)).toEqual(months);
     });
 
-    it('breaks the depth line across missing measurements', () => {
+    it('keeps summer measurements and dates off the southern chart', async () => {
+        const area = skiAreas.find(area => area.id === 'coronet-peak')!;
+        const history = vi.spyOn(skiSnowHistory, 'get').mockReturnValue({ depth: {
+            label: 'Base', source: 'https://example.test/snow', kind: 'base', monthlyCm: { 1: 100, 7: 20, 12: 90 },
+        } });
+        try {
+            const conditions = { ...listDefaults.conditions, now: Date.parse('2026-11-30T11:00:00Z') };
+            const { container } = await renderSeason(<SkiAreaDetails area={area} units="metric" onClose={vi.fn()} conditions={conditions} />);
+            expect(container.querySelectorAll('.ski-snow-depth-point')).toHaveLength(1);
+            expect(screen.getByRole('radio', { name: 'July' })).toHaveAccessibleDescription(/depth 20 cm/i);
+            expect(container.querySelector('.ski-snow-today')).toBeNull();
+        } finally {
+            history.mockRestore();
+        }
+    });
+
+    it('positions today within the resort’s local month and omits it outside the chart', async () => {
+        const area = skiAreas.find(area => area.id === 'aspen-highlands')!;
+        const show = (time: string) => <SkiAreaDetails area={area} units="metric" onClose={vi.fn()}
+            conditions={{ ...listDefaults.conditions, now: Date.parse(time) }} />;
+        const { container, rerender } = await renderSeason(show('2028-03-01T02:00:00Z'));
+        const february = screen.getByRole('radio', { name: 'February' });
+        expect(february).toBeChecked();
+        const marker = february.closest('label')!.querySelector<HTMLElement>('.ski-snow-today')!;
+        expect(marker).toHaveAttribute('datetime', '2028-02-29');
+        expect(parseFloat(marker.style.left)).toBeCloseTo(28.5 / 29 * 100);
+        rerender(show('2028-06-01T06:00:00Z'));
+        expect(container.querySelector('.ski-snow-today')).toBeNull();
+        expect(screen.getByRole('radio', { name: 'November' })).toBeChecked();
+    });
+
+    it('defaults to the current month even without readings and preserves a manual selection on refresh', async () => {
+        const area = skiAreas.find(area => area.id === 'aspen-highlands')!;
+        const conditions = { ...listDefaults.conditions, now: Date.parse('2027-05-12T18:00:00Z') };
+        const props = { area, units: 'metric', onClose: vi.fn() } as const;
+        const { container, rerender } = await renderSeason(<SkiAreaDetails {...props} conditions={conditions} />);
+        const readout = container.querySelector('.ski-snow-readout-month');
+        expect(screen.getByRole('radio', { name: 'May' })).toBeChecked();
+        expect(readout).toHaveTextContent('May');
+        const january = screen.getByRole('radio', { name: 'January' });
+        fireEvent.pointerEnter(january.closest('label')!, { pointerType: 'mouse' });
+        expect(readout).toHaveTextContent('January');
+        fireEvent.pointerLeave(container.querySelector('.ski-snow-columns')!);
+        expect(readout).toHaveTextContent('May');
+        fireEvent.click(january);
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: conditions.now + 60_000 }} />);
+        expect(screen.getByRole('radio', { name: 'January' })).toBeChecked();
+        expect(readout).toHaveTextContent('January');
+        expect(screen.getByRole('radio', { name: 'May', current: 'date' })).not.toBeChecked();
+    });
+
+    it('breaks the depth line across missing measurements', async () => {
         const resort = skiAreas.find(area => area.id === 'timberline-lodge-ski-area')!;
         const history = vi.spyOn(skiSnowHistory, 'get').mockReturnValue({ depth: {
             label: 'Base', source: 'https://example.test/snow', kind: 'base', monthlyCm: { 11: 10, 1: 20, 2: 30 },
         } });
         try {
-            const { container } = render(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
+            const { container } = await renderSeason(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
             expect(container.querySelector('.ski-snow-depth-line path')).toHaveAttribute('d', expect.stringMatching(/^M1\.5 \S+ M3\.5 \S+ L4\.5 \S+$/));
         } finally {
             history.mockRestore();
         }
     });
 
-    it('shows the annual measurement site when there is no monthly snowfall table', () => {
+    it('shows the annual measurement site when there is no monthly snowfall table', async () => {
         const brundage = skiAreas.find(area => area.id === 'brundage-mountain-resort')!;
-        render(<SkiAreaDetails area={brundage} units="metric" onClose={vi.fn()} />);
+        await renderSeason(<SkiAreaDetails area={brundage} units="metric" onClose={vi.fn()} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
         expect(season.queryByText('Monthly values', { exact: true })).toBeNull();
         const sources = openSnowSources(season);
@@ -389,9 +507,9 @@ describe('ski-status area details', () => {
         expect(sources.getByRole('link', { name: 'Annual snowfall' })).toHaveAttribute('href', 'https://brundage.com/mountain-stats/');
     });
 
-    it('separates an operator annual figure from nearby station measurements', () => {
+    it('separates an operator annual figure from nearby station measurements', async () => {
         const boyne = skiAreas.find(area => area.id === 'boyne-mountain')!;
-        render(<SkiAreaDetails area={boyne} units="metric" onClose={vi.fn()} />);
+        await renderSeason(<SkiAreaDetails area={boyne} units="metric" onClose={vi.fn()} />);
         const season = within(screen.getByRole('region', { name: 'Season dates' }));
         const annualSource = 'https://www.boynemountain.com/mountain-stats';
         expect(season.getByRole('link', { name: '355.6 cm' })).toHaveAttribute('href', annualSource);
@@ -402,9 +520,9 @@ describe('ski-status area details', () => {
         expect(sources.getByRole('link', { name: 'Monthly snowfall totals' }).closest('li')).toHaveTextContent('Boyne Falls, MI weather station');
     });
 
-    it('links annual and monthly normals to their own station files', () => {
+    it('links annual and monthly normals to their own station files', async () => {
         const snowSummit = skiAreas.find(area => area.id === 'snow-summit')!;
-        render(<SkiAreaDetails area={snowSummit} units="metric" onClose={vi.fn()} />);
+        await renderSeason(<SkiAreaDetails area={snowSummit} units="metric" onClose={vi.fn()} />);
         const sources = openSnowSources();
         const station = sources.getByText(/Big Bear Lake, CA weather station/);
         expect(station).toHaveTextContent('1991–2020 reference period');
@@ -414,7 +532,7 @@ describe('ski-status area details', () => {
         }
     });
 
-    it('retains the annual citation when older snow data supplies a URL alone', () => {
+    it('retains the annual citation when older snow data supplies a URL alone', async () => {
         const resort = skiAreas.find(area => area.id === 'alta')!;
         const annualSource = 'https://operator.example.test/snow';
         const history = vi.spyOn(skiSnowHistory, 'get').mockReturnValue({ snowfall: {
@@ -422,7 +540,7 @@ describe('ski-status area details', () => {
             annualCm: 300, annualSource, monthlyCm: { 1: 30 },
         } });
         try {
-            render(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
+            await renderSeason(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
             expect(screen.getByRole('link', { name: '300 cm' })).toHaveAttribute('href', annualSource);
             const sources = openSnowSources();
             const annual = sources.getByRole('link', { name: 'Annual snowfall' });
@@ -434,20 +552,63 @@ describe('ski-status area details', () => {
         }
     });
 
-    it('uses one annual and monthly citation when their source metadata matches', () => {
+    it('uses one annual and monthly citation when their source metadata matches', async () => {
         const resort = skiAreas.find(area => area.id === 'alta')!;
         const source = { label: 'Operator', source: 'https://operator.example.test/snow', period: '1991–2020', location: 'Base' };
         const history = vi.spyOn(skiSnowHistory, 'get').mockReturnValue({ snowfall: {
             ...source, annualCm: 300, annualSource: { ...source }, monthlyCm: { 1: 30 },
         } });
         try {
-            render(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
+            await renderSeason(<SkiAreaDetails area={resort} units="metric" onClose={vi.fn()} />);
             const sources = openSnowSources();
             expect(sources.getAllByRole('link')).toHaveLength(1);
             expect(sources.getByRole('link', { name: 'Annual and monthly snowfall' })).toHaveAttribute('href', source.source);
         } finally {
             history.mockRestore();
         }
+    });
+
+    it('keeps scheduled lifts out of current skiing and labels the age of the lift inventory', () => {
+        const area = skiAreas.find(area => area.id === 'sunday-river')!;
+        const updatedAt = '2026-12-15T18:30:00Z';
+        const report: ResortReport = {
+            areaId: area.id, status: 'limited', reportedAt: updatedAt, retrievedAt: updatedAt,
+            source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+            lifts: { open: 0, total: 2 }, trails: { open: 27 },
+            terrain: { items: [
+                { id: 'a', name: 'First chair', kind: 'lift', status: 'scheduled', updatedAt },
+                { id: 'b', name: 'Second chair', kind: 'lift', status: 'on-hold', updatedAt },
+            ] },
+        };
+        const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(updatedAt) };
+        const props = { area, units: 'imperial', onClose: vi.fn() } as const;
+        const { rerender } = render(<SkiAreaDetails {...props} conditions={conditions} />);
+        expect(screen.getByText(/1 lift scheduled · Skiing unverified/)).toBeVisible();
+        expect(screen.getByText(/0 open · 1 scheduled · 1 on hold/)).toHaveTextContent('Lift report');
+        expect(screen.queryByText(/Limited today|Unverified status limited/i)).toBeNull();
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, now: Date.parse('2026-12-16T06:00:00Z') }} />);
+        expect(screen.queryByText(/0 open · 1 scheduled/)).toBeNull();
+    });
+
+    it('labels partial lift service as unverified even when skiing is confirmed for the day', () => {
+        const area = skiAreas.find(area => area.id === 'sunday-river')!;
+        const updatedAt = '2026-12-15T18:30:00Z';
+        const view = (total: number) => {
+            const report: ResortReport = {
+                areaId: area.id, status: 'limited', reportedAt: updatedAt, retrievedAt: updatedAt,
+                source: { name: 'Test operator', url: 'https://example.test/conditions', exportable: false },
+                lifts: { open: 1, total }, trails: { open: 27 },
+                terrain: { items: [{ id: 'a', name: 'First chair', kind: 'lift', status: 'open', updatedAt }] },
+            };
+            const conditions = { reports: new Map([[area.id, report]]), forecasts: new Map(), now: Date.parse(updatedAt) };
+            return <SkiAreaDetails area={area} units="imperial" onClose={vi.fn()} conditions={conditions} />;
+        };
+        const { rerender } = render(view(2));
+        expect(screen.getByText(/Resort total unverified/)).toHaveTextContent('1 lift updated in the last hour · 1 open');
+        expect(screen.getByText(/Limited today/)).toBeVisible();
+        rerender(view(1));
+        expect(screen.queryByText(/Resort total unverified/)).toBeNull();
+        expect(screen.getByText(/1 open · 0 scheduled/)).toBeVisible();
     });
 
     it('shows stale report details and renders named terrain only while open', async () => {
@@ -518,6 +679,12 @@ describe('ski-status area details', () => {
 
         rerender(<SkiAreaDetails {...props} units="imperial" conditions={conditions} />);
         expect(peak.getByRole('row', { name: /Dec 9/ })).toHaveTextContent('53 mph');
+        const estimate = { ...forecast, location: 'Mapped ski area estimate at published base elevation' };
+        rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, forecasts: new Map([[area.id, estimate]]) }} />);
+        expect(screen.getByRole('region', { name: 'Area 24-hour forecast' })).toHaveTextContent('exact base location is unknown');
+        expect(screen.getByText('Area forecast')).toBeVisible();
+        expect(screen.getByText('Up to 5 days near the ski area')).toBeVisible();
+        expect(screen.queryByText('Base forecast')).toBeNull();
         rerender(<SkiAreaDetails {...props} conditions={{ ...conditions, forecasts: new Map(), now: Date.parse('2026-12-10T09:00:00Z') }} />);
         expect(screen.queryByRole('region', { name: 'Base 24-hour forecast' })).not.toBeInTheDocument();
         expect(summitPeriod.getByRole('link', { name: 'Open-Meteo forecast' })).toBeVisible();
@@ -590,7 +757,7 @@ describe('ski-status area details', () => {
         expect(forecasts.queryByText('Operator forecast')).not.toBeInTheDocument();
     });
 
-    it('shows each source once and retains its pass label', () => {
+    it('shows each source once and retains its pass label', async () => {
         const area = skiAreas.find(area => area.id === 'whaleback')!;
         const source = area.passes[0].source;
         const more = 'https://example.org/another-source';
@@ -600,9 +767,11 @@ describe('ski-status area details', () => {
         }} />);
 
         const details = screen.getByRole('region', { name: 'Whaleback Mountain' });
+        await within(details).findByRole('region', { name: 'Visitor information' });
         const links = within(details).getAllByRole('link');
         expect(links.map(link => link.getAttribute('href'))).toEqual([
             area.website,
+            'https://www.google.com/maps/search/?api=1&query=43.601666%2C-72.180235', area.location.lodge?.source,
             'https://www.google.com/maps/search/?api=1&query=43.601503%2C-72.181118', 'https://en.wikipedia.org/wiki/Whaleback_(ski_area)',
             area.location.mappedTerrain?.source, more, source,
         ]);

@@ -1,0 +1,253 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.galtuer.com/en/plan-your-trip/galtuer-a-z/bergbahnen-silvretta-galtuer-cash-desk-wirl_infra_100006172",
+    "parking0": "https://www.galtuer.com/en/plan-your-trip/galtuer-a-z/parking-lot-bergbahnen-galtuer_infra_100005373"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Liftkassa Wirl",
+      "kind": "Services",
+      "osm": "way/132833311",
+      "sheet": "lodges0",
+      "point": [
+        10.162302,
+        46.96479
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46120/69235.jpeg"
+      }
+    },
+    {
+      "name": "Wirl P1",
+      "kind": "Parking",
+      "osm": "way/131851710",
+      "sheet": "parking0",
+      "outline": [
+        [
+          10.1620802,
+          46.9648621
+        ],
+        [
+          10.1621071,
+          46.9647385
+        ],
+        [
+          10.1619728,
+          46.964711
+        ],
+        [
+          10.1619916,
+          46.9646358
+        ],
+        [
+          10.1616369,
+          46.9645937
+        ],
+        [
+          10.1616642,
+          46.9644922
+        ],
+        [
+          10.1620362,
+          46.9645369
+        ],
+        [
+          10.1620527,
+          46.9644613
+        ],
+        [
+          10.1617867,
+          46.9644213
+        ],
+        [
+          10.1615241,
+          46.9643369
+        ],
+        [
+          10.1609958,
+          46.9641555
+        ],
+        [
+          10.1606276,
+          46.9639396
+        ],
+        [
+          10.1606618,
+          46.9640045
+        ],
+        [
+          10.1608231,
+          46.9641892
+        ],
+        [
+          10.1612513,
+          46.9644704
+        ],
+        [
+          10.1616797,
+          46.9647015
+        ],
+        [
+          10.1619132,
+          46.9648114
+        ],
+        [
+          10.1620802,
+          46.9648621
+        ]
+      ],
+      "point": [
+        10.1614343,
+        46.9644009
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/23060/34617.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cleared parking strip is visible between the road and the trees."
+      }
+    },
+    {
+      "name": "Wirl P2",
+      "kind": "Parking",
+      "osm": "way/131851714",
+      "sheet": "parking0",
+      "outline": [
+        [
+          10.1629225,
+          46.9649679
+        ],
+        [
+          10.1631906,
+          46.9650267
+        ],
+        [
+          10.1634372,
+          46.9650906
+        ],
+        [
+          10.1638434,
+          46.9652114
+        ],
+        [
+          10.1639611,
+          46.9652465
+        ],
+        [
+          10.1640068,
+          46.9649054
+        ],
+        [
+          10.1629213,
+          46.9647605
+        ],
+        [
+          10.1629182,
+          46.964922
+        ],
+        [
+          10.1629225,
+          46.9649679
+        ]
+      ],
+      "point": [
+        10.1635392,
+        46.9650035
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46120/69236.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The second lot follows the open rectangle on the field side."
+      }
+    },
+    {
+      "name": "Wirl P3",
+      "kind": "Parking",
+      "osm": "way/23166919",
+      "sheet": "parking0",
+      "outline": [
+        [
+          10.1638986,
+          46.9656561
+        ],
+        [
+          10.16406,
+          46.9653723
+        ],
+        [
+          10.1648582,
+          46.9655487
+        ],
+        [
+          10.1648911,
+          46.9655555
+        ],
+        [
+          10.1657844,
+          46.965756
+        ],
+        [
+          10.1657392,
+          46.9658722
+        ],
+        [
+          10.1650752,
+          46.9658728
+        ],
+        [
+          10.1649504,
+          46.9658661
+        ],
+        [
+          10.164841,
+          46.9658539
+        ],
+        [
+          10.1647434,
+          46.965842
+        ],
+        [
+          10.1639556,
+          46.9656698
+        ],
+        [
+          10.1638986,
+          46.9656561
+        ]
+      ],
+      "point": [
+        10.1645537,
+        46.9656225
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/23059/34618.jpeg"
+      }
+    }
+  ]
+}

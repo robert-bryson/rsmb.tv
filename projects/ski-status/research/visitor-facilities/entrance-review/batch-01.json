@@ -1,0 +1,217 @@
+[
+  {
+    "area": "vail-mountain",
+    "name": "Rocky's Roadhouse",
+    "feature": "node/13340820370",
+    "origin": [
+      -106.3571557,
+      39.6050751
+    ],
+    "point": [
+      -106.3571557,
+      39.6050751
+    ],
+    "scope": "counter frontage",
+    "outcome": "confirmed",
+    "note": "Look for the outdoor counter to the right as you face the signed Buffalo’s entrance. The pin marks that frontage. Check on site for seasonal service.",
+    "evidence": "The directory places Rocky’s outside Buffalo’s. The signed Buffalo’s frontage, exit sign and service hatch match the small roof on the east end. The 2023 NAIP and November 2025 snow image differ by several metres. Retain the frontage pin without claiming a named window or current hours.",
+    "readings": [
+      {
+        "file": "new10.jpg",
+        "pixel": [
+          511,
+          531
+        ],
+        "point": [
+          -106.3571566,
+          39.6050618
+        ],
+        "mark": "Outdoor counter roof"
+      },
+      {
+        "file": "way10-2026-19.jpg",
+        "pixel": [
+          31,
+          58
+        ],
+        "point": [
+          -106.3571861,
+          39.6050393
+        ],
+        "mark": "Outdoor counter roof"
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.restaurantji.com/co/vail/buffalos-roadhouse-grill-/photos/",
+        "file": "vshots.html",
+        "kind": "reference",
+        "sha256": "02d491b30f7eddf27f07603bedeacfa93a0ab8a36e9f2f71315e0c98ab4a3fb1",
+        "format": "html"
+      },
+      {
+        "url": "https://cdn9.localdatacdn.com/co/vail/7693528/original/6baMXPyuVg.jpg",
+        "file": "vshop27.jpg",
+        "kind": "photo",
+        "sha256": "444c5d730425b8190e5d37e2d45171aae04d418ced2e0a06e7abc989039d7cfd",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://cdn10.localdatacdn.com/co/vail/7693528/original/91EPSwyuLR.jpg",
+        "file": "vshop16.jpg",
+        "kind": "photo",
+        "sha256": "fa74c6d3b616160e2fe86a967949f67284da49cca14774b7f3bf7ed39a9da365",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://discovervail.com/things-to-do/on-mountain-decks/",
+        "file": "vdecks.html",
+        "kind": "reference",
+        "sha256": "24fa6dd00163c60f8abc6656bfe61ea18b1c7a72554f12134ae95979932141ba",
+        "format": "html"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3576221,39.6047158,-106.3566893,39.6054344/1024x1024.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "new10.jpg",
+        "kind": "aerial",
+        "sha256": "a8a4d9496ee61b59255e9aaed26f44b685884cf4df0428ac71c8c8f4abfa6ade",
+        "format": "jpeg",
+        "captured": "2023-09-07"
+      },
+      {
+        "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/199233/107250",
+        "file": "way10-2026-19.jpg",
+        "kind": "aerial",
+        "sha256": "8c37b00e08ba6a4058e91429f60ac195af1afd5116156db3cf532eff33993ffd",
+        "format": "jpeg",
+        "metadata": "info10z4.json",
+        "captured": "2025-11-05"
+      },
+      {
+        "url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r12/MapServer/4/query?geometry=-106.3571557,39.6050751&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&f=json",
+        "file": "info10z4.json",
+        "kind": "reference",
+        "sha256": "e4d403cca2e31ce597b892900356186116cbc3f3681126bf39b4eb18f13ade02",
+        "format": "json"
+      }
+    ]
+  },
+  {
+    "area": "silverton-mountain",
+    "name": "Silverton Mountain base parking",
+    "feature": "",
+    "origin": [
+      -107.6654981,
+      37.884882
+    ],
+    "point": [
+      -107.6654981,
+      37.884882
+    ],
+    "scope": "winter arrival",
+    "outcome": "deferred",
+    "note": "The ski-area sign and buses identify the roadside arrival area. Follow the attendant to a space before walking up to the check-in tent. Keep the bus turnaround clear.",
+    "evidence": "The winter approach photograph shows the ski-area sign next to parked buses. The approach, bus row and crossing agree with the aerials. The sign identifies the ski area but does not distinguish skier parking from bus operations.",
+    "nextCheck": "Find a photo looking along the parked skier vehicles toward the bus row or an operator parking diagram separating the two.",
+    "references": [
+      {
+        "url": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+        "file": "sday.html",
+        "kind": "reference",
+        "sha256": "8509bd53e079adc5750d2f1a500c8451fd8f1ac074a63fcef2611be1b6858fd7",
+        "format": "html"
+      },
+      {
+        "url": "https://d2clgeqocjw7k2.cloudfront.net/6724bb0fadbe4e001a934411/frame_0007.png",
+        "file": "sil3.jpg",
+        "kind": "photo",
+        "sha256": "92ce502ccc7868b820a298c23c0deb2bf332348e98a59899cd6db2e24db8cb7a",
+        "format": "png"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6665225,37.8840735,-107.6644737,37.8856905/1024x1024.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "new237.jpg",
+        "kind": "aerial",
+        "sha256": "4dd48eb8a5e0fb617933b8883e4d5b3787ef61bab1f9d442d6a3d55a1c5147da",
+        "format": "jpeg",
+        "captured": "2023-09-08"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985464.814,4562979.85,-11985072.035,4563372.63&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "file": "wide237.jpg",
+        "kind": "aerial",
+        "sha256": "05b2e3c61cef79edebd5dc9a68ffb1d35be490f7e2dce04d43986c01980af5be",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://www.mountainyahoos.com/SkiResorts/SilvertonMountain-CO.html",
+        "file": "smountain.html",
+        "kind": "reference",
+        "sha256": "6bc0c7a4da7929ba17e3e9dd48a3786693bfae415c7e8aa1883885c775f95da2",
+        "format": "html"
+      },
+      {
+        "url": "https://www.lbbonline.com/work/122905"
+      },
+      {
+        "url": "https://www.silvertonsnowmobileclub.org/colorado-basin"
+      }
+    ]
+  },
+  {
+    "area": "homewood-mountain-resort",
+    "name": "Quail Village (South Base)",
+    "feature": "node/2635421032",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "scope": "pedestrian entrance",
+    "outcome": "deferred",
+    "note": "The winter map marks a ski base here. For day parking, use Madden Village. A public winter walk-in route at Quail Village remains unverified.",
+    "evidence": "The regional planning document on PDF page 31 describes future relocation of day skier access. The operator’s staging notice concerns summer. Neither establishes today’s winter pedestrian route. The old lodge pad alone cannot identify an entrance.",
+    "nextCheck": "Check an operational winter wayfinding sign where Tahoe Ski Bowl Way meets the Quail base path.",
+    "references": [
+      {
+        "url": "https://skihomewood.com/trailmap/",
+        "file": "htrail.html",
+        "kind": "reference",
+        "sha256": "69710ecccf8664de3fb79242e0d8430541153b2ef245dbf11e4cdd67c7c42c06",
+        "format": "html"
+      },
+      {
+        "url": "https://skihomewood.com/",
+        "file": "hhome.html",
+        "kind": "reference",
+        "sha256": "c53480c1b7aa473e9bdd50d4c2b798cc8372601743ba5871c1921214dd2a9484",
+        "format": "html"
+      },
+      {
+        "url": "https://www.trpa.gov/wp-content/uploads/HomewoodMasterPlanDraft_clean_241121.pdf",
+        "file": "hplan.pdf",
+        "kind": "plan",
+        "sha256": "770341c22e854a18abd42dd7398efc9cab02086a6c700e084754d862be64665f",
+        "format": "pdf"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1620661,39.0778127,-120.1586523,39.0804627/1024x1024.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "new76.jpg",
+        "kind": "aerial",
+        "sha256": "2a71c25df776a627fcac0c3603844c1bcc438e35e3aa4d0ebc082a32524b9eec",
+        "format": "jpeg",
+        "captured": "2024-08-12"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13376421.876,4732781.841,-13375958.123,4733245.593&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "file": "wide76.jpg",
+        "kind": "aerial",
+        "sha256": "88f91aaf54e831032fb899a1582604b89643b4e789157d2fc838cecccae598da",
+        "format": "jpeg"
+      }
+    ]
+  }
+]

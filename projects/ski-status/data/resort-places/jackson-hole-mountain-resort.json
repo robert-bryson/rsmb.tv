@@ -1,0 +1,1606 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "jackson-hole-mountain-resort-0-p1": "https://www.datocms-assets.com/50871/1764786024-2025-26trailmapresized.png?dl=Jackson-Hole-Winter-Trail-Map.jpg",
+    "jackson-hole-mountain-resort-new21-p1": "https://www.datocms-assets.com/50871/1796836623-26-27-villagemap-jhmr-web.jpg?fit=crop&w=2500"
+  },
+  "sourceLabels": {
+    "jackson-hole-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "jackson-hole-mountain-resort-new21-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Casper Restaurant",
+      "kind": "Dining",
+      "osm": "way/235394032",
+      "sheet": "jackson-hole-mountain-resort-0-p1",
+      "point": [
+        -110.8390675,
+        43.5972582
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8418584,43.595237,-110.8362766,43.5992794/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Corbet's Cabin",
+      "kind": "Dining",
+      "osm": "way/401834395",
+      "sheet": "jackson-hole-mountain-resort-0-p1",
+      "point": [
+        -110.8707332,
+        43.5969743
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8735241,43.5949531,-110.8679423,43.5989955/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The isolated tram-side cabin matches the named outline. The automated shape is offset on the slope."
+      }
+    },
+    {
+      "name": "Mangy Moose",
+      "kind": "Dining",
+      "osm": "way/235170082",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.827747,
+        43.5864737
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Rendezvous",
+      "kind": "Dining",
+      "osm": "node/5776143621",
+      "sheet": "jackson-hole-mountain-resort-0-p1",
+      "point": [
+        -110.8540122,
+        43.6015586
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8568033,43.5995374,-110.8512211,43.6035798/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Bridger Center",
+      "kind": "Lodges",
+      "osm": "way/235170081",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8275364,
+        43.5885233
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Alpenhof Lodge",
+      "kind": "Lodging",
+      "osm": "way/235170085",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8271668,
+        43.5879119
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Crystal Springs Lodge",
+      "kind": "Lodging",
+      "osm": "way/235170086",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8279049,
+        43.5868621
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Four Seasons Resort",
+      "kind": "Lodging",
+      "osm": "way/319673464",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8271422,
+        43.589421
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both building layers place the pin in the hotel wing."
+      }
+    },
+    {
+      "name": "Gravity Haus",
+      "kind": "Lodging",
+      "osm": "way/235170087",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8296718,
+        43.5862334
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Hotel Terra",
+      "kind": "Lodging",
+      "osm": "way/235170093",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8285749,
+        43.5864976
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Snake River Lodge & Spa",
+      "kind": "Lodging",
+      "osm": "way/235170095",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8266096,
+        43.5881009
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped wing matches the visible roof where the two sections meet."
+      }
+    },
+    {
+      "name": "Teton Club",
+      "kind": "Lodging",
+      "osm": "way/235170092",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8289367,
+        43.5881045
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Teton Mountain Lodge",
+      "kind": "Lodging",
+      "osm": "way/235170091",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.830266,
+        43.5864899
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "The Hostel",
+      "kind": "Lodging",
+      "osm": "way/235170090",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.828368,
+        43.5860779
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Cody Lot",
+      "kind": "Parking",
+      "osm": "way/319673462",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "outline": [
+        [
+          -110.830968,
+          43.5864782
+        ],
+        [
+          -110.8297399,
+          43.5872523
+        ],
+        [
+          -110.8303471,
+          43.587756
+        ],
+        [
+          -110.8312733,
+          43.5871785
+        ],
+        [
+          -110.8313683,
+          43.5870581
+        ],
+        [
+          -110.8313615,
+          43.5869082
+        ],
+        [
+          -110.830968,
+          43.5864782
+        ]
+      ],
+      "point": [
+        -110.8306381,
+        43.5871171
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Crystal Springs Lot",
+      "kind": "Parking",
+      "osm": "way/319673463",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "outline": [
+        [
+          -110.8297931,
+          43.5856848
+        ],
+        [
+          -110.8293254,
+          43.5854933
+        ],
+        [
+          -110.8292888,
+          43.5854936
+        ],
+        [
+          -110.8292506,
+          43.5854939
+        ],
+        [
+          -110.8292125,
+          43.5854942
+        ],
+        [
+          -110.8291757,
+          43.5854946
+        ],
+        [
+          -110.8291383,
+          43.5854949
+        ],
+        [
+          -110.8291005,
+          43.5854952
+        ],
+        [
+          -110.8290624,
+          43.5854955
+        ],
+        [
+          -110.829025,
+          43.5854958
+        ],
+        [
+          -110.8289877,
+          43.5854961
+        ],
+        [
+          -110.8289495,
+          43.5854964
+        ],
+        [
+          -110.8289123,
+          43.5854968
+        ],
+        [
+          -110.828876,
+          43.5854971
+        ],
+        [
+          -110.8288378,
+          43.5854974
+        ],
+        [
+          -110.828801,
+          43.5854977
+        ],
+        [
+          -110.8287636,
+          43.585498
+        ],
+        [
+          -110.8287258,
+          43.5854984
+        ],
+        [
+          -110.8286877,
+          43.5854987
+        ],
+        [
+          -110.8286503,
+          43.585499
+        ],
+        [
+          -110.828613,
+          43.5854993
+        ],
+        [
+          -110.8285748,
+          43.5854996
+        ],
+        [
+          -110.8285376,
+          43.5854999
+        ],
+        [
+          -110.8285013,
+          43.5855002
+        ],
+        [
+          -110.828452,
+          43.585501
+        ],
+        [
+          -110.828456,
+          43.5856369
+        ],
+        [
+          -110.8284772,
+          43.5856583
+        ],
+        [
+          -110.8284988,
+          43.5856802
+        ],
+        [
+          -110.828521,
+          43.5857027
+        ],
+        [
+          -110.8285428,
+          43.5857247
+        ],
+        [
+          -110.8285645,
+          43.5857468
+        ],
+        [
+          -110.8285867,
+          43.5857692
+        ],
+        [
+          -110.8286087,
+          43.5857915
+        ],
+        [
+          -110.8286304,
+          43.5858135
+        ],
+        [
+          -110.8286519,
+          43.5858352
+        ],
+        [
+          -110.828674,
+          43.5858576
+        ],
+        [
+          -110.8286963,
+          43.5858801
+        ],
+        [
+          -110.8287176,
+          43.5859017
+        ],
+        [
+          -110.8287302,
+          43.5859141
+        ],
+        [
+          -110.8287518,
+          43.585936
+        ],
+        [
+          -110.828774,
+          43.5859585
+        ],
+        [
+          -110.8287958,
+          43.5859805
+        ],
+        [
+          -110.8288175,
+          43.5860026
+        ],
+        [
+          -110.828771,
+          43.5860605
+        ],
+        [
+          -110.828793,
+          43.5860828
+        ],
+        [
+          -110.8288148,
+          43.5861048
+        ],
+        [
+          -110.8288362,
+          43.5861265
+        ],
+        [
+          -110.8288584,
+          43.5861489
+        ],
+        [
+          -110.8288806,
+          43.5861714
+        ],
+        [
+          -110.8289019,
+          43.586193
+        ],
+        [
+          -110.8289239,
+          43.5862153
+        ],
+        [
+          -110.828947,
+          43.5862386
+        ],
+        [
+          -110.8289678,
+          43.5862512
+        ],
+        [
+          -110.8289951,
+          43.5862616
+        ],
+        [
+          -110.8290217,
+          43.586265
+        ],
+        [
+          -110.8290503,
+          43.5862635
+        ],
+        [
+          -110.8290755,
+          43.5862575
+        ],
+        [
+          -110.8290981,
+          43.5862475
+        ],
+        [
+          -110.8291248,
+          43.5862297
+        ],
+        [
+          -110.8291521,
+          43.5862115
+        ],
+        [
+          -110.8291803,
+          43.5861927
+        ],
+        [
+          -110.8292078,
+          43.5861744
+        ],
+        [
+          -110.8292353,
+          43.5861561
+        ],
+        [
+          -110.8292633,
+          43.5861374
+        ],
+        [
+          -110.8292912,
+          43.5861189
+        ],
+        [
+          -110.8293187,
+          43.5861006
+        ],
+        [
+          -110.8293458,
+          43.5860825
+        ],
+        [
+          -110.8293738,
+          43.5860638
+        ],
+        [
+          -110.8294275,
+          43.5860283
+        ],
+        [
+          -110.8294542,
+          43.5860104
+        ],
+        [
+          -110.8294814,
+          43.5859922
+        ],
+        [
+          -110.8295095,
+          43.5859734
+        ],
+        [
+          -110.8295369,
+          43.585955
+        ],
+        [
+          -110.8295643,
+          43.5859366
+        ],
+        [
+          -110.8295923,
+          43.5859179
+        ],
+        [
+          -110.82962,
+          43.5858992
+        ],
+        [
+          -110.8296475,
+          43.5858809
+        ],
+        [
+          -110.8296745,
+          43.5858627
+        ],
+        [
+          -110.8297025,
+          43.585844
+        ],
+        [
+          -110.8297305,
+          43.5858252
+        ],
+        [
+          -110.8297574,
+          43.5858072
+        ],
+        [
+          -110.8297852,
+          43.5857886
+        ],
+        [
+          -110.8297931,
+          43.5856848
+        ]
+      ],
+      "point": [
+        -110.8291727,
+        43.5858791
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8316929,43.58518,-110.826112,43.5892224/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Ranch Lot",
+      "kind": "Parking",
+      "osm": "way/315953793",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "outline": [
+        [
+          -110.8218688,
+          43.5876945
+        ],
+        [
+          -110.82177,
+          43.5876544
+        ],
+        [
+          -110.8217542,
+          43.5876481
+        ],
+        [
+          -110.8217217,
+          43.5876349
+        ],
+        [
+          -110.8217044,
+          43.5876281
+        ],
+        [
+          -110.8216718,
+          43.5876149
+        ],
+        [
+          -110.8216545,
+          43.5876078
+        ],
+        [
+          -110.821622,
+          43.5875946
+        ],
+        [
+          -110.8216036,
+          43.5875873
+        ],
+        [
+          -110.8215711,
+          43.5875741
+        ],
+        [
+          -110.821327,
+          43.5874758
+        ],
+        [
+          -110.8212945,
+          43.5874626
+        ],
+        [
+          -110.8212763,
+          43.5874555
+        ],
+        [
+          -110.8212438,
+          43.5874423
+        ],
+        [
+          -110.8212276,
+          43.5874356
+        ],
+        [
+          -110.821195,
+          43.5874224
+        ],
+        [
+          -110.8211789,
+          43.5874161
+        ],
+        [
+          -110.8211464,
+          43.5874029
+        ],
+        [
+          -110.8211302,
+          43.5873965
+        ],
+        [
+          -110.8210977,
+          43.5873833
+        ],
+        [
+          -110.8210809,
+          43.5873767
+        ],
+        [
+          -110.8210484,
+          43.5873634
+        ],
+        [
+          -110.8210291,
+          43.5873556
+        ],
+        [
+          -110.8209962,
+          43.5873423
+        ],
+        [
+          -110.8209635,
+          43.587329
+        ],
+        [
+          -110.8209304,
+          43.5873156
+        ],
+        [
+          -110.8208967,
+          43.5873019
+        ],
+        [
+          -110.8208643,
+          43.5872887
+        ],
+        [
+          -110.820832,
+          43.5872756
+        ],
+        [
+          -110.8208142,
+          43.5872687
+        ],
+        [
+          -110.8207764,
+          43.587316
+        ],
+        [
+          -110.8207552,
+          43.5873144
+        ],
+        [
+          -110.8207307,
+          43.5873158
+        ],
+        [
+          -110.8207109,
+          43.5873218
+        ],
+        [
+          -110.8205119,
+          43.5874465
+        ],
+        [
+          -110.8202396,
+          43.5876307
+        ],
+        [
+          -110.8200116,
+          43.5878126
+        ],
+        [
+          -110.8200049,
+          43.587827
+        ],
+        [
+          -110.8200025,
+          43.5878425
+        ],
+        [
+          -110.8200052,
+          43.5878578
+        ],
+        [
+          -110.8200143,
+          43.5878728
+        ],
+        [
+          -110.8200283,
+          43.5878851
+        ],
+        [
+          -110.8200442,
+          43.5878951
+        ],
+        [
+          -110.8198854,
+          43.5879622
+        ],
+        [
+          -110.8198087,
+          43.5879981
+        ],
+        [
+          -110.8197714,
+          43.5880462
+        ],
+        [
+          -110.8197342,
+          43.5880944
+        ],
+        [
+          -110.8197036,
+          43.5880823
+        ],
+        [
+          -110.8196237,
+          43.5881881
+        ],
+        [
+          -110.8196529,
+          43.5881997
+        ],
+        [
+          -110.8196856,
+          43.5882129
+        ],
+        [
+          -110.8196483,
+          43.5882611
+        ],
+        [
+          -110.8196165,
+          43.588304
+        ],
+        [
+          -110.8196346,
+          43.588392
+        ],
+        [
+          -110.8197323,
+          43.5884317
+        ],
+        [
+          -110.819695,
+          43.5884798
+        ],
+        [
+          -110.819654,
+          43.5885342
+        ],
+        [
+          -110.8197217,
+          43.5885597
+        ],
+        [
+          -110.8196842,
+          43.5886077
+        ],
+        [
+          -110.8197167,
+          43.588621
+        ],
+        [
+          -110.8197502,
+          43.5886348
+        ],
+        [
+          -110.8197829,
+          43.5886482
+        ],
+        [
+          -110.8198154,
+          43.5886615
+        ],
+        [
+          -110.8198495,
+          43.5886754
+        ],
+        [
+          -110.8198819,
+          43.5886887
+        ],
+        [
+          -110.8199151,
+          43.5887023
+        ],
+        [
+          -110.8199473,
+          43.5887156
+        ],
+        [
+          -110.8199797,
+          43.5887288
+        ],
+        [
+          -110.8200133,
+          43.5887426
+        ],
+        [
+          -110.8200463,
+          43.5887561
+        ],
+        [
+          -110.8200789,
+          43.5887695
+        ],
+        [
+          -110.8201118,
+          43.588783
+        ],
+        [
+          -110.8201448,
+          43.5887965
+        ],
+        [
+          -110.8201773,
+          43.5888098
+        ],
+        [
+          -110.8202099,
+          43.5888232
+        ],
+        [
+          -110.8202433,
+          43.5888369
+        ],
+        [
+          -110.8202756,
+          43.5888501
+        ],
+        [
+          -110.8203075,
+          43.5888632
+        ],
+        [
+          -110.8203411,
+          43.588877
+        ],
+        [
+          -110.8203739,
+          43.5888905
+        ],
+        [
+          -110.8204071,
+          43.5889041
+        ],
+        [
+          -110.8204564,
+          43.5889236
+        ],
+        [
+          -110.82049,
+          43.5889373
+        ],
+        [
+          -110.8205233,
+          43.588951
+        ],
+        [
+          -110.8205556,
+          43.5889642
+        ],
+        [
+          -110.8205882,
+          43.5889776
+        ],
+        [
+          -110.8206215,
+          43.5889912
+        ],
+        [
+          -110.820654,
+          43.5890046
+        ],
+        [
+          -110.8206865,
+          43.5890179
+        ],
+        [
+          -110.820719,
+          43.5890312
+        ],
+        [
+          -110.8207525,
+          43.589045
+        ],
+        [
+          -110.8207852,
+          43.5890584
+        ],
+        [
+          -110.8208177,
+          43.5890717
+        ],
+        [
+          -110.8208518,
+          43.5890856
+        ],
+        [
+          -110.8208842,
+          43.5890989
+        ],
+        [
+          -110.8209174,
+          43.5891125
+        ],
+        [
+          -110.8209497,
+          43.5891258
+        ],
+        [
+          -110.820982,
+          43.589139
+        ],
+        [
+          -110.8210156,
+          43.5891528
+        ],
+        [
+          -110.8210486,
+          43.5891663
+        ],
+        [
+          -110.8210813,
+          43.5891797
+        ],
+        [
+          -110.8211141,
+          43.5891932
+        ],
+        [
+          -110.8211472,
+          43.5892067
+        ],
+        [
+          -110.8211797,
+          43.58922
+        ],
+        [
+          -110.8212123,
+          43.5892334
+        ],
+        [
+          -110.8212456,
+          43.5892471
+        ],
+        [
+          -110.8212779,
+          43.5892603
+        ],
+        [
+          -110.8213099,
+          43.5892734
+        ],
+        [
+          -110.8213435,
+          43.5892872
+        ],
+        [
+          -110.8213763,
+          43.5893007
+        ],
+        [
+          -110.8214094,
+          43.5893143
+        ],
+        [
+          -110.8214418,
+          43.5893275
+        ],
+        [
+          -110.8217355,
+          43.5892728
+        ],
+        [
+          -110.8218455,
+          43.5891524
+        ],
+        [
+          -110.8218323,
+          43.5886262
+        ],
+        [
+          -110.8218602,
+          43.5886151
+        ],
+        [
+          -110.8218848,
+          43.5885979
+        ],
+        [
+          -110.8219032,
+          43.5885763
+        ],
+        [
+          -110.821913,
+          43.5885503
+        ],
+        [
+          -110.8219034,
+          43.5878147
+        ],
+        [
+          -110.8218998,
+          43.5877959
+        ],
+        [
+          -110.821891,
+          43.5877804
+        ],
+        [
+          -110.8218772,
+          43.5877689
+        ],
+        [
+          -110.8218608,
+          43.5877597
+        ],
+        [
+          -110.8218688,
+          43.5876945
+        ]
+      ],
+      "point": [
+        -110.8207653,
+        43.5882981
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8235558,43.5862769,-110.8179748,43.5903193/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Village Lot",
+      "kind": "Parking",
+      "osm": "way/315953794",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "outline": [
+        [
+          -110.8273273,
+          43.5872592
+        ],
+        [
+          -110.8273215,
+          43.587282
+        ],
+        [
+          -110.827311,
+          43.5873029
+        ],
+        [
+          -110.8272952,
+          43.5873212
+        ],
+        [
+          -110.8272828,
+          43.5873321
+        ],
+        [
+          -110.8272685,
+          43.5873411
+        ],
+        [
+          -110.8272431,
+          43.5873536
+        ],
+        [
+          -110.8272172,
+          43.5873623
+        ],
+        [
+          -110.8271898,
+          43.5873679
+        ],
+        [
+          -110.8267961,
+          43.5873775
+        ],
+        [
+          -110.8264601,
+          43.5873857
+        ],
+        [
+          -110.8264265,
+          43.5873841
+        ],
+        [
+          -110.8263891,
+          43.5873775
+        ],
+        [
+          -110.8263497,
+          43.5873665
+        ],
+        [
+          -110.8263135,
+          43.5873519
+        ],
+        [
+          -110.8262635,
+          43.5873265
+        ],
+        [
+          -110.8261971,
+          43.5872842
+        ],
+        [
+          -110.8261684,
+          43.5872584
+        ],
+        [
+          -110.8261508,
+          43.5872349
+        ],
+        [
+          -110.8261413,
+          43.5872096
+        ],
+        [
+          -110.8261371,
+          43.5871854
+        ],
+        [
+          -110.8261356,
+          43.5871635
+        ],
+        [
+          -110.8261285,
+          43.5867225
+        ],
+        [
+          -110.8262327,
+          43.5867234
+        ],
+        [
+          -110.8262437,
+          43.5865082
+        ],
+        [
+          -110.8262824,
+          43.5863306
+        ],
+        [
+          -110.8263044,
+          43.586251
+        ],
+        [
+          -110.8263932,
+          43.5862271
+        ],
+        [
+          -110.8264755,
+          43.5862007
+        ],
+        [
+          -110.8265499,
+          43.5861688
+        ],
+        [
+          -110.8266223,
+          43.5861298
+        ],
+        [
+          -110.8266887,
+          43.5860812
+        ],
+        [
+          -110.8267696,
+          43.5860072
+        ],
+        [
+          -110.8268507,
+          43.5859319
+        ],
+        [
+          -110.8269972,
+          43.585917
+        ],
+        [
+          -110.8270916,
+          43.5859074
+        ],
+        [
+          -110.827099,
+          43.585949
+        ],
+        [
+          -110.8271034,
+          43.5859735
+        ],
+        [
+          -110.8271077,
+          43.5859974
+        ],
+        [
+          -110.8271121,
+          43.5860223
+        ],
+        [
+          -110.8271165,
+          43.5860476
+        ],
+        [
+          -110.8271207,
+          43.5860719
+        ],
+        [
+          -110.827125,
+          43.5860957
+        ],
+        [
+          -110.8271295,
+          43.5861209
+        ],
+        [
+          -110.8271341,
+          43.5861463
+        ],
+        [
+          -110.8271385,
+          43.5861709
+        ],
+        [
+          -110.8271427,
+          43.586194
+        ],
+        [
+          -110.8271471,
+          43.5862184
+        ],
+        [
+          -110.8271497,
+          43.5862214
+        ],
+        [
+          -110.8271542,
+          43.5862223
+        ],
+        [
+          -110.8272433,
+          43.5862185
+        ],
+        [
+          -110.8272472,
+          43.5862173
+        ],
+        [
+          -110.8272486,
+          43.5862142
+        ],
+        [
+          -110.8272484,
+          43.5861899
+        ],
+        [
+          -110.8272477,
+          43.5861644
+        ],
+        [
+          -110.8272493,
+          43.5861479
+        ],
+        [
+          -110.8272609,
+          43.5861229
+        ],
+        [
+          -110.8272765,
+          43.5860945
+        ],
+        [
+          -110.8272897,
+          43.5860704
+        ],
+        [
+          -110.8273041,
+          43.5860442
+        ],
+        [
+          -110.8273174,
+          43.586019
+        ],
+        [
+          -110.827332,
+          43.5859919
+        ],
+        [
+          -110.8273487,
+          43.585962
+        ],
+        [
+          -110.8273631,
+          43.5859355
+        ],
+        [
+          -110.827377,
+          43.5859099
+        ],
+        [
+          -110.8274395,
+          43.585928
+        ],
+        [
+          -110.8274456,
+          43.5859297
+        ],
+        [
+          -110.8273713,
+          43.586081
+        ],
+        [
+          -110.8273577,
+          43.5861212
+        ],
+        [
+          -110.8273501,
+          43.5861578
+        ],
+        [
+          -110.8273472,
+          43.5861938
+        ],
+        [
+          -110.827347,
+          43.5862289
+        ],
+        [
+          -110.8273554,
+          43.586297
+        ],
+        [
+          -110.8273842,
+          43.586526
+        ],
+        [
+          -110.82731,
+          43.5865281
+        ],
+        [
+          -110.8273233,
+          43.5870907
+        ],
+        [
+          -110.8273273,
+          43.5872592
+        ]
+      ],
+      "point": [
+        -110.8267747,
+        43.5866465
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8305409,43.5843632,-110.82496,43.5884057/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Bodega",
+      "kind": "Services",
+      "osm": "way/235231735",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8261825,
+        43.5857258
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8305409,43.5843632,-110.82496,43.5884057/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines include the store beside the road."
+      }
+    },
+    {
+      "name": "Cody House",
+      "kind": "Services",
+      "osm": "way/235170088",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8292294,
+        43.5886892
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "Olympic Sports Plaza",
+      "kind": "Services",
+      "osm": "way/235170083",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8293184,
+        43.5870431
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8305409,43.5843632,-110.82496,43.5884057/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    },
+    {
+      "name": "The General Store",
+      "kind": "Services",
+      "osm": "way/235170094",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.827828,
+        43.5879434
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8306185,43.5859222,-110.8250375,43.5899646/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-07-19",
+        "observation": "The 2022 roof fits the store footprint by the tram. Trees obscure part of it in 2024.",
+        "support": "https://www.jacksonhole.com/dining/teton-village-dining"
+      }
+    },
+    {
+      "name": "Walk Festival Hall",
+      "kind": "Services",
+      "osm": "way/235170084",
+      "sheet": "jackson-hole-mountain-resort-new21-p1",
+      "point": [
+        -110.8282905,
+        43.5882077
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01"
+      }
+    }
+  ]
+}

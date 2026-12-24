@@ -1,0 +1,142 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "0": "https://www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf"
+  },
+  "places": [
+    {
+      "name": "White Salmon Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/147063468",
+      "sheet": "0",
+      "point": [
+        -121.653879,
+        48.861978
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6570381,48.8605729,-121.6508933,48.8646153/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-21"
+      }
+    },
+    {
+      "name": "Heather Meadows Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/614262575",
+      "sheet": "0",
+      "point": [
+        -121.6789433,
+        48.8617847
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6820156,48.8597635,-121.675871,48.8638059/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-21"
+      }
+    },
+    {
+      "name": "Raven Hut Lodge",
+      "kind": "Lodges",
+      "osm": "way/147063477",
+      "sheet": "0",
+      "point": [
+        -121.6604136,
+        48.8577755
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6634857,48.8557543,-121.6573415,48.8597967/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-21"
+      }
+    },
+    {
+      "name": "White Salmon lot",
+      "kind": "Parking",
+      "osm": "way/309280645",
+      "sheet": "0",
+      "outline": [
+        [
+          -121.6548234,
+          48.8623371
+        ],
+        [
+          -121.6551241,
+          48.8621335
+        ],
+        [
+          -121.654544,
+          48.8618114
+        ],
+        [
+          -121.6539736,
+          48.8622076
+        ],
+        [
+          -121.6532582,
+          48.8621792
+        ],
+        [
+          -121.6532438,
+          48.8625361
+        ],
+        [
+          -121.6534646,
+          48.8627319
+        ],
+        [
+          -121.6533534,
+          48.8635061
+        ],
+        [
+          -121.6532891,
+          48.8637085
+        ],
+        [
+          -121.6534674,
+          48.8641148
+        ],
+        [
+          -121.6534674,
+          48.864503
+        ],
+        [
+          -121.6537786,
+          48.8646089
+        ],
+        [
+          -121.6542935,
+          48.8639949
+        ],
+        [
+          -121.6546154,
+          48.8639243
+        ],
+        [
+          -121.6548234,
+          48.8623371
+        ]
+      ],
+      "point": [
+        -121.6540524,
+        48.8632102
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6570381,48.8605729,-121.6508933,48.8646153/900x900.jpg?collection=naip&item=wa_m_4812111_ne_10_060_20230921_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-21"
+      }
+    }
+  ]
+}

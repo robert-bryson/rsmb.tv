@@ -1,0 +1,1108 @@
+{
+  "manifest": "manifests/20261223T185546Z.json",
+  "bases": [
+    {
+      "area": "grandvalira",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Funicamp",
+        "osm": "way/183033048",
+        "sector": "Encamp",
+        "tenants": [
+          {
+            "name": "Funicamp ski lockers",
+            "kind": "Services",
+            "source": "large-pair-8-1"
+          },
+          {
+            "name": "Funicamp ski pass collection",
+            "kind": "Services",
+            "source": "large-pair-8-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Funicamp underground parking",
+          "sector": "Encamp",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/1933942547",
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-8-3",
+          "point": [
+            1.5876803,
+            42.5354027
+          ],
+          "view": "69b29d9e354852be880828e08293ea6824c20bc4e035781aff9bb00608c7f612",
+          "observation": "The municipal point matches the underground garage beneath the station complex. It identifies the facility only. Check signs for the ramp.",
+          "parkingPoint": "garage"
+        },
+        {
+          "name": "Shusski Apartments",
+          "sector": "Encamp",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/6313717322",
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-8-4",
+          "point": [
+            1.5875247,
+            42.5349916
+          ],
+          "view": "b9811654f502fd6713fc9b241eee51de4b265174e47405721b898d47a147a972",
+          "observation": "The aparthotel faces the station across the access road. Its restaurant, ski storage and rental services use the same host.",
+          "mappedName": "Shusski",
+          "tenants": [
+            {
+              "name": "Shusski guest ski storage",
+              "kind": "Services",
+              "source": "large-pair-8-4"
+            },
+            {
+              "name": "Shusski Funicamp equipment rental",
+              "kind": "Services",
+              "source": "large-pair-8-5"
+            },
+            {
+              "name": "La Terrasseta Restaurant",
+              "kind": "Dining",
+              "source": "large-pair-8-6"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/1933942547",
+          "source": "large-pair-8-3",
+          "point": [
+            1.58768,
+            42.5354
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Feixes del Funicamp and garage ramp",
+          "nextCheck": "The town marker is 13.7 m outside the candidate surface outline. Verify the winter extent and the entrance to the covered garage.",
+          "sources": [
+            "large-pair-8-7",
+            "large-pair-8-8"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-8-1": {
+          "url": "https://www.grandvalira.com/en/services/ski-lockers",
+          "label": "Visitor guide",
+          "sha256": "ecdc09d204d025f2772f25526b942f30b50c4a48c2393d8444aa5c5d8e684aeb"
+        },
+        "large-pair-8-2": {
+          "url": "https://www.grandvalira.com/en/ski-pass/where-pick-up",
+          "label": "Visitor guide",
+          "sha256": "c5149a34f631bfcb4bd2a694f2627d81638778998a084bdf5af59f915205699f"
+        },
+        "large-pair-8-3": {
+          "url": "https://www.encamp.ad/ca/encamp-el-pas-de-la-casa/planol/%40%40place_view/aparcament-funicamp",
+          "label": "Visitor guide",
+          "sha256": "3498aff9b05efb76bff23e0b95d3ea8e8cdcbae620e33df6e44b6fc3cda2b69a"
+        },
+        "large-pair-8-4": {
+          "url": "https://www.encamp.ad/en/practical-information/accommodations/%40%40accommodation_view/aparthotel-shusski",
+          "label": "Visitor guide",
+          "sha256": "18a435bad5f170169d21f7ea07357eae791f47a79e8122d4f016a077368c7974"
+        },
+        "large-pair-8-5": {
+          "url": "https://www.shusski.com/en/node/13161",
+          "label": "Visitor guide",
+          "sha256": "2d3f404448097f36b40aae62dc21ecc08ca667a378c6cb96b16ed1da9fb57e7c"
+        },
+        "large-pair-8-6": {
+          "url": "https://www.nextahotels.com/en/shusski-apartments.html",
+          "label": "Visitor guide",
+          "sha256": "9675d68dd8210994e2f0f45c466e337dffed286fba718ab871655a468b3b4bca"
+        },
+        "large-pair-8-7": {
+          "url": "https://www.encamp.ad/ca/encamp-el-pas-de-la-casa/planol/%40%40place_view/aparcament-feixes-del-funicamp",
+          "label": "Visitor guide",
+          "sha256": "51c212160ab97f9eac3ece8dd4903c95350c5e2967b189e202f4dfc1a3b3aca3"
+        },
+        "large-pair-8-8": {
+          "url": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+          "label": "Visitor guide",
+          "sha256": "4d0c03bb11209a921ce06c84d69ad4165e1c45646308e447a77ae6c319bd3059"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The town and map agree on the underground garage. A separate surface lot reference misses the polygon.",
+      "hosts": [
+        {
+          "osm": "way/183033048",
+          "name": "Funicamp"
+        }
+      ]
+    },
+    {
+      "area": "grandvalira",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Canillo gondola",
+        "osm": "way/542627594",
+        "sector": "Canillo",
+        "tenants": [
+          {
+            "name": "Canillo ticket office",
+            "kind": "Services",
+            "source": "large-pair-9-1"
+          },
+          {
+            "name": "Canillo gondola accessible restrooms",
+            "kind": "Services",
+            "source": "large-pair-9-2"
+          },
+          {
+            "name": "Canillo Motorcycle Museum",
+            "kind": "Services",
+            "source": "large-pair-9-3"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Hotel Font d’Argent Canillo",
+          "sector": "Canillo",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/3928793750",
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-9-4",
+          "point": [
+            1.600783,
+            42.5672131
+          ],
+          "view": "3a5b5b774ff13a674169078866091a8991e4c115e44d4ed32ae3fb6f728c7243",
+          "observation": "The hotel point matches the building by the curve northwest of the gondola. Guest facilities share the hotel.",
+          "mappedName": "Font d'Argent",
+          "tenants": [
+            {
+              "name": "Font d’Argent buffet restaurant",
+              "kind": "Dining",
+              "source": "large-pair-9-4"
+            },
+            {
+              "name": "Font d’Argent wellness centre",
+              "kind": "Services",
+              "source": "large-pair-9-4"
+            },
+            {
+              "name": "Font d’Argent guest ski lockers",
+              "kind": "Services",
+              "source": "large-pair-9-4"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/3928793750",
+          "source": "large-pair-9-4",
+          "point": [
+            1.60082,
+            42.56723
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Canillo garage and upper lockers",
+          "nextCheck": "Match the signed La Arenyeta ramp. The unnamed entrance is about 53 m west of the operator point. The Forn lockers belong at the upper station.",
+          "sources": [
+            "large-pair-9-5",
+            "large-pair-9-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-9-1": {
+          "url": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+          "label": "Visitor plan",
+          "sha256": "74a6e36687c20efceac17d7a7d8d8d96d2d3bc47192840114de1204bfa288260"
+        },
+        "large-pair-9-2": {
+          "url": "https://www.grandvalira.com/en/ski-adapte",
+          "label": "Visitor guide",
+          "sha256": "b946ce6e58a50f92e10b38b2d83d7d91e3e1bd3e2c2a1566985eead8d0e59c85"
+        },
+        "large-pair-9-3": {
+          "url": "https://visitandorra.com/en/points-of-interest/motorcycle-museum/",
+          "label": "Visitor guide",
+          "sha256": "13c48e2e3d9733a40abb2ba2cc2ba5de3bda38f9279ec6000f31a65acbb717d3"
+        },
+        "large-pair-9-4": {
+          "url": "https://www.hotelfontdargentcanillo.com/en/",
+          "label": "Visitor guide",
+          "sha256": "c6bc39d856a9a47e49b4909433d312ad064b510730ca2d0c31e06c1da545d5c5"
+        },
+        "large-pair-9-5": {
+          "url": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+          "label": "Visitor guide",
+          "sha256": "4d0c03bb11209a921ce06c84d69ad4165e1c45646308e447a77ae6c319bd3059"
+        },
+        "large-pair-9-6": {
+          "url": "https://www.grandvalira.com/en/services/ski-lockers",
+          "label": "Visitor guide",
+          "sha256": "ecdc09d204d025f2772f25526b942f30b50c4a48c2393d8444aa5c5d8e684aeb"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The lower garage is listed, but the unnamed entrance is separated from the published waypoint.",
+      "hosts": [
+        {
+          "osm": "way/542627594",
+          "name": "Canillo gondola"
+        }
+      ]
+    },
+    {
+      "area": "grandvalira",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Cubil parking",
+        "osm": "way/174888991",
+        "sector": "Grau Roig"
+      },
+      "additions": [
+        {
+          "name": "Cubil service building",
+          "sector": "Grau Roig",
+          "kind": "Lodges",
+          "precision": "point",
+          "osm": "node/621473071",
+          "group": "geo3_gr",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-10-1",
+          "point": [
+            1.695954,
+            42.5320767
+          ],
+          "view": "538c9ae334c216812ab27992e2e4efe97c767d938aeb313b4fbe44b95ec87e9b",
+          "observation": "The mapped Cubil restaurant sits on the roof at the west end of the car park beside the rental shop. The operator places lockers in this service building.",
+          "mappedName": "Cubil",
+          "tenants": [
+            {
+              "name": "Self-Service Cubil",
+              "kind": "Dining",
+              "source": "large-pair-10-2"
+            },
+            {
+              "name": "Cubil ski lockers",
+              "kind": "Services",
+              "source": "large-pair-10-3"
+            }
+          ]
+        },
+        {
+          "name": "Pic Blanc chairlift",
+          "sector": "Grau Roig",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/621165020",
+          "group": "geo3_gr",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-10-4",
+          "point": [
+            1.6972112,
+            42.5307152
+          ],
+          "view": "dd63764d1c91de6bbf51c358394eb717ac59dce2b324c4a75c0b73af6af1f92a",
+          "observation": "The terminal in the meadow matches the lower end of the Pic Blanc lift line. It is south of the car park."
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Grau Roig medical centre and Antenes parking",
+          "nextCheck": "The operator lists a centre at the foot of the slopes. Verify the entrance on a current plan and separate the eastern parking sections.",
+          "sources": [
+            "large-pair-10-5",
+            "large-pair-10-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-10-1": {
+          "url": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+          "label": "Visitor plan",
+          "sha256": "74a6e36687c20efceac17d7a7d8d8d96d2d3bc47192840114de1204bfa288260"
+        },
+        "large-pair-10-2": {
+          "url": "https://www.grandvalira.com/en/leisure-dining/restaurants/self-service-cubil",
+          "label": "Visitor guide",
+          "sha256": "f9a827591396bb4517599d56d01412c9ed36d1e261e341e8b6b6d503a70c5a56"
+        },
+        "large-pair-10-3": {
+          "url": "https://www.grandvalira.com/en/services/ski-lockers",
+          "label": "Visitor guide",
+          "sha256": "ecdc09d204d025f2772f25526b942f30b50c4a48c2393d8444aa5c5d8e684aeb"
+        },
+        "large-pair-10-4": {
+          "url": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
+          "label": "Undated map",
+          "sha256": "85169f714102cf2c04c3bfa73dce6b4f5ebbf52e6081138daa7559ccdba143ab"
+        },
+        "large-pair-10-5": {
+          "url": "https://www.grandvalira.com/en/services/medical-centre",
+          "label": "Visitor guide",
+          "sha256": "a7cef44c442a868300a9a306b18d00d5ac65fa307bca1577a57f649b634ab5cb"
+        },
+        "large-pair-10-6": {
+          "url": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+          "label": "Visitor guide",
+          "sha256": "4d0c03bb11209a921ce06c84d69ad4165e1c45646308e447a77ae6c319bd3059"
+        }
+      },
+      "extracts": {
+        "geo3_gr": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C42.530423%2C1.69673%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Bamenity%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Bshop%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Btourism%5D%3Bnwr%28around%3A320%2C42.530423%2C1.69673%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "e106e89be4039d35b06cbd7e36c6eee84084b236e85ce04617f78554516b5e38"
+        }
+      },
+      "parkingReview": "Retained Cubil. The Antenes lots are farther east and need separate boundaries.",
+      "hosts": [
+        {
+          "osm": "way/174888991",
+          "name": "Cubil parking"
+        },
+        {
+          "osm": "node/12033527427",
+          "name": "Viladomat Ríbuls ski rental"
+        }
+      ]
+    },
+    {
+      "area": "mayrhofen",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Horbergbahn public valley entrance",
+        "osm": "way/96638794",
+        "sector": "Schwendau · Horbergbahn",
+        "tenants": [
+          {
+            "name": "Sport Fankhauser Horbergbahn ski rental",
+            "kind": "Services",
+            "source": "large-pair-11-1"
+          },
+          {
+            "name": "Horbergbahn ski depot",
+            "kind": "Services",
+            "source": "large-pair-11-2"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Yeti Bar",
+          "sector": "Schwendau · Horbergbahn",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/128948722",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-11-3",
+          "point": [
+            11.8582272,
+            47.1909257
+          ],
+          "view": "f2d6a85a089e17f5635be5ede1d21ae5f97699ead722741d523dc7b4da291680",
+          "observation": "The detached building opposite the terminal matches the tourism directory waypoint.",
+          "outline": [
+            [
+              11.8579974,
+              47.1910269
+            ],
+            [
+              11.8579781,
+              47.1909895
+            ],
+            [
+              11.8579775,
+              47.1909823
+            ],
+            [
+              11.8579795,
+              47.1909742
+            ],
+            [
+              11.8579854,
+              47.1909692
+            ],
+            [
+              11.8579987,
+              47.1909606
+            ],
+            [
+              11.8580286,
+              47.1909521
+            ],
+            [
+              11.858134,
+              47.1909282
+            ],
+            [
+              11.8581393,
+              47.1909093
+            ],
+            [
+              11.8581526,
+              47.1908917
+            ],
+            [
+              11.8581745,
+              47.1908741
+            ],
+            [
+              11.858205,
+              47.1908633
+            ],
+            [
+              11.8582275,
+              47.190861
+            ],
+            [
+              11.8582189,
+              47.1908475
+            ],
+            [
+              11.8582839,
+              47.1908245
+            ],
+            [
+              11.8583349,
+              47.1909138
+            ],
+            [
+              11.8583164,
+              47.1909183
+            ],
+            [
+              11.8583349,
+              47.1909602
+            ],
+            [
+              11.8579974,
+              47.1910269
+            ]
+          ],
+          "mappedName": "Yeti-Bar"
+        },
+        {
+          "name": "Horbergbahn east parking",
+          "sector": "Schwendau · Horbergbahn",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/320793545",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-11-5",
+          "point": [
+            11.8597838,
+            47.1906633
+          ],
+          "view": "60891cd42f78e69c328e418e67853360983261853e451a233eb55b1300d504c4",
+          "observation": "The public parking strip follows the access road east of the original station lot. The neighboring bus-only area is excluded.",
+          "outline": [
+            [
+              11.8591106,
+              47.1908119
+            ],
+            [
+              11.8604735,
+              47.190674
+            ],
+            [
+              11.8604589,
+              47.1906058
+            ],
+            [
+              11.8603988,
+              47.1905522
+            ],
+            [
+              11.8600881,
+              47.1905147
+            ],
+            [
+              11.8590927,
+              47.1906251
+            ],
+            [
+              11.8591106,
+              47.1908119
+            ]
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/128948722",
+          "source": "large-pair-11-4",
+          "point": [
+            11.858112778680876,
+            47.19094588273808
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Horbergbahn north parking",
+          "nextCheck": "Separate the coach-only section from the overlapping northern lot and verify the winter crossing.",
+          "sources": [
+            "large-pair-11-5",
+            "large-pair-11-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-11-1": {
+          "url": "https://www.mayrhofen.at/en/products/ski-rental-sport-fankhauser-horbergbahn-valley-station",
+          "label": "Visitor guide",
+          "sha256": "07d9e6f69369f8424e6c5d7a2c3ec65248707954050a876bb61efca5e75383c0"
+        },
+        "large-pair-11-2": {
+          "url": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+          "label": "Visitor guide",
+          "sha256": "56d250b1db17cc6f0e0695da121ff984fac6a3ebdcdbcd7653d113efe795ab67"
+        },
+        "large-pair-11-3": {
+          "url": "https://www.yeti-bar.com/",
+          "label": "Visitor guide",
+          "sha256": "83e5daca440fdee23234ee8991d8c7fdd42b3433a9c716e18dc9ca20d416c313"
+        },
+        "large-pair-11-4": {
+          "url": "https://www.mayrhofen.at/de/service-providers/yeti-bar",
+          "label": "Visitor guide",
+          "sha256": "684a53f69d2b99f94cc34583188be9702fc0cd3d34fea99e5ce6e886f6610e7e"
+        },
+        "large-pair-11-5": {
+          "url": "https://www.mayrhofen.at/de/service-providers/parkplatz-horbergbahn",
+          "label": "Visitor guide",
+          "sha256": "8ca9f870d123924d832c32403e1b29601064ec35a8d4d964500c6998af00e3c7"
+        },
+        "large-pair-11-6": {
+          "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+          "label": "Visitor guide",
+          "sha256": "43643b13051f0b0b61e9eabe416c8b9e7de8e61f1530374f2a28888f1286c7db"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "Added the eastern public strip. Excluded bus-only parking, overlapping outlines and the narrow strip across the field.",
+      "hosts": [
+        {
+          "osm": "way/96638794",
+          "name": "Horbergbahn public valley entrance"
+        },
+        {
+          "osm": "way/96638799",
+          "name": "Horbergbahn day parking"
+        }
+      ]
+    },
+    {
+      "area": "mayrhofen",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Penkenbahn valley station",
+        "osm": "way/236173117",
+        "sector": "Mayrhofen · Penkenbahn",
+        "tenants": [
+          {
+            "name": "Penkenbahn ski depot",
+            "kind": "Services",
+            "source": "large-pair-12-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Sozialzentrum parking garage entrance",
+          "sector": "Mayrhofen · Penkenbahn",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/10240238760",
+          "group": "geo4_gate12",
+          "osmTimestamp": "2022-12-05T14:32:01Z",
+          "source": "large-pair-12-2",
+          "point": [
+            11.8609285,
+            47.1658084
+          ],
+          "view": "97ce00bc93ac7d79f1a5e84e1517e177bf79de4b9c1b1f289d1750dabd2cfdb5",
+          "observation": "The garage entrance is on the west side of the social centre, several streets north of the lift. There is no car park at Penkenbahn itself.",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Bründl Sports Penkenbahn valley ski rental",
+          "sector": "Mayrhofen · Penkenbahn",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/4679567212",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-12-3",
+          "point": [
+            11.8608905,
+            47.1632434
+          ],
+          "view": "e18f9db63954b48e9b62393d554ab7b58c551633eb1d2023daa88b54225c1fb8",
+          "observation": "The shop at Hauptstraße 472 is on the east edge of the terminal complex. The upper shop has a different location.",
+          "mappedName": "Bründl Sports"
+        },
+        {
+          "name": "Sport & Spa Hotel Strass",
+          "sector": "Mayrhofen · Penkenbahn",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/117375475",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-12-4",
+          "point": [
+            11.8608526,
+            47.1637642
+          ],
+          "view": "5d48f02c4a6e080d7ff91edd6e5e728ae3bf7161c2bc3598cc1c543e09698f07",
+          "observation": "The hotel fronts the main street just northeast of Penkenbahn. The outline covers the central hotel block.",
+          "outline": [
+            [
+              11.8615066,
+              47.1640363
+            ],
+            [
+              11.861448,
+              47.1640537
+            ],
+            [
+              11.861429,
+              47.1640229
+            ],
+            [
+              11.8612428,
+              47.164077
+            ],
+            [
+              11.8612245,
+              47.1640903
+            ],
+            [
+              11.8612027,
+              47.1640906
+            ],
+            [
+              11.8611898,
+              47.1640801
+            ],
+            [
+              11.8611913,
+              47.1640661
+            ],
+            [
+              11.8611748,
+              47.1640403
+            ],
+            [
+              11.8611603,
+              47.1640448
+            ],
+            [
+              11.8611222,
+              47.1640565
+            ],
+            [
+              11.860946,
+              47.1641108
+            ],
+            [
+              11.8609482,
+              47.1641286
+            ],
+            [
+              11.8609324,
+              47.1641422
+            ],
+            [
+              11.8609066,
+              47.1641477
+            ],
+            [
+              11.8608825,
+              47.1641398
+            ],
+            [
+              11.8607644,
+              47.1639652
+            ],
+            [
+              11.8607666,
+              47.1639506
+            ],
+            [
+              11.86078,
+              47.1639414
+            ],
+            [
+              11.8607634,
+              47.1639147
+            ],
+            [
+              11.8607384,
+              47.1639221
+            ],
+            [
+              11.8607087,
+              47.1638738
+            ],
+            [
+              11.8606628,
+              47.1638858
+            ],
+            [
+              11.8606039,
+              47.1638827
+            ],
+            [
+              11.8605316,
+              47.1638639
+            ],
+            [
+              11.8604559,
+              47.1638826
+            ],
+            [
+              11.8604217,
+              47.1638142
+            ],
+            [
+              11.8603471,
+              47.1637934
+            ],
+            [
+              11.8603986,
+              47.1637054
+            ],
+            [
+              11.8605876,
+              47.1636218
+            ],
+            [
+              11.8606911,
+              47.1636433
+            ],
+            [
+              11.8606348,
+              47.1635539
+            ],
+            [
+              11.8610458,
+              47.1633808
+            ],
+            [
+              11.8610603,
+              47.1634015
+            ],
+            [
+              11.8611041,
+              47.1633862
+            ],
+            [
+              11.861122,
+              47.1634315
+            ],
+            [
+              11.8611918,
+              47.1634134
+            ],
+            [
+              11.8613181,
+              47.163609
+            ],
+            [
+              11.8612887,
+              47.1636188
+            ],
+            [
+              11.8613227,
+              47.1636725
+            ],
+            [
+              11.8613525,
+              47.1638225
+            ],
+            [
+              11.8614572,
+              47.1639827
+            ],
+            [
+              11.8614723,
+              47.1639784
+            ],
+            [
+              11.8615066,
+              47.1640363
+            ]
+          ],
+          "mappedName": "Sporthotel Strass"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/10240238760",
+          "source": "large-pair-12-2",
+          "point": [
+            11.86100595,
+            47.1659315671287
+          ]
+        },
+        {
+          "osm": "way/117375475",
+          "source": "large-pair-12-4",
+          "point": [
+            11.8610179424286,
+            47.1636041669292
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Penkenbahn garage walking route",
+          "nextCheck": "Verify pedestrian exits and the walk from Sozialzentrum. The operator directs visiting drivers to the Ahornbahn lot.",
+          "sources": [
+            "large-pair-12-5",
+            "large-pair-12-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-12-1": {
+          "url": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+          "label": "Visitor guide",
+          "sha256": "56d250b1db17cc6f0e0695da121ff984fac6a3ebdcdbcd7653d113efe795ab67"
+        },
+        "large-pair-12-2": {
+          "url": "https://www.mayrhofen.at/de/service-providers/tiefgarage-sozialzentrum-mayrhofen",
+          "label": "Visitor guide",
+          "sha256": "e2c9938bec8e890947113e22045a8bb6c7ab53116b65a4cd4af3084a0ef7ae21"
+        },
+        "large-pair-12-3": {
+          "url": "https://www.bruendl.at/en/locations/mayrhofen",
+          "label": "Visitor guide",
+          "sha256": "816a4cc39027be37dcf3d0f38b3b56a7c27d6649d25d912c539e48b38f553ded"
+        },
+        "large-pair-12-4": {
+          "url": "https://www.mayrhofen.at/de/service-providers/sport-y-spa-hotel-strass-96ab61f2-5021-4c4b-b6f3-2528da7523f3",
+          "label": "Visitor guide",
+          "sha256": "50c69bbb973083322b0f025f75e11fd5446c11a4987149fe03007bbb14ad0cbf"
+        },
+        "large-pair-12-5": {
+          "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+          "label": "Visitor guide",
+          "sha256": "43643b13051f0b0b61e9eabe416c8b9e7de8e61f1530374f2a28888f1286c7db"
+        }
+      },
+      "extracts": {
+        "geo4_gate12": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.8566188,47.1606718,11.864555,47.1660678",
+          "sha256": "ad4cbd2051692e6ec7186a2ed26aa58f85ea06ab6a4559c0d5a9a80179b4c408"
+        }
+      },
+      "parkingReview": "No parking directly at Penkenbahn. The public Sozialzentrum garage is a separate walk to the north.",
+      "hosts": [
+        {
+          "osm": "way/236173117",
+          "name": "Penkenbahn valley station"
+        },
+        {
+          "osm": "way/598618366",
+          "name": "Penkenbahn ticket office"
+        }
+      ]
+    },
+    {
+      "area": "mayrhofen",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Ahornbahn valley station",
+        "osm": "way/129120739",
+        "sector": "Mayrhofen · Ahornbahn",
+        "tenants": [
+          {
+            "name": "Ahornbahn ski depot",
+            "kind": "Services",
+            "source": "large-pair-13-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Bründl Sports Ahornbahn ski rental",
+          "sector": "Mayrhofen · Ahornbahn",
+          "kind": "Services",
+          "precision": "site",
+          "osm": "node/5416708038",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-13-2",
+          "point": [
+            11.8605211,
+            47.1600998
+          ],
+          "view": "b03b0fdd659e5be763476f30fbeb9b6685c595f3ca93e8a096c95127889c9cc5",
+          "observation": "Two points carry Ahornstraße 853. The one on the slope-side building by the station parking rows matches the valley shop description. Check the door on arrival.",
+          "mappedName": "Bründl Sports Ahornbahn Station"
+        },
+        {
+          "name": "Stoaner’s Bienenhäusl",
+          "sector": "Mayrhofen · Ahornbahn",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/8901802197",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-13-3",
+          "point": [
+            11.8603009,
+            47.1598653
+          ],
+          "view": "ebcc44804909d9e82213215c9f12c644a9f43134024e15cfd3cb35f8e105b5be",
+          "observation": "The restaurant sits at the edge of the meadow south of the day parking.",
+          "mappedName": "Stoaner's Bienenhäusl"
+        },
+        {
+          "name": "Hotel Gasthof Perauer",
+          "sector": "Mayrhofen · Ahornbahn",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/129120806",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-13-4",
+          "point": [
+            11.8610948,
+            47.1610233
+          ],
+          "view": "56a863fedb6b4fbb6fc46e0e798a43289622568d5eaa53b9270a9ab7b95627d6",
+          "observation": "Both hotel and restaurant listings point to the roof northeast of the terminal.",
+          "outline": [
+            [
+              11.8608737,
+              47.1610354
+            ],
+            [
+              11.8611259,
+              47.1608904
+            ],
+            [
+              11.8613017,
+              47.1610187
+            ],
+            [
+              11.8610965,
+              47.1611562
+            ],
+            [
+              11.8610461,
+              47.1611543
+            ],
+            [
+              11.8608737,
+              47.1610354
+            ]
+          ],
+          "mappedName": "Gasthof Perauer",
+          "tenants": [
+            {
+              "name": "Gasthof Perauer restaurant",
+              "kind": "Dining",
+              "source": "large-pair-13-5"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/8901802197",
+          "source": "large-pair-13-3",
+          "point": [
+            11.8602484,
+            47.1600358
+          ]
+        },
+        {
+          "osm": "way/129120806",
+          "source": "large-pair-13-4",
+          "point": [
+            11.861093044281,
+            47.1610072210704
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Ahornstraße storefront and parking",
+          "nextCheck": "Check the individual rental door at number 853 and signed hotel guest spaces. Do not count the second mapped shop as an extra branch.",
+          "sources": [
+            "large-pair-13-2",
+            "large-pair-13-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-13-1": {
+          "url": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+          "label": "Visitor guide",
+          "sha256": "56d250b1db17cc6f0e0695da121ff984fac6a3ebdcdbcd7653d113efe795ab67"
+        },
+        "large-pair-13-2": {
+          "url": "https://www.bruendl.at/en/locations/mayrhofen",
+          "label": "Visitor guide",
+          "sha256": "816a4cc39027be37dcf3d0f38b3b56a7c27d6649d25d912c539e48b38f553ded"
+        },
+        "large-pair-13-3": {
+          "url": "https://www.mayrhofen.at/en/service-providers/stoaners-bienenhaeusl",
+          "label": "Visitor guide",
+          "sha256": "fa87b65ca1e4114d4dfcdb7f5c18783996ef3d48f8dfe5f3207b1a0577f8b6a1"
+        },
+        "large-pair-13-4": {
+          "url": "https://www.mayrhofen.at/de/service-providers/hotel-gasthof-perauer-54106",
+          "label": "Visitor guide",
+          "sha256": "685a2b7cee3ad59a9c452dcca5ed8d99c01b2a2c7d2d946c491e843b1328ca00"
+        },
+        "large-pair-13-5": {
+          "url": "https://www.mayrhofen.at/de/service-providers/hotel-und-gasthof-perauer-gmbh",
+          "label": "Visitor guide",
+          "sha256": "f629273cfdd0c3d7aa997b0358cc0a934730997b6f227ff66f5aec18e5af0193"
+        },
+        "large-pair-13-6": {
+          "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+          "label": "Visitor guide",
+          "sha256": "43643b13051f0b0b61e9eabe416c8b9e7de8e61f1530374f2a28888f1286c7db"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "Kept the verified day lot. No extra public boundary inferred from nearby hotel parking.",
+      "hosts": [
+        {
+          "osm": "way/129120739",
+          "name": "Ahornbahn valley station"
+        },
+        {
+          "osm": "way/122671522",
+          "name": "Ahornbahn day parking"
+        }
+      ]
+    }
+  ]
+}

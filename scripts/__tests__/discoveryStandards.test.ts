@@ -35,10 +35,10 @@ describe('JSON Feed 1.1', () => {
         const original = structuredClone(posts);
         const feed = buildJsonFeed(posts);
         expect(feed.version).toBe('https://jsonfeed.org/version/1.1');
-        expect(feed.feed_url).toBe('https://rsmb.tv/feed.json');
-        expect(feed.authors).toEqual([{ name: 'Robby Bryson', url: 'https://rsmb.tv' }]);
+        expect(feed.feed_url).toBe('https://www.rsmb.tv/feed.json');
+        expect(feed.authors).toEqual([{ name: 'Robby Bryson', url: 'https://www.rsmb.tv' }]);
         expect(feed.items.map(item => item.id)).toEqual(['https://rsmb.tv/trips/coast', 'https://rsmb.tv/blog/old']);
-        expect(feed.items[0]).toEqual({ id: 'https://rsmb.tv/trips/coast', url: 'https://rsmb.tv/trips/coast', title: 'Coast', content_text: 'A ride', date_published: '2026-02-01T00:00:00.000Z' });
+        expect(feed.items[0]).toEqual({ id: 'https://rsmb.tv/trips/coast', url: 'https://www.rsmb.tv/trips/coast', title: 'Coast', content_text: 'A ride', date_published: '2026-02-01T00:00:00.000Z' });
         expect(feed.items[1].content_text).toBe('A & B < C');
         expect(JSON.stringify(feed)).not.toMatch(/private|Secret draft|development/);
         expect(buildJsonFeed([{ ...posts[0], title: 'Revised title' }]).items[0].id).toBe(feed.items[1].id);

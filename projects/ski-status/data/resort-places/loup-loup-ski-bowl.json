@@ -1,0 +1,104 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://skitheloup.org/plan-your-visit/getting-here/",
+    "parking0": "https://skitheloup.org/plan-your-visit/getting-here/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Wolf Den Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/266484156",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -119.9109939,
+        48.3943315
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9146056,48.392642,-119.9085175,48.3966845/900x900.jpg?collection=naip&item=wa_m_4811933_se_11_060_20230722_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-22"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The resort confirms the lodge was rebuilt. The orthophoto, two building outlines and lidar agree on the new roof north of the former footprint.",
+        "source": "https://skitheloup.org/plan-your-visit/wolf-den-day-lodge/",
+        "previous": [
+          -119.9110615,
+          48.3941608
+        ]
+      }
+    },
+    {
+      "name": "Main parking lot",
+      "kind": "Parking",
+      "osm": "way/266484183",
+      "sheet": "parking0",
+      "outline": [
+        [
+          -119.911122,
+          48.3956777
+        ],
+        [
+          -119.9117352,
+          48.3959158
+        ],
+        [
+          -119.912248,
+          48.3959229
+        ],
+        [
+          -119.9128038,
+          48.3958062
+        ],
+        [
+          -119.9132126,
+          48.3954586
+        ],
+        [
+          -119.9118105,
+          48.3945586
+        ],
+        [
+          -119.911122,
+          48.3944085
+        ],
+        [
+          -119.910706,
+          48.394861
+        ],
+        [
+          -119.9115631,
+          48.3952562
+        ],
+        [
+          -119.911122,
+          48.3956777
+        ]
+      ],
+      "point": [
+        -119.9120616,
+        48.3951657
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9146056,48.392642,-119.9085175,48.3966845/900x900.jpg?collection=naip&item=wa_m_4811933_se_11_060_20230722_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-22"
+      }
+    }
+  ]
+}

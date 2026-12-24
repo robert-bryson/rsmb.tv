@@ -1,12 +1,24 @@
-import { formatSkiStat, formatSnowDepth, type ColumnKey, type SkiUnits } from './browse';
+import { forecastLevel } from '../../../shared/skiConditionsScope';
+import { browseForecast, formatSkiStat, type BrowseConditions, formatSnowDepth, formatWindSpeed, type ColumnKey, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
-import { isSkiingStatus, localReportTime, reportAgeLabel, type Conditions, type ResortReport, type ResortStatus } from './conditions';
+import { isSkiingStatus, localReportTime, reportAgeLabel, skiDayForecast, type Conditions, type ResortReport, type ResortStatus } from './conditions';
 import { localSkiDate } from './localSkiDate';
 
 const observationDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export function formatObservationDate(date: string) {
     return observationDate.format(new Date(`${date}T00:00:00Z`));
+}
+
+export function tripForecastSummary(area: SkiArea, date: string, units: SkiUnits, conditions: Conditions) {
+    const daily = skiDayForecast(conditions, area, date);
+    const label = formatObservationDate(date);
+    if (!daily) return `${label} · No daily forecast`;
+    const { level, day } = daily;
+    return [label, level === 'Area' ? 'Area estimate' : `${level} forecast`,
+        day.snowfallCm !== undefined ? `${formatSnowDepth(day.snowfallCm, units)} snow` : 'Snow unknown',
+        day.maxGustKph !== undefined && `${formatWindSpeed(day.maxGustKph, units)} gusts`,
+        day.hours !== 24 && `${day.hours} h of data`].filter(Boolean).join(' · ');
 }
 
 export function skiResultStatusGroup(status: ResortStatus) {
@@ -20,6 +32,9 @@ export function snowEvidence(report: ResortReport, now: number, area: SkiArea, {
 } = {}) {
     const zone = area.location.timeZone;
     const snowTime = observedAt ?? report.snowReportedAt;
+    // A separate inventory can supply undated snow. Its feed clock is not a measurement.
+    if (!snowTime && !report.snowReportedOn && report.feedUpdatedAt && report.terrain?.source &&
+        report.terrain.source.url !== report.source.url) return 'Observation time unknown';
     const reportTime = snowTime ?? (report.snowReportedOn ? undefined : report.reportedAt);
     const observedOn = snowTime ? localSkiDate(Date.parse(snowTime), zone ?? 'UTC') : report.snowReportedOn;
     const measurementDay = snowfall ? report.snowfallOn : undefined;
@@ -36,7 +51,17 @@ export function snowEvidence(report: ResortReport, now: number, area: SkiArea, {
 }
 
 /** Keep the export format independent of the labels used in the interface. */
-export function formatSkiDisplayStat(area: SkiArea, key: ColumnKey, units: SkiUnits, conditions?: Conditions) {
+export function formatSkiDisplayStat(area: SkiArea, key: ColumnKey, units: SkiUnits, conditions?: BrowseConditions) {
+    if (key.startsWith('forecast')) {
+        const value = formatSkiStat(area, key, units, conditions);
+        if (value === undefined) return;
+        const data = browseForecast(area, conditions);
+        if (data?.day) {
+            const level = data.level === 'Area' ? 'Area estimate' : data.level;
+            return [value, level, data.day.hours !== 24 && `${data.day.hours} h of data`].filter(Boolean).join(' · ');
+        }
+        return forecastLevel(data?.forecast) === 'Area' ? `${value} · Area estimate` : value;
+    }
     const report = conditions?.reports.get(area.id);
     if (!conditions || !report || (key !== 'baseSnow' && key !== 'measuredSnow')) return formatSkiStat(area, key, units, conditions);
     const snowfall = key === 'measuredSnow';

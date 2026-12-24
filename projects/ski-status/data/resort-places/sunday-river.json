@@ -1,0 +1,35 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "sunday-river-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf"
+  },
+  "sourceLabels": {
+    "sunday-river-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "South Ridge Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/375636594",
+      "sheet": "sunday-river-0-p1",
+      "point": [
+        -70.85692,
+        44.473615
+      ],
+      "precision": "building",
+      "food": [
+        "Foggy Goggle"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.8597525,44.4715938,-70.8540875,44.4756362/900x900.jpg?collection=naip&item=me_m_4407034_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-27"
+      }
+    }
+  ]
+}

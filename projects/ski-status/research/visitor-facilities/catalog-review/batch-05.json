@@ -1,0 +1,620 @@
+[
+  {
+    "area": "sugarloaf",
+    "feature": "way/372416479",
+    "name": "Sugarloaf Base Lodge",
+    "origin": [
+      -70.307754,
+      45.05369
+    ],
+    "point": [
+      -70.307754,
+      45.05369
+    ],
+    "outcome": "confirmed",
+    "note": "Both footprints agree on the large base lodge roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "7",
+        "geometry": "ms",
+        "beforeM": 11.6,
+        "afterM": 11.6
+      },
+      {
+        "source": "buildings",
+        "feature": "8a37602d-7b09-4d26-ada4-c3f5cb441fa7",
+        "geometry": "OpenStreetMap",
+        "beforeM": 15.5,
+        "afterM": 15.5,
+        "name": "Sugarloaf Base Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Sugarloaf Mountain Base Lodge",
+      "point": [
+        -70.3079939,
+        45.0538102
+      ],
+      "id": "7bcb5637-e536-4f7d-8937-b8e4f635dea9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.3109898,45.0519733,-70.3052676,45.0560157/900x900.jpg?collection=naip&item=me_m_4507062_se_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.3087077,45.0530163,-70.3068003,45.0543637/512x512.jpg?collection=naip&item=me_m_4507062_sw_19_060_20210904&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233100/part-00097-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "outcome": "deferred",
+    "note": "Both aerials show the South Base clearing. They cannot establish a current winter entrance.",
+    "nextCheck": "Check a signed winter access point with Homewood.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -44.4,
+        "afterM": -44.4
+      },
+      {
+        "source": "buildings",
+        "feature": "8d551ba1-1fb2-4be4-a675-f17c524d5b72",
+        "geometry": "OpenStreetMap",
+        "beforeM": -48.2,
+        "afterM": -48.2
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1612271,39.078464,-120.1594913,39.0798114/512x512.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kronplatz",
+    "feature": "way/150551160",
+    "name": "LUMEN",
+    "origin": [
+      11.9559989,
+      46.7408006
+    ],
+    "point": [
+      11.9559989,
+      46.7408006
+    ],
+    "outcome": "confirmed",
+    "note": "The museum listing and both layered outlines match this upper station roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 13.0,
+        "afterM": 13.0
+      },
+      {
+        "source": "buildings",
+        "feature": "662b367d-19e6-4f92-8247-40c184792dbe",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.3,
+        "afterM": 11.3,
+        "name": "LUMEN"
+      }
+    ],
+    "listing": {
+      "name": "LUMEN",
+      "point": [
+        11.9559842,
+        46.7407503
+      ],
+      "id": "220e68dc-a9b6-4eae-8e5e-f23605b90ec6",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1330826.268,5899758.841,1331045.151,5899977.724&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230201/part-00186-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "thredbo",
+    "feature": "node/12037360330",
+    "name": "Alpine Pizzeria",
+    "origin": [
+      148.3046793,
+      -36.5044421
+    ],
+    "point": [
+      148.3046793,
+      -36.5044421
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines support the restaurant on the terrace side of the block.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 2.1,
+        "afterM": 2.1
+      },
+      {
+        "source": "buildings",
+        "feature": "302d708c-270e-4c7c-9fbd-e88a34c21272",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.5,
+        "afterM": 2.5,
+        "name": "Thredbo Village Square"
+      }
+    ],
+    "listing": {
+      "name": "Alfresco Pizzeria",
+      "point": [
+        148.3048081,
+        -36.5044059
+      ],
+      "id": "c0d37cc9-19bd-46dc-8e2d-ca587f78c6ff",
+      "provider": "microsoft"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=16508996.11,-4370460.95,16509406.654,-4370050.406&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Australia/quadkey=311230232/part-00095-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "thredbo",
+    "feature": "node/1377459332",
+    "name": "Black Sallees",
+    "origin": [
+      148.2907835,
+      -36.492707
+    ],
+    "point": [
+      148.2907835,
+      -36.492707
+    ],
+    "outcome": "confirmed",
+    "note": "The narrow standalone chalet is visible in both building layers.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      },
+      {
+        "source": "buildings",
+        "feature": "6e1b0971-035e-4a28-84e4-1f5b16951f1c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.7,
+        "afterM": 4.7
+      }
+    ],
+    "listing": {
+      "name": "Black Sallees",
+      "point": [
+        148.2908821,
+        -36.4927239
+      ],
+      "id": "d9c72f64-0c4a-4e79-9b9a-94c6bcdcfac9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=16507449.267,-4368835.852,16507859.75,-4368425.37&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Australia/quadkey=311230232/part-00095-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "thredbo",
+    "feature": "node/331385557",
+    "name": "Eagles Nest",
+    "origin": [
+      148.2876643,
+      -36.4937704
+    ],
+    "point": [
+      148.2876643,
+      -36.4937704
+    ],
+    "outcome": "confirmed",
+    "note": "The café listing and roof align at the outer corner of the station.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "cde0afac-47b8-49c0-ab5c-92fd14112e2b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      }
+    ],
+    "listing": {
+      "name": "Eagles Nest Restaurant",
+      "point": [
+        148.2876474,
+        -36.4937373
+      ],
+      "id": "2a23c331-eb70-45ee-a65e-079519ecba4d",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=16507102.037,-4368983.103,16507512.525,-4368572.616&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Australia/quadkey=311230232/part-00095-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "stevens-pass",
+    "feature": "way/1020156874",
+    "name": "Lot B",
+    "origin": [
+      -121.0875721,
+      47.746657
+    ],
+    "point": [
+      -121.0875721,
+      47.746657
+    ],
+    "outcome": "confirmed",
+    "note": "The cleared strip follows the lot outline parallel to the highway.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0891419,47.7456015,-121.0860023,47.7477125/512x512.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230031/part-00052-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "name": "Ice Bar",
+    "origin": [
+      168.8216578,
+      -45.0616996
+    ],
+    "point": [
+      168.8216578,
+      -45.0616996
+    ],
+    "outcome": "deferred",
+    "note": "The listing is nearby but the summer aerial only shows the prepared pad.",
+    "nextCheck": "Obtain a dated winter view of the bar or an operator coordinate.",
+    "listing": {
+      "name": "Ice Bar @ Remarkable",
+      "point": [
+        168.8217705,
+        -45.0615899
+      ],
+      "id": "8033910a-3aa2-4b6a-b4c3-9bd57e290d7a",
+      "provider": "meta"
+    },
+    "images": [
+      "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=18793034.801,-5631346.241,18793247.162,-5631133.881&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "pebble-creek-ski-area",
+    "feature": "",
+    "name": "Main base parking",
+    "origin": [
+      -112.1600683,
+      42.7784751
+    ],
+    "point": [
+      -112.1600683,
+      42.7784751
+    ],
+    "outcome": "deferred",
+    "note": "The gravel parking area is visible between the approach and the lodge.",
+    "nextCheck": "Obtain a winter lot diagram with the usable limits.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1620388,42.7765213,-112.1565313,42.7805637/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1615064,42.7774196,-112.1586302,42.7795306/512x512.jpg?collection=naip&item=id_m_4211215_se_12_060_20230813_20231018&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322200/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "ordino-arcalis",
+    "feature": "way/1529164359",
+    "name": "L’Hortell",
+    "origin": [
+      1.499933,
+      42.631667
+    ],
+    "point": [
+      1.499933,
+      42.631667
+    ],
+    "outcome": "confirmed",
+    "note": "The long base building below the road matches the mapped outline.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -27.2,
+        "afterM": -27.2
+      },
+      {
+        "source": "buildings",
+        "feature": "79eadc94-4eff-4d55-95c7-56250ea2c3f0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.6,
+        "afterM": 4.6
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=166869.837,5255972.862,167073.718,5256176.743&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Andorra/quadkey=120222210/part-00061-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "aspen-highlands",
+    "feature": "way/151179407",
+    "name": "Cloud Nine Alpine Bistro",
+    "origin": [
+      -106.870393,
+      39.1513887
+    ],
+    "point": [
+      -106.870393,
+      39.1513887
+    ],
+    "outcome": "confirmed",
+    "note": "The bistro listing and two shapes support this roof beside the deck.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 1.2,
+        "afterM": 1.2
+      },
+      {
+        "source": "buildings",
+        "feature": "cfa536d3-9878-4050-b94a-12d621759603",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.7,
+        "afterM": 4.7,
+        "name": "Cloud Nine Alpine Bistro"
+      }
+    ],
+    "listing": {
+      "name": "Cloud Nine Alpine Bistro Aspen Highlands",
+      "point": [
+        -106.8703973,
+        39.1513835
+      ],
+      "id": "d0c1023b-be76-43e8-80ca-016fb7dfef1c",
+      "provider": "microsoft"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8729994,39.1493675,-106.8677866,39.1534099/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8712618,39.150715,-106.8695242,39.1520624/512x512.jpg?collection=naip&item=co_m_3910650_sw_13_060_20210907&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101022/part-00009-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "lookout-pass",
+    "feature": "way/828505881",
+    "name": "Historic Lodge",
+    "origin": [
+      -115.697306,
+      47.456109
+    ],
+    "point": [
+      -115.6972396,
+      47.4559922
+    ],
+    "outcome": "corrected",
+    "note": "The new pin sits on the south wing of the historic lodge. Both outlines agree there and lidar shows ground mixed into the former edge point.",
+    "sources": [
+      "https://skilookout.com/the-lodge/"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 0.8,
+        "afterM": 4.9,
+        "ring": [
+          [
+            -115.6970966,
+            47.4559231
+          ],
+          [
+            -115.6971184,
+            47.4560642
+          ],
+          [
+            -115.697157,
+            47.4560615
+          ],
+          [
+            -115.6971674,
+            47.4561285
+          ],
+          [
+            -115.6971048,
+            47.4561329
+          ],
+          [
+            -115.6971365,
+            47.4563386
+          ],
+          [
+            -115.6973328,
+            47.4563247
+          ],
+          [
+            -115.6973092,
+            47.4561711
+          ],
+          [
+            -115.6973346,
+            47.4561693
+          ],
+          [
+            -115.697324,
+            47.4561005
+          ],
+          [
+            -115.697247,
+            47.4561059
+          ],
+          [
+            -115.6972363,
+            47.4560366
+          ],
+          [
+            -115.6973345,
+            47.4560297
+          ],
+          [
+            -115.6973157,
+            47.4559077
+          ],
+          [
+            -115.6970966,
+            47.4559231
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "aedffd0b-d7bc-41c5-8ddc-cd5e6552731f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.8,
+        "afterM": 3.3,
+        "ring": [
+          [
+            -115.6972843,
+            47.4563105
+          ],
+          [
+            -115.6972736,
+            47.4562706
+          ],
+          [
+            -115.6972468,
+            47.4562706
+          ],
+          [
+            -115.6972307,
+            47.4561836
+          ],
+          [
+            -115.6971771,
+            47.4561908
+          ],
+          [
+            -115.6971502,
+            47.4561328
+          ],
+          [
+            -115.69722,
+            47.4561255
+          ],
+          [
+            -115.6971824,
+            47.4559188
+          ],
+          [
+            -115.6973916,
+            47.4559043
+          ],
+          [
+            -115.6974185,
+            47.4560167
+          ],
+          [
+            -115.6973273,
+            47.456024
+          ],
+          [
+            -115.6973541,
+            47.4561691
+          ],
+          [
+            -115.6974399,
+            47.4561727
+          ],
+          [
+            -115.697456,
+            47.4563033
+          ],
+          [
+            -115.6972843,
+            47.4563105
+          ]
+        ]
+      }
+    ],
+    "lidar": {
+      "survey": "ID_NCentral_1_D22",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ID_NCentral_1_D22/ept.json",
+      "before": [
+        1153,
+        599,
+        0
+      ],
+      "after": [
+        1231,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.7002953,47.4540878,-115.6943167,47.4581302/900x900.jpg?collection=naip&item=mt_m_4711535_nw_11_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.6983024,47.4554353,-115.6963096,47.4567827/512x512.jpg?collection=naip&item=mt_m_4711535_nw_11_060_20230914_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021231033/part-00042-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "previousLodge": {
+      "coordinates": [
+        -115.697306,
+        47.456109
+      ],
+      "name": "Historic Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/828505881",
+      "approximate": true
+    }
+  }
+]

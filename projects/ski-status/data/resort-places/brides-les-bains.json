@@ -1,0 +1,68 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "brides-les-bains-basev-p1": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf"
+  },
+  "sourceLabels": {
+    "brides-les-bains-basev-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Télécabine de l'Olympe",
+      "kind": "Access",
+      "osm": "way/43821174",
+      "sheet": "brides-les-bains-basev-p1",
+      "point": [
+        6.5657205,
+        45.4504866
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46917&TILECOL=67926&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Les Gourmets",
+      "kind": "Lodges",
+      "osm": "way/158358370",
+      "sheet": "brides-les-bains-basev-p1",
+      "point": [
+        6.5638129,
+        45.4537119
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46915&TILECOL=67925&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "L’Atelier du Reve",
+      "kind": "Lodging",
+      "osm": "way/775419183",
+      "sheet": "brides-les-bains-basev-p1",
+      "point": [
+        6.5635897,
+        45.4537265
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46915&TILECOL=67925&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "French building data and the mapped footprint agree at the end of the row."
+      }
+    }
+  ]
+}

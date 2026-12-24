@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Pinzolo–Prà Rodont gondola",
+      "kind": "Access",
+      "osm": "way/87526636",
+      "sheet": "lodges0",
+      "point": [
+        10.7657124,
+        46.1635157
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.7657124,46.1635157&level=17"
+      }
+    }
+  ]
+}

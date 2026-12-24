@@ -1,11 +1,18 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { liftService, mergeResortReports, reportStatusText, skiDayStatus } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-12-09T21:10:00Z';
 const url = 'https://example.test/report';
-const [bigWhite, castleMountain, lostTrail, brundage, jayPeak, redLodge, mountWashington] = operatorSnowAreas;
+const operator = (id: typeof operatorSnowAreas[number]['areaId']) => operatorSnowAreas.find(row => row.areaId === id)!;
+const bigWhite = operator('big-white-ski-resort');
+const castleMountain = operator('castle-mountain-resort');
+const lostTrail = operator('lost-trail');
+const brundage = operator('brundage-mountain-resort');
+const jayPeak = operator('jay-peak-resort');
+const redLodge = operator('red-lodge-mountain');
+const mountWashington = operator('mount-washington-alpine-resort');
 
 describe('operator snow reports', () => {
     it('reads Mount Washington’s dated dispatch and leaves zero operations unverified', () => {
@@ -20,6 +27,50 @@ describe('operator snow reports', () => {
             baseCm: 50, lifts: { open: 0, total: 10 }, trails: { open: 0, total: 97 } });
         expect(report.snowfallCm).toBeUndefined();
         expect(() => parseOperatorSnowReport(html.replace('2026', '2027'), mountWashington, 'America/Vancouver', url, retrievedAt)).toThrow();
+    });
+
+    it('requires a complete Mount Washington list with matching names, states and dispatch totals', () => {
+        const dispatch = `<div class="mw-dispatch-card"><div class="pgri-conditions">
+            <span class="pgri-conditions__base"><strong>50 cm</strong></span>
+            <span class="pgri-conditions__lifts"><strong>1 / 2</strong></span>
+            <span class="pgri-conditions__trails"><strong>3 / 97</strong></span>
+            <p class="pgri-conditions__updated">Updated December 9, 2026 1:45 pm</p></div></div>`;
+        const lift = (name: string, status: string) => `<div class="pgri-clist__row"><span class="pgri-clist__name">${name}</span>
+            <span class="pgri-clist__pill">${status}</span></div>`;
+        const open = lift('Eagle Quad', 'Open');
+        const closed = lift('Sunrise Quad', 'Closed');
+        const read = (rows: string, time = '1:45 pm', at = retrievedAt) => parseOperatorSnowReport(
+            dispatch.replace('1:45 pm', time) + '<div class="pgri-clist--lifts">' + rows + '</div>', mountWashington, 'America/Vancouver', url, at);
+        const row = read(open + closed);
+        expect(row.terrain?.items[0]).toMatchObject({ name: 'Eagle Quad', status: 'open', updatedAt: row.reportedAt });
+        expect(liftService(row, Date.parse(retrievedAt))?.recentOpen).toBe(1);
+        // The published list repeats the Boomerang Quad row, including the status.
+        const repeated = lift('Boomerang Quad', 'Closed');
+        expect(read(open + repeated + repeated).terrain?.items).toHaveLength(2);
+        expect(read(open + repeated + lift('Boomerang Quad', 'Open')).terrain).toBeUndefined();
+        expect(read(lift('Tube Carpet', 'Open') + closed).status).toBe('unknown');
+        const first = read(open + lift('Tube Carpet', 'Closed'), '1:45 pm', '2026-12-09T20:50:00Z');
+        for (const state of ['Closed', 'Pending']) {
+            const tubing = read(lift('Eagle Quad', state) + lift('Tube Carpet', 'Open'), '2:05 pm');
+            const now = Date.parse(retrievedAt);
+            const merged = mergeResortReports(first, tubing, now);
+            expect(skiDayStatus(merged, now)).toBe('unknown');
+            expect(merged.terrain).toBeUndefined();
+            expect(liftService(merged, now)?.recentOpen).toBeUndefined();
+        }
+        const mixed = (time: string, at: string, chair: string, carpet: string) => parseOperatorSnowReport(
+            dispatch.replace('1 / 2', '2 / 3').replace('1:45 pm', time) + '<div class="pgri-clist--lifts">' +
+            open + lift('Hawk', chair) + lift('Tube Carpet', carpet) + '</div>', mountWashington, 'America/Vancouver', url, at);
+        const current = mixed('2:05 pm', retrievedAt, 'Closed', 'Open');
+        const delayed = mixed('1:45 pm', '2026-12-09T21:12:00Z', 'Open', 'Closed');
+        const at = Date.parse(delayed.retrievedAt);
+        expect(mergeResortReports(current, delayed, at).terrain).toBeUndefined();
+        expect(liftService(mergeResortReports(delayed, current, at), at)?.recentOpen).toBeUndefined();
+        expect(liftService(row, Date.parse(retrievedAt) + 36 * 60_000)?.recentOpen).toBeUndefined();
+        for (const list of [open, open + lift('Eagle Quad', 'Closed'), open + lift('Hawk', 'Open'),
+            open + lift('Hawk', 'Pending'), open + closed + lift('Hawk', 'Pending'), lift('Tube Carpet', 'Open') + closed]) {
+            expect(read(list).terrain).toBeUndefined();
+        }
     });
 
     it('reads metric alpine snow and lift counts from Big White’s dated report', () => {
@@ -116,7 +167,7 @@ describe('operator snow reports', () => {
             snowfallCm: [2.54, 5.08], terrain: { items: [{ name: 'Jet Triple', status: 'open' }, { name: 'Aerial Tram', status: 'closed' }] } });
         expect(parse(html.replace('Aerial Tram', 'Jet Triple')).terrain).toBeUndefined();
         expect(parse(html.replace('1 / 2', '1 / 3')).terrain).toBeUndefined();
-        expect(() => parse(html, '2026-12-10T05:01:00Z')).toThrow();
+        expect(() => parse(html, '2026-12-10T05:01:00Z')).toThrow('report date');
         expect(() => parse(html.replace('Wednesday', 'Tuesday'))).toThrow();
     });
 
@@ -138,5 +189,20 @@ describe('operator snow reports', () => {
         expect(skiDayStatus(report, Date.parse('2026-12-10T07:00:00Z'))).toBe('unknown');
         expect(() => parseOperatorSnowReport(html.replace('12/9/26 6AM', '12/8/26 6AM'), redLodge, 'America/Denver', url, retrievedAt))
             .toThrow('does not match the report date');
+    });
+
+    it('accepts a separate Red Lodge clock only immediately after its unambiguous matching date', () => {
+        const date = '<p><strong>12/9/26&nbsp;</strong></p>';
+        const time = '<p><strong>6AM</strong>: Snow report</p>';
+        const parse = (post: string) => parseOperatorSnowReport(`
+            <div class="col-sm-6 left"><strong>Daily Report for:</strong> Wed, December 09, 2026</div>
+            ${post}<div class="area-wrapper"><div class="area-title"><div class="sr-head">Base</div></div>
+            <div><div class="base-depth">Base Depth</div>11″</div></div>`, redLodge, 'America/Denver', url, retrievedAt);
+        expect(parse(date + time)).toMatchObject({ snowReportedAt: '2026-12-09T13:00:00.000Z', status: 'unknown',
+            source: { exportable: false } });
+        for (const post of [date, time, date.replace('12/9', '12/8') + time, date + '<h3>Other news</h3>' + time,
+            date + time + date + time, date + time + '<p><strong>12/8/26 6AM:</strong></p>']) {
+            expect(() => parse(post)).toThrow('does not match the report date');
+        }
     });
 });

@@ -1,7 +1,7 @@
 import { normalizeSearch } from '../../utils/search';
-import { isSpecialtySkiing, passNames, skiAreaMapPoint, skiingSchema, type PassFamily, type SkiArea, type Skiing } from './catalog';
+import { isSpecialtySkiing, passNames, skiAreaMapPoint, skiingSchema, skiingSuspension, type PassFamily, type SkiArea, type Skiing } from './catalog';
 import {
-    areaForecast, matchesOperatingStatus, openPercent, reportAgeLabel, reportStatusText, skiDayStatus, statusLabels,
+    areaForecast, matchesOperatingStatus, openPercent, reportAgeLabel, reportStatusText, skiDayForecast, skiDayStatus, statusLabels,
     type Conditions, type ResortReport, type StatusFilter,
 } from './conditions';
 import { evaluatePass, matchesPassProduct, type PassProduct } from './passRules';
@@ -54,11 +54,11 @@ function matchesSkiingFilter(skiing: Skiing, filter: SkiingFilter) {
     return skiing === filter;
 }
 
-export type SkiResultsView = 'map' | 'results' | 'table';
+export type SkiResultsView = 'map' | 'results' | 'table' | 'shortlist' | 'regions';
 
 export function readSkiResultsView(params: URLSearchParams): SkiResultsView {
     const view = params.get('view');
-    return view === 'results' || view === 'table' ? view : 'map';
+    return view === 'results' || view === 'table' || view === 'shortlist' || view === 'regions' ? view : 'map';
 }
 
 export const mountainColumns = [
@@ -120,6 +120,20 @@ const [nameColumn, regionColumn, ...additionalMountainColumns] = mountainColumns
 export const columns = [nameColumn, regionColumn, ...conditionColumns, ...seasonColumns, ...additionalMountainColumns] as const;
 export type ColumnKey = typeof columns[number]['key'];
 export type SkiSort = { key: ColumnKey; direction: 'asc' | 'desc' };
+export type BrowseConditions = Conditions & { tripDate?: string };
+
+export function columnLabel(key: ColumnKey, label: string, tripDate?: string) {
+    if (!tripDate) return label;
+    if (key.startsWith('forecast')) return `${key === 'forecastTemperature' ? 'Forecast high' : label} · ${tripDate}`;
+    return conditionColumns.some(column => column.key === key) ? `${label} · Latest report` : label;
+}
+
+/** A daily forecast can come from a different site with its own source and export rights. */
+export function browseForecast(area: SkiArea, conditions?: BrowseConditions) {
+    if (conditions?.tripDate) return skiDayForecast(conditions, area, conditions.tripDate);
+    const forecast = areaForecast(conditions, area.id);
+    return forecast && { forecast, day: undefined };
+}
 
 export const defaultSkiColumns: ColumnKey[] = [
     'name', 'region', 'acres', 'verticalFt', 'liftCount', 'trailCount', 'baseFt', 'summitFt',
@@ -160,6 +174,7 @@ export function selectedSkiPasses({ passes = [], product }: SkiPassSelection = {
 
 interface SkiAreaFilters extends SkiPassSelection {
     query?: string;
+    featureAreas?: ReadonlySet<string>;
     region?: string;
     locations?: SkiLocationFilters;
     night?: boolean;
@@ -176,15 +191,30 @@ export function matchesSkiPass(area: SkiArea, filter: PassFilter, product?: SkiP
     return area.passes.some(membership => matchesPassFilter(membership, filter));
 }
 
+export function normalizeSkiSearch(text: string) {
+    return normalizeSearch(text.replace(/[’']/g, '')).replaceAll('ß', 'ss').replaceAll('ø', 'o');
+}
+
+/** The list, map and feature suggestions must agree on which resorts match. */
+export function skiAreaSearchText(area: SkiArea) {
+    const { regions, countries } = skiLocationParts(area);
+    return normalizeSkiSearch([
+        area.name, area.id, area.locality, area.region, ...regions.map(place => place.label), ...skiAreaCountries(area),
+        ...countries.map(place => place.label), skiingSuspension(area) ?? skiingLabels[area.skiing], ...(area.aliases ?? []),
+    ].join(' '));
+}
+
 export function filterSkiAreas(areas: readonly SkiArea[], {
-    query = '', region, locations, passes = [], night, skiing, product, operations, seasonMonth,
+    query = '', featureAreas, region, locations, passes = [], night, skiing, product, operations, seasonMonth,
 }: SkiAreaFilters = {}) {
-    const words = normalizeSearch(query).split(' ').filter(Boolean);
+    const words = normalizeSkiSearch(query).split(' ').filter(Boolean);
     const selectedPasses = selectedSkiPasses({ passes, product });
     return areas.filter(area => {
         if (region && !matchesSkiLocation(area, region)) return false;
         if (locations && !matchesSkiLocations(area, locations)) return false;
         if (selectedPasses.length && !selectedPasses.some(pass => matchesSkiPass(area, pass, product))) return false;
+        const suspension = skiingSuspension(area);
+        if (suspension && (night || skiing)) return false;
         if (night && area.nightSkiing !== true) return false;
         if (skiing && !matchesSkiingFilter(area.skiing, skiing)) return false;
         if (operations) {
@@ -192,20 +222,16 @@ export function filterSkiAreas(areas: readonly SkiArea[], {
             if (!matchesOperatingStatus(status, operations.filter)) return false;
         }
         if (seasonMonth && !includesSeasonMonth(typicalSkiSeason(area), seasonMonth)) return false;
-        if (!words.length) return true;
-        const { regions, countries } = skiLocationParts(area);
-        const searchable = normalizeSearch([
-            area.name, area.locality, area.region, ...regions.map(place => place.label), ...skiAreaCountries(area),
-            ...countries.map(place => place.label), skiingLabels[area.skiing], ...(area.aliases ?? []),
-        ].join(' '));
+        if (!words.length || featureAreas?.has(area.id)) return true;
+        const searchable = skiAreaSearchText(area);
         return words.every(word => searchable.includes(word));
     });
 }
 
 export function filterSkiAreasInMapArea(areas: readonly SkiArea[], mapArea: SkiMapArea) {
     const contains = skiMapAreaContains(mapArea);
-    return areas.filter(area => contains(skiAreaMapPoint(area))
-        || (area.location.base && contains(area.location.coordinates)));
+    return areas.filter(({ location: { coordinates, base, lodge } }) =>
+        contains(coordinates) || (base && contains(base.coordinates)) || (lodge && contains(lodge.coordinates)));
 }
 
 export function skiAreaBounds(areas: readonly SkiArea[]): [number, number, number, number] | undefined {
@@ -236,9 +262,10 @@ export function plannedOpening(area: SkiArea, conditions?: Conditions) {
     if (scheduled?.opensOn) return { date: scheduled.opensOn, source: undefined };
 }
 
-function skiStat(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
+function skiStat(area: SkiArea, key: ColumnKey, conditions?: BrowseConditions) {
     if (key === 'region') return regionName(area);
-    if (key === 'skiing') return skiingLabels[area.skiing];
+    if (key === 'skiing') return skiingSuspension(area) ?? skiingLabels[area.skiing];
+    if (key === 'nightSkiing' && skiingSuspension(area)) return false;
     const mapped = area.location.mappedTerrain;
     if (key === 'mappedLifts') return mapped?.lifts;
     if (key === 'mappedDownhillKm') return mapped?.downhillKm;
@@ -248,9 +275,13 @@ function skiStat(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
     if (key === 'mappedLowM') return mapped?.elevationM?.[0];
     if (key === 'mappedHighM') return mapped?.elevationM?.[1];
     if (key === 'mappedElevationSpanM') return mapped?.elevationM && mapped.elevationM[1] - mapped.elevationM[0];
-    if (key === 'forecastSnow') return areaForecast(conditions, area.id)?.snowfallCm;
-    if (key === 'forecastTemperature') return areaForecast(conditions, area.id)?.temperatureC;
-    if (key === 'forecastPrecipitation') return areaForecast(conditions, area.id)?.precipitationPct;
+    if (key === 'forecastSnow' || key === 'forecastTemperature' || key === 'forecastPrecipitation') {
+        const data = browseForecast(area, conditions);
+        if (!data) return;
+        const { day, forecast } = data;
+        if (key === 'forecastTemperature') return day ? day.highC : forecast.temperatureC;
+        return key === 'forecastSnow' ? (day ?? forecast).snowfallCm : (day ?? forecast).precipitationPct;
+    }
     const report = conditions?.reports.get(area.id);
     if (key === 'operatingStatus') {
         const status = skiDayStatus(report, conditions?.now ?? 0, area.location.timeZone);
@@ -275,16 +306,15 @@ function skiStat(area: SkiArea, key: ColumnKey, conditions?: Conditions) {
     return area[key];
 }
 
-export function sortSkiAreas(areas: readonly SkiArea[], sort: SkiSort, conditions?: Conditions) {
-    return [...areas].sort((first, second) => {
-        const a = skiStat(first, sort.key, conditions);
-        const b = skiStat(second, sort.key, conditions);
+export function sortSkiAreas(areas: readonly SkiArea[], sort: SkiSort, conditions?: BrowseConditions) {
+    const rows = areas.map(area => ({ area, value: skiStat(area, sort.key, conditions) }));
+    return rows.sort(({ area: first, value: a }, { area: second, value: b }) => {
         if (a === undefined && b !== undefined) return 1;
         if (b === undefined && a !== undefined) return -1;
         const comparison = typeof a === 'string' && typeof b === 'string' ? collator.compare(a, b)
             : a !== undefined && b !== undefined ? Number(a) - Number(b) : 0;
         return comparison * (sort.direction === 'asc' ? 1 : -1) || collator.compare(first.name, second.name);
-    });
+    }).map(row => row.area);
 }
 
 const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -334,7 +364,7 @@ function formatReportedTerrain(value: string, report: ResortReport | undefined, 
     return age ? `${value} (${age})` : value;
 }
 
-export function formatSkiStat(area: SkiArea, key: ColumnKey, units: SkiUnits, conditions?: Conditions): string | undefined {
+export function formatSkiStat(area: SkiArea, key: ColumnKey, units: SkiUnits, conditions?: BrowseConditions): string | undefined {
     const report = conditions?.reports.get(area.id);
     if (key === 'operatingStatus') return reportStatusText(report, conditions?.now ?? 0, area.location.timeZone);
     if (key === 'typicalOpening' || key === 'typicalClosing') {

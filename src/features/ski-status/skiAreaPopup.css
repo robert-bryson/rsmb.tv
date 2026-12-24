@@ -1,17 +1,102 @@
-.ski-area-popup .maplibregl-popup-content {
-    background: var(--color-zinc-900);
-    color: var(--color-zinc-100);
-    border: 1px solid var(--color-zinc-700);
-    border-radius: 0.5rem;
-    padding: 0.625rem 0.75rem;
-    box-shadow: 0 4px 16px #0008;
+.ski-preview {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: min(17rem, calc(100% - 1.25rem));
+    padding: 0.6875rem 0.8125rem;
+    color: var(--ski-text);
+    background: var(--ski-header);
+    border: 1px solid var(--ski-input-line);
+    border-radius: var(--ski-radius);
+    box-shadow: var(--ski-panel-shadow);
+    visibility: hidden;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
-
-.ski-area-popup-hover .maplibregl-popup-content {
-    pointer-events: none;
+.ski-preview:empty { display: none; }
+.ski-preview:is([data-type="road"], [data-type="camera"]):not([data-compact]) { width: min(19rem, calc(100% - 1.25rem)); }
+.ski-preview[data-compact] { width: min(12.5rem, calc(100% - 1rem)); padding: 0.5rem 0.625rem; }
+.ski-preview[data-text-only] :is(.ski-camera-snapshot, .ski-driving-snapshot) { display: none; }
+.ski-preview-metric { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.375rem; }
+.ski-preview-metric strong { font-size: 1.125rem; font-weight: 650; color: var(--ski-highlight); }
+.ski-preview .ski-area-popup-hover .maplibregl-popup-content {
+    background: none;
+    padding: 0;
+    color: inherit;
+    box-shadow: none;
     white-space: pre-line;
 }
-.ski-area-popup[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip { border-bottom-color: var(--color-zinc-900); }
-.ski-area-popup[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip { border-top-color: var(--color-zinc-900); }
-.ski-area-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--color-zinc-900); }
-.ski-area-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--color-zinc-900); }
+.ski-preview-point {
+    position: absolute;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--ski-highlight);
+    box-shadow: 0 0 0 1px var(--ski-background);
+}
+
+.ski-feature-dock:empty { display: none; }
+.ski-feature-floating {
+    position: absolute;
+    z-index: 4;
+    left: 0.5rem;
+    bottom: 2.25rem;
+    width: min(23rem, calc(100% - 4.5rem));
+    max-height: calc(100% - 6.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 4px 20px #0007;
+    border-radius: var(--ski-radius);
+}
+.ski-feature-card {
+    box-shadow: inset 3px 0 #f9d086;
+    padding: 0.5rem 0.875rem 0.75rem;
+    background: var(--ski-header);
+    color: var(--ski-text);
+    border-bottom: 1px solid var(--ski-line);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.ski-feature-floating .ski-feature-card { border: 1px solid var(--ski-line); border-radius: inherit; }
+.ski-feature-heading, .ski-feature-state, .ski-feature-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.ski-feature-heading h3 { flex: 1; padding-block: 0.25rem; font-size: 1.125rem; line-height: 1.25; font-weight: 650; }
+.ski-feature-heading button { min-width: 44px; min-height: 44px; }
+.ski-feature-state, .ski-feature-actions { flex-wrap: wrap; gap: 0.25rem 0.875rem; }
+.ski-feature-state strong { font-size: 1rem; }
+.ski-feature-state strong[data-open] { color: #78e5ad; }
+.ski-feature-state strong[data-open]::before { content: '✓ '; }
+.ski-feature-state strong[data-closed] { color: #ffa38e; }
+.ski-feature-state strong[data-closed]::before { content: '× '; }
+.ski-feature-evidence { font-size: 0.875rem; margin-top: 0.25rem; color: var(--ski-muted); }
+.ski-feature-actions { margin-top: 0.625rem; }
+.ski-feature-actions > * { min-height: 44px; display: inline-flex; align-items: center; }
+.ski-feature-choices { display: grid; gap: 0.375rem; }
+.ski-feature-choices button { white-space: normal; min-height: 44px; height: auto; }
+.ski-map .ski-feature-point { border-color: #f9d086; box-shadow: 0 0 0 2px #081823d9; }
+@media (max-width: 23rem) {
+    .ski-feature-card { padding: 0.25rem 0.625rem 0.5rem; }
+    .ski-feature-evidence { font-size: 0.8125rem; }
+    .ski-feature-actions { margin-top: 0.25rem; }
+}
+@media (min-width: 38rem) and (max-height: 31rem) {
+    .ski-feature-dock .ski-feature-card:has(.ski-feature-actions) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.75rem;
+        padding-block: 0.25rem 0.5rem;
+    }
+    .ski-feature-dock .ski-feature-heading { grid-column: 1 / -1; }
+    .ski-feature-dock .ski-feature-actions { grid-area: 2 / 2 / 4 / 3; margin: 0; }
+}
+@container (max-height: 17rem) {
+    .ski-feature-floating { bottom: 0.375rem; max-height: calc(100% - 3.875rem); }
+}

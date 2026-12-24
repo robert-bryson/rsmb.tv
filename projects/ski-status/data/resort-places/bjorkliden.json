@@ -1,0 +1,67 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "bjorkliden-0-p1": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
+    "lodges1": "https://bjorkliden.com/en/stay-travel/getting-here/"
+  },
+  "sourceLabels": {
+    "bjorkliden-0-p1": "Undated map · p. 1",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Snöbaren",
+      "kind": "Dining",
+      "osm": "way/1149868316",
+      "sheet": "bjorkliden-0-p1",
+      "point": [
+        18.6790776,
+        68.4013475
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/30973/72336",
+        "observation": "The clear view shows the small roof by the terrace below the lift. The bar listing agrees within 5 m."
+      }
+    },
+    {
+      "name": "Gammelgården",
+      "kind": "Lodging",
+      "osm": "way/322830504",
+      "sheet": "bjorkliden-0-p1",
+      "point": [
+        18.686623,
+        68.4040124
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.686623,68.4040124&level=16"
+      }
+    },
+    {
+      "name": "Hotell Fjället",
+      "kind": "Lodging",
+      "osm": "way/106580288",
+      "sheet": "lodges1",
+      "point": [
+        18.675799,
+        68.4066744
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/30968/72335",
+        "observation": "The hotel roof and its connected western wing match clearly in the alternate image."
+      }
+    }
+  ]
+}

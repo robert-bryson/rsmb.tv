@@ -1,0 +1,1186 @@
+{
+  "manifest": "manifests/20261223T190156Z.json",
+  "bases": [
+    {
+      "area": "alta-badia",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Piz La Ila gondola",
+        "osm": "way/119392869",
+        "sector": "La Villa",
+        "tenants": [
+          {
+            "name": "Dolomites Ski and Snowboard School La Villa",
+            "kind": "Services",
+            "source": "large-pair-14-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Piz La Ila parking on Strada Colz",
+          "sector": "La Villa",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/237728772",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-14-2",
+          "point": [
+            11.9043015,
+            46.5834502
+          ],
+          "view": "72f0c7d97565bc25f8e306c92a74518600e8b2b69f84f1fe528cfd46cef28e26",
+          "observation": "The published parking point lies inside the paved village section northeast of the cable car. This pin marks that section only.",
+          "outline": [
+            [
+              11.9040588,
+              46.5836438
+            ],
+            [
+              11.9045648,
+              46.5835733
+            ],
+            [
+              11.9045419,
+              46.5835072
+            ],
+            [
+              11.9045104,
+              46.5833425
+            ],
+            [
+              11.9044889,
+              46.5832955
+            ],
+            [
+              11.9044769,
+              46.5832567
+            ],
+            [
+              11.9039593,
+              46.5833215
+            ],
+            [
+              11.9039771,
+              46.5833897
+            ],
+            [
+              11.9040674,
+              46.5834323
+            ],
+            [
+              11.904089,
+              46.5835146
+            ],
+            [
+              11.9040401,
+              46.5835759
+            ],
+            [
+              11.9040588,
+              46.5836438
+            ]
+          ]
+        },
+        {
+          "name": "Hotel Gran Risa",
+          "sector": "La Villa",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/446170709",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-14-3",
+          "point": [
+            11.9009628,
+            46.5813341
+          ],
+          "view": "66a015f27a689641f2dd94d54037f7f05d48cbd63325ddbbdada363435c80e4b",
+          "observation": "The hotel at number 133 is on the opposite side of the forecourt from the gondola. Guest facilities share this building.",
+          "outline": [
+            [
+              11.9010271,
+              46.5814974
+            ],
+            [
+              11.9006603,
+              46.5812341
+            ],
+            [
+              11.9007567,
+              46.5811707
+            ],
+            [
+              11.9008673,
+              46.5812502
+            ],
+            [
+              11.9009198,
+              46.5812157
+            ],
+            [
+              11.90096,
+              46.5812445
+            ],
+            [
+              11.9009815,
+              46.5812304
+            ],
+            [
+              11.9011974,
+              46.5813854
+            ],
+            [
+              11.9010271,
+              46.5814974
+            ]
+          ],
+          "mappedName": "Gran Risa",
+          "tenants": [
+            {
+              "name": "Gran Risa indoor pool",
+              "kind": "Services",
+              "source": "large-pair-14-3"
+            },
+            {
+              "name": "Gran Risa fitness room",
+              "kind": "Services",
+              "source": "large-pair-14-3"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/119392869",
+          "source": "large-pair-14-1",
+          "point": [
+            11.9013,
+            46.5811
+          ]
+        },
+        {
+          "osm": "way/237728772",
+          "source": "large-pair-14-2",
+          "point": [
+            11.9043,
+            46.5833
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "La Villa closer parking and ski school entrance",
+          "nextCheck": "Check access and hotel restrictions for the two nearest parking sections and the school door at Colz 127.",
+          "sources": [
+            "large-pair-14-2",
+            "large-pair-14-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-14-1": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites",
+          "label": "Visitor guide",
+          "sha256": "40af66668177af50cfcf68b4a820e9280762a7fae11338056d9c206fb9719c9d"
+        },
+        "large-pair-14-2": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/car-park-piz-la-ila-cable-car",
+          "label": "Visitor guide",
+          "sha256": "1238a544a65d9e676953d460cb7791c09d6a5e55b016346e944a86364a198d77"
+        },
+        "large-pair-14-3": {
+          "url": "https://www.altabadia.org/en/accommodations-alta-badia/hotels-bed-and-breakfast-apartments/details/accommodation/hotel-gran-risa",
+          "label": "Visitor guide",
+          "sha256": "e6e2f98942d1be08797e73c592ee6d033936b1f0d67e2cc886456c9e743f0944"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The ski area directory points into a paid lot on Strada Colz northeast of the gondola. Closer hotel spaces are excluded.",
+      "hosts": [
+        {
+          "osm": "way/119392869",
+          "name": "Piz La Ila gondola"
+        }
+      ]
+    },
+    {
+      "area": "alta-badia",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Piz Sorega gondola",
+        "osm": "node/223530229",
+        "sector": "San Cassiano"
+      },
+      "additions": [
+        {
+          "name": "Piz Sorega parking northwest",
+          "sector": "San Cassiano",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/979468013",
+          "group": "geo5_gate15",
+          "osmTimestamp": "2026-02-07T09:49:21Z",
+          "source": "large-pair-15-1",
+          "point": [
+            11.9385525,
+            46.5665396
+          ],
+          "view": "6b482d131d3ecb70fb6a381bd17af1fa8fc95adefe07db28f11250ff52809898",
+          "observation": "The published parking point is near the edge of the northwest section next to the rental building. The adjacent strip across the tree line has its own outline.",
+          "outline": [
+            [
+              11.9388464,
+              46.5665951
+            ],
+            [
+              11.9386288,
+              46.5665051
+            ],
+            [
+              11.9381758,
+              46.5662935
+            ],
+            [
+              11.9381519,
+              46.5663183
+            ],
+            [
+              11.9381173,
+              46.5663602
+            ],
+            [
+              11.9383776,
+              46.5665216
+            ],
+            [
+              11.9385549,
+              46.566733
+            ],
+            [
+              11.9386322,
+              46.5667655
+            ],
+            [
+              11.93868,
+              46.5667856
+            ],
+            [
+              11.9388464,
+              46.5665951
+            ]
+          ],
+          "parkingRelation": "relation/20185351"
+        },
+        {
+          "name": "Piz Sorega parking southeast",
+          "sector": "San Cassiano",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/979468012",
+          "group": "geo5_gate15",
+          "osmTimestamp": "2026-02-07T09:49:21Z",
+          "source": "large-pair-15-1",
+          "point": [
+            11.9393165,
+            46.5660208
+          ],
+          "view": "2f440915a5ce414236f5fcb47c9805952edc075f1bc29677697e04dc8c4e9298",
+          "observation": "This is the second exterior of the same public parking feature. The paved section bends southeast along the forest edge.",
+          "outline": [
+            [
+              11.9380188,
+              46.5661659
+            ],
+            [
+              11.9380617,
+              46.5660402
+            ],
+            [
+              11.9381199,
+              46.5659464
+            ],
+            [
+              11.9384898,
+              46.566063
+            ],
+            [
+              11.9389589,
+              46.5661126
+            ],
+            [
+              11.9394208,
+              46.5657466
+            ],
+            [
+              11.9394876,
+              46.5657628
+            ],
+            [
+              11.9397095,
+              46.5655072
+            ],
+            [
+              11.9399531,
+              46.5655816
+            ],
+            [
+              11.9396067,
+              46.5659861
+            ],
+            [
+              11.9392476,
+              46.5662429
+            ],
+            [
+              11.9389354,
+              46.5665344
+            ],
+            [
+              11.9380188,
+              46.5661659
+            ]
+          ],
+          "parkingRelation": "relation/20185351"
+        },
+        {
+          "name": "Golden Eagle ski rental",
+          "sector": "San Cassiano",
+          "kind": "Services",
+          "precision": "building",
+          "osm": "way/460410013",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-15-2",
+          "point": [
+            11.9383047,
+            46.5667485
+          ],
+          "view": "02e91457e7b816e4905cca52404aaa6c21b174b71099852962a8d9bbf4135b75",
+          "observation": "The rental building is next to the parking areas south of the gondola. Its depot uses the same roof.",
+          "outline": [
+            [
+              11.9382977,
+              46.5668389
+            ],
+            [
+              11.9384694,
+              46.5667744
+            ],
+            [
+              11.9383996,
+              46.5666785
+            ],
+            [
+              11.9381743,
+              46.5666582
+            ],
+            [
+              11.9381502,
+              46.5667984
+            ],
+            [
+              11.9382629,
+              46.5667984
+            ],
+            [
+              11.9382977,
+              46.5668389
+            ]
+          ],
+          "mappedName": "Golden Eagle Ski & Bike Rental",
+          "tenants": [
+            {
+              "name": "Golden Eagle ski depot",
+              "kind": "Services",
+              "source": "large-pair-15-3"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/979468013",
+          "source": "large-pair-15-1",
+          "point": [
+            11.9384,
+            46.5664
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "La Sieia and ski school",
+          "nextCheck": "The La Sieia restaurant reference is about 77 m from the mapped building. Confirm the frontage and school at Surega 12.",
+          "sources": [
+            "large-pair-15-4",
+            "large-pair-15-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-15-1": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/car-park-piz-sorega",
+          "label": "Visitor guide",
+          "sha256": "13fda58c806611531b956fed43aab47d5a258f130cf074d91b2813f488025364"
+        },
+        "large-pair-15-2": {
+          "url": "https://www.goldenrental.it/it/",
+          "label": "Visitor guide",
+          "sha256": "13540d2c1e50f9ef30bf34321d853b9ea3bb701289382991c6d4be1e007ad0e9"
+        },
+        "large-pair-15-3": {
+          "url": "https://www.goldenrental.it/it/deposito.html",
+          "label": "Visitor guide",
+          "sha256": "eb4ca7356905a1eb21255ea4e3012434282bb79dd388eac8839556a5cee00c23"
+        },
+        "large-pair-15-4": {
+          "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-la-sieia",
+          "label": "Visitor guide",
+          "sha256": "eec9a266c4e8da21b3b1710ceaec69690f78d0c8b48796f689f6983a9886beaf"
+        },
+        "large-pair-15-5": {
+          "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites",
+          "label": "Visitor guide",
+          "sha256": "40af66668177af50cfcf68b4a820e9280762a7fae11338056d9c206fb9719c9d"
+        }
+      },
+      "extracts": {
+        "geo5_gate15": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.9338242,46.564852,11.9416728,46.570248",
+          "sha256": "95f7015a48a1e5c8c5f833260b7bd52ce253c0dd085782892acd383582e98fc8"
+        }
+      },
+      "parkingReview": "Two closed outer sections of one parking relation, split by a line of trees. No outline spans the gap.",
+      "hosts": [
+        {
+          "osm": "node/223530229",
+          "name": "Piz Sorega gondola"
+        }
+      ]
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Col Rodella 3S gondola",
+        "osm": "way/1464341739",
+        "sector": "Campitello"
+      },
+      "additions": [
+        {
+          "name": "Park Hotel Fedora",
+          "sector": "Campitello",
+          "kind": "Lodging",
+          "precision": "site",
+          "osm": "node/9556318135",
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-16-1",
+          "point": [
+            11.7448732,
+            46.4755967
+          ],
+          "view": "53c641d4b8b3d00b2a25717173a9bd7085486aed4e9ac46cef14e0256a769c37",
+          "observation": "The hotel directory and mapped point agree west of the gondola. Deep shadow obscures the roof in this image. Guest facilities use the approximate hotel location.",
+          "mappedName": "Park Hotel Fedora",
+          "tenants": [
+            {
+              "name": "Park Hotel Fedora restaurant",
+              "kind": "Dining",
+              "source": "large-pair-16-2"
+            },
+            {
+              "name": "Fedora indoor pool",
+              "kind": "Services",
+              "source": "large-pair-16-2"
+            },
+            {
+              "name": "Fedora sauna",
+              "kind": "Services",
+              "source": "large-pair-16-2"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/9556318135",
+          "source": "large-pair-16-1",
+          "point": [
+            11.744899749756,
+            46.475655055329
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Campitello ticket office and permit area",
+          "nextCheck": "Check the entrance at Strèda de Ischia 3 after replacement of the cable car. The operator lists a new parking shuttle. Keep the permit lot separate.",
+          "sources": [
+            "large-pair-16-3",
+            "large-pair-16-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-16-1": {
+          "url": "https://www.fassa.com/en/accommodation/park-hotel-fedora",
+          "label": "Visitor guide",
+          "sha256": "1b13ce3dfb6d69313ae237ff858412dcfcdb70a31595d603c5963d5548e4c70a"
+        },
+        "large-pair-16-2": {
+          "url": "https://www.fedorahp.com/servizi-2",
+          "label": "Visitor guide",
+          "sha256": "ac298bd6099fcc3e7c01a850360d088f7cccf3551312dbfa75e3abc2c5803116"
+        },
+        "large-pair-16-3": {
+          "url": "https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa",
+          "label": "Visitor guide",
+          "sha256": "54ec1f15e4b0bff3d258c4143b774fceb8b32f43246d8c1178e13d1315cc78c6"
+        },
+        "large-pair-16-4": {
+          "url": "https://www.fassa.com/it/servizi/ufficio-skipass-campitello-di-fassa",
+          "label": "Visitor guide",
+          "sha256": "29e7c6e13d467e676735e301df5c7ae111fedf3cd5f57f44f81895398d18fbc8"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "Retained the public lot. The permit area and reserved hotel garage are separate.",
+      "hosts": [
+        {
+          "osm": "way/1464341739",
+          "name": "Col Rodella 3S gondola"
+        },
+        {
+          "osm": "way/208117209",
+          "name": "Col Rodella public parking"
+        }
+      ]
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Yakebitaiyama No. 1 gondola",
+        "osm": "node/1070163052",
+        "sector": "Yakebitaiyama · East"
+      },
+      "additions": [],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Prince East parking",
+          "nextCheck": "Find a winter plan showing separate guest spaces and day parking for the No. 1 gondola.",
+          "sources": [
+            "large-pair-17-2",
+            "large-pair-17-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-17-1": {
+          "url": "https://www.princehotels.co.jp/shiga/facility/skirental/",
+          "label": "Visitor guide",
+          "sha256": "22db8fd0d373a6468570d03f1622d517e53b4c66c4247c17a1a1f96927a2f05d"
+        },
+        "large-pair-17-2": {
+          "url": "https://www.princehotels.co.jp/shiga/files/map_2.pdf#page=1",
+          "label": "Visitor plan",
+          "sha256": "92e838b8cca12721319cdb813ef808b613f6f45f82f3bc6751bb9b8699848a76"
+        },
+        "large-pair-17-3": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/main_dining_room/",
+          "label": "Visitor guide",
+          "sha256": "5c875afd8f6598806f9f848fcc292024754350febfd9064682d1936f59403b8d"
+        },
+        "large-pair-17-4": {
+          "url": "https://www.princehotels.co.jp/shiga/restaurant/bar_le_etoile/",
+          "label": "Visitor guide",
+          "sha256": "fc61fda04d190acd4a1d8efdfcd792ed04587513823188ec007cb5bb23380659"
+        },
+        "large-pair-17-5": {
+          "url": "https://www.princehotels.com/en/ski/shiga_kogen/",
+          "label": "Visitor guide",
+          "sha256": "24f9376b737a99a569de9065c0b98ee1a72682fed17dad52684139a5c3d0cef1"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The hotel plan shows indoor facilities. The day and guest parking boundaries are unresolved.",
+      "hosts": [
+        {
+          "osm": "node/1070163052",
+          "name": "Yakebitaiyama No. 1 gondola"
+        },
+        {
+          "osm": "way/1164586241",
+          "name": "Shiga Kogen Prince Hotel East",
+          "tenants": [
+            {
+              "name": "Prince East ski and snowboard rental",
+              "kind": "Services",
+              "source": "large-pair-17-1"
+            },
+            {
+              "name": "Prince East ski lockers",
+              "kind": "Services",
+              "source": "large-pair-17-2"
+            },
+            {
+              "name": "Prince East shop",
+              "kind": "Services",
+              "source": "large-pair-17-2"
+            },
+            {
+              "name": "Prince East ski school reception",
+              "kind": "Services",
+              "source": "large-pair-17-2"
+            },
+            {
+              "name": "Prince East Main Dining Room",
+              "kind": "Dining",
+              "source": "large-pair-17-3"
+            },
+            {
+              "name": "Bar Le Étoile",
+              "kind": "Dining",
+              "source": "large-pair-17-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": "ischgl-samnaun",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Pardatschgratbahn A2",
+        "osm": "node/1560449011",
+        "sector": "Ischgl · Pardatschgrat",
+        "tenants": [
+          {
+            "name": "Pardatschgratbahn ski depot",
+            "kind": "Services",
+            "source": "large-pair-18-1"
+          },
+          {
+            "name": "Pardatschgratbahn ski service",
+            "kind": "Services",
+            "source": "large-pair-18-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Florianparkplatz P3",
+          "sector": "Ischgl · Pardatschgrat",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/724801945",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-18-3",
+          "point": [
+            10.2952912,
+            47.0150664
+          ],
+          "view": "a99c96fe1609dc8676388089a9cd212c41eb35a4320f01113e9c63da2b6fff69",
+          "observation": "The marked surface lot is north of the gondola. The rows are visible beside the garage building.",
+          "outline": [
+            [
+              10.2950521,
+              47.0155018
+            ],
+            [
+              10.2951588,
+              47.0155172
+            ],
+            [
+              10.2954543,
+              47.0155455
+            ],
+            [
+              10.2954844,
+              47.0152334
+            ],
+            [
+              10.2954354,
+              47.0152257
+            ],
+            [
+              10.2954637,
+              47.015078
+            ],
+            [
+              10.2954107,
+              47.0145873
+            ],
+            [
+              10.295234,
+              47.0146217
+            ],
+            [
+              10.2951909,
+              47.0147892
+            ],
+            [
+              10.2951093,
+              47.0151084
+            ],
+            [
+              10.295082,
+              47.0152349
+            ],
+            [
+              10.2950521,
+              47.0155018
+            ]
+          ],
+          "mappedName": "Florianparkplatz P3"
+        },
+        {
+          "name": "Florian garage entrance",
+          "sector": "Ischgl · Pardatschgrat",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/13127683270",
+          "group": "geo8_17",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-18-4",
+          "point": [
+            10.2949606,
+            47.0150687
+          ],
+          "view": "986ed056c701423a3c9582c67bd47f1711fb60e0d8515c1fcd072def40ea827b",
+          "observation": "The mapped entrance lies between the garage roof and surface spaces. The garage directory marker is near this access.",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Kitzloch",
+          "sector": "Ischgl · Pardatschgrat",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/1838724944",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-18-5",
+          "point": [
+            10.2951439,
+            47.0131423
+          ],
+          "view": "587f9554d082a507c53cd9a1554e47649fc5e02978401f11da5946077a2a48e5",
+          "observation": "The named restaurant and après-ski bar is opposite the valley terminal.",
+          "mappedName": "Kitzloch Ischgl"
+        },
+        {
+          "name": "Bründl Sports Pardatschgratbahn",
+          "sector": "Ischgl · Pardatschgrat",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/1105445483",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-18-6",
+          "point": [
+            10.29452,
+            47.013475
+          ],
+          "view": "f510803a0fe67bf66aeb8e95f8a444f804fedef9af89be790e84cc82f382e1ac",
+          "observation": "The regional shop reference and the roof across the station forecourt agree.",
+          "mappedName": "Bründl"
+        },
+        {
+          "name": "Elizabeth Arthotel",
+          "sector": "Ischgl · Pardatschgrat",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/2234565918",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-18-7",
+          "point": [
+            10.2937577,
+            47.0131973
+          ],
+          "view": "e734f66ef18ab114d4a35c6d5dde41b6875d33d3aa6afcd072e5f42b353c26f6",
+          "observation": "The named hotel is west of the gondola. The tourism listing places X-Rental at the hotel.",
+          "mappedName": "Hotel Elizabeth",
+          "tenants": [
+            {
+              "name": "X-Rental Elizabeth",
+              "kind": "Services",
+              "source": "large-pair-18-7"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/1560449011",
+          "source": "large-pair-18-2",
+          "point": [
+            10.294146537781,
+            47.012870196995
+          ]
+        },
+        {
+          "osm": "way/724801945",
+          "source": "large-pair-18-3",
+          "point": [
+            10.295269833652,
+            47.015259715291
+          ]
+        },
+        {
+          "osm": "node/13127683270",
+          "source": "large-pair-18-4",
+          "point": [
+            10.294948645885,
+            47.015196961117
+          ]
+        },
+        {
+          "osm": "node/1105445483",
+          "source": "large-pair-18-6",
+          "point": [
+            10.294575691223,
+            47.013490163873
+          ]
+        },
+        {
+          "osm": "node/2234565918",
+          "source": "large-pair-18-7",
+          "point": [
+            10.293757473016,
+            47.013116574575
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Parking Lounge entry",
+          "nextCheck": "Identify the public day entrance separately from permit access and exits. The mapped garage roof is not an outdoor lot.",
+          "sources": [
+            "large-pair-18-8"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-18-1": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-pardatschgratbahn-talstation-ski-rental-depot-shop-service_infra_100006255",
+          "label": "Visitor guide",
+          "sha256": "84a48d8fd3b936fdb408f6c018d45154d9ee2ae0a8d115e949cc7463583ec5ee"
+        },
+        "large-pair-18-2": {
+          "url": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/pardatschgratbahn-a2_infra_100164326",
+          "label": "Visitor guide",
+          "sha256": "5a257672551ee36efae2767444b7e61ecef854a3e3bed312fb015b9db448fad5"
+        },
+        "large-pair-18-3": {
+          "url": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/florianparkplatz_infra_100001746",
+          "label": "Visitor guide",
+          "sha256": "1c0f0ce4d85cfce7aaf0284fd0a4996e5ccd398d6770ef64d2a5818046268ed2"
+        },
+        "large-pair-18-4": {
+          "url": "https://www.ischgl.com/el/parkgarage-florian_infra_100003269",
+          "label": "Visitor guide",
+          "sha256": "e896ce39ecffd340d81f75d54f301c26f1ade29b67dd3fd005aaa72c0c776b40"
+        },
+        "large-pair-18-5": {
+          "url": "https://kitzloch.com/en/apres-ski/",
+          "label": "Visitor guide",
+          "sha256": "819733c324eb7a06a99750ca3c606de2c7b45b0cbbac50c2e2e3ccd76517bf03"
+        },
+        "large-pair-18-6": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/bruendl-sports-pardatschgratbahn_infra_100003144",
+          "label": "Visitor guide",
+          "sha256": "30aa22819d01b0c55820273b32875eaea50714115ebf739c715ce38cb25530ca"
+        },
+        "large-pair-18-7": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/x-rental-hotel-elizabeth_infra_100004264",
+          "label": "Visitor guide",
+          "sha256": "2f0224576d2bf5997c92cccfe7b7b89ba11db66ca6d2332a415a9564b2d35588"
+        },
+        "large-pair-18-8": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+          "label": "Visitor guide",
+          "sha256": "a71a60cdf7f0fbd32169f97f3f5b052df207c35ba65fa0b94ce7f8cce089abc0"
+        }
+      },
+      "extracts": {
+        "geo8_17": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.012682%2C10.294503%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.012682%2C10.294503%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.012682%2C10.294503%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.012682%2C10.294503%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.012682%2C10.294503%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.012682%2C10.294503%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "408a78d89f3158d7704bb4d04466f68ea3c3431a098a0c60ad537881ad954446"
+        }
+      },
+      "parkingReview": "Florian surface parking and the separate garage entrance have distinct features. The Parking Lounge has multiple ramps including a permit-only entry.",
+      "hosts": [
+        {
+          "osm": "node/1560449011",
+          "name": "Pardatschgratbahn A2"
+        }
+      ]
+    },
+    {
+      "area": "val-di-fiemme-obereggen",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Monte Agnello chairlift",
+        "osm": "node/325140257",
+        "sector": "Pampeago"
+      },
+      "additions": [
+        {
+          "name": "Pampeago Parking 1",
+          "sector": "Pampeago",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/230751468",
+          "group": "geo9_13",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-19-1",
+          "point": [
+            11.5405751,
+            46.3416616
+          ],
+          "view": "e66d31a88068f1341ccca636ba0ba6f805a3e0ac6641325b370d171f4a3e44e8",
+          "observation": "The mapped parking section nearest the lift contains several rows of cars and is separate from the access road.",
+          "outline": [
+            [
+              11.5401543,
+              46.341702
+            ],
+            [
+              11.5406552,
+              46.3419497
+            ],
+            [
+              11.540996,
+              46.3416212
+            ],
+            [
+              11.5404951,
+              46.3413735
+            ],
+            [
+              11.5401543,
+              46.341702
+            ]
+          ],
+          "mappedName": "Parking 1"
+        },
+        {
+          "name": "Pampeago Parking 2",
+          "sector": "Pampeago",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/230751469",
+          "group": "geo9_13",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-19-1",
+          "point": [
+            11.539968,
+            46.3414423
+          ],
+          "view": "fde0640dd4c57facd9da8aa18af050db1a3f3c6a2a220a16d4632ef1fd0c8454",
+          "observation": "The second named lot west of the first has visible parked vehicles along the uphill edge.",
+          "outline": [
+            [
+              11.5396098,
+              46.3414634
+            ],
+            [
+              11.5401231,
+              46.3416662
+            ],
+            [
+              11.5403262,
+              46.3414211
+            ],
+            [
+              11.539813,
+              46.3412183
+            ],
+            [
+              11.5396098,
+              46.3414634
+            ]
+          ],
+          "mappedName": "Parking 2"
+        },
+        {
+          "name": "Sport Hotel Pampeago",
+          "sector": "Pampeago",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/203462704",
+          "group": "geo9_13",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-19-2",
+          "point": [
+            11.5396427,
+            46.3419422
+          ],
+          "view": "82884f2c4d0e6ebf401bb0ccdc5b098c8bba72a6abf40059078d9e2a012b2f58",
+          "observation": "The hotel is on the opposite side of the approach from the car parks. Guest services use its footprint.",
+          "outline": [
+            [
+              11.5397407,
+              46.3422713
+            ],
+            [
+              11.5401912,
+              46.3422599
+            ],
+            [
+              11.5401789,
+              46.3421408
+            ],
+            [
+              11.5402727,
+              46.3420961
+            ],
+            [
+              11.5402068,
+              46.3420526
+            ],
+            [
+              11.540244,
+              46.3420077
+            ],
+            [
+              11.5400352,
+              46.3418864
+            ],
+            [
+              11.5396417,
+              46.3419191
+            ],
+            [
+              11.5392075,
+              46.3417911
+            ],
+            [
+              11.5390564,
+              46.341613
+            ],
+            [
+              11.5388682,
+              46.3416964
+            ],
+            [
+              11.5390425,
+              46.3418649
+            ],
+            [
+              11.5391331,
+              46.341905
+            ],
+            [
+              11.5391168,
+              46.3419323
+            ],
+            [
+              11.5396499,
+              46.3420736
+            ],
+            [
+              11.53973,
+              46.3420716
+            ],
+            [
+              11.5397407,
+              46.3422713
+            ]
+          ],
+          "mappedName": "Sport Hotel Pampeago",
+          "tenants": [
+            {
+              "name": "Sport Hotel Pampeago ski storage",
+              "kind": "Services",
+              "source": "large-pair-19-2"
+            },
+            {
+              "name": "Sport Hotel Pampeago indoor pool",
+              "kind": "Services",
+              "source": "large-pair-19-2"
+            },
+            {
+              "name": "Sport Hotel Pampeago sauna",
+              "kind": "Services",
+              "source": "large-pair-19-2"
+            }
+          ]
+        },
+        {
+          "name": "Latemar lower station",
+          "sector": "Pampeago",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/325138727",
+          "group": "geo9_13",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-19-3",
+          "point": [
+            11.5408574,
+            46.3423766
+          ],
+          "view": "9202d4f8c627f6953ba0322c7cddfd3a1751b41db08b34861d182fcdb14a6e7d",
+          "observation": "This station north of the ticket office matches the lower end of the Latemar lift.",
+          "mappedName": "Latemar"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Pampeago Parking 3 and 4 and rental shops",
+          "nextCheck": "Match seasonal parking and shuttle stops with numbered signs. The western polygons include grass or verge. Confirm the rental shop entrances.",
+          "sources": [
+            "large-pair-19-1",
+            "large-pair-19-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-19-1": {
+          "url": "https://www.latemar.it/en/skibus-and-shuttlebus/",
+          "label": "Visitor guide",
+          "sha256": "c0341ddf9edeffb2d868aebd20bc96bbaaac7c9bb5734399cbf2a7c8517b4fdc"
+        },
+        "large-pair-19-2": {
+          "url": "https://www.sporthotelpampeago.it/en/",
+          "label": "Visitor guide",
+          "sha256": "c4132a3614913a85f2b8a7cc63b890a5357d0119df202939243036c315b25d86"
+        },
+        "large-pair-19-3": {
+          "url": "https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf",
+          "label": "2026/27 map",
+          "sha256": "625cf0e39d0a3771b85d1a21c1201fd2e747917d6a4553426138fecf876fde79"
+        },
+        "large-pair-19-4": {
+          "url": "https://www.latemar.it/en/ski-rental/",
+          "label": "Visitor guide",
+          "sha256": "9cc621d654eddf53d51d6841e5d2a129195f63ca96109e9201f0e4cdae1fbb3a"
+        }
+      },
+      "extracts": {
+        "geo9_13": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.341911%2C11.541055%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.341911%2C11.541055%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "0ac07e25f813f300e69a3d29e02d15c6209a28be3c7adb1957e7e3fcb0d2a2d2"
+        }
+      },
+      "parkingReview": "Parking 1 and 2 show vehicles on the mapped surfaces. Sections 3 and 4 need winter bay limits.",
+      "hosts": [
+        {
+          "osm": "node/325140257",
+          "name": "Monte Agnello chairlift"
+        },
+        {
+          "osm": "node/6397206521",
+          "name": "Pampeago ski pass office"
+        }
+      ]
+    }
+  ]
+}

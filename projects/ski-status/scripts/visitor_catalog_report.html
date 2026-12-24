@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ski areas · Visitor position review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f5;color:#172f39;font:15px/1.45 system-ui,sans-serif}
+main{margin:auto;max-width:1280px;padding:26px}
+small,#count,dt,footer{color:#526d75}
+header,.row,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:26px;letter-spacing:-.9px}h2{font-size:21px}h3{font-size:16px}
+button,input,select{font:inherit;color:inherit;border:1px solid #bdced0;border-radius:7px;padding:8px 12px;background:#fff;max-width:100%}
+button{cursor:pointer}button:hover{background:#e9f2f3}
+button[aria-pressed=true]{color:#fff;background:#164653;border-color:#164653}
+.tools{margin:22px 0 12px}.tools input{flex:1;min-width:170px}
+#count{margin:0 0 10px}a{color:#075d75;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(260px, 30%) minmax(0,1fr);gap:14px}
+#list,article{border-radius:12px;border:1px solid #d4dfe0;background:#fff}
+#list{overflow:auto;max-height:72vh;min-height:250px;padding:6px}
+#list button{display:block;width:100%;border-color:transparent;text-align:left;margin:1px 0}
+#list button span{display:block;font-size:13px;color:#536e77}
+#list [aria-pressed=true] span{color:#ddf8fe}
+article{padding:18px;min-width:0}
+#place{font-size:14px;margin-bottom:3px;color:#43636f}
+#decision{margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.tag{font-weight:650;font-size:12px;padding:3px 7px;background:#ddf2ed;color:#095247;border-radius:5px}
+.deferred{background:#fff0ce;color:#744106}.corrected{background:#e0edfc;color:#1c4f86}
+.explore{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(198px,1fr);gap:18px;margin:16px 0}
+figure{min-width:0}svg{width:100%;display:block;border-radius:7px;background:#142935}
+figcaption{font-size:12px;margin-top:4px}.row{gap:8px}
+#controls{margin-top:8px;font-size:13px}#controls button{padding:5px 10px}
+#comparisons{margin-top:16px;font-size:13px}#comparisons button{display:block;width:100%;text-align:left;margin:5px 0}
+#comparisons small{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.note{margin:.5em 0}#next{background:#fff3d6;padding:10px;border-radius:7px}
+dl{margin:12px 0 0}dt{font-size:12px}dd{margin:0 0 8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+footer{font-size:13px;margin-top:16px}#links{font-size:14px}
+@media(max-width:930px){.explore{grid-template-columns:1fr}#list{max-height:80vh}}
+@media(max-width:695px){main{padding:12px}.grid{display:flex;flex-direction:column}#list{max-height:160px;min-height:0}article{padding:12px}.tools{gap:6px}.tools button{font-size:13px;padding:7px}}
+</style>
+<main>
+<header><h1>Visitor position review</h1><span id="summary"></span></header>
+<div class="tools" id="tools"><input id="search" placeholder="Search resort or facility" type="search" aria-label="Search resort or facility">
+<select id="group" aria-label="Batch"><option value="">All batches</option></select></div>
+<div id="count" aria-live="polite"></div>
+<div class="grid"><nav id="list" aria-label="Checks"></nav>
+<article id="card">
+<div id="place"></div><h2 id="title"></h2>
+<div class="explore">
+<figure><svg id="scene" role="img" aria-label="Original and reviewed positions on the reference image"></svg>
+<figcaption id="caption"></figcaption><div class="row" id="controls"></div>
+<div id="comparisons" hidden></div>
+</figure>
+<section>
+<div id="decision"></div><p id="note" class="note"></p><p id="next" class="note"></p>
+<dl id="metrics"></dl>
+</section>
+</div>
+<div id="links" class="row"></div>
+</article></div>
+<footer>Markers refer to buildings, sites or lots. Outlines are comparison geometry. A positive margin is inside, a negative margin is outside. Distance to a candidate is not a measure of ground accuracy. Some Overture outlines repeat OpenStreetMap or Microsoft data. Images load from the local archive.
+<p>© OpenStreetMap contributors · Microsoft Global ML Building Footprints · Overture Maps Foundation · IGN · USGS 3DEP · Image credits appear below each view.</p></footer>
+</main>
+<script>
+const {cards,date}=__REVIEW_DATA__;
+const el=id=>document.getElementById(id);
+const txt=(id,value)=>el(id).textContent=value;
+const labels={all:'All',corrected:'Moved',deferred:'Open',confirmed:'Confirmed'};
+let active='corrected', selected=cards.find(r=>r.outcome===active), frame=0, overlay=true, comparison=0;
+function add(parent,tag,value){
+ const node=document.createElement(tag);
+ node.textContent=value;
+ el(parent).append(node);
+ return node;
+}
+function link(label,url,local=false){
+ if(!url)return;
+ if(!local){
+  if(!URL.canParse(url))return;
+  const source=new URL(url);
+  if(source.protocol!=='https:'||source.username||source.password)return;
+ }
+ const a=add('links','a',label);
+ a.href=url;a.target='_blank';a.rel='noreferrer';
+}
+function draw(){
+ const r=selected, f=r.frames[frame], scene=el('scene');
+ const [x,y]=f.current, [a,b]=f.old;
+ const span=Math.max(Math.abs(x-a),Math.abs(y-b));
+ const point=f.comparisons[comparison], xs=[x,a], ys=[y,b];
+ if(point){xs.push(point[0]);ys.push(point[1])}
+ const range=v=>Math.max(...v)-Math.min(...v);
+ const size=Math.min(1000,Math.max((r.kind==='Parking'?190:106)*1000/f.width,range(xs)*1.32,range(ys)*1.32));
+ const start=v=>Math.max(0,Math.min(1000-size,(Math.min(...v)+Math.max(...v)-size)/2));
+ scene.setAttribute('viewBox',[start(xs),start(ys),size,size].join(' '));
+ scene.style.aspectRatio='1';
+ scene.replaceChildren();
+ function svg(tag,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  scene.append(node);
+ }
+ const u=size/400;
+ svg('image',{href:f.file,width:1000,height:1000,preserveAspectRatio:'none'});
+ if(overlay){
+  f.outlines.forEach((p,i)=>svg('polygon',{points:p.map(pt=>pt.join(',')).join(' '),stroke:['#ffda5d','#c0edff','#fbfaff'][i%3],'stroke-width':1.65*u,fill:'none'}));
+  if(span){
+   svg('line',{x1:a,y1:b,x2:x,y2:y,stroke:'#fff','stroke-width':2*u,'stroke-dasharray':[u*4,u*4].join(' ')});
+   svg('circle',{cx:a,cy:b,r:9*u,fill:'#b82649',stroke:'#fff','stroke-width':2*u});
+  }
+  svg('circle',{cx:x,cy:y,r:9*u,fill:'#00615b',stroke:'#fff','stroke-width':2*u});
+  svg('circle',{cx:x,cy:y,r:5*u,fill:'#55ffdc'});
+  for(const {point:[mx,my]} of f.marks){
+   svg('rect',{x:mx-4*u,y:my-4*u,width:8*u,height:8*u,fill:'#ffcf43',stroke:'#242113','stroke-width':1.25*u});
+  }
+  if(point){
+   for(const [color,width] of [['#332510',6],['#ffd452',3]]){
+    svg('circle',{cx:point[0],cy:point[1],r:13*u,fill:'none',stroke:color,'stroke-width':width*u});
+   }
+  }
+ }
+ const marks=overlay&&f.marks.length?' · '+(f.marks.length===1?'Gold square marks the ':'Gold squares mark the ')+f.marks.map(m=>m.label.toLowerCase()).join(' and '):'';
+ const credit=f.credit+(f.captured?' · '+f.captured:'');
+ const compare=overlay&&r.comparisons.length?(point?' · Gold ring for '+r.comparisons[comparison].target:' · Comparison outside this image'):'';
+ txt('caption',credit+' · '+Math.round(size*f.width/1000)+' m across'+(overlay?(span?' · Red original, teal current':' · Teal current'):'')+marks+compare);
+ el('comparisons').hidden=!r.comparisons.length;
+ el('comparisons').replaceChildren();
+ if(r.comparisons.length){
+  add('comparisons','h3','Compare locations');
+  add('comparisons','p','Select a reference to see its distance from the pin. Photo tags can mark the camera position.');
+  r.comparisons.forEach((p,i)=>{
+   const btn=add('comparisons','button',p.target);
+   const detail=document.createElement('small');
+   detail.textContent=(p.captured?p.captured+' · ':'')+(+r.movedM?p.beforeM+' m before · ':'')+p.afterM+' m away';
+   btn.append(detail);
+   btn.setAttribute('aria-pressed',i===comparison&&!!point&&overlay);
+   btn.onclick=()=>{
+    if(!f.comparisons[i])frame=r.frames.findIndex(g=>g.comparisons[i]);
+    comparison=i;overlay=true;draw();
+    el('comparisons').querySelectorAll('button')[i].focus({preventScroll:true});
+   };
+  });
+ }
+ el('controls').replaceChildren();
+ r.frames.forEach((g,j)=>{
+  const btn=add('controls','button',(g.layer?'Map ':'Image ')+(j+1));
+  btn.setAttribute('aria-pressed',j===frame);
+  btn.onclick=()=>{frame=j;draw()};
+ });
+ add('controls','button',overlay?'Hide pins':'Show pins').onclick=()=>{overlay=!overlay;draw()};
+ el('links').replaceChildren();
+ link('Resort source',r.source);link('Reference image',f.source);
+ if(r.comparisons.length)link('Comparison source',r.comparisons[comparison].source);
+ r.localEvidence.forEach((ref,i)=>link(ref.kind+' '+(i+1),ref.file,true));
+ if(r.feature)link('Original OSM feature','https://www.openstreetmap.org/'+r.feature);
+ if(r.evidence)r.evidence.split(' | ').forEach((url,j)=>link('Evidence '+(j+1),url));
+}
+function openCard(r){
+ selected=r;frame=0;overlay=true;comparison=0;
+ txt('place',r.resort+' · Batch '+r.group+(r.acres?' · '+Number(r.acres).toLocaleString()+' acres':' · Unranked'));
+ txt('title',r.name);
+ el('decision').replaceChildren();
+ add('decision','span',labels[r.outcome]+(+r.movedM?' '+r.movedM+' m':'')).className='tag '+r.outcome;
+ add('decision','small',r.kind+(+r.shared?' · Main lodge':''));
+ const followUp=r.nextCheck||r.entranceCheck;
+ txt('note',r.finding);txt('next',followUp||'');el('next').hidden=!followUp;
+ el('metrics').replaceChildren();
+ function metric(name,value){add('metrics','dt',name);add('metrics','dd',value)}
+ if(r.scope)metric('Checked at',r.scope);
+ if(r.observation)metric('Evidence',r.observation);
+ if(r.originalName&&r.originalName!==r.name)metric('Original name',r.originalName);
+ if(r.originalKind&&r.originalKind!==r.kind)metric('Original category',r.originalKind);
+ metric('Current latitude, longitude',r.lat+', '+r.lon);
+ if(+r.movedM)metric('Original latitude, longitude',r.oldLat+', '+r.oldLon);
+ for(const [k,v] of [['ms','Microsoft candidate'],['ign','IGN candidate'],['lot','Parking outline']]){
+  if(r[k+'AfterM']!=='')metric(v+' margin',(+r.movedM?r[k+'BeforeM']+' → ':'')+r[k+'AfterM']+' m');
+ }
+ if(r.address)metric(r.scope?'Registered address':'Address candidate near original pin',r.address);
+ if(+r.outlines)metric('Roof margins in metres',r.beforeMarginsM+' → '+r.afterMarginsM);
+ if(+r.roofPicks)metric('Independent roof readings',r.roofPicks);
+ if(r.survey)metric('USGS lidar survey',r.survey+(r.returnsBefore?'':' · no nearby returns'));
+ metric('Original reason',r.reasons);
+ draw();
+}
+function update(){
+ const query=el('search').value.toLowerCase().trim();
+ const group=el('group').value;
+ const pool=cards.filter(r=>(!group||r.group===group)&&[r.name,r.resort,r.area,r.kind].join(' ').toLowerCase().includes(query));
+ const filtered=pool.filter(r=>active==='all'||r.outcome===active);
+ for(const [key,value]of Object.entries(labels)){
+  const btn=el('filter-'+key);
+  btn.textContent=value+' '+pool.filter(r=>key==='all'||r.outcome===key).length;
+  btn.setAttribute('aria-pressed',key===active);
+ }
+ txt('count',filtered.length+(filtered.length===1?' result':' results')+' · Largest ski areas first');
+ el('list').replaceChildren();el('card').hidden=!filtered.length;
+ if(!filtered.length)return;
+ if(!filtered.includes(selected))selected=filtered[0];
+ for(const r of filtered){
+  const btn=add('list','button',r.name);
+  const sub=document.createElement('span');
+  sub.textContent=r.resort+' · '+(+r.movedM?r.movedM+' m':labels[r.outcome]);btn.append(sub);
+  btn.setAttribute('aria-pressed',r===selected);
+  btn.onclick=()=>{el('list').querySelector('[aria-pressed=true]').setAttribute('aria-pressed',false);btn.setAttribute('aria-pressed',true);openCard(r)};
+ }
+ openCard(selected);
+}
+for(const k of Object.keys(labels)){
+ const btn=add('tools','button','');btn.id='filter-'+k;
+ btn.onclick=()=>{active=k;el('list').scrollTop=0;selected=null;update()};
+}
+for(const k of new Set(cards.map(r=>r.group)))add('group','option','Batch '+k).value=k;
+txt('summary',cards.length+' checks · '+new Set(cards.map(r=>r.area)).size+' ski areas · '+date);
+el('search').oninput=update;el('group').onchange=update;update();
+</script>
+</html>

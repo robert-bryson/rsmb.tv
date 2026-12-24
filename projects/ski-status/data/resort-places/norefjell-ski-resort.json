@@ -1,0 +1,78 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "norefjell-ski-resort-0-p1": "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg"
+  },
+  "sourceLabels": {
+    "norefjell-ski-resort-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "NorefjellHytta",
+      "kind": "Lodging",
+      "osm": "node/5482682872",
+      "sheet": "norefjell-ski-resort-0-p1",
+      "point": [
+        9.5734365,
+        60.2183363
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.573659,60.2181432&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The operator now offers NorefjellHytta as a 14-bed rental cabin. The address at Norefjell alpingrend 41 matches this building beside the slope. Walk-in dining is unconfirmed.",
+        "source": "https://unikefjellhytter.no/norefjellhytta/",
+        "previous": [
+          9.573659,
+          60.2181432
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.5734365,60.2183363&level=17"
+        },
+        "previousKind": "Dining"
+      }
+    },
+    {
+      "name": "Skistua",
+      "kind": "Lodges",
+      "osm": "way/254399541",
+      "sheet": "norefjell-ski-resort-0-p1",
+      "point": [
+        9.566588,
+        60.217589
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.566588,60.217589&level=17"
+      }
+    },
+    {
+      "name": "Norefjell Ski & Spa",
+      "kind": "Lodging",
+      "osm": "way/256588558",
+      "sheet": "norefjell-ski-resort-0-p1",
+      "point": [
+        9.5203089,
+        60.2268605
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.5203089,60.2268605&level=17"
+      }
+    }
+  ]
+}

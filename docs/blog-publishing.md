@@ -67,6 +67,23 @@ The build stops if a published post has no MDX file.
 For trip assets and manifest checks, use the [trip authoring guide](trips/TRIP-AUTHORING-README.md).
 `build-blog` does not prepare or upload trip assets.
 
+## Share a post
+
+A slug is the name in the last part of a post URL.
+Set a stable `slug` in the Sheet before publication.
+If you leave it empty, a title change can change the link.
+Use the [short link rules](site-metadata.md#short-link-rules) to avoid existing project and page names.
+
+The next build creates `https://rsmb.tv/<slug>` from each published row.
+A trip opens `/trips/<slug>`. Other posts open `/blog/<slug>`.
+The short page contains the article's preview image, title, and canonical URL before JavaScript runs.
+No per-post hosting rule is necessary. Drafts keep their development routes and have no public short link.
+
+Use **Copy link** in the article header to share the current section.
+If the browser blocks clipboard access, copy the address from the prompt.
+For example, `https://rsmb.tv/field-notes#gear` opens the Gear heading in a post with the slug `field-notes`.
+Check the link after publication. A local or preview link stays on that host.
+
 ## Write the document
 
 Use Heading 2 and Heading 3 for sections.

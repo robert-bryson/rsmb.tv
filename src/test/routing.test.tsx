@@ -14,6 +14,9 @@ describe('generated HTML routes', () => {
         ['/about.html', '/about', 'About page'],
         ['/about/', '/about', 'About page'],
         ['/projects/parc.html/', '/projects/parc', 'Parc page'],
+        ['/parc', '/projects/parc', 'Parc page'],
+        ['/parc/', '/projects/parc', 'Parc page'],
+        ['/parc/index.html', '/projects/parc', 'Parc page'],
     ])('renders %s without losing navigation state or adding a history entry', async (pathname, canonical, heading) => {
         vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
         const returnState = { restoreScroll: true };

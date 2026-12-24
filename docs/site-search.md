@@ -14,7 +14,8 @@ For body matches, first find paragraphs that contain every required body word.
 Then choose the paragraph with the most matching query words.
 If no paragraph qualifies, use the description. Keep the result searchable.
 Long previews use a nearby group of matching words.
-Project previews omit loading and error messages.
+Page, project and map previews omit loading messages, failed checks and incomplete status text.
+These words still match a search. Keep descriptions of failures in posts and trip reports.
 Decode JSX entity text once. Keep literal code examples unchanged.
 Matching words are highlighted. Empty queries do not display results.
 

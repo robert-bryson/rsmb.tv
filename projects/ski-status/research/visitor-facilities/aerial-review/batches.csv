@@ -1,0 +1,4 @@
+group,first,last,areas,withPlaces,withNewPins,moved,pins,newPins,linkedToExisting,buildings,points,sites,lots,parkingSites,tenants,mapLabels,currentLabels,directoryLabels,roofs,medianBeforeRoofM,medianAfterRoofM
+1,pebble-creek-ski-area,powder-ridge,10,10,5,2,17,7,10,4,0,12,1,4,32,27,0,22,5,5.1,3.2
+2,snowstar,steamboat-ski-touring-center,10,10,6,0,14,6,8,2,1,10,1,4,13,4,0,23,6,1.3,1.3
+3,turpin-meadow-ranch,turpin-meadow-ranch,1,1,0,0,1,0,1,0,0,1,0,0,1,1,0,1,1,1.4,1.4

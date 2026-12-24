@@ -1,0 +1,939 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "verbier-basev-p1": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VERBIER-2026-2027_BAT-3_FINAL.pdf#page=1",
+    "verbier-basev-p2": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VERBIER-2026-2027_BAT-3_FINAL.pdf#page=2"
+  },
+  "sourceLabels": {
+    "verbier-basev-p1": "2026/27 map · p. 1",
+    "verbier-basev-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Médran gondola and ticket office",
+      "kind": "Access",
+      "osm": "relation/15729814",
+      "sheet": "verbier-basev-p1",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        7.2336611,
+        46.0936209
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      }
+    },
+    {
+      "name": "Le Mouton Noir",
+      "kind": "Dining",
+      "osm": "node/250155167",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2531649,
+        46.0906906
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68176/46582.jpeg"
+      }
+    },
+    {
+      "name": "La Table Verbier",
+      "kind": "Dining",
+      "osm": "node/300320379",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2341611,
+        46.1047182
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46575.jpeg"
+      }
+    },
+    {
+      "name": "Les Chamois",
+      "kind": "Lodging",
+      "osm": "node/303944088",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.231319,
+        46.0953192
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      }
+    },
+    {
+      "name": "Migros",
+      "kind": "Services",
+      "osm": "node/305382465",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2235515,
+        46.0967418
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46579.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The register and building layers support the supermarket roof beside the works."
+      }
+    },
+    {
+      "name": "Coop",
+      "kind": "Services",
+      "osm": "node/305382467",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2252409,
+        46.0972862
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46579.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss address and shop listing agree on this planted roof."
+      }
+    },
+    {
+      "name": "Chez Dany",
+      "kind": "Dining",
+      "osm": "node/307703109",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2363721,
+        46.0867389
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68170/46584.jpeg"
+      }
+    },
+    {
+      "name": "Le Rouge",
+      "kind": "Dining",
+      "osm": "node/310532758",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.230327,
+        46.1005484
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46577.jpeg"
+      }
+    },
+    {
+      "name": "La Marlenaz",
+      "kind": "Dining",
+      "osm": "node/310592420",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2079126,
+        46.1084386
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68160/46573.jpeg"
+      }
+    },
+    {
+      "name": "Sonalon",
+      "kind": "Dining",
+      "osm": "node/310592457",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2234526,
+        46.1085473
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68165/46573.jpeg"
+      }
+    },
+    {
+      "name": "Le Carrefour",
+      "kind": "Dining",
+      "osm": "node/310816160",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.241985,
+        46.1019575
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68172/46576.jpeg"
+      }
+    },
+    {
+      "name": "L'Ecurie",
+      "kind": "Dining",
+      "osm": "node/312353270",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2280773,
+        46.0959812
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant listing and the building agree at the northwest corner."
+      }
+    },
+    {
+      "name": "L'Ermitage",
+      "kind": "Lodging",
+      "osm": "node/312353271",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2282944,
+        46.0959839
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      }
+    },
+    {
+      "name": "Borsalino",
+      "kind": "Dining",
+      "osm": "node/316121880",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2290997,
+        46.0967506
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46579.jpeg"
+      }
+    },
+    {
+      "name": "Fer à Cheval",
+      "kind": "Dining",
+      "osm": "node/317472729",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2309073,
+        46.0948609
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss plan supports the street side of the building at Médran 16."
+      }
+    },
+    {
+      "name": "Vieux Verbier",
+      "kind": "Dining",
+      "osm": "node/317472730",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2335005,
+        46.0932975
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The visitor directory and Swiss register place the restaurant at Rue de Médran 43. The new pin is inside that building.",
+        "source": "https://www.verbier.ch/en/practice/taste-restaurants-and-bars/au-vieux-verbier-verbier-en-2788325/",
+        "previous": [
+          7.2334098,
+          46.0932436
+        ]
+      }
+    },
+    {
+      "name": "Offshore",
+      "kind": "Dining",
+      "osm": "node/317472731",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2328203,
+        46.0940002
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The café at Rue de Médran 27 occupies the corner building behind the sidewalk. Both outlines support the new pin.",
+        "source": "https://www.verbier.ch/en/practice/taste-restaurants-and-bars/offshore-cafe-verbier-en-2788138/",
+        "previous": [
+          7.2328073,
+          46.0939194
+        ]
+      }
+    },
+    {
+      "name": "Big Ben",
+      "kind": "Dining",
+      "osm": "node/317472732",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2324012,
+        46.0941037
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The address and pub listing support the projection beside Rue de Médran 25."
+      }
+    },
+    {
+      "name": "Office du Tourisme",
+      "kind": "Services",
+      "osm": "node/317473319",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2272125,
+        46.0962688
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46579.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The winter office listings in French and English and the Swiss register agree on Route de Verbier Station 61. A separate contact entry gives 88. Check before visiting.",
+        "source": "https://www.verbier.ch/decouvrir/pause-activites-indoor-wellness/office-du-tourisme-de-verbier-verbier-fr-2788505/",
+        "previous": [
+          7.2276529,
+          46.0961341
+        ]
+      }
+    },
+    {
+      "name": "Al Capone",
+      "kind": "Dining",
+      "osm": "node/318462215",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2279766,
+        46.1020554
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46576.jpeg"
+      }
+    },
+    {
+      "name": "Le Catogne",
+      "kind": "Dining",
+      "osm": "node/386899172",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2224084,
+        46.0968026
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68165/46579.jpeg"
+      }
+    },
+    {
+      "name": "Pub Mont Fort",
+      "kind": "Dining",
+      "osm": "node/403188545",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2333506,
+        46.0945205
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46580.jpeg"
+      }
+    },
+    {
+      "name": "Le Caveau",
+      "kind": "Dining",
+      "osm": "node/823094868",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2290512,
+        46.0958695
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The street corner and building geometry support the restaurant beside Place Centrale."
+      }
+    },
+    {
+      "name": "Lumi",
+      "kind": "Dining",
+      "osm": "node/859253316",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2328132,
+        46.0936542
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      }
+    },
+    {
+      "name": "Mountain Air",
+      "kind": "Services",
+      "osm": "node/1038335696",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2337982,
+        46.092266
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46582.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both layers and the registered address support this connected shop wing."
+      }
+    },
+    {
+      "name": "Milk Bar",
+      "kind": "Dining",
+      "osm": "node/1126573275",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2297273,
+        46.0956068
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      }
+    },
+    {
+      "name": "La Chaumière",
+      "kind": "Services",
+      "osm": "node/1137948783",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2296125,
+        46.095639
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      }
+    },
+    {
+      "name": "Denner",
+      "kind": "Services",
+      "osm": "node/1575832208",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2234,
+        46.0968222
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68165/46579.jpeg"
+      }
+    },
+    {
+      "name": "Experimental Chalet",
+      "kind": "Lodging",
+      "osm": "node/1628213480",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2261173,
+        46.0961944
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46579.jpeg"
+      }
+    },
+    {
+      "name": "Médran Café",
+      "kind": "Dining",
+      "osm": "node/1628235262",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2334047,
+        46.0936649
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      }
+    },
+    {
+      "name": "La Channe",
+      "kind": "Dining",
+      "osm": "node/1650211318",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2293674,
+        46.0967421
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46579.jpeg"
+      }
+    },
+    {
+      "name": "La Grange",
+      "kind": "Dining",
+      "osm": "node/1650211319",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2246101,
+        46.0963967
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46579.jpeg"
+      }
+    },
+    {
+      "name": "Vanessa",
+      "kind": "Lodging",
+      "osm": "node/1650227360",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2286527,
+        46.0952905
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      }
+    },
+    {
+      "name": "Chalet Gourmand",
+      "kind": "Services",
+      "osm": "node/1650227385",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2286455,
+        46.0958344
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The visitor directory places the shop at Place Centrale 2. Both building outlines cover the revised position behind the frontage.",
+        "source": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/le-chalet-gourmand-verbier-fr-2788083/",
+        "previous": [
+          7.2285548,
+          46.0958344
+        ]
+      }
+    },
+    {
+      "name": "Galerie du chocolat",
+      "kind": "Dining",
+      "osm": "node/1651613494",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.228077,
+        46.0961342
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46579.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The address at Place Centrale 16 and nearby listing match the shopfront."
+      }
+    },
+    {
+      "name": "Mirabeau",
+      "kind": "Lodging",
+      "osm": "node/1700022583",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2319529,
+        46.095032
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46580.jpeg"
+      }
+    },
+    {
+      "name": "Brasserie Le V",
+      "kind": "Dining",
+      "osm": "node/1713220747",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2285362,
+        46.0954256
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      }
+    },
+    {
+      "name": "Bristol",
+      "kind": "Lodging",
+      "osm": "node/1722256946",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2294446,
+        46.0966943
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46579.jpeg"
+      }
+    },
+    {
+      "name": "Arctic juice & cafe",
+      "kind": "Dining",
+      "osm": "node/2564936920",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.233034,
+        46.0930742
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      }
+    },
+    {
+      "name": "W Verbier",
+      "kind": "Lodging",
+      "osm": "node/2574827343",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2332172,
+        46.0923491
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46581.jpeg"
+      }
+    },
+    {
+      "name": "Montpelier",
+      "kind": "Lodging",
+      "osm": "node/8124124620",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2195873,
+        46.0974551
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68164/46579.jpeg"
+      }
+    },
+    {
+      "name": "Intenso",
+      "kind": "Dining",
+      "osm": "node/8270256707",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2285586,
+        46.0959342
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant shares the Place Centrale 2 building. The register and outline agree on the block.",
+        "source": "https://www.verbier.ch/en/practice/taste-restaurants-and-bars/intenso-restaurant-cocktail-bar-verbier-en-2906756/"
+      }
+    },
+    {
+      "name": "La Table d'Adrien",
+      "kind": "Dining",
+      "osm": "node/10560068316",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2241337,
+        46.1034894
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46576.jpeg"
+      }
+    },
+    {
+      "name": "Le Grenier",
+      "kind": "Dining",
+      "osm": "node/10560068317",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2244334,
+        46.1035411
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68166/46576.jpeg"
+      }
+    },
+    {
+      "name": "Shed. Burgers",
+      "kind": "Dining",
+      "osm": "node/12089286544",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2309331,
+        46.0951593
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68168/46580.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines and the named listing agree at the corner of Rue de Médran."
+      }
+    },
+    {
+      "name": "Ermitage",
+      "kind": "Parking",
+      "osm": "way/28425334",
+      "sheet": "verbier-basev-p2",
+      "outline": [
+        [
+          7.2269969,
+          46.0959831
+        ],
+        [
+          7.2270237,
+          46.0959824
+        ],
+        [
+          7.2273805,
+          46.0959795
+        ],
+        [
+          7.2274336,
+          46.0959789
+        ],
+        [
+          7.2274322,
+          46.0959442
+        ],
+        [
+          7.2275194,
+          46.0959378
+        ],
+        [
+          7.2278714,
+          46.0959112
+        ],
+        [
+          7.2279244,
+          46.0959011
+        ],
+        [
+          7.228047,
+          46.0958776
+        ],
+        [
+          7.2279942,
+          46.0955438
+        ],
+        [
+          7.2278194,
+          46.0954636
+        ],
+        [
+          7.2276029,
+          46.0955136
+        ],
+        [
+          7.2274009,
+          46.0954377
+        ],
+        [
+          7.2271441,
+          46.095567
+        ],
+        [
+          7.2269951,
+          46.0956304
+        ],
+        [
+          7.226932,
+          46.0956777
+        ],
+        [
+          7.2269677,
+          46.095759
+        ],
+        [
+          7.2269826,
+          46.0958747
+        ],
+        [
+          7.2269969,
+          46.0959831
+        ]
+      ],
+      "point": [
+        7.2274835,
+        46.0957104
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      }
+    },
+    {
+      "name": "Hôtel de Verbier",
+      "kind": "Lodging",
+      "osm": "way/208340534",
+      "sheet": "verbier-basev-p2",
+      "point": [
+        7.2287311,
+        46.0957772
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68167/46580.jpeg"
+      }
+    }
+  ]
+}

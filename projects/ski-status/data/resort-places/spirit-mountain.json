@@ -1,0 +1,56 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://spiritmt.com/hours/",
+    "spirit-mountain-0-p1": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory",
+    "spirit-mountain-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Grand Avenue Chalet",
+      "kind": "Lodges",
+      "osm": "way/1150220697",
+      "sheet": "lodges1",
+      "point": [
+        -92.2057854,
+        46.7155389
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2087334,46.7135177,-92.2028374,46.7175601/900x900.jpg?collection=naip&item=mn_m_4609223_nw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-27"
+      }
+    },
+    {
+      "name": "Skyline Chalet",
+      "kind": "Lodges",
+      "osm": "way/146915066",
+      "sheet": "spirit-mountain-0-p1",
+      "point": [
+        -92.2166252,
+        46.7178928
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2195733,46.7158716,-92.2136771,46.719914/900x900.jpg?collection=naip&item=mn_m_4609223_nw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-27"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The address and both shapes support the connector. Lidar shows mostly ground at the alternate roof estimate."
+      }
+    }
+  ]
+}

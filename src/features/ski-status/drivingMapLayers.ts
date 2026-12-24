@@ -2,6 +2,7 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { Map, GeoJSONSource, Point, SymbolLayerSpecification } from '../../maps/maplibre';
 import type { DrivingPoint } from '../../../shared/skiDriving';
 import { drawImage } from './skiMapLayers';
+import { cameraMarkerPath } from './SkiIcon';
 import { drivingReportLabels, type DrivingFeature } from './drivingView';
 
 const source = 'ski-driving';
@@ -15,7 +16,7 @@ const local = 'ski-driving-local';
 const icons = {
     pass: { symbol: '▲', color: '#d7e6f6', label: 'Mountain pass' },
     parking: { symbol: 'P', color: '#9ee0ff', label: 'Parking entrance' },
-    camera: { symbol: 'C', color: '#dacbff', label: 'Road camera' },
+    camera: { symbol: cameraMarkerPath, color: '#dacbff', label: 'Road camera' },
     report: { symbol: 'i', color: '#e6ecef', label: 'Road report' },
     closure: { symbol: '×', color: '#ffaba6', label: 'Closure' },
     restriction: { symbol: '!', color: '#ffdf88', label: 'Restriction' },
@@ -81,6 +82,11 @@ export function syncDrivingMap(map: Map, data: FeatureCollection | undefined) {
             context.strokeStyle = color;
             context.stroke();
             context.fillStyle = color;
+            if (key === 'camera') {
+                context.translate(13, 13);
+                context.fill(new Path2D(symbol));
+                return;
+            }
             context.font = 'bold 16px system-ui';
             context.textAlign = 'center';
             context.textBaseline = 'middle';

@@ -1,0 +1,32 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges1": "https://whiteface.com/mountain/free-parking-shuttle/"
+  },
+  "sourceLabels": {
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Bear Den Lodge",
+      "kind": "Lodges",
+      "osm": "way/238809856",
+      "sheet": "lodges1",
+      "point": [
+        -73.8593647,
+        44.3574165
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.8621916,44.3553953,-73.8565378,44.3594377/900x900.jpg?collection=naip&item=ny_m_4407342_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-28"
+      }
+    }
+  ]
+}

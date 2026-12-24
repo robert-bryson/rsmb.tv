@@ -1,3 +1,4 @@
+import { mapShareUrl } from '../../../utils/shortLinks';
 import { useRef, useCallback, useState, useMemo, useEffect, type SyntheticEvent } from 'react';
 import type { GlobeMethods } from 'react-globe.gl';
 import { FlightsGlobe } from './FlightsGlobe';
@@ -152,7 +153,7 @@ export function FlightsMap() {
   const handleShareUrl = useCallback(async () => {
     stopGlobeRotation();
     const request = ++copyRequest.current;
-    const url = window.location.href;
+    const url = mapShareUrl(window.location.href);
     const pathname = window.location.pathname;
     const recordCopy = () => trackAnalyticsEvent('share-action', { feature: 'flights', method: 'clipboard', outcome: 'copied' }, pathname);
     try {

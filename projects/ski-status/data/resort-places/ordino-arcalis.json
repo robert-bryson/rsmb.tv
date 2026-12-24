@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "ordino-arcalis-0-p1": "https://www.ordinoarcalis.com/sites/default/files/document/2025-10/OA_HI-25-26_PLANIGRAFIA_CAT-CAST_PDF_AMB%20LLEGENDA_compressed_0.pdf"
+  },
+  "sourceLabels": {
+    "ordino-arcalis-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "L’Hortell",
+      "kind": "Lodges",
+      "osm": "way/1529164359",
+      "sheet": "ordino-arcalis-0-p1",
+      "point": [
+        1.499933,
+        42.631667
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.499933,42.631667&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The long base building below the road matches the mapped outline."
+      }
+    },
+    {
+      "name": "Telecabina Tristaina",
+      "kind": "Access",
+      "osm": "way/1529164360",
+      "sheet": "ordino-arcalis-0-p1",
+      "point": [
+        1.5006776,
+        42.6315219
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5006776,42.6315219&level=17"
+      }
+    }
+  ]
+}

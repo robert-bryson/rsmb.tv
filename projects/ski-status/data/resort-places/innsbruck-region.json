@@ -1,0 +1,79 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "innsbruck-region-baseski-p2": "https://www.stubaier-gletscher.com/fileadmin/userdaten/stubaier-gletscher/Downloads/Downloads_EN/Stubaier-Gletscher-Pistenplan-Winter-EN.pdf#page=2"
+  },
+  "sourceLabels": {
+    "innsbruck-region-baseski-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Cable Bar",
+      "kind": "Dining",
+      "osm": "node/13347310405",
+      "sheet": "innsbruck-region-baseski-p2",
+      "point": [
+        11.1407992,
+        46.997076
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46103/69592.jpeg"
+      }
+    },
+    {
+      "name": "Jochdohle Restaurant",
+      "kind": "Dining",
+      "osm": "way/122430544",
+      "sheet": "innsbruck-region-baseski-p2",
+      "point": [
+        11.1088969,
+        46.9753963
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46114/69580.jpeg"
+      }
+    },
+    {
+      "name": "Eisgrat Restaurant",
+      "kind": "Dining",
+      "osm": "way/84541392",
+      "sheet": "innsbruck-region-baseski-p2",
+      "point": [
+        11.1153915,
+        46.9870361
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46108/69582.jpeg"
+      }
+    },
+    {
+      "name": "Gamsgarten Restaurant",
+      "kind": "Dining",
+      "osm": "node/9470662013",
+      "sheet": "innsbruck-region-baseski-p2",
+      "point": [
+        11.1200845,
+        46.9963205
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46103/69584.jpeg"
+      }
+    }
+  ]
+}

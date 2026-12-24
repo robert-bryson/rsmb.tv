@@ -1,0 +1,1155 @@
+[
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/10709294814",
+    "name": "Al Solito Posto",
+    "origin": [
+      7.6299033,
+      45.9352277
+    ],
+    "point": [
+      7.6299033,
+      45.9352277
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the restaurant listing agree beside the lane.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "40",
+        "geometry": "ms",
+        "beforeM": 6.0,
+        "afterM": 6.0
+      },
+      {
+        "source": "buildings",
+        "feature": "25446aba-f7a7-4db0-998b-405a5fd271a4",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.6,
+        "afterM": 1.6
+      }
+    ],
+    "listing": {
+      "name": "Al Solito Posto",
+      "point": [
+        7.6299298,
+        45.9352364
+      ],
+      "id": "9ebaab7f-1c86-4d29-91ce-6a490097679c",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849249.11,5769867.642,849464.791,5770083.323&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/1778184935",
+    "name": "Baita Cretaz",
+    "origin": [
+      7.6324277,
+      45.9396565
+    ],
+    "point": [
+      7.6324277,
+      45.9396565
+    ],
+    "outcome": "confirmed",
+    "note": "The hut roof and outline meet on the side facing the track.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      },
+      {
+        "source": "buildings",
+        "feature": "45fc6f55-5e71-4fa5-af89-46af7d4aa393",
+        "geometry": "OpenStreetMap",
+        "beforeM": 0.2,
+        "afterM": 0.2
+      }
+    ],
+    "listing": {
+      "name": "Hotel Baita Cretaz",
+      "point": [
+        7.6323491,
+        45.9395677
+      ],
+      "id": "a9956e87-5a2f-4f7f-adc9-6ac0ad152d4b",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849530.116,5770576.55,849745.814,5770792.249&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/4695877626",
+    "name": "Birdy Bakery",
+    "origin": [
+      7.6290869,
+      45.9334026
+    ],
+    "point": [
+      7.6290869,
+      45.9334026
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped bakery is at the south corner beside the village square.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -0.8,
+        "afterM": -0.8
+      },
+      {
+        "source": "buildings",
+        "feature": "b327eda9-c708-4021-ab6b-b8811bdd27a9",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.9,
+        "afterM": 1.9
+      }
+    ],
+    "listing": {
+      "name": "Birdy Bakery",
+      "point": [
+        7.6291895,
+        45.9333635
+      ],
+      "id": "65150d4b-93f9-4498-9b34-31df7516ff83",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849158.232,5769575.518,849373.906,5769791.192&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/13091818992",
+    "name": "Giuggi's Bistrot",
+    "origin": [
+      7.6299713,
+      45.9365282
+    ],
+    "point": [
+      7.6299713,
+      45.9365282
+    ],
+    "outcome": "deferred",
+    "note": "The current pin is on the road edge and the similarly named listing is across the street.",
+    "nextCheck": "Check the storefront number or a village directory marking Giuggi’s entrance.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "40",
+        "geometry": "ms",
+        "beforeM": -3.9,
+        "afterM": -3.9
+      },
+      {
+        "source": "buildings",
+        "feature": "e90dff5c-d60a-465b-84fa-799756590260",
+        "geometry": "OpenStreetMap",
+        "beforeM": 0.8,
+        "afterM": 0.8
+      }
+    ],
+    "listing": {
+      "name": "Giuggi's Bar",
+      "point": [
+        7.6297367,
+        45.9366765
+      ],
+      "id": "d9b2ce2e-d075-4431-9e42-19a44d6c6bf7",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849256.677,5770075.804,849472.363,5770291.49&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/2681280865",
+    "name": "La Grotta",
+    "origin": [
+      7.6305499,
+      45.9374438
+    ],
+    "point": [
+      7.6305499,
+      45.9374438
+    ],
+    "outcome": "confirmed",
+    "note": "The restaurant roof and outline meet within a metre along the inside corner.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "11",
+        "geometry": "ms",
+        "beforeM": 4.1,
+        "afterM": 4.1
+      },
+      {
+        "source": "buildings",
+        "feature": "737ee441-0e3f-4021-b84d-606728672c0f",
+        "geometry": "OpenStreetMap",
+        "beforeM": -0.2,
+        "afterM": -0.2,
+        "name": "Condominio Montabel"
+      }
+    ],
+    "listing": {
+      "name": "Ristorante Pizzeria La Grotta",
+      "point": [
+        7.6306379,
+        45.9373144
+      ],
+      "id": "80402b41-d367-45ff-a679-5804631850f9",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849321.084,5770222.361,849536.774,5770438.051&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/13091832504",
+    "name": "Lo Yeti",
+    "origin": [
+      7.630575,
+      45.9363904
+    ],
+    "point": [
+      7.630575,
+      45.9363904
+    ],
+    "outcome": "confirmed",
+    "note": "The venue listing and the two outlines align on this village block.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "22",
+        "geometry": "ms",
+        "beforeM": 2.2,
+        "afterM": 2.2
+      },
+      {
+        "source": "buildings",
+        "feature": "c0e24e10-fe39-4219-af30-63f942e3486a",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.5,
+        "afterM": 1.5
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849323.881,5770053.747,849539.566,5770269.433&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "way/348025118",
+    "name": "Excelsior Planet",
+    "origin": [
+      7.6298283,
+      45.9373663
+    ],
+    "point": [
+      7.6298283,
+      45.9373663
+    ],
+    "outcome": "confirmed",
+    "note": "The hotel pin falls inside both outlines at the west wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "20",
+        "geometry": "ms",
+        "beforeM": 2.5,
+        "afterM": 2.5
+      },
+      {
+        "source": "buildings",
+        "feature": "a609cb73-a543-4ea2-85e5-e462b3d956e1",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.4,
+        "afterM": 5.4,
+        "name": "Excelsior Planet"
+      }
+    ],
+    "listing": {
+      "name": "Hotel Excelsior Planet",
+      "point": [
+        7.6300532,
+        45.9375345
+      ],
+      "id": "e4078095-c8ef-4fa5-8ec2-02edd3122a92",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=849240.756,5770209.956,849456.446,5770425.645&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "feature": "node/13322090505",
+    "name": "Antico Forno Flamini",
+    "origin": [
+      7.6159608,
+      45.9084652
+    ],
+    "point": [
+      7.6159608,
+      45.9084652
+    ],
+    "outcome": "confirmed",
+    "note": "Both layers meet the bakery frontage on the west side.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "7",
+        "geometry": "ms",
+        "beforeM": 0.1,
+        "afterM": 0.1
+      },
+      {
+        "source": "buildings",
+        "feature": "5c875cf4-f904-4216-8dee-83e1abcd1b08",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.3,
+        "afterM": 1.3
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=847697.09,5765585.03,847912.667,5765800.607&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221230/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "disentis",
+    "feature": "node/7523583714",
+    "name": "Pizzeria Stiva Ursus",
+    "origin": [
+      8.8410722,
+      46.6999835
+    ],
+    "point": [
+      8.8410722,
+      46.6999835
+    ],
+    "outcome": "deferred",
+    "note": "The resort gives Via Acletta 5 for the pizzeria. Several buildings share the plaza and the directory point is 29 m north.",
+    "nextCheck": "Check the Catrina tenant plan for the specific entrance.",
+    "sources": [
+      "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/en/service-providers/pizzeria-stiva-ursus"
+    ],
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "9f7bac0a-e024-42f7-a935-27c5cbd79795",
+        "geometry": "OpenStreetMap",
+        "beforeM": -6.2,
+        "afterM": -6.2
+      }
+    ],
+    "listing": {
+      "name": "Pizzeria Stiva Ursus",
+      "point": [
+        8.841033,
+        46.700245
+      ],
+      "id": "7017de48-9b8b-45a3-80ee-8e5c85a91123",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Via Acletta 5f",
+      "point": [
+        8.84097,
+        46.700105
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=8.8410722%2C46.6999835&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=8.8400898%2C46.6993098%2C8.8420546%2C46.7006572&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2707180.342,1172968.621,2707330.342,1173118.621&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2707180.342,1172968.621,2707330.342,1173118.621",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2707180.342,1172968.621,2707330.342,1173118.621&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2707180.342,1172968.621,2707330.342,1173118.621"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221300/part-00108-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "domaine-skiable-des-contamines",
+    "feature": "node/13062022745",
+    "name": "Auberge du Télé",
+    "origin": [
+      6.7232906,
+      45.8115773
+    ],
+    "point": [
+      6.7232906,
+      45.8115773
+    ],
+    "outcome": "confirmed",
+    "note": "The French footprint and the mapped restaurant agree next to the lift.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000298839294",
+        "geometry": "ign",
+        "beforeM": 0.5,
+        "afterM": 0.5
+      },
+      {
+        "source": "ms",
+        "feature": "9",
+        "geometry": "ms",
+        "beforeM": 3.7,
+        "afterM": 3.7
+      },
+      {
+        "source": "buildings",
+        "feature": "69b54455-d6fb-4f04-a22f-d59a9939e6d4",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.3,
+        "afterM": 2.3
+      }
+    ],
+    "listing": {
+      "name": "L'Auberge du Télé",
+      "point": [
+        6.7231661,
+        45.811602
+      ],
+      "id": "0b38cec6-681b-4440-bd97-30f7f48dedc3",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=748325.685,5750097.992,748540.887,5750313.194&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=748325.685,5750097.992,748540.887,5750313.194&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=748304.165,5750076.472,748562.407,5750334.714,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221221/part-00048-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "dutch-hill-recreation-area",
+    "feature": "way/1005296778",
+    "name": "Dutch Hill trailhead parking",
+    "origin": [
+      -73.0061174,
+      42.8188818
+    ],
+    "point": [
+      -73.0061174,
+      42.8188818
+    ],
+    "outcome": "confirmed",
+    "note": "The outline traces the widened shoulder at the trailhead.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.0088729,42.8168606,-73.0033619,42.820903/900x900.jpg?collection=naip&item=vt_m_4207316_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.0075564,42.8178263,-73.0046784,42.8199373/512x512.jpg?collection=naip&item=vt_m_4207316_ne_18_030_20230902_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233200/part-00168-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "galtuer",
+    "feature": "way/131851710",
+    "name": "Wirl P1",
+    "origin": [
+      10.1614343,
+      46.9644009
+    ],
+    "point": [
+      10.1614343,
+      46.9644009
+    ],
+    "outcome": "confirmed",
+    "note": "The cleared parking strip is visible between the road and the trees.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1130993.519,5936093.155,1131337.865,5936437.501&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120221310/part-00195-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "galtuer",
+    "feature": "way/131851714",
+    "name": "Wirl P2",
+    "origin": [
+      10.1635392,
+      46.9650035
+    ],
+    "point": [
+      10.1635392,
+      46.9650035
+    ],
+    "outcome": "confirmed",
+    "note": "The second lot follows the open rectangle on the field side.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1131227.833,5936191.447,1131572.183,5936535.798&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120221310/part-00195-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kappl",
+    "feature": "way/70562380",
+    "name": "Diasbahn parking (south)",
+    "origin": [
+      10.3747873,
+      47.0599116
+    ],
+    "point": [
+      10.3747873,
+      47.0599116
+    ],
+    "outcome": "confirmed",
+    "note": "The lot contains the clear valley-side strip alongside the road.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1154743.558,5951686.178,1155088.521,5952031.14&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120221132/part-00139-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kimberley-nordic-club",
+    "feature": "way/272213365",
+    "name": "Kimberley Nordic Welcome Centre",
+    "origin": [
+      -116.007283,
+      49.682352
+    ],
+    "point": [
+      -116.007283,
+      49.682352
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped hut sits at the corner of the cleared Nordic base.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "10",
+        "geometry": "ms",
+        "beforeM": -17.7,
+        "afterM": -17.7
+      },
+      {
+        "source": "buildings",
+        "feature": "351d16db-c659-4a4c-867c-3055c9d02ee0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.3,
+        "afterM": 3.3,
+        "name": "Kimberley Nordic Club kiosk"
+      }
+    ],
+    "listing": {
+      "name": "Kimberley Nordic Centre",
+      "point": [
+        -116.0075301,
+        49.6826313
+      ],
+      "id": "7e2b3a74-c60c-4121-866c-6dafcca58c0b",
+      "provider": "alltheplaces"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12914126.685,6391190.445,-12913616.658,6391700.472&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213231/part-00090-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "lech-am-arlberg",
+    "feature": "way/457278140",
+    "name": "Auenfelder Hütte",
+    "origin": [
+      10.1246812,
+      47.2483797
+    ],
+    "point": [
+      10.1246812,
+      47.2483797
+    ],
+    "outcome": "confirmed",
+    "note": "The hut outline and nearby listing match the larger roof by the track.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -12.0,
+        "afterM": -12.0
+      },
+      {
+        "source": "buildings",
+        "feature": "255efe1b-fd91-45df-893e-c8f41ceede83",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.4,
+        "afterM": 6.4,
+        "name": "Auenfelder Hütte"
+      }
+    ],
+    "listing": {
+      "name": "Auenfelder Hütte",
+      "point": [
+        10.1247382,
+        47.2483218
+      ],
+      "id": "35998f48-8b67-45ba-bad2-125632eab54e",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1126963.87,5982600.131,1127184.841,5982821.103&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120221132/part-00139-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/4648366493",
+    "name": "La Ferme de Reberty",
+    "origin": [
+      6.5471591,
+      45.3173237
+    ],
+    "point": [
+      6.5471591,
+      45.3173237
+    ],
+    "outcome": "confirmed",
+    "note": "The terrace side of the building matches the mapped restaurant in the village plan.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000217000856",
+        "geometry": "ign",
+        "beforeM": -1.2,
+        "afterM": -1.2
+      },
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -3.1,
+        "afterM": -3.1
+      },
+      {
+        "source": "buildings",
+        "feature": "7df7116f-ae04-46ab-b0b5-f2c22a19b346",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.3,
+        "afterM": 3.3
+      }
+    ],
+    "listing": {
+      "name": "La Ferme de Reberty",
+      "point": [
+        6.546666,
+        45.3173013
+      ],
+      "id": "d2220179-6cd0-4637-a8af-98880e2ba0b9",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728719.759,5671510.057,728933.076,5671723.374&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=728719.759,5671510.057,728933.076,5671723.374&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=728698.427,5671488.725,728954.407,5671744.705,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/3982063321",
+    "name": "La Trattoria",
+    "origin": [
+      6.5378296,
+      45.3235839
+    ],
+    "point": [
+      6.5378296,
+      45.3235839
+    ],
+    "outcome": "confirmed",
+    "note": "The French building layer and mapped restaurant overlap at the corner facing the plaza.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000002008960591",
+        "geometry": "ign",
+        "beforeM": 6.4,
+        "afterM": 6.4
+      },
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 0.5,
+        "afterM": 0.5
+      },
+      {
+        "source": "buildings",
+        "feature": "535d9a12-1ad2-45c5-a4bb-9b02b15562d5",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.7,
+        "afterM": 3.7,
+        "name": "Le Beaufortain"
+      }
+    ],
+    "listing": {
+      "name": "La Trattoria",
+      "point": [
+        6.5380186,
+        45.3236721
+      ],
+      "id": "57819a0b-cbe7-4c49-b075-9804b55f919f",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=727681.192,5672501.144,727894.532,5672714.485&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=727681.192,5672501.144,727894.532,5672714.485&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=727659.858,5672479.81,727915.866,5672735.819,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/2417465591",
+    "name": "Le Challenge",
+    "origin": [
+      6.5381212,
+      45.3246307
+    ],
+    "point": [
+      6.5381212,
+      45.3246307
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes put the restaurant in the long wing beside the path.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000295084650",
+        "geometry": "ign",
+        "beforeM": 3.3,
+        "afterM": 3.3
+      },
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      },
+      {
+        "source": "buildings",
+        "feature": "0221180e-572e-4841-83c5-f45fe25f42cf",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.3,
+        "afterM": 3.3,
+        "name": "Le Peclet"
+      }
+    ],
+    "listing": {
+      "name": "Le Challenge",
+      "point": [
+        6.5381742,
+        45.3247847
+      ],
+      "id": "2e06de4b-a042-40f6-bdaa-fb6776de0d32",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=727713.651,5672666.88,727926.995,5672880.224&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=727713.651,5672666.88,727926.995,5672880.224&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=727692.316,5672645.545,727948.329,5672901.558,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/11468731469",
+    "name": "Lili Pizza",
+    "origin": [
+      6.5452179,
+      45.3179543
+    ],
+    "point": [
+      6.5452179,
+      45.3179543
+    ],
+    "outcome": "confirmed",
+    "note": "The cadastral frontage and shop pin agree at the south end of the block.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000334723133",
+        "geometry": "ign",
+        "beforeM": -0.9,
+        "afterM": -0.9
+      },
+      {
+        "source": "ms",
+        "feature": "22",
+        "geometry": "ms",
+        "beforeM": -0.8,
+        "afterM": -0.8
+      },
+      {
+        "source": "buildings",
+        "feature": "4548a50e-3362-40dc-95ef-8cae859c5887",
+        "geometry": "OpenStreetMap",
+        "beforeM": 0.7,
+        "afterM": 0.7
+      }
+    ],
+    "listing": {
+      "name": "Lili Pizza",
+      "point": [
+        6.5453249,
+        45.3179916
+      ],
+      "id": "2c1281fe-42be-45ab-ba65-2ec83b16ffcf",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728503.664,5671609.886,728716.983,5671823.205&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=728503.664,5671609.886,728716.983,5671823.205&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=728482.332,5671588.554,728738.315,5671844.537,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/3977968357",
+    "name": "Là-Haut",
+    "origin": [
+      6.5348149,
+      45.3272766
+    ],
+    "point": [
+      6.5348149,
+      45.3272766
+    ],
+    "outcome": "confirmed",
+    "note": "The listing and building outlines agree on the lodge facing the snow.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000217002106",
+        "geometry": "ign",
+        "beforeM": 2.5,
+        "afterM": 2.5
+      },
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": 1.6,
+        "afterM": 1.6
+      },
+      {
+        "source": "buildings",
+        "feature": "0a562af2-f366-4208-9d18-b76547ad6c5f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.6,
+        "afterM": 2.6,
+        "name": "Résidence Le Villaret"
+      }
+    ],
+    "listing": {
+      "name": "Là Haut",
+      "point": [
+        6.5348589,
+        45.3272438
+      ],
+      "id": "fceada09-2cb5-4559-8750-6c688f0f0efb",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=727345.59,5673085.808,727558.944,5673299.162&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=727345.59,5673085.808,727558.944,5673299.162&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=727324.255,5673064.472,727580.28,5673320.497,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "way/46140162",
+    "name": "Les Arcosses",
+    "origin": [
+      6.5406579,
+      45.316486
+    ],
+    "point": [
+      6.5406579,
+      45.316486
+    ],
+    "outcome": "confirmed",
+    "note": "The long curved roof matches both outlines on the uphill side.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000012746711",
+        "geometry": "ign",
+        "beforeM": 2.5,
+        "afterM": 2.5
+      },
+      {
+        "source": "ms",
+        "feature": "10",
+        "geometry": "ms",
+        "beforeM": 4.2,
+        "afterM": 4.2
+      },
+      {
+        "source": "buildings",
+        "feature": "9ef4c086-cc8a-4ec7-a02f-4bfaa7770907",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.0,
+        "afterM": 3.0,
+        "name": "Les Arcosses"
+      }
+    ],
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=727996.05,5671377.444,728209.364,5671590.758&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=727996.05,5671377.444,728209.364,5671590.758&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=727974.719,5671356.113,728230.695,5671612.089,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "way/38091364",
+    "name": "Les Chalets de l'Adonis",
+    "origin": [
+      6.5444037,
+      45.3117515
+    ],
+    "point": [
+      6.5444037,
+      45.3117515
+    ],
+    "outcome": "confirmed",
+    "note": "The roof links the two chalet wings at this position.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000217000992",
+        "geometry": "ign",
+        "beforeM": 1.6,
+        "afterM": 1.6
+      },
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -4.0,
+        "afterM": -4.0
+      },
+      {
+        "source": "buildings",
+        "feature": "a60e786d-f056-4c82-b9f4-737e18f5fc4d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.7,
+        "afterM": 1.7,
+        "name": "Les Chalets de l'Adonis"
+      }
+    ],
+    "listing": {
+      "name": "Les Chalets de l'Adonis",
+      "point": [
+        6.5443593,
+        45.311639
+      ],
+      "id": "3ac6e3ea-866a-490b-8dcf-b4c0f73e9c01",
+      "provider": "meta"
+    },
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728413.04,5670627.983,728626.335,5670841.279&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=728413.04,5670627.983,728626.335,5670841.279&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=728391.71,5670606.653,728647.665,5670862.608,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "node/613607889",
+    "name": "Les Montagnettes",
+    "origin": [
+      6.5422833,
+      45.3200166
+    ],
+    "point": [
+      6.5422833,
+      45.3200166
+    ],
+    "outcome": "deferred",
+    "note": "The point is in an open courtyard among several Sapinière chalets. The operator describes a complex.",
+    "nextCheck": "Locate a numbered check-in office on a residence plan.",
+    "sources": [
+      "https://www.montagnettes.com/etablissements/le-hameau-de-la-sapiniere/"
+    ],
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000217002186",
+        "geometry": "ign",
+        "beforeM": -13.1,
+        "afterM": -13.1
+      },
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -12.3,
+        "afterM": -12.3
+      },
+      {
+        "source": "buildings",
+        "feature": "c954b0a3-4d36-4ad0-9873-3d9c2ac147f9",
+        "geometry": "OpenStreetMap",
+        "beforeM": -14.4,
+        "afterM": -14.4
+      }
+    ],
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728176.982,5671936.372,728390.309,5672149.699&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=728176.982,5671936.372,728390.309,5672149.699&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=728155.649,5671915.039,728411.642,5672171.031,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "les-menuires",
+    "feature": "way/181943257",
+    "name": "Salle Léo Lacroix",
+    "origin": [
+      6.5391526,
+      45.322051
+    ],
+    "point": [
+      6.5391526,
+      45.322051
+    ],
+    "outcome": "confirmed",
+    "note": "Both building layers support the connection between the hall and adjoining block.",
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000002008960548",
+        "geometry": "ign",
+        "beforeM": 0.7,
+        "afterM": 0.7
+      },
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -0.2,
+        "afterM": -0.2
+      },
+      {
+        "source": "buildings",
+        "feature": "17d464ba-72a2-4794-9e33-597c06a8ab4a",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.9,
+        "afterM": 1.9,
+        "name": "Salle Léo Lacroix"
+      }
+    ],
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=727828.47,5672258.452,728041.805,5672471.787&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=727828.47,5672258.452,728041.805,5672471.787&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=727807.137,5672237.119,728063.138,5672493.12,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221223/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "outcome": "deferred",
+    "note": "The Swiss register and cadastral plan locate the garage but do not identify a public ramp.",
+    "nextCheck": "Verify public ski parking signs and the entrance at Ringstrasse 322 or 324.",
+    "address": {
+      "label": "Ringstrasse 324",
+      "point": [
+        7.628479,
+        46.374098
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.6276005%2C46.3733389%2C7.6295535%2C46.3746863&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2614496.849,1135748.865,2614731.849,1135983.865&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2614496.849,1135748.865,2614731.849,1135983.865",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2614496.849,1135748.865,2614731.849,1135983.865&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2614496.849,1135748.865,2614731.849,1135983.865"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221212/part-00093-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

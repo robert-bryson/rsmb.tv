@@ -1,0 +1,152 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "vail-mountain-0-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_front-side-winter-trail-partners_map_001?fit=constrain%2C1&hei=2467&resMode=sharp2&wid=4000",
+    "vail-mountain-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_back-bowls-winter-trail-partners_map_001-1?fit=constrain%2C1&hei=2000&resMode=sharp2&wid=4000"
+  },
+  "sourceLabels": {
+    "vail-mountain-0-p1": "2026/27 map · p. 1",
+    "vail-mountain-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Buffalo's",
+      "kind": "Dining",
+      "osm": "way/983278084",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.3573357,
+        39.6050221
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3598691,39.6030274,-106.3546223,39.6070698/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The two summit building outlines agree at the restaurant."
+      }
+    },
+    {
+      "name": "Eagle’s Nest",
+      "kind": "Dining",
+      "osm": "way/89626085",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.3862109,
+        39.6183159
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3888348,39.6162947,-106.383587,39.6203371/900x900.jpg?collection=naip&item=co_m_3910629_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Rocky's Roadhouse",
+      "kind": "Dining",
+      "osm": "node/13340820370",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.3571557,
+        39.6050751
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3598691,39.6030274,-106.3546223,39.6070698/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Look for the outdoor counter to the right as you face the signed Buffalo’s entrance. The pin marks that frontage. Check on site for seasonal service.",
+        "source": "https://www.restaurantji.com/co/vail/buffalos-roadhouse-grill-/photos/"
+      }
+    },
+    {
+      "name": "Mid-Vail",
+      "kind": "Lodges",
+      "osm": "way/1296204937",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.3680135,
+        39.614891
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3706373,39.6128698,-106.3653897,39.6169122/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Mountain Plaza",
+      "kind": "Lodges",
+      "osm": "way/224523106",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.374135,
+        39.639373
+      ],
+      "precision": "building",
+      "food": [
+        "Express Lift Bar"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3767597,39.6373518,-106.3715103,39.6413942/900x900.jpg?collection=naip&item=co_m_3910622_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Two Elk Lodge",
+      "kind": "Lodges",
+      "osm": "way/95469662",
+      "sheet": "vail-mountain-1-p1",
+      "point": [
+        -106.3323999,
+        39.6063587
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3350233,39.6043375,-106.3297765,39.6083799/900x900.jpg?collection=naip&item=co_m_3910630_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Nature Discovery Center",
+      "kind": "Services",
+      "osm": "way/89626060",
+      "sheet": "vail-mountain-0-p1",
+      "point": [
+        -106.3857317,
+        39.6183038
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3888348,39.6162947,-106.383587,39.6203371/900x900.jpg?collection=naip&item=co_m_3910629_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07",
+        "observation": "The operator places the yurt by Eagle Bahn’s upper station. The round roof there matches the named footprint. The valley pin was a different center.",
+        "support": "https://www.walkingmountains.org/locations/nature-discovery-center-vail/"
+      }
+    }
+  ]
+}

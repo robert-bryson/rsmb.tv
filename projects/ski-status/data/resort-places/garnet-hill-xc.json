@@ -1,0 +1,66 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "garnet-hill-xc-0-p1": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf"
+  },
+  "sourceLabels": {
+    "garnet-hill-xc-0-p1": "2025 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Garnet Hill Lodge",
+      "kind": "Lodging",
+      "osm": "way/552876231",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.107285,
+        43.712416
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.1090735,43.7092177,-74.1034811,43.7132601/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
+    },
+    {
+      "name": "Ski Shop",
+      "kind": "Services",
+      "osm": "way/815765294",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.1052696,
+        43.7100618
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.1090735,43.7092177,-74.1034811,43.7132601/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
+    },
+    {
+      "name": "Sugar House",
+      "kind": "Services",
+      "osm": "way/815765683",
+      "sheet": "garnet-hill-xc-0-p1",
+      "point": [
+        -74.0781455,
+        43.724386
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.0809424,43.7223648,-74.0753486,43.7264072/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
+    }
+  ]
+}

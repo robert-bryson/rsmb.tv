@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffectEvent, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { withSearchQuery } from '../utils/search';
 import { withoutSiteSearchQuery } from '../navigation/siteSearchMatch';
@@ -60,10 +60,19 @@ export function useSearchQuery() {
             pendingRevisions: ownWrite ? current.pendingRevisions.filter(pending => pending !== revision) : [],
         }));
     }, [draft.locationKey, draft.pendingRevisions, location.key, location.state, navigation, owner, urlSearch]);
+    const restoreHistory = useEffectEvent((event: PopStateEvent) => {
+        cancelPendingQuery(pendingQuery);
+        // Back can undo a push before React commits its route. In that case
+        // the location key never changes, so the effect above cannot restore
+        // the draft. Leave other entries to the router's normal reconciliation.
+        if ((navigationState(event.state).key ?? 'default') !== location.key) return;
+        latestSearch.current = urlSearch;
+        setDraft({ search: urlSearch, locationKey: location.key, pendingRevisions: [] });
+    });
     useLayoutEffect(() => {
-        const cancel = () => cancelPendingQuery(pendingQuery);
-        window.addEventListener('popstate', cancel);
-        return () => { window.removeEventListener('popstate', cancel); cancel(); };
+        const onPop = (event: PopStateEvent) => restoreHistory(event);
+        window.addEventListener('popstate', onPop);
+        return () => { window.removeEventListener('popstate', onPop); cancelPendingQuery(pendingQuery); };
     }, []);
     const searchParams = new URLSearchParams(draft.search);
     const query = searchParams.get('q') ?? '';

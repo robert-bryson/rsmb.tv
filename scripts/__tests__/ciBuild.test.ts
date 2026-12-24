@@ -25,7 +25,7 @@ it('builds the CI bundle from a clean checkout without generated blog content', 
     const generatedContent = [path.join(repoRoot, 'src/content/posts.json'), path.join(repoRoot, 'src/content/blog')];
     const skiResearch = path.join(repoRoot, 'projects/ski-status/research') + path.sep;
     try {
-        for (const entry of ['index.html', 'package.json', 'vite.config.ts', 'src', 'shared', 'scripts',
+        for (const entry of ['index.html', 'customHttp.yml', 'package.json', 'vite.config.ts', 'src', 'shared', 'scripts',
             'projects/ski-status/data', 'projects/ski-status/research', 'tests/fixtures/trip-content']) {
             fs.cpSync(path.join(repoRoot, entry), path.join(root, entry), {
                 recursive: true,
@@ -53,9 +53,12 @@ it('builds the CI bundle from a clean checkout without generated blog content', 
         const postHtml = fs.readFileSync(path.join(root, 'dist/blog/reading-test.html'), 'utf8');
         const skiHtml = fs.readFileSync(path.join(root, 'dist/projects/ski-status/map.html'), 'utf8');
         expect(tripHtml).toContain('<title>Coastal test trip — rsmb</title>');
-        expect(tripHtml).toContain('rel="canonical" href="https://rsmb.tv/trips/coastal-test"');
+        expect(tripHtml).toContain('rel="canonical" href="https://www.rsmb.tv/trips/coastal-test"');
         expect(postHtml).toContain('<title>Reading test — rsmb</title>');
-        expect(skiHtml).toContain('rel="canonical" href="https://rsmb.tv/projects/ski-status/map"');
+        expect(skiHtml).toContain('rel="canonical" href="https://www.rsmb.tv/projects/ski-status/map"');
+        expect(fs.readFileSync(path.join(root, 'dist/coastal-test.html'), 'utf8')).toBe(tripHtml);
+        expect(fs.readFileSync(path.join(root, 'dist/reading-test/index.html'), 'utf8')).toBe(postHtml);
+        expect(fs.existsSync(path.join(root, 'dist/unfinished-draft.html'))).toBe(false);
         expect(fs.existsSync(path.join(root, 'dist/data/ski-status/assets'))).toBe(false);
         const htmlFiles = fs.readdirSync(path.join(root, 'dist'), { recursive: true }).filter(filename => filename.endsWith('.html'));
         for (const filename of htmlFiles) {

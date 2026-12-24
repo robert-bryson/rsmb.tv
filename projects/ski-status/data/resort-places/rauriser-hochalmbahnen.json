@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "rauriser-hochalmbahnen-0-p1": "https://www.hochalmbahnen.at/hochalmbahnen/PDFs/RHA_Winterfolder_Legende_2026_27.pdf"
+  },
+  "sourceLabels": {
+    "rauriser-hochalmbahnen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Das Albert",
+      "kind": "Dining",
+      "osm": "node/10142266373",
+      "sheet": "rauriser-hochalmbahnen-0-p1",
+      "point": [
+        12.9909196,
+        47.2233815
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45981/70265.jpeg"
+      }
+    },
+    {
+      "name": "Gasthof Maislau",
+      "kind": "Dining",
+      "osm": "way/162091211",
+      "sheet": "rauriser-hochalmbahnen-0-p1",
+      "point": [
+        12.9929023,
+        47.2235345
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45981/70266.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The inn sits on the roadside wing in both geometry layers."
+      }
+    }
+  ]
+}

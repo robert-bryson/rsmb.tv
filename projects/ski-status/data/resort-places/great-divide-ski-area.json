@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.skigd.com/first-time-visitors",
+    "operator-262fed99a924": "https://www.skigd.com/food-and-beverage"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "operator-262fed99a924": "Operator directory"
+  },
+  "places": [
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/953809944",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -112.313445,
+        46.753057
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.316395,46.7510358,-112.310495,46.7550782/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-01"
+      }
+    },
+    {
+      "name": "Huggin’s Lodge",
+      "kind": "Lodges",
+      "osm": "way/1133008775",
+      "sheet": "operator-262fed99a924",
+      "point": [
+        -112.3176444,
+        46.7553789
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.3205946,46.7533577,-112.3146942,46.7574001/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-01"
+      }
+    }
+  ]
+}

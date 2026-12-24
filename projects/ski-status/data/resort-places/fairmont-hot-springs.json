@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Ski Chalet",
+      "kind": "Lodges",
+      "osm": "way/1126753911",
+      "sheet": "lodges0",
+      "point": [
+        -115.825818,
+        50.338918
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.825818,50.338918&level=17"
+      }
+    }
+  ]
+}

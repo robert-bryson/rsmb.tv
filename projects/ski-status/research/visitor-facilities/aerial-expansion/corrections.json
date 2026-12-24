@@ -1,0 +1,63 @@
+{
+  "donner-ski-ranch": {
+    "previousLodge": {
+      "coordinates": [
+        -120.33684,
+        39.326224
+      ],
+      "name": "Donner Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/187356788"
+    },
+    "lodge": {
+      "coordinates": [
+        -120.3301336,
+        39.3182953
+      ],
+      "name": "Donner Ski Ranch Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/187436501",
+      "checkedOn": "2026-12-18"
+    },
+    "view": "donner-ski-ranch-basecheck",
+    "basis": "The old restaurant feature carries a fire note. The 2024 image shows a clearing. The signed base address, mapped Old 40 restaurant and the Chair 1 loading area agree with the roof beside the visitor lot.",
+    "sources": [
+      "https://www.donnerskiranch.com/explore/",
+      "https://www.donnerskiranch.com/contact",
+      "https://www.donnerskiranch.com/old40",
+      "https://www.openstreetmap.org/node/11229714630"
+    ]
+  },
+  "brandywine": {
+    "previousLodge": {
+      "coordinates": [
+        -81.552428,
+        41.284797
+      ],
+      "name": "Brandywine Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/654122032"
+    },
+    "lodge": {
+      "coordinates": [
+        -81.5517285,
+        41.2849229
+      ],
+      "name": "Brandywine Ski Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5555361,41.2834991,-81.5501565,41.2875415/900x900.jpg?collection=naip&item=oh_m_4108144_se_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
+    },
+    "view": "brandywine-0",
+    "roofPixel": [
+      637,
+      583
+    ],
+    "basis": "The Brandywine 2026/27 plan shows the double-roof main lodge alongside the main car park. The old node is on the lawn. Use the roof center as an approximate lodge marker.",
+    "sources": [
+      "https://www.bmbw.com/explore-the-resort/about-the-resort/getting-here.aspx",
+      "https://www.bmbw.com/-/aemasset/digital-experience-assets-library/local-resorts/boston-mills-brandywine/mountain-operations/winter-2026-2027/20261208_BMBW_winter-trail_map_002.pdf"
+    ]
+  }
+}

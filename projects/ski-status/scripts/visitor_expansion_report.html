@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:">
+<title>Ski areas · Aerial review</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2ee;color:#183440;margin:0;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:26px 3.2vw 55px}
+a{color:#006650;text-underline-offset:.2em}h1,h2,h3,p{margin:.3em 0}h1,h2,h3{line-height:1.17;letter-spacing:-.03em}
+h1{font-size:clamp(30px,4vw,48px)}h2{font-size:26px}h3{font-size:22px}
+small,.meta,label{font-size:13px;color:#50666c}header,nav,.row,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #c5d1cd}header small{letter-spacing:.09em;font-weight:680;text-transform:uppercase}
+.metrics{display:flex;gap:26px}strong{display:block;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
+nav{align-items:flex-end;margin:19px 0 12px}label{display:grid;gap:4px;font-weight:600;flex:1;min-width:120px}label:first-child{flex:2}
+input,select,button{min-width:0;max-width:100%;border-radius:7px;border:1px solid #becdc8;background:#fff;color:inherit;font:inherit}
+input,select{height:42px;font-size:15px;padding:6px 10px;width:100%}button{padding:9px 14px;cursor:pointer}
+button:hover{background:#e0eee9}button:focus-visible,a:focus-visible,select:focus,input:focus{outline:3px solid #da7528;outline-offset:1px}
+.grid{display:grid;grid-template-columns:minmax(270px,34%) minmax(0,1fr);gap:18px;margin-top:12px}
+#list{display:flex;flex-direction:column;gap:6px;max-height:min(78vh,860px);overflow:auto;padding:4px}
+#list button{display:block;width:100%;text-align:left;padding:10px 12px}#list b{font-size:14px;display:block}
+#list [aria-current=true]{background:#123d44;border-color:#123d44;color:white}#list [aria-current=true] small{color:#daf5ee}
+#list span{float:right;border-radius:4px;background:#ecf2ed;color:#365850;padding:2px 6px;margin-left:5px;font-size:12px}
+#list .conflict,#list .retired{background:#ffe5de;color:#94291c}#list .corrected{background:#cef2df;color:#075838}
+#list .unclear,#list .edge,#list .site{background:#fbedcf;color:#7d570d}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}
+.pair figure{align-self:start}.pair figcaption{font-size:11px}
+#links a{overflow-wrap:anywhere}
+article{border:1px solid #d0ddd7;border-radius:12px;background:white;padding:18px;min-width:0}article p{margin:7px 0}
+figure{margin:12px 0 4px;position:relative;background:#152e35;border-radius:8px;overflow:hidden}
+svg{display:block;margin:auto;width:100%;max-height:56vh;aspect-ratio:1}
+figure a{display:block}figcaption{position:absolute;top:10px;left:10px;background:#0e242aed;color:white;padding:5px 9px;border-radius:5px;font-size:12px}
+#links{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px}footer{margin-top:24px;border-top:1px solid #c5d1cd;padding-top:14px}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){main{padding:18px 12px}.grid{display:block}#list{max-height:206px;margin-bottom:10px}
+nav{gap:8px}nav label:first-child{flex-basis:100%}article{padding:12px}.metrics{gap:15px}strong{font-size:20px}}
+</style>
+<main>
+<header>
+<div><small id="date"></small><h1>Aerial review</h1></div>
+<div class="metrics">
+<div><strong id="areas"></strong><small>areas reviewed</small></div>
+<div><strong id="checked"></strong><small>locations checked</small></div>
+    <div><strong id="median"></strong><small id="sample">median roof offset</small></div>
+</div>
+</header>
+<nav aria-label="Filter locations">
+<label>Find a resort or facility<input id="search" type="search" placeholder="Try Donner or a lodge name"></label>
+<label>Batch<select id="batch"><option value="">All batches</option></select></label>
+<label>Result<select id="result"><option value="">All results</option></select></label>
+<button id="reset">Reset</button>
+</nav>
+<div class="row"><span class="meta" id="count" aria-live="polite"></span><a href="aerial-followup.html" id="later">Review flagged locations ↗</a><a href="aerial-review.html" id="earlier">Earlier review</a></div>
+<div class="grid"><div id="list" aria-label="Matching locations"></div>
+<article id="detail"></article></div>
+<footer><small>© OpenStreetMap contributors · USDA NAIP via Microsoft Planetary Computer. Other imagery opens at the provider.</small></footer>
+<details><summary>How to read these checks</summary>
+<p>Results describe the visible ground at the time of imagery. A building match cannot establish the tenant, entrance, current operating status or plowed parking limits. Tile links open the tile under the pin. Live mosaics can change.</p>
+<p id="method"></p>
+<p>The order follows published downhill acreage. Other sites and areas without comparable acreage follow by area ID. Each location counts once per area. A separate primary marker is included when its location differs from a visitor pin.</p></details>
+</main>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+const $ = id => document.getElementById(id);
+const {areas,previous,photos,counts,stats,picks,checked,followUp,precision,siteReview,accessReview} = JSON.parse($('data').textContent);
+const labels = {conflict:'Conflict',unclear:'Unclear',edge:'Near edge',site:'Site only',aligned:'Aligned',corrected:'Corrected',retired:'Retired'};
+const plain = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const entries = areas.flatMap(area => area.places.map((pin,i) => ({area,pin,key:area.id+'/'+i,
+    search:plain([area.id,area.name,pin.name,pin.originalName??'',pin.kind,...pin.labels].join(' '))})));
+const fmt = n => n.toLocaleString('en-US');
+$('areas').textContent = areas.length;
+$('checked').textContent = fmt(entries.length);
+$('date').textContent = 'Visitor facilities · '+checked;
+$('median').textContent = stats.medianM+' m';
+$('sample').textContent='median offset · '+stats.measured+' roofs';
+$('earlier').textContent = 'Earlier '+previous+' areas ↗';
+$('method').textContent = 'Roof offsets compare original primary coordinates with a visually selected roof center. All '+stats.sampled+' primary markers with dated U.S. imagery were considered. '+stats.measured+' had measurable roofs. The 90th percentile was '+stats.p90M+' m. Exclusions include ambiguous complexes and both corrected markers.';
+if(followUp) {
+    document.title='Ski areas · Aerial follow-up';
+    document.querySelector('h1').textContent='Aerial follow-up';
+    $('search').placeholder='Try Niseko or a parking lot';
+    $('earlier').href='aerial-expansion.html';
+    $('earlier').textContent='First pass ↗';
+    $('later').href='precision-review.html';
+    $('later').textContent='Latest position checks ↗';
+    $('method').textContent='The '+stats.measured+' measurable roofs are a small selected sample. The 90th percentile was '+stats.p90M+' m. Distances to business listings measure agreement with other records, not survey accuracy.';
+    if(precision) {
+        document.title='Ski areas · Position review';
+        document.querySelector('h1').textContent='Position review';
+        $('earlier').href='aerial-followup.html';
+        $('earlier').textContent='Previous 86 locations ↗';
+        $('later').href='site-review.html';
+        $('later').textContent='Next 16 locations ↗';
+        $('median').textContent=stats.moved+' moved';
+        $('sample').textContent=stats.pending+' still approximate';
+        $('method').textContent='A move can still leave a site approximate. Roof distances use matching points on separate flights for two buildings. Map leaders indicate trails and have no surveyed cabin accuracy.';
+        $('result').add(new Option('Moved · '+stats.moved,'moved'));
+        if(accessReview) {
+            document.title='Ski areas · Access review';
+            document.querySelector('h1').textContent='Access review';
+            $('earlier').href='site-review.html';
+            $('earlier').textContent='Previous 16 locations ↗';
+            $('later').remove();
+            $('method').textContent='Movement measures the change from the previous pin. A small distance between sources shows agreement on the feature. It cannot establish the accuracy of a door or public entrance.';
+            document.querySelector('footer small').textContent+=' Lantmäteriet · Peaks West · Sun Peaks Mountain Resort · swisstopo.';
+        } else if(siteReview) {
+            document.title='Ski areas · Site review';
+            document.querySelector('h1').textContent='Site review';
+            $('earlier').href='precision-review.html';
+            $('earlier').textContent='Previous 25 locations ↗';
+            $('later').href='access-review.html';
+            $('later').textContent='Latest 7 locations ↗';
+            $('method').textContent='A roof profile shows the selected laser returns across the ridge. Zero on the vertical scale is the lowest selected return. A second survey or waypoint provides a separate comparison. A move measures displacement. Absolute accuracy remains unknown.';
+            document.querySelector('footer small').textContent+=' USGS 3DEP · LidarBC · Kartverket · GSI Japan · National Land Survey of Finland.';
+        }
+    } else $('result').add(new Option('Originally conflicting','initial'));
+    $('result').add(new Option('Further checks','pending'));
+    document.querySelector('footer small').textContent+=' Additional records from Overture Maps contributors.';
+}
+for (const [id,name] of Object.entries(labels)) if(counts[id]) $('result').add(new Option(name+' · '+fmt(counts[id]),id));
+for (const n of new Set(areas.map(a=>a.score.group))) $('batch').add(new Option('Batch '+n,n));
+function add(parent, tag, text, className) {
+    const el=document.createElement(tag);
+    if (className) el.className=className;
+    el.textContent=text;
+    parent.append(el);
+    return el;
+}
+function link(parent,url,title) {
+    if (!url || !URL.canParse(url)) return;
+    const source=new URL(url);
+    if (source.protocol!=='https:' || source.username || source.password) return;
+    const a=add(parent,'a',title+' ↗');
+    a.href=url; a.target='_blank'; a.rel='noreferrer';
+}
+function draw(parent,area,pin,old,key=old?pin.oldPhoto:pin.photo,point=old?pin.previous:pin.point) {
+    const photo=photos[key];
+    const wide=precision && !photo && pin.moved>70;
+    const [lon,lat]=wide?point.map((v,i)=>(v+pin.previous[i])/2):point;
+    const h=225/111195,w=h/Math.cos(lat*Math.PI/180);
+    const [west,south,east,north]=photo?.bounds??[lon-w,lat-h,lon+w,lat+h];
+    const xy=([x,y])=>[(x-west)*900/(east-west),(north-y)*900/(north-south)];
+    const figure=add(parent,'figure','');
+    function shape(root,tag,attrs) {
+        const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+        root.append(el);return el;
+    }
+    const local=pin.tiles?.length&&!photo;
+    const zoom=followUp&&(!pin.outline||local)&&!wide;
+    const [cx,cy]=xy(point);
+    const size=zoom?320:900;
+    const origin=v=>Math.max(0,Math.min(900-size,v-size/2));
+    const left=origin(cx),top=origin(cy);
+    const svg=shape(figure,'svg',{viewBox:[left,top,size,size].join(' '),role:'img','aria-label':pin.name+' · north up'});
+    if (local) for (const tile of pin.tiles) shape(svg,'image',tile);
+    else if (photo) shape(svg,'image',{href:(photo.folder??'aerial-wide')+'/'+area.id+'/'+key+'.jpg',width:900,height:900});
+    else for(let k=50;k<900;k+=100) shape(svg,'path',{d:'M0 '+k+'h900 M'+k+' 0v900',stroke:'#39575c'});
+    function circle(p,r,color) {
+        const [cx,cy]=xy(p);
+        if(zoom) r/=2;
+        shape(svg,'circle',{cx,cy,r,fill:'none',stroke:'#0d222b','stroke-width':zoom?3:9});
+        shape(svg,'circle',{cx,cy,r,fill:'none',stroke:color,'stroke-width':zoom?2:5});
+    }
+    for (const line of pin.lines??[]) {
+        const track=shape(svg,'polyline',{points:line.path.map(p=>xy(p).join(',')).join(' '),fill:'none',
+            stroke:line.lift?'#edd896':'#71969a','stroke-width':line.lift?(zoom?2:5):(zoom?1.3:3)});
+        shape(track,'title',{}).textContent=line.name;
+        if (line.lift) for(const end of [line.path[0],line.path.at(-1)]) {
+            const [x,y]=xy(end);
+            shape(svg,'rect',{x:x-3,y:y-3,width:6,height:6,fill:'#edd896'});
+            if(wide && Math.abs(cx-x)<90 && y>0 && y<900) {
+                shape(svg,'text',{x:x+30,y:y+12,'font-size':35,'font-weight':600,fill:'#fff',stroke:'#17353d',
+                    'stroke-width':9,'paint-order':'stroke'}).textContent=line.name;
+            }
+        }
+    }
+    for (const other of area.places) {
+        if (other.outline) shape(svg,'polygon',{points:other.outline.map(p=>xy(p).join(',')).join(' '),
+            fill:'#50d4e625',stroke:'#77e8fa','stroke-width':3});
+        if (other!==pin && other.status!=='retired') circle(other.point,7,'#c2f9ee');
+    }
+    if(followUp) {
+        for (const ring of pin.blocks??[]) shape(svg,'polygon',{points:ring.map(p=>xy(p).join(',')).join(' '),
+            fill:'#82cde219',stroke:'#aad0db','stroke-width':1.5});
+        if(pin.leader) circle(pin.leader,10,'#ffff70');
+        if(pin.waypoint) circle(pin.waypoint,9,'#eba5ff');
+        for (const path of pin.approach??[]) shape(svg,'polyline',{points:path.map(p=>xy(p).join(',')).join(' '),stroke:'#ffd378','stroke-width':3});
+        if(pin.road) shape(svg,'polyline',{points:pin.road.map(p=>xy(p).join(',')).join(' '),fill:'none',stroke:'#ffd378','stroke-width':4});
+        if(pin.footprint) shape(svg,pin.basis==='aisle'?'polyline':'polygon',{points:pin.footprint.map(p=>xy(p).join(',')).join(' '),fill:'none',stroke:'#77e8fa','stroke-width':1.4});
+        for(const ref of pin.comparisons) if(ref.type==='places') circle(ref.point,10,'#fc8cff');
+    }
+    if(pin.previous && (pin.photo===pin.oldPhoto||followUp&&pin.moved)) circle(old?pin.point:pin.previous,15,old?'#50ffce':'#ffac57');
+    circle(point,17,(old||pin.status==='retired')?'#ffac57':'#50ffce');
+    const pick=followUp?(pin.pick&&key===(pin.photo==='US'?pin.alternate:pin.photo)?pin.pick:null):pin.primary&&picks[area.id];
+    if(pick) {
+        const [x,y]=pick;
+        for(const [stroke,width] of [['#11212e',9],['#fff',4]]) shape(svg,'path',{stroke,'stroke-width':zoom?width/3:width,d:'M'+(x-10)+' '+y+'h20 M'+x+' '+(y-10)+'v20'});
+    }
+    const scale=shape(svg,'g',{transform:zoom?'translate('+(left+6)+' '+(top+289)+') scale(.4)':'translate(16 830)'});
+    shape(scale,'rect',{width:134,height:54,fill:'#102329dd',rx:8});
+    shape(scale,'path',{d:'M16 34v8h100v-8',fill:'none',stroke:'white','stroke-width':4});
+    shape(scale,'text',{x:66,y:27,'text-anchor':'middle',fill:'white','font-size':22}).textContent=zoom?'20 m':'50 m';
+    add(figure,'figcaption',local?pin.source.provider+' · Capture date unknown · N ↑':
+        photo?'USDA NAIP · '+photo.captured+' · N ↑':'Local diagram · N ↑ · See source for imagery');
+    return photo;
+}
+function plotSection(parent,scan) {
+    const panel=add(parent,'figure','');
+    const canvas=add(panel,'canvas','');
+    canvas.width=820; canvas.height=396;
+    canvas.style.cssText='display:block;width:100%;height:auto';
+    canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-label','Roof section · '+scan.survey+' · '+scan.selected+' selected returns');
+    const ctx=canvas.getContext('2d');
+    const xmax=Math.max(...scan.section.map(p=>Math.abs(p[0])));
+    const ymax=Math.max(...scan.section.map(p=>p[1]));
+    const unit=Math.min(348/xmax,235/ymax);
+    const px=x=>410+x*unit, py=y=>318-y*unit;
+    ctx.textAlign='center';ctx.font='20px system-ui';
+    for(let i=-Math.floor(348/unit);i<=348/unit;i++) {
+        ctx.fillStyle=i===0?'#648987':'#284950';
+        ctx.fillRect(px(i),66,2,252);
+        ctx.fillStyle='#bed7d8';ctx.fillText(String(i),px(i),345);
+    }
+    ctx.textAlign='right';
+    for(let j=0;j<=244/unit;j++) {
+        ctx.fillStyle='#315158';ctx.fillRect(60,py(j),700,2);
+        ctx.fillStyle='#bed7d8';ctx.fillText(j+' m',52,py(j)+6);
+    }
+    for(const [x,y] of scan.section) {
+        ctx.fillStyle='#62f2cb';ctx.beginPath();ctx.arc(px(x),py(y),4,0,Math.PI*2);ctx.fill();
+    }
+    ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText('Distance across roof (m)',410,381);
+    add(panel,'figcaption','Roof section · '+scan.selected+' returns');
+}
+function comparison(detail,area,pin) {
+    add(detail,'p',labels[pin.before]+' → '+labels[pin.status]+(pin.moved?' · Moved '+fmt(pin.moved)+' m':''),'meta');
+    if(pin.comparison) add(detail,'p',pin.comparison+' · '+pin.gap+' m','meta');
+    if(pin.nextCheck) add(detail,'p',pin.nextCheck);
+    const pair=add(detail,'div','','pair');
+    if(precision) {
+        if(pin.frames.length) {
+            for(const frame of pin.frames) draw(pair,area,pin,false,frame);
+        } else {
+            draw(pair,area,pin,false);
+        }
+    } else if(pin.alternate) {
+        draw(pair,area,pin,true);
+        const originalOnly=pin.moved>225;
+        draw(pair,area,pin,originalOnly,pin.alternate,originalOnly?pin.previous:pin.point);
+        if(photos[pin.photo]) draw(detail,area,pin,false);
+    } else draw(pair,area,pin,false);
+    if(siteReview) {
+        for(const scan of pin.scans) {
+            if(scan.section) plotSection(pair,scan);
+            let info=scan.survey+' · '+fmt(+scan.samples)+' samples';
+            if(scan.pinToRoofM) info+=' · '+scan.pinToRoofM+' m from prior pin to roof estimate';
+            if(scan.checkM) info+=' · '+scan.checkM+' m after move';
+            if(!scan.pinToRoofM && scan.heightM) info+=' · median height near pin '+scan.heightM+' m';
+            add(detail,'p',info,'meta');
+        }
+        const key=['Aqua marks the current pin.'];
+        if(pin.moved) key.push('Orange marks the previous pin.');
+        if(pin.approach) key.push('Gold marks both approaches.');
+        if(pin.basis==='walkway') key.push('Gold follows the footpath between buildings D and E.');
+        if(pin.basis==='plan') key.push('The smaller rectangle is the estimated retail bay.');
+        if(pin.footprint||pin.outline) key.push('Blue shows the reference outline.');
+        if(pin.waypoint) key.push('Purple marks the independent hut waypoint.');
+        add(detail,'p',key.join(' '),'meta');
+    } else add(detail,'p','Aqua marks the current pin, orange the original and pink a business listing. Blue lines show mapped outlines.','meta');
+    if(pin.lines?.length) add(detail,'p','Muted lines show trails. Gold lines show lifts.','meta');
+    if(pin.leader) add(detail,'p','Yellow marks the trail end of the club’s callout line.','meta');
+    if(precision && pin.roof) add(detail,'p','Distance to the white roof reference on '+pin.checkDate+' fell from '+pin.priorRoof+' m to '+pin.roof+' m.');
+    else if(pin.roof) add(detail,'p','The white cross marks the sampled roof center, '+pin.roof+' m from the current pin.');
+    if(pin.offsets) add(detail,'p','Distance to other listings in meters · '+pin.offsets);
+    const links=add(detail,'div','');links.id='links';
+    link(links,pin.source.url,'Reviewed view · '+pin.source.provider);
+    if(pin.oldSource.url!==pin.source.url) link(links,pin.oldSource.url,'First view');
+    if(!precision && pin.alternate && photos[pin.alternate].url!==pin.source.url) link(links,photos[pin.alternate].url,'Other survey');
+    link(links,pin.evidence,'Location evidence');
+    if(pin.support!==pin.evidence) link(links,pin.support,'Supporting source');
+    for(const url of pin.regional) if(url!==pin.source.url && url!==pin.support) {
+        const source=new URL(url);
+        const label=source.hostname==='www.openstreetmap.org'?'OSM '+source.pathname.slice(1):
+            source.hostname==='minkarta.lantmateriet.se'&&accessReview?(source.pathname.endsWith('topowebb')?'Building map':'Orthophoto'):
+            source.hostname==='minkarta.lantmateriet.se'?(source.searchParams.get('WIDTH')==='700'?'Both lift bases':'Previous base'):
+            source.hostname;
+        const caption=siteReview&&url.endsWith('.laz')?label+' · LAZ download':label;
+        link(links,url,precision?caption:'Vermont · '+(url.includes('2016')?'2016–20':'2021–25'));
+    }
+    for(const frame of pin.frames??[]) if(photos[frame].url!==pin.source.url&&photos[frame].url!==pin.oldSource.url)
+        link(links,photos[frame].url,'NAIP · '+photos[frame].captured);
+    for(const c of pin.comparisons) link(links,c.url,(c.name||'Footprint')+' · '+c.provider);
+}
+function show(entry,old=false) {
+    const {area,pin}=entry,s=area.score;
+    const detail=$('detail');detail.replaceChildren();
+    const title=add(detail,'div','','row');
+    add(title,'small','Batch '+s.group+' · '+area.name+(s.acres?' · '+fmt(+s.acres)+' acres':''));
+    add(title,'b',old?'Previous pin':labels[pin.status]);
+    add(detail,'h2',pin.name);
+    const selected=old?pin.previous:pin.point;
+    add(detail,'div',[pin.primary?'Primary marker':pin.kind,...pin.labels,selected[1].toFixed(6)+', '+selected[0].toFixed(6)].join(' · '),'meta');
+    if(precision && pin.moved) add(detail,'div','Previous · '+pin.previous[1].toFixed(6)+', '+pin.previous[0].toFixed(6),'meta');
+    if (pin.note) add(detail,'p',pin.note);
+    if(followUp) return comparison(detail,area,pin);
+    if(pin.moved) {
+        const bar=add(detail,'div','','row');add(bar,'b','Moved '+fmt(+pin.moved)+' m');
+        add(bar,'button',old?'Show corrected pin':'Show previous pin').onclick=()=>show(entry,!old);
+    }
+    const photo=draw(detail,area,pin,old);
+    const links=add(detail,'div','');links.id='links';
+    link(links,photo?.url??pin.source.url,photo?'Open photograph':pin.source.provider);
+    link(links,pin.evidence,'Location evidence');
+    link(links,pin.second,'Second view');
+    const parts=['Aqua ring for selected pin','small rings for nearby pins','blue for lot outlines'];
+    if(old||pin.previous||pin.status==='retired') parts[0]='Orange for former pin, aqua for current when visible';
+    add(detail,'p',parts.join(' · '),'meta');
+    if (pin.primary && s.sample) add(detail,'p',s.sample==='measured'?'White cross marks the sampled roof center. Offset '+s.roofOffsetM+' m.':'Roof sample excluded. '+s.sample+'.');
+    add(detail,'div',s.pins+' visitor pins · '+s.entries+' search entries · '+s.locations+' locations checked at this area','meta');
+}
+function refresh(open='') {
+    const query=plain($('search').value.trim()),batch=$('batch').value,result=$('result').value;
+    const matches=entries.filter(({area,pin,search})=>(!batch||area.score.group===batch)&&(!result||pin.status===result
+        ||result==='moved'&&pin.moved||result==='initial'&&pin.before==='conflict'||result==='pending'&&pin.nextCheck)&&search.includes(query));
+    const nAreas=new Set(matches.map(e=>e.area.id)).size;
+    $('count').textContent=fmt(matches.length)+(matches.length===1?' location in ':' locations in ')+nAreas+(nAreas===1?' area':' areas')+' · largest first';
+    const list=$('list');list.replaceChildren();list.scrollTop=0;
+    const first=matches.find(e=>open===e.key||open===e.area.id)??matches[0];
+    if(!first) {$('detail').textContent='No matching locations. Try a broader search or reset the filters.';return;}
+    let active;
+    for (const entry of matches) {
+        const {area,pin}=entry;
+        const button=add(list,'button','');
+        add(button,'span',labels[pin.status],pin.status);
+        add(button,'small',area.score.group+' · '+area.name);
+        add(button,'b',pin.name);
+        button.onclick=()=>{
+            active?.removeAttribute('aria-current');active=button;button.setAttribute('aria-current','true');
+            show(entry);history.replaceState(null,'','#'+entry.key);
+        };
+        if(entry===first) {active=button;active.setAttribute('aria-current','true');}
+    }
+    show(first);
+    if(open) list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop;
+}
+for(const key of ['search','batch','result']) $(key).oninput=()=>refresh();
+$('reset').onclick=()=>{for(const k of ['search','batch','result']) $(k).value='';refresh();};
+refresh(location.hash.slice(1));
+</script>
+</html>

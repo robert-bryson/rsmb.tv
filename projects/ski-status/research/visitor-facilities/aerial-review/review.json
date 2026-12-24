@@ -1,0 +1,996 @@
+{
+  "pebble-creek-ski-area": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1620388,42.7765213,-112.1565313,42.7805637/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-07-28",
+      "resolutionM": 0.3,
+      "sha256": "425889c2dded07bda2dca63d7a66b7081989fd23623cabc8b2aae3215693faf8"
+    },
+    "observed": "The long split gravel lot is west of the large white roof between the Skyline and Sunshine lower stations. The paved approach bends around its west edge.",
+    "nextCheck": "Check winter parking limits and which annex houses rentals.",
+    "roofPixel": [
+      454,
+      445
+    ],
+    "places": [
+      {
+        "name": "Pebble Creek Day Lodge",
+        "kind": "Lodges",
+        "source": "lodges0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Restaurant / Cafeteria",
+            "kind": "Dining",
+            "source": "https://pebblecreekskiarea.com/the-mountain/"
+          }
+        ],
+        "asRead": "Day Lodge",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.9749213f-47c6-4625-b88f-1d5551b643f2#18/42.7785425/-112.159285",
+          "coordinates": [
+            -112.159285,
+            42.7785425
+          ],
+          "approximate": true
+        }
+      },
+      {
+        "name": "Main base parking",
+        "kind": "Parking",
+        "source": "map:0",
+        "feature": [
+          322,
+          465
+        ]
+      }
+    ]
+  },
+  "sunlight-mountain-resort": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3414457,39.3978288,-107.3362143,39.4018712/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-24",
+      "resolutionM": 0.3,
+      "sha256": "22b201254efa1baf52658ac8d6cefd03d2625e90e75d7b618fde2a69adf84fb8"
+    },
+    "observed": "The resort boundary includes several buildings. The primary pin sits on the public lodge at 10901 County Road 117. The long roof southeast belongs to 11101. The gravel parking strip lies east of the lodge.",
+    "nextCheck": "Check the open parking rows and food service on a new base plan.",
+    "roofPixel": [
+      460,
+      448
+    ],
+    "places": [
+      {
+        "name": "Sunlight main lodge",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Ticket office",
+            "kind": "Services",
+            "source": "map:0"
+          },
+          {
+            "name": "Guest services",
+            "kind": "Services",
+            "source": "map:0"
+          },
+          {
+            "name": "Base lodge dining",
+            "kind": "Dining",
+            "source": "map:0"
+          }
+        ],
+        "note": "The resort boundary covers multiple buildings. This point is on the lodge roof.",
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/930759680",
+          "coordinates": [
+            -107.33883,
+            39.39985
+          ]
+        }
+      },
+      {
+        "name": "Base lot",
+        "kind": "Parking",
+        "source": "parking0",
+        "feature": [
+          669,
+          451
+        ],
+        "asRead": "Base lot"
+      }
+    ]
+  },
+  "baldy-mountain-resort": {
+    "imagery": {
+      "provider": "Esri World Imagery",
+      "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.2362842,49.1529148&level=18"
+    },
+    "observed": "The roof beside the carpet and below the chair bases matches Day Lodge on the village map. Tickets & Rentals has a separate symbol farther down the road.",
+    "nextCheck": "Resolve the separate rental building and parking terraces on Mount Baldy Road.",
+    "places": [
+      {
+        "name": "Baldy Day Lodge",
+        "kind": "Lodges",
+        "source": "map:1",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Day Lodge food service",
+            "kind": "Dining",
+            "source": "map:1"
+          }
+        ],
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.44413cab-92e8-48aa-8c3a-4894559f7eb4#18/49.1529148/-119.2362842",
+          "coordinates": [
+            -119.2362842,
+            49.1529148
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "antelope-butte": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5174492,44.6095168,-107.5117708,44.6135592/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20240817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-17",
+      "resolutionM": 0.6,
+      "sha256": "e8950436cfb6e527a313c5149ca0da574a35cc90b21370a06ec781c01849b0b5"
+    },
+    "observed": "The irregular roof between the base lifts matches the lodge on the downhill map. The earlier point fell outside its west edge. The Nordic sheet also labels parking on the clearing north of the lodge.",
+    "nextCheck": "Check the seasonal parking edges and separate yurt before drawing a boundary.",
+    "roofPixel": [
+      476,
+      442
+    ],
+    "previousLodge": {
+      "coordinates": [
+        -107.51461,
+        44.611538
+      ],
+      "name": "Antelope Butte base lodge",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-107.5165076,44.6104920,-107.5126924,44.6132080&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "support": [
+      "https://www.skiantelopebutte.com/maps"
+    ],
+    "places": [
+      {
+        "name": "Antelope Butte base lodge",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Red’s Roadhouse Grill",
+            "kind": "Dining",
+            "source": "https://www.skiantelopebutte.com/operations"
+          },
+          {
+            "name": "Granite Creek Pub & Pizza",
+            "kind": "Dining",
+            "source": "map:0"
+          }
+        ],
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/880151464",
+          "coordinates": [
+            -107.5144552,
+            44.611573
+          ]
+        }
+      },
+      {
+        "name": "Lodge parking",
+        "kind": "Parking",
+        "source": "map:1",
+        "feature": [
+          469,
+          292
+        ]
+      }
+    ]
+  },
+  "asessippi-ski-area-resort": {
+    "imagery": {
+      "provider": "Esri World Imagery",
+      "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.3391306,50.951353&level=18"
+    },
+    "observed": "The connected roofs at the drop-off and ski frontage match the day lodge. The operator assigns tickets, rentals and lessons to the lower level, with dining, guest services and shopping upstairs.",
+    "nextCheck": "Confirm the parking perimeter and any changes to the floor directory.",
+    "places": [
+      {
+        "name": "Asessippi Day Lodge",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Bear’s Den food court",
+            "kind": "Dining",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "O’Lifty’s Pub n Grub",
+            "kind": "Dining",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "Guest services",
+            "kind": "Services",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "Gift shop",
+            "kind": "Services",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "Ticket counter",
+            "kind": "Services",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "Snow school",
+            "kind": "Services",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          },
+          {
+            "name": "Rentals",
+            "kind": "Services",
+            "source": "https://asessippi.com/test-page-visitors-guide/"
+          }
+        ],
+        "note": "Tickets, rentals and snow school are downstairs. Guest services, dining and the gift shop are on the main level.",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.08364423-3167-49a4-877f-12f93f58a5c1#18/50.951353/-101.3391306",
+          "coordinates": [
+            -101.3391306,
+            50.951353
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "whitepia-takasu": {
+    "imagery": {
+      "provider": "GSI Japan",
+      "url": "https://maps.gsi.go.jp/#18/35.9558783/136.9349691/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+    },
+    "observed": "The long roof between striped parking and the Alpha, Bravo and Echo lifts matches the day center. Floor plans place the two restaurants and service desks inside. The lift window and rental wing are treated separately.",
+    "nextCheck": "Confirm the outdoor lift window and rental wing before placing separate pins.",
+    "places": [
+      {
+        "name": "White Pia Takasu Center House",
+        "kind": "Lodges",
+        "source": "lodges0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "レストラン スターガザール",
+            "kind": "Dining",
+            "source": "map:base3"
+          },
+          {
+            "name": "レストラン コートダジュール",
+            "kind": "Dining",
+            "source": "map:base7"
+          },
+          {
+            "name": "ラーメンコーナー",
+            "kind": "Dining",
+            "source": "map:base7"
+          },
+          {
+            "name": "Service counter",
+            "kind": "Services",
+            "source": "map:base3"
+          },
+          {
+            "name": "Ski school desk",
+            "kind": "Services",
+            "source": "map:base3"
+          }
+        ],
+        "note": "The service desk and スターガザール are on 1F. コートダジュール and the ramen counter are on 2F.",
+        "asRead": "Center House",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04799d93-1a76-44c6-8b25-0d6a48692fc8#18/35.9558783/136.9349691",
+          "coordinates": [
+            136.9349691,
+            35.9558783
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "hakuba-sanosaka": {
+    "imagery": {
+      "provider": "GSI Japan",
+      "url": "https://maps.gsi.go.jp/#18/36.6293172/137.8416328/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+    },
+    "observed": "The curved Castor Plaza roof lies on the slope side of the railway. The approach guide puts the main parking across the tracks. The desk and restaurant share the plaza.",
+    "nextCheck": "Separate lots 1 and 2 east of the railway from uphill lots 3 and 4.",
+    "support": [
+      "https://sanosaka.jp/access/"
+    ],
+    "places": [
+      {
+        "name": "Castor Plaza",
+        "kind": "Lodges",
+        "source": "map:new101",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Castor Plaza restaurant (2F)",
+            "kind": "Dining",
+            "source": "https://sanosaka.jp/restaurant/"
+          },
+          {
+            "name": "Equipment rentals",
+            "kind": "Services",
+            "source": "https://sanosaka.jp/restaurant/"
+          },
+          {
+            "name": "Lift tickets",
+            "kind": "Services",
+            "source": "map:new101"
+          },
+          {
+            "name": "Changing rooms and lockers",
+            "kind": "Services",
+            "source": "https://sanosaka.jp/restaurant/"
+          }
+        ],
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.decfe9f4-e289-4304-b52b-cc44af8759d0#18/36.6293172/137.8416328",
+          "coordinates": [
+            137.8416328,
+            36.6293172
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "cupid-valley": {
+    "imagery": {
+      "provider": "GSI Japan",
+      "url": "https://maps.gsi.go.jp/#18/37.0549386/138.4851417/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+    },
+    "observed": "The large roof below the two lift bases abuts the small parking apron. The operator groups the restaurant, tickets and rental services in Center House. The distant mapped lot lies near the hot springs.",
+    "nextCheck": "Reconcile all six numbered lots with a dated winter plan before drawing them.",
+    "places": [
+      {
+        "name": "Cupid Valley Center House",
+        "kind": "Lodges",
+        "source": "map:base72",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Restaurant Blanc Neige (ブランネージュ)",
+            "kind": "Dining",
+            "source": "https://www.yukidaruma-kogen.com/winter/facility.html"
+          },
+          {
+            "name": "Ticket counter",
+            "kind": "Services",
+            "source": "https://www.yukidaruma-kogen.com/winter/facility.html"
+          },
+          {
+            "name": "Rentals",
+            "kind": "Services",
+            "source": "https://www.yukidaruma-kogen.com/winter/facility.html"
+          },
+          {
+            "name": "Ski school desk",
+            "kind": "Services",
+            "source": "https://www.yukidaruma-kogen.com/winter/facility.html"
+          },
+          {
+            "name": "Shop",
+            "kind": "Services",
+            "source": "https://www.yukidaruma-kogen.com/winter/facility.html"
+          }
+        ],
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.56e9efba-8582-4ebb-af49-a18457f849bc#18/37.0549386/138.4851417",
+          "coordinates": [
+            138.4851417,
+            37.0549386
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "hidden-valley-ski-resort": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.6533619,38.5333878,-90.6481941,38.5374302/900x900.jpg?collection=naip&item=mo_m_3809027_SE_15_30_20240702&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-02",
+      "resolutionM": 0.3,
+      "sha256": "fd020e116221d6f3eda57af1ccf3d1156927641cd82bba5eb9012d755fbbb877"
+    },
+    "observed": "The two plans agree with the three roofs. The broad northern roof by the east lot is the main lodge (A). The old pin marks rentals (B). The 2025/26 plan calls the angled building at the tubing end (C and E on the older plan) Tubing Park Lodge.",
+    "nextCheck": "Check the current lesson meeting place, seasonal tent and tubing-side parking edge.",
+    "roofPixel": [
+      460,
+      348
+    ],
+    "previousLodge": {
+      "coordinates": [
+        -90.650778,
+        38.535409
+      ],
+      "name": "Hidden Valley ski lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/442464620"
+    },
+    "support": [
+      "https://www.hiddenvalleyski.com/plan-your-trip/ski-and-ride-lessons/know-before-you-go.aspx"
+    ],
+    "places": [
+      {
+        "name": "Main Lodge",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Guest services",
+            "kind": "Services",
+            "source": "map:new105"
+          },
+          {
+            "name": "Main Lodge dining",
+            "kind": "Dining",
+            "source": "map:new105"
+          }
+        ],
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/442464622",
+          "coordinates": [
+            -90.6507517,
+            38.5358693
+          ]
+        }
+      },
+      {
+        "name": "Rental Building",
+        "kind": "Services",
+        "source": "map:new105",
+        "feature": "way/442464620"
+      },
+      {
+        "name": "Tubing Park Lodge",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "way/442464621",
+        "tenants": [
+          {
+            "name": "Tubing tickets",
+            "kind": "Services",
+            "source": "map:new105"
+          }
+        ]
+      },
+      {
+        "name": "Main Lodge parking",
+        "kind": "Parking",
+        "source": "map:new105",
+        "feature": "way/442464617"
+      }
+    ]
+  },
+  "powder-ridge": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3082338,45.3417431,-94.3024824,45.3457855/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-26",
+      "resolutionM": 0.6,
+      "sha256": "5c4daa96f5dea4db309309617824d863985d362088de264fee9faf32e4bf615a"
+    },
+    "observed": "The west side of the split lot leads to the connected chalet roofs facing the pistes. The operator puts the kitchen in the main level of the chalet. The long separate eastern shed is excluded.",
+    "nextCheck": "Check lot divisions and seasonal overflow on a dated parking plan.",
+    "roofPixel": [
+      456,
+      455
+    ],
+    "places": [
+      {
+        "name": "Powder Ridge Lodge",
+        "kind": "Lodges",
+        "source": "lodges0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Ridge View Kitchen",
+            "kind": "Dining",
+            "source": "https://powderridge.com/eat/ridge-view-kitchen/"
+          }
+        ],
+        "asRead": "Powder Ridge Lodge",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c761f6d2-523f-4e27-8246-e9b4f8275c50#18/45.3437643/-94.3053581",
+          "coordinates": [
+            -94.3053581,
+            45.3437643
+          ],
+          "approximate": true
+        }
+      },
+      {
+        "name": "Base parking",
+        "kind": "Parking",
+        "source": "map:base0",
+        "feature": [
+          558,
+          691
+        ]
+      }
+    ]
+  },
+  "snowstar": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7488781,41.4232224,-90.7434869,41.4272648/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2025-09-16",
+      "resolutionM": 0.6,
+      "sha256": "73306151226e78247f741fa53c25c32254fc0075d52937e63064961dd3d1da9f"
+    },
+    "observed": "The lodge spans the head of the approach to the large rectangular parking area just west of the pond. Its slope-facing end matches The Lodge on the plan.",
+    "nextCheck": "Verify the other dining venues, welcome center and limits of overflow parking.",
+    "roofPixel": [
+      451,
+      452
+    ],
+    "support": [
+      "https://www.skisnowstar.com/getting-here-and-parking.html",
+      "https://www.skisnowstar.com/dining-options.html"
+    ],
+    "places": [
+      {
+        "name": "The Lodge at Snowstar",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Lodge dining",
+            "kind": "Dining",
+            "source": "https://www.skisnowstar.com/dining-options.html"
+          }
+        ],
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.d65c0a89-5277-4327-ab07-e6feca11df35#18/41.4252436/-90.7461825",
+          "coordinates": [
+            -90.7461825,
+            41.4252436
+          ],
+          "approximate": true
+        }
+      },
+      {
+        "name": "Main parking",
+        "kind": "Parking",
+        "source": "map:0",
+        "feature": [
+          565,
+          584
+        ]
+      }
+    ]
+  },
+  "nutt-hill": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.9933801,43.7485557,-87.9877839,43.7525981/900x900.jpg?collection=naip&item=wi_m_4308717_nw_16_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-12",
+      "resolutionM": 0.6,
+      "sha256": "f80b61b102c7e0dc135a68083ba462546e865a2a7417172e840c48b6b08a74e9"
+    },
+    "observed": "The small roof at the end of the access drive and path to the conveyor agrees with the chalet anchor. The operator confirms a snack bar inside. Tree cover obscures the lot edge.",
+    "nextCheck": "Check the chalet renovation and visitor parking against new imagery.",
+    "roofPixel": [
+      450,
+      451
+    ],
+    "places": [
+      {
+        "name": "Nutt Hill Chalet",
+        "kind": "Lodges",
+        "source": "lodges0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Chalet snack bar",
+            "kind": "Dining",
+            "source": "https://nutthillwinterpark.com/pages/faqs"
+          }
+        ],
+        "asRead": "Nutt Hill Chalet",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.a245c78b-b4d7-4d24-a2fc-f3f7c40d1f73#18/43.7505769/-87.990582",
+          "coordinates": [
+            -87.990582,
+            43.7505769
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "dryden-ski-club-nordic": {
+    "imagery": {
+      "provider": "Esri World Imagery",
+      "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-92.786548,49.90255&level=18"
+    },
+    "observed": "The primary footprint by the end of Ski Hill Road corresponds to the chalet symbol at the Nordic trailhead. The available view is soft and much of the parking polygon appears vegetated. The second parking symbol is on North Road.",
+    "nextCheck": "Verify the main lot edges and North Road trailhead on a winter aerial.",
+    "support": [
+      "https://www.skidryden.com/about-us"
+    ],
+    "places": [
+      {
+        "name": "Dryden Ski Club chalet",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "note": "Shared downhill and Nordic trailhead at the end of Ski Hill Road.",
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/307452471",
+          "coordinates": [
+            -92.786548,
+            49.90255
+          ]
+        }
+      }
+    ]
+  },
+  "haymaker-nordic-center": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8167752,40.4245568,-106.8114648,40.4285992/900x900.jpg?collection=naip&item=co_m_4010634_se_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "a6e4b5ffc3a6ac00ca32ca38d9655d4da17c1ed30083858c6aa46a0c64bc9def"
+    },
+    "observed": "The address at 34855 US 40 and the aerial identify the clubhouse southwest of the striped lot. The pin remains inside its south edge. The winter operator documents the ski services separately from the restaurant at this address.",
+    "nextCheck": "Check the winter desk entrance and posted parking restrictions. No off-site shuttle use inferred.",
+    "roofPixel": [
+      444,
+      419
+    ],
+    "support": [
+      "https://www.uncovercolorado.com/cross-country-skiing/steamboat-ski-touring-center/"
+    ],
+    "places": [
+      {
+        "name": "Haymaker Nordic Center",
+        "kind": "Services",
+        "source": "https://nordicski.net/haymaker-nordic-center/",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Trail tickets",
+            "kind": "Services",
+            "source": "https://nordicski.net/haymaker-nordic-center/"
+          },
+          {
+            "name": "Retail shop",
+            "kind": "Services",
+            "source": "https://nordicski.net/haymaker-nordic-center/"
+          }
+        ],
+        "note": "Winter services in the golf clubhouse on US 40.",
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/241882954",
+          "coordinates": [
+            -106.81412,
+            40.426578
+          ]
+        }
+      },
+      {
+        "name": "Clubhouse parking",
+        "kind": "Parking",
+        "source": "https://yvindy.com/haymaker-park-and-ride-county-code-change/",
+        "feature": "way/623977129"
+      }
+    ]
+  },
+  "kenora-nordic-biathlon-club": {
+    "imagery": {
+      "provider": "Esri World Imagery",
+      "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-94.4137564,49.7929955&level=18"
+    },
+    "observed": "The existing chalet point is on the northern roof of a pair next to the base clearing. The club specifies the chalet for pass pickup and equipment. Its diagram groups the chalet and parking. No door or separate rental building identified.",
+    "nextCheck": "Resolve the two neighboring roofs and perimeter of chalet parking with the club.",
+    "places": [
+      {
+        "name": "Mount Evergreen Chalet",
+        "kind": "Lodges",
+        "source": "map:0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Nordic pass pickup",
+            "kind": "Services",
+            "source": "https://www.skikenora.ca/cross-country/"
+          },
+          {
+            "name": "Nordic rentals",
+            "kind": "Services",
+            "source": "https://www.skikenora.ca/cross-country/"
+          }
+        ],
+        "note": "Chalet complex. Check signs for the Nordic desk.",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.43159102-dc9c-4fbb-ac43-fe51263e242d#18/49.7929955/-94.4137564",
+          "coordinates": [
+            -94.4137564,
+            49.7929955
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "mike-wiegele-heli": {
+    "imagery": {
+      "provider": "Esri World Imagery",
+      "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.3036395,52.1131119&level=17"
+    },
+    "observed": "The named Powder Max point lies inside the cross-shaped lakeside building east of the entry complex. Another restaurant sits across Highway 5. The location of winter reception remains uncertain.",
+    "nextCheck": "Confirm the separate winter reception building with a numbered village plan.",
+    "places": [
+      {
+        "name": "Powder Max Dining Room",
+        "kind": "Dining",
+        "source": "https://www.wiegele.com/properties/blue-river-resort",
+        "feature": "node/6637452936",
+        "note": "In the lakeside main lodge at Blue River."
+      }
+    ]
+  },
+  "scotts-cobble-nordic-center": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9484357,44.2476813,-73.9427923,44.2517237/900x900.jpg?collection=naip&item=ny_m_4407349_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-07-28",
+      "resolutionM": 0.6,
+      "sha256": "49d104bc54967653687dd6e93e94725cd2f09720e27bad922206c36eca92f0db",
+      "firstFullRow": 350
+    },
+    "observed": "The clubhouse at the west edge of the golf greens is southeast of the main vehicle rows. The operator asks visitors to sign in at the pro shop. A local race guide identifies the main lodge lot. The road numbers differ between sources.",
+    "nextCheck": "Resolve the 141 and 144 Country Club Lane addresses and check everyday winter lot access outside races.",
+    "roofPixel": [
+      450,
+      447
+    ],
+    "places": [
+      {
+        "name": "Scott’s Cobble Nordic Center",
+        "kind": "Lodges",
+        "source": "https://www.scottscobblenordic.com/home",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Pro shop sign-in",
+            "kind": "Services",
+            "source": "https://www.scottscobblenordic.com/home"
+          }
+        ],
+        "note": "Main lodge complex. Follow signs for the pro shop.",
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/814777111",
+          "coordinates": [
+            -73.945614,
+            44.2497025
+          ],
+          "approximate": true
+        }
+      },
+      {
+        "name": "Main lodge parking",
+        "kind": "Parking",
+        "source": "https://empoclub.org/venues25/",
+        "feature": [
+          391,
+          395
+        ]
+      }
+    ]
+  },
+  "silverton-mountain": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6686167,37.8825868,-107.6634949,37.8866292/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-08",
+      "resolutionM": 0.3,
+      "sha256": "d201eb679f98873a303ffcf41058ec36664705eb5e57e0c63803cbca7de6fe32"
+    },
+    "observed": "The operator locates the base on Highway 110. A separate winter account describes parking on its shoulder by the creek. The NAIP frame shows an open gravel shoulder with parked vehicles southeast of the road beside the lower chair. Only the general area is supported.",
+    "nextCheck": "Obtain a dated winter base photo or operator point identifying the check-in tent and plowed visitor lot.",
+    "support": [
+      "https://www.washingtonpost.com/archive/travel/2010/11/28/a-mountain-haven-for-hard-core-ski-bums/5e256948-f82d-11df-9d58-bd7b81952065/",
+      "https://silvertonmountain.com/town/directions/",
+      "https://silvertonmountain.com/experience/unguided/",
+      "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/"
+    ],
+    "places": [
+      {
+        "name": "Silverton Mountain base parking",
+        "kind": "Parking",
+        "source": "parking0",
+        "feature": [
+          548,
+          389
+        ],
+        "note": "Winter parking area along Highway 110. Follow the parking attendant. The check-in tent is separate.",
+        "asRead": "Silverton Mountain base parking"
+      }
+    ]
+  },
+  "snowriver-mountain-resort-black-river-basin": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0008941,46.5026004,-89.9950211,46.5066428/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-09-04",
+      "resolutionM": 0.6,
+      "sha256": "c4881a7b3925f1a9ba56f1eaf379fec04fcdd2bac39d13e132fb91f5440bdf17"
+    },
+    "observed": "The large roof immediately west of the bridge approach and open parking apron is the Black River base. The operator assigns both dining rooms and ski services to this chalet. Jackson Creek Summit is a different base.",
+    "nextCheck": "Check winter parking edges and shuttle stop separately from Sugar Maple Chalet.",
+    "roofPixel": [
+      449,
+      454
+    ],
+    "places": [
+      {
+        "name": "Black River Chalet",
+        "kind": "Lodges",
+        "source": "lodges0",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Gabbro Grille",
+            "kind": "Dining",
+            "source": "https://www.snowriver.com/mountain-info/hours-of-operation"
+          },
+          {
+            "name": "Black River Basin Grab & Go",
+            "kind": "Dining",
+            "source": "https://www.snowriver.com/mountain-info/hours-of-operation"
+          },
+          {
+            "name": "Ticket counter",
+            "kind": "Services",
+            "source": "https://www.snowriver.com/mountain-info/first-timers-guide"
+          },
+          {
+            "name": "Rentals",
+            "kind": "Services",
+            "source": "https://www.snowriver.com/mountain-info/first-timers-guide"
+          }
+        ],
+        "asRead": "Black River Chalet",
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04ca68d7-7994-4c03-9082-c024610d8b3d#18/46.5046216/-89.9979576",
+          "coordinates": [
+            -89.9979576,
+            46.5046216
+          ],
+          "approximate": true
+        }
+      },
+      {
+        "name": "Black River Chalet day parking",
+        "kind": "Parking",
+        "source": "parking0",
+        "feature": [
+          572,
+          416
+        ],
+        "asRead": "Black River Chalet day parking"
+      }
+    ]
+  },
+  "steamboat-ski-touring-center": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8067147,40.4674051,-106.8014009,40.4714475/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2023-09-26",
+      "resolutionM": 0.3,
+      "sha256": "53d05410ab17a9d4ade4716e2d47e868f075636717e1af87f40ea81daccd4bdc"
+    },
+    "observed": "The existing lodge pin lies on the roof west of the roundabout beside the golf trails. The operator lists a warming lodge, rentals and retail at this Steamboat Boulevard location. Haymaker is a separate facility on US 40.",
+    "nextCheck": "Verify the exact winter entrance and guest parking rows beside the roundabout.",
+    "roofPixel": [
+      452,
+      450
+    ],
+    "places": [
+      {
+        "name": "Steamboat Ski Touring Center",
+        "kind": "Lodges",
+        "source": "https://nordicski.net/steamboat-ski-touring-center/",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Rental shop",
+            "kind": "Services",
+            "source": "https://nordicski.net/steamboat-ski-touring-center/"
+          },
+          {
+            "name": "Retail shop",
+            "kind": "Services",
+            "source": "https://nordicski.net/steamboat-ski-touring-center/"
+          }
+        ],
+        "note": "Warming lodge complex on Steamboat Boulevard.",
+        "anchor": {
+          "source": "https://www.openstreetmap.org/way/237250996",
+          "coordinates": [
+            -106.8040578,
+            40.4694263
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  },
+  "turpin-meadow-ranch": {
+    "imagery": {
+      "provider": "USDA NAIP",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.2736318,43.8530611,-110.2680258,43.8571035/900x900.jpg?collection=naip&item=wy_m_4311014_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "captured": "2024-08-01",
+      "resolutionM": 0.6,
+      "sha256": "8e7909f3c641e16d8f908978d4722b0ce700a3d69bf83fd84f54f73ed3cd18d8"
+    },
+    "observed": "The Nordic plan places TMR Lodge on the ranch road south of the river. The T-shaped roof matches that location. The operator describes dining inside the historic lodge. The separate restaurant node about 93 m southeast falls in open space between cabins.",
+    "nextCheck": "Confirm the winter rental counter and day visitor lot. Keep the conflicting restaurant node excluded.",
+    "roofPixel": [
+      448,
+      448
+    ],
+    "support": [
+      "https://turpinmeadowranch.com/adventures/nordic-ski/"
+    ],
+    "places": [
+      {
+        "name": "Turpin Meadow Ranch main lodge",
+        "kind": "Lodges",
+        "source": "map:new130",
+        "feature": "primary",
+        "tenants": [
+          {
+            "name": "Trails End Restaurant & Bar",
+            "kind": "Dining",
+            "source": "https://turpinmeadowranch.com/dining/"
+          }
+        ],
+        "anchor": {
+          "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c0787121-f5b7-462a-bb08-b2a85244a27c#18/43.8550823/-110.2708288",
+          "coordinates": [
+            -110.2708288,
+            43.8550823
+          ],
+          "approximate": true
+        }
+      }
+    ]
+  }
+}

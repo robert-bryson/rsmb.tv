@@ -1,0 +1,715 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mayrhofen-0-p1": "https://images.contenthub.dev/390osprlshgj/7f0af684ee3810d89b24ccda517e7da0/2026-27_MBB_Pano_MBB_LEGENDE_DE_NEU_kleiner.jpg",
+    "large-1": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+    "large-2": "https://www.mayrhofen.at/de/service-providers/ticketautomat-penkenbahn",
+    "large-3": "https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts",
+    "large-4": "https://www.mayrhofen.at/en/products/bruendl-sports-ahornbahn-valley-station",
+    "large-base-7-1": "https://www.mayrhofen.at/de/service-providers/skicenter-moeslbahn-talstation",
+    "large-base-7-2": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+    "large-base-7-3": "https://www.mayrhofen.at/de/service-providers/hotel-bergkristall-38816",
+    "large-base-7-4": "https://www.mayrhofen.at/de/service-providers/hotel-bergkristall",
+    "large-base-7-5": "https://www.mayrhofen.at/de/service-providers/parkplatz-moeslbahn",
+    "large-pair-11-1": "https://www.mayrhofen.at/en/products/ski-rental-sport-fankhauser-horbergbahn-valley-station",
+    "large-pair-11-2": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+    "large-pair-11-3": "https://www.yeti-bar.com/",
+    "large-pair-11-4": "https://www.mayrhofen.at/de/service-providers/yeti-bar",
+    "large-pair-11-5": "https://www.mayrhofen.at/de/service-providers/parkplatz-horbergbahn",
+    "large-pair-11-6": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+    "large-pair-12-1": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+    "large-pair-12-2": "https://www.mayrhofen.at/de/service-providers/tiefgarage-sozialzentrum-mayrhofen",
+    "large-pair-12-3": "https://www.bruendl.at/en/locations/mayrhofen",
+    "large-pair-12-4": "https://www.mayrhofen.at/de/service-providers/sport-y-spa-hotel-strass-96ab61f2-5021-4c4b-b6f3-2528da7523f3",
+    "large-pair-12-5": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+    "large-pair-13-1": "https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal",
+    "large-pair-13-2": "https://www.bruendl.at/en/locations/mayrhofen",
+    "large-pair-13-3": "https://www.mayrhofen.at/en/service-providers/stoaners-bienenhaeusl",
+    "large-pair-13-4": "https://www.mayrhofen.at/de/service-providers/hotel-gasthof-perauer-54106",
+    "large-pair-13-5": "https://www.mayrhofen.at/de/service-providers/hotel-und-gasthof-perauer-gmbh",
+    "large-pair-13-6": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei"
+  },
+  "sourceLabels": {
+    "mayrhofen-0-p1": "2026/27 map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-base-7-1": "Visitor guide",
+    "large-base-7-2": "Visitor guide",
+    "large-base-7-3": "Visitor guide",
+    "large-base-7-4": "Visitor guide",
+    "large-base-7-5": "Visitor guide",
+    "large-pair-11-1": "Visitor guide",
+    "large-pair-11-2": "Visitor guide",
+    "large-pair-11-3": "Visitor guide",
+    "large-pair-11-4": "Visitor guide",
+    "large-pair-11-5": "Visitor guide",
+    "large-pair-11-6": "Visitor guide",
+    "large-pair-12-1": "Visitor guide",
+    "large-pair-12-2": "Visitor guide",
+    "large-pair-12-3": "Visitor guide",
+    "large-pair-12-4": "Visitor guide",
+    "large-pair-12-5": "Visitor guide",
+    "large-pair-13-1": "Visitor guide",
+    "large-pair-13-2": "Visitor guide",
+    "large-pair-13-3": "Visitor guide",
+    "large-pair-13-4": "Visitor guide",
+    "large-pair-13-5": "Visitor guide",
+    "large-pair-13-6": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Horbergbahn public valley entrance",
+      "kind": "Access",
+      "osm": "way/96638794",
+      "sheet": "mayrhofen-0-p1",
+      "point": [
+        11.85778,
+        47.19056
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45999/69853.jpeg"
+      },
+      "sector": "Schwendau · Horbergbahn",
+      "services": [
+        "Sport Fankhauser Horbergbahn ski rental",
+        "Horbergbahn ski depot"
+      ],
+      "tenantSheets": {
+        "Sport Fankhauser Horbergbahn ski rental": "large-pair-11-1",
+        "Horbergbahn ski depot": "large-pair-11-2"
+      }
+    },
+    {
+      "name": "Horbergbahn day parking",
+      "kind": "Parking",
+      "osm": "way/96638799",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8575538,
+        47.1902976
+      ],
+      "precision": "lot",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8575538,47.1902976&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "This section of the parking area is directly beside the station."
+      },
+      "outline": [
+        [
+          11.8572785,
+          47.1911677
+        ],
+        [
+          11.8571732,
+          47.1910251
+        ],
+        [
+          11.8564346,
+          47.1900014
+        ],
+        [
+          11.8564725,
+          47.1899217
+        ],
+        [
+          11.8574811,
+          47.1894275
+        ],
+        [
+          11.8576607,
+          47.1894797
+        ],
+        [
+          11.8577221,
+          47.1895332
+        ],
+        [
+          11.8577639,
+          47.1895156
+        ],
+        [
+          11.8578345,
+          47.1895814
+        ],
+        [
+          11.858053,
+          47.1895467
+        ],
+        [
+          11.8581558,
+          47.1896262
+        ],
+        [
+          11.8583043,
+          47.1901729
+        ],
+        [
+          11.8584201,
+          47.1902201
+        ],
+        [
+          11.8585527,
+          47.1904827
+        ],
+        [
+          11.8587108,
+          47.1904485
+        ],
+        [
+          11.8587502,
+          47.1906224
+        ],
+        [
+          11.8582891,
+          47.1907576
+        ],
+        [
+          11.8578041,
+          47.1909633
+        ],
+        [
+          11.857679,
+          47.191006
+        ],
+        [
+          11.8572785,
+          47.1911677
+        ]
+      ],
+      "sector": "Schwendau · Horbergbahn"
+    },
+    {
+      "name": "Penkenbahn valley station",
+      "kind": "Access",
+      "osm": "way/236173117",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8605869,
+        47.1633698
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8605869,47.1633698&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The lower terminal is on Hauptstraße. There is no parking at this station."
+      },
+      "sector": "Mayrhofen · Penkenbahn",
+      "services": [
+        "Penkenbahn ski depot"
+      ],
+      "tenantSheets": {
+        "Penkenbahn ski depot": "large-pair-12-1"
+      }
+    },
+    {
+      "name": "Penkenbahn ticket office",
+      "kind": "Services",
+      "osm": "way/598618366",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.860413,
+        47.1631497
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.860413,47.1631497&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The ticket building is immediately south of the main gondola roof."
+      },
+      "sector": "Mayrhofen · Penkenbahn"
+    },
+    {
+      "name": "Ahornbahn valley station",
+      "kind": "Access",
+      "osm": "way/129120739",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.85971,
+        47.1603836
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.85971,47.1603836&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The terminal is on the west side of the day parking rows."
+      },
+      "sector": "Mayrhofen · Ahornbahn",
+      "services": [
+        "Ahornbahn ski depot"
+      ],
+      "tenantSheets": {
+        "Ahornbahn ski depot": "large-pair-13-1"
+      }
+    },
+    {
+      "name": "Ahornbahn day parking",
+      "kind": "Parking",
+      "osm": "way/122671522",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8606761,
+        47.1604751
+      ],
+      "precision": "lot",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8606761,47.1604751&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The marked rows lie east of the cable car."
+      },
+      "outline": [
+        [
+          11.8597429,
+          47.1606798
+        ],
+        [
+          11.8597623,
+          47.1607801
+        ],
+        [
+          11.8598469,
+          47.160861
+        ],
+        [
+          11.8602619,
+          47.1610317
+        ],
+        [
+          11.8606346,
+          47.1610577
+        ],
+        [
+          11.8610202,
+          47.1608033
+        ],
+        [
+          11.8609745,
+          47.1607728
+        ],
+        [
+          11.8612873,
+          47.1605626
+        ],
+        [
+          11.8616369,
+          47.1602573
+        ],
+        [
+          11.8609788,
+          47.1598925
+        ],
+        [
+          11.8604864,
+          47.1602658
+        ],
+        [
+          11.86022,
+          47.1602888
+        ],
+        [
+          11.8597911,
+          47.1606017
+        ],
+        [
+          11.8597429,
+          47.1606798
+        ]
+      ],
+      "sector": "Mayrhofen · Ahornbahn"
+    },
+    {
+      "name": "Möslbahn valley station",
+      "kind": "Access",
+      "osm": "way/769045963",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8188804,
+        47.2059558
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8188804,47.2059558&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The station sits alongside the uphill road."
+      },
+      "sector": "Hochschwendberg",
+      "services": [
+        "Sport Fankhauser ski rental",
+        "Möslbahn ski depot"
+      ],
+      "tenantSheets": {
+        "Sport Fankhauser ski rental": "large-base-7-1",
+        "Möslbahn ski depot": "large-base-7-2"
+      }
+    },
+    {
+      "name": "Panorahma Restaurant",
+      "kind": "Dining",
+      "osm": "way/141122856",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8085441,
+        47.1710341
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8085441,47.1710341&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The restaurant roof is beside the junction of the mountain tracks."
+      },
+      "sector": "Penken"
+    },
+    {
+      "name": "Penkenjochhaus",
+      "kind": "Dining",
+      "osm": "way/141195792",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8000353,
+        47.1685414
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8000353,47.1685414&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The house stands west of the Penkentenne, beside the path junction."
+      },
+      "sector": "Penken"
+    },
+    {
+      "name": "Penkentenne",
+      "kind": "Dining",
+      "osm": "way/141195977",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8009647,
+        47.1686694
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8009647,47.1686694&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "This separate roof is east of the Penkenjochhaus."
+      },
+      "sector": "Penken"
+    },
+    {
+      "name": "Schneekarhütte",
+      "kind": "Dining",
+      "osm": "way/139080669",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7925241,
+        47.1899653
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7925241,47.1899653&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The pin falls on the main roof of the mountain hut."
+      },
+      "sector": "Horberg"
+    },
+    {
+      "name": "Unterbergalm",
+      "kind": "Dining",
+      "osm": "way/371684540",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.7968353,
+        47.1962835
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7968353,47.1962835&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The hut is beside the curve in the access track."
+      },
+      "sector": "Horberg"
+    },
+    {
+      "name": "Bergrestaurant Horberg",
+      "kind": "Dining",
+      "osm": "node/357331196",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8101456,
+        47.1826957
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8101456,47.1826957&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The dining area is in the building at the top of the Horbergbahn."
+      },
+      "sector": "Horberg"
+    },
+    {
+      "name": "Hotel Bergkristall",
+      "kind": "Lodging",
+      "osm": "way/140152798",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8176515,
+        47.2063039
+      ],
+      "precision": "building",
+      "sheet": "large-base-7-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8176515,47.2063039&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is west of the Möslbahn station. The restaurant uses the same address."
+      },
+      "sector": "Hochschwendberg",
+      "food": [
+        "Bergkristall restaurant"
+      ],
+      "tenantSheets": {
+        "Bergkristall restaurant": "large-base-7-4"
+      }
+    },
+    {
+      "name": "Yeti Bar",
+      "kind": "Dining",
+      "osm": "way/128948722",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8582272,
+        47.1909257
+      ],
+      "precision": "building",
+      "sheet": "large-pair-11-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8582272,47.1909257&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The detached building opposite the terminal matches the tourism directory waypoint."
+      },
+      "sector": "Schwendau · Horbergbahn"
+    },
+    {
+      "name": "Horbergbahn east parking",
+      "kind": "Parking",
+      "osm": "way/320793545",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8597838,
+        47.1906633
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-11-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8597838,47.1906633&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The public parking strip follows the access road east of the original station lot. The neighboring bus-only area is excluded."
+      },
+      "outline": [
+        [
+          11.8591106,
+          47.1908119
+        ],
+        [
+          11.8604735,
+          47.190674
+        ],
+        [
+          11.8604589,
+          47.1906058
+        ],
+        [
+          11.8603988,
+          47.1905522
+        ],
+        [
+          11.8600881,
+          47.1905147
+        ],
+        [
+          11.8590927,
+          47.1906251
+        ],
+        [
+          11.8591106,
+          47.1908119
+        ]
+      ],
+      "sector": "Schwendau · Horbergbahn"
+    },
+    {
+      "name": "Sozialzentrum parking garage entrance",
+      "kind": "Parking",
+      "osm": "node/10240238760",
+      "osmTimestamp": "2022-12-05T14:32:01Z",
+      "point": [
+        11.8609285,
+        47.1658084
+      ],
+      "precision": "point",
+      "sheet": "large-pair-12-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8609285,47.1658084&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The garage entrance is on the west side of the social centre, several streets north of the lift. There is no car park at Penkenbahn itself."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Mayrhofen · Penkenbahn"
+    },
+    {
+      "name": "Bründl Sports Penkenbahn valley ski rental",
+      "kind": "Services",
+      "osm": "node/4679567212",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8608905,
+        47.1632434
+      ],
+      "precision": "point",
+      "sheet": "large-pair-12-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8608905,47.1632434&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The shop at Hauptstraße 472 is on the east edge of the terminal complex. The upper shop has a different location."
+      },
+      "sector": "Mayrhofen · Penkenbahn"
+    },
+    {
+      "name": "Sport & Spa Hotel Strass",
+      "kind": "Lodging",
+      "osm": "way/117375475",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8608526,
+        47.1637642
+      ],
+      "precision": "building",
+      "sheet": "large-pair-12-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8608526,47.1637642&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel fronts the main street just northeast of Penkenbahn. The outline covers the central hotel block."
+      },
+      "sector": "Mayrhofen · Penkenbahn"
+    },
+    {
+      "name": "Bründl Sports Ahornbahn ski rental",
+      "kind": "Services",
+      "osm": "node/5416708038",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8605211,
+        47.1600998
+      ],
+      "precision": "site",
+      "sheet": "large-pair-13-2",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8605211,47.1600998&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Two points carry Ahornstraße 853. The one on the slope-side building by the station parking rows matches the valley shop description. Check the door on arrival."
+      },
+      "sector": "Mayrhofen · Ahornbahn"
+    },
+    {
+      "name": "Stoaner’s Bienenhäusl",
+      "kind": "Dining",
+      "osm": "node/8901802197",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8603009,
+        47.1598653
+      ],
+      "precision": "point",
+      "sheet": "large-pair-13-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8603009,47.1598653&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant sits at the edge of the meadow south of the day parking."
+      },
+      "sector": "Mayrhofen · Ahornbahn"
+    },
+    {
+      "name": "Hotel Gasthof Perauer",
+      "kind": "Lodging",
+      "osm": "way/129120806",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8610948,
+        47.1610233
+      ],
+      "precision": "building",
+      "sheet": "large-pair-13-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8610948,47.1610233&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Both hotel and restaurant listings point to the roof northeast of the terminal."
+      },
+      "sector": "Mayrhofen · Ahornbahn",
+      "food": [
+        "Gasthof Perauer restaurant"
+      ],
+      "tenantSheets": {
+        "Gasthof Perauer restaurant": "large-pair-13-5"
+      }
+    }
+  ]
+}

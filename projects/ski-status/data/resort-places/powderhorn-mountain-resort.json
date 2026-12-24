@@ -1,0 +1,56 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "powderhorn-mountain-resort-new31-p1": "https://www.powderhorn.com/wp-content/uploads/2026/05/PMRBaseLodgeMapV2.png",
+    "powderhorn-mountain-resort-0-p1": "https://www.powderhorn.com/wp-content/uploads/2026/07/PowderhornTrailMap_Winter21-22.pdf"
+  },
+  "sourceLabels": {
+    "powderhorn-mountain-resort-new31-p1": "Undated map · p. 1",
+    "powderhorn-mountain-resort-0-p1": "2021/22 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Umbrella Bar",
+      "kind": "Dining",
+      "osm": "way/1153344298",
+      "sheet": "powderhorn-mountain-resort-new31-p1",
+      "point": [
+        -108.1502262,
+        39.069434
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The round bar is visible beside the main building on the second aerial."
+      }
+    },
+    {
+      "name": "Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/439766756",
+      "sheet": "powderhorn-mountain-resort-0-p1",
+      "point": [
+        -108.149401,
+        39.069339
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
+    }
+  ]
+}

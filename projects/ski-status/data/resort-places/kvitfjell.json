@@ -1,0 +1,77 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kvitfjell-0-p1": "https://fnugg.no/content/uploads/sites/13/2026/11/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg"
+  },
+  "sourceLabels": {
+    "kvitfjell-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Koia",
+      "kind": "Dining",
+      "osm": "way/454319841",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.1364241,
+        61.4698302
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1364241,61.4698302&level=17"
+      }
+    },
+    {
+      "name": "Tyrihanstunet",
+      "kind": "Dining",
+      "osm": "node/649417485",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.1085189,
+        61.4526135
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1086415,61.4527386&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Tyrihanstunet includes several dining rooms. The operator’s Bjønnlia 45 address matches this roof in the cluster. Check your reservation for the individual room.",
+        "source": "https://www.tyrihanstunet.no/",
+        "previous": [
+          10.1086415,
+          61.4527386
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1085189,61.4526135&level=17"
+        }
+      }
+    },
+    {
+      "name": "Varden Restaurant",
+      "kind": "Dining",
+      "osm": "node/5660791243",
+      "sheet": "kvitfjell-0-p1",
+      "point": [
+        10.091845,
+        61.434765
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.091845,61.434765&level=17"
+      }
+    }
+  ]
+}

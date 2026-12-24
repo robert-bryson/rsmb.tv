@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.kitzsteinhorn.at/en/service/information/directions-parking"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Kaprun Center",
+      "kind": "Services",
+      "osm": "way/671794204",
+      "sheet": "lodges0",
+      "point": [
+        12.757192,
+        47.273675
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45954/70180.jpeg"
+      }
+    }
+  ]
+}

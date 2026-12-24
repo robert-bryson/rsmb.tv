@@ -1,0 +1,105 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "snowmass-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627snowmass-map-layeredfinalweb.pdf"
+  },
+  "sourceLabels": {
+    "snowmass-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Elk Camp",
+      "kind": "Dining",
+      "osm": "node/10625162546",
+      "sheet": "snowmass-0-p1",
+      "point": [
+        -106.9354054,
+        39.187476
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9380131,39.1854548,-106.9327977,39.1894972/900x900.jpg?collection=naip&item=co_m_3910649_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "High Alpine",
+      "kind": "Dining",
+      "osm": "node/10625147973",
+      "sheet": "snowmass-0-p1",
+      "point": [
+        -106.9534313,
+        39.1814601
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9560388,39.1794389,-106.9508238,39.1834813/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Sam's",
+      "kind": "Dining",
+      "osm": "node/10625153619",
+      "sheet": "snowmass-0-p1",
+      "point": [
+        -106.9730827,
+        39.1875632
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9756904,39.185542,-106.970475,39.1895844/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Two Creeks Café",
+      "kind": "Dining",
+      "osm": "node/10625169185",
+      "sheet": "snowmass-0-p1",
+      "point": [
+        -106.9205727,
+        39.2129918
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9231814,39.2109706,-106.917964,39.215013/900x900.jpg?collection=naip&item=co_m_3910649_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
+    },
+    {
+      "name": "Ullrhof",
+      "kind": "Dining",
+      "osm": "node/10625182496",
+      "sheet": "snowmass-0-p1",
+      "point": [
+        -106.9634614,
+        39.1893065
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9660692,39.1872853,-106.9608536,39.1913277/900x900.jpg?collection=naip&item=co_m_3910649_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant roof extends to this side of the terrace."
+      }
+    }
+  ]
+}

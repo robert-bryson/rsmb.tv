@@ -1,0 +1,6 @@
+area,label,osm,lon,lat,addressId,addressOffsetM,roof2023M,roof2025M,target,entranceVerified
+lutsen-mountains,B,way/143938070,-90.71355,47.6615686,4dc7254f-061f-4041-a50b-dcee8b9a19d3,1.7,2.2,2.6,building,no
+lutsen-mountains,C,way/143938073,-90.7138187,47.6618512,1cdf2ae1-ef46-4172-9ea4-5caf5303f951,2.2,1.2,1.8,building,no
+lutsen-mountains,D,way/143938071,-90.7142889,47.6617101,2e7be271-c497-4960-8b71-9f0f412376bf,1.6,1.7,4.2,building,no
+lutsen-mountains,E,way/143938109,-90.7147368,47.6619995,ef29b590-eeed-414f-9c99-4d49aede1338,2.8,2.0,3.6,building,no
+lutsen-mountains,F,way/143938108,-90.7150587,47.6623834,6065e0de-0699-4ced-9274-be991eb5e5cb,1.8,2.1,2.3,building,no

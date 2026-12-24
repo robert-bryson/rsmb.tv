@@ -1,0 +1,33 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://huerfano.us/venue/cuchara-mountain-park-day-lodge/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Cuchara Mountain Park Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/1418714553",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        -105.123735,
+        37.349778
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1262776,37.3477568,-105.1211924,37.3517992/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-09"
+      }
+    }
+  ]
+}

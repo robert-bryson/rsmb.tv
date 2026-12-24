@@ -13,6 +13,18 @@ run "page_metadata_rewrites" {
 
   assert {
     condition = alltrue(flatten([
+      for source, target in jsondecode(file("project-redirects.json")) : [
+        for suffix in ["", "/"] : anytrue([
+          for rule in slice(aws_amplify_app.rsmbtv.custom_rule, 0, 2 * length(local.project_redirects)) :
+          rule.status == "302" && rule.source == "${source}${suffix}" && rule.target == target
+        ])
+      ]
+    ]))
+    error_message = "Both short URL forms must redirect before the page rewrites."
+  }
+
+  assert {
+    condition = alltrue(flatten([
       for route in concat(
         [for route in keys(jsondecode(file("../src/content/sitePages.json"))) : route if route != "/"],
         keys(jsondecode(file("../src/content/siteAliases.json")))
@@ -26,7 +38,7 @@ run "page_metadata_rewrites" {
 
   assert {
     condition = alltrue([
-      for collection in ["blog", "trips"] : anytrue([
+      for collection in ["blog", "trips", "projects"] : anytrue([
         for rule in slice(aws_amplify_app.rsmbtv.custom_rule, 0, length(aws_amplify_app.rsmbtv.custom_rule) - 2) :
         rule.source == "/${collection}/<*>" && rule.target == rule.source && rule.status == "200"
       ])

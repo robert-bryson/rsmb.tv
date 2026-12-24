@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.mtbohemia.com/directions/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Basecamp Cafeteria Yurt",
+      "kind": "Dining",
+      "osm": "way/1022658174",
+      "sheet": "lodges0",
+      "point": [
+        -88.0209494,
+        47.3880488
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0239348,47.3860276,-88.017964,47.39007/900x900.jpg?collection=naip&item=mi_m_4708840_se_16_060_20240726&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-26"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both images show the circular roof at the east end of the yurt cluster."
+      }
+    }
+  ]
+}

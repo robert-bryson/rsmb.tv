@@ -1,0 +1,162 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mala-upa-0-p1": "https://www.skimu.cz/en/files/images/Mapa-arealu.webp"
+  },
+  "sourceLabels": {
+    "mala-upa-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Pivovar Trautenberk",
+      "kind": "Dining",
+      "osm": "node/4008111074",
+      "sheet": "mala-upa-0-p1",
+      "point": [
+        15.8218247,
+        50.7455286
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8218247,50.7455286&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The brewery listing and aerial agree on the road-facing wing."
+      }
+    },
+    {
+      "name": "SKiMU House",
+      "kind": "Dining",
+      "osm": "node/13970694182",
+      "sheet": "mala-upa-0-p1",
+      "point": [
+        15.8207865,
+        50.7466134
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8207865,50.7466134&level=17"
+      }
+    },
+    {
+      "name": "Sokolí boudy",
+      "kind": "Dining",
+      "osm": "node/13674846139",
+      "sheet": "mala-upa-0-p1",
+      "point": [
+        15.8133846,
+        50.7233013
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8133846,50.7233013&level=17"
+      }
+    },
+    {
+      "name": "U dědka a báby",
+      "kind": "Dining",
+      "osm": "node/656463067",
+      "sheet": "mala-upa-0-p1",
+      "point": [
+        15.8176037,
+        50.7278572
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8176037,50.7278572&level=17"
+      }
+    },
+    {
+      "name": "Parking P1",
+      "kind": "Parking",
+      "osm": "way/37624554",
+      "sheet": "mala-upa-0-p1",
+      "outline": [
+        [
+          15.8229403,
+          50.7463635
+        ],
+        [
+          15.8229746,
+          50.7464358
+        ],
+        [
+          15.8231638,
+          50.7464638
+        ],
+        [
+          15.8235965,
+          50.7463369
+        ],
+        [
+          15.8243537,
+          50.7460335
+        ],
+        [
+          15.8244107,
+          50.7459575
+        ],
+        [
+          15.8244305,
+          50.7458767
+        ],
+        [
+          15.824404,
+          50.7456223
+        ],
+        [
+          15.8240955,
+          50.7456946
+        ],
+        [
+          15.8239121,
+          50.7454305
+        ],
+        [
+          15.8235838,
+          50.7455747
+        ],
+        [
+          15.8235381,
+          50.7457451
+        ],
+        [
+          15.8236945,
+          50.7458815
+        ],
+        [
+          15.8230613,
+          50.7462258
+        ],
+        [
+          15.8229403,
+          50.7463635
+        ]
+      ],
+      "point": [
+        15.8239936,
+        50.7459471
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8239936,50.7459471&level=16"
+      }
+    }
+  ]
+}

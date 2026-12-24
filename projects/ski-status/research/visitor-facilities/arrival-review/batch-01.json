@@ -1,0 +1,187 @@
+[
+  {
+    "area": "silverton-mountain",
+    "name": "Silverton Mountain base parking",
+    "feature": "",
+    "origin": [
+      -107.6654981,
+      37.884882
+    ],
+    "point": [
+      -107.6654981,
+      37.884882
+    ],
+    "scope": "skier parking versus bus staging",
+    "outcome": "deferred",
+    "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
+    "evidence": "The operator gives the base coordinates at 6226 State Hwy 110. That point falls on the approach road about 58 m southwest of the pin. Guided-day instructions assign vehicles on arrival. Neither the GPS point nor the winter sign identifies a skier-only row. The snowmobile club describes a separate area beyond the ski base.",
+    "nextCheck": "Check a winter parking diagram that separates car and bus lanes, or a dated geotagged view from the skier row toward the sign.",
+    "references": [
+      {
+        "url": "https://silvertonmountain.com/town/directions/",
+        "file": "sop1.html",
+        "kind": "reference",
+        "sha256": "c4156500ce99141e983f62d1b1ed393f20f033c90a7d0477151b8ca90d62ed93",
+        "format": "html"
+      },
+      {
+        "url": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+        "file": "sopday.html",
+        "kind": "reference",
+        "sha256": "7cdc7f1aff18725c89ee549c4b71f405df4206d706f9b1b8e3c8aedbbbd169fe",
+        "format": "html"
+      },
+      {
+        "url": "https://silvertonmountain.com/experience/what-to-expect/",
+        "file": "sop0.html",
+        "kind": "reference",
+        "sha256": "bb7ce18cda4005e1cdbd731601001db6e1886ae2e5b25a2b80cecefc8a30e63a",
+        "format": "html"
+      },
+      {
+        "url": "https://www.silvertonsnowmobileclub.org/colorado-basin",
+        "file": "sclub.html",
+        "kind": "reference",
+        "sha256": "a1f45cc85f5359ac12629c568e6ab7d84038a82f38f6f0303595769792eaca58",
+        "format": "html"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=37.884882%7C-107.6654981&gsradius=350&gslimit=75",
+        "file": "commons237.json",
+        "kind": "reference",
+        "sha256": "5b9a3e49850ea05b1a20ec8bf5d745292fb9384f6f1901c18eff7d1e7bc54e1e",
+        "format": "json"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.66718263,37.88371422,-107.66445097,37.88587018/916x916.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "swide.jpg",
+        "kind": "aerial",
+        "sha256": "4b438dc57beffff47ec801a0f4ada237556db43b26c4717e0639a04a9eac4a06",
+        "format": "jpeg",
+        "captured": "2023-09-08"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "operator",
+        "label": "Published base on Highway 110",
+        "file": "sop1.html",
+        "point": [
+          -107.6660558,
+          37.884608
+        ]
+      }
+    ]
+  },
+  {
+    "area": "homewood-mountain-resort",
+    "name": "Quail Village (South Base)",
+    "feature": "node/2635421032",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "scope": "winter walk-in access",
+    "outcome": "deferred",
+    "note": "The resort directs children’s lessons to the Quail Village Children’s Center at 105 Tahoe Ski Bowl Way. Adult lessons meet at Madden Village. The public walk-in route here is unverified.",
+    "evidence": "The current winter instructions name Quail Village. The Census result for 105 follows a street range 121 m east-southeast, while the address point file lists 65 on the ski side but no 105. The Tahoe parcel at 65 includes the old lodge pad. Page 48 of the 2024 planning slides shows past winter parking, not the current gate. No precise entrance follows from those records.",
+    "nextCheck": "Use a current Quail check-in diagram or a photo locating the Children’s Center sign and the path from Tahoe Ski Bowl Way.",
+    "references": [
+      {
+        "url": "https://skihomewood.com/lessons/childrens-lessons/",
+        "file": "hkid.html",
+        "kind": "reference",
+        "sha256": "d0314903b397ce2eb540ba5627ad5afdae82046403895ff83007b28483796c8c",
+        "format": "html"
+      },
+      {
+        "url": "https://skihomewood.com/lessons/adult-lessons/",
+        "file": "hadult.html",
+        "kind": "reference",
+        "sha256": "8bcd497edd925ab8567cc8e309c9aa97a01d33f7fd48885485b6d7f5222262f6",
+        "format": "html"
+      },
+      {
+        "url": "https://skihomewood.com/lessons/",
+        "file": "hpass.html",
+        "kind": "reference",
+        "sha256": "4f52ea9eb075c9f2b49e5c20db8791b0e6a4e8bedd6960ad922db569cffc2cab",
+        "format": "html"
+      },
+      {
+        "url": "https://skihomewood.com/parking/",
+        "file": "hopark.html",
+        "kind": "reference",
+        "sha256": "6b4ed3024c87fc0b702d85fa51cb5d414117e658fe1c9ab7a6caa36ebebf04fa",
+        "format": "html"
+      },
+      {
+        "url": "https://services3.arcgis.com/KkgpUIloCxkczPwY/arcgis/rest/services/Placer_County_Address_Points/FeatureServer/0/query?where=UPPER%28FULLSTREET%29+LIKE+%27%25SKI%25BOWL%25%27+AND+STREETNUM+IN+%28%27105%27%2C%27125%27%2C%27135%27%2C%2745%27%2C%2765%27%2C%27110%27%29&outFields=STREETNUM%2CFULLSTREET%2CCITYNAME&outSR=4326&f=geojson",
+        "file": "hnum3.json",
+        "kind": "reference",
+        "sha256": "99ffdd3ce4e5a53319872db2bb63dd12e0297aa6bf70882f01f7e8e715f78962",
+        "format": "json"
+      },
+      {
+        "url": "https://maps.trpa.org/server/rest/services/Parcels/FeatureServer/0/query?geometry=-120.1615%2C39.0775%2C-120.1586%2C39.0800&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&f=geojson&outFields=APO_ADDRESS",
+        "file": "hparx.json",
+        "kind": "reference",
+        "sha256": "211a00cf78c0ced83e0c94312e9ae0459a15a7a9602b77eb73a2c8088295405a",
+        "format": "json"
+      },
+      {
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=105+Tahoe+Ski+Bowl+Way%2C+Homewood%2C+CA+96141&benchmark=Public_AR_Current&format=json",
+        "file": "haddr.json",
+        "kind": "reference",
+        "sha256": "4051b1be0221685064b44d4fab7474f836181034296857d2664637f31cbf034b",
+        "format": "json"
+      },
+      {
+        "url": "https://www.trpa.gov/wp-content/uploads/Agenda-Item-No-V.A-Homewood-Mountain-Resort-Lake-Tahoe-Project-APC-Final-12-11-2024.pdf",
+        "file": "hcrew.pdf",
+        "kind": "plan",
+        "sha256": "eada1b6fa67cd61b29be27080a74319844ff3b92a51e90acc99d3d15abb19ff5",
+        "format": "pdf"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=39.0791377%7C-120.1603592&gsradius=350&gslimit=75",
+        "file": "commons76.json",
+        "kind": "reference",
+        "sha256": "5b9a3e49850ea05b1a20ec8bf5d745292fb9384f6f1901c18eff7d1e7bc54e1e",
+        "format": "json"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.16173624,39.07765550,-120.15803316,39.08053010/916x916.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "hwide.jpg",
+        "kind": "aerial",
+        "sha256": "19afecb52b87cc01d5ac8eaf3438d6a83374d617558303fb6294f4e594176d1d",
+        "format": "jpeg",
+        "captured": "2024-08-12"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "street",
+        "label": "105 Tahoe Ski Bowl Way, interpolated",
+        "file": "haddr.json",
+        "point": [
+          -120.1590095,
+          39.0788278
+        ]
+      },
+      {
+        "kind": "address",
+        "label": "65 Tahoe Ski Bowl Way, parcel reference",
+        "file": "hnum3.json",
+        "point": [
+          -120.1601734,
+          39.0788919
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.stuben-arlberg.at/skigebiet-ski-arlberg"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Albonabahn I valley station",
+      "kind": "Access",
+      "osm": "way/1385099879",
+      "sheet": "lodges0",
+      "point": [
+        10.1599886,
+        47.1377399
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46027/69235.jpeg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+area,name,measure,source,reference,before,after
+whistler-blackcomb,Fairmont Chateau Whistler,signed margin (m),OpenStreetMap,31aabc62-505f-4732-8274-87406fcb99d5,-6.9,9.4
+park-city-mountain,Jupiter Java,signed margin (m),ms,15,-1.2,5.2
+park-city-mountain,Jupiter Java,signed margin (m),OpenStreetMap,eaf7afd7-5f0d-4e91-b96c-37fa22a6e731,3.0,9.5
+park-city-mountain,Jupiter Java,all returns,NV_USFSR4_2_D23,3 m radius,314,289
+park-city-mountain,Jupiter Java,ground returns,NV_USFSR4_2_D23,3 m radius,44,0
+park-city-mountain,Jupiter Java,building returns,NV_USFSR4_2_D23,3 m radius,179,265
+park-city-mountain,Pendry Park City,signed margin (m),ms,10,-23.7,11.8
+park-city-mountain,Pendry Park City,signed margin (m),OpenStreetMap,e7644e19-3297-42ba-8b38-281a5dfc9947,28.4,12.9
+park-city-mountain,Pendry Park City,all returns,NV_USFSR4_2_D23,3 m radius,350,322
+park-city-mountain,Pendry Park City,ground returns,NV_USFSR4_2_D23,3 m radius,73,0
+park-city-mountain,Pendry Park City,building returns,NV_USFSR4_2_D23,3 m radius,1,305
+snowbird,Cliff Lodge portico (Alta Town Shuttle),signed margin (m),OpenStreetMap,ad03c8fd-4e65-410b-b6fd-f1b6e6a2594b,-13.5,3.4
+mt-hood-skibowl,Collins Lake Resort front desk,signed margin (m),OpenStreetMap,9bf380c9-187b-40c8-81f4-b877009c2b36,-193.7,4.2
+kvitfjell,Tyrihanstunet,signed margin (m),ms,5,-9.5,2.2
+kvitfjell,Tyrihanstunet,signed margin (m),OpenStreetMap,fbe266ef-1af4-4985-a757-b59ba46ddde6,-7.4,3.9
+black-jack-cross-country-ski-club,Torresan's Cabin,roof offset (m),"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13115436.389,6297033.909,-13115207.146,6297263.151&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image","229,242",8.9,1.1
+black-jack-cross-country-ski-club,Torresan's Cabin,roof offset (m),"https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-117.8179697,49.1305019,-117.8159103,49.1318493","236,251",6.0,2.3
+cervino-ski-paradise,Giuggi's Bistrot,signed margin (m),ms,40,-3.9,4.7
+cervino-ski-paradise,Giuggi's Bistrot,signed margin (m),OpenStreetMap,e90dff5c-d60a-465b-84fa-799756590260,0.8,5.0
+norefjell-ski-resort,NorefjellHytta,signed margin (m),OpenStreetMap,241e4366-816c-4374-bb44-607905381870,-13.9,3.5

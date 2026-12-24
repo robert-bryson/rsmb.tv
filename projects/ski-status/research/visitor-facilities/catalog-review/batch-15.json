@@ -1,0 +1,688 @@
+[
+  {
+    "area": "mala-upa",
+    "feature": "node/4008111074",
+    "name": "Pivovar Trautenberk",
+    "origin": [
+      15.8218247,
+      50.7455286
+    ],
+    "point": [
+      15.8218247,
+      50.7455286
+    ],
+    "outcome": "confirmed",
+    "note": "The brewery listing and aerial agree on the road-facing wing.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "e36d4113-43c5-4e05-857e-83b38b7007b0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.7,
+        "afterM": 3.7,
+        "name": "pivovar Trautenberg"
+      }
+    ],
+    "listing": {
+      "name": "Pivovar Trautenberk - Family Room",
+      "point": [
+        15.8218199,
+        50.745604
+      ],
+      "id": "1269f997-a8a3-4944-b8b0-d9b9653009e8",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1761158.942,6576284.995,1761395.996,6576522.049&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=CzechRepublic/quadkey=120212132/part-00111-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "manning-park-xc",
+    "feature": "way/270636128",
+    "name": "Nordic Centre",
+    "origin": [
+      -120.787472,
+      49.063134
+    ],
+    "point": [
+      -120.787472,
+      49.063134
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines cover the narrow building beside the access road.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 3.8,
+        "afterM": 3.8
+      },
+      {
+        "source": "buildings",
+        "feature": "7b074986-6ec8-4c88-838b-84e0782c6627",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.3,
+        "afterM": 2.3,
+        "name": "Nordic Centre"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13446114.341,6285466.246,-13445885.413,6285695.174&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212322/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410373909",
+    "name": "Apex Day Lodge",
+    "origin": [
+      -117.21138,
+      49.4091087
+    ],
+    "point": [
+      -117.21138,
+      49.4091087
+    ],
+    "outcome": "confirmed",
+    "note": "The club places its day lodge at the back of the Apex parking area. The roof is visible through the trees.",
+    "sources": [
+      "https://nelsonnordicski.ca/trails-facilities"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -28.0,
+        "afterM": -28.0
+      },
+      {
+        "source": "buildings",
+        "feature": "8b268384-38d5-426a-8445-639687c340d6",
+        "geometry": "Microsoft ML Buildings",
+        "beforeM": -27.9,
+        "afterM": -27.9
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13048164.728,6344312.252,-13047657.546,6344819.434&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213221/part-00196-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "norefjell-ski-resort",
+    "feature": "node/5482682872",
+    "name": "NorefjellHytta",
+    "origin": [
+      9.573659,
+      60.2181432
+    ],
+    "point": [
+      9.573659,
+      60.2181432
+    ],
+    "outcome": "deferred",
+    "note": "The pin falls by the run, between two buildings. The nearby lodging and restaurant listings are ambiguous.",
+    "nextCheck": "Obtain a current dining plan or signed frontage photo from Norefjell.",
+    "sources": [
+      "https://www.norefjell.com/en/foodanddrink"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -11.7,
+        "afterM": -11.7
+      },
+      {
+        "source": "buildings",
+        "feature": "a639a6ad-054e-4cd4-a2fa-1b058feeff65",
+        "geometry": "OpenStreetMap",
+        "beforeM": -11.5,
+        "afterM": -11.5
+      }
+    ],
+    "listing": {
+      "name": "Norefjellhytta Overnatting",
+      "point": [
+        9.573437,
+        60.2183371
+      ],
+      "id": "689ea15e-efc2-49f0-af40-9620150f0fb2",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1065402.652,8448133.84,1066067.038,8448798.226&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Norway/quadkey=120021301/part-00091-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "oberstdorf-kleinwalsertal-bergbahnen",
+    "feature": "way/996142726",
+    "name": "Nordic Zentrum Oberstdorf / Allgäu",
+    "origin": [
+      10.2824797,
+      47.3843131
+    ],
+    "point": [
+      10.2824797,
+      47.3843131
+    ],
+    "outcome": "confirmed",
+    "note": "The outlined Nordic building follows the curved roof near the approach.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "aa20083c-38f8-4039-8e7f-4e62e7643a9e",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.1,
+        "afterM": 9.1,
+        "name": "Nordic Zentrum Oberstdorf / Allgäu"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1144529.634,6004920.15,1144751.174,6005141.69&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120221132/part-00139-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "paganella-ski",
+    "feature": "node/12534798838",
+    "name": "Baita Lovara",
+    "origin": [
+      10.997615,
+      46.1471827
+    ],
+    "point": [
+      10.997615,
+      46.1471827
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the hut listing agree beside the track.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 2.2,
+        "afterM": 2.2
+      },
+      {
+        "source": "buildings",
+        "feature": "34e64236-7ecc-497c-a46c-75398670f1cd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.1,
+        "afterM": 9.1
+      }
+    ],
+    "listing": {
+      "name": "Baita Lovara",
+      "point": [
+        10.9976041,
+        46.1471422
+      ],
+      "id": "88994c7a-19fd-4416-a766-fbf41a978075",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1224140.647,5803858.548,1224357.157,5804075.059&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221313/part-00174-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "paganella-ski",
+    "feature": "node/12534798829",
+    "name": "Chalet Forst",
+    "origin": [
+      10.9963239,
+      46.1501275
+    ],
+    "point": [
+      10.9963239,
+      46.1501275
+    ],
+    "outcome": "confirmed",
+    "note": "The chalet occupies the long roof parallel to the neighboring structure.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 5.9,
+        "afterM": 5.9
+      },
+      {
+        "source": "buildings",
+        "feature": "ec068984-ab7c-44ab-b521-58d06f803539",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.4,
+        "afterM": 7.4
+      }
+    ],
+    "listing": {
+      "name": "Chalet Forst",
+      "point": [
+        10.9965152,
+        46.1502008
+      ],
+      "id": "0e59185d-dc18-4c91-aeee-a4d7775367f8",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1223996.916,5804331.722,1224213.438,5804548.244&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221313/part-00174-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "paganella-ski",
+    "feature": "way/71394350",
+    "name": "Malga Zambana",
+    "origin": [
+      11.0283673,
+      46.1502717
+    ],
+    "point": [
+      11.0283673,
+      46.1502717
+    ],
+    "outcome": "confirmed",
+    "note": "The outlined restaurant is visible at the north end of the roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 5.7,
+        "afterM": 5.7
+      },
+      {
+        "source": "buildings",
+        "feature": "e572e696-e309-4524-bd81-e433a1e3acac",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.5,
+        "afterM": 5.5,
+        "name": "Malga Zambana"
+      }
+    ],
+    "listing": {
+      "name": "Malga Zambana - Paganella mt. 1740",
+      "point": [
+        11.0283154,
+        46.1500819
+      ],
+      "id": "f4818682-86a4-4fee-b324-bbe212fdb00d",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1227563.971,5804354.893,1227780.493,5804571.415&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120221313/part-00174-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "plain-valley-ski-trails",
+    "feature": "way/968504490",
+    "name": "Beaver Valley Lodge",
+    "origin": [
+      -120.6583986,
+      47.7576163
+    ],
+    "point": [
+      -120.6583986,
+      47.7576792
+    ],
+    "outcome": "corrected",
+    "note": "Both dated photos and two building outlines place the southern lodge wing just north of the driveway. This pin marks the property.",
+    "sources": [
+      "https://beavervalleylodge.com/contact-us-1"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -0.4,
+        "afterM": 3.2,
+        "ring": [
+          [
+            -120.6587353,
+            47.7580092
+          ],
+          [
+            -120.6587353,
+            47.7578938
+          ],
+          [
+            -120.6583893,
+            47.7578938
+          ],
+          [
+            -120.6583893,
+            47.7577315
+          ],
+          [
+            -120.6587353,
+            47.7577315
+          ],
+          [
+            -120.6587353,
+            47.7576197
+          ],
+          [
+            -120.6583706,
+            47.7576197
+          ],
+          [
+            -120.6583706,
+            47.7576575
+          ],
+          [
+            -120.6582633,
+            47.7576575
+          ],
+          [
+            -120.6582633,
+            47.7578144
+          ],
+          [
+            -120.6582284,
+            47.7578144
+          ],
+          [
+            -120.6582284,
+            47.7580092
+          ],
+          [
+            -120.6587353,
+            47.7580092
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "e1956ea2-19e3-4240-861d-3e9f3a5ae0c3",
+        "geometry": "OpenStreetMap",
+        "beforeM": -3.9,
+        "afterM": 3.1,
+        "ring": [
+          [
+            -120.658738,
+            47.7577621
+          ],
+          [
+            -120.6584054,
+            47.7577621
+          ],
+          [
+            -120.6584054,
+            47.757892
+          ],
+          [
+            -120.6587273,
+            47.757892
+          ],
+          [
+            -120.6587273,
+            47.758011
+          ],
+          [
+            -120.6582445,
+            47.758011
+          ],
+          [
+            -120.6582445,
+            47.7576503
+          ],
+          [
+            -120.658738,
+            47.7576539
+          ],
+          [
+            -120.658738,
+            47.7577621
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Beaver Valley Lodge",
+      "point": [
+        -120.6583518,
+        47.7579388
+      ],
+      "id": "96625f57-9bd2-44a1-bc9d-96153fa0d5f8",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6611789,47.7561028,-120.6551658,47.7601452/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6594008,47.7569426,-120.6573964,47.75829/512x512.jpg?collection=naip&item=wa_m_4712011_se_10_060_20210709&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230120/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "rauriser-hochalmbahnen",
+    "feature": "way/162091211",
+    "name": "Gasthof Maislau",
+    "origin": [
+      12.9929023,
+      47.2235345
+    ],
+    "point": [
+      12.9929023,
+      47.2235345
+    ],
+    "outcome": "confirmed",
+    "note": "The inn sits on the roadside wing in both geometry layers.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "29",
+        "geometry": "ms",
+        "beforeM": 2.7,
+        "afterM": 2.7
+      },
+      {
+        "source": "buildings",
+        "feature": "b6643eb6-eb3b-40fc-9ec5-1de9f9eb086b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.5,
+        "afterM": 2.5,
+        "name": "Gasthof Maislau"
+      }
+    ],
+    "listing": {
+      "name": "Gasthaus Maislau",
+      "point": [
+        12.9930711,
+        47.2234555
+      ],
+      "id": "35ef34be-63f2-4764-8c7e-dfa35ec3cf0f",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1446252.834,5978526.79,1446473.702,5978747.658&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230032/part-00101-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "riksgransen",
+    "feature": "node/4093500789",
+    "name": "Hotell Riksgränsen",
+    "origin": [
+      18.1249828,
+      68.426456
+    ],
+    "point": [
+      18.1249828,
+      68.426456
+    ],
+    "outcome": "confirmed",
+    "note": "The named hotel outline and image match the long wing above the forecourt.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": -31.3,
+        "afterM": -31.3
+      },
+      {
+        "source": "buildings",
+        "feature": "d200793e-7e91-42b0-bc19-b950a7ca65b8",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.1,
+        "afterM": 12.1
+      }
+    ],
+    "listing": {
+      "name": "Riksgränsen",
+      "point": [
+        18.1254244,
+        68.4264225
+      ],
+      "id": "3bc220e6-0936-4b32-a014-6c6476fa8119",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=2017459.883,10574703.629,2017867.829,10575111.575&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Sweden/quadkey=102233001/part-00135-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "rio-pusteria-bressanone",
+    "feature": "way/1282249851",
+    "name": "Plose gondola valley station",
+    "origin": [
+      11.6829609,
+      46.698143
+    ],
+    "point": [
+      11.6829609,
+      46.698143
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped upper edge of the station matches the narrow attached roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -1.8,
+        "afterM": -1.8
+      },
+      {
+        "source": "buildings",
+        "feature": "0039f275-b446-4a7d-be1e-957e1964ece0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.8,
+        "afterM": 3.8
+      }
+    ],
+    "listing": {
+      "name": "Plose",
+      "point": [
+        11.6825598,
+        46.6979566
+      ],
+      "id": "49862882-86d3-4659-9a5b-b2c9586a13a5",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1300431.904,5892832.406,1300650.613,5893051.115&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230200/part-00096-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "rio-pusteria-bressanone",
+    "feature": "way/235698980",
+    "name": "Plose P2",
+    "origin": [
+      11.683053,
+      46.69663
+    ],
+    "point": [
+      11.683053,
+      46.69663
+    ],
+    "outcome": "confirmed",
+    "note": "The outline matches the western row of parked cars.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1300380.193,5892524.87,1300722.828,5892867.505&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230200/part-00096-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "rio-pusteria-bressanone",
+    "feature": "way/991526514",
+    "name": "Plose P3",
+    "origin": [
+      11.6832818,
+      46.6966145
+    ],
+    "point": [
+      11.6832818,
+      46.6966145
+    ],
+    "outcome": "confirmed",
+    "note": "The outline follows the central parking row.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1300405.663,5892522.355,1300748.298,5892864.989&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230200/part-00096-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "rio-pusteria-bressanone",
+    "feature": "way/991526515",
+    "name": "Plose P4",
+    "origin": [
+      11.6835256,
+      46.696546
+    ],
+    "point": [
+      11.6835256,
+      46.696546
+    ],
+    "outcome": "confirmed",
+    "note": "The outline follows the outer parking row beside the field.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1300432.803,5892511.237,1300775.438,5892853.871&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230200/part-00096-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

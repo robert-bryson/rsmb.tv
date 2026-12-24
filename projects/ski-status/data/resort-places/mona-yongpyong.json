@@ -1,0 +1,51 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.yongpyong.co.kr/kor/skiNboard/useInfo/house.do",
+    "lodges1": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "lodges1": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Dragon Plaza",
+      "kind": "Lodges",
+      "osm": "way/473057964",
+      "sheet": "lodges0",
+      "point": [
+        128.679208,
+        37.644392
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50722/112386",
+        "observation": "The cloud-free mosaic matches the broad, ridged Dragon Plaza roof beside the gondola."
+      }
+    },
+    {
+      "name": "Tower Plaza",
+      "kind": "Lodges",
+      "osm": "way/473057965",
+      "sheet": "lodges1",
+      "point": [
+        128.6821472,
+        37.6451852
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50721/112387",
+        "observation": "The older clear view shows the bent Tower Plaza roof and its attached wing under the pin."
+      }
+    }
+  ]
+}

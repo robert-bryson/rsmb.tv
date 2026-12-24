@@ -1,0 +1,100 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "https://storage.tramino.net/ok-bergbahnen/1804728/pano-f-internetportale-logosiegelkreise-131026-rgb-150dpi.jpg"
+  },
+  "sourceLabels": {
+    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alpe Oberstdorf",
+      "kind": "Dining",
+      "osm": "way/116030783",
+      "sheet": "oberstdorf-kleinwalsertal-bergbahnen-0-p1",
+      "point": [
+        10.2461271,
+        47.3990314
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45887/69266.jpeg"
+      }
+    },
+    {
+      "name": "Berggasthof Seealpe",
+      "kind": "Dining",
+      "osm": "way/99203628",
+      "sheet": "oberstdorf-kleinwalsertal-bergbahnen-0-p1",
+      "point": [
+        10.3129599,
+        47.4085291
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3129599,47.4085291&level=17"
+      }
+    },
+    {
+      "name": "Berghaus Schönblick",
+      "kind": "Dining",
+      "osm": "way/98482972",
+      "sheet": "oberstdorf-kleinwalsertal-bergbahnen-0-p1",
+      "point": [
+        10.2405619,
+        47.3815928
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45897/69264.jpeg"
+      }
+    },
+    {
+      "name": "Berghaus am Söller",
+      "kind": "Dining",
+      "osm": "way/98483071",
+      "sheet": "oberstdorf-kleinwalsertal-bergbahnen-0-p1",
+      "point": [
+        10.2411339,
+        47.380761
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45897/69264.jpeg"
+      }
+    },
+    {
+      "name": "Nordic Zentrum Oberstdorf / Allgäu",
+      "kind": "Services",
+      "osm": "way/996142726",
+      "sheet": "oberstdorf-kleinwalsertal-bergbahnen-0-p1",
+      "point": [
+        10.2824797,
+        47.3843131
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2824797,47.3843131&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outlined Nordic building follows the curved roof near the approach."
+      }
+    }
+  ]
+}

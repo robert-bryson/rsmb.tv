@@ -1,0 +1,337 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.plose.org/it/come-arrivare.html",
+    "parking0": "https://www.plose.org/it/come-arrivare.html"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Plose gondola valley station",
+      "kind": "Access",
+      "osm": "way/1282249851",
+      "sheet": "lodges0",
+      "point": [
+        11.6829609,
+        46.698143
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6829609,46.698143&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped upper edge of the station matches the narrow attached roof."
+      }
+    },
+    {
+      "name": "Plose P1",
+      "kind": "Parking",
+      "osm": "way/48466459",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.6810571,
+          46.6979048
+        ],
+        [
+          11.6810176,
+          46.6980532
+        ],
+        [
+          11.6810052,
+          46.6981817
+        ],
+        [
+          11.6811168,
+          46.6982663
+        ],
+        [
+          11.6813147,
+          46.6982948
+        ],
+        [
+          11.6814687,
+          46.6984087
+        ],
+        [
+          11.6815509,
+          46.6983822
+        ],
+        [
+          11.6819801,
+          46.6982258
+        ],
+        [
+          11.6820541,
+          46.6981542
+        ],
+        [
+          11.6820314,
+          46.6980395
+        ],
+        [
+          11.6823102,
+          46.697947
+        ],
+        [
+          11.6821382,
+          46.697705
+        ],
+        [
+          11.682228,
+          46.6976761
+        ],
+        [
+          11.6825937,
+          46.6972625
+        ],
+        [
+          11.6826452,
+          46.6971092
+        ],
+        [
+          11.6821745,
+          46.6971735
+        ],
+        [
+          11.68176,
+          46.6972951
+        ],
+        [
+          11.6814959,
+          46.6973946
+        ],
+        [
+          11.6810571,
+          46.6979048
+        ]
+      ],
+      "point": [
+        11.6816795,
+        46.697759
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6816795,46.697759&level=16"
+      }
+    },
+    {
+      "name": "Plose P2",
+      "kind": "Parking",
+      "osm": "way/235698980",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.6831492,
+          46.6957867
+        ],
+        [
+          11.6829367,
+          46.6958093
+        ],
+        [
+          11.6829527,
+          46.6966058
+        ],
+        [
+          11.6828893,
+          46.6969749
+        ],
+        [
+          11.6827976,
+          46.6974734
+        ],
+        [
+          11.6828827,
+          46.6974503
+        ],
+        [
+          11.6829654,
+          46.697432
+        ],
+        [
+          11.6831,
+          46.6970229
+        ],
+        [
+          11.683161,
+          46.6966057
+        ],
+        [
+          11.6831492,
+          46.6957867
+        ]
+      ],
+      "point": [
+        11.683053,
+        46.69663
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.683053,46.69663&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline matches the western row of parked cars."
+      }
+    },
+    {
+      "name": "Plose P3",
+      "kind": "Parking",
+      "osm": "way/991526514",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.6829654,
+          46.697432
+        ],
+        [
+          11.6830265,
+          46.6974381
+        ],
+        [
+          11.6830711,
+          46.6974423
+        ],
+        [
+          11.683203,
+          46.6972651
+        ],
+        [
+          11.6833664,
+          46.6970034
+        ],
+        [
+          11.6834048,
+          46.696605
+        ],
+        [
+          11.6833958,
+          46.6958084
+        ],
+        [
+          11.6831492,
+          46.6957867
+        ],
+        [
+          11.683161,
+          46.6966057
+        ],
+        [
+          11.6831,
+          46.6970229
+        ],
+        [
+          11.6829654,
+          46.697432
+        ]
+      ],
+      "point": [
+        11.6832818,
+        46.6966145
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6832818,46.6966145&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline follows the central parking row."
+      }
+    },
+    {
+      "name": "Plose P4",
+      "kind": "Parking",
+      "osm": "way/991526515",
+      "sheet": "parking0",
+      "outline": [
+        [
+          11.683203,
+          46.6972651
+        ],
+        [
+          11.6832474,
+          46.6972766
+        ],
+        [
+          11.6832797,
+          46.6972856
+        ],
+        [
+          11.683453,
+          46.6970267
+        ],
+        [
+          11.683571,
+          46.6968593
+        ],
+        [
+          11.6836414,
+          46.6967116
+        ],
+        [
+          11.6836492,
+          46.6966041
+        ],
+        [
+          11.6836437,
+          46.696458
+        ],
+        [
+          11.6835987,
+          46.6958063
+        ],
+        [
+          11.6833958,
+          46.6958084
+        ],
+        [
+          11.6834048,
+          46.696605
+        ],
+        [
+          11.6833664,
+          46.6970034
+        ],
+        [
+          11.683203,
+          46.6972651
+        ]
+      ],
+      "point": [
+        11.6835256,
+        46.696546
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6835256,46.696546&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline follows the outer parking row beside the field."
+      }
+    }
+  ]
+}

@@ -32,6 +32,11 @@ It stores JSON responses and shares pending requests for each URL.
 Flights, Temperature Records, Tornado Tracks, and Pins use the same cache.
 The old Flights path exports the same functions for compatibility.
 
+[Camera weather](../src/features/ski-status/SkiCameraConditions.tsx) uses the same [expiry and eviction rules](../src/data/expiryCache.ts) for completed estimates.
+Each preview owns its request. Leaving the camera stops the request.
+The reader limits each response to 8,192 bytes and checks the model time.
+A rate limit pauses new requests for 15 minutes across all camera previews.
+
 ```ts
 import { fetchWithCache } from '../data/fetchCache';
 
@@ -67,6 +72,22 @@ Keep trip route loading in its existing module.
 Its reader tracking and cancellation rules differ from this cache.
 
 ## Published data contracts
+
+The ski map and the build use the same [camera sources](../shared/skiCameraSources.ts) and [image pairs](../shared/skiCameraPairs.ts).
+Keep the host check in the [browser](../src/features/ski-status/cameraPolicy.ts).
+Use [camera positions](../shared/skiCameraPosition.ts) for both map pins and [feature directory records](../shared/skiFeatureDirectory.ts).
+The [directory generator](../scripts/ski-feature-directory.ts) stores each feature name and its reference to the map data.
+The browser validates the directory when the user starts a search.
+
+Use [`shared/skiConditionsScope.ts`](../shared/skiConditionsScope.ts) to identify link-only ski reports and mapped forecast locations.
+The collector, the release verifier and the app use the same rules.
+Keep the location label stable. Version 1 readers use the label to distinguish an area estimate from a base forecast.
+
+Use [`shared/skiHostedReport.ts`](../shared/skiHostedReport.ts) to filter personal records before publication, display or a hosted coverage audit.
+Keep independent terrain and snow station records with their own sources and times.
+Use [`shared/skiReportOrigin.ts`](../shared/skiReportOrigin.ts) to identify the provider and order operating decisions.
+Use [`shared/skiInventory.ts`](../shared/skiInventory.ts) to check open lifts and trails in Report Pal inventories.
+The reader and collector apply the same count rules. An unknown item prevents an exact open count for its group.
 
 Use [`shared/temperatureSchemas.ts`](../shared/temperatureSchemas.ts) for temperature payload validation in browser and Node callers.
 It owns record, summary, station-history, and climate-trend schemas and `parseTemperaturePayload`.
@@ -205,6 +226,12 @@ The asset tests use this hash to reject stale variants after a screenshot change
 Do not copy manifest casts into consumers. See [image delivery](image-assets.md) for generation and recovery rules.
 
 ## Search fields and URLs
+
+Use [short links](../src/utils/shortLinks.ts) for project targets and shared addresses.
+Use [site metadata](../src/utils/siteMetadata.ts) for permanent article addresses.
+Routing, prefetch, and analytics must resolve a short link to the same page.
+Run the [name checks](../scripts/project-redirects.ts) before you publish a new slug.
+See [short link rules](site-metadata.md#short-link-rules).
 
 The layout supplies [`SiteSearch`](../src/components/Layout/SiteSearch.tsx) on every reading page.
 Its lazy text index searches complete articles, project content, and other site pages.

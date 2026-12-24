@@ -1,0 +1,51 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "loon-mountain-resort-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
+    "loon-mountain-resort-1-p1": "https://cdn.sanity.io/files/k8yfdmw9/loon/1f353276821e184be7550152608c8e662625cd32.pdf"
+  },
+  "sourceLabels": {
+    "loon-mountain-resort-0-p1": "Undated map · p. 1",
+    "loon-mountain-resort-1-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Octagon Lodge",
+      "kind": "Lodges",
+      "osm": "way/234433545",
+      "sheet": "loon-mountain-resort-0-p1",
+      "point": [
+        -71.629622,
+        44.056567
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6324345,44.0545458,-71.6268095,44.0585882/900x900.jpg?collection=naip&item=nh_m_4407159_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
+    },
+    {
+      "name": "Pemigewasset Base Camp",
+      "kind": "Lodges",
+      "osm": "node/2612890150",
+      "sheet": "loon-mountain-resort-1-p1",
+      "point": [
+        -71.6516853,
+        44.0476352
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6544974,44.045614,-71.6488732,44.0496564/900x900.jpg?collection=naip&item=nh_m_4407159_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
+    }
+  ]
+}

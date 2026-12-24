@@ -1,0 +1,31 @@
+{
+  "season": "2026",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "valle-nevado-0-p1": "https://www.vallenevado.com/wp-content/uploads/2026/05/3MAPA_compressed.pdf"
+  },
+  "sourceLabels": {
+    "valle-nevado-0-p1": "2026 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bajo Zero",
+      "kind": "Dining",
+      "osm": "node/1321387428",
+      "sheet": "valle-nevado-0-p1",
+      "point": [
+        -70.248937,
+        -33.3536975
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.248937,-33.3536975&level=17"
+      }
+    }
+  ]
+}

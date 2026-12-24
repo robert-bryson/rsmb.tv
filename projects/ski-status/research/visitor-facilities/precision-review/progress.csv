@@ -1,0 +1,7 @@
+stage,scope,areas,locations,aligned,corrected,site,edge,unclear,conflict,retired
+expansion,all observations,391,1592,1235,2,0,268,82,4,1
+expansion,active visitor pins,391,1476,1146,1,0,247,78,4,0
+followup,all observations,391,1592,1293,5,16,277,0,0,1
+followup,active visitor pins,391,1476,1202,4,16,254,0,0,0
+precision,all observations,391,1592,1298,9,16,268,0,0,1
+precision,active visitor pins,391,1476,1207,7,15,247,0,0,0

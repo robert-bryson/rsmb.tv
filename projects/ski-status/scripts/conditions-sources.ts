@@ -3,6 +3,7 @@ import { reportSnapshotSchema, forecastSnapshotSchema, type ResortReport } from 
 import { decodeConditionsJson, readConditionsBytes } from '../../../src/features/ski-status/conditions-response.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
 import { isoTime } from '../../../src/features/ski-status/schemas.ts';
+import { pollResult, type TerrainPolls } from './conditions-diagnostics.ts';
 import { withConditionsResponse } from './conditions-http.ts';
 
 export const pilotAreas = [
@@ -157,7 +158,9 @@ export function dolomitiTerrainReport(payload: unknown, regionId: string, url: s
     };
 }
 
-export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortReport, warn = console.warn): Promise<ResortReport> {
+export async function fetchOpenDataHubReport(
+    area: PilotArea, previous?: ResortReport, warn = console.warn, record?: (polls: TerrainPolls) => void, summaryDue = true, terrainDue = true,
+): Promise<ResortReport> {
     const url = new URL('https://tourism.api.opendatahub.com/v1/Weather/SnowReport');
     if (area.sourceId) url.search = new URLSearchParams({ lang: 'de', skiareaid: area.sourceId, pagesize: '5' }).toString();
     const details = new URL('https://tourism.api.opendatahub.com/v1/ODHActivityPoi');
@@ -166,19 +169,26 @@ export async function fetchOpenDataHubReport(area: PilotArea, previous?: ResortR
         fields: 'Id,Source,Shortname,Detail.en.Title,Mapping.dss.regionId,LastChange,IsOpen,LicenseInfo,TagIds',
     }).toString();
     const [summary, inventory] = await Promise.allSettled([
-        area.sourceId ? fetchJson(url, openDataHubHeaders).then(payload => openDataHubReport(payload, area, url.href, new Date().toISOString())) : undefined,
-        fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())),
+        area.sourceId && summaryDue ? fetchJson(url, openDataHubHeaders).then(payload => openDataHubReport(payload, area, url.href, new Date().toISOString())) : undefined,
+        terrainDue ? fetchJson(details, openDataHubHeaders).then(payload => dolomitiTerrainReport(payload, area.dssRegionId, details.href, new Date().toISOString())) : undefined,
     ]);
+    const polls: TerrainPolls = { summary: area.sourceId && summaryDue ? pollResult(summary) : undefined,
+        terrain: terrainDue ? pollResult(inventory) : { poll: 'cached' } };
+    record?.(polls);
     if (summary.status === 'fulfilled' && summary.value) {
         if (inventory.status === 'fulfilled') return { ...summary.value, terrain: inventory.value };
-        warn(`Terrain source for ${area.areaId}: ${String(inventory.reason)}`);
+        warn(`Terrain source for ${area.areaId}: ${polls.terrain.failure}`);
         return summary.value;
     }
     if (inventory.status === 'rejected') {
         if (summary.status === 'fulfilled') throw inventory.reason;
-        throw Error(`Open Data Hub reports failed: ${String(summary.reason)}; ${String(inventory.reason)}`);
+        throw Error(`Open Data Hub reports failed: ${polls.summary?.failure}; ${polls.terrain.failure}`);
     }
-    if (summary.status === 'rejected') warn(`Resort report for ${area.areaId}: ${String(summary.reason)}`);
+    if (summary.status === 'rejected') warn(`Resort report for ${area.areaId}: ${polls.summary?.failure}`);
+    if (!inventory.value) {
+        if (summary.status === 'rejected') throw summary.reason;
+        throw Error('No Open Data Hub channel selected');
+    }
     const { source, retrievedAt } = inventory.value;
     return {
         ...previous ?? { areaId: area.areaId, source, retrievedAt, status: 'unknown' },

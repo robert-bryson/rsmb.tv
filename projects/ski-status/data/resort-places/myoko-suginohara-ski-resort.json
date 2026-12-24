@@ -1,0 +1,84 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.princehotels.co.jp/ski/myoko/winter/access/",
+    "parking0": "https://www.princehotels.co.jp/ski/myoko/winter/access/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Suginohara Gondola base",
+      "kind": "Access",
+      "osm": "way/776285126",
+      "sheet": "lodges0",
+      "note": "Approximate base location. Confirm the building on the resort plan.",
+      "point": [
+        138.157068,
+        36.855753
+      ],
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.855753/138.157068/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Parking lot 1",
+      "kind": "Parking",
+      "osm": "way/1089696671",
+      "sheet": "parking0",
+      "outline": [
+        [
+          138.1564295,
+          36.8562392
+        ],
+        [
+          138.1574346,
+          36.8575347
+        ],
+        [
+          138.1574033,
+          36.8585203
+        ],
+        [
+          138.1572234,
+          36.8587237
+        ],
+        [
+          138.1568753,
+          36.8587456
+        ],
+        [
+          138.1566759,
+          36.8586611
+        ],
+        [
+          138.1552211,
+          36.8568338
+        ],
+        [
+          138.1564295,
+          36.8562392
+        ]
+      ],
+      "point": [
+        138.1565736,
+        36.8574924
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#15/36.8574924/138.1565736/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

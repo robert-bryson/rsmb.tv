@@ -1,0 +1,116 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lech-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+  },
+  "sourceLabels": {
+    "lech-am-arlberg-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Auenfelder Hütte",
+      "kind": "Dining",
+      "osm": "way/457278140",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.1246812,
+        47.2483797
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45968/69222.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut outline and nearby listing match the larger roof by the track."
+      }
+    },
+    {
+      "name": "Balmalp",
+      "kind": "Dining",
+      "osm": "way/127947241",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.1079062,
+        47.2106844
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45988/69216.jpeg"
+      }
+    },
+    {
+      "name": "Der Wolf",
+      "kind": "Dining",
+      "osm": "node/4692350051",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.1227146,
+        47.2195637
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45984/69221.jpeg"
+      }
+    },
+    {
+      "name": "Kriegeralpe",
+      "kind": "Dining",
+      "osm": "way/127993012",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.1153866,
+        47.2186913
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45984/69218.jpeg"
+      }
+    },
+    {
+      "name": "Rud-Alpe",
+      "kind": "Dining",
+      "osm": "node/1780450500",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.134508,
+        47.2108892
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45988/69225.jpeg"
+      }
+    },
+    {
+      "name": "sport.park.lech",
+      "kind": "Services",
+      "osm": "way/121005999",
+      "sheet": "lech-am-arlberg-0-p2",
+      "point": [
+        10.1490169,
+        47.2139423
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45987/69231.jpeg"
+      }
+    }
+  ]
+}

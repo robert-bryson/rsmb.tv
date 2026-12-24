@@ -1,0 +1,22 @@
+group,area,acres,terrain,provider,captured,beforeRoofM,afterRoofM,movedM,parkingSites,pins,linkedToExisting,newPins,buildings,points,sites,lots,tenants,mapLabels,currentLabels,directoryLabels,nextCheck
+1,pebble-creek-ski-area,1100,network,USDA NAIP,2025-07-28,3.2,3.2,0.0,1,2,1,1,0,0,2,0,1,1,0,2,Check winter parking limits and which annex houses rentals.
+1,sunlight-mountain-resort,730,network,USDA NAIP,2023-09-24,5.09,5.09,0.0,1,2,1,1,0,0,2,0,3,4,0,1,Check the open parking rows and food service on a new base plan.
+1,baldy-mountain-resort,600,network,Esri World Imagery,,,,,0,1,1,0,0,0,1,0,1,2,0,0,Resolve the separate rental building and parking terraces on Mount Baldy Road.
+1,antelope-butte,500,network,USDA NAIP,2024-08-17,13.58,0.74,12.9,1,2,1,1,1,0,1,0,2,3,0,1,Check the seasonal parking edges and separate yurt before drawing a boundary.
+1,asessippi-ski-area-resort,200,network,Esri World Imagery,,,,,0,1,1,0,0,0,1,0,7,1,0,7,Confirm the parking perimeter and any changes to the floor directory.
+1,whitepia-takasu,146,network,GSI Japan,,,,,0,1,1,0,0,0,1,0,5,5,0,1,Confirm the outdoor lift window and rental wing before placing separate pins.
+1,hakuba-sanosaka,98.84215258686615,network,GSI Japan,,,,,0,1,1,0,0,0,1,0,4,2,0,3,Separate lots 1 and 2 east of the railway from uphill lots 3 and 4.
+1,cupid-valley,77,network,GSI Japan,,,,,0,1,1,0,0,0,1,0,5,1,0,5,Reconcile all six numbered lots with a dated winter plan before drawing them.
+1,hidden-valley-ski-resort,65,network,USDA NAIP,2024-07-02,51.18,2.72,51.2,0,4,1,3,3,0,0,1,3,7,0,0,"Check the current lesson meeting place, seasonal tent and tubing-side parking edge."
+1,powder-ridge,60,network,USDA NAIP,2025-09-26,3.9,3.9,0.0,1,2,1,1,0,0,2,0,1,1,0,2,Check lot divisions and seasonal overflow on a dated parking plan.
+2,snowstar,28,base,USDA NAIP,2025-09-16,1.12,1.12,0.0,1,2,1,1,0,0,2,0,1,2,0,1,"Verify the other dining venues, welcome center and limits of overflow parking."
+2,nutt-hill,3,network,USDA NAIP,2024-09-12,0.5,0.5,0.0,0,1,1,0,0,0,1,0,1,0,0,2,Check the chalet renovation and visitor parking against new imagery.
+2,dryden-ski-club-nordic,,base,Esri World Imagery,,,,,0,1,1,0,1,0,0,0,0,1,0,0,Verify the main lot edges and North Road trailhead on a winter aerial.
+2,haymaker-nordic-center,,base,USDA NAIP,2023-09-26,15.77,15.77,0.0,0,2,1,1,1,0,0,1,2,0,0,4,Check the winter desk entrance and posted parking restrictions. No off-site shuttle use inferred.
+2,kenora-nordic-biathlon-club,,base,Esri World Imagery,,,,,0,1,1,0,0,0,1,0,2,1,0,2,Resolve the two neighboring roofs and perimeter of chalet parking with the club.
+2,mike-wiegele-heli,,base,Esri World Imagery,,,,,0,1,0,1,0,1,0,0,0,0,0,1,Confirm the separate winter reception building with a numbered village plan.
+2,scotts-cobble-nordic-center,,base,USDA NAIP,2024-07-28,1.5,1.5,0.0,1,2,1,1,0,0,2,0,1,0,0,3,Resolve the 141 and 144 Country Club Lane addresses and check everyday winter lot access outside races.
+2,silverton-mountain,,network,USDA NAIP,2023-09-08,,,,1,1,0,1,0,0,1,0,0,0,0,1,Obtain a dated winter base photo or operator point identifying the check-in tent and plowed visitor lot.
+2,snowriver-mountain-resort-black-river-basin,,network,USDA NAIP,2024-09-04,2.06,2.06,0.0,1,2,1,1,0,0,2,0,4,0,0,6,Check winter parking edges and shuttle stop separately from Sugar Maple Chalet.
+2,steamboat-ski-touring-center,,base,USDA NAIP,2023-09-26,1.0,1.0,0.0,0,1,1,0,0,0,1,0,2,0,0,3,Verify the exact winter entrance and guest parking rows beside the roundabout.
+3,turpin-meadow-ranch,,network,USDA NAIP,2024-08-01,1.42,1.42,0.0,0,1,1,0,0,0,1,0,1,1,0,1,Confirm the winter rental counter and day visitor lot. Keep the conflicting restaurant node excluded.

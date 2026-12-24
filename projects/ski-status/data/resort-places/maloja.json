@@ -1,0 +1,117 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "parking1": "https://www.bregaglia.ch/de/sci-alpino",
+    "parking0": "https://www.bregaglia.ch/de/sci-alpino"
+  },
+  "sourceLabels": {
+    "parking1": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Giacometti Sport parking",
+      "kind": "Parking",
+      "osm": "way/208448678",
+      "sheet": "parking1",
+      "outline": [
+        [
+          9.695587,
+          46.4005756
+        ],
+        [
+          9.6959043,
+          46.4006459
+        ],
+        [
+          9.69598,
+          46.4006431
+        ],
+        [
+          9.6960449,
+          46.4006334
+        ],
+        [
+          9.696065,
+          46.4006216
+        ],
+        [
+          9.6961783,
+          46.4004909
+        ],
+        [
+          9.6964771,
+          46.4001192
+        ],
+        [
+          9.6962846,
+          46.4000347
+        ],
+        [
+          9.6961182,
+          46.4002705
+        ],
+        [
+          9.6958459,
+          46.4001836
+        ],
+        [
+          9.695587,
+          46.4005756
+        ]
+      ],
+      "point": [
+        9.6960209,
+        46.4003403
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69066/46419.jpeg"
+      }
+    },
+    {
+      "name": "Maloja Kulm car park",
+      "kind": "Parking",
+      "osm": "way/967575740",
+      "sheet": "parking0",
+      "outline": [
+        [
+          9.6954577,
+          46.3978007
+        ],
+        [
+          9.6954647,
+          46.3976922
+        ],
+        [
+          9.6951495,
+          46.3976826
+        ],
+        [
+          9.6951426,
+          46.3977911
+        ],
+        [
+          9.6954577,
+          46.3978007
+        ]
+      ],
+      "point": [
+        9.6953036,
+        46.3977417
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69065/46421.jpeg"
+      }
+    }
+  ]
+}

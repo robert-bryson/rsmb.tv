@@ -1,0 +1,207 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "pyha-ski-resort-1-p2": "https://www.pyha.fi/sites/pyha/files/inline-files/PLM_talven_tasku_2027_FI_v11_NETTI_hires.pdf#page=2",
+    "pyha-ski-resort-1-p1": "https://www.pyha.fi/sites/pyha/files/inline-files/PLM_talven_tasku_2027_FI_v11_NETTI_hires.pdf#page=1"
+  },
+  "sourceLabels": {
+    "pyha-ski-resort-1-p2": "2026/27 map · p. 2",
+    "pyha-ski-resort-1-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Hanki Baari",
+      "kind": "Dining",
+      "osm": "node/1260154507",
+      "sheet": "pyha-ski-resort-1-p2",
+      "point": [
+        27.2243499,
+        67.0361482
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2243499,67.0361482&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The small bar roof matches the Finnish map and the named listing."
+      }
+    },
+    {
+      "name": "Huttu Pub",
+      "kind": "Dining",
+      "osm": "node/2121109637",
+      "sheet": "pyha-ski-resort-1-p2",
+      "point": [
+        27.2424329,
+        67.0188245
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2424329,67.0188245&level=16"
+      }
+    },
+    {
+      "name": "Huttuhippu",
+      "kind": "Dining",
+      "osm": "node/1260240250",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2427576,
+        67.0188848
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2427576,67.0188848&level=16"
+      }
+    },
+    {
+      "name": "Sport Bar Pyhä",
+      "kind": "Dining",
+      "osm": "node/9608332865",
+      "sheet": "pyha-ski-resort-1-p2",
+      "point": [
+        27.2506168,
+        67.0185744
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2506168,67.0185744&level=16"
+      }
+    },
+    {
+      "name": "Tsokka",
+      "kind": "Dining",
+      "osm": "way/323824044",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2244268,
+        67.0238846
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2244268,67.0238846&level=16"
+      }
+    },
+    {
+      "name": "Hotelli Pyhätunturi",
+      "kind": "Lodging",
+      "osm": "way/177207802",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2426034,
+        67.0218591
+      ],
+      "precision": "building",
+      "food": [
+        "CAMP Kitchen & Bar"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2426034,67.0218591&level=16"
+      }
+    },
+    {
+      "name": "Kurula's Resort",
+      "kind": "Lodging",
+      "osm": "way/1319050331",
+      "sheet": "pyha-ski-resort-1-p2",
+      "point": [
+        27.2372214,
+        67.038408
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "NLS Finland",
+        "url": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3031782.408,10166758.622,3032284.826,10167261.04",
+        "observation": "The Finnish orthophoto shows the long lakeside hotel roof where the other image showed forest."
+      }
+    },
+    {
+      "name": "Bliss Adventure Rental",
+      "kind": "Services",
+      "osm": "node/13508593575",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2511147,
+        67.018576
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2511147,67.018576&level=16"
+      }
+    },
+    {
+      "name": "Kultakero vuokraamo",
+      "kind": "Services",
+      "osm": "node/10942842259",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2420466,
+        67.0219587
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2420466,67.0219587&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Finnish map and the rental building outline agree at the road end of the roof."
+      }
+    },
+    {
+      "name": "Luontokeskus Naava",
+      "kind": "Services",
+      "osm": "way/257622050",
+      "sheet": "pyha-ski-resort-1-p2",
+      "point": [
+        27.2521032,
+        67.0195192
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2521032,67.0195192&level=16"
+      }
+    },
+    {
+      "name": "Pyhä Safaris",
+      "kind": "Services",
+      "osm": "node/5222160792",
+      "sheet": "pyha-ski-resort-1-p1",
+      "point": [
+        27.2540872,
+        67.0187251
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2540872,67.0187251&level=16"
+      }
+    }
+  ]
+}

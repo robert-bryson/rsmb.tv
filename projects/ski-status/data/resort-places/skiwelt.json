@@ -1,0 +1,1347 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html",
+    "large-1": "https://www.skiwelt.at/en/ellmau/info/car-park-ellmau-hartkaiserbahn.html",
+    "large-2": "https://www.skiwelt.at/en/arrival-by-car.html",
+    "large-3": "https://www.skiwelt.at/en/sporthaus-edinger.html",
+    "large-4": "https://www.skiwelt.at/de/sport-fuchs.html",
+    "large-5": "https://www.skiwelt.at/de/info/gipfelalm-Hohe-Salve.html",
+    "large-6": "https://www.skiwelt.at/de/soell/info/gruendlalm.html",
+    "large-7": "https://www.skiwelt.at/en/hopfgarten/info/car-park-p1-bergbahnen-hopfgarten-salvena.html",
+    "large-base-3-1": "https://kitzskiwelttour.skiwelt.at/en/hopfgarten/info/ticketoffice-hopfgarten.html",
+    "large-base-3-2": "https://www.skiwelt.at/en/hopfgarten/info/intersport-oberhauser-rental-at-the-valley-station-1.html",
+    "large-base-3-3": "https://www.skiwelt.at/en/ski-rental-kurz.html",
+    "large-base-3-4": "https://www.skiwelt.at/de/unterkuenfte/details/hotel-das-hohe-salve-sportresort.html",
+    "large-base-3-5": "https://www.skiwelt.at/en/hopfgarten/info/after-sports-cafe-bar-rundell.html",
+    "large-base-3-6": "https://www.skiwelt.at/en/hopfgarten/info/car-park-p1-bergbahnen-hopfgarten-salvena.html",
+    "large-base-4-1": "https://www.skiwelt.at/en/info/salvistastadl-itter/",
+    "large-base-4-2": "https://www.skiwelt.at/en/itter/info/ski-rent-itter-sport-fuchs.html",
+    "large-base-4-3": "https://www.skiwelt.at/en/itter/info/parking-place-at-the-gondelstation-salvistabahn-itter.html",
+    "large-pair-5-1": "https://www.skiwelt.at/de/ellmau/info/kassa-ellmau.html",
+    "large-pair-5-2": "https://www.wilderkaiser.info/de/ellmau/info/intersport-winkler-talstation-hartkaiserbahn.html",
+    "large-pair-5-3": "https://www.wilderkaiser.info/de/ellmau/info/skidepot-talstation-hartkaiserbahn-ellmau.html",
+    "large-pair-5-4": "https://www.skiwelt.at/en/ellmau/info/hartkaiserbahn-car-park-ellmau.html",
+    "large-pair-5-5": "https://www.wilderkaiser.info/en/ellmau/info/tbg-by-da-vinci-family.html",
+    "large-pair-5-6": "https://www.wilderkaiser.info/de/ellmau/info/ellmauer-hex-apres-ski-stadl.html",
+    "large-pair-6-1": "https://kitzskiwelttour.skiwelt.at/en/westendorf/info/ticketoffice-westendorf.html",
+    "large-pair-6-2": "https://www.skiwelt.at/de/kontakt-bergbahnen-westendorf.html",
+    "large-pair-6-3": "https://www.kitzbueheler-alpen.com/de/bri/infra/a-z/rent-sport-steinbach.html",
+    "large-pair-6-4": "https://www.kitzbueheler-alpen.com/de/bri/infra/a-z/renthier-sportshop.html",
+    "large-pair-7-1": "https://kitzskiwelttour.skiwelt.at/en/scheffau/info/ticketoffice-scheffau.html",
+    "large-pair-7-2": "https://www.wilderkaiser.info/de/scheffau/info/sporthaus-edinger-talstation-bergbahn-scheffau.html",
+    "large-pair-7-3": "https://www.wilderkaiser.info/de/scheffau/info/der-kaiser-bar.html",
+    "large-pair-7-4": "https://www.skiwelt.at/de/scheffau/info/parkplatz-bergbahn-scheffau-mit-elektro-tankstelle.html",
+    "large-pair-7-5": "https://www.wilderkaiser.info/de/scheffau/info/waldhof-alm.html"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-base-3-1": "Visitor guide",
+    "large-base-3-2": "Visitor guide",
+    "large-base-3-3": "Visitor guide",
+    "large-base-3-4": "Visitor guide",
+    "large-base-3-5": "Visitor guide",
+    "large-base-3-6": "Visitor guide",
+    "large-base-4-1": "Visitor guide",
+    "large-base-4-2": "Visitor guide",
+    "large-base-4-3": "Visitor guide",
+    "large-pair-5-1": "Visitor guide",
+    "large-pair-5-2": "Visitor guide",
+    "large-pair-5-3": "Visitor guide",
+    "large-pair-5-4": "Visitor guide",
+    "large-pair-5-5": "Visitor guide",
+    "large-pair-5-6": "Visitor guide",
+    "large-pair-6-1": "Visitor guide",
+    "large-pair-6-2": "Visitor guide",
+    "large-pair-6-3": "Visitor guide",
+    "large-pair-6-4": "Visitor guide",
+    "large-pair-7-1": "Visitor guide",
+    "large-pair-7-2": "Visitor guide",
+    "large-pair-7-3": "Visitor guide",
+    "large-pair-7-4": "Visitor guide",
+    "large-pair-7-5": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Salvenbahn I valley station",
+      "kind": "Access",
+      "osm": "way/221480890",
+      "sheet": "lodges0",
+      "point": [
+        12.162135,
+        47.446663
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45862/69964.jpeg"
+      },
+      "sector": "Hopfgarten",
+      "services": [
+        "Salvenbahn ticket office",
+        "Salvenbahn ticket machines",
+        "Intersport Oberhauser ski rental",
+        "Intersport Oberhauser ski depot",
+        "Kurz ski rental"
+      ],
+      "tenantSheets": {
+        "Salvenbahn ticket office": "large-base-3-1",
+        "Salvenbahn ticket machines": "large-base-3-1",
+        "Intersport Oberhauser ski rental": "large-base-3-2",
+        "Intersport Oberhauser ski depot": "large-base-3-2",
+        "Kurz ski rental": "large-base-3-3"
+      }
+    },
+    {
+      "name": "Hartkaiserbahn valley station",
+      "kind": "Access",
+      "osm": "way/361330920",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2930948,
+        47.5078611
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2930948,47.5078611&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The large angular roof adjoins the parking rows."
+      },
+      "sector": "Ellmau",
+      "services": [
+        "Hartkaiserbahn ticket office",
+        "Intersport Winkler Hartkaiserbahn",
+        "Hartkaiserbahn ski depot"
+      ],
+      "tenantSheets": {
+        "Hartkaiserbahn ticket office": "large-pair-5-1",
+        "Intersport Winkler Hartkaiserbahn": "large-pair-5-2",
+        "Hartkaiserbahn ski depot": "large-pair-5-3"
+      }
+    },
+    {
+      "name": "Hartkaiserbahn P3",
+      "kind": "Parking",
+      "osm": "way/147390604",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2935104,
+        47.5082637
+      ],
+      "precision": "lot",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2935104,47.5082637&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "P3 is the surface section beside the station. The operator waypoint is in this part of the car park."
+      },
+      "outline": [
+        [
+          12.292666,
+          47.5078841
+        ],
+        [
+          12.2932606,
+          47.5083018
+        ],
+        [
+          12.2935284,
+          47.5077952
+        ],
+        [
+          12.2936942,
+          47.507482
+        ],
+        [
+          12.2939164,
+          47.5075354
+        ],
+        [
+          12.293875,
+          47.5075935
+        ],
+        [
+          12.294037,
+          47.5076406
+        ],
+        [
+          12.2943173,
+          47.5076921
+        ],
+        [
+          12.2943002,
+          47.5078104
+        ],
+        [
+          12.2942662,
+          47.5079507
+        ],
+        [
+          12.2941157,
+          47.5080408
+        ],
+        [
+          12.293833,
+          47.5081836
+        ],
+        [
+          12.2936633,
+          47.5083297
+        ],
+        [
+          12.2935116,
+          47.5085588
+        ],
+        [
+          12.293361,
+          47.5090454
+        ],
+        [
+          12.293244,
+          47.5090378
+        ],
+        [
+          12.2928541,
+          47.5090099
+        ],
+        [
+          12.2928128,
+          47.5085904
+        ],
+        [
+          12.2927366,
+          47.5081288
+        ],
+        [
+          12.2927141,
+          47.5080354
+        ],
+        [
+          12.292666,
+          47.5078841
+        ]
+      ],
+      "sector": "Ellmau"
+    },
+    {
+      "name": "Hexenwasser gondola",
+      "kind": "Access",
+      "osm": "node/9937613388",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1983076,
+        47.4962888
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1983076,47.4962888&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The pin marks the lower terminal with the planted roof."
+      },
+      "sector": "Söll"
+    },
+    {
+      "name": "Hexenwasser P1",
+      "kind": "Parking",
+      "osm": "way/26221469",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1996705,
+        47.4979055
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1996705,47.4979055&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The pin falls on the parking rows northeast of the station. The mapped edge also includes a verge."
+      },
+      "outline": [
+        [
+          12.1985609,
+          47.498799
+        ],
+        [
+          12.1985196,
+          47.4989288
+        ],
+        [
+          12.1986018,
+          47.4989408
+        ],
+        [
+          12.1986917,
+          47.4989097
+        ],
+        [
+          12.1989917,
+          47.4988851
+        ],
+        [
+          12.1992537,
+          47.4985275
+        ],
+        [
+          12.1993194,
+          47.4984961
+        ],
+        [
+          12.2009098,
+          47.498843
+        ],
+        [
+          12.2009027,
+          47.4986831
+        ],
+        [
+          12.2008373,
+          47.4983661
+        ],
+        [
+          12.2007278,
+          47.4981058
+        ],
+        [
+          12.2006282,
+          47.4980015
+        ],
+        [
+          12.20059,
+          47.4979219
+        ],
+        [
+          12.200573,
+          47.4978597
+        ],
+        [
+          12.2005547,
+          47.4977986
+        ],
+        [
+          12.2005221,
+          47.4977042
+        ],
+        [
+          12.2004838,
+          47.4976194
+        ],
+        [
+          12.2002581,
+          47.4974
+        ],
+        [
+          12.1997518,
+          47.4972519
+        ],
+        [
+          12.1996,
+          47.4971528
+        ],
+        [
+          12.1995073,
+          47.4971245
+        ],
+        [
+          12.1993138,
+          47.4969728
+        ],
+        [
+          12.1991912,
+          47.4969258
+        ],
+        [
+          12.1991818,
+          47.4968815
+        ],
+        [
+          12.1990502,
+          47.4968703
+        ],
+        [
+          12.1989788,
+          47.4969236
+        ],
+        [
+          12.198882,
+          47.4972238
+        ],
+        [
+          12.1988304,
+          47.4974463
+        ],
+        [
+          12.1988023,
+          47.4977527
+        ],
+        [
+          12.1986431,
+          47.498272
+        ],
+        [
+          12.1984139,
+          47.4987647
+        ],
+        [
+          12.1985609,
+          47.498799
+        ]
+      ],
+      "sector": "Söll"
+    },
+    {
+      "name": "Sporthaus Edinger ski rental",
+      "kind": "Services",
+      "osm": "node/3658217871",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.198267,
+        47.4967966
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.198267,47.4967966&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The shop is in the building directly north of the valley station."
+      },
+      "sector": "Söll"
+    },
+    {
+      "name": "Alpenrosenbahn valley station",
+      "kind": "Access",
+      "osm": "node/27117555",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.2140594,
+        47.4274775
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2140594,47.4274775&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The lower terminal sits at the uphill edge of the parking area."
+      },
+      "sector": "Westendorf",
+      "services": [
+        "Westendorf ticket office",
+        "Alpenrosenbahn ticket machine",
+        "Rent & Sport Steinbach ski rental",
+        "RENThier Sportshop ski rental",
+        "RENThier ski and boot depot"
+      ],
+      "tenantSheets": {
+        "Westendorf ticket office": "large-pair-6-1",
+        "Alpenrosenbahn ticket machine": "large-pair-6-2",
+        "Rent & Sport Steinbach ski rental": "large-pair-6-3",
+        "RENThier Sportshop ski rental": "large-pair-6-4",
+        "RENThier ski and boot depot": "large-pair-6-4"
+      }
+    },
+    {
+      "name": "Alpenrosenbahn day parking",
+      "kind": "Parking",
+      "osm": "way/68926348",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.2144431,
+        47.428098
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2144431,47.428098&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The outline covers the day lot north of the station."
+      },
+      "outline": [
+        [
+          12.213716,
+          47.4278795
+        ],
+        [
+          12.2141658,
+          47.4277263
+        ],
+        [
+          12.2145553,
+          47.4275936
+        ],
+        [
+          12.2146122,
+          47.4277347
+        ],
+        [
+          12.2147682,
+          47.4279022
+        ],
+        [
+          12.2148649,
+          47.4278552
+        ],
+        [
+          12.2151286,
+          47.428159
+        ],
+        [
+          12.2140284,
+          47.4286023
+        ],
+        [
+          12.2140057,
+          47.4285497
+        ],
+        [
+          12.2139482,
+          47.4284167
+        ],
+        [
+          12.2138907,
+          47.4282836
+        ],
+        [
+          12.2138332,
+          47.4281506
+        ],
+        [
+          12.2137757,
+          47.4280175
+        ],
+        [
+          12.213716,
+          47.4278795
+        ]
+      ],
+      "sector": "Westendorf"
+    },
+    {
+      "name": "Brandstadlbahn valley station",
+      "kind": "Access",
+      "osm": "node/1585509153",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2489512,
+        47.5200198
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2489512,47.5200198&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The station point is at the west end of the lower terminal."
+      },
+      "sector": "Scheffau",
+      "services": [
+        "Scheffau ticket office",
+        "Sporthaus Edinger Scheffau ski rental",
+        "Edinger Scheffau ski service"
+      ],
+      "tenantSheets": {
+        "Scheffau ticket office": "large-pair-7-1",
+        "Sporthaus Edinger Scheffau ski rental": "large-pair-7-2",
+        "Edinger Scheffau ski service": "large-pair-7-2",
+        "Der Kaiser bar": "large-pair-7-3"
+      },
+      "food": [
+        "Der Kaiser bar"
+      ]
+    },
+    {
+      "name": "Brandstadlbahn P1",
+      "kind": "Parking",
+      "osm": "way/395178788",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2484637,
+        47.5198879
+      ],
+      "precision": "lot",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2484637,47.5198879&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The parking rows run along the road beside the gondola."
+      },
+      "outline": [
+        [
+          12.2503281,
+          47.5197563
+        ],
+        [
+          12.250264,
+          47.5198087
+        ],
+        [
+          12.2502579,
+          47.5201158
+        ],
+        [
+          12.2502026,
+          47.5201365
+        ],
+        [
+          12.2500704,
+          47.520149
+        ],
+        [
+          12.2500059,
+          47.520178
+        ],
+        [
+          12.2499936,
+          47.5202943
+        ],
+        [
+          12.2504853,
+          47.5203627
+        ],
+        [
+          12.2506358,
+          47.5204146
+        ],
+        [
+          12.2508048,
+          47.5204395
+        ],
+        [
+          12.2508786,
+          47.5204188
+        ],
+        [
+          12.2509401,
+          47.5203752
+        ],
+        [
+          12.2509831,
+          47.5203171
+        ],
+        [
+          12.2510751,
+          47.5203306
+        ],
+        [
+          12.2511828,
+          47.5203848
+        ],
+        [
+          12.2511768,
+          47.5203924
+        ],
+        [
+          12.2514001,
+          47.5204983
+        ],
+        [
+          12.2514537,
+          47.5204493
+        ],
+        [
+          12.251468,
+          47.5204562
+        ],
+        [
+          12.2515279,
+          47.5204023
+        ],
+        [
+          12.2515153,
+          47.5203963
+        ],
+        [
+          12.2515637,
+          47.5203458
+        ],
+        [
+          12.251997,
+          47.5204624
+        ],
+        [
+          12.2519797,
+          47.5205208
+        ],
+        [
+          12.2515802,
+          47.5205317
+        ],
+        [
+          12.2512511,
+          47.520551
+        ],
+        [
+          12.2510104,
+          47.5206166
+        ],
+        [
+          12.2506264,
+          47.5206256
+        ],
+        [
+          12.2506016,
+          47.5206081
+        ],
+        [
+          12.2504533,
+          47.5206192
+        ],
+        [
+          12.2503693,
+          47.5206185
+        ],
+        [
+          12.2496006,
+          47.5206483
+        ],
+        [
+          12.2492521,
+          47.5206363
+        ],
+        [
+          12.2489431,
+          47.520608
+        ],
+        [
+          12.2486274,
+          47.5205437
+        ],
+        [
+          12.2480809,
+          47.5203789
+        ],
+        [
+          12.2477317,
+          47.5202891
+        ],
+        [
+          12.2469468,
+          47.5200403
+        ],
+        [
+          12.2467914,
+          47.5199754
+        ],
+        [
+          12.2466818,
+          47.5199297
+        ],
+        [
+          12.2465856,
+          47.5196902
+        ],
+        [
+          12.2464393,
+          47.5194845
+        ],
+        [
+          12.2463264,
+          47.5194638
+        ],
+        [
+          12.246175,
+          47.5194588
+        ],
+        [
+          12.2460485,
+          47.5195027
+        ],
+        [
+          12.2459062,
+          47.5193786
+        ],
+        [
+          12.2460691,
+          47.5192749
+        ],
+        [
+          12.2462319,
+          47.5192064
+        ],
+        [
+          12.2464624,
+          47.5191524
+        ],
+        [
+          12.2467144,
+          47.5191275
+        ],
+        [
+          12.2469619,
+          47.5191447
+        ],
+        [
+          12.2471692,
+          47.5192437
+        ],
+        [
+          12.2474211,
+          47.5193164
+        ],
+        [
+          12.2477622,
+          47.5194015
+        ],
+        [
+          12.2480787,
+          47.5194554
+        ],
+        [
+          12.2482985,
+          47.5194866
+        ],
+        [
+          12.2484898,
+          47.5195106
+        ],
+        [
+          12.2489484,
+          47.5196069
+        ],
+        [
+          12.2490461,
+          47.5195734
+        ],
+        [
+          12.2491358,
+          47.5195779
+        ],
+        [
+          12.2492464,
+          47.5195467
+        ],
+        [
+          12.2493822,
+          47.5195279
+        ],
+        [
+          12.2494554,
+          47.5195177
+        ],
+        [
+          12.2496828,
+          47.5195239
+        ],
+        [
+          12.249901,
+          47.5195301
+        ],
+        [
+          12.2500423,
+          47.5195716
+        ],
+        [
+          12.2501683,
+          47.5195924
+        ],
+        [
+          12.2502605,
+          47.5196194
+        ],
+        [
+          12.2503158,
+          47.5196692
+        ],
+        [
+          12.2503281,
+          47.5197563
+        ]
+      ],
+      "sector": "Scheffau"
+    },
+    {
+      "name": "Hochbrixen gondola",
+      "kind": "Access",
+      "osm": "way/148676838",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2433324,
+        47.4495086
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2433324,47.4495086&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "Sport Fuchs lists the gondola building as its winter rental location."
+      },
+      "sector": "Brixen im Thale",
+      "services": [
+        "Sport Fuchs ski rental"
+      ],
+      "tenantSheets": {
+        "Sport Fuchs ski rental": "large-4"
+      }
+    },
+    {
+      "name": "SkiWeltbahn valley station",
+      "kind": "Access",
+      "osm": "node/329576914",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2439273,
+        47.4489567
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2439273,47.4489567&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The gondola leaves from the opposite side of the road from Hochbrixen."
+      },
+      "sector": "Brixen im Thale"
+    },
+    {
+      "name": "Salvistabahn valley station",
+      "kind": "Access",
+      "osm": "node/3946944930",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1629748,
+        47.4858127
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1629748,47.4858127&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The terminal roof is at the edge of the meadow beside the parking lot."
+      },
+      "sector": "Itter"
+    },
+    {
+      "name": "Gipfelalm Hohe Salve",
+      "kind": "Dining",
+      "osm": "way/138647958",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.2038308,
+        47.4651173
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2038308,47.4651173&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The main roof is part of the summit complex."
+      },
+      "sector": "Hohe Salve"
+    },
+    {
+      "name": "Gründlalm",
+      "kind": "Dining",
+      "osm": "way/139599324",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1977119,
+        47.4796474
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1977119,47.4796474&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The restaurant roof is beside the curved access track."
+      },
+      "sector": "Hochsöll"
+    },
+    {
+      "name": "Das Hohe Salve Sportresort",
+      "kind": "Lodging",
+      "osm": "way/137570499",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1615009,
+        47.446779
+      ],
+      "precision": "building",
+      "sheet": "large-base-3-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1615009,47.446779&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is across the forecourt at Meierhofgasse 26."
+      },
+      "sector": "Hopfgarten"
+    },
+    {
+      "name": "Rundell Café Bar",
+      "kind": "Dining",
+      "osm": "node/3126231729",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.161404,
+        47.446283
+      ],
+      "precision": "point",
+      "sheet": "large-base-3-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.161404,47.446283&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The café is at the edge of the meadow by the valley station."
+      },
+      "sector": "Hopfgarten"
+    },
+    {
+      "name": "Salvista Stadl",
+      "kind": "Dining",
+      "osm": "way/222867745",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1624732,
+        47.4857038
+      ],
+      "precision": "building",
+      "sheet": "large-base-4-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1624732,47.4857038&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The café and rental shop both list Alte Bundesstraße 3 at the lower terminal."
+      },
+      "sector": "Itter",
+      "services": [
+        "Sport Fuchs Itter ski rental",
+        "Sport Fuchs Itter ski depot"
+      ],
+      "tenantSheets": {
+        "Sport Fuchs Itter ski rental": "large-base-4-2",
+        "Sport Fuchs Itter ski depot": "large-base-4-2"
+      }
+    },
+    {
+      "name": "Salvistabahn station parking",
+      "kind": "Parking",
+      "osm": "way/303116740",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1620423,
+        47.4860008
+      ],
+      "precision": "lot",
+      "sheet": "large-base-4-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1620423,47.4860008&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The marked parking strip borders the lower station. The second lot farther west has no individual label."
+      },
+      "outline": [
+        [
+          12.1629425,
+          47.4862271
+        ],
+        [
+          12.1628545,
+          47.4861649
+        ],
+        [
+          12.1624966,
+          47.4859934
+        ],
+        [
+          12.1621352,
+          47.4858388
+        ],
+        [
+          12.1610237,
+          47.4853795
+        ],
+        [
+          12.1609631,
+          47.4855465
+        ],
+        [
+          12.1608662,
+          47.4857069
+        ],
+        [
+          12.1612451,
+          47.4858681
+        ],
+        [
+          12.1620473,
+          47.4861932
+        ],
+        [
+          12.1621356,
+          47.4862275
+        ],
+        [
+          12.1618304,
+          47.4865025
+        ],
+        [
+          12.1621986,
+          47.486622
+        ],
+        [
+          12.1623754,
+          47.486401
+        ],
+        [
+          12.1626879,
+          47.4864976
+        ],
+        [
+          12.1628131,
+          47.4863069
+        ],
+        [
+          12.1629425,
+          47.4862271
+        ]
+      ],
+      "sector": "Itter"
+    },
+    {
+      "name": "Hartkaiserbahn P1",
+      "kind": "Parking",
+      "osm": "way/540241427",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2939861,
+        47.5070546
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-5-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2939861,47.5070546&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named surface lot occupies the paved approach southeast of the station, separate from P3. Check customer restrictions."
+      },
+      "outline": [
+        [
+          12.2940125,
+          47.5066953
+        ],
+        [
+          12.2938141,
+          47.5069453
+        ],
+        [
+          12.2935622,
+          47.5072633
+        ],
+        [
+          12.2936527,
+          47.507283
+        ],
+        [
+          12.29362,
+          47.5073575
+        ],
+        [
+          12.2939979,
+          47.5074215
+        ],
+        [
+          12.2942234,
+          47.5071159
+        ],
+        [
+          12.2943584,
+          47.5067258
+        ],
+        [
+          12.2942882,
+          47.5067397
+        ],
+        [
+          12.2942656,
+          47.5066877
+        ],
+        [
+          12.2942103,
+          47.5066987
+        ],
+        [
+          12.2940125,
+          47.5066953
+        ]
+      ],
+      "sector": "Ellmau"
+    },
+    {
+      "name": "T.B.G. by da Vinci family",
+      "kind": "Dining",
+      "osm": "node/6184414393",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.293496,
+        47.5075194
+      ],
+      "precision": "point",
+      "sheet": "large-pair-5-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.293496,47.5075194&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped Tyrol Bar and Grill roof is southeast of the terminal at Weißachgraben 5. The regional listing supplies the current name."
+      },
+      "sector": "Ellmau"
+    },
+    {
+      "name": "Ellmauer Hex",
+      "kind": "Dining",
+      "osm": "node/2177337450",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2943234,
+        47.5070192
+      ],
+      "precision": "point",
+      "sheet": "large-pair-5-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2943234,47.5070192&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named restaurant point sits on the next building along the car park."
+      },
+      "sector": "Ellmau"
+    },
+    {
+      "name": "Brandstadlbahn parking garage entrance",
+      "kind": "Parking",
+      "osm": "node/5856526753",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2493503,
+        47.5196109
+      ],
+      "precision": "point",
+      "sheet": "large-pair-7-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2493503,47.5196109&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station garage ramp is mapped along the south edge of the complex. Check customer restrictions."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Scheffau"
+    },
+    {
+      "name": "Brandstadlbahn P3",
+      "kind": "Parking",
+      "osm": "way/303254550",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2460136,
+        47.5203971
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-7-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2460136,47.5203971&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The marked P3 surface section is west of P1 by the main road. A gravel section is visible beside the parked cars."
+      },
+      "outline": [
+        [
+          12.2453371,
+          47.5202496
+        ],
+        [
+          12.2456561,
+          47.5200471
+        ],
+        [
+          12.2466427,
+          47.5203495
+        ],
+        [
+          12.2466722,
+          47.5204934
+        ],
+        [
+          12.2465919,
+          47.5207471
+        ],
+        [
+          12.2457285,
+          47.5206979
+        ],
+        [
+          12.2453946,
+          47.5204752
+        ],
+        [
+          12.2453371,
+          47.5202496
+        ]
+      ],
+      "sector": "Scheffau"
+    },
+    {
+      "name": "Waldhof Alm",
+      "kind": "Dining",
+      "osm": "node/1010816678",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        12.2512314,
+        47.5203015
+      ],
+      "precision": "point",
+      "sheet": "large-pair-7-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2512314,47.5203015&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named restaurant is in the group of roofs across the meadow beside the hotel."
+      },
+      "sector": "Scheffau"
+    }
+  ]
+}

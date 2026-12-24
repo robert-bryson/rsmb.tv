@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Beidahu visitor center",
+      "kind": "Services",
+      "osm": "way/1363031691",
+      "sheet": "lodges0",
+      "point": [
+        126.614485,
+        43.418344
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.614485,43.418344&level=17"
+      }
+    }
+  ]
+}

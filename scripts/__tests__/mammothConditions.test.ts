@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchReportPalReport, mammothReport, reportPalAreas, reportPalReport } from '../../projects/ski-status/scripts/report-pal-source';
-import { mergeResortReports, skiDayStatus, terrainStatusText } from '../../src/features/ski-status/conditions';
+import { reportOverview } from '../../projects/ski-status/scripts/conditions-publication';
+import { liftService, mergeResortReports, recentLiftEvidence, skiDayStatus, skiDayStatusText, terrainStatusText } from '../../src/features/ski-status/conditions';
 
 const retrievedAt = '2026-11-21T18:00:00.000Z';
 const xml = `<report name="Mammoth Mountain" units="USC" updated="2026-11-21T09:59:00-0800">
@@ -54,6 +55,119 @@ describe('Report Pal operations and observation dates', () => {
             <area name="Nordic"><trails><trail name="Nordic Loop" status="Open"/></trails></area>
         </areas></facilities>
     </report>`;
+
+    const today = input.replace(String(epoch(20)), String(epoch(21)));
+    const parse = (text: string, time = retrievedAt) => reportPalReport(text, time, area, 'America/Denver', reportUrl);
+
+    it('separates scheduled lifts and holds from skiing, including legacy snapshots', () => {
+        const report = parse(today.replace('status="Open"', 'status="Scheduled"'));
+        const now = Date.parse(retrievedAt);
+        expect(report.status).toBe('unknown');
+        expect(skiDayStatus({ ...report, status: 'limited' }, now)).toBe('unknown');
+        // An independently verified daily bulletin can outlast lift hours.
+        expect(skiDayStatus({ ...report, status: 'limited', terrain: undefined }, now)).toBe('limited');
+        expect(liftService(report, now)).toMatchObject({ open: 0, scheduled: 1, held: 0 });
+        expect(liftService(report, now)?.recentOpen).toBeUndefined();
+        expect(skiDayStatusText('unknown', report, now)).toContain('scheduled');
+        expect(liftService(report, now + 86_400_000)).toBeUndefined();
+        const hold = parse(today.replace('status="Open"', 'status="On Hold"'));
+        expect(liftService(hold, now)).toMatchObject({ open: 0, scheduled: 0, held: 1 });
+        expect(hold.status).toBe('unknown');
+        expect(liftService({ ...hold, reportedAt: undefined, terrain: undefined }, now)).toBeUndefined();
+    });
+
+    it('expires named lift updates separately from skiing today without verifying self-counted totals', () => {
+        const time = '2026-11-21T15:05:00Z';
+        const row = parse(today, time);
+        expect(liftService(row, Date.parse(time))?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(row, Date.parse(time))?.open).toBe(1);
+        expect(recentLiftEvidence(row, Date.parse(retrievedAt))).toBeUndefined();
+        expect(skiDayStatus(row, Date.parse(retrievedAt))).toBe('limited');
+    });
+
+    it('does not equate one chair and run across four Loon groups with full resort service', () => {
+        const loon = reportPalAreas.find(area => area.areaId === 'loon-mountain-resort')!;
+        const time = '2026-12-15T17:55:00Z';
+        const groups = loon.groups.map((name, i) => '<area name="' + name + '">' + (i ? '<lifts/><trails/>' :
+            '<lifts><lift name="Chair" status="Open"/></lifts><trails><trail name="Run" status="Open"/></trails>') + '</area>').join('');
+        const page = `<report name="Loon Mountain" units="USC" updated="${time}" liftsUpdated="${time}" trailsUpdated="${time}">
+            <operations resortStatus="Open"/><facilities><areas>${groups}</areas></facilities></report>`;
+        const row = reportPalReport(page, time, loon, 'America/New_York', 'https://example.org/loon');
+        const now = Date.parse(time);
+        expect(row.status).toBe('limited');
+        expect(skiDayStatus({ ...row, status: 'open' }, now)).toBe('limited');
+        expect(liftService(row, now)?.recentOpen).toBeUndefined();
+        expect(recentLiftEvidence(row, now)).toMatchObject({ count: 1, open: 1 });
+    });
+
+    it('qualifies old and untimed lift rows even when the ski day is still current', () => {
+        const row = parse(today);
+        const chair = row.terrain!.items[0];
+        const at = (time: string) => Date.parse('2026-11-21T' + time + 'Z');
+        const live = { ...row, retrievedAt: '2026-11-21T15:00:00Z' };
+        expect(terrainStatusText(chair, live, at('16:00:00'))).toBe('Open');
+        expect(terrainStatusText(chair, live, at('16:00:01'))).toBe('Open (record stale)');
+        expect(terrainStatusText({ ...chair, updatedAt: undefined }, live, at('15:00:00'))).toBe('Open (age unknown)');
+        expect(terrainStatusText(row.terrain!.items[1], live, at('18:00:00'))).toBe('Open');
+    });
+
+    it('requires a full lift inventory that agrees with the published counts for a current service total', () => {
+        const time = '2026-11-21T15:05:00Z';
+        const row = parse(today, time);
+        for (const lifts of [{ open: 8, total: 10 }, { open: 0, total: 1 }, undefined]) {
+            const service = liftService({ ...row, lifts }, Date.parse(time));
+            expect(service?.open).toBe(1);
+            expect(service?.recentOpen).toBeUndefined();
+        }
+    });
+
+    it.each(['Open', 'Closed'])('preserves a newer %s chair when the trail clock advances and the lift clock regresses', state => {
+        const bulletin = (liftHour: number, trailHour: number, chair: string, minute: number) =>
+            parse(today.replace('liftsUpdated="' + epoch(21), 'liftsUpdated="' + (epoch(21) + (liftHour - 15) * 3600))
+                .replace('trailsUpdated="' + epoch(21), 'trailsUpdated="' + (epoch(21) + (trailHour - 15) * 3600))
+                .replace('status="Open"', 'status="' + chair + '"'), '2026-11-21T15:' + String(minute).padStart(2, '0') + ':00Z');
+        const first = bulletin(15, 13, state, 5);
+        const second = bulletin(14, 14, state === 'Open' ? 'Closed' : 'Open', 10);
+        const now = Date.parse(second.retrievedAt);
+        for (const [a, b] of [[first, second], [second, first]]) {
+            const merged = mergeResortReports(a, b, now);
+            expect(merged.terrain?.items.map(item => item.updatedAt)).toEqual([
+                '2026-11-21T15:00:00.000Z', '2026-11-21T14:00:00.000Z', '2026-11-21T14:00:00.000Z',
+            ]);
+            expect(merged.lifts).toEqual({ open: state === 'Open' ? 1 : 0, total: 1 });
+            expect(skiDayStatus(merged, now)).toBe(state === 'Open' ? 'limited' : 'unknown');
+            expect(liftService(merged, now)?.recentOpen).toBeUndefined();
+        }
+    });
+
+    it('does not recount trails from a delayed lift-only overview', () => {
+        const current = parse(today);
+        const later = '2026-11-21T18:30:00Z';
+        const [overview] = reportOverview({ version: 1, generatedAt: later, reports: [parse(input, later)] }).reports;
+        for (const [first, second] of [[current, overview], [overview, current]]) {
+            const merged = mergeResortReports(first, second, Date.parse(later));
+            expect(merged.trails).toEqual(current.trails);
+            expect(skiDayStatus(merged, Date.parse(later))).toBe('limited');
+        }
+    });
+
+    it('withdraws a conflicting count with the same inventory clock, in either merge order', () => {
+        const original = parse(today);
+        const later = '2026-11-21T18:30:00Z';
+        const correction = parse(today.replace('status="Open"', 'status="Closed"'), later);
+        for (const [first, second] of [[original, correction], [correction, original]]) {
+            expect(mergeResortReports(first, second, Date.parse(later))).toBe(correction);
+        }
+        expect(mergeResortReports(original, correction, Date.parse(retrievedAt))).toBe(original);
+        expect(mergeResortReports(original, { ...correction, lifts: undefined }, Date.parse(later))).toBe(original);
+    });
+
+    it('requires explicit closure and consistent counts, and excludes Nordic-only terrain', () => {
+        const zero = today.replaceAll('status="Open"', 'status="Closed"').replace('status=""', 'status="Closed"');
+        expect(parse(zero).status).toBe('unknown');
+        expect(parse(zero.replace('resortStatus="Open"', 'resortStatus="Closed"')).status).toBe('temporarily-closed');
+        expect(parse(today.replace('resortStatus="Open"', 'resortStatus="Closed"')).status).toBe('unknown');
+    });
 
     it('uses the older inventory timestamp for status and keeps snow linked to its own measurement day', () => {
         const report = reportPalReport(input, retrievedAt, area, 'America/Denver', reportUrl);

@@ -1,3 +1,13 @@
+declare module 'virtual:ski-feature-directory' {
+    const directory: string | import('../shared/skiFeatureDirectory').FeatureDirectory;
+    export default directory;
+}
+
+declare module 'virtual:ski-mountain-base' {
+    const base: string;
+    export default base;
+}
+
 declare module 'virtual:ski-visitor-data' {
     import type { ResortAccess } from '../shared/skiResortAccess';
     const records: [string, ResortAccess][];

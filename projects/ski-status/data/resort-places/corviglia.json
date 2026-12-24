@@ -1,0 +1,155 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "corviglia-0-p1": "https://www.datocms-assets.com/212367/1791292181-web_2026_panoramakarte_corviglia_winter_504x420_karte_vorne.pdf#page=1",
+    "corviglia-0-p2": "https://www.datocms-assets.com/212367/1791292181-web_2026_panoramakarte_corviglia_winter_504x420_karte_vorne.pdf#page=2"
+  },
+  "sourceLabels": {
+    "corviglia-0-p1": "2026/27 map · p. 1",
+    "corviglia-0-p2": "2026/27 map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Chamanna",
+      "kind": "Dining",
+      "osm": "node/1674790211",
+      "sheet": "corviglia-0-p1",
+      "point": [
+        9.8018508,
+        46.5024975
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69104/46365.jpeg"
+      }
+    },
+    {
+      "name": "Glüna",
+      "kind": "Dining",
+      "osm": "node/288002829",
+      "sheet": "corviglia-0-p1",
+      "point": [
+        9.8112281,
+        46.5182381
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69108/46357.jpeg"
+      }
+    },
+    {
+      "name": "Langosteria",
+      "kind": "Dining",
+      "osm": "node/12613604591",
+      "sheet": "corviglia-0-p2",
+      "point": [
+        9.8283411,
+        46.4995824
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69114/46367.jpeg"
+      }
+    },
+    {
+      "name": "Quattro Bar",
+      "kind": "Dining",
+      "osm": "way/1003392155",
+      "sheet": "corviglia-0-p2",
+      "point": [
+        9.8192634,
+        46.5082695
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69111/46362.jpeg"
+      }
+    },
+    {
+      "name": "Trutz",
+      "kind": "Dining",
+      "osm": "node/1706052245",
+      "sheet": "corviglia-0-p1",
+      "point": [
+        9.8117917,
+        46.4930263
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69108/46370.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss cadastral plan and address support the inside corner of the restaurant."
+      }
+    },
+    {
+      "name": "White Marmot Restaurant & Bar",
+      "kind": "Dining",
+      "osm": "node/9259381767",
+      "sheet": "corviglia-0-p2",
+      "point": [
+        9.8189255,
+        46.5075649
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69110/46363.jpeg"
+      }
+    },
+    {
+      "name": "Alpina Hütte",
+      "kind": "Shelters",
+      "osm": "node/13466581094",
+      "sheet": "corviglia-0-p1",
+      "point": [
+        9.8142213,
+        46.508526
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69109/46362.jpeg"
+      }
+    },
+    {
+      "name": "Chamanna Saluver",
+      "kind": "Shelters",
+      "osm": "way/330878196",
+      "sheet": "corviglia-0-p1",
+      "point": [
+        9.8051466,
+        46.5240997
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69105/46354.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut coincides with the Swiss cadastral building and register address."
+      }
+    }
+  ]
+}

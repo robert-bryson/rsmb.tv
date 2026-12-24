@@ -14,7 +14,16 @@ export function localSkiDate(now: number, timeZone: string) {
 }
 
 export function tomorrowSkiDate(now: number, timeZone: string) {
-    const date = new Date(`${localSkiDate(now, timeZone)}T00:00:00Z`);
-    date.setUTCDate(date.getUTCDate() + 1);
+    return shiftSkiDate(localSkiDate(now, timeZone), 1);
+}
+
+export function shiftSkiDate(day: string, offset: number) {
+    const date = new Date(`${day}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + offset);
     return date.toISOString().slice(0, 10);
+}
+
+export function nextSkiWeekend(day: string) {
+    const saturday = shiftSkiDate(day, 6 - new Date(day).getUTCDay());
+    return [saturday, shiftSkiDate(saturday, 1)];
 }

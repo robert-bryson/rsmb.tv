@@ -1,0 +1,79 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "tschiertschen-chur-1-p1": "https://www.tschiertschen.ch/sites/tschiertschen/files/2025-09/tschiertschen_winter_broschuere_2025-2026.pdf#page=1"
+  },
+  "sourceLabels": {
+    "tschiertschen-chur-1-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bergrestaurant Furgglis",
+      "kind": "Dining",
+      "osm": "way/216626551",
+      "sheet": "tschiertschen-chur-1-p1",
+      "point": [
+        9.5930863,
+        46.8121903
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69028/46201.jpeg"
+      }
+    },
+    {
+      "name": "Bergrestaurant Hühnerköpfe",
+      "kind": "Dining",
+      "osm": "way/405933794",
+      "sheet": "tschiertschen-chur-1-p1",
+      "point": [
+        9.5938326,
+        46.8027825
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69029/46206.jpeg"
+      }
+    },
+    {
+      "name": "Eisbahnhüttli",
+      "kind": "Dining",
+      "osm": "node/4665270453",
+      "sheet": "tschiertschen-chur-1-p1",
+      "point": [
+        9.603928,
+        46.8178326
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69032/46198.jpeg"
+      }
+    },
+    {
+      "name": "Waldstafel-Hock",
+      "kind": "Dining",
+      "osm": "node/13536183747",
+      "sheet": "tschiertschen-chur-1-p1",
+      "point": [
+        9.5981215,
+        46.806536
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69030/46204.jpeg"
+      }
+    }
+  ]
+}

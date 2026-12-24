@@ -1,0 +1,250 @@
+[
+  {
+    "area": "zermatt-matterhorn",
+    "feature": "node/2409583081",
+    "name": "Zermatt Tourismus",
+    "origin": [
+      7.7475902,
+      46.0236965
+    ],
+    "point": [
+      7.7475902,
+      46.0236965
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss cadastral outline and Bahnhofplatz address support the station-side office.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "22",
+        "geometry": "ms",
+        "beforeM": 3.9,
+        "afterM": 3.9
+      },
+      {
+        "source": "buildings",
+        "feature": "554eae00-b576-45b5-801f-66ce59ffa116",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.5,
+        "afterM": 3.5
+      }
+    ],
+    "listing": {
+      "name": "Zermatt Taxi",
+      "point": [
+        7.7480704,
+        46.0232766
+      ],
+      "id": "6db4eaea-fca0-4577-95ae-81572a8787ec",
+      "provider": "brightquery"
+    },
+    "address": {
+      "label": "Bahnhofplatz 5",
+      "point": [
+        7.747554,
+        46.023818
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.7475902%2C46.0236965&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.7466199%2C46.0230228%2C7.7485605%2C46.0243702&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2623849.686,1096877.52,2623999.686,1097027.52&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2623849.686,1096877.52,2623999.686,1097027.52",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2623849.686,1096877.52,2623999.686,1097027.52&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2623849.686,1096877.52,2623999.686,1097027.52"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221231/part-00099-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "zermatt-matterhorn",
+    "feature": "way/332895975",
+    "name": "Gandegghütte",
+    "origin": [
+      7.725649,
+      45.9641386
+    ],
+    "point": [
+      7.7255068,
+      45.9641835
+    ],
+    "outcome": "corrected",
+    "note": "The Swiss orthophoto shows the main hut roof northwest of the old pin. The register and hut listing also place it northwest.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "b84778b8-7510-42b3-a42b-a05d66ecceb6",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.3,
+        "afterM": 1.3,
+        "name": "Gandegghütte",
+        "ring": [
+          [
+            7.7256364,
+            45.9642358
+          ],
+          [
+            7.7257544,
+            45.9641313
+          ],
+          [
+            7.7256685,
+            45.9641127
+          ],
+          [
+            7.7257061,
+            45.9641052
+          ],
+          [
+            7.7256256,
+            45.9640419
+          ],
+          [
+            7.7255613,
+            45.9640642
+          ],
+          [
+            7.7255934,
+            45.9641127
+          ],
+          [
+            7.7255398,
+            45.9641463
+          ],
+          [
+            7.7254647,
+            45.9641202
+          ],
+          [
+            7.7254164,
+            45.9641686
+          ],
+          [
+            7.7256364,
+            45.9642358
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Gandegghütte",
+      "point": [
+        7.7254701,
+        45.9641761
+      ],
+      "id": "41c376de-d9c0-4b7f-a1dd-8a91f640bf3f",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Gandegg #",
+      "point": [
+        7.725447,
+        45.964272
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.725649%2C45.9641386&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.7246797%2C45.9634649%2C7.7266183%2C45.9648123&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2622174.713,1090250.219,2622324.713,1090400.219&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2622174.713,1090250.219,2622324.713,1090400.219"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221230/part-00052-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "zuoz-pizzet",
+    "feature": "node/642981714",
+    "name": "Chastlatsch valley station",
+    "origin": [
+      9.9552957,
+      46.5979587
+    ],
+    "point": [
+      9.9552957,
+      46.5979587
+    ],
+    "outcome": "confirmed",
+    "note": "The pin coincides with the mapped lower lift endpoint beside the road. The visible machinery supports the station position.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": -45.4,
+        "afterM": -45.4
+      },
+      {
+        "source": "buildings",
+        "feature": "bc68fb10-c339-4ea7-b2ef-06b49647cbba",
+        "geometry": "OpenStreetMap",
+        "beforeM": -5.5,
+        "afterM": -5.5
+      }
+    ],
+    "address": {
+      "label": "Stradun 13",
+      "point": [
+        9.955433,
+        46.597862
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=9.9552957%2C46.5979587&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=9.9543152%2C46.597285%2C9.9562762%2C46.5986324&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2792734.776,1163761.181,2792884.776,1163911.181&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2792734.776,1163761.181,2792884.776,1163911.181",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2792734.776,1163761.181,2792884.776,1163911.181&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2792734.776,1163761.181,2792884.776,1163911.181"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221310/part-00112-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "zuoz-pizzet",
+    "feature": "node/13509521052",
+    "name": "Restaurant Purtum",
+    "origin": [
+      9.9568149,
+      46.6015843
+    ],
+    "point": [
+      9.9568149,
+      46.6015843
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss cadastral building and address agree with the restaurant roof beside the field.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "22",
+        "geometry": "ms",
+        "beforeM": 5.4,
+        "afterM": 5.4
+      },
+      {
+        "source": "buildings",
+        "feature": "77ca9992-df19-4796-b20a-d577d393a835",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.5,
+        "afterM": 1.5
+      }
+    ],
+    "address": {
+      "label": "Somvih 31",
+      "point": [
+        9.956826,
+        46.601572
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=9.9568149%2C46.6015843&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=9.9558343%2C46.6009106%2C9.9577955%2C46.602258&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2792838.19,1164167.751,2792988.19,1164317.751&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2792838.19,1164167.751,2792988.19,1164317.751",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2792838.19,1164167.751,2792988.19,1164317.751&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2792838.19,1164167.751,2792988.19,1164317.751"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221310/part-00112-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.boltonvalley.com/plan-your-trip/getting-here/",
+    "bolton-valley-resort-1-p1": "https://www.boltonvalley.com/wp-content/uploads/2025/11/Bolton-BC-and-Nordic-map-2025-2026-web-a1-1.pdf"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "bolton-valley-resort-1-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Main Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/91536946",
+      "sheet": "lodges0",
+      "point": [
+        -72.8490634,
+        44.4214428
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.851906,44.4193408,-72.846246,44.4233832/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The lodge roof continues north from the corner. Lidar ground returns increase toward the courtyard to the south.",
+        "previous": [
+          -72.849076,
+          44.421362
+        ]
+      }
+    },
+    {
+      "name": "Timberline Lodge",
+      "kind": "Lodges",
+      "osm": "way/242645101",
+      "sheet": "bolton-valley-resort-1-p1",
+      "point": [
+        -72.863983,
+        44.4100077
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8668124,44.4079865,-72.8611536,44.4120289/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Bryant Camp",
+      "kind": "Shelters",
+      "osm": "node/8358928469",
+      "sheet": "bolton-valley-resort-1-p1",
+      "point": [
+        -72.8417947,
+        44.4325579
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Vermont VCGI",
+        "url": "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2016_2020_SP_NOCACHE/ImageServer/exportImage?bbox=-8108794.119,5532544.736,-8108628.87,5532709.985&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image",
+        "observation": "Vermont’s 2016–20 imagery shows the cabin roof in a snowy clearing. Foliage obscures it in the later surveys.",
+        "support": "https://greenmountainclub.org/hike/gmc-rental-cabins/our-cabins/"
+      }
+    }
+  ]
+}

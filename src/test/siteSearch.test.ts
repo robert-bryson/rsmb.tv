@@ -49,6 +49,18 @@ describe('site search', () => {
         expect(searchSite(documents, 'python')[0].excerpt).toBe('Route planning tools.');
     });
 
+    it.each(['Monthly snow history is unavailable .', 'Resort imagery (unavailable)', 'Report check failed !'])(
+        'keeps UI messages searchable without quoting them in previews: %s', content => {
+            const project = { ...documents[1], content };
+            const [match] = searchSite([project], content.includes('failed') ? 'failed' : 'unavailable');
+            expect(match.excerpt).toBe(project.description);
+        });
+
+    it('keeps authored accounts of failures in article excerpts', () => {
+        const content = 'The morning ferry was unavailable. We waited for the next one.';
+        expect(searchSite([{ ...documents[0], content }], 'unavailable')[0].excerpt).toBe(content);
+    });
+
     it('selects a coherent paragraph with the most matching words', () => {
         const [result] = searchSite([{ ...documents[1], content: 'Choose an island.\nCompare island ferry connections before planning a route.\nSource and change notes' }], 'island connections');
         expect(result.excerpt).toBe('Compare island ferry connections before planning a route.');

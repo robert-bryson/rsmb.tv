@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "petzen-0-p2": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download#page=2",
+    "petzen-0-p1": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download#page=1"
+  },
+  "sourceLabels": {
+    "petzen-0-p2": "2026/27 map · p. 2",
+    "petzen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Emmi's Mosthütte",
+      "kind": "Dining",
+      "osm": "node/1561742193",
+      "sheet": "petzen-0-p2",
+      "point": [
+        14.784743,
+        46.5331523
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/18/92699/141837.jpeg",
+        "observation": "The Austrian orthophoto resolves the small roadside roof. A named listing agrees within 5 m."
+      }
+    },
+    {
+      "name": "Petzen Nest",
+      "kind": "Dining",
+      "osm": "node/6272041957",
+      "sheet": "petzen-0-p1",
+      "point": [
+        14.7748071,
+        46.5423736
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46344/70915.jpeg"
+      }
+    }
+  ]
+}

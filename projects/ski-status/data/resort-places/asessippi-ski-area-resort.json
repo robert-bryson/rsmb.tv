@@ -1,0 +1,50 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "asessippi-ski-area-resort-0-p1": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+    "operator-3b1bc2cfaceb": "https://asessippi.com/test-page-visitors-guide/"
+  },
+  "sourceLabels": {
+    "asessippi-ski-area-resort-0-p1": "2025/26 map · p. 1",
+    "operator-3b1bc2cfaceb": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Asessippi Day Lodge",
+      "kind": "Lodges",
+      "note": "Tickets, rentals and snow school are downstairs. Guest services, dining and the gift shop are on the main level.",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.08364423-3167-49a4-877f-12f93f58a5c1#18/50.951353/-101.3391306",
+      "point": [
+        -101.3391306,
+        50.951353
+      ],
+      "precision": "site",
+      "sheet": "asessippi-ski-area-resort-0-p1",
+      "food": [
+        "Bear’s Den food court",
+        "O’Lifty’s Pub n Grub"
+      ],
+      "tenantSheets": {
+        "Bear’s Den food court": "operator-3b1bc2cfaceb",
+        "O’Lifty’s Pub n Grub": "operator-3b1bc2cfaceb",
+        "Guest services": "operator-3b1bc2cfaceb",
+        "Gift shop": "operator-3b1bc2cfaceb",
+        "Ticket counter": "operator-3b1bc2cfaceb",
+        "Snow school": "operator-3b1bc2cfaceb",
+        "Rentals": "operator-3b1bc2cfaceb"
+      },
+      "services": [
+        "Guest services",
+        "Gift shop",
+        "Ticket counter",
+        "Snow school",
+        "Rentals"
+      ]
+    }
+  ],
+  "imagery": {
+    "provider": "Esri World Imagery",
+    "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.3391306,50.951353&level=18"
+  }
+}

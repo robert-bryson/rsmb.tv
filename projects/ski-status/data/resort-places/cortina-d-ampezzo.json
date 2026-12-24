@@ -1,0 +1,243 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "1": "https://skipasscortina.com/Doc/Pdf/Cortina_Skimap_web.pdf"
+  },
+  "places": [
+    {
+      "name": "Rifugio Lagazuoi",
+      "kind": "Dining",
+      "osm": "way/200336118",
+      "sheet": "1",
+      "point": [
+        12.0081329,
+        46.5277342
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/92704/139816",
+        "observation": "The clear snow-season view shows the hut roof by the upper station and resolves the apparent downslope offset."
+      }
+    },
+    {
+      "name": "Rifugio Col Gallina",
+      "kind": "Dining",
+      "osm": "way/200335814",
+      "sheet": "1",
+      "point": [
+        12.017221,
+        46.5196446
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.017221,46.5196446&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Fedare",
+      "kind": "Dining",
+      "osm": "node/627949709",
+      "sheet": "1",
+      "point": [
+        12.0340061,
+        46.487493
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0340061,46.487493&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Averau",
+      "kind": "Dining",
+      "osm": "way/200335813",
+      "sheet": "1",
+      "point": [
+        12.0406034,
+        46.4995787
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0406034,46.4995787&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Scoiattoli",
+      "kind": "Dining",
+      "osm": "way/200335135",
+      "sheet": "1",
+      "point": [
+        12.0467715,
+        46.5080886
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0467715,46.5080886&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Faloria",
+      "kind": "Dining",
+      "osm": "way/200789473",
+      "sheet": "1",
+      "point": [
+        12.1728431,
+        46.5325266
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1728431,46.5325266&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Capanna Tondi",
+      "kind": "Dining",
+      "osm": "way/200789501",
+      "sheet": "1",
+      "point": [
+        12.1807384,
+        46.527641
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1807384,46.527641&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Son Forca",
+      "kind": "Dining",
+      "osm": "way/200795503",
+      "sheet": "1",
+      "point": [
+        12.1854598,
+        46.5682758
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1854598,46.5682758&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Mietres",
+      "kind": "Dining",
+      "osm": "way/200334867",
+      "sheet": "1",
+      "point": [
+        12.1631912,
+        46.5567539
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1631912,46.5567539&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Pomedes",
+      "kind": "Dining",
+      "osm": "way/200336784",
+      "sheet": "1",
+      "point": [
+        12.0777474,
+        46.5363659
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0777474,46.5363659&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The refuge listing and mapped roof agree on the side facing the open slope."
+      }
+    },
+    {
+      "name": "Rifugio Duca d’Aosta",
+      "kind": "Dining",
+      "osm": "way/200799530",
+      "sheet": "1",
+      "point": [
+        12.0850267,
+        46.5381131
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0850267,46.5381131&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Angelo Dibona",
+      "kind": "Dining",
+      "osm": "way/200336783",
+      "sheet": "1",
+      "point": [
+        12.0699062,
+        46.5323971
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0699062,46.5323971&level=17"
+      }
+    },
+    {
+      "name": "Rifugio Col Drusciè",
+      "kind": "Dining",
+      "osm": "way/200799528",
+      "sheet": "1",
+      "point": [
+        12.1040137,
+        46.5431885
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/92688/139885",
+        "observation": "The square roof at Col Drusciè matches the hut above the lift."
+      }
+    },
+    {
+      "name": "Rifugio Ra Valles",
+      "kind": "Dining",
+      "osm": "way/200799576",
+      "sheet": "1",
+      "point": [
+        12.0849371,
+        46.5474205
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0849371,46.5474205&level=17"
+      }
+    }
+  ]
+}

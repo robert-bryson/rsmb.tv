@@ -1,0 +1,803 @@
+[
+  {
+    "area": "marmot-basin",
+    "feature": "way/775845552",
+    "name": "Caribou Chalet",
+    "origin": [
+      -118.082849,
+      52.80099
+    ],
+    "point": [
+      -118.082849,
+      52.80099
+    ],
+    "outcome": "confirmed",
+    "note": "The base chalet roof spans both wings. The resort lists Eagle at mid-mountain, so its nearby directory point was excluded.",
+    "sources": [
+      "https://www.skimarmot.com/mountain/facilities-amenities/"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 3.8,
+        "afterM": 3.8
+      },
+      {
+        "source": "buildings",
+        "feature": "251bfd06-ed5b-473a-851e-4a8aa2aff079",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.5,
+        "afterM": 5.5,
+        "name": "Caribou Chalet"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13145195.536,6945998.047,-13144649.708,6946543.876&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021211222/part-00151-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mount-washington-alpine-resort",
+    "feature": "way/425070735",
+    "name": "Alpine Lodge",
+    "origin": [
+      -125.30363,
+      49.74117
+    ],
+    "point": [
+      -125.30363,
+      49.74117
+    ],
+    "outcome": "confirmed",
+    "note": "The pin is within the mapped upper wing along its south wall.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": -1.4,
+        "afterM": -1.4
+      },
+      {
+        "source": "buildings",
+        "feature": "0295a58c-aea7-42be-a3d2-06ac1a5ce723",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.8,
+        "afterM": 3.8,
+        "name": "Alpine Lodge"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13948991.609,6401315.8,-13948480.964,6401826.445&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021203321/part-00039-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sugar-bowl-resort",
+    "feature": "way/271959659",
+    "name": "Main Lodge",
+    "origin": [
+      -120.3330704,
+      39.305593
+    ],
+    "point": [
+      -120.3330704,
+      39.305593
+    ],
+    "outcome": "confirmed",
+    "note": "Both footprints and the aerial put the pin on the lodge corner.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 1.1,
+        "afterM": 1.1
+      },
+      {
+        "source": "buildings",
+        "feature": "1b6e8509-7f6d-49f6-96e3-b010658f826d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.7,
+        "afterM": 2.7,
+        "name": "Main Lodge"
+      }
+    ],
+    "lidar": {
+      "survey": "CA_SierraNevada_5_2022",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept.json",
+      "before": [
+        532,
+        51,
+        0
+      ],
+      "after": [
+        532,
+        51,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3356825,39.3035718,-120.3304583,39.3076142/900x900.jpg?collection=naip&item=ca_m_3912046_sw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3339411,39.3049193,-120.3321997,39.3062667/512x512.jpg?collection=naip&item=ca_m_3912046_sw_10_060_20220722&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010122/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "purgatory-resort",
+    "feature": "way/339463898",
+    "name": "Village Center",
+    "origin": [
+      -107.81485,
+      37.630785
+    ],
+    "point": [
+      -107.81485,
+      37.630785
+    ],
+    "outcome": "confirmed",
+    "note": "The connected village wing includes the pin in both building layers.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 2.0,
+        "afterM": 2.0
+      },
+      {
+        "source": "buildings",
+        "feature": "949d97e2-617d-47b3-a493-8ba93a924eaa",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.0,
+        "afterM": 12.0,
+        "name": "Village Center"
+      }
+    ],
+    "listing": {
+      "name": "Village Market & Deli",
+      "point": [
+        -107.814256,
+        37.6308488
+      ],
+      "id": "007e5273-e24f-423d-83d6-359ba0de958d",
+      "provider": "brightquery"
+    },
+    "lidar": {
+      "survey": "CO_Southwest_NRCS_B2_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_Southwest_NRCS_B2_2018/ept.json",
+      "before": [
+        197,
+        0,
+        0
+      ],
+      "after": [
+        197,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8174798,37.6286407,-107.8123755,37.6326832/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8157007,37.6301113,-107.8139993,37.6314587/512x512.jpg?collection=naip&item=co_m_3710718_sw_13_060_20210824&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100330/part-00034-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "tamarack-resort",
+    "feature": "way/1042821386",
+    "name": "Arling Lot",
+    "origin": [
+      -116.1237773,
+      44.6686382
+    ],
+    "point": [
+      -116.1237773,
+      44.6686382
+    ],
+    "outcome": "confirmed",
+    "note": "The narrow parking strip follows the mapped north to south lot.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1256973,44.6675621,-116.1200132,44.6716045/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1252615,44.6675827,-116.1222931,44.6696937/512x512.jpg?collection=naip&item=id_m_4411623_se_11_060_20230811_20231127&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021233010/part-00162-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "tamarack-resort",
+    "feature": "way/1042821387",
+    "name": "Trillium Lots (south section)",
+    "origin": [
+      -116.1211867,
+      44.6716136
+    ],
+    "point": [
+      -116.1211867,
+      44.6716136
+    ],
+    "outcome": "confirmed",
+    "note": "The lot outline follows the drive and cleared southern segment.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1240289,44.6695924,-116.1183445,44.6736348/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1226709,44.6705581,-116.1197025,44.6726691/512x512.jpg?collection=naip&item=id_m_4411624_sw_11_060_20230629_20231127&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021233010/part-00162-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "powderhorn-mountain-resort",
+    "feature": "way/1153344298",
+    "name": "Umbrella Bar",
+    "origin": [
+      -108.1502262,
+      39.069434
+    ],
+    "point": [
+      -108.1502262,
+      39.069434
+    ],
+    "outcome": "confirmed",
+    "note": "The round bar is visible beside the main building on the second aerial.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 5.0,
+        "afterM": 5.0
+      },
+      {
+        "source": "buildings",
+        "feature": "3ad5bf52-30ce-4eaf-b09a-a8f733527ba7",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.6,
+        "afterM": 5.6,
+        "name": "Umbrella Bar"
+      }
+    ],
+    "lidar": {
+      "survey": "USGS_LPC_CO_MesaCo_QL2_2015_LAS_2017",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CO_MesaCo_QL2_2015_LAS_2017/ept.json",
+      "before": [
+        195,
+        159,
+        0
+      ],
+      "after": [
+        195,
+        159,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.151094,39.0687603,-108.1493584,39.0701077/512x512.jpg?collection=naip&item=co_m_3910863_ne_12_060_20210905&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100132/part-00051-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "wolf-creek-ski-area",
+    "feature": "way/1047025032",
+    "name": "Upper Lot",
+    "origin": [
+      -106.7931857,
+      37.472855
+    ],
+    "point": [
+      -106.7931857,
+      37.472855
+    ],
+    "outcome": "confirmed",
+    "note": "The outline and pavement agree along the bend in the upper lot.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7956661,37.4707788,-106.7905726,37.4748212/900x900.jpg?collection=naip&item=co_m_3710634_ne_13_030_20230929_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7945157,37.4717995,-106.7918557,37.4739105/512x512.jpg?collection=naip&item=co_m_3710634_ne_13_060_20210906&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101220/part-00030-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "crested-butte-mountain-resort",
+    "feature": "node/7206679502",
+    "name": "Crested Butte Burger Company",
+    "origin": [
+      -106.9654069,
+      38.9003382
+    ],
+    "point": [
+      -106.9654069,
+      38.9003382
+    ],
+    "outcome": "confirmed",
+    "note": "The roof reaches the restaurant frontage along the southwest wall.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "12",
+        "geometry": "ms",
+        "beforeM": -0.2,
+        "afterM": -0.2
+      },
+      {
+        "source": "buildings",
+        "feature": "8696c166-a87e-42c1-9d7a-de01d1fa85a0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.6,
+        "afterM": 4.6
+      }
+    ],
+    "listing": {
+      "name": "Crested Butte Burger Company",
+      "point": [
+        -106.9651812,
+        38.9005144
+      ],
+      "id": "d7018230-dd8e-4d9f-b977-b6cdddb045fb",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "CO_WestCentral_2019",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_WestCentral_2019/ept.json",
+      "before": [
+        205,
+        0,
+        0
+      ],
+      "after": [
+        205,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9662726,38.8996645,-106.9645412,38.9010119/512x512.jpg?collection=naip&item=co_m_3810601_sw_13_060_20210907&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100133/part-00118-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "crested-butte-mountain-resort",
+    "feature": "node/5714312602",
+    "name": "Iron Horse Tap",
+    "origin": [
+      -106.9669406,
+      38.8980402
+    ],
+    "point": [
+      -106.9669406,
+      38.8980402
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped pub sits at the inside corner of the roof facing the courtyard.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": -0.4,
+        "afterM": -0.4
+      },
+      {
+        "source": "buildings",
+        "feature": "897ce5bb-9093-4ad9-83a7-a4f04793bb7b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.1,
+        "afterM": 5.1,
+        "name": "The Plaza Condiminiums"
+      }
+    ],
+    "listing": {
+      "name": "Iron Horse Tap",
+      "point": [
+        -106.9670641,
+        38.8983685
+      ],
+      "id": "2b9e38ae-d2f0-4415-bf14-b87a30826cb9",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "CO_WestCentral_2019",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_WestCentral_2019/ept.json",
+      "before": [
+        275,
+        0,
+        0
+      ],
+      "after": [
+        275,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9678063,38.8973665,-106.9660749,38.8987139/512x512.jpg?collection=naip&item=co_m_3810601_sw_13_060_20210907&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100133/part-00118-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "killington",
+    "feature": "way/255677467",
+    "name": "Bear Mountain Lodge",
+    "origin": [
+      -72.78356,
+      43.6020351
+    ],
+    "point": [
+      -72.78356,
+      43.6020351
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the imagery show the east side of the lodge here.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 5.0,
+        "afterM": 5.0
+      },
+      {
+        "source": "buildings",
+        "feature": "eb387dc6-5abe-44de-8ded-216412c62577",
+        "geometry": "OpenStreetMap",
+        "beforeM": 17.9,
+        "afterM": 17.9,
+        "name": "Bear Mountain Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Bear Mountain Base Lodge",
+      "point": [
+        -72.7836996,
+        43.6021836
+      ],
+      "id": "ad8ae660-d0dd-4912-9b9e-8b8c097ffa22",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7863109,43.6001942,-72.7807286,43.6042367/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7844904,43.6013614,-72.7826296,43.6027088/512x512.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233020/part-00187-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "killington",
+    "feature": "way/255677020",
+    "name": "K-1 Lodge",
+    "origin": [
+      -72.803686,
+      43.617071
+    ],
+    "point": [
+      -72.8035185,
+      43.617336
+    ],
+    "outcome": "corrected",
+    "note": "The resort documents the rebuilt K-1 lodge. The August 2025 orthophoto places its roof northeast of the old foundation.",
+    "sources": [
+      "https://killington.com/our-history"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": -20.9,
+        "afterM": 9.6,
+        "ring": [
+          [
+            -72.8032875,
+            43.617474
+          ],
+          [
+            -72.8034353,
+            43.6177008
+          ],
+          [
+            -72.8038106,
+            43.6174209
+          ],
+          [
+            -72.8033633,
+            43.6171065
+          ],
+          [
+            -72.8031196,
+            43.6172882
+          ],
+          [
+            -72.8031486,
+            43.6173326
+          ],
+          [
+            -72.8030872,
+            43.6173784
+          ],
+          [
+            -72.80312,
+            43.6174287
+          ],
+          [
+            -72.8031363,
+            43.6174402
+          ],
+          [
+            -72.8031698,
+            43.6174287
+          ],
+          [
+            -72.8032516,
+            43.6174862
+          ],
+          [
+            -72.8032875,
+            43.617474
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "d2252a7a-c803-49a1-b41d-7f514a8cfa00",
+        "geometry": "Microsoft ML Buildings",
+        "beforeM": -20.8,
+        "afterM": 9.7,
+        "ring": [
+          [
+            -72.8031725,
+            43.6174288
+          ],
+          [
+            -72.8031349,
+            43.6174405
+          ],
+          [
+            -72.8031188,
+            43.6174288
+          ],
+          [
+            -72.8030866,
+            43.6173783
+          ],
+          [
+            -72.803151,
+            43.6173317
+          ],
+          [
+            -72.8031188,
+            43.617289
+          ],
+          [
+            -72.8033656,
+            43.6171065
+          ],
+          [
+            -72.8038108,
+            43.6174211
+          ],
+          [
+            -72.8034353,
+            43.6177007
+          ],
+          [
+            -72.8032851,
+            43.6174754
+          ],
+          [
+            -72.8032529,
+            43.6174871
+          ],
+          [
+            -72.8031725,
+            43.6174288
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "K-1 Lodge, Killington",
+      "point": [
+        -72.8036445,
+        43.6170444
+      ],
+      "id": "c78add10-e8d0-4613-bf9e-6809f6f63d8b",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "USGS_LPC_VT_Rutland_Lot8_2013_LAS_2016",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_VT_Rutland_Lot8_2013_LAS_2016/ept.json",
+      "before": [
+        58,
+        0,
+        0
+      ],
+      "after": [
+        58,
+        58,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8064779,43.6150498,-72.8008941,43.6190922/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8046166,43.6163973,-72.8027554,43.6177447/512x512.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233020/part-00187-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "previousLodge": {
+      "coordinates": [
+        -72.803686,
+        43.617071
+      ],
+      "name": "K-1 Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255677020"
+    }
+  },
+  {
+    "area": "kitzbuehel",
+    "feature": "node/4719354872",
+    "name": "Gasthaus z'Röhrmoos",
+    "origin": [
+      12.324624,
+      47.4386649
+    ],
+    "point": [
+      12.324624,
+      47.4386649
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the inn along its southeast side.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "11",
+        "geometry": "ms",
+        "beforeM": 2.2,
+        "afterM": 2.2
+      },
+      {
+        "source": "buildings",
+        "feature": "09358716-6db4-41b4-a054-aaecdd593636",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.6,
+        "afterM": 2.6
+      }
+    ],
+    "listing": {
+      "name": "Gasthaus Z' Rohrmoos",
+      "point": [
+        12.3247021,
+        47.4387449
+      ],
+      "id": "e91367d0-5155-4d46-b394-4368924ae889",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1371859.983,6013860.721,1372081.752,6014082.49&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230023/part-00166-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kitzbuehel",
+    "feature": "way/228963415",
+    "name": "Hocheckhütte",
+    "origin": [
+      12.3724752,
+      47.4275389
+    ],
+    "point": [
+      12.3724752,
+      47.4275389
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the mountain hut listing agree.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 4.9,
+        "afterM": 4.9
+      },
+      {
+        "source": "buildings",
+        "feature": "fa40361f-f842-4dc4-99f0-84bbd23b901d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.3,
+        "afterM": 5.3,
+        "name": "Hocheckhütte"
+      }
+    ],
+    "listing": {
+      "name": "Hocheckhütte",
+      "point": [
+        12.3724133,
+        47.4275683
+      ],
+      "id": "d8c40ef2-474c-4ea0-a69c-e1652e42a8b4",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1377186.778,6012029.804,1377408.5,6012251.526&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230023/part-00166-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kitzbuehel",
+    "feature": "node/662483755",
+    "name": "Adlerhütte",
+    "origin": [
+      12.4083886,
+      47.4621236
+    ],
+    "point": [
+      12.4083886,
+      47.4621236
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes support the chalet at the edge of the trees.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 2.2,
+        "afterM": 2.2
+      },
+      {
+        "source": "buildings",
+        "feature": "cf342375-c035-487b-9d23-4a4b6ee0b518",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.1,
+        "afterM": 4.1
+      }
+    ],
+    "listing": {
+      "name": "Adlerhütte Kitzbühel",
+      "point": [
+        12.4085158,
+        47.4620665
+      ],
+      "id": "fb9583d8-99e1-46b0-9123-884481e00788",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1381184.566,6017722.401,1381406.435,6017944.269&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230023/part-00166-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

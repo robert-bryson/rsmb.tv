@@ -1,0 +1,53 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "snowstar-0-p1": "https://www.skisnowstar.com/trail-map.pdf",
+    "operator-7109e0c43cfa": "https://www.skisnowstar.com/dining-options.html"
+  },
+  "sourceLabels": {
+    "snowstar-0-p1": "Undated map · p. 1",
+    "operator-7109e0c43cfa": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "The Lodge at Snowstar",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.d65c0a89-5277-4327-ab07-e6feca11df35#18/41.4252436/-90.7461825",
+      "point": [
+        -90.7461825,
+        41.4252436
+      ],
+      "precision": "site",
+      "sheet": "snowstar-0-p1",
+      "food": [
+        "Lodge dining"
+      ],
+      "tenantSheets": {
+        "Lodge dining": "operator-7109e0c43cfa"
+      }
+    },
+    {
+      "name": "Main parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -90.7454936,
+        41.4246417
+      ],
+      "sheet": "snowstar-0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking.",
+        "source": "https://skisnowstar.com/getting-here-and-parking.html"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7488781,41.4232224,-90.7434869,41.4272648/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2025-09-16"
+  }
+}

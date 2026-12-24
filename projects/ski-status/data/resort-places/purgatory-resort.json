@@ -1,0 +1,114 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "purgatory-resort-0-p1": "https://www.purgatory.ski/wp-content/uploads/sites/2/2026/11/Purgatory_Winter26-27_TrailMap_Website.pdf",
+    "purgatory-resort-access5-p1": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/EV-Area-Map-2.pdf"
+  },
+  "sourceLabels": {
+    "purgatory-resort-0-p1": "2026/27 map · p. 1",
+    "purgatory-resort-access5-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Dante’s Lodge",
+      "kind": "Dining",
+      "osm": "way/760620945",
+      "sheet": "purgatory-resort-0-p1",
+      "point": [
+        -107.8452339,
+        37.622387
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8477858,37.6203658,-107.842682,37.6244082/900x900.jpg?collection=naip&item=co_m_3710726_nw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      }
+    },
+    {
+      "name": "Eolus Building",
+      "kind": "Services",
+      "osm": "way/339463899",
+      "sheet": "purgatory-resort-access5-p1",
+      "point": [
+        -107.815535,
+        37.6309945
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8174798,37.6286407,-107.8123755,37.6326832/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      }
+    },
+    {
+      "name": "Kendall Building",
+      "kind": "Services",
+      "osm": "way/339463897",
+      "sheet": "purgatory-resort-access5-p1",
+      "point": [
+        -107.8143203,
+        37.6309388
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8174798,37.6286407,-107.8123755,37.6326832/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      }
+    },
+    {
+      "name": "Ticket Office",
+      "kind": "Services",
+      "osm": "node/6410371818",
+      "sheet": "purgatory-resort-access5-p1",
+      "point": [
+        -107.81433,
+        37.6303294
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/101457/52564",
+        "observation": "The plaza plan puts ticket sales on the plaza side of Purgatory Lodge, between Purgy’s and the front desk. The pin matches that frontage. Check the open window on arrival.",
+        "support": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/Purgatory_Winter21-22_BaseAreaPlazaMap-1.pdf"
+      }
+    },
+    {
+      "name": "Village Center",
+      "kind": "Services",
+      "osm": "way/339463898",
+      "sheet": "purgatory-resort-access5-p1",
+      "point": [
+        -107.81485,
+        37.630785
+      ],
+      "precision": "building",
+      "food": [
+        "Hoody's"
+      ],
+      "tenantSheets": {
+        "Hoody's": "purgatory-resort-0-p1"
+      },
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8174798,37.6286407,-107.8123755,37.6326832/900x900.jpg?collection=naip&item=co_m_3710718_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The connected village wing includes the pin in both building layers."
+      }
+    }
+  ]
+}

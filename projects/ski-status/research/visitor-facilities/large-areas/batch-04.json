@@ -1,0 +1,2935 @@
+[
+  {
+    "area": "deer-valley-resort",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Empire Canyon": "mountain",
+      "Silver Lake": "mountain",
+      "Snow Park": "base",
+      "Jordanelle": "base",
+      "East Village": "base"
+    },
+    "existing": [
+      {
+        "name": "Empire Canyon Lodge",
+        "sector": "Empire Canyon",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Empire Canyon Grill",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Silver Lake Lodge",
+        "sector": "Silver Lake",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Silver Lake Restaurant",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Royal Street Café",
+            "source": "large-3"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake Rental Shop",
+            "source": "large-4"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake ski storage",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake basket check",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake day lockers",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake information desk",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Silver Lake lost and found",
+            "source": "large-5"
+          }
+        ]
+      },
+      {
+        "name": "Snow Park Lodge",
+        "sector": "Snow Park",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Snow Park Restaurant",
+            "source": "large-6"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park Rental Shop",
+            "source": "large-4"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park ski storage",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park basket check",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park day lockers",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park information desk",
+            "source": "large-5"
+          },
+          {
+            "kind": "Services",
+            "name": "Snow Park lost and found",
+            "source": "large-5"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Snow Park parking",
+        "sector": "Snow Park",
+        "kind": "Parking",
+        "source": "large-7",
+        "precision": "lot",
+        "osm": "way/1104496906",
+        "group": "na1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4785831,
+          40.6404571
+        ],
+        "view": "8caba57b24daff175771dd23a44119021ae323e8c52cc75850e595cd2f6ba04e",
+        "observation": "The outline covers the main parking area north of the lodge. It does not distinguish numbered rows.",
+        "outline": [
+          [
+            -111.4786748,
+            40.6382822
+          ],
+          [
+            -111.4787649,
+            40.6384798
+          ],
+          [
+            -111.478704,
+            40.6387606
+          ],
+          [
+            -111.4787016,
+            40.6393775
+          ],
+          [
+            -111.4786748,
+            40.6394791
+          ],
+          [
+            -111.478687,
+            40.6396934
+          ],
+          [
+            -111.4787406,
+            40.6397691
+          ],
+          [
+            -111.4784971,
+            40.6397654
+          ],
+          [
+            -111.4785117,
+            40.6399778
+          ],
+          [
+            -111.4789742,
+            40.6399815
+          ],
+          [
+            -111.4790254,
+            40.6403565
+          ],
+          [
+            -111.479225,
+            40.6403454
+          ],
+          [
+            -111.479259,
+            40.640495
+          ],
+          [
+            -111.4794708,
+            40.6404821
+          ],
+          [
+            -111.4794538,
+            40.6406003
+          ],
+          [
+            -111.479298,
+            40.6408256
+          ],
+          [
+            -111.4787454,
+            40.6408736
+          ],
+          [
+            -111.4787649,
+            40.6410048
+          ],
+          [
+            -111.4791081,
+            40.6410713
+          ],
+          [
+            -111.4790959,
+            40.642475
+          ],
+          [
+            -111.479057,
+            40.6425692
+          ],
+          [
+            -111.478889,
+            40.6426653
+          ],
+          [
+            -111.4778618,
+            40.6426745
+          ],
+          [
+            -111.4778521,
+            40.6414555
+          ],
+          [
+            -111.4779227,
+            40.6411692
+          ],
+          [
+            -111.4778983,
+            40.6386405
+          ],
+          [
+            -111.4779348,
+            40.6384595
+          ],
+          [
+            -111.4780103,
+            40.638332
+          ],
+          [
+            -111.478171,
+            40.6382397
+          ],
+          [
+            -111.4786748,
+            40.6382822
+          ]
+        ]
+      },
+      {
+        "name": "Carpenter Express",
+        "sector": "Snow Park",
+        "kind": "Access",
+        "source": "large-8",
+        "precision": "point",
+        "osm": "node/427143562",
+        "group": "na1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4793029,
+          40.6376337
+        ],
+        "view": "034374e54f2993e8789c823f77f21dca640082e174a06a3fc1d1bb91f7584b7b",
+        "observation": "The loading station is the eastern of the two adjacent terminals at the lodge.",
+        "mappedName": "Carpenter Express"
+      },
+      {
+        "name": "Silver Lake Express",
+        "sector": "Snow Park",
+        "kind": "Access",
+        "source": "large-8",
+        "precision": "point",
+        "osm": "node/427109030",
+        "group": "na1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4795711,
+          40.6376785
+        ],
+        "view": "f8642d0626bc35c13a5536082198b6b1b574a7b328123295939b5ff5c556d5dc",
+        "observation": "This terminal is just west of Carpenter Express.",
+        "mappedName": "Silver Lake Express"
+      },
+      {
+        "name": "Jordanelle Express Gondola",
+        "sector": "Jordanelle",
+        "kind": "Access",
+        "source": "large-7",
+        "precision": "point",
+        "osm": "node/1201257798",
+        "group": "na1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4516314,
+          40.63599
+        ],
+        "view": "19c6dd99228d2be18f70ddad48f48c8684aeafdf1575157fad1a2090f2ac5104",
+        "observation": "The base terminal roof is on the inside of the road bend.",
+        "mappedName": "Jordanelle Express Gondola"
+      },
+      {
+        "name": "East Village Gondola",
+        "sector": "East Village",
+        "kind": "Access",
+        "source": "large-8",
+        "precision": "point",
+        "osm": "node/7876076097",
+        "group": "geo13_ev",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          -111.442819,
+          40.6189589
+        ],
+        "view": "dae68f51ebec79e7101ba8c36f81e589341fe42daea6294e143771576fee2ff8",
+        "observation": "The lower terminal is visible beside the village construction site."
+      },
+      {
+        "name": "Keetley Express",
+        "sector": "East Village",
+        "kind": "Access",
+        "source": "large-8",
+        "precision": "point",
+        "osm": "node/7876048182",
+        "group": "na1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -111.4431616,
+          40.62008
+        ],
+        "view": "9aa640f1d0bba1e9757c8d6a70003a10d035655866d80df963442fa51bd9ef37",
+        "observation": "The lower chair terminal sits north of the gondola at the edge of the new development.",
+        "mappedName": "Keetley Express"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.deervalley.com/things-to-do/restaurants/empire-canyon-grill",
+        "label": "Visitor guide",
+        "sha256": "6bac968abfa2f54e3015407b069fa60d87381bfb4c4efa614996c244b9382c1b"
+      },
+      "large-2": {
+        "url": "https://www.deervalley.com/things-to-do/restaurants/silver-lake-restaurant",
+        "label": "Visitor guide",
+        "sha256": "129ba20abfbc29b7e5aa5bfa44dbbee10c7cd07a53eb96a4ba7243e4d4ef105d"
+      },
+      "large-3": {
+        "url": "https://www.deervalley.com/things-to-do/restaurants/royal-street-cafe",
+        "label": "Visitor guide",
+        "sha256": "8d660889624d4b96c099065a31638d66528141401beef1669acd5cadb0231389"
+      },
+      "large-4": {
+        "url": "https://www.deervalley.com/plan-your-trip/ski-rentals",
+        "label": "Visitor guide",
+        "sha256": "3e5e36d3ee6fd43202cbe0da2d7ca846ca8e8433d8488407994984f593567aa2"
+      },
+      "large-5": {
+        "url": "https://www.deervalley.com/explore-the-mountain/guest-services",
+        "label": "Visitor guide",
+        "sha256": "5819bcdd58d55dd5b9180d51e22854d6185a8aa89b9a74e2f7b23997f23010be"
+      },
+      "large-6": {
+        "url": "https://www.deervalley.com/things-to-do/restaurants/snow-park-restaurant",
+        "label": "Visitor guide",
+        "sha256": "4a3280acf4ed20ca4e84e13f13f1eaac38de26d70099f304c79a2a33b199279b"
+      },
+      "large-7": {
+        "url": "https://www.deervalley.com/plan-your-trip/getting-here",
+        "label": "Visitor guide",
+        "sha256": "8f4833da439bfe823febe5ccdd798e9333350d40a4dbed043fde9a3ac92f4369"
+      },
+      "large-8": {
+        "url": "https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627",
+        "label": "2026/27 map",
+        "sha256": "43aa90587ded357427b63a128f1aa972e363400b1d27bd3d7ff5fd4b017be17b"
+      },
+      "large-9": {
+        "url": "https://www.deervalley.com/things-to-do/restaurants/east-village-restaurant",
+        "label": "Visitor guide",
+        "sha256": "b655497ad326ddcd17045e28b771f4da343569ade84f0ad90f7f7dd55c678e37"
+      }
+    },
+    "extracts": {
+      "geo13_ev": {
+        "sha256": "c7bf608713e50e2a85be54f5e6e29248899a8f1a4b2b1542642a94e300304b84",
+        "url": "https://ovp.dresel.systems/api-na/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C40.618959%2C-111.442819%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C40.618959%2C-111.442819%29%5Bamenity%5D%3Bnwr%28around%3A320%2C40.618959%2C-111.442819%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C40.618959%2C-111.442819%29%5Bshop%5D%3Bnwr%28around%3A320%2C40.618959%2C-111.442819%29%5Btourism%5D%3Bnwr%28around%3A320%2C40.618959%2C-111.442819%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Patrol buildings at Sterling, Empire, Lady Morgan, Carpenter, Northside, Mountaineer, Jordanelle, Keetley, Pioche, Big Dutch Peak and Park Peak",
+        "nextCheck": "The full directory lists four more sites than the FAQ. Obtain marked roof or entrance positions among the summit structures.",
+        "sources": [
+          "large-5",
+          "large-8"
+        ]
+      },
+      {
+        "target": "East Village winter parking, restaurant, rentals and ski storage",
+        "nextCheck": "Match the finished day facilities and lot boundaries to a winter plan after construction.",
+        "sources": [
+          "large-7",
+          "large-9",
+          "large-4",
+          "large-5"
+        ]
+      },
+      {
+        "target": "Jordanelle parking and Richardson Flat shuttle",
+        "nextCheck": "Identify the public arrival bays independently of the nearby residential lots.",
+        "sources": [
+          "large-7"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "palisades-tahoe",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "High Camp": "mountain",
+      "Everline": "base",
+      "Palisades Village": "base",
+      "Gold Coast": "mountain",
+      "Alpine": "base"
+    },
+    "existing": [
+      {
+        "name": "High Camp",
+        "sector": "High Camp"
+      },
+      {
+        "name": "Everline Resort & Spa",
+        "sector": "Everline",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Everline ticket kiosk",
+            "source": "large-1"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Olympic House",
+        "sector": "Palisades Village",
+        "kind": "Lodges",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/187059229",
+        "group": "geo14_ol",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          -120.2359861,
+          39.1960696
+        ],
+        "view": "46614940a49dddb81ec0fb8ef32911dfaa9b3838bab222493705191e946bf227",
+        "observation": "The lodge marker falls inside the roof west of the Funitel plaza.",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Wildflour Baking Company",
+            "source": "large-2"
+          },
+          {
+            "kind": "Dining",
+            "name": "Bar One",
+            "source": "large-3"
+          },
+          {
+            "kind": "Services",
+            "name": "Olympic House ski and snowboard check",
+            "source": "large-1"
+          }
+        ],
+        "outline": [
+          [
+            -120.2365209,
+            39.1961901
+          ],
+          [
+            -120.2365148,
+            39.1961853
+          ],
+          [
+            -120.2365608,
+            39.1961501
+          ],
+          [
+            -120.2366198,
+            39.1961963
+          ],
+          [
+            -120.2367599,
+            39.1960887
+          ],
+          [
+            -120.2366974,
+            39.1960398
+          ],
+          [
+            -120.2367107,
+            39.1960296
+          ],
+          [
+            -120.2365579,
+            39.1959101
+          ],
+          [
+            -120.2365414,
+            39.1959217
+          ],
+          [
+            -120.2364179,
+            39.1958165
+          ],
+          [
+            -120.2364327,
+            39.1958063
+          ],
+          [
+            -120.2364034,
+            39.1957313
+          ],
+          [
+            -120.2362055,
+            39.1957749
+          ],
+          [
+            -120.2360541,
+            39.1957429
+          ],
+          [
+            -120.2360284,
+            39.1957648
+          ],
+          [
+            -120.2359979,
+            39.1957907
+          ],
+          [
+            -120.2358964,
+            39.1958512
+          ],
+          [
+            -120.2358862,
+            39.1958573
+          ],
+          [
+            -120.2358692,
+            39.1958456
+          ],
+          [
+            -120.2358542,
+            39.1958558
+          ],
+          [
+            -120.23583,
+            39.1958549
+          ],
+          [
+            -120.2358111,
+            39.1958605
+          ],
+          [
+            -120.2357964,
+            39.1958692
+          ],
+          [
+            -120.2357887,
+            39.1958788
+          ],
+          [
+            -120.2357872,
+            39.1958931
+          ],
+          [
+            -120.235788,
+            39.1959071
+          ],
+          [
+            -120.2357258,
+            39.1959532
+          ],
+          [
+            -120.2357075,
+            39.1959686
+          ],
+          [
+            -120.2356968,
+            39.1959819
+          ],
+          [
+            -120.2356882,
+            39.1959969
+          ],
+          [
+            -120.2356826,
+            39.1960166
+          ],
+          [
+            -120.2356811,
+            39.1960351
+          ],
+          [
+            -120.2356856,
+            39.1960556
+          ],
+          [
+            -120.2356917,
+            39.196067
+          ],
+          [
+            -120.2356989,
+            39.1960776
+          ],
+          [
+            -120.2356892,
+            39.1960824
+          ],
+          [
+            -120.2357212,
+            39.1962041
+          ],
+          [
+            -120.2357405,
+            39.1961974
+          ],
+          [
+            -120.2357974,
+            39.1962446
+          ],
+          [
+            -120.2357144,
+            39.1962837
+          ],
+          [
+            -120.235731,
+            39.1963011
+          ],
+          [
+            -120.2357169,
+            39.1963092
+          ],
+          [
+            -120.2357955,
+            39.1963914
+          ],
+          [
+            -120.2358108,
+            39.1964075
+          ],
+          [
+            -120.2358249,
+            39.1963994
+          ],
+          [
+            -120.2358329,
+            39.1964078
+          ],
+          [
+            -120.2360249,
+            39.1962789
+          ],
+          [
+            -120.2360184,
+            39.1962741
+          ],
+          [
+            -120.2361238,
+            39.1961885
+          ],
+          [
+            -120.2361406,
+            39.196201
+          ],
+          [
+            -120.2361661,
+            39.1961802
+          ],
+          [
+            -120.2361343,
+            39.1961567
+          ],
+          [
+            -120.2361463,
+            39.196147
+          ],
+          [
+            -120.2361657,
+            39.1961614
+          ],
+          [
+            -120.2363087,
+            39.1960453
+          ],
+          [
+            -120.2362893,
+            39.1960309
+          ],
+          [
+            -120.2362998,
+            39.1960223
+          ],
+          [
+            -120.2364346,
+            39.196122
+          ],
+          [
+            -120.2363861,
+            39.1961614
+          ],
+          [
+            -120.2364207,
+            39.1961865
+          ],
+          [
+            -120.2365209,
+            39.1961901
+          ]
+        ],
+        "primaryPoint": [
+          -120.236138,
+          39.196029
+        ]
+      },
+      {
+        "name": "Aerial Tram",
+        "sector": "Palisades Village",
+        "kind": "Access",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/952550380",
+        "group": "geo14_ol",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          -120.2359559,
+          39.1968096
+        ],
+        "view": "7ad9d6e340ab87542b14a2d58e2b5ca06f0a45232037d6bd9672a56b50acd1cf",
+        "observation": "The tram building is on the north side of the plaza.",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Aerial Tram ticket kiosk",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Gold Coast Funitel",
+        "sector": "Palisades Village",
+        "kind": "Access",
+        "source": "large-4",
+        "precision": "building",
+        "osm": "way/187059280",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2353243,
+          39.1959035
+        ],
+        "view": "dceabc9f1228bf40f1ce997f275d73437797930add2265de39b7003bf34fbb4a",
+        "observation": "The lower terminal roof sits immediately east of Olympic House.",
+        "mappedName": "Funitel base",
+        "outline": [
+          [
+            -120.2356329,
+            39.1959358
+          ],
+          [
+            -120.2350854,
+            39.1960582
+          ],
+          [
+            -120.2350711,
+            39.1960197
+          ],
+          [
+            -120.2350531,
+            39.1960237
+          ],
+          [
+            -120.2350121,
+            39.1959136
+          ],
+          [
+            -120.2350301,
+            39.1959096
+          ],
+          [
+            -120.2350159,
+            39.1958713
+          ],
+          [
+            -120.2351938,
+            39.1958316
+          ],
+          [
+            -120.2355633,
+            39.1957489
+          ],
+          [
+            -120.23559,
+            39.1958222
+          ],
+          [
+            -120.2356329,
+            39.1959358
+          ]
+        ]
+      },
+      {
+        "name": "Palisades general parking south",
+        "sector": "Palisades Village",
+        "kind": "Parking",
+        "source": "large-5",
+        "precision": "lot",
+        "osm": "way/733061061",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2312939,
+          39.1965944
+        ],
+        "view": "aa0b0a89d295f3b3a75aaee28e69e465f9298c0ce9818e54a7605ac975782e0d",
+        "observation": "This is the larger of the two adjoining general parking sections east of the village.",
+        "mappedName": "General Parking",
+        "outline": [
+          [
+            -120.2309471,
+            39.1975776
+          ],
+          [
+            -120.2308223,
+            39.1973383
+          ],
+          [
+            -120.2307264,
+            39.1973151
+          ],
+          [
+            -120.2305677,
+            39.1971964
+          ],
+          [
+            -120.2306172,
+            39.1970413
+          ],
+          [
+            -120.2306785,
+            39.1969772
+          ],
+          [
+            -120.2308318,
+            39.1969624
+          ],
+          [
+            -120.2310454,
+            39.1970237
+          ],
+          [
+            -120.2311009,
+            39.1971341
+          ],
+          [
+            -120.2310733,
+            39.1972382
+          ],
+          [
+            -120.2310252,
+            39.1972912
+          ],
+          [
+            -120.2311242,
+            39.1974986
+          ],
+          [
+            -120.2326262,
+            39.1968376
+          ],
+          [
+            -120.2325887,
+            39.1966796
+          ],
+          [
+            -120.2324653,
+            39.1964177
+          ],
+          [
+            -120.2325703,
+            39.196328
+          ],
+          [
+            -120.2323876,
+            39.1959471
+          ],
+          [
+            -120.2322829,
+            39.1959604
+          ],
+          [
+            -120.2321917,
+            39.1959355
+          ],
+          [
+            -120.232138,
+            39.1958232
+          ],
+          [
+            -120.2320468,
+            39.1957484
+          ],
+          [
+            -120.2320147,
+            39.195686
+          ],
+          [
+            -120.2319557,
+            39.195395
+          ],
+          [
+            -120.2319288,
+            39.1953493
+          ],
+          [
+            -120.2317679,
+            39.1953659
+          ],
+          [
+            -120.2316821,
+            39.1953742
+          ],
+          [
+            -120.2316256,
+            39.1954349
+          ],
+          [
+            -120.2311961,
+            39.1955282
+          ],
+          [
+            -120.2309927,
+            39.195541
+          ],
+          [
+            -120.2307271,
+            39.1955234
+          ],
+          [
+            -120.2307061,
+            39.1956072
+          ],
+          [
+            -120.2305465,
+            39.1962439
+          ],
+          [
+            -120.2303224,
+            39.1962728
+          ],
+          [
+            -120.2301377,
+            39.1963532
+          ],
+          [
+            -120.2302068,
+            39.196451
+          ],
+          [
+            -120.2301961,
+            39.1965133
+          ],
+          [
+            -120.2299547,
+            39.1966381
+          ],
+          [
+            -120.2298632,
+            39.1966622
+          ],
+          [
+            -120.2298358,
+            39.1968653
+          ],
+          [
+            -120.2304,
+            39.1968542
+          ],
+          [
+            -120.2304,
+            39.1978395
+          ],
+          [
+            -120.2309471,
+            39.1975776
+          ]
+        ]
+      },
+      {
+        "name": "Palisades general parking north",
+        "sector": "Palisades Village",
+        "kind": "Parking",
+        "source": "large-5",
+        "precision": "lot",
+        "osm": "way/733061062",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2318224,
+          39.197642
+        ],
+        "view": "34e6a2277787b3b6aa6e89862f3d7d8b0037cd7d7d85ab60b480558a1df6cd4f",
+        "observation": "The triangular parking area abuts the north side of the larger section.",
+        "mappedName": "General Parking",
+        "outline": [
+          [
+            -120.2326316,
+            39.1969457
+          ],
+          [
+            -120.2326262,
+            39.1983384
+          ],
+          [
+            -120.2325509,
+            39.1983026
+          ],
+          [
+            -120.2320791,
+            39.198295
+          ],
+          [
+            -120.2314012,
+            39.1982358
+          ],
+          [
+            -120.2303769,
+            39.1980311
+          ],
+          [
+            -120.2303946,
+            39.1979351
+          ],
+          [
+            -120.2304482,
+            39.1978936
+          ],
+          [
+            -120.2325404,
+            39.1969665
+          ],
+          [
+            -120.2326316,
+            39.1969457
+          ]
+        ]
+      },
+      {
+        "name": "POW carpool parking",
+        "sector": "Palisades Village",
+        "kind": "Parking",
+        "source": "large-5",
+        "precision": "lot",
+        "osm": "way/733061088",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2343282,
+          39.1977427
+        ],
+        "view": "1ae259d35e4fbb3cc651d47cb22e89aa204f20456933fbdd1587e2f5763888be",
+        "observation": "The designated carpool lot faces the north side of the village.",
+        "mappedName": "POW Carpool Parking",
+        "outline": [
+          [
+            -120.2355659,
+            39.1981575
+          ],
+          [
+            -120.2355756,
+            39.1974536
+          ],
+          [
+            -120.2345256,
+            39.1972204
+          ],
+          [
+            -120.2344239,
+            39.1971512
+          ],
+          [
+            -120.2334921,
+            39.1976803
+          ],
+          [
+            -120.233268,
+            39.197727
+          ],
+          [
+            -120.2328177,
+            39.1977656
+          ],
+          [
+            -120.2327737,
+            39.1977584
+          ],
+          [
+            -120.2327871,
+            39.1983342
+          ],
+          [
+            -120.2328356,
+            39.1983071
+          ],
+          [
+            -120.2341071,
+            39.1983275
+          ],
+          [
+            -120.2347617,
+            39.1983095
+          ],
+          [
+            -120.2355659,
+            39.1981575
+          ]
+        ]
+      },
+      {
+        "name": "Parallel Mountain Sports",
+        "sector": "Palisades Village",
+        "kind": "Services",
+        "source": "large-1",
+        "precision": "point",
+        "osm": "node/8779584788",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.235861,
+          39.1965447
+        ],
+        "view": "df930f215ba85e338908d51c7f296bb1043ed7c8bcab159ee595feb0a857fbb1",
+        "observation": "The mapped shop is on the plaza between Olympic House and the tram.",
+        "mappedName": "Parallel Mountain Sports"
+      },
+      {
+        "name": "Le Chamois and Loft Bar",
+        "sector": "Palisades Village",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/952636347",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.236157,
+          39.1963784
+        ],
+        "view": "ba5803f17c40c7bf79142e97ba76f924d02a28c1aed87a5636a1b436f9f106ba",
+        "observation": "The mapped dining point sits north of Olympic House beside the plaza.",
+        "mappedName": "Le Chamois"
+      },
+      {
+        "name": "Rocker",
+        "sector": "Palisades Village",
+        "kind": "Dining",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/7981714016",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.234952,
+          39.1965665
+        ],
+        "view": "3d870bf79935749927e0a7e586aa0bb14b391e88ca37b8806df1b63a91c2161f",
+        "observation": "The mapped restaurant is on the village side of the plaza.",
+        "mappedName": "Rocker"
+      },
+      {
+        "name": "Coffeebar Olympic Valley",
+        "sector": "Palisades Village",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/8303785525",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2330492,
+          39.1970324
+        ],
+        "view": "ae78b6cae391e75673231a35966c15a851f8240066d6f16871ac9e814f95b219",
+        "observation": "The café marker is along the north side of the village.",
+        "mappedName": "Coffeebar"
+      },
+      {
+        "name": "Gold Coast Lodge",
+        "sector": "Gold Coast",
+        "kind": "Lodges",
+        "source": "large-7",
+        "precision": "building",
+        "osm": "way/81601781",
+        "group": "na0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -120.2655682,
+          39.1890772
+        ],
+        "view": "59d16b83f9018fbae7b00dc820cf2c4d2e2f82ea3a0fecdcb33e209c6efa0d5f",
+        "observation": "The lodge is part of the complex at the top of the Funitel.",
+        "mappedName": "Gold Coast Lodge",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "The Arc",
+            "source": "large-7"
+          },
+          {
+            "kind": "Dining",
+            "name": "Starbucks at Gold Coast",
+            "source": "large-8"
+          }
+        ],
+        "outline": [
+          [
+            -120.2650881,
+            39.1892102
+          ],
+          [
+            -120.2656502,
+            39.189085
+          ],
+          [
+            -120.2657042,
+            39.1892304
+          ],
+          [
+            -120.26554,
+            39.189267
+          ],
+          [
+            -120.2655582,
+            39.189316
+          ],
+          [
+            -120.2661381,
+            39.1891868
+          ],
+          [
+            -120.2660546,
+            39.1889615
+          ],
+          [
+            -120.2661721,
+            39.1889354
+          ],
+          [
+            -120.2661362,
+            39.1888385
+          ],
+          [
+            -120.2655934,
+            39.1889595
+          ],
+          [
+            -120.2655549,
+            39.1888557
+          ],
+          [
+            -120.2650023,
+            39.1889788
+          ],
+          [
+            -120.2650602,
+            39.1891348
+          ],
+          [
+            -120.2650881,
+            39.1892102
+          ]
+        ]
+      },
+      {
+        "name": "Alpine Lodge",
+        "sector": "Alpine",
+        "kind": "Lodges",
+        "source": "large-1",
+        "precision": "building",
+        "osm": "way/452732179",
+        "group": "geo14_al",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          -120.2386393,
+          39.1645228
+        ],
+        "view": "63f9a83d9eaf0b295788cdb1211378acd775f278fc197cc0c114e6c480ccafb8",
+        "observation": "The main lodge fronts the parking area. Rentals and Alpine Kids are on the lower level.",
+        "mappedName": "Alpine Lodge",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Alpine Rental Shop",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine Kids",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine ticket windows",
+            "source": "large-1"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine ticket kiosks",
+            "source": "large-1"
+          },
+          {
+            "kind": "Dining",
+            "name": "Alpine Café",
+            "source": "large-9"
+          },
+          {
+            "kind": "Dining",
+            "name": "Alpine Bar",
+            "source": "large-9"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine Guest Services",
+            "source": "large-10"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine lost and found",
+            "source": "large-10"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine lockers",
+            "source": "large-10"
+          },
+          {
+            "kind": "Services",
+            "name": "Alpine demo and tuning shop",
+            "source": "large-11"
+          }
+        ],
+        "outline": [
+          [
+            -120.2381687,
+            39.1646918
+          ],
+          [
+            -120.2381908,
+            39.1646955
+          ],
+          [
+            -120.2382385,
+            39.1647037
+          ],
+          [
+            -120.238243,
+            39.1646879
+          ],
+          [
+            -120.2385385,
+            39.1647383
+          ],
+          [
+            -120.2385579,
+            39.1646698
+          ],
+          [
+            -120.2386263,
+            39.1646811
+          ],
+          [
+            -120.2386865,
+            39.1646915
+          ],
+          [
+            -120.2389597,
+            39.1647384
+          ],
+          [
+            -120.238991,
+            39.1646283
+          ],
+          [
+            -120.239019,
+            39.164633
+          ],
+          [
+            -120.2390439,
+            39.1646373
+          ],
+          [
+            -120.2390666,
+            39.1645572
+          ],
+          [
+            -120.2390528,
+            39.1645549
+          ],
+          [
+            -120.2390666,
+            39.1645064
+          ],
+          [
+            -120.239146,
+            39.1645199
+          ],
+          [
+            -120.239205,
+            39.16453
+          ],
+          [
+            -120.2392164,
+            39.1644898
+          ],
+          [
+            -120.2391896,
+            39.1644852
+          ],
+          [
+            -120.2392168,
+            39.1643898
+          ],
+          [
+            -120.2391917,
+            39.1643855
+          ],
+          [
+            -120.2391695,
+            39.1643817
+          ],
+          [
+            -120.2391424,
+            39.1644772
+          ],
+          [
+            -120.2390415,
+            39.16446
+          ],
+          [
+            -120.2390482,
+            39.1644365
+          ],
+          [
+            -120.2387734,
+            39.1643896
+          ],
+          [
+            -120.2387915,
+            39.164326
+          ],
+          [
+            -120.2387296,
+            39.1643155
+          ],
+          [
+            -120.2386814,
+            39.1643072
+          ],
+          [
+            -120.2386558,
+            39.1643973
+          ],
+          [
+            -120.2386049,
+            39.1643886
+          ],
+          [
+            -120.238609,
+            39.1643741
+          ],
+          [
+            -120.2383334,
+            39.1643271
+          ],
+          [
+            -120.2383358,
+            39.1643187
+          ],
+          [
+            -120.2382996,
+            39.1643126
+          ],
+          [
+            -120.2382579,
+            39.1644595
+          ],
+          [
+            -120.2382449,
+            39.1644573
+          ],
+          [
+            -120.2382358,
+            39.1644557
+          ],
+          [
+            -120.2381687,
+            39.1646918
+          ]
+        ]
+      },
+      {
+        "name": "Alpine Lodge first aid",
+        "sector": "Alpine",
+        "kind": "Services",
+        "source": "large-10",
+        "precision": "point",
+        "osm": "node/14381768181",
+        "group": "geo14_al",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          -120.2391917,
+          39.1643855
+        ],
+        "view": "cb8b875c83ff026563aa7774d77637118464ad70274028c2d538ba2c670a57e4",
+        "observation": "The mapped entrance at the west end of the lodge agrees with the first-floor plan.",
+        "mappedName": "First Aid"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide",
+        "label": "Visitor guide",
+        "sha256": "8b11fd71fbc01f5632065481b596d9452bc86dbafc73bc9c23c4d8a914a60427"
+      },
+      "large-2": {
+        "url": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/wildflour",
+        "label": "Visitor guide",
+        "sha256": "ae1f1a2dfd360f2b82a52f0478a25db3272ee98de2003d581d85b426a48bdf97"
+      },
+      "large-3": {
+        "url": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/2324-the-village-at-palisades-tahoe-directory.pdf?hash=C039CC622FAABE842C06F9C137080690&rev=3f51ca6f359f4140b21e9c053a201d8c",
+        "label": "2023/24 village directory",
+        "sha256": "167410024383eb6f1cd71ab1ca69b3e38b0d6717e8acfed1e4ea4616c519a213"
+      },
+      "large-4": {
+        "url": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139",
+        "label": "Undated map",
+        "sha256": "82557ccb669964af6aa33a7e029a63e24395e068581b91927eeda08e4d60617d"
+      },
+      "large-5": {
+        "url": "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program",
+        "label": "Visitor guide",
+        "sha256": "19400f05969bbd4519e9f9c3f76824bd0e1068d2dacee9fb1067588a0d412c98"
+      },
+      "large-6": {
+        "url": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/rocker",
+        "label": "Visitor guide",
+        "sha256": "c4567eb40d2cc45a190b9fd0682bf628c5fb3d7a7d9733e2634cb7dd90e33461"
+      },
+      "large-7": {
+        "url": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/arc-at-gold-coast",
+        "label": "Visitor guide",
+        "sha256": "03a6b7885a7709a04d85ff9afb1db2b6a3196afbf514bec2d04116e048052772"
+      },
+      "large-8": {
+        "url": "https://www.palisadestahoe.com/footer/ada-accessibility-services",
+        "label": "Visitor guide",
+        "sha256": "7d37e4ec8556dee42225961685e8da15c856fdf154fe1115e7a6a584ff18c95a"
+      },
+      "large-9": {
+        "url": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/alpine-cafe",
+        "label": "Visitor guide",
+        "sha256": "5f61c1204a526cb480ae7c26d42749df99ebd1042a3ba2f642676c7b88ba1926"
+      },
+      "large-10": {
+        "url": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a",
+        "label": "2024/25 lodge plan",
+        "sha256": "d5279b3e940352a436eaf41097db7b25df02b4d05c9dbb6b8c929486009afe60"
+      },
+      "large-11": {
+        "url": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-ground.pdf?rev=13e28d914d1c4d41b1c29ca8e165083b",
+        "label": "2024/25 lodge plan",
+        "sha256": "691c8dfb495cd78f48b32d2962d12d8326400df1b14088ed3024fc39912d03a9"
+      },
+      "large-12": {
+        "url": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-parking-11x85.pdf?rev=2c10b5f2102d4016a024e2f8eedc73fe",
+        "label": "Visitor plan",
+        "sha256": "49f6a3d76d87dee07cca1013e21d633ac56aea660d6af45524641f0cbdb0e5ed"
+      }
+    },
+    "extracts": {
+      "geo14_ol": {
+        "sha256": "7450a2d910ed539c0685dfeeb8f8a85e74422dd8cf9f1a81dfa80c249a10f232",
+        "url": "https://ovp.dresel.systems/api-na/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C39.19665%2C-120.2377%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C39.19665%2C-120.2377%29%5Bamenity%5D%3Bnwr%28around%3A320%2C39.19665%2C-120.2377%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C39.19665%2C-120.2377%29%5Bshop%5D%3Bnwr%28around%3A320%2C39.19665%2C-120.2377%29%5Btourism%5D%3Bnwr%28around%3A320%2C39.19665%2C-120.2377%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo14_al": {
+        "sha256": "32e3c6b5542c50ce2b91319c0c6925a93d8eea9e042f87445840fd44f2a801ea",
+        "url": "https://ovp.dresel.systems/api-na/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C39.1646%2C-120.2386%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C39.1646%2C-120.2386%29%5Bamenity%5D%3Bnwr%28around%3A320%2C39.1646%2C-120.2386%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C39.1646%2C-120.2386%29%5Bshop%5D%3Bnwr%28around%3A320%2C39.1646%2C-120.2386%29%5Btourism%5D%3Bnwr%28around%3A320%2C39.1646%2C-120.2386%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Alpine parking sections",
+        "nextCheck": "Match the two carpool areas in front of the lodge to individual lot outlines.",
+        "sources": [
+          "large-5",
+          "large-12"
+        ]
+      },
+      {
+        "target": "Village storefronts and clinic",
+        "nextCheck": "Check the older village directory against a current storefront plan before placing other suites.",
+        "sources": [
+          "large-3",
+          "large-1"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "kronplatz",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Kronplatz summit": "mountain",
+      "Riscone": "base",
+      "Olang": "base",
+      "Perca": "base",
+      "Miara": "base",
+      "Piculin": "base",
+      "Passo Furcia": "base"
+    },
+    "existing": [
+      {
+        "name": "LUMEN",
+        "sector": "Kronplatz summit",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "AlpiNN",
+            "source": "large-1"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Riscone ski pass office",
+        "sector": "Riscone",
+        "kind": "Services",
+        "source": "large-2",
+        "precision": "site",
+        "osm": "way/29203384",
+        "group": "geo15_14",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.9416221,
+          46.7723877
+        ],
+        "view": "29ae2334f7fb35fe17073ba9914d9f1a9f6c1e62f91389bedcea3197ded71059",
+        "observation": "The marker is at the base complex on Via Funivia 10. The ticket window is unconfirmed.",
+        "outline": [
+          [
+            11.941143,
+            46.7723808
+          ],
+          [
+            11.9416756,
+            46.772495
+          ],
+          [
+            11.9420214,
+            46.7725691
+          ],
+          [
+            11.9421012,
+            46.7723946
+          ],
+          [
+            11.9417584,
+            46.7723211
+          ],
+          [
+            11.9412227,
+            46.7722063
+          ],
+          [
+            11.941143,
+            46.7723808
+          ]
+        ]
+      },
+      {
+        "name": "Kronplatz I",
+        "sector": "Riscone",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/150413306",
+        "group": "geo15_14",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.942072,
+          46.7721294
+        ],
+        "view": "72f8891589178631d71a849db5a3e78d22a26f02da3f85592dcfa5a6b755d4b2",
+        "observation": "The gondola terminal adjoins the long base building.",
+        "outline": [
+          [
+            11.9420731,
+            46.7720285
+          ],
+          [
+            11.9419983,
+            46.7721911
+          ],
+          [
+            11.9419976,
+            46.7722037
+          ],
+          [
+            11.9420034,
+            46.7722157
+          ],
+          [
+            11.942019,
+            46.7722263
+          ],
+          [
+            11.9420287,
+            46.7722303
+          ],
+          [
+            11.9420482,
+            46.7722303
+          ],
+          [
+            11.9420676,
+            46.7722223
+          ],
+          [
+            11.942084,
+            46.7722085
+          ],
+          [
+            11.9421529,
+            46.7720446
+          ],
+          [
+            11.9420731,
+            46.7720285
+          ]
+        ]
+      },
+      {
+        "name": "Kronplatz 2000",
+        "sector": "Riscone",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/321223196",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9410267,
+          46.771945
+        ],
+        "view": "9dd3889e9dc25bf803de85f684581257bbafdebb1c8a016cdda7942a7db095bc",
+        "observation": "The second valley lift is just west of Kronplatz I.",
+        "mappedName": "Kronplatz 2000"
+      },
+      {
+        "name": "Reischach gondola parking",
+        "sector": "Riscone",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/151355452",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9414835,
+          46.7728622
+        ],
+        "view": "d9c07412a00a8e1afd4262db80c4bc27049735b36e6f5c8db4a52de3b19ec716",
+        "observation": "This parking section faces the Riscone base complex.",
+        "outline": [
+          [
+            11.9403029,
+            46.7727615
+          ],
+          [
+            11.940547,
+            46.7724459
+          ],
+          [
+            11.9419779,
+            46.7727489
+          ],
+          [
+            11.9419845,
+            46.7728042
+          ],
+          [
+            11.9425583,
+            46.7729092
+          ],
+          [
+            11.9426296,
+            46.7729042
+          ],
+          [
+            11.9425399,
+            46.7730811
+          ],
+          [
+            11.942472,
+            46.7732785
+          ],
+          [
+            11.9422921,
+            46.7732512
+          ],
+          [
+            11.9420173,
+            46.7732376
+          ],
+          [
+            11.9403029,
+            46.7727615
+          ]
+        ]
+      },
+      {
+        "name": "Olang I",
+        "sector": "Olang",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/283553882",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.0106459,
+          46.7466929
+        ],
+        "view": "7a2f7130b069b40ce18246807013655158c09bf447c15a029074fc05570267de",
+        "observation": "The mapped valley station sits beside the Gassl parking area.",
+        "mappedName": "Olang I - Valdaora I"
+      },
+      {
+        "name": "Olang gondola parking",
+        "sector": "Olang",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/311153894",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          12.0112183,
+          46.7469454
+        ],
+        "view": "69d37bfeaedf60556c4d4d00079d6487dc27d0f2b2a0017ea5d009a85ae41e1a",
+        "observation": "The elongated parking area is across from the valley terminal.",
+        "outline": [
+          [
+            12.0111407,
+            46.7467451
+          ],
+          [
+            12.011109,
+            46.7467508
+          ],
+          [
+            12.0110464,
+            46.746762
+          ],
+          [
+            12.0109649,
+            46.7468194
+          ],
+          [
+            12.0109156,
+            46.746882
+          ],
+          [
+            12.0109067,
+            46.7469039
+          ],
+          [
+            12.0116143,
+            46.7473313
+          ],
+          [
+            12.0117166,
+            46.7473824
+          ],
+          [
+            12.0117679,
+            46.7473825
+          ],
+          [
+            12.0118021,
+            46.7473407
+          ],
+          [
+            12.0118226,
+            46.7472964
+          ],
+          [
+            12.0118188,
+            46.7472469
+          ],
+          [
+            12.0117806,
+            46.7472039
+          ],
+          [
+            12.0113703,
+            46.7468719
+          ],
+          [
+            12.0110681,
+            46.7465175
+          ],
+          [
+            12.0109864,
+            46.7465082
+          ],
+          [
+            12.0111407,
+            46.7467451
+          ]
+        ]
+      },
+      {
+        "name": "Ried gondola",
+        "sector": "Perca",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/1573070001",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9781099,
+          46.7902441
+        ],
+        "view": "6781d2264d87c7f15d636eb4b71d0026c7edfa8aad350515be0f43e3f1a2f5b4",
+        "observation": "The lower gondola station serves the rail interchange.",
+        "mappedName": "Ried"
+      },
+      {
+        "name": "Miara gondola",
+        "sector": "Miara",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/205880123",
+        "group": "geo15_21",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.9305043,
+          46.7044669
+        ],
+        "view": "8744c7efd9642255614d260e7a0d79dc0dba5e3d422c0fc523bf46fdd29347a0",
+        "observation": "The terminal stands on the east side of the paired lift buildings.",
+        "mappedName": "Station Miara",
+        "outline": [
+          [
+            11.9307485,
+            46.7044536
+          ],
+          [
+            11.9306204,
+            46.7043841
+          ],
+          [
+            11.930416,
+            46.7043192
+          ],
+          [
+            11.9304042,
+            46.704337
+          ],
+          [
+            11.9303642,
+            46.7043241
+          ],
+          [
+            11.9302234,
+            46.7045323
+          ],
+          [
+            11.9302833,
+            46.7045494
+          ],
+          [
+            11.930313,
+            46.7045084
+          ],
+          [
+            11.9305263,
+            46.7045741
+          ],
+          [
+            11.9306429,
+            46.7046145
+          ],
+          [
+            11.9306727,
+            46.7045709
+          ],
+          [
+            11.9307427,
+            46.7045953
+          ],
+          [
+            11.9307967,
+            46.7045137
+          ],
+          [
+            11.930729,
+            46.7044876
+          ],
+          [
+            11.9307485,
+            46.7044536
+          ]
+        ]
+      },
+      {
+        "name": "Skitrans Bronta",
+        "sector": "Miara",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "building",
+        "osm": "way/205880122",
+        "group": "geo15_21",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.9297283,
+          46.7045021
+        ],
+        "view": "f1bbc8da8943a0406ab79c79f6a12e15497507afc08d8301188baab1ec15a877",
+        "observation": "The Bronta terminal is across the forecourt from Miara.",
+        "mappedName": "Station Bronta",
+        "outline": [
+          [
+            11.929848,
+            46.7046416
+          ],
+          [
+            11.9298694,
+            46.7045865
+          ],
+          [
+            11.929899,
+            46.7045186
+          ],
+          [
+            11.9297487,
+            46.7044879
+          ],
+          [
+            11.9296671,
+            46.7043627
+          ],
+          [
+            11.9295654,
+            46.7043974
+          ],
+          [
+            11.929718,
+            46.7046166
+          ],
+          [
+            11.929848,
+            46.7046416
+          ]
+        ]
+      },
+      {
+        "name": "Sporting Ski & Snowboard School",
+        "sector": "Miara",
+        "kind": "Services",
+        "source": "large-5",
+        "precision": "point",
+        "osm": "node/2162288924",
+        "group": "geo15_21",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.9301887,
+          46.7047391
+        ],
+        "view": "a61a9c6b184347d3de65e90478d0ab20e6b25758431f447abe26ac653fd31c6c",
+        "observation": "The school is mapped at Plan de Corones 76 near the Miara lift building.",
+        "mappedName": "Sporting - Ski & Snowboard School"
+      },
+      {
+        "name": "Miara and Bronta parking",
+        "sector": "Miara",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/205880144",
+        "group": "geo15_21",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.9302139,
+          46.7043482
+        ],
+        "view": "e70ab850907d570f9e3547010e9ef2c3bc2f6995bea8dc12ad3ef150f911aa81",
+        "observation": "This public parking section is between the two terminals.",
+        "outline": [
+          [
+            11.9301921,
+            46.7045683
+          ],
+          [
+            11.9302234,
+            46.7045323
+          ],
+          [
+            11.9303642,
+            46.7043241
+          ],
+          [
+            11.9304017,
+            46.7042709
+          ],
+          [
+            11.9302387,
+            46.704234
+          ],
+          [
+            11.9302402,
+            46.7041282
+          ],
+          [
+            11.9301004,
+            46.7041292
+          ],
+          [
+            11.9300611,
+            46.7045493
+          ],
+          [
+            11.9301515,
+            46.704562
+          ],
+          [
+            11.9301921,
+            46.7045683
+          ]
+        ]
+      },
+      {
+        "name": "Piculin gondola",
+        "sector": "Piculin",
+        "kind": "Access",
+        "source": "large-6",
+        "precision": "point",
+        "osm": "node/354932042",
+        "group": "geo15_19",
+        "osmTimestamp": "2026-12-22T21:21:12Z",
+        "point": [
+          11.8928248,
+          46.6923554
+        ],
+        "view": "c60ab1db754406d6328e894bb7332b83ff21849f96b61ef8bdbb88288d06b3b8",
+        "observation": "The valley lift is beside the road transfer area.",
+        "mappedName": "Piculin"
+      },
+      {
+        "name": "Ruis gondola",
+        "sector": "Passo Furcia",
+        "kind": "Access",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/325696901",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9640979,
+          46.7247924
+        ],
+        "view": "baf7921297841c0af5b9c677fa0ee41255018a2e7ad0f9fa9ef23a9e0c6b1c47",
+        "observation": "The lower station sits near the pass road.",
+        "mappedName": "Ruis"
+      },
+      {
+        "name": "Messner Mountain Museum Corones",
+        "sector": "Kronplatz summit",
+        "kind": "Services",
+        "source": "large-7",
+        "precision": "building",
+        "osm": "way/362253228",
+        "group": "eu1",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9543827,
+          46.7372931
+        ],
+        "view": "7bc272a7be31f05829acca8263527bef16edb5b0d57a8e092f8d95385353d390",
+        "observation": "The museum footprint follows the partly buried structure on the summit slope.",
+        "mappedName": "Messner Mountain Museum Corones",
+        "outline": [
+          [
+            11.9544873,
+            46.7374359
+          ],
+          [
+            11.954565,
+            46.7374295
+          ],
+          [
+            11.9547224,
+            46.7374772
+          ],
+          [
+            11.9547199,
+            46.7374434
+          ],
+          [
+            11.9547163,
+            46.7374095
+          ],
+          [
+            11.9546907,
+            46.7373979
+          ],
+          [
+            11.9546866,
+            46.7373741
+          ],
+          [
+            11.9546221,
+            46.7373367
+          ],
+          [
+            11.9543881,
+            46.7371942
+          ],
+          [
+            11.9543824,
+            46.7371092
+          ],
+          [
+            11.9542969,
+            46.7371091
+          ],
+          [
+            11.9542978,
+            46.7372049
+          ],
+          [
+            11.9542733,
+            46.7372245
+          ],
+          [
+            11.9541715,
+            46.7371758
+          ],
+          [
+            11.9541318,
+            46.7372217
+          ],
+          [
+            11.954196,
+            46.7372785
+          ],
+          [
+            11.9542184,
+            46.7372958
+          ],
+          [
+            11.9540673,
+            46.7372785
+          ],
+          [
+            11.9540949,
+            46.7373473
+          ],
+          [
+            11.9542365,
+            46.7373614
+          ],
+          [
+            11.9544873,
+            46.7374359
+          ]
+        ]
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://www.kronplatz.com/en/experience/cook-the-mountain",
+        "label": "Visitor guide",
+        "sha256": "5b4d8e0fc23c595713fa82db510c4c01305712f3b3ff7aa6eba5387d91c90bc1"
+      },
+      "large-2": {
+        "url": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+        "label": "Visitor guide",
+        "sha256": "bbdea1407de68d0fd99db1b9a38c2ef46dad5dc1a375f05a341d41a49a248f0b"
+      },
+      "large-3": {
+        "url": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter",
+        "label": "Visitor guide",
+        "sha256": "91ae0a23f39d5af224d64d230f7104a7b6abfddf7f90cffd40e58fcf640e0d98"
+      },
+      "large-4": {
+        "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+        "label": "Visitor guide",
+        "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+      },
+      "large-5": {
+        "url": "https://skisporting.com/en/contact-and-directions/",
+        "label": "Visitor guide",
+        "sha256": "938a2a604256462752e6be2ded1af82dee11cc2d0880374a59372b761a0f6658"
+      },
+      "large-6": {
+        "url": "https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers",
+        "label": "Visitor guide",
+        "sha256": "16d1c633a7707c88e483c5c7f0d401832cb211ae56c09b8f28acb6c82904c121"
+      },
+      "large-7": {
+        "url": "https://www.kronplatz.com/en/the-kronplatz/activity/mmm-corones",
+        "label": "Visitor guide",
+        "sha256": "b00ce51e70d338a1376c281db41e6f59fb83d4e1ed44208b09e773cb33e1960c"
+      }
+    },
+    "extracts": {
+      "geo15_14": {
+        "sha256": "c02d2aa0534f3a68714a7b39eef615377a0089b7c5942340adefdea972c77cd7",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.772123%2C11.942088%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.772123%2C11.942088%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.772123%2C11.942088%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.772123%2C11.942088%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.772123%2C11.942088%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.772123%2C11.942088%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo15_21": {
+        "sha256": "da1e88ff5f661d271632da4f8d2941921738e0d78ef33c23ef8e7cd00e6b3ceb",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.704455%2C11.930465%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.704455%2C11.930465%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.704455%2C11.930465%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.704455%2C11.930465%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.704455%2C11.930465%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.704455%2C11.930465%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      },
+      "geo15_19": {
+        "sha256": "e7e616dd102d90e6405f084e7b9040cd50715afe78c56fcdf4f713ffbf32d881",
+        "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.692355%2C11.892825%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B"
+      }
+    },
+    "followUp": [
+      {
+        "target": "Ticket offices at Miara, Piculin, Perca and Olang",
+        "nextCheck": "Resolve the individual windows within the published street addresses before attaching them to a lift or shop.",
+        "sources": [
+          "large-2",
+          "large-4"
+        ]
+      },
+      {
+        "target": "Piculin parking and Perca rentals",
+        "nextCheck": "Identify the public lot and rental storefront on a base plan.",
+        "sources": [
+          "large-6",
+          "large-4"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "zao-onsen-ski-resort",
+    "checkedOn": "2026-12-23",
+    "sectors": {
+      "Yokokura": "base",
+      "Zao Onsen": "base",
+      "Nakamori": "base",
+      "Uwanodai": "base",
+      "Omori": "base",
+      "Jizo": "mountain",
+      "Juhyo Kogen": "mountain",
+      "Torikabuto": "mountain",
+      "Chuo Kogen": "mountain"
+    },
+    "existing": [
+      {
+        "name": "Zao Ropeway Sanroku Station",
+        "sector": "Yokokura",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Zao Utopia Ski School",
+            "source": "large-1"
+          }
+        ]
+      },
+      {
+        "name": "Zao Onsen bus terminal",
+        "sector": "Zao Onsen"
+      },
+      {
+        "name": "Zao Chuo Ropeway Onsen Station",
+        "sector": "Nakamori",
+        "tenants": [
+          {
+            "kind": "Services",
+            "name": "Zao Grand Ski School",
+            "source": "large-1"
+          }
+        ]
+      }
+    ],
+    "additions": [
+      {
+        "name": "Sky Cable Uwanodai Station",
+        "sector": "Uwanodai",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/310732759",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3979863,
+          38.1708557
+        ],
+        "view": "dd0a38774d108e7544237dcf74a605ac43014059d182c2d5c0b52fc255c60dec",
+        "observation": "The station building is at the foot of the Sky Cable line.",
+        "mappedName": "上の台駅",
+        "outline": [
+          [
+            140.3977834,
+            38.1709741
+          ],
+          [
+            140.3981898,
+            38.1709735
+          ],
+          [
+            140.3981892,
+            38.1707373
+          ],
+          [
+            140.3977828,
+            38.1707379
+          ],
+          [
+            140.3977834,
+            38.1709741
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Restaurant Omori",
+        "sector": "Omori",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/11052523463",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3836904,
+          38.15761
+        ],
+        "view": "9a493c11173904ff18ed75c07ae39d7992bc3d48c42da3b24c78c9f153e95235",
+        "observation": "The restaurant is mapped at the base near the south end of the parking area.",
+        "mappedName": "レストラン大森",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "P7 Omori parking east",
+        "sector": "Omori",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/1372666371",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3830382,
+          38.1586406
+        ],
+        "view": "4e90bdbd6c617bd8cdd73609d81a333ebafbc8d673ceaf46e89337d3cf65a6c1",
+        "observation": "The east section of P7 follows the edge of the forest.",
+        "outline": [
+          [
+            140.3831487,
+            38.1593249
+          ],
+          [
+            140.3827817,
+            38.1590021
+          ],
+          [
+            140.3827726,
+            38.1579563
+          ],
+          [
+            140.3829721,
+            38.1580194
+          ],
+          [
+            140.3831808,
+            38.1580266
+          ],
+          [
+            140.3832886,
+            38.1580735
+          ],
+          [
+            140.3832886,
+            38.1580302
+          ],
+          [
+            140.3833642,
+            38.1580374
+          ],
+          [
+            140.3833757,
+            38.1584503
+          ],
+          [
+            140.3832977,
+            38.1586379
+          ],
+          [
+            140.3833069,
+            38.1588669
+          ],
+          [
+            140.3833482,
+            38.1590725
+          ],
+          [
+            140.3833597,
+            38.1593231
+          ],
+          [
+            140.3831487,
+            38.1593249
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "P7 Omori parking west",
+        "sector": "Omori",
+        "kind": "Parking",
+        "source": "large-4",
+        "precision": "lot",
+        "osm": "way/1372666384",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3824018,
+          38.1583926
+        ],
+        "view": "4e90bdbd6c617bd8cdd73609d81a333ebafbc8d673ceaf46e89337d3cf65a6c1",
+        "observation": "This is the west section of P7 across the central divider.",
+        "outline": [
+          [
+            140.3821345,
+            38.1588714
+          ],
+          [
+            140.3821402,
+            38.1581336
+          ],
+          [
+            140.3823464,
+            38.1579762
+          ],
+          [
+            140.3824455,
+            38.1577632
+          ],
+          [
+            140.38249,
+            38.1577632
+          ],
+          [
+            140.3826456,
+            38.1577219
+          ],
+          [
+            140.382684,
+            38.1590189
+          ],
+          [
+            140.3826193,
+            38.1590634
+          ],
+          [
+            140.3823687,
+            38.1588886
+          ],
+          [
+            140.3821345,
+            38.1588714
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Restaurant Yokokura",
+        "sector": "Yokokura",
+        "kind": "Dining",
+        "source": "large-3",
+        "precision": "point",
+        "osm": "node/11052523533",
+        "group": "base-as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3944766,
+          38.1616004
+        ],
+        "view": "0e38b0f26e4635e4680572b74c2e5fd92595bfb529d8f888cd3821ddfcc6e9bc",
+        "observation": "The restaurant marker sits by the parking entrance west of the ropeway.",
+        "mappedName": "レストラン横倉",
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Jizo Summit Station",
+        "sector": "Jizo",
+        "kind": "Access",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/310732770",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.4310869,
+          38.1547218
+        ],
+        "view": "f6fc9cbf12d01150e620c65a2f41c0a95dd2133fbca6a65e3a53d4b5c94a0ab4",
+        "observation": "The station roof is at the upper end of the ropeway.",
+        "mappedName": "地蔵山頂駅",
+        "tenants": [
+          {
+            "kind": "Dining",
+            "name": "Restaurant Sancho",
+            "source": "large-3"
+          }
+        ],
+        "outline": [
+          [
+            140.430808,
+            38.1547851
+          ],
+          [
+            140.4313173,
+            38.1548607
+          ],
+          [
+            140.4313594,
+            38.1546856
+          ],
+          [
+            140.4313659,
+            38.1546585
+          ],
+          [
+            140.4308565,
+            38.1545828
+          ],
+          [
+            140.430808,
+            38.1547851
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Juhyo Kogen Station",
+        "sector": "Juhyo Kogen",
+        "kind": "Access",
+        "source": "large-5",
+        "precision": "building",
+        "osm": "way/310732767",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.410059,
+          38.1518011
+        ],
+        "view": "7749226e9e46c57d82ded51592d7cd191c3cc7f1cd5943cdb3ebf13c39a43f6a",
+        "observation": "The roof marks the transfer between the two ropeway sections.",
+        "mappedName": "樹氷高原駅",
+        "outline": [
+          [
+            140.4099144,
+            38.1520679
+          ],
+          [
+            140.4102202,
+            38.1518454
+          ],
+          [
+            140.4104508,
+            38.1517146
+          ],
+          [
+            140.4105782,
+            38.1517304
+          ],
+          [
+            140.4105863,
+            38.1516861
+          ],
+          [
+            140.4109698,
+            38.1517462
+          ],
+          [
+            140.411002,
+            38.1516134
+          ],
+          [
+            140.4104267,
+            38.1515343
+          ],
+          [
+            140.4104026,
+            38.151665
+          ],
+          [
+            140.4101786,
+            38.1518021
+          ],
+          [
+            140.4101469,
+            38.1517788
+          ],
+          [
+            140.4100579,
+            38.1517135
+          ],
+          [
+            140.4098688,
+            38.1518549
+          ],
+          [
+            140.409901,
+            38.1518823
+          ],
+          [
+            140.4097843,
+            38.1519667
+          ],
+          [
+            140.4099144,
+            38.1520679
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Torikabuto Station",
+        "sector": "Torikabuto",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/310732761",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.4152158,
+          38.1657792
+        ],
+        "view": "5cf51bbbd3f0c128c328c58d298690b517d2b549b2d0305d33f02cdedc540726",
+        "observation": "The building is at the top of the Chuo Ropeway.",
+        "mappedName": "鳥兜駅",
+        "outline": [
+          [
+            140.4154279,
+            38.1658809
+          ],
+          [
+            140.4154429,
+            38.1656892
+          ],
+          [
+            140.4152037,
+            38.1656776
+          ],
+          [
+            140.415202,
+            38.1656998
+          ],
+          [
+            140.4151194,
+            38.1656958
+          ],
+          [
+            140.4151176,
+            38.1657187
+          ],
+          [
+            140.4150009,
+            38.165713
+          ],
+          [
+            140.4149912,
+            38.165837
+          ],
+          [
+            140.4151114,
+            38.1658428
+          ],
+          [
+            140.4151096,
+            38.1658656
+          ],
+          [
+            140.4154279,
+            38.1658809
+          ]
+        ],
+        "imagery": "GSI Japan"
+      },
+      {
+        "name": "Chuo Kogen Sky Cable Station",
+        "sector": "Chuo Kogen",
+        "kind": "Access",
+        "source": "large-2",
+        "precision": "building",
+        "osm": "way/488304960",
+        "group": "as0",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.4160065,
+          38.1708135
+        ],
+        "view": "a6baa41c1370a768d3dd5e414047ade1873f027328073d52b0cd9424463cd972",
+        "observation": "The upper terminal is at the edge of the clearing.",
+        "mappedName": "中央高原駅",
+        "outline": [
+          [
+            140.4158122,
+            38.17091
+          ],
+          [
+            140.4162021,
+            38.1709083
+          ],
+          [
+            140.4162009,
+            38.1707443
+          ],
+          [
+            140.4161291,
+            38.1707446
+          ],
+          [
+            140.4161289,
+            38.170717
+          ],
+          [
+            140.4158108,
+            38.1707185
+          ],
+          [
+            140.4158122,
+            38.17091
+          ]
+        ],
+        "imagery": "GSI Japan"
+      }
+    ],
+    "sources": {
+      "large-1": {
+        "url": "https://zaomountainresort.com/school/",
+        "label": "Visitor guide",
+        "sha256": "286432e37441d4fd10882709d70e0e6ff11dfb3ad685d90b9ce4957399f88b02"
+      },
+      "large-2": {
+        "url": "https://www.zaochuoropeway.co.jp/jp/winter/guide.php",
+        "label": "Visitor guide",
+        "sha256": "9f63ddb2a2f03752871e65d80b917b7f48cf9eb4ac96190f481ab1d4d37538a3"
+      },
+      "large-3": {
+        "url": "https://zaomountainresort.com/restaurant/",
+        "label": "Visitor guide",
+        "sha256": "39ca99322cf8ac5be4e0c905d335f9eec95d80129b24c646181cb8faff42007c"
+      },
+      "large-4": {
+        "url": "https://zaomountainresort.com/parking/",
+        "label": "Visitor guide",
+        "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+      },
+      "large-5": {
+        "url": "https://www.zaoropeway.co.jp/winter/guide.php",
+        "label": "Visitor guide",
+        "sha256": "91dd34e48feb6e75f251a1aa51ac19e128e31331ea4cfaf9d1c3477f7ef1aa97"
+      },
+      "large-6": {
+        "url": "https://www.jupeer-zao.com/jupeer/access/",
+        "label": "Visitor guide",
+        "sha256": "e603f8a7ab33ff9c2ac30d948cd75d99876fe2571d6ccecbc1d503d2118bcd15"
+      },
+      "large-7": {
+        "url": "https://zaoropeway.co.jp/winter/rest.php",
+        "label": "Visitor guide",
+        "sha256": "9a3990d221ae0fcaa91eed1e875b738230d823b5095be16c9fc3fc2227c67446"
+      }
+    },
+    "extracts": {},
+    "followUp": [
+      {
+        "target": "Jupeer restaurants, rental shop and schools at Uwanodai",
+        "nextCheck": "Separate the base center from the Sky Cable building. Check the Heim school position against a signed entrance.",
+        "sources": [
+          "large-6",
+          "large-3",
+          "large-1",
+          "large-2"
+        ]
+      },
+      {
+        "target": "Bell Bell Chuo and Kurohime restaurants",
+        "nextCheck": "The mapped points miss visible roofs. Match them to a seasonal photo or a signed entrance.",
+        "sources": [
+          "large-3",
+          "large-7"
+        ]
+      },
+      {
+        "target": "P2, P4, P5 and P8 parking",
+        "nextCheck": "Confirm the numbered lot boundaries. The mapped Kurohime strip overlaps trees in the second view.",
+        "sources": [
+          "large-4"
+        ]
+      }
+    ]
+  }
+]

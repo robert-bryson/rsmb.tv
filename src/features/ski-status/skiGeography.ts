@@ -7,6 +7,7 @@ type LocationArea = Pick<SkiArea, 'country' | 'otherCountries' | 'locality' | 'r
 export interface SkiPlace {
     value: string;
     label: string;
+    code?: string;
 }
 
 export interface SkiLocationFilters {
@@ -56,27 +57,35 @@ export function formatSkiLocation(area: LocationArea) {
     return [area.locality, regions.map(({ text }) => text).join(' / '), countries.map(({ text }) => text).join(' / ')].filter(Boolean).join(', ');
 }
 
-export function skiLocationOptions(areas: readonly LocationArea[]) {
-    const regions = new Map<string, SkiPlace>();
-    const countries = new Map<string, SkiPlace>();
-    const continentOptions = new Map<string, SkiPlace>();
+export function skiLocationCounts(areas: readonly LocationArea[]) {
+    const counts = new Map<string, number>();
     for (const area of areas) {
-        for (const place of skiLocationParts(area).regions) regions.set(place.value, place);
+        // A border resort can belong to two countries on the same continent.
+        const places = new Set(skiAreaRegions(area).map(code => `region:${area.country}:${code}`));
         for (const code of skiAreaCountries(area)) {
-            const country = `country:${code}`;
-            countries.set(country, { value: country, label: skiCountryName(code) });
-            const continent = continents[code];
-            if (continent) {
-                const value = `continent:${continent}`;
-                continentOptions.set(value, { value, label: continent });
-            }
+            places.add(`country:${code}`);
+            if (continents[code]) places.add(`continent:${continents[code]}`);
         }
+        for (const value of places) counts.set(value, (counts.get(value) ?? 0) + 1);
     }
-    const alphabetical = (options: Map<string, SkiPlace>) => [...options.values()].sort((a, b) => a.label.localeCompare(b.label));
+    return counts;
+}
+
+export function skiLocationOptions(areas: readonly LocationArea[]) {
+    const regions: SkiPlace[] = [];
+    const countries: SkiPlace[] = [];
+    const continentOptions: SkiPlace[] = [];
+    for (const value of skiLocationCounts(areas).keys()) {
+        const [kind, country, code] = value.split(':');
+        if (kind === 'region') regions.push({ value, code, label: skiRegionName(country, code) });
+        if (kind === 'country') countries.push({ value, code: country, label: skiCountryName(country) });
+        if (kind === 'continent') continentOptions.push({ value, label: country });
+    }
+    const alphabetical = (a: SkiPlace, b: SkiPlace) => a.label.localeCompare(b.label);
     return [
-        { label: 'Continents', options: alphabetical(continentOptions) },
-        { label: 'Countries', options: alphabetical(countries) },
-        { label: 'States and provinces', options: alphabetical(regions) },
+        { key: 'continent', label: 'Continents', options: continentOptions.sort(alphabetical) },
+        { key: 'country', label: 'Countries', options: countries.sort(alphabetical) },
+        { key: 'region', label: 'States & provinces', options: regions.sort(alphabetical) },
     ];
 }
 

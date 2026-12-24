@@ -1,0 +1,37 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.snowriver.com/mountain-info/hours-of-operation"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Sugar Maple Chalet",
+      "kind": "Lodges",
+      "osm": "way/1479964896",
+      "sheet": "lodges0",
+      "point": [
+        -89.9710206,
+        46.5003232
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.9739569,46.498302,-89.9680843,46.5023444/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-04"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both building sources support the central portion of the long chalet."
+      }
+    }
+  ]
+}

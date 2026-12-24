@@ -268,7 +268,7 @@ test('delivered HTML identifies the article without JavaScript', async ({ reques
     const html = await response.text();
     expect(html).toContain('<title>Coastal test trip — rsmb</title>');
     expect(html).toContain('content="A synthetic two-day trip."');
-    expect(html).toContain('href="https://rsmb.tv/trips/coastal-test"');
+    expect(html).toContain('href="https://www.rsmb.tv/trips/coastal-test"');
     expect(html).toContain('property="og:type" content="article"');
 });
 

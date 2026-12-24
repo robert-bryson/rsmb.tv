@@ -13,10 +13,23 @@ export type ConditionsStore = {
     commit: (body: Buffer, previous?: StoredObject) => Promise<void>;
 };
 
+export function memoryStore() {
+    const files = new Map<string, Buffer>();
+    const store: ConditionsStore = {
+        async read(file) {
+            const body = files.get(file);
+            return body && { body };
+        },
+        async write(file, body) { files.set(file, body); },
+        async commit(body) { files.set(manifestName, body); },
+    };
+    return { files, store };
+}
+
 const exec = promisify(execFile);
 const runAws = async (args: string[]) => (await exec('aws', ['--no-cli-pager', ...args])).stdout;
 
-async function readBounded(path: string, limit: number) {
+export async function readBounded(path: string, limit: number) {
     const chunks: Buffer[] = [];
     for await (const chunk of createReadStream(path, { end: limit })) chunks.push(chunk);
     return Buffer.concat(chunks);

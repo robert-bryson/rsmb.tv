@@ -5,6 +5,80 @@ import coastalTrip from '../fixtures/trip-content/trips/coastal-test.json' with 
 import fixturePosts from '../fixtures/trip-content/posts.json' with { type: 'json' };
 import sharp from 'sharp';
 
+test('project shortcuts redirect in one hop and preserve repeated filters', async ({ request }) => {
+    for (const [path, destination] of [
+        ['/flights/?year=2025&pass=ikon&pass=indy', '/projects/flights/map?year=2025&pass=ikon&pass=indy'],
+        ['/bookend', 'https://bookend.rsmb.tv'],
+        ['/parc', '/projects/parc'],
+        ['/pins-of-inaccessibility', '/projects/pins-of-inaccessibility/map'],
+    ]) {
+        const response = await request.get(path, { maxRedirects: 0 });
+        expect(response.status()).toBe(302);
+        expect(response.headers().location).toBe(destination);
+    }
+});
+
+test('the built ski directory loads on demand and recovers on refocus', async ({ page }) => {
+    let requests = 0;
+    await page.route('https://**/*', route => route.abort());
+    await page.route('**/ski-feature-directory-*.json', route => {
+        if (++requests === 1) return route.abort();
+        return route.continue();
+    });
+    await page.goto('/projects/ski-status/map?view=table&status=all');
+    const search = page.getByRole('searchbox', { name: 'Search areas' });
+    await expect(search).toBeVisible();
+    expect(requests).toBe(0);
+    await search.fill('cafe soleil sun peaks');
+    await expect(page.getByText('Feature search unavailable.', { exact: false })).toBeVisible();
+    await search.blur();
+    await search.focus();
+    await expect(page.getByRole('option', { name: /Café Soleil.*Village Day Lodge/ })).toBeVisible();
+    expect(requests).toBe(2);
+});
+
+test('unknown and draft names have no public shortcut', async ({ request }) => {
+    for (const path of ['/missing-article', '/unfinished-draft']) {
+        const response = await request.get(path, { maxRedirects: 0 });
+        expect(response.status()).toBe(404);
+        expect(await response.text()).not.toContain('Unfinished draft must stay private');
+    }
+});
+
+test('copying project and article links keeps only the relevant state on the preview origin', async ({ page }) => {
+    await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (value: string) => {
+            document.documentElement.dataset.copied = value;
+        } } });
+    });
+    for (const [path, title, expected] of [
+        ['/projects?category=maps', 'Flights', '/flights'],
+        ['/reading-test?source=share#heading', 'Reading test', '/reading-test?source=share#heading'],
+        ['/coastal-test/', 'Coastal test trip', '/coastal-test'],
+    ]) {
+        await page.goto(path);
+        await page.getByRole('button', { name: `Copy link for ${title}`, exact: true }).click();
+        await expect(page.locator('html')).toHaveAttribute('data-copied', new URL(expected, page.url()).href);
+        await expect(page.getByRole('button', { name: `Link copied for ${title}`, exact: true })).toBeVisible();
+    }
+});
+
+test('a shared trip section scrolls to its heading after the short URL resolves', async ({ page }) => {
+    await page.goto('/coastal-test#a-coastal-lookout');
+    await expect(page).toHaveURL(/\/trips\/coastal-test#a-coastal-lookout$/);
+    await expect(page.getByRole('heading', { name: 'A coastal lookout', exact: true })).toBeInViewport();
+});
+
+test('following an article shortcut leaves one entry for reload and Back', async ({ page }) => {
+    await page.goto('/about');
+    await page.goto('/reading-test?shared=yes#heading');
+    await expect(page).toHaveURL(/\/blog\/reading-test\?shared=yes#heading$/);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Reading test', exact: true })).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/about$/);
+});
+
 test('exposes identity and feed links without horizontal overflow on narrow screens', async ({ page }) => {
     await page.goto('/about');
     const footer = page.locator('footer');
@@ -76,10 +150,14 @@ test.describe('crawler metadata', () => {
     });
 
     for (const [pathname, image] of [
-        ['/projects/flights', 'https://rsmb.tv/images/flights/flight-globe.webp'],
-        ['/projects/flights/map', 'https://rsmb.tv/images/flights/flight-globe.webp'],
-        ['/trips/coastal-test', `https://rsmb.tv${coastalTrip.photos.find(photo => photo.id === coastalTrip.hero)!.src}`],
-        ['/blog/reading-test', 'https://rsmb.tv/test-trip/photo-1-1600.svg'],
+        ['/projects/flights', 'https://www.rsmb.tv/images/flights/flight-globe.webp'],
+        ['/projects/flights/map', 'https://www.rsmb.tv/images/flights/flight-globe.webp'],
+        ['/projects/pins-of-inaccessibility', 'https://www.rsmb.tv/images/pins-of-inaccessibility/overview.webp'],
+        ['/projects/pins-of-inaccessibility/map', 'https://www.rsmb.tv/images/pins-of-inaccessibility/overview.webp'],
+        ['/coastal-test', `https://www.rsmb.tv${coastalTrip.photos.find(photo => photo.id === coastalTrip.hero)!.src}`],
+        ['/reading-test', 'https://www.rsmb.tv/test-trip/photo-1-1600.svg'],
+        ['/trips/coastal-test', `https://www.rsmb.tv${coastalTrip.photos.find(photo => photo.id === coastalTrip.hero)!.src}`],
+        ['/blog/reading-test', 'https://www.rsmb.tv/test-trip/photo-1-1600.svg'],
     ]) {
         test(`serves the page's image to link-preview crawlers: ${pathname}`, async ({ page }) => {
             await page.goto(pathname);
@@ -93,6 +171,8 @@ test.describe('crawler metadata', () => {
     for (const [pathname, canonicalPath] of [
         ...Object.keys(sitePages).map(pathname => [pathname, pathname]),
         ...Object.entries(siteAliases),
+        ['/reading-test', '/blog/reading-test'],
+        ['/coastal-test', '/trips/coastal-test'],
         ['/blog/reading-test', '/blog/reading-test'],
         ['/trips/reading-test', '/blog/reading-test'],
         ['/trips/coastal-test', '/trips/coastal-test'],
@@ -104,8 +184,8 @@ test.describe('crawler metadata', () => {
             for (const variant of variants) {
                 const response = await page.goto(`${variant}?source=share#heading`);
                 expect(response?.status()).toBe(200);
-                await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://rsmb.tv${canonicalPath}`);
-                await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://rsmb.tv${canonicalPath}`);
+                await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsmb.tv${canonicalPath}`);
+                await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://www.rsmb.tv${canonicalPath}`);
                 await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
                 await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
                 await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/site.webmanifest');
@@ -126,7 +206,7 @@ for (const collection of ['blog', 'trips']) {
             await expect(page.getByRole('link', { name: /Back to posts$/ })).toBeVisible();
             await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
             await page.getByRole('link', { name: /Back to posts$/ }).click();
-            await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rsmb.tv/posts');
+            await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.rsmb.tv/posts');
             await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
         });
     }
@@ -140,7 +220,7 @@ test('keeps the imported article image after React starts and clears its dimensi
     await page.goto('/blog/reading-test');
     await expect(page.getByRole('heading', { level: 1, name: 'Reading test' })).toBeVisible();
     await expect(page.locator('[data-prerendered]')).toHaveCount(0);
-    const image = 'https://rsmb.tv/test-trip/photo-1-1600.svg';
+    const image = 'https://www.rsmb.tv/test-trip/photo-1-1600.svg';
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image);
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', 'An illustrated coast');
@@ -149,12 +229,12 @@ test('keeps the imported article image after React starts and clears its dimensi
     const articleImage = page.getByRole('img', { name: 'An illustrated coast', exact: true });
     await articleImage.scrollIntoViewIfNeeded();
     await expect.poll(() => articleImage.evaluate(element => ({ src: (element as HTMLImageElement).currentSrc, width: (element as HTMLImageElement).naturalWidth })))
-        .toEqual({ src: image.replace('https://rsmb.tv', new URL(page.url()).origin), width: 1600 });
+        .toEqual({ src: image.replace('https://www.rsmb.tv', new URL(page.url()).origin), width: 1600 });
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(schemas.map(schema => JSON.parse(schema)).find(schema => schema['@type'] === 'BlogPosting')?.image).toBe(image);
 
     await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://rsmb.tv/og/projects.png');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.rsmb.tv/og/projects.png');
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
 });
@@ -163,6 +243,9 @@ for (const [pathname, canonicalPath] of [
     ['/index.html', '/'],
     ['/about.html', '/about'],
     ['/projects/parc.html', '/projects/parc'],
+    ['/reading-test', '/blog/reading-test'],
+    ['/coastal-test/', '/trips/coastal-test'],
+    ['/coastal-test/index.html', '/trips/coastal-test'],
     ['/trips/coastal-test.html', '/trips/coastal-test'],
     ['/blog/coastal-test.html', '/trips/coastal-test'],
     ['/trips/coastal-test/index.html', '/trips/coastal-test'],
@@ -173,7 +256,7 @@ for (const [pathname, canonicalPath] of [
         await page.goto(`${pathname}?source=share#heading`);
         await expect(page.locator('h1').first()).toBeVisible();
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://rsmb.tv${canonicalPath}`);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.rsmb.tv${canonicalPath}`);
         await expect.poll(() => new URL(page.url()).pathname).toBe(canonicalPath);
         expect(new URL(page.url()).searchParams.get('source')).toBe('share');
         expect(new URL(page.url()).hash).toBe('#heading');
@@ -185,13 +268,13 @@ test('clears article metadata after navigation and recovers from a missing page'
     await page.goto('/blog/reading-test');
     await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(1);
     await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rsmb.tv/projects');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.rsmb.tv/projects');
     await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(0);
     await expect.poll(async () => (await page.locator('script[type="application/ld+json"]').allTextContents()).join('')).not.toContain('BlogPosting');
 
     await page.goto('/blog/missing-post');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, max-image-preview:large');
     await page.getByRole('link', { name: 'Back to posts' }).click();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rsmb.tv/posts');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.rsmb.tv/posts');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'max-image-preview:large');
 });

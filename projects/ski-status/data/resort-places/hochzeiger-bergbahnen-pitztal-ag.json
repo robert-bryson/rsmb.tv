@@ -1,0 +1,47 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "https://www.hochzeiger.com/media/hzbb-pano-pisten-winter-2026-27-de-info-screen.pdf"
+  },
+  "sourceLabels": {
+    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Mittelstation",
+      "kind": "Access",
+      "osm": "way/39850466",
+      "sheet": "hochzeiger-bergbahnen-pitztal-ag-0-p1",
+      "point": [
+        10.7806185,
+        47.1537429
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46019/69461.jpeg"
+      }
+    },
+    {
+      "name": "Talstation",
+      "kind": "Access",
+      "osm": "way/39850482",
+      "sheet": "hochzeiger-bergbahnen-pitztal-ag-0-p1",
+      "point": [
+        10.758742,
+        47.152284
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46020/69453.jpeg"
+      }
+    }
+  ]
+}

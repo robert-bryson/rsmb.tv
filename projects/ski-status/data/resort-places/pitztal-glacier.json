@@ -1,0 +1,47 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "pitztal-glacier-0-p1": "https://www.pitztaler-gletscher.at/media/2025_2026_pt_fo_winter_eng_panorama.pdf"
+  },
+  "sourceLabels": {
+    "pitztal-glacier-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Cafe 3440",
+      "kind": "Dining",
+      "osm": "node/3150306311",
+      "sheet": "pitztal-glacier-0-p1",
+      "point": [
+        10.8622539,
+        46.9126588
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46148/69490.jpeg"
+      }
+    },
+    {
+      "name": "Riffelseehütte",
+      "kind": "Shelters",
+      "osm": "way/184978043",
+      "sheet": "pitztal-glacier-0-p1",
+      "point": [
+        10.8574839,
+        46.9612357
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46122/69489.jpeg"
+      }
+    }
+  ]
+}

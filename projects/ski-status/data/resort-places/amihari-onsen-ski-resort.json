@@ -1,0 +1,151 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.qkamura.or.jp/iwate/ski/",
+    "parking0": "https://greater-morioka-sc.jp/facility/amihari_ski"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Amihari Onsen Ski Center",
+      "kind": "Lodges",
+      "osm": "way/695838533",
+      "sheet": "lodges0",
+      "point": [
+        140.936273,
+        39.821235
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/39.821235/140.936273/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    },
+    {
+      "name": "Ski Center visitor parking",
+      "kind": "Parking",
+      "osm": "way/1350315002",
+      "sheet": "parking0",
+      "outline": [
+        [
+          140.9365158,
+          39.821598
+        ],
+        [
+          140.936609,
+          39.8216295
+        ],
+        [
+          140.9366691,
+          39.8216526
+        ],
+        [
+          140.9367292,
+          39.8216364
+        ],
+        [
+          140.9367563,
+          39.8216087
+        ],
+        [
+          140.9367924,
+          39.8215395
+        ],
+        [
+          140.9369092,
+          39.8214151
+        ],
+        [
+          140.9370553,
+          39.8213049
+        ],
+        [
+          140.9372852,
+          39.8211699
+        ],
+        [
+          140.9379527,
+          39.8207779
+        ],
+        [
+          140.9378457,
+          39.8206357
+        ],
+        [
+          140.9377205,
+          39.8206297
+        ],
+        [
+          140.9374283,
+          39.8207058
+        ],
+        [
+          140.9370996,
+          39.8208861
+        ],
+        [
+          140.9370783,
+          39.8207572
+        ],
+        [
+          140.936933,
+          39.8208118
+        ],
+        [
+          140.9364583,
+          39.8209869
+        ],
+        [
+          140.9364851,
+          39.821037
+        ],
+        [
+          140.9365843,
+          39.8211997
+        ],
+        [
+          140.9359889,
+          39.8214119
+        ],
+        [
+          140.9358959,
+          39.8214414
+        ],
+        [
+          140.9358184,
+          39.8212898
+        ],
+        [
+          140.9354552,
+          39.8213868
+        ],
+        [
+          140.9357493,
+          39.8218311
+        ],
+        [
+          140.9365158,
+          39.821598
+        ]
+      ],
+      "point": [
+        140.9368402,
+        39.8212304
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#16/39.8212304/140.9368402/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
+    }
+  ]
+}

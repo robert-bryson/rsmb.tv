@@ -1,0 +1,59 @@
+area,building,node,name,lon,lat,inside
+big-white-ski-resort,w171436332,n12455068679,Bull Wheel,-118.9256677,49.7219196,True
+big-white-ski-resort,w171435740,n11453345963,Black Diamond,-118.9282232,49.721547,True
+big-white-ski-resort,w171473706,n11446702261,Toasty,-118.92893,49.7217445,True
+big-white-ski-resort,w171473706,n13987240609,Snowshoe Sam's,-118.9288488,49.7219262,True
+big-white-ski-resort,w171473664,n11453497006,The Market at Big White,-118.928279,49.7218381,True
+big-white-ski-resort,w171473664,n12455080211,The Wine Cellar,-118.9279914,49.7218279,True
+big-white-ski-resort,w171473516,n6632381727,Fourth Ace Bar & Smokehouse,-118.9313317,49.7215016,True
+sun-peaks-resort,w85736406,n12720818658,Café Soleil,-119.8859943,50.8844948,True
+sun-peaks-resort,w85736406,n3748792221,Masa's,-119.8856262,50.8845352,True
+sun-peaks-resort,w85736406,n12721868405,Activity Desk,-119.8858158,50.88441,True
+sun-peaks-resort,w85736406,n12721862134,Sun Peaks Rental,-119.886107,50.8844409,True
+sun-peaks-resort,w85736406,n12720843770,Sun Peaks Sports,-119.8860162,50.8843372,True
+sun-peaks-resort,w85736398,n12721860902,Bolacco Caffé,-119.8846395,50.8844058,True
+sun-peaks-resort,w85736398,n12721862149,Bottoms Bar & Grill,-119.8850753,50.884578,True
+sun-peaks-resort,w85736398,n12721862144,Vertical Café,-119.8844287,50.8844118,True
+sun-peaks-resort,w85736398,n12963691828,John Tod Trading Co.,-119.8840926,50.8845521,True
+sun-peaks-resort,w85736398,n12963528120,Lone Wolf Gallery,-119.8843117,50.8844281,True
+sun-peaks-resort,w85736389,n12721862142,Capones,-119.8843098,50.8842426,True
+sun-peaks-resort,w85736389,n12721862145,Joe Poutine,-119.8840576,50.8843199,True
+sun-peaks-resort,w85736389,n12721862143,Mountain High Pizza,-119.8839226,50.8843367,True
+sun-peaks-resort,w85736389,n12721862146,Oya,-119.8835408,50.884423,True
+sun-peaks-resort,w85736389,n12721862147,Tod Mountain Cafe,-119.8833082,50.8843658,True
+sun-peaks-resort,w85736389,n12963528121,Jardines,-119.8836829,50.8844705,True
+sun-peaks-resort,w85736356,n12721862148,Manties Restuarant & Lounge,-119.8835888,50.8847938,True
+sun-peaks-resort,w85736356,n12963685037,Alpine Images Photography,-119.8829181,50.8845534,True
+sun-peaks-resort,w85736356,n12963685036,Elevation,-119.8832259,50.8845476,True
+sun-peaks-resort,w85736356,n12963685039,The North Face,-119.8826124,50.8845716,True
+sun-peaks-resort,w85736359,n12721862152,Sun Peaks Lodge Steakhouse,-119.8825172,50.884412,True
+sun-peaks-resort,w85736359,n12963685031,McSporties,-119.8829695,50.884348,True
+sun-peaks-resort,w85738014,n12721868423,Baby Doh's,-119.8819372,50.8844487,True
+sun-peaks-resort,w85738014,n12721862151,Fondue Stube,-119.8817298,50.8844257,True
+sun-peaks-resort,w85738014,n12963685038,District Bicycle Co.,-119.8816848,50.8843384,True
+sun-peaks-resort,w85736361,n3303418842,Morrisey's,-119.8813455,50.8844955,True
+sun-peaks-resort,w85736361,n12963685043,Rocky Mtn Chocolate,-119.8820314,50.8845847,True
+sun-peaks-resort,w85736361,n3303419730,Bluebird Market,-119.8823647,50.8846986,True
+sun-peaks-resort,w85736361,n12963685045,Sundance Liquor Store,-119.8818947,50.8845872,True
+sun-peaks-resort,w85736361,n12963685041,Sneaky Scallywags,-119.8822705,50.8845748,True
+sun-peaks-resort,w85736361,n12963685040,Three Peaks,-119.8823756,50.8845724,True
+sun-peaks-resort,w85736373,n12721862150,Cahilty Creek Kitchen and Taproom,-119.8819638,50.8852397,True
+sun-peaks-resort,w85738001,n12721868408,5Forty Café & Bar,-119.8807132,50.8845859,True
+sun-peaks-resort,w85738001,n12721868424,Powder Hounds,-119.881099,50.8843434,True
+sun-peaks-resort,w85738001,n12963685047,Freefall Sun Peaks,-119.8809883,50.8844058,True
+sun-peaks-resort,w85738001,n12963685048,JuggerBean Tattoo Parlour,-119.8807616,50.8845452,True
+sun-peaks-resort,w85738710,n12963685055,Sun Peaks Mountain Resort Municipality,-119.8793213,50.8843529,True
+snowbird,w256023700,n4311856226,The Forklift,-111.6569085,40.5808876,True
+snowbird,w256023700,n4311856228,General Gritts,-111.6571517,40.5809431,True
+snowbird,w256023700,n4311856230,Steak Pit,-111.6570489,40.5812269,True
+snowbird,w256023700,n4311856227,Baked & Brewed,-111.657044,40.5810933,False
+snowbird,w256023700,n4311856231,Tram Car Pizza,-111.6564538,40.5810317,False
+snowbird,w971866236,n2632777262,Creekside,-111.6678216,40.5781944,True
+snowbird,r17940113,n4311856222,The Atrium,-111.6539377,40.5828907,True
+snowbird,r17940113,n4311856223,The Aerie,-111.65456,40.5822063,True
+snowbird,w152251469,n2162876495,Lodge Bistro,-111.6591823,40.5810149,True
+snowbird,w206197545,n4311856225,The Wildflower,-111.661417,40.5807521,True
+angel-fire-resort,w1150327481,n10981970847,Legends,-105.2733213,36.3874377,True
+angel-fire-resort,w1119742983,n10982249550,Lift Tickets,-105.2723595,36.3866527,True
+fernie-alpine-resort,w171808634,n13451617918,Vodka Ice Bar,-115.0862499,49.4653932,True
+sun-peaks-resort,w1175512742,n13414824631,That Churro Place,-119.8713874,50.8827751,False

@@ -45,7 +45,8 @@ it('counts reports for the local ski day and labels retained and published snaps
         areaId: 'alta', retrievedAt: forecastsGeneratedAt, source, startsAt: forecastsGeneratedAt,
         endsAt: '2026-12-25T13:15:00Z', location: 'Base', snowfallCm: 0,
     };
-    const forecasts = [forecast, { ...forecast, areaId: 'snowbird', endsAt: generatedAt }];
+    const forecasts = [forecast, { ...forecast, areaId: 'snowbird', endsAt: generatedAt },
+        { ...forecast, areaId: 'loon-mountain-resort', location: 'Mapped ski area estimate' }];
     const reportsFile = `reports-${'1'.repeat(64)}.json`;
     const nextReportsFile = `reports-${'2'.repeat(64)}.json`;
     const forecastsFile = `forecasts-${'3'.repeat(64)}.json`;
@@ -72,7 +73,8 @@ it('counts reports for the local ski day and labels retained and published snaps
     expect(value('Current operating reports')?.querySelector('small')).toHaveTextContent(/^1 open or limited · 1 closed$/);
     expect(value('Stale or unverified reports')?.querySelector('small')).toHaveTextContent(/^1 stale · 1 unverified$/);
     expect(value('Areas without a report')).toHaveTextContent(String(skiAreas.length - 4));
-    expect(value('Current forecasts')).toHaveTextContent(/^1$/);
+    expect(value('Current forecasts')?.querySelector('strong')).toHaveTextContent(/^2$/);
+    expect(value('Current forecasts')?.querySelector('small')).toHaveTextContent('1 base · 1 area estimate');
     expect(value('Current summit forecasts')).toHaveTextContent(/^1$/);
 
     const downhill = skiAreas.filter(area => !isSpecialtySkiing(area.skiing)).length;

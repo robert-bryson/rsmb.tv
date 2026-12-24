@@ -1,0 +1,1295 @@
+[
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720634",
+    "name": "The Magic Cattle Guard Diner",
+    "before": "site",
+    "point": [
+      -119.9076937,
+      50.8784704
+    ],
+    "result": "site",
+    "basis": "unit",
+    "observation": "Peaks West, unit 12 at 1240 Alpine Road. The address and mapped building agree. The image predates the shops.",
+    "support": "https://www.sunpeaksresort.com/index.php/events-things-to-do/dining-apres/magic-cattle-guard-diner",
+    "host": {
+      "osm": "way/1355516866",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes"
+      },
+      "ring": [
+        [
+          -119.9076358,
+          50.8785476
+        ],
+        [
+          -119.9079534,
+          50.8785231
+        ],
+        [
+          -119.9079333,
+          50.8784192
+        ],
+        [
+          -119.9076157,
+          50.8784436
+        ],
+        [
+          -119.9076358,
+          50.8785476
+        ]
+      ]
+    },
+    "unit": "12",
+    "nextCheck": "Check the storefront on a newer orthophoto or a unit plan."
+  },
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720631",
+    "name": "Ohana Deli Market & Meals To-Go",
+    "before": "site",
+    "point": [
+      -119.9080629,
+      50.8784066
+    ],
+    "result": "site",
+    "basis": "unit",
+    "observation": "Ohana lists unit 8 at 1240 Alpine Road. The pin is in the same building as units 5 and 6. The image predates the shops.",
+    "support": "https://www.ohanasunpeaks.com/about",
+    "host": {
+      "osm": "way/1355516865",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes"
+      },
+      "ring": [
+        [
+          -119.9081098,
+          50.8784775
+        ],
+        [
+          -119.9083072,
+          50.8783475
+        ],
+        [
+          -119.9081927,
+          50.8782783
+        ],
+        [
+          -119.9079953,
+          50.8784083
+        ],
+        [
+          -119.9081098,
+          50.8784775
+        ]
+      ]
+    },
+    "unit": "8",
+    "nextCheck": "Check the storefront on a newer orthophoto or a unit plan."
+  },
+  {
+    "group": 1,
+    "area": "snowbird",
+    "feature": "way/564872333",
+    "name": "The Nest",
+    "before": "edge",
+    "point": [
+      -111.659086,
+      40.5692097
+    ],
+    "result": "corrected",
+    "basis": "roof",
+    "observation": "The pin now sits on the north part of the rebuilt restaurant. The 2024 construction footprint lines up with the finished roof in the newer view.",
+    "support": "https://www.snowbird.com/dining-shopping/dining/dining-overview/the-nest/",
+    "host": {
+      "osm": "way/564872333",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes",
+        "name": "Mid Gad Restaurant"
+      },
+      "ring": [
+        [
+          -111.6592318,
+          40.5693282
+        ],
+        [
+          -111.6592222,
+          40.5690839
+        ],
+        [
+          -111.6591197,
+          40.5690859
+        ],
+        [
+          -111.6589389,
+          40.5690894
+        ],
+        [
+          -111.6589509,
+          40.5693355
+        ],
+        [
+          -111.6592318,
+          40.5693282
+        ]
+      ]
+    },
+    "pixel": [
+      448,
+      429
+    ],
+    "mapNote": "The Nest replaced Mid-Gad. Check the winter entrance on arrival.",
+    "references": [
+      "https://www.snowbird.com/the-mountain/improvements/improvements-overview/mid-gad-updates/"
+    ],
+    "surveys": [
+      "snowbird-333-2018-09-09"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "niseko-united",
+    "feature": "node/14493597901",
+    "name": "Moxy Niseko Village",
+    "before": "site",
+    "point": [
+      140.6841829,
+      42.8478328
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The winter guide places Moxy beside the Niseko Gondola. The hotel opened in September 2026. The available aerial predates completion.",
+    "support": "https://www.niseko-village.com/ja/wp-content/uploads/2026/11/Winte-Guide.pdf",
+    "plan": "niseko",
+    "references": [
+      "https://www.niseko.ne.jp/en/news/whats-new-this-winter-in-niseko-united-2026-27/",
+      "https://www.marriott.com/en-us/hotels/ctsox-moxy-niseko-village/overview/"
+    ],
+    "nextCheck": "Check the roof and arrival drive on post-opening imagery."
+  },
+  {
+    "group": 1,
+    "area": "lost-trail",
+    "feature": "primary",
+    "name": "Lost Trail base lodge",
+    "before": "edge",
+    "point": [
+      -113.951939,
+      45.691979
+    ],
+    "result": "corrected",
+    "basis": "roof",
+    "observation": "Moved from the apron to the east wing of the L-shaped lodge. The roof is visible on two 2025 flights and the 2023 survey. The marker is approximate.",
+    "support": "https://losttrail.com/hours/",
+    "host": {
+      "osm": "way/472341488",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "hotel",
+        "name": "Lost Trail Powder Mountain"
+      },
+      "ring": [
+        [
+          -113.9519984,
+          45.6920145
+        ],
+        [
+          -113.9520993,
+          45.6921333
+        ],
+        [
+          -113.9522681,
+          45.6920634
+        ],
+        [
+          -113.9522456,
+          45.6920369
+        ],
+        [
+          -113.9524719,
+          45.6919431
+        ],
+        [
+          -113.9524285,
+          45.6918921
+        ],
+        [
+          -113.9525694,
+          45.6918337
+        ],
+        [
+          -113.9523975,
+          45.6916313
+        ],
+        [
+          -113.9522647,
+          45.6916863
+        ],
+        [
+          -113.9522306,
+          45.6916462
+        ],
+        [
+          -113.9520864,
+          45.6917059
+        ],
+        [
+          -113.9522573,
+          45.6919072
+        ],
+        [
+          -113.9519984,
+          45.6920145
+        ]
+      ]
+    },
+    "view": "original",
+    "pixel": [
+      407,
+      572
+    ],
+    "checkPixel": [
+      413,
+      444
+    ],
+    "previousLodge": {
+      "coordinates": [
+        -113.951939,
+        45.691979
+      ],
+      "name": "Lost Trail base lodge",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-113.9581155,45.6877282,-113.9458845,45.6962718&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "references": [
+      "https://losttrail.com/safety/"
+    ],
+    "surveys": [
+      "lost-trail-442-2025-08-30"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "purgatory-resort",
+    "feature": "node/6410371818",
+    "name": "Ticket Office",
+    "before": "edge",
+    "point": [
+      -107.81433,
+      37.6303294
+    ],
+    "result": "aligned",
+    "basis": "frontage",
+    "observation": "The plaza plan puts ticket sales on the plaza side of Purgatory Lodge, between Purgy’s and the front desk. The pin matches that frontage. Check the open window on arrival.",
+    "support": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/Purgatory_Winter21-22_BaseAreaPlazaMap-1.pdf",
+    "host": {
+      "osm": "way/339463913",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes"
+      },
+      "ring": [
+        [
+          -107.8144378,
+          37.6302748
+        ],
+        [
+          -107.814306,
+          37.6303409
+        ],
+        [
+          -107.8142658,
+          37.630361
+        ],
+        [
+          -107.8137779,
+          37.6306053
+        ],
+        [
+          -107.8135682,
+          37.6303427
+        ],
+        [
+          -107.8138539,
+          37.6301996
+        ],
+        [
+          -107.8137916,
+          37.6301215
+        ],
+        [
+          -107.8137815,
+          37.6301089
+        ],
+        [
+          -107.8137286,
+          37.6300427
+        ],
+        [
+          -107.8138771,
+          37.6299683
+        ],
+        [
+          -107.814,
+          37.6301221
+        ],
+        [
+          -107.8142316,
+          37.6300061
+        ],
+        [
+          -107.8142782,
+          37.6300645
+        ],
+        [
+          -107.8143448,
+          37.6300311
+        ],
+        [
+          -107.8144527,
+          37.6301662
+        ],
+        [
+          -107.8143801,
+          37.6302026
+        ],
+        [
+          -107.8144378,
+          37.6302748
+        ]
+      ]
+    },
+    "plan": "purgatory",
+    "references": [
+      "https://www.purgatory.ski/enjoying-the-holidays-at-purgatory/"
+    ],
+    "surveys": [
+      "purgatory-resort-466-2019-09-13"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "before": "site",
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The former lodge site is clear in successive photos. The operator lists Madden Village as the main lot. Its summer guidance reserves Quail Village for construction.",
+    "support": "https://skihomewood.com/parking/",
+    "references": [
+      "https://skihomewood.com/december-11-2026-opening-day-at-homewood-what-to-expect/"
+    ],
+    "nextCheck": "Check an updated South Base plan before identifying a new facility.",
+    "surveys": [
+      "homewood-mountain-resort-550-2020-07-24"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "name": "Ice Bar",
+    "before": "site",
+    "point": [
+      168.8215008,
+      -45.0616804
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The Queenstown Lakes image shows a bare slope beside the track. The resort places the seasonal bar off Curvey. Check its winter position locally.",
+    "support": "https://www.theremarkables.co.nz/mountain-info",
+    "regional": "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8206106,-45.0623092,168.822391,-45.0610516&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=600,600&format=jpg&f=image",
+    "nextCheck": "Check the winter setup against a dated on-snow photo or a resort waypoint."
+  },
+  {
+    "group": 1,
+    "area": "nakiska-ski-area",
+    "feature": "way/184249543",
+    "name": "North Parking Lot",
+    "before": "edge",
+    "point": [
+      -115.1495049,
+      50.9421298
+    ],
+    "result": "corrected",
+    "basis": "aisle",
+    "observation": "Moved off the wooded divider to a mapped parking aisle in the south half of the north lot. Follow posted signs for vehicle entry.",
+    "support": "https://skinakiska.com/wp-content/uploads/2026/12/Nakiska-Trail-Map-2026-01.png",
+    "host": {
+      "osm": "way/184249300",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "ring": [
+        [
+          -115.1482517,
+          50.9418633
+        ],
+        [
+          -115.1504389,
+          50.9420049
+        ],
+        [
+          -115.150514,
+          50.9419821
+        ],
+        [
+          -115.1505217,
+          50.9419169
+        ],
+        [
+          -115.1504829,
+          50.9418451
+        ],
+        [
+          -115.1503794,
+          50.9418076
+        ],
+        [
+          -115.1483149,
+          50.9416845
+        ]
+      ]
+    },
+    "segment": 0,
+    "fraction": [
+      1,
+      3
+    ],
+    "view": "ES18",
+    "references": [
+      "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/43913/23611"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "before": "edge",
+    "point": [
+      -90.7144274,
+      47.6621298
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "This drive serves the lodging complex. For check-in, see the separate Eagle Ridge Registration marker about 200 m north.",
+    "support": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+    "related": "way/143938362",
+    "references": [
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/lodging-policies"
+    ],
+    "nextCheck": "Confirm the arrival point for each lodging block on a current guest plan.",
+    "surveys": [
+      "lutsen-mountains-619-2021-07-03"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "sundance-mountain-resort",
+    "feature": "way/1428915175",
+    "name": "Mountain Camp Day Lodge",
+    "before": "site",
+    "point": [
+      -111.5780393,
+      40.3882113
+    ],
+    "result": "aligned",
+    "basis": "roof",
+    "observation": "Utah County’s 2025 aerial shows the completed white roof on the 2024 foundation between the upper lots. Ticket sales are in this lodge.",
+    "support": "https://www.sundanceresort.com/press-room/sundance-mountain-resort-unveils-new-mountain-camp-day-lodge/",
+    "host": {
+      "osm": "way/1428915175",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes"
+      },
+      "ring": [
+        [
+          -111.5780167,
+          40.3883716
+        ],
+        [
+          -111.5778347,
+          40.3882525
+        ],
+        [
+          -111.5780619,
+          40.388051
+        ],
+        [
+          -111.5782439,
+          40.38817
+        ],
+        [
+          -111.5780167,
+          40.3883716
+        ]
+      ]
+    },
+    "previousLodge": {
+      "coordinates": [
+        -111.5780393,
+        40.3882113
+      ],
+      "name": "Mountain Camp Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1428915175",
+      "approximate": true
+    },
+    "regional": "https://gisaerials.utahcounty.gov/arcgis/rest/services/Imagery_WGS84_WebMercator/2025_Pictometry_WGS84/ImageServer/exportImage?bbox=-12420930.5,4922397.5,-12420690.5,4922637.5&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+    "precision": "building",
+    "mapNote": "By Jake’s Lift and the upper parking lots.",
+    "references": [
+      "https://www.sprung.com/projects/mountain-camp-day-lodge/"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "boyne-mountain",
+    "feature": "way/1444531437",
+    "name": "Victor Warming House",
+    "before": "site",
+    "point": [
+      -84.9367529,
+      45.1612076
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The operator marks the warming house between Victor and Hemlock. Five flights from 2018 to 2024 still show tree cover over the mapped cabin.",
+    "support": "https://www.boynemountain.com/mountain-maps",
+    "host": {
+      "osm": "way/1444531437",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes",
+        "name": "Victor Warming House"
+      },
+      "ring": [
+        [
+          -84.9367996,
+          45.161191
+        ],
+        [
+          -84.9367733,
+          45.1611773
+        ],
+        [
+          -84.9367102,
+          45.1612203
+        ],
+        [
+          -84.9367239,
+          45.1612297
+        ],
+        [
+          -84.9367357,
+          45.1612378
+        ],
+        [
+          -84.9367996,
+          45.161191
+        ]
+      ]
+    },
+    "nextCheck": "Look for a leaf-off survey or a geolocated winter photo between the runs.",
+    "surveys": [
+      "boyne-mountain-848-2022-08-12",
+      "boyne-mountain-848-2020-08-07",
+      "boyne-mountain-848-2018-09-08"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "hakuba-iwatake",
+    "feature": "way/1208245393",
+    "name": "CHAVATY",
+    "before": "site",
+    "point": [
+      137.8378734,
+      36.7214338
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "Two mapped doors are about 3 m from the café pin. The operator confirms Hitotoki-no-Mori, but the aerial predates the finished terrace.",
+    "support": "https://iwatake-mountain-resort.com/hakuba_hitotoki-no_mori",
+    "host": {
+      "osm": "way/1208245393",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes",
+        "name": "CHAVATY"
+      },
+      "ring": [
+        [
+          137.8378616,
+          36.7214658
+        ],
+        [
+          137.8378878,
+          36.7214534
+        ],
+        [
+          137.8379139,
+          36.721441
+        ],
+        [
+          137.837885,
+          36.7214017
+        ],
+        [
+          137.8378588,
+          36.7214141
+        ],
+        [
+          137.8378327,
+          36.7214264
+        ],
+        [
+          137.8378616,
+          36.7214658
+        ]
+      ]
+    },
+    "references": [
+      "https://www.openstreetmap.org/node/11195585895",
+      "https://www.openstreetmap.org/node/11195585896",
+      "https://cyberjapandata.gsi.go.jp/xyz/std/18/231442/102287.png"
+    ],
+    "nextCheck": "Check the finished terrace in newer Nagano imagery."
+  },
+  {
+    "group": 2,
+    "area": "big-powderhorn",
+    "feature": "way/961145258",
+    "name": "Powdermill Inn",
+    "before": "edge",
+    "point": [
+      -90.0826548,
+      46.5077798
+    ],
+    "result": "corrected",
+    "basis": "roof",
+    "observation": "Moved from the forecourt to the connected hotel wings at 11330 Powderhorn Road. Four surveys show the same roof. Check signs for reception.",
+    "support": "https://www.powdermillinn.com/contact",
+    "host": {
+      "osm": "way/961145259",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "hotel"
+      },
+      "ring": [
+        [
+          -90.0825979,
+          46.5081608
+        ],
+        [
+          -90.0823484,
+          46.5082582
+        ],
+        [
+          -90.0823311,
+          46.5082373
+        ],
+        [
+          -90.082038,
+          46.5078818
+        ],
+        [
+          -90.0820465,
+          46.5074833
+        ],
+        [
+          -90.0823308,
+          46.5074862
+        ],
+        [
+          -90.0823345,
+          46.5077889
+        ],
+        [
+          -90.0825073,
+          46.5078166
+        ],
+        [
+          -90.0823612,
+          46.5078736
+        ],
+        [
+          -90.0825979,
+          46.5081608
+        ]
+      ]
+    },
+    "center": true,
+    "precision": "building",
+    "view": "original",
+    "checkPixel": [
+      516,
+      431
+    ],
+    "listing": "40a2f372-403d-4cb8-a27c-b62cf6589f83",
+    "surveys": [
+      "big-powderhorn-1000-2020-08-01",
+      "big-powderhorn-1000-2018-07-23"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "hafjell",
+    "feature": "node/5661486702",
+    "name": "Skavlen",
+    "before": "site",
+    "point": [
+      10.4901718,
+      61.2438972
+    ],
+    "result": "site",
+    "basis": "topographic",
+    "observation": "Kartverket maps a building under the pin at the gondola summit. Skavlen confirms the location and a separate restaurant listing is 4 m away. The aerial predates the building.",
+    "support": "https://www.skavlen.no/praktisk-info",
+    "host": {
+      "osm": "way/593464512",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "retail"
+      },
+      "ring": [
+        [
+          10.4900575,
+          61.243983
+        ],
+        [
+          10.4899297,
+          61.2439583
+        ],
+        [
+          10.4900912,
+          61.2437648
+        ],
+        [
+          10.4903939,
+          61.2438232
+        ],
+        [
+          10.4903301,
+          61.2438997
+        ],
+        [
+          10.4903065,
+          61.2438952
+        ],
+        [
+          10.4902731,
+          61.2439353
+        ],
+        [
+          10.4902963,
+          61.2439398
+        ],
+        [
+          10.4902321,
+          61.2440167
+        ],
+        [
+          10.4901674,
+          61.2440042
+        ],
+        [
+          10.4900575,
+          61.243983
+        ]
+      ]
+    },
+    "references": [
+      "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/18/74279/138710.png"
+    ],
+    "nextCheck": "Check the roof and access terrace in newer photography."
+  },
+  {
+    "group": 2,
+    "area": "ruka-ski-resort",
+    "feature": "way/1332885067",
+    "name": "BASE Eat & Heat",
+    "before": "site",
+    "point": [
+      29.1555653,
+      66.1692697
+    ],
+    "result": "site",
+    "basis": "topographic",
+    "observation": "Finland’s base map shows a building at the pin beside the Saarua gondola. Ruka confirms the restaurant here. The aerial predates it.",
+    "support": "https://www.ruka.fi/en/skiresort/news/all-this-awaits-in-Rukas-anniversary-year",
+    "host": {
+      "osm": "way/1332885067",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes",
+        "name": "BASE Eat & Heat"
+      },
+      "ring": [
+        [
+          29.1557529,
+          66.1693675
+        ],
+        [
+          29.1555216,
+          66.1693424
+        ],
+        [
+          29.1553483,
+          66.1694127
+        ],
+        [
+          29.1551963,
+          66.1693516
+        ],
+        [
+          29.1552859,
+          66.1693146
+        ],
+        [
+          29.1553339,
+          66.1692343
+        ],
+        [
+          29.1553009,
+          66.1692308
+        ],
+        [
+          29.1553132,
+          66.1692122
+        ],
+        [
+          29.1553421,
+          66.1692154
+        ],
+        [
+          29.155401,
+          66.1691267
+        ],
+        [
+          29.1558785,
+          66.1691785
+        ],
+        [
+          29.1557529,
+          66.1693675
+        ]
+      ]
+    },
+    "references": [
+      "https://tiles.kartat.kapsi.fi/peruskartta?FORMAT=image/png&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=380&HEIGHT=380&BBOX=3245350.03,9923095.012,3245815.336,9923560.318",
+      "https://tiles.kartat.kapsi.fi/taustakartta?FORMAT=image/png&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=380&HEIGHT=380&BBOX=3245350.03,9923095.012,3245815.336,9923560.318"
+    ],
+    "nextCheck": "Verify the terrace and roof extent when the orthophoto updates."
+  },
+  {
+    "group": 2,
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4693108012",
+    "name": "Bjornloppet Hut",
+    "before": "site",
+    "point": [
+      -120.037955,
+      38.4444014
+    ],
+    "result": "site",
+    "basis": "mapped",
+    "observation": "Moved to the named cabin footprint beside Scenic Vista. A recurring shadow supports the site, but the roof blends into rock and trees.",
+    "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+    "host": {
+      "osm": "way/1104527509",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "cabin",
+        "name": "Bjornloppet Hut",
+        "network": "BVNP"
+      },
+      "ring": [
+        [
+          -120.0379997,
+          38.4444232
+        ],
+        [
+          -120.037981,
+          38.4444038
+        ],
+        [
+          -120.0379521,
+          38.444428
+        ],
+        [
+          -120.0379763,
+          38.4444469
+        ],
+        [
+          -120.0379997,
+          38.4444232
+        ]
+      ]
+    },
+    "center": true,
+    "precision": "building",
+    "view": "original",
+    "trail": "19. Scenic Vista, Scenic Vista",
+    "nextCheck": "Confirm the small roof with a club waypoint or winter survey.",
+    "surveys": [
+      "bear-valley-adventure-company-1205-2020-07-30",
+      "bear-valley-adventure-company-1205-2018-08-20",
+      "bear-valley-adventure-company-1205-2014-06-20"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4681012598",
+    "name": "Equipe Hut",
+    "before": "edge",
+    "point": [
+      -120.0533879,
+      38.4504719
+    ],
+    "result": "aligned",
+    "basis": "roof",
+    "observation": "The pin is inside the small mapped cabin. The rectangular structure and shifting shadow recur in the 2018, 2022 and 2024 views by Equipe Trail.",
+    "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+    "host": {
+      "osm": "way/1103021116",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "cabin",
+        "name": "Hut",
+        "network": "BVNP"
+      },
+      "ring": [
+        [
+          -120.0534171,
+          38.4504694
+        ],
+        [
+          -120.0533903,
+          38.4504978
+        ],
+        [
+          -120.0533561,
+          38.450481
+        ],
+        [
+          -120.0533748,
+          38.4504511
+        ],
+        [
+          -120.0534171,
+          38.4504694
+        ]
+      ]
+    },
+    "view": "original",
+    "trail": "12. Equipe trail, Equipe Trail",
+    "surveys": [
+      "bear-valley-adventure-company-1206-2020-07-30",
+      "bear-valley-adventure-company-1206-2018-08-20",
+      "bear-valley-adventure-company-1206-2014-06-20"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "bjorkliden",
+    "feature": "primary",
+    "name": "Kåppasliften ski-pass centre",
+    "before": "edge",
+    "point": [
+      18.6784911,
+      68.4015732
+    ],
+    "result": "site",
+    "basis": "lift",
+    "observation": "The piste key puts ski passes (S) beside Rakkasliften (B). Kåppasliften (C) is a separate base. Several roofs are visible by B. The ticket window remains approximate.",
+    "support": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
+    "regional": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=420&HEIGHT=420&SRS=EPSG:3006&BBOX=650930.32,7592325.01,651142.32,7592537.01",
+    "previousLodge": {
+      "coordinates": [
+        18.6784911,
+        68.4015732
+      ],
+      "name": "Kåppasliften ski-pass centre",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1150453428",
+      "approximate": true
+    },
+    "lift": "Rakkasliften",
+    "newName": "Ski-pass centre by Rakkasliften",
+    "sheet": "bjorkliden-0",
+    "sheetHash": "3de4ff0db012090f17f9837ae42cdf9f6a8e4f1808e54cfdd60e2cfa9548601f",
+    "references": [
+      "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=420&HEIGHT=420&SRS=EPSG:3006&BBOX=650925.95,7592039.11,651141.95,7592255.11",
+      "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=700&HEIGHT=700&SRS=EPSG:3006&BBOX=650771.32,7592036.01,651301.32,7592566.01",
+      "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/skidpass-arctic-skipass/"
+    ],
+    "nextCheck": "Confirm the building used for pass pickup at the lower end of Rakkasliften."
+  },
+  {
+    "group": 2,
+    "area": "black-jack-cross-country-ski-club",
+    "feature": "node/3117489092",
+    "name": "Johan's Cabin",
+    "before": "site",
+    "point": [
+      -117.843547,
+      49.1470901
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The earlier provincial aerial shows the clearing. The club symbol is 34 m northwest toward Biathlon Connector. Its width spans the discrepancy, and no roof is distinct enough to move the pin.",
+    "support": "https://www.skiblackjack.ca/s/Black-Jack-Ski-Club-Biathlon-2022.pdf",
+    "trail": "Gibbard's",
+    "references": [
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=364&HEIGHT=364&SRS=EPSG:4326&BBOX=-117.844268,49.1466185,-117.842826,49.1475617",
+      "https://nordic-pulse.com/centres/CA/BC/Black-Jack-Ski-Club"
+    ],
+    "nextCheck": "Obtain a cabin waypoint from the club or a leaf-off view of the clearing."
+  },
+  {
+    "group": 2,
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "before": "site",
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "This garage is underground. The national map shows the station above it. Neither the surface photo nor the mapped garage outline identifies the vehicle ramp.",
+    "support": "https://www.leukerbad.ch/anreise",
+    "references": [
+      "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/18/136626/92867.jpeg",
+      "https://www.openstreetmap.org/way/1094305737"
+    ],
+    "nextCheck": "Locate a signed ramp on an operator access plan or a verified entrance waypoint."
+  },
+  {
+    "group": 2,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394824",
+    "name": "Euphrates A-Frame",
+    "before": "site",
+    "point": [
+      -117.222192,
+      49.3880241
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The club’s Busk plan points to the Euphrates turnaround, about 37 m from the pin. Both aerials show tree cover. The map line ends at the trail, so the cabin position remains approximate.",
+    "support": "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf",
+    "plan": "busk",
+    "leader": {
+      "pixel": [
+        1446,
+        2641
+      ],
+      "point": [
+        -117.2218195,
+        49.388248
+      ]
+    },
+    "trail": "Euphrates",
+    "references": [
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_kootenay_lakes_district_xc1m_utm11_1995_2005&STYLES=&WIDTH=364&HEIGHT=364&SRS=EPSG:4326&BBOX=-117.2229165,49.3875525,-117.2214675,49.3884957",
+      "https://nelsonnordicski.ca/trails-facilities"
+    ],
+    "nextCheck": "Check a club GPS waypoint or leaf-off image before relocating the shelter."
+  },
+  {
+    "group": 2,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394825",
+    "name": "Clearwater A-Frame",
+    "before": "site",
+    "point": [
+      -117.170703,
+      49.3854118
+    ],
+    "result": "site",
+    "basis": "site",
+    "observation": "The club’s Clearwater plan points to Cabin Loop, about 19 m from the pin. Both aerials show tree cover. The map line ends at the trail, so the cabin position remains approximate.",
+    "support": "https://api.nordic-pulse.com/static/uploads/1793021083247-57517.pdf",
+    "plan": "clearwater",
+    "leader": {
+      "pixel": [
+        2422,
+        2280
+      ],
+      "point": [
+        -117.1707754,
+        49.3855763
+      ]
+    },
+    "trail": "Clearwater",
+    "references": [
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=regional_mosaics_bc_kootenay_lakes_district_xc1m_utm11_1995_2005&STYLES=&WIDTH=364&HEIGHT=364&SRS=EPSG:4326&BBOX=-117.1714275,49.3849402,-117.1699785,49.3858834",
+      "https://nelsonnordicski.ca/trails-facilities"
+    ],
+    "nextCheck": "Check a club GPS waypoint or leaf-off image before relocating the shelter."
+  },
+  {
+    "group": 3,
+    "area": "nickel-plate-cross-country-ski-club",
+    "feature": "way/389342271",
+    "name": "Nickel Plate visitor parking",
+    "before": "edge",
+    "point": [
+      -119.955677,
+      49.3848496
+    ],
+    "result": "aligned",
+    "basis": "parking",
+    "observation": "The pin is on the parking clearing, about 31 m south of the mapped road centerline. The outline crosses the road. Follow winter signs for the plowed limits.",
+    "support": "https://nickelplatenordic.org/find-us/",
+    "road": [
+      [
+        -119.9560408,
+        49.3850788
+      ],
+      [
+        -119.9553137,
+        49.3851989
+      ]
+    ],
+    "mapNote": "The outline includes part of the road. Check posted parking limits.",
+    "references": [
+      "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=364&HEIGHT=364&SRS=EPSG:4326&BBOX=-119.956781,49.3841309,-119.954573,49.3855683",
+      "https://www.openstreetmap.org/way/389342271",
+      "https://www.openstreetmap.org/way/35887037"
+    ]
+  },
+  {
+    "group": 3,
+    "area": "stoten-i-salen",
+    "feature": "way/1473695714",
+    "name": "Ski Lodge Soltorget",
+    "before": "site",
+    "point": [
+      12.8963051,
+      61.2666048
+    ],
+    "result": "aligned",
+    "basis": "roof",
+    "observation": "The Swedish orthophoto shows the completed T-shaped lodge. Its two side wings and rear wing match the resort’s floor plan.",
+    "support": "https://www.stoten.se/wp-content/uploads/2025/07/stoten_ski_lodge_soltorget.pdf",
+    "plan": "stoten",
+    "host": {
+      "osm": "way/1473695714",
+      "timestamp": "2026-12-18T21:21:19Z",
+      "tags": {
+        "building": "yes",
+        "name": "Ski Lodge Soltorget"
+      },
+      "ring": [
+        [
+          12.8955306,
+          61.266432
+        ],
+        [
+          12.8960189,
+          61.2664343
+        ],
+        [
+          12.8960506,
+          61.2663725
+        ],
+        [
+          12.8964091,
+          61.2663949
+        ],
+        [
+          12.8963981,
+          61.2664361
+        ],
+        [
+          12.8969024,
+          61.2664384
+        ],
+        [
+          12.8968931,
+          61.2665133
+        ],
+        [
+          12.8970059,
+          61.2665133
+        ],
+        [
+          12.8970105,
+          61.2666133
+        ],
+        [
+          12.8963686,
+          61.2666095
+        ],
+        [
+          12.8962811,
+          61.2667719
+        ],
+        [
+          12.8963046,
+          61.2667713
+        ],
+        [
+          12.8962608,
+          61.2668371
+        ],
+        [
+          12.8959058,
+          61.2668071
+        ],
+        [
+          12.8959394,
+          61.2667454
+        ],
+        [
+          12.8959699,
+          61.2667456
+        ],
+        [
+          12.8960455,
+          61.2666075
+        ],
+        [
+          12.8954516,
+          61.2666039
+        ],
+        [
+          12.8954563,
+          61.2665082
+        ],
+        [
+          12.8955266,
+          61.266509
+        ],
+        [
+          12.8955306,
+          61.266432
+        ]
+      ]
+    },
+    "regional": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=420&HEIGHT=420&SRS=EPSG:3006&BBOX=387080.39,6794191.9,387296.39,6794407.9",
+    "references": [
+      "https://www.stoten.se/en/accommodation/stoten-ski-lodge/"
+    ]
+  }
+]

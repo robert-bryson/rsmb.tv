@@ -1,0 +1,504 @@
+[
+  {
+    "area": "mount-snow",
+    "feature": "way/1227668848",
+    "name": "Waffle Cabin",
+    "origin": [
+      -72.8911262,
+      42.9595516
+    ],
+    "point": [
+      -72.8911262,
+      42.9595516
+    ],
+    "outcome": "confirmed",
+    "note": "Both aerials show the small cabin at the path junction beside the lot.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "7",
+        "geometry": "ms",
+        "beforeM": -40.2,
+        "afterM": -40.2
+      },
+      {
+        "source": "buildings",
+        "feature": "06abd984-2a5d-4a9a-9847-11596178b35b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.5,
+        "afterM": 1.5,
+        "name": "Waffle Cabin"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8920468,42.9588779,-72.8902056,42.9602253/512x512.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20230831_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233200/part-00168-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mount-snow",
+    "feature": "way/255720183",
+    "name": "Main Base Lodge",
+    "origin": [
+      -72.894391,
+      42.967911
+    ],
+    "point": [
+      -72.894391,
+      42.967911
+    ],
+    "outcome": "confirmed",
+    "note": "The covered link between the main lodge wings lies within both polygons.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 8.2,
+        "afterM": 8.2
+      },
+      {
+        "source": "buildings",
+        "feature": "e827f552-76eb-44f4-b612-1964d67b0b58",
+        "geometry": "OpenStreetMap",
+        "beforeM": 13.4,
+        "afterM": 13.4,
+        "name": "Main Base Lodge"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8953117,42.9672373,-72.8934703,42.9685847/512x512.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20230831_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233200/part-00168-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sugarbush-resort",
+    "feature": "way/255679673",
+    "name": "Glen House",
+    "origin": [
+      -72.9194602,
+      44.1669198
+    ],
+    "point": [
+      -72.9194602,
+      44.1669198
+    ],
+    "outcome": "confirmed",
+    "note": "The named chalet and two outlines overlap beside the ski trail.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 1.3,
+        "afterM": 1.3
+      },
+      {
+        "source": "buildings",
+        "feature": "8b20fd0e-ef7c-4ba9-a955-a7a7e82d9fcc",
+        "geometry": "OpenStreetMap",
+        "beforeM": 8.2,
+        "afterM": 8.2,
+        "name": "Glen House"
+      }
+    ],
+    "listing": {
+      "name": "Glen House",
+      "point": [
+        -72.9195052,
+        44.1669257
+      ],
+      "id": "a0d969f4-428e-4046-992c-0158da2d2fad",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.922278,44.1648986,-72.9166424,44.168941/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9203995,44.1662461,-72.9185209,44.1675935/512x512.jpg?collection=naip&item=vt_m_4407249_se_18_030_20230622_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233002/part-00113-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "willamette-pass",
+    "feature": "way/816333999",
+    "name": "Willamette Pass Lodge",
+    "origin": [
+      -122.036497,
+      43.600666
+    ],
+    "point": [
+      -122.036497,
+      43.600666
+    ],
+    "outcome": "confirmed",
+    "note": "Both geometry sources agree well inside the isolated base lodge.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 15.8,
+        "afterM": 15.8
+      },
+      {
+        "source": "buildings",
+        "feature": "74f61ec4-bb33-49ca-af04-8f56b2db1fa6",
+        "geometry": "OpenStreetMap",
+        "beforeM": 16.0,
+        "afterM": 16.0
+      }
+    ],
+    "listing": {
+      "name": "Willamette Pass Resort",
+      "point": [
+        -122.0359558,
+        43.6002724
+      ],
+      "id": "e6af345b-3517-478b-a665-6acd92fcf509",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.0392881,43.5986448,-122.0337059,43.6026872/900x900.jpg?collection=naip&item=or_m_4312232_ne_10_060_20240930&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.0374274,43.5999923,-122.0355666,43.6013397/512x512.jpg?collection=naip&item=or_m_4312232_ne_10_030_20220924&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021232030/part-00008-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "corviglia",
+    "feature": "node/1706052245",
+    "name": "Trutz",
+    "origin": [
+      9.8117917,
+      46.4930263
+    ],
+    "point": [
+      9.8117917,
+      46.4930263
+    ],
+    "outcome": "confirmed",
+    "note": "The Swiss cadastral plan and address support the inside corner of the restaurant.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 0.9,
+        "afterM": 0.9
+      },
+      {
+        "source": "buildings",
+        "feature": "a955ca43-eaec-464d-87eb-b6d6b42c78ff",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.5,
+        "afterM": 1.5
+      }
+    ],
+    "listing": {
+      "name": "Trutz",
+      "point": [
+        9.8117995,
+        46.493056
+      ],
+      "id": "b22855c9-3eef-4075-9835-ddc5d2c64d1b",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "Via Engiadina 2",
+      "point": [
+        9.81176,
+        46.493032
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=9.8117917%2C46.4930263&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=9.8108131%2C46.4923526%2C9.8127703%2C46.4937&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2782096.764,1151759.005,2782246.764,1151909.005&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2782096.764,1151759.005,2782246.764,1151909.005",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2782096.764,1151759.005,2782246.764,1151909.005&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2782096.764,1151759.005,2782246.764,1151909.005"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221303/part-00147-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "corviglia",
+    "feature": "way/330878196",
+    "name": "Chamanna Saluver",
+    "origin": [
+      9.8051466,
+      46.5240997
+    ],
+    "point": [
+      9.8051466,
+      46.5240997
+    ],
+    "outcome": "confirmed",
+    "note": "The hut coincides with the Swiss cadastral building and register address.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      },
+      {
+        "source": "buildings",
+        "feature": "41b7fdb5-ecbb-48ea-be83-83ea0851fdeb",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.5,
+        "afterM": 3.5,
+        "name": "Chamanna Saluver"
+      }
+    ],
+    "address": {
+      "label": "Via Val Saluver 31",
+      "point": [
+        9.805167,
+        46.524092
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=9.8051466%2C46.5240997&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=9.8041674%2C46.523426%2C9.8061258%2C46.5247734&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de"
+    },
+    "images": [
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2781482.623,1155196.299,2781632.623,1155346.299&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.swisstopo.swissimage&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2781482.623,1155196.299,2781632.623,1155346.299",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2781482.623,1155196.299,2781632.623,1155346.299&WIDTH=512&HEIGHT=512&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:2056&BBOX=2781482.623,1155196.299,2781632.623,1155346.299"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Switzerland/quadkey=120221303/part-00147-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "antelope-butte",
+    "feature": "",
+    "name": "Lodge parking",
+    "origin": [
+      -107.5144901,
+      44.6122477
+    ],
+    "point": [
+      -107.5144901,
+      44.6122477
+    ],
+    "outcome": "deferred",
+    "note": "The cleared area above the lodge is visible in both aerials.",
+    "nextCheck": "Confirm the signed parking boundary and winter overflow area.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5174492,44.6095168,-107.5117708,44.6135592/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20240817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5159728,44.6111922,-107.5130074,44.6133032/512x512.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20220712&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322111/part-00001-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snow-king-mountain",
+    "feature": "way/1294886316",
+    "name": "Rafferty Center",
+    "origin": [
+      -110.756199,
+      43.47294
+    ],
+    "point": [
+      -110.756199,
+      43.47294
+    ],
+    "outcome": "confirmed",
+    "note": "The named outline and separate western roof agree. The earlier roof estimate fell toward the larger neighboring building.",
+    "sources": [
+      "https://snowkingmountain.com/mountain/terrain-statistics/"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 3.3,
+        "afterM": 3.3
+      },
+      {
+        "source": "buildings",
+        "feature": "2130b941-12d8-4191-8087-e53c815d660f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.8,
+        "afterM": 4.8,
+        "name": "Rafferty Center"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7589842,43.4709188,-110.7534138,43.4749612/900x900.jpg?collection=naip&item=wy_m_4311034_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7571274,43.4722663,-110.7552706,43.4736137/512x512.jpg?collection=naip&item=wy_m_4311034_ne_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322032/part-00178-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "stowe",
+    "feature": "way/1336916818",
+    "name": "Adventure Center",
+    "origin": [
+      -72.7798433,
+      44.5307282
+    ],
+    "point": [
+      -72.7798433,
+      44.5307282
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes contain the Adventure Center roof alongside the plaza.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": 12.4,
+        "afterM": 12.4
+      },
+      {
+        "source": "buildings",
+        "feature": "3e46a1e1-8773-4740-82f1-dab9d02c7c07",
+        "geometry": "OpenStreetMap",
+        "beforeM": 14.2,
+        "afterM": 14.2,
+        "name": "Adventure Center"
+      }
+    ],
+    "listing": {
+      "name": "Adventure Gear Zone",
+      "point": [
+        -72.7799124,
+        44.5306957
+      ],
+      "id": "d3810e8e-3138-4d4c-9d24-0908f4fbdbfb",
+      "provider": "microsoft"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7838979,44.5286,-72.7782273,44.5326425/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7807884,44.5300545,-72.7788982,44.5314019/512x512.jpg?collection=naip&item=vt_m_4407226_se_18_030_20230622_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233002/part-00113-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bromont-montagne-dexperiences",
+    "feature": "way/76960277",
+    "name": "Chalet du Village",
+    "origin": [
+      -72.637211,
+      45.301169
+    ],
+    "point": [
+      -72.637211,
+      45.301169
+    ],
+    "outcome": "confirmed",
+    "note": "The two outlines agree at the junction of the chalet wings.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "11",
+        "geometry": "ms",
+        "beforeM": 8.1,
+        "afterM": 8.1
+      },
+      {
+        "source": "buildings",
+        "feature": "a8b546b9-5c54-4a05-abdc-df1070b88d30",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.6,
+        "afterM": 11.6,
+        "name": "Chalet du Village"
+      }
+    ],
+    "listing": {
+      "name": "Chalet Du Village",
+      "point": [
+        -72.6369023,
+        45.3013466
+      ],
+      "id": "839e4c98-b10d-4963-82f8-f668fd3af9df",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8086043.969,5668953.022,-8085830.713,5669166.278&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030231222/part-00115-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mont-edouard",
+    "feature": "way/678848735",
+    "name": "Chalet principal",
+    "origin": [
+      -70.287557,
+      48.167816
+    ],
+    "point": [
+      -70.287557,
+      48.167816
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped center wing and the bistro listing coincide. Tree shadows obscure part of the roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "7",
+        "geometry": "ms",
+        "beforeM": -3.4,
+        "afterM": -3.4
+      },
+      {
+        "source": "buildings",
+        "feature": "52600ad3-98e6-4335-a561-1dddee89fd64",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.1,
+        "afterM": 3.1
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7824622.449,6134571.591,-7824127.66,6135066.379&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030231102/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "schmittenhoehe",
+    "feature": "way/506792319",
+    "name": "P6",
+    "origin": [
+      12.777064,
+      47.3264049
+    ],
+    "point": [
+      12.777064,
+      47.3264049
+    ],
+    "outcome": "confirmed",
+    "note": "The strip is only about five metres wide here. The pin sits near its middle.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1422162.909,5995342.006,1422509.608,5995688.705&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230032/part-00101-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

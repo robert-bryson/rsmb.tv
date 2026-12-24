@@ -1,0 +1,516 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "cervino-ski-paradise-access18-p1": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=1",
+    "cervino-ski-paradise-access18-p2": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=2"
+  },
+  "sourceLabels": {
+    "cervino-ski-paradise-access18-p1": "Undated map · p. 1",
+    "cervino-ski-paradise-access18-p2": "Undated map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Al Solito Posto",
+      "kind": "Dining",
+      "osm": "node/10709294814",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299033,
+        45.9352277
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6299033,45.9352277&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the restaurant listing agree beside the lane."
+      }
+    },
+    {
+      "name": "Au Chamois",
+      "kind": "Dining",
+      "osm": "node/13091832501",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6304579,
+        45.9368637
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/93326/136628",
+        "observation": "The alternate view clears the shadow over the street-facing roof. The restaurant listing is within 6 m."
+      }
+    },
+    {
+      "name": "Baita Cretaz",
+      "kind": "Dining",
+      "osm": "node/1778184935",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6324277,
+        45.9396565
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6324277,45.9396565&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut roof and outline meet on the side facing the track."
+      }
+    },
+    {
+      "name": "Birdy Bakery",
+      "kind": "Dining",
+      "osm": "node/4695877626",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6290869,
+        45.9334026
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6290869,45.9334026&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped bakery is at the south corner beside the village square."
+      }
+    },
+    {
+      "name": "Foyer des Guides",
+      "kind": "Dining",
+      "osm": "node/13345585731",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6345646,
+        45.8850345
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6345646,45.8850345&level=17"
+      }
+    },
+    {
+      "name": "Giuggi's Bistrot",
+      "kind": "Dining",
+      "osm": "node/13091818992",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6300779,
+        45.9365489
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6299713,45.9365282&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Hotel Perruquet lists Giuggi’s inside the hotel at Via J. A. Carrel 46. The hotel location and both roof outlines agree on this side of the street.",
+        "source": "https://hotelperruquet.com/ristorante/",
+        "previous": [
+          7.6299713,
+          45.9365282
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6300779,45.9365489&level=17"
+        }
+      }
+    },
+    {
+      "name": "Jour et Nuit",
+      "kind": "Dining",
+      "osm": "node/6679530328",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299079,
+        45.9363224
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6299079,45.9363224&level=17"
+      }
+    },
+    {
+      "name": "La Grotta",
+      "kind": "Dining",
+      "osm": "node/2681280865",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6305499,
+        45.9374438
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6305499,45.9374438&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant roof and outline meet within a metre along the inside corner."
+      }
+    },
+    {
+      "name": "La Luge",
+      "kind": "Dining",
+      "osm": "node/2427764031",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6138377,
+        45.907371
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6138377,45.907371&level=17"
+      }
+    },
+    {
+      "name": "Le Bistrot de l'Abbe",
+      "kind": "Dining",
+      "osm": "node/9789746378",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6312733,
+        45.9346017
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6312733,45.9346017&level=17"
+      }
+    },
+    {
+      "name": "Le Blason",
+      "kind": "Dining",
+      "osm": "node/13091818990",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.629747,
+        45.9356365
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.629747,45.9356365&level=17"
+      }
+    },
+    {
+      "name": "Le Moulin",
+      "kind": "Dining",
+      "osm": "node/12098744685",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6238705,
+        45.8879062
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6238705,45.8879062&level=17"
+      }
+    },
+    {
+      "name": "Les Skieurs d'Antan",
+      "kind": "Dining",
+      "osm": "way/166491255",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6379464,
+        45.9351594
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6379464,45.9351594&level=17"
+      }
+    },
+    {
+      "name": "Lo Yeti",
+      "kind": "Dining",
+      "osm": "node/13091832504",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.630575,
+        45.9363904
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.630575,45.9363904&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The venue listing and the two outlines align on this village block."
+      }
+    },
+    {
+      "name": "Ymeletrob",
+      "kind": "Dining",
+      "osm": "node/13086906623",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6295369,
+        45.9371291
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6295369,45.9371291&level=17"
+      }
+    },
+    {
+      "name": "Art Hotel Grivola",
+      "kind": "Lodging",
+      "osm": "node/5365479125",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6295708,
+        45.9368492
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6295708,45.9368492&level=17"
+      }
+    },
+    {
+      "name": "Aux Pieds du Roi",
+      "kind": "Lodging",
+      "osm": "way/166438442",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6290147,
+        45.9383465
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6290147,45.9383465&level=17"
+      }
+    },
+    {
+      "name": "Bucaneve",
+      "kind": "Lodging",
+      "osm": "node/13091818997",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6288953,
+        45.9372703
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6288953,45.9372703&level=17"
+      }
+    },
+    {
+      "name": "Chalet Francois",
+      "kind": "Lodging",
+      "osm": "way/166437920",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6315543,
+        45.9346541
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6315543,45.9346541&level=17"
+      }
+    },
+    {
+      "name": "Chateau des Dames",
+      "kind": "Lodging",
+      "osm": "way/166491263",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6313887,
+        45.9350349
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6313887,45.9350349&level=17"
+      }
+    },
+    {
+      "name": "Da Compagnoni",
+      "kind": "Lodging",
+      "osm": "way/166491276",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.630377,
+        45.9353666
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/93328/136628",
+        "observation": "The hotel roof follows the mapped footprint in the brighter view of the block."
+      }
+    },
+    {
+      "name": "Excelsior Planet",
+      "kind": "Lodging",
+      "osm": "way/348025118",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6298283,
+        45.9373663
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6298283,45.9373663&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hotel pin falls inside both outlines at the west wing."
+      }
+    },
+    {
+      "name": "Jumeaux",
+      "kind": "Lodging",
+      "osm": "node/5365479127",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6291435,
+        45.9373152
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6291435,45.9373152&level=17"
+      }
+    },
+    {
+      "name": "Les Neiges d'Antan",
+      "kind": "Lodging",
+      "osm": "way/610259510",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6177819,
+        45.9060637
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6177819,45.9060637&level=17"
+      }
+    },
+    {
+      "name": "Residence Cervino 2",
+      "kind": "Lodging",
+      "osm": "way/168112525",
+      "sheet": "cervino-ski-paradise-access18-p2",
+      "point": [
+        7.6331326,
+        45.8847406
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6331326,45.8847406&level=17"
+      }
+    },
+    {
+      "name": "Samovar Guest House",
+      "kind": "Lodging",
+      "osm": "node/5365479124",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6305363,
+        45.9350354
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6305363,45.9350354&level=17"
+      }
+    },
+    {
+      "name": "Serenella",
+      "kind": "Lodging",
+      "osm": "node/13086906611",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6299556,
+        45.9354572
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6299556,45.9354572&level=17"
+      }
+    },
+    {
+      "name": "Antico Forno Flamini",
+      "kind": "Services",
+      "osm": "node/13322090505",
+      "sheet": "cervino-ski-paradise-access18-p1",
+      "point": [
+        7.6159608,
+        45.9084652
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6159608,45.9084652&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both layers meet the bakery frontage on the west side."
+      }
+    }
+  ]
+}

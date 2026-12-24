@@ -1,0 +1,32 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://skiloveland.com/the-mountain/hours-of-operation/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Loveland Basin Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/42646669",
+      "sheet": "lodges0",
+      "point": [
+        -105.897417,
+        39.681068
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9000433,39.6790468,-105.8947907,39.6830892/900x900.jpg?collection=naip&item=co_m_3910517_se_13_030_20230830_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-30"
+      }
+    }
+  ]
+}

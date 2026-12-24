@@ -1,0 +1,136 @@
+batch,area,name,expected,predicted,result,offsetM
+1,whistler-blackcomb,Whistler Village gondola base,way/50677442,,miss,
+1,powder-mountain,Timberline Lodge,way/276091699,way/276091699,same-feature,0.0
+1,deer-valley-resort,Snow Park Lodge,way/224293845,way/224293845,same-feature,7.5
+2,mt-bachelor,West Village Lodge,way/209711990,way/209711990,same-feature,1.1
+2,red-mountain-resort,RED Mountain Base Lodge,way/265717653,,miss,
+2,mammoth-mountain,Main Lodge,way/42194914,way/42194914,same-feature,15.9
+2,kicking-horse,Kicking Horse Day Lodge,way/172464322,way/172464322,same-feature,1.0
+2,banff-sunshine,Creekside Lodge,way/51863595,way/51863595,same-feature,1.9
+3,whitewater-mountain-resort,Whitewater main day lodge,way/426438712,,miss,
+3,perisher,Perisher Centre,way/231158829,way/231158829,same-feature,2.2
+3,snowbasin-resort,Earl's Lodge,way/136016447,way/136016447,same-feature,2.9
+3,whitefish-mountain-resort,Base Lodge,way/251068461,way/251068461,same-feature,5.2
+4,alta,Albion Day Lodge,way/328606383,,miss,
+4,crystal-mountain,Mountain Commons Lodge,way/1491977272,way/1491977272,same-feature,4.7
+4,sun-valley-bald-mountain,River Run Day Lodge,way/13727963,,miss,
+5,49-north-mountain-resort,Calispel Creek Lodge,way/452588665,,miss,
+5,kirkwood-mountain-resort,Red Cliffs Lodge,way/95855914,way/95855914,same-feature,2.7
+5,bridger-bowl,Jim Bridger Lodge,way/97510391,node/1611299112 way/97510391,ambiguous,
+5,mission-ridge,Hampton Lodge,way/42016954,way/42016954,same-feature,1.4
+6,loveland-ski-area,Loveland Basin Day Lodge,way/42646669,,miss,
+6,marmot-basin,Caribou Chalet,way/775845552,way/775845552,same-feature,16.0
+6,mt-spokane-ski-snowboard-park,Lodge #2,way/422166335,way/422166335,same-feature,10.3
+7,mount-washington-alpine-resort,Alpine Lodge,way/425070735,way/425070735,same-feature,28.9
+7,timberline-lodge-ski-area,Wy’East Day Lodge,way/303644873,way/303644873,same-feature,3.7
+7,powderhorn-mountain-resort,Base Lodge,way/439766756,,miss,
+7,silver-mountain-resort,Mountain House,way/308622797,,miss,
+8,killington,K-1 Lodge,way/255677020,way/255677020,same-feature,2.6
+8,june-mountain,June Meadows Chalet,way/42151491,way/42151491,same-feature,0.0
+8,white-pass-ski-area,White Pass Day Lodge,way/371839233,,miss,
+8,sugarloaf,Sugarloaf Base Lodge,way/372416479,way/372416479,same-feature,3.7
+9,ischgl-samnaun,Silvrettabahn valley station,way/86669589,,miss,
+9,solitude-mountain-resort,Moonbeam Lodge,way/130469745,way/130469745,same-feature,0.9
+10,brighton-resort,Brighton Center,way/182573699,,miss,
+10,nakiska-ski-area,Nakiska Day Lodge,way/1327131488,way/1327131488,same-feature,3.2
+11,shiga-kogen-mountain-resort,Shiga Kogen Yama no Eki,way/311115366,,miss,
+11,powder-king-mountain-resort,Powder King base,way/98243946,,miss,
+11,mt-hutt,Mt Hutt Base Lodge,way/110099668,,miss,
+11,beaver-mountain,Beaver Mountain Lodge,way/317588775,way/317588775,same-feature,2.4
+12,china-peak,Day Lodge,way/975035394,way/975035394,same-feature,4.1
+12,hoodoo-ski-area,Hoodoo lodge,way/159251398,,miss,
+12,hotham,Hotham Central,way/200718982,way/200718982,same-feature,2.8
+12,kelly-canyon,Kelly Canyon Ski Lodge,way/203012596,way/203012596,same-feature,0.0
+12,arizona-snowbowl,Hart Prairie Lodge,way/396320227,way/396320227,same-feature,0.0
+12,zao-onsen-ski-resort,Zao Ropeway Sanroku Station,way/310732765,,miss,
+12,moose-mountain-ski-resort,Moose Mountain Base Lodge,way/907122780,,miss,
+13,sunlight-mountain-resort,Sunlight main lodge,way/930759680,,miss,
+13,kitzsteinhorn,Kaprun Center,way/671794204,,miss,
+13,beidahu-ski-resort,Beidahu visitor center,way/1363031691,,miss,
+13,eldora-mountain-resort,Indian Peaks Lodge,way/154719907,way/154719907,same-feature,1.1
+13,stratton-mountain-resort,Main Base Lodge,way/1085119532,way/1085119532,same-feature,2.0
+14,ski-santa-fe,La Casa Lodge,way/91810954,,miss,
+14,eaglecrest-ski-area,Fish Creek Lodge,way/886318686,way/886318686,same-feature,0.8
+14,showdown-montana,Showdown main lodge,way/837402311,,miss,
+14,mt-shasta-ski-park,Panther Creek Lodge,way/957610936,way/957610936,same-feature,3.2
+14,mount-snow,Main Base Lodge,way/255720183,way/255720183,same-feature,6.5
+15,cypress-mountain,Cypress Creek Lodge,way/85235275,way/85235275,same-feature,3.8
+15,saddleback,Saddleback Base Lodge,way/255093851,,miss,
+15,terry-peak,Stewart Lodge,way/329911575,way/329911575,same-feature,3.2
+15,lake-songhua-resort,West sector visitor center,way/906756831,,miss,
+16,pomerelle-mountain-resort,Base Lodge,node/1709248569,node/1709248569,same-feature,0.0
+16,snow-king-mountain,Rafferty Center,way/1294886316,way/1294886316,same-feature,0.4
+16,stowe,Mansfield Base Lodge,way/46372052,way/46372052,same-feature,9.3
+17,pico-mountain,Pico Base Lodge,way/731952318,,miss,
+17,nekoma-mountain,South Resort Center,way/253686553,,miss,
+17,bretton-woods,Bretton Woods Base Lodge,way/951691948,way/951691948,same-feature,1.1
+17,bluewood,Bluewood base lodge,way/186084314,,miss,
+17,bromont-montagne-dexperiences,Chalet du Village,way/76960277,way/76960277,same-feature,1.4
+18,mont-edouard,Chalet principal,way/678848735,,miss,
+18,the-highlands-at-harbor-springs,Day Lodge,way/1312350421,way/1312350421,same-feature,1.8
+18,massif-du-sud,Massif du Sud main lodge,way/772232753,,miss,
+18,le-massif,Chalet du Sommet,way/302833499,node/647192416 way/302833499,ambiguous,
+18,granby-ranch,Granby Ranch Base Lodge,way/1131069909,,miss,
+18,loon-mountain-resort,Octagon Lodge,way/234433545,way/234433545,same-feature,12.9
+19,jay-peak-resort,Tramside Base Lodge,way/200238255,way/200238255,same-feature,1.4
+19,beito-resort,Beito Resort Hotel,way/658390248,way/658390248,same-feature,34.6
+20,yuzawa-nakazato-snow-resort,Nakazato Ski Center,way/680041851,way/680041851,same-feature,0.0
+20,hakuba-iwatake,White Plaza,way/312242629,,miss,
+20,blue-knob-all-season-resort,Summit Lodge,way/391660701,,miss,
+20,bolton-valley-resort,Main Base Lodge,way/91536946,,miss,
+21,hakuba-goryu,Escal Plaza,way/235293791,,miss,
+21,sun-valley-dollar-mountain,Carol’s Dollar Mountain Lodge,way/233440025,,miss,
+22,seven-springs-mountain-resort,Ski Lodge and Skier Services,way/249639499,,miss,
+22,pajarito-mountain,Pajarito Lodge,way/198474096,way/198474096,same-feature,2.3
+22,mona-yongpyong,Dragon Plaza,way/473057964,way/473057964,same-feature,11.9
+22,waterville-valley-resort,Base Lodge,way/255664435,way/255664435,same-feature,5.7
+22,burke-mountain-resort,Sherburne Base Lodge,way/105091206,way/105091206,same-feature,2.7
+22,big-powderhorn,Gun Barrel Lodge,way/737321135,way/737321135,same-feature,0.5
+23,ragged-mountain-resort,Meetinghouse Lodge,way/1471991774,,miss,
+23,nub-s-nob,Main Lodge,way/992479734,,miss,
+23,takasu-snow-park,Center House,way/365433724,,miss,
+23,mount-sunapee,Spruce Lodge,way/1036005227,node/2612908074,inside-host,14.8
+24,marble-mountain,Marble Mountain Main Lodge,node/2626354397,,miss,
+24,mont-sutton,Chalet Alt. 400 m,way/111032935,,miss,
+24,magic-mountain-ski-area,Magic Mountain Base Lodge,way/233021633,way/233021633,same-feature,8.2
+25,sasquatch-mountain-resort,Day Lodge,way/958334454,,miss,
+25,granite-peak,Historic Chalet,way/148285639,way/148285639,same-feature,2.0
+25,mount-baldy-ski-area,Mount Baldy Base Chalet,way/561303379,,miss,
+25,mt-norquay,Cascade Lodge,way/1264237933,node/11746112952,inside-host,9.6
+25,madarao-mountain-resort,Restaurant Heidi,way/993913518,,miss,
+26,buffalo-ski-club,Tamarack Lodge,node/2620026360,node/2620026360,same-feature,0.0
+26,spirit-mountain,Skyline Chalet,way/146915066,,miss,
+26,mount-st-louis-moonstone,Mount St. Louis Base Chalet,way/1151977057,,miss,
+26,mont-rigaud,Mont Rigaud main base,node/9478445119,,miss,
+27,hakuba-norikura-onsen,Hakuba Alps Hotel,way/673847158,way/673847158,same-feature,6.0
+27,pats-peak,Main Base Lodge,way/1235601087,way/1235601087,same-feature,3.1
+27,mont-ripley-ski-area,Mont Ripley Chalet,way/186239150,,miss,
+27,dartmouth-skiway,McLane Family Lodge,way/296382919,way/296382919,same-feature,4.5
+28,searchmont-resort,Searchmont Resort main lodge,way/266674805,,miss,
+28,fairmont-hot-springs,Ski Chalet,way/1126753911,,miss,
+28,powder-ridge-connecticut,The Marketplace,way/475394942,,miss,
+28,hakuba-47,Base Lodge Euclid,way/383935559,,miss,
+29,mount-kato,Mount Kato Chalet,way/461449889,,miss,
+29,frost-fire-park,Frost Fire Park Lodge,way/656372486,way/656372486,same-feature,4.6
+29,detroit-mountain,Main Lodge,way/681729993,,miss,
+30,hyland-hills,Hyland Hills Chalet,way/195174806,way/195174806,same-feature,7.1
+30,3-zinnen-dolomites,Punka Service Center,way/422218721,,miss,
+31,bear-valley-adventure-company,Bear Valley Adventure Company store and rentals,way/374492357,,miss,
+32,caledonia-nordic-ski-club,Otway Nordic Centre Day Lodge,way/350751289,,miss,
+32,carters-xc-ski-center,Willowbrook Lodge,way/261756781,,miss,
+32,catamount-outdoor-family-center,The Hub,node/408489913,,miss,
+32,crosscut-mountain-sports-center,Nordic & Trail Center,way/376542797,,miss,
+33,crystal-ridge,Main Lodge,way/664179732,,miss,
+33,devils-thumb-ranch,Zach’s Mercantile & Nordic Center,node/8529945565,,miss,
+33,domaine-skiable-des-contamines,La Gorge gondola at Le Pontet,way/98063755,,miss,
+34,island-lake-cat-skiing,Island Lake Lodge,node/9230724643,node/9230724643,same-feature,0.0
+34,kappl,Diasbahn valley station,way/137308251,,miss,
+36,nayoro-piyashiri-ski-resort,Nayoro Onsen Sunpillar,way/564237694,,miss,
+36,norefjell-ski-resort,Skistua,way/254399541,node/336104567,inside-host,3.2
+37,paganella-ski,Andalo–Doss Pelà gondola,way/103118869,,miss,
+37,quarry-road-trails,Welcome Center Yurt,node/12614283203,,miss,
+38,riksgransen,Hotell Riksgränsen and Sportreception,node/4093500789,,miss,
+38,skiwelt,Salvenbahn I valley station,way/221480890,,miss,
+39,stranda-ski-resort,Stova 1957,way/461126971,,miss,
+40,telemark-nordic-center,Telemark Day Chalet,way/388949005,,miss,
+40,williams-lake-cross-country-ski-club,Bull Mountain Day Lodge,way/910646540,,miss,

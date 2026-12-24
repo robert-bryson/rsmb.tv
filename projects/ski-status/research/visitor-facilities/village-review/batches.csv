@@ -1,0 +1,14 @@
+group,first,last,areas,withNewSheets,withNewPins,existingOnly,held,mapAreas,directoryOnly,addedSheets,mapLabels,currentLabels,otherDatedLabels,undatedLabels,directoryLabels,pins,newPins,newMapPins,newDirectoryPins,linkedToExisting,approximateReuses,lots,tenants,compared,medianOffsetM
+1,la-thuile-espace-san-bernardo,soldier-mountain-ski-area,10,6,9,1,0,7,3,7,41,0,32,9,6,47,40,37,3,7,4,10,0,3,0.0
+2,monarch-mountain,sunlight-mountain-resort,10,3,5,3,2,3,5,6,9,4,5,0,10,16,8,6,2,8,2,2,3,5,2.1
+3,coronet-peak,arctic-valley,10,1,4,4,2,3,5,1,6,0,1,5,14,19,12,3,9,7,4,10,1,3,0.0
+4,donner-ski-ranch,afton-alps,10,3,3,7,0,4,6,3,30,1,28,1,12,40,31,24,7,9,4,12,2,5,2.8
+5,devil-s-head-resort,mount-cain,10,3,7,3,0,5,5,3,8,2,2,4,9,16,9,5,4,7,5,3,1,2,15.6
+6,wildcat-mountain,destination-owls-head,10,6,6,2,2,5,3,11,9,3,1,5,6,15,8,5,3,7,4,5,0,3,2.0
+7,magic-mountain-idaho,hidden-valley-ski-resort,10,2,4,3,3,2,5,2,2,1,0,1,8,10,4,0,4,6,3,4,0,3,0.2
+8,powder-ridge,big-moose,10,2,2,5,3,3,4,2,4,3,1,0,5,9,3,2,1,6,4,2,0,2,14.7
+9,brevent-flegere,garnet-hill-xc,10,3,6,3,1,5,4,4,26,14,4,8,10,36,28,22,6,8,0,8,0,8,3.2
+10,grands-montets,maloja,10,3,7,1,2,3,5,3,8,4,4,0,12,20,14,6,8,6,0,7,0,6,3.0
+11,mike-wiegele-heli,saint-martin-de-belleville,10,1,5,4,1,1,8,1,10,0,0,10,18,28,19,9,10,9,1,9,0,8,3.6
+12,scotts-cobble-nordic-center,turpin-meadow-ranch,10,1,1,4,5,1,4,1,15,0,15,0,4,19,14,14,0,5,0,0,0,5,7.5
+13,val-di-fiemme-obereggen,zuoz-pizzet,3,2,3,0,0,2,1,4,56,47,4,5,2,58,55,54,1,3,1,3,0,1,6.0

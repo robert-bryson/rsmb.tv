@@ -1,0 +1,54 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "operator-2890b1e5dd56": "https://www.scottscobblenordic.com/home",
+    "operator-3c8f8a66a02e": "https://empoclub.org/venues25/"
+  },
+  "sourceLabels": {
+    "operator-2890b1e5dd56": "Visitor information",
+    "operator-3c8f8a66a02e": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Scott’s Cobble Nordic Center",
+      "kind": "Lodges",
+      "note": "Main lodge complex. Follow signs for the pro shop.",
+      "precision": "site",
+      "point": [
+        -73.945614,
+        44.2497025
+      ],
+      "osm": "way/814777111",
+      "sheet": "operator-2890b1e5dd56",
+      "services": [
+        "Pro shop sign-in"
+      ]
+    },
+    {
+      "name": "Main lodge parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -73.945984,
+        44.2499495
+      ],
+      "sheet": "operator-3c8f8a66a02e",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial.",
+        "source": "https://www.scottscobblenordic.com/trail-map-conditions"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9484357,44.2476813,-73.9427923,44.2517237/900x900.jpg?collection=naip&item=ny_m_4407349_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2024-07-28"
+  },
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+}

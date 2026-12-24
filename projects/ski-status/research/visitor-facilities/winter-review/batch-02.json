@@ -1,0 +1,633 @@
+[
+  {
+    "area": "mt-hood-skibowl",
+    "name": "Collins Lake Resort",
+    "feature": "way/672697596",
+    "origin": [
+      -121.7608118,
+      45.303618
+    ],
+    "outcome": "corrected",
+    "scope": "reception building",
+    "note": "The chalet front desk is in the first unit at 88149 E Creek Ridge Road. Oregon address points and two aerials place it in the northeast end unit near the entrance.",
+    "label": "Collins Lake Resort front desk",
+    "point": [
+      -121.7580854,
+      45.3039962
+    ],
+    "references": [
+      {
+        "url": "https://www.collinslakeresort.com/faq/",
+        "sha256": "b1edd945ab656b443f626afa922dc2ead58e7051c0d8041fc4ff1b80176d9d6a",
+        "file": "coll90.html"
+      },
+      {
+        "url": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/Oregon_Address_Points/FeatureServer/0/query?where=Add_Number%3E88049%20AND%20St_Name%3D%27Creek%20Ridge%27&outFields=ADDRESS_FULL%2CPost_Comm&outSR=4326&f=geojson",
+        "sha256": "4825e70893f61d9f6c564745bafb5a5306294fc6777f48b5208244dce36aa028",
+        "file": "snap90.json"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7641964,45.3012375,-121.7574272,45.3059985/1024x1024.jpg?collection=naip&item=or_m_4512142_se_10_030_20220714&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "bfe0db322155085667c2b5af36d7e1dd82ba6b3b49d33d37d7dafd0cd9f1cded",
+        "file": "wide90.jpg"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13554728.337,5669070.477,-13553974.8,5669824.014&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "c9f3777068af2a9f53f86a55c9e58f0f1b309d86a2522a50c8c07cebaf6f5368",
+        "file": "m90.jpg"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "9bf380c9-187b-40c8-81f4-b877009c2b36",
+        "ring": [
+          [
+            -121.7580575,
+            45.3040557
+          ],
+          [
+            -121.7579502,
+            45.3039425
+          ],
+          [
+            -121.758256,
+            45.3037954
+          ],
+          [
+            -121.7583686,
+            45.3039048
+          ],
+          [
+            -121.7580575,
+            45.3040557
+          ]
+        ],
+        "beforeM": -193.7,
+        "afterM": 4.2
+      }
+    ],
+    "address": {
+      "label": "88149 East Creek Ridge Road",
+      "point": [
+        -121.7580854,
+        45.3039962
+      ],
+      "url": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/Oregon_Address_Points/FeatureServer/0/query?where=Add_Number%3E88049%20AND%20St_Name%3D%27Creek%20Ridge%27&outFields=ADDRESS_FULL%2CPost_Comm&outSR=4326&f=geojson"
+    }
+  },
+  {
+    "area": "kvitfjell",
+    "name": "Tyrihanstunet",
+    "feature": "node/649417485",
+    "origin": [
+      10.1086415,
+      61.4527386
+    ],
+    "outcome": "corrected",
+    "scope": "dining complex",
+    "note": "Tyrihanstunet includes several dining rooms. The operator’s Bjønnlia 45 address matches this roof in the cluster. Check your reservation for the individual room.",
+    "point": [
+      10.1085189,
+      61.4526135
+    ],
+    "references": [
+      {
+        "url": "https://www.tyrihanstunet.no/",
+        "sha256": "0640172dafb414828c77443138637bcffdc6f66a6f6960c9020af480739a735f",
+        "file": "k96.html"
+      },
+      {
+        "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Bj%C3%B8nnlia%2045&kommunenavn=Ringebu",
+        "sha256": "50e76d5314d36794656244d0a2f4b9c4f4f61048d04e27abef426c9e18ce6b95",
+        "file": "addr96.json"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "ms",
+        "source": "ms",
+        "feature": "5",
+        "ring": [
+          [
+            10.1085605,
+            61.4526607
+          ],
+          [
+            10.1085615,
+            61.4526617
+          ],
+          [
+            10.1084697,
+            61.4526826
+          ],
+          [
+            10.1084052,
+            61.4526178
+          ],
+          [
+            10.1086326,
+            61.4525661
+          ],
+          [
+            10.1086513,
+            61.4525849
+          ],
+          [
+            10.1087475,
+            61.452563
+          ],
+          [
+            10.1087923,
+            61.4526079
+          ],
+          [
+            10.1085605,
+            61.4526607
+          ]
+        ],
+        "beforeM": -9.5,
+        "afterM": 2.2
+      },
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "fbe266ef-1af4-4985-a757-b59ba46ddde6",
+        "ring": [
+          [
+            10.1084518,
+            61.4526805
+          ],
+          [
+            10.1084679,
+            61.452678
+          ],
+          [
+            10.1085001,
+            61.452701
+          ],
+          [
+            10.108602,
+            61.4526728
+          ],
+          [
+            10.1085699,
+            61.4526472
+          ],
+          [
+            10.1086986,
+            61.4526113
+          ],
+          [
+            10.1086181,
+            61.4525447
+          ],
+          [
+            10.108484,
+            61.4525831
+          ],
+          [
+            10.1084733,
+            61.4525703
+          ],
+          [
+            10.108425,
+            61.4525831
+          ],
+          [
+            10.1084411,
+            61.4525959
+          ],
+          [
+            10.1083714,
+            61.4526139
+          ],
+          [
+            10.1084518,
+            61.4526805
+          ]
+        ],
+        "beforeM": -7.4,
+        "afterM": 3.9
+      }
+    ],
+    "address": {
+      "label": "Bjønnlia 45",
+      "point": [
+        10.108519,
+        61.4526135
+      ],
+      "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Bj%C3%B8nnlia%2045&kommunenavn=Ringebu"
+    }
+  },
+  {
+    "area": "sunlight-mountain-resort",
+    "name": "Base lot",
+    "feature": "",
+    "origin": [
+      -107.337557,
+      39.3998455
+    ],
+    "outcome": "confirmed",
+    "scope": "parking lot",
+    "note": "The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces.",
+    "point": [
+      -107.337557,
+      39.3998455
+    ],
+    "references": [
+      {
+        "url": "https://sunlightmtn.com/explore/parking-shuttles/",
+        "sha256": "676fd35a04cca39cd6b9709c78dca66232f88079dcce7b856df4179f51460d7f",
+        "file": "lot99.html"
+      },
+      {
+        "url": "https://sunlightmtn.com/wp-content/uploads/2025/10/Parking-Map-Sunlight-Mountain-hero-1024x512.png",
+        "sha256": "1432e839e9912abeb24a24f0b7ae584bc01124979781ae3170516155d10d22db",
+        "file": "s99.png"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3409283,39.3972404,-107.3341857,39.4024506/1024x1024.jpg?collection=naip&item=co_m_3910738_sw_13_060_20210812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "f55352d5f2321684e65adab888d1fa6c54f5edd30598bf7a710db2db8aa005de",
+        "file": "wide99.jpg"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11949137.478,4778733.634,-11948386.898,4779484.214&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "bb1579110715622b502ba7c5f8e5b6072e6e0fd4d61ec6ec2ddc7f5db5b415fc",
+        "file": "es99.jpg"
+      }
+    ]
+  },
+  {
+    "area": "antelope-butte",
+    "name": "Lodge parking",
+    "feature": "",
+    "origin": [
+      -107.5144901,
+      44.6122477
+    ],
+    "outcome": "confirmed",
+    "scope": "parking lot",
+    "note": "The winter trail plan, resort parking guidance and aerials agree on the gravel lot north of the lodge. The pin marks the lot, with no overflow boundary inferred.",
+    "point": [
+      -107.5144901,
+      44.6122477
+    ],
+    "references": [
+      {
+        "url": "https://www.skiantelopebutte.com/faqs",
+        "sha256": "9c7111fe3f31b2aedd04866c6f5ac5c9c157595aa31708c58cfd3fa556dd54c0",
+        "file": "faq119.html"
+      },
+      {
+        "url": "https://www.skiantelopebutte.com/maps",
+        "sha256": "bccc11f0ab4e7e4db29a4464f2b29007e7f5f4de539192431925e09f9d2e1618",
+        "file": "lot119.html"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5166984,44.6106756,-107.5122818,44.6138198/1024x1024.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20220712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "8ece605a153da45f31e30c0d07b9326d9625d888abfc58f6262f6b22b08e7523",
+        "file": "wide119.jpg"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11968704.12,5560437.162,-11968212.461,5560928.821&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "00af3fbdfe890c52ff7e1fe472fd31594f1d0fe9341a1d66cd75c0b799927f39",
+        "file": "es119.jpg"
+      }
+    ]
+  },
+  {
+    "area": "ruka-ski-resort",
+    "name": "Ski-inn MastonAitio",
+    "feature": "way/209825530",
+    "origin": [
+      29.173183,
+      66.157252
+    ],
+    "outcome": "confirmed",
+    "scope": "lodging grounds",
+    "note": "The cabins line Rinnekyläntie 1 and 3. The pin marks the complex. Ski-Inn sends each guest the cabin number and door code, with parking beside the assigned unit.",
+    "point": [
+      29.173183,
+      66.157252
+    ],
+    "references": [
+      {
+        "url": "https://www.ruka.fi/en/skiresort/ski-inn-arrival-instructions",
+        "sha256": "9f2eb6f5397ef418e3a84fcc793eac884e106322c8383d2d342801dbd1951d39",
+        "file": "ruka170.html"
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/ski-inn/ma_ajo-ohjeet.pdf?mtime=20160122094244",
+        "sha256": "b85965b3a1305c4297127b7b1d14bd1d10e8082788ff1dd9d436db50012593fb",
+        "file": "ma170.pdf"
+      },
+      {
+        "url": "https://www.ruka.fi/en/accommodation/mastonaitio60",
+        "sha256": "d580d493077e12f3baffac64f58f944a8303bae7f2f4b1a9cfb8adbdbd56c556",
+        "file": "m170.html"
+      }
+    ]
+  },
+  {
+    "area": "powder-ridge",
+    "name": "Base parking",
+    "feature": "",
+    "origin": [
+      -94.3046679,
+      45.3426818
+    ],
+    "outcome": "deferred",
+    "scope": "parking",
+    "note": "Two lots flank the entrance drive. The pin marks the eastern gravel area. The resort mentions a main lot and overflow without assigning either side.",
+    "nextCheck": "Look for a signed winter view identifying the main lot on the east or west side of the entrance drive.",
+    "point": [
+      -94.3046679,
+      45.3426818
+    ],
+    "references": [
+      {
+        "url": "https://powderridge.com/about-us-amenities/frequently-asked-questions/",
+        "sha256": "f73066a901dbf10e646c2655071256b976243c76460bc975a2c29c6a0bb4e234",
+        "file": "faq177.html"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3073838,45.3407729,-94.301952,45.3445907/1024x1024.jpg?collection=naip&item=mn_m_4509446_ne_15_030_20230725_20240119&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "22b54fb2c79228b918b2d781ab0fb498d961435edf97a993b92e15c5127beffc",
+        "file": "wide177.jpg"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10498249.944,5675329.689,-10497645.276,5675934.357&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "bcae88cb012d7ff8ad114ace20acab8e579ad20482103c2090ed77a8c17e3916",
+        "file": "es177.jpg"
+      }
+    ]
+  },
+  {
+    "area": "snowstar",
+    "name": "Main parking",
+    "feature": "",
+    "origin": [
+      -90.7454936,
+      41.4246417
+    ],
+    "outcome": "confirmed",
+    "scope": "parking lot",
+    "note": "The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking.",
+    "point": [
+      -90.7454936,
+      41.4246417
+    ],
+    "references": [
+      {
+        "url": "https://skisnowstar.com/getting-here-and-parking.html",
+        "sha256": "610317de5d825a5c6b47492fcda2431f32a4f064a09a0b7789f0f4adaa8d561b",
+        "file": "lot180.html"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10102062.213,5074859.358,-10101422.065,5075499.506&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "07014f28191be14bc8a0f082ed8e87237e9cbd2d1b1349c9c8e4cf6fcb883b7b",
+        "file": "sun180.jpg"
+      }
+    ]
+  },
+  {
+    "area": "black-jack-cross-country-ski-club",
+    "name": "Torresan's Cabin",
+    "feature": "node/3841348061",
+    "origin": [
+      -117.81694,
+      49.1311756
+    ],
+    "outcome": "corrected",
+    "scope": "cabin roof",
+    "note": "The club map places the cabin at the loop. A provincial orthophoto and a second aerial show the isolated roof just west of the trail waypoint.",
+    "point": [
+      -117.8170388,
+      49.1312052
+    ],
+    "references": [
+      {
+        "url": "https://www.skiblackjack.ca/trail-maps",
+        "sha256": "fbd0330a579bbc553375ba9765ea52dc7b6a91ee836454cbffb0651de0cb55bc",
+        "file": "maps187.html"
+      },
+      {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-117.8179697,49.1305019,-117.8159103,49.1318493",
+        "sha256": "32bd6d15861d03b672d10ec8606bafcdb10f0ea21340c445104211522719b12c",
+        "file": "bc1870.jpg"
+      },
+      {
+        "url": "https://nordic-pulse.com/ski-areas/CA/BC/Black-Jack-Ski-Club",
+        "sha256": "991159026e7b1ebd38e828330ff30c4d259a1b61e4304789bc4aba08a2b88196",
+        "file": "nordic187.html"
+      },
+      {
+        "url": "https://www.skiblackjack.ca/trails-facilities",
+        "sha256": "92c2315f87b6cd1559c62663293af7ad5be6252b0b49b52172724e4b74f955e3",
+        "file": "club187.html"
+      }
+    ],
+    "roofPicks": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13115436.389,6297033.909,-13115207.146,6297263.151&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "pixel": [
+          229,
+          242
+        ],
+        "point": [
+          -117.8170486,
+          49.1312124
+        ]
+      },
+      {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-117.8179697,49.1305019,-117.8159103,49.1318493",
+        "pixel": [
+          236,
+          251
+        ],
+        "point": [
+          -117.8170204,
+          49.1311888
+        ]
+      }
+    ]
+  },
+  {
+    "area": "cervino-ski-paradise",
+    "name": "Giuggi's Bistrot",
+    "feature": "node/13091818992",
+    "origin": [
+      7.6299713,
+      45.9365282
+    ],
+    "outcome": "corrected",
+    "scope": "building",
+    "note": "Hotel Perruquet lists Giuggi’s inside the hotel at Via J. A. Carrel 46. The hotel location and both roof outlines agree on this side of the street.",
+    "point": [
+      7.6300779,
+      45.9365489
+    ],
+    "references": [
+      {
+        "url": "https://hotelperruquet.com/ristorante/",
+        "sha256": "a9045c3b2968149d6149f7b17ff5bb59eb4bee6cdef34d91e4b3b678209c821e",
+        "file": "hotel197.html"
+      },
+      {
+        "url": "https://hotelperruquet.com/",
+        "sha256": "2f2be1ba488886e19e0fb4cdf68c2f9f3bd63270ccd632f586ccfbcb554502a1",
+        "file": "entrance197.html"
+      },
+      {
+        "url": "https://hotelperruquet.com/wp-content/uploads/2025/12/20250416_204834-scaled.jpg",
+        "sha256": "9e23f069e461d2be8c9cb8b357c3f0818aab59bd2f77b3cc887fd926e48e8173",
+        "file": "front197.jpg"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "ms",
+        "source": "ms",
+        "feature": "40",
+        "ring": [
+          [
+            7.6300618,
+            45.9364277
+          ],
+          [
+            7.630227,
+            45.9364584
+          ],
+          [
+            7.6302176,
+            45.9364828
+          ],
+          [
+            7.6303078,
+            45.9364995
+          ],
+          [
+            7.630271,
+            45.9365953
+          ],
+          [
+            7.6301934,
+            45.9365809
+          ],
+          [
+            7.6301767,
+            45.9366244
+          ],
+          [
+            7.6301591,
+            45.9366212
+          ],
+          [
+            7.6301464,
+            45.9366543
+          ],
+          [
+            7.6299862,
+            45.9366245
+          ],
+          [
+            7.6300618,
+            45.9364277
+          ]
+        ],
+        "beforeM": -3.9,
+        "afterM": 4.7
+      },
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "e90dff5c-d60a-465b-84fa-799756590260",
+        "ring": [
+          [
+            7.6300961,
+            45.9366392
+          ],
+          [
+            7.630139,
+            45.9365645
+          ],
+          [
+            7.6302248,
+            45.9365869
+          ],
+          [
+            7.6302892,
+            45.9365832
+          ],
+          [
+            7.6303053,
+            45.9365011
+          ],
+          [
+            7.6301765,
+            45.9364601
+          ],
+          [
+            7.6301605,
+            45.9364974
+          ],
+          [
+            7.6299995,
+            45.9364563
+          ],
+          [
+            7.6299298,
+            45.9365832
+          ],
+          [
+            7.6300961,
+            45.9366392
+          ]
+        ],
+        "beforeM": 0.8,
+        "afterM": 5.0
+      }
+    ]
+  },
+  {
+    "area": "disentis",
+    "name": "Pizzeria Stiva Ursus",
+    "feature": "node/7523583714",
+    "origin": [
+      8.8410722,
+      46.6999835
+    ],
+    "outcome": "deferred",
+    "scope": "storefront",
+    "note": "The pizzeria’s virtual tour places the dining room near the east side of the plaza. The resort’s street address points to the northwest building. The public entrance is unclear.",
+    "nextCheck": "Match a signed view of the terrace to the east or west side of the square before moving the pin.",
+    "point": [
+      8.8410722,
+      46.6999835
+    ],
+    "references": [
+      {
+        "url": "https://catrinaresort.ch/en/restaurants/restaurants-at-the-resort/pizzeria-stiva-ursus",
+        "sha256": "558fc82f849ba451ee28a8a07b9aa3663c4068a82cc8bdf480ee99a67e287455",
+        "file": "res202.html"
+      },
+      {
+        "url": "https://vr.panotour.ch/F1avjbXKZJ/31065452p&171h&81.17t",
+        "sha256": "fe61908ce911278ff6c1517bc85df3ca255d25a97f10645c0681245c6d92e582",
+        "file": "pano202.html"
+      },
+      {
+        "url": "https://vr.panotour.ch/F1avjbXKZJ/31065454p&171h&81.17t",
+        "sha256": "41694c77337f50cc069ba4143c346a7ebface849c69cf92dcf1d40dc69d48fd9",
+        "file": "pan2a.html"
+      },
+      {
+        "url": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/de/service-providers/pizzeria-stiva-ursus",
+        "sha256": "a018ee29f470f313a266aceec80187ff2e98372265b6d688b212417947c00af3",
+        "file": "map202.html"
+      }
+    ]
+  }
+]

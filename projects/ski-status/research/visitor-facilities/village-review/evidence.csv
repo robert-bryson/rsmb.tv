@@ -1,0 +1,341 @@
+area,osm,name,basis
+la-thuile-espace-san-bernardo,node/910361191,Bar du Lac,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/1647213422,Lo Riondet,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/3398012734,La Crèche,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/3398012738,Lo Tata,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/3398012739,Taverna Coppapan,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/10989407947,Le petit Skieur,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,node/11508168442,Lo Ratrak,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,way/136209081,Le Foyer,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,way/136209109,il Punto Gi,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,way/152335061,Le Miramonti,Facility name and function agree with the mapped feature.
+la-thuile-espace-san-bernardo,way/153360855,Sala manifestazioni Arly,"Arly events hall on the town directory, mapped as a cinema."
+la-thuile-espace-san-bernardo,way/153360856,Scuola Sci La Thuile,Ski school symbol 5 at the base and named school building.
+les-7-laux,way/63578917,Colchiques,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/63579066,Perce-Neige,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/63579575,Les Ayes,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/63579837,Les Agnelins,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/63579888,Cottepens,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/63580190,Les Cortillets,Named apartment block in the Prapoutel building index. No unit numbers inferred.
+les-7-laux,way/31339891,Cabris,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63579442,Bouquetins,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63579687,Chamois,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63578991,Edelweiss,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63579422,Dôme,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63580046,Sapins,Named block in the Prapoutel plan. Verified the building row and neighbors to exclude similar lift and run names.
+les-7-laux,way/63579186,Centre 7,"Centre 7 by Les Ayes and Chamois, distinct from its delivery parking."
+les-7-laux,way/158666759,Prapoutel ticket office,Ticket symbol by Les Cortillets and mapped Vente des forfaits.
+castle-mountain-resort,way/263844614,Castle Day Lodge,Legend 1 at the snowfront. Kept the approximate marker.
+castle-mountain-resort,node/7755350362,T-Bar Pub,Facility name and function agree with the mapped feature.
+castle-mountain-resort,way/263844615,Castle Ski Lodge & Hostel,Building 4 across the road from main parking. Named hostel geometry.
+castle-mountain-resort,way/52549823,Main parking (day lodge side),"Smaller section across the road from the lodge, beside the split in the loop."
+castle-mountain-resort,way/52549833,Main parking (pub side),Larger section opposite T-Bar Pub and the hostel. Excludes overflow.
+discovery-ski-area,way/967695210,Discovery Day Lodge,"Footprint by Easy lift at the day lodge arrival, also described in the operator facility directory."
+lost-trail,way/380584461,Lost Trail skier parking,Large lot immediately north of the lodge on the parking diagram. No overnight subset drawn.
+tamarack-resort,way/1042821385,Main Lot,Green polygon on aerial plan beside village drop-off and north of the roundabout.
+tamarack-resort,way/1042821386,Arling Lot,Orange lot at the south exit of the roundabout opposite Main.
+tamarack-resort,way/1042821387,Trillium Lots (south section),Southern of two teal rows along Village Drive by skier drop-off. Northern row lacks its own mapped outline.
+tamarack-resort,way/1042821388,Aspen Lot,Remote overflow lot across the meadow northeast of the village.
+wolf-creek-ski-area,way/1047025043,Wolf Creek Lodge,Building 3 behind ticket sales. Retained approximate day lodge site.
+wolf-creek-ski-area,node/9628042351,Ticket office,Ticket counter 1 between the lodge and upper parking. Mapped ticket shop.
+wolf-creek-ski-area,way/1047025032,Upper Lot,Main lot on lodge side of the access road opposite the lower row.
+wolf-creek-ski-area,way/1047025031,Lower Lot,Second row immediately across from the upper lot. Excludes the highway overflow.
+great-divide-ski-area,way/953809944,Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+great-divide-ski-area,way/1133008775,Huggin’s Lodge,Operator names the mid-mountain lodge. Named Huggins Lodge northwest of the base.
+homewood-mountain-resort,way/598966431,The North Lodge,North Base public services at the named North Lodge.
+homewood-mountain-resort,node/2635421032,Quail Village (South Base),The operator plan marks Quail Village at the south base. The 2024 view shows no south lodge at the node.
+soldier-mountain-ski-area,way/341688230,Base Lodge,Base lodge in the trail key. Retained approximate building site.
+soldier-mountain-ski-area,way/1365830657,Base parking,Single mapped day lot on the approach beside the base lodge.
+monarch-mountain,way/171886605,Monarch Lodge,Public base name and prior facility feature agree.
+ordino-arcalis,way/1529164359,L’Hortell,Lower services complex by the Tristaina gondola and La Basera.
+ordino-arcalis,way/1529164360,Telecabina Tristaina,Named gondola station at the lower entrance next to L’Hortell.
+lookout-pass,way/828505881,Historic Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+powder-king-mountain-resort,way/98243946,Powder King base,Main skier services building at the published base. Restaurant tag alone does not identify a separate tenant.
+alpental,way/261585256,Alpental Lodge,Public base name and prior facility feature agree.
+alpental,node/14217586619,Powder House,Named venue inside the mapped host footprint.
+alpental,node/14217586620,Backcountry Bar,Named venue inside the mapped host footprint.
+alpental,node/14217586618,Tiroler Stube,Named venue inside the mapped host footprint.
+alpental,way/122089679,Main Lot,Named Main Lot on Alpental Access Road by the lodge. Excludes other lots.
+zao-onsen-ski-resort,way/310732765,Zao Ropeway Sanroku Station,Zao Ropeway stop on the shuttle plan and mapped 蔵王山麓駅 station.
+zao-onsen-ski-resort,way/310732755,Zao Onsen bus terminal,Facility name and function agree with the mapped feature.
+zao-onsen-ski-resort,way/310732763,Zao Chuo Ropeway Onsen Station,"Chuo Ropeway stop on the 2026/27 shuttle plan at the named 温泉駅 terminal, distinct from Sanroku."
+ski-apache,way/63080973,Ski Apache main lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+ski-apache,way/330869153,Main base parking,Single large parking footprint wrapping the ski base. Excludes the small outlying parcel.
+mt-buller,way/167144592,Arlberg Hotel,Facility name and function agree with the mapped feature.
+mt-buller,way/167145019,Ski & Snowboard School,Facility name and function agree with the mapped feature.
+mt-buller,way/167146082,Tirol,Facility name and function agree with the mapped feature.
+mt-buller,node/4007313440,Lift Ticket Office,Ticket symbol in the village beside the mapped ticket shop.
+coronet-peak,way/537531889,Coronet Peak Base Building,Two-level services plan between the lift terminals. One approximate site for both floors.
+coronet-peak,way/297323777,Carpark 1,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/949520988,Carpark 4,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/1300657513,Carpark 3,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/1300657512,Carpark 5,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/297323778,Carpark 2,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/1300657511,Carpark 6,One of seven individually named parking polygons on the access road. Number as mapped.
+coronet-peak,way/1300657510,Carpark 7,One of seven individually named parking polygons on the access road. Number as mapped.
+mount-bohemia,way/1022658174,Basecamp Cafeteria Yurt,Named Cafeteria Yurt at the published Basecamp. No patrol or lodging yurts included.
+sundance-mountain-resort,way/1428915175,Mountain Camp Day Lodge,Building 19 in the Mountain Camp key. The 2024 view shows construction. Retain approximate site.
+sundance-mountain-resort,node/11380236706,Ticket Office,The full village key lists Ticket Office in Day Lodge 19. Jake’s is lift 17. Retire the separate point on the road.
+sundance-mountain-resort,node/3734753640,Sundance Mountain Outfitters,Named outfitters shop by the resort village ticket office.
+sundance-mountain-resort,way/975780338,Art Studio,Named art studio north of the resort village.
+sundance-mountain-resort,relation/17685265,Mountain Camp parking,Main parking footprint beside Jake’s Lift. No individual row assignments.
+black-mountain-of-maine,way/242107175,Black Mountain Ski Lodge,Public base name and prior facility feature agree.
+willamette-pass,way/816333999,Willamette Pass Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+ski-land,way/1018881650,Upper ski-area parking,Inset shows upper skier parking by the lodge and top lift. The remote guest lodge is over 400 m away.
+arai-mountain-resort,way/666562003,Village Station,Prior approximate base site retained. Individual rooms and doors unverified.
+arctic-valley,way/1125376105,Alpenglow Lodge,Public base name and prior facility feature agree.
+arctic-valley,way/363381091,Upper lodge parking,"Uppermost lot adjoining Alpenglow Lodge, distinct from the two lower lots to the west."
+donner-ski-ranch,way/187436501,Donner Ski Ranch Main Lodge,Public lodge by Chair 1 and Old 40 confirmed on the dated aerial and operator directions.
+furano-ski-resort,way/1013917553,Furano Ropeway Station,Furano Zone ropeway base on the new trail plan. Prior site remains approximate.
+mt-abram,way/255088002,Mainside Lodge,Mapped Main Lodge by the Way Back Machine lift at the Mainside base.
+schmittenhoehe,way/137263339,P1,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+schmittenhoehe,way/137263338,P2,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+schmittenhoehe,way/137263341,P3,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+schmittenhoehe,way/506792317,P4,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+schmittenhoehe,way/506792318,P5,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+schmittenhoehe,way/506792319,P6,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.
+titus-mountain,way/810123534,Lower Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+white-pine-resort,way/654073585,White Pine Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+kandatsu-snow-resort,way/676535567,Ground Base,Ground Base shown at the end of the parking access road. Retained approximate position.
+smugglers-notch-resort,way/979432329,The Village Lodge,Facility name and function agree with the mapped feature.
+smugglers-notch-resort,node/9061264767,Country Store,Named venue inside the mapped host footprint.
+smugglers-notch-resort,way/979432330,The Meeting House,Named meeting house in the ski camp key.
+smugglers-notch-resort,way/51348233,Madonna & Sterling Base Lodge,Named as the upper base in the village plan and labelled Base Lodge beside upper lot 1 on the winter map.
+smugglers-notch-resort,node/10718102052,Black Bear Tavern,Named venue inside the mapped host footprint.
+smugglers-notch-resort,way/51348351,Parking Lot 1,Facility name and function agree with the mapped feature.
+smugglers-notch-resort,way/1362611126,Parking Lot 2,Named upper-mountain lot within the directory group for lots 1–4.
+smugglers-notch-resort,way/51348301,Parking Lot 3,"P3 beside the Madonna and Sterling lodge on the upper inset, confirmed by lot name."
+smugglers-notch-resort,way/1342571287,Owls 17-32,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342571288,Tamaracks 25-36,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342571289,Tamaracks 37-42,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572238,Tamaracks 43-48,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572239,Tamaracks 49-60,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572240,Tamaracks 61-70,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572241,Owls 9-16,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572242,Owls 1-8,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572247,Tamaracks 1-12,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572248,Kestrels 13-18,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572250,Kestrels 1-6,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342572390,Eagles 1-6,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342771337,Mountain Laurels 1-16,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+smugglers-notch-resort,way/1342771338,Aspens 1-25,Guest building and unit range printed together in the village lodging plan. One pin per named building.
+folgarida-marilleva,way/323265597,Daolasa gondola base,The named Daolasa station lies in the mapped base building by the train stop.
+afton-alps,way/1352621951,Alps Lodge,Named chalet and service building at Alps on the base plan.
+afton-alps,way/1352623360,Alpine Lodge,Named chalet and service building at Alpine on the base plan.
+afton-alps,way/1352623367,Meadows Lodge,Named chalet and service building at Meadows on the base plan.
+afton-alps,way/1552071552,Highlands Lodge,Named chalet and service building at Highlands on the base plan.
+afton-alps,way/543987750,Alps parking,Large parking row alongside the Alps buildings toward Landing Zone.
+afton-alps,way/543987741,Meadows parking,"Parking at the east end by the Meadows building, verified with the second geographic window."
+afton-alps,way/543987738,Highlands parking,Parking beside the Highlands building at the upper entrance.
+devil-s-head-resort,way/208286091,Devils Head Lodge,"Named hotel at the main resort base, also contains the named bar."
+devil-s-head-resort,node/11338679805,Devil's Den,Named venue inside the mapped host footprint.
+loup-loup-ski-bowl,way/266484156,Wolf Den Day Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+loup-loup-ski-bowl,way/266484183,Main parking lot,Only large lot at the road terminus by Wolf Den.
+whitecap-mountains-resort,way/1340662006,Whitecap Lodge,Lakeside snowfront services cluster on the access plan. Building identity remains approximate.
+hochzeiger-bergbahnen-pitztal-ag,way/39850466,Mittelstation,"Named lift station building in the Hochzeigerbahn sequence, distinct valley and intermediate stations."
+hochzeiger-bergbahnen-pitztal-ag,way/39850482,Talstation,"Named lift station building in the Hochzeigerbahn sequence, distinct valley and intermediate stations."
+shames-mountain,way/90758737,Shames Day Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+snowy-range-ski-area,way/258407857,Snowy Range day lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+snowy-range-ski-area,way/247560678,Main day parking,"First large parking polygon beside the day lodge, separate from the northern rows."
+muica-snow-resort,way/1057821143,屋台村食堂 (Sanroku Lodge),"The facilities page explicitly locates 屋台村食堂 in 山麓ロッジ. Matched mapped 山麓ロッヂ, distinct from the day center by the hotel."
+snow-valley-mountain-resort,way/122553673,Snow Valley Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+snow-valley-mountain-resort,way/104596002,Snow Valley Upper Lot,Large contiguous lot at the snowfront by the chalet on CA 18. Separate from remote overflow.
+gunstock-mountain-resort,way/154040990,Panorama Pub,Facility name and function agree with the mapped feature.
+gunstock-mountain-resort,way/219697409,Welcome Center,Facility name and function agree with the mapped feature.
+mount-cain,way/310114542,Kapitany Lodge,"Named guest lodge by the ticket booth, across the road from the main lodge row."
+mount-cain,way/310114543,Mount Cain Ticket Booth,Named ticket booth beside Kapitany Lodge.
+wildcat-mountain,way/252491032,Wildcat Base Lodge,Main base lodge by NH 16 on the Wildcat winter plan. Named lodge footprint.
+wildcat-mountain,way/255619149,Lot A,Lot beside Main Base Lodge off NH 16. Other two lots are down the access road or farther north.
+myoko-suginohara-ski-resort,way/776285126,Suginohara Gondola base,Prior approximate base site retained. Individual rooms and doors unverified.
+myoko-suginohara-ski-resort,way/1089696671,Parking lot 1,"Gondola base car park, distinct from lower overflow. No internal aisle assignments."
+cherry-peak,way/958222831,Cherry Peak Lodge,Named Cherry Peak Lodge at Grand Lodge base.
+cherry-peak,way/1051388570,Grand Lodge base parking,Large parking polygon just west of the lodge at the lower mountain access road.
+sipapu-ski-summer-resort,way/755938388,Sipapu base lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+kashimayari,way/1352851287,Central Plaza 1130,Central Plaza 1130 appears next to the tunnel on the Central lot plan. Retained approximate location.
+kashimayari,way/102689914,Nakatsuna parking (lift side),The northern of the two adjacent lots lies beside the base of Quad 6 and the rental shop.
+kashimayari,way/102689915,Nakatsuna parking (entrance side),The southern of the two adjacent lots at the common entrance to the Quad 6 base.
+mont-rigaud,node/9478445120,Casse-Croûte du Mont Rigaud,Snack bar symbol on the winter inset and named fast-food point at the base.
+mont-rigaud,node/9478445121,Boutique de Mont Rigaud,Boutique symbol and named sports shop at the same base. No usable shared footprint.
+balme-vallorcine,way/1189952890,Le Tour ticket office,Le Tour ticket symbol and matching ski pass office inside the existing building at Charamillon.
+balme-vallorcine,way/1075520903,Charamillon,Gondola terminal on the Le Tour side of the Balme plan. Mapped station building.
+destination-owls-head,way/104829604,MTN Haus,Le Chalet service cluster shown in the lower inset of the new map. Kept approximate site.
+magic-mountain-idaho,way/341689333,Magic Mountain Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+magic-mountain-idaho,way/1365443233,Ski and tubing visitor lot,"Public lot between lodge and lift base, separated from the remote lots by more than 600 m."
+mont-blanc-quebec,way/435311506,Versant Blanc Service Center,Versant Blanc service centre named in the visitor guide. Approximate center retained.
+camden-snow-bowl,node/6286722604,Snow Bowl Ski Lodge,Public base name and prior facility feature agree.
+camden-snow-bowl,way/255074456,Snow Bowl base parking,Large lot between the lodge and pond off Barnestown Road.
+saskadena-six-ski-area,way/149930550,Resort lot,Single day lot at Stage Road by the lodge. Lodge footprint has an unusable exterior.
+val-direne,way/1015950549,Chalet principal,Prior approximate base site retained. Individual rooms and doors unverified.
+big-rock-mountain,way/242102519,Bigrock Mountain Lodge,Public base name and prior facility feature agree.
+big-rock-mountain,way/255064168,General guest parking,Single mapped guest lot at the Graves Road lodge base.
+powder-ridge-connecticut,way/475394942,Fire at the Ridge,Facility name and function agree with the mapped feature.
+brandywine,way/498268543,Main lodge parking,Largest lot beside the main lodge on the Brandywine winter map. The shared Boston Mills base sheet was excluded.
+cuchara,way/1418714553,Cuchara Mountain Park Day Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+boston-mills,way/663083898,Boston Mills Ski Lodge,Main lodge on the Boston Mills base inset with a matching named building.
+ski-saint-bruno,way/910261273,Chalet principal,Prior approximate base site retained. Individual rooms and doors unverified.
+paul-bunyan-ski-hill,way/696594552,Paul Bunyan Ski Hill Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+aomori-spring-ski-resort,way/1306296010,Gondola building,"Gondola symbol beside the snowfront service cluster, separate from the Rockwood hotel."
+aomori-spring-ski-resort,way/677031579,Rockwood Hotel & Spa,Rockwood Hotel & Spa label on the winter map and matching named hotel.
+aomori-spring-ski-resort,way/1306296011,Aomori Spring ski base parking,Single large parking polygon in front of the gondola and visitor complex.
+big-moose,way/380855083,Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+brevent-flegere,way/231452299,Brévent ticket office,Chamonix base ticket icon and named Brévent lift ticket building.
+brevent-flegere,node/2412914763,Planpraz gondola,Named lower station uphill of the Brévent ticket office.
+brevent-flegere,way/484720257,Parking du Brévent (surface),Named surface area at Planpraz. Garage footprint recorded separately.
+brevent-flegere,way/97320262,Parking du Brévent (garage),Separate named multistorey parking by the Planpraz base.
+brevent-flegere,node/250857341,Office de Tourisme,Named visitor facilities in the Chamonix town plan and corresponding local features.
+brevent-flegere,way/97313427,Musée Alpin,Named visitor facilities in the Chamonix town plan and corresponding local features.
+brevent-flegere,way/97325323,Maison Nordique,Named visitor facilities in the Chamonix town plan and corresponding local features.
+brevent-flegere,way/242255857,Parking du Poilu,Facility name and function agree with the mapped feature.
+brevent-flegere,way/589623117,Parking de l'Outa,Facility name and function agree with the mapped feature.
+brides-les-bains,way/43821174,Télécabine de l'Olympe,Facility name and function agree with the mapped feature.
+brides-les-bains,way/158358370,Les Gourmets,Facility name and function agree with the mapped feature.
+brides-les-bains,way/775419183,L’Atelier du Reve,Facility name and function agree with the mapped feature.
+bruson,way/208085044,Le Châble–Mayens de Bruson,Le Châble hub contains both mapped terminal nodes. One shared station pin.
+bruson,node/317468948,Le KOTI,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/838253792,Migros,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/838253864,Le Probé,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/988921392,Michellod,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/1014498846,L'Escale,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/1137955240,Le Giétroz,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/1630334923,k kiosk,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/1649192238,L'Alternatif,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/5313480628,Office du tourisme,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,node/10771059105,BnB Claudy et Elizabeth Michellod-Dutheil,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,way/880124177,A Larze,Le Châble directory entry matched in the station village. Excludes same-name shops up in Verbier.
+bruson,way/208124493,Espace Saint-Marc,Facility name and function agree with the mapped feature.
+canmore-ski-village,way/443336704,Canmore Ski Center,Named キャンモア スキーセンター building combines public services and restaurant.
+corvatsch,way/338080256,Corvatsch Surlej valley station,Silvaplana Surlej terminal point lies within the base building.
+diavolezza-lagalb,way/336935180,Bernina Diavolezza valley station,Mapped Bernina Diavolezza Talstation within the valley building.
+dutch-hill-recreation-area,way/1005296778,Dutch Hill trailhead parking,Route 100 parking symbol at the base. The trailhead reference is inside the only mapped lot.
+galtuer,way/132833311,Liftkassa Wirl,Public base name and prior facility feature agree.
+galtuer,way/131851710,Wirl P1,Numbered public or customer lot next to the Wirl terminal. Code from the parking polygon.
+galtuer,way/131851714,Wirl P2,Numbered public or customer lot next to the Wirl terminal. Code from the parking polygon.
+galtuer,way/23166919,Wirl P3,Numbered public or customer lot next to the Wirl terminal. Code from the parking polygon.
+garnet-hill-xc,way/552876231,Garnet Hill Lodge,"The Log House on the trail plan is the main lodge, also identified on the operator lodging page."
+garnet-hill-xc,way/815765294,Ski Shop,Named ski and bike shop at the trailhead inset.
+garnet-hill-xc,way/815765683,Sugar House,Mapped Sugar House building shown as a landmark on the trail plan. No opening hours inferred.
+grands-montets,way/305162725,Plan Joran gondola,Argentière town plan shows the departure at the large lot. Plan Joran node is inside the terminal.
+grands-montets,way/48918139,Parking des Grands Montets,"Blue parking zone beside the Argentière gondola, matched to its named polygon."
+high-point-xc-ski-center,way/236342205,High Point Cross Country Ski Center,Lodge and ski rentals marked on the trail map at the named ski center building.
+high-point-xc-ski-center,way/203044167,Park Office,Facility name and function agree with the mapped feature.
+innsbruck-region,node/13347310405,Cable Bar,"Stubai Glacier restaurant in the 2026/27 ski guide, matched at its named station or summit."
+innsbruck-region,way/122430544,Jochdohle Restaurant,"Stubai Glacier restaurant in the 2026/27 ski guide, matched at its named station or summit."
+innsbruck-region,way/84541392,Eisgrat Restaurant,"Stubai Glacier restaurant in the 2026/27 ski guide, matched at its named station or summit."
+innsbruck-region,node/9470662013,Gamsgarten Restaurant,"Stubai Glacier restaurant in the 2026/27 ski guide, matched at its named station or summit."
+kappl,way/137308251,Diasbahn valley station,Public base name and prior facility feature agree.
+kappl,way/70562380,Diasbahn parking (south),Southern Bergbahn customer lot next to the valley station.
+kappl,way/199817189,Diasbahn parking (north),Northern Bergbahn customer lot next to the valley station.
+kimberley-nordic-club,way/272213365,Kimberley Nordic Welcome Centre,"Kiosk at the public Welcome Centre, separate from the day lodge."
+kimberley-nordic-club,way/475131780,Kimberley Nordic Club Day Lodge,"Named club chalet next to the welcome kiosk, consistent with the facilities directory."
+kimberley-nordic-club,way/475131777,Waxing Hut,Named Wax Hut southeast of the chalet and separate operator facility listing.
+kimberley-nordic-club,way/908549775,Welcome Centre lot,"Lot at the end of North Star Drive by the kiosk, distinct from the hairpin overflow."
+la-tzoumaz,way/213213220,La Tzoumaz–Savoleyres valley station,Named Savoleyres station node inside the mapped base terminal.
+leukerbad-torrent-ski-resort-gemmi-resort,way/208469810,Torrent cable-car valley station,Named Leukerbad Torrentbahn station within the base building.
+leukerbad-torrent-ski-resort-gemmi-resort,way/1094305737,Parking Torrent-Bahnen,Named Torrent parking next to the valley station.
+maloja,way/208448678,Giacometti Sport parking,Village parking by the mapped Giacometti sports shop. No inference about lift operations.
+maloja,way/967575740,Maloja Kulm car park,Parking across from the mapped Maloja Kulm landmark on the pass road.
+monterosa-ski,way/1392236082,Alagna–Pianalunga gondola,Alagna station node inside the lower ticket building.
+monterosa-ski,way/208527308,Piazza Rolandi car park,Same square mapped as Piazza Ingegner Rolandi in Alagna.
+murray-ridge-ski-area,way/183640826,Murray Ridge day lodge,Prior approximate base site retained. Individual rooms and doors unverified.
+okunakayama-kogen,way/426752610,Okunakayama Kogen Center House,Center House matches the mapped 奥中山高原センターハウス.
+okunakayama-kogen,way/437240176,Asaake-no-Yu,Separate named 朝朱の湯 public hot spring building south of Center House.
+okunakayama-kogen,way/510640551,Center House car park,Northern parking polygon directly opposite Center House.
+okunakayama-kogen,way/510640552,Asaake-no-Yu car park,Southern parking polygon next to the mapped hot springs.
+palcall-tsumagoi-resort,way/375780716,Palcall Tsumagoi Center House and gondola,"Center House at the gondola building, distinct from the hotel building."
+palcall-tsumagoi-resort,node/1070117201,Palcall Tsumagoi Resort Hotel,Hotel name agrees with the Japanese lodging feature immediately south of the terminal.
+palcall-tsumagoi-resort,way/502983724,Palcall ski base parking,Only large lot at the main hotel and gondola complex. Excludes distant lots.
+pejo-3000,way/240117049,Peio Fonti–Tarlenta gondola,Peio Fonti lower station within the base building at Piazzale Funivie.
+pinzolo,way/87526636,Pinzolo–Prà Rodont gondola,Funivia Pinzolo station node within Funivie di Pinzolo building.
+portes-du-soleil,way/736720053,Morzine Pléney gondola,Pléney station node within the lower Morzine gondola building.
+rio-pusteria-bressanone,way/1282249851,Plose gondola valley station,Lower terminal marker at the Sant’Andrea lift base in the directory.
+rio-pusteria-bressanone,way/48466459,Plose P1,"Numbered lot by the Sant’Andrea base. Code from the mapped polygon, no rate inferred."
+rio-pusteria-bressanone,way/235698980,Plose P2,"Numbered lot by the Sant’Andrea base. Code from the mapped polygon, no rate inferred."
+rio-pusteria-bressanone,way/991526514,Plose P3,"Numbered lot by the Sant’Andrea base. Code from the mapped polygon, no rate inferred."
+rio-pusteria-bressanone,way/991526515,Plose P4,"Numbered lot by the Sant’Andrea base. Code from the mapped polygon, no rate inferred."
+saint-martin-de-belleville,way/181946999,Saint-Martin 1 gondola,"Saint-Martin 1 departure at Les Grangeraies, with a matching station inside the terminal."
+saint-martin-de-belleville,node/6079036046,Intersport - Front de Neige,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,node/10816452828,Sport 2000,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,node/10816489344,Proxi,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,node/13668840542,SIMPLE & MEILLEUR,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,way/108164721,Cochet,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,way/181943210,Skiset - Togosports,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,way/181947668,Maison du Tourisme,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,way/987284770,Lodji,Village directory entry matched within Saint-Martin itself. Other branches in Les Menuires excluded.
+saint-martin-de-belleville,way/181947636,La Rissole,Facility name and function agree with the mapped feature.
+see,way/135321887,Medrigjochbahn valley station,Medrigjochbahn node inside Talstation Bergbahn See.
+skiwelt,way/221480890,Salvenbahn I valley station,Named Salvenbahn I station building in Hopfgarten.
+spieljoch,way/497674747,Spieljochbahn valley station,Spieljochbahn Talstation node inside the mapped terminal.
+stuben-am-arlberg,way/1385099879,Albonabahn I valley station,Named Albonabahn I departure within the Stuben station building.
+thyon,way/1032003763,Les Masses chairlift,"Les Masses lift base on the resort map, matching the named Hérémence terminal."
+thyon,node/1671032814,La Maya,Facility name and function agree with the mapped feature.
+thyon,node/1671032851,Le Grenier,Facility name and function agree with the mapped feature.
+thyon,node/1671032862,Office Du Tourisme,Facility name and function agree with the mapped feature.
+thyon,node/1671032951,Theytaz Sports,Facility name and function agree with the mapped feature.
+thyon,node/2138309867,La Luge,Facility name and function agree with the mapped feature.
+thyon,node/5727504352,Genolet Sports,Facility name and function agree with the mapped feature.
+thyon,node/8040785468,La Cambuse,Facility name and function agree with the mapped feature.
+thyon,way/203825218,Hameau A,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/203826433,Hameau B,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/203826443,Hameau C,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/203826738,Hameau D,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/293874189,Les Gentianes,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/325707174,Horizon,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+thyon,way/325707206,Les Cimes,"Named apartment block in the Les Collons resort plan, matched to a mapped apartment building."
+val-di-fiemme-obereggen,way/58780468,Alpe Cermis Fondovalle gondola,Named Fondovalle stop inside the lift building at the valley road.
+val-di-fiemme-obereggen,way/1190587754,Alpe Cermis Fondovalle car park,"Largest lot by the valley station, across the access road from the lift."
+verbier,relation/15729814,Médran gondola and ticket office,Médran hub on the town plan. Single approximate site for the shared terminal.
+verbier,node/250155167,Le Mouton Noir,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/300320379,La Table Verbier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/303944088,Les Chamois,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/305382465,Migros,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/305382467,Coop,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/307703109,Chez Dany,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/310532758,Le Rouge,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/310592420,La Marlenaz,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/310592457,Sonalon,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/310816160,Le Carrefour,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/312353270,L'Ecurie,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/312353271,L'Ermitage,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/316121880,Borsalino,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/317472729,Fer à Cheval,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/317472730,Vieux Verbier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/317472731,Offshore,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/317472732,Big Ben,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/317473319,Office du Tourisme,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/318462215,Al Capone,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/386899172,Le Catogne,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/403188545,Pub Mont Fort,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/823094868,Le Caveau,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/859253316,Lumi,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1038335696,Mountain Air,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1126573275,Milk Bar,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1137948783,La Chaumière,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1575832208,Denner,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1628213480,Experimental Chalet,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1628235262,Médran Café,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1650211318,La Channe,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1650211319,La Grange,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1650227360,Vanessa,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1650227385,Chalet Gourmand,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1651613494,Galerie du chocolat,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1700022583,Mirabeau,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1713220747,Brasserie Le V,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/1722256946,Bristol,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/2564936920,Arctic juice & cafe,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/2574827343,W Verbier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/8124124620,Montpelier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/8270256707,Intenso,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/10560068316,La Table d'Adrien,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/10560068317,Le Grenier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,node/12089286544,Shed. Burgers,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,way/28425334,Ermitage,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+verbier,way/208340534,Hôtel de Verbier,"Verbier village directory and mapped name agree. Excludes duplicate hotel nodes, ambiguous chains and neighboring valley branches."
+zuoz-pizzet,node/642981714,Chastlatsch valley station,Chaunt da Crusch terminal named in the Zuoz plan at the lower end of Chastlatsch.
+zuoz-pizzet,way/575606768,Chastlatsch parking,"Parking symbol by the lift at the Madulain end, distinct from village center lots."
+zuoz-pizzet,node/528206654,Dorta,Facility name and function agree with the mapped feature.
+zuoz-pizzet,node/1965007571,Klarer,Facility name and function agree with the mapped feature.
+zuoz-pizzet,node/4929337494,Badilatti,Facility name and function agree with the mapped feature.
+zuoz-pizzet,node/4932308535,Crusch Alva,Facility name and function agree with the mapped feature.
+zuoz-pizzet,node/12138881527,Butia purila,Facility name and function agree with the mapped feature.
+zuoz-pizzet,node/13509521052,Restaurant Purtum,Facility name and function agree with the mapped feature.
+zuoz-pizzet,way/210549730,Restaurant Pizzet,Facility name and function agree with the mapped feature.

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { atlas, atlasCamera, expectAtlasMapControls, mockAtlasAssets, paintedRoute } from './atlasTestHelpers';
+import { atlas, atlasCamera, expectAtlasMapControls, expectedAtlasShareUrl, mockAtlasAssets, paintedRoute } from './atlasTestHelpers';
 
 test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -31,7 +31,7 @@ for (const viewport of [
         expect(fitWarnings).toEqual([]);
         await expectAtlasMapControls(page);
         await page.getByRole('button', { name: 'Share map', exact: true }).click();
-        await expect(page.getByRole('textbox', { name: 'Copy this map link' })).toHaveValue(page.url());
+        await expect(page.getByRole('textbox', { name: 'Copy this map link' })).toHaveValue(expectedAtlasShareUrl(page));
         await page.getByRole('button', { name: 'Close', exact: true }).click();
         await expect(page.getByRole('button', { name: 'Share map', exact: true })).toBeFocused();
     });

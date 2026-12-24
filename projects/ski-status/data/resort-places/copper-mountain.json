@@ -1,0 +1,228 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "copper-mountain-0-p1": "https://cms.coppercolorado.com/sites/default/files/2026-11/FY27_Maps_Web_MainTrailMap.pdf"
+  },
+  "sourceLabels": {
+    "copper-mountain-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "T-Rex Grill",
+      "kind": "Dining",
+      "osm": "way/87102581",
+      "sheet": "copper-mountain-0-p1",
+      "point": [
+        -106.1742587,
+        39.4891635
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1768777,39.4871423,-106.1716397,39.4911847/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
+    },
+    {
+      "name": "Aerie",
+      "kind": "Lodges",
+      "osm": "way/1230158292",
+      "sheet": "copper-mountain-0-p1",
+      "point": [
+        -106.1561317,
+        39.4838144
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1587505,39.4817932,-106.1535129,39.4858356/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
+    },
+    {
+      "name": "Alpine lot",
+      "kind": "Parking",
+      "osm": "way/1230158293",
+      "sheet": "copper-mountain-0-p1",
+      "outline": [
+        [
+          -106.1421876,
+          39.5025981
+        ],
+        [
+          -106.1409884,
+          39.5028654
+        ],
+        [
+          -106.1393643,
+          39.4990787
+        ],
+        [
+          -106.1407885,
+          39.4987056
+        ],
+        [
+          -106.1409211,
+          39.4987606
+        ],
+        [
+          -106.1413181,
+          39.4997996
+        ],
+        [
+          -106.1410136,
+          39.4998854
+        ],
+        [
+          -106.1412732,
+          39.500608
+        ],
+        [
+          -106.1415739,
+          39.5007498
+        ],
+        [
+          -106.1419799,
+          39.501873
+        ],
+        [
+          -106.1421876,
+          39.5025981
+        ]
+      ],
+      "point": [
+        -106.1408416,
+        39.5007855
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1434611,39.4987643,-106.1382221,39.5028067/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
+    },
+    {
+      "name": "Far East Lot",
+      "kind": "Parking",
+      "osm": "way/87102586",
+      "sheet": "copper-mountain-0-p1",
+      "outline": [
+        [
+          -106.1386498,
+          39.4994271
+        ],
+        [
+          -106.1378253,
+          39.4994837
+        ],
+        [
+          -106.1373415,
+          39.4993039
+        ],
+        [
+          -106.1369412,
+          39.4990336
+        ],
+        [
+          -106.1369237,
+          39.4990089
+        ],
+        [
+          -106.136716,
+          39.4987151
+        ],
+        [
+          -106.1366535,
+          39.4983001
+        ],
+        [
+          -106.1365659,
+          39.498136
+        ],
+        [
+          -106.1363533,
+          39.4980684
+        ],
+        [
+          -106.1361407,
+          39.4978464
+        ],
+        [
+          -106.1361066,
+          39.497474
+        ],
+        [
+          -106.1360963,
+          39.4973615
+        ],
+        [
+          -106.1363477,
+          39.497118
+        ],
+        [
+          -106.1356852,
+          39.4956716
+        ],
+        [
+          -106.1367667,
+          39.4954224
+        ],
+        [
+          -106.1373015,
+          39.4965815
+        ],
+        [
+          -106.1374994,
+          39.4969441
+        ],
+        [
+          -106.1378607,
+          39.497767
+        ],
+        [
+          -106.1381357,
+          39.4983773
+        ],
+        [
+          -106.1386498,
+          39.4994271
+        ]
+      ],
+      "point": [
+        -106.1369138,
+        39.4974531
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1395331,39.4954319,-106.1342945,39.4994743/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
+    },
+    {
+      "name": "Lodging Check-in",
+      "kind": "Services",
+      "osm": "way/87651074",
+      "sheet": "copper-mountain-0-p1",
+      "point": [
+        -106.1509936,
+        39.5021244
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1536131,39.5001032,-106.1483741,39.5041456/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
+    }
+  ]
+}

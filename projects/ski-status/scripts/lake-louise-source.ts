@@ -71,7 +71,8 @@ export function lakeLouiseReport(xml: string, retrievedAt: string) {
             status = seasonClosed ? 'season-closed' : 'temporarily-closed';
         }
     }
-    const reportedOn = status === 'unknown' ? undefined : reportDay;
+    // A verified ski day also dates a zero-count correction, even without a closure.
+    const reportedOn = confirmedDay ? reportDay : undefined;
     const { reports: [report] } = reportSnapshotSchema.parse({
         version: 1, generatedAt: retrievedAt,
         reports: [{

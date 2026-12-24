@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "balme-vallorcine-0-p1": "https://www.compagniedumontblanc.fr/Marketing/plans/hiver/Plan_Hiver_BLM.pdf"
+  },
+  "sourceLabels": {
+    "balme-vallorcine-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Le Tour ticket office",
+      "kind": "Services",
+      "osm": "way/1189952890",
+      "sheet": "balme-vallorcine-0-p1",
+      "point": [
+        6.9471,
+        46.003922
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46628&TILECOL=68065&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French aerial and cadastral layer agree on the rounded end of the station."
+      }
+    },
+    {
+      "name": "Charamillon",
+      "kind": "Access",
+      "osm": "way/1075520903",
+      "sheet": "balme-vallorcine-0-p1",
+      "point": [
+        6.9473521,
+        46.0040987
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46628&TILECOL=68065&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

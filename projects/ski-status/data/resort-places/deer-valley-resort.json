@@ -1,0 +1,459 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges2": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "lodges1": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "deer-valley-resort-0-p1": "https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627",
+    "large-1": "https://www.deervalley.com/things-to-do/restaurants/empire-canyon-grill",
+    "large-2": "https://www.deervalley.com/things-to-do/restaurants/silver-lake-restaurant",
+    "large-3": "https://www.deervalley.com/things-to-do/restaurants/royal-street-cafe",
+    "large-4": "https://www.deervalley.com/plan-your-trip/ski-rentals",
+    "large-5": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "large-6": "https://www.deervalley.com/things-to-do/restaurants/snow-park-restaurant",
+    "large-7": "https://www.deervalley.com/plan-your-trip/getting-here",
+    "large-8": "https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627",
+    "large-9": "https://www.deervalley.com/things-to-do/restaurants/east-village-restaurant",
+    "large-base-27-1": "https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets",
+    "large-base-27-2": "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks",
+    "large-base-27-3": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "large-base-27-4": "https://www.deervalley.com/plan-your-trip/getting-here",
+    "large-pair-21-1": "https://www.deervalley.com/media-room/022825-hoodoo-express-grand-opening",
+    "large-pair-21-2": "https://www.remingtonhalldv.com/location/remington-hall/",
+    "large-pair-21-3": "https://www.remingtonhalldv.com/about/",
+    "large-pair-21-4": "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks",
+    "large-pair-21-5": "https://www.deervalley.com/explore-the-mountain/guest-services",
+    "large-pair-21-6": "https://www.deervalley.com/explore-the-mountain/hours-of-operation",
+    "large-pair-21-7": "https://expandedexcellence.deervalley.com/deer-valley-east-village/"
+  },
+  "sourceLabels": {
+    "lodges2": "2026/27 directory",
+    "lodges1": "2026/27 directory",
+    "deer-valley-resort-0-p1": "2026/27 map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "2026/27 map",
+    "large-9": "Visitor guide",
+    "large-base-27-1": "Visitor guide",
+    "large-base-27-2": "Visitor guide",
+    "large-base-27-3": "Visitor guide",
+    "large-base-27-4": "Visitor guide",
+    "large-pair-21-1": "Visitor guide",
+    "large-pair-21-2": "Visitor guide",
+    "large-pair-21-3": "Visitor guide",
+    "large-pair-21-4": "Visitor guide",
+    "large-pair-21-5": "Visitor guide",
+    "large-pair-21-6": "Visitor guide",
+    "large-pair-21-7": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Empire Canyon Lodge",
+      "kind": "Lodges",
+      "osm": "way/251098893",
+      "sheet": "lodges2",
+      "point": [
+        -111.5099749,
+        40.6151978
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5126375,40.6131766,-111.5073123,40.617219/900x900.jpg?collection=naip&item=ut_m_4011128_ne_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "sector": "Empire Canyon",
+      "food": [
+        "Empire Canyon Grill"
+      ],
+      "tenantSheets": {
+        "Empire Canyon Grill": "large-1"
+      }
+    },
+    {
+      "name": "Silver Lake Lodge",
+      "kind": "Lodges",
+      "osm": "way/241190808",
+      "sheet": "lodges1",
+      "point": [
+        -111.4880402,
+        40.622005
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4907031,40.6199838,-111.4853773,40.6240262/900x900.jpg?collection=naip&item=ut_m_4011129_nw_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "sector": "Silver Lake",
+      "food": [
+        "Silver Lake Restaurant",
+        "Royal Street Café"
+      ],
+      "tenantSheets": {
+        "Silver Lake Restaurant": "large-2",
+        "Royal Street Café": "large-3",
+        "Silver Lake Rental Shop": "large-4",
+        "Silver Lake ski storage": "large-5",
+        "Silver Lake basket check": "large-5",
+        "Silver Lake day lockers": "large-5",
+        "Silver Lake information desk": "large-5",
+        "Silver Lake lost and found": "large-5"
+      },
+      "services": [
+        "Silver Lake Rental Shop",
+        "Silver Lake ski storage",
+        "Silver Lake basket check",
+        "Silver Lake day lockers",
+        "Silver Lake information desk",
+        "Silver Lake lost and found"
+      ]
+    },
+    {
+      "name": "Snow Park Lodge",
+      "kind": "Lodges",
+      "osm": "way/224293845",
+      "sheet": "deer-valley-resort-0-p1",
+      "point": [
+        -111.478262,
+        40.637324
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4809255,40.6353028,-111.4755985,40.6393452/900x900.jpg?collection=naip&item=ut_m_4011121_sw_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "sector": "Snow Park",
+      "food": [
+        "Snow Park Restaurant"
+      ],
+      "tenantSheets": {
+        "Snow Park Restaurant": "large-6",
+        "Snow Park Rental Shop": "large-4",
+        "Snow Park ski storage": "large-5",
+        "Snow Park basket check": "large-5",
+        "Snow Park day lockers": "large-5",
+        "Snow Park information desk": "large-5",
+        "Snow Park lost and found": "large-5"
+      },
+      "services": [
+        "Snow Park Rental Shop",
+        "Snow Park ski storage",
+        "Snow Park basket check",
+        "Snow Park day lockers",
+        "Snow Park information desk",
+        "Snow Park lost and found"
+      ]
+    },
+    {
+      "name": "Snow Park parking",
+      "kind": "Parking",
+      "osm": "way/1104496906",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4785831,
+        40.6404571
+      ],
+      "precision": "lot",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4785831,40.6404571&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The outline covers the main parking area north of the lodge. It does not distinguish numbered rows."
+      },
+      "outline": [
+        [
+          -111.4786748,
+          40.6382822
+        ],
+        [
+          -111.4787649,
+          40.6384798
+        ],
+        [
+          -111.478704,
+          40.6387606
+        ],
+        [
+          -111.4787016,
+          40.6393775
+        ],
+        [
+          -111.4786748,
+          40.6394791
+        ],
+        [
+          -111.478687,
+          40.6396934
+        ],
+        [
+          -111.4787406,
+          40.6397691
+        ],
+        [
+          -111.4784971,
+          40.6397654
+        ],
+        [
+          -111.4785117,
+          40.6399778
+        ],
+        [
+          -111.4789742,
+          40.6399815
+        ],
+        [
+          -111.4790254,
+          40.6403565
+        ],
+        [
+          -111.479225,
+          40.6403454
+        ],
+        [
+          -111.479259,
+          40.640495
+        ],
+        [
+          -111.4794708,
+          40.6404821
+        ],
+        [
+          -111.4794538,
+          40.6406003
+        ],
+        [
+          -111.479298,
+          40.6408256
+        ],
+        [
+          -111.4787454,
+          40.6408736
+        ],
+        [
+          -111.4787649,
+          40.6410048
+        ],
+        [
+          -111.4791081,
+          40.6410713
+        ],
+        [
+          -111.4790959,
+          40.642475
+        ],
+        [
+          -111.479057,
+          40.6425692
+        ],
+        [
+          -111.478889,
+          40.6426653
+        ],
+        [
+          -111.4778618,
+          40.6426745
+        ],
+        [
+          -111.4778521,
+          40.6414555
+        ],
+        [
+          -111.4779227,
+          40.6411692
+        ],
+        [
+          -111.4778983,
+          40.6386405
+        ],
+        [
+          -111.4779348,
+          40.6384595
+        ],
+        [
+          -111.4780103,
+          40.638332
+        ],
+        [
+          -111.478171,
+          40.6382397
+        ],
+        [
+          -111.4786748,
+          40.6382822
+        ]
+      ],
+      "sector": "Snow Park"
+    },
+    {
+      "name": "Carpenter Express",
+      "kind": "Access",
+      "osm": "node/427143562",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4793029,
+        40.6376337
+      ],
+      "precision": "point",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4793029,40.6376337&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The loading station is the eastern of the two adjacent terminals at the lodge."
+      },
+      "sector": "Snow Park"
+    },
+    {
+      "name": "Silver Lake Express",
+      "kind": "Access",
+      "osm": "node/427109030",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4795711,
+        40.6376785
+      ],
+      "precision": "point",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4795711,40.6376785&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This terminal is just west of Carpenter Express."
+      },
+      "sector": "Snow Park"
+    },
+    {
+      "name": "Jordanelle Express Gondola",
+      "kind": "Access",
+      "osm": "node/1201257798",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4516314,
+        40.63599
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4516314,40.63599&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The base terminal roof is on the inside of the road bend."
+      },
+      "sector": "Jordanelle",
+      "services": [
+        "Jordanelle Ticket Office",
+        "Jordanelle self-service ticket kiosk"
+      ],
+      "tenantSheets": {
+        "Jordanelle Ticket Office": "large-base-27-1",
+        "Jordanelle self-service ticket kiosk": "large-base-27-1"
+      }
+    },
+    {
+      "name": "East Village Gondola",
+      "kind": "Access",
+      "osm": "node/7876076097",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        -111.442819,
+        40.6189589
+      ],
+      "precision": "point",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.442819,40.6189589&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower terminal is visible beside the village construction site."
+      },
+      "sector": "East Village"
+    },
+    {
+      "name": "Keetley Express",
+      "kind": "Access",
+      "osm": "node/7876048182",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4431616,
+        40.62008
+      ],
+      "precision": "point",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4431616,40.62008&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower chair terminal sits north of the gondola at the edge of the new development."
+      },
+      "sector": "East Village"
+    },
+    {
+      "name": "Hoodoo Express lower station",
+      "kind": "Access",
+      "osm": "node/7876076091",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4430589,
+        40.6198875
+      ],
+      "precision": "point",
+      "sheet": "large-pair-21-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4430589,40.6198875&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lift terminal is visible near the learning terrain north of the other two terminals."
+      },
+      "sector": "East Village"
+    },
+    {
+      "name": "Grand Hyatt Deer Valley",
+      "kind": "Lodging",
+      "osm": "way/1317321433",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.4415155,
+        40.6207233
+      ],
+      "precision": "building",
+      "sheet": "large-pair-21-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.4415155,40.6207233&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel footprint follows the completed roof beside the roundabout. The two dining venues share the hotel pin."
+      },
+      "sector": "East Village",
+      "food": [
+        "Remington Hall",
+        "The Lounge at Remington Hall"
+      ],
+      "tenantSheets": {
+        "Remington Hall": "large-pair-21-2",
+        "The Lounge at Remington Hall": "large-pair-21-3"
+      }
+    }
+  ]
+}

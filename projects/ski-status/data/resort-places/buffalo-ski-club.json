@@ -1,0 +1,66 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "buffalo-ski-club-0-p1": "https://www.buffaloskicenter.com/wp-content/uploads/2019/11/BSC-map-111319.pdf"
+  },
+  "sourceLabels": {
+    "buffalo-ski-club-0-p1": "2019 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Buffalo Lodge",
+      "kind": "Lodges",
+      "osm": "way/1200906859",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6993908,
+        42.6729603
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021399,42.6709391,-78.6966417,42.6749815/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
+    },
+    {
+      "name": "Sitzmarker Lodge",
+      "kind": "Lodges",
+      "osm": "node/2620026318",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6993925,
+        42.6771348
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021418,42.6751136,-78.6966432,42.679156/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
+    },
+    {
+      "name": "Tamarack Lodge",
+      "kind": "Lodges",
+      "osm": "node/2620026360",
+      "sheet": "buffalo-ski-club-0-p1",
+      "point": [
+        -78.6906881,
+        42.6820582
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.6934376,42.680037,-78.6879386,42.6840794/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
+    }
+  ]
+}

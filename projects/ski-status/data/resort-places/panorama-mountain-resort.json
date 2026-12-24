@@ -1,0 +1,120 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "panorama-mountain-resort-1-p1": "https://www.panoramaresort.com/assets/Maps/2024_NordicMap_16x10_WEB.pdf",
+    "panorama-mountain-resort-2-p1": "https://www.panoramaresort.com/assets/Maps/2024_Maps_VilliageMap_Winter_Horizontal.pdf"
+  },
+  "sourceLabels": {
+    "panorama-mountain-resort-1-p1": "Undated map · p. 1",
+    "panorama-mountain-resort-2-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Ski Tip Lodge",
+      "kind": "Lodges",
+      "osm": "way/475367166",
+      "sheet": "panorama-mountain-resort-1-p1",
+      "point": [
+        -116.237629,
+        50.457003
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.237629,50.457003&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The main roof and both shapes line up across the lodge."
+      }
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "way/475367176",
+      "sheet": "panorama-mountain-resort-2-p1",
+      "point": [
+        -116.2360041,
+        50.4576842
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2360041,50.4576842&level=17"
+      }
+    },
+    {
+      "name": "1000 Peaks Lodge",
+      "kind": "Lodging",
+      "osm": "way/475367178",
+      "sheet": "panorama-mountain-resort-2-p1",
+      "point": [
+        -116.2366954,
+        50.4579227
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2366954,50.4579227&level=17"
+      }
+    },
+    {
+      "name": "Earl Grey Lodge",
+      "kind": "Lodging",
+      "osm": "way/475367124",
+      "sheet": "panorama-mountain-resort-2-p1",
+      "point": [
+        -116.2363396,
+        50.4585029
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2363396,50.4585029&level=17"
+      }
+    },
+    {
+      "name": "Taynton Lodge",
+      "kind": "Lodging",
+      "osm": "way/475367163",
+      "sheet": "panorama-mountain-resort-2-p1",
+      "point": [
+        -116.2347308,
+        50.4566194
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2347308,50.4566194&level=17"
+      }
+    },
+    {
+      "name": "Central Check-In",
+      "kind": "Services",
+      "osm": "way/475367108",
+      "sheet": "panorama-mountain-resort-2-p1",
+      "point": [
+        -116.2380912,
+        50.4602314
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2380912,50.4602314&level=18",
+        "observation": "The detached check-in roof sits in the driveway loop at 2000 Panorama Drive.",
+        "support": "https://www.panoramaresort.com/public/explore/cental-check-in-front-desk"
+      }
+    }
+  ]
+}

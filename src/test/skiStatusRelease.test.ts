@@ -175,6 +175,14 @@ describe('ski-status pass products', () => {
         expect(filterSkiAreas([berkshire, catamount], { product: { pass: addOn, now, homeAreaId: berkshire.id } })).toEqual([catamount]);
     });
 
+    it('excludes the selected Indy home even when the area has no product-specific rule', () => {
+        const whitePass = area('white-pass-ski-area');
+        const addOn = product('indy-base-addon');
+        expect(evaluatePass(addOn, whitePass, now, '2026-12-25', whitePass.id).status).toBe('home-area');
+        expect(evaluatePass(addOn, whitePass, now, '2026-12-25', 'whaleback').status).toBe('unknown');
+        expect(evaluatePass(addOn, whitePass, now, '2027-06-01', whitePass.id).status).toBe('outside-dates');
+    });
+
     it('applies the verified Cannon and Red Lodge blackouts only to Indy Base products', () => {
         const cannon = area('cannon-mountain');
         const redLodge = area('red-lodge-mountain');
@@ -262,6 +270,20 @@ describe('ski-status conditions and CSV', () => {
         expect(formatSkiStat(resort, 'reportLifts', 'metric', conditions)).toBe('0 / 2 (stale)');
         expect(formatSkiStat(resort, 'baseSnow', 'metric', conditions)).toBe('12–17 cm');
         expect(sortSkiAreas([area('snowbird'), resort], { key: 'reportLifts', direction: 'desc' }, conditions)[0]).toBe(resort);
+    });
+
+    it('does not use identity or historical night skiing rights to export seasonal overrides', () => {
+        const resorts: SkiArea[] = ['snowstar', 'alta'].map(id => ({
+            ...area(id), nightSkiing: true,
+            statSources: [{ source: 'https://example.test/stats', fields: ['nightSkiing'], checkedOn: '2026-10-01', exportLicense: locationLicense }],
+        }));
+        const csv = skiAreaCsv(resorts, ['name', 'skiing', 'nightSkiing'], 'imperial');
+        const [, suspended, active] = csv.split('\r\n');
+        expect(suspended).toMatch(/^"Snowstar","","",/);
+        expect(suspended).not.toContain('https://example.test/stats');
+        expect(active).toContain(',"Downhill","Yes",');
+        expect(active).toContain('https://example.test/stats');
+        expect(csv).not.toContain('Tubing only');
     });
 
     it('exports licensed fields in row order with quotes, dates, units and source links', () => {

@@ -5,15 +5,21 @@ import type { DrivingFeed } from './driving-feed';
 
 const loadCatalog = () => import('virtual:ski-driving-data').then(module => module.default);
 type LoadState = 'idle' | 'checking' | 'available' | 'unavailable';
-type FeedScope = DrivingProvider | 'all' | undefined;
+type FeedScope = DrivingProvider | 'all' | readonly DrivingProvider[];
+
+// A re-ordered shortlist must not cancel and restart an active download.
+function scopeKey(provider?: FeedScope) {
+    if (!provider || typeof provider === 'string') return provider;
+    return drivingProviders.filter(id => provider.includes(id)).join(',') || undefined;
+}
 
 export function useSkiDriving(enabled: boolean, provider?: FeedScope) {
-    const scope = enabled ? provider : undefined;
+    const scope = enabled ? scopeKey(provider) : undefined;
     const [catalog, setCatalog] = useState<DrivingCatalog>();
     const [catalogFailed, setCatalogFailed] = useState(false);
     const [now, setNow] = useState(Date.now);
     const [feed, setFeed] = useState<DrivingFeed>({ providers: {} });
-    const [loadState, setLoadState] = useState<{ scope: FeedScope; status: LoadState }>(() => ({
+    const [loadState, setLoadState] = useState<{ scope: string | undefined; status: LoadState }>(() => ({
         scope, status: scope ? 'checking' : 'idle',
     }));
     if (scope !== loadState.scope) setLoadState({ scope, status: scope ? 'checking' : 'idle' });
@@ -34,7 +40,8 @@ export function useSkiDriving(enabled: boolean, provider?: FeedScope) {
         const controller = new AbortController();
         const { signal } = controller;
         let refresh: ReturnType<typeof setTimeout>;
-        const requested = scope === 'all' ? drivingProviders : [scope];
+        const ids = new Set(scope.split(','));
+        const requested = scope === 'all' ? drivingProviders : drivingProviders.filter(id => ids.has(id));
         async function load() {
             try {
                 const { loadDrivingFeed } = await import('./driving-feed');

@@ -1,0 +1,524 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "blue-mountain-resort-on-2-p1": "https://www.bluemountain.ca/-/media/blue-mountain/mountain-report/maps/fy26/winter/maps/bmr-fy26-winter-village-map.pdf?rev=05416eef65324004b5b59febcfb2fe3c",
+    "blue-mountain-resort-on-0-p1": "https://www.bluemountain.ca/-/media/blue-mountain/mountain-report/maps/fy26/winter/maps/bmr-winter-26-mountain-web.pdf?rev=d447fd30c481466c84270417d40f09e5",
+    "parking1": "https://www.bluemountain.ca/discover-blue/getting-here",
+    "parking2": "https://www.bluemountain.ca/discover-blue/getting-here"
+  },
+  "sourceLabels": {
+    "blue-mountain-resort-on-2-p1": "2025/26 map · p. 1",
+    "blue-mountain-resort-on-0-p1": "2025/26 map · p. 1",
+    "parking1": "2026/27 directory",
+    "parking2": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Beavertails",
+      "kind": "Dining",
+      "osm": "node/2894519903",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3111988,
+        44.5034736
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3111988,44.5034736&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both layers include this storefront near the bend in the village block."
+      }
+    },
+    {
+      "name": "Camino Taco",
+      "kind": "Dining",
+      "osm": "node/12805291577",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3114704,
+        44.5036052
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3114704,44.5036052&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both polygons cover the narrow wing facing the plaza."
+      }
+    },
+    {
+      "name": "Chuck Burger",
+      "kind": "Dining",
+      "osm": "node/13759914334",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3110239,
+        44.5031076
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3110239,44.5031076&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped shop falls along the southwest wall of the short connecting wing."
+      }
+    },
+    {
+      "name": "Copper Blues Bar & Grill",
+      "kind": "Dining",
+      "osm": "node/2894519904",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3117488,
+        44.5030634
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3117488,44.5030634&level=17"
+      }
+    },
+    {
+      "name": "Firehall Pizza Co.",
+      "kind": "Dining",
+      "osm": "node/2894519905",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.31135,
+        44.5026301
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.31135,44.5026301&level=17"
+      }
+    },
+    {
+      "name": "MJ Byrne's Irish Pub",
+      "kind": "Dining",
+      "osm": "node/2908381919",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3113459,
+        44.5031499
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3113459,44.5031499&level=17"
+      }
+    },
+    {
+      "name": "Magnone's Italian Kitchen",
+      "kind": "Dining",
+      "osm": "node/2894519910",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3100331,
+        44.5030814
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3100331,44.5030814&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Italian restaurant listing agrees within a few metres of the storefront."
+      }
+    },
+    {
+      "name": "Mile High Poutine",
+      "kind": "Dining",
+      "osm": "node/2908381920",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3115388,
+        44.503481
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3115388,44.503481&level=17"
+      }
+    },
+    {
+      "name": "Mother Tongue",
+      "kind": "Dining",
+      "osm": "node/12805291573",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3111983,
+        44.5028574
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3111983,44.5028574&level=17"
+      }
+    },
+    {
+      "name": "Royal Majesty Espresso Bar",
+      "kind": "Dining",
+      "osm": "node/2908381921",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3099934,
+        44.5035901
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3099934,44.5035901&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes support the café on the inside bend of the block."
+      }
+    },
+    {
+      "name": "Rusty's at Blue",
+      "kind": "Dining",
+      "osm": "way/195246729",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3124092,
+        44.5028868
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3124092,44.5028868&level=17"
+      }
+    },
+    {
+      "name": "Sunset Grill",
+      "kind": "Dining",
+      "osm": "node/2908381923",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.309885,
+        44.5036651
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.309885,44.5036651&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the grill listing support this village frontage."
+      }
+    },
+    {
+      "name": "The Pottery Alpine Restaurant",
+      "kind": "Dining",
+      "osm": "node/14170548888",
+      "sheet": "blue-mountain-resort-on-0-p1",
+      "point": [
+        -80.3174398,
+        44.5068489
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3174398,44.5068489&level=17"
+      }
+    },
+    {
+      "name": "Wild Wing",
+      "kind": "Dining",
+      "osm": "way/285823602",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3102791,
+        44.5028664
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3102791,44.5028664&level=17"
+      }
+    },
+    {
+      "name": "Grand Central Lodge",
+      "kind": "Lodges",
+      "osm": "way/195446734",
+      "sheet": "blue-mountain-resort-on-0-p1",
+      "point": [
+        -80.3138736,
+        44.5029449
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3138736,44.5029449&level=17"
+      }
+    },
+    {
+      "name": "South Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/234950785",
+      "sheet": "blue-mountain-resort-on-0-p1",
+      "point": [
+        -80.3071354,
+        44.4976972
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3071354,44.4976972&level=17"
+      }
+    },
+    {
+      "name": "The Westin Trillium House",
+      "kind": "Lodging",
+      "osm": "way/195245942",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3101236,
+        44.5016098
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3101236,44.5016098&level=17"
+      }
+    },
+    {
+      "name": "Parking P4",
+      "kind": "Parking",
+      "osm": "way/234950788",
+      "sheet": "parking1",
+      "outline": [
+        [
+          -80.3246154,
+          44.5109659
+        ],
+        [
+          -80.3241693,
+          44.5103326
+        ],
+        [
+          -80.3232772,
+          44.5104652
+        ],
+        [
+          -80.3235443,
+          44.5115586
+        ],
+        [
+          -80.3238916,
+          44.51149
+        ],
+        [
+          -80.3238275,
+          44.5111967
+        ],
+        [
+          -80.3235657,
+          44.5112348
+        ],
+        [
+          -80.323539,
+          44.5111852
+        ],
+        [
+          -80.3242976,
+          44.5110367
+        ],
+        [
+          -80.3243136,
+          44.5110976
+        ],
+        [
+          -80.3239343,
+          44.5111738
+        ],
+        [
+          -80.3240358,
+          44.5114595
+        ],
+        [
+          -80.3244204,
+          44.5114024
+        ],
+        [
+          -80.3245006,
+          44.5112843
+        ],
+        [
+          -80.3244632,
+          44.5111281
+        ],
+        [
+          -80.324351,
+          44.5110214
+        ],
+        [
+          -80.3246154,
+          44.5109659
+        ]
+      ],
+      "point": [
+        -80.3239978,
+        44.5109456
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3239978,44.5109456&level=16"
+      }
+    },
+    {
+      "name": "Parking P6",
+      "kind": "Parking",
+      "osm": "way/285823633",
+      "sheet": "parking2",
+      "outline": [
+        [
+          -80.3218549,
+          44.4956971
+        ],
+        [
+          -80.3214571,
+          44.4957794
+        ],
+        [
+          -80.3211009,
+          44.4949038
+        ],
+        [
+          -80.3214987,
+          44.4948215
+        ],
+        [
+          -80.3218549,
+          44.4956971
+        ]
+      ],
+      "point": [
+        -80.3214779,
+        44.4953005
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3214779,44.4953005&level=17"
+      }
+    },
+    {
+      "name": "Columbia Sportswear",
+      "kind": "Services",
+      "osm": "node/2908381918",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3118979,
+        44.5025473
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3118979,44.5025473&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines cover the shop on the same block beyond the courtyard."
+      }
+    },
+    {
+      "name": "Red Devil Sports",
+      "kind": "Services",
+      "osm": "way/195446736",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3132888,
+        44.5029017
+      ],
+      "precision": "building",
+      "services": [
+        "Activity Central"
+      ],
+      "tenantSheets": {
+        "Activity Central": "blue-mountain-resort-on-0-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3132888,44.5029017&level=17"
+      }
+    },
+    {
+      "name": "Village Conference Centre",
+      "kind": "Services",
+      "osm": "node/2058967244",
+      "sheet": "blue-mountain-resort-on-0-p1",
+      "point": [
+        -80.3089695,
+        44.5046
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-80.3089695,44.5046&level=17"
+      }
+    },
+    {
+      "name": "Village Market",
+      "kind": "Services",
+      "osm": "node/12805291574",
+      "sheet": "blue-mountain-resort-on-2-p1",
+      "point": [
+        -80.3115946,
+        44.5037316
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Ontario Imagery",
+        "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-8940393.038,5543582.404,-8940098.593,5543876.849&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+        "observation": "The provincial image places the pin on the roof of the village block at 156 Jozo Weider Boulevard. Check signs for the shop door.",
+        "support": "https://www.villagemarketatblue.com/"
+      }
+    }
+  ]
+}

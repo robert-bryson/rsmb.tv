@@ -1,0 +1,554 @@
+[
+  {
+    "region": "alaska", "regionId": 219, "country": "US", "countryCode": "USA",
+    "areas": {
+      "alyeska-resort": [11, "alaska/alyeska-resort"],
+      "eaglecrest-ski-area": [141, "alaska/eaglecrest-ski-area"],
+      "hilltop-ski-area": [2908, "alaska/hilltop-ski-area"]
+    }
+  },
+  {
+    "region": "andorra", "regionId": 228, "country": "AD", "countryCode": "AD-AD",
+    "areas": {
+      "grandvalira": [1547, "andorra/grandvalira"],
+      "ordino-arcalis": [1548, "andorra/vallnord-arcalis"],
+      "pal-arinsal": [1549, "andorra/vallnord-pal-arinsal"]
+    }
+  },
+  {
+    "region": "aosta-valley", "regionId": 27, "country": "IT", "countryCode": "IT",
+    "areas": {
+      "courmayeur-mont-blanc": [605, "aosta-valley/courmayeur"],
+      "la-thuile-espace-san-bernardo": [1917, "aosta-valley/la-thuile"],
+      "pila": [2443, "aosta-valley/pila"]
+    }
+  },
+  {
+    "region": "arizona", "regionId": 254, "country": "US", "countryCode": "USA",
+    "areas": {
+      "arizona-snowbowl": [21, "arizona/arizona-snowbowl"]
+    }
+  },
+  {
+    "region": "australia", "regionId": 191, "country": "AU", "countryCode": "AU-AU",
+    "areas": {
+      "falls-creek": [747, "australia/falls-creek-alpine-resort"],
+      "hotham": [752, "australia/mt-hotham"],
+      "mt-buller": [751, "australia/mt-buller"],
+      "perisher": [744, "australia/perisher"],
+      "thredbo": [746, "australia/thredbo-alpine-resort"]
+    }
+  },
+  {
+    "region": "california", "regionId": 311, "country": "US", "countryCode": "USA",
+    "areas": {
+      "june-mountain": [194, "california/june-mountain"]
+    }
+  },
+  {
+    "region": "canada", "regionId": 430, "country": "CA", "countryCode": "CAN",
+    "areas": {
+      "apex-mountain-resort": [17, "british-columbia/apex-mountain"],
+      "baldy-mountain-resort": [1092, "british-columbia/mount-baldy-ski-corporation"],
+      "blue-mountain-resort-on": [61, "ontario/blue-mountain"],
+      "bromont-montagne-dexperiences": [86, "quebec/ski-bromont"],
+      "calabogie-peaks-resort": [95, "ontario/calabogie-peaks"],
+      "camp-fortune": [374, "quebec/camp-fortune"],
+      "castle-mountain-resort": [1346, "alberta/castle-mountain"],
+      "centre-vorlage": [487, "quebec/vorlage"],
+      "destination-owls-head": [307, "quebec/owls-head"],
+      "grouse-mountain": [163, "british-columbia/grouse-mountain"],
+      "hudson-bay-mountain": [1341, "british-columbia/hudson-bay-mountain"],
+      "kicking-horse": [1093, "british-columbia/kicking-horse"],
+      "kimberley-alpine-resort": [199, "british-columbia/kimberley"],
+      "le-massif": [211, "quebec/le-massif"],
+      "loch-lomond": [214, "ontario/loch-lomond"],
+      "manning-park": [3679, "british-columbia/manning-park-resort"],
+      "marmot-basin": [229, "alberta/marmot-basin"],
+      "massif-du-sud": [3367, "quebec/massif-du-sud"],
+      "mont-blanc-quebec": [241, "quebec/mont-blanc"],
+      "mont-orford": [242, "quebec/mont-orford"],
+      "mont-sainte-anne": [248, "quebec/mont-sainte-anne"],
+      "mont-sutton": [245, "quebec/mont-sutton"],
+      "mount-st-louis-moonstone": [1379, "ontario/mt-st-louis-moonstone"],
+      "mt-norquay": [802, "alberta/ski-banff-norquay"],
+      "mt-seymour": [284, "british-columbia/mount-seymour"],
+      "nakiska-ski-area": [292, "alberta/nakiska-ski-area"],
+      "panorama-mountain-resort": [312, "british-columbia/panorama-mountain"],
+      "powder-king-mountain-resort": [3777, "british-columbia/powder-king"],
+      "red-mountain-resort": [336, "british-columbia/red-resort"],
+      "revelstoke": [2804, "british-columbia/revelstoke-mountain"],
+      "sasquatch-mountain-resort": [3629, "british-columbia/hemlock-valley-resort"],
+      "searchmont-resort": [352, "ontario/searchmont-resort"],
+      "silverstar-mountain-resort": [364, "british-columbia/silver-star"],
+      "station-touristique-stoneham": [428, "quebec/stoneham"],
+      "sun-peaks-resort": [438, "british-columbia/sun-peaks"],
+      "tremblant": [477, "quebec/tremblant"],
+      "whistler-blackcomb": [493, "british-columbia/whistler-blackcomb"],
+      "whitewater-mountain-resort": [499, "british-columbia/whitewater"]
+    }
+  },
+  {
+    "region": "carinthia", "regionId": 256, "country": "AT", "countryCode": "AT-AT",
+    "areas": {
+      "bad-kleinkirchheim": [518, "carinthia/bad-kleinkirchheim"],
+      "petzen": [2030, "carinthia/petzen"],
+      "skigebiet-heiligenblut-grossglockner": [2081, "carinthia/heiligenblut"]
+    }
+  },
+  {
+    "region": "chile", "regionId": 236, "country": "CL", "countryCode": "CL-CL",
+    "areas": {
+      "valle-nevado": [758, "chile/valle-nevado"]
+    }
+  },
+  {
+    "region": "eastern-switzerland", "regionId": 462, "country": "CH", "countryCode": "CH-CH",
+    "areas": {
+      "pizol": [1136, "eastern-switzerland/pizol-heidiland"]
+    }
+  },
+  {
+    "region": "finland", "regionId": 187, "country": "FI", "countryCode": "FI",
+    "areas": {
+      "levi-ski-resort": [2005, "northern-finland/levi"],
+      "pyha-ski-resort": [1913, "finland/pyha"],
+      "ruka-ski-resort": [1965, "northern-finland/ruka"]
+    }
+  },
+  {
+    "region": "graubunden", "regionId": 394, "country": "CH", "countryCode": "CH-CH",
+    "areas": {
+      "corvatsch": [641, "graubunden/corvatsch"],
+      "corviglia": [1107, "graubunden/st-moritz-corviglia"],
+      "diavolezza-lagalb": [635, "graubunden/diavolezza-lagalb"],
+      "disentis": [631, "graubunden/disentis-3000"],
+      "la-punt-muesella": [1124, "graubunden/la-punt"],
+      "samedan-survih": [1109, "graubunden/samedan"],
+      "tschiertschen-chur": [1113, "graubunden/tschiertschen"],
+      "zuoz-pizzet": [1118, "graubunden/zuoz"]
+    }
+  },
+  {
+    "region": "japan", "regionId": 1572, "country": "JP", "countryCode": "AJPCNTR",
+    "areas": {
+      "furano-ski-resort": [3785, "hokkaido/furano-ski-resort"],
+      "niseko-united": [3786, "hokkaido/niseko-united"],
+      "rusutsu-resort": [3788, "hokkaido/rusutsu"]
+    }
+  },
+  {
+    "region": "maine", "regionId": 188, "country": "US", "countryCode": "USA",
+    "areas": {
+      "black-mountain-of-maine": [3781, "maine/black-mountain-of-maine"],
+      "camden-snow-bowl": [96, "maine/camden-snow-bowl"]
+    }
+  },
+  {
+    "region": "mid-atlantic", "regionId": 766, "country": "US", "countryCode": "USA",
+    "areas": {
+      "bear-creek": [33, "pennsylvania/bear-creek-mountain-resort"],
+      "belleayre-mountain": [38, "new-york/belleayre"],
+      "big-boulder": [44, "pennsylvania/big-boulder"],
+      "blue-knob-all-season-resort": [59, "pennsylvania/blue-knob"],
+      "blue-mountain-resort": [62, "pennsylvania/blue-mountain-ski-area"],
+      "bristol-mountain": [83, "new-york/bristol-mountain"],
+      "bryce-resort": [88, "virginia/bryce-resort"],
+      "buffalo-ski-club": [2802, "new-york/buffalo-ski-club-ski-area"],
+      "camelback-mountain-resort": [97, "pennsylvania/camelback-mountain-resort"],
+      "canaan-valley": [801, "west-virginia/canaan-valley-resort"],
+      "catamount-mountain-resort": [104, "new-york/catamount-ski-ride-area"],
+      "dry-hill-ski-area": [136, "new-york/dry-hill-ski-area"],
+      "elk-mountain": [145, "pennsylvania/elk-mountain-ski-resort"],
+      "gore-mountain": [155, "new-york/gore-mountain"],
+      "greek-peak-mountain-resort": [161, "new-york/greek-peak"],
+      "hidden-valley-resort": [173, "pennsylvania/hidden-valley-resort"],
+      "hunt-hollow-ski-club": [3639, "new-york/hunt-hollow-ski-club"],
+      "hunter-mountain": [184, "new-york/hunter-mountain"],
+      "jack-frost-mountain": [190, "pennsylvania/jack-frost"],
+      "liberty-mountain-resort": [376, "pennsylvania/liberty"],
+      "maple-ski-ridge": [228, "new-york/maple-ski-ridge"],
+      "massanutten-resort": [232, "virginia/massanutten"],
+      "montage-mountain": [246, "pennsylvania/montage-mountain"],
+      "peek-n-peak": [317, "new-york/peekn-peak"],
+      "roundtop-mountain-resort": [381, "pennsylvania/roundtop-mountain-resort"],
+      "seven-springs-mountain-resort": [354, "pennsylvania/seven-springs"],
+      "shawnee-mountain-ski-area": [356, "pennsylvania/shawnee-mountain-ski-area"],
+      "ski-big-bear": [1465, "pennsylvania/big-bear"],
+      "ski-sawmill": [383, "pennsylvania/ski-sawmill"],
+      "snow-ridge": [398, "new-york/snow-ridge"],
+      "snowshoe-mountain": [407, "west-virginia/snowshoe-mountain-resort"],
+      "spring-mountain-adventures": [418, "pennsylvania/spring-mountain-ski-area"],
+      "swain-resort": [449, "new-york/swain"],
+      "titus-mountain": [472, "new-york/titus-mountain"],
+      "tussey-mountain": [480, "pennsylvania/tussey-mountain"],
+      "west-mountain-ski-resort": [491, "new-york/west-mountain"],
+      "whiteface": [497, "new-york/whiteface-mountain-resort"],
+      "whitetail-resort": [498, "pennsylvania/whitetail-resort"],
+      "wintergreen-resort": [509, "virginia/wintergreen-resort"],
+      "winterplace-ski-resort": [508, "west-virginia/winterplace-ski-resort"],
+      "wisp-resort": [510, "maryland/wisp"]
+    }
+  },
+  {
+    "region": "midwest", "regionId": 763, "country": "US", "countryCode": "USA",
+    "areas": {
+      "afton-alps": [2, "minnesota/afton-alps"],
+      "alpine-valley": [7, "ohio/alpine-valley"],
+      "andes-tower-hills": [13, "minnesota/andes-tower-hills-ski-area"],
+      "big-powderhorn": [47, "michigan/big-powderhorn-mountain"],
+      "boston-mills": [69, "ohio/boston-mills"],
+      "boyne-mountain": [73, "michigan/boyne-mountain-resort"],
+      "brandywine": [75, "ohio/brandywine"],
+      "bruce-mound-winter-sports-area": [2897, "wisconsin/bruce-mound"],
+      "buck-hill": [89, "minnesota/buck-hill"],
+      "caberfae-peaks": [94, "michigan/caberfae-peaks-ski-golf-resort"],
+      "chestnut-mountain-resort": [107, "illinois/chestnut-mountain-resort"],
+      "christie-mountain": [108, "wisconsin/christie-mountain"],
+      "coffee-mill-ski-area": [2817, "minnesota/coffee-mill-ski-snowboard-resort"],
+      "crystal-mountain-mi": [123, "michigan/crystal-mountain"],
+      "devil-s-head-resort": [131, "wisconsin/devils-head"],
+      "giants-ridge": [152, "minnesota/giants-ridge-resort"],
+      "granite-peak": [338, "wisconsin/granite-peak-ski-area"],
+      "hidden-valley-ski-resort": [172, "missouri/hidden-valley-ski-area"],
+      "hyland-hills": [185, "minnesota/hyland-ski-snowboard-area"],
+      "little-switzerland": [3440, "wisconsin/little-switzerland"],
+      "lutsen-mountains": [221, "minnesota/lutsen-mountains"],
+      "mad-river-mountain": [223, "ohio/mad-river-mountain"],
+      "marquette-mountain": [230, "michigan/marquette-mountain"],
+      "mont-ripley-ski-area": [282, "michigan/mont-ripley"],
+      "mount-bohemia": [1669, "michigan/mount-bohemia"],
+      "mount-kato": [254, "minnesota/mount-kato-ski-area"],
+      "mt-brighton": [268, "michigan/mount-brighton"],
+      "mt-holiday": [272, "michigan/mount-holiday-ski-area"],
+      "mt-la-crosse": [277, "wisconsin/mount-la-crosse"],
+      "nordic-mountain": [295, "wisconsin/nordic-mountain"],
+      "norway-mountain": [300, "michigan/norway-mountain"],
+      "nub-s-nob": [301, "michigan/nubs-nob-ski-area"],
+      "paoli-peaks": [313, "indiana/paoli-peaks"],
+      "pine-mountain": [321, "michigan/pine-mountain"],
+      "powder-ridge": [328, "minnesota/powder-ridge-ski-area"],
+      "schuss-mountain-at-shanty-creek": [355, "michigan/shanty-creek"],
+      "snow-creek": [1470, "missouri/snow-creek"],
+      "spirit-mountain": [416, "minnesota/spirit-mountain"],
+      "sunburst-ski-area": [441, "wisconsin/sunburst"],
+      "sundown-mountain": [444, "iowa/sundown-mountain"],
+      "terry-peak": [459, "south-dakota/terry-peak-ski-area"],
+      "the-highlands-at-harbor-springs": [72, "michigan/boyne-highlands"],
+      "treetops-resort": [476, "michigan/treetops-resort"],
+      "trollhaugen-ski-area": [478, "wisconsin/trollhaugen"],
+      "tyrol-basin-ski-and-snowboard": [481, "wisconsin/tyrol-basin"],
+      "welch-village": [490, "minnesota/welch-village"],
+      "whitecap-mountains-resort": [496, "wisconsin/whitecap-mountain"],
+      "wild-mountain": [500, "minnesota/wild-mountain-ski-snowboard-area"],
+      "wilmot-mountain": [506, "wisconsin/wilmot-mountain"]
+    }
+  },
+  {
+    "region": "minnesota", "regionId": 227, "country": "US", "countryCode": "USA",
+    "areas": {
+      "elm-creek-park-reserve": [2890, "minnesota/elm-creek"]
+    }
+  },
+  {
+    "region": "new-england", "regionId": 457, "country": "US", "countryCode": "USA",
+    "areas": {
+      "attitash-mountain-resort": [27, "new-hampshire/attitash"],
+      "big-moose": [1438, "maine/big-squaw-mountain-ski-resort"],
+      "black-mountain-ski-area": [54, "new-hampshire/black-mountain"],
+      "bolton-valley-resort": [66, "vermont/bolton-valley"],
+      "bousquet-mountain-0": [70, "massachusetts/bousquet-ski-area"],
+      "bretton-woods": [78, "new-hampshire/bretton-woods"],
+      "burke-mountain-resort": [91, "vermont/burke-mountain"],
+      "cannon-mountain": [100, "new-hampshire/cannon-mountain"],
+      "cranmore-mountain-resort": [119, "new-hampshire/cranmore-mountain-resort"],
+      "crotched-mountain": [1491, "new-hampshire/crotched-mountain"],
+      "dartmouth-skiway": [128, "new-hampshire/dartmouth-skiway"],
+      "gunstock-mountain-resort": [165, "new-hampshire/gunstock"],
+      "jiminy-peak-mountain-resort": [193, "massachusetts/jiminy-peak"],
+      "killington": [198, "vermont/killington-resort"],
+      "king-pine": [200, "new-hampshire/king-pine"],
+      "lost-valley": [218, "maine/lost-valley"],
+      "mad-river-glen": [222, "vermont/mad-river-glen"],
+      "magic-mountain-ski-area": [225, "vermont/magic-mountain"],
+      "mohawk-mountain": [239, "connecticut/mohawk-mountain"],
+      "mount-snow": [255, "vermont/mount-snow"],
+      "mount-sunapee": [287, "new-hampshire/mount-sunapee"],
+      "mt-abram": [249, "maine/mt-abram-ski-resort"],
+      "okemo-mountain-resort": [304, "vermont/okemo-mountain-resort"],
+      "pats-peak": [315, "new-hampshire/pats-peak"],
+      "pico-mountain": [319, "vermont/pico-mountain-at-killington"],
+      "powder-ridge-connecticut": [3667, "connecticut/powder-ridge-park"],
+      "ragged-mountain-resort": [333, "new-hampshire/ragged-mountain-resort"],
+      "saddleback": [343, "maine/saddleback-inc"],
+      "saskadena-six-ski-area": [437, "vermont/suicide-six"],
+      "ski-butternut": [93, "massachusetts/ski-butternut"],
+      "smugglers-notch-resort": [395, "vermont/smugglers-notch-resort"],
+      "stowe": [429, "vermont/stowe-mountain-resort"],
+      "stratton-mountain-resort": [430, "vermont/stratton-mountain"],
+      "sugarbush-resort": [435, "vermont/sugarbush"],
+      "tenney-mountain": [458, "new-hampshire/tenney-mountain"],
+      "waterville-valley-resort": [489, "new-hampshire/waterville-valley"],
+      "whaleback": [2922, "new-hampshire/whaleback-mountain"],
+      "wildcat-mountain": [501, "new-hampshire/wildcat-mountain"]
+    }
+  },
+  {
+    "region": "new-zealand", "regionId": 246, "country": "NZ", "countryCode": "NZ-NZ",
+    "areas": {
+      "coronet-peak": [774, "new-zealand/coronet-peak"],
+      "mt-hutt": [764, "new-zealand/mt-hutt-ski-area"],
+      "the-remarkables": [465, "new-zealand/the-remarkables"]
+    }
+  },
+  {
+    "region": "north-carolina", "regionId": 185, "country": "US", "countryCode": "USA",
+    "areas": {
+      "cataloochee-ski-area": [103, "north-carolina/cataloochee-ski-area"],
+      "hatley-pointe": [512, "north-carolina/wolf-ridge-ski-resort"],
+      "sugar-mountain-resort": [434, "north-carolina/sugar-mountain-resort"]
+    }
+  },
+  {
+    "region": "northeast", "regionId": 768, "country": "US", "countryCode": "USA",
+    "areas": {
+      "berkshire-east-ski-resort": [40, "massachusetts/berkshire-east"]
+    }
+  },
+  {
+    "region": "northern-alps", "regionId": 176, "country": "FR", "countryCode": "FR-FR",
+    "areas": {
+      "courchevel": [117, "northern-alps/courchevel"],
+      "domaine-skiable-des-contamines": [2800, "northern-alps/les-contamines-montjoie"],
+      "les-7-laux": [2335, "northern-alps/les-7-laux"],
+      "les-houches": [2456, "northern-alps/les-houches"],
+      "meribel": [598, "northern-alps/meribel"]
+    }
+  },
+  {
+    "region": "norway", "regionId": 209, "country": "NO", "countryCode": "NO",
+    "areas": {
+      "beito-resort": [2139, "eastern-norway/beitostolen"],
+      "hafjell": [2411, "eastern-norway/hafjell"],
+      "kvitfjell": [2554, "eastern-norway/kvitfjell"],
+      "norefjell-ski-resort": [2543, "eastern-norway/norefjell"],
+      "oppdal": [2693, "central-norway/oppdal"],
+      "stranda-ski-resort": [2642, "western-norway/stranda"]
+    }
+  },
+  {
+    "region": "pacific-northwest", "regionId": 767, "country": "US", "countryCode": "USA",
+    "areas": {
+      "kelly-canyon": [195, "idaho/kelly-canyon-ski-area"]
+    }
+  },
+  {
+    "region": "rocky-mountains", "regionId": 764, "country": "US", "countryCode": "USA",
+    "areas": {
+      "alta": [10, "utah/alta-ski-area"],
+      "angel-fire-resort": [14, "new-mexico/angel-fire-resort"],
+      "arapahoe-basin": [20, "colorado/arapahoe-basin-ski-area"],
+      "beaver-creek-resort": [36, "colorado/beaver-creek"],
+      "beaver-mountain": [37, "utah/beaver-mountain"],
+      "bogus-basin": [65, "idaho/bogus-basin"],
+      "breckenridge-ski-resort": [77, "colorado/breckenridge"],
+      "brian-head-resort": [80, "utah/brian-head-resort"],
+      "bridger-bowl": [81, "montana/bridger-bowl"],
+      "brundage-mountain-resort": [87, "idaho/brundage-mountain-resort"],
+      "cooper": [372, "colorado/ski-cooper"],
+      "copper-mountain": [113, "colorado/copper-mountain-resort"],
+      "crested-butte-mountain-resort": [120, "colorado/crested-butte-mountain-resort"],
+      "deer-valley-resort": [129, "utah/deer-valley-resort"],
+      "discovery-ski-area": [133, "montana/discovery-ski-area"],
+      "eldora-mountain-resort": [143, "colorado/eldora-mountain-resort"],
+      "granby-ranch": [365, "colorado/ski-granby-ranch"],
+      "grand-targhee-resort": [157, "wyoming/grand-targhee-resort"],
+      "great-divide-ski-area": [160, "montana/great-divide"],
+      "howelsen-hill": [181, "colorado/howelsen-hill"],
+      "keystone-resort": [197, "colorado/keystone"],
+      "lookout-pass": [215, "idaho/lookout-pass-ski-area"],
+      "loveland-ski-area": [220, "colorado/loveland"],
+      "magic-mountain-idaho": [226, "idaho/magic-mountain-ski-area"],
+      "monarch-mountain": [240, "colorado/monarch-mountain"],
+      "montana-snowbowl": [247, "montana/montana-snowbowl"],
+      "pajarito-mountain": [309, "new-mexico/pajarito-mountain-ski-area"],
+      "park-city-mountain": [314, "utah/park-city-mountain-resort"],
+      "pebble-creek-ski-area": [316, "idaho/pebble-creek-ski-area"],
+      "pomerelle-mountain-resort": [323, "idaho/pomerelle-mountain-resort"],
+      "powder-mountain": [325, "utah/powder-mountain"],
+      "powderhorn-mountain-resort": [329, "colorado/powderhorn"],
+      "purgatory-resort": [330, "colorado/durango-mountain-resort"],
+      "red-lodge-mountain": [335, "montana/red-lodge-mountain"],
+      "red-river-ski-summer-area": [337, "new-mexico/red-river"],
+      "sandia-peak-ski-area": [345, "new-mexico/sandia-peak"],
+      "schweitzer-mountain-resort": [350, "idaho/schweitzer"],
+      "showdown-montana": [359, "montana/showdown-ski-area"],
+      "silver-mountain-resort": [363, "idaho/silver-mountain"],
+      "sipapu-ski-summer-resort": [366, "new-mexico/sipapu-ski-and-summer-resort"],
+      "ski-apache": [367, "new-mexico/ski-apache"],
+      "ski-santa-fe": [346, "new-mexico/ski-santa-fe"],
+      "snow-king-mountain": [12, "wyoming/snow-king-resort"],
+      "snowbasin-resort": [403, "utah/snowbasin"],
+      "snowbird": [404, "utah/snowbird"],
+      "snowy-range-ski-area": [410, "wyoming/snowy-range-ski-recreation-area"],
+      "soldier-mountain-ski-area": [412, "idaho/soldier-mountain-ski-area"],
+      "solitude-mountain-resort": [413, "utah/solitude-mountain-resort"],
+      "steamboat-ski-resort": [425, "colorado/steamboat"],
+      "sundance-mountain-resort": [442, "utah/sundance"],
+      "sunlight-mountain-resort": [445, "colorado/sunlight-mountain-resort"],
+      "tamarack-resort": [1554, "idaho/tamarack-resort"],
+      "taos-ski-valley": [454, "new-mexico/taos-ski-valley"],
+      "telluride-ski-resort": [456, "colorado/telluride"],
+      "vail-mountain": [482, "colorado/vail"],
+      "white-pine-resort": [495, "wyoming/white-pine-ski-area"],
+      "whitefish-mountain-resort": [46, "montana/whitefish-mountain-resort"],
+      "winter-park-resort": [507, "colorado/winter-park-resort"],
+      "wolf-creek-ski-area": [511, "colorado/wolf-creek-ski-area"]
+    }
+  },
+  {
+    "region": "salzburg", "regionId": 392, "country": "AT", "countryCode": "AT-AT",
+    "areas": {
+      "kitzsteinhorn": [529, "salzburg/kitzsteinhorn-maiskogel-kaprun"],
+      "obertauern": [716, "salzburg/obertauern"],
+      "rauriser-hochalmbahnen": [2797, "salzburg/rauris"],
+      "schmittenhoehe": [516, "salzburg/zell-am-see-schmittenhoehe"],
+      "skicircus-saalbach": [534, "salzburg/saalbach-hinterglemm-leogang-fieberbrunn"]
+    }
+  },
+  {
+    "region": "scotland", "regionId": 194, "country": "GB", "countryCode": "SCT",
+    "areas": {
+      "glencoe-mountain-resort": [2108, "scotland/glencoe"],
+      "glenshee-ski-centre": [2618, "scotland/glenshee"]
+    }
+  },
+  {
+    "region": "slovenia", "regionId": 223, "country": "SI", "countryCode": "SI",
+    "areas": {
+      "krvavec-ski-resort": [2360, "slovenia/krvavec"]
+    }
+  },
+  {
+    "region": "southern-alps", "regionId": 170, "country": "FR", "countryCode": "FR-FR",
+    "areas": {
+      "orcieres-merlette-1850": [2821, "southern-alps/orcieres-1850"]
+    }
+  },
+  {
+    "region": "spain", "regionId": 229, "country": "ES", "countryCode": "ES",
+    "areas": {
+      "baqueira-beret": [1636, "pirineo-catalan/baqueira-beret"]
+    }
+  },
+  {
+    "region": "sweden", "regionId": 190, "country": "SE", "countryCode": "SE",
+    "areas": {
+      "bjorkliden": [3156, "norrbottens-lan/bjoerkliden"],
+      "riksgransen": [2692, "norrbottens-lan/riksgransen"],
+      "stoten-i-salen": [2933, "dalarnas-lan/stoeten-in-salen"]
+    }
+  },
+  {
+    "region": "tennessee", "regionId": 239, "country": "US", "countryCode": "USA",
+    "areas": {
+      "ober-mountain": [303, "tennessee/ober-gatlinburg-ski-resort"]
+    }
+  },
+  {
+    "region": "trentino", "regionId": 572, "country": "IT", "countryCode": "IT",
+    "areas": {
+      "alpe-cimbra": [2263, "trentino/alpe-cimbra"],
+      "folgarida-marilleva": [1852, "trentino/folgarida-marilleva"],
+      "madonna-di-campiglio": [224, "trentino/madonna-di-campiglio"],
+      "monte-bondone": [2323, "trentino/monte-bondone"],
+      "paganella-ski": [2684, "trentino/andalo-fai-della-paganella"],
+      "pejo-3000": [2247, "trentino/pejo"],
+      "pinzolo": [2248, "trentino/pinzolo"],
+      "pontedilegno-tonale": [2271, "trentino/pontedilegno-tonale-adamello-ski"]
+    }
+  },
+  {
+    "region": "tyrol", "regionId": 318, "country": "AT", "countryCode": "AT-AT",
+    "areas": {
+      "galtuer": [674, "tyrol/galtuer-silvretta"],
+      "hintertux-glacier": [675, "tyrol/hintertuxer-glacier"],
+      "hochfuegen-hochzillertal": [676, "tyrol/hochzillertal-hochfuegen"],
+      "hochzeiger-bergbahnen-pitztal-ag": [678, "tyrol/hochzeiger"],
+      "ischgl-samnaun": [677, "tyrol/ischgl"],
+      "kappl": [679, "tyrol/kappl"],
+      "kaunertal-glacier": [558, "tyrol/kaunertaler-glacier"],
+      "kitzbuehel": [203, "tyrol/kitzbuehel"],
+      "mayrhofen": [685, "tyrol/mayrhofen"],
+      "pitztal-glacier": [691, "tyrol/pitztaler-glacier"],
+      "skiwelt": [696, "tyrol/skiwelt-wilder-kaiser-brixental"],
+      "soelden": [571, "tyrol/soelden"],
+      "spieljoch": [550, "tyrol/fuegen-spieljoch"],
+      "st-johann-in-tirol": [536, "tyrol/st-johann-in-tirol"],
+      "steinplatte": [701, "tyrol/steinplatte-waidring"],
+      "zillertal-arena": [2278, "tyrol/zillertal-arena"]
+    }
+  },
+  {
+    "region": "valais", "regionId": 419, "country": "CH", "countryCode": "CH-CH",
+    "areas": {
+      "bergbahnen-hohsaas": [1748, "valais/saas-grund"],
+      "bruson": [1232, "valais/bruson"],
+      "crans-montana": [654, "valais/crans-montana"],
+      "la-tzoumaz": [1248, "valais/la-tzoumaz"],
+      "leukerbad-torrent-ski-resort-gemmi-resort": [658, "valais/leukerbad"]
+    }
+  },
+  {
+    "region": "veneto", "regionId": 574, "country": "IT", "countryCode": "IT",
+    "areas": {
+      "arabba-marmolada": [2385, "veneto/arabba-marmolada"],
+      "civetta": [3077, "veneto/comprensorio-ski-civetta"],
+      "cortina-d-ampezzo": [604, "veneto/cortina-dampezzo"]
+    }
+  },
+  {
+    "region": "vorarlberg", "regionId": 339, "country": "AT", "countryCode": "AT-AT",
+    "areas": {
+      "silvretta-montafon": [2612, "vorarlberg/silvretta-montafon"]
+    }
+  },
+  {
+    "region": "west-coast", "regionId": 262, "country": "US", "countryCode": "USA",
+    "areas": {
+      "alpental": [804, "washington/alpental"],
+      "bear-mountain": [43, "california/bear-mountain"],
+      "bear-valley-mountain-resort": [34, "california/bear-valley"],
+      "bluewood": [63, "washington/bluewood"],
+      "china-peak": [361, "california/ski-china-peak"],
+      "cooper-spur-ski-area": [1385, "oregon/cooper-spur"],
+      "crystal-mountain": [124, "washington/crystal-mountain-wa"],
+      "dodge-ridge": [134, "california/dodge-ridge"],
+      "donner-ski-ranch": [135, "california/donner-ski-ranch"],
+      "heavenly": [169, "california/heavenly-mountain-resort"],
+      "homewood-mountain-resort": [179, "california/homewood-mountain-resort"],
+      "hoodoo-ski-area": [180, "oregon/hoodoo-ski-area"],
+      "kirkwood-mountain-resort": [201, "california/kirkwood"],
+      "mammoth-mountain": [227, "california/mammoth-mountain-ski-area"],
+      "mission-ridge": [238, "washington/mission-ridge"],
+      "mountain-high": [261, "california/mountain-high"],
+      "mt-baker-ski-area": [266, "washington/mt-baker"],
+      "mt-hood-meadows": [274, "oregon/mt-hood-meadows"],
+      "mt-hood-skibowl": [275, "oregon/mt-hood-ski-bowl"],
+      "mt-rose-ski-tahoe": [283, "nevada/mt-rose-ski-tahoe"],
+      "mt-shasta-ski-park": [285, "california/mount-shasta-board-ski-park"],
+      "mt-spokane-ski-snowboard-park": [286, "washington/mt-spokane-ski-and-snowboard-park"],
+      "northstar-california-resort": [299, "california/northstar-california"],
+      "palisades-tahoe": [419, "california/palisades-tahoe"],
+      "sierra-at-tahoe-ski-resort": [362, "california/sierra-at-tahoe"],
+      "snow-summit": [400, "california/snow-summit"],
+      "snow-valley-mountain-resort": [402, "california/snow-valley"],
+      "stevens-pass": [427, "washington/stevens-pass-resort"],
+      "sugar-bowl-resort": [432, "california/sugar-bowl-resort"],
+      "tahoe-donner-downhill-ski-resort": [451, "california/tahoe-donner"],
+      "timberline-lodge-ski-area": [470, "oregon/timberline-lodge"],
+      "white-pass-ski-area": [494, "washington/white-pass"],
+      "willamette-pass": [502, "oregon/willamette-pass"]
+    }
+  }
+]

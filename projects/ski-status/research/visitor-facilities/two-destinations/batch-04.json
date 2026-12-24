@@ -1,0 +1,1476 @@
+{
+  "manifest": "manifests/20261223T191129Z.json",
+  "bases": [
+    {
+      "area": "alpe-cimbra",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Bertoldi–Tablat chairlift",
+        "osm": "node/1118530193",
+        "sector": "Lavarone · Bertoldi"
+      },
+      "additions": [
+        {
+          "name": "P2 Cimone parking",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/96562447",
+          "group": "geo11_be",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-20-1",
+          "point": [
+            11.2636542,
+            45.9494962
+          ],
+          "view": "2e7cee2fed7963ddb00bdd64a88cda5ffe7e1fcce11e540db8367d80ea42ed76",
+          "observation": "The mapped name matches the hotel across the road. The pale gravel surface runs along the west side of the street.",
+          "outline": [
+            [
+              11.2634901,
+              45.9499576
+            ],
+            [
+              11.263171,
+              45.9498116
+            ],
+            [
+              11.2632028,
+              45.9497392
+            ],
+            [
+              11.2635172,
+              45.9493725
+            ],
+            [
+              11.2634379,
+              45.9493351
+            ],
+            [
+              11.2637007,
+              45.9490349
+            ],
+            [
+              11.2641509,
+              45.9492087
+            ],
+            [
+              11.2634901,
+              45.9499576
+            ]
+          ],
+          "mappedName": "P2 - Cimone"
+        },
+        {
+          "name": "P3 Tennis parking",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/1020377673",
+          "group": "geo11_be",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-20-1",
+          "point": [
+            11.2640723,
+            45.9485296
+          ],
+          "view": "d7a4f9ca436e5ba872a25c9a5d9c95850fb607ec8239f234f6e644b0a4b57200",
+          "observation": "This small triangular public parking surface is on the bend south of the lift. Trees limit the western edge.",
+          "outline": [
+            [
+              11.2637986,
+              45.9488381
+            ],
+            [
+              11.2637539,
+              45.9487874
+            ],
+            [
+              11.2638209,
+              45.9486907
+            ],
+            [
+              11.2639452,
+              45.9486022
+            ],
+            [
+              11.2640246,
+              45.9484498
+            ],
+            [
+              11.2640388,
+              45.9482212
+            ],
+            [
+              11.2641376,
+              45.9484365
+            ],
+            [
+              11.2641917,
+              45.9486462
+            ],
+            [
+              11.2642814,
+              45.948792
+            ],
+            [
+              11.2637986,
+              45.9488381
+            ]
+          ],
+          "mappedName": "P3 - Tennis"
+        },
+        {
+          "name": "P1 Triangolo parking west",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/255048171",
+          "group": "geo11_gate20",
+          "osmTimestamp": "2026-09-04T20:50:01Z",
+          "source": "large-pair-20-2",
+          "point": [
+            11.2609639,
+            45.9508871
+          ],
+          "view": "9b33c4b5de7eeec2d258fb57bace09fe8df4e3a2908cb9c4dc1f914678a1e9de",
+          "observation": "The western section by the road junction shows marked spaces and parked cars.",
+          "outline": [
+            [
+              11.2612424,
+              45.9509116
+            ],
+            [
+              11.2611807,
+              45.9508863
+            ],
+            [
+              11.2611403,
+              45.9508106
+            ],
+            [
+              11.2609459,
+              45.9506641
+            ],
+            [
+              11.2608529,
+              45.9506973
+            ],
+            [
+              11.2607857,
+              45.9507212
+            ],
+            [
+              11.2607347,
+              45.9508387
+            ],
+            [
+              11.2607562,
+              45.9509375
+            ],
+            [
+              11.2608259,
+              45.9510271
+            ],
+            [
+              11.2610927,
+              45.9511102
+            ],
+            [
+              11.2612424,
+              45.9509116
+            ]
+          ],
+          "mappedName": "P1 - Triangolo"
+        },
+        {
+          "name": "P1 Triangolo parking east",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/1427190263",
+          "group": "geo11_gate20",
+          "osmTimestamp": "2025-12-30T18:58:13Z",
+          "source": "large-pair-20-2",
+          "point": [
+            11.2614836,
+            45.9510775
+          ],
+          "view": "2b42371a775dbe05a40fee7308a30dcde67bb0c7e18a9169c7701a7d7dfa9981",
+          "observation": "The second mapped section is a separate paved triangle east of the main bays.",
+          "outline": [
+            [
+              11.2612424,
+              45.9509116
+            ],
+            [
+              11.2610927,
+              45.9511102
+            ],
+            [
+              11.2615206,
+              45.9512434
+            ],
+            [
+              11.2616118,
+              45.9511688
+            ],
+            [
+              11.2617647,
+              45.9511315
+            ],
+            [
+              11.2619525,
+              45.9511119
+            ],
+            [
+              11.2614816,
+              45.9509542
+            ],
+            [
+              11.26133,
+              45.950946
+            ],
+            [
+              11.2612792,
+              45.9509267
+            ],
+            [
+              11.2612424,
+              45.9509116
+            ]
+          ],
+          "mappedName": "P1 - Triangolo"
+        },
+        {
+          "name": "Hotel Cimone",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/255050638",
+          "group": "geo11_be",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-20-3",
+          "point": [
+            11.2639564,
+            45.9500723
+          ],
+          "view": "71bd76963ce9afc52ec83235debef6cc1c392d1a016e2f86adddff7e70dcb3c2",
+          "observation": "The mapped hotel at Bertoldi faces the gravel parking area. The roof is visible beside the main road.",
+          "outline": [
+            [
+              11.2639284,
+              45.9502582
+            ],
+            [
+              11.2641666,
+              45.9499513
+            ],
+            [
+              11.2640652,
+              45.9499099
+            ],
+            [
+              11.2640078,
+              45.9498864
+            ],
+            [
+              11.263895,
+              45.9500115
+            ],
+            [
+              11.2637486,
+              45.9501738
+            ],
+            [
+              11.2639284,
+              45.9502582
+            ]
+          ],
+          "mappedName": "Hotel Cimone"
+        },
+        {
+          "name": "Olimpia Sport ski rental",
+          "sector": "Lavarone · Bertoldi",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/367891657",
+          "group": "geo11_be",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-pair-20-4",
+          "point": [
+            11.2632606,
+            45.9501657
+          ],
+          "view": "e190bb2e8ba5c766cfebcc762c1cf434ad49155717c3737b21fd9950a7c11b01",
+          "observation": "The directory and mapped shop agree on Bertoldi 69. This marks the shop on the street frontage.",
+          "mappedName": "Olimpia Sport"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Bertoldi winter parking details",
+          "nextCheck": "Confirm the P1 split, seasonal restrictions and whether P4 has any day spaces outside camper parking.",
+          "sources": [
+            "large-pair-20-2",
+            "large-pair-20-1"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-20-1": {
+          "url": "https://www.alpecimbra.it/it/homepage/bertoldi/1353-29672.html",
+          "label": "Visitor guide",
+          "sha256": "b026e60eb82fe3a9a61e53c78721f97984ab84a6914482a9490518269e31cf9c"
+        },
+        "large-pair-20-2": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/il-drago-in-legno-pi%C3%B9-grande-d-europa/782-16961.html",
+          "label": "Visitor guide",
+          "sha256": "5a2aaf83f12e63a699f14c9526640d6e71d4849bb13a29268d13007f29c70852"
+        },
+        "large-pair-20-3": {
+          "url": "https://www.alpecimbra.it/pl/homepage/hotel-cimone/175-1820.html",
+          "label": "Visitor guide",
+          "sha256": "d5d089012984cacdcc6f3ba3d680ca7e464d8f397e2e1752f237495665a30e75"
+        },
+        "large-pair-20-4": {
+          "url": "https://www.alpecimbra.it/en/discover-alpe-cimbra/locations/ski-rental-olimpia-sport/137-1350.html",
+          "label": "Visitor guide",
+          "sha256": "4ee997ff6e89cbddde0df826dd66956c10160bbc6fd91993e03237878b565da1"
+        }
+      },
+      "extracts": {
+        "geo11_be": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C45.9502%2C11.26607%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Bamenity%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Bshop%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Btourism%5D%3Bnwr%28around%3A320%2C45.9502%2C11.26607%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "ee7506aa689abe1ab01ea32fd92fc25add97c6646011048553985a16d5bd48cc"
+        },
+        "geo11_gate20": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.2589596,45.9457962,11.270342,45.9537102",
+          "sha256": "4f5df5d51bf2490f7c27c1d89870772a1738c17b8fe36da0e6a21de058062e5a"
+        }
+      },
+      "parkingReview": "The public car parks at Cimone, Tennis and Triangolo have four distinct surface sections. Camper Moar is separate.",
+      "hosts": [
+        {
+          "osm": "node/1118530193",
+          "name": "Bertoldi–Tablat chairlift"
+        },
+        {
+          "osm": "node/9427725972",
+          "name": "Test-One Sport"
+        }
+      ]
+    },
+    {
+      "area": "deer-valley-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "East Village Gondola",
+        "osm": "node/7876076097",
+        "sector": "East Village"
+      },
+      "additions": [
+        {
+          "name": "Hoodoo Express lower station",
+          "sector": "East Village",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/7876076091",
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-21-1",
+          "point": [
+            -111.4430589,
+            40.6198875
+          ],
+          "view": "0d62d4044e4159adc3fad868d8c01f93140e760a0db79c58c54be344a8597da5",
+          "observation": "The lift terminal is visible near the learning terrain north of the other two terminals.",
+          "mappedName": "Hoodoo Express"
+        },
+        {
+          "name": "Grand Hyatt Deer Valley",
+          "sector": "East Village",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/1317321433",
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-21-2",
+          "point": [
+            -111.4415155,
+            40.6207233
+          ],
+          "view": "13792748f188a2fdef4e432e9ed3495cacca6e446157fcfd684b1bdea288e924",
+          "observation": "The hotel footprint follows the completed roof beside the roundabout. The two dining venues share the hotel pin.",
+          "outline": [
+            [
+              -111.4423954,
+              40.6212481
+            ],
+            [
+              -111.4421221,
+              40.6213608
+            ],
+            [
+              -111.4419903,
+              40.6211768
+            ],
+            [
+              -111.4419886,
+              40.6211744
+            ],
+            [
+              -111.4419942,
+              40.6211721
+            ],
+            [
+              -111.4419786,
+              40.6211502
+            ],
+            [
+              -111.4419665,
+              40.6211552
+            ],
+            [
+              -111.4419362,
+              40.6211129
+            ],
+            [
+              -111.4419483,
+              40.6211079
+            ],
+            [
+              -111.4419286,
+              40.6210804
+            ],
+            [
+              -111.4418413,
+              40.6211163
+            ],
+            [
+              -111.441845,
+              40.6211215
+            ],
+            [
+              -111.4417043,
+              40.6211796
+            ],
+            [
+              -111.4417005,
+              40.6211743
+            ],
+            [
+              -111.4416633,
+              40.6211896
+            ],
+            [
+              -111.4416671,
+              40.6211949
+            ],
+            [
+              -111.4415929,
+              40.6212254
+            ],
+            [
+              -111.4415757,
+              40.6212013
+            ],
+            [
+              -111.4415559,
+              40.6212095
+            ],
+            [
+              -111.4415731,
+              40.6212335
+            ],
+            [
+              -111.4415067,
+              40.6212609
+            ],
+            [
+              -111.4414982,
+              40.6212491
+            ],
+            [
+              -111.4414588,
+              40.6212653
+            ],
+            [
+              -111.4413188,
+              40.6210697
+            ],
+            [
+              -111.4413432,
+              40.6210597
+            ],
+            [
+              -111.4413303,
+              40.6210417
+            ],
+            [
+              -111.4413356,
+              40.6210395
+            ],
+            [
+              -111.4413293,
+              40.6210306
+            ],
+            [
+              -111.4413168,
+              40.6210358
+            ],
+            [
+              -111.4413089,
+              40.6210247
+            ],
+            [
+              -111.4412823,
+              40.6210357
+            ],
+            [
+              -111.4411786,
+              40.6208909
+            ],
+            [
+              -111.4412053,
+              40.6208799
+            ],
+            [
+              -111.4411939,
+              40.6208639
+            ],
+            [
+              -111.4411673,
+              40.6208749
+            ],
+            [
+              -111.4409998,
+              40.6206407
+            ],
+            [
+              -111.4410199,
+              40.6206324
+            ],
+            [
+              -111.4410038,
+              40.6206099
+            ],
+            [
+              -111.4410767,
+              40.6205799
+            ],
+            [
+              -111.4409376,
+              40.6203854
+            ],
+            [
+              -111.4409702,
+              40.620372
+            ],
+            [
+              -111.4409516,
+              40.620346
+            ],
+            [
+              -111.4409781,
+              40.6203351
+            ],
+            [
+              -111.4409856,
+              40.6203457
+            ],
+            [
+              -111.4410228,
+              40.6203303
+            ],
+            [
+              -111.441033,
+              40.6203446
+            ],
+            [
+              -111.4410468,
+              40.6203389
+            ],
+            [
+              -111.4410366,
+              40.6203246
+            ],
+            [
+              -111.4411028,
+              40.6202974
+            ],
+            [
+              -111.4410983,
+              40.6202911
+            ],
+            [
+              -111.4411128,
+              40.6202851
+            ],
+            [
+              -111.4411173,
+              40.6202914
+            ],
+            [
+              -111.4411811,
+              40.6202651
+            ],
+            [
+              -111.4411766,
+              40.6202588
+            ],
+            [
+              -111.4411911,
+              40.6202528
+            ],
+            [
+              -111.4411956,
+              40.6202592
+            ],
+            [
+              -111.441258,
+              40.6202335
+            ],
+            [
+              -111.4413084,
+              40.6202127
+            ],
+            [
+              -111.4412938,
+              40.6201924
+            ],
+            [
+              -111.4414337,
+              40.6201347
+            ],
+            [
+              -111.4414966,
+              40.6201088
+            ],
+            [
+              -111.4414885,
+              40.6200974
+            ],
+            [
+              -111.4415166,
+              40.6200858
+            ],
+            [
+              -111.4415294,
+              40.6201037
+            ],
+            [
+              -111.4415524,
+              40.6200942
+            ],
+            [
+              -111.4416117,
+              40.620177
+            ],
+            [
+              -111.4416185,
+              40.6201741
+            ],
+            [
+              -111.4416769,
+              40.6202557
+            ],
+            [
+              -111.4416844,
+              40.6202526
+            ],
+            [
+              -111.4417102,
+              40.6202885
+            ],
+            [
+              -111.4417025,
+              40.6202917
+            ],
+            [
+              -111.4417178,
+              40.620313
+            ],
+            [
+              -111.4417327,
+              40.6203069
+            ],
+            [
+              -111.4417489,
+              40.6203295
+            ],
+            [
+              -111.4417567,
+              40.6203263
+            ],
+            [
+              -111.4418116,
+              40.6204031
+            ],
+            [
+              -111.4418037,
+              40.6204064
+            ],
+            [
+              -111.441832,
+              40.6204459
+            ],
+            [
+              -111.4418398,
+              40.6204427
+            ],
+            [
+              -111.441861,
+              40.6204723
+            ],
+            [
+              -111.4418532,
+              40.6204755
+            ],
+            [
+              -111.4418802,
+              40.6205134
+            ],
+            [
+              -111.4418353,
+              40.6205319
+            ],
+            [
+              -111.4418548,
+              40.6205592
+            ],
+            [
+              -111.4418708,
+              40.6205526
+            ],
+            [
+              -111.4419289,
+              40.6206338
+            ],
+            [
+              -111.4419219,
+              40.6206367
+            ],
+            [
+              -111.4419746,
+              40.6207104
+            ],
+            [
+              -111.4419655,
+              40.6207141
+            ],
+            [
+              -111.4420118,
+              40.6207789
+            ],
+            [
+              -111.4420793,
+              40.620751
+            ],
+            [
+              -111.4420912,
+              40.6207676
+            ],
+            [
+              -111.4420764,
+              40.6207737
+            ],
+            [
+              -111.442093,
+              40.6207969
+            ],
+            [
+              -111.4420852,
+              40.6208002
+            ],
+            [
+              -111.4420905,
+              40.6208076
+            ],
+            [
+              -111.4421029,
+              40.6208025
+            ],
+            [
+              -111.4421236,
+              40.6208313
+            ],
+            [
+              -111.4421111,
+              40.6208365
+            ],
+            [
+              -111.4421365,
+              40.620872
+            ],
+            [
+              -111.442149,
+              40.6208669
+            ],
+            [
+              -111.4422025,
+              40.6209417
+            ],
+            [
+              -111.4421949,
+              40.6209449
+            ],
+            [
+              -111.4422079,
+              40.6209631
+            ],
+            [
+              -111.4421938,
+              40.6209689
+            ],
+            [
+              -111.4422191,
+              40.6210043
+            ],
+            [
+              -111.4422269,
+              40.621001
+            ],
+            [
+              -111.4422529,
+              40.6210373
+            ],
+            [
+              -111.4422464,
+              40.6210399
+            ],
+            [
+              -111.4423954,
+              40.6212481
+            ]
+          ],
+          "mappedName": "Grand Hyatt Deer Valley",
+          "tenants": [
+            {
+              "name": "Remington Hall",
+              "kind": "Dining",
+              "source": "large-pair-21-2"
+            },
+            {
+              "name": "The Lounge at Remington Hall",
+              "kind": "Dining",
+              "source": "large-pair-21-3"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "East Village day parking, shuttle, restaurant, rental and ski storage",
+          "nextCheck": "Get an as-built winter plan of the day lots and service pavilions. The changing road network cuts across the old parking outline.",
+          "sources": [
+            "large-pair-21-4",
+            "large-pair-21-5",
+            "large-pair-21-6",
+            "large-pair-21-7"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-21-1": {
+          "url": "https://www.deervalley.com/media-room/022825-hoodoo-express-grand-opening",
+          "label": "Visitor guide",
+          "sha256": "245f316340b6a09e444a0556a119bd5ad63f6056d34325037f9bc3e0d28f37b6"
+        },
+        "large-pair-21-2": {
+          "url": "https://www.remingtonhalldv.com/location/remington-hall/",
+          "label": "Visitor guide",
+          "sha256": "c5445abcb07ff2d954fb6c531c7a8a4e1d564833226d837acbef3f9104ef59b6"
+        },
+        "large-pair-21-3": {
+          "url": "https://www.remingtonhalldv.com/about/",
+          "label": "Visitor guide",
+          "sha256": "b032799a2dd17039e46e23cd7262f1c760c2bb2fcf64710eb082855b0b1c49d8"
+        },
+        "large-pair-21-4": {
+          "url": "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks",
+          "label": "Visitor guide",
+          "sha256": "b6de1454981865e6458abcd4d5843af22c5b3d97bcbba2b7f0db64db538558a0"
+        },
+        "large-pair-21-5": {
+          "url": "https://www.deervalley.com/explore-the-mountain/guest-services",
+          "label": "Visitor guide",
+          "sha256": "a32c0a8bbacacfde9d1ee3975df376b7f92e62688833021e964dc9115247eaa0"
+        },
+        "large-pair-21-6": {
+          "url": "https://www.deervalley.com/explore-the-mountain/hours-of-operation",
+          "label": "Visitor guide",
+          "sha256": "059f707029159fb6e71051619c19ededf7ae2f078d74aef551b9366b02f92c17"
+        },
+        "large-pair-21-7": {
+          "url": "https://expandedexcellence.deervalley.com/deer-valley-east-village/",
+          "label": "Visitor guide",
+          "sha256": "df35297c4768d86df2ca87823af43ee812a9572a14e04ddff2cd92596e74ad58"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The resort lists day parking and shuttles. The old lot crosses newer construction and the access road in imagery.",
+      "hosts": [
+        {
+          "osm": "node/7876076097",
+          "name": "East Village Gondola"
+        },
+        {
+          "osm": "node/7876048182",
+          "name": "Keetley Express"
+        }
+      ]
+    },
+    {
+      "area": "palisades-tahoe",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Everline Resort & Spa",
+        "osm": "way/385887763",
+        "sector": "Everline",
+        "tenants": [
+          {
+            "name": "Sandy’s Pub",
+            "kind": "Dining",
+            "source": "large-pair-22-1"
+          },
+          {
+            "name": "Six Peaks Grille",
+            "kind": "Dining",
+            "source": "large-pair-22-2"
+          },
+          {
+            "name": "Cascades Restaurant",
+            "kind": "Dining",
+            "source": "large-pair-22-3"
+          },
+          {
+            "name": "Bearshine Cafe",
+            "kind": "Dining",
+            "source": "large-pair-22-4"
+          },
+          {
+            "name": "Iron Road Pizza",
+            "kind": "Dining",
+            "source": "large-pair-22-5"
+          },
+          {
+            "name": "Everline ski and snowboard rentals",
+            "kind": "Services",
+            "source": "large-pair-22-6"
+          },
+          {
+            "name": "Everline seasonal ski lockers",
+            "kind": "Services",
+            "source": "large-pair-22-7"
+          },
+          {
+            "name": "Everline Ski Check",
+            "kind": "Services",
+            "source": "large-pair-22-7"
+          },
+          {
+            "name": "The Spa at Everline",
+            "kind": "Services",
+            "source": "large-pair-22-8"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Resort Chair base",
+          "sector": "Everline",
+          "kind": "Access",
+          "precision": "building",
+          "osm": "way/187265272",
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-22-7",
+          "point": [
+            -120.2188999,
+            39.1979129
+          ],
+          "view": "821a9fdb49dcf9685210ff56b48c39abbb2c39396e7501c16f0c7895a0649c6c",
+          "observation": "The lower chair terminal is visible at the edge of the open run southwest of the resort.",
+          "outline": [
+            [
+              -120.2189207,
+              39.1979735
+            ],
+            [
+              -120.2188202,
+              39.1979233
+            ],
+            [
+              -120.2188794,
+              39.1978522
+            ],
+            [
+              -120.2189798,
+              39.1979023
+            ],
+            [
+              -120.2189207,
+              39.1979735
+            ]
+          ],
+          "mappedName": "Resort Chair base"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Everline parking and ski bar",
+          "nextCheck": "Obtain a guest arrival plan differentiating day self-parking and valet, and the seasonal Ski Bar location.",
+          "sources": [
+            "large-pair-22-9",
+            "large-pair-22-7"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-22-1": {
+          "url": "https://www.everlineresort.com/eat-drink/sandys-pub/",
+          "label": "Visitor guide",
+          "sha256": "9335c81c37814f9695eb3824e3499978eb48b7ae66e09e317890e13675064a7a"
+        },
+        "large-pair-22-2": {
+          "url": "https://www.everlineresort.com/eat-drink/six-peaks-grille/",
+          "label": "Visitor guide",
+          "sha256": "49c2cfd236ca0940d7e43542155f54abd6bc6eaa57d30a012d3f78dc1c620caa"
+        },
+        "large-pair-22-3": {
+          "url": "https://www.everlineresort.com/eat-drink/cascades/",
+          "label": "Visitor guide",
+          "sha256": "84ce2d316f486e5df3dcd7a243c754721e81f4dae68fe16b6761f795049b51cc"
+        },
+        "large-pair-22-4": {
+          "url": "https://www.everlineresort.com/eat-drink/bearshine-cafe/",
+          "label": "Visitor guide",
+          "sha256": "a701c3fd91e4f9b6131338b0687923bd091d854eb3c527dfa031cebeb0bd2d47"
+        },
+        "large-pair-22-5": {
+          "url": "https://www.everlineresort.com/eat-drink/left-of-the-lift-pizza/",
+          "label": "Visitor guide",
+          "sha256": "8d08635d277962876f7dac024e504082d0986eb61a918b0f369cc274beb04cdc"
+        },
+        "large-pair-22-6": {
+          "url": "https://www.everlineresort.com/resort-activities/experiences/ski-snowboard-rentals/",
+          "label": "Visitor guide",
+          "sha256": "d460213cf1c15f45bd216db5faf3281244699d6b66ce78fbe53d15eb96bb5473"
+        },
+        "large-pair-22-7": {
+          "url": "https://www.everlineresort.com/resort-activities/skiing-snowboarding/",
+          "label": "Visitor guide",
+          "sha256": "affc95f6b573c651f506417b8176dbaeb9f8a424e3b2983b75c78aa95d58e4d2"
+        },
+        "large-pair-22-8": {
+          "url": "https://www.everlineresort.com/spa/",
+          "label": "Visitor guide",
+          "sha256": "a76cd25fb354f19d237e63b9a434d1786f32cc45a800c37f5eb69cb39bc5958a"
+        },
+        "large-pair-22-9": {
+          "url": "https://www.everlineresort.com/resort/know-before-you-go/",
+          "label": "Visitor guide",
+          "sha256": "035d3a87b5738f6ad0deb57a06e5fd4a4ec2dd72a67304ee0daefb2cfb8ca099"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The resort accepts day self-parking and valet visitors. Trees obscure the split between parking, valet circulation and guest-only stalls.",
+      "hosts": [
+        {
+          "osm": "way/385887763",
+          "name": "Everline Resort & Spa"
+        }
+      ]
+    },
+    {
+      "area": "kronplatz",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Olang I",
+        "osm": "node/283553882",
+        "sector": "Olang"
+      },
+      "additions": [
+        {
+          "name": "Olang ski pass office",
+          "sector": "Olang",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/2755902972",
+          "group": "geo15_gate23",
+          "osmTimestamp": "2014-03-31T11:31:59Z",
+          "source": "large-pair-23-1",
+          "point": [
+            12.0107669,
+            46.7468184
+          ],
+          "view": "5839605c062faa7f5bd619369a30d5aec95f7f41ad68bf91f05f3c9e4b3c2328",
+          "observation": "The Gassl 23 address point is on the north side of the station building beside the existing lot. This locates the premises only."
+        },
+        {
+          "name": "Rent and Go Kurt Ladstätter",
+          "sector": "Olang",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/2755902934",
+          "group": "geo15_gate23",
+          "osmTimestamp": "2014-03-31T11:31:54Z",
+          "source": "large-pair-23-2",
+          "point": [
+            12.0109674,
+            46.747223
+          ],
+          "view": "a566f198b904d92ade1c4b775cd797836ca058b60dcbccd572ad305af7e27f58",
+          "observation": "The published rental and Gassl 21 address point identify the row opposite the gondola. The depot shares the rental address.",
+          "tenants": [
+            {
+              "name": "Kurt Ladstätter ski depot",
+              "kind": "Services",
+              "source": "large-pair-23-2"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/2755902934",
+          "source": "large-pair-23-2",
+          "point": [
+            12.01096,
+            46.747082
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Gassl restaurant and southern lot",
+          "nextCheck": "Resolve the restaurant building against the directory point near the northeast end of the parking area. Confirm public access on the southern lot.",
+          "sources": [
+            "large-pair-23-3",
+            "large-pair-23-4",
+            "large-pair-23-5",
+            "large-pair-23-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-23-1": {
+          "url": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+          "label": "Visitor guide",
+          "sha256": "bbdea1407de68d0fd99db1b9a38c2ef46dad5dc1a375f05a341d41a49a248f0b"
+        },
+        "large-pair-23-2": {
+          "url": "https://www.rentandgo.it/en/rental/kronplatz-plan-de-corones-olang-valdaora/rent-and-go-kurt-ladstaetter",
+          "label": "Visitor guide",
+          "sha256": "618c1b5375a02dc6735db5903e6d497e722fe346b9f2cc1d3e08ea0e775f24cb"
+        },
+        "large-pair-23-3": {
+          "url": "https://www.olang.com/en/info/aprs-ski-bar-pizzeria-restaurant-gassl_4315",
+          "label": "Visitor guide",
+          "sha256": "1d9118b537f3eb808af41593a19d3e624f7a5df3f410133eeba89fc982e60e0d"
+        },
+        "large-pair-23-4": {
+          "url": "https://www.olang.com/en/info/public-parking-cable-car-gassl_184826",
+          "label": "Visitor guide",
+          "sha256": "5f3c7be49a3e900ae1f6aef0bb6e31d3fcce5a46993310301830bcc21fd97925"
+        },
+        "large-pair-23-5": {
+          "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+          "label": "Visitor guide",
+          "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+        },
+        "large-pair-23-6": {
+          "url": "https://www.olang.com/de/infos/skiverleih-rent-and-go_3045",
+          "label": "Visitor guide",
+          "sha256": "e866af1d5edb71260371cdc33fd1b7533d851556ee91811b8fc4be88e99ef941"
+        }
+      },
+      "extracts": {
+        "geo15_gate23": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=12.0048711,46.7427359,12.0164207,46.7506499",
+          "sha256": "8db47b9de4d2402e390e89fba29e39c4eb0f351ab224c50c0951182e881f8ab0"
+        }
+      },
+      "parkingReview": "The public directory point is in the existing Olang gondola lot. The southern surface is separate and has no confirmed visitor designation.",
+      "hosts": [
+        {
+          "osm": "node/283553882",
+          "name": "Olang I"
+        },
+        {
+          "osm": "way/311153894",
+          "name": "Olang gondola parking"
+        }
+      ]
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Zao Chuo Ropeway Onsen Station",
+        "osm": "way/310732763",
+        "sector": "Nakamori"
+      },
+      "additions": [
+        {
+          "name": "Rest House 101",
+          "sector": "Nakamori",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/854837180",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-24-1",
+          "point": [
+            140.3959425,
+            38.1645668
+          ],
+          "view": "5d758e3c56156ce77773cae8ebfca5971a4c3a6823e79afd44aaf0a2e48bdc5c",
+          "observation": "The mapped building is on the slope side of the lower station. The operator describes direct access to the ropeway, slopes and parking.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3958196,
+              38.1644945
+            ],
+            [
+              140.3959674,
+              38.1646859
+            ],
+            [
+              140.3960654,
+              38.1646391
+            ],
+            [
+              140.3959176,
+              38.1644477
+            ],
+            [
+              140.3958196,
+              38.1644945
+            ]
+          ],
+          "mappedName": "レストハウス101"
+        },
+        {
+          "name": "Shiba Mama",
+          "sector": "Nakamori",
+          "kind": "Dining",
+          "precision": "building",
+          "osm": "way/854837183",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-24-2",
+          "point": [
+            140.3955734,
+            38.1643535
+          ],
+          "view": "5d758e3c56156ce77773cae8ebfca5971a4c3a6823e79afd44aaf0a2e48bdc5c",
+          "observation": "The mapped restaurant roof is along the street south of the station, beside Rest House 101.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3955053,
+              38.164297
+            ],
+            [
+              140.3954856,
+              38.1643913
+            ],
+            [
+              140.3956302,
+              38.1644099
+            ],
+            [
+              140.3956323,
+              38.1643998
+            ],
+            [
+              140.3956607,
+              38.1644035
+            ],
+            [
+              140.3956694,
+              38.1643617
+            ],
+            [
+              140.395652,
+              38.1643594
+            ],
+            [
+              140.3956609,
+              38.1643171
+            ],
+            [
+              140.3955053,
+              38.164297
+            ]
+          ],
+          "mappedName": "しばママのお店"
+        },
+        {
+          "name": "Murasaki Sports Zao Onsen",
+          "sector": "Nakamori",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/13445030510",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-24-3",
+          "point": [
+            140.3950792,
+            38.1650093
+          ],
+          "view": "5bb66f5f7fe7aed7b434fef744a220ed067315c3d6de0a48d7233e57fd33adbc",
+          "observation": "The shop point sits along the west frontage of the street opposite the station. The rental counter shares the shop position.",
+          "imagery": "GSI Japan",
+          "mappedName": "ムラサキスポーツ 山形蔵王温泉店",
+          "tenants": [
+            {
+              "name": "Murasaki premium snowboard rental",
+              "kind": "Services",
+              "source": "large-pair-24-3"
+            }
+          ]
+        },
+        {
+          "name": "Zao Center Plaza",
+          "sector": "Nakamori",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/854848607",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-24-4",
+          "point": [
+            140.3958959,
+            38.1656487
+          ],
+          "view": "5bb66f5f7fe7aed7b434fef744a220ed067315c3d6de0a48d7233e57fd33adbc",
+          "observation": "The mapped hotel roof is north of the ropeway. The hot spring, restaurant and shop share this building.",
+          "imagery": "GSI Japan",
+          "outline": [
+            [
+              140.3955867,
+              38.1657427
+            ],
+            [
+              140.395606,
+              38.1658465
+            ],
+            [
+              140.395973,
+              38.1658045
+            ],
+            [
+              140.395962,
+              38.1657455
+            ],
+            [
+              140.3960321,
+              38.1657374
+            ],
+            [
+              140.3959807,
+              38.1654608
+            ],
+            [
+              140.395947,
+              38.1654646
+            ],
+            [
+              140.3959445,
+              38.1654508
+            ],
+            [
+              140.3957437,
+              38.1654738
+            ],
+            [
+              140.3957892,
+              38.1657195
+            ],
+            [
+              140.3955867,
+              38.1657427
+            ]
+          ],
+          "mappedName": "ZAOセンタープラザ",
+          "tenants": [
+            {
+              "name": "Zao Center Plaza hot spring",
+              "kind": "Services",
+              "source": "large-pair-24-4"
+            },
+            {
+              "name": "Zao Center Plaza local products shop",
+              "kind": "Services",
+              "source": "large-pair-24-4"
+            },
+            {
+              "name": "Zao Center Plaza restaurant",
+              "kind": "Dining",
+              "source": "large-pair-24-4"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Nakamori winter parking",
+          "nextCheck": "Identify the current winter boundary for ropeway users and separate it from permits and Center Plaza guest parking.",
+          "sources": [
+            "large-pair-24-5",
+            "large-pair-24-6",
+            "large-pair-24-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-24-1": {
+          "url": "https://zaochuoropeway.co.jp/jp/winter/rest.php",
+          "label": "Visitor guide",
+          "sha256": "d7fa4379a2661f0f2a17d9190f112899462ab4aadf60898d79945003ea4d8d8e"
+        },
+        "large-pair-24-2": {
+          "url": "https://zaomountainresort.com/author/shibamama/",
+          "label": "Visitor guide",
+          "sha256": "a678615f59293d5e6591235e5ff9037504319acd1d81f11d444a1c74fdd24269"
+        },
+        "large-pair-24-3": {
+          "url": "https://www.murasaki.co.jp/news/2038/",
+          "label": "Visitor guide",
+          "sha256": "e7be6d8dc7706f587956b2e6961ac815d9e8bbd09933b410549c9b3830e4f54c"
+        },
+        "large-pair-24-4": {
+          "url": "https://feel-the-zao.jp/stay/stay-675/",
+          "label": "Visitor guide",
+          "sha256": "0b60b91b8ae1f8886ecd19fd367bdda6d47049e6201e26f28d35cfd2e2efb582"
+        },
+        "large-pair-24-5": {
+          "url": "https://zaochuoropeway.co.jp/jp/summer/access.php",
+          "label": "Visitor guide",
+          "sha256": "9f650e9448bd78c6df31fc46f08d7db3a8c80ad62d29ad9cf52c5c2ac67bcda8"
+        },
+        "large-pair-24-6": {
+          "url": "https://zaomountainresort.com/parking/",
+          "label": "Visitor guide",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "The station and Center Plaza advertise parking. The closest polygons include permit and customer spaces, and the plaza boundary is unclear.",
+      "hosts": [
+        {
+          "osm": "way/310732763",
+          "name": "Zao Chuo Ropeway Onsen Station"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "lodges0": "https://www.snowriver.com/contact-us",
+    "operator-cc27caab976d": "https://www.snowriver.com/mountain-info/hours-of-operation",
+    "operator-dff01182df63": "https://www.snowriver.com/mountain-info/first-timers-guide",
+    "parking0": "https://www.snowriver.com/mountain-info/first-timers-guide"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "operator-cc27caab976d": "Visitor information",
+    "operator-dff01182df63": "Visitor information",
+    "parking0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Black River Chalet",
+      "kind": "Lodges",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04ca68d7-7994-4c03-9082-c024610d8b3d#18/46.5046216/-89.9979576",
+      "point": [
+        -89.9979576,
+        46.5046216
+      ],
+      "precision": "site",
+      "sheet": "lodges0",
+      "food": [
+        "Gabbro Grille",
+        "Black River Basin Grab & Go"
+      ],
+      "tenantSheets": {
+        "Gabbro Grille": "operator-cc27caab976d",
+        "Black River Basin Grab & Go": "operator-cc27caab976d",
+        "Ticket counter": "operator-dff01182df63",
+        "Rentals": "operator-dff01182df63"
+      },
+      "services": [
+        "Ticket counter",
+        "Rentals"
+      ]
+    },
+    {
+      "name": "Black River Chalet day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "precision": "site",
+      "point": [
+        -89.9971615,
+        46.5047743
+      ],
+      "sheet": "parking0",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet.",
+        "source": "https://www.snowriver.com/mountain-info/trail-map-mountain-stats"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "USDA NAIP",
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0008941,46.5026004,-89.9950211,46.5066428/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+    "captured": "2024-09-04"
+  }
+}

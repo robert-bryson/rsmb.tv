@@ -1,0 +1,196 @@
+batch,area,sector,kind,name,added,host,precision,osm,source
+1,portes-du-soleil,Morzine · Super Morzine,Access,Super Morzine gondola,0,,building,way/225313589,https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/
+1,portes-du-soleil,Morzine · Super Morzine,Services,Super Morzine ticket office,1,Super Morzine gondola,building,way/225313589,https://www.avoriaz.com/fiche/caisse-vente-de-forfaits-morzine---centre-village---gare-inferieure-de-la-telecabine-de-super-morzine/
+1,portes-du-soleil,Morzine · Super Morzine,Services,Super Morzine ticket machine,1,Super Morzine gondola,building,way/225313589,https://www.avoriaz.com/fiche/caisse-automatique-vente-de-forfaits-gare-inferieure-de-la-telecabine-de-super-morzine/
+1,portes-du-soleil,Morzine · Super Morzine,Services,Intersport Super Morzine,1,,point,node/7631858553,https://www.morzine-avoriaz.com/commerce-service/intersport-morzine-super-morzine/
+1,portes-du-soleil,Morzine · Super Morzine,Dining,La Flamme,1,,point,node/672801727,https://www.morzine-avoriaz.com/restaurant/la-flamme/
+1,portes-du-soleil,Champéry · Village,Access,Champéry–Croix de Culet cable car,0,,building,way/256405742,https://www.regiondentsdumidi.ch/files/PDS_PLAN-HIVER-2026-27_RDDM.pdf
+1,portes-du-soleil,Champéry · Village,Services,Champéry cable car ticket office,1,Champéry–Croix de Culet cable car,building,way/256405742,https://www.regiondentsdumidi.ch/fr/7057592-caisses-du-telepherique-66777/
+1,portes-du-soleil,Champéry · Village,Parking,Champéry cable car parking,1,,lot,way/246108104,https://www.regiondentsdumidi.ch/fr/551655-parking-champery-telepherique-5642/
+1,portes-du-soleil,Champéry · Village,Lodging,Le Petit Baroudeur Backpacker,1,,building,way/275620521,https://www.regiondentsdumidi.ch/fr/597105-le-petit-baroudeur-backpacker-7390/
+1,portes-du-soleil,Champéry · Village,Dining,Café Restaurant Le Gueullhi,1,Le Petit Baroudeur Backpacker,building,way/275620521,https://www.regiondentsdumidi.ch/fr/396366-cafe-restaurant-le-gueullhi-759/
+1,portes-du-soleil,Champéry · Village,Services,Borgeat Sports ski rental,1,Le Petit Baroudeur Backpacker,building,way/275620521,https://www.regiondentsdumidi.ch/fr/546013-borgeat-sports-location-5447/
+1,portes-du-soleil,Champéry · Village,Access,Champéry railway station,1,,point,node/339478753,https://www.regiondentsdumidi.ch/fr/6880488-arret-de-train-champery-63832/
+1,skiwelt,Hopfgarten,Access,Salvenbahn I valley station,0,,building,way/221480890,https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html
+1,skiwelt,Hopfgarten,Services,Salvenbahn ticket office,1,Salvenbahn I valley station,building,way/221480890,https://kitzskiwelttour.skiwelt.at/en/hopfgarten/info/ticketoffice-hopfgarten.html
+1,skiwelt,Hopfgarten,Services,Salvenbahn ticket machines,1,Salvenbahn I valley station,building,way/221480890,https://kitzskiwelttour.skiwelt.at/en/hopfgarten/info/ticketoffice-hopfgarten.html
+1,skiwelt,Hopfgarten,Services,Intersport Oberhauser ski rental,1,Salvenbahn I valley station,building,way/221480890,https://www.skiwelt.at/en/hopfgarten/info/intersport-oberhauser-rental-at-the-valley-station-1.html
+1,skiwelt,Hopfgarten,Services,Intersport Oberhauser ski depot,1,Salvenbahn I valley station,building,way/221480890,https://www.skiwelt.at/en/hopfgarten/info/intersport-oberhauser-rental-at-the-valley-station-1.html
+1,skiwelt,Hopfgarten,Services,Kurz ski rental,1,Salvenbahn I valley station,building,way/221480890,https://www.skiwelt.at/en/ski-rental-kurz.html
+1,skiwelt,Hopfgarten,Lodging,Das Hohe Salve Sportresort,1,,building,way/137570499,https://www.skiwelt.at/de/unterkuenfte/details/hotel-das-hohe-salve-sportresort.html
+1,skiwelt,Hopfgarten,Dining,Rundell Café Bar,1,,point,node/3126231729,https://www.skiwelt.at/en/hopfgarten/info/after-sports-cafe-bar-rundell.html
+1,skiwelt,Itter,Access,Salvistabahn valley station,0,,point,node/3946944930,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Itter,Dining,Salvista Stadl,1,,building,way/222867745,https://www.skiwelt.at/en/info/salvistastadl-itter/
+1,skiwelt,Itter,Services,Sport Fuchs Itter ski rental,1,Salvista Stadl,building,way/222867745,https://www.skiwelt.at/en/itter/info/ski-rent-itter-sport-fuchs.html
+1,skiwelt,Itter,Services,Sport Fuchs Itter ski depot,1,Salvista Stadl,building,way/222867745,https://www.skiwelt.at/en/itter/info/ski-rent-itter-sport-fuchs.html
+1,skiwelt,Itter,Parking,Salvistabahn station parking,1,,lot,way/303116740,https://www.skiwelt.at/en/itter/info/parking-place-at-the-gondelstation-salvistabahn-itter.html
+1,grandvalira,Soldeu,Access,Soldeu gondola,0,,point,node/53278175,https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf
+1,grandvalira,Soldeu,Lodging,Sport Hotel Village,1,,building,way/398297654,https://www.hotelvillage.sporthotels.ad/
+1,grandvalira,Soldeu,Dining,Sport Hotel Village buffet,1,Sport Hotel Village,building,way/398297654,https://www.hotelvillage.sporthotels.ad/hotel-andorra/gastronomia.html
+1,grandvalira,Soldeu,Dining,Sport Hotel Village café bar,1,Sport Hotel Village,building,way/398297654,https://www.hotelvillage.sporthotels.ad/hotel-andorra/gastronomia.html
+1,grandvalira,Soldeu,Dining,Sol i Neu Club Hermitage,1,,building,way/761782609,https://www.hotelhermitage.sporthotels.ad/gastronomia-andorra/los-restaurantes/restaurante-sol-i-neu.html
+1,grandvalira,Pas de la Casa,Access,Pas de la Casa chairlift,0,,point,node/664651846,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,grandvalira,Pas de la Casa,Lodging,Hotel Kandahar,1,,building,way/781535618,https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra
+1,grandvalira,Pas de la Casa,Dining,Hotel Kandahar restaurant,1,Hotel Kandahar,building,way/781535618,https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra/services
+1,grandvalira,Pas de la Casa,Services,Kandahar guest ski storage,1,Hotel Kandahar,building,way/781535618,https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra/services
+1,grandvalira,Pas de la Casa,Services,Kandahar spa,1,Hotel Kandahar,building,way/781535618,https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra/services
+1,grandvalira,Pas de la Casa,Services,Farmàcia de les Pistes,1,,point,node/690708653,https://www.govern.ad/documents/d/guest/farmacies_guardia_desembre_2026#page=1
+1,mayrhofen,Hochschwendberg,Access,Möslbahn valley station,0,,building,way/769045963,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Hochschwendberg,Services,Sport Fankhauser ski rental,1,Möslbahn valley station,building,way/769045963,https://www.mayrhofen.at/de/service-providers/skicenter-moeslbahn-talstation
+1,mayrhofen,Hochschwendberg,Services,Möslbahn ski depot,1,Möslbahn valley station,building,way/769045963,https://www.mayrhofen.at/de/stories/skidepots-mayrhofen-zillertal
+1,mayrhofen,Hochschwendberg,Lodging,Hotel Bergkristall,1,,building,way/140152798,https://www.mayrhofen.at/de/service-providers/hotel-bergkristall-38816
+1,mayrhofen,Hochschwendberg,Dining,Bergkristall restaurant,1,Hotel Bergkristall,building,way/140152798,https://www.mayrhofen.at/de/service-providers/hotel-bergkristall
+1,alta-badia,Corvara · Col Alto,Access,Col Alto gondola,0,,building,way/183901431,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+1,alta-badia,Corvara · Col Alto,Lodging,Hotel La Perla,1,,building,way/120671698,https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/hotel-la-perla-salus-per-aquam
+1,alta-badia,Corvara · Col Alto,Dining,La Stüa de Michil,1,Hotel La Perla,building,way/120671698,https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-stuea-de-michil-simone-cantafio
+1,alta-badia,Corvara · Col Alto,Dining,Bistrot Music Club & Bar La Perla,1,Hotel La Perla,building,way/120671698,https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-music-club-bar-la-perla
+1,alta-badia,Corvara · Col Alto,Services,Salus per Aquam spa,1,Hotel La Perla,building,way/120671698,https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/hotel-la-perla-salus-per-aquam
+1,alta-badia,Corvara · Col Alto,Services,Sport Alfredo Col Alt,1,,site,way/235162258,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/sport-alfredo
+1,alta-badia,Colfosco,Access,Colfosco valley station,0,,building,way/42205332,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+1,alta-badia,Colfosco,Dining,Bistro La Scola,1,,point,node/5471423417,https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistro-la-scola
+1,alta-badia,Colfosco,Services,La Scola ski rental,1,Bistro La Scola,point,node/5471423417,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/scuola-sci-e-snowboard-colfosco
+1,alta-badia,Colfosco,Services,La Scola ski depot,1,Bistro La Scola,point,node/5471423417,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/scuola-sci-e-snowboard-colfosco
+1,alta-badia,Colfosco,Parking,Pera Ciaslat ski pass office parking,1,,lot,way/42158558,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-ufficio-skipass-colfosco-pera-ciaslat
+2,val-di-fassa-carezza,Pozza di Fassa,Access,Pozza–Buffaure gondola,0,,point,node/725415798,https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf
+2,val-di-fassa-carezza,Pozza di Fassa,Services,Buffaure gondola ticket office,1,Pozza–Buffaure gondola,point,node/725415798,https://www.fassa.com/en/services/skipass-office-pozza-di-fassa
+2,val-di-fassa-carezza,Pozza di Fassa,Parking,Buffaure gondola parking,1,,lot,way/58532254,https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac
+2,val-di-fassa-carezza,Pozza di Fassa,Lodging,Hotel Garnì San Nicolò,1,,building,way/58532502,https://www.hotelsannicolo.it/
+2,val-di-fassa-carezza,Pozza di Fassa,Dining,Ta Mongo,1,,point,node/738926326,https://www.fassa.com/it/servizi/ta-mongo
+2,val-di-fassa-carezza,Nova Levante,Access,Nova Levante gondola,0,,site,way/394926964,https://carezza.it/en/lift-systems/lift-systems/tickets-prices
+2,val-di-fassa-carezza,Nova Levante,Services,Nova Levante ski pass office,1,Nova Levante gondola,site,way/394926964,https://carezza.it/it/impianti-di-risalita/sciare-a-carezza/biglietti-prezzi
+2,val-di-fassa-carezza,Nova Levante,Services,Laurin I valley ski depot,1,Nova Levante gondola,site,way/394926964,https://eggental.com/it/info/deposito-sci-stazione-a-valle-cabinovia-nova-levante-laurin-i_6211
+2,val-di-fassa-carezza,Passo Pordoi,Access,Sass Pordoi cable car,0,,point,node/29916899,https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella
+2,val-di-fassa-carezza,Passo Pordoi,Lodging,Hotel Col di Lana,1,,building,way/199516792,https://www.fassa.com/it/servizi/ristorante-hotel-col-di-lana
+2,val-di-fassa-carezza,Passo Pordoi,Dining,Ristorante Hotel Col di Lana,1,Hotel Col di Lana,building,way/199516792,https://www.fassa.com/it/servizi/ristorante-hotel-col-di-lana
+2,val-di-fassa-carezza,Passo Pordoi,Lodging,Hotel Savoia,1,,building,way/199516793,https://www.fassa.com/it/servizi/ristorante-hotel-savoia
+2,val-di-fassa-carezza,Passo Pordoi,Dining,Ristorante Hotel Savoia,1,Hotel Savoia,building,way/199516793,https://www.fassa.com/it/servizi/ristorante-hotel-savoia
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Access,Higashitateyama gondola,0,,building,way/255524073,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Lodging,Hotel Iwasuge,1,,building,way/1347038593,https://www.hoteliwasuge.jp/about.php
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Dining,Iwasuge dining room,1,Hotel Iwasuge,building,way/1347038593,https://www.hoteliwasuge.jp/about.php
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Services,Iwasuge guest ski lockers,1,Hotel Iwasuge,building,way/1347038593,https://www.hoteliwasuge.jp/about.php
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Services,Iwasuge hot spring baths,1,Hotel Iwasuge,building,way/1347038593,https://www.hoteliwasuge.jp/about.php
+2,shiga-kogen-mountain-resort,Takamagahara,Dining,Restaurant Dakekanba,0,,building,way/310225433,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Takamagahara,Services,Takamagahara free rest area,1,Restaurant Dakekanba,building,way/310225433,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Takamagahara,Lodging,Shiga Park Hotel,1,,point,node/1065058430,https://shiga-park.co.jp/facilities/facilities-about
+2,shiga-kogen-mountain-resort,Takamagahara,Services,Shiga Park ski and snowboard rental,1,Shiga Park Hotel,point,node/1065058430,https://shiga-park.co.jp/facilities/facilities-about
+2,shiga-kogen-mountain-resort,Takamagahara,Services,Shiga Park Hotel baths,1,Shiga Park Hotel,point,node/1065058430,https://shiga-park.co.jp/facilities/facilities-about
+2,shiga-kogen-mountain-resort,Takamagahara,Access,Takamagahara Quad,1,,point,node/1070200074,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Takamagahara,Access,Takamagahara No. 3 Pair,1,,point,node/1070200082,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Ichinose,Dining,Restaurant & Café Hi Happy,0,,building,way/310225431,https://www.shigakogen-ski.or.jp/restaurant/2026/11/01/hihappy/
+2,shiga-kogen-mountain-resort,Ichinose,Lodging,Chalet Shiga,1,,building,way/311115380,https://chalet-shiga.com/en/about/
+2,shiga-kogen-mountain-resort,Ichinose,Dining,Snow King Beer Bar,1,Chalet Shiga,building,way/311115380,https://chalet-shiga.com/en/facility/
+2,shiga-kogen-mountain-resort,Ichinose,Services,HEAD Sports Station Chalet Shiga,1,Chalet Shiga,building,way/311115380,https://chalet-shiga.com/en/facility/
+2,shiga-kogen-mountain-resort,Ichinose,Services,Chalet Shiga ski lockers,1,Chalet Shiga,building,way/311115380,https://chalet-shiga.com/en/facility/
+2,shiga-kogen-mountain-resort,Ichinose,Services,Chalet Shiga baths and sauna,1,Chalet Shiga,building,way/311115380,https://chalet-shiga.com/en/facility/
+2,shiga-kogen-mountain-resort,Ichinose,Services,Chalet Shiga laundromat,1,Chalet Shiga,building,way/311115380,https://chalet-shiga.com/en/facility/
+2,shiga-kogen-mountain-resort,Ichinose,Lodging,Hotel Kodama,1,,building,way/311115382,https://shigakogen.gr.jp/facility/stay/33
+2,shiga-kogen-mountain-resort,Ichinose,Services,Hotel Kodama ski and snowboard rental,1,Hotel Kodama,building,way/311115382,https://shigakogen.gr.jp/facility/stay/33
+2,shiga-kogen-mountain-resort,Ichinose,Access,Ichinose Quad,1,,point,node/1070200019,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Ichinose,Access,Ichinose Diamond Quad,1,,point,node/3148416835,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Lodging,Shiga Kogen Prince Hotel South,0,,point,node/1070163011,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Dining,Restaurant Mizubasho,1,Shiga Kogen Prince Hotel South,point,node/1070163011,https://www.princehotels.co.jp/shiga/restaurant/mizubasho/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Access,Yakebitaiyama No. 2 Gondola,1,,point,node/1070163059,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Dining,Izakaya YAKEBI,1,Yakebitaiyama No. 2 Gondola,point,node/1070163059,https://www.princehotels.co.jp/shiga/restaurant/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Services,Yakebitaiyama South ski rental,1,Yakebitaiyama No. 2 Gondola,point,node/1070163059,https://www.princehotels.co.jp/shiga/facility/skirental/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Lodging,Shiga Kogen Prince Hotel West,0,,point,node/1070163014,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Dining,Restaurant Westside,1,Shiga Kogen Prince Hotel West,point,node/1070163014,https://www.princehotels.co.jp/shiga/restaurant/westside/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Dining,Lounge Slalom,1,Shiga Kogen Prince Hotel West,point,node/1070163014,https://www.princehotels.co.jp/shiga/restaurant/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Services,Yakebitaiyama West ski rental,1,Shiga Kogen Prince Hotel West,point,node/1070163014,https://www.princehotels.co.jp/ski/shiga/winter/info/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Access,Yakebitaiyama No. 2 High-Speed Lift,1,,point,node/1070163022,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Access,Okushiga gondola,0,,point,node/1070200267,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,Okushiga gondola ticket counter,1,Okushiga gondola,point,node/1070200267,https://shigakogen-ski.or.jp/lift/okushigakogen/
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,Okushiga gondola coin lockers,1,Okushiga gondola,point,node/1070200267,https://shigakogen-ski.or.jp/lift/okushigakogen/
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,Okushiga gondola changing room,1,Okushiga gondola,point,node/1070200267,https://shigakogen-ski.or.jp/lift/okushigakogen/
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,Okushiga gondola rest area,1,Okushiga gondola,point,node/1070200267,https://shigakogen-ski.or.jp/lift/okushigakogen/
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,Okushiga gondola shop,1,Okushiga gondola,point,node/1070200267,https://shigakogen-ski.or.jp/lift/okushigakogen/
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Parking,Okushiga gondola parking,1,,lot,way/939091063,https://shigakogen-ski.or.jp/lift/okushigakogen/
+3,ischgl-samnaun,Ischgl · Fimba,Access,Fimbabahn A3,0,,point,node/247908235,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+3,ischgl-samnaun,Ischgl · Fimba,Services,Silvretta Sports Fimba heated ski depot,1,Fimbabahn A3,point,node/247908235,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-fimbabahn-talstation-depot-service_infra_100005416
+3,ischgl-samnaun,Ischgl · Fimba,Services,Silvretta Sports Fimba ski service,1,Fimbabahn A3,point,node/247908235,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-fimbabahn-talstation-depot-service_infra_100005416
+3,ischgl-samnaun,Ischgl · Fimba,Lodging,Hotel Fliana,1,,building,way/173046658,https://www.fliana.com/en/fliana-feel-good/best-location/
+3,ischgl-samnaun,Ischgl · Fimba,Dining,Freeride Après-Ski Bar,1,Hotel Fliana,building,way/173046658,https://www.fliana.com/en/fliana-feel-good/apres-ski-lounge/
+3,ischgl-samnaun,Ischgl · Fimba,Services,Hotel Fliana spa,1,Hotel Fliana,building,way/173046658,https://www.fliana.com/en/
+3,ischgl-samnaun,Samnaun · Ravaisch,Access,Twinliner valley station,0,,building,way/138957401,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+3,ischgl-samnaun,Samnaun · Ravaisch,Services,Sport Sot Punt ski rental,1,,building,way/130871986,https://www.samnaun.ch/de/ski-arena/skischulen-verleih-und-skidepot
+3,ischgl-samnaun,Samnaun · Ravaisch,Dining,Café Sot Punt,1,Sport Sot Punt ski rental,building,way/130871986,https://www.samnaun.ch/de/cafe-sot-punt
+3,ischgl-samnaun,Samnaun · Ravaisch,Services,Bergpraxis Samnaun,1,,building,way/138957817,https://www.samnaun.ch/en/bergpraxis-samnaun
+3,ischgl-samnaun,Samnaun · Ravaisch,Access,Samnaun-Ravaisch Bergbahnen bus stop,1,,point,node/289054012,https://www.samnaun.ch/de/touren/alptrider-sattel-piz-munschuns-samnaun-compatsch
+3,alpe-cimbra,Fondo Piccolo,Access,Fondo Piccolo–Cima Spill chairlift,0,,point,node/3337233437,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Fondo Piccolo,Lodging,Hotel Grizzly,1,,site,node/3390668787,https://www.alpecimbra.it/it/homepage/grizzly/105-396.html?scrollTo=PortalRequestT1
+3,alpe-cimbra,Fondo Piccolo,Services,Grizzly guest ski storage,1,Hotel Grizzly,site,node/3390668787,https://www.alpecimbra.it/it/homepage/grizzly/105-396.html?scrollTo=PortalRequestT1
+3,alpe-cimbra,Fondo Piccolo,Services,Grizzly heated boot storage,1,Hotel Grizzly,site,node/3390668787,https://www.alpecimbra.it/it/homepage/grizzly/105-396.html?scrollTo=PortalRequestT1
+3,alpe-cimbra,Fondo Piccolo,Lodging,Hotel La Baita,1,,site,node/4072435028,https://www.alpecimbra.it/it/homepage/hotel-la-baita/1345-23329.html
+3,alpe-cimbra,Fondo Piccolo,Dining,Self Service La Baita,1,Hotel La Baita,site,node/4072435028,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/self-service-la-baita/123-781.html
+3,alpe-cimbra,Fondo Piccolo,Services,Scuola Italiana Sci e Snowboard Alpe Cimbra,1,,site,way/405013157,https://maestridiscifolgaria.it/contatti/
+3,alpe-cimbra,Fondo Piccolo,Access,Fondo Piccolo–Plaut chairlift,1,,point,node/1131446860,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html
+3,alpe-cimbra,Serrada,Access,Serrada–Dosso Martinella chairlift,0,,point,node/811756937,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Serrada,Lodging,Hotel Martinella,1,,building,way/67220322,https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking
+3,alpe-cimbra,Serrada,Dining,Hotel Martinella restaurant,1,Hotel Martinella,building,way/67220322,https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking
+3,alpe-cimbra,Serrada,Dining,Martinella bar,1,Hotel Martinella,building,way/67220322,https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking
+3,alpe-cimbra,Serrada,Services,Martinella heated ski and boot storage,1,Hotel Martinella,building,way/67220322,https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking
+3,alpe-cimbra,Serrada,Services,Martinella sauna,1,Hotel Martinella,building,way/67220322,https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking
+3,alpe-cimbra,Costa,Services,Costa ski pass office,0,,building,way/267743568,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,alpe-cimbra,Costa,Lodging,Golf Hotel Folgaria,1,,building,way/36782117,https://www.alpecimbra.it/it/homepage/golf-hotel/105-421.html
+3,alpe-cimbra,Costa,Services,Golf Hotel wellness centre,1,Golf Hotel Folgaria,building,way/36782117,https://www.alpecimbra.it/it/homepage/golf-hotel/105-421.html
+3,alpe-cimbra,Costa,Services,Moda Sport Costa ski rental,1,,building,way/152037492,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/moda-sport/130-803.html
+3,alpe-cimbra,Costa,Access,Costa–Moreta chairlift,1,,point,node/354914861,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html
+3,alpe-cimbra,Costa,Access,Costa–Dosso della Madonna chairlift,1,,point,node/1125625518,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html
+3,alpe-cimbra,Costa,Parking,Costa base parking,1,,lot,way/1246264568,https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg
+3,alpe-cimbra,Fiorentini,Services,Coston ski pass office,0,,point,node/11536541991,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,alpe-cimbra,Fiorentini,Lodging,Chalet Monte Coston,1,,point,node/13116581535,https://www.chaletmontecoston.eu/
+3,alpe-cimbra,Fiorentini,Dining,Chalet Monte Coston restaurant,1,Chalet Monte Coston,point,node/13116581535,https://www.chaletmontecoston.eu/
+3,alpe-cimbra,Fiorentini,Dining,Chalet Monte Coston bar,1,Chalet Monte Coston,point,node/13116581535,https://www.chaletmontecoston.eu/
+3,alpe-cimbra,Fiorentini,Services,Chalet Monte Coston ski and snowboard rental,1,Chalet Monte Coston,point,node/13116581535,https://www.chaletmontecoston.eu/
+3,big-sky-resort,Moonlight,Lodges,Moonlight Lodge,0,,building,way/209633073,https://cdn.sanity.io/files/8ts88bij/big-sky/b60b44b9f074e91b58345e424f3237dd7f5d60e7.pdf
+3,big-sky-resort,Moonlight,Dining,Moonlight Tavern (members and guests),1,Moonlight Lodge,building,way/209633073,https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2
+3,big-sky-resort,Moonlight,Services,Moonlight members’ lounge,1,Moonlight Lodge,building,way/209633073,https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2
+3,big-sky-resort,Moonlight,Services,Moonlight members’ slopeside lockers,1,Moonlight Lodge,building,way/209633073,https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2
+3,big-sky-resort,Moonlight,Services,Moonlight members’ ski valet,1,Moonlight Lodge,building,way/209633073,https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2
+3,big-sky-resort,Moonlight,Services,Moonlight members’ pool and fitness centre,1,Moonlight Lodge,building,way/209633073,https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2
+3,big-sky-resort,Montage,Lodging,Montage Big Sky,0,,point,node/14345664706,https://www.bigskyresort.com/getting-here/base-areas
+3,big-sky-resort,Montage,Dining,Cortina,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Dining,Alpenglow,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Dining,Wildflower Market,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Dining,Beartooth Pub & Rec,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Dining,Backcast Bar & Grill,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Dining,Rivalry Room,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,big-sky-resort,Montage,Services,Spa Montage Big Sky,1,Montage Big Sky,point,node/14345664706,https://spanishpeaks.com/montage-big-sky/
+3,deer-valley-resort,Jordanelle,Access,Jordanelle Express Gondola,0,,point,node/1201257798,https://www.deervalley.com/plan-your-trip/getting-here
+3,deer-valley-resort,Jordanelle,Services,Jordanelle Ticket Office,1,Jordanelle Express Gondola,point,node/1201257798,https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets
+3,deer-valley-resort,Jordanelle,Services,Jordanelle self-service ticket kiosk,1,Jordanelle Express Gondola,point,node/1201257798,https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets
+4,kronplatz,Perca,Access,Ried gondola,0,,point,node/1573070001,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Perca,Dining,Café Treff Ried,1,Ried gondola,point,node/1573070001,https://www.bruneck.com/en/info/cafe-treff-ried_4363
+4,kronplatz,Perca,Services,Perca ski pass office,1,Ried gondola,point,node/1573070001,https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter
+4,kronplatz,Perca,Services,Rentasport Perca ski rental,1,Ried gondola,point,node/1573070001,https://www.rentandgo.it/noleggio/perca-plan-de-corones/rentasport-kronplatz-perca-ried
+4,kronplatz,Perca,Services,Ried ski depot,1,Ried gondola,point,node/1573070001,https://www.bruneck.com/it/info/deposito-sci-percha_81094
+4,kronplatz,Perca,Access,Perca / Plan de Corones railway station,1,,point,node/7435118507,https://www.kronplatz.com/it/pianificare-prenotare/mobilita-locale/treno-dello-sci
+4,kronplatz,Piculin,Access,Piculin gondola,0,,point,node/354932042,https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers
+4,kronplatz,Piculin,Services,Piculin ski pass office,1,Piculin gondola,point,node/354932042,https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter
+4,kronplatz,Piculin,Services,Pic Ant ski rental,1,Piculin gondola,point,node/354932042,https://www.picant.it/de//
+4,kronplatz,Piculin,Services,Pic Ant ski depot,1,Piculin gondola,point,node/354932042,https://www.picant.it/de//
+4,kronplatz,Piculin,Services,Pic Ant ski service,1,Piculin gondola,point,node/354932042,https://www.picant.it/de//
+4,kronplatz,Piculin,Access,Piculin ski bus to Alta Badia,1,,site,node/1617545749,https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers
+4,kronplatz,Passo Furcia,Access,Ruis gondola,0,,point,node/325696901,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Passo Furcia,Lodging,Hotel Jú Furcia,1,,building,way/232415603,https://www.furcia.info/en/skiing/
+4,kronplatz,Passo Furcia,Lodging,Alpine Hotel Gran Fodá,1,,building,way/311150062,https://www.suedtirol.info/en/en/accommodation/pdp-enquiry.BDBC037C4620E3B5EFDF70A1E00DE87B.alpine-hotel-gran-foda.san-vigilio
+4,kronplatz,Passo Furcia,Access,Pré da Peres lower station,1,,point,node/354930556,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Passo Furcia,Access,Costa chairlift,1,,point,node/354932676,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,zao-onsen-ski-resort,Zao Onsen,Access,Zao Onsen bus terminal,0,,building,way/310732755,https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1
+4,zao-onsen-ski-resort,Zao Onsen,Services,Zao Onsen tourist information desk,1,Zao Onsen bus terminal,building,way/310732755,https://yamagatakanko.com/attractions/detail_7322.html
+4,zao-onsen-ski-resort,Zao Onsen,Services,Bus terminal coin lockers,1,Zao Onsen bus terminal,building,way/310732755,https://ekinavi-net.jp/ja/kotsu/zao-onsen/
+4,zao-onsen-ski-resort,Zao Onsen,Lodging,Gokan no Yu Tsuruya,1,,building,way/854848628,https://www.tsuruyahotel.co.jp/access/
+4,zao-onsen-ski-resort,Zao Onsen,Services,Tsuruya day-use hot springs,1,Gokan no Yu Tsuruya,building,way/854848628,https://www.tsuruyahotel.co.jp/faq/
+4,zao-onsen-ski-resort,Zao Onsen,Dining,Restaurant Kikuchi,1,,building,way/759535053,https://zao-spa.or.jp/english/foods/
+4,zao-onsen-ski-resort,Uwanodai,Access,Sky Cable Uwanodai Station,0,,building,way/310732759,https://www.zaochuoropeway.co.jp/jp/winter/guide.php
+4,zao-onsen-ski-resort,Uwanodai,Lodges,Zao Base Center Jupeer,1,,building,way/310732757,https://yamagatakanko.com/attractions/detail_12116.html
+4,zao-onsen-ski-resort,Uwanodai,Dining,Restaurant Cheery,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/jupeer/restaurant/
+4,zao-onsen-ski-resort,Uwanodai,Dining,Zao Ken,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/gourmet/
+4,zao-onsen-ski-resort,Uwanodai,Dining,Ume-chan Hompo,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/gourmet/
+4,zao-onsen-ski-resort,Uwanodai,Dining,Habu Soba,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/gourmet/
+4,zao-onsen-ski-resort,Uwanodai,Services,Jupeer ticket counter,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/jupeer/
+4,zao-onsen-ski-resort,Uwanodai,Services,Jupeer information desk,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/jupeer/
+4,zao-onsen-ski-resort,Uwanodai,Services,Pocket ski rental,1,Zao Base Center Jupeer,building,way/310732757,https://www.jupeer-zao.com/jupeer/
+4,zao-onsen-ski-resort,Uwanodai,Services,Zao Ski School reception,1,Zao Base Center Jupeer,building,way/310732757,https://zaomountainresort.com/school/
+4,zao-onsen-ski-resort,Uwanodai,Services,Jupeer coin lockers,1,Zao Base Center Jupeer,building,way/310732757,https://ekinavi-net.jp/ja/kotsu/zao-onsen/
+4,zao-onsen-ski-resort,Uwanodai,Services,Best Rental Pro Shop,1,,point,node/5461796061,https://zaomountainresort.com/author/best/
+4,zao-onsen-ski-resort,Uwanodai,Lodging,G-Square,1,,building,way/484655981,https://zaomountainresort.com/author/g_square/

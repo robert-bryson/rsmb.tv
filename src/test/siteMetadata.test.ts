@@ -6,37 +6,37 @@ describe('siteMetadata', () => {
         '/trips/example', '/trips/example/index.html', '/trips/example/index.html/',
         '/trips/example/index.html/?source=share#heading',
     ])('normalizes directory-index article URLs: %s', pathname => {
-        expect(canonicalUrl(pathname)).toBe('https://rsmb.tv/trips/example');
+        expect(canonicalUrl(pathname)).toBe('https://www.rsmb.tv/trips/example');
     });
     it.each(['/', '/index.html', '/index.html/?source=share#top'])('uses the home canonical for %s', pathname => {
-        expect(canonicalUrl(pathname)).toBe('https://rsmb.tv/');
+        expect(canonicalUrl(pathname)).toBe('https://www.rsmb.tv/');
     });
 
     it('exposes the canonical site origin without trailing slash', () => {
-        expect(SITE_URL).toBe('https://rsmb.tv');
+        expect(SITE_URL).toBe('https://www.rsmb.tv');
     });
 
     it('derives DEFAULT_OG_IMAGE from SITE_URL', () => {
-        expect(DEFAULT_OG_IMAGE).toBe('https://rsmb.tv/og-image.png');
+        expect(DEFAULT_OG_IMAGE).toBe('https://www.rsmb.tv/og-image.png');
     });
 
     it('exposes a frozen-shape Person reference for the author', () => {
         expect(AUTHOR_PERSON).toEqual({
             '@type': 'Person',
-            '@id': 'https://rsmb.tv/#person',
+            '@id': 'https://www.rsmb.tv/#person',
             name: 'Robby Bryson',
-            url: 'https://rsmb.tv',
+            url: 'https://www.rsmb.tv',
         });
     });
 
     describe('absoluteUrl', () => {
         it('prefixes root-relative paths with SITE_URL', () => {
-            expect(absoluteUrl('/about')).toBe('https://rsmb.tv/about');
-            expect(absoluteUrl('/projects/flights')).toBe('https://rsmb.tv/projects/flights');
+            expect(absoluteUrl('/about')).toBe('https://www.rsmb.tv/about');
+            expect(absoluteUrl('/projects/flights')).toBe('https://www.rsmb.tv/projects/flights');
         });
 
         it('inserts a slash for relative paths missing one', () => {
-            expect(absoluteUrl('blog')).toBe('https://rsmb.tv/blog');
+            expect(absoluteUrl('blog')).toBe('https://www.rsmb.tv/blog');
         });
 
         it('passes through absolute http(s) URLs unchanged', () => {

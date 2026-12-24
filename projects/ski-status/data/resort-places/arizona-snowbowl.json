@@ -1,0 +1,49 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "arizona-snowbowl-0-p1": "https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap_25-26_-Print_Fall-26-update-scaled.png"
+  },
+  "sourceLabels": {
+    "arizona-snowbowl-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Agassiz Lodge",
+      "kind": "Lodges",
+      "osm": "way/396320187",
+      "sheet": "arizona-snowbowl-0-p1",
+      "point": [
+        -111.7058136,
+        35.3306688
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7082911,35.3286476,-111.7033361,35.33269/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
+    },
+    {
+      "name": "Hart Prairie Lodge",
+      "kind": "Lodges",
+      "osm": "way/396320227",
+      "sheet": "arizona-snowbowl-0-p1",
+      "point": [
+        -111.710272,
+        35.330903
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7127495,35.3288818,-111.7077945,35.3329242/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
+    }
+  ]
+}

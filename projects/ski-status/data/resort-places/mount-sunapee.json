@@ -1,0 +1,69 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mount-sunapee-0-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20251226_MS_winter-trail_map_001?fit=constrain%2C1&hei=2233&resMode=sharp2&wid=3075"
+  },
+  "sourceLabels": {
+    "mount-sunapee-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Spruce Lodge",
+      "kind": "Lodges",
+      "osm": "way/1036005227",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.078645,
+        43.332177
+      ],
+      "precision": "building",
+      "food": [
+        "Goosefeathers Pub"
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.0822983,43.329385,-72.076741,43.3334275/900x900.jpg?collection=naip&item=nh_m_4307248_nw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
+    },
+    {
+      "name": "Summit Lodge",
+      "kind": "Lodges",
+      "osm": "node/2612914595",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.0744562,
+        43.3140062
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.0772341,43.311985,-72.0716783,43.3160274/900x900.jpg?collection=naip&item=nh_m_4307248_nw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
+    },
+    {
+      "name": "Sunapee Lodge",
+      "kind": "Lodges",
+      "osm": "node/2612914175",
+      "sheet": "mount-sunapee-0-p1",
+      "point": [
+        -72.0803943,
+        43.3306355
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.0822983,43.329385,-72.076741,43.3334275/900x900.jpg?collection=naip&item=nh_m_4307248_nw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
+    }
+  ]
+}

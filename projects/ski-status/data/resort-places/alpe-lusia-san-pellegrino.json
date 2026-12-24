@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "alpe-lusia-san-pellegrino-0-p1": "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf"
+  },
+  "sourceLabels": {
+    "alpe-lusia-san-pellegrino-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Bar Le Cune",
+      "kind": "Dining",
+      "osm": "way/116380591",
+      "sheet": "alpe-lusia-san-pellegrino-0-p1",
+      "point": [
+        11.6929756,
+        46.3463276
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6929756,46.3463276&level=17"
+      }
+    }
+  ]
+}

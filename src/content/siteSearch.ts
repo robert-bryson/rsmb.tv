@@ -2,7 +2,15 @@ import { normalizeSearch } from '../utils/search';
 
 const EXCERPT_LENGTH = 190;
 const EXCERPT_LEADING_CONTEXT = 55;
-const STATUS_PASSAGE = /\b(?:failed|unable|couldn['’]t) to (?:load|fetch)|^(?:loading\b|try again\b|no (?:results|matches)\b)/i;
+const STATUS_PASSAGES = [
+    /\b(?:failed|unable|couldn['’]t) to (?:load|fetch)\b/i,
+    /^(?:loading|try again|no (?:results|matches))\b/i,
+    /^checking\b.*(?:…|\.{3})$/i,
+    // Extracted JSX can leave a space before punctuation or a label in parentheses.
+    /\b(?:check failed|unavailable)\s*(?:[.!)]|$)/i,
+    // JSX expressions can leave a sentence without its subject or object.
+    /\b(?:for|on|at|from|to) \./i,
+];
 
 export interface SiteSearchDocument {
     url: string;
@@ -48,7 +56,7 @@ function searchExcerpt(document: SiteSearchDocument, terms: string[]): string {
     let selected: { passage: string; matches: number } | undefined;
     for (const block of document.content.split(/\n+/)) {
         const passage = block.trim();
-        if (!passage || (!isArticle && STATUS_PASSAGE.test(passage))) continue;
+        if (!passage || (!isArticle && STATUS_PASSAGES.some(pattern => pattern.test(passage)))) continue;
         const normalized = normalizeSearch(passage);
         if (!bodyTerms.every(term => normalized.includes(term))) continue;
         const matches = terms.filter(term => normalized.includes(term)).length;

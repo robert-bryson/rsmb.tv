@@ -1,0 +1,36 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mount-washington-alpine-resort-new25-p1": "https://www.mountwashington.ca/wp-content/uploads/migrated/downloads/resort/village_map.pdf"
+  },
+  "sourceLabels": {
+    "mount-washington-alpine-resort-new25-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alpine Lodge",
+      "kind": "Lodges",
+      "osm": "way/425070735",
+      "sheet": "mount-washington-alpine-resort-new25-p1",
+      "point": [
+        -125.30363,
+        49.74117
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-125.30363,49.74117&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin is within the mapped upper wing along its south wall."
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lost-trail-base15-p1": "https://losttrail.com/wp-content/uploads/1672790399634_lt_parking_lot.png"
+  },
+  "sourceLabels": {
+    "lost-trail-base15-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Lost Trail skier parking",
+      "kind": "Parking",
+      "osm": "way/380584461",
+      "sheet": "lost-trail-base15-p1",
+      "outline": [
+        [
+          -113.9525127,
+          45.6940542
+        ],
+        [
+          -113.9519098,
+          45.6941448
+        ],
+        [
+          -113.9517767,
+          45.693709
+        ],
+        [
+          -113.9517311,
+          45.6935621
+        ],
+        [
+          -113.9512676,
+          45.6936627
+        ],
+        [
+          -113.9509645,
+          45.6924096
+        ],
+        [
+          -113.9524483,
+          45.6921954
+        ],
+        [
+          -113.952399,
+          45.6924982
+        ],
+        [
+          -113.952399,
+          45.6926435
+        ],
+        [
+          -113.9523954,
+          45.6927936
+        ],
+        [
+          -113.9524272,
+          45.6929167
+        ],
+        [
+          -113.952473,
+          45.6930423
+        ],
+        [
+          -113.9525294,
+          45.6931802
+        ],
+        [
+          -113.9525611,
+          45.6932712
+        ],
+        [
+          -113.952621,
+          45.6933599
+        ],
+        [
+          -113.9526175,
+          45.6934485
+        ],
+        [
+          -113.9525505,
+          45.6936553
+        ],
+        [
+          -113.9525127,
+          45.6940542
+        ]
+      ],
+      "point": [
+        -113.9518369,
+        45.6931701
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9547816,45.6905533,-113.9489943,45.6945958/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-24"
+      }
+    }
+  ]
+}

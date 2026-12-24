@@ -1,0 +1,834 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf",
+    "large-1": "https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html",
+    "large-2": "https://visitor-center.shigakogen.gr.jp/about/",
+    "large-3": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "large-4": "https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html",
+    "large-5": "https://www.shigakogen-ski.or.jp/restaurant/2026/11/01/hihappy/",
+    "large-6": "https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html",
+    "large-7": "https://www.shigakogen.gr.jp/english/facility/stay/206",
+    "large-8": "https://shigakogen-ski.or.jp/pdf/restaurant_list_eng.pdf",
+    "large-base-13-1": "https://www.hoteliwasuge.jp/about.php",
+    "large-base-13-2": "https://shigakogen-ski.or.jp/lift/higashitateyama/",
+    "large-base-13-3": "https://shigakogen.gr.jp/facility/viewspot/104",
+    "large-base-14-1": "https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html",
+    "large-base-14-2": "https://shiga-park.co.jp/facilities/facilities-about",
+    "large-base-14-3": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "large-base-14-4": "https://shigakogen-ski.or.jp/lift/takamagahara/",
+    "large-base-15-1": "https://chalet-shiga.com/en/about/",
+    "large-base-15-2": "https://chalet-shiga.com/en/facility/",
+    "large-base-15-3": "https://shigakogen.gr.jp/facility/stay/33",
+    "large-base-15-4": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "large-base-15-5": "https://shigakogen-ski.or.jp/lift/ichinosefamily/",
+    "large-base-15-6": "https://shigakogen-ski.or.jp/lift/ichinosediamond/",
+    "large-base-16-1": "https://www.princehotels.co.jp/shiga/restaurant/mizubasho/",
+    "large-base-16-2": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "large-base-16-3": "https://www.princehotels.co.jp/shiga/facility/skirental/",
+    "large-base-16-4": "https://www.princehotels.co.jp/shiga/restaurant/",
+    "large-base-16-5": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+    "large-base-17-1": "https://www.princehotels.co.jp/shiga/restaurant/westside/",
+    "large-base-17-2": "https://www.princehotels.co.jp/shiga/restaurant/",
+    "large-base-17-3": "https://www.princehotels.co.jp/ski/shiga/winter/info/",
+    "large-base-17-4": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "large-base-17-5": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+    "large-base-18-1": "https://shigakogen-ski.or.jp/lift/okushigakogen/",
+    "large-base-18-2": "https://okushigakogenresort.com/winter/restaurant/",
+    "large-pair-17-1": "https://www.princehotels.co.jp/shiga/facility/skirental/",
+    "large-pair-17-2": "https://www.princehotels.co.jp/shiga/files/map_2.pdf#page=1",
+    "large-pair-17-3": "https://www.princehotels.co.jp/shiga/restaurant/main_dining_room/",
+    "large-pair-17-4": "https://www.princehotels.co.jp/shiga/restaurant/bar_le_etoile/",
+    "large-pair-17-5": "https://www.princehotels.com/en/ski/shiga_kogen/"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor plan",
+    "large-base-13-1": "Visitor guide",
+    "large-base-13-2": "Visitor guide",
+    "large-base-13-3": "Visitor guide",
+    "large-base-14-1": "Visitor guide",
+    "large-base-14-2": "Visitor guide",
+    "large-base-14-3": "Visitor guide",
+    "large-base-14-4": "Visitor guide",
+    "large-base-15-1": "Visitor guide",
+    "large-base-15-2": "Visitor guide",
+    "large-base-15-3": "Visitor guide",
+    "large-base-15-4": "Visitor guide",
+    "large-base-15-5": "Visitor guide",
+    "large-base-15-6": "Visitor guide",
+    "large-base-16-1": "Visitor guide",
+    "large-base-16-2": "Visitor guide",
+    "large-base-16-3": "Visitor guide",
+    "large-base-16-4": "Visitor guide",
+    "large-base-16-5": "Visitor guide",
+    "large-base-17-1": "Visitor guide",
+    "large-base-17-2": "Visitor guide",
+    "large-base-17-3": "Visitor guide",
+    "large-base-17-4": "Visitor guide",
+    "large-base-17-5": "Visitor guide",
+    "large-base-18-1": "Visitor guide",
+    "large-base-18-2": "Visitor guide",
+    "large-pair-17-1": "Visitor guide",
+    "large-pair-17-2": "Visitor plan",
+    "large-pair-17-3": "Visitor guide",
+    "large-pair-17-4": "Visitor guide",
+    "large-pair-17-5": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "Shiga Kogen Yama no Eki",
+      "kind": "Services",
+      "osm": "way/311115366",
+      "sheet": "lodges0",
+      "point": [
+        138.492327,
+        36.719796
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.719796/138.492327/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "sector": "Hasuike",
+      "services": [
+        "Alpina Sports rental",
+        "Yama no Eki lift tickets",
+        "Yama no Eki bus tickets",
+        "Yama no Eki lockers and changing rooms",
+        "Yama no Baiten gift shop"
+      ],
+      "tenantSheets": {
+        "Alpina Sports rental": "large-1",
+        "Yama no Eki lift tickets": "large-1",
+        "Yama no Eki bus tickets": "large-1",
+        "Yama no Eki lockers and changing rooms": "large-1",
+        "Yama no Kitchen": "large-1",
+        "Yama no Baiten gift shop": "large-1"
+      },
+      "food": [
+        "Yama no Kitchen"
+      ]
+    },
+    {
+      "name": "Yama no Eki parking",
+      "kind": "Parking",
+      "osm": "way/349795993",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.4916754,
+        36.7204189
+      ],
+      "precision": "lot",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7204189/138.4916754/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The parking strip adjoins the bus terminal building."
+      },
+      "outline": [
+        [
+          138.4911511,
+          36.7208026
+        ],
+        [
+          138.4913513,
+          36.7209193
+        ],
+        [
+          138.4914622,
+          36.7208193
+        ],
+        [
+          138.4920845,
+          36.720211
+        ],
+        [
+          138.491913,
+          36.7201925
+        ],
+        [
+          138.4919434,
+          36.7200491
+        ],
+        [
+          138.4921333,
+          36.7200702
+        ],
+        [
+          138.4918041,
+          36.7199184
+        ],
+        [
+          138.4916616,
+          36.7201555
+        ],
+        [
+          138.4916326,
+          36.7201436
+        ],
+        [
+          138.4914057,
+          36.72055
+        ],
+        [
+          138.4911511,
+          36.7208026
+        ]
+      ],
+      "sector": "Hasuike"
+    },
+    {
+      "name": "Shiga Kogen Visitor Center",
+      "kind": "Services",
+      "osm": "way/311115367",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.4906332,
+        36.7197701
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7197701/138.4906332/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The visitor center is on the second floor of the 98 Hall building."
+      },
+      "sector": "Hasuike"
+    },
+    {
+      "name": "Higashitateyama gondola",
+      "kind": "Access",
+      "osm": "way/255524073",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5071909,
+        36.7244976
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7244976/138.5071909/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The valley station sits against the forest at Hoppo Onsen."
+      },
+      "sector": "Hoppo Onsen"
+    },
+    {
+      "name": "Higashitateyama summit station",
+      "kind": "Access",
+      "osm": "way/255524055",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5204077,
+        36.7294656
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7294656/138.5204077/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "Stand Café Alpina is on the first floor and The Roof Top Dining is upstairs."
+      },
+      "sector": "Higashitateyama",
+      "food": [
+        "Stand Café Alpina",
+        "The Roof Top Dining"
+      ],
+      "tenantSheets": {
+        "Stand Café Alpina": "large-4",
+        "The Roof Top Dining": "large-4"
+      }
+    },
+    {
+      "name": "Restaurant Dakekanba",
+      "kind": "Dining",
+      "osm": "way/310225433",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5082665,
+        36.7312801
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7312801/138.5082665/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The building across from the lifts also has a free rest area."
+      },
+      "sector": "Takamagahara",
+      "services": [
+        "Takamagahara free rest area"
+      ],
+      "tenantSheets": {
+        "Takamagahara free rest area": "large-base-14-1"
+      }
+    },
+    {
+      "name": "Restaurant & Café Hi Happy",
+      "kind": "Dining",
+      "osm": "way/310225431",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5130288,
+        36.7394962
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7394962/138.5130288/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The restaurant building faces the roadway on the edge of the slopes."
+      },
+      "sector": "Ichinose"
+    },
+    {
+      "name": "Rest House Terakoya",
+      "kind": "Dining",
+      "osm": "way/310225432",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5275429,
+        36.7311438
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7311438/138.5275429/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The isolated roof is on the edge of the forest."
+      },
+      "sector": "Terakoya"
+    },
+    {
+      "name": "Yakebitaiyama No. 1 gondola",
+      "kind": "Access",
+      "osm": "node/1070163052",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5293803,
+        36.751595
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.751595/138.5293803/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower terminal is above the bend in the access road."
+      },
+      "sector": "Yakebitaiyama · East"
+    },
+    {
+      "name": "Shiga Kogen Prince Hotel East",
+      "kind": "Lodging",
+      "osm": "way/1164586241",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5283599,
+        36.7507122
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7507122/138.5283599/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The east wing is the long angled building beside the parking area."
+      },
+      "sector": "Yakebitaiyama · East",
+      "services": [
+        "Prince East ski and snowboard rental",
+        "Prince East ski lockers",
+        "Prince East shop",
+        "Prince East ski school reception"
+      ],
+      "tenantSheets": {
+        "Prince East ski and snowboard rental": "large-pair-17-1",
+        "Prince East ski lockers": "large-pair-17-2",
+        "Prince East shop": "large-pair-17-2",
+        "Prince East ski school reception": "large-pair-17-2",
+        "Prince East Main Dining Room": "large-pair-17-3",
+        "Bar Le Étoile": "large-pair-17-4"
+      },
+      "food": [
+        "Prince East Main Dining Room",
+        "Bar Le Étoile"
+      ]
+    },
+    {
+      "name": "Shiga Kogen Prince Hotel South",
+      "kind": "Lodging",
+      "osm": "node/1070163011",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5249344,
+        36.7472523
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7472523/138.5249344/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The south wing follows the curve of the parking apron."
+      },
+      "sector": "Yakebitaiyama · South",
+      "food": [
+        "Restaurant Mizubasho"
+      ],
+      "tenantSheets": {
+        "Restaurant Mizubasho": "large-base-16-1"
+      }
+    },
+    {
+      "name": "Shiga Kogen Prince Hotel West",
+      "kind": "Lodging",
+      "osm": "node/1070163014",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5166923,
+        36.7452387
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7452387/138.5166923/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The west wing fronts its own large parking area."
+      },
+      "sector": "Yakebitaiyama · West",
+      "food": [
+        "Restaurant Westside",
+        "Lounge Slalom"
+      ],
+      "tenantSheets": {
+        "Restaurant Westside": "large-base-17-1",
+        "Lounge Slalom": "large-base-17-2",
+        "Yakebitaiyama West ski rental": "large-base-17-3"
+      },
+      "services": [
+        "Yakebitaiyama West ski rental"
+      ]
+    },
+    {
+      "name": "Okushiga gondola",
+      "kind": "Access",
+      "osm": "node/1070200267",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5351149,
+        36.7663654
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7663654/138.5351149/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower station has a red roof facing the open parking area."
+      },
+      "sector": "Okushiga Kogen",
+      "services": [
+        "Okushiga gondola ticket counter",
+        "Okushiga gondola coin lockers",
+        "Okushiga gondola changing room",
+        "Okushiga gondola rest area",
+        "Okushiga gondola shop"
+      ],
+      "tenantSheets": {
+        "Okushiga gondola ticket counter": "large-base-18-1",
+        "Okushiga gondola coin lockers": "large-base-18-1",
+        "Okushiga gondola changing room": "large-base-18-1",
+        "Okushiga gondola rest area": "large-base-18-1",
+        "Okushiga gondola shop": "large-base-18-1"
+      }
+    },
+    {
+      "name": "Yokote Sancho Hütte",
+      "kind": "Dining",
+      "osm": "node/14141868273",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5241738,
+        36.6709668
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.6709668/138.5241738/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-21",
+        "observation": "The summit hut has a bakery and dining room."
+      },
+      "sector": "Yokoteyama"
+    },
+    {
+      "name": "Hotel Iwasuge",
+      "kind": "Lodging",
+      "osm": "way/1347038593",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5084181,
+        36.7244711
+      ],
+      "precision": "building",
+      "sheet": "large-base-13-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7244711/138.5084181/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel occupies the roof east of the Higashitateyama terminal. Guest facilities use its building pin."
+      },
+      "sector": "Hoppo Onsen",
+      "food": [
+        "Iwasuge dining room"
+      ],
+      "tenantSheets": {
+        "Iwasuge dining room": "large-base-13-1",
+        "Iwasuge guest ski lockers": "large-base-13-1",
+        "Iwasuge hot spring baths": "large-base-13-1"
+      },
+      "services": [
+        "Iwasuge guest ski lockers",
+        "Iwasuge hot spring baths"
+      ]
+    },
+    {
+      "name": "Shiga Park Hotel",
+      "kind": "Lodging",
+      "osm": "node/1065058430",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5061736,
+        36.7302504
+      ],
+      "precision": "point",
+      "sheet": "large-base-14-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7302504/138.5061736/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is on the wooded side of the approach road southwest of the base lifts."
+      },
+      "sector": "Takamagahara",
+      "services": [
+        "Shiga Park ski and snowboard rental",
+        "Shiga Park Hotel baths"
+      ],
+      "tenantSheets": {
+        "Shiga Park ski and snowboard rental": "large-base-14-2",
+        "Shiga Park Hotel baths": "large-base-14-2"
+      }
+    },
+    {
+      "name": "Takamagahara Quad",
+      "kind": "Access",
+      "osm": "node/1070200074",
+      "osmTimestamp": "2022-08-19T13:28:59Z",
+      "point": [
+        138.5086586,
+        36.7312082
+      ],
+      "precision": "point",
+      "sheet": "large-base-14-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7312082/138.5086586/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station faces the restaurant building across the snowfront."
+      },
+      "sector": "Takamagahara"
+    },
+    {
+      "name": "Takamagahara No. 3 Pair",
+      "kind": "Access",
+      "osm": "node/1070200082",
+      "osmTimestamp": "2022-08-19T13:28:59Z",
+      "point": [
+        138.5087545,
+        36.7313887
+      ],
+      "precision": "point",
+      "sheet": "large-base-14-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7313887/138.5087545/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The shorter chair starts beside the quad at the foot of the slope."
+      },
+      "sector": "Takamagahara"
+    },
+    {
+      "name": "Chalet Shiga",
+      "kind": "Lodging",
+      "osm": "way/311115380",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5140668,
+        36.739771
+      ],
+      "precision": "building",
+      "sheet": "large-base-15-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.739771/138.5140668/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "This building is in the hotel row facing the road. The facility list places the rental shop and bar inside."
+      },
+      "sector": "Ichinose",
+      "services": [
+        "HEAD Sports Station Chalet Shiga",
+        "Chalet Shiga ski lockers",
+        "Chalet Shiga baths and sauna",
+        "Chalet Shiga laundromat"
+      ],
+      "tenantSheets": {
+        "HEAD Sports Station Chalet Shiga": "large-base-15-2",
+        "Chalet Shiga ski lockers": "large-base-15-2",
+        "Chalet Shiga baths and sauna": "large-base-15-2",
+        "Chalet Shiga laundromat": "large-base-15-2",
+        "Snow King Beer Bar": "large-base-15-2"
+      },
+      "food": [
+        "Snow King Beer Bar"
+      ]
+    },
+    {
+      "name": "Hotel Kodama",
+      "kind": "Lodging",
+      "osm": "way/311115382",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5137337,
+        36.7392916
+      ],
+      "precision": "building",
+      "sheet": "large-base-15-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7392916/138.5137337/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The named hotel is next to Chalet Shiga along the same road."
+      },
+      "sector": "Ichinose",
+      "services": [
+        "Hotel Kodama ski and snowboard rental"
+      ],
+      "tenantSheets": {
+        "Hotel Kodama ski and snowboard rental": "large-base-15-3"
+      }
+    },
+    {
+      "name": "Ichinose Quad",
+      "kind": "Access",
+      "osm": "node/1070200019",
+      "osmTimestamp": "2021-06-28T05:04:54Z",
+      "point": [
+        138.5135701,
+        36.7387384
+      ],
+      "precision": "point",
+      "sheet": "large-base-15-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7387384/138.5135701/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The lift terminal is on the family slope side of the road."
+      },
+      "sector": "Ichinose"
+    },
+    {
+      "name": "Ichinose Diamond Quad",
+      "kind": "Access",
+      "osm": "node/3148416835",
+      "osmTimestamp": "2025-01-02T01:50:05Z",
+      "point": [
+        138.5127563,
+        36.7403326
+      ],
+      "precision": "point",
+      "sheet": "large-base-15-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7403326/138.5127563/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The station building sits on the Diamond side of the base."
+      },
+      "sector": "Ichinose"
+    },
+    {
+      "name": "Yakebitaiyama No. 2 Gondola",
+      "kind": "Access",
+      "osm": "node/1070163059",
+      "osmTimestamp": "2022-08-19T13:28:59Z",
+      "point": [
+        138.5241434,
+        36.7468275
+      ],
+      "precision": "point",
+      "sheet": "large-base-16-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7468275/138.5241434/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The southern terminal adjoins the hotel wing. The Japanese directory puts rentals and the izakaya on the first floor of the terminal."
+      },
+      "sector": "Yakebitaiyama · South",
+      "services": [
+        "Yakebitaiyama South ski rental"
+      ],
+      "tenantSheets": {
+        "Yakebitaiyama South ski rental": "large-base-16-3",
+        "Izakaya YAKEBI": "large-base-16-4"
+      },
+      "food": [
+        "Izakaya YAKEBI"
+      ]
+    },
+    {
+      "name": "Yakebitaiyama No. 2 High-Speed Lift",
+      "kind": "Access",
+      "osm": "node/1070163022",
+      "osmTimestamp": "2026-08-30T12:22:13Z",
+      "point": [
+        138.5153358,
+        36.7438863
+      ],
+      "precision": "point",
+      "sheet": "large-base-17-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7438863/138.5153358/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station is beside the tree line southwest of the West building."
+      },
+      "sector": "Yakebitaiyama · West"
+    },
+    {
+      "name": "Okushiga gondola parking",
+      "kind": "Parking",
+      "osm": "way/939091063",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5353544,
+        36.7674111
+      ],
+      "precision": "lot",
+      "sheet": "large-base-18-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7674111/138.5353544/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The parking area extends north from the lower station. The resort distinguishes it from the smaller hotel area lot."
+      },
+      "outline": [
+        [
+          138.534738,
+          36.7682914
+        ],
+        [
+          138.5350379,
+          36.7675608
+        ],
+        [
+          138.5351324,
+          36.7672449
+        ],
+        [
+          138.5350995,
+          36.766929
+        ],
+        [
+          138.5351529,
+          36.7666723
+        ],
+        [
+          138.5352597,
+          36.7666065
+        ],
+        [
+          138.5355103,
+          36.7665308
+        ],
+        [
+          138.535572,
+          36.7666492
+        ],
+        [
+          138.5355761,
+          36.7668204
+        ],
+        [
+          138.5356295,
+          36.7670244
+        ],
+        [
+          138.5356336,
+          36.7672416
+        ],
+        [
+          138.5356213,
+          36.7675213
+        ],
+        [
+          138.5355514,
+          36.7676859
+        ],
+        [
+          138.5351283,
+          36.7680577
+        ],
+        [
+          138.534738,
+          36.7682914
+        ]
+      ],
+      "sector": "Okushiga Kogen"
+    }
+  ]
+}

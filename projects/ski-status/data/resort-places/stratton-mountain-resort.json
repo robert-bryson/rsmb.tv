@@ -1,0 +1,287 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "stratton-mountain-resort-0-p1": "https://www.stratton.com/-/media/stratton/pdfs/maps/251021_wintermap.pdf?rev=91319bc58d9f487994e44ab24664bea8",
+    "lodges0": "https://www.stratton.com/-/media/stratton/pdfs/maps/251021_wintermap.pdf?rev=91319bc58d9f487994e44ab24664bea8"
+  },
+  "sourceLabels": {
+    "stratton-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "lodges0": "2026/27 directory"
+  },
+  "places": [
+    {
+      "name": "Hubert Haus",
+      "kind": "Dining",
+      "osm": "way/1086033342",
+      "sheet": "stratton-mountain-resort-0-p1",
+      "point": [
+        -72.9205036,
+        43.095931
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9232716,43.0939098,-72.9177356,43.0979522/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Main Base Lodge",
+      "kind": "Lodges",
+      "osm": "way/1085119532",
+      "sheet": "lodges0",
+      "point": [
+        -72.907994,
+        43.113439
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9107628,43.1114178,-72.9052252,43.1154602/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Mid Mountain Lodge",
+      "kind": "Lodges",
+      "osm": "way/1104412644",
+      "sheet": "stratton-mountain-resort-0-p1",
+      "point": [
+        -72.9108806,
+        43.105692
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.913649,43.1036708,-72.9081122,43.1077132/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The two building layers and aerial agree on the mid-mountain roof."
+      }
+    },
+    {
+      "name": "Lot 1",
+      "kind": "Parking",
+      "osm": "way/31009928",
+      "sheet": "stratton-mountain-resort-0-p1",
+      "outline": [
+        [
+          -72.9024121,
+          43.1124099
+        ],
+        [
+          -72.9018887,
+          43.112673
+        ],
+        [
+          -72.9017465,
+          43.1127332
+        ],
+        [
+          -72.9016803,
+          43.112742
+        ],
+        [
+          -72.9016114,
+          43.1127413
+        ],
+        [
+          -72.9015442,
+          43.1127322
+        ],
+        [
+          -72.9014784,
+          43.1127144
+        ],
+        [
+          -72.9010777,
+          43.1125778
+        ],
+        [
+          -72.900673,
+          43.1124556
+        ],
+        [
+          -72.9004312,
+          43.1123616
+        ],
+        [
+          -72.9002962,
+          43.1122831
+        ],
+        [
+          -72.9001816,
+          43.1121949
+        ],
+        [
+          -72.9001025,
+          43.1121209
+        ],
+        [
+          -72.9001822,
+          43.1119982
+        ],
+        [
+          -72.9002269,
+          43.1119766
+        ],
+        [
+          -72.9002758,
+          43.1119638
+        ],
+        [
+          -72.900338,
+          43.1119711
+        ],
+        [
+          -72.9005317,
+          43.1120396
+        ],
+        [
+          -72.9006187,
+          43.112012
+        ],
+        [
+          -72.9008543,
+          43.1119734
+        ],
+        [
+          -72.9009143,
+          43.1119734
+        ],
+        [
+          -72.9009943,
+          43.111987
+        ],
+        [
+          -72.9016197,
+          43.1121439
+        ],
+        [
+          -72.9023177,
+          43.1123655
+        ],
+        [
+          -72.9024121,
+          43.1124099
+        ]
+      ],
+      "point": [
+        -72.9013471,
+        43.1123529
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9041158,43.1103317,-72.8985784,43.1143741/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    },
+    {
+      "name": "Lot 2",
+      "kind": "Parking",
+      "osm": "way/31009926",
+      "sheet": "stratton-mountain-resort-0-p1",
+      "outline": [
+        [
+          -72.8935386,
+          43.1087069
+        ],
+        [
+          -72.8927656,
+          43.1081135
+        ],
+        [
+          -72.8922736,
+          43.1079827
+        ],
+        [
+          -72.8916695,
+          43.1079588
+        ],
+        [
+          -72.8914651,
+          43.107942
+        ],
+        [
+          -72.8913251,
+          43.1078615
+        ],
+        [
+          -72.8910995,
+          43.1074373
+        ],
+        [
+          -72.8909954,
+          43.1070967
+        ],
+        [
+          -72.8910903,
+          43.1069019
+        ],
+        [
+          -72.8913352,
+          43.1068193
+        ],
+        [
+          -72.8915084,
+          43.1068412
+        ],
+        [
+          -72.8919848,
+          43.1070139
+        ],
+        [
+          -72.8921697,
+          43.1070085
+        ],
+        [
+          -72.8929145,
+          43.107523
+        ],
+        [
+          -72.8927696,
+          43.1076499
+        ],
+        [
+          -72.8937974,
+          43.1083988
+        ],
+        [
+          -72.8938211,
+          43.1085619
+        ],
+        [
+          -72.8936681,
+          43.1086827
+        ],
+        [
+          -72.8935386,
+          43.1087069
+        ]
+      ],
+      "point": [
+        -72.8920989,
+        43.1077631
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8948674,43.1057419,-72.8893304,43.1097843/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
+    }
+  ]
+}

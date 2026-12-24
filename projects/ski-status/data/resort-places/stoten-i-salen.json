@@ -1,0 +1,54 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "stoten-i-salen-0-p1": "https://www.stoten.se/wp-content/uploads/2025/07/Stoten_pistkarta_legend_6.2_web.pdf"
+  },
+  "sourceLabels": {
+    "stoten-i-salen-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Våffelstugan",
+      "kind": "Dining",
+      "osm": "node/13510616449",
+      "sheet": "stoten-i-salen-0-p1",
+      "point": [
+        12.8955031,
+        61.266246
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.8955031,61.266246&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both footprints match the isolated waffle hut roof."
+      }
+    },
+    {
+      "name": "Ski Lodge Soltorget",
+      "kind": "Lodging",
+      "osm": "way/1473695714",
+      "sheet": "stoten-i-salen-0-p1",
+      "point": [
+        12.8963051,
+        61.2666048
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Lantmäteriet",
+        "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=420&HEIGHT=420&SRS=EPSG:3006&BBOX=387080.39,6794191.9,387296.39,6794407.9",
+        "observation": "The Swedish orthophoto shows the completed T-shaped lodge. Its two side wings and rear wing match the resort’s floor plan.",
+        "support": "https://www.stoten.se/wp-content/uploads/2025/07/stoten_ski_lodge_soltorget.pdf"
+      }
+    }
+  ]
+}

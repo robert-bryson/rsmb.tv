@@ -1,4 +1,5 @@
 import { canonicalPathname } from '../utils/siteMetadata';
+import { shortLinkTarget } from '../utils/shortLinks';
 import { getPostBySlug } from '../content/posts';
 import siteAliases from '../content/siteAliases.json';
 import { pageLoaders, type PageLoaderKey } from './pageLoaders';
@@ -35,7 +36,7 @@ export function resolvePrefetchTarget(href: string, currentHref: string, base = 
         const root = `${base.replace(/\/+$/, '')}/`;
         if (!url.pathname.startsWith(root)) return null;
         const localPath = (pathname: string) => canonicalPathname(`/${pathname.slice(root.length)}`);
-        const canonical = (path: string) => aliases[path] ?? path;
+        const canonical = (path: string) => aliases[path] ?? shortLinkTarget(path, findPost) ?? path;
         const path = canonical(localPath(url.pathname));
         if (path === canonical(localPath(current.pathname))) return null;
         const article = /^\/(?:blog|trips)\/([^/]+)$/.exec(path);

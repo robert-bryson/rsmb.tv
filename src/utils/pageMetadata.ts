@@ -1,7 +1,7 @@
 import sitePages from '../content/sitePages.json' with { type: 'json' };
 import { getProjectPreview } from '../content/projectImages.ts';
 import { projects } from '../content/projects.ts';
-import { absoluteUrl, AUTHOR_PERSON, canonicalUrl, SITE_URL } from './siteMetadata.ts';
+import { absoluteUrl, articlePath, AUTHOR_PERSON, canonicalUrl, SITE_URL } from './siteMetadata.ts';
 
 type JsonLd = Record<string, unknown>;
 export interface MetadataImage {
@@ -122,7 +122,7 @@ export function staticPageMetadata(pathname: string, posts: PostMetadata[] = [])
 }
 
 export function articleUrl(post: Pick<PostMetadata, 'format' | 'slug'>): string {
-    return absoluteUrl(`/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}`);
+    return absoluteUrl(articlePath(post));
 }
 
 /** Resolve relative image paths against the article, as its rendered body does. */

@@ -1,0 +1,38 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "kenora-nordic-biathlon-club-0-p1": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf",
+    "operator-0c56fe62219f": "https://www.skikenora.ca/cross-country/"
+  },
+  "sourceLabels": {
+    "kenora-nordic-biathlon-club-0-p1": "2023 map · p. 1",
+    "operator-0c56fe62219f": "Visitor information"
+  },
+  "places": [
+    {
+      "name": "Mount Evergreen Chalet",
+      "kind": "Lodges",
+      "note": "Chalet complex. Check signs for the Nordic desk.",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.43159102-dc9c-4fbb-ac43-fe51263e242d#18/49.7929955/-94.4137564",
+      "point": [
+        -94.4137564,
+        49.7929955
+      ],
+      "precision": "site",
+      "sheet": "kenora-nordic-biathlon-club-0-p1",
+      "services": [
+        "Nordic pass pickup",
+        "Nordic rentals"
+      ],
+      "tenantSheets": {
+        "Nordic pass pickup": "operator-0c56fe62219f",
+        "Nordic rentals": "operator-0c56fe62219f"
+      }
+    }
+  ],
+  "imagery": {
+    "provider": "Esri World Imagery",
+    "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-94.4137564,49.7929955&level=18"
+  }
+}

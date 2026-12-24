@@ -1,0 +1,52 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "pal-arinsal-0-p1": "https://www.palarinsal.com/sites/default/files/document/2025-11/PA_HI%2025-26_MAPA_PLANIGRAFIA_AMB%20LLEGENDA_0.pdf"
+  },
+  "sourceLabels": {
+    "pal-arinsal-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Comallemple",
+      "kind": "Lodges",
+      "osm": "way/215247841",
+      "sheet": "pal-arinsal-0-p1",
+      "point": [
+        1.4706489,
+        42.5731314
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.4706489,42.5731314&level=17"
+      }
+    },
+    {
+      "name": "La Caubella",
+      "kind": "Lodges",
+      "osm": "way/225147550",
+      "sheet": "pal-arinsal-0-p1",
+      "point": [
+        1.491613,
+        42.536138
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.491613,42.536138&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The base building footprint follows the roof beside the forecourt."
+      }
+    }
+  ]
+}

@@ -1,0 +1,661 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "les-menuires-access19-p2": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf#page=2",
+    "les-menuires-access19-p1": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf#page=1"
+  },
+  "sourceLabels": {
+    "les-menuires-access19-p2": "Undated map · p. 2",
+    "les-menuires-access19-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Hillary",
+      "kind": "Dining",
+      "osm": "node/4594545690",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5448415,
+        45.3189954
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46985&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Bulle",
+      "kind": "Dining",
+      "osm": "node/13566069218",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5421539,
+        45.3123197
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46988&TILECOL=67917&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Chouette",
+      "kind": "Dining",
+      "osm": "node/9484190670",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5411067,
+        45.3143369
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46987&TILECOL=67917&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Ferme de Reberty",
+      "kind": "Dining",
+      "osm": "node/4648366493",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5471591,
+        45.3173237
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46986&TILECOL=67919&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The terrace side of the building matches the mapped restaurant in the village plan."
+      }
+    },
+    {
+      "name": "La Maison de Savoy",
+      "kind": "Dining",
+      "osm": "node/11991893319",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.544275,
+        45.3151904
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46987&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Trattoria",
+      "kind": "Dining",
+      "osm": "node/3982063321",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5378296,
+        45.3235839
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French building layer and mapped restaurant overlap at the corner facing the plaza."
+      }
+    },
+    {
+      "name": "Le Capricorne",
+      "kind": "Dining",
+      "osm": "way/181947968",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5377388,
+        45.3249913
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Le Challenge",
+      "kind": "Dining",
+      "osm": "node/2417465591",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5381212,
+        45.3246307
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes put the restaurant in the long wing beside the path."
+      }
+    },
+    {
+      "name": "Le Setor",
+      "kind": "Dining",
+      "osm": "way/181947285",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5392293,
+        45.3133762
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46988&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Lili Pizza",
+      "kind": "Dining",
+      "osm": "node/11468731469",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5452179,
+        45.3179543
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46985&TILECOL=67919&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cadastral frontage and shop pin agree at the south end of the block."
+      }
+    },
+    {
+      "name": "Là-Haut",
+      "kind": "Dining",
+      "osm": "node/3977968357",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5348149,
+        45.3272766
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46980&TILECOL=67915&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The listing and building outlines agree on the lodge facing the snow."
+      }
+    },
+    {
+      "name": "Pépé Nicolas",
+      "kind": "Dining",
+      "osm": "node/13059358001",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5479059,
+        45.3045698
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46992&TILECOL=67920&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Aconit",
+      "kind": "Lodging",
+      "osm": "way/46139779",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5407765,
+        45.3149806
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46987&TILECOL=67917&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Centrale de Réservation",
+      "kind": "Services",
+      "osm": "way/181943229",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5384435,
+        45.3254977
+      ],
+      "precision": "building",
+      "services": [
+        "Chalet de l'Adret"
+      ],
+      "tenantSheets": {
+        "Chalet de l'Adret": "les-menuires-access19-p2"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46981&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Chalet Geffriand",
+      "kind": "Lodging",
+      "osm": "way/181942875",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5349556,
+        45.3317925
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46978&TILECOL=67915&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Chalet du Mont Vallon",
+      "kind": "Lodging",
+      "osm": "way/233305180",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5389091,
+        45.3152785
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.5389091,45.3152785&level=18"
+      }
+    },
+    {
+      "name": "Fahrenheit Seven Les Menuires",
+      "kind": "Lodging",
+      "osm": "way/181942817",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5344662,
+        45.3273253
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46980&TILECOL=67915&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "L'Orée des Pistes",
+      "kind": "Lodging",
+      "osm": "relation/10587549",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5416351,
+        45.3130003
+      ],
+      "precision": "building",
+      "services": [
+        "Skiset - Bruyères"
+      ],
+      "tenantSheets": {
+        "Skiset - Bruyères": "les-menuires-access19-p2"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46988&TILECOL=67917&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "L'Ours Blanc",
+      "kind": "Lodging",
+      "osm": "way/45897887",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5436262,
+        45.3180672
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46985&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Biellaz",
+      "kind": "Lodging",
+      "osm": "way/46140157",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5408578,
+        45.3160809
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46986&TILECOL=67917&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Sapinière",
+      "kind": "Lodging",
+      "osm": "way/181942995",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5428748,
+        45.3202666
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46984&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Le Cœur des Loges",
+      "kind": "Lodging",
+      "osm": "way/591804857",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5358979,
+        45.331903
+      ],
+      "precision": "building",
+      "food": [
+        "Le bistrot des cimes"
+      ],
+      "tenantSheets": {
+        "Le bistrot des cimes": "les-menuires-access19-p2"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46978&TILECOL=67915&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Les Arcosses",
+      "kind": "Lodging",
+      "osm": "way/46140162",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5406579,
+        45.316486
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46986&TILECOL=67917&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The long curved roof matches both outlines on the uphill side."
+      }
+    },
+    {
+      "name": "Les Chalets de l'Adonis",
+      "kind": "Lodging",
+      "osm": "way/38091364",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5444037,
+        45.3117515
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46988&TILECOL=67918&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The roof links the two chalet wings at this position."
+      }
+    },
+    {
+      "name": "Les Melezes",
+      "kind": "Lodging",
+      "osm": "way/46140240",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5436874,
+        45.3158646
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46986&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Les Montagnettes",
+      "kind": "Lodging",
+      "osm": "node/613607889",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.542101,
+        45.320243
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46984&TILECOL=67917&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The regional tourism office directs guests to this part of Le Hameau de la Sapinière. The pin marks the chalet complex. The signed ski shop and the reception door may be separate.",
+        "source": "https://www.inauvergnerhonealpes.com/fiches/groupe-montagnettes-le-hameau-de-la-sapiniere/",
+        "previous": [
+          6.5422833,
+          45.3200166
+        ]
+      }
+    },
+    {
+      "name": "Les Origanes",
+      "kind": "Lodging",
+      "osm": "way/46141300",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5433646,
+        45.3146529
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46987&TILECOL=67918&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Neige et Ciel",
+      "kind": "Lodging",
+      "osm": "relation/12339301",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5381756,
+        45.3271424
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46980&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Club des sports",
+      "kind": "Services",
+      "osm": "node/5940503286",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.538029,
+        45.3229953
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46983&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Extremountain",
+      "kind": "Services",
+      "osm": "node/8012779919",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5378378,
+        45.324028
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Garage des Pistes",
+      "kind": "Services",
+      "osm": "way/46792228",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5682767,
+        45.296907
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46996&TILECOL=67927&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La Godille",
+      "kind": "Services",
+      "osm": "node/2416556070",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5376096,
+        45.3232574
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "La grange Berger",
+      "kind": "Services",
+      "osm": "node/5480195314",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5378388,
+        45.3234296
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Nouba Shop",
+      "kind": "Services",
+      "osm": "node/3982066058",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5376885,
+        45.3236902
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Salle Léo Lacroix",
+      "kind": "Services",
+      "osm": "way/181943257",
+      "sheet": "les-menuires-access19-p1",
+      "point": [
+        6.5391526,
+        45.322051
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46983&TILECOL=67916&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both building layers support the connection between the hall and adjoining block."
+      }
+    },
+    {
+      "name": "Ski Top",
+      "kind": "Services",
+      "osm": "node/3982065887",
+      "sheet": "les-menuires-access19-p2",
+      "point": [
+        6.5378055,
+        45.3239418
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1417 @@
+{
+  "filters": [
+    "[amenity~\"^(parking|restaurant|cafe|fast_food|bar|pub|food_court|shelter|ski_rental|ski_school)$\"]",
+    "[tourism~\"^(alpine_hut|wilderness_hut|hotel|hostel|guest_house|information)$\"][name]",
+    "[building][name]",
+    "[shop][name]",
+    "[aerialway=station][name]"
+  ],
+  "groups": {
+    "na0": {
+      "areas": {
+        "whistler-blackcomb": "50.06149,-123.00534,50.12917,-122.87459",
+        "park-city-mountain": "40.60226,-111.57435,40.70253,-111.48870",
+        "palisades-tahoe": "39.17251,-120.29430,39.21226,-120.20773",
+        "big-sky-resort": "45.24014,-111.47203,45.32799,-111.34786",
+        "vail-mountain": "39.58811,-106.41127,39.65024,-106.30757",
+        "powder-mountain": "41.34741,-111.81774,41.42043,-111.71256"
+      },
+      "sha": "9618e2b18b880d537cc0bc74aa1b395663945864d8b5ba0eeb9290d8e455079e",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na1": {
+      "areas": {
+        "heavenly": "38.90628,-119.95230,38.97313,-119.87444",
+        "deer-valley-resort": "40.58606,-111.53725,40.64888,-111.42908",
+        "mt-bachelor": "43.95806,-121.72814,44.01035,-121.63951",
+        "lake-louise": "51.42697,-116.17629,51.48412,-116.08879",
+        "red-mountain-resort": "49.08047,-117.88177,49.13038,-117.80210",
+        "steamboat-ski-resort": "40.42644,-106.82217,40.48443,-106.73737"
+      },
+      "sha": "8f29b977d281e58e4d3e7c04bf2b8f9589124f5ea384dd12922a0bfccdfa7881",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na2": {
+      "areas": {
+        "castle-mountain-resort": "49.28301,-114.45846,49.33471,-114.39944",
+        "mammoth-mountain": "37.61733,-119.06509,37.66091,-118.97596",
+        "kicking-horse": "51.26226,-117.11047,51.30762,-117.03273",
+        "banff-sunshine": "51.06378,-115.80351,51.12241,-115.73470",
+        "snowmass": "39.15703,-106.99422,39.22023,-106.90619",
+        "silverstar-mountain-resort": "50.34232,-119.08892,50.40670,-119.00147"
+      },
+      "sha": "a9e60619dfb545a7d042996b527b8c2bf8bd8c73ffcbbc6ee98eaf8202dbff77",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na3": {
+      "areas": {
+        "whitewater-mountain-resort": "49.42426,-117.19407,49.45998,-117.11618",
+        "northstar-california-resort": "39.23016,-120.16637,39.28744,-120.10791",
+        "keystone-resort": "39.55452,-105.97114,39.61321,-105.89758",
+        "revelstoke": "50.94138,-118.17586,50.99597,-118.08277",
+        "winter-park-resort": "39.83527,-105.81158,39.89856,-105.74439",
+        "snowbasin-resort": "41.17450,-111.89409,41.22796,-111.83117"
+      },
+      "sha": "cb5503c05d5b344da5b81a46593c74f3adde5f03c41d38d90fdc706379563c89",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na4": {
+      "areas": {
+        "whitefish-mountain-resort": "48.46597,-114.38466,48.52578,-114.30920",
+        "panorama-mountain-resort": "50.41705,-116.25904,50.46844,-116.16740",
+        "breckenridge-ski-resort": "39.44354,-106.11897,39.50722,-106.03804",
+        "schweitzer-mountain-resort": "48.35097,-116.65611,48.40502,-116.58559",
+        "alta": "40.55748,-111.65859,40.60048,-111.59034",
+        "grand-targhee-resort": "43.75743,-110.97205,43.80941,-110.91357"
+      },
+      "sha": "e5bafa74e952c63b605d072676971d159f676c152f2a953577031193f98f43c3",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na5": {
+      "areas": {
+        "bogus-basin": "43.74723,-116.12065,43.79063,-116.05064",
+        "crystal-mountain": "46.90189,-121.51813,46.96402,-121.45676",
+        "copper-mountain": "39.44887,-106.19563,39.50750,-106.12687",
+        "sun-valley-bald-mountain": "43.63303,-114.42124,43.69053,-114.35720",
+        "jackson-hole-mountain-resort": "43.57225,-110.88562,43.61749,-110.81331",
+        "49-north-mountain-resort": "48.27497,-117.60510,48.30967,-117.51803"
+      },
+      "sha": "8a655bea2a5bf9f2f0ce624f16f64acb909423763a4754c8e1d251f65e016fb6",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na6": {
+      "areas": {
+        "kirkwood-mountain-resort": "38.65053,-120.09576,38.69716,-120.03356",
+        "discovery-ski-area": "46.23983,-113.29465,46.28788,-113.20970",
+        "mt-hood-meadows": "45.31728,-121.69432,45.36238,-121.62440",
+        "telluride-ski-resort": "37.88537,-107.87408,37.94676,-107.80429",
+        "beaver-creek-resort": "39.55871,-106.57381,39.64097,-106.48720",
+        "bridger-bowl": "45.79315,-110.94456,45.83966,-110.88483"
+      },
+      "sha": "a51651da3dddad02b0e6bc6a810670c4745f7747758f84ea9aa94f9b930aa57e",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na7": {
+      "areas": {
+        "mission-ridge": "47.26625,-120.44260,47.30048,-120.37683",
+        "montana-snowbowl": "47.00024,-114.04018,47.04566,-113.97208",
+        "sierra-at-tahoe-ski-resort": "38.77915,-120.11030,38.81315,-120.04765",
+        "brundage-mountain-resort": "44.98010,-116.16927,45.02272,-116.11718",
+        "kimberley-alpine-resort": "49.66904,-116.06447,49.70731,-115.99337",
+        "lost-trail": "45.67254,-113.98250,45.72022,-113.93247"
+      },
+      "sha": "0ba0c0c4a2ca38a84c4b4642d98e7b3f5319a4ccd8d83a273e5c5d52640254be",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na8": {
+      "areas": {
+        "loveland-ski-area": "39.65672,-105.93578,39.70105,-105.88564",
+        "marmot-basin": "52.77802,-118.13894,52.81208,-118.07048",
+        "mt-spokane-ski-snowboard-park": "47.90680,-117.14179,47.94894,-117.08326",
+        "mount-washington-alpine-resort": "49.72844,-125.32318,49.77316,-125.27326",
+        "timberline-lodge-ski-area": "45.29593,-121.75661,45.36604,-121.69156",
+        "bear-valley-mountain-resort": "38.45872,-120.07731,38.50871,-120.02832"
+      },
+      "sha": "dd3e2faf7235371c4a595a3c9e14041e9f08140d3e11870149742b9337bba864",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na9": {
+      "areas": {
+        "sugar-bowl-resort": "39.28048,-120.36487,39.32090,-120.30648",
+        "purgatory-resort": "37.60434,-107.87055,37.64217,-107.80158",
+        "red-lodge-mountain": "45.17070,-109.38762,45.20876,-109.32540",
+        "alyeska-resort": "60.94259,-149.12671,60.98197,-149.04559",
+        "tamarack-resort": "44.65983,-116.17530,44.71041,-116.11038",
+        "powderhorn-mountain-resort": "39.04539,-108.17951,39.07697,-108.12856"
+      },
+      "sha": "4c860f9abece9f269e3b330f77c0f635b1becceefe195754a67acb9947a9fca9",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na10": {
+      "areas": {
+        "silver-mountain-resort": "47.47801,-116.16104,47.54815,-116.10443",
+        "wolf-creek-ski-area": "37.44246,-106.81579,37.48598,-106.75605",
+        "crested-butte-mountain-resort": "38.87171,-106.97578,38.92170,-106.91152",
+        "killington": "43.58432,-72.83112,43.63826,-72.74662",
+        "great-divide-ski-area": "46.73109,-112.35207,46.77132,-112.30010",
+        "june-mountain": "37.73269,-119.09961,37.77734,-119.04943"
+      },
+      "sha": "c416e2cfc0fc28c7a4f7914a19350cdda5ea1e8b92cc0129b9c3d437c60021e4",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na11": {
+      "areas": {
+        "arapahoe-basin": "39.60359,-105.90065,39.64975,-105.84859",
+        "white-pass-ski-area": "46.59715,-121.43058,46.64590,-121.36494",
+        "sugarloaf": "45.02376,-70.34593,45.07431,-70.28572",
+        "taos-ski-valley": "36.55449,-105.47263,36.60331,-105.42912",
+        "homewood-mountain-resort": "39.05953,-120.19742,39.09529,-120.14933",
+        "mt-rose-ski-tahoe": "39.30276,-119.90622,39.33599,-119.86134"
+      },
+      "sha": "c57b66b7c4f6a7bbc3f35435d5289d0e2876644397b8a6e7254703f6865da508",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na12": {
+      "areas": {
+        "solitude-mountain-resort": "40.59041,-111.62591,40.63422,-111.58167",
+        "the-summit-at-snoqualmie": "47.37351,-121.43833,47.43278,-121.38531",
+        "soldier-mountain-ski-area": "43.47507,-114.86369,43.50363,-114.81843",
+        "monarch-mountain": "38.49363,-106.36593,38.53430,-106.31943",
+        "stevens-pass": "47.71801,-121.11936,47.75194,-121.05782",
+        "apex-mountain-resort": "49.36572,-119.94753,49.40124,-119.88097"
+      },
+      "sha": "da95a268f690359f0c268cb582af02f36feb3c361d0ce7d04300ad208ec35a3d",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na13": {
+      "areas": {
+        "pebble-creek-ski-area": "42.75528,-112.17354,42.78898,-112.13195",
+        "brighton-resort": "40.57574,-111.60837,40.60833,-111.55171",
+        "aspen-highlands": "39.13065,-106.88738,39.19508,-106.83799",
+        "lookout-pass": "47.43362,-115.75473,47.46832,-115.68596",
+        "nakiska-ski-area": "50.93435,-115.20339,50.96249,-115.13565",
+        "lutsen-mountains": "47.63853,-90.74586,47.67618,-90.69554"
+      },
+      "sha": "3eab23589d383e5d6d7b0037465d0412f2d129527297b6749155051d77b958c4",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na14": {
+      "areas": {
+        "mt-hood-skibowl": "45.27932,-121.80179,45.30939,-121.74383",
+        "powder-king-mountain-resort": "55.34853,-122.65739,55.39034,-122.59836",
+        "aspen-mountain": "39.13691,-106.83956,39.19378,-106.79870",
+        "sunday-river": "44.44945,-70.92084,44.49999,-70.83489",
+        "dodge-ridge": "38.17191,-119.96677,38.21008,-119.91082",
+        "beaver-mountain": "41.95573,-111.57697,41.99055,-111.52786"
+      },
+      "sha": "49850a9b61f5bbee5090972514fa2f2991c4f764d4c10ea26cd9a584d55f42c2",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na15": {
+      "areas": {
+        "alpental": "47.42643,-121.45635,47.45575,-121.41471",
+        "china-peak": "37.21007,-119.17622,37.24320,-119.13826",
+        "hoodoo-ski-area": "44.38879,-121.90073,44.41958,-121.86049",
+        "kelly-canyon": "43.62482,-111.64240,43.65347,-111.59872",
+        "arizona-snowbowl": "35.31822,-111.72275,35.34194,-111.67340",
+        "tremblant": "46.19187,-74.60000,46.24103,-74.51223"
+      },
+      "sha": "bc8b3eacda4231b2ba31771c3728b111c348b8ca7875ef892e6739ef134ceb25",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na16": {
+      "areas": {
+        "moose-mountain-ski-resort": "64.92966,-148.00882,64.95977,-147.93905",
+        "ski-apache": "33.37753,-105.82368,33.40764,-105.77574",
+        "sunlight-mountain-resort": "39.37479,-107.36062,39.40844,-107.31814",
+        "hudson-bay-mountain": "54.75350,-127.29279,54.79921,-127.18783",
+        "eldora-mountain-resort": "39.92511,-105.61884,39.95781,-105.57053",
+        "stratton-mountain-resort": "43.08162,-72.93558,43.12084,-72.87968"
+      },
+      "sha": "cb13ba75f87899e6a7870f8a31a1236be9b4275ec596a0003257fda4c83b3693",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na17": {
+      "areas": {
+        "okemo-mountain-resort": "43.38050,-72.76183,43.43403,-72.70473",
+        "ski-santa-fe": "35.77818,-105.81109,35.80447,-105.76801",
+        "brian-head-resort": "37.67262,-112.87251,37.70964,-112.82149",
+        "eagle-point": "38.30098,-112.40121,38.34435,-112.35640",
+        "eaglecrest-ski-area": "58.25070,-134.53401,58.28399,-134.48792",
+        "showdown-montana": "46.81967,-110.73176,46.85202,-110.68519"
+      },
+      "sha": "379379aa032aabcd999d3723130114936ccb5158991e67ab8299dc173567a447",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na18": {
+      "areas": {
+        "mt-shasta-ski-park": "41.31258,-122.21984,41.35325,-122.17478",
+        "mount-bohemia": "47.37745,-88.03223,47.40237,-87.98553",
+        "sundance-mountain-resort": "40.36065,-111.60809,40.39901,-111.56836",
+        "mount-snow": "42.94248,-72.93461,42.97763,-72.87951",
+        "baldy-mountain-resort": "49.14238,-119.27182,49.17495,-119.21372",
+        "black-mountain-of-maine": "44.56692,-70.64085,44.59344,-70.60304"
+      },
+      "sha": "114317a0494f1c015648619d08069a0d4a0b2402f67c5f76225266ef67bf7d6e",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na19": {
+      "areas": {
+        "cypress-mountain": "49.37056,-123.22562,49.41764,-123.17710",
+        "saddleback": "44.92500,-70.54983,44.95968,-70.49333",
+        "terry-peak": "44.31873,-103.85107,44.34713,-103.81238",
+        "sugarbush-resort": "44.11852,-72.93997,44.18625,-72.88257",
+        "willamette-pass": "43.59147,-122.04881,43.62340,-121.99687",
+        "ski-land": "65.03815,-147.44471,65.06473,-147.37606"
+      },
+      "sha": "deadaf822517341360f95582b748e9867c204fa31d2e656cdfcfc5f106064dcf",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na20": {
+      "areas": {
+        "mont-sainte-anne": "47.06666,-70.95698,47.10813,-70.89505",
+        "antelope-butte": "44.59222,-107.53193,44.61938,-107.49279",
+        "arctic-valley": "61.23574,-149.55248,61.26426,-149.49051",
+        "donner-ski-ranch": "39.30876,-120.35737,39.33755,-120.31972",
+        "pomerelle-mountain-resort": "42.29997,-113.63272,42.32768,-113.59465",
+        "snow-king-mountain": "43.45070,-110.77954,43.48065,-110.73781"
+      },
+      "sha": "223b639d27085a4dfee550a8a8c322cb2836ccc57fbabdf9304dca71ade2dc39",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na21": {
+      "areas": {
+        "stowe": "44.50049,-72.82476,44.55881,-72.75570",
+        "cooper": "39.33889,-106.31127,39.36986,-106.26631",
+        "buttermilk": "39.17191,-106.89490,39.21334,-106.84507",
+        "pico-mountain": "43.63182,-72.85946,43.66955,-72.82269",
+        "bretton-woods": "44.23458,-71.49246,44.26728,-71.44481",
+        "gore-mountain": "43.65887,-74.05852,43.70533,-73.98156"
+      },
+      "sha": "ce9c1eb20f78ed8609b5f7162ef7206361ee402c5a0adbb58a138ea3ed883e23",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na22": {
+      "areas": {
+        "bluewood": "46.06161,-117.87247,46.09059,-117.83214",
+        "bromont-montagne-dexperiences": "45.27127,-72.66155,45.31044,-72.61244",
+        "mont-edouard": "48.14481,-70.30657,48.17519,-70.27038",
+        "mt-abram": "44.36187,-70.73157,44.38976,-70.69241",
+        "the-highlands-at-harbor-springs": "45.45780,-84.96321,45.49231,-84.92485",
+        "massif-du-sud": "46.59877,-70.50746,46.62884,-70.46425"
+      },
+      "sha": "a84520df30af3f1c633795e85d646a342780af8457f20ec7dc957c7a2e525327",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na23": {
+      "areas": {
+        "boyne-mountain": "45.14830,-84.96472,45.17853,-84.91716",
+        "le-massif": "47.26357,-70.62664,47.29612,-70.56233",
+        "granby-ranch": "40.02877,-105.92690,40.05566,-105.87856",
+        "loon-mountain-resort": "44.02752,-71.67227,44.06394,-71.60672",
+        "harper-mountain": "50.70902,-120.15338,50.73537,-120.11202",
+        "jay-peak-resort": "44.91182,-72.54283,44.94624,-72.49018"
+      },
+      "sha": "5b7bc7f121e17cf9c668df1ec76bff25a4a9dfbd121308394ce81df5042040dc",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na24": {
+      "areas": {
+        "titus-mountain": "44.73337,-74.25690,44.77476,-74.22299",
+        "blue-mountain-resort-on": "44.48087,-80.34377,44.51833,-80.29176",
+        "white-pine-resort": "42.96031,-109.76966,42.98510,-109.73350",
+        "manning-park": "49.05684,-120.93833,49.08845,-120.83866",
+        "station-touristique-stoneham": "47.01202,-71.41663,47.04852,-71.37276",
+        "hunter-mountain": "42.18809,-74.25374,42.21816,-74.19626"
+      },
+      "sha": "f0689b46d68e25c22b6205dfa5c7324d94bed4d7382f173174586e437913a65a",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na25": {
+      "areas": {
+        "attitash-mountain-resort": "44.05765,-71.26371,44.09013,-71.20724",
+        "smugglers-notch-resort": "44.54984,-72.79727,44.59668,-72.74348",
+        "afton-alps": "44.84089,-92.80298,44.86501,-92.76882",
+        "blue-knob-all-season-resort": "40.28109,-78.57487,40.30656,-78.54115",
+        "bolton-valley-resort": "44.40040,-72.87455,44.43270,-72.81986",
+        "devil-s-head-resort": "43.41044,-89.64556,43.43468,-89.60927"
+      },
+      "sha": "9ac1a11e418c4a25c5de372280e4973864df3196c5c0532432f3e57ca4ed655b",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na26": {
+      "areas": {
+        "loup-loup-ski-bowl": "48.38030,-119.93799,48.40341,-119.89864",
+        "sandia-peak-ski-area": "35.18330,-106.47620,35.21515,-106.40284",
+        "whitecap-mountains-resort": "46.39094,-90.42169,46.41730,-90.38489",
+        "whiteface": "44.34431,-73.91622,44.38123,-73.84922",
+        "sun-valley-dollar-mountain": "43.66735,-114.36263,43.69785,-114.32484",
+        "cannon-mountain": "44.15024,-71.72558,44.18677,-71.67850"
+      },
+      "sha": "fe4fece8006ea5b24191b2e05869812abbd3e2cdfe734b4289a3702b6e6415bd",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na27": {
+      "areas": {
+        "red-river-ski-summer-area": "36.68119,-105.42367,36.71613,-105.39392",
+        "seven-springs-mountain-resort": "40.00528,-79.32505,40.04030,-79.28106",
+        "pajarito-mountain": "35.87724,-106.41475,35.90716,-106.36610",
+        "mountain-high": "34.34972,-117.70741,34.39439,-117.66524",
+        "snowshoe-mountain": "38.39397,-80.02593,38.45530,-79.97422",
+        "waterville-valley-resort": "43.94662,-71.56602,43.97428,-71.51538"
+      },
+      "sha": "2b1c8a62273ce8919ba3131efe22128278a41ae35c87977e71682c176af63231",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na28": {
+      "areas": {
+        "burke-mountain-resort": "44.56308,-71.92655,44.59769,-71.87402",
+        "big-powderhorn": "46.49490,-90.11283,46.51728,-90.07327",
+        "shames-mountain": "54.47733,-128.98886,54.50850,-128.93942",
+        "ragged-mountain-resort": "43.46304,-71.86534,43.49255,-71.82439",
+        "snowy-range-ski-area": "41.32638,-106.20002,41.34884,-106.15608",
+        "nub-s-nob": "45.45026,-84.92077,45.48048,-84.88561"
+      },
+      "sha": "69877debff232c1b7d5b98339f327137479a0893296b1df703c8e0b3bd76e201",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na29": {
+      "areas": {
+        "mont-orford": "45.29994,-72.25401,45.33053,-72.19935",
+        "snow-summit": "34.21315,-116.90871,34.24404,-116.87461",
+        "snow-valley-mountain-resort": "34.19400,-117.05034,34.23223,-117.02311",
+        "mount-sunapee": "43.30643,-72.09923,43.34142,-72.05220",
+        "marble-mountain": "48.92537,-57.85102,48.95601,-57.79632",
+        "mont-sutton": "45.07747,-72.58220,45.11231,-72.53500"
+      },
+      "sha": "c0397ccec55d011ccbe54c2efb500245bcc943209289390a03dc781500c8db4c",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na30": {
+      "areas": {
+        "gunstock-mountain-resort": "43.51770,-71.38928,43.55085,-71.34937",
+        "mount-cain": "50.21107,-126.36827,50.23407,-126.32456",
+        "wildcat-mountain": "44.24148,-71.25381,44.27303,-71.21065",
+        "cherry-peak": "41.91057,-111.76799,41.93402,-111.73874",
+        "greek-peak-mountain-resort": "42.48741,-76.16375,42.51619,-76.11335",
+        "sipapu-ski-summer-resort": "36.13735,-105.56693,36.16157,-105.53882"
+      },
+      "sha": "4fca3f56d34af45d25dc97c77306c323d2ae076946b70838831ade3ce9706ba4",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na31": {
+      "areas": {
+        "magic-mountain-ski-area": "43.18123,-72.78273,43.20987,-72.74604",
+        "sasquatch-mountain-resort": "49.36949,-121.96317,49.40067,-121.91803",
+        "asessippi-ski-area-resort": "50.93757,-101.35343,50.95873,-101.31154",
+        "bousquet-mountain-0": "42.40435,-73.29434,42.42651,-73.26543",
+        "granite-peak": "44.91257,-89.70601,44.93754,-89.66518",
+        "middlebury-snowbowl": "43.91748,-72.97570,43.94779,-72.93441"
+      },
+      "sha": "3c3996a439cf9f6795475e8afec041b216f5dec4e0ed582597fd8f2ea1047fb7",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na32": {
+      "areas": {
+        "mount-baldy-ski-area": "48.51368,-89.13942,48.53532,-89.10818",
+        "mt-seymour": "49.35361,-122.96202,49.38868,-122.92769",
+        "bear-mountain": "34.20285,-116.87683,34.23613,-116.84190",
+        "mt-norquay": "51.18025,-115.62998,51.22207,-115.57748",
+        "buffalo-ski-club": "42.66420,-78.71066,42.68945,-78.68066",
+        "spirit-mountain": "46.70646,-92.23139,46.72832,-92.19555"
+      },
+      "sha": "614eec0f93f30b3c227db6f1f0100290a70508ef7c94518ffb3c588aa0b9bfc0",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na33": {
+      "areas": {
+        "mount-st-louis-moonstone": "44.61352,-79.68550,44.64107,-79.65167",
+        "mont-rigaud": "45.45559,-74.34973,45.47575,-74.32069",
+        "destination-owls-head": "45.05471,-72.31246,45.08866,-72.27840",
+        "magic-mountain-idaho": "42.17557,-114.30427,42.19737,-114.26565",
+        "mont-blanc-quebec": "46.09055,-74.50957,46.11629,-74.46789",
+        "pats-peak": "43.14201,-71.81158,43.17080,-71.77771"
+      },
+      "sha": "04abff2966d7bf19b8f4b4f11bc6b4c5b5a8a40ab715c89ca2207a8b3ebbacc0",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na34": {
+      "areas": {
+        "mont-ripley-ski-area": "47.12006,-88.57552,47.14095,-88.54472",
+        "camden-snow-bowl": "44.20393,-69.15846,44.22461,-69.12369",
+        "dartmouth-skiway": "43.77066,-72.11700,43.79739,-72.07610",
+        "saskadena-six-ski-area": "43.65203,-72.56340,43.67331,-72.53189",
+        "searchmont-resort": "46.75615,-84.06434,46.77881,-84.02410",
+        "camp-fortune": "45.49661,-75.86438,45.52540,-75.82504"
+      },
+      "sha": "2541e6c6974d8d8819d08cce6e1081317a2f0deea01b7320f01b0f22c46081b0",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na35": {
+      "areas": {
+        "val-direne": "48.46455,-67.59881,48.49010,-67.56029",
+        "big-rock-mountain": "46.51297,-67.84004,46.53474,-67.80459",
+        "fairmont-hot-springs": "50.32297,-115.85124,50.34905,-115.80293",
+        "powder-ridge-connecticut": "41.49143,-72.75608,41.51064,-72.72661",
+        "trollhaugen-ski-area": "45.33864,-92.63547,45.36043,-92.60394",
+        "hidden-valley-ski-resort": "38.52597,-90.66984,38.54479,-90.64135"
+      },
+      "sha": "7e441717ddc748b55e6a8f334cc373a4c5346eae58bbddecf32955e76279e76a",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na36": {
+      "areas": {
+        "powder-ridge": "45.33471,-94.32204,45.35350,-94.29425",
+        "mount-kato": "44.11979,-94.05198,44.14057,-94.02087",
+        "frost-fire-park": "48.90192,-98.08230,48.91962,-98.05196",
+        "brandywine": "41.27425,-81.56700,41.29301,-81.53988",
+        "cuchara": "37.32683,-105.14884,37.35715,-105.11428",
+        "detroit-mountain": "46.80549,-95.79797,46.82507,-95.77014"
+      },
+      "sha": "6a4bc82e634913301e1e4a61cd75a24dec76830d24aaa44f36579d1293a0617f",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na37": {
+      "areas": {
+        "mt-holiday": "44.73219,-85.52780,44.75088,-85.50194",
+        "boston-mills": "41.25412,-81.57874,41.27328,-81.55298",
+        "ski-saint-bruno": "45.54502,-73.34790,45.56630,-73.31656",
+        "paul-bunyan-ski-hill": "45.31572,-88.53716,45.33328,-88.51199",
+        "hyland-hills": "44.83261,-93.37758,44.85405,-93.35317",
+        "snowstar": "41.41721,-90.75733,41.43262,-90.73635"
+      },
+      "sha": "de1132cc220dea96a49c87486805dc7e3201b2f5ab4dd8eaf6d892c6568b20f7",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na38": {
+      "areas": {
+        "nutt-hill": "43.74267,-88.00127,43.75966,-87.97934",
+        "bear-basin-nordic-center": "44.92712,-116.16905,44.96059,-116.12646",
+        "bear-valley-adventure-company": "38.42271,-120.08512,38.47522,-120.00705",
+        "bethel-village-trails": "44.35964,-70.81873,44.41635,-70.75955",
+        "big-moose": "45.48137,-69.72443,45.51410,-69.68682",
+        "black-jack-cross-country-ski-club": "49.10177,-117.86638,49.16495,-117.78628"
+      },
+      "sha": "86e91e25eac3214054bdc43a55d486ac2360e3aa1674ac899abe506585623c30",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na39": {
+      "areas": {
+        "caledonia-nordic-ski-club": "53.94656,-122.91203,53.98011,-122.83037",
+        "carters-xc-ski-center": "44.45436,-70.80511,44.48293,-70.75581",
+        "catamount-outdoor-family-center": "44.43441,-73.06453,44.46564,-73.02488",
+        "crosscut-mountain-sports-center": "45.81184,-110.92098,45.85193,-110.87380",
+        "crystal-ridge": "42.91254,-88.02827,42.93060,-88.00476",
+        "devils-thumb-ranch": "39.94006,-105.81267,39.99022,-105.74199"
+      },
+      "sha": "26af7779a06b929d4ec110bc3f0db93730fccb967eb63e6ba1002460100db689",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na40": {
+      "areas": {
+        "dryden-ski-club-nordic": "49.89518,-92.79863,49.91052,-92.77510",
+        "dutch-hill-recreation-area": "42.80772,-73.01605,42.82678,-72.98579",
+        "enchanted-forest-xc": "36.68513,-105.38655,36.70988,-105.33297",
+        "garnet-hill-xc": "43.70030,-74.12521,43.73889,-74.05214",
+        "hardwood-ski-and-bike": "44.50415,-79.62326,44.54183,-79.57855",
+        "haymaker-nordic-center": "40.41920,-106.82381,40.43395,-106.80443"
+      },
+      "sha": "27d905e976798f54cf2e08b421dc0e3e4794ce43cf6abafee207ff4cab25deab",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na41": {
+      "areas": {
+        "high-point-xc-ski-center": "41.29960,-74.68034,41.34370,-74.64231",
+        "island-lake-cat-skiing": "49.47531,-115.23545,49.54211,-115.13300",
+        "kenora-nordic-biathlon-club": "49.78561,-94.42518,49.80037,-94.40225",
+        "kimberley-nordic-club": "49.65119,-116.02653,49.68973,-115.98777",
+        "manning-park-xc": "49.05131,-120.86571,49.11086,-120.74770",
+        "mike-wiegele-heli": "52.10574,-119.31565,52.12156,-119.28855"
+      },
+      "sha": "fedda6c39d8e92a217cc13eef2bafa1c4b939df7a8baf00ade312af3f04ad942",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na42": {
+      "areas": {
+        "murray-ridge-ski-area": "54.50923,-124.22907,54.54133,-124.17462",
+        "nickel-plate-cross-country-ski-club": "49.34831,-119.99070,49.41036,-119.91281",
+        "plain-valley-ski-trails": "47.74226,-120.67175,47.80715,-120.61023",
+        "quarry-road-trails": "44.57220,-69.66837,44.59004,-69.64151",
+        "scotts-cobble-nordic-center": "44.24113,-73.95591,44.25708,-73.93349",
+        "silverton-mountain": "37.85190,-107.68195,37.89678,-107.63375"
+      },
+      "sha": "e0ab8c574bfad47dc1bdeca36a7b4f3f0b5e0cadc71ad88a13f34d72376eda02",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na43": {
+      "areas": {
+        "snowriver-mountain-resort-black-river-basin": "46.49196,-90.02327,46.51428,-89.98589",
+        "snowriver-mountain-resort-jackson-creek-summit": "46.49232,-89.99242,46.51629,-89.95303",
+        "sovereign-lake-nordic-club": "50.34707,-119.13154,50.39370,-119.04933",
+        "steamboat-ski-touring-center": "40.46151,-106.81375,40.47680,-106.79429",
+        "telemark-nordic-center": "49.83120,-119.75241,49.89587,-119.68401",
+        "turpin-meadow-ranch": "43.83967,-110.32353,43.87342,-110.24838"
+      },
+      "sha": "8a8207264c9b0ffb8d39e82f39abdc7abd54d9325361fa4d38aab139e0efab3b",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "na44": {
+      "areas": {
+        "whitehorse-nordic-centre": "60.67923,-135.20602,60.74947,-135.08476",
+        "williams-lake-cross-country-ski-club": "52.20755,-122.17728,52.25032,-122.10965"
+      },
+      "sha": "2559f56c572932bef10e9d6aa6701a041b6b87f15a91e5d591b67182e0d6d625",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter"
+    },
+    "eu0": {
+      "areas": {
+        "la-thuile-espace-san-bernardo": "45.66004,6.87565,45.71990,6.96547",
+        "grandvalira": "42.51117,1.57732,42.58591,1.65689",
+        "les-7-laux": "45.23365,5.98293,45.28738,6.06575",
+        "skicircus-saalbach": "47.33907,12.55951,47.44159,12.71095",
+        "pal-arinsal": "42.51892,1.43447,42.58578,1.52387",
+        "kitzbuehel": "47.39197,12.31354,47.48468,12.46513"
+      },
+      "sha": "19b760558e2861a1656ee361fee1e02ae0734dd064c3c86b4c4abaeb54d79312",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu1": {
+      "areas": {
+        "ischgl-samnaun": "46.95877,10.22761,47.02054,10.36327",
+        "kronplatz": "46.72113,11.88202,46.79762,12.01647",
+        "ordino-arcalis": "42.60969,1.46437,42.64541,1.51492",
+        "megeve": "45.80450,6.58100,45.90702,6.69154",
+        "kvitfjell": "61.42705,10.07220,61.48016,10.18285",
+        "kitzsteinhorn": "47.22241,12.68164,47.28130,12.76806"
+      },
+      "sha": "d167f196232f8bc08e3cfc61c4e6be0f82833827ea2e33ebf56797f61effc34d",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu2": {
+      "areas": {
+        "hintertux-glacier": "47.05570,11.63577,47.12204,11.69174",
+        "hochfuegen-hochzillertal": "47.23807,11.79726,47.29745,11.90126",
+        "corviglia": "46.47593,9.76510,46.54623,9.87825",
+        "schmittenhoehe": "47.29263,12.70842,47.37197,12.80498",
+        "beito-resort": "61.20719,8.79533,61.26797,8.93037",
+        "levi-ski-resort": "67.75879,24.78878,67.81209,24.92355"
+      },
+      "sha": "389a201138718e383848a8a2f33cd2978c78fb5b4f9f478749c5aa5b579274ec",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu3": {
+      "areas": {
+        "kaunertal-glacier": "46.84136,10.68035,46.89476,10.73481",
+        "folgarida-marilleva": "46.26792,10.79749,46.32655,10.87769",
+        "pitztal-glacier": "46.90701,10.84428,46.96619,10.91286",
+        "hochzeiger-bergbahnen-pitztal-ag": "47.13597,10.74784,47.18193,10.80550",
+        "hafjell": "61.21935,10.43168,61.25427,10.53823",
+        "balme-vallorcine": "45.99617,6.92260,46.05110,6.98144"
+      },
+      "sha": "fe8e249ddbe6fc17dad68d7a5c62256e3b18be18b0da5c043c27dcb7578170aa",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu4": {
+      "areas": {
+        "pyha-ski-resort": "67.01018,27.19647,67.04367,27.26924",
+        "ruka-ski-resort": "66.15060,29.11831,66.18464,29.19177",
+        "3-zinnen-dolomites": "46.68001,12.31774,46.73910,12.40328",
+        "alpe-cimbra": "45.86660,11.14679,45.92549,11.26503",
+        "alpe-lusia-san-pellegrino": "46.31683,11.65062,46.38291,11.73236",
+        "alta-badia": "46.50872,11.79697,46.60001,11.94605"
+      },
+      "sha": "0ab59f6e205d8868c0e768ade9f5fbb838224130516563e2f710b9cf2b938894",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu5": {
+      "areas": {
+        "andermatt-gemsstock": "46.59042,8.58093,46.64149,8.62640",
+        "andermatt-sedrun": "46.62803,8.58453,46.67991,8.67008",
+        "bergbahnen-hohsaas": "46.12071,7.92210,46.15435,8.00599",
+        "bjorkliden": "68.37662,18.61717,68.41586,18.69952",
+        "brevent-flegere": "45.91666,6.82631,45.97585,6.90533",
+        "brides-les-bains": "45.39923,6.54706,45.45786,6.57623"
+      },
+      "sha": "8693bbd6ab8b75a1d23967fe4425526fb1030b0eeb6b239008b356405a57ca75",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu6": {
+      "areas": {
+        "bruson": "46.03524,7.17082,46.12978,7.28843",
+        "cervino-ski-paradise": "45.88301,7.61339,45.98554,7.70736",
+        "corvatsch": "46.40429,9.75925,46.49073,9.85071",
+        "crans-montana": "46.29267,7.44939,46.35984,7.54152",
+        "diavolezza-lagalb": "46.40281,9.95276,46.44903,10.03272",
+        "disentis": "46.67506,8.76627,46.73163,8.85289"
+      },
+      "sha": "59d7d4638d2cc4ec0c4009c934b2eb444ab71a15f7850bda8b2279c82c373675",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu7": {
+      "areas": {
+        "domaine-skiable-des-contamines": "45.76529,6.64632,45.85222,6.74226",
+        "engstligenalp": "46.41915,7.55343,46.46654,7.59259",
+        "galtuer": "46.91353,10.09400,46.97811,10.17444",
+        "grands-montets": "45.94008,6.91261,45.98680,6.97630",
+        "innsbruck-region": "46.96347,11.08112,47.02071,11.17506",
+        "kappl": "47.05275,10.32291,47.09593,10.39764"
+      },
+      "sha": "1df6b9dd7d583a88565e2a785a1a42072580fdf668ddec8bbccc7f05ebd14085",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu8": {
+      "areas": {
+        "la-tzoumaz": "46.09355,7.17081,46.19607,7.30710",
+        "lech-am-arlberg": "47.15672,10.08070,47.25924,10.21789",
+        "les-houches": "45.86241,6.70799,45.90560,6.79946",
+        "les-menuires": "45.27122,6.49323,45.37374,6.59173",
+        "leukerbad-torrent-ski-resort-gemmi-resort": "46.34927,7.61204,46.38964,7.67364",
+        "madonna-di-campiglio": "46.20344,10.78550,46.27155,10.91025"
+      },
+      "sha": "6be8a1c3e1b812cc63a2c6c4191dcffca1b55a22457e815eb2640df2a57db2f8",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu9": {
+      "areas": {
+        "mala-upa": "50.71948,15.79606,50.76115,15.84266",
+        "maloja": "46.38746,9.68754,46.40760,9.72477",
+        "mayrhofen": "47.13930,11.78235,47.21329,11.88646",
+        "monterosa-ski": "45.82454,7.86153,45.89788,7.95202",
+        "nendaz": "46.12856,7.21714,46.20465,7.36521",
+        "norefjell-ski-resort": "60.20393,9.50510,60.25021,9.61433"
+      },
+      "sha": "e1a435e7489048cb1187d78b5cfb8fc34e4bc970092331cf83cc0a04fb942352",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu10": {
+      "areas": {
+        "oberstdorf-kleinwalsertal-bergbahnen": "47.35353,10.21002,47.42918,10.36150",
+        "paganella-ski": "46.12966,10.98469,46.18270,11.06478",
+        "pejo-3000": "46.34811,10.61892,46.39464,10.68209",
+        "petzen": "46.50189,14.75629,46.54998,14.79822",
+        "pinzolo": "46.15546,10.75506,46.21478,10.83254",
+        "pontedilegno-tonale": "46.21250,10.46206,46.29907,10.58504"
+      },
+      "sha": "5b68361afc2e05221395b0203fdd32336c0bd79bb66a78720386bcfc1e39c213",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu11": {
+      "areas": {
+        "portes-du-soleil": "46.12864,6.62790,46.23117,6.77597",
+        "rauriser-hochalmbahnen": "47.20559,12.92532,47.24359,13.00322",
+        "riksgransen": "68.39636,18.06813,68.43459,18.18084",
+        "rio-pusteria-bressanone": "46.64688,11.67221,46.70552,11.75770",
+        "saint-martin-de-belleville": "45.32545,6.49322,45.40014,6.57754",
+        "san-martino-rolle-pass": "46.22728,11.74126,46.30623,11.84360"
+      },
+      "sha": "5cd8bf4aa2d47c4dbc7c3a34d41d5df54a00bd04f7c23c1aff81c7f591c1f38a",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu12": {
+      "areas": {
+        "see": "47.04937,10.43780,47.08981,10.53087",
+        "skiwelt": "47.39540,12.14929,47.49792,12.23793",
+        "spieljoch": "47.30387,11.77903,47.34751,11.85775",
+        "st-anton-am-arlberg": "47.08838,10.18763,47.17940,10.29605",
+        "st-christoph-am-arlberg": "47.08838,10.13891,47.17905,10.28960",
+        "st-johann-in-tirol": "47.47540,12.38481,47.52681,12.46086"
+      },
+      "sha": "96afe165a5abe25a28a3d4d1606c957ad89ec9c346fd2ff0b34539d57b712d8e",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu13": {
+      "areas": {
+        "steinplatte": "47.58001,12.53020,47.66483,12.59740",
+        "stoten-i-salen": "61.24278,12.84756,61.28996,12.93590",
+        "stranda-ski-resort": "62.27172,6.79596,62.31646,6.88284",
+        "stuben-am-arlberg": "47.08838,10.08463,47.18900,10.23535",
+        "thyon": "46.12641,7.32071,46.20465,7.40546",
+        "tschiertschen-chur": "46.78463,9.55914,46.82680,9.61896"
+      },
+      "sha": "07a14b4e2fa06511dd53cbc3ea2701cf7dbdf9380ad213dab420f3f662f72993",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu14": {
+      "areas": {
+        "val-di-fassa-carezza": "46.42310,11.70954,46.52186,11.83600",
+        "val-di-fiemme-obereggen": "46.23191,11.42578,46.33443,11.54575",
+        "verbier": "46.04236,7.17082,46.14488,7.30758",
+        "veysonnaz": "46.14439,7.26879,46.20465,7.40546",
+        "zermatt-matterhorn": "45.96338,7.66885,46.04518,7.81648",
+        "zuers-am-arlberg": "47.11684,10.08915,47.21937,10.23996"
+      },
+      "sha": "ed84f52a8e6928db68cce76b46e24c0f636e7d4775aed7567de374f1ba2c8adb",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "eu15": {
+      "areas": {
+        "zuoz-pizzet": "46.59020,9.92262,46.62299,9.96795"
+      },
+      "sha": "bdf1b06258a9684ededab8796add370db5317d9c9e3839fca85eac9bb1c16954",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter"
+    },
+    "sa0": {
+      "areas": {
+        "corralco-resort-de-montana": "-38.42590,-71.58627,-38.37549,-71.53759",
+        "valle-nevado": "-33.36560,-70.26812,-33.30486,-70.22292"
+      },
+      "sha": "23f74adf9fe2c1e939a2a935e395b074134e55ff81750ea7f319c20e51e2fb6d",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-sa/interpreter"
+    },
+    "oc0": {
+      "areas": {
+        "perisher": "-36.42318,148.36303,-36.36694,148.43679",
+        "thredbo": "-36.51245,148.26378,-36.47526,148.32180",
+        "falls-creek": "-36.88717,147.25251,-36.85043,147.29465",
+        "the-remarkables": "-45.07143,168.79153,-45.03909,168.83958",
+        "mt-hutt": "-43.50717,171.51445,-43.47712,171.55673",
+        "hotham": "-37.00107,147.12196,-36.95295,147.16819"
+      },
+      "sha": "f39634fba98da566da861bbbcddfea52f00582e0b79b441c57395835f5689c90",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-oc/interpreter"
+    },
+    "oc1": {
+      "areas": {
+        "mt-buller": "-37.16701,146.41432,-37.12985,146.46403",
+        "coronet-peak": "-44.93558,168.71642,-44.90899,168.75998"
+      },
+      "sha": "4f24df14fe1623113d2886227820ae9abec080a12427a49fc60519ec5a3b3948",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-oc/interpreter"
+    },
+    "as0": {
+      "areas": {
+        "niseko-united": "42.83668,140.63475,42.89935,140.71214",
+        "shiga-kogen-mountain-resort": "36.66853,138.46985,36.77106,138.54461",
+        "zao-onsen-ski-resort": "38.13735,140.37150,38.18535,140.44087",
+        "beidahu-ski-resort": "43.39191,126.57073,43.43120,126.66500",
+        "lake-songhua-resort": "43.65311,126.58314,43.69282,126.64446",
+        "hakuba-happo-one": "36.68775,137.79000,36.72073,137.84800"
+      },
+      "sha": "04d8e9eafb377ecc77621ba235a0db4fba2165f187443e459ac33723b20b504b",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "as1": {
+      "areas": {
+        "arai-mountain-resort": "36.97477,138.12874,37.00462,138.18958",
+        "rusutsu-resort": "42.69895,140.87611,42.76582,140.95328",
+        "tsugaike-mountain-resort": "36.73849,137.81261,36.78069,137.88058",
+        "furano-ski-resort": "43.31458,142.30902,43.35181,142.37025",
+        "nekoma-mountain": "37.57332,140.00811,37.63691,140.06607",
+        "togari-onsen-snow-resort": "36.92409,138.35905,36.95594,138.40186"
+      },
+      "sha": "cbb99c3160f0e82f755ac60f485098fb94f4413a3fdadab4488f111f016c1fa2",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "as2": {
+      "areas": {
+        "yuzawa-nakazato-snow-resort": "36.89910,138.83979,36.92450,138.86944",
+        "kandatsu-snow-resort": "36.88848,138.79238,36.91879,138.82778",
+        "hakuba-iwatake": "36.70769,137.82235,36.74289,137.86846",
+        "hakuba-goryu": "36.65152,137.80187,36.67746,137.84814",
+        "mona-yongpyong": "37.60429,128.65258,37.65196,128.70028",
+        "takasu-snow-park": "35.98845,136.83963,36.01264,136.88642"
+      },
+      "sha": "5829b87a404ffd589da66cee02c15a7c332be542217c175e76a02e838159bb23",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "as3": {
+      "areas": {
+        "muica-snow-resort": "37.06075,138.82071,37.08544,138.85604",
+        "myoko-suginohara-ski-resort": "36.84284,138.10442,36.88398,138.16985",
+        "madarao-mountain-resort": "36.83392,138.26123,36.86264,138.29914",
+        "kashimayari": "36.58527,137.81100,36.61381,137.84756",
+        "whitepia-takasu": "35.94025,136.92152,35.96325,136.95713",
+        "amihari-onsen-ski-resort": "39.80904,140.92100,39.84786,140.94863"
+      },
+      "sha": "0651cfa65b33b70673637567657f3fc10caf4d5cfb9f24fd8f1750ab57f02156",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "as4": {
+      "areas": {
+        "hakuba-cortina": "36.76191,137.86113,36.79475,137.90073",
+        "hakuba-norikura-onsen": "36.75387,137.84824,36.78497,137.89273",
+        "hakuba-sanosaka": "36.61043,137.82080,36.63669,137.85099",
+        "hakuba-47": "36.65318,137.80161,36.69196,137.84213",
+        "cupid-valley": "37.02802,138.47515,37.06231,138.50249",
+        "jigatake": "36.55053,137.78133,36.57055,137.81276"
+      },
+      "sha": "f369e192ffefdc029038409557c6592dd3725df1851518a800faebe81b6f5b6c",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "as5": {
+      "areas": {
+        "aomori-spring-ski-resort": "40.66180,140.26510,40.70322,140.30500",
+        "canmore-ski-village": "43.72117,142.52358,43.74129,142.55866",
+        "mt-t": "36.80707,138.93621,36.84373,138.97111",
+        "nayoro-piyashiri-ski-resort": "44.39439,142.49752,44.42298,142.53039",
+        "okunakayama-kogen": "40.07427,141.16344,40.09782,141.20093",
+        "palcall-tsumagoi-resort": "36.54283,138.41836,36.57053,138.47685"
+      },
+      "sha": "2605f88536c95e794b8f95aa1d9de6e8f46b4c6720152a40f05a397379dbc3a9",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter"
+    },
+    "anchors-na": {
+      "areas": {},
+      "sha": "6f37c0ce6d82504c9483a87067e9edfbb07ad1bca4047d63c87339f0839a3497",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "query": "[out:json][timeout:50];(way(id:1013417151,1015950549,101892882,1022658174,1036005227,1047025043,104829604,105091206,1085119532,1109119380,111032935,1111189810,1119753286,1125376105,1126753865,1126753867,1126753911,1131069909,1137772328,1150220697,1151977057,1183693569,119274422,122553673,1235601087,1237409026,1239146975,1264237933,127377006,1289480849,1294886316,130469745,1312350421,1327131488,1327937932,1327937933,1340662006,134726496,1352621951,1355999908,136016447,1362432605,1365443233,13727963,139862061,1418714553,1428915175,143940177,146915066,1471991774,1479964896,1480336564,148285639,1491977272,151179412,151810729,154719907,159251398,171556694,171556713,171886605,172464322,172527193,172813799,174394365,182573699,183640826,183640931,183766740,184067540,186084314,186239150,187059229,187356788,195174806,195234526,195446734,198474096,200238255,203012596,207435264,208286091,209711990,219697412,224293845,224523106,227582809,227729794,227992747,228726027,231110871,232564611,232702246,232825991,233021633,233440025,234433545,236342205,237250996,238574808,241882954,242102519,242107175,242221846,248729499,249639499,251068461,251437974,251838471,252491032,254037275,255088002,255093851,255664435,255677020,255720183,255928026,258407857,260881266,261585256,261756781,262074706,263844614,265717653,266484156,266674805,26982858,270636128,271959659,272213365,273594641,276091699,282732702,296382919,302833499,303644873,304550958,306746496,306746504,307452471,308622797,310114545,317588775,319974780,327164360,328606383,329911575,330742494,334247002,339463898,341688230,341689333,346970945,34856374,350751289,368108836,371839233,372416479,37353340,374489122,374492357,375636594,376542797,380855083,38795515,38796500,388949005,389342271,391660701,391681273,396320227,42016954,42151491,42194914,422166335,425070735,42529030,426438712,42646669,435311506,439766756,440777673,442464620,444989220,44972489,451579743,452588665,461449889,46372052,475367166,475394942,48386107,501778263,50677442,508537221,51863595,552876231,561303379,57118113,598966431,611289798,63080973,654073585,656372486,663083898,664179732,678848735,681288841,681729993,696594552,706378639,731952318,737321135,741726417,755938388,769061050,76960277,772232753,775845552,793086900,810123534,814777111,816333999,81971526,828505881,835826104,837402311,846884937,85235275,87651092,882092894,886318686,905252080,907122780,90758737,908289486,910261273,910646540,91374065,915032483,91536946,91810954,930759680,951691948,953809944,957610936,958220317,958222831,958334454,95851063,95855914,967695210,975035394,97510391,977413732,979432329,98243946,992479734);node(id:11246248095,11416055603,11626007791,1169420737,12614283203,127183547,1487967263,1709248569,204614191,2099133429,2437989318,2498565308,2620026360,2626105542,2626233024,2626354397,2633998617,2633998618,2635876199,346447081,3488035554,408489913,51711794,5737730335,6036091883,6148911432,6286722604,654122032,815987909,8529945565,8880100930,9230724643,9478445119);relation(id:15548912,18431909););out geom;"
+    },
+    "anchors-eu": {
+      "areas": {},
+      "sha": "71e4b0fff13432b384db0be9ddca7573b98017b0a727a60ccc814198ca19642a",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "query": "[out:json][timeout:50];(way(id:103118869,1032003763,1056501575,105896648,107403716,1082102040,1101784316,110317808,114942017,1150453428,118282687,1189952890,120912623,122366124,1231054490,125849512,1282249851,1295680875,129887989,132833311,135321887,137263333,137308251,1385099879,1392236082,142708127,142819886,1513982703,1529164359,156215470,158666759,166437927,180186740,181943698,181946999,183033048,187932942,193437922,199258343,199275485,208085044,208276715,208469810,20851786,20887680,209049576,213213220,217957559,217973825,221480890,222877978,223610668,22463141,225147550,226305988,22888187,23102910,23105983,231452299,23154713,23450262,23575302,23626655,240117049,242142432,244758414,247397519,24877621,25426300,254399541,257520932,261104020,262543433,266244344,26724330,27176128,27242879,274225541,27771237,28157448,28177975,28770030,29203384,29270059,29289978,29324611,29389746,29710303,29712600,29727631,305162724,305162725,30752181,31670658,31721283,32128087,323265597,33002191,33053558,33127855,336935180,338080256,368768421,385245599,396481936,39850482,39858256,40385638,422218721,435785313,43821174,44331351,458106193,461126971,4702282,480973263,493659132,494365668,497674747,49875880,50537912,50842176,51842448,52302203,534303954,54237930,570440669,58780468,59275431,60453481,6272955,658390248,671794204,68157528,71376312,736720053,847065318,86099880,86669589,87526636,88060207,89701444,89902473,903540909,93822497,93862014,94364355,96093676,96638794,969908584,97207529,97224228,98063755);node(id:10181995969,13483596368,13509521061,4093500789);relation(id:15729814););out geom;"
+    },
+    "anchors-sa": {
+      "areas": {},
+      "sha": "34d07a338864de98fc1fbf451ec2cbfc72fb4e750209b29235a78cfde5243700",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-sa/interpreter",
+      "query": "[out:json][timeout:50];(way(id:354612262,365021681););out geom;"
+    },
+    "anchors-oc": {
+      "areas": {},
+      "sha": "4fdf55b7bd1a0c461f25397db56f138f5f99e87cc3d8c6704404e4adc0cc5a23",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-oc/interpreter",
+      "query": "[out:json][timeout:50];(way(id:110099668,167145050,200718982,230929370,231158829,428859289,537531889);relation(id:14339511););out geom;"
+    },
+    "anchors-as": {
+      "areas": {},
+      "sha": "8589f2fb127968a136045a512ac12fc355f688f589c92333a399779d4bf232ce",
+      "timestamp": "2026-12-17T21:20:51Z",
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "query": "[out:json][timeout:50];(way(id:1013917553,1057821142,1196213701,1258950283,1306296010,1350315002,1352851287,1363031691,1573263203,193442713,194602316,194714244,235293791,253686553,266220025,282842431,310732765,311115366,312064758,312074385,312242629,330316937,365433724,375780716,383935559,426752610,443336704,473057964,487987984,503411292,505927680,506403429,510640551,510640552,513101450,513101461,564237694,626857469,666562003,673847158,676535567,680041851,695838533,776285126,906756831,993913518,997054348,997054351);node(id:10581024144););out geom;"
+    },
+    "base-na0": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "castle-mountain-resort": "49.31002,-114.42749,49.32711,-114.40128",
+        "discovery-ski-area": "46.24107,-113.25081,46.25816,-113.22610",
+        "lost-trail": "45.68344,-113.96417,45.70052,-113.93971",
+        "tamarack-resort": "44.66198,-116.13359,44.67907,-116.10956",
+        "wolf-creek-ski-area": "37.46364,-106.80427,37.48072,-106.78274",
+        "great-divide-ski-area": "46.74451,-112.32591,46.76160,-112.30098"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "40b91bf7cb99908d286d0339816f078962504d0bb8f8a831fef692297b3b1d03",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na1": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "homewood-mountain-resort": "39.07704,-120.17151,39.09412,-120.14950",
+        "soldier-mountain-ski-area": "43.47686,-114.84108,43.49395,-114.81753",
+        "monarch-mountain": "38.50368,-106.34326,38.52077,-106.32143",
+        "pebble-creek-ski-area": "42.77000,-112.17092,42.78709,-112.14765",
+        "lookout-pass": "47.44757,-115.70994,47.46465,-115.68467",
+        "powder-king-mountain-resort": "55.35569,-122.62636,55.37277,-122.59630"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "0e3b2d66fd510a7ae39b839306c0ddaef38839279d86f50043334f488621a3b5",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na2": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "alpental": "47.43572,-121.43825,47.45281,-121.41298",
+        "ski-apache": "33.38880,-105.79917,33.40589,-105.77870",
+        "sunlight-mountain-resort": "39.39131,-107.34989,39.40839,-107.32777",
+        "mount-bohemia": "47.38220,-88.02958,47.39389,-88.01232",
+        "sundance-mountain-resort": "40.38237,-111.58571,40.39406,-111.57036",
+        "baldy-mountain-resort": "49.14707,-119.24522,49.15876,-119.22735"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "b021610913503ca1a583a0c9669cacbc367eb9e3fdee28719f591dd54b8f240b",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na3": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "black-mountain-of-maine": "44.57121,-70.62160,44.58290,-70.60519",
+        "willamette-pass": "43.59482,-122.04457,43.60651,-122.02842",
+        "ski-land": "65.04017,-147.42381,65.05186,-147.39610",
+        "antelope-butte": "44.60569,-107.52282,44.61738,-107.50640",
+        "arctic-valley": "61.24074,-149.54460,61.25243,-149.52030",
+        "donner-ski-ranch": "39.32038,-120.34440,39.33207,-120.32928"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "e7d831cfdfeea8704127e754ff8657b0406e9b5de6b10a470420066db0d35818",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na4": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "mt-abram": "44.37395,-70.71497,44.38564,-70.69861",
+        "titus-mountain": "44.75752,-74.24355,44.76921,-74.22709",
+        "white-pine-resort": "42.97188,-109.76586,42.98357,-109.74988",
+        "smugglers-notch-resort": "44.58291,-72.79512,44.59460,-72.77870",
+        "afton-alps": "44.85179,-92.79631,44.86348,-92.77982",
+        "devil-s-head-resort": "43.41197,-89.63563,43.42366,-89.61954"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "32fc75d65df0b69036147899cc7f8d981f2cdd265982bde944fce31dfc28c63c",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na5": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "loup-loup-ski-bowl": "48.38832,-119.91987,48.40001,-119.90226",
+        "whitecap-mountains-resort": "46.40120,-90.40542,46.41289,-90.38847",
+        "shames-mountain": "54.47886,-128.96384,54.49055,-128.94371",
+        "snowy-range-ski-area": "41.33536,-106.19125,41.34705,-106.17568",
+        "snow-valley-mountain-resort": "34.21901,-117.04264,34.23070,-117.02850",
+        "gunstock-mountain-resort": "43.53614,-71.37369,43.54783,-71.35756"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "ac355fd82c7820b63d2f9970ddd24d870f408907f4251389ca51fb89aa035508",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na6": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "mount-cain": "50.21260,-126.36035,50.22429,-126.34208",
+        "wildcat-mountain": "44.25822,-71.24752,44.26992,-71.23120",
+        "cherry-peak": "41.92064,-111.76471,41.93233,-111.74900",
+        "sipapu-ski-summer-resort": "36.14835,-105.55544,36.16004,-105.54096",
+        "asessippi-ski-area-resort": "50.94551,-101.34841,50.95720,-101.32985",
+        "mont-rigaud": "45.46226,-74.34737,45.47395,-74.33070"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "beb54c17286a918e69d25c6b27834c787504539ef8c78f90ddd9010bc9c0854a",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na7": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "destination-owls-head": "45.06826,-72.30630,45.07995,-72.28975",
+        "magic-mountain-idaho": "42.18310,-114.29329,42.19479,-114.27751",
+        "mont-blanc-quebec": "46.10307,-74.49132,46.11476,-74.47446",
+        "camden-snow-bowl": "44.21083,-69.14267,44.22252,-69.12636",
+        "saskadena-six-ski-area": "43.65900,-72.55196,43.67069,-72.53580",
+        "val-direne": "48.46608,-67.58173,48.47777,-67.56410"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "30c6411574e1f0c3fa272613da193d457bb218f07044929c369a858f03a06ebd",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na8": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "big-rock-mountain": "46.51655,-67.83737,46.52824,-67.82038",
+        "powder-ridge-connecticut": "41.49583,-72.74427,41.50753,-72.72865",
+        "hidden-valley-ski-resort": "38.52956,-90.65825,38.54125,-90.64330",
+        "powder-ridge": "45.33792,-94.31368,45.34961,-94.29704",
+        "brandywine": "41.27895,-81.56021,41.29064,-81.54465",
+        "cuchara": "37.34393,-105.13109,37.35562,-105.11638"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "d18010d88328fe52e585277af689da3b78e2eaf0ad19c186ba8c6cbfede0603c",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na9": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "boston-mills": "41.25899,-81.57202,41.27068,-81.55647",
+        "ski-saint-bruno": "45.55279,-73.34303,45.56448,-73.32633",
+        "paul-bunyan-ski-hill": "45.31977,-88.53262,45.33146,-88.51599",
+        "snowstar": "41.41940,-90.75398,41.43109,-90.73839",
+        "nutt-hill": "43.74473,-87.99867,43.75642,-87.98249",
+        "big-moose": "45.50088,-69.71037,45.51257,-69.69368"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "76444607e1fb7e054b08e78c1f4fc3399ba3833508ae42fa2684c75ba2b292b5",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na10": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "dryden-ski-club-nordic": "49.89670,-92.79562,49.90840,-92.77747",
+        "dutch-hill-recreation-area": "42.81333,-73.01396,42.82502,-72.99802",
+        "garnet-hill-xc": "43.70657,-74.11537,43.71826,-74.09920",
+        "haymaker-nordic-center": "40.42073,-106.82180,40.43242,-106.80644",
+        "high-point-xc-ski-center": "41.31428,-74.67555,41.32597,-74.65998",
+        "kenora-nordic-biathlon-club": "49.78715,-94.42281,49.79884,-94.40470"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "2d31b53a4ea87f9779e0b706ed2c93eb9238352c543b7a3e8b0f760a0d2bca46",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na11": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "kimberley-nordic-club": "49.67651,-116.01632,49.68820,-115.99825",
+        "mike-wiegele-heli": "52.10727,-119.31316,52.11896,-119.29412",
+        "murray-ridge-ski-area": "54.51134,-124.21978,54.52303,-124.19963",
+        "scotts-cobble-nordic-center": "44.24386,-73.95377,44.25555,-73.93745",
+        "silverton-mountain": "37.87142,-107.66361,37.88311,-107.64880",
+        "snowriver-mountain-resort-black-river-basin": "46.49878,-90.00645,46.51047,-89.98946"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "a85a421c00d56944095b5158d89e644f33e6b25e587952e9e6137aab335803b7",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-na12": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "steamboat-ski-touring-center": "40.46358,-106.81174,40.47527,-106.79637",
+        "turpin-meadow-ranch": "43.84924,-110.27894,43.86093,-110.26272"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "a5030d9f519a0e3ab264c9cfbee5ef692adaff213925deaacd2a7f588a5a18b9",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu0": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "la-thuile-espace-san-bernardo": "45.70276,6.93682,45.71985,6.96130",
+        "les-7-laux": "45.24808,5.98366,45.26517,6.00793",
+        "ordino-arcalis": "42.62312,1.48832,42.64021,1.51155",
+        "schmittenhoehe": "47.32049,12.76379,47.33218,12.78104",
+        "folgarida-marilleva": "46.31333,10.82774,46.32502,10.84467",
+        "hochzeiger-bergbahnen-pitztal-ag": "47.14644,10.75015,47.15813,10.76734"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "22fd9ef78d7ae8e315ca301087706f946b66b953c38c62bff66b21940b521696",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu1": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "balme-vallorcine": "45.99808,6.93868,46.00977,6.95552",
+        "brevent-flegere": "45.91875,6.85461,45.93044,6.87142",
+        "brides-les-bains": "45.44464,6.55739,45.45633,6.57405",
+        "bruson": "46.07267,7.20611,46.08436,7.22296",
+        "corvatsch": "46.44896,9.80535,46.46066,9.82232",
+        "diavolezza-lagalb": "46.43514,9.97497,46.44683,9.99193"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "111e0f1f261726c91ead73453cf5a002218d523dab371f8fd99c98d52a49457b",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu2": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "galtuer": "46.95894,10.15374,46.97064,10.17087",
+        "grands-montets": "45.97317,6.91981,45.98486,6.93663",
+        "innsbruck-region": "46.98576,11.11606,46.99745,11.13320",
+        "kappl": "47.05458,10.36562,47.06627,10.38278",
+        "la-tzoumaz": "46.13897,7.22467,46.15066,7.24155",
+        "leukerbad-torrent-ski-resort-gemmi-resort": "46.36803,7.62064,46.37972,7.63759"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "7c6e35e6e9fd4d7845b4d2fe6a8e84c04c6b122ae78f7f8b154242c74c57c599",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu3": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "maloja": "46.39213,9.69763,46.40383,9.71458",
+        "monterosa-ski": "45.84745,7.92674,45.85914,7.94352",
+        "pejo-3000": "46.35019,10.65400,46.36188,10.67094",
+        "pinzolo": "46.15767,10.75727,46.16936,10.77415",
+        "portes-du-soleil": "46.17406,6.69350,46.18575,6.71038",
+        "rio-pusteria-bressanone": "46.69230,11.67444,46.70399,11.69148"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "9f2b8040ed10bfed6f6a7426ec3019f9880cd067a588f73a92dfaf631f4f12ef",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu4": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "saint-martin-de-belleville": "45.37086,6.49624,45.38255,6.51289",
+        "see": "47.07655,10.45525,47.08825,10.47241",
+        "skiwelt": "47.44082,12.15349,47.45251,12.17078",
+        "spieljoch": "47.33310,11.83448,47.34479,11.85173",
+        "stuben-am-arlberg": "47.13189,10.15140,47.14359,10.16858",
+        "thyon": "46.17183,7.38630,46.18352,7.40319"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "6aec10f0fa3f9e4ba4c0835b5b8d785adf785154659286dc42f6be90ef7f9ae0",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-eu5": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "val-di-fiemme-obereggen": "46.27732,11.46312,46.28902,11.48003",
+        "verbier": "46.08778,7.22523,46.09947,7.24209",
+        "zuoz-pizzet": "46.59214,9.94710,46.60383,9.96412"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "75ad9dc603966b18602d649409c75313b4ee98eac9d8e860525adde7a0ecb8e8",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-as0": {
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "areas": {
+        "zao-onsen-ski-resort": "38.15312,140.38432,38.17020,140.40605",
+        "arai-mountain-resort": "36.98504,138.17297,36.99673,138.18760",
+        "furano-ski-resort": "43.31957,142.34563,43.33126,142.36170",
+        "kandatsu-snow-resort": "36.90557,138.80522,36.91726,138.81984",
+        "muica-snow-resort": "37.06560,138.83855,37.07729,138.85321",
+        "myoko-suginohara-ski-resort": "36.84991,138.14976,36.86160,138.16437"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "4284cda4280f86b012653f08054e8328d064f7c729ef229681ce1fe929198484",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-as1": {
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "areas": {
+        "kashimayari": "36.59097,137.81824,36.60266,137.83281",
+        "whitepia-takasu": "35.95003,136.92775,35.96172,136.94219",
+        "hakuba-sanosaka": "36.62347,137.83435,36.63516,137.84892",
+        "cupid-valley": "37.04909,138.47782,37.06078,138.49247",
+        "aomori-spring-ski-resort": "40.68929,140.27450,40.70098,140.28992",
+        "canmore-ski-village": "43.72286,142.52675,43.73455,142.54293"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "8dc453ec0f131c5504582645cd0ea309059ca414874da15a2486dc58af80fb94",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-as2": {
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "areas": {
+        "okunakayama-kogen": "40.07730,141.18365,40.08899,141.19893",
+        "palcall-tsumagoi-resort": "36.55132,138.45669,36.56301,138.47124"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "b95d4186b8fe427d466bed9aef6665508cb651584af375c2fc0bb70b65bfd6b3",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-oc0": {
+      "endpoint": "https://ovp.dresel.systems/api-oc/interpreter",
+      "areas": {
+        "mt-buller": "-37.15487,146.43836,-37.13778,146.45979",
+        "coronet-peak": "-44.93289,168.72821,-44.92120,168.74472"
+      },
+      "filters": [
+        "[building]",
+        "[amenity~\"^(toilets|parking|ski_rental|ski_school|restaurant|bar|cafe|fast_food|pub|shelter|food_court|bicycle_rental|bus_station)$\"]",
+        "[tourism][name]",
+        "[shop][name]",
+        "[aerialway=station]"
+      ],
+      "sha": "0d0010e26d11f40573727e8f9b1826d890eef3e0b7d45879140386fab016cd68",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-lot-na": {
+      "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "areas": {
+        "afton-alps": "44.84640,-92.80392,44.86888,-92.77220"
+      },
+      "filters": [
+        "[amenity=parking]"
+      ],
+      "sha": "d5d8db39e60c76f7a28acfb492522ab55369287569035b9de89864dc298ade58",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-lot-as": {
+      "endpoint": "https://ovp.dresel.systems/api-as/interpreter",
+      "areas": {
+        "kashimayari": "36.58558,137.81152,36.60806,137.83953"
+      },
+      "filters": [
+        "[amenity=parking]"
+      ],
+      "sha": "67e7c7df79b27375f379b18c1dd26a2c4b9eb97e01d9fca58c55efe1280b6b33",
+      "timestamp": "2026-12-17T21:20:51Z"
+    },
+    "base-lot-eu": {
+      "endpoint": "https://ovp.dresel.systems/api/interpreter",
+      "areas": {
+        "maloja": "46.38674,9.68981,46.40922,9.72241"
+      },
+      "filters": [
+        "[amenity=parking]"
+      ],
+      "sha": "5798d5c09a70b5bba75ce971cdc6673ed3ee3eb6d258baf414267d027fef1ec8",
+      "timestamp": "2026-12-17T21:20:51Z"
+    }
+  }
+}

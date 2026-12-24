@@ -1,0 +1,66 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "timberline-lodge-ski-area-0-p1": "https://timberlinelodge.com/site/assets/files/6776/timberline_winter_trail_map.pdf#page=1"
+  },
+  "sourceLabels": {
+    "timberline-lodge-ski-area-0-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Wy'East Day Lodge",
+      "kind": "Lodges",
+      "osm": "way/303644873",
+      "sheet": "timberline-lodge-ski-area-0-p1",
+      "point": [
+        -121.710125,
+        45.330446
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.71382,45.3287536,-121.7080699,45.332796/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
+    },
+    {
+      "name": "Timberline Lodge",
+      "kind": "Lodging",
+      "osm": "way/149173768",
+      "sheet": "timberline-lodge-ski-area-0-p1",
+      "point": [
+        -121.7117649,
+        45.3311036
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.71382,45.3287536,-121.7080699,45.332796/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
+    },
+    {
+      "name": "Silcox Hut",
+      "kind": "Shelters",
+      "osm": "way/548667995",
+      "sheet": "timberline-lodge-ski-area-0-p1",
+      "point": [
+        -121.7094838,
+        45.3446005
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7123596,45.3425793,-121.706608,45.3466217/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
+    }
+  ]
+}

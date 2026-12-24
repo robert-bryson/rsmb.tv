@@ -1,0 +1,408 @@
+[
+  {
+    "area": "mont-sutton",
+    "feature": "way/437754475",
+    "name": "Parking P5B",
+    "origin": [
+      -72.5506819,
+      45.0976214
+    ],
+    "point": [
+      -72.5506819,
+      45.0976214
+    ],
+    "outcome": "confirmed",
+    "note": "The cleared parking strip narrows at the bend. The pin sits inside the usable width.",
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8076471.42,5636736.639,-8076138.512,5637069.546&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030231222/part-00115-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "gunstock-mountain-resort",
+    "feature": "way/219697409",
+    "name": "Welcome Center",
+    "origin": [
+      -71.3659488,
+      43.5417725
+    ],
+    "point": [
+      -71.3659488,
+      43.5417725
+    ],
+    "outcome": "confirmed",
+    "note": "The named connector between the two larger buildings matches the roof on both images.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 2.3,
+        "afterM": 2.3
+      },
+      {
+        "source": "buildings",
+        "feature": "14b39aa9-bfea-4f27-b6c8-a51f0d97e21c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.7,
+        "afterM": 2.7,
+        "name": "Welcome Center"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.3685768,43.539857,-71.363,43.5438995/900x900.jpg?collection=naip&item=nh_m_4307130_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.3668783,43.5410988,-71.3650193,43.5424462/512x512.jpg?collection=naip&item=nh_m_4307130_sw_19_030_20230823_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233032/part-00029-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mount-cain",
+    "feature": "way/310114542",
+    "name": "Kapitany Lodge",
+    "origin": [
+      -126.352174,
+      50.2186696
+    ],
+    "point": [
+      -126.352174,
+      50.2186696
+    ],
+    "outcome": "confirmed",
+    "note": "The isolated lodge roof agrees with the footprint despite sparse automated coverage.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -19.2,
+        "afterM": -19.2
+      },
+      {
+        "source": "buildings",
+        "feature": "de4b03c8-3c67-40aa-bea6-643a29979ab3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.1,
+        "afterM": 4.1,
+        "name": "Kapitany Lodge"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065717.539,6483974.171,-14065201.801,6484489.909&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021203302/part-00029-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "cherry-peak",
+    "feature": "way/1051388570",
+    "name": "Grand Lodge base parking",
+    "origin": [
+      -111.7576667,
+      41.9265089
+    ],
+    "point": [
+      -111.7574735,
+      41.9265718
+    ],
+    "outcome": "corrected",
+    "note": "Two aerials show a planted divider at the old pin. The revised pin sits on the open eastern parking surface within the same lot.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7599765,41.9244772,-111.7545432,41.9285197/900x900.jpg?collection=naip&item=ut_m_4111102_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7590854,41.9254534,-111.756248,41.9275644/512x512.jpg?collection=naip&item=ut_m_4111102_se_12_060_20210813&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322221/part-00010-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "bousquet-mountain-0",
+    "feature": "way/1237409026",
+    "name": "Bousquet Base Lodge",
+    "origin": [
+      -73.277058,
+      42.419133
+    ],
+    "point": [
+      -73.277058,
+      42.419133
+    ],
+    "outcome": "confirmed",
+    "note": "Both dated photos and the outlines agree on the long lodge roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 5.7,
+        "afterM": 5.7
+      },
+      {
+        "source": "buildings",
+        "feature": "55ac476c-ccf8-4e39-8655-3ad7775fc428",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.7,
+        "afterM": 7.7,
+        "name": "Base Lodge"
+      }
+    ],
+    "lidar": {
+      "survey": "USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018/ept.json",
+      "before": [
+        196,
+        0,
+        0
+      ],
+      "after": [
+        196,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.2797959,42.4171118,-73.2743201,42.4211542/900x900.jpg?collection=naip&item=me_m_4207338_se_18_060_20250803&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.2779706,42.4184593,-73.2761454,42.4198067/512x512.jpg?collection=naip&item=ma_m_4207338_se_18_030_20230822_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030232313/part-00014-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "granite-peak",
+    "feature": "way/148285639",
+    "name": "Historic Chalet",
+    "origin": [
+      -89.682699,
+      44.928989
+    ],
+    "point": [
+      -89.682699,
+      44.928989
+    ],
+    "outcome": "confirmed",
+    "note": "The chalet spans the roof between the terrace and the drive.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 6.6,
+        "afterM": 6.6
+      },
+      {
+        "source": "buildings",
+        "feature": "a2c96423-0c3c-48c2-9068-a352cf3e27fd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.7,
+        "afterM": 7.7,
+        "name": "Historic Chalet"
+      }
+    ],
+    "lidar": {
+      "survey": "WI_StWide_8_Marathon_2021",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WI_StWide_8_Marathon_2021/ept.json",
+      "before": [
+        108,
+        0,
+        0
+      ],
+      "after": [
+        108,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6858251,44.9270697,-89.6801154,44.9311121/900x900.jpg?collection=naip&item=wi_m_4408903_se_16_060_20240929&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6836506,44.9283153,-89.6817474,44.9296627/512x512.jpg?collection=naip&item=wi_m_4408903_sw_16_060_20220826&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030222000/part-00186-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mt-seymour",
+    "feature": "way/928570663",
+    "name": "Guest Services Hut",
+    "origin": [
+      -122.9484291,
+      49.3650546
+    ],
+    "point": [
+      -122.9484291,
+      49.3650546
+    ],
+    "outcome": "confirmed",
+    "note": "A separate small hut is visible between the larger buildings beside the lot.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "dab4c0fc-4662-4d2c-9441-93891d662be7",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.6,
+        "afterM": 1.6,
+        "name": "Guest Services Hut"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13686671.687,6336916.896,-13686441.356,6337147.227&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mt-norquay",
+    "feature": "node/6472399685",
+    "name": "Cliffhouse Bistro",
+    "origin": [
+      -115.611826,
+      51.1994081
+    ],
+    "point": [
+      -115.611826,
+      51.1994081
+    ],
+    "outcome": "confirmed",
+    "note": "The restaurant outline matches the end of the summit building.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "5122320c-5e4c-4206-8a3e-e822dcad6faf",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.9,
+        "afterM": 3.9
+      }
+    ],
+    "listing": {
+      "name": "Cliffhouse Bistro",
+      "point": [
+        -115.6119096,
+        51.1996032
+      ],
+      "id": "dd945fb0-1066-4213-aaa5-1c0eb5ccd51e",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12869969.291,6656523.104,-12869729.909,6656762.487&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213031/part-00081-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "spirit-mountain",
+    "feature": "way/146915066",
+    "name": "Skyline Chalet",
+    "origin": [
+      -92.2166252,
+      46.7178928
+    ],
+    "point": [
+      -92.2166252,
+      46.7178928
+    ],
+    "outcome": "confirmed",
+    "note": "The address and both shapes support the connector. Lidar shows mostly ground at the alternate roof estimate.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 4.0,
+        "afterM": 4.0
+      },
+      {
+        "source": "buildings",
+        "feature": "cd438eac-4525-4f5d-a391-f22ebfc23fcf",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.1,
+        "afterM": 4.1,
+        "name": "Spirit Mountain Upper Chalet"
+      }
+    ],
+    "address": {
+      "label": "9500 Spirit Mountain",
+      "point": [
+        -92.2167906,
+        46.7182686
+      ],
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-92.2176079%2C46.7172191%2C-92.2156425%2C46.7185665&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=anumber%2Cst_name%2Cloc_desc&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "MN_LakeSuperior_2_2021",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_LakeSuperior_2_2021/ept.json",
+      "before": [
+        583,
+        13,
+        0
+      ],
+      "after": [
+        583,
+        13,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2195733,46.7158716,-92.2136771,46.719914/900x900.jpg?collection=naip&item=mn_m_4609223_nw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.2176079,46.7172191,-92.2156425,46.7185665/512x512.jpg?collection=naip&item=wi_m_4609223_nw_15_060_20240923&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021331300/part-00028-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "balme-vallorcine",
+    "feature": "way/1189952890",
+    "name": "Le Tour ticket office",
+    "origin": [
+      6.9471,
+      46.003922
+    ],
+    "point": [
+      6.9471,
+      46.003922
+    ],
+    "outcome": "confirmed",
+    "note": "The French aerial and cadastral layer agree on the rounded end of the station.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000002479327807",
+        "geometry": "ign",
+        "beforeM": 11.1,
+        "afterM": 11.1
+      },
+      {
+        "source": "ms",
+        "feature": "13",
+        "geometry": "ms",
+        "beforeM": -2.1,
+        "afterM": -2.1
+      },
+      {
+        "source": "buildings",
+        "feature": "ab05b200-a363-4148-8a18-fde6bc2a8665",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.1,
+        "afterM": 11.1
+      }
+    ],
+    "images": [
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=773239.66,5780869.771,773455.609,5781085.72&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg",
+      "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=773239.66,5780869.771,773455.609,5781085.72&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg"
+    ],
+    "bdtopo": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&bbox=773218.065,5780848.177,773477.204,5781107.315,EPSG:3857",
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=France/quadkey=120221221/part-00048-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

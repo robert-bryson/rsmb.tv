@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "san-martino-rolle-pass-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  "sourceLabels": {
+    "san-martino-rolle-pass-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Malga Tognòla",
+      "kind": "Dining",
+      "osm": "node/721666676",
+      "sheet": "san-martino-rolle-pass-0-p1",
+      "point": [
+        11.7674447,
+        46.2442519
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7674447,46.2442519&level=17"
+      }
+    }
+  ]
+}

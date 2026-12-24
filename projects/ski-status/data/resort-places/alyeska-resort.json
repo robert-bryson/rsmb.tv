@@ -1,0 +1,49 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "alyeska-resort-property-p1": "https://www.alyeskaresort.com/wp-content/uploads/2026/10/Alyeska-Resort-Property-Map-8.5x11.pdf",
+    "alyeska-resort-winter-p1": "https://www.alyeskaresort.com/wp-content/uploads/2024/05/Summer_Winter-2024-Trail-Map-UPDATED.pdf#page=1"
+  },
+  "sourceLabels": {
+    "alyeska-resort-property-p1": "2026 map · p. 1",
+    "alyeska-resort-winter-p1": "2024 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Alyeska Nordic Spa",
+      "kind": "Services",
+      "osm": "way/1433480573",
+      "sheet": "alyeska-resort-property-p1",
+      "point": [
+        -149.0959234,
+        60.9706677
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0959234,60.9706677&level=17"
+      }
+    },
+    {
+      "name": "Roundhouse",
+      "kind": "Services",
+      "osm": "way/222153195",
+      "sheet": "alyeska-resort-winter-p1",
+      "point": [
+        -149.0804393,
+        60.9615096
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0804393,60.9615096&level=17"
+      }
+    }
+  ]
+}

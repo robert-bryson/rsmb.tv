@@ -1,0 +1,729 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "kronplatz-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3A6c09fbcc-805b-4500-b55c-5f879438043f/02_Kronplatz_2025-2026_web.pdf",
+    "large-1": "https://www.kronplatz.com/en/experience/cook-the-mountain",
+    "large-2": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+    "large-3": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter",
+    "large-4": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+    "large-5": "https://skisporting.com/en/contact-and-directions/",
+    "large-6": "https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers",
+    "large-7": "https://www.kronplatz.com/en/the-kronplatz/activity/mmm-corones",
+    "large-base-28-1": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+    "large-base-28-2": "https://www.rentandgo.it/noleggio/perca-plan-de-corones/rentasport-kronplatz-perca-ried",
+    "large-base-28-3": "https://www.bruneck.com/it/info/deposito-sci-percha_81094",
+    "large-base-28-4": "https://www.bruneck.com/en/info/cafe-treff-ried_4363",
+    "large-base-28-5": "https://www.kronplatz.com/it/pianificare-prenotare/mobilita-locale/treno-dello-sci",
+    "large-base-29-1": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+    "large-base-29-2": "https://www.picant.it/de//",
+    "large-base-29-3": "https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers",
+    "large-base-29-4": "https://www.picant.it/it/credits-skiservice-pic-ant",
+    "large-base-30-1": "https://www.furcia.info/en/skiing/",
+    "large-base-30-2": "https://www.suedtirol.info/en/en/accommodation/pdp-enquiry.BDBC037C4620E3B5EFDF70A1E00DE87B.alpine-hotel-gran-foda.san-vigilio",
+    "large-base-30-3": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter",
+    "large-base-30-4": "https://www.kronplatz.com/en/experience/alpine-refuges",
+    "large-base-30-5": "https://www.suedtirol.info/en/en/experiences-and-events/plp-experiences/experiences-south-tyrol/pdp-experience.smgpoi07daf49b7262b243e97374653e3f34cf.picio-pre-restaurant.san-vigilio",
+    "large-base-30-6": "https://www.suedtirol.info/de/de/information/mobilitaet/paesse-in-suedtirol/furkelpass",
+    "large-pair-23-1": "https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter",
+    "large-pair-23-2": "https://www.rentandgo.it/en/rental/kronplatz-plan-de-corones-olang-valdaora/rent-and-go-kurt-ladstaetter",
+    "large-pair-23-3": "https://www.olang.com/en/info/aprs-ski-bar-pizzeria-restaurant-gassl_4315",
+    "large-pair-23-4": "https://www.olang.com/en/info/public-parking-cable-car-gassl_184826",
+    "large-pair-23-5": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+    "large-pair-23-6": "https://www.olang.com/de/infos/skiverleih-rent-and-go_3045"
+  },
+  "sourceLabels": {
+    "kronplatz-0-p1": "2026/27 map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-base-28-1": "Visitor guide",
+    "large-base-28-2": "Visitor guide",
+    "large-base-28-3": "Visitor guide",
+    "large-base-28-4": "Visitor guide",
+    "large-base-28-5": "Visitor guide",
+    "large-base-29-1": "Visitor guide",
+    "large-base-29-2": "Visitor guide",
+    "large-base-29-3": "Visitor guide",
+    "large-base-29-4": "Visitor guide",
+    "large-base-30-1": "Visitor guide",
+    "large-base-30-2": "Visitor guide",
+    "large-base-30-3": "Visitor guide",
+    "large-base-30-4": "Visitor guide",
+    "large-base-30-5": "Visitor guide",
+    "large-base-30-6": "Visitor guide",
+    "large-pair-23-1": "Visitor guide",
+    "large-pair-23-2": "Visitor guide",
+    "large-pair-23-3": "Visitor guide",
+    "large-pair-23-4": "Visitor guide",
+    "large-pair-23-5": "Visitor guide",
+    "large-pair-23-6": "Visitor guide"
+  },
+  "places": [
+    {
+      "name": "LUMEN",
+      "kind": "Services",
+      "osm": "way/150551160",
+      "sheet": "kronplatz-0-p1",
+      "point": [
+        11.9559989,
+        46.7408006
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9559989,46.7408006&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The museum listing and both layered outlines match this upper station roof."
+      },
+      "sector": "Kronplatz summit",
+      "food": [
+        "AlpiNN"
+      ],
+      "tenantSheets": {
+        "AlpiNN": "large-1"
+      }
+    },
+    {
+      "name": "Riscone ski pass office",
+      "kind": "Services",
+      "osm": "way/29203384",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.9416221,
+        46.7723877
+      ],
+      "precision": "site",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9416221,46.7723877&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The marker is at the base complex on Via Funivia 10. The ticket window is unconfirmed."
+      },
+      "sector": "Riscone"
+    },
+    {
+      "name": "Kronplatz I",
+      "kind": "Access",
+      "osm": "way/150413306",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.942072,
+        46.7721294
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.942072,46.7721294&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The gondola terminal adjoins the long base building."
+      },
+      "sector": "Riscone"
+    },
+    {
+      "name": "Kronplatz 2000",
+      "kind": "Access",
+      "osm": "node/321223196",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9410267,
+        46.771945
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9410267,46.771945&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The second valley lift is just west of Kronplatz I."
+      },
+      "sector": "Riscone"
+    },
+    {
+      "name": "Reischach gondola parking",
+      "kind": "Parking",
+      "osm": "way/151355452",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9414835,
+        46.7728622
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9414835,46.7728622&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This parking section faces the Riscone base complex."
+      },
+      "outline": [
+        [
+          11.9403029,
+          46.7727615
+        ],
+        [
+          11.940547,
+          46.7724459
+        ],
+        [
+          11.9419779,
+          46.7727489
+        ],
+        [
+          11.9419845,
+          46.7728042
+        ],
+        [
+          11.9425583,
+          46.7729092
+        ],
+        [
+          11.9426296,
+          46.7729042
+        ],
+        [
+          11.9425399,
+          46.7730811
+        ],
+        [
+          11.942472,
+          46.7732785
+        ],
+        [
+          11.9422921,
+          46.7732512
+        ],
+        [
+          11.9420173,
+          46.7732376
+        ],
+        [
+          11.9403029,
+          46.7727615
+        ]
+      ],
+      "sector": "Riscone"
+    },
+    {
+      "name": "Olang I",
+      "kind": "Access",
+      "osm": "node/283553882",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.0106459,
+        46.7466929
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0106459,46.7466929&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped valley station sits beside the Gassl parking area."
+      },
+      "sector": "Olang"
+    },
+    {
+      "name": "Olang gondola parking",
+      "kind": "Parking",
+      "osm": "way/311153894",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.0112183,
+        46.7469454
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0112183,46.7469454&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The elongated parking area is across from the valley terminal."
+      },
+      "outline": [
+        [
+          12.0111407,
+          46.7467451
+        ],
+        [
+          12.011109,
+          46.7467508
+        ],
+        [
+          12.0110464,
+          46.746762
+        ],
+        [
+          12.0109649,
+          46.7468194
+        ],
+        [
+          12.0109156,
+          46.746882
+        ],
+        [
+          12.0109067,
+          46.7469039
+        ],
+        [
+          12.0116143,
+          46.7473313
+        ],
+        [
+          12.0117166,
+          46.7473824
+        ],
+        [
+          12.0117679,
+          46.7473825
+        ],
+        [
+          12.0118021,
+          46.7473407
+        ],
+        [
+          12.0118226,
+          46.7472964
+        ],
+        [
+          12.0118188,
+          46.7472469
+        ],
+        [
+          12.0117806,
+          46.7472039
+        ],
+        [
+          12.0113703,
+          46.7468719
+        ],
+        [
+          12.0110681,
+          46.7465175
+        ],
+        [
+          12.0109864,
+          46.7465082
+        ],
+        [
+          12.0111407,
+          46.7467451
+        ]
+      ],
+      "sector": "Olang"
+    },
+    {
+      "name": "Ried gondola",
+      "kind": "Access",
+      "osm": "node/1573070001",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9781099,
+        46.7902441
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9781099,46.7902441&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower gondola station serves the rail interchange."
+      },
+      "sector": "Perca",
+      "services": [
+        "Perca ski pass office",
+        "Rentasport Perca ski rental",
+        "Ried ski depot"
+      ],
+      "tenantSheets": {
+        "Perca ski pass office": "large-base-28-1",
+        "Rentasport Perca ski rental": "large-base-28-2",
+        "Ried ski depot": "large-base-28-3",
+        "Café Treff Ried": "large-base-28-4"
+      },
+      "food": [
+        "Café Treff Ried"
+      ]
+    },
+    {
+      "name": "Miara gondola",
+      "kind": "Access",
+      "osm": "way/205880123",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.9305043,
+        46.7044669
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9305043,46.7044669&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The terminal stands on the east side of the paired lift buildings."
+      },
+      "sector": "Miara"
+    },
+    {
+      "name": "Skitrans Bronta",
+      "kind": "Access",
+      "osm": "way/205880122",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.9297283,
+        46.7045021
+      ],
+      "precision": "building",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9297283,46.7045021&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The Bronta terminal is across the forecourt from Miara."
+      },
+      "sector": "Miara"
+    },
+    {
+      "name": "Sporting Ski & Snowboard School",
+      "kind": "Services",
+      "osm": "node/2162288924",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.9301887,
+        46.7047391
+      ],
+      "precision": "point",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9301887,46.7047391&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The school is mapped at Plan de Corones 76 near the Miara lift building."
+      },
+      "sector": "Miara"
+    },
+    {
+      "name": "Miara and Bronta parking",
+      "kind": "Parking",
+      "osm": "way/205880144",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.9302139,
+        46.7043482
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9302139,46.7043482&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This public parking section is between the two terminals."
+      },
+      "outline": [
+        [
+          11.9301921,
+          46.7045683
+        ],
+        [
+          11.9302234,
+          46.7045323
+        ],
+        [
+          11.9303642,
+          46.7043241
+        ],
+        [
+          11.9304017,
+          46.7042709
+        ],
+        [
+          11.9302387,
+          46.704234
+        ],
+        [
+          11.9302402,
+          46.7041282
+        ],
+        [
+          11.9301004,
+          46.7041292
+        ],
+        [
+          11.9300611,
+          46.7045493
+        ],
+        [
+          11.9301515,
+          46.704562
+        ],
+        [
+          11.9301921,
+          46.7045683
+        ]
+      ],
+      "sector": "Miara"
+    },
+    {
+      "name": "Piculin gondola",
+      "kind": "Access",
+      "osm": "node/354932042",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.8928248,
+        46.6923554
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8928248,46.6923554&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The valley lift is beside the road transfer area."
+      },
+      "sector": "Piculin",
+      "services": [
+        "Piculin ski pass office",
+        "Pic Ant ski rental",
+        "Pic Ant ski depot",
+        "Pic Ant ski service"
+      ],
+      "tenantSheets": {
+        "Piculin ski pass office": "large-base-29-1",
+        "Pic Ant ski rental": "large-base-29-2",
+        "Pic Ant ski depot": "large-base-29-2",
+        "Pic Ant ski service": "large-base-29-2"
+      }
+    },
+    {
+      "name": "Ruis gondola",
+      "kind": "Access",
+      "osm": "node/325696901",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9640979,
+        46.7247924
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9640979,46.7247924&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station sits near the pass road."
+      },
+      "sector": "Passo Furcia"
+    },
+    {
+      "name": "Messner Mountain Museum Corones",
+      "kind": "Services",
+      "osm": "way/362253228",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9543827,
+        46.7372931
+      ],
+      "precision": "building",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9543827,46.7372931&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The museum footprint follows the partly buried structure on the summit slope."
+      },
+      "sector": "Kronplatz summit"
+    },
+    {
+      "name": "Perca / Plan de Corones railway station",
+      "kind": "Access",
+      "osm": "node/7435118507",
+      "osmTimestamp": "2026-03-05T19:59:39Z",
+      "point": [
+        11.9782873,
+        46.7904503
+      ],
+      "precision": "point",
+      "sheet": "large-base-28-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9782873,46.7904503&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The railway platform and footbridge are beside the lower terminal. The lift point, café and rental reference all fall inside the Via Stazione 2 roof."
+      },
+      "sector": "Perca"
+    },
+    {
+      "name": "Piculin ski bus to Alta Badia",
+      "kind": "Access",
+      "osm": "node/1617545749",
+      "osmTimestamp": "2025-01-04T15:44:41Z",
+      "point": [
+        11.8931303,
+        46.6918687
+      ],
+      "precision": "site",
+      "sheet": "large-base-29-3",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8931303,46.6918687&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The stop is on the forecourt southeast of the gondola. The signed boarding bay cannot be distinguished from adjacent parking rows."
+      },
+      "sector": "Piculin"
+    },
+    {
+      "name": "Hotel Jú Furcia",
+      "kind": "Lodging",
+      "osm": "way/232415603",
+      "osmTimestamp": "2020-08-18T08:46:18Z",
+      "point": [
+        11.9648435,
+        46.723144
+      ],
+      "precision": "building",
+      "sheet": "large-base-30-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9648435,46.723144&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The outline on the wooded side of the pass road contains the hotel point at Via Furcia 29. The restaurant across the road is separate."
+      },
+      "sector": "Passo Furcia"
+    },
+    {
+      "name": "Alpine Hotel Gran Fodá",
+      "kind": "Lodging",
+      "osm": "way/311150062",
+      "osmTimestamp": "2023-06-20T12:05:29Z",
+      "point": [
+        11.9613611,
+        46.7249192
+      ],
+      "precision": "building",
+      "sheet": "large-base-30-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9613611,46.7249192&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The isolated roof at Furcia 23 is on the spur west of the pass. The hotel listing does not confirm a public restaurant."
+      },
+      "sector": "Passo Furcia"
+    },
+    {
+      "name": "Pré da Peres lower station",
+      "kind": "Access",
+      "osm": "node/354930556",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9651741,
+        46.7228182
+      ],
+      "precision": "point",
+      "sheet": "large-base-30-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9651741,46.7228182&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The loading point is on the slope side of the road east of the hotel, distinct from the Costa lift."
+      },
+      "sector": "Passo Furcia"
+    },
+    {
+      "name": "Costa chairlift",
+      "kind": "Access",
+      "osm": "node/354932676",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9633065,
+        46.7229927
+      ],
+      "precision": "point",
+      "sheet": "large-base-30-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9633065,46.7229927&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The loading point lies at the detached lift structure in the meadow west of Pré da Peres."
+      },
+      "sector": "Passo Furcia"
+    },
+    {
+      "name": "Olang ski pass office",
+      "kind": "Services",
+      "osm": "node/2755902972",
+      "osmTimestamp": "2014-03-31T11:31:59Z",
+      "point": [
+        12.0107669,
+        46.7468184
+      ],
+      "precision": "point",
+      "sheet": "large-pair-23-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0107669,46.7468184&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The Gassl 23 address point is on the north side of the station building beside the existing lot. This locates the premises only."
+      },
+      "sector": "Olang"
+    },
+    {
+      "name": "Rent and Go Kurt Ladstätter",
+      "kind": "Services",
+      "osm": "node/2755902934",
+      "osmTimestamp": "2014-03-31T11:31:54Z",
+      "point": [
+        12.0109674,
+        46.747223
+      ],
+      "precision": "point",
+      "sheet": "large-pair-23-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0109674,46.747223&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published rental and Gassl 21 address point identify the row opposite the gondola. The depot shares the rental address."
+      },
+      "sector": "Olang",
+      "services": [
+        "Kurt Ladstätter ski depot"
+      ],
+      "tenantSheets": {
+        "Kurt Ladstätter ski depot": "large-pair-23-2"
+      }
+    }
+  ]
+}

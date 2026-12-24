@@ -1,4 +1,5 @@
 import { IntentLink } from '../components/IntentLink';
+import { CopyShortLink } from '../components/CopyShortLink';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useParams, useLocation, Navigate } from 'react-router-dom';
 import { PostTagLink } from '../components/PostTagLink';
@@ -147,13 +148,14 @@ export function BlogPost({ collection }: BlogPostProps) {
 
     return (
         <article className={isTrip ? 'trip-story' : undefined}>
-            {!isTrip && <div className="mb-6 flex items-baseline justify-between gap-4 text-sm text-zinc-400">
+            {!isTrip && <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-zinc-400">
                 <IntentLink
                     to={returnDestination.to} state={returnDestination.returnState}
                     className="shrink-0 hover:text-violet-400"
                 >
                     ← {returnDestination.label}
                 </IntentLink>
+                {post.development?.published !== false && <CopyShortLink article slug={post.slug} title={post.title} />}
             </div>}
 
             {tripManifest ? (

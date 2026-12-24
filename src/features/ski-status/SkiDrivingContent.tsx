@@ -1,12 +1,11 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useState } from 'react';
+import { PreviewMedia } from './previewMedia';
 import { drivingProviderNames, drivingTimeZone, type DrivingPoint } from '../../../shared/skiDriving';
 import type { DrivingArrival } from '../../../shared/skiDrivingCatalog';
-import { drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels, type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
+import { cameraViewLabel, drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels,
+    type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
 import { skiResortAccess } from './resortAccessData';
-
-export function DrivingLink({ href, children }: { href: string; children: ReactNode }) {
-    return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
-}
+import { DrivingLink } from './SkiDrivingNotice';
 
 export function DrivingTime({ value, zone }: { value: string; zone: string }) {
     const instant = Date.parse(value);
@@ -37,24 +36,52 @@ export function DrivingReport({ report: { entry, state, provider } }: { report: 
     </div>;
 }
 
-export function DrivingCameraDetails({ camera: { entry, provider, available }, now }: { camera: DrivingCameraView; now: number }) {
-    const [shown, setShown] = useState(false);
-    const [failedImage, setFailedImage] = useState<string>();
+type CameraProps = { camera: DrivingCameraView; now: number };
+
+export function DrivingSnapshot({ camera: { entry, provider }, image }: { camera: DrivingCameraView; image: string }) {
+    const showMedia = useContext(PreviewMedia);
+    const [failed, setFailed] = useState<string>();
+    const [retried, setRetried] = useState<string>();
+    // Snowgate sometimes responds with an empty JPEG during a refresh. Retry
+    // once, only if this exact preview stays open.
+    const retrying = provider === 'snowgate' && failed === image && retried !== image;
+    useEffect(() => {
+        if (!retrying) return;
+        const timer = window.setTimeout(() => setRetried(image), 1500);
+        return () => window.clearTimeout(timer);
+    }, [retrying, image]);
+    const src = retried === image ? image + '&retry=1' : image;
+    const credit = provider === 'wsdot' ? 'Camera image provided by WSDOT'
+        : provider === 'fintraffic' ? 'Fintraffic / digitraffic.fi · CC BY 4.0 · Translated labels'
+        : entry.credit ?? drivingProviderNames[provider];
+    if (retrying) return <p role="status">Retrying camera image…</p>;
+    if (failed === src) return <p role="status">Camera image unavailable.</p>;
+    return <figure className="ski-driving-snapshot">
+        <img src={showMedia ? src : undefined} alt={entry.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(src)} />
+        <figcaption className="ski-driving-note">{credit} · {entry.imageUpdatedAt
+            ? <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} />
+            : provider === '511pa' ? 'Capture time unverified. Camera clocks can be inaccurate.'
+            : 'Check the timestamp on the image.'}</figcaption>
+    </figure>;
+}
+
+export function DrivingCameraDetails({ camera, now, expanded = false }: CameraProps & { expanded?: boolean }) {
+    const { entry, provider } = camera;
+    const [shown, setShown] = useState(expanded);
     const id = useId();
-    const image = provider === 'drivebc' && drivingCameraImage(entry, now, available);
+    const image = drivingCameraImage(camera, now);
     return <div className="ski-driving-camera">
-        <p>{entry.road}{entry.view && ` · ${/^(north|south|east|west)$/.test(entry.view) ? 'Facing ' : ''}${entry.view}`}</p>
-        {entry.imageUpdatedAt && <p className="ski-driving-note">Image updated <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} /></p>}
+        {(entry.view || !entry.name.startsWith(entry.road + ' ')) && <p>{entry.road}
+            {entry.view && ` · ${cameraViewLabel(entry.view)}`}</p>}
+        {entry.imageUpdatedAt && !(image && shown) && <p className="ski-driving-note">Image updated <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} /></p>}
         <div className="ski-driving-actions">
             <DrivingLink href={entry.source}>View on {drivingProviderNames[provider]}</DrivingLink>
+            {provider === 'fintraffic' && <DrivingLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</DrivingLink>}
             {image && <button type="button" className="ski-control" aria-expanded={shown} aria-controls={id}
-                onClick={() => { setFailedImage(undefined); setShown(!shown); }}>{shown ? 'Hide image' : 'Show image'}</button>}
+                onClick={() => setShown(!shown)}>{shown ? 'Hide image' : 'Show image'}</button>}
         </div>
         {image && <div id={id} hidden={!shown}>
-            {shown && (failedImage === image ? <p role="status">Camera image unavailable.</p> : <figure>
-                <img src={image} alt={entry.name} referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
-                {entry.credit && <figcaption className="ski-driving-note">{entry.credit}</figcaption>}
-            </figure>)}
+            {shown && <DrivingSnapshot camera={camera} image={image} />}
         </div>}
     </div>;
 }
@@ -84,7 +111,7 @@ export function DrivingArrivalDetails({ arrival }: { arrival: DrivingArrival }) 
 
 export function DrivingFeatureDetails({ feature, now }: { feature: DrivingFeature; now: number }) {
     switch (feature.kind) {
-        case 'camera': return <DrivingCameraDetails camera={feature.camera} now={now} />;
+        case 'camera': return <DrivingCameraDetails key={feature.id} camera={feature.camera} now={now} expanded />;
         case 'parking': return <DrivingArrivalDetails arrival={feature.arrival} />;
         case 'report': return <DrivingReport report={feature.report} />;
         case 'pass': return <>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { skiAreas } from '../features/ski-status/catalog';
-import { readResortDetails, skiAreaExternalLinks, skiResortIcon, skiResortIconCandidates, skiSnowHistory } from '../features/ski-status/resortDetailsData';
+import { readResortDetails, skiAreaExternalLinks, skiResortIcon, skiResortIconCandidates } from '../features/ski-status/resortDetailsData';
+import { readSnowHistory, skiSnowHistory } from '../features/ski-status/snowHistory';
 import { readResortPeaks, resortPeaks } from '../features/ski-status/resortPeaks';
 
 const source = 'https://example.test/measurements';
@@ -80,19 +81,19 @@ describe('ski-status resort data', () => {
     it('keeps zero measurements and requires an actual value for each source', () => {
         const depth = { ...measurement, kind: 'survey', monthlyCm: { 1: 0 }, monthlySources: { 1: source } };
         const data = { resort: { snowfall: { ...measurement, annualCm: 0, annualSource: source }, depth } };
-        const { history } = readResortDetails(data, links, areas, assets);
+        const history = readSnowHistory(data, areas);
         expect(history.get('resort')).toEqual(data.resort);
-        expect(() => readResortDetails({ resort: {} }, links, areas, assets)).toThrow('Add a snow record');
-        expect(() => readResortDetails({ resort: { depth: { ...depth, monthlyCm: {} } } }, links, areas, assets)).toThrow('Add a monthly measurement');
-        expect(() => readResortDetails({ resort: { depth: { ...depth, monthlySources: { 2: source } } } }, links, areas, assets))
+        expect(() => readSnowHistory({ resort: {} }, areas)).toThrow('Add a snow record');
+        expect(() => readSnowHistory({ resort: { depth: { ...depth, monthlyCm: {} } } }, areas)).toThrow('Add a monthly measurement');
+        expect(() => readSnowHistory({ resort: { depth: { ...depth, monthlySources: { 2: source } } } }, areas))
             .toThrow('Monthly depth source requires a measurement');
-        expect(() => readResortDetails({ resort: { snowfall: { ...measurement, monthlyCm: { 1: 10 }, annualSource: source } } }, links, areas, assets))
+        expect(() => readSnowHistory({ resort: { snowfall: { ...measurement, monthlyCm: { 1: 10 }, annualSource: source } } }, areas))
             .toThrow('Annual source requires annual snowfall');
     });
 
     it('validates annual snowfall citations independently from the monthly series', () => {
         const annualSource = { label: 'Base station', source: 'https://example.test/annual', period: '1991–2020', location: 'Visitor base' };
-        const load = (snowfall: unknown) => readResortDetails({ resort: { snowfall } }, links, areas, assets).history.get('resort')?.snowfall;
+        const load = (snowfall: unknown) => readSnowHistory({ resort: { snowfall } }, areas).get('resort')?.snowfall;
         const monthly = { ...measurement, monthlyCm: { 1: 10 } };
         const combined = { ...monthly, annualCm: 100, annualSource };
         expect(load(combined)).toEqual(combined);
@@ -103,20 +104,20 @@ describe('ski-status resort data', () => {
 
     it('requires catalog IDs for snow profiles and Wikipedia articles', () => {
         const snow = { snowfall: { ...measurement, annualCm: 40 } };
-        expect(() => readResortDetails({ removed: snow }, links, areas, assets)).toThrow('Resort details have no ski area removed');
-        expect(() => readResortDetails({}, { ...links, wikipediaTitles: { removed: 'Some Resort' } }, areas, assets))
+        expect(() => readSnowHistory({ removed: snow }, areas)).toThrow('Snow history has no ski area removed');
+        expect(() => readResortDetails({ ...links, wikipediaTitles: { removed: 'Some Resort' } }, areas, assets))
             .toThrow('Resort details have no ski area removed');
-        expect(() => readResortDetails({}, { ...links, wikipediaTitles: { resort: '..' } }, areas, assets)).toThrow();
-        expect(() => readResortDetails({}, { ...links, wikipediaTitles: { resort: 'Resort#' } }, areas, assets)).toThrow();
+        expect(() => readResortDetails({ ...links, wikipediaTitles: { resort: '..' } }, areas, assets)).toThrow();
+        expect(() => readResortDetails({ ...links, wikipediaTitles: { resort: 'Resort#' } }, areas, assets)).toThrow();
     });
 
     it('requires a catalog ID and source for each direct Google Maps destination', () => {
         const url = 'https://www.google.com/maps?cid=123';
         const googleMaps = { resort: { url, source } };
-        expect(readResortDetails({}, { ...links, googleMaps }, areas, assets).mapDestinations.get('resort')).toEqual({ url, source });
-        expect(() => readResortDetails({}, { ...links, googleMaps }, [], assets)).toThrow('Resort details have no ski area resort');
-        expect(() => readResortDetails({}, { ...links, googleMaps: { resort: { url } } }, areas, assets)).toThrow();
-        expect(() => readResortDetails({}, {
+        expect(readResortDetails({ ...links, googleMaps }, areas, assets).mapDestinations.get('resort')).toEqual({ url, source });
+        expect(() => readResortDetails({ ...links, googleMaps }, [], assets)).toThrow('Resort details have no ski area resort');
+        expect(() => readResortDetails({ ...links, googleMaps: { resort: { url } } }, areas, assets)).toThrow();
+        expect(() => readResortDetails({
             ...links, googleMaps: { resort: { url: 'https://www.google.com/url?q=https://example.test', source } },
         }, areas, assets)).toThrow('Use a Google Maps destination URL');
     });
@@ -138,13 +139,13 @@ describe('ski-status resort data', () => {
     it('requires one source and one file per icon and includes both service icons', () => {
         const withResortFile = { ...assets, './resort-icons/resort.png': '/resort.png' };
         const withResortSource = { ...links, iconSources: { ...iconSources, resort: source } };
-        expect(readResortDetails({}, withResortSource, areas, withResortFile).icons.get('resort')).toBe('/resort.png');
-        expect(() => readResortDetails({}, links, areas, withResortFile)).toThrow('No source for resort icon resort');
-        expect(() => readResortDetails({}, withResortSource, areas, assets)).toThrow('Missing resort icon file resort');
-        expect(() => readResortDetails({}, withResortSource, [], withResortFile)).toThrow('Resort icon has no ski area resort');
-        expect(() => readResortDetails({}, withResortSource, areas, { ...withResortFile, './resort-icons/resort.ico': '/resort.ico' }))
+        expect(readResortDetails(withResortSource, areas, withResortFile).icons.get('resort')).toBe('/resort.png');
+        expect(() => readResortDetails(links, areas, withResortFile)).toThrow('No source for resort icon resort');
+        expect(() => readResortDetails(withResortSource, areas, assets)).toThrow('Missing resort icon file resort');
+        expect(() => readResortDetails(withResortSource, [], withResortFile)).toThrow('Resort icon has no ski area resort');
+        expect(() => readResortDetails(withResortSource, areas, { ...withResortFile, './resort-icons/resort.ico': '/resort.ico' }))
             .toThrow('Duplicate resort icon resort');
-        expect(() => readResortDetails({}, { ...links, iconSources: { wikipedia: source } }, areas, { './resort-icons/wikipedia.ico': '/wikipedia.ico' }))
+        expect(() => readResortDetails({ ...links, iconSources: { wikipedia: source } }, areas, { './resort-icons/wikipedia.ico': '/wikipedia.ico' }))
             .toThrow('Missing link icon google-maps');
     });
 

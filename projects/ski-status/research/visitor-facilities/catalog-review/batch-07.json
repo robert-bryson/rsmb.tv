@@ -1,0 +1,732 @@
+[
+  {
+    "area": "coronet-peak",
+    "feature": "way/537531889",
+    "name": "Coronet Peak Base Building",
+    "origin": [
+      168.736466,
+      -44.927045
+    ],
+    "point": [
+      168.736466,
+      -44.927045
+    ],
+    "outcome": "confirmed",
+    "note": "The district orthophoto and base building outline agree on this corner beside the terrace.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "31bd98e1-0970-467e-b856-525067d016b3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.9,
+        "afterM": 4.9
+      }
+    ],
+    "listing": {
+      "name": "Coronet Peak",
+      "point": [
+        168.7362349,
+        -44.9271489
+      ],
+      "id": "ee829df5-ced2-4cd0-ae69-5364bf6f7235",
+      "provider": "meta"
+    },
+    "images": [
+      "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=18783551.542,-5610149.449,18783763.405,-5609937.586&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "coronet-peak",
+    "feature": "way/1300657511",
+    "name": "Carpark 6",
+    "origin": [
+      168.7314462,
+      -44.9288934
+    ],
+    "point": [
+      168.7314462,
+      -44.9288934
+    ],
+    "outcome": "confirmed",
+    "note": "The long parking strip is visible between the hairpin and the slope.",
+    "images": [
+      "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=18782932.708,-5610500.109,18783264.636,-5610168.181&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "eldora-mountain-resort",
+    "feature": "way/254093693",
+    "name": "Nordic Center",
+    "origin": [
+      -105.579496,
+      39.9359017
+    ],
+    "point": [
+      -105.579496,
+      39.9359017
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the isolated Nordic building beside the lot.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 4.7,
+        "afterM": 4.7
+      },
+      {
+        "source": "buildings",
+        "feature": "77bd2476-eeb1-4a23-90f2-b31e87f960ae",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.5,
+        "afterM": 5.5,
+        "name": "Nordic Center"
+      }
+    ],
+    "lidar": {
+      "survey": "CO_DRCOG_1_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_1_2020/ept.json",
+      "before": [
+        597,
+        0,
+        0
+      ],
+      "after": [
+        597,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.5838526,39.9345316,-105.5785804,39.9385741/900x900.jpg?collection=naip&item=co_m_3910504_sw_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.5803747,39.935228,-105.5786173,39.9365754/512x512.jpg?collection=naip&item=co_m_3910504_sw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101003/part-00010-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "stratton-mountain-resort",
+    "feature": "way/1104412644",
+    "name": "Mid Mountain Lodge",
+    "origin": [
+      -72.9108806,
+      43.105692
+    ],
+    "point": [
+      -72.9108806,
+      43.105692
+    ],
+    "outcome": "confirmed",
+    "note": "The two building layers and aerial agree on the mid-mountain roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 7.0,
+        "afterM": 7.0
+      },
+      {
+        "source": "buildings",
+        "feature": "6ac94e81-298d-49c2-8bce-9d0645371415",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.7,
+        "afterM": 6.7,
+        "name": "Mid Mountain Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Stratton Mid Mountain Lodge",
+      "point": [
+        -72.9110831,
+        43.1055615
+      ],
+      "id": "515b64dc-2b81-4abb-a434-b3ec8f2e4258",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "USGS_LPC_VT_Western_2017_LAS_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_VT_Western_2017_LAS_2018/ept.json",
+      "before": [
+        107,
+        0,
+        0
+      ],
+      "after": [
+        107,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.913649,43.1036708,-72.9081122,43.1077132/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9118034,43.1050183,-72.9099578,43.1063657/512x512.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20230622_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233022/part-00170-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "hintertux-glacier",
+    "feature": "node/829910023",
+    "name": "Bichlalm",
+    "origin": [
+      11.6791246,
+      47.1188326
+    ],
+    "point": [
+      11.6791246,
+      47.1188326
+    ],
+    "outcome": "confirmed",
+    "note": "Two outlines and the inn listing align beside the road.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 3.6,
+        "afterM": 3.6
+      },
+      {
+        "source": "buildings",
+        "feature": "a4bfe030-0e20-4238-8835-5af3af6d41e2",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.2,
+        "afterM": 3.2
+      }
+    ],
+    "listing": {
+      "name": "Bichlalm Hintertux",
+      "point": [
+        11.6791105,
+        47.1188146
+      ],
+      "id": "6d246b20-bb3e-4fdf-a768-78b6505d0ecb",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1300003.987,5961381.977,1300224.42,5961602.41&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230022/part-00027-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "okemo-mountain-resort",
+    "feature": "way/1482161262",
+    "name": "Waffle Cabin",
+    "origin": [
+      -72.722353,
+      43.4066952
+    ],
+    "point": [
+      -72.722353,
+      43.4066952
+    ],
+    "outcome": "confirmed",
+    "note": "The small mapped cabin and listing coincide beside the footpath.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "f8ac237a-6219-4699-8580-bf889e121c00",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.3,
+        "afterM": 1.3,
+        "name": "Waffle Cabin"
+      }
+    ],
+    "listing": {
+      "name": "Waffle Cabin @ Okemo Mid-Mountain",
+      "point": [
+        -72.7223521,
+        43.4066727
+      ],
+      "id": "c0aaf8af-71f3-42bb-abed-5911fd4a3f04",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7251351,43.404674,-72.7195709,43.4087164/900x900.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7232804,43.4060215,-72.7214256,43.4073689/512x512.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233022/part-00170-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "okemo-mountain-resort",
+    "feature": "node/2614069855",
+    "name": "Jackson Gore Inn",
+    "origin": [
+      -72.7166186,
+      43.4226779
+    ],
+    "point": [
+      -72.7166186,
+      43.4226779
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines locate the inn on the curved hotel wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 13.8,
+        "afterM": 13.8
+      },
+      {
+        "source": "buildings",
+        "feature": "6a0b1131-fba9-48c9-800b-14b238f04667",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.8,
+        "afterM": 7.8
+      }
+    ],
+    "listing": {
+      "name": "Jackson Gore Inn",
+      "point": [
+        -72.7164406,
+        43.4226569
+      ],
+      "id": "54b89d63-540f-42dc-82fc-7636efb5a4f6",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7203076,43.4217286,-72.7147417,43.425771/900x900.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7175462,43.4220042,-72.715691,43.4233516/512x512.jpg?collection=naip&item=vt_m_4307235_sw_18_030_20230622_20230927&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233022/part-00170-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "hochfuegen-hochzillertal",
+    "feature": "node/613114549",
+    "name": "Wedelhütte",
+    "origin": [
+      11.8106187,
+      47.2559582
+    ],
+    "point": [
+      11.8106187,
+      47.2559582
+    ],
+    "outcome": "confirmed",
+    "note": "The hut listing and outlined roof agree at the central ridge.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "696b1174-8c62-4947-a96b-3681bf25e2dc",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.3,
+        "afterM": 1.3,
+        "name": "Wedelhütte"
+      }
+    ],
+    "listing": {
+      "name": "Wedelhütte Hochzillertal",
+      "point": [
+        11.8106031,
+        47.2559975
+      ],
+      "id": "7398109d-d58b-46b2-abe7-eb63e9afb5cc",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1314641.558,5983842.998,1314862.561,5984064.0&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230022/part-00027-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "showdown-montana",
+    "feature": "way/837402311",
+    "name": "Showdown main lodge",
+    "origin": [
+      -110.700325,
+      46.838118
+    ],
+    "point": [
+      -110.700371,
+      46.8382123
+    ],
+    "outcome": "corrected",
+    "note": "The former pin touched the outside corner. Two aerials and both outlines support the main lodge roof farther northwest.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 0.0,
+        "afterM": 7.7,
+        "ring": [
+          [
+            -110.700397,
+            46.838023
+          ],
+          [
+            -110.700162,
+            46.837878
+          ],
+          [
+            -110.700103,
+            46.837877
+          ],
+          [
+            -110.699974,
+            46.837974
+          ],
+          [
+            -110.700094,
+            46.838048
+          ],
+          [
+            -110.700147,
+            46.838049
+          ],
+          [
+            -110.700194,
+            46.838079
+          ],
+          [
+            -110.700232,
+            46.83808
+          ],
+          [
+            -110.700285,
+            46.838113
+          ],
+          [
+            -110.700229,
+            46.838155
+          ],
+          [
+            -110.700225,
+            46.838246
+          ],
+          [
+            -110.700255,
+            46.838265
+          ],
+          [
+            -110.700308,
+            46.838266
+          ],
+          [
+            -110.700306,
+            46.838309
+          ],
+          [
+            -110.700596,
+            46.838316
+          ],
+          [
+            -110.700627,
+            46.838293
+          ],
+          [
+            -110.700631,
+            46.838211
+          ],
+          [
+            -110.70061,
+            46.838197
+          ],
+          [
+            -110.700532,
+            46.838195
+          ],
+          [
+            -110.700538,
+            46.838085
+          ],
+          [
+            -110.700373,
+            46.838081
+          ],
+          [
+            -110.700323,
+            46.838119
+          ],
+          [
+            -110.700295,
+            46.838101
+          ],
+          [
+            -110.700397,
+            46.838023
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "ceacd628-b576-4a73-b478-88b264842b6e",
+        "geometry": "OpenStreetMap",
+        "beforeM": -0.0,
+        "afterM": 7.7,
+        "ring": [
+          [
+            -110.7002968,
+            46.8381009
+          ],
+          [
+            -110.7003236,
+            46.8381193
+          ],
+          [
+            -110.7003719,
+            46.8380826
+          ],
+          [
+            -110.7005382,
+            46.8380862
+          ],
+          [
+            -110.7005328,
+            46.8381963
+          ],
+          [
+            -110.7006079,
+            46.8381963
+          ],
+          [
+            -110.7006294,
+            46.838211
+          ],
+          [
+            -110.7006294,
+            46.8382917
+          ],
+          [
+            -110.7005972,
+            46.8383174
+          ],
+          [
+            -110.7003075,
+            46.8383101
+          ],
+          [
+            -110.7003075,
+            46.8382661
+          ],
+          [
+            -110.7002538,
+            46.8382661
+          ],
+          [
+            -110.700227,
+            46.8382477
+          ],
+          [
+            -110.700227,
+            46.838156
+          ],
+          [
+            -110.700286,
+            46.8381119
+          ],
+          [
+            -110.7002324,
+            46.8380789
+          ],
+          [
+            -110.7001948,
+            46.8380789
+          ],
+          [
+            -110.7001466,
+            46.8380495
+          ],
+          [
+            -110.7000929,
+            46.8380495
+          ],
+          [
+            -110.6999749,
+            46.8379725
+          ],
+          [
+            -110.7001036,
+            46.8378771
+          ],
+          [
+            -110.7001626,
+            46.8378771
+          ],
+          [
+            -110.7003987,
+            46.8380239
+          ],
+          [
+            -110.7002968,
+            46.8381009
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Showdown Montana",
+      "point": [
+        -110.7005274,
+        46.8383578
+      ],
+      "id": "d289c8dc-5176-4be9-873c-7ff9a473f3fd",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7032797,46.8360968,-110.6973703,46.8401392/900x900.jpg?collection=naip&item=mt_m_4611011_nw_12_030_20250818&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7013099,46.8374443,-110.6993401,46.8387917/512x512.jpg?collection=naip&item=mt_m_4611011_nw_12_060_20210830&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021320210/part-00143-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "previousLodge": {
+      "coordinates": [
+        -110.700325,
+        46.838118
+      ],
+      "name": "Showdown main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/837402311"
+    }
+  },
+  {
+    "area": "angel-fire-resort",
+    "feature": "way/1119742983",
+    "name": "Lift ticket office",
+    "origin": [
+      -105.2723275,
+      36.3866588
+    ],
+    "point": [
+      -105.2723275,
+      36.3866588
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes cover the small ticket building along the approach.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "18",
+        "geometry": "ms",
+        "beforeM": 0.9,
+        "afterM": 0.9
+      },
+      {
+        "source": "buildings",
+        "feature": "5b92d810-7dee-435a-90e3-43782078509c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.2,
+        "afterM": 1.2,
+        "name": "Angel Fire Resort"
+      }
+    ],
+    "lidar": {
+      "survey": "NM_USFSEnchantedCircle_1_D24",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NM_USFSEnchantedCircle_1_D24/ept.json",
+      "before": [
+        364,
+        53,
+        0
+      ],
+      "after": [
+        364,
+        53,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2748534,36.3851488,-105.2698319,36.3891912/900x900.jpg?collection=naip&item=nm_m_3610538_se_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2731644,36.3859851,-105.2714906,36.3873325/512x512.jpg?collection=naip&item=nm_m_3610538_se_13_060_20220613&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023103010/part-00114-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mount-bohemia",
+    "feature": "way/1022658174",
+    "name": "Basecamp Cafeteria Yurt",
+    "origin": [
+      -88.0209494,
+      47.3880488
+    ],
+    "point": [
+      -88.0209494,
+      47.3880488
+    ],
+    "outcome": "confirmed",
+    "note": "Both images show the circular roof at the east end of the yurt cluster.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": -3.9,
+        "afterM": -3.9
+      },
+      {
+        "source": "buildings",
+        "feature": "e1ab769c-ebf2-4ba1-8a07-8736c742228c",
+        "geometry": "OpenStreetMap",
+        "beforeM": 4.4,
+        "afterM": 4.4,
+        "name": "Cafeteria Yurt"
+      }
+    ],
+    "lidar": {
+      "survey": "MI_FEMA_Houghton_Keweenaw_Ontonagon_2019",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MI_FEMA_Houghton_Keweenaw_Ontonagon_2019/ept.json",
+      "before": [
+        118,
+        0,
+        0
+      ],
+      "after": [
+        118,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0239348,47.3860276,-88.017964,47.39007/900x900.jpg?collection=naip&item=mi_m_4708840_se_16_060_20240726&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0219445,47.3873751,-88.0199543,47.3887225/512x512.jpg?collection=naip&item=mi_m_4708840_se_16_060_20220906&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030220032/part-00049-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sundance-mountain-resort",
+    "feature": "relation/17685265",
+    "name": "Mountain Camp parking",
+    "origin": [
+      -111.578474,
+      40.388396
+    ],
+    "point": [
+      -111.578474,
+      40.388396
+    ],
+    "outcome": "confirmed",
+    "note": "The aerials identify the parking surface above the hairpin. The approach has changed since the older image.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5809103,40.3864376,-111.575603,40.3904801/900x900.jpg?collection=naip&item=ut_m_4011136_sw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5798598,40.3873405,-111.5770882,40.3894515/512x512.jpg?collection=naip&item=ut_m_4011136_sw_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100003/part-00046-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

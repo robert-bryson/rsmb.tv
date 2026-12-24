@@ -13,7 +13,7 @@ import {
     formatRssDate,
     resolveLatestTimestamp,
 } from './siteMetadata.js';
-import { FEED_SITE, loadFeedPosts as loadPosts, postUrl } from './feedMetadata.js';
+import { FEED_SITE, loadFeedPosts as loadPosts, postId, postUrl } from './feedMetadata.js';
 export { loadFeedPosts as loadPosts } from './feedMetadata.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -54,7 +54,7 @@ export function buildRssXml(posts, buildDate = resolveFeedBuildDate(posts)) {
             (post) => `    <item>
       <title>${escapeXml(post.title)}</title>
     <link>${postUrl(post)}</link>
-    <guid>${postUrl(post)}</guid>
+    <guid>${postId(post)}</guid>
       <description>${escapeXml(post.description)}</description>
       <pubDate>${new Date(post.date + 'T00:00:00Z').toUTCString()}</pubDate>
     </item>`

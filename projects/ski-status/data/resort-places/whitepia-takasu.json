@@ -1,0 +1,48 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "lodges0": "https://whitepia.jp/floorguide/",
+    "whitepia-takasu-base3-p1": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/floor-guide-1f-map.png?1699919109",
+    "whitepia-takasu-base7-p1": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/floor-guide-2f-map.png?1699919110"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "whitepia-takasu-base3-p1": "Undated map · p. 1",
+    "whitepia-takasu-base7-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "White Pia Takasu Center House",
+      "kind": "Lodges",
+      "note": "The service desk and スターガザール are on 1F. コートダジュール and the ramen counter are on 2F.",
+      "overture": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04799d93-1a76-44c6-8b25-0d6a48692fc8#18/35.9558783/136.9349691",
+      "point": [
+        136.9349691,
+        35.9558783
+      ],
+      "precision": "site",
+      "sheet": "lodges0",
+      "food": [
+        "レストラン スターガザール",
+        "レストラン コートダジュール",
+        "ラーメンコーナー"
+      ],
+      "tenantSheets": {
+        "レストラン スターガザール": "whitepia-takasu-base3-p1",
+        "レストラン コートダジュール": "whitepia-takasu-base7-p1",
+        "ラーメンコーナー": "whitepia-takasu-base7-p1",
+        "Service counter": "whitepia-takasu-base3-p1",
+        "Ski school desk": "whitepia-takasu-base3-p1"
+      },
+      "services": [
+        "Service counter",
+        "Ski school desk"
+      ]
+    }
+  ],
+  "imagery": {
+    "provider": "GSI Japan",
+    "url": "https://maps.gsi.go.jp/#18/35.9558783/136.9349691/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "lodges0": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en",
+    "crans-montana-0-p1": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf#page=1"
+  },
+  "sourceLabels": {
+    "lodges0": "2026/27 directory",
+    "crans-montana-0-p1": "2025/26 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Crans Cry d'Er",
+      "kind": "Access",
+      "osm": "way/494365668",
+      "sheet": "lodges0",
+      "point": [
+        7.4673134,
+        46.3085835
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68254/46468.jpeg"
+      }
+    },
+    {
+      "name": "Cabane des Taules",
+      "kind": "Dining",
+      "osm": "way/214355197",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.5072859,
+        46.3459663
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68269/46448.jpeg"
+      }
+    },
+    {
+      "name": "Cabane des Violettes",
+      "kind": "Dining",
+      "osm": "node/9362492877",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.5000486,
+        46.3423835
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68266/46450.jpeg"
+      }
+    },
+    {
+      "name": "Cave du Sex",
+      "kind": "Dining",
+      "osm": "way/258899554",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.538398,
+        46.3463021
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68280/46448.jpeg"
+      }
+    },
+    {
+      "name": "Chez Erwin",
+      "kind": "Dining",
+      "osm": "way/462192716",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.4656731,
+        46.3173631
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68254/46463.jpeg"
+      }
+    },
+    {
+      "name": "Mayen de la Cure",
+      "kind": "Dining",
+      "osm": "way/253640423",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.5365063,
+        46.3347371
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68279/46454.jpeg"
+      }
+    },
+    {
+      "name": "Plumachit",
+      "kind": "Dining",
+      "osm": "way/258898383",
+      "sheet": "crans-montana-0-p1",
+      "point": [
+        7.5142901,
+        46.3327747
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68271/46455.jpeg"
+      }
+    }
+  ]
+}

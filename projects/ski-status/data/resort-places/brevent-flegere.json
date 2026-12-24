@@ -1,0 +1,433 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "brevent-flegere-0-p1": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/53/43/43395893/Plan_Hiver_BVT-FLG-27.pdf",
+    "lodges0": "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/brevent",
+    "parking0": "https://domaineschamonix.montblancnaturalresort.com/fr/acces-et-plans/brevent",
+    "brevent-flegere-basev-p1": "https://www.chamonix.com/sites/default/files/media/brochures/Plan_Chamonix_web.pdf#page=1"
+  },
+  "sourceLabels": {
+    "brevent-flegere-0-p1": "2026/27 map · p. 1",
+    "lodges0": "2026/27 directory",
+    "parking0": "2026/27 directory",
+    "brevent-flegere-basev-p1": "Undated map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Brévent ticket office",
+      "kind": "Services",
+      "osm": "way/231452299",
+      "sheet": "brevent-flegere-0-p1",
+      "point": [
+        6.863017,
+        45.924593
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46669&TILECOL=68034&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Planpraz gondola",
+      "kind": "Access",
+      "osm": "node/2412914763",
+      "sheet": "lodges0",
+      "point": [
+        6.8631901,
+        45.9240381
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46670&TILECOL=68034&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Parking du Brévent (surface)",
+      "kind": "Parking",
+      "osm": "way/484720257",
+      "sheet": "parking0",
+      "outline": [
+        [
+          6.8626007,
+          45.9249171
+        ],
+        [
+          6.8628125,
+          45.9248983
+        ],
+        [
+          6.8628772,
+          45.9248925
+        ],
+        [
+          6.8628523,
+          45.9247296
+        ],
+        [
+          6.8628854,
+          45.9247129
+        ],
+        [
+          6.8628463,
+          45.9247009
+        ],
+        [
+          6.8628248,
+          45.9245649
+        ],
+        [
+          6.8627969,
+          45.9244242
+        ],
+        [
+          6.8627885,
+          45.9243819
+        ],
+        [
+          6.862526,
+          45.9243995
+        ],
+        [
+          6.8626007,
+          45.9249171
+        ]
+      ],
+      "point": [
+        6.8627001,
+        45.9246495
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46669&TILECOL=68034&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Parking du Brévent (garage)",
+      "kind": "Parking",
+      "osm": "way/97320262",
+      "sheet": "parking0",
+      "outline": [
+        [
+          6.8622174,
+          45.9244141
+        ],
+        [
+          6.8622135,
+          45.9243838
+        ],
+        [
+          6.8622568,
+          45.9243805
+        ],
+        [
+          6.8622882,
+          45.9243803
+        ],
+        [
+          6.8622894,
+          45.9243984
+        ],
+        [
+          6.8623749,
+          45.9243937
+        ],
+        [
+          6.8624416,
+          45.9243908
+        ],
+        [
+          6.862526,
+          45.9243995
+        ],
+        [
+          6.8625821,
+          45.9247884
+        ],
+        [
+          6.8626007,
+          45.9249171
+        ],
+        [
+          6.8626269,
+          45.9250992
+        ],
+        [
+          6.8625598,
+          45.9250949
+        ],
+        [
+          6.8624807,
+          45.9251346
+        ],
+        [
+          6.8624006,
+          45.9251405
+        ],
+        [
+          6.8622465,
+          45.9251231
+        ],
+        [
+          6.8622419,
+          45.9250972
+        ],
+        [
+          6.8621963,
+          45.9250922
+        ],
+        [
+          6.8621052,
+          45.9244564
+        ],
+        [
+          6.8621364,
+          45.9244539
+        ],
+        [
+          6.862134,
+          45.9244354
+        ],
+        [
+          6.8622174,
+          45.9244141
+        ]
+      ],
+      "point": [
+        6.8623634,
+        45.9247604
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46669&TILECOL=68034&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Office de Tourisme",
+      "kind": "Services",
+      "osm": "node/250857341",
+      "sheet": "brevent-flegere-basev-p1",
+      "point": [
+        6.8683538,
+        45.9234402
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46670&TILECOL=68036&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Musée Alpin",
+      "kind": "Services",
+      "osm": "way/97313427",
+      "sheet": "brevent-flegere-basev-p1",
+      "point": [
+        6.8712639,
+        45.9240221
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46670&TILECOL=68037&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Maison Nordique",
+      "kind": "Services",
+      "osm": "way/97325323",
+      "sheet": "brevent-flegere-basev-p1",
+      "point": [
+        6.8750094,
+        45.9274239
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46668&TILECOL=68039&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Parking du Poilu",
+      "kind": "Parking",
+      "osm": "way/242255857",
+      "sheet": "brevent-flegere-basev-p1",
+      "outline": [
+        [
+          6.8724039,
+          45.9240927
+        ],
+        [
+          6.8723633,
+          45.924034
+        ],
+        [
+          6.8722721,
+          45.9239264
+        ],
+        [
+          6.8722056,
+          45.9238632
+        ],
+        [
+          6.8726279,
+          45.9236891
+        ],
+        [
+          6.8730753,
+          45.9239216
+        ],
+        [
+          6.8729324,
+          45.9239527
+        ],
+        [
+          6.8724039,
+          45.9240927
+        ]
+      ],
+      "point": [
+        6.8726255,
+        45.9238909
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46670&TILECOL=68038&FORMAT=image/jpeg"
+      }
+    },
+    {
+      "name": "Parking de l'Outa",
+      "kind": "Parking",
+      "osm": "way/589623117",
+      "sheet": "brevent-flegere-basev-p1",
+      "outline": [
+        [
+          6.8677854,
+          45.9226321
+        ],
+        [
+          6.8681628,
+          45.9224655
+        ],
+        [
+          6.8680854,
+          45.9224335
+        ],
+        [
+          6.8680387,
+          45.9224115
+        ],
+        [
+          6.8680573,
+          45.9223936
+        ],
+        [
+          6.8679984,
+          45.9223655
+        ],
+        [
+          6.8680086,
+          45.9223544
+        ],
+        [
+          6.8679656,
+          45.9223334
+        ],
+        [
+          6.8679925,
+          45.922305
+        ],
+        [
+          6.8679449,
+          45.9222828
+        ],
+        [
+          6.867939,
+          45.9222886
+        ],
+        [
+          6.867892,
+          45.9222655
+        ],
+        [
+          6.8679024,
+          45.9222553
+        ],
+        [
+          6.8678466,
+          45.9222284
+        ],
+        [
+          6.867854,
+          45.9222208
+        ],
+        [
+          6.8678132,
+          45.9222002
+        ],
+        [
+          6.8678461,
+          45.9221712
+        ],
+        [
+          6.8678348,
+          45.9221514
+        ],
+        [
+          6.8678272,
+          45.9221414
+        ],
+        [
+          6.8678074,
+          45.9221155
+        ],
+        [
+          6.8677839,
+          45.9220732
+        ],
+        [
+          6.8676093,
+          45.9221423
+        ],
+        [
+          6.8674206,
+          45.9219303
+        ],
+        [
+          6.8672391,
+          45.9220136
+        ],
+        [
+          6.8677854,
+          45.9226321
+        ]
+      ],
+      "point": [
+        6.8676997,
+        45.9222812
+      ],
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46671&TILECOL=68036&FORMAT=image/jpeg"
+      }
+    }
+  ]
+}

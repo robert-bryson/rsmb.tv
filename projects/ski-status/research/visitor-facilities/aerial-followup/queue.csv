@@ -1,0 +1,26 @@
+group,area,name,currentFeature,result,nextCheck
+1,sun-peaks-resort,The Magic Cattle Guard Diner,node/12963720634,site,Check a post-construction image and the entrance for unit 12.
+1,sun-peaks-resort,Ohana Deli Market & Meals To-Go,node/12963720631,site,Check a newer village image for the deli door.
+2,snowbird,The Nest,way/564872333,edge,Check which side of the new building serves winter visitors.
+2,niseko-united,Moxy Niseko Village,node/14493597901,site,Check the completed roof and driveway in a post-opening survey.
+2,lost-trail,Lost Trail base lodge,primary,edge,Confirm the public entrance on the east end of the lodge.
+2,purgatory-resort,Ticket Office,node/6410371818,edge,Check which window handles in-person sales.
+2,homewood-mountain-resort,Quail Village (South Base),node/2635421032,site,Check the South Base plan for a replacement facility.
+3,the-remarkables,Ice Bar,node/11118425345,site,Check a winter image for the exact bar position.
+3,nakiska-ski-area,North Parking Lot,way/184249543,edge,Check the winter vehicle entrance. Do not navigate to the divider.
+3,lutsen-mountains,Eagle Ridge Resort,way/1489234718,edge,Check which building has reception.
+3,sundance-mountain-resort,Mountain Camp Day Lodge,way/1428915175,site,Check a post-opening roof and the door to ticket sales.
+4,boyne-mountain,Victor Warming House,way/1444531437,site,Check a winter or leaf-off view of the tree strip between Victor and Hemlock.
+4,hakuba-iwatake,CHAVATY,way/1208245393,site,Check the finished café and viewing deck.
+4,big-powderhorn,Powdermill Inn,way/961145258,edge,Verify the public entrance to the inn.
+4,hafjell,Skavlen,node/5661486702,site,Check a newer image of the restaurant roof.
+5,ruka-ski-resort,BASE Eat & Heat,way/1332885067,site,Check the restaurant roof and terrace in a later survey.
+5,bear-valley-adventure-company,Bjornloppet Hut,node/4693108012,site,Check a winter close-up or club location for the hut.
+5,bear-valley-adventure-company,Equipe Hut,node/4681012598,edge,Verify the hut center on a winter survey of the ridge.
+5,bjorkliden,Kåppasliften ski-pass centre,primary,edge,Confirm winter ticket sales at the lift or hotel.
+5,black-jack-cross-country-ski-club,Johan's Cabin,node/3117489092,site,Obtain a cabin waypoint or clearer winter image before moving the marker.
+6,leukerbad-torrent-ski-resort-gemmi-resort,Parking Torrent-Bahnen,way/1094305737,site,Verify the ramp and underground extent on the operator’s parking plan.
+6,nelson-nordic-ski-club,Euphrates A-Frame,node/8410394824,site,Check a club waypoint or leaf-off image at the end of Euphrates.
+6,nelson-nordic-ski-club,Clearwater A-Frame,node/8410394825,site,Check a club waypoint near the junction with Cabin Loop.
+6,nickel-plate-cross-country-ski-club,Nickel Plate visitor parking,way/389342271,edge,Confirm the plowed winter perimeter and entrance.
+6,stoten-i-salen,Ski Lodge Soltorget,way/1473695714,site,Check the new wing and entrance in post-construction imagery.

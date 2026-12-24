@@ -1,0 +1,1768 @@
+[
+  {
+    "group": 1,
+    "area": "whistler-blackcomb",
+    "feature": "way/173161228",
+    "name": "Horstman Hut",
+    "before": "unclear",
+    "point": [
+      -122.8843872,
+      50.0918519
+    ],
+    "result": "aligned",
+    "view": "ES19",
+    "observation": "The hut roof matches the footprint beside the top of 7th Heaven.",
+    "support": "https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/horstman-hut.aspx",
+    "comparison": [
+      "ddd88466-4099-4a08-a9db-b9331182ad9f"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "vail-mountain",
+    "feature": "way/702165157",
+    "name": "Nature Discovery Center",
+    "before": "unclear",
+    "point": [
+      -106.3623732,
+      39.6397609
+    ],
+    "result": "corrected",
+    "view": "vail-mountain-2",
+    "observation": "The operator places the yurt by Eagle Bahn’s upper station. The round roof there matches the named footprint. The valley pin was a different center.",
+    "support": "https://www.walkingmountains.org/locations/nature-discovery-center-vail/",
+    "replacement": {
+      "osm": "way/89626060",
+      "ring": [
+        [
+          -106.3857324,
+          39.6183487
+        ],
+        [
+          -106.3857125,
+          39.6183461
+        ],
+        [
+          -106.38569,
+          39.6183349
+        ],
+        [
+          -106.3856787,
+          39.618322
+        ],
+        [
+          -106.3856738,
+          39.6183015
+        ],
+        [
+          -106.3856783,
+          39.6182863
+        ],
+        [
+          -106.3856925,
+          39.6182708
+        ],
+        [
+          -106.3857095,
+          39.6182623
+        ],
+        [
+          -106.3857293,
+          39.6182589
+        ],
+        [
+          -106.3857491,
+          39.6182608
+        ],
+        [
+          -106.3857672,
+          39.6182679
+        ],
+        [
+          -106.3857775,
+          39.6182755
+        ],
+        [
+          -106.3857873,
+          39.6182892
+        ],
+        [
+          -106.3857898,
+          39.6182972
+        ],
+        [
+          -106.3857874,
+          39.6183182
+        ],
+        [
+          -106.3857763,
+          39.6183332
+        ],
+        [
+          -106.3857606,
+          39.618343
+        ],
+        [
+          -106.385751,
+          39.6183463
+        ],
+        [
+          -106.3857324,
+          39.6183487
+        ]
+      ],
+      "tags": {
+        "addr:state": "CO",
+        "building": "commercial",
+        "name": "Nature Discovery Center/Walking Mountains Science Center",
+        "tourism": "museum",
+        "website": "https://www.walkingmountains.org/"
+      },
+      "point": [
+        -106.3857317,
+        39.6183038
+      ],
+      "timestamp": "2026-12-17T21:20:51Z",
+      "source": "https://www.openstreetmap.org/way/89626060"
+    },
+    "alternate": "vail-mountain-72",
+    "roofPixel": [
+      532,
+      454
+    ]
+  },
+  {
+    "group": 1,
+    "area": "heavenly",
+    "feature": "way/95752067",
+    "name": "Steins",
+    "before": "unclear",
+    "point": [
+      -119.9263995,
+      38.9257808
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The 2022 view shows the small structure and deck at the pin near the base of Patsy’s.",
+    "support": "https://www.skiheavenly.com/explore-the-resort/experience-heavenly/experience-checklist.aspx",
+    "alternate": "heavenly-80",
+    "comparison": [
+      "3cff5f36-3b9a-4bcd-a3b4-759e9fd8fd30"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720634",
+    "name": "The Magic Cattle Guard Diner",
+    "before": "unclear",
+    "point": [
+      -119.9076937,
+      50.8784704
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The diner is in Peaks West at 1240 Alpine Road. The named listing and mapped complex agree, but the aerial shows trees.",
+    "support": "https://www.sunpeaksresort.com/events-things-to-do/dining-apres/magic-cattle-guard-diner",
+    "nextCheck": "Check a post-construction image and the entrance for unit 12.",
+    "comparison": [
+      "e64129ec-dfd2-4868-8320-b84e8f3a065b"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720631",
+    "name": "Ohana Deli Market & Meals To-Go",
+    "before": "unclear",
+    "point": [
+      -119.9080629,
+      50.8784066
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The resort and deli listing agree on Peaks West. The aerial still shows trees at the retail building.",
+    "support": "https://www.sunpeaksresort.com/explore/stories-inspiration/seven-new-businesses-to-check-out-in-sun-peaks",
+    "nextCheck": "Check a newer village image for the deli door.",
+    "comparison": [
+      "ccc120c3-a69f-46d3-b8c5-655b16f60d38"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "silverstar-mountain-resort",
+    "feature": "way/1027267811",
+    "name": "Mountain View Cabin",
+    "before": "unclear",
+    "point": [
+      -119.0491745,
+      50.3449967
+    ],
+    "result": "aligned",
+    "view": "ES19",
+    "observation": "The higher-detail view separates the small cabin roof from trees at the edge of the trail."
+  },
+  {
+    "group": 1,
+    "area": "northstar-california-resort",
+    "feature": "primary",
+    "name": "Village at Northstar, Village Overlook",
+    "before": "unclear",
+    "point": [
+      -120.121309,
+      39.274687
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The pin sits on the broad plaza beside the rink. The resort identifies the overlook on the upper level.",
+    "support": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/overlook-bar.aspx",
+    "alternate": "northstar-california-resort-187"
+  },
+  {
+    "group": 1,
+    "area": "northstar-california-resort",
+    "feature": "node/8280035135",
+    "name": "Cabana Bar",
+    "before": "unclear",
+    "point": [
+      -120.1211469,
+      39.2748048
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "A small structure sits by the rink in the alternate view. Confirm seasonal bar service locally.",
+    "support": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/overlook-bar.aspx",
+    "alternate": "northstar-california-resort-188",
+    "comparison": [
+      "39c371e4-f576-4bec-bf81-f692bd9e4c54"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "panorama-mountain-resort",
+    "feature": "way/475367108",
+    "name": "Central Check-In",
+    "before": "unclear",
+    "point": [
+      -116.2380912,
+      50.4602314
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The detached check-in roof sits in the driveway loop at 2000 Panorama Drive.",
+    "support": "https://www.panoramaresort.com/public/explore/cental-check-in-front-desk",
+    "comparison": [
+      "aa80e2c4-de43-4f99-ac70-b6506a9a9aff"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "big-white-ski-resort",
+    "feature": "way/463370462",
+    "name": "Black Forest Day Lodge",
+    "before": "conflict",
+    "point": [
+      -118.9135417,
+      49.7245033
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The alternate mosaic shows a square roof matching the lodge footprint beside Black Forest Express. The operator also lists the lodge.",
+    "support": "https://www.bigwhite.com/explore/food-dining/restaurants-food-trucks-market/vista-black-forest-day-lodge",
+    "comparison": [
+      "049b1f1a-a521-46a9-831c-e2bde4f07e68"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "big-white-ski-resort",
+    "feature": "way/463370463",
+    "name": "Black Forest parking",
+    "before": "unclear",
+    "point": [
+      -118.9125107,
+      49.7242743
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The gravel parking area follows the broad clearing beside the day lodge. Check the signed winter limits.",
+    "support": "https://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free"
+  },
+  {
+    "group": 1,
+    "area": "crystal-mountain",
+    "feature": "node/12720348188",
+    "name": "Midway Yurt",
+    "before": "unclear",
+    "point": [
+      -121.4882163,
+      46.9288334
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The alternate view shows the round roof on a square pad at the base of Rainier Express. Both summer surveys show the clearing.",
+    "support": "https://www.crystalmountainresort.com/things-to-do/event-calendar/25over-the-top-rail-jam",
+    "alternate": "crystal-mountain-280"
+  },
+  {
+    "group": 1,
+    "area": "crystal-mountain",
+    "feature": "way/87090412",
+    "name": "Quicksilver Lodge",
+    "before": "unclear",
+    "point": [
+      -121.4723134,
+      46.937351
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The July 2021 photo shows the long lodge roof beneath the shadow in the 2023 survey.",
+    "alternate": "crystal-mountain-285",
+    "roofPixel": [
+      448,
+      450
+    ],
+    "comparison": [
+      "70acb71d-1e59-4001-8a0d-6962d39f7f3d"
+    ]
+  },
+  {
+    "group": 1,
+    "area": "jackson-hole-mountain-resort",
+    "feature": "way/235170094",
+    "name": "The General Store",
+    "before": "unclear",
+    "point": [
+      -110.827828,
+      43.5879434
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The 2022 roof fits the store footprint by the tram. Trees obscure part of it in 2024.",
+    "support": "https://www.jacksonhole.com/dining/teton-village-dining",
+    "alternate": "jackson-hole-mountain-resort-325",
+    "roofPixel": [
+      447,
+      450
+    ],
+    "comparison": [
+      "0fb81789-f618-4e3a-8de5-6d7480c33414"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "snowbird",
+    "feature": "way/564872333",
+    "name": "The Nest",
+    "before": "unclear",
+    "point": [
+      -111.659086,
+      40.5692097
+    ],
+    "result": "edge",
+    "view": "ES19",
+    "observation": "The new roof reaches the pin at the edge of the apron. Snowbird confirms that The Nest replaced Mid-Gad here.",
+    "support": "https://www.snowbird.com/community/press-releases/the-nest-grand-opening/",
+    "nextCheck": "Check which side of the new building serves winter visitors.",
+    "alternate": "snowbird-333",
+    "comparison": [
+      "aecbaa6f-df78-4b4c-a008-f1b6daa7ba48"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "mt-hood-meadows",
+    "feature": "way/368564728",
+    "name": "Mazot",
+    "before": "unclear",
+    "point": [
+      -121.6743613,
+      45.3420388
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The smaller dark roof in 2022 fits the Mazot outline before the brighter 2024 exposure.",
+    "support": "https://www.skihood.com/explore/Restaurants-and-Bars/Mazot",
+    "alternate": "mt-hood-meadows-373",
+    "roofPixel": [
+      451,
+      450
+    ],
+    "comparison": [
+      "60c18335-5b9f-495b-8f58-2f6bea2e4ca7"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "niseko-united",
+    "feature": "node/1957047107",
+    "name": "BBQ House Moku-moku tei",
+    "before": "conflict",
+    "point": [
+      140.6410524,
+      42.849599
+    ],
+    "result": "corrected",
+    "view": "JP18",
+    "observation": "The plan shows a separate roof across the car park from Iroha. One business listing falls inside it. A second is near the hotel. Check the entrance locally.",
+    "support": "https://www.chuo-bus.co.jp/mokumokutei/",
+    "replacement": {
+      "osm": "way/194743392",
+      "ring": [
+        [
+          140.6414453,
+          42.8492765
+        ],
+        [
+          140.6416899,
+          42.8491837
+        ],
+        [
+          140.6415642,
+          42.8490056
+        ],
+        [
+          140.6413195,
+          42.8490984
+        ],
+        [
+          140.6414453,
+          42.8492765
+        ]
+      ],
+      "tags": {
+        "building": "yes",
+        "source": "GSI/KIBAN 25000",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN"
+      },
+      "point": [
+        140.6415047,
+        42.8491411
+      ],
+      "source": "https://ovp.dresel.systems/api-as/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5Bbuilding%5D%28around%3A170%2C42.849599%2C140.6410524%29%3Bnwr%5Bname%5D%28around%3A105%2C42.849599%2C140.6410524%29%3B%29%3Bout+geom%3B",
+      "timestamp": "2026-12-18T21:21:19Z"
+    },
+    "comparison": [
+      "df9a696c-39e8-49e4-8859-d4a2f8882e66",
+      "4e14dea1-dec6-4b55-9658-afbeeb6aef7c"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "niseko-united",
+    "feature": "node/14493597901",
+    "name": "Moxy Niseko Village",
+    "before": "unclear",
+    "point": [
+      140.6841829,
+      42.8478328
+    ],
+    "result": "site",
+    "view": "JP18",
+    "observation": "The hotel listing and mapped location agree at the construction site in the Japanese aerial. The finished entrance is unconfirmed.",
+    "support": "https://www.marriott.com/en-us/hotels/ctsox-moxy-niseko-village/overview/",
+    "nextCheck": "Check the completed roof and driveway in a post-opening survey.",
+    "comparison": [
+      "f88f67ab-96fd-4e55-94d5-3d2accc82942"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "kimberley-alpine-resort",
+    "feature": "way/172527193",
+    "name": "Ski School",
+    "before": "unclear",
+    "point": [
+      -116.004765,
+      49.689083
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The small school roof is visible immediately northwest of the larger dark roof. Check the resort map for the meeting point."
+  },
+  {
+    "group": 2,
+    "area": "lost-trail",
+    "feature": "primary",
+    "name": "Lost Trail base lodge",
+    "before": "unclear",
+    "point": [
+      -113.951939,
+      45.691979
+    ],
+    "result": "edge",
+    "view": "original",
+    "observation": "The approximate base marker falls on the apron immediately east of the main lodge wing.",
+    "nextCheck": "Confirm the public entrance on the east end of the lodge.",
+    "alternate": "lost-trail-442"
+  },
+  {
+    "group": 2,
+    "area": "purgatory-resort",
+    "feature": "node/6410371818",
+    "name": "Ticket Office",
+    "before": "unclear",
+    "point": [
+      -107.81433,
+      37.6303294
+    ],
+    "result": "edge",
+    "view": "CL18",
+    "observation": "The alternate view clears the shadow and puts the pin on the plaza just outside the ticket building.",
+    "support": "https://www.purgatory.ski/enjoying-the-holidays-at-purgatory/",
+    "nextCheck": "Check which window handles in-person sales.",
+    "alternate": "purgatory-resort-466"
+  },
+  {
+    "group": 2,
+    "area": "killington",
+    "feature": "way/1360124238",
+    "name": "Waffle Cabin",
+    "before": "conflict",
+    "point": [
+      -72.7834795,
+      43.6023958
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The 2023 survey and Vermont’s spring imagery show the cabin between the lift and Bear Mountain lodge. Confirm seasonal service before visiting.",
+    "support": "https://www.wafflecabin.com/vt/killington-resort/",
+    "alternate": "killington-495",
+    "roofPixel": [
+      446,
+      452
+    ],
+    "regionalViews": [
+      "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2016_2020_SP_NOCACHE/ImageServer/exportImage?bbox=-8102301.352,5404035.305,-8102138.4,5404198.256&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image",
+      "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2021_2025_SP_NOCACHE/ImageServer/exportImage?bbox=-8102301.352,5404035.305,-8102138.4,5404198.256&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "before": "unclear",
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "result": "site",
+    "view": "original",
+    "observation": "The earlier roof is gone in both recent surveys. This pin marks the Quail Village area only. Check current access at Madden Village.",
+    "support": "https://skihomewood.com/parking/",
+    "nextCheck": "Check the South Base plan for a replacement facility.",
+    "alternate": "homewood-mountain-resort-550"
+  },
+  {
+    "group": 2,
+    "area": "solitude-mountain-resort",
+    "feature": "node/4311840161",
+    "name": "Thirsty Squirrel",
+    "before": "unclear",
+    "point": [
+      -111.592049,
+      40.6189621
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The clearer view places the pin on the southwest corner of the village building. The pub listing is within 5 m.",
+    "support": "https://www.solitudemountain.com/mountain-and-village/dining/thirsty-squirrel",
+    "alternate": "solitude-mountain-resort-557",
+    "comparison": [
+      "84279d0c-45df-4ea5-baaa-82dd45c6937c"
+    ]
+  },
+  {
+    "group": 2,
+    "area": "stevens-pass",
+    "feature": "relation/13662816",
+    "name": "Lot 2",
+    "before": "unclear",
+    "point": [
+      -121.0950334,
+      47.7452782
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The snow-free survey shows the full narrow upper parking strip beside the highway.",
+    "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+    "alternate": "stevens-pass-585"
+  },
+  {
+    "group": 2,
+    "area": "stevens-pass",
+    "feature": "way/28808003",
+    "name": "Lot 3",
+    "before": "unclear",
+    "point": [
+      -121.0952562,
+      47.7448331
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The summer survey shows the lower strip separated from Lot 2 by trees.",
+    "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+    "alternate": "stevens-pass-586"
+  },
+  {
+    "group": 2,
+    "area": "stevens-pass",
+    "feature": "way/28808006",
+    "name": "Lot E",
+    "before": "unclear",
+    "point": [
+      -121.0862217,
+      47.746722
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The snow-free view shows the angled lot and its bend alongside the road.",
+    "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+    "alternate": "stevens-pass-592"
+  },
+  {
+    "group": 2,
+    "area": "stevens-pass",
+    "feature": "way/28808007",
+    "name": "Lot F",
+    "before": "unclear",
+    "point": [
+      -121.0871755,
+      47.74559
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The summer image shows the long, separate gravel strip used for RV parking.",
+    "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+    "alternate": "stevens-pass-593"
+  },
+  {
+    "group": 3,
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "name": "Ice Bar",
+    "before": "unclear",
+    "point": [
+      168.8215008,
+      -45.0616804
+    ],
+    "result": "site",
+    "view": "ES19",
+    "observation": "The seasonal bar is reached from Curvey. A named location agrees within 25 m, but only the slope is visible.",
+    "support": "https://www.theremarkables.co.nz/mountain-info",
+    "nextCheck": "Check a winter image for the exact bar position.",
+    "comparison": [
+      "8033910a-3aa2-4b6a-b4c3-9bd57e290d7a"
+    ]
+  },
+  {
+    "group": 3,
+    "area": "nakiska-ski-area",
+    "feature": "way/184249543",
+    "name": "North Parking Lot",
+    "before": "unclear",
+    "point": [
+      -115.1495049,
+      50.9421298
+    ],
+    "result": "edge",
+    "view": "CL17",
+    "observation": "The outline includes the parking rows. The marker lies in the wooded median between them.",
+    "nextCheck": "Check the winter vehicle entrance. Do not navigate to the divider."
+  },
+  {
+    "group": 3,
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "before": "unclear",
+    "point": [
+      -90.7144274,
+      47.6621298
+    ],
+    "result": "edge",
+    "view": "original",
+    "observation": "The resort marker is on the arrival drive between lodging blocks. The roofs and drive are distinct in both surveys.",
+    "nextCheck": "Check which building has reception.",
+    "alternate": "lutsen-mountains-619"
+  },
+  {
+    "group": 3,
+    "area": "hotham",
+    "feature": "way/200718982",
+    "name": "Hotham Central",
+    "before": "unclear",
+    "point": [
+      147.142678,
+      -36.981892
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The alternate scale resolves the linked roofs at 27 Great Alpine Road, including the wing under the marker.",
+    "comparison": [
+      "d39ede5d-17ac-4231-a77d-ee3e36594e16"
+    ]
+  },
+  {
+    "group": 3,
+    "area": "cortina-d-ampezzo",
+    "feature": "way/200336118",
+    "name": "Rifugio Lagazuoi",
+    "before": "unclear",
+    "point": [
+      12.0081329,
+      46.5277342
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The clear snow-season view shows the hut roof by the upper station and resolves the apparent downslope offset.",
+    "comparison": [
+      "630b5688-2edd-40e3-97a5-1310d7ab36db"
+    ]
+  },
+  {
+    "group": 3,
+    "area": "cortina-d-ampezzo",
+    "feature": "way/200799528",
+    "name": "Rifugio Col Drusciè",
+    "before": "unclear",
+    "point": [
+      12.1040137,
+      46.5431885
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The square roof at Col Drusciè matches the hut above the lift.",
+    "comparison": [
+      "cd5f9bb5-ff47-4dd3-92ac-a466b8b1b0f1"
+    ]
+  },
+  {
+    "group": 3,
+    "area": "sundance-mountain-resort",
+    "feature": "way/1428915175",
+    "name": "Mountain Camp Day Lodge",
+    "before": "unclear",
+    "point": [
+      -111.5780393,
+      40.3882113
+    ],
+    "result": "site",
+    "view": "original",
+    "observation": "The operator confirms the new day lodge by the upper lots and Jake’s Lift. The 2024 photo shows its foundation.",
+    "support": "https://www.sundanceresort.com/blog/the-future-of-day-skiing-is-here/",
+    "nextCheck": "Check a post-opening roof and the door to ticket sales.",
+    "alternate": "sundance-mountain-resort-741"
+  },
+  {
+    "group": 3,
+    "area": "cypress-mountain",
+    "feature": "way/85236543",
+    "name": "Nordic Cafe",
+    "before": "unclear",
+    "point": [
+      -123.1925046,
+      49.3788501
+    ],
+    "result": "aligned",
+    "view": "ES19",
+    "observation": "The smaller freestanding roof beside the road matches the café footprint."
+  },
+  {
+    "group": 3,
+    "area": "lake-songhua-resort",
+    "feature": "way/906756831",
+    "name": "West sector visitor center",
+    "before": "unclear",
+    "point": [
+      126.619449,
+      43.683642
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The connected east wing of the west sector hall follows the mapped outline by lift C."
+  },
+  {
+    "group": 3,
+    "area": "nekoma-mountain",
+    "feature": "way/253686553",
+    "name": "South Resort Center",
+    "before": "unclear",
+    "point": [
+      140.033174,
+      37.585828
+    ],
+    "result": "aligned",
+    "view": "JP18",
+    "observation": "The marker falls on the round-roofed section of the connected South Resort Center."
+  },
+  {
+    "group": 3,
+    "area": "bromont-montagne-dexperiences",
+    "feature": "way/332045202",
+    "name": "Parking P2",
+    "before": "unclear",
+    "point": [
+      -72.6418644,
+      45.303305
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The cleared P2 surface and angled edges match, including the shaded southwestern end."
+  },
+  {
+    "group": 4,
+    "area": "boyne-mountain",
+    "feature": "way/1444531437",
+    "name": "Victor Warming House",
+    "before": "unclear",
+    "point": [
+      -84.9367529,
+      45.1612076
+    ],
+    "result": "site",
+    "view": "US",
+    "observation": "Map symbol 14 sits between Victor and Hemlock. The pin is in this same strip, but tree cover hides the roof in both surveys.",
+    "nextCheck": "Check a winter or leaf-off view of the tree strip between Victor and Hemlock.",
+    "alternate": "boyne-mountain-848",
+    "trails": {
+      "Victor": [
+        39.4,
+        29.5,
+        -26.2
+      ],
+      "Hemlock": [
+        52.7,
+        -26.5,
+        45.5
+      ]
+    }
+  },
+  {
+    "group": 4,
+    "area": "blue-mountain-resort-on",
+    "feature": "node/12805291574",
+    "name": "Village Market",
+    "before": "unclear",
+    "point": [
+      -80.3115946,
+      44.5037316
+    ],
+    "result": "aligned",
+    "view": "ON",
+    "observation": "The provincial image places the pin on the roof of the village block at 156 Jozo Weider Boulevard. Check signs for the shop door.",
+    "support": "https://www.villagemarketatblue.com/"
+  },
+  {
+    "group": 4,
+    "area": "hakuba-iwatake",
+    "feature": "way/1208245393",
+    "name": "CHAVATY",
+    "before": "unclear",
+    "point": [
+      137.8378734,
+      36.7214338
+    ],
+    "result": "site",
+    "view": "JP18",
+    "observation": "The operator locates CHAVATY in Hitotoki-no-Mori near the South lift. A named point agrees, but construction obscures the café.",
+    "support": "https://iwatake-mountain-resort.com/hakuba_hitotoki-no_mori",
+    "nextCheck": "Check the finished café and viewing deck.",
+    "comparison": [
+      "87474479-0009-4fd9-9f22-9f8bd5c720f1"
+    ]
+  },
+  {
+    "group": 4,
+    "area": "blue-knob-all-season-resort",
+    "feature": "node/2622793401",
+    "name": "Mid-Way Barbecue",
+    "before": "unclear",
+    "point": [
+      -78.5603284,
+      40.2918358
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "Both the October image and a second mosaic show a small roof by the trees. Check current barbecue service with the resort.",
+    "alternate": "blue-knob-all-season-resort-943",
+    "roofPixel": [
+      453,
+      455
+    ]
+  },
+  {
+    "group": 4,
+    "area": "bolton-valley-resort",
+    "feature": "node/8358928469",
+    "name": "Bryant Camp",
+    "before": "unclear",
+    "point": [
+      -72.8417947,
+      44.4325579
+    ],
+    "result": "aligned",
+    "view": "VT",
+    "observation": "Vermont’s 2016–20 imagery shows the cabin roof in a snowy clearing. Foliage obscures it in the later surveys.",
+    "support": "https://greenmountainclub.org/hike/gmc-rental-cabins/our-cabins/",
+    "alternate": "bolton-valley-resort-946",
+    "regionalViews": [
+      "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2016_2020_SP_NOCACHE/ImageServer/exportImage?bbox=-8108794.119,5532544.736,-8108628.87,5532709.985&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image",
+      "https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR2021_2025_SP_NOCACHE/ImageServer/exportImage?bbox=-8108794.119,5532544.736,-8108628.87,5532709.985&bboxSR=3857&imageSR=3857&size=397,397&format=jpg&f=image"
+    ]
+  },
+  {
+    "group": 4,
+    "area": "pajarito-mountain",
+    "feature": "way/689630650",
+    "name": "Aspen House",
+    "before": "unclear",
+    "point": [
+      -106.3952581,
+      35.8867111
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The 2022 photo shows a small pale roof between the trees by the top of Aspen Triple. The later view is shaded.",
+    "alternate": "pajarito-mountain-973",
+    "roofPixel": [
+      453,
+      448
+    ]
+  },
+  {
+    "group": 4,
+    "area": "pajarito-mountain",
+    "feature": "way/689630648",
+    "name": "Snow Sports School",
+    "before": "unclear",
+    "point": [
+      -106.3904077,
+      35.8943933
+    ],
+    "result": "aligned",
+    "view": "US",
+    "observation": "The oblong roof matches the school footprint near the beginner lift. Confirm the lesson meeting point with the resort.",
+    "alternate": "pajarito-mountain-974",
+    "roofPixel": [
+      451,
+      447
+    ]
+  },
+  {
+    "group": 4,
+    "area": "mona-yongpyong",
+    "feature": "way/473057964",
+    "name": "Dragon Plaza",
+    "before": "unclear",
+    "point": [
+      128.679208,
+      37.644392
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The cloud-free mosaic matches the broad, ridged Dragon Plaza roof beside the gondola."
+  },
+  {
+    "group": 4,
+    "area": "mona-yongpyong",
+    "feature": "way/473057965",
+    "name": "Tower Plaza",
+    "before": "unclear",
+    "point": [
+      128.6821472,
+      37.6451852
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The older clear view shows the bent Tower Plaza roof and its attached wing under the pin."
+  },
+  {
+    "group": 4,
+    "area": "big-powderhorn",
+    "feature": "way/961145258",
+    "name": "Powdermill Inn",
+    "before": "unclear",
+    "point": [
+      -90.0826548,
+      46.5077798
+    ],
+    "result": "edge",
+    "view": "US",
+    "observation": "The inn marker is on the forecourt west of the connected lodging wings. Follow signs to reception.",
+    "support": "https://www.powdermillinn.com/",
+    "nextCheck": "Verify the public entrance to the inn.",
+    "alternate": "big-powderhorn-1000",
+    "comparison": [
+      "40a2f372-403d-4cb8-a27c-b62cf6589f83"
+    ]
+  },
+  {
+    "group": 4,
+    "area": "hafjell",
+    "feature": "node/2387545574",
+    "name": "Gaiastova",
+    "before": "unclear",
+    "point": [
+      10.512145,
+      61.226375
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The curved turf roof follows the building by Gaiaheisen. A second listing places Gaiastova on this complex.",
+    "support": "https://www.gaiastova.no/",
+    "comparison": [
+      "58f8a1b1-ca6c-4e76-abcb-fb3c473f888f"
+    ]
+  },
+  {
+    "group": 4,
+    "area": "hafjell",
+    "feature": "node/5661486702",
+    "name": "Skavlen",
+    "before": "unclear",
+    "point": [
+      10.4901718,
+      61.2438972
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The restaurant listing agrees within 4 m and the operator places it at the top of the gondola. The aerial shows open ground.",
+    "support": "https://www.alpinco.com/en/hafjell/skavlen",
+    "nextCheck": "Check a newer image of the restaurant roof.",
+    "comparison": [
+      "2ec671e1-b1ea-47df-8b43-1c89f4b92933"
+    ]
+  },
+  {
+    "group": 4,
+    "area": "mount-cain",
+    "feature": "way/310114543",
+    "name": "Mount Cain Ticket Booth",
+    "before": "unclear",
+    "point": [
+      -126.3524654,
+      50.2187175
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The clearer view separates the small square booth from the long building east of it."
+  },
+  {
+    "group": 5,
+    "area": "mt-seymour",
+    "feature": "way/397371937",
+    "name": "The Yurt",
+    "before": "unclear",
+    "point": [
+      -122.9499902,
+      49.3625375
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The round white roof matches the mapped yurt at the trail junction.",
+    "support": "https://mtseymour.ca/groups/group-spaces"
+  },
+  {
+    "group": 5,
+    "area": "madarao-mountain-resort",
+    "feature": "way/993979184",
+    "name": "Aki’s Burger in Tirol",
+    "before": "unclear",
+    "point": [
+      138.2862861,
+      36.8491103
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "A continuous red roof matches the long Tirol footprint across the seam in the other mosaic.",
+    "comparison": [
+      "ba389910-934f-4cbc-9787-f27406f2426a"
+    ]
+  },
+  {
+    "group": 5,
+    "area": "madarao-mountain-resort",
+    "feature": "way/994090751",
+    "name": "Trois Cinq",
+    "before": "unclear",
+    "point": [
+      138.2844185,
+      36.8516983
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The red square roof matches the restaurant by the trail junction.",
+    "comparison": [
+      "7a5dd982-b91b-4e79-a767-44bdfe1535b5"
+    ]
+  },
+  {
+    "group": 5,
+    "area": "madarao-mountain-resort",
+    "feature": "way/997054348",
+    "name": "Parking P8",
+    "before": "unclear",
+    "point": [
+      138.2839275,
+      36.8524536
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The second view shows the cleared parking strip between the road and the trees."
+  },
+  {
+    "group": 5,
+    "area": "pyha-ski-resort",
+    "feature": "way/1319050331",
+    "name": "Kurula's Resort",
+    "before": "unclear",
+    "point": [
+      27.2372214,
+      67.038408
+    ],
+    "result": "aligned",
+    "view": "FI",
+    "observation": "The Finnish orthophoto shows the long lakeside hotel roof where the other image showed forest."
+  },
+  {
+    "group": 5,
+    "area": "ruka-ski-resort",
+    "feature": "way/1332885067",
+    "name": "BASE Eat & Heat",
+    "before": "unclear",
+    "point": [
+      29.1555653,
+      66.1692697
+    ],
+    "result": "site",
+    "view": "FI",
+    "observation": "Ruka places BASE at Saarua’s gondola station and the restaurant listing agrees within 16 m. The aerial does not resolve the completed venue.",
+    "support": "https://www.ruka.fi/en/events/scenic-lifts",
+    "nextCheck": "Check the restaurant roof and terrace in a later survey.",
+    "comparison": [
+      "65977ebe-2426-41b1-a799-7cc8c2d84953"
+    ]
+  },
+  {
+    "group": 5,
+    "area": "ruka-ski-resort",
+    "feature": "way/1146805662",
+    "name": "Maston Tupa",
+    "before": "unclear",
+    "point": [
+      29.1708044,
+      66.1619383
+    ],
+    "result": "aligned",
+    "view": "FI",
+    "observation": "The national orthophoto shows the rectangular roof between the trees beside the caravan parking area."
+  },
+  {
+    "group": 5,
+    "area": "ruka-ski-resort",
+    "feature": "way/827891614",
+    "name": "RukaValley",
+    "before": "unclear",
+    "point": [
+      29.1702736,
+      66.1705642
+    ],
+    "result": "aligned",
+    "view": "FI",
+    "observation": "The curved RukaValley building is visible under the marker at the edge of the courtyard."
+  },
+  {
+    "group": 5,
+    "area": "jigatake",
+    "feature": "way/312074382",
+    "name": "Parking P2",
+    "before": "unclear",
+    "point": [
+      137.805261,
+      36.5599629
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The snow-season view shows rows of parked vehicles within the western P2 boundary."
+  },
+  {
+    "group": 5,
+    "area": "jigatake",
+    "feature": "way/312074383",
+    "name": "Parking P3",
+    "before": "unclear",
+    "point": [
+      137.8062904,
+      36.5599881
+    ],
+    "result": "aligned",
+    "view": "ES18",
+    "observation": "The eastern P3 vehicle rows are distinct from P2 across the curved access road."
+  },
+  {
+    "group": 5,
+    "area": "bear-basin-nordic-center",
+    "feature": "primary",
+    "name": "Bear Basin warming hut",
+    "before": "unclear",
+    "point": [
+      -116.1528495,
+      44.9348983
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "A small light roof at the north end of the lot matches the hut footprint. Summer surveys show bare ground. Check the winter setup.",
+    "alternate": "bear-basin-nordic-center-1201"
+  },
+  {
+    "group": 5,
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4693108012",
+    "name": "Bjornloppet Hut",
+    "before": "unclear",
+    "point": [
+      -120.037955,
+      38.4444014
+    ],
+    "result": "site",
+    "view": "US",
+    "observation": "The club describes the hut at the top of Scenic Vista. The pin lies near that trail. Rock and shadow obscure the structure.",
+    "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+    "nextCheck": "Check a winter close-up or club location for the hut.",
+    "alternate": "bear-valley-adventure-company-1205",
+    "trails": {
+      "19. Scenic Vista, Scenic Vista": [
+        5.2,
+        -3.5,
+        3.9
+      ]
+    }
+  },
+  {
+    "group": 5,
+    "area": "bear-valley-adventure-company",
+    "feature": "node/4681012598",
+    "name": "Equipe Hut",
+    "before": "unclear",
+    "point": [
+      -120.0533879,
+      38.4504719
+    ],
+    "result": "edge",
+    "view": "US",
+    "observation": "A small roof and rectangular shadow are visible beside the Equipe trail. The operator describes the hut remaining on site.",
+    "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour",
+    "nextCheck": "Verify the hut center on a winter survey of the ridge.",
+    "alternate": "bear-valley-adventure-company-1206",
+    "roofPixel": [
+      455,
+      450
+    ],
+    "trails": {
+      "12. Equipe trail, Equipe Trail": [
+        10.0,
+        -3.0,
+        9.5
+      ]
+    }
+  },
+  {
+    "group": 5,
+    "area": "bjorkliden",
+    "feature": "primary",
+    "name": "Kåppasliften ski-pass centre",
+    "before": "unclear",
+    "point": [
+      18.6784911,
+      68.4015732
+    ],
+    "result": "edge",
+    "view": "CL17",
+    "observation": "The pin is beside the lower lift terminal. The view does not separate the pass desk from the lift equipment.",
+    "nextCheck": "Confirm winter ticket sales at the lift or hotel."
+  },
+  {
+    "group": 5,
+    "area": "bjorkliden",
+    "feature": "way/1149868316",
+    "name": "Snöbaren",
+    "before": "unclear",
+    "point": [
+      18.6790776,
+      68.4013475
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The clear view shows the small roof by the terrace below the lift. The bar listing agrees within 5 m.",
+    "comparison": [
+      "23bedecd-9623-4ed0-9fae-b2c3e39c7019"
+    ]
+  },
+  {
+    "group": 5,
+    "area": "bjorkliden",
+    "feature": "way/106580288",
+    "name": "Hotell Fjället",
+    "before": "unclear",
+    "point": [
+      18.675799,
+      68.4066744
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The hotel roof and its connected western wing match clearly in the alternate image.",
+    "comparison": [
+      "0759fa6a-2b73-459e-8358-bca8d2ec38ee"
+    ]
+  },
+  {
+    "group": 5,
+    "area": "black-jack-cross-country-ski-club",
+    "feature": "node/3117489092",
+    "name": "Johan's Cabin",
+    "before": "unclear",
+    "point": [
+      -117.843547,
+      49.1470901
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The club map places the cabin at the Biathlon Connector junction. Its symbol center is 34 m from this pin. The roof remains uncertain.",
+    "support": "https://www.skiblackjack.ca/s/Black-Jack-Ski-Club-Biathlon-2022.pdf",
+    "nextCheck": "Obtain a cabin waypoint or clearer winter image before moving the marker.",
+    "mapCheck": {
+      "sheet": "black-jack-cross-country-ski-club-0",
+      "width": 5184,
+      "height": 8640,
+      "pixel": [
+        1565,
+        2995
+      ],
+      "symbolWidth": 78,
+      "point": [
+        -117.8439216,
+        49.1472738
+      ]
+    },
+    "trails": {
+      "Biathlon Connector": [
+        34.5,
+        -26.4,
+        22.2
+      ],
+      "Gibbard's": [
+        4.6,
+        -3.4,
+        -3.1
+      ]
+    }
+  },
+  {
+    "group": 5,
+    "area": "bruson",
+    "feature": "node/5313480628",
+    "name": "Office du tourisme",
+    "before": "conflict",
+    "point": [
+      7.2151745,
+      46.0786794
+    ],
+    "result": "aligned",
+    "view": "CH19",
+    "observation": "The pin is inside the narrow kiosk footprint on Place de Curala. The closer Swiss view shows its roof and shadow beside the parking row. Confirm the counter on arrival.",
+    "support": "https://www.verbier.ch/offices-du-tourisme/",
+    "comparison": [
+      "033c4cc1-eaf9-4e15-84c6-45f9ed0c8810"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "cervino-ski-paradise",
+    "feature": "node/13091832501",
+    "name": "Au Chamois",
+    "before": "unclear",
+    "point": [
+      7.6304579,
+      45.9368637
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The alternate view clears the shadow over the street-facing roof. The restaurant listing is within 6 m.",
+    "comparison": [
+      "f5a0da2b-3b50-4efc-9c31-3046de88bd75"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "cervino-ski-paradise",
+    "feature": "way/166491276",
+    "name": "Da Compagnoni",
+    "before": "unclear",
+    "point": [
+      7.630377,
+      45.9353666
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The hotel roof follows the mapped footprint in the brighter view of the block.",
+    "comparison": [
+      "37a4c027-3d4a-4cd0-b999-8e0ceb11c5fd"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "kimberley-nordic-club",
+    "feature": "way/475131780",
+    "name": "Kimberley Nordic Club Day Lodge",
+    "before": "unclear",
+    "point": [
+      -116.0069007,
+      49.6822953
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "A distinct square roof appears at the edge of the lodge parking area, south of the longer building.",
+    "support": "https://www.kimberleynordic.org/facilities",
+    "comparison": [
+      "23f595bd-f85d-488d-b9ee-cd29ab518ac4"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "kimberley-nordic-club",
+    "feature": "way/475131777",
+    "name": "Waxing Hut",
+    "before": "unclear",
+    "point": [
+      -116.0066582,
+      49.6821284
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The small roof is visible at the tree line southeast of the day lodge. The club identifies a separate wax hut.",
+    "support": "https://www.kimberleynordic.org/facilities"
+  },
+  {
+    "group": 6,
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "before": "unclear",
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "result": "site",
+    "view": "CH18",
+    "observation": "The mapped garage is underground by the Torrent station. Follow garage signs. The surface outline cannot locate the ramp.",
+    "support": "https://www.leukerbad.ch/anreise",
+    "nextCheck": "Verify the ramp and underground extent on the operator’s parking plan."
+  },
+  {
+    "group": 6,
+    "area": "monterosa-ski",
+    "feature": "way/208527308",
+    "name": "Piazza Rolandi car park",
+    "before": "unclear",
+    "point": [
+      7.9391888,
+      45.8521789
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The alternate image shows bay markings on the strip between the sports hall and river. Check seasonal restrictions.",
+    "support": "https://www.alagna.it/en/parking/"
+  },
+  {
+    "group": 6,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394824",
+    "name": "Euphrates A-Frame",
+    "before": "unclear",
+    "point": [
+      -117.222192,
+      49.3880241
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The club places the hut at the far end of Euphrates. The trail passes nearby, but canopy hides the roof.",
+    "support": "https://nelsonnordicski.ca/trails-facilities",
+    "nextCheck": "Check a club waypoint or leaf-off image at the end of Euphrates.",
+    "trails": {
+      "Euphrates": [
+        18.9,
+        4.1,
+        -18.5
+      ]
+    }
+  },
+  {
+    "group": 6,
+    "area": "nelson-nordic-ski-club",
+    "feature": "node/8410394825",
+    "name": "Clearwater A-Frame",
+    "before": "unclear",
+    "point": [
+      -117.170703,
+      49.3854118
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The club places the hut at the top of Clearwater loop. The pin is near Cabin Loop but the roof is obscured.",
+    "support": "https://nelsonnordicski.ca/trails-facilities",
+    "nextCheck": "Check a club waypoint near the junction with Cabin Loop.",
+    "trails": {
+      "Clearwater": [
+        6.7,
+        -6.3,
+        -2.3
+      ],
+      "Cabin Loop": [
+        34.3,
+        13.7,
+        31.4
+      ]
+    }
+  },
+  {
+    "group": 6,
+    "area": "nickel-plate-cross-country-ski-club",
+    "feature": "way/389342271",
+    "name": "Nickel Plate visitor parking",
+    "before": "unclear",
+    "point": [
+      -119.955677,
+      49.3848496
+    ],
+    "result": "edge",
+    "view": "CL17",
+    "observation": "The cleared area extends across the marker, but the road and tree line interrupt the mapped parking outline.",
+    "support": "https://nickelplatenordic.org/find-us/",
+    "nextCheck": "Confirm the plowed winter perimeter and entrance."
+  },
+  {
+    "group": 6,
+    "area": "petzen",
+    "feature": "node/1561742193",
+    "name": "Emmi's Mosthütte",
+    "before": "unclear",
+    "point": [
+      14.784743,
+      46.5331523
+    ],
+    "result": "aligned",
+    "view": "AT18",
+    "observation": "The Austrian orthophoto resolves the small roadside roof. A named listing agrees within 5 m.",
+    "comparison": [
+      "6a2bc5e9-bbec-4de1-91bf-13e341bed989"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "plain-valley-ski-trails",
+    "feature": "node/4233521499",
+    "name": "Mountain Springs Lodge",
+    "before": "unclear",
+    "point": [
+      -120.6527526,
+      47.7671463
+    ],
+    "result": "corrected",
+    "view": "US",
+    "observation": "The commercial building at 19115 Chiwawa Loop Road matches the lodge address and both surveys. The previous pin was in trees beside the lot. Confirm the check-in door locally.",
+    "support": "https://www.mtsprings.com/contact/",
+    "alternate": "plain-valley-ski-trails-1439",
+    "comparison": [
+      "a135feba-1fd8-4ea5-b489-5948ff106fc2"
+    ],
+    "replacement": {
+      "osm": "way/1297258380",
+      "point": [
+        -120.6529957,
+        47.7676849
+      ],
+      "ring": [
+        [
+          -120.65296,
+          47.7674914
+        ],
+        [
+          -120.6529114,
+          47.7676297
+        ],
+        [
+          -120.652857,
+          47.767621
+        ],
+        [
+          -120.6528237,
+          47.7677156
+        ],
+        [
+          -120.652872,
+          47.7677233
+        ],
+        [
+          -120.6528278,
+          47.7678489
+        ],
+        [
+          -120.6530132,
+          47.7678784
+        ],
+        [
+          -120.6530222,
+          47.7678528
+        ],
+        [
+          -120.6531091,
+          47.7678666
+        ],
+        [
+          -120.6531302,
+          47.7678069
+        ],
+        [
+          -120.6530442,
+          47.7677932
+        ],
+        [
+          -120.6530592,
+          47.7677505
+        ],
+        [
+          -120.6531903,
+          47.7677714
+        ],
+        [
+          -120.6532174,
+          47.7676945
+        ],
+        [
+          -120.6531142,
+          47.7676781
+        ],
+        [
+          -120.6531305,
+          47.767632
+        ],
+        [
+          -120.6532107,
+          47.7676448
+        ],
+        [
+          -120.6532347,
+          47.7675765
+        ],
+        [
+          -120.653152,
+          47.7675633
+        ],
+        [
+          -120.6531658,
+          47.7675241
+        ],
+        [
+          -120.65296,
+          47.7674914
+        ]
+      ],
+      "tags": {
+        "addr:city": "Leavenworth",
+        "addr:housenumber": "19115",
+        "addr:postcode": "98826",
+        "addr:state": "WA",
+        "addr:street": "Chiwawa Loop Road",
+        "building": "commercial",
+        "source": "esri_USDOT_RiverCom911_WA;microsoft/BuildingFootprints"
+      },
+      "source": "https://ovp.dresel.systems/api-na/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5Bbuilding%5D%28around%3A170%2C47.7671463%2C-120.6527526%29%3Bnwr%5Bname%5D%28around%3A105%2C47.7671463%2C-120.6527526%29%3B%29%3Bout+geom%3B",
+      "timestamp": "2026-12-18T21:21:19Z"
+    }
+  },
+  {
+    "group": 6,
+    "area": "sovereign-lake-nordic-club",
+    "feature": "node/702355743",
+    "name": "Black Prince Cabin",
+    "before": "unclear",
+    "point": [
+      -119.0938838,
+      50.3796609
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The alternate view shows the small cabin in a trail clearing. Its mapped roof sits by the Black Prince junction.",
+    "comparison": [
+      "17bdcf5b-aeea-4787-9807-84e5aced57fd"
+    ]
+  },
+  {
+    "group": 6,
+    "area": "stoten-i-salen",
+    "feature": "way/1473695714",
+    "name": "Ski Lodge Soltorget",
+    "before": "unclear",
+    "point": [
+      12.8963051,
+      61.2666048
+    ],
+    "result": "site",
+    "view": "ES18",
+    "observation": "The operator confirms its new lodge at Soltorget. Both views predate or miss the building. Use the resort plan for access.",
+    "support": "https://www.stoten.se/en/accommodation/stoten-ski-lodge/",
+    "nextCheck": "Check the new wing and entrance in post-construction imagery."
+  },
+  {
+    "group": 7,
+    "area": "thyon",
+    "feature": "node/1671032862",
+    "name": "Office Du Tourisme",
+    "before": "unclear",
+    "point": [
+      7.3862404,
+      46.1854616
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The alternate view shows a small roadside roof beside the larger block. The visitor office listing agrees within 3 m.",
+    "support": "https://www.thyon.ch/ete/preparer-mon-sejour/thyon-pratique/office-de-tourisme/",
+    "comparison": [
+      "5b322805-eeae-4210-8a59-7638f54d6f6b"
+    ]
+  },
+  {
+    "group": 7,
+    "area": "val-di-fiemme-obereggen",
+    "feature": "way/58780468",
+    "name": "Alpe Cermis Fondovalle gondola",
+    "before": "unclear",
+    "point": [
+      11.4715753,
+      46.2831699
+    ],
+    "result": "aligned",
+    "view": "CL18",
+    "observation": "The clear mosaic matches the three-wing valley station at the gondola endpoint.",
+    "comparison": [
+      "efcc6d15-3377-4d63-a73b-49adbb79a2ca"
+    ]
+  },
+  {
+    "group": 7,
+    "area": "williams-lake-cross-country-ski-club",
+    "feature": "way/910646540",
+    "name": "Bull Mountain Day Lodge",
+    "before": "unclear",
+    "point": [
+      -122.131529,
+      52.241212
+    ],
+    "result": "aligned",
+    "view": "CL17",
+    "observation": "The alternate view resolves the light rectangular lodge roof at the junction of the access road and trail clearing.",
+    "support": "https://wlnordic.ca/about"
+  }
+]

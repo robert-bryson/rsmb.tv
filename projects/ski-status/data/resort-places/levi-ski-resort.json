@@ -1,0 +1,102 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "levi-ski-resort-0-p2": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2026-27.pdf#page=2",
+    "levi-ski-resort-0-p1": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2026-27.pdf#page=1"
+  },
+  "sourceLabels": {
+    "levi-ski-resort-0-p2": "2026/27 map · p. 2",
+    "levi-ski-resort-0-p1": "2026/27 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Horizont",
+      "kind": "Dining",
+      "osm": "node/304300102",
+      "sheet": "levi-ski-resort-0-p2",
+      "point": [
+        24.818498,
+        67.7981449
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.818498,67.7981449&level=16"
+      }
+    },
+    {
+      "name": "Palovartija",
+      "kind": "Dining",
+      "osm": "node/254282071",
+      "sheet": "levi-ski-resort-0-p2",
+      "point": [
+        24.8540174,
+        67.7846246
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8540174,67.7846246&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Finnish map, satellite view and nearby listing agree on the small shelter beside the path."
+      }
+    },
+    {
+      "name": "Tuikku",
+      "kind": "Dining",
+      "osm": "node/4727573321",
+      "sheet": "levi-ski-resort-0-p2",
+      "point": [
+        24.8465884,
+        67.7910875
+      ],
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8465884,67.7910875&level=16"
+      }
+    },
+    {
+      "name": "Zero Point",
+      "kind": "Lodges",
+      "osm": "way/385245599",
+      "sheet": "levi-ski-resort-0-p1",
+      "point": [
+        24.8083,
+        67.804046
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8083,67.804046&level=16"
+      }
+    },
+    {
+      "name": "Levi Hotel Spa",
+      "kind": "Lodging",
+      "osm": "way/257182597",
+      "sheet": "levi-ski-resort-0-p2",
+      "point": [
+        24.8032405,
+        67.8037653
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8032405,67.8037653&level=16"
+      }
+    }
+  ]
+}

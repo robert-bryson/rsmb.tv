@@ -1,0 +1,5458 @@
+{
+  "checkedOn": "2026-12-17",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": {
+    "© OpenStreetMap contributors": "https://www.openstreetmap.org/copyright",
+    "Overture Maps Foundation": "https://docs.overturemaps.org/attribution/",
+    "Microsoft Building Footprints": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+    "USGS NAIP": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "GSI Japan": "https://maps.gsi.go.jp/",
+    "USDA NAIP": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "Lantmäteriet": "https://www.lantmateriet.se/"
+  },
+  "lodges": {
+    "3-zinnen-dolomites": {
+      "coordinates": [
+        12.328495,
+        46.731269
+      ],
+      "name": "Punka Service Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/422218721"
+    },
+    "49-north-mountain-resort": {
+      "coordinates": [
+        -117.562988,
+        48.301092
+      ],
+      "name": "Calispel Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/452588665"
+    },
+    "afton-alps": {
+      "coordinates": [
+        -92.788062,
+        44.857638
+      ],
+      "name": "Alps Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1352621951"
+    },
+    "alpe-cimbra": {
+      "coordinates": [
+        11.1913842,
+        45.8922706
+      ],
+      "name": "Fondo Grande Sommo Alto chairlift",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/71376312"
+    },
+    "alpe-lusia-san-pellegrino": {
+      "coordinates": [
+        11.6877826,
+        46.3680939
+      ],
+      "name": "Ronchi–Valbona gondola at Moena",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/534303954"
+    },
+    "alpental": {
+      "coordinates": [
+        -121.425613,
+        47.444267
+      ],
+      "name": "Alpental Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/261585256"
+    },
+    "alpine-valley": {
+      "coordinates": [
+        -81.259042,
+        41.52842
+      ],
+      "name": "Alpine Valley Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/313077178"
+    },
+    "alta": {
+      "coordinates": [
+        -111.628141,
+        40.590699
+      ],
+      "name": "Albion Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/328606383"
+    },
+    "alta-badia": {
+      "coordinates": [
+        11.8715103,
+        46.5487447
+      ],
+      "name": "Boé gondola at Corvara",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/266244344"
+    },
+    "alyeska-resort": {
+      "coordinates": [
+        -149.110691,
+        60.959332
+      ],
+      "name": "Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/184067540"
+    },
+    "amihari-onsen-ski-resort": {
+      "coordinates": [
+        140.936273,
+        39.821235
+      ],
+      "name": "Amihari Onsen Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/695838533"
+    },
+    "andermatt-gemsstock": {
+      "coordinates": [
+        8.5918279,
+        46.6324261
+      ],
+      "name": "Gemsstockbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/39858256"
+    },
+    "andermatt-sedrun": {
+      "coordinates": [
+        8.5954215,
+        46.6378096
+      ],
+      "name": "Gütsch-Express public valley station, Andermatt",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/480973263"
+    },
+    "andes-tower-hills": {
+      "coordinates": [
+        -95.630279,
+        45.851005
+      ],
+      "name": "Andes Tower Hills Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/312997009"
+    },
+    "angel-fire-resort": {
+      "coordinates": [
+        -105.272803,
+        36.387011
+      ],
+      "name": "Village Haus",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1182661872"
+    },
+    "antelope-butte": {
+      "coordinates": [
+        -107.5144552,
+        44.611573
+      ],
+      "name": "Antelope Butte base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/880151464",
+      "checkedOn": "2026-12-18"
+    },
+    "aomori-spring-ski-resort": {
+      "coordinates": [
+        140.2822135,
+        40.6951359
+      ],
+      "name": "Aomori Spring gondola and ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1306296010"
+    },
+    "apex-mountain-resort": {
+      "coordinates": [
+        -119.903843,
+        49.390635
+      ],
+      "name": "Apex Mountain ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/171556694"
+    },
+    "appi-resort": {
+      "coordinates": [
+        140.970608,
+        40.002275
+      ],
+      "name": "APPI Resort Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/261303590"
+    },
+    "arabba-marmolada": {
+      "coordinates": [
+        11.8738517,
+        46.4977379
+      ],
+      "name": "Arabba Dolomiti Superski office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/1225158438"
+    },
+    "arai-mountain-resort": {
+      "coordinates": [
+        138.180284,
+        36.990887
+      ],
+      "name": "Village Station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/666562003",
+      "approximate": true
+    },
+    "arapahoe-basin": {
+      "coordinates": [
+        -105.87171,
+        39.6423
+      ],
+      "name": "Arapahoe Basin Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/37353340"
+    },
+    "arctic-valley": {
+      "coordinates": [
+        -149.532453,
+        61.246587
+      ],
+      "name": "Alpenglow Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1125376105"
+    },
+    "arizona-snowbowl": {
+      "coordinates": [
+        -111.710272,
+        35.330903
+      ],
+      "name": "Hart Prairie Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/396320227"
+    },
+    "asessippi-ski-area-resort": {
+      "coordinates": [
+        -101.3391306,
+        50.951353
+      ],
+      "name": "Asessippi Day Lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.08364423-3167-49a4-877f-12f93f58a5c1#18/50.951353/-101.3391306",
+      "approximate": true
+    },
+    "aspen-highlands": {
+      "coordinates": [
+        -106.8563843,
+        39.1819089
+      ],
+      "name": "Aspen Highlands ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/151179412",
+      "approximate": true
+    },
+    "aspen-mountain": {
+      "coordinates": [
+        -106.819039,
+        39.186347
+      ],
+      "name": "Silver Queen Gondola Plaza",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/228726027",
+      "approximate": true
+    },
+    "attitash-mountain-resort": {
+      "coordinates": [
+        -71.229472,
+        44.082753
+      ],
+      "name": "Attitash Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255928026"
+    },
+    "bad-kleinkirchheim": {
+      "coordinates": [
+        13.7988878,
+        46.8123242
+      ],
+      "name": "Kaiserburgbahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/355520015"
+    },
+    "baldy-mountain-resort": {
+      "coordinates": [
+        -119.2362842,
+        49.1529148
+      ],
+      "name": "Baldy Day Lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.44413cab-92e8-48aa-8c3a-4894559f7eb4#18/49.1529148/-119.2362842",
+      "approximate": true
+    },
+    "balme-vallorcine": {
+      "coordinates": [
+        6.9471,
+        46.003922
+      ],
+      "name": "Le Tour ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1189952890"
+    },
+    "banff-sunshine": {
+      "coordinates": [
+        -115.764118,
+        51.115037
+      ],
+      "name": "Creekside Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/51863595"
+    },
+    "baqueira-beret": {
+      "coordinates": [
+        0.9341488,
+        42.6991291
+      ],
+      "name": "Baqueira 1500 ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/5085592878"
+    },
+    "bear-basin-nordic-center": {
+      "coordinates": [
+        -116.1528495,
+        44.9348983
+      ],
+      "name": "Bear Basin warming hut",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c4b26565-6da9-4606-b975-ea174dd031c5#18/44.9348983/-116.1528495",
+      "approximate": true
+    },
+    "bear-creek": {
+      "coordinates": [
+        -75.6256529,
+        40.4764039
+      ],
+      "name": "Bear Creek main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/281592888",
+      "approximate": true
+    },
+    "bear-mountain": {
+      "coordinates": [
+        -116.8608017,
+        34.2276836
+      ],
+      "name": "Bear Mountain main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/451579743",
+      "approximate": true
+    },
+    "bear-valley-adventure-company": {
+      "coordinates": [
+        -120.04229,
+        38.4621
+      ],
+      "name": "Bear Valley Adventure Company store and rentals",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/374492357"
+    },
+    "bear-valley-mountain-resort": {
+      "coordinates": [
+        -120.0442661,
+        38.4926051
+      ],
+      "name": "Bear Valley Mountain Resort day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/374489122"
+    },
+    "beaver-creek-resort": {
+      "coordinates": [
+        -106.516826,
+        39.603709
+      ],
+      "name": "Powder 8 Kitchen & Tap",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/238574808"
+    },
+    "beaver-mountain": {
+      "coordinates": [
+        -111.541439,
+        41.968148
+      ],
+      "name": "Beaver Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/317588775"
+    },
+    "beidahu-ski-resort": {
+      "coordinates": [
+        126.614485,
+        43.418344
+      ],
+      "name": "Beidahu visitor center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1363031691"
+    },
+    "beito-resort": {
+      "coordinates": [
+        8.901897,
+        61.249052
+      ],
+      "name": "Beito Resort Hotel",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/658390248"
+    },
+    "belleayre-mountain": {
+      "coordinates": [
+        -74.501612,
+        42.140983
+      ],
+      "name": "Discovery Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1101272251"
+    },
+    "bergbahnen-hohsaas": {
+      "coordinates": [
+        7.9385582,
+        46.128121
+      ],
+      "name": "Saas-Grund–Kreuzboden public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/223610668"
+    },
+    "berkshire-east-ski-resort": {
+      "coordinates": [
+        -72.877066,
+        42.620891
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/212328954"
+    },
+    "bethel-village-trails": {
+      "coordinates": [
+        -70.7904295,
+        44.4026298
+      ],
+      "name": "The Bethel Resort, winter trail center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/681288841"
+    },
+    "big-boulder": {
+      "coordinates": [
+        -75.60128,
+        41.05019
+      ],
+      "name": "Big Boulder Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/390165882"
+    },
+    "big-moose": {
+      "coordinates": [
+        -69.702025,
+        45.506722
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/380855083",
+      "approximate": true
+    },
+    "big-powderhorn": {
+      "coordinates": [
+        -90.095878,
+        46.509232
+      ],
+      "name": "Gun Barrel Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/737321135"
+    },
+    "big-rock-mountain": {
+      "coordinates": [
+        -67.828879,
+        46.522391
+      ],
+      "name": "Bigrock Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/242102519"
+    },
+    "big-sky-resort": {
+      "coordinates": [
+        -111.401572,
+        45.284178
+      ],
+      "name": "Snowcrest Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/232702246"
+    },
+    "big-snow-american-dream": {
+      "coordinates": [
+        -74.070296,
+        40.810461
+      ],
+      "name": "Big SNOW American Dream",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/907577618"
+    },
+    "big-white-ski-resort": {
+      "coordinates": [
+        -118.921228,
+        49.717917
+      ],
+      "name": "Happy Valley Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/171474883"
+    },
+    "bjorkliden": {
+      "coordinates": [
+        18.6797231,
+        68.4041719
+      ],
+      "name": "Ski-pass centre by Rakkasliften",
+      "kind": "skier-services",
+      "source": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=720&HEIGHT=720&SRS=EPSG:3006&BBOX=650995.19,7592367.44,651139.19,7592511.44",
+      "checkedOn": "2026-12-19"
+    },
+    "black-jack-cross-country-ski-club": {
+      "coordinates": [
+        -117.814144,
+        49.1136875
+      ],
+      "name": "Black Jack Main Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/306746496",
+      "approximate": true
+    },
+    "black-mountain-of-maine": {
+      "coordinates": [
+        -70.613395,
+        44.577052
+      ],
+      "name": "Black Mountain Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/242107175"
+    },
+    "black-mountain-ski-area": {
+      "coordinates": [
+        -71.163887,
+        44.166698
+      ],
+      "name": "Black Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/753289020"
+    },
+    "blue-knob-all-season-resort": {
+      "coordinates": [
+        -78.563052,
+        40.28851
+      ],
+      "name": "Summit Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/391660701"
+    },
+    "blue-mountain-resort": {
+      "coordinates": [
+        -75.51365,
+        40.822014
+      ],
+      "name": "Valley Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/30280159"
+    },
+    "blue-mountain-resort-on": {
+      "coordinates": [
+        -80.3138736,
+        44.5029449
+      ],
+      "name": "Grand Central Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/195446734"
+    },
+    "bluewood": {
+      "coordinates": [
+        -117.8511,
+        46.082485
+      ],
+      "name": "Bluewood base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/186084314"
+    },
+    "bogus-basin": {
+      "coordinates": [
+        -116.103115,
+        43.764529
+      ],
+      "name": "J. R. Simplot Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/319974780"
+    },
+    "bolton-valley-resort": {
+      "coordinates": [
+        -72.8490634,
+        44.4214428
+      ],
+      "name": "Main Base Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.851906,44.4193408,-72.846246,44.4233832/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
+    },
+    "bosques-de-monterreal": {
+      "coordinates": [
+        -100.4342949,
+        25.2322896
+      ],
+      "name": "Monterreal Ski Bar",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/827949367",
+      "approximate": true
+    },
+    "boston-mills": {
+      "coordinates": [
+        -81.564247,
+        41.264834
+      ],
+      "name": "Boston Mills Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/663083898"
+    },
+    "bottineau-winter-park": {
+      "coordinates": [
+        -100.47526,
+        48.950809
+      ],
+      "name": "Annie's House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/487076285"
+    },
+    "bousquet-mountain-0": {
+      "coordinates": [
+        -73.277058,
+        42.419133
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1237409026"
+    },
+    "boyne-mountain": {
+      "coordinates": [
+        -84.931468,
+        45.16411
+      ],
+      "name": "Skier Services and Civic Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/304550958"
+    },
+    "brandywine": {
+      "coordinates": [
+        -81.5517285,
+        41.2849229
+      ],
+      "name": "Brandywine Ski Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5555361,41.2834991,-81.5501565,41.2875415/900x900.jpg?collection=naip&item=oh_m_4108144_se_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
+    },
+    "breckenridge-ski-resort": {
+      "coordinates": [
+        -106.066517,
+        39.480345
+      ],
+      "name": "Peak 8 base, Ski Hill Grill",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/174394365"
+    },
+    "bretton-woods": {
+      "coordinates": [
+        -71.46011,
+        44.259787
+      ],
+      "name": "Bretton Woods Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/951691948"
+    },
+    "brevent-flegere": {
+      "coordinates": [
+        6.863017,
+        45.924593
+      ],
+      "name": "Brévent ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/231452299"
+    },
+    "brian-head-resort": {
+      "coordinates": [
+        -112.849977,
+        37.702123
+      ],
+      "name": "Navajo Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/958220317"
+    },
+    "brides-les-bains": {
+      "coordinates": [
+        6.5657205,
+        45.4504866
+      ],
+      "name": "Olympe gondola at Brides-les-Bains",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/43821174"
+    },
+    "bridger-bowl": {
+      "coordinates": [
+        -110.89759,
+        45.817621
+      ],
+      "name": "Jim Bridger Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/97510391"
+    },
+    "brighton-resort": {
+      "coordinates": [
+        -111.583745,
+        40.598337
+      ],
+      "name": "Brighton Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/182573699"
+    },
+    "bristol-mountain": {
+      "coordinates": [
+        -77.404105,
+        42.744521
+      ],
+      "name": "Sunset Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/143024860"
+    },
+    "bromont-montagne-dexperiences": {
+      "coordinates": [
+        -72.637211,
+        45.301169
+      ],
+      "name": "Chalet du Village",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/76960277"
+    },
+    "bruce-mound-winter-sports-area": {
+      "coordinates": [
+        -90.785761,
+        44.446241
+      ],
+      "name": "Bruce Mound Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/676271477",
+      "approximate": true
+    },
+    "brundage-mountain-resort": {
+      "coordinates": [
+        -116.15556,
+        45.004793
+      ],
+      "name": "Brundage Mountain Adventure Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/282732702"
+    },
+    "bruson": {
+      "coordinates": [
+        7.2145355,
+        46.0785184
+      ],
+      "name": "Le Châble–Mayens de Bruson public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/208085044"
+    },
+    "bryce-resort": {
+      "coordinates": [
+        -78.7656875,
+        38.8174563
+      ],
+      "name": "Bryce Resort lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/896552406",
+      "approximate": true
+    },
+    "buck-hill": {
+      "coordinates": [
+        -93.283436,
+        44.724168
+      ],
+      "name": "Main Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/529097999"
+    },
+    "buffalo-ski-club": {
+      "coordinates": [
+        -78.690688,
+        42.682058
+      ],
+      "name": "Tamarack Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/2620026360"
+    },
+    "burke-mountain-resort": {
+      "coordinates": [
+        -71.916192,
+        44.587641
+      ],
+      "name": "Sherburne Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/105091206"
+    },
+    "buttermilk": {
+      "coordinates": [
+        -106.860989,
+        39.205608
+      ],
+      "name": "Buttermilk Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/227729794",
+      "approximate": true
+    },
+    "caberfae-peaks": {
+      "coordinates": [
+        -85.719522,
+        44.244675
+      ],
+      "name": "Blackmer Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/896035399"
+    },
+    "calabogie-peaks-resort": {
+      "coordinates": [
+        -76.783159,
+        45.274476
+      ],
+      "name": "Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/240228174"
+    },
+    "caledonia-nordic-ski-club": {
+      "coordinates": [
+        -122.873984,
+        53.970703
+      ],
+      "name": "Otway Nordic Centre Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/350751289"
+    },
+    "camden-snow-bowl": {
+      "coordinates": [
+        -69.134518,
+        44.216678
+      ],
+      "name": "Snow Bowl Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/6286722604"
+    },
+    "camelback-mountain-resort": {
+      "coordinates": [
+        -75.355769,
+        41.051537
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/257602886"
+    },
+    "camp-10-ski-area": {
+      "coordinates": [
+        -89.5041926,
+        45.550282
+      ],
+      "name": "Camp 10 chalet",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.7ac0105f-a4dc-4116-8647-f7933b9d5e9e#18/45.550282/-89.5041926",
+      "approximate": true
+    },
+    "camp-fortune": {
+      "coordinates": [
+        -75.851219,
+        45.509086
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/273594641"
+    },
+    "canaan-valley": {
+      "coordinates": [
+        -79.438191,
+        39.008177
+      ],
+      "name": "Bear Paw Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/250807781"
+    },
+    "canmore-ski-village": {
+      "coordinates": [
+        142.5348433,
+        43.7287013
+      ],
+      "name": "Canmore Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/443336704"
+    },
+    "cannon-mountain": {
+      "coordinates": [
+        -71.701033,
+        44.177424
+      ],
+      "name": "Notchview Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/254037275"
+    },
+    "carters-xc-ski-center": {
+      "coordinates": [
+        -70.786188,
+        44.466352
+      ],
+      "name": "Willowbrook Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/261756781"
+    },
+    "castle-mountain-resort": {
+      "coordinates": [
+        -114.414382,
+        49.318567
+      ],
+      "name": "Castle Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/263844614",
+      "approximate": true
+    },
+    "cat-ski-mount-bailey": {
+      "coordinates": [
+        -122.1387049,
+        43.1774253
+      ],
+      "name": "Diamond Lake Lodge visitor entrance",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/614077881"
+    },
+    "cataloochee-ski-area": {
+      "coordinates": [
+        -83.089924,
+        35.562505
+      ],
+      "name": "Cataloochee base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1246998223",
+      "approximate": true
+    },
+    "catamount-mountain-resort": {
+      "coordinates": [
+        -73.4775451,
+        42.1693265
+      ],
+      "name": "Catamount Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/212985471",
+      "approximate": true
+    },
+    "catamount-outdoor-family-center": {
+      "coordinates": [
+        -73.0487347,
+        44.4480027
+      ],
+      "name": "The Hub",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/408489913"
+    },
+    "cazenovia-ski-club": {
+      "coordinates": [
+        -75.8528205,
+        42.9773619
+      ],
+      "name": "Cazenovia Ski Club lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.8e172a46-00f4-4e68-a33e-0168887cd250#18/42.9773619/-75.8528205",
+      "approximate": true
+    },
+    "centre-vorlage": {
+      "coordinates": [
+        -75.934586,
+        45.645968
+      ],
+      "name": "Centre Vorlage lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/467760656"
+    },
+    "cervino-ski-paradise": {
+      "coordinates": [
+        7.6336586,
+        45.9342756
+      ],
+      "name": "Breuil-Cervinia Plan Maison gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/166437927"
+    },
+    "chapleau-ski-club-nordic": {
+      "coordinates": [
+        -83.4217751,
+        47.8485926
+      ],
+      "name": "Chapleau Ski Club chalet",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.206d832f-2798-4cb2-b42f-6d076589a597#18/47.8485926/-83.4217751",
+      "approximate": true
+    },
+    "cherry-peak": {
+      "coordinates": [
+        -111.756853,
+        41.926488
+      ],
+      "name": "Cherry Peak Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/958222831"
+    },
+    "chestnut-mountain-resort": {
+      "coordinates": [
+        -90.3937875,
+        42.3189369
+      ],
+      "name": "Chestnut Mountain main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/554386862",
+      "approximate": true
+    },
+    "china-peak": {
+      "coordinates": [
+        -119.156877,
+        37.235506
+      ],
+      "name": "Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/975035394"
+    },
+    "christie-mountain": {
+      "coordinates": [
+        -91.380777,
+        45.509151
+      ],
+      "name": "Christie Mountain Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/443261708"
+    },
+    "civetta": {
+      "coordinates": [
+        12.0234348,
+        46.4053068
+      ],
+      "name": "Alleghe ski pass office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/200229590",
+      "approximate": true
+    },
+    "cmh-purcell": {
+      "coordinates": [
+        -116.9411243,
+        51.3018696
+      ],
+      "name": "CMH Purcell day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/834269547",
+      "approximate": true
+    },
+    "coffee-mill-ski-area": {
+      "coordinates": [
+        -92.043507,
+        44.363668
+      ],
+      "name": "Coffee Mill Resort",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/922787867"
+    },
+    "cooper": {
+      "coordinates": [
+        -106.301079,
+        39.360199
+      ],
+      "name": "Ski Cooper Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1013417151"
+    },
+    "cooper-spur-ski-area": {
+      "coordinates": [
+        -121.605337,
+        45.412427
+      ],
+      "name": "Cooper Spur day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/722314704",
+      "approximate": true
+    },
+    "copper-mountain": {
+      "coordinates": [
+        -106.156866,
+        39.500128
+      ],
+      "name": "Center Village main ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/87651092"
+    },
+    "coronet-peak": {
+      "coordinates": [
+        168.736466,
+        -44.927045
+      ],
+      "name": "Coronet Peak Base Building",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/537531889",
+      "approximate": true
+    },
+    "corralco-resort-de-montana": {
+      "coordinates": [
+        -71.551296,
+        -38.408622
+      ],
+      "name": "Lodge Zorro con Botas",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/365021681"
+    },
+    "cortina-d-ampezzo": {
+      "coordinates": [
+        12.1210348,
+        46.5351957
+      ],
+      "name": "Socrepes ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/200799679",
+      "approximate": true
+    },
+    "corvatsch": {
+      "coordinates": [
+        9.8138333,
+        46.4548101
+      ],
+      "name": "Corvatsch Surlej public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/338080256"
+    },
+    "corviglia": {
+      "coordinates": [
+        9.8379777,
+        46.498649
+      ],
+      "name": "Ski Service Corvatsch, St. Moritz Dorf",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/10181995969"
+    },
+    "courchevel": {
+      "coordinates": [
+        6.634279,
+        45.414974
+      ],
+      "name": "La Croisette",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/206363973"
+    },
+    "courmayeur-mont-blanc": {
+      "coordinates": [
+        6.9638262,
+        45.7925873
+      ],
+      "name": "Dolonne gondola valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/287201768"
+    },
+    "cranmore-mountain-resort": {
+      "coordinates": [
+        -71.10973,
+        44.05645
+      ],
+      "name": "Fairbank Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1154602063"
+    },
+    "crans-montana": {
+      "coordinates": [
+        7.4673134,
+        46.3085835
+      ],
+      "name": "Crans–Merbé–Cry d’Er public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/494365668"
+    },
+    "crested-butte-mountain-resort": {
+      "coordinates": [
+        -106.965954,
+        38.899785
+      ],
+      "name": "Treasury Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/139862061"
+    },
+    "crosscut-mountain-sports-center": {
+      "coordinates": [
+        -110.884414,
+        45.827857
+      ],
+      "name": "Nordic & Trail Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/376542797"
+    },
+    "crotched-mountain": {
+      "coordinates": [
+        -71.878838,
+        43.012037
+      ],
+      "name": "Crotched Mountain Ski & Ride",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/360390136"
+    },
+    "crystal-mountain": {
+      "coordinates": [
+        -121.474361,
+        46.935285
+      ],
+      "name": "Mountain Commons Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1491977272"
+    },
+    "crystal-mountain-mi": {
+      "coordinates": [
+        -85.9919381,
+        44.5195769
+      ],
+      "name": "The Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/460078562"
+    },
+    "crystal-ridge": {
+      "coordinates": [
+        -88.015342,
+        42.920138
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/664179732"
+    },
+    "cuchara": {
+      "coordinates": [
+        -105.123735,
+        37.349778
+      ],
+      "name": "Cuchara Mountain Park Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1418714553",
+      "approximate": true
+    },
+    "cupid-valley": {
+      "coordinates": [
+        138.4851417,
+        37.0549386
+      ],
+      "name": "Cupid Valley Center House",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.56e9efba-8582-4ebb-af49-a18457f849bc#18/37.0549386/138.4851417",
+      "approximate": true
+    },
+    "cypress-mountain": {
+      "coordinates": [
+        -123.204599,
+        49.395994
+      ],
+      "name": "Cypress Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/85235275"
+    },
+    "dartmouth-skiway": {
+      "coordinates": [
+        -72.099652,
+        43.787816
+      ],
+      "name": "McLane Family Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/296382919"
+    },
+    "deer-valley-resort": {
+      "coordinates": [
+        -111.478262,
+        40.637324
+      ],
+      "name": "Snow Park Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/224293845"
+    },
+    "destination-owls-head": {
+      "coordinates": [
+        -72.298025,
+        45.074109
+      ],
+      "name": "MTN Haus",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/104829604",
+      "approximate": true
+    },
+    "detroit-mountain": {
+      "coordinates": [
+        -95.783266,
+        46.813091
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/681729993"
+    },
+    "devil-s-head-resort": {
+      "coordinates": [
+        -89.627584,
+        43.417818
+      ],
+      "name": "Devils Head Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/208286091"
+    },
+    "devils-thumb-ranch": {
+      "coordinates": [
+        -105.7836014,
+        39.967427
+      ],
+      "name": "Zach’s Mercantile & Nordic Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/8529945565"
+    },
+    "diavolezza-lagalb": {
+      "coordinates": [
+        9.9834511,
+        46.4409867
+      ],
+      "name": "Bernina Diavolezza public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/336935180"
+    },
+    "discovery-ski-area": {
+      "coordinates": [
+        -113.238451,
+        46.249615
+      ],
+      "name": "Discovery Day Lodge arrival",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/967695210"
+    },
+    "disentis": {
+      "coordinates": [
+        8.841013,
+        46.7009501
+      ],
+      "name": "Disentis–Caischavedra public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1056501575"
+    },
+    "dodge-ridge": {
+      "coordinates": [
+        -119.956764,
+        38.189703
+      ],
+      "name": "Creekside Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/relation/18431909"
+    },
+    "dog-creek-lodge-nordic-center": {
+      "coordinates": [
+        -114.606311,
+        48.588666
+      ],
+      "name": "Dog Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1217441660"
+    },
+    "domaine-skiable-des-contamines": {
+      "coordinates": [
+        6.7198467,
+        45.8009628
+      ],
+      "name": "La Gorge gondola at Le Pontet",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/98063755"
+    },
+    "donner-ski-ranch": {
+      "coordinates": [
+        -120.3301336,
+        39.3182953
+      ],
+      "name": "Donner Ski Ranch Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/187436501",
+      "checkedOn": "2026-12-18"
+    },
+    "dry-hill-ski-area": {
+      "coordinates": [
+        -75.901672,
+        43.931089
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/809297146",
+      "approximate": true
+    },
+    "dryden-ski-club-nordic": {
+      "coordinates": [
+        -92.786548,
+        49.90255
+      ],
+      "name": "Dryden Ski Club chalet and main Nordic entrance",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/307452471"
+    },
+    "dynaland": {
+      "coordinates": [
+        136.870195,
+        35.990446
+      ],
+      "name": "Dynaland Center House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/365435423"
+    },
+    "eagle-point": {
+      "coordinates": [
+        -112.3737121,
+        38.3325306
+      ],
+      "name": "Skyline Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1111189810"
+    },
+    "eaglecrest-ski-area": {
+      "coordinates": [
+        -134.515096,
+        58.275927
+      ],
+      "name": "Fish Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/886318686"
+    },
+    "eastman-cross-country": {
+      "coordinates": [
+        -72.11808,
+        43.49859
+      ],
+      "name": "The Center at Eastman",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/824878580"
+    },
+    "echo-mountain": {
+      "coordinates": [
+        -105.519293,
+        39.684733
+      ],
+      "name": "Echo Mountain lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/669584489"
+    },
+    "eldora-mountain-resort": {
+      "coordinates": [
+        -105.582937,
+        39.937204
+      ],
+      "name": "Indian Peaks Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/154719907"
+    },
+    "elk-mountain": {
+      "coordinates": [
+        -75.5534355,
+        41.7232764
+      ],
+      "name": "Elk Mountain base lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.9c5d8c08-8fbc-4a6f-a111-c9fcf95afcc4#18/41.7232764/-75.5534355",
+      "approximate": true
+    },
+    "elm-creek-park-reserve": {
+      "coordinates": [
+        -93.437966,
+        45.138177
+      ],
+      "name": "Elm Creek Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/119259845"
+    },
+    "enchanted-forest-xc": {
+      "coordinates": [
+        -105.347924,
+        36.700148
+      ],
+      "name": "Enchanted Forest Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1183693569"
+    },
+    "engstligenalp": {
+      "coordinates": [
+        7.5664293,
+        46.4591658
+      ],
+      "name": "Unter dem Birg public cable-car station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/244758414"
+    },
+    "fairmont-hot-springs": {
+      "coordinates": [
+        -115.825818,
+        50.338918
+      ],
+      "name": "Ski Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1126753911"
+    },
+    "falls-creek": {
+      "coordinates": [
+        147.2819773,
+        -36.8637174
+      ],
+      "name": "Falls Creek Sports, Slalom Plaza",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/relation/14339511",
+      "approximate": true
+    },
+    "fernie-alpine-resort": {
+      "coordinates": [
+        -115.086708,
+        49.463188
+      ],
+      "name": "Griz Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/171808650"
+    },
+    "folgarida-marilleva": {
+      "coordinates": [
+        10.8362018,
+        46.3191792
+      ],
+      "name": "Daolasa–Val Mastellina gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/323265597"
+    },
+    "fort-kent-outdoor-center": {
+      "coordinates": [
+        -68.592085,
+        47.233039
+      ],
+      "name": "10th Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/310850704"
+    },
+    "franconia-village-xc-ski-area": {
+      "coordinates": [
+        -71.752696,
+        44.1954804
+      ],
+      "name": "Franconia Inn ski shop",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1101857844"
+    },
+    "frost-fire-park": {
+      "coordinates": [
+        -98.068687,
+        48.91199
+      ],
+      "name": "Frost Fire Park Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/656372486"
+    },
+    "furano-ski-resort": {
+      "coordinates": [
+        142.353669,
+        43.325411
+      ],
+      "name": "Furano Ropeway Station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1013917553",
+      "approximate": true
+    },
+    "galtuer": {
+      "coordinates": [
+        10.162302,
+        46.96479
+      ],
+      "name": "Liftkassa Wirl",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/132833311"
+    },
+    "garnet-hill-xc": {
+      "coordinates": [
+        -74.107285,
+        43.712416
+      ],
+      "name": "Garnet Hill Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/552876231"
+    },
+    "geto-kogen": {
+      "coordinates": [
+        140.905879,
+        39.236472
+      ],
+      "name": "Geto Kogen ski center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/82725412"
+    },
+    "giants-ridge": {
+      "coordinates": [
+        -92.304002,
+        47.577912
+      ],
+      "name": "Main Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/138889920"
+    },
+    "glencoe-mountain-resort": {
+      "coordinates": [
+        -4.827909,
+        56.631996
+      ],
+      "name": "White Corries Cafe",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/105742014"
+    },
+    "glenshee-ski-centre": {
+      "coordinates": [
+        -3.415386,
+        56.886986
+      ],
+      "name": "Glenshee ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/94228110"
+    },
+    "gore-mountain": {
+      "coordinates": [
+        -74.007084,
+        43.673273
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/183766740"
+    },
+    "gore-mountain-nordic-center": {
+      "coordinates": [
+        -73.990907,
+        43.694538
+      ],
+      "name": "Joe Minder Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/815765733"
+    },
+    "granby-ranch": {
+      "coordinates": [
+        -105.906311,
+        40.044663
+      ],
+      "name": "Granby Ranch Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1131069909"
+    },
+    "grand-targhee-resort": {
+      "coordinates": [
+        -110.957858,
+        43.788874
+      ],
+      "name": "Rendezvous Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/508537221"
+    },
+    "grands-montets": {
+      "coordinates": [
+        6.9282173,
+        45.9790112
+      ],
+      "name": "Plan Joran gondola at Argentière",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/305162725"
+    },
+    "grandvalira": {
+      "coordinates": [
+        1.5873258,
+        42.535698
+      ],
+      "name": "Funicamp, Encamp",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/183033048"
+    },
+    "granite-peak": {
+      "coordinates": [
+        -89.682699,
+        44.928989
+      ],
+      "name": "Historic Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/148285639"
+    },
+    "great-bear-ski-valley": {
+      "coordinates": [
+        -96.664427,
+        43.577957
+      ],
+      "name": "Great Bear lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1336502366"
+    },
+    "great-divide-ski-area": {
+      "coordinates": [
+        -112.313445,
+        46.753057
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/953809944",
+      "approximate": true
+    },
+    "great-glen-trails-outdoor-center": {
+      "coordinates": [
+        -71.226854,
+        44.289988
+      ],
+      "name": "Great Glen Nordic Ski Area",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/753000556"
+    },
+    "greek-peak-mountain-resort": {
+      "coordinates": [
+        -76.144675,
+        42.508428
+      ],
+      "name": "The Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/835826104"
+    },
+    "grouse-mountain": {
+      "coordinates": [
+        -123.083366,
+        49.379272
+      ],
+      "name": "Peak Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/85379838"
+    },
+    "gunstock-mountain-resort": {
+      "coordinates": [
+        -71.365628,
+        43.541984
+      ],
+      "name": "The Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/219697412"
+    },
+    "hafjell": {
+      "coordinates": [
+        10.4471719,
+        61.235134
+      ],
+      "name": "Hafjell Skitorget gondola base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/208276715"
+    },
+    "hakuba-47": {
+      "coordinates": [
+        137.829164,
+        36.684586
+      ],
+      "name": "Base Lodge Euclid",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/383935559"
+    },
+    "hakuba-cortina": {
+      "coordinates": [
+        137.8876045,
+        36.7755471
+      ],
+      "name": "Hotel Green Plaza Hakuba ski base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1258950283"
+    },
+    "hakuba-goryu": {
+      "coordinates": [
+        137.836479,
+        36.663025
+      ],
+      "name": "Escal Plaza",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/235293791"
+    },
+    "hakuba-happo-one": {
+      "coordinates": [
+        137.83721,
+        36.701895
+      ],
+      "name": "Adam Gondola base and ticket center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/312064758"
+    },
+    "hakuba-iwatake": {
+      "coordinates": [
+        137.857893,
+        36.715876
+      ],
+      "name": "White Plaza",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/312242629"
+    },
+    "hakuba-norikura-onsen": {
+      "coordinates": [
+        137.876717,
+        36.764411
+      ],
+      "name": "Hakuba Alps Hotel",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/673847158"
+    },
+    "hakuba-sanosaka": {
+      "coordinates": [
+        137.8416328,
+        36.6293172
+      ],
+      "name": "Castor Plaza",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.decfe9f4-e289-4304-b52b-cc44af8759d0#18/36.6293172/137.8416328",
+      "approximate": true
+    },
+    "hardwood-ski-and-bike": {
+      "coordinates": [
+        -79.591836,
+        44.51781
+      ],
+      "name": "Hardwood Ski and Bike main chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/195234526"
+    },
+    "harper-mountain": {
+      "coordinates": [
+        -120.13829,
+        50.723644
+      ],
+      "name": "Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/134726496"
+    },
+    "hatley-pointe": {
+      "coordinates": [
+        -82.508847,
+        35.954723
+      ],
+      "name": "Hatley Pointe Mountain Resort",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/48525697"
+    },
+    "haymaker-nordic-center": {
+      "coordinates": [
+        -106.81412,
+        40.426578
+      ],
+      "name": "Haymaker Nordic Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/241882954"
+    },
+    "heavenly": {
+      "coordinates": [
+        -119.940345,
+        38.934883
+      ],
+      "name": "Heavenly California Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/38796500"
+    },
+    "hidden-valley-resort": {
+      "coordinates": [
+        -79.258122,
+        40.057898
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/relation/5981449"
+    },
+    "hidden-valley-ski-resort": {
+      "coordinates": [
+        -90.6507517,
+        38.5358693
+      ],
+      "name": "Hidden Valley ski lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/442464622",
+      "checkedOn": "2026-12-18"
+    },
+    "high-point-xc-ski-center": {
+      "coordinates": [
+        -74.667763,
+        41.320124
+      ],
+      "name": "High Point Cross Country Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/236342205"
+    },
+    "hilltop-ski-area": {
+      "coordinates": [
+        -149.744978,
+        61.140844
+      ],
+      "name": "Hilltop Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/64625019"
+    },
+    "hintertux-glacier": {
+      "coordinates": [
+        11.675014,
+        47.106965
+      ],
+      "name": "Hintertux glacier valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/107403716"
+    },
+    "hirugano-kogen-ski-resort": {
+      "coordinates": [
+        136.90779,
+        36.00565
+      ],
+      "name": "Hirugano Kogen Center House",
+      "kind": "lodge",
+      "source": "https://maps.gsi.go.jp/#18/36.00565/136.90779/",
+      "approximate": true
+    },
+    "hochfuegen-hochzillertal": {
+      "coordinates": [
+        11.872835,
+        47.289334
+      ],
+      "name": "Kaltenbach valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/97224228"
+    },
+    "hochzeiger-bergbahnen-pitztal-ag": {
+      "coordinates": [
+        10.758742,
+        47.152284
+      ],
+      "name": "Hochzeigerbahn",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/39850482"
+    },
+    "hockley-valley-resort": {
+      "coordinates": [
+        -80.0469587,
+        43.9776089
+      ],
+      "name": "Hockley Valley Resort",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/178605725"
+    },
+    "hodaigi-mountain-resort": {
+      "coordinates": [
+        139.0785187,
+        36.8371751
+      ],
+      "name": "Hodaigi Ski Center",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.e57bde6b-2b98-43ec-800e-a8fd9f12cf04#18/36.8371751/139.0785187",
+      "approximate": true
+    },
+    "homestake-lodge": {
+      "coordinates": [
+        -112.381307,
+        45.905304
+      ],
+      "name": "Homestake Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1219679811"
+    },
+    "homewood-mountain-resort": {
+      "coordinates": [
+        -120.160508,
+        39.085579
+      ],
+      "name": "The North Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/598966431"
+    },
+    "hoodoo-ski-area": {
+      "coordinates": [
+        -121.87145,
+        44.408711
+      ],
+      "name": "Hoodoo lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/159251398"
+    },
+    "hotham": {
+      "coordinates": [
+        147.142678,
+        -36.981892
+      ],
+      "name": "Hotham Central",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/200718982"
+    },
+    "howelsen-hill": {
+      "coordinates": [
+        -106.837919,
+        40.483213
+      ],
+      "name": "Howelsen Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/234177240"
+    },
+    "hudson-bay-mountain": {
+      "coordinates": [
+        -127.268936,
+        54.765265
+      ],
+      "name": "Panorama Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/91374065"
+    },
+    "huff-hills-ski-area": {
+      "coordinates": [
+        -100.723331,
+        46.626928
+      ],
+      "name": "Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/7900425111"
+    },
+    "hunt-hollow-ski-club": {
+      "coordinates": [
+        -77.478135,
+        42.646083
+      ],
+      "name": "Hunt Hollow Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/825541375",
+      "approximate": true
+    },
+    "hunter-mountain": {
+      "coordinates": [
+        -74.210845,
+        42.204537
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/48386107"
+    },
+    "hyland-hills": {
+      "coordinates": [
+        -93.363666,
+        44.843671
+      ],
+      "name": "Hyland Hills Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/195174806"
+    },
+    "ischgl-samnaun": {
+      "coordinates": [
+        10.288097,
+        47.010035
+      ],
+      "name": "Silvrettabahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/86669589"
+    },
+    "island-lake-cat-skiing": {
+      "coordinates": [
+        -115.1752836,
+        49.5095206
+      ],
+      "name": "Island Lake Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/9230724643"
+    },
+    "jack-frost-mountain": {
+      "coordinates": [
+        -75.653502,
+        41.107413
+      ],
+      "name": "Jack Frost main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/390158388",
+      "approximate": true
+    },
+    "jackson-hole-mountain-resort": {
+      "coordinates": [
+        -110.82789,
+        43.587543
+      ],
+      "name": "Teton Village tram base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1480336564"
+    },
+    "jackson-xc": {
+      "coordinates": [
+        -71.1844663,
+        44.1466193
+      ],
+      "name": "Jackson Ski Touring Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/2678050273"
+    },
+    "jay-peak-resort": {
+      "coordinates": [
+        -72.505972,
+        44.938865
+      ],
+      "name": "Tramside Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/200238255"
+    },
+    "jigatake": {
+      "coordinates": [
+        137.803575,
+        36.55836
+      ],
+      "name": "Jigatake Center House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/312074385",
+      "approximate": true
+    },
+    "jiminy-peak-mountain-resort": {
+      "coordinates": [
+        -73.289024,
+        42.555118
+      ],
+      "name": "J.J.'s Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/213402025"
+    },
+    "june-mountain": {
+      "coordinates": [
+        -119.084117,
+        37.762005
+      ],
+      "name": "June Meadows Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/42151491"
+    },
+    "kamui-ski-links": {
+      "coordinates": [
+        142.186743,
+        43.703848
+      ],
+      "name": "Center House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/668041900"
+    },
+    "kandatsu-snow-resort": {
+      "coordinates": [
+        138.812531,
+        36.911415
+      ],
+      "name": "Ground Base",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/676535567",
+      "approximate": true
+    },
+    "kappl": {
+      "coordinates": [
+        10.374202,
+        47.060422
+      ],
+      "name": "Diasbahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/137308251"
+    },
+    "kashimayari": {
+      "coordinates": [
+        137.825525,
+        36.596819
+      ],
+      "name": "Central Plaza 1130",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1352851287",
+      "approximate": true
+    },
+    "kaunertal-glacier": {
+      "coordinates": [
+        10.712678,
+        46.863739
+      ],
+      "name": "Weißsee Glacier Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/122366124"
+    },
+    "kelly-canyon": {
+      "coordinates": [
+        -111.629733,
+        43.646095
+      ],
+      "name": "Kelly Canyon Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/203012596"
+    },
+    "kendall-mountain-ski-area": {
+      "coordinates": [
+        -107.656925,
+        37.811229
+      ],
+      "name": "Kendall Mountain Recreation Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/237723761"
+    },
+    "kenora-nordic-biathlon-club": {
+      "coordinates": [
+        -94.4137564,
+        49.7929955
+      ],
+      "name": "Mount Evergreen Chalet",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.43159102-dc9c-4fbb-ac43-fe51263e242d#18/49.7929955/-94.4137564",
+      "approximate": true
+    },
+    "keystone-resort": {
+      "coordinates": [
+        -105.941874,
+        39.605779
+      ],
+      "name": "River Run Guest Services",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/227582809"
+    },
+    "kicking-horse": {
+      "coordinates": [
+        -117.04912,
+        51.297907
+      ],
+      "name": "Kicking Horse Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/172464322"
+    },
+    "killington": {
+      "coordinates": [
+        -72.8035185,
+        43.617336
+      ],
+      "name": "K-1 Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8064779,43.6150498,-72.8008941,43.6190922/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
+    },
+    "kimberley-alpine-resort": {
+      "coordinates": [
+        -116.004765,
+        49.689083
+      ],
+      "name": "Village Core ski school at the North Star base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/172527193"
+    },
+    "kimberley-nordic-club": {
+      "coordinates": [
+        -116.007283,
+        49.682352
+      ],
+      "name": "Kimberley Nordic Welcome Centre",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/272213365"
+    },
+    "king-pine": {
+      "coordinates": [
+        -71.08918,
+        43.86788
+      ],
+      "name": "King Pine Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/674514429"
+    },
+    "kirkwood-mountain-resort": {
+      "coordinates": [
+        -120.065114,
+        38.68472
+      ],
+      "name": "Red Cliffs Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/95855914"
+    },
+    "kitzbuehel": {
+      "coordinates": [
+        12.389335,
+        47.443228
+      ],
+      "name": "Hahnenkammbahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/226305988"
+    },
+    "kitzsteinhorn": {
+      "coordinates": [
+        12.757192,
+        47.273675
+      ],
+      "name": "Kaprun Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/671794204"
+    },
+    "kronplatz": {
+      "coordinates": [
+        11.9416221,
+        46.7723877
+      ],
+      "name": "Riscone ski pass office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/29203384",
+      "approximate": true
+    },
+    "krvavec-ski-resort": {
+      "coordinates": [
+        14.497773,
+        46.284703
+      ],
+      "name": "Krvavec lower gondola station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/119912844"
+    },
+    "kvitfjell": {
+      "coordinates": [
+        10.1072333,
+        61.4504142
+      ],
+      "name": "Kvitfjell Vestsiden Skitorget",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/493659132"
+    },
+    "la-punt-muesella": {
+      "coordinates": [
+        9.9299094,
+        46.5732649
+      ],
+      "name": "Müsella ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/230141613"
+    },
+    "la-thuile-espace-san-bernardo": {
+      "coordinates": [
+        6.94906,
+        45.711302
+      ],
+      "name": "Les Suches gondola base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/93862014",
+      "approximate": true
+    },
+    "la-tzoumaz": {
+      "coordinates": [
+        7.2331108,
+        46.144813
+      ],
+      "name": "La Tzoumaz–Savoleyres public gondola station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/213213220"
+    },
+    "lake-louise": {
+      "coordinates": [
+        -116.162235,
+        51.442166
+      ],
+      "name": "Lake Louise Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/262074706"
+    },
+    "lake-songhua-resort": {
+      "coordinates": [
+        126.619449,
+        43.683642
+      ],
+      "name": "West sector visitor center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/906756831"
+    },
+    "laurel-mountain": {
+      "coordinates": [
+        -79.166106,
+        40.164049
+      ],
+      "name": "Laurel Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/2622889448"
+    },
+    "le-massif": {
+      "coordinates": [
+        -70.608958,
+        47.279241
+      ],
+      "name": "Chalet du Sommet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/302833499"
+    },
+    "le-relais": {
+      "coordinates": [
+        -71.299012,
+        46.941348
+      ],
+      "name": "Le Relais",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/104317422"
+    },
+    "leavenworth-winter-sports-club": {
+      "coordinates": [
+        -120.667624,
+        47.614803
+      ],
+      "name": "Ski Hill Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/565932453"
+    },
+    "lech-am-arlberg": {
+      "coordinates": [
+        10.14243,
+        47.20798
+      ],
+      "name": "Rüfikopfbahn valley station, Lech",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/129887989"
+    },
+    "les-7-laux": {
+      "coordinates": [
+        5.9957944,
+        45.2566267
+      ],
+      "name": "Prapoutel ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/158666759"
+    },
+    "les-houches": {
+      "coordinates": [
+        6.7816415,
+        45.8946008
+      ],
+      "name": "Prarion gondola at Les Chavants",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/89902473"
+    },
+    "les-menuires": {
+      "coordinates": [
+        6.5389369,
+        45.3224768
+      ],
+      "name": "La Croisette public base at Roc 1",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/181943698"
+    },
+    "leukerbad-torrent-ski-resort-gemmi-resort": {
+      "coordinates": [
+        7.6291162,
+        46.373873
+      ],
+      "name": "Leukerbad–Rinderhütte Torrent public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/208469810"
+    },
+    "levi-ski-resort": {
+      "coordinates": [
+        24.8083,
+        67.804046
+      ],
+      "name": "Zero Point",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/385245599"
+    },
+    "liberty-mountain-resort": {
+      "coordinates": [
+        -77.375398,
+        39.763554
+      ],
+      "name": "Liberty Mountain main lodge",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/390254965"
+    },
+    "liberty-mountain-snowflex-centre": {
+      "coordinates": [
+        -79.166718,
+        37.352769
+      ],
+      "name": "Barrick-Falwell Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/194705124"
+    },
+    "little-ski-hill": {
+      "coordinates": [
+        -116.162529,
+        44.930107
+      ],
+      "name": "Little Ski Hill Historic Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/320445134"
+    },
+    "little-switzerland": {
+      "coordinates": [
+        -88.278843,
+        43.337887
+      ],
+      "name": "Little Switzerland Ski Hill",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/24672184"
+    },
+    "loch-lomond": {
+      "coordinates": [
+        -89.346945,
+        48.293764
+      ],
+      "name": "Loch Lomond Ski Area",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/373053770"
+    },
+    "lookout-pass": {
+      "coordinates": [
+        -115.6972396,
+        47.4559922
+      ],
+      "name": "Historic Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.7002953,47.4540878,-115.6943167,47.4581302/900x900.jpg?collection=naip&item=mt_m_4711535_nw_11_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-20"
+    },
+    "loon-mountain-resort": {
+      "coordinates": [
+        -71.629622,
+        44.056567
+      ],
+      "name": "Octagon Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/234433545"
+    },
+    "lost-trail": {
+      "coordinates": [
+        -113.9521645,
+        45.6920266
+      ],
+      "name": "Lost Trail base lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9547816,45.6905533,-113.9489943,45.6945958/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
+    },
+    "lost-valley": {
+      "coordinates": [
+        -70.280749,
+        44.135803
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/822070840"
+    },
+    "loup-loup-ski-bowl": {
+      "coordinates": [
+        -119.9109939,
+        48.3943315
+      ],
+      "name": "Wolf Den Day Lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9146056,48.392642,-119.9085175,48.3966845/900x900.jpg?collection=naip&item=wa_m_4811933_se_11_060_20230722_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-20"
+    },
+    "loveland-ski-area": {
+      "coordinates": [
+        -105.897417,
+        39.681068
+      ],
+      "name": "Loveland Basin Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/42646669"
+    },
+    "lutsen-mountains": {
+      "coordinates": [
+        -90.713654,
+        47.664217
+      ],
+      "name": "Scandinavian Chalet",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/143940177"
+    },
+    "mad-river-glen": {
+      "coordinates": [
+        -72.918167,
+        44.202554
+      ],
+      "name": "Basebox",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/31433179"
+    },
+    "mad-river-mountain": {
+      "coordinates": [
+        -83.678691,
+        40.317202
+      ],
+      "name": "Mad River Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/397191049"
+    },
+    "madarao-mountain-resort": {
+      "coordinates": [
+        138.284015,
+        36.851289
+      ],
+      "name": "Restaurant Heidi",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/993913518"
+    },
+    "madonna-di-campiglio": {
+      "coordinates": [
+        10.8361424,
+        46.2367332
+      ],
+      "name": "Grostè Express at Fortini",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/88060207"
+    },
+    "magic-mountain-idaho": {
+      "coordinates": [
+        -114.285397,
+        42.188949
+      ],
+      "name": "Magic Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/341689333",
+      "approximate": true
+    },
+    "magic-mountain-ski-area": {
+      "coordinates": [
+        -72.772609,
+        43.201726
+      ],
+      "name": "Magic Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/233021633"
+    },
+    "maiko-resort": {
+      "coordinates": [
+        138.8320624,
+        36.9874692
+      ],
+      "name": "Maiko Day Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/679253300",
+      "approximate": true
+    },
+    "mala-upa": {
+      "coordinates": [
+        15.8213038,
+        50.7450428
+      ],
+      "name": "Centrum Hořec ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/96093676",
+      "approximate": true
+    },
+    "mammoth-mountain": {
+      "coordinates": [
+        -119.03681,
+        37.650833
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/42194914"
+    },
+    "manning-park": {
+      "coordinates": [
+        -120.916901,
+        49.067868
+      ],
+      "name": "Daylodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/330742494"
+    },
+    "manning-park-xc": {
+      "coordinates": [
+        -120.787472,
+        49.063134
+      ],
+      "name": "Manning Park Nordic Centre behind the Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/270636128"
+    },
+    "maple-ski-ridge": {
+      "coordinates": [
+        -74.0323065,
+        42.8170584
+      ],
+      "name": "Maple Ski Ridge lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.94eaae67-eeca-42cb-aeb5-89980b7e54d6#18/42.8170584/-74.0323065",
+      "approximate": true
+    },
+    "maplelag-resort": {
+      "coordinates": [
+        -95.7783597,
+        47.0105055
+      ],
+      "name": "Hygge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/954333871",
+      "approximate": true
+    },
+    "marble-mountain": {
+      "coordinates": [
+        -57.8310921,
+        48.9481226
+      ],
+      "name": "Marble Mountain Main Lodge",
+      "kind": "lodge",
+      "source": "https://skimarble.com/amenities/",
+      "checkedOn": "2026-12-20"
+    },
+    "marmot-basin": {
+      "coordinates": [
+        -118.082849,
+        52.80099
+      ],
+      "name": "Caribou Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/775845552"
+    },
+    "marquette-mountain": {
+      "coordinates": [
+        -87.420361,
+        46.508365
+      ],
+      "name": "Marquette Mountain Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/511406519",
+      "approximate": true
+    },
+    "massanutten-resort": {
+      "coordinates": [
+        -78.754681,
+        38.403529
+      ],
+      "name": "Massanutten Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/543145560"
+    },
+    "massif-du-sud": {
+      "coordinates": [
+        -70.489664,
+        46.621461
+      ],
+      "name": "Massif du Sud main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/772232753"
+    },
+    "mayrhofen": {
+      "coordinates": [
+        11.85778,
+        47.19056
+      ],
+      "name": "Horbergbahn public valley entrance",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/96638794"
+    },
+    "mcintyre-ski-area": {
+      "coordinates": [
+        -71.441228,
+        43.006593
+      ],
+      "name": "McIntyre Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/244606744"
+    },
+    "megeve": {
+      "coordinates": [
+        6.6179334,
+        45.8557606
+      ],
+      "name": "Chamois gondola ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/68157528",
+      "approximate": true
+    },
+    "meribel": {
+      "coordinates": [
+        6.5678476,
+        45.3907961
+      ],
+      "name": "Méribel Chaudanne ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/12612859090"
+    },
+    "middlebury-snowbowl": {
+      "coordinates": [
+        -72.957654,
+        43.939157
+      ],
+      "name": "Starr Shelter at the VT 125 base",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/444989220"
+    },
+    "mike-wiegele-heli": {
+      "coordinates": [
+        -119.3036395,
+        52.1131119
+      ],
+      "name": "Mike Wiegele Helicopter Skiing",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/706378639",
+      "approximate": true
+    },
+    "minocqua-winter-park": {
+      "coordinates": [
+        -89.895604,
+        45.830208
+      ],
+      "name": "Minocqua Winter Park",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/686367802"
+    },
+    "mission-ridge": {
+      "coordinates": [
+        -120.399855,
+        47.292423
+      ],
+      "name": "Hampton Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/42016954"
+    },
+    "mohawk-mountain": {
+      "coordinates": [
+        -73.315155,
+        41.838238
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/257027197"
+    },
+    "mona-yongpyong": {
+      "coordinates": [
+        128.679208,
+        37.644392
+      ],
+      "name": "Dragon Plaza",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/473057964"
+    },
+    "monarch-mountain": {
+      "coordinates": [
+        -106.332346,
+        38.512226
+      ],
+      "name": "Monarch Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/171886605"
+    },
+    "mont-blanc-quebec": {
+      "coordinates": [
+        -74.482893,
+        46.108917
+      ],
+      "name": "Versant Blanc Service Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/435311506",
+      "approximate": true
+    },
+    "mont-edouard": {
+      "coordinates": [
+        -70.287557,
+        48.167816
+      ],
+      "name": "Chalet principal",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/678848735"
+    },
+    "mont-kanasuta": {
+      "coordinates": [
+        -79.402553,
+        48.175511
+      ],
+      "name": "Centre Plein Air Mont-Kanasuta",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/294896232"
+    },
+    "mont-orford": {
+      "coordinates": [
+        -72.221155,
+        45.317519
+      ],
+      "name": "Chalet principal",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/42529030",
+      "approximate": true
+    },
+    "mont-rigaud": {
+      "coordinates": [
+        -74.339036,
+        45.468108
+      ],
+      "name": "Mont Rigaud main base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/9478445119"
+    },
+    "mont-ripley-ski-area": {
+      "coordinates": [
+        -88.560093,
+        47.12796
+      ],
+      "name": "Mont Ripley Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/186239150"
+    },
+    "mont-sainte-anne": {
+      "coordinates": [
+        -70.906636,
+        47.075321
+      ],
+      "name": "Chalet Principal",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/391681273"
+    },
+    "mont-sutton": {
+      "coordinates": [
+        -72.561755,
+        45.104395
+      ],
+      "name": "Chalet Alt. 400 m",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/111032935"
+    },
+    "montage-mountain": {
+      "coordinates": [
+        -75.662209,
+        41.350772
+      ],
+      "name": "Montage Mountain Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/45096266"
+    },
+    "montana-snowbowl": {
+      "coordinates": [
+        -113.999093,
+        47.014793
+      ],
+      "name": "Last Run Inn",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1119753286"
+    },
+    "monte-bondone": {
+      "coordinates": [
+        11.058084,
+        46.0384344
+      ],
+      "name": "Vason ski pass office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1464874308"
+    },
+    "monterosa-ski": {
+      "coordinates": [
+        7.9351294,
+        45.8532948
+      ],
+      "name": "Alagna–Pianalunga gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1392236082"
+    },
+    "moose-mountain-ski-resort": {
+      "coordinates": [
+        -147.991241,
+        64.940449
+      ],
+      "name": "Moose Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/907122780"
+    },
+    "mount-baldy-ski-area": {
+      "coordinates": [
+        -89.127934,
+        48.525993
+      ],
+      "name": "Mount Baldy Base Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/561303379"
+    },
+    "mount-bohemia": {
+      "coordinates": [
+        -88.0209494,
+        47.3880488
+      ],
+      "name": "Basecamp Cafeteria Yurt",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1022658174"
+    },
+    "mount-cain": {
+      "coordinates": [
+        -126.351219,
+        50.218441
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/310114545",
+      "approximate": true
+    },
+    "mount-kato": {
+      "coordinates": [
+        -94.033246,
+        44.13312
+      ],
+      "name": "Mount Kato Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/461449889"
+    },
+    "mount-racey-ski-resort": {
+      "coordinates": [
+        141.969671,
+        43.050848
+      ],
+      "name": "Mount Racey Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/327023792"
+    },
+    "mount-snow": {
+      "coordinates": [
+        -72.894391,
+        42.967911
+      ],
+      "name": "Main Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255720183"
+    },
+    "mount-st-louis-moonstone": {
+      "coordinates": [
+        -79.666907,
+        44.6231625
+      ],
+      "name": "Mount St. Louis Base Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1151977057"
+    },
+    "mount-sunapee": {
+      "coordinates": [
+        -72.078645,
+        43.332177
+      ],
+      "name": "Spruce Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1036005227"
+    },
+    "mount-washington-alpine-resort": {
+      "coordinates": [
+        -125.30363,
+        49.74117
+      ],
+      "name": "Alpine Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/425070735"
+    },
+    "mountain-high": {
+      "coordinates": [
+        -117.691537,
+        34.376921
+      ],
+      "name": "Big Pines Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/440777673"
+    },
+    "mt-abram": {
+      "coordinates": [
+        -70.706792,
+        44.379798
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255088002"
+    },
+    "mt-bachelor": {
+      "coordinates": [
+        -121.678165,
+        44.002865
+      ],
+      "name": "West Village Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/209711990"
+    },
+    "mt-baker-ski-area": {
+      "coordinates": [
+        -121.653879,
+        48.861978
+      ],
+      "name": "White Salmon Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/147063468"
+    },
+    "mt-brighton": {
+      "coordinates": [
+        -83.811609,
+        42.540699
+      ],
+      "name": "Mt. Brighton lodge",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-83.8154616,42.5368920,-83.8082604,42.5421980&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "mt-buller": {
+      "coordinates": [
+        146.449076,
+        -37.146324
+      ],
+      "name": "Buller Sports Central and lift ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/167145050"
+    },
+    "mt-eyak": {
+      "coordinates": [
+        -145.750705,
+        60.549082
+      ],
+      "name": "Snack Shack",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/408097851"
+    },
+    "mt-holiday": {
+      "coordinates": [
+        -85.514436,
+        44.743508
+      ],
+      "name": "Mt. Holiday day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1239146975"
+    },
+    "mt-hood-meadows": {
+      "coordinates": [
+        -121.665394,
+        45.331773
+      ],
+      "name": "Main Lodge, South Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/119274422"
+    },
+    "mt-hood-skibowl": {
+      "coordinates": [
+        -121.773481,
+        45.301953
+      ],
+      "name": "Starlight Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/346970945"
+    },
+    "mt-hutt": {
+      "coordinates": [
+        171.539756,
+        -43.495474
+      ],
+      "name": "Mt Hutt Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/110099668"
+    },
+    "mt-la-crosse": {
+      "coordinates": [
+        -91.182993,
+        43.743647
+      ],
+      "name": "Mt. La Crosse Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/676274392",
+      "approximate": true
+    },
+    "mt-norquay": {
+      "coordinates": [
+        -115.598171,
+        51.203744
+      ],
+      "name": "Cascade Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1264237933"
+    },
+    "mt-pisgah": {
+      "coordinates": [
+        -74.1257,
+        44.3456091
+      ],
+      "name": "Mount Pisgah lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/325281204"
+    },
+    "mt-rose-ski-tahoe": {
+      "coordinates": [
+        -119.885356,
+        39.328474
+      ],
+      "name": "Mt. Rose Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/38795515"
+    },
+    "mt-seymour": {
+      "coordinates": [
+        -122.948329,
+        49.365391
+      ],
+      "name": "Three Peaks Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/57118113"
+    },
+    "mt-shasta-ski-park": {
+      "coordinates": [
+        -122.203456,
+        41.321102
+      ],
+      "name": "Panther Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/957610936"
+    },
+    "mt-spokane-ski-snowboard-park": {
+      "coordinates": [
+        -117.096449,
+        47.92139
+      ],
+      "name": "Lodge #2",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/422166335"
+    },
+    "mt-t": {
+      "coordinates": [
+        138.961899,
+        36.836358
+      ],
+      "name": "Base Plaza lower ropeway station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1196213701"
+    },
+    "mt-van-hoevenberg": {
+      "coordinates": [
+        -73.922243,
+        44.218466
+      ],
+      "name": "Mountain Pass Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/400469928"
+    },
+    "muica-snow-resort": {
+      "coordinates": [
+        138.8458798,
+        37.0714408
+      ],
+      "name": "Muica Day Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1057821142",
+      "approximate": true
+    },
+    "murray-ridge-ski-area": {
+      "coordinates": [
+        -124.209705,
+        54.517187
+      ],
+      "name": "Murray Ridge day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/183640826",
+      "approximate": true
+    },
+    "myoko-suginohara-ski-resort": {
+      "coordinates": [
+        138.157068,
+        36.855753
+      ],
+      "name": "Suginohara Gondola base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/776285126",
+      "approximate": true
+    },
+    "nakiska-ski-area": {
+      "coordinates": [
+        -115.151722,
+        50.942528
+      ],
+      "name": "Nakiska Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1327131488"
+    },
+    "nayoro-piyashiri-ski-resort": {
+      "coordinates": [
+        142.515101,
+        44.401765
+      ],
+      "name": "Nayoro Onsen Sunpillar",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/564237694"
+    },
+    "nekoma-mountain": {
+      "coordinates": [
+        140.033174,
+        37.585828
+      ],
+      "name": "South Resort Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/253686553"
+    },
+    "nelson-nordic-ski-club": {
+      "coordinates": [
+        -117.21138,
+        49.4091087
+      ],
+      "name": "Apex Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/8410373909"
+    },
+    "nendaz": {
+      "coordinates": [
+        7.2911752,
+        46.1798229
+      ],
+      "name": "Haute-Nendaz–Tracouet public gondola station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/247397519"
+    },
+    "nickel-plate-cross-country-ski-club": {
+      "coordinates": [
+        -119.953185,
+        49.383668
+      ],
+      "name": "Nickel Plate Daylodge and winter entrance",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/171556713"
+    },
+    "ninox-snow-park": {
+      "coordinates": [
+        139.4678967,
+        37.926816
+      ],
+      "name": "Ninox ski center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/998279041",
+      "approximate": true
+    },
+    "niseko-united": {
+      "coordinates": [
+        140.698427,
+        42.861985
+      ],
+      "name": "Grand Hirafu .Base",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/193442713"
+    },
+    "nordic-mountain": {
+      "coordinates": [
+        -89.181506,
+        44.121425
+      ],
+      "name": "Nordic Mountain lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/734699865"
+    },
+    "norefjell-ski-resort": {
+      "coordinates": [
+        9.566588,
+        60.217589
+      ],
+      "name": "Skistua",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/254399541"
+    },
+    "northern-maine-community-trails": {
+      "coordinates": [
+        -67.929719,
+        46.729944
+      ],
+      "name": "Nordic Heritage Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/397317473"
+    },
+    "northstar-california-resort": {
+      "coordinates": [
+        -120.121309,
+        39.274687
+      ],
+      "name": "Village at Northstar, Village Overlook",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1355999908"
+    },
+    "norway-mountain": {
+      "coordinates": [
+        -87.8696841,
+        45.7895302
+      ],
+      "name": "Norway Mountain lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1231320741",
+      "approximate": true
+    },
+    "nub-s-nob": {
+      "coordinates": [
+        -84.904766,
+        45.471382
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/992479734"
+    },
+    "nutt-hill": {
+      "coordinates": [
+        -87.990582,
+        43.7505769
+      ],
+      "name": "Nutt Hill Chalet",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.a245c78b-b4d7-4d24-a2fc-f3f7c40d1f73#18/43.7505769/-87.990582",
+      "approximate": true
+    },
+    "oak-hill-outdoor-center": {
+      "coordinates": [
+        -72.2627477,
+        43.7228167
+      ],
+      "name": "Oak Hill ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/390624407"
+    },
+    "ober-mountain": {
+      "coordinates": [
+        -83.557809,
+        35.703232
+      ],
+      "name": "Ober Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/160565590"
+    },
+    "oberstdorf-kleinwalsertal-bergbahnen": {
+      "coordinates": [
+        10.28576,
+        47.40479
+      ],
+      "name": "Nebelhornbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/969908584"
+    },
+    "obertauern": {
+      "coordinates": [
+        13.5441434,
+        47.2510787
+      ],
+      "name": "Obertauern lift ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/10769532089"
+    },
+    "okemo-mountain-resort": {
+      "coordinates": [
+        -72.717115,
+        43.401818
+      ],
+      "name": "Clock Tower Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/251437974"
+    },
+    "okunakayama-kogen": {
+      "coordinates": [
+        141.1912942,
+        40.083147
+      ],
+      "name": "Okunakayama Kogen Center House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/426752610"
+    },
+    "onikoube-ski-resort": {
+      "coordinates": [
+        140.6394481,
+        38.7868757
+      ],
+      "name": "Rest House Kamuro",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/485475117"
+    },
+    "oppdal": {
+      "coordinates": [
+        9.649337,
+        62.6116368
+      ],
+      "name": "Vangslia skier services",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/955471772",
+      "approximate": true
+    },
+    "orcieres-merlette-1850": {
+      "coordinates": [
+        6.32329,
+        44.697379
+      ],
+      "name": "Espace Ecrins",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/69595616"
+    },
+    "ordino-arcalis": {
+      "coordinates": [
+        1.499933,
+        42.631667
+      ],
+      "name": "L’Hortell base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1529164359"
+    },
+    "orelle": {
+      "coordinates": [
+        6.546156,
+        45.207663
+      ],
+      "name": "Orelle gondola base at Francoz",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/931307487"
+    },
+    "osceola-tug-hill-xc-ski-center": {
+      "coordinates": [
+        -75.7129114,
+        43.4992845
+      ],
+      "name": "Osceola Tug Hill XC Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/818206330",
+      "approximate": true
+    },
+    "paganella-ski": {
+      "coordinates": [
+        11.0055995,
+        46.1635736
+      ],
+      "name": "Andalo–Doss Pelà gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/103118869"
+    },
+    "pajarito-mountain": {
+      "coordinates": [
+        -106.390701,
+        35.894815
+      ],
+      "name": "Pajarito Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/198474096"
+    },
+    "pal-arinsal": {
+      "coordinates": [
+        1.491613,
+        42.536138
+      ],
+      "name": "La Caubella",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/225147550"
+    },
+    "palcall-tsumagoi-resort": {
+      "coordinates": [
+        138.4639659,
+        36.5571682
+      ],
+      "name": "Palcall Tsumagoi Center House and gondola",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/375780716"
+    },
+    "palisades-tahoe": {
+      "coordinates": [
+        -120.236138,
+        39.196029
+      ],
+      "name": "Olympic House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/187059229"
+    },
+    "panorama-mountain-resort": {
+      "coordinates": [
+        -116.237629,
+        50.457003
+      ],
+      "name": "Great Hall at Ski Tip Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/475367166"
+    },
+    "paoli-peaks": {
+      "coordinates": [
+        -86.512275,
+        38.555521
+      ],
+      "name": "Paoli Peaks base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1120229255"
+    },
+    "park-city-mountain": {
+      "coordinates": [
+        -111.506784,
+        40.651269
+      ],
+      "name": "Legacy Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/227992747"
+    },
+    "pass-powderkeg": {
+      "coordinates": [
+        -114.450001,
+        49.602733
+      ],
+      "name": "PassPowderkeg Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1106186033"
+    },
+    "pats-peak": {
+      "coordinates": [
+        -71.796192,
+        43.162468
+      ],
+      "name": "Main Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1235601087"
+    },
+    "paul-bunyan-ski-hill": {
+      "coordinates": [
+        -88.5243026,
+        45.325613
+      ],
+      "name": "Paul Bunyan Ski Hill Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/696594552",
+      "approximate": true
+    },
+    "paul-smiths-college-visitor-interpretive-center": {
+      "coordinates": [
+        -74.2595426,
+        44.4484557
+      ],
+      "name": "Frank M. Hutchins Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/810139884"
+    },
+    "pebble-creek-ski-area": {
+      "coordinates": [
+        -112.159285,
+        42.7785425
+      ],
+      "name": "Pebble Creek Day Lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.9749213f-47c6-4625-b88f-1d5551b643f2#18/42.7785425/-112.159285",
+      "approximate": true
+    },
+    "peek-n-peak": {
+      "coordinates": [
+        -79.736778,
+        42.064735
+      ],
+      "name": "Main Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/820008125"
+    },
+    "pejo-3000": {
+      "coordinates": [
+        10.6624695,
+        46.3560387
+      ],
+      "name": "Peio Fonti–Tarlenta gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/240117049"
+    },
+    "perisher": {
+      "coordinates": [
+        148.41077,
+        -36.404187
+      ],
+      "name": "Perisher Centre",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/231158829"
+    },
+    "petzen": {
+      "coordinates": [
+        14.77396,
+        46.54045
+      ],
+      "name": "Petzen Bergbahnen public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/199258343"
+    },
+    "phoenix-mountain": {
+      "coordinates": [
+        -118.5865022,
+        49.1091264
+      ],
+      "name": "Phoenix Mountain day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/413702066"
+    },
+    "pico-mountain": {
+      "coordinates": [
+        -72.843212,
+        43.661649
+      ],
+      "name": "Pico Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/731952318"
+    },
+    "pila": {
+      "coordinates": [
+        7.3193611,
+        45.7319297
+      ],
+      "name": "Aosta–Pila gondola ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/564536117"
+    },
+    "pine-mountain": {
+      "coordinates": [
+        -88.0883876,
+        45.8392655
+      ],
+      "name": "Pine Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/285977700"
+    },
+    "pinzolo": {
+      "coordinates": [
+        10.7657124,
+        46.1635157
+      ],
+      "name": "Pinzolo–Prà Rodont gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/87526636"
+    },
+    "pippu-ski-resort": {
+      "coordinates": [
+        142.494885,
+        43.934069
+      ],
+      "name": "Center House \"Skip\"",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/975521790"
+    },
+    "pitztal-glacier": {
+      "coordinates": [
+        10.8716,
+        46.958267
+      ],
+      "name": "Pitztal Glacier Express valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/86099880",
+      "approximate": true
+    },
+    "pizol": {
+      "coordinates": [
+        9.4733662,
+        47.0171843
+      ],
+      "name": "Bad Ragaz Pizolbahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/138024494"
+    },
+    "plain-valley-ski-trails": {
+      "coordinates": [
+        -120.6579461,
+        47.7586317
+      ],
+      "name": "Plain Hardware",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/501778263"
+    },
+    "pomerelle-mountain-resort": {
+      "coordinates": [
+        -113.607905,
+        42.318001
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/1709248569"
+    },
+    "pontedilegno-tonale": {
+      "coordinates": [
+        10.510902,
+        46.2546369
+      ],
+      "name": "Ponte di Legno valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/570440669"
+    },
+    "portes-du-soleil": {
+      "coordinates": [
+        6.7019377,
+        46.1799048
+      ],
+      "name": "Morzine Pléney gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/736720053"
+    },
+    "powder-king-mountain-resort": {
+      "coordinates": [
+        -122.611332,
+        55.36423
+      ],
+      "name": "Powder King base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/98243946"
+    },
+    "powder-mountain": {
+      "coordinates": [
+        -111.780874,
+        41.378824
+      ],
+      "name": "Timberline Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/276091699"
+    },
+    "powder-ridge": {
+      "coordinates": [
+        -94.3053581,
+        45.3437643
+      ],
+      "name": "Powder Ridge Lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c761f6d2-523f-4e27-8246-e9b4f8275c50#18/45.3437643/-94.3053581",
+      "approximate": true
+    },
+    "powder-ridge-connecticut": {
+      "coordinates": [
+        -72.73646,
+        41.50168
+      ],
+      "name": "The Marketplace",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/475394942"
+    },
+    "powderhorn-mountain-resort": {
+      "coordinates": [
+        -108.149401,
+        39.069339
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/439766756"
+    },
+    "purgatory-resort": {
+      "coordinates": [
+        -107.81485,
+        37.630785
+      ],
+      "name": "Village Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/339463898"
+    },
+    "pyha-ski-resort": {
+      "coordinates": [
+        27.2496321,
+        67.0225288
+      ],
+      "name": "PyhäExpress public chairlift at the Front Slopes",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/274225541"
+    },
+    "quarry-road-trails": {
+      "coordinates": [
+        -69.658018,
+        44.5826609
+      ],
+      "name": "Welcome Center Yurt",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/12614283203"
+    },
+    "ragged-mountain-resort": {
+      "coordinates": [
+        -71.842532,
+        43.484841
+      ],
+      "name": "Meetinghouse Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1471991774"
+    },
+    "rangeley-lakes-trail-center": {
+      "coordinates": [
+        -70.56588,
+        44.956671
+      ],
+      "name": "Rangeley Lakes Trails Center yurt",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-70.5688365,44.9543466,-70.5628635,44.9585734&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "rauriser-hochalmbahnen": {
+      "coordinates": [
+        12.99117,
+        47.22386
+      ],
+      "name": "Rauris Hochalmbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/180186740"
+    },
+    "red-lodge-mountain": {
+      "coordinates": [
+        -109.336401,
+        45.190783
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/334247002",
+      "approximate": true
+    },
+    "red-mountain-resort": {
+      "coordinates": [
+        -117.819461,
+        49.102309
+      ],
+      "name": "RED Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/265717653"
+    },
+    "red-river-ski-summer-area": {
+      "coordinates": [
+        -105.412852,
+        36.706246
+      ],
+      "name": "Red River Ski Area Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/846884937"
+    },
+    "revelstoke": {
+      "coordinates": [
+        -118.164149,
+        50.958636
+      ],
+      "name": "Revelstoke Village guest services",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/172813799"
+    },
+    "rikert-nordic-center": {
+      "coordinates": [
+        -72.9913974,
+        43.9548441
+      ],
+      "name": "Rikert Outdoor Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/401630781"
+    },
+    "riksgransen": {
+      "coordinates": [
+        18.124983,
+        68.426456
+      ],
+      "name": "Hotell Riksgränsen and Sportreception",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/4093500789"
+    },
+    "rio-pusteria-bressanone": {
+      "coordinates": [
+        11.6829609,
+        46.698143
+      ],
+      "name": "Plose gondola at Sant’Andrea",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1282249851"
+    },
+    "roundtop-mountain-resort": {
+      "coordinates": [
+        -76.927471,
+        40.109424
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/153728866"
+    },
+    "ruka-ski-resort": {
+      "coordinates": [
+        29.1425827,
+        66.1671549
+      ],
+      "name": "Ruka Village Express public chairlift base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1295680875"
+    },
+    "rusutsu-resort": {
+      "coordinates": [
+        140.9008688,
+        42.7502124
+      ],
+      "name": "Highland Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/266220025",
+      "approximate": true
+    },
+    "saddleback": {
+      "coordinates": [
+        -70.527195,
+        44.946117
+      ],
+      "name": "Saddleback Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255093851"
+    },
+    "saint-martin-de-belleville": {
+      "coordinates": [
+        6.5045641,
+        45.3767064
+      ],
+      "name": "Saint-Martin 1 gondola at Les Grangeraies",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/181946999"
+    },
+    "samedan-survih": {
+      "coordinates": [
+        9.8651077,
+        46.5335794
+      ],
+      "name": "Restaurant Survih",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/209363994"
+    },
+    "san-martino-rolle-pass": {
+      "coordinates": [
+        11.7988176,
+        46.2549718
+      ],
+      "name": "Tognola gondola valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/435785313"
+    },
+    "sandia-peak-ski-area": {
+      "coordinates": [
+        -106.413463,
+        35.207044
+      ],
+      "name": "Double Eagle Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/151810729"
+    },
+    "saskadena-six-ski-area": {
+      "coordinates": [
+        -72.543881,
+        43.664843
+      ],
+      "name": "Saskadena Six Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/relation/15548912"
+    },
+    "sasquatch-mountain-resort": {
+      "coordinates": [
+        -121.936307,
+        49.380101
+      ],
+      "name": "Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/958334454"
+    },
+    "schmittenhoehe": {
+      "coordinates": [
+        12.772413,
+        47.326331
+      ],
+      "name": "Schmittenhöhebahn",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/137263333"
+    },
+    "schuss-mountain-at-shanty-creek": {
+      "coordinates": [
+        -85.1339009,
+        44.9401314
+      ],
+      "name": "Schuss Mountain, Ivan’s",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/934186602",
+      "approximate": true
+    },
+    "schweitzer-mountain-resort": {
+      "coordinates": [
+        -116.622733,
+        48.368013
+      ],
+      "name": "Lakeview Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/327164360"
+    },
+    "scotts-cobble-nordic-center": {
+      "coordinates": [
+        -73.945614,
+        44.2497025
+      ],
+      "name": "Scott’s Cobble Nordic Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/814777111",
+      "approximate": true
+    },
+    "searchmont-resort": {
+      "coordinates": [
+        -84.046249,
+        46.768923
+      ],
+      "name": "Searchmont Resort main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/266674805"
+    },
+    "see": {
+      "coordinates": [
+        10.46383,
+        47.0824
+      ],
+      "name": "Medrigjochbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/135321887"
+    },
+    "seven-springs-mountain-resort": {
+      "coordinates": [
+        -79.297593,
+        40.023137
+      ],
+      "name": "Ski Lodge and Skier Services",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/249639499"
+    },
+    "shames-mountain": {
+      "coordinates": [
+        -128.953775,
+        54.484703
+      ],
+      "name": "Shames Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/90758737",
+      "approximate": true
+    },
+    "shawnee-mountain-ski-area": {
+      "coordinates": [
+        -75.082261,
+        41.038826
+      ],
+      "name": "Hope Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/280049909"
+    },
+    "shiga-kogen-mountain-resort": {
+      "coordinates": [
+        138.492327,
+        36.719796
+      ],
+      "name": "Shiga Kogen Yama no Eki",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/311115366"
+    },
+    "shimokura": {
+      "coordinates": [
+        140.956915,
+        39.898991
+      ],
+      "name": "Shimokura Center Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/960915603",
+      "approximate": true
+    },
+    "showdown-montana": {
+      "coordinates": [
+        -110.700371,
+        46.8382123
+      ],
+      "name": "Showdown main lodge",
+      "kind": "lodge",
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7032797,46.8360968,-110.6973703,46.8401392/900x900.jpg?collection=naip&item=mt_m_4611011_nw_12_030_20250818&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
+    },
+    "sierra-at-tahoe-ski-resort": {
+      "coordinates": [
+        -120.080501,
+        38.800336
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/95851063"
+    },
+    "silver-mountain-resort": {
+      "coordinates": [
+        -116.1190652,
+        47.4990353
+      ],
+      "name": "Mountain House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/308622797"
+    },
+    "silverstar-mountain-resort": {
+      "coordinates": [
+        -119.0581001,
+        50.359733
+      ],
+      "name": "SilverStar Snowsports School and Guest Services",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/101892882",
+      "approximate": true
+    },
+    "silvretta-montafon": {
+      "coordinates": [
+        9.964623,
+        47.022241
+      ],
+      "name": "Silvretta Park, Valisera Bahn",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/201201659"
+    },
+    "sipapu-ski-summer-resort": {
+      "coordinates": [
+        -105.548201,
+        36.1541923
+      ],
+      "name": "Sipapu base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/755938388",
+      "approximate": true
+    },
+    "skaneateles-ski-club": {
+      "coordinates": [
+        -76.3319813,
+        42.9159013
+      ],
+      "name": "Skaneateles Ski Club lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1064586342",
+      "approximate": true
+    },
+    "skeetawk": {
+      "coordinates": [
+        -149.2337257,
+        61.7430119
+      ],
+      "name": "Skeetawk base yurt",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1023086865",
+      "approximate": true
+    },
+    "ski-apache": {
+      "coordinates": [
+        -105.788937,
+        33.397342
+      ],
+      "name": "Ski Apache main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/63080973",
+      "approximate": true
+    },
+    "ski-big-bear": {
+      "coordinates": [
+        -75.025195,
+        41.523221
+      ],
+      "name": "Ski Big Bear lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/198639311"
+    },
+    "ski-butternut": {
+      "coordinates": [
+        -73.319049,
+        42.183211
+      ],
+      "name": "Lower Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/213357883"
+    },
+    "ski-land": {
+      "coordinates": [
+        -147.4099562,
+        65.0460166
+      ],
+      "name": "Fairbanks Cancer Care Lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.31050e90-440a-4bb8-8c2e-ecd4ae72e4e6#18/65.0460166/-147.4099562",
+      "approximate": true
+    },
+    "ski-saint-bruno": {
+      "coordinates": [
+        -73.3346823,
+        45.5586366
+      ],
+      "name": "Chalet principal",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/910261273",
+      "approximate": true
+    },
+    "ski-santa-fe": {
+      "coordinates": [
+        -105.801299,
+        35.796365
+      ],
+      "name": "La Casa Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/91810954"
+    },
+    "ski-sawmill": {
+      "coordinates": [
+        -77.290578,
+        41.518699
+      ],
+      "name": "Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/392534458"
+    },
+    "ski-vallee-bleue": {
+      "coordinates": [
+        -74.218395,
+        46.026061
+      ],
+      "name": "Ski Vallée Bleue chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/443109653"
+    },
+    "skicircus-saalbach": {
+      "coordinates": [
+        12.635229,
+        47.39033
+      ],
+      "name": "Schattberg X-press valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/120912623"
+    },
+    "skigebiet-heiligenblut-grossglockner": {
+      "coordinates": [
+        12.851394,
+        47.047868
+      ],
+      "name": "Schareck Talstation",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/227492329"
+    },
+    "skiwelt": {
+      "coordinates": [
+        12.162135,
+        47.446663
+      ],
+      "name": "Salvenbahn I valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/221480890"
+    },
+    "skyway-monte-bianco": {
+      "coordinates": [
+        6.956237,
+        45.8158431
+      ],
+      "name": "Skyway starting point",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/325870330"
+    },
+    "sleepy-hollow": {
+      "coordinates": [
+        -73.0289804,
+        44.3521314
+      ],
+      "name": "Sleepy Hollow Inn and Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/261426204"
+    },
+    "smokey-mountain-ski-club": {
+      "coordinates": [
+        -66.9214044,
+        52.9785975
+      ],
+      "name": "Smokey Mountain chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/844180941",
+      "approximate": true
+    },
+    "smugglers-notch-resort": {
+      "coordinates": [
+        -72.786912,
+        44.588755
+      ],
+      "name": "The Village Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/979432329"
+    },
+    "snow-creek": {
+      "coordinates": [
+        -94.970787,
+        39.467344
+      ],
+      "name": "Snow Creek base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/828920437"
+    },
+    "snow-king-mountain": {
+      "coordinates": [
+        -110.756199,
+        43.47294
+      ],
+      "name": "Rafferty Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1294886316"
+    },
+    "snow-resort-the-cupid-of-romance": {
+      "coordinates": [
+        138.4027536,
+        36.8204621
+      ],
+      "name": "Kijimadaira central ticket and information desk",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/955288802",
+      "approximate": true
+    },
+    "snow-ridge": {
+      "coordinates": [
+        -75.4205736,
+        43.6398118
+      ],
+      "name": "Snow Ridge base lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/818209883",
+      "approximate": true
+    },
+    "snow-summit": {
+      "coordinates": [
+        -116.8889946,
+        34.2363038
+      ],
+      "name": "Snow Summit Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/251838471",
+      "approximate": true
+    },
+    "snow-valley-mountain-resort": {
+      "coordinates": [
+        -117.035573,
+        34.224857
+      ],
+      "name": "The Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/122553673",
+      "approximate": true
+    },
+    "snowbasin-resort": {
+      "coordinates": [
+        -111.856822,
+        41.216046
+      ],
+      "name": "Earl's Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/136016447"
+    },
+    "snowbird": {
+      "coordinates": [
+        -111.65716,
+        40.58101
+      ],
+      "name": "Snowbird Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/256023700"
+    },
+    "snowmass": {
+      "coordinates": [
+        -106.948736,
+        39.208294
+      ],
+      "name": "Snowmass Base Village ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/232825991"
+    },
+    "snowriver-mountain-resort-black-river-basin": {
+      "coordinates": [
+        -89.9979576,
+        46.5046216
+      ],
+      "name": "Black River Chalet",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04ca68d7-7994-4c03-9082-c024610d8b3d#18/46.5046216/-89.9979576",
+      "approximate": true
+    },
+    "snowriver-mountain-resort-jackson-creek-summit": {
+      "coordinates": [
+        -89.9710206,
+        46.5003232
+      ],
+      "name": "Sugar Maple Chalet public ski entrance",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1479964896"
+    },
+    "snowshoe-mountain": {
+      "coordinates": [
+        -79.99652,
+        38.413691
+      ],
+      "name": "Shavers Center",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-79.9996858,38.4092470,-79.9929142,38.4145530&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "snowstar": {
+      "coordinates": [
+        -90.7461825,
+        41.4252436
+      ],
+      "name": "The Lodge at Snowstar",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.d65c0a89-5277-4327-ab07-e6feca11df35#18/41.4252436/-90.7461825",
+      "approximate": true
+    },
+    "snowy-range-ski-area": {
+      "coordinates": [
+        -106.183464,
+        41.341206
+      ],
+      "name": "Snowy Range day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/258407857",
+      "approximate": true
+    },
+    "soelden": {
+      "coordinates": [
+        11.008638,
+        46.972466
+      ],
+      "name": "Giggijochbahn valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/663586591"
+    },
+    "soldier-mountain-ski-area": {
+      "coordinates": [
+        -114.829307,
+        43.485406
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/341688230",
+      "approximate": true
+    },
+    "solitude-mountain-resort": {
+      "coordinates": [
+        -111.597663,
+        40.623435
+      ],
+      "name": "Moonbeam Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/130469745"
+    },
+    "sovereign-lake-nordic-club": {
+      "coordinates": [
+        -119.105224,
+        50.362533
+      ],
+      "name": "Sovereign Lake Nordic Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/908289486"
+    },
+    "spieljoch": {
+      "coordinates": [
+        11.8431077,
+        47.3389412
+      ],
+      "name": "Spieljochbahn public valley station, Fügen",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/497674747"
+    },
+    "spirit-mountain": {
+      "coordinates": [
+        -92.2166252,
+        46.7178928
+      ],
+      "name": "Skyline Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/146915066"
+    },
+    "spring-mountain-adventures": {
+      "coordinates": [
+        -75.450147,
+        40.272562
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/392779944"
+    },
+    "st-anton-am-arlberg": {
+      "coordinates": [
+        10.2629731,
+        47.128138
+      ],
+      "name": "Galzigbahn public valley station, St. Anton",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/193437922"
+    },
+    "st-christoph-am-arlberg": {
+      "coordinates": [
+        10.2142547,
+        47.1277909
+      ],
+      "name": "St. Christophbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/368768421"
+    },
+    "st-johann-in-tirol": {
+      "coordinates": [
+        12.4269301,
+        47.5168406
+      ],
+      "name": "Harschbichlbahn public valley station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/93822497"
+    },
+    "station-touristique-stoneham": {
+      "coordinates": [
+        -71.383581,
+        47.027962
+      ],
+      "name": "Stoneham main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/611289798",
+      "approximate": true
+    },
+    "steamboat-ski-resort": {
+      "coordinates": [
+        -106.8047346,
+        40.4566852
+      ],
+      "name": "Steamboat Square ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/915032483"
+    },
+    "steamboat-ski-touring-center": {
+      "coordinates": [
+        -106.8040578,
+        40.4694263
+      ],
+      "name": "Steamboat Ski Touring Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/237250996",
+      "approximate": true
+    },
+    "steinplatte": {
+      "coordinates": [
+        12.5836364,
+        47.6234546
+      ],
+      "name": "Steinplattenbahn public valley station, Waidring",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/125849512"
+    },
+    "stevens-pass": {
+      "coordinates": [
+        -121.089792,
+        47.744565
+      ],
+      "name": "Granite Peaks Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/26982858"
+    },
+    "stoke-mountain": {
+      "coordinates": [
+        -122.25345,
+        47.447794
+      ],
+      "name": "Stoke Mountain",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/293324333"
+    },
+    "stoten-i-salen": {
+      "coordinates": [
+        12.888607,
+        61.266333
+      ],
+      "name": "Stöten Ski Hotel reception",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/13483596368"
+    },
+    "stowe": {
+      "coordinates": [
+        -72.784384,
+        44.529058
+      ],
+      "name": "Mansfield Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/46372052"
+    },
+    "stranda-ski-resort": {
+      "coordinates": [
+        6.83996,
+        62.290423
+      ],
+      "name": "Stova 1957",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/461126971"
+    },
+    "stratton-mountain-resort": {
+      "coordinates": [
+        -72.907994,
+        43.113439
+      ],
+      "name": "Main Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1085119532"
+    },
+    "stuben-am-arlberg": {
+      "coordinates": [
+        10.1599886,
+        47.1377399
+      ],
+      "name": "Albonabahn I public valley station, Stuben",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1385099879"
+    },
+    "sugar-bowl-resort": {
+      "coordinates": [
+        -120.3330704,
+        39.305593
+      ],
+      "name": "Main Lodge (Mt. Judah Lodge)",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/271959659"
+    },
+    "sugar-mountain-resort": {
+      "coordinates": [
+        -81.859124,
+        36.130127
+      ],
+      "name": "Sugar Mountain Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/529335355",
+      "approximate": true
+    },
+    "sugarbush-resort": {
+      "coordinates": [
+        -72.89571,
+        44.135878
+      ],
+      "name": "Gate House Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/44972489"
+    },
+    "sugarloaf": {
+      "coordinates": [
+        -70.307754,
+        45.05369
+      ],
+      "name": "Sugarloaf Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/372416479"
+    },
+    "sun-peaks-resort": {
+      "coordinates": [
+        -119.886071,
+        50.884298
+      ],
+      "name": "Village Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/85736406"
+    },
+    "sun-valley-bald-mountain": {
+      "coordinates": [
+        -114.367392,
+        43.67055
+      ],
+      "name": "River Run Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/13727963"
+    },
+    "sun-valley-dollar-mountain": {
+      "coordinates": [
+        -114.346041,
+        43.690477
+      ],
+      "name": "Carol’s Dollar Mountain Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/233440025"
+    },
+    "sunburst-ski-area": {
+      "coordinates": [
+        -88.2222393,
+        43.4949628
+      ],
+      "name": "Sunburst chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/734696811",
+      "approximate": true
+    },
+    "sundance-mountain-resort": {
+      "coordinates": [
+        -111.5780393,
+        40.3882113
+      ],
+      "name": "Mountain Camp Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1428915175",
+      "checkedOn": "2026-12-18"
+    },
+    "sunday-river": {
+      "coordinates": [
+        -70.85692,
+        44.473615
+      ],
+      "name": "South Ridge Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/375636594"
+    },
+    "sundown-mountain": {
+      "coordinates": [
+        -90.819882,
+        42.517585
+      ],
+      "name": "North Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/904573502"
+    },
+    "sunlight-mountain-resort": {
+      "coordinates": [
+        -107.33883,
+        39.39985
+      ],
+      "name": "Sunlight main lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/930759680"
+    },
+    "swain-resort": {
+      "coordinates": [
+        -77.854674,
+        42.476612
+      ],
+      "name": "Swain lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/821678979",
+      "approximate": true
+    },
+    "tahoe-donner-downhill-ski-resort": {
+      "coordinates": [
+        -120.259261,
+        39.35426
+      ],
+      "name": "Tahoe Donner Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/151377067"
+    },
+    "takasu-snow-park": {
+      "coordinates": [
+        136.877308,
+        35.998196
+      ],
+      "name": "Center House",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/365433724"
+    },
+    "tamarack-resort": {
+      "coordinates": [
+        -116.1215763,
+        44.6705284
+      ],
+      "name": "Tamarack Outfitters",
+      "kind": "skier-services",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.babcf17c-93a0-4e41-bcb3-c8050eedb410#18/44.6705284/-116.1215763",
+      "approximate": true
+    },
+    "taos-ski-valley": {
+      "coordinates": [
+        -105.449214,
+        36.595263
+      ],
+      "name": "Lake Fork Ticket Office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/977413732"
+    },
+    "tazawako": {
+      "coordinates": [
+        140.7598388,
+        39.7622576
+      ],
+      "name": "Ski Center Lera",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/457375706"
+    },
+    "telemark-nordic-center": {
+      "coordinates": [
+        -119.714911,
+        49.863053
+      ],
+      "name": "Telemark Day Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/388949005"
+    },
+    "telluride-ski-resort": {
+      "coordinates": [
+        -107.844935,
+        37.936627
+      ],
+      "name": "Heritage Plaza ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/231110871"
+    },
+    "tenney-mountain": {
+      "coordinates": [
+        -71.765255,
+        43.746808
+      ],
+      "name": "Tenney Mountain base lodge",
+      "kind": "lodge",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-71.7664557,43.7456539,-71.7631443,43.7480461&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
+      "approximate": true
+    },
+    "terry-peak": {
+      "coordinates": [
+        -103.840334,
+        44.334609
+      ],
+      "name": "Stewart Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/329911575"
+    },
+    "the-highlands-at-harbor-springs": {
+      "coordinates": [
+        -84.935364,
+        45.469211
+      ],
+      "name": "Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1312350421"
+    },
+    "the-loppet": {
+      "coordinates": [
+        -93.326325,
+        44.991774
+      ],
+      "name": "The Trailhead",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/888653226"
+    },
+    "the-remarkables": {
+      "coordinates": [
+        168.813921,
+        -45.053448
+      ],
+      "name": "The Remarkables Base",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/428859289"
+    },
+    "the-summit-at-snoqualmie": {
+      "coordinates": [
+        -121.416145,
+        47.424318
+      ],
+      "name": "Summit West Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/260881266"
+    },
+    "thredbo": {
+      "coordinates": [
+        148.311229,
+        -36.498832
+      ],
+      "name": "Friday Flat Ski Centre",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/230929370"
+    },
+    "thrill-hills": {
+      "coordinates": [
+        -97.93563,
+        46.531991
+      ],
+      "name": "Thrill Hills",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/497195308"
+    },
+    "thyon": {
+      "coordinates": [
+        7.3947436,
+        46.1776759
+      ],
+      "name": "Les Masses public chairlift entrance",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1032003763"
+    },
+    "timberline-lodge-ski-area": {
+      "coordinates": [
+        -121.710125,
+        45.330446
+      ],
+      "name": "Wy’East Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/303644873"
+    },
+    "titus-mountain": {
+      "coordinates": [
+        -74.235322,
+        44.763366
+      ],
+      "name": "Lower Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/810123534",
+      "approximate": true
+    },
+    "togakushi-ski-resort": {
+      "coordinates": [
+        138.094954,
+        36.754475
+      ],
+      "name": "Charmant Togakushi",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/672906014"
+    },
+    "togari-onsen-snow-resort": {
+      "coordinates": [
+        138.387319,
+        36.931464
+      ],
+      "name": "Earth Dragon Field day base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1573263203"
+    },
+    "trapp-family-lodge": {
+      "coordinates": [
+        -72.7454136,
+        44.4644203
+      ],
+      "name": "von Trapp Outdoor Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/627648404"
+    },
+    "treetops-resort": {
+      "coordinates": [
+        -84.5857144,
+        45.0369634
+      ],
+      "name": "Treetops ticket windows and rentals",
+      "kind": "skier-services",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.f836209b-0b8d-42c1-a3af-505046be8499#18/45.0369634/-84.5857144",
+      "approximate": true
+    },
+    "tremblant": {
+      "coordinates": [
+        -74.585312,
+        46.209839
+      ],
+      "name": "Chalet des Voyageurs",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1289480849"
+    },
+    "trollhaugen-ski-area": {
+      "coordinates": [
+        -92.618079,
+        45.351325
+      ],
+      "name": "Trollhaugen Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/769061050"
+    },
+    "tschiertschen-chur": {
+      "coordinates": [
+        9.607232,
+        46.815204
+      ],
+      "name": "Tschiertschen Waldstafel public chairlift station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/396481936"
+    },
+    "tsugaike-mountain-resort": {
+      "coordinates": [
+        137.871375,
+        36.747498
+      ],
+      "name": "Tsugaike Kogen General Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/330316937"
+    },
+    "turpin-meadow-ranch": {
+      "coordinates": [
+        -110.2708288,
+        43.8550823
+      ],
+      "name": "Turpin Meadow Ranch main lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.c0787121-f5b7-462a-bb08-b2a85244a27c#18/43.8550823/-110.2708288",
+      "approximate": true
+    },
+    "tussey-mountain": {
+      "coordinates": [
+        -77.753866,
+        40.769167
+      ],
+      "name": "The Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/48779264"
+    },
+    "tyrol-basin-ski-and-snowboard": {
+      "coordinates": [
+        -89.781646,
+        43.046026
+      ],
+      "name": "Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/416821320"
+    },
+    "vail-mountain": {
+      "coordinates": [
+        -106.374135,
+        39.639373
+      ],
+      "name": "Mountain Plaza at Gondola One",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/224523106"
+    },
+    "val-di-fassa-carezza": {
+      "coordinates": [
+        11.7747887,
+        46.4743643
+      ],
+      "name": "Canazei–Pecol gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/59275431"
+    },
+    "val-di-fiemme-obereggen": {
+      "coordinates": [
+        11.4715753,
+        46.2831699
+      ],
+      "name": "Alpe Cermis gondola at Fondovalle",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/58780468"
+    },
+    "val-direne": {
+      "coordinates": [
+        -67.572916,
+        48.471925
+      ],
+      "name": "Chalet principal",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1015950549",
+      "approximate": true
+    },
+    "val-gardena-alpe-di-siusi": {
+      "coordinates": [
+        11.5637402,
+        46.540206
+      ],
+      "name": "Siusi–Alpe di Siusi gondola",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/211747941"
+    },
+    "val-thorens": {
+      "coordinates": [
+        6.5849049,
+        45.2964702
+      ],
+      "name": "Val Thorens lift ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/6313960451"
+    },
+    "valle-nevado": {
+      "coordinates": [
+        -70.2523803,
+        -33.3558981
+      ],
+      "name": "Plaza La Góndola, Curva 17",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/354612262",
+      "approximate": true
+    },
+    "verbier": {
+      "coordinates": [
+        7.2336611,
+        46.0936209
+      ],
+      "name": "Médran gondola and ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/relation/15729814",
+      "approximate": true
+    },
+    "veterans-memorial-recreation-area": {
+      "coordinates": [
+        -71.6911072,
+        43.4448982
+      ],
+      "name": "Veterans Memorial ski lodge",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.1273d033-f532-4109-9083-065c1f7d1e28#18/43.4448982/-71.6911072",
+      "approximate": true
+    },
+    "veysonnaz": {
+      "coordinates": [
+        7.3428494,
+        46.1956476
+      ],
+      "name": "Veysonnaz gondola ticket office",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/242142432"
+    },
+    "washigatake-ski-resort": {
+      "coordinates": [
+        136.9196,
+        35.94322
+      ],
+      "name": "Washigatake Center House",
+      "kind": "lodge",
+      "source": "https://maps.gsi.go.jp/#18/35.94322/136.9196/",
+      "approximate": true
+    },
+    "waterville-valley-resort": {
+      "coordinates": [
+        -71.528008,
+        43.965323
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/255664435"
+    },
+    "welch-village": {
+      "coordinates": [
+        -92.730321,
+        44.560671
+      ],
+      "name": "Main Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/93358331"
+    },
+    "west-mountain-ski-resort": {
+      "coordinates": [
+        -73.725252,
+        43.285492
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/256453220"
+    },
+    "whaleback": {
+      "coordinates": [
+        -72.180235,
+        43.601666
+      ],
+      "name": "Whaleback Mountain Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/252785554"
+    },
+    "whistler-blackcomb": {
+      "coordinates": [
+        -122.95453,
+        50.112753
+      ],
+      "name": "Whistler Village gondola base",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/50677442"
+    },
+    "white-grass-ski-touring": {
+      "coordinates": [
+        -79.421749,
+        39.019034
+      ],
+      "name": "White Grass Ski Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/249946469"
+    },
+    "white-pass-ski-area": {
+      "coordinates": [
+        -121.391269,
+        46.637402
+      ],
+      "name": "White Pass Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/371839233"
+    },
+    "white-pine-resort": {
+      "coordinates": [
+        -109.757871,
+        42.977722
+      ],
+      "name": "White Pine Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/654073585",
+      "approximate": true
+    },
+    "white-pine-touring-nordic-center": {
+      "coordinates": [
+        -111.514387,
+        40.662343
+      ],
+      "name": "White Pine Touring Nordic Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/node/11090577509"
+    },
+    "whitecap-mountains-resort": {
+      "coordinates": [
+        -90.3969458,
+        46.4070432
+      ],
+      "name": "Whitecap Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1340662006",
+      "approximate": true
+    },
+    "whiteface": {
+      "coordinates": [
+        -73.861493,
+        44.353632
+      ],
+      "name": "Whiteface Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/248729499"
+    },
+    "whitefish-mountain-resort": {
+      "coordinates": [
+        -114.350285,
+        48.480626
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/251068461"
+    },
+    "whitehorse-nordic-centre": {
+      "coordinates": [
+        -135.101177,
+        60.730489
+      ],
+      "name": "Whitehorse Nordic Chalet at Mount McIntyre Recreation Centre",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/368108836"
+    },
+    "whitepia-takasu": {
+      "coordinates": [
+        136.9349691,
+        35.9558783
+      ],
+      "name": "White Pia Takasu Center House",
+      "kind": "lodge",
+      "source": "https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.04799d93-1a76-44c6-8b25-0d6a48692fc8#18/35.9558783/136.9349691",
+      "approximate": true
+    },
+    "whitetail-resort": {
+      "coordinates": [
+        -77.933057,
+        39.741695
+      ],
+      "name": "Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/94749828"
+    },
+    "whitewater-mountain-resort": {
+      "coordinates": [
+        -117.145426,
+        49.442941
+      ],
+      "name": "Whitewater main day lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/426438712"
+    },
+    "wild-mountain": {
+      "coordinates": [
+        -92.705248,
+        45.488785
+      ],
+      "name": "Wild Mountain Chalet",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/504491825"
+    },
+    "wildcat-mountain": {
+      "coordinates": [
+        -71.239358,
+        44.26407
+      ],
+      "name": "Main Base Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/252491032"
+    },
+    "willamette-pass": {
+      "coordinates": [
+        -122.036497,
+        43.600666
+      ],
+      "name": "Willamette Pass Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/816333999",
+      "approximate": true
+    },
+    "williams-lake-cross-country-ski-club": {
+      "coordinates": [
+        -122.131529,
+        52.241212
+      ],
+      "name": "Bull Mountain Day Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/910646540"
+    },
+    "wilmot-mountain": {
+      "coordinates": [
+        -88.18779,
+        42.498601
+      ],
+      "name": "Main Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/673220329",
+      "approximate": true
+    },
+    "winter-park-resort": {
+      "coordinates": [
+        -105.762912,
+        39.88653
+      ],
+      "name": "Balcony House",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/207435264"
+    },
+    "winter4kids": {
+      "coordinates": [
+        -74.4819518,
+        41.1869077
+      ],
+      "name": "Winter4Kids lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1200712920",
+      "approximate": true
+    },
+    "wintergreen-resort": {
+      "coordinates": [
+        -78.9422666,
+        37.9148707
+      ],
+      "name": "Skyline Pavilion",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/2623810442"
+    },
+    "winterplace-ski-resort": {
+      "coordinates": [
+        -81.122759,
+        37.600689
+      ],
+      "name": "Resort Center",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/1137378122"
+    },
+    "wisp-resort": {
+      "coordinates": [
+        -79.363028,
+        39.556701
+      ],
+      "name": "McHenry Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/160677442"
+    },
+    "wolf-creek-ski-area": {
+      "coordinates": [
+        -106.7935066,
+        37.4721788
+      ],
+      "name": "Wolf Creek Lodge",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1047025043",
+      "approximate": true
+    },
+    "woodstock-nordic-center": {
+      "coordinates": [
+        -72.5159965,
+        43.6156261
+      ],
+      "name": "Woodstock Nordic Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/1061084332"
+    },
+    "yunding-snow-park": {
+      "coordinates": [
+        115.42936,
+        40.94719
+      ],
+      "name": "Genting Grand Hotel",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/468688715"
+    },
+    "yuzawa-nakazato-snow-resort": {
+      "coordinates": [
+        138.849008,
+        36.909757
+      ],
+      "name": "Nakazato Ski Center",
+      "kind": "lodge",
+      "source": "https://www.openstreetmap.org/way/680041851"
+    },
+    "zao-onsen-ski-resort": {
+      "coordinates": [
+        140.395187,
+        38.161659
+      ],
+      "name": "Zao Ropeway Sanroku Station",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/310732765"
+    },
+    "zermatt-matterhorn": {
+      "coordinates": [
+        7.7426639,
+        46.0146424
+      ],
+      "name": "Matterhorn Express public valley station in Zermatt",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/217957559"
+    },
+    "zillertal-arena": {
+      "coordinates": [
+        11.8993268,
+        47.2372378
+      ],
+      "name": "Zeller Bergbahnen, Rosenalmbahn",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/460755463"
+    },
+    "zuers-am-arlberg": {
+      "coordinates": [
+        10.1645554,
+        47.1681046
+      ],
+      "name": "Trittkopfbahn I public valley station, Zürs",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/way/847065318"
+    },
+    "zuoz-pizzet": {
+      "coordinates": [
+        9.9556099,
+        46.5979843
+      ],
+      "name": "Willy Sport Rent Station, Chastlatsch",
+      "kind": "skier-services",
+      "source": "https://www.openstreetmap.org/node/13509521061"
+    }
+  }
+}

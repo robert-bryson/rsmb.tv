@@ -1,0 +1,658 @@
+{
+  "homewood-mountain-resort-221": {
+    "area": "homewood-mountain-resort",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "name": "USGS Placer County · 2012-06-21",
+    "radius": 49,
+    "window": 23,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "550-221-10-897-549-516.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/10-897-549-516.laz",
+        "sha256": "1b2ddc43776c3c19bca4320f8ee9269cc6ad15a2dabfa0585bd97ebf3d540da1"
+      },
+      {
+        "name": "550-221-10-897-550-516.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/10-897-550-516.laz",
+        "sha256": "18ab602743149c26a0ccac0d3234f14f230b120e89cd1f21004b3afb262e3f22"
+      },
+      {
+        "name": "550-221-10-898-549-516.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/10-898-549-516.laz",
+        "sha256": "a0fe1bd1728ad2c008eea576026d8942eb10aec26e2af67329e91b61c07c446b"
+      },
+      {
+        "name": "550-221-10-898-550-516.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/10-898-550-516.laz",
+        "sha256": "3727596371069ca3c9935dcacbe3467fc40a4dfaaff36c020c73bf5927e89950"
+      },
+      {
+        "name": "550-221-8-224-137-128.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/8-224-137-128.laz",
+        "sha256": "080717befb9b0197c692b34cb088528c99f02df64a553b0264e1c73bd6ef2572"
+      },
+      {
+        "name": "550-221-8-224-137-129.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/8-224-137-129.laz",
+        "sha256": "67a97da736e8af74bbcf3f8f728e160d9979d932b91989a74b12fda2186981da"
+      },
+      {
+        "name": "550-221-9-448-274-258.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/9-448-274-258.laz",
+        "sha256": "df63880ffaeb409168c3c25307fc8aace241506b1593a48425307290a817e4b3"
+      },
+      {
+        "name": "550-221-9-448-275-258.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/9-448-275-258.laz",
+        "sha256": "e900305c06938e21b9b2fbb08f357fd49d5ce3af847838773e5777431624d794"
+      },
+      {
+        "name": "550-221-9-449-274-258.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/9-449-274-258.laz",
+        "sha256": "1d19570cad9762e21002706b58ff6cf286633253ccd4e9cdd595a1da5a50aa93"
+      },
+      {
+        "name": "550-221-9-449-275-258.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_PlacerCo_2012/ept-data/9-449-275-258.laz",
+        "sha256": "06a349c0c66809700ea7e811570cc264ff8004319065d6e0d68e5f66be8f5dbe"
+      }
+    ],
+    "sha256": "fe45a5111eaeceab2605255fa26a95f7509c842ac99663178eb0638b10e20b25",
+    "captured": "2012-06-21",
+    "project": "USGS Placer County 2012"
+  },
+  "homewood-mountain-resort-263": {
+    "area": "homewood-mountain-resort",
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "name": "USGS Sierra Nevada · 2022-08-03",
+    "radius": 49,
+    "window": 23,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "550-263-10-610-756-508.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/10-610-756-508.laz",
+        "sha256": "361b7aaad3889aeecf094325766b0829e2f3e2b12592cd0ae6c79236a6e30d99"
+      },
+      {
+        "name": "550-263-10-611-756-508.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/10-611-756-508.laz",
+        "sha256": "276185fa3589b67a5a7d0715376e99500cecc536f61870c48aca3221d5447c15"
+      },
+      {
+        "name": "550-263-11-1221-1512-1017.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1221-1512-1017.laz",
+        "sha256": "22bb7c67f1c057a35b0d62b89c595318324bf68c28b52a0992291e6ebf06b79f"
+      },
+      {
+        "name": "550-263-11-1221-1513-1017.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1221-1513-1017.laz",
+        "sha256": "e7891d713f232bfff0f485e7fa092a88dee37ee982dbc2417b55302b79396eb3"
+      },
+      {
+        "name": "550-263-11-1222-1512-1017.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1222-1512-1017.laz",
+        "sha256": "44f41fa00d2db07acea5a2ba232e9338c8dd4aa448c1e12326624f17a58f8d1a"
+      },
+      {
+        "name": "550-263-11-1222-1513-1017.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1222-1513-1017.laz",
+        "sha256": "62d2b6ba31b2b594d91434ae76f6ca8da2f0096452a7c48a7804fdf097c6b211"
+      },
+      {
+        "name": "550-263-12-2443-3024-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2443-3024-2034.laz",
+        "sha256": "f56b0af17c593e7b2cb561becdc575b58de9b71e0e47addaf14ce233144fdb11"
+      },
+      {
+        "name": "550-263-12-2443-3025-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2443-3025-2034.laz",
+        "sha256": "8ae3c477e4e27b9959e7e9a733ec9caa28ebfce63020fbb03d1cd41dacec5c59"
+      },
+      {
+        "name": "550-263-12-2443-3026-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2443-3026-2034.laz",
+        "sha256": "3298906399c6e68614d1a9b0ec6a378aedce4ef81f4c48c6f1b59bc21ead9ff1"
+      },
+      {
+        "name": "550-263-12-2444-3025-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2444-3025-2034.laz",
+        "sha256": "76a61f71266787684d395335a4bf1dace18436ecb40d3ca196b2c884833951cc"
+      },
+      {
+        "name": "550-263-12-2444-3026-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2444-3026-2034.laz",
+        "sha256": "e1414e5ad026a2701bc40b9a9a445255ab9b56fb4f43cf485e6acd90a016528e"
+      },
+      {
+        "name": "550-263-12-2445-3024-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2445-3024-2034.laz",
+        "sha256": "ef6cbe618ce2f640acd9ccfef84cc6f505201fbc056b5bbe5c37c9b12b875c2b"
+      },
+      {
+        "name": "550-263-12-2445-3025-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2445-3025-2034.laz",
+        "sha256": "3cfddf281f584dadc4aa2ffdd03b667ac6c350aeeebb25624bf5a6945f7a4f39"
+      },
+      {
+        "name": "550-263-12-2445-3026-2034.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2445-3026-2034.laz",
+        "sha256": "1402511ece1eef04e379b89b19d17294383ca9621c57e125245c9646933af76a"
+      },
+      {
+        "name": "550-263-8-152-189-127.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/8-152-189-127.laz",
+        "sha256": "fd41231aa4479fdb81317f56f695babc78d16cb2a14c4641bf7d6b7719ee31f3"
+      },
+      {
+        "name": "550-263-9-305-378-254.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/9-305-378-254.laz",
+        "sha256": "54dcb4ab06c2f75808bb692471711febb16dc61f77835c8d775f2b2e34ddeb21"
+      }
+    ],
+    "sha256": "35ad63e45c9240b910131bd36b97bfae89612678a95b7339d4aec08bad2a9b30",
+    "captured": "2022-08-03",
+    "project": "USGS Sierra Nevada 2022"
+  },
+  "lutsen-mountains-741": {
+    "area": "lutsen-mountains",
+    "origin": [
+      -90.7144274,
+      47.6621298
+    ],
+    "name": "USGS Rainy Lake · 2021-04-29",
+    "radius": 73,
+    "window": 54,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "619-741-10-641-378-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-641-378-510.laz",
+        "sha256": "892f43cfbc64ebdbd1043ff5b924e6bea81cb7fa7852c22eb670513e75c222a0"
+      },
+      {
+        "name": "619-741-10-641-379-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-641-379-510.laz",
+        "sha256": "7968d37e397d0199efd6ba0a8080da707392044a8028251ae5fb3fa595b8f304"
+      },
+      {
+        "name": "619-741-10-642-378-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-642-378-510.laz",
+        "sha256": "5d5050540d830c236bd3575669651713926aa8b90836e26cebe4964988f5b8fc"
+      },
+      {
+        "name": "619-741-10-642-378-511.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-642-378-511.laz",
+        "sha256": "1591e3cba559f128efa2268c3aa5bbba3a7c43048af45908a7570387c4202c8e"
+      },
+      {
+        "name": "619-741-10-642-379-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-642-379-510.laz",
+        "sha256": "24075477c7a984d0a4f6c431acec5a2f6ffc7df73ff3b0d05afc01b2efbaf9c3"
+      },
+      {
+        "name": "619-741-10-642-379-511.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/10-642-379-511.laz",
+        "sha256": "0ea8d21ad7deb6e8f256b370fdb213f20ecc83b3ed6527173f17f0903b8a2542"
+      },
+      {
+        "name": "619-741-11-1283-756-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1283-756-1021.laz",
+        "sha256": "94d28777605024dbc33fab01e11d33b884e4ead0c04d374d7b21ae685ea25a2d"
+      },
+      {
+        "name": "619-741-11-1283-757-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1283-757-1021.laz",
+        "sha256": "dce5280a2bca653fa1d7f291517887623dc0299b75c2edfbcb4a1f79e5d394c5"
+      },
+      {
+        "name": "619-741-11-1283-758-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1283-758-1021.laz",
+        "sha256": "09eb93df188e33e5be0145c2dace305eafa2adac6a55e19b512564043e2aee5c"
+      },
+      {
+        "name": "619-741-11-1284-756-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1284-756-1021.laz",
+        "sha256": "695a963c331013946caade9d8b810fa0d720d5cdb32504603696332e3283b36a"
+      },
+      {
+        "name": "619-741-11-1284-757-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1284-757-1021.laz",
+        "sha256": "42376516f4211a852c07c49318b515baabd9b5a928ecd40a6b7ad80e90553221"
+      },
+      {
+        "name": "619-741-11-1284-758-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1284-758-1021.laz",
+        "sha256": "b04261670ebc56863bde8bb75a896ba6726ac5e9eb01e629bd638cd52a77b883"
+      },
+      {
+        "name": "619-741-11-1285-756-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1285-756-1021.laz",
+        "sha256": "eff9d323a3d7538c00497357fff15454603208f0ff40cbe06652d3c0e4b831d9"
+      },
+      {
+        "name": "619-741-11-1285-757-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1285-757-1021.laz",
+        "sha256": "b7403a8f39cecf0df873b7b084b62e48b8b2bdd79baf6ce3ed196d0ba3127db8"
+      },
+      {
+        "name": "619-741-11-1285-757-1022.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1285-757-1022.laz",
+        "sha256": "d8d848455af1c83aa07189212eab77d4b6dc225c1863ab6b94555cd2ede98646"
+      },
+      {
+        "name": "619-741-11-1285-758-1021.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1285-758-1021.laz",
+        "sha256": "b94cc06a74b7c6c153efa7b806f95366c29a8bdd0752bdc2d9d9934028077c9e"
+      },
+      {
+        "name": "619-741-11-1285-758-1022.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/11-1285-758-1022.laz",
+        "sha256": "380d363094ed73c17f0faa7057133505cea66405f3d77a6ad7ee229b7467e40a"
+      },
+      {
+        "name": "619-741-12-2567-1513-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2567-1513-2043.laz",
+        "sha256": "5a518e5dd1a3321e08bed1760a9649dcfc4a618e57593817a6a11032addab129"
+      },
+      {
+        "name": "619-741-12-2567-1514-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2567-1514-2043.laz",
+        "sha256": "b9a0e30ca29eab9ff3e06e5eaffc391de67243273e5112159f4a712c3d7f658f"
+      },
+      {
+        "name": "619-741-12-2567-1515-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2567-1515-2043.laz",
+        "sha256": "bbff6015211f109c408b7395ede1259a7e5f1c437d08e6f479a9e7d5c6fd0f9f"
+      },
+      {
+        "name": "619-741-12-2567-1516-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2567-1516-2043.laz",
+        "sha256": "733a5f474ea33686523e3e9891cdd85010dc2454937c0fbeaaef6d38056306c9"
+      },
+      {
+        "name": "619-741-12-2568-1513-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2568-1513-2043.laz",
+        "sha256": "b60fdbc5b7bdd536bbcc4cd15e674ec44f0a2825929de6e4cb429246ad0f51ed"
+      },
+      {
+        "name": "619-741-12-2568-1514-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2568-1514-2043.laz",
+        "sha256": "2951e2003ce8a413a81ec5c0891c539f1595b0cdc87c44f21081810dde1be0d9"
+      },
+      {
+        "name": "619-741-12-2568-1515-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2568-1515-2043.laz",
+        "sha256": "8a760c8d7b86066c010860551acc441c150263fa12947c80d9424bc23786afa3"
+      },
+      {
+        "name": "619-741-12-2568-1516-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2568-1516-2043.laz",
+        "sha256": "62271262980c410c1a0bc0edd32d63df2ba1bea63bfca0be93091926f5bb2ffa"
+      },
+      {
+        "name": "619-741-12-2569-1513-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2569-1513-2043.laz",
+        "sha256": "9ba29f8f92510823d895a59323fa8fa60ed0caf2ed9a2d230c3372c2831ac231"
+      },
+      {
+        "name": "619-741-12-2569-1514-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2569-1514-2043.laz",
+        "sha256": "1d0b2066fe1e7b67e045c8a5f4017cc431118cfe874c38fadce72b84d8569951"
+      },
+      {
+        "name": "619-741-12-2569-1515-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2569-1515-2043.laz",
+        "sha256": "fe41c20b58cc56fe61ea454a71864bf6bb60dbe386c51dc70a899f53155beb21"
+      },
+      {
+        "name": "619-741-12-2569-1516-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2569-1516-2043.laz",
+        "sha256": "01480407bfe1e240b87816bc69532fd6f3cec2108fc727e3f7cff716a2fb6ab7"
+      },
+      {
+        "name": "619-741-12-2570-1513-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2570-1513-2043.laz",
+        "sha256": "ef19032538f7d7c6089ede27643a35bdb8131815514523bd6d0bd64feb1e3575"
+      },
+      {
+        "name": "619-741-12-2570-1514-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2570-1514-2043.laz",
+        "sha256": "531667876461104fa6bb8ada81d95dc5dadf2d0ca949a1749be7f24e765bf94d"
+      },
+      {
+        "name": "619-741-12-2570-1515-2043.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/12-2570-1515-2043.laz",
+        "sha256": "3291ea1f34f92ead04702dfdd24d1815be786fe42c3a8fcc360d191debfd5ea7"
+      },
+      {
+        "name": "619-741-9-320-189-255.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/9-320-189-255.laz",
+        "sha256": "765fac4da0afd9d2b7d5a07f250563c84a654c859968c3f538ab8e95fc20bf84"
+      },
+      {
+        "name": "619-741-9-321-189-255.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_RainyLake_1_2020/ept-data/9-321-189-255.laz",
+        "sha256": "e90a7dd8619d067e060a8e5be9f0f74a570fb928004fd1d0b1612f9cff779ecc"
+      }
+    ],
+    "sha256": "8fc6aa4c896930c03db98a353d566cb6d43864b99bf76797781a31d56388f8ee",
+    "captured": "2021-04-29",
+    "project": "USGS Rainy Lake 2020"
+  },
+  "boyne-mountain-1663": {
+    "area": "boyne-mountain",
+    "origin": [
+      -84.9367529,
+      45.1612076
+    ],
+    "name": "USGS Charlevoix · 2018-05-08",
+    "radius": 26,
+    "window": 9,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "848-1663-7-87-41-63.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_Charlevoix_2018_LAS_2019/ept-data/7-87-41-63.laz",
+        "sha256": "8e1648904a53921f1a8c7a4908ba254abfc0b68db6d36e9ae4afd35668b3ca2b"
+      },
+      {
+        "name": "848-1663-8-175-82-127.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_Charlevoix_2018_LAS_2019/ept-data/8-175-82-127.laz",
+        "sha256": "7133de320f777760b2dd845b3c94467263eb44bc5461b4071f579ad28854dbc3"
+      },
+      {
+        "name": "848-1663-9-350-165-254.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_Charlevoix_2018_LAS_2019/ept-data/9-350-165-254.laz",
+        "sha256": "5ff59381838e8ef4590e60055839a0be9e1ad635c8b23265e858a181b16a6fa3"
+      }
+    ],
+    "box": [
+      -3,
+      -6,
+      6.1,
+      3.5
+    ],
+    "height": [
+      1.75,
+      5.4
+    ],
+    "angle": -47,
+    "sha256": "6915c1202d822e295e92c8ec69d2293349a125e7a1f8727c707c918b09c57cdc",
+    "profile": true,
+    "captured": "2018-05-08",
+    "project": "USGS Charlevoix 2018"
+  },
+  "hafjell-no": {
+    "area": "hafjell",
+    "origin": [
+      10.4901718,
+      61.2438972
+    ],
+    "name": "Kartverket NHM 1 m",
+    "radius": 90,
+    "window": 28,
+    "epsg": 25832,
+    "files": [
+      {
+        "name": "no-DOM.tif",
+        "url": "https://hoydedata.no/arcgis/rest/services/NHM_DOM_25832/ImageServer/exportImage?bbox=579883.6412481688%2C6790776.03301466%2C580063.6412481688%2C6790956.03301466&bboxSR=25832&imageSR=25832&format=tiff&pixelType=F32&size=180%2C180&interpolation=RSP_NearestNeighbor&compression=None&f=image",
+        "sha256": "d3b77aed53bdd4c4e81aa8e25bcd1d345834b7b848d61198fb8e2548d5700e9c"
+      },
+      {
+        "name": "no-DTM.tif",
+        "url": "https://hoydedata.no/arcgis/rest/services/NHM_DTM_25832/ImageServer/exportImage?bbox=579883.6412481688%2C6790776.03301466%2C580063.6412481688%2C6790956.03301466&bboxSR=25832&imageSR=25832&format=tiff&pixelType=F32&size=180%2C180&interpolation=RSP_NearestNeighbor&compression=None&f=image",
+        "sha256": "2e6374bf445bd207d70c9761cd13633ba7402e0119055ba9d2eda7d9b316dc07"
+      }
+    ],
+    "box": [
+      -14,
+      -16,
+      12,
+      15
+    ],
+    "height": [
+      4,
+      20
+    ],
+    "angle": 21,
+    "sha256": "22571cbcb4d101b509354dd37a777abd7c56051162c245910a3b2750f90a23d6"
+  },
+  "bear-valley-adventure-company-263": {
+    "area": "bear-valley-adventure-company",
+    "origin": [
+      -120.0379764,
+      38.4444254
+    ],
+    "name": "USGS Sierra Nevada · 2021-11-18",
+    "radius": 26,
+    "window": 8,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "1205-263-10-681-286-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/10-681-286-510.laz",
+        "sha256": "282600a0a11583e8e069021f85aab100b0e2dc42b0445c868b449387e69604ee"
+      },
+      {
+        "name": "1205-263-10-681-287-510.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/10-681-287-510.laz",
+        "sha256": "46fa89ba91602240375be39835dc220e0138984dbdcce794e49ce12b031b6000"
+      },
+      {
+        "name": "1205-263-11-1363-573-1020.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1363-573-1020.laz",
+        "sha256": "5ba0a25943b27cc2b842a0f4b6b849c80475c3cd9694eb1c39d4d10a238c4037"
+      },
+      {
+        "name": "1205-263-11-1363-574-1020.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/11-1363-574-1020.laz",
+        "sha256": "b139adbe8d3f0340c24bb2decc206ca6d704fe51927c312a4469a55e08eb149b"
+      },
+      {
+        "name": "1205-263-12-2726-1147-2040.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2726-1147-2040.laz",
+        "sha256": "3fe1569e69ce67c8a740e0d8d5a902d736dc8f0215c470932cdfce2e63f62ee1"
+      },
+      {
+        "name": "1205-263-12-2726-1148-2040.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2726-1148-2040.laz",
+        "sha256": "48e756cac44e6731976403e254471195a5bd984293bc455c4b2c24bbd0cf1f5c"
+      },
+      {
+        "name": "1205-263-12-2727-1147-2040.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/12-2727-1147-2040.laz",
+        "sha256": "6533cf444d37425e5025a084b4a3e43fbf4636cf3c166f58a6eddf6d6d9bc9fe"
+      },
+      {
+        "name": "1205-263-8-170-71-127.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/8-170-71-127.laz",
+        "sha256": "68d7fe65e476231cd2974fb8745cee39921141b7955109db94f1e1a8aad57c22"
+      },
+      {
+        "name": "1205-263-9-340-143-254.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/9-340-143-254.laz",
+        "sha256": "2a9cdef02b7f126a42acc0836e4042dfe5fa9912220831f1a25c6ed4a68f9cc5"
+      },
+      {
+        "name": "1205-263-9-340-143-255.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_5_2022/ept-data/9-340-143-255.laz",
+        "sha256": "dd4f7cce8a218a20530fe10770bad419825e69b01446d22831654eec3aaead18"
+      }
+    ],
+    "box": [
+      -1,
+      -5,
+      5,
+      1
+    ],
+    "height": [
+      1.6,
+      4
+    ],
+    "angle": 43,
+    "sha256": "a553487a836e9a6ffa50e3e37c99275e9fcf2c0c25604fd3bce88fac224b051a",
+    "profile": true,
+    "captured": "2021-11-18",
+    "project": "USGS Sierra Nevada 2022"
+  },
+  "bear-valley-adventure-company-1339": {
+    "area": "bear-valley-adventure-company",
+    "origin": [
+      -120.0379764,
+      38.4444254
+    ],
+    "name": "USGS Alpine · 2017-08-24",
+    "radius": 26,
+    "window": 8,
+    "epsg": 3857,
+    "files": [
+      {
+        "name": "1205-1339-4-6-4-7.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept-data/4-6-4-7.laz",
+        "sha256": "339d25b2000e80391502fd051cd043a18767f152c6b42db38a43e4bd38b3c3b3"
+      },
+      {
+        "name": "1205-1339-5-12-9-14.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept-data/5-12-9-14.laz",
+        "sha256": "40f4493a95e9cccf2b43f00038d960e7f2766fec08a1a4c3496f6b0c1d5b284c"
+      },
+      {
+        "name": "1205-1339-5-12-9-15.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept-data/5-12-9-15.laz",
+        "sha256": "c5a82853801989de127a6c07e5b47bd09d6ae44e0144f1588ae34971ce0f43a1"
+      },
+      {
+        "name": "1205-1339-6-24-18-29.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept-data/6-24-18-29.laz",
+        "sha256": "51f6d468aeb1078cc621fa693861ee7a61868d27e0e6bd810ed4e2fe7e274ebd"
+      },
+      {
+        "name": "1205-1339-6-24-18-30.laz",
+        "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_FEMA_R9_Alpine_2017_LAS_2018/ept-data/6-24-18-30.laz",
+        "sha256": "d786750a74a1a3b4068ba42296f73915b23e3beb2a72520f1255fcdb3be245c1"
+      }
+    ],
+    "box": [
+      -1,
+      -5,
+      5,
+      1
+    ],
+    "height": [
+      1.6,
+      4
+    ],
+    "angle": 43,
+    "sha256": "066e9cc09dd20617bc9eee6ba37b8dc48a7b515f4a8a759fd25313d37fa58e1c",
+    "captured": "2017-08-24",
+    "project": "USGS Alpine 2017"
+  },
+  "black-jack-cross-country-ski-club-bc": {
+    "area": "black-jack-cross-country-ski-club",
+    "origin": [
+      -117.843547,
+      49.1470901
+    ],
+    "name": "LidarBC Kootenay-Columbia · 2018-07-16",
+    "radius": 59,
+    "window": 22,
+    "epsg": 2955,
+    "files": [
+      {
+        "name": "1216-bc.laz",
+        "url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f011_2_4_3_xyes_12_utm11_2018.laz",
+        "sha256": "f06f04d19765b9ccd9a802c77ff969dd70eb7354e375c4b5bc8b1a8df6f707dc"
+      }
+    ],
+    "box": [
+      -16.1,
+      4.45,
+      -9.1,
+      11.55
+    ],
+    "height": [
+      4.2,
+      7.3
+    ],
+    "angle": 40,
+    "sha256": "d5e6a7cbc46cb09237a347677ec2e40130d05935784d69eeb171303b57d4bb9c",
+    "profile": true,
+    "captured": "2018-07-16",
+    "project": "LidarBC Kootenay-Columbia 2018"
+  },
+  "nelson-nordic-ski-club-bc-1399": {
+    "area": "nelson-nordic-ski-club",
+    "origin": [
+      -117.222192,
+      49.3880241
+    ],
+    "name": "LidarBC Kootenay-Columbia · 2018-07-13",
+    "radius": 59,
+    "window": 22,
+    "epsg": 2955,
+    "files": [
+      {
+        "name": "1399-bc.laz",
+        "url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f034_4_4_4_xyes_12_utm11_2018.laz",
+        "sha256": "8179283e01d6193b438a74a4416b2665f3d37f277b06ffe1ac8ee820b61427cf"
+      }
+    ],
+    "box": [
+      -9.8,
+      -10.6,
+      -2.6,
+      -3.7
+    ],
+    "height": [
+      1.05,
+      6.5
+    ],
+    "angle": -24,
+    "sha256": "b4edc197e33a42afea991436a5ce009ac250889b059f92c96687607d88bd9466",
+    "profile": true,
+    "captured": "2018-07-13",
+    "project": "LidarBC Kootenay-Columbia 2018"
+  },
+  "nelson-nordic-ski-club-bc-1400": {
+    "area": "nelson-nordic-ski-club",
+    "origin": [
+      -117.170703,
+      49.3854118
+    ],
+    "name": "LidarBC Kootenay-Columbia · 2018-07-13",
+    "radius": 59,
+    "window": 23,
+    "epsg": 2955,
+    "files": [
+      {
+        "name": "1400-bc.laz",
+        "url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/pointcloud/bc_082f035_3_3_2_xyes_12_utm11_2018.laz",
+        "sha256": "18e8c97b407a3981acb07dc37197a8fc879512ef3548af5e8d737c56e2ae3a6f"
+      }
+    ],
+    "sha256": "e5265dce97e06ef7c84244f6b8572af868d161b14c15952b1302ba2025c4147e",
+    "returns": "all",
+    "box": [
+      0.5,
+      -15.5,
+      7.8,
+      -7.15
+    ],
+    "height": [
+      1.05,
+      5.5
+    ],
+    "angle": 48,
+    "profile": true,
+    "captured": "2018-07-13",
+    "project": "LidarBC Kootenay-Columbia 2018"
+  }
+}

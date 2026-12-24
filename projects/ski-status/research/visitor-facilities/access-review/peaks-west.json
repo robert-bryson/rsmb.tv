@@ -1,0 +1,116 @@
+{
+  "area": "sun-peaks-resort",
+  "drawing": "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf",
+  "sitePage": 182,
+  "bayPage": 34,
+  "axes": "PDF points from top left of the displayed site plan. Corners start at the left end of the front facade, facing the storefronts, and go counterclockwise.",
+  "parcel": "EPS6325",
+  "service": "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Sun_Peaks_Mountain_Resort_Parcels/FeatureServer/0/query?f=json&geometry=-119.9086903%2C50.8778416%2C-119.9066971%2C50.8790992&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=%2A&outSR=4326",
+  "parcelSha256": "fb4869c213f85ca8dd2a35ba7dd90d78b9382c047ef4d7a756d1ba4997f00f13",
+  "controls": [
+    [
+      343.2,
+      1476.42,
+      [
+        -119.909950799291,
+        50.8776602372385
+      ]
+    ],
+    [
+      623.34,
+      166.98,
+      [
+        -119.909611800201,
+        50.8786567726372
+      ]
+    ],
+    [
+      2263.86,
+      166.98,
+      [
+        -119.907637524951,
+        50.878655719622
+      ]
+    ],
+    [
+      738.78,
+      1515.84,
+      [
+        -119.909474754948,
+        50.8776299104996
+      ]
+    ]
+  ],
+  "checks": [
+    [
+      575.04,
+      1193.22,
+      [
+        -119.90967141767,
+        50.8778756609257
+      ]
+    ],
+    [
+      2320.14,
+      621.54,
+      [
+        -119.907570376591,
+        50.8783095150414
+      ]
+    ]
+  ],
+  "bays": {
+    "12": {
+      "feature": "node/12963720634",
+      "block": "3",
+      "corners": [
+        [
+          1935.18,
+          515.88
+        ],
+        [
+          2212.2,
+          515.88
+        ],
+        [
+          2212.2,
+          321.6
+        ],
+        [
+          1935.18,
+          321.6
+        ]
+      ],
+      "fraction": [
+        0.7,
+        1
+      ]
+    },
+    "8": {
+      "feature": "node/12963720631",
+      "block": "2",
+      "corners": [
+        [
+          1655.16,
+          717.78
+        ],
+        [
+          1860.96,
+          532.44
+        ],
+        [
+          1731,
+          388.14
+        ],
+        [
+          1525.08,
+          573.36
+        ]
+      ],
+      "fraction": [
+        0.7,
+        1
+      ]
+    }
+  }
+}

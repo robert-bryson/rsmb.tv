@@ -1,0 +1,94 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "sugarbush-resort-2-p1": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=1",
+    "sugarbush-resort-0-p1": "https://links.imagerelay.com/cdn/1980/ql/7d66b14e89414d4cb778d19f33660efc/2025-26-Sugarbush_Trail_Map.pdf",
+    "sugarbush-resort-2-p3": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=3",
+    "sugarbush-resort-2-p2": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=2"
+  },
+  "sourceLabels": {
+    "sugarbush-resort-2-p1": "Undated map · p. 1",
+    "sugarbush-resort-0-p1": "2025/26 map · p. 1",
+    "sugarbush-resort-2-p3": "Undated map · p. 3",
+    "sugarbush-resort-2-p2": "Undated map · p. 2"
+  },
+  "places": [
+    {
+      "name": "Glen House",
+      "kind": "Dining",
+      "osm": "way/255679673",
+      "sheet": "sugarbush-resort-2-p1",
+      "point": [
+        -72.9194602,
+        44.1669198
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.922278,44.1648986,-72.9166424,44.168941/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named chalet and two outlines overlap beside the ski trail."
+      }
+    },
+    {
+      "name": "Allyn's Lodge",
+      "kind": "Lodges",
+      "osm": "way/44972483",
+      "sheet": "sugarbush-resort-0-p1",
+      "point": [
+        -72.9157447,
+        44.1283437
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9185606,44.1263225,-72.9129288,44.1303649/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Gate House Lodge",
+      "kind": "Lodges",
+      "osm": "way/44972489",
+      "sheet": "sugarbush-resort-2-p3",
+      "point": [
+        -72.89571,
+        44.135878
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.898773,44.1332464,-72.8931406,44.1372888/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    },
+    {
+      "name": "Valley House Lodge",
+      "kind": "Lodges",
+      "osm": "way/44972491",
+      "sheet": "sugarbush-resort-2-p2",
+      "point": [
+        -72.8962036,
+        44.1346572
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.898773,44.1332464,-72.8931406,44.1372888/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
+    }
+  ]
+}

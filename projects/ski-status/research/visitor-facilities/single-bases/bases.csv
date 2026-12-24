@@ -1,0 +1,33 @@
+batch,area,sector,original,pinsBefore,pinsAdded,pins,destinationsBefore,destinationsAdded,destinations,buildingsBefore,buildingsAdded,buildings,pointsBefore,pointsAdded,points,lotsBefore,lotsAdded,lots,sitesBefore,sitesAdded,sites,sharedAdded,categoriesBefore,categories,Access,Parking,Lodges,Services,Dining,Lodging,Shelters,comparisons,medianOffsetM,followUps
+1,portes-du-soleil,Morzine · Super Morzine,Super Morzine gondola,1,2,3,1,4,5,1,0,1,0,2,2,0,0,0,0,0,0,2,1,3,1,0,0,3,1,0,0,2,6.3,1
+1,portes-du-soleil,Champéry · Village,Champéry–Croix de Culet cable car,1,3,4,1,6,7,1,1,2,0,1,1,0,1,1,0,0,0,3,1,5,2,1,0,2,1,1,0,4,12.9,1
+1,skiwelt,Hopfgarten,Salvenbahn I valley station,1,2,3,1,7,8,1,1,2,0,1,1,0,0,0,0,0,0,5,1,4,1,0,0,5,1,1,0,3,7.8,1
+1,skiwelt,Itter,Salvistabahn valley station,1,2,3,1,4,5,0,1,1,1,0,1,0,1,1,0,0,0,2,1,4,1,1,0,2,1,0,0,1,24.9,1
+1,grandvalira,Soldeu,Soldeu gondola,1,2,3,1,4,5,0,2,2,1,0,1,0,0,0,0,0,0,2,1,3,1,0,0,0,3,1,0,0,,1
+1,grandvalira,Pas de la Casa,Pas de la Casa chairlift,1,2,3,1,5,6,0,1,1,1,1,2,0,0,0,0,0,0,3,1,4,1,0,0,3,1,1,0,0,,1
+1,mayrhofen,Hochschwendberg,Möslbahn valley station,1,1,2,1,4,5,1,1,2,0,0,0,0,0,0,0,0,0,3,1,4,1,0,0,2,1,1,0,2,24.4,1
+1,alta-badia,Corvara · Col Alto,Col Alto gondola,1,2,3,1,5,6,1,1,2,0,0,0,0,0,0,0,1,1,3,1,4,1,0,0,2,2,1,0,2,7.1,1
+1,alta-badia,Colfosco,Colfosco valley station,1,2,3,1,4,5,1,0,1,0,1,1,0,1,1,0,0,0,2,1,4,1,1,0,2,1,0,0,2,6.3,1
+2,val-di-fassa-carezza,Pozza di Fassa,Pozza–Buffaure gondola,1,3,4,1,4,5,0,1,1,1,1,2,0,1,1,0,0,0,1,1,5,1,1,0,1,1,1,0,1,6.3,1
+2,val-di-fassa-carezza,Nova Levante,Nova Levante gondola,1,0,1,1,2,3,0,0,0,0,0,0,0,0,0,1,0,1,2,1,2,1,0,0,2,0,0,0,0,,1
+2,val-di-fassa-carezza,Passo Pordoi,Sass Pordoi cable car,1,2,3,1,4,5,0,2,2,1,0,1,0,0,0,0,0,0,2,1,3,1,0,0,0,2,2,0,2,13.2,1
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Higashitateyama gondola,1,1,2,1,4,5,1,1,2,0,0,0,0,0,0,0,0,0,3,1,4,1,0,0,2,1,1,0,0,,1
+2,shiga-kogen-mountain-resort,Takamagahara,Restaurant Dakekanba,1,3,4,1,6,7,1,0,1,0,3,3,0,0,0,0,0,0,3,1,4,2,0,0,3,1,1,0,0,,1
+2,shiga-kogen-mountain-resort,Ichinose,Restaurant & Café Hi Happy,1,4,5,1,10,11,1,2,3,0,2,2,0,0,0,0,0,0,6,1,4,2,0,0,5,2,2,0,0,,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Shiga Kogen Prince Hotel South,1,1,2,1,4,5,0,0,0,1,1,2,0,0,0,0,0,0,3,1,4,1,0,0,1,2,1,0,0,,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Shiga Kogen Prince Hotel West,1,1,2,1,4,5,0,0,0,1,1,2,0,0,0,0,0,0,3,1,4,1,0,0,1,2,1,0,0,,1
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Okushiga gondola,1,1,2,1,6,7,0,0,0,1,0,1,0,1,1,0,0,0,5,1,3,1,1,0,5,0,0,0,0,,1
+3,ischgl-samnaun,Ischgl · Fimba,Fimbabahn A3,1,1,2,1,5,6,0,1,1,1,0,1,0,0,0,0,0,0,4,1,4,1,0,0,3,1,1,0,2,7.5,1
+3,ischgl-samnaun,Samnaun · Ravaisch,Twinliner valley station,1,3,4,1,4,5,1,2,3,0,1,1,0,0,0,0,0,0,1,1,3,2,0,0,2,1,0,0,2,6.7,1
+3,alpe-cimbra,Fondo Piccolo,Fondo Piccolo–Cima Spill chairlift,1,4,5,1,7,8,0,0,0,1,1,2,0,0,0,0,3,3,3,1,4,2,0,0,3,1,2,0,0,,1
+3,alpe-cimbra,Serrada,Serrada–Dosso Martinella chairlift,1,1,2,1,5,6,0,1,1,1,0,1,0,0,0,0,0,0,4,1,4,1,0,0,2,2,1,0,0,,1
+3,alpe-cimbra,Costa,Costa ski pass office,1,5,6,1,6,7,1,2,3,0,2,2,0,1,1,0,0,0,1,1,4,2,1,0,3,0,1,0,0,,1
+3,alpe-cimbra,Fiorentini,Coston ski pass office,1,1,2,1,4,5,0,0,0,1,1,2,0,0,0,0,0,0,3,1,3,0,0,0,2,2,1,0,0,,1
+3,big-sky-resort,Moonlight,Moonlight Lodge,1,0,1,1,5,6,1,0,1,0,0,0,0,0,0,0,0,0,5,1,3,0,0,1,4,1,0,0,0,,1
+3,big-sky-resort,Montage,Montage Big Sky,1,0,1,1,7,8,0,0,0,1,0,1,0,0,0,0,0,0,7,1,3,0,0,0,1,6,1,0,0,,1
+3,deer-valley-resort,Jordanelle,Jordanelle Express Gondola,1,0,1,1,2,3,0,0,0,1,0,1,0,0,0,0,0,0,2,1,2,1,0,0,2,0,0,0,0,,1
+4,kronplatz,Perca,Ried gondola,1,1,2,1,5,6,0,0,0,1,1,2,0,0,0,0,0,0,4,1,3,2,0,0,3,1,0,0,1,37.5,1
+4,kronplatz,Piculin,Piculin gondola,1,1,2,1,5,6,0,0,0,1,0,1,0,0,0,0,1,1,4,1,2,2,0,0,4,0,0,0,1,41.6,1
+4,kronplatz,Passo Furcia,Ruis gondola,1,4,5,1,4,5,0,2,2,1,2,3,0,0,0,0,0,0,0,1,2,3,0,0,0,0,2,0,1,12.6,1
+4,zao-onsen-ski-resort,Zao Onsen,Zao Onsen bus terminal,1,2,3,1,5,6,1,2,3,0,0,0,0,0,0,0,0,0,3,1,4,1,0,0,3,1,1,0,1,3.3,1
+4,zao-onsen-ski-resort,Uwanodai,Sky Cable Uwanodai Station,1,3,4,1,12,13,1,2,3,0,1,1,0,0,0,0,0,0,9,1,5,1,0,1,6,4,1,0,1,23.1,1

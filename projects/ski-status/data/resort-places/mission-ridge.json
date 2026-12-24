@@ -1,0 +1,49 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-18",
+  "osmTimestamp": "2026-12-17T21:20:51Z",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": {
+    "mission-ridge-0-p1": "https://www.missionridge.com/wp-content/uploads/2023/10/MISSION-RIDGE-02.1-12122022forWEBkey.pdf"
+  },
+  "sourceLabels": {
+    "mission-ridge-0-p1": "2022 map · p. 1"
+  },
+  "places": [
+    {
+      "name": "Hampton Lodge",
+      "kind": "Lodges",
+      "osm": "way/42016954",
+      "sheet": "mission-ridge-0-p1",
+      "point": [
+        -120.399855,
+        47.292423
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.4023067,47.2899126,-120.3963467,47.293955/900x900.jpg?collection=naip&item=wa_m_4712045_se_10_060_20230718_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
+    },
+    {
+      "name": "Ski School",
+      "kind": "Services",
+      "osm": "way/565952975",
+      "sheet": "mission-ridge-0-p1",
+      "point": [
+        -120.3987984,
+        47.2914446
+      ],
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.4023067,47.2899126,-120.3963467,47.293955/900x900.jpg?collection=naip&item=wa_m_4712045_se_10_060_20230718_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
+    }
+  ]
+}
