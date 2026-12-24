@@ -92,6 +92,10 @@ async function captureNextMap(page: Page) {
     });
 }
 
+function expectMapReady(page: Page) {
+    return expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready', { timeout: 15_000 });
+}
+
 async function captureMap(page: Page, { today = false, state = 'ready' }: { today?: boolean; state?: 'ready' | 'degraded' } = {}) {
     await page.goto('/projects');
     await captureNextMap(page);
@@ -1894,7 +1898,7 @@ test('restores feature queries, scrolls past the first matches and marks a speci
     await expect(list.getByRole('option').nth(30)).toBeAttached();
     await search.fill('aiguille croche');
     await list.getByRole('option', { name: /Aiguille Croche.*Peak/ }).first().click();
-    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready', { timeout: 15_000 });
+    await expectMapReady(page);
     await expect(page.locator('.ski-search-landmark')).toHaveText('Aiguille Croche');
     const layers = page.getByRole('button', { name: 'Layers', exact: true });
     await layers.click();
@@ -3628,6 +3632,7 @@ test.describe('touch lift inspection', () => {
             await page.clock.setFixedTime(new Date(now));
             await serveReports(page, now, [heavenlyReport(now)]);
             await page.goto(path + '?status=all&area=heavenly&mountain=2d');
+            await expectMapReady(page);
             const menu = page.getByLabel('Go to a mountain feature');
             await expect(menu).toBeInViewport();
             await menu.selectOption({ label: 'Sky Express' });
@@ -3647,6 +3652,7 @@ test.describe('touch lift inspection', () => {
         await page.clock.setFixedTime(new Date(now));
         await serveReports(page, now, [heavenlyReport(now)]);
         await page.goto(path + '?status=all&area=heavenly&mountain=2d&camera=-119.909693,38.937452,10.75,148.15,0');
+        await expectMapReady(page);
         const place = page.getByRole('button', { name: 'Sky Deck', exact: true });
         await expect(place).toBeVisible();
         const box = (await place.boundingBox())!;
