@@ -413,7 +413,7 @@ for (const width of [320, 1280]) {
         await expect(results.locator('a[href="/projects/anki-artisan"]')).toBeVisible();
         await search.fill('federal');
         await expect(results.locator('a[href="/about"]')).toBeVisible();
-        await search.fill('no matching page');
+        await search.fill('zznosuchdocument8fj3');
         await expect(results.getByText(/No results for/)).toBeVisible();
         await page.getByRole('button', { name: 'Clear site search' }).click();
         await expect(search).toHaveValue('');
