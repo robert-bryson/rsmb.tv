@@ -95,7 +95,7 @@ export function drawImage(map: MapLibreMap, id: string, size: number, draw: (con
     const pixelRatio = 2;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = size * pixelRatio;
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
     context.scale(pixelRatio, pixelRatio);
     if (draw(context) === false) return;
@@ -366,7 +366,7 @@ export function addPassBadges(map: MapLibreMap, images: Awaited<ReturnType<typeo
     const pixelRatio = 2;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = passBadgeSize * pixelRatio;
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
 
     context.scale(pixelRatio, pixelRatio);

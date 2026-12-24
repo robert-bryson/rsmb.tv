@@ -14,6 +14,8 @@ function parsePort(value: string | undefined): number {
 const port = parsePort(process.env.PLAYWRIGHT_PORT);
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
 const skipWebServer = process.env.PLAYWRIGHT_SKIP_WEB_SERVER === '1';
+const splitTerrain = process.env.PLAYWRIGHT_SPLIT_TERRAIN === '1';
+const terrain = /@ski-terrain\b/;
 
 export default defineConfig({
     testDir: './tests/e2e',
@@ -25,9 +27,20 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
     projects: [
+        // Software rendering on the hosted runner can block input for several
+        // seconds. Run one terrain scene at a time alongside the other tests.
+        ...(splitTerrain ? [{
+            name: 'chromium-terrain',
+            use: { ...devices['Desktop Chrome'] },
+            grep: terrain,
+            workers: 1,
+            timeout: 150_000,
+            expect: { timeout: 20_000 },
+        }] : []),
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
+            grepInvert: splitTerrain ? terrain : undefined,
         },
         ...(process.env.PLAYWRIGHT_WEBKIT === '1' ? [{
             name: 'webkit',

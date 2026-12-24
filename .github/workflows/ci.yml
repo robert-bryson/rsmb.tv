@@ -125,6 +125,8 @@ jobs:
         run: npm run test:release-validation
 
       - name: Browser smoke tests
+        env:
+          PLAYWRIGHT_SPLIT_TERRAIN: '1'
         run: npm run test:e2e
 
       - name: Map controls and trip layout in WebKit

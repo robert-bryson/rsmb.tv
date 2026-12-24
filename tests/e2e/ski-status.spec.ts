@@ -1153,7 +1153,7 @@ test('restores the phone shortlist link and focus after visiting a mountain', as
     await expect.poll(() => mapCamera(page)).toEqual(readSkiMapCamera(camera));
 });
 
-test('returns from a mountain to the dated regional comparison with its camera and focus intact', async ({ page }) => {
+test('returns from a mountain to the dated regional comparison with its camera and focus intact', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
     await prepare(page);
     await serveElevation(page);
@@ -1714,7 +1714,7 @@ async function serveElevation(page: Page, ridgeLatitude?: number) {
     });
 }
 
-test('hides a lift top behind a 3D ridge and restores it overhead', async ({ page }) => {
+test('hides a lift top behind a 3D ridge and restores it overhead', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page, 38.912);
     const renderer = await captureMap(page);
@@ -1771,7 +1771,7 @@ async function serveResortImagery(page: Page) {
     return { requests, scenes, tiles };
 }
 
-test('previews mapped cameras on hover and opens the selected feed without leaving the mountain', async ({ page }) => {
+test('previews mapped cameras on hover and opens the selected feed without leaving the mountain', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     await serveElevation(page);
@@ -2170,7 +2170,7 @@ test('checks aerial sources and approximate parking at a base without mapped run
     await expect(page.getByRole('button', { name: 'Main parking', exact: true, pressed: true })).toBeVisible();
 });
 
-test('finds a mapped camera from the mountain menu while the layer is hidden and preserves the view angles', async ({ page }) => {
+test('finds a mapped camera from the mountain menu while the layer is hidden and preserves the view angles', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const host = 'https://player.brownrice.com/embed/';
@@ -2362,7 +2362,7 @@ test('keeps the right preview when switching mapped cameras in the 3 Zinnen play
     await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 64);
 });
 
-test('previews Mammoth’s mapped camera at Unbound Main Park before loading the video', async ({ page }) => {
+test('previews Mammoth’s mapped camera at Unbound Main Park before loading the video', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1792, height: 1120 });
     await prepare(page);
     const player = 'https://www.youtube-nocookie.com/embed/gelXqzE1Xi0';
@@ -2719,7 +2719,7 @@ test('opens the Whitecap resort camera only on hover and selection and disconnec
     await expect(stream).toHaveCount(0);
 });
 
-test('keeps a resort camera photo visible around the crowded Jackson Hole base', async ({ page }) => {
+test('keeps a resort camera photo visible around the crowded Jackson Hole base', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1450, height: 900 });
     await prepare(page);
     await serveElevation(page);
@@ -2758,7 +2758,7 @@ test('previews the Big Bear resort cameras and keeps Snow Valley’s restricted 
     await expect(pins.getByRole('button', { name: /360.*View panorama/ })).toBeVisible();
 });
 
-test('gives the 3D map room on phones and keeps cameras beside the resort name', async ({ page }) => {
+test('gives the 3D map room on phones and keeps cameras beside the resort name', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await serveElevation(page);
@@ -2794,7 +2794,7 @@ test('gives the 3D map room on phones and keeps cameras beside the resort name',
     await expect(page.locator('#ski-area-details')).toBeVisible();
 });
 
-test('explores a resort in 3D with aerial detail, adjustable relief and manual orientation', async ({ page }) => {
+test('explores a resort in 3D with aerial detail, adjustable relief and manual orientation', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const requests: URL[] = [];
@@ -2853,7 +2853,7 @@ test('explores a resort in 3D with aerial detail, adjustable relief and manual o
     await renderer.dispose();
 });
 
-test('switches resort imagery and Sentinel-2 capture dates without moving the mountain', async ({ page }) => {
+test('switches resort imagery and Sentinel-2 capture dates without moving the mountain', { tag: '@ski-terrain' }, async ({ page }) => {
     const { requests, scenes, tiles } = await serveResortImagery(page);
     const renderer = await captureMap(page);
     await page.getByRole('searchbox', { name: 'Search areas' }).fill('Heavenly');
@@ -2909,7 +2909,7 @@ test('switches resort imagery and Sentinel-2 capture dates without moving the mo
     await renderer.dispose();
 });
 
-test('shares a selected capture and shows its date only where the image loads', async ({ page }) => {
+test('shares a selected capture and shows its date only where the image loads', { tag: '@ski-terrain' }, async ({ page }) => {
     const { scenes, tiles } = await serveResortImagery(page);
     await page.addInitScript(() => {
         Object.defineProperty(navigator, 'share', { value: undefined });
@@ -2939,7 +2939,7 @@ test('shares a selected capture and shows its date only where the image loads', 
     await expect(date).toHaveText('Feb 4, 2026');
 });
 
-test('frames Heavenly overhead, renders the terrain surface in 3D and returns to the browsing layers', async ({ page }) => {
+test('frames Heavenly overhead, renders the terrain surface in 3D and returns to the browsing layers', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     await serveElevation(page);
@@ -3013,7 +3013,7 @@ async function expectMountainMotion(page: Page) {
     }).toBe(true);
 }
 
-test('previews motion and tilts in place on the All resorts map without selecting an area', async ({ page }) => {
+test('previews motion and tilts in place on the All resorts map without selecting an area', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     await serveElevation(page);
@@ -3079,7 +3079,7 @@ test('previews motion and tilts in place on the All resorts map without selectin
     await renderer.dispose();
 });
 
-test('keeps a 2D preview flat with keyboard input and restores the pitched surface through browser history', async ({ page }) => {
+test('keeps a 2D preview flat with keyboard input and restores the pitched surface through browser history', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const renderer = await captureMap(page);
@@ -3110,7 +3110,7 @@ test('keeps a 2D preview flat with keyboard input and restores the pitched surfa
     await renderer.dispose();
 });
 
-test('restores a shared preview partway through the 3D zoom transition', async ({ page }) => {
+test('restores a shared preview partway through the 3D zoom transition', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     await page.goto(`${path}?status=all&camera=-119.906,38.933,10.25,15,20`);
@@ -3122,7 +3122,7 @@ test('restores a shared preview partway through the 3D zoom transition', async (
     await expect(page).toHaveURL(url => !url.searchParams.has('area') && !url.searchParams.has('mountain'));
 });
 
-test('retries an unavailable preview without opening its details or changing the camera', async ({ page }) => {
+test('retries an unavailable preview without opening its details or changing the camera', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     await page.route('**/ski-mountains-*/heavenly.json', route => route.fulfill({ status: 503 }), { times: 1 });
@@ -3140,7 +3140,7 @@ test('retries an unavailable preview without opening its details or changing the
     });
 });
 
-test('loads the complete report on a close zoom and clears the resort status when panning away', async ({ page }) => {
+test('loads the complete report on a close zoom and clears the resort status when panning away', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await serveElevation(page);
@@ -3219,7 +3219,7 @@ test('asks for a closer zoom when all visible routes are too short to animate', 
     await expect(page.getByText('Zoom in to see motion')).toHaveCount(0);
 });
 
-test('zooms away from a fitted 3D mountain to the surrounding map without restoring the old camera', async ({ page }) => {
+test('zooms away from a fitted 3D mountain to the surrounding map without restoring the old camera', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const renderer = await captureMap(page);
@@ -3263,7 +3263,7 @@ test('zooms away from a fitted 3D mountain to the surrounding map without restor
     await renderer.dispose();
 });
 
-test('keeps manual camera angles through zooms and lets Refit resume the automatic exit', async ({ page }) => {
+test('keeps manual camera angles through zooms and lets Refit resume the automatic exit', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const renderer = await captureMap(page);
@@ -3299,7 +3299,7 @@ test('keeps manual camera angles through zooms and lets Refit resume the automat
     await renderer.dispose();
 });
 
-test('animates chairs and rated runs in 2D and 3D with motion and layer controls', async ({ page }) => {
+test('animates chairs and rated runs in 2D and 3D with motion and layer controls', { tag: '@ski-terrain' }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     const now = '2026-12-17T18:00:00Z';
@@ -3674,7 +3674,7 @@ test.describe('touch lift inspection', () => {
     });
 });
 
-test('keeps the browsing camera through Back and Forward inside a mountain', async ({ page }) => {
+test('keeps the browsing camera through Back and Forward inside a mountain', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await page.goto(`${path}?status=all&area=heavenly&camera=-119.95,38.9,7.75,15,20&terrain=0&skiTerrain=0`);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
@@ -3692,7 +3692,7 @@ test('keeps the browsing camera through Back and Forward inside a mountain', asy
     await expect(page).toHaveURL(url => url.searchParams.get('skiTerrain') === '0');
 });
 
-test('returns to a manually tilted regional camera in the middle of the terrain fade', async ({ page }) => {
+test('returns to a manually tilted regional camera in the middle of the terrain fade', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     const camera = '-119.906,38.933,10.25,-22,12';
@@ -3721,7 +3721,7 @@ test('keeps a wide resort visible below the run tile zoom and survives a failed 
     await expect(page.getByRole('button', { name: 'Refit mountain' })).toBeVisible();
 });
 
-test('recovers the 3D surface independently of the disabled relief layer', async ({ page }) => {
+test('recovers the 3D surface independently of the disabled relief layer', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await page.goto(`${path}?area=heavenly&status=all&mountain=3d&terrain=0`);
     const warning = page.getByText(/(?:Terrain relief|3D surface) unavailable/);
@@ -3748,7 +3748,7 @@ test('keeps an overhead mountain flat even with a pitched link and keyboard cont
     expect(mapCamera(page)?.pitch).toBe(0);
 });
 
-test('restores a shared 3D camera and retries a missing mountain index without losing the map', async ({ page }) => {
+test('restores a shared 3D camera and retries a missing mountain index without losing the map', { tag: '@ski-terrain' }, async ({ page }) => {
     await prepare(page);
     await serveElevation(page);
     await page.route('**/ski-mountains-*/heavenly.json', route => route.fulfill({ status: 503 }), { times: 1 });
@@ -4543,6 +4543,7 @@ test('links result hover and keyboard focus to the right marker without selectin
 
 test('reveals the matching result past the first page on marker hover without stealing focus', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.clock.install();
     await prepare(page);
     const renderer = await captureMap(page);
     const snowmass = resultRow(page, 'Snowmass');
@@ -4554,11 +4555,15 @@ test('reveals the matching result past the first page on marker hover without st
     const canvas = page.getByTestId('ski-status-map').locator('canvas');
     const count = results(page).locator('.ski-result-select');
     await expect(count).toHaveCount(40);
+    // Keep Playwright's pointer travel time out of the 180 ms preview delay.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
     await canvas.hover();
-    await page.waitForTimeout(75);
+    await page.clock.runFor(75);
+    await expect(canvas).toHaveCSS('cursor', 'pointer');
     await search.hover();
-    await page.waitForTimeout(200);
+    await page.clock.runFor(200);
     await expect(count).toHaveCount(40);
+    await page.clock.resume();
     await canvas.hover();
     await expect(snowmass).toHaveAttribute('data-highlighted', 'true');
     await expect(snowmass).toBeInViewport({ ratio: 0.95 });
