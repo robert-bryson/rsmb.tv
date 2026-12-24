@@ -1851,8 +1851,14 @@ test('searches all ski areas for facilities, parking and terrain from the header
     await expect(report.getByRole('heading', { name: 'Ridge Run' })).toBeVisible();
     await search.fill('heavenly unnamed magic carpet 2');
     await list.getByRole('option', { name: /^Unnamed magic carpet 2.*Heavenly/ }).click();
-    await expect(report.getByRole('heading', { name: 'Unnamed magic carpet 2' })).toBeVisible();
+    const carpetHeading = report.getByRole('heading', { name: 'Unnamed magic carpet 2' });
+    await expect(carpetHeading).toBeVisible();
+    // The selected feature takes focus. Return to the search box before entering the next query.
+    await expect(carpetHeading).toBeFocused();
+    await search.click();
+    await expect(search).toBeFocused();
     await search.fill('upper powder bowl heavenly');
+    await expect(search).toHaveValue('upper powder bowl heavenly');
     await list.getByRole('option', { name: /Upper Powder Bowl.*No mapped position/ }).click();
     await expect(page.locator('.ski-listed-feature')).toContainText('Upper Powder Bowl');
     await expect(report).toHaveCount(0);
