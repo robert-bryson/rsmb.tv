@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://whitewatermountainresort.com/hours-operation/"
+    "lodges0": "https://whitewatermountainresort.com/hours-operation/",
+    "large-area-parking-1": "https://whitewatermountainresort.com/getting-here/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,88 @@
         "outcome": "confirmed",
         "note": "Both outlines enclose the main day lodge roof."
       }
+    },
+    {
+      "name": "A-lot parking",
+      "kind": "Parking",
+      "osm": "way/396623693",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.1463701,
+        49.4444109
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.1463701,49.4444109&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The narrow cleared strip runs beside the access road at the base. Follow the posted traffic pattern."
+      },
+      "outline": [
+        [
+          -117.1484498,
+          49.4457542
+        ],
+        [
+          -117.1484898,
+          49.445703
+        ],
+        [
+          -117.1475556,
+          49.4451314
+        ],
+        [
+          -117.1472467,
+          49.4449985
+        ],
+        [
+          -117.1466516,
+          49.4445762
+        ],
+        [
+          -117.145934,
+          49.4435898
+        ],
+        [
+          -117.1459658,
+          49.4431497
+        ],
+        [
+          -117.14585,
+          49.4430676
+        ],
+        [
+          -117.1454414,
+          49.443311
+        ],
+        [
+          -117.1455561,
+          49.4435739
+        ],
+        [
+          -117.1456537,
+          49.4438021
+        ],
+        [
+          -117.146128,
+          49.4443213
+        ],
+        [
+          -117.1465512,
+          49.4447897
+        ],
+        [
+          -117.1477359,
+          49.4456094
+        ],
+        [
+          -117.1484498,
+          49.4457542
+        ]
+      ],
+      "sector": "Whitewater"
     }
   ]
 }

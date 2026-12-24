@@ -36,7 +36,7 @@ For one unverified partner, follow its pass link. For several, remove the produc
   If the download fails, area filters still work. Leave the field and select it again to retry.
 - Pan the map to cancel a pending move to a search result.
   Press Escape to close the active panel. Press Escape again to remove the landmark.
-- Search covers [598 resorts and 46,103 feature records](research/visitor-facilities/two-destinations/README.md#search-coverage). A mapped result opens its line, place, camera or point. **No mapped position** opens the resort with the matching name. Unnamed lifts and trail sections have descriptive, numbered labels.
+- Search covers [598 resorts and 46,301 feature records](research/visitor-facilities/parking-snow/README.md#search-coverage). A mapped result opens its line, place, camera or point. **No mapped position** opens the resort with the matching name. Unnamed lifts and trail sections have descriptive, numbered labels.
 - Select one or more pass buttons. An area matches if any selected pass gives included access. **Results** lists the matching passes if you select more than one. Select an active pass again to remove it. Pass filters keep the map at its current position and zoom. Select **Fit results** to zoom to the matches.
 - Open **Filters**. Browse **Continents**, **Countries**, or **States & provinces**. You can also search all three groups by name or code. For example, **CA** finds Canada and California.
 - Select **Include**, then select one or more places. An area can match any included place. Select **Exclude** to hide areas in a place. Exclusions take priority.
@@ -88,7 +88,9 @@ Season closures stay visible for future dates. Select **Today** to restore the p
 Check the report time and service warning before you use a lift count.
 
 Choose an approach under **Getting there**. The choice stays with the resort when you open and close its details.
-The **Parking** row shows the lot for a verified arrival. Otherwise, open **All resort lots** to compare available options.
+The **Parking** row shows the lot for a verified arrival.
+Open **Lots in the access guide** to compare other seasonal options when no arrival matches.
+The resort map can show additional parking sites without verified access information.
 **Last reported** identifies a saved road bulletin when the agency feed is unavailable or out of date.
 Road reports and camera images have their own times. Check them again before you leave.
 
@@ -232,31 +234,37 @@ Check the source and time. **Last reported** describes older evidence. **Status 
 Escape dismisses one item per press. Close an open menu or viewer first, then a preview, then the selected feature.
 Selecting empty map space also clears the feature. **Refit mountain** returns to the whole resort.
 
-Select **Layers → Resort places** to show buildings, parking and other visitor sites.
-The [412 areas with map references](research/visitor-facilities/two-destinations/current.csv) have 1,813 visitor pins, 2,304 menu entries and 245 parking outlines.
-The [24-base review](research/visitor-facilities/two-destinations/README.md) added 131 destinations at 14 resorts. All 24 bases now have at least five destinations and three categories. Mapped parking rose from nine to 19 bases. See [parking decisions](research/visitor-facilities/two-destinations/parking.csv), [category coverage](research/visitor-facilities/two-destinations/categories.csv), [all 84 bases and 37 mountain sectors](research/visitor-facilities/two-destinations/sectors.csv) and [position checks](research/visitor-facilities/two-destinations/locations.csv).
-The [32-base review](research/visitor-facilities/single-bases/README.md) added 163 destinations at 13 resorts, including 103 that share a pin. See [coverage by base](research/visitor-facilities/single-bases/bases.csv), [all 84 bases and 37 mountain sectors](research/visitor-facilities/single-bases/sectors.csv) and [position checks](research/visitor-facilities/single-bases/locations.csv). Five of the 60 new pins are approximate.
-The [large-area review](research/visitor-facilities/large-areas/README.md) expanded 16 areas from 28 to 345 entries across 84 bases and 37 mountain sectors. Place cards identify the sector. Six of the 183 new pins mark approximate sites. The [base breakdown](research/visitor-facilities/large-areas/bases.csv) gives counts by category and precision.
-The [pilot](research/map-pilot/README.md) covered nine areas. The [first expansion](research/visitor-facilities/README.md) checked 403 more.
-The [village review](research/visitor-facilities/village-review/README.md) added 340 entries.
-The [aerial review](research/visitor-facilities/aerial-review/coverage.csv) added 78 entries for the remaining 21 areas.
-The [aerial expansion](research/visitor-facilities/aerial-expansion/README.md) covered the other 391 areas in 40 groups.
-The [second review](research/visitor-facilities/aerial-followup/README.md) checked all 86 flagged locations at 63 areas. Three pins moved, 58 matched visible features and 25 needed more precise evidence.
-The [position review](research/visitor-facilities/precision-review/README.md) revisited those 25 in three groups. Six moved and five matched their existing positions. That left [16 locations at 14 areas](research/visitor-facilities/precision-review/queue.csv) with site-level evidence.
-The [site review](research/visitor-facilities/site-review/README.md) checked those 16 in two batches. Five shelter pins moved to measured roofs and four buildings matched in place. That left [seven locations at six areas](research/visitor-facilities/site-review/queue.csv). The [measurements](research/visitor-facilities/site-review/measurements.csv) distinguish local survey dates from project years.
-The [access review](research/visitor-facilities/access-review/README.md) checked the seven remaining locations. Two Sun Peaks shops and the Björkliden ski-pass building moved to supported positions. The Lutsen grounds pin moved onto a path and stays approximate. [Four checks remain](research/visitor-facilities/access-review/queue.csv).
-The [four-site review](research/visitor-facilities/field-review/README.md) moved the Ice Bar estimate 12.5 m and added five selectable building outlines to the Eagle Ridge Resort card. Its [progress table](research/visitor-facilities/field-review/progress.csv) preserves the earlier aerial grades.
+#### Find a resort place
 
-The [December 20 position review](research/visitor-facilities/catalog-review/README.md) checked 265 pins at 162 areas. The [winter follow-up](research/visitor-facilities/winter-review/README.md) revisited 28 positions, the [entrance review](research/visitor-facilities/entrance-review/README.md) checked nine and the [arrival review](research/visitor-facilities/arrival-review/README.md) checked six. The [current results](research/visitor-facilities/arrival-review/current.csv) show 221 confirmed in place, 39 moved and [five positions still open](research/visitor-facilities/arrival-review/remaining.csv). Six earlier corrections also moved primary lodges. That review ended with 1,508 pins and 1,693 searchable destinations at 412 areas. The place card shows the latest finding. Download the area file to see the original coordinate for each move.
-The selected place links to its aerial source. A matching roof or parking surface alone cannot confirm a tenant, entrance or winter access.
-An approximate parking marker identifies a site. Check signs for entrances and winter restrictions.
-Choose a pin or use **Go to…** to find a café or service inside a building.
-The card gives the location type, links to the evidence and offers a **Places data** download.
-The expansion labels the map edition or directory source. Some sheets are older or undated.
-When a tenant and its building use different pages, **Source** opens the tenant evidence and **Building** opens the host evidence.
-Select a parking lot to see its outline, if available. Verify the entrance, access rules and hours with the resort.
-Press **Escape** to close the card. Focus returns to the original control if it is still visible.
-The selection leaves driving destinations unchanged.
+1. Select **Layers → Resort places** to show buildings, parking and other visitor sites.
+2. Choose a pin or open **Go to…** to find a place by name.
+3. Check the location type, review date and source on the place card.
+4. Press **Escape** to close the card. Focus returns to the original control if it is still visible.
+
+**Source** opens the evidence for the selected place. **Building** opens a separate source for the host building, if available.
+Some sources have no date. The aerial view can help you identify a roof or a parking surface.
+Use **Places data** to download the selected area's records.
+
+#### Interpret a parking pin
+
+| Map item | What it shows |
+| --- | --- |
+| Lot outline | The mapped boundary. The blue fill excludes islands inside the lot. |
+| Parking section | Only the part of the lot that the review could identify. |
+| Approximate parking area | The general site. The limits remain uncertain. |
+| Parking garage | The building or site. Select **Show** on the card to find a linked approach, if available. |
+| Road junction | The turn toward a garage. Follow signs to the entry lane. |
+| Parking entrance | The mapped entrance. Check local signs for winter restrictions. |
+
+At Avet, Möslbahn, Täsch and Disentis, the garage and approach cards link to each other.
+At Moonlight, Montage and Perca, the place card links to an alternative day lot.
+Selecting a place leaves the driving destination unchanged. Confirm access, fees, reservations and hours with the resort.
+
+The [visitor inventory](research/visitor-facilities/parking-snow/current.csv) covers 412 areas, 2,185 pins and 2,676 searchable entries.
+Of these areas, [408 have parking](research/visitor-facilities/parking-snow/areas.csv). The map shows 534 complete lot outlines and 57 partial outlines.
+See the [review history and evidence](research/visitor-facilities/README.md), [eight approximate sites](research/visitor-facilities/parking-snow/followups.csv) and [four areas without parking pins](research/visitor-facilities/area-parking/README.md#four-areas-without-a-pin).
+
+#### Adjust the terrain
 
 In 3D, **Layers → Vertical exaggeration** offers true height, 1.25× and 1.5×. Extra height makes small ridges easier to see and changes apparent steepness.
 

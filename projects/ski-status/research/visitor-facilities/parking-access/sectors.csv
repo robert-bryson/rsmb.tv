@@ -1,0 +1,122 @@
+area,sector,level,pins,destinations,buildings,points,lots,sites,Access,Parking,Lodges,Services,Dining,Lodging,Shelters,junctions
+alpe-cimbra,Ortesino,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+alpe-cimbra,Fondo Grande,base,5,5,2,2,1,0,1,1,0,2,1,0,0,0
+alpe-cimbra,Fondo Piccolo,base,6,9,0,2,0,4,2,1,0,3,1,2,0,0
+alpe-cimbra,Serrada,base,3,7,1,1,1,0,1,1,0,2,2,1,0,0
+alpe-cimbra,Costa,base,6,7,3,2,1,0,2,1,0,3,0,1,0,0
+alpe-cimbra,Fiorentini,base,3,6,0,2,0,1,0,1,0,2,2,1,0,0
+alpe-cimbra,Lavarone · Bertoldi,base,8,8,1,3,4,0,1,4,0,2,0,1,0,0
+alpe-cimbra,Dosso Martinella,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+alta-badia,Piz La Ila,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+alta-badia,Piz Sorega,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+alta-badia,Pralongià plateau,mountain,2,2,2,0,0,0,0,0,0,0,2,0,0,0
+alta-badia,Corvara · Boé,base,3,4,0,1,2,0,1,2,0,1,0,0,0,0
+alta-badia,Corvara · Col Alto,base,5,8,2,0,2,1,1,2,0,2,2,1,0,0
+alta-badia,La Villa,base,3,7,2,0,1,0,1,1,0,4,0,1,0,0
+alta-badia,San Cassiano,base,4,6,1,1,2,0,1,2,0,3,0,0,0,0
+alta-badia,Colfosco,base,3,5,1,1,1,0,1,1,0,2,1,0,0,0
+alta-badia,Boé,mountain,1,1,0,0,0,1,0,0,0,0,1,0,0,0
+big-sky-resort,Moonlight,base,1,6,1,0,0,0,0,0,1,4,1,0,0,0
+big-sky-resort,Mountain Village,base,7,45,6,0,1,0,0,1,3,18,20,3,0,0
+big-sky-resort,Montage,base,1,8,0,1,0,0,0,0,0,1,6,1,0,0
+big-sky-resort,Madison,base,2,6,0,0,1,1,0,1,1,3,1,0,0,0
+big-sky-resort,Andesite Mountain,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+deer-valley-resort,Empire Canyon,mountain,1,2,1,0,0,0,0,0,1,0,1,0,0,0
+deer-valley-resort,Silver Lake,mountain,1,9,1,0,0,0,0,0,1,6,2,0,0,0
+deer-valley-resort,Snow Park,base,4,11,1,2,1,0,2,1,1,6,1,0,0,0
+deer-valley-resort,Jordanelle,base,2,4,0,1,1,0,1,1,0,2,0,0,0,0
+deer-valley-resort,East Village,base,5,7,1,3,1,0,3,1,0,0,2,1,0,0
+grandvalira,Encamp,base,3,9,1,2,0,0,1,1,0,5,1,1,0,0
+grandvalira,El Tarter,base,3,3,0,2,1,0,1,1,0,0,1,0,0,0
+grandvalira,Canillo,base,3,10,1,1,1,0,1,1,0,6,1,1,0,0
+grandvalira,Soldeu,base,6,8,2,3,0,0,2,2,0,0,3,1,0,1
+grandvalira,Pas de la Casa,base,4,7,1,2,1,0,1,1,0,3,1,1,0,0
+grandvalira,Grau Roig,base,4,6,0,3,1,0,1,1,1,2,1,0,0,0
+grandvalira,El Tarter · Riba Escorxada,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+grandvalira,Grau Roig · Pessons,mountain,1,1,0,1,0,0,0,0,0,0,1,0,0,0
+grandvalira,Encamp · Solanelles,mountain,2,2,1,1,0,0,0,0,0,1,1,0,0,0
+ischgl-samnaun,Paznauner Thaya,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+ischgl-samnaun,Salaas,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+ischgl-samnaun,Ischgl · Silvretta,base,3,4,0,1,2,0,1,2,0,1,0,0,0,0
+ischgl-samnaun,Ischgl · Pardatschgrat,base,6,10,0,5,1,0,1,2,0,5,1,1,0,0
+ischgl-samnaun,Ischgl · Fimba,base,3,7,1,2,0,0,1,1,0,3,1,1,0,0
+ischgl-samnaun,Samnaun · Ravaisch,base,5,6,3,1,0,1,2,1,0,2,1,0,0,0
+ischgl-samnaun,Idalp,mountain,2,2,2,0,0,0,0,0,0,0,2,0,0,0
+ischgl-samnaun,Höllboden,mountain,1,1,0,1,0,0,0,0,0,0,1,0,0,0
+ischgl-samnaun,Alp Trida,mountain,2,2,1,1,0,0,0,0,0,0,2,0,0,0
+kronplatz,Kronplatz summit,mountain,2,3,2,0,0,0,0,0,0,2,1,0,0,0
+kronplatz,Riscone,base,4,4,1,1,1,1,2,1,0,1,0,0,0,0
+kronplatz,Olang,base,4,5,0,3,1,0,1,1,0,3,0,0,0,0
+kronplatz,Perca,base,2,6,0,2,0,0,2,0,0,3,1,0,0,0
+kronplatz,Miara,base,4,4,2,1,1,0,2,1,0,1,0,0,0,0
+kronplatz,Piculin,base,3,7,0,1,1,1,2,1,0,4,0,0,0,0
+kronplatz,Passo Furcia,base,6,6,2,3,0,1,3,1,0,0,0,2,0,0
+mayrhofen,Schwendau · Horbergbahn,base,4,6,2,0,2,0,1,2,0,2,1,0,0,0
+mayrhofen,Mayrhofen · Penkenbahn,base,5,6,3,2,0,0,1,1,0,3,0,1,0,0
+mayrhofen,Mayrhofen · Ahornbahn,base,5,7,2,1,1,1,1,1,0,2,2,1,0,0
+mayrhofen,Hochschwendberg,base,4,7,2,1,0,0,2,1,0,2,1,1,0,1
+mayrhofen,Penken,mountain,3,3,3,0,0,0,0,0,0,0,3,0,0,0
+mayrhofen,Horberg,mountain,3,3,2,1,0,0,0,0,0,0,3,0,0,0
+palisades-tahoe,High Camp,mountain,1,1,1,0,0,0,0,0,1,0,0,0,0,0
+palisades-tahoe,Everline,base,3,13,2,0,1,0,1,1,0,5,5,1,0,0
+palisades-tahoe,Palisades Village,base,10,14,2,5,3,0,2,3,1,3,5,0,0,0
+palisades-tahoe,Gold Coast,mountain,1,3,1,0,0,0,0,0,1,0,2,0,0,0
+palisades-tahoe,Alpine,base,3,13,1,1,1,0,0,1,1,9,2,0,0,0
+perisher,Perisher Valley,base,3,25,2,0,1,0,1,1,1,14,8,0,0,0
+perisher,Smiggin Holes,base,2,6,1,0,1,0,0,1,0,1,3,1,0,0
+perisher,Blue Cow,mountain,1,7,1,0,0,0,1,0,0,0,6,0,0,0
+perisher,Guthega,base,3,5,2,0,1,0,0,1,1,0,2,1,0,0
+perisher,Pretty Valley,mountain,1,1,0,1,0,0,0,0,0,0,1,0,0,0
+portes-du-soleil,Morzine · Pléney,base,6,9,1,5,0,0,1,2,0,4,1,1,0,0
+portes-du-soleil,Morzine · Super Morzine,base,4,6,1,2,1,0,1,1,0,3,1,0,0,0
+portes-du-soleil,Morzine · Nyon,base,4,5,0,2,2,0,2,2,0,1,0,0,0,0
+portes-du-soleil,Les Prodains,base,3,3,0,1,2,0,1,2,0,0,0,0,0,0
+portes-du-soleil,Les Gets · Chavannes,base,5,6,0,5,0,0,2,1,0,3,0,0,0,0
+portes-du-soleil,Champéry · Village,base,4,7,2,1,1,0,2,1,0,2,1,1,0,0
+portes-du-soleil,Champéry · Grand Paradis,base,2,3,0,1,1,0,1,1,0,1,0,0,0,0
+portes-du-soleil,Morgins,base,4,5,0,1,2,1,1,2,0,2,0,0,0,0
+shiga-kogen-mountain-resort,Hasuike,base,3,9,2,0,1,0,0,1,0,7,1,0,0,0
+shiga-kogen-mountain-resort,Hoppo Onsen,base,3,6,2,0,1,0,1,1,0,2,1,1,0,0
+shiga-kogen-mountain-resort,Higashitateyama,mountain,1,3,1,0,0,0,1,0,0,0,2,0,0,0
+shiga-kogen-mountain-resort,Takamagahara,base,5,8,1,3,1,0,2,1,0,3,1,1,0,0
+shiga-kogen-mountain-resort,Ichinose,base,6,12,3,2,1,0,2,1,0,5,2,2,0,0
+shiga-kogen-mountain-resort,Terakoya,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+shiga-kogen-mountain-resort,Yakebitaiyama · East,base,3,9,1,1,0,1,1,1,0,4,2,1,0,0
+shiga-kogen-mountain-resort,Yakebitaiyama · South,base,3,6,0,2,0,1,1,1,0,1,2,1,0,0
+shiga-kogen-mountain-resort,Yakebitaiyama · West,base,3,6,0,2,0,1,1,1,0,1,2,1,0,0
+shiga-kogen-mountain-resort,Okushiga Kogen,base,2,7,0,1,1,0,1,1,0,5,0,0,0,0
+shiga-kogen-mountain-resort,Yokoteyama,mountain,1,1,0,1,0,0,0,0,0,0,1,0,0,0
+skiwelt,Hopfgarten,base,4,9,2,1,1,0,1,1,0,5,1,1,0,0
+skiwelt,Ellmau,base,5,8,1,2,2,0,1,2,0,3,2,0,0,0
+skiwelt,Söll,base,3,3,0,2,1,0,1,1,0,1,0,0,0,0
+skiwelt,Westendorf,base,2,7,0,1,1,0,1,1,0,5,0,0,0,0
+skiwelt,Scheffau,base,5,9,0,3,2,0,1,3,0,3,2,0,0,0
+skiwelt,Brixen im Thale,base,3,4,1,1,0,1,2,1,0,1,0,0,0,0
+skiwelt,Itter,base,3,5,1,1,1,0,1,1,0,2,1,0,0,0
+skiwelt,Hohe Salve,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+skiwelt,Hochsöll,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+val-di-fassa-carezza,Canazei,base,3,3,2,0,1,0,1,1,0,1,0,0,0,0
+val-di-fassa-carezza,Campitello,base,3,6,0,0,1,2,1,1,0,2,1,1,0,0
+val-di-fassa-carezza,Alba,base,4,4,0,3,1,0,2,1,0,1,0,0,0,0
+val-di-fassa-carezza,Pozza di Fassa,base,4,5,1,2,1,0,1,1,0,1,1,1,0,0
+val-di-fassa-carezza,Nova Levante,base,2,4,0,0,0,2,1,1,0,2,0,0,0,0
+val-di-fassa-carezza,Carezza · Paolina,base,3,3,0,1,2,0,1,2,0,0,0,0,0,0
+val-di-fassa-carezza,Passo Pordoi,base,4,6,2,1,0,1,1,1,0,0,2,2,0,0
+val-di-fassa-carezza,Col Rodella,mountain,2,2,2,0,0,0,0,0,0,0,2,0,0,0
+val-di-fassa-carezza,Belvedere,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+val-di-fiemme-obereggen,Fondovalle,base,2,3,1,0,1,0,1,1,0,1,0,0,0,0
+val-di-fiemme-obereggen,Cavalese,base,2,3,1,0,1,0,1,1,0,1,0,0,0,0
+val-di-fiemme-obereggen,Obereggen,base,3,3,2,0,1,0,2,1,0,0,0,0,0,0
+val-di-fiemme-obereggen,Predazzo · Stalimen,base,3,3,0,2,1,0,1,1,0,1,0,0,0,0
+val-di-fiemme-obereggen,Pampeago,base,6,9,1,3,2,0,2,2,0,4,0,1,0,0
+val-di-fiemme-obereggen,Cermis,mountain,1,1,1,0,0,0,0,0,0,0,1,0,0,0
+val-di-fiemme-obereggen,Latemar,mountain,1,1,0,1,0,0,0,0,0,0,1,0,0,0
+zao-onsen-ski-resort,Yokokura,base,3,4,1,1,0,1,1,1,0,1,1,0,0,0
+zao-onsen-ski-resort,Zao Onsen,base,4,7,3,0,0,1,1,1,0,3,1,1,0,0
+zao-onsen-ski-resort,Nakamori,base,6,11,4,1,0,1,1,1,0,5,3,1,0,0
+zao-onsen-ski-resort,Uwanodai,base,6,15,3,1,1,1,1,2,1,6,4,1,0,0
+zao-onsen-ski-resort,Omori,base,3,3,0,1,2,0,0,2,0,0,1,0,0,0
+zao-onsen-ski-resort,Jizo,mountain,1,2,1,0,0,0,1,0,0,0,1,0,0,0
+zao-onsen-ski-resort,Juhyo Kogen,mountain,1,1,1,0,0,0,1,0,0,0,0,0,0,0
+zao-onsen-ski-resort,Torikabuto,mountain,1,1,1,0,0,0,1,0,0,0,0,0,0,0
+zao-onsen-ski-resort,Chuo Kogen,mountain,1,1,1,0,0,0,1,0,0,0,0,0,0,0

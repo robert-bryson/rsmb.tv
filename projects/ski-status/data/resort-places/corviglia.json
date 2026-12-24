@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "corviglia-0-p1": "https://www.datocms-assets.com/212367/1791292181-web_2026_panoramakarte_corviglia_winter_504x420_karte_vorne.pdf#page=1",
-    "corviglia-0-p2": "https://www.datocms-assets.com/212367/1791292181-web_2026_panoramakarte_corviglia_winter_504x420_karte_vorne.pdf#page=2"
+    "corviglia-0-p2": "https://www.datocms-assets.com/212367/1791292181-web_2026_panoramakarte_corviglia_winter_504x420_karte_vorne.pdf#page=2",
+    "large-area-parking-1": "https://www.mountains.ch/en/parking"
   },
   "sourceLabels": {
     "corviglia-0-p1": "2026/27 map · p. 1",
-    "corviglia-0-p2": "2026/27 map · p. 2"
+    "corviglia-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -150,6 +152,27 @@
         "outcome": "confirmed",
         "note": "The hut coincides with the Swiss cadastral building and register address."
       }
+    },
+    {
+      "name": "Pradè parking garage",
+      "kind": "Parking",
+      "osm": "way/22719877",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        9.8550651,
+        46.5127437
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.8550651,46.5127437&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking deck follows the road behind the valley station. The operator identifies the garage separately from outdoor spaces."
+      },
+      "parkingPoint": "garage",
+      "sector": "Celerina"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "crystal-ridge-0-p1": "https://crystalridge.com/sites/default/files/2024-08/Crystal%20Rige%20Trail%20Map%20Build_FINAL.pdf"
+    "crystal-ridge-0-p1": "https://crystalridge.com/sites/default/files/2024-08/Crystal%20Rige%20Trail%20Map%20Build_FINAL.pdf",
+    "large-area-parking-1": "https://crystalridge.com/mountain-info/trail-map"
   },
   "sourceLabels": {
-    "crystal-ridge-0-p1": "Undated map · p. 1"
+    "crystal-ridge-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,112 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.0181021,42.9181168,-88.0125819,42.9221592/900x900.jpg?collection=naip&item=wi_m_4208808_se_16_060_20241002&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-10-02"
       }
+    },
+    {
+      "name": "Main Lodge parking",
+      "kind": "Parking",
+      "osm": "way/755452812",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -88.0151022,
+        42.9197262
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-88.0151022,42.9197262&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The first bank of parking bays follows the frontage of the lodge."
+      },
+      "outline": [
+        [
+          -88.0155789,
+          42.9199138
+        ],
+        [
+          -88.015583,
+          42.9197914
+        ],
+        [
+          -88.0156531,
+          42.9197941
+        ],
+        [
+          -88.0156582,
+          42.9196626
+        ],
+        [
+          -88.0156021,
+          42.9196614
+        ],
+        [
+          -88.0155876,
+          42.9196506
+        ],
+        [
+          -88.0155888,
+          42.9196156
+        ],
+        [
+          -88.0155682,
+          42.9195771
+        ],
+        [
+          -88.0155231,
+          42.9195592
+        ],
+        [
+          -88.0146868,
+          42.9195386
+        ],
+        [
+          -88.0146342,
+          42.9195537
+        ],
+        [
+          -88.0146079,
+          42.9195826
+        ],
+        [
+          -88.0146059,
+          42.9196413
+        ],
+        [
+          -88.0145388,
+          42.9196401
+        ],
+        [
+          -88.0145359,
+          42.9197256
+        ],
+        [
+          -88.014589,
+          42.9197281
+        ],
+        [
+          -88.0145983,
+          42.9197385
+        ],
+        [
+          -88.0146564,
+          42.9198479
+        ],
+        [
+          -88.0146562,
+          42.9198972
+        ],
+        [
+          -88.0151517,
+          42.9199061
+        ],
+        [
+          -88.0155789,
+          42.9199138
+        ]
+      ],
+      "sector": "Main Lodge"
     }
   ]
 }

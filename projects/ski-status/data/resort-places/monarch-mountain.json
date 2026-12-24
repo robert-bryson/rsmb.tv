@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skimonarch.com/wp-content/uploads/2025/09/Frontside.pdf"
+    "lodges0": "https://skimonarch.com/wp-content/uploads/2025/09/Frontside.pdf",
+    "large-area-parking-1": "https://skimonarch.com/parking/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,100 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3349291,38.5102048,-106.3297629,38.5142472/900x900.jpg?collection=naip&item=co_m_3810630_sw_13_030_20230809_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-08-09"
       }
+    },
+    {
+      "name": "Monarch Lodge parking",
+      "kind": "Parking",
+      "osm": "way/171886617",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.3319011,
+        38.5128641
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.3319011,38.5128641&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The outline follows the dark oval parking surface between the lodge and the highway, with snow at its margins."
+      },
+      "outline": [
+        [
+          -106.3325125,
+          38.5131855
+        ],
+        [
+          -106.332479,
+          38.5130496
+        ],
+        [
+          -106.3322657,
+          38.5127087
+        ],
+        [
+          -106.3320085,
+          38.5124159
+        ],
+        [
+          -106.3316906,
+          38.5120792
+        ],
+        [
+          -106.3315421,
+          38.51196
+        ],
+        [
+          -106.3314668,
+          38.511937
+        ],
+        [
+          -106.3314375,
+          38.5119662
+        ],
+        [
+          -106.3314396,
+          38.5129973
+        ],
+        [
+          -106.331517,
+          38.5132294
+        ],
+        [
+          -106.3316822,
+          38.5136226
+        ],
+        [
+          -106.3317387,
+          38.5137167
+        ],
+        [
+          -106.3318401,
+          38.5137912
+        ],
+        [
+          -106.3320098,
+          38.5136644
+        ],
+        [
+          -106.3322197,
+          38.5135076
+        ],
+        [
+          -106.3324414,
+          38.5133549
+        ],
+        [
+          -106.3325041,
+          38.5132503
+        ],
+        [
+          -106.3325125,
+          38.5131855
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

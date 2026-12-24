@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "breckenridge-ski-resort-0-p1": "https://www.breckenridge.com/-/aemasset/digital-experience-assets-library/destination-resorts/breckenridge/mountain-operations/winter-2026-2027/20261103_BR_winter-trail_map_001.pdf"
+    "breckenridge-ski-resort-0-p1": "https://www.breckenridge.com/-/aemasset/digital-experience-assets-library/destination-resorts/breckenridge/mountain-operations/winter-2026-2027/20261103_BR_winter-trail_map_001.pdf",
+    "large-area-parking-1": "https://www.breckpark.com/skier-parking",
+    "large-area-parking-2": "https://www.breckpark.com/skier-parking"
   },
   "sourceLabels": {
-    "breckenridge-ski-resort-0-p1": "2026/27 map · p. 1"
+    "breckenridge-ski-resort-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -195,6 +199,246 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0966184,39.4707933,-106.0913816,39.4748357/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-08-31"
       }
+    },
+    {
+      "name": "North Gondola Lot",
+      "kind": "Parking",
+      "osm": "way/31535884",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.0477967,
+        39.4860297
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.0477967,39.4860297&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The rectangular north lot adjoins the gondola plaza. Check the town parking rules."
+      },
+      "outline": [
+        [
+          -106.0484695,
+          39.4869619
+        ],
+        [
+          -106.0472167,
+          39.4870146
+        ],
+        [
+          -106.0471581,
+          39.4859648
+        ],
+        [
+          -106.0471327,
+          39.4856511
+        ],
+        [
+          -106.0471696,
+          39.4855578
+        ],
+        [
+          -106.0474786,
+          39.4855818
+        ],
+        [
+          -106.0475169,
+          39.4855832
+        ],
+        [
+          -106.0475176,
+          39.4855416
+        ],
+        [
+          -106.0478,
+          39.4855373
+        ],
+        [
+          -106.0479901,
+          39.4856118
+        ],
+        [
+          -106.0481918,
+          39.485629
+        ],
+        [
+          -106.0481978,
+          39.4856199
+        ],
+        [
+          -106.0480724,
+          39.4854957
+        ],
+        [
+          -106.0479972,
+          39.4854644
+        ],
+        [
+          -106.048099,
+          39.4853216
+        ],
+        [
+          -106.0479247,
+          39.4852594
+        ],
+        [
+          -106.0479336,
+          39.4852445
+        ],
+        [
+          -106.0479569,
+          39.4851989
+        ],
+        [
+          -106.0479704,
+          39.4851834
+        ],
+        [
+          -106.0480033,
+          39.4851506
+        ],
+        [
+          -106.048049,
+          39.4851349
+        ],
+        [
+          -106.048173,
+          39.4851428
+        ],
+        [
+          -106.0482005,
+          39.4851349
+        ],
+        [
+          -106.0483153,
+          39.4850447
+        ],
+        [
+          -106.0484251,
+          39.4850518
+        ],
+        [
+          -106.048403,
+          39.4853247
+        ],
+        [
+          -106.0484695,
+          39.4869619
+        ]
+      ],
+      "sector": "BreckConnect"
+    },
+    {
+      "name": "South Gondola Lot",
+      "kind": "Parking",
+      "osm": "way/31535858",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.0481297,
+        39.4840577
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.0481297,39.4840577&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The striped surface lot south of the gondola is distinct from the adjacent structure."
+      },
+      "outline": [
+        [
+          -106.0487269,
+          39.4839969
+        ],
+        [
+          -106.048733,
+          39.484012
+        ],
+        [
+          -106.0487966,
+          39.4840277
+        ],
+        [
+          -106.0487616,
+          39.4841092
+        ],
+        [
+          -106.0486833,
+          39.4842828
+        ],
+        [
+          -106.0486609,
+          39.4843301
+        ],
+        [
+          -106.0486066,
+          39.4843168
+        ],
+        [
+          -106.0485663,
+          39.4843058
+        ],
+        [
+          -106.0485018,
+          39.4843031
+        ],
+        [
+          -106.0484848,
+          39.4843396
+        ],
+        [
+          -106.0481397,
+          39.4843412
+        ],
+        [
+          -106.0475264,
+          39.4843469
+        ],
+        [
+          -106.0474354,
+          39.4843425
+        ],
+        [
+          -106.0474549,
+          39.4842951
+        ],
+        [
+          -106.0474604,
+          39.4842817
+        ],
+        [
+          -106.0473907,
+          39.4842677
+        ],
+        [
+          -106.0474027,
+          39.4842364
+        ],
+        [
+          -106.0475158,
+          39.4839596
+        ],
+        [
+          -106.0475531,
+          39.4838608
+        ],
+        [
+          -106.0475883,
+          39.4837686
+        ],
+        [
+          -106.0487703,
+          39.4838036
+        ],
+        [
+          -106.0487269,
+          39.4839969
+        ]
+      ],
+      "sector": "BreckConnect"
     }
   ]
 }

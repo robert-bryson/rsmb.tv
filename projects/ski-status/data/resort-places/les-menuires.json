@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "les-menuires-access19-p2": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf#page=2",
-    "les-menuires-access19-p1": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf#page=1"
+    "les-menuires-access19-p1": "https://static.lesmenuires.com/files/plan-station-menuires-hiver-fr-en.pdf#page=1",
+    "large-area-parking-1": "https://lesmenuires.com/fr/acces-transports"
   },
   "sourceLabels": {
     "les-menuires-access19-p2": "Undated map · p. 2",
-    "les-menuires-access19-p1": "Undated map · p. 1"
+    "les-menuires-access19-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -656,6 +658,100 @@
         "provider": "IGN France",
         "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46982&TILECOL=67916&FORMAT=image/jpeg"
       }
+    },
+    {
+      "name": "La Croisette outdoor parking",
+      "kind": "Parking",
+      "osm": "way/230026924",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.5386901,
+        45.3256669
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.5386901,45.3256669&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Cars line the curved outdoor parking strip north of the main buildings, separate from the covered structure."
+      },
+      "outline": [
+        [
+          6.5379987,
+          45.3262199
+        ],
+        [
+          6.5380922,
+          45.3262916
+        ],
+        [
+          6.538434,
+          45.3260513
+        ],
+        [
+          6.538688,
+          45.3258263
+        ],
+        [
+          6.5388476,
+          45.3256377
+        ],
+        [
+          6.5389297,
+          45.3254552
+        ],
+        [
+          6.5390204,
+          45.3250582
+        ],
+        [
+          6.5387881,
+          45.3250423
+        ],
+        [
+          6.5387673,
+          45.3252421
+        ],
+        [
+          6.5387333,
+          45.3253589
+        ],
+        [
+          6.5386974,
+          45.3254474
+        ],
+        [
+          6.5386264,
+          45.3255041
+        ],
+        [
+          6.5386469,
+          45.325516
+        ],
+        [
+          6.5386439,
+          45.325537
+        ],
+        [
+          6.5385945,
+          45.3256231
+        ],
+        [
+          6.5384605,
+          45.3257805
+        ],
+        [
+          6.5382726,
+          45.3259604
+        ],
+        [
+          6.5379987,
+          45.3262199
+        ]
+      ],
+      "sector": "La Croisette"
     }
   ]
 }

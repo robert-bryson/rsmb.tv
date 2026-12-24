@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.indyskipass.com/our-resorts/big-moose"
+    "lodges0": "https://www.indyskipass.com/our-resorts/big-moose",
+    "large-area-parking-1": "https://skibigmoose.com/trail-map"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,56 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.704909,45.5047008,-69.699141,45.5087432/900x900.jpg?collection=naip&item=me_m_4506927_sw_19_060_20211006&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2021-10-06"
       }
+    },
+    {
+      "name": "Base Lodge public lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -69.7012416,
+        45.5068822
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.703818,45.5049598,-69.69805,45.5090022/900x900.jpg?collection=naip&item=me_m_4506927_sw_19_060_20211006&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-10-06",
+        "checkedOn": "2026-12-24",
+        "observation": "The same gravel bank is visible on two dated flights inside the road loop. Only the widened strip toward the lodge is included, clear of the field and the lift.",
+        "result": "aligned"
+      },
+      "sector": "Base Lodge",
+      "outline": [
+        [
+          -69.7015108,
+          45.506981
+        ],
+        [
+          -69.7012801,
+          45.5069361
+        ],
+        [
+          -69.7009468,
+          45.5068912
+        ],
+        [
+          -69.7009853,
+          45.5068193
+        ],
+        [
+          -69.7012929,
+          45.5068283
+        ],
+        [
+          -69.7015236,
+          45.5068912
+        ],
+        [
+          -69.7015108,
+          45.506981
+        ]
+      ]
     }
   ]
 }

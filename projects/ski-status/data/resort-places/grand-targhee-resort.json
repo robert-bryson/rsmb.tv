@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "grand-targhee-resort-3-p1": "https://www.grandtarghee.com/sites/default/files/2025-12/Download%20Base%20Area%20Map%20.pdf",
-    "grand-targhee-resort-0-p1": "https://www.grandtarghee.com/sites/default/files/2026-10/GRAND%20TARGHEE-01.1%2009242026forWEB_0.pdf"
+    "grand-targhee-resort-0-p1": "https://www.grandtarghee.com/sites/default/files/2026-10/GRAND%20TARGHEE-01.1%2009242026forWEB_0.pdf",
+    "large-area-parking-1": "https://www.grandtarghee.com/stay/getting-here/parking-travel-report"
   },
   "sourceLabels": {
     "grand-targhee-resort-3-p1": "Undated map · p. 1",
-    "grand-targhee-resort-0-p1": "2026/27 map · p. 1"
+    "grand-targhee-resort-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -109,6 +111,92 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-12"
       }
+    },
+    {
+      "name": "Lot 1",
+      "kind": "Parking",
+      "osm": "way/1300265679",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -110.9590675,
+        43.7882056
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-110.9590675,43.7882056&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The inner lot follows the buildings beside the arrival loop. Check paid parking periods."
+      },
+      "outline": [
+        [
+          -110.9589212,
+          43.7891589
+        ],
+        [
+          -110.9587751,
+          43.7891842
+        ],
+        [
+          -110.9583337,
+          43.7889606
+        ],
+        [
+          -110.9580103,
+          43.7893602
+        ],
+        [
+          -110.9577867,
+          43.7892658
+        ],
+        [
+          -110.9581276,
+          43.7888497
+        ],
+        [
+          -110.9583629,
+          43.7886419
+        ],
+        [
+          -110.9586757,
+          43.7882051
+        ],
+        [
+          -110.9588803,
+          43.7877156
+        ],
+        [
+          -110.9594035,
+          43.7870509
+        ],
+        [
+          -110.9597192,
+          43.787188
+        ],
+        [
+          -110.959804,
+          43.7873295
+        ],
+        [
+          -110.9598127,
+          43.7874118
+        ],
+        [
+          -110.9596461,
+          43.7878232
+        ],
+        [
+          -110.9591931,
+          43.7887527
+        ],
+        [
+          -110.9589212,
+          43.7891589
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

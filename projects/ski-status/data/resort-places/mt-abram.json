@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.mtabram.com/about/directions/"
+    "lodges0": "https://www.mtabram.com/about/directions/",
+    "large-area-parking-1": "https://www.mtabram.com/about/directions/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,64 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.70962,44.3777768,-70.703964,44.3818192/900x900.jpg?collection=naip&item=me_m_4407035_sw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-27"
       }
+    },
+    {
+      "name": "Mainside lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -70.707018,
+        44.380406
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.709846,44.3783848,-70.70419,44.3824272/900x900.jpg?collection=naip&item=me_m_4407035_sw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-27",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking section sits between the lodge and the solar panels. The northern access lane and the buildings are excluded.",
+        "result": "aligned"
+      },
+      "sector": "Mainside Lodge",
+      "outline": [
+        [
+          -70.7075459,
+          44.3805138
+        ],
+        [
+          -70.7072568,
+          44.3806036
+        ],
+        [
+          -70.7066786,
+          44.3807384
+        ],
+        [
+          -70.7059496,
+          44.3805857
+        ],
+        [
+          -70.7060251,
+          44.3803701
+        ],
+        [
+          -70.7064775,
+          44.3802174
+        ],
+        [
+          -70.7072191,
+          44.3801455
+        ],
+        [
+          -70.7075962,
+          44.3802533
+        ],
+        [
+          -70.7075459,
+          44.3805138
+        ]
+      ]
     }
   ]
 }

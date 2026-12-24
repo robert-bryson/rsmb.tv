@@ -33,10 +33,10 @@
       "name": "Base lot",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
-        -107.337557,
-        39.3998455
+        -107.3377197,
+        39.3997916
       ],
       "sheet": "parking0",
       "positionCheck": {
@@ -44,6 +44,42 @@
         "outcome": "confirmed",
         "note": "The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces.",
         "source": "https://sunlightmtn.com/explore/parking-shuttles/"
+      },
+      "outline": [
+        [
+          -107.3380801,
+          39.4000431
+        ],
+        [
+          -107.3378941,
+          39.4000162
+        ],
+        [
+          -107.3374059,
+          39.3997916
+        ],
+        [
+          -107.3375686,
+          39.3996569
+        ],
+        [
+          -107.3379639,
+          39.3998006
+        ],
+        [
+          -107.3380801,
+          39.4000431
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3401726,39.3978243,-107.3349414,39.4018667/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The operator plan and two flights identify the Main Lot on the lodge side of the wooded divider. The lower lot and the turnaround are excluded.",
+        "result": "aligned",
+        "support": "https://sunlightmtn.com/wp-content/uploads/2025/10/Parking-Map-Sunlight-Mountain-hero-1024x512.png"
       }
     }
   ],

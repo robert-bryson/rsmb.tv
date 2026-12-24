@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.sugarloaf.com/mountain-info",
-    "sugarloaf-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/dfcf8f514a7b5fd6c62814f5939fd7b6ea9d24c1.pdf"
+    "sugarloaf-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/dfcf8f514a7b5fd6c62814f5939fd7b6ea9d24c1.pdf",
+    "large-area-parking-1": "https://www.sugarloaf.com/parking-and-shuttles"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "sugarloaf-0-p1": "Undated map · p. 1"
+    "sugarloaf-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -68,6 +70,132 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.3109898,45.0519733,-70.3052676,45.0560157/900x900.jpg?collection=naip&item=me_m_4507062_se_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-10-02"
       }
+    },
+    {
+      "name": "Parking Lot C",
+      "kind": "Parking",
+      "osm": "way/255104115",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.3096425,
+        45.0552576
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.3096425,45.0552576&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named middle parking terrace lies between parallel wooded dividers."
+      },
+      "outline": [
+        [
+          -70.3111054,
+          45.0556551
+        ],
+        [
+          -70.3098171,
+          45.0555201
+        ],
+        [
+          -70.3094349,
+          45.0555051
+        ],
+        [
+          -70.3092685,
+          45.0554926
+        ],
+        [
+          -70.3090845,
+          45.0554201
+        ],
+        [
+          -70.3088828,
+          45.0553401
+        ],
+        [
+          -70.3086244,
+          45.0552726
+        ],
+        [
+          -70.3083165,
+          45.0552126
+        ],
+        [
+          -70.3082563,
+          45.0551801
+        ],
+        [
+          -70.3081926,
+          45.0550701
+        ],
+        [
+          -70.3081926,
+          45.0549651
+        ],
+        [
+          -70.3082068,
+          45.0548925
+        ],
+        [
+          -70.3082315,
+          45.0548625
+        ],
+        [
+          -70.3083023,
+          45.05486
+        ],
+        [
+          -70.3089925,
+          45.05493
+        ],
+        [
+          -70.3094455,
+          45.0550026
+        ],
+        [
+          -70.3099941,
+          45.0550776
+        ],
+        [
+          -70.310263,
+          45.0551126
+        ],
+        [
+          -70.3103869,
+          45.0551426
+        ],
+        [
+          -70.3104895,
+          45.0551876
+        ],
+        [
+          -70.3105816,
+          45.0552126
+        ],
+        [
+          -70.3106807,
+          45.0552351
+        ],
+        [
+          -70.3107691,
+          45.0552701
+        ],
+        [
+          -70.3108328,
+          45.0552951
+        ],
+        [
+          -70.3110838,
+          45.0556266
+        ],
+        [
+          -70.3111054,
+          45.0556551
+        ]
+      ],
+      "sector": "Sugarloaf Access Road"
     }
   ]
 }

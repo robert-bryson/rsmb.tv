@@ -29,10 +29,10 @@
       "name": "Main lodge parking",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
-        -73.945984,
-        44.2499495
+        -73.9459088,
+        44.2500034
       ],
       "sheet": "operator-3c8f8a66a02e",
       "positionCheck": {
@@ -40,6 +40,38 @@
         "outcome": "confirmed",
         "note": "The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial.",
         "source": "https://www.scottscobblenordic.com/trail-map-conditions"
+      },
+      "outline": [
+        [
+          -73.9461847,
+          44.2500393
+        ],
+        [
+          -73.9456705,
+          44.2501202
+        ],
+        [
+          -73.9456203,
+          44.2500034
+        ],
+        [
+          -73.9461345,
+          44.2499226
+        ],
+        [
+          -73.9461847,
+          44.2500393
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9488057,44.2479283,-73.9431623,44.2519707/900x900.jpg?collection=naip&item=ny_m_4407341_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-28",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The trail plan and striped bays identify the main lot northwest of the clubhouse. The marker shifts into the occupied middle row clear of the driveway and sled hill.",
+        "result": "aligned",
+        "support": "https://drive.google.com/uc?export=download&id=1T9AlfH4sIsDHtgucQf2Tr7jVjqfmIUvS"
       }
     }
   ],

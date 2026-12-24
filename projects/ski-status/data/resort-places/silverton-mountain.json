@@ -24,6 +24,15 @@
         "outcome": "deferred",
         "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
         "source": "https://silvertonmountain.com/town/directions/"
+      },
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-107.6654981,37.884882&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The turnout shares a narrow shoulder with the ski buses. Winter images do not separate visitor spaces from the turning area. Follow the parking attendant.",
+        "result": "site",
+        "support": "https://silvertonmountain.com/town/directions/"
       }
     }
   ],

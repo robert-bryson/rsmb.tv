@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "harper-mountain-0-p1": "https://harpermountain.com/wp-content/uploads/2020/10/Map-Only-Web-Download.pdf"
+    "harper-mountain-0-p1": "https://harpermountain.com/wp-content/uploads/2020/10/Map-Only-Web-Download.pdf",
+    "large-area-parking-1": "https://harpermountain.com/wp-content/uploads/2020/10/Map-Only-Web-Download.pdf"
   },
   "sourceLabels": {
-    "harper-mountain-0-p1": "Undated map · p. 1"
+    "harper-mountain-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,108 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.13829,50.723644&level=17"
       }
+    },
+    {
+      "name": "Lodge day parking",
+      "kind": "Parking",
+      "osm": "way/206422153",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.1386289,
+        50.7242453
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.1386289,50.7242453&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The curved parking spur follows the tree line above the lodge access."
+      },
+      "outline": [
+        [
+          -120.1381604,
+          50.7237896
+        ],
+        [
+          -120.1382474,
+          50.7239316
+        ],
+        [
+          -120.1383813,
+          50.7241075
+        ],
+        [
+          -120.1385554,
+          50.724347
+        ],
+        [
+          -120.1386559,
+          50.7245145
+        ],
+        [
+          -120.1389438,
+          50.7246077
+        ],
+        [
+          -120.1393925,
+          50.724701
+        ],
+        [
+          -120.139724,
+          50.7246205
+        ],
+        [
+          -120.1398211,
+          50.7245675
+        ],
+        [
+          -120.1398244,
+          50.7244912
+        ],
+        [
+          -120.1393892,
+          50.7245039
+        ],
+        [
+          -120.1391213,
+          50.7244763
+        ],
+        [
+          -120.1389338,
+          50.7243788
+        ],
+        [
+          -120.1387563,
+          50.7242283
+        ],
+        [
+          -120.1386191,
+          50.7240884
+        ],
+        [
+          -120.1385186,
+          50.7239507
+        ],
+        [
+          -120.1384416,
+          50.723851
+        ],
+        [
+          -120.138455,
+          50.7238044
+        ],
+        [
+          -120.1382728,
+          50.723822
+        ],
+        [
+          -120.1381604,
+          50.7237896
+        ]
+      ],
+      "sector": "Lodge"
     }
   ]
 }

@@ -6,11 +6,17 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "mt-seymour-1-p1": "https://nrs.objectstore.gov.bc.ca/kuwyyf/mount_seymour_parking_map_62573de964.pdf",
-    "mt-seymour-0-p1": "https://mtseymour.ca/sites/default/files/2024-10/Trail%20Map%2024_25.pdf"
+    "mt-seymour-0-p1": "https://mtseymour.ca/sites/default/files/2024-10/Trail%20Map%2024_25.pdf",
+    "large-area-parking-1": "https://mtseymour.ca/the-mountain/getting-here",
+    "large-area-parking-2": "https://mtseymour.ca/the-mountain/getting-here",
+    "large-area-parking-3": "https://mtseymour.ca/the-mountain/getting-here"
   },
   "sourceLabels": {
     "mt-seymour-1-p1": "Undated map · p. 1",
-    "mt-seymour-0-p1": "2024/25 map · p. 1"
+    "mt-seymour-0-p1": "2024/25 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide",
+    "large-area-parking-3": "Winter parking guide"
   },
   "places": [
     {
@@ -115,6 +121,408 @@
         "observation": "The round white roof matches the mapped yurt at the trail junction.",
         "support": "https://mtseymour.ca/groups/group-spaces"
       }
+    },
+    {
+      "name": "P4",
+      "kind": "Parking",
+      "osm": "way/460265406",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -122.9483416,
+        49.3658295
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9483416,49.3658295&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named parking bank curves around the base buildings and has several rows of vehicles."
+      },
+      "outline": [
+        [
+          -122.9493675,
+          49.364127
+        ],
+        [
+          -122.9489176,
+          49.3645766
+        ],
+        [
+          -122.9483925,
+          49.365105
+        ],
+        [
+          -122.9486726,
+          49.3652281
+        ],
+        [
+          -122.9482724,
+          49.3656595
+        ],
+        [
+          -122.9480212,
+          49.3655563
+        ],
+        [
+          -122.9480137,
+          49.3656875
+        ],
+        [
+          -122.9480045,
+          49.3657166
+        ],
+        [
+          -122.948021,
+          49.3657891
+        ],
+        [
+          -122.9479107,
+          49.3661043
+        ],
+        [
+          -122.9479083,
+          49.3661191
+        ],
+        [
+          -122.9479143,
+          49.3661195
+        ],
+        [
+          -122.9478958,
+          49.3662317
+        ],
+        [
+          -122.9478828,
+          49.3662811
+        ],
+        [
+          -122.9478851,
+          49.3663215
+        ],
+        [
+          -122.9478872,
+          49.366362
+        ],
+        [
+          -122.9479003,
+          49.3664579
+        ],
+        [
+          -122.9479037,
+          49.3664924
+        ],
+        [
+          -122.9479163,
+          49.366609
+        ],
+        [
+          -122.9479278,
+          49.366692
+        ],
+        [
+          -122.9479331,
+          49.3667108
+        ],
+        [
+          -122.9479347,
+          49.3667135
+        ],
+        [
+          -122.9479828,
+          49.3667059
+        ],
+        [
+          -122.948029,
+          49.3668297
+        ],
+        [
+          -122.9480401,
+          49.366885
+        ],
+        [
+          -122.9480463,
+          49.3668947
+        ],
+        [
+          -122.9480573,
+          49.3669099
+        ],
+        [
+          -122.9483208,
+          49.3671152
+        ],
+        [
+          -122.9483574,
+          49.3671465
+        ],
+        [
+          -122.9483968,
+          49.3671802
+        ],
+        [
+          -122.9484227,
+          49.3672038
+        ],
+        [
+          -122.9484399,
+          49.3672231
+        ],
+        [
+          -122.9484508,
+          49.3672445
+        ],
+        [
+          -122.9484619,
+          49.3672839
+        ],
+        [
+          -122.9484738,
+          49.3673044
+        ],
+        [
+          -122.9484905,
+          49.3673214
+        ],
+        [
+          -122.9485157,
+          49.3673383
+        ],
+        [
+          -122.9485306,
+          49.3673302
+        ],
+        [
+          -122.9485565,
+          49.3673456
+        ],
+        [
+          -122.9485924,
+          49.3673614
+        ],
+        [
+          -122.9487434,
+          49.3674233
+        ],
+        [
+          -122.9488711,
+          49.3674753
+        ],
+        [
+          -122.9489427,
+          49.3675007
+        ],
+        [
+          -122.9489717,
+          49.3675108
+        ],
+        [
+          -122.9490092,
+          49.3675215
+        ],
+        [
+          -122.9490567,
+          49.367532
+        ],
+        [
+          -122.9491174,
+          49.3675114
+        ],
+        [
+          -122.9491469,
+          49.3675013
+        ],
+        [
+          -122.9493142,
+          49.3671426
+        ],
+        [
+          -122.9489452,
+          49.3669922
+        ],
+        [
+          -122.9488213,
+          49.3669243
+        ],
+        [
+          -122.9486563,
+          49.3668073
+        ],
+        [
+          -122.9485705,
+          49.3665725
+        ],
+        [
+          -122.9485533,
+          49.3663545
+        ],
+        [
+          -122.9485705,
+          49.3661086
+        ],
+        [
+          -122.9487421,
+          49.3656558
+        ],
+        [
+          -122.9488934,
+          49.365416
+        ],
+        [
+          -122.9494504,
+          49.3648022
+        ],
+        [
+          -122.9498826,
+          49.3643561
+        ],
+        [
+          -122.9497838,
+          49.3643033
+        ],
+        [
+          -122.9496632,
+          49.3642585
+        ],
+        [
+          -122.9493675,
+          49.364127
+        ]
+      ],
+      "sector": "Three Peaks Lodge"
+    },
+    {
+      "name": "P2",
+      "kind": "Parking",
+      "osm": "way/397371935",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -122.9508717,
+        49.3623336
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9508717,49.3623336&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The outer parking rectangle backs onto the Enquist buildings just off the road."
+      },
+      "outline": [
+        [
+          -122.9515659,
+          49.3621597
+        ],
+        [
+          -122.9509375,
+          49.3619137
+        ],
+        [
+          -122.9508331,
+          49.3618724
+        ],
+        [
+          -122.9507991,
+          49.3618607
+        ],
+        [
+          -122.9507816,
+          49.3618539
+        ],
+        [
+          -122.9506206,
+          49.362029
+        ],
+        [
+          -122.9505744,
+          49.3620796
+        ],
+        [
+          -122.9504001,
+          49.3622634
+        ],
+        [
+          -122.9502244,
+          49.3624601
+        ],
+        [
+          -122.9501809,
+          49.3625074
+        ],
+        [
+          -122.9509652,
+          49.3628132
+        ],
+        [
+          -122.9515659,
+          49.3621597
+        ]
+      ],
+      "sector": "Enquist Lodge"
+    },
+    {
+      "name": "P3",
+      "kind": "Parking",
+      "osm": "way/40256428",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -122.9495596,
+        49.3637544
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9495596,49.3637544&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The separate P3 parking apron follows the forested bend below P4."
+      },
+      "outline": [
+        [
+          -122.9496632,
+          49.3642585
+        ],
+        [
+          -122.9501485,
+          49.3635848
+        ],
+        [
+          -122.9501497,
+          49.3635373
+        ],
+        [
+          -122.9495727,
+          49.3632502
+        ],
+        [
+          -122.949357,
+          49.363374
+        ],
+        [
+          -122.9490959,
+          49.3636378
+        ],
+        [
+          -122.9490906,
+          49.3638428
+        ],
+        [
+          -122.9494138,
+          49.3640262
+        ],
+        [
+          -122.9493675,
+          49.364127
+        ],
+        [
+          -122.9496632,
+          49.3642585
+        ]
+      ],
+      "sector": "Alpine base"
     }
   ]
 }

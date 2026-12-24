@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "tschiertschen-chur-1-p1": "https://www.tschiertschen.ch/sites/tschiertschen/files/2025-09/tschiertschen_winter_broschuere_2025-2026.pdf#page=1"
+    "tschiertschen-chur-1-p1": "https://www.tschiertschen.ch/sites/tschiertschen/files/2025-09/tschiertschen_winter_broschuere_2025-2026.pdf#page=1",
+    "large-area-parking-1": "https://www.tschiertschen.ch/de/service/information/anreise"
   },
   "sourceLabels": {
-    "tschiertschen-chur-1-p1": "2025/26 map · p. 1"
+    "tschiertschen-chur-1-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -74,6 +76,176 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69030/46204.jpeg"
       }
+    },
+    {
+      "name": "Tschiertschen village day parking",
+      "kind": "Parking",
+      "osm": "way/405933780",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        9.6027961,
+        46.8198994
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.6027961,46.8198994&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long public vehicle bank follows the village approach, distinct from hotel parking."
+      },
+      "outline": [
+        [
+          9.6045907,
+          46.8193582
+        ],
+        [
+          9.6033038,
+          46.8196848
+        ],
+        [
+          9.6031262,
+          46.8197358
+        ],
+        [
+          9.6029702,
+          46.8197882
+        ],
+        [
+          9.6027963,
+          46.8198521
+        ],
+        [
+          9.6017091,
+          46.8202723
+        ],
+        [
+          9.6016471,
+          46.8202874
+        ],
+        [
+          9.6015882,
+          46.8202946
+        ],
+        [
+          9.6015347,
+          46.8202969
+        ],
+        [
+          9.6012502,
+          46.8202874
+        ],
+        [
+          9.6012448,
+          46.820363
+        ],
+        [
+          9.6015086,
+          46.8203731
+        ],
+        [
+          9.6015531,
+          46.8203735
+        ],
+        [
+          9.6016005,
+          46.8203717
+        ],
+        [
+          9.6016307,
+          46.8204406
+        ],
+        [
+          9.6016812,
+          46.8204342
+        ],
+        [
+          9.601727,
+          46.8204248
+        ],
+        [
+          9.6017833,
+          46.8204094
+        ],
+        [
+          9.6018462,
+          46.8203874
+        ],
+        [
+          9.6027695,
+          46.8200334
+        ],
+        [
+          9.6027616,
+          46.8199564
+        ],
+        [
+          9.6030513,
+          46.819851
+        ],
+        [
+          9.6031308,
+          46.8198222
+        ],
+        [
+          9.6032233,
+          46.8197934
+        ],
+        [
+          9.6033266,
+          46.8197657
+        ],
+        [
+          9.6034975,
+          46.8197222
+        ],
+        [
+          9.6035312,
+          46.8197818
+        ],
+        [
+          9.6046046,
+          46.8195204
+        ],
+        [
+          9.6047185,
+          46.8194988
+        ],
+        [
+          9.604824,
+          46.819492
+        ],
+        [
+          9.6050082,
+          46.8194932
+        ],
+        [
+          9.6050108,
+          46.8194214
+        ],
+        [
+          9.6048271,
+          46.8194163
+        ],
+        [
+          9.6047556,
+          46.8194195
+        ],
+        [
+          9.6046932,
+          46.8194276
+        ],
+        [
+          9.6046325,
+          46.8194395
+        ],
+        [
+          9.6045907,
+          46.8193582
+        ]
+      ],
+      "sector": "Village entrance"
     }
   ]
 }

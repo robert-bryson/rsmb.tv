@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "zermatt-matterhorn-1-p1": "https://zermatt.a.bigcontent.io/v1/static/Winter-2026-2027#page=1"
+    "zermatt-matterhorn-1-p1": "https://zermatt.a.bigcontent.io/v1/static/Winter-2026-2027#page=1",
+    "large-area-parking-1": "https://www.matterhorngotthardbahn.ch/en/stories/parking-matterhorn-terminal-taesch",
+    "large-precision-access-8928310498": "https://www.openstreetmap.org/node/8928310498"
   },
   "sourceLabels": {
-    "zermatt-matterhorn-1-p1": "2026/27 map · p. 1"
+    "zermatt-matterhorn-1-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-precision-access-8928310498": "Road connection to the parking garage"
   },
   "places": [
     {
@@ -87,6 +91,54 @@
         "result": "aligned",
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68331/46639.jpeg"
+      }
+    },
+    {
+      "name": "Matterhorn Terminal Täsch garage",
+      "kind": "Parking",
+      "osm": "way/116561806",
+      "osmTimestamp": "2025-04-02T06:16:03Z",
+      "point": [
+        7.7752886,
+        46.0686628
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34183/23297.jpeg",
+        "checkedOn": "2026-12-24",
+        "observation": "The garage directory agrees with the roof location within 3 m. The rail terminal reference lies beside the inbound drive to the south.",
+        "result": "aligned",
+        "support": "https://www.parking.ch/de/parkings/taesch/parkhaus-matterhorn"
+      },
+      "parkingPoint": "garage",
+      "sector": "Täsch railway transfer",
+      "parkingAccess": {
+        "checkedOn": "2026-12-24",
+        "note": "The garage pin marks the structure. The terminal waypoint is by the inbound drive at its southern end.",
+        "target": "Matterhorn Terminal Täsch garage approach",
+        "source": "https://www.matterhorngotthardbahn.ch/en/stories/parking-matterhorn-terminal-taesch"
+      }
+    },
+    {
+      "name": "Matterhorn Terminal Täsch garage approach",
+      "sector": "Täsch railway transfer",
+      "kind": "Access",
+      "precision": "junction",
+      "osm": "node/8928310498",
+      "osmTimestamp": "2021-07-17T09:43:47Z",
+      "point": [
+        7.7755323,
+        46.0678876
+      ],
+      "sheet": "large-precision-access-8928310498",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.7755323,46.0678876&level=18",
+        "checkedOn": "2026-12-24",
+        "result": "aligned",
+        "observation": "The one-way approach meets the covered parking aisle here. Follow parking signs for the gate and keep the outdoor drop-off separate."
       }
     }
   ]

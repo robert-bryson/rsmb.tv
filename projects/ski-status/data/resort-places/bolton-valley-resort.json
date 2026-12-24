@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.boltonvalley.com/plan-your-trip/getting-here/",
-    "bolton-valley-resort-1-p1": "https://www.boltonvalley.com/wp-content/uploads/2025/11/Bolton-BC-and-Nordic-map-2025-2026-web-a1-1.pdf"
+    "bolton-valley-resort-1-p1": "https://www.boltonvalley.com/wp-content/uploads/2025/11/Bolton-BC-and-Nordic-map-2025-2026-web-a1-1.pdf",
+    "large-area-parking-1": "https://www.boltonvalley.com/plan-your-trip/getting-here/"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "bolton-valley-resort-1-p1": "2025/26 map · p. 1"
+    "bolton-valley-resort-1-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -73,6 +75,60 @@
         "observation": "Vermont’s 2016–20 imagery shows the cabin roof in a snowy clearing. Foliage obscures it in the later surveys.",
         "support": "https://greenmountainclub.org/hike/gmc-rental-cabins/our-cabins/"
       }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "osm": "way/36079469",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.8513825,
+        44.4213278
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.8513825,44.4213278&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parallel parking aisles separated by trees occupy the main lodge approach."
+      },
+      "outline": [
+        [
+          -72.8517868,
+          44.4209043
+        ],
+        [
+          -72.8510896,
+          44.4206908
+        ],
+        [
+          -72.8504196,
+          44.4212779
+        ],
+        [
+          -72.8502848,
+          44.4214744
+        ],
+        [
+          -72.8509113,
+          44.4218239
+        ],
+        [
+          -72.8516838,
+          44.4219649
+        ],
+        [
+          -72.8524563,
+          44.4213825
+        ],
+        [
+          -72.8517868,
+          44.4209043
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

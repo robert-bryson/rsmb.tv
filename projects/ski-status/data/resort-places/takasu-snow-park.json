@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "takasu-snow-park-0-p1": "https://www.takasu.gr.jp/assets/img/gelande/map25-26.jpg",
-    "lodges0": "https://www.takasu.gr.jp/access/"
+    "lodges0": "https://www.takasu.gr.jp/access/",
+    "large-area-parking-1": "https://www.takasu.gr.jp/charge/"
   },
   "sourceLabels": {
     "takasu-snow-park-0-p1": "2025/26 map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,80 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/35.998196/136.877308/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Center House parking",
+      "kind": "Parking",
+      "osm": "way/959025992",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        136.8792263,
+        35.9984165
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=136.8792263,35.9984165&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Vehicle rows fill the dark cleared surface next to a snow-covered bank at the base."
+      },
+      "outline": [
+        [
+          136.8772953,
+          35.9975789
+        ],
+        [
+          136.8778869,
+          35.9987089
+        ],
+        [
+          136.878577,
+          35.9985228
+        ],
+        [
+          136.8789385,
+          35.9990346
+        ],
+        [
+          136.8797601,
+          35.9988552
+        ],
+        [
+          136.8804667,
+          35.9999985
+        ],
+        [
+          136.8807296,
+          36.0001447
+        ],
+        [
+          136.8815102,
+          35.9999187
+        ],
+        [
+          136.8808282,
+          35.9986624
+        ],
+        [
+          136.8799491,
+          35.9966882
+        ],
+        [
+          136.8789796,
+          35.9969076
+        ],
+        [
+          136.8779361,
+          35.997313
+        ],
+        [
+          136.8772953,
+          35.9975789
+        ]
+      ],
+      "sector": "Center House"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "thyon-base7-p1": "https://www.thyon.ch/app/uploads/thyon/2022/06/thyon-plan-de-station-2020-2021-a3-web.pdf"
+    "thyon-base7-p1": "https://www.thyon.ch/app/uploads/thyon/2022/06/thyon-plan-de-station-2020-2021-a3-web.pdf",
+    "large-area-parking-1": "https://www.thyon.ch/hiver/preparer-mon-sejour-2/stationner/"
   },
   "sourceLabels": {
-    "thyon-base7-p1": "2020/21 map · p. 1"
+    "thyon-base7-p1": "2020/21 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -272,6 +274,27 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46536.jpeg"
       }
+    },
+    {
+      "name": "Les Masses parking",
+      "kind": "Parking",
+      "osm": "node/9723243504",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.3952787,
+        46.1779265
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.3952787,46.1779265&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped underground parking site is on the bend beside the chairlift. The roof and marked apron establish the site but not a ramp."
+      },
+      "parkingPoint": "garage",
+      "sector": "Les Masses"
     }
   ]
 }

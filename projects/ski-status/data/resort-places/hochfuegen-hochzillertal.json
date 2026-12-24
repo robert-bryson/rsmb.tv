@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "hochfuegen-hochzillertal-0-p1": "https://www.hochzillertal.com/fileadmin/Pistenplan-Busplan_2025-26_komplett.pdf#page=1",
-    "hochfuegen-hochzillertal-0-p2": "https://www.hochzillertal.com/fileadmin/Pistenplan-Busplan_2025-26_komplett.pdf#page=2"
+    "hochfuegen-hochzillertal-0-p2": "https://www.hochzillertal.com/fileadmin/Pistenplan-Busplan_2025-26_komplett.pdf#page=2",
+    "large-area-parking-1": "https://www.hochzillertal.com/skiregion/lifte-und-pisten"
   },
   "sourceLabels": {
     "hochfuegen-hochzillertal-0-p1": "2025/26 map · p. 1",
-    "hochfuegen-hochzillertal-0-p2": "2025/26 map · p. 2"
+    "hochfuegen-hochzillertal-0-p2": "2025/26 map · p. 2",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -177,6 +179,27 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45960/69866.jpeg"
       }
+    },
+    {
+      "name": "Hochzillertal parking garage",
+      "kind": "Parking",
+      "osm": "way/129102776",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8755999,
+        47.2888648
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8755999,47.2888648&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The rectangular roof with solar panels matches the mapped multi-storey garage at the valley station."
+      },
+      "parkingPoint": "garage",
+      "sector": "Kaltenbach"
     }
   ]
 }

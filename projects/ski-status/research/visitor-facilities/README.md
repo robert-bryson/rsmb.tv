@@ -1,8 +1,40 @@
 # Visitor facilities across the winter map inventory
 
-December 23, 2026 · [Current inventory](two-destinations/current.csv) · [Original 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
+December 24, 2026 · [Current inventory](parking-snow/current.csv) · [Original 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
 
-**Current coverage** is 412 of 412 areas with map references including the pilot. Visitors can search 2,304 entries on 1,813 pins, including 245 outlined parking sections, six garage entrances, one garage point and eight approximate parking sites. Coverage means at least one supported destination in each area. Individual facilities can still be missing.
+## Current coverage
+
+All 412 areas with map references have visitor pins. Search covers 2,676 entries on 2,185 pins.
+A single pin can represent several destinations in one building.
+
+| Parking feature | Count |
+| --- | ---: |
+| Mapped lot outlines | 534 |
+| Partial outlines | 57 |
+| Garage locations | 23 |
+| Garage entrances | 6 |
+| Approximate sites | 8 |
+| **Total parking pins** | **628** |
+
+[Parking by area](parking-snow/areas.csv) lists 408 areas with parking. Of these, 401 have an outline, garage or garage entrance.
+One parking pin counts toward coverage even if other bases lack parking.
+The map records locations. The seasonal access guide records driving destinations and parking rules separately.
+
+## Review history
+
+Each review preserves its own totals. Start with the [current inventory](parking-snow/current.csv) to check the published map.
+
+The [snow and traffic review](parking-snow/README.md) compared winter images and plans for 15 markers at 14 areas. Five moved and seven gained partial outlines. Areas with an outline, garage or garage entrance rose from 395 to 401. See [parking by area](parking-snow/areas.csv), [four batches](parking-snow/batches.csv), [positions and winter dates](parking-snow/locations.csv) and [eight remaining checks](parking-snow/followups.csv).
+
+The [winter parking review](winter-parking/README.md) checked all 44 approximate markers at 37 areas. Twelve pins moved. Four gained mapped lot outlines and 25 gained partial outlines from aerials. Areas with at least one outlined lot, section, garage or garage entrance rose from 378 to 395. See [five batches](winter-parking/batches.csv), [positions and sources](winter-parking/locations.csv) and [checks at that stage](winter-parking/followups.csv).
+
+The [parking position review](parking-precision/README.md) checked all 60 approximate additions and the eight largest published coordinate differences. Three overlapped. We moved 28 pins, added 35 outlines, confirmed three garages and mapped two separate approach junctions. See [seven batches](parking-precision/batches.csv), [old and new positions](parking-precision/locations.csv), [garage approaches](parking-precision/approaches.csv) and [checks at that stage](parking-precision/followups.csv).
+
+The [area parking review](area-parking/README.md) checked the 306 areas that had no parking pins. We added 334 pins at 302 areas. See [31 batches](area-parking/batches.csv), [area decisions and four remaining gaps](area-parking/areas.csv) and [parking positions, aerial views and published coordinates](area-parking/locations.csv). This area count is separate from the earlier 84-base study.
+
+The [winter access follow-up](parking-access/README.md) found private, valet and restricted access at Moonlight, Montage and Perca. The map links those bases to verified alternatives. Parking remains at 81 of 84 bases. Two [road junctions](parking-access/positions.csv) now identify the approaches to Avet and Möslbahn. The inbound lanes remain unverified. See [all sectors](parking-access/sectors.csv) and [restricted sites](parking-access/restricted.csv).
+
+The [base parking study](base-parking/README.md) checked the 34 remaining bases without parking at 14 resorts. Coverage rose from 50 to 81 of 84 studied bases. Of the 31 newly covered bases, 24 have lift parking and seven have village or limited visitor options. See [all sectors](base-parking/sectors.csv), [base decisions](base-parking/bases.csv) and [locations, images and waypoint comparisons](base-parking/locations.csv).
 
 The [24-base review](two-destinations/README.md) revisited bases with two destinations at 14 resorts. They grew from 48 to 179 destinations. Nineteen now have parking. See [all 84 bases and 37 mountain sectors](two-destinations/sectors.csv), [changes by category](two-destinations/categories.csv), [parking decisions](two-destinations/parking.csv), [position checks](two-destinations/locations.csv), [waypoint comparisons](two-destinations/comparisons.csv) and [remaining questions](two-destinations/followups.csv).
 
@@ -72,7 +104,8 @@ The drawing check leaves out one label at a time and fits an affine transformati
 
 ## Continuing the review
 
-Start with the [aerial follow-ups](aerial-review/coverage.csv) and the 40 `existing-only` rows of the [village pass](village-review/coverage.csv). The original visual checklist also has unlocated labels at Teton Village, Mont Sutton and Jigatake. Prioritize current operator base maps, larger source images and local-language directories. Recheck undated or older evidence before relying on a tenant name.
+For parking, check the [eight approximate sites](parking-snow/followups.csv) and the [four areas without pins](area-parking/README.md#four-areas-without-a-pin).
+For other facilities, compare the [aerial follow-ups](aerial-review/coverage.csv) with the 40 `existing-only` rows of the [village review](village-review/coverage.csv). The original visual checklist also has unlocated labels at Teton Village, Mont Sutton and Jigatake. Prioritize current operator base maps, larger source images and local-language directories. Recheck undated or older evidence before relying on a tenant name.
 
 The lodge and parking record columns count source rows. Some rows cover groups of lots and some cover policies. They are unsuitable as totals for all real facilities. Blank control cells mean no eligible comparison. Use counts across batches to compute a combined rate. The pilot remains a separate baseline.
 
@@ -91,17 +124,40 @@ Keep local file paths relative to the archive. A symbolic link must resolve insi
 Use HTTPS links without credentials for external evidence.
 Keep the local reports and source images out of the published site.
 
+The generator compares the published files with the review records. Only `--write` changes the published files.
+The reports restore the positions from each review before they compare images.
+
 ```sh
 python3 -B projects/ski-status/scripts/visitor_facilities.py --batch 9 --suggest .cache/ski-status-facilities/batch9.csv
 python3 -B projects/ski-status/scripts/visitor_facilities.py
 python3 -B projects/ski-status/scripts/visitor_checks.py
 python3 -B projects/ski-status/scripts/visitor_aerial_report.py
 python3 -B projects/ski-status/scripts/visitor_expansion_report.py
+python3 -B projects/ski-status/scripts/visitor_parking_report.py
+python3 -B projects/ski-status/scripts/visitor_parking_report.py --winter
+python3 -B projects/ski-status/scripts/visitor_parking_report.py --snow
 npm run test:ski-terrain
-npx --no-install vitest run src/test/skiResortPlaces.test.ts
+npx --no-install vitest run src/test/skiResortPlaces.test.ts src/test/skiResortPlacesDetails.test.tsx
 ```
 
-The default archive is `.cache/ski-status-nas/assets`. The local working files under `.cache/ski-status-facilities` include `geo`, `text`, the [first 21 areas](aerial-review/README.md#reproduction), [expansion crops](aerial-expansion/README.md#reproduce-or-continue) and [alternate surveys](aerial-followup/README.md#inputs-and-replay). Restore the [position references](precision-review/README.md#replay) and [height samples](site-review/README.md#replay). Restore the [regional images](access-review/README.md#coverage-and-replay) for the newest overlays. Open `access-review.html` there for the latest seven checks and follow the links back through the earlier reviews. On macOS, use Pillow, Poppler and the Swift Vision reader to recreate missing page text. A different OCR version can change the candidate set. Retain the dated snapshot for exact comparisons.
+Open the local reports in `.cache/ski-status-facilities`.
+
+| Option | Report | Locations | Image views |
+| --- | --- | ---: | ---: |
+| No option | `parking-precision.html` | 65 | 170 |
+| `--winter` | `winter-parking.html` | 44 | 155 |
+| `--snow` | `parking-snow.html` | 15 | 103 |
+
+The reports revisit some sites. Do not add the location counts to calculate coverage.
+Use the **Mapped lots** filter to see new and retained lot outlines.
+Select **Partial sections** for outlines that cover only part of a lot.
+
+The default archive is `.cache/ski-status-nas/assets`. The working directory is `.cache/ski-status-facilities`.
+Restore `geo`, `text`, the [first 21 areas](aerial-review/README.md#reproduction), [expansion crops](aerial-expansion/README.md#reproduce-or-continue) and [alternate surveys](aerial-followup/README.md#inputs-and-replay).
+Restore the [position references](precision-review/README.md#replay), [height samples](site-review/README.md#replay) and [regional images](access-review/README.md#coverage-and-replay).
+Open `access-review.html` for the seven access checks.
+
+On macOS, use Pillow, Poppler and the Swift Vision reader to recreate missing page text. A different OCR version can change the candidate set. Retain the dated snapshot for exact comparisons.
 
 ```sh
 swiftc -O projects/ski-status/scripts/read-resort-map.swift -o .cache/ski-status-facilities/read

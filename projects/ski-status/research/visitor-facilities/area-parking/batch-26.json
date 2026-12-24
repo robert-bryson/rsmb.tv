@@ -1,0 +1,999 @@
+{
+  "manifest": "manifests/20261224T085328Z.json",
+  "areas": [
+    {
+      "area": "pinzolo",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel bank lies across the road from the valley station and its smaller forecourt.",
+      "sources": {
+        "=0": {
+          "url": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf",
+          "accessName": "Pinzolo gondola parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b0386088326f7aaa74e661dfda5eb9ad059361af37f6554e632b97d5373a76e9"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Pinzolo gondola parking",
+          "sector": "Pinzolo",
+          "source": "=0",
+          "observation": "The broad gravel bank lies across the road from the valley station and its smaller forecourt.",
+          "view": "e7234bf76422f62dd3465ea9cd6c74ee84f3fd0ce289350cb1cda17aaf95564c",
+          "osm": "way/87526650",
+          "point": [
+            10.7649184,
+            46.1638906
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.7649513,
+              46.1632837
+            ],
+            [
+              10.7653367,
+              46.1633025
+            ],
+            [
+              10.7652989,
+              46.1636256
+            ],
+            [
+              10.7652079,
+              46.1644044
+            ],
+            [
+              10.7651758,
+              46.1644741
+            ],
+            [
+              10.7651151,
+              46.1644974
+            ],
+            [
+              10.7645476,
+              46.1642035
+            ],
+            [
+              10.7645852,
+              46.1636478
+            ],
+            [
+              10.7645404,
+              46.1635713
+            ],
+            [
+              10.7645156,
+              46.1635274
+            ],
+            [
+              10.7644784,
+              46.1635019
+            ],
+            [
+              10.7646916,
+              46.1634254
+            ],
+            [
+              10.7648056,
+              46.1633564
+            ],
+            [
+              10.7648839,
+              46.1633021
+            ],
+            [
+              10.7649513,
+              46.1632837
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "andermatt-sedrun",
+      "checkedOn": "2026-12-24",
+      "review": "The paved outdoor banks north of the station match the operator’s coordinates. The military apron beside the helicopter marking is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.andermatt-sedrun-disentis.ch/en/service-providers/andermatt-center",
+          "accessName": "Andermatt station P1 and P2",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0d5ec16014871544599c14992782305a02d69776eb03fcdf382f442c8124e4de"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Andermatt station P1 and P2",
+          "sector": "Gütsch-Express",
+          "source": "=0",
+          "observation": "The paved outdoor banks north of the station match the operator’s coordinates. The military apron beside the helicopter marking is excluded.",
+          "view": "768012e12df79e88a555ddd35d951becbb75383e5c321a7815011b39c7cef267",
+          "osm": "way/101923574",
+          "point": [
+            8.5930802,
+            46.6390139
+          ],
+          "group": "eu5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              8.5922653,
+              46.639544
+            ],
+            [
+              8.5922778,
+              46.6395063
+            ],
+            [
+              8.5922869,
+              46.6394533
+            ],
+            [
+              8.5923654,
+              46.6390957
+            ],
+            [
+              8.5926262,
+              46.6383678
+            ],
+            [
+              8.5935233,
+              46.6385895
+            ],
+            [
+              8.593392,
+              46.6388851
+            ],
+            [
+              8.5937707,
+              46.6390069
+            ],
+            [
+              8.5934408,
+              46.6394654
+            ],
+            [
+              8.5929608,
+              46.6393317
+            ],
+            [
+              8.5927819,
+              46.6396601
+            ],
+            [
+              8.5927303,
+              46.6396488
+            ],
+            [
+              8.5922653,
+              46.639544
+            ]
+          ],
+          "precision": "lot",
+          "comparison": [
+            8.5929677452348,
+            46.6388384554118
+          ],
+          "referenceSource": "https://www.andermatt-sedrun-disentis.ch/en/service-providers/andermatt-center"
+        }
+      ]
+    },
+    {
+      "area": "nendaz",
+      "checkedOn": "2026-12-24",
+      "review": "The municipal parking bank with a planted central divider abuts the sports center at the edge of the Écluses green, as described in the visitor guide.",
+      "sources": {
+        "=0": {
+          "url": "https://www.nendaz.ch/fr/P74899/parking-des-ecluses",
+          "accessName": "Parking des Écluses",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parking des Écluses",
+          "sector": "Haute-Nendaz",
+          "source": "=0",
+          "observation": "The municipal parking bank with a planted central divider abuts the sports center at the edge of the Écluses green, as described in the visitor guide.",
+          "view": "17660fa11c6bd427eecf2062e5850c02dea2ba307c211d1cc0f725d707c563bd",
+          "osm": "way/247397506",
+          "point": [
+            7.2909178,
+            46.1820534
+          ],
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.2904783,
+              46.1820634
+            ],
+            [
+              7.2910927,
+              46.1823457
+            ],
+            [
+              7.2913815,
+              46.1824131
+            ],
+            [
+              7.2915562,
+              46.1821491
+            ],
+            [
+              7.2908122,
+              46.1818066
+            ],
+            [
+              7.2906342,
+              46.1816938
+            ],
+            [
+              7.290584,
+              46.1817513
+            ],
+            [
+              7.2905087,
+              46.1820298
+            ],
+            [
+              7.2904783,
+              46.1820634
+            ]
+          ],
+          "mappedName": "Parking Centre Sportif",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "st-johann-in-tirol",
+      "checkedOn": "2026-12-24",
+      "review": "The named paved lot follows the diagonal approach to the valley station.",
+      "sources": {
+        "=0": {
+          "url": "https://www.bergbahnen-stjohann.at/de/anreise-und-parkplaetze.html",
+          "accessName": "P1 Harschbichl",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f696d7d1c8a13781dc3baa6127c2ea34d0e51b5011131843fc1558f2349bb6bc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P1 Harschbichl",
+          "sector": "Harschbichlbahn",
+          "source": "=0",
+          "observation": "The named paved lot follows the diagonal approach to the valley station.",
+          "view": "edc4e0ded946bdfa26bf6bfd387a021b74395950303b25fb300d83b6770cc18b",
+          "osm": "way/346979388",
+          "point": [
+            12.4266061,
+            47.5178461
+          ],
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.4250481,
+              47.5183459
+            ],
+            [
+              12.4250875,
+              47.5183081
+            ],
+            [
+              12.4251513,
+              47.5182504
+            ],
+            [
+              12.4253035,
+              47.5181321
+            ],
+            [
+              12.4253974,
+              47.5180595
+            ],
+            [
+              12.4255154,
+              47.5179666
+            ],
+            [
+              12.4256852,
+              47.5178557
+            ],
+            [
+              12.4257842,
+              47.5177994
+            ],
+            [
+              12.4258014,
+              47.517789
+            ],
+            [
+              12.4258863,
+              47.5177317
+            ],
+            [
+              12.4260115,
+              47.5176592
+            ],
+            [
+              12.4261507,
+              47.5175818
+            ],
+            [
+              12.426235,
+              47.5175262
+            ],
+            [
+              12.4263351,
+              47.5174602
+            ],
+            [
+              12.42647,
+              47.5173702
+            ],
+            [
+              12.4266066,
+              47.5172882
+            ],
+            [
+              12.4266431,
+              47.517286
+            ],
+            [
+              12.4267176,
+              47.5173073
+            ],
+            [
+              12.4267374,
+              47.5173408
+            ],
+            [
+              12.4267476,
+              47.5173675
+            ],
+            [
+              12.4267594,
+              47.5173852
+            ],
+            [
+              12.4267796,
+              47.517408
+            ],
+            [
+              12.4268003,
+              47.5174426
+            ],
+            [
+              12.4268213,
+              47.5174713
+            ],
+            [
+              12.4268518,
+              47.5174957
+            ],
+            [
+              12.4268829,
+              47.5175162
+            ],
+            [
+              12.4269539,
+              47.5175625
+            ],
+            [
+              12.4270426,
+              47.5176201
+            ],
+            [
+              12.4271157,
+              47.5176716
+            ],
+            [
+              12.4271974,
+              47.5177164
+            ],
+            [
+              12.427264,
+              47.5177549
+            ],
+            [
+              12.4273108,
+              47.5177791
+            ],
+            [
+              12.4273462,
+              47.5177955
+            ],
+            [
+              12.4273906,
+              47.5178067
+            ],
+            [
+              12.4274991,
+              47.5178162
+            ],
+            [
+              12.4275127,
+              47.5178381
+            ],
+            [
+              12.4275068,
+              47.517856
+            ],
+            [
+              12.4273673,
+              47.5179377
+            ],
+            [
+              12.4268536,
+              47.5181719
+            ],
+            [
+              12.4265156,
+              47.5183292
+            ],
+            [
+              12.4263511,
+              47.5181417
+            ],
+            [
+              12.4263301,
+              47.5181254
+            ],
+            [
+              12.426305,
+              47.5181204
+            ],
+            [
+              12.4262775,
+              47.5181239
+            ],
+            [
+              12.42562,
+              47.5183892
+            ],
+            [
+              12.4255855,
+              47.5183977
+            ],
+            [
+              12.4255198,
+              47.5184051
+            ],
+            [
+              12.4254797,
+              47.5184062
+            ],
+            [
+              12.4254318,
+              47.5184047
+            ],
+            [
+              12.4252198,
+              47.5183762
+            ],
+            [
+              12.4250379,
+              47.5183557
+            ],
+            [
+              12.4250481,
+              47.5183459
+            ]
+          ],
+          "mappedName": "Harschbichl Parkplatz",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "thyon",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped underground parking site is on the bend beside the chairlift. The roof and marked apron establish the site but not a ramp.",
+      "sources": {
+        "=0": {
+          "url": "https://www.thyon.ch/hiver/preparer-mon-sejour-2/stationner/",
+          "accessName": "Les Masses parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "62f37742157b448e53b675ba58a352ee50a020bcc5f294c655be498833f668a6"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Les Masses parking",
+          "sector": "Les Masses",
+          "source": "=0",
+          "observation": "The mapped underground parking site is on the bend beside the chairlift. The roof and marked apron establish the site but not a ramp.",
+          "view": "a2a00af8d18dc58d3f229eec619b62596d12021cd214a668f705d2452ac007d1",
+          "osm": "node/9723243504",
+          "point": [
+            7.3952787,
+            46.1779265
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "rauriser-hochalmbahnen",
+      "checkedOn": "2026-12-24",
+      "review": "A paved parking bank meets the station approach immediately above the roof.",
+      "sources": {
+        "=0": {
+          "url": "https://www.hochalmbahnen.at/hochalmbahnen/PDFs/RHA_Winterfolder_Legende_2026_27.pdf",
+          "accessName": "Hochalmbahn valley-station parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ea05bb7d32035f30b98e23495f2ec603b973740d7addd46f9dbf087810ebc9cc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hochalmbahn valley-station parking",
+          "sector": "Hochalmbahn",
+          "source": "=0",
+          "observation": "A paved parking bank meets the station approach immediately above the roof.",
+          "view": "18214eecfba6901392537e6527b242503e5e70d61b932e72866ba001abeadf3d",
+          "osm": "way/769098225",
+          "point": [
+            12.9908198,
+            47.223688
+          ],
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.9910101,
+              47.223808
+            ],
+            [
+              12.9909914,
+              47.2237498
+            ],
+            [
+              12.9910988,
+              47.2237194
+            ],
+            [
+              12.9910085,
+              47.223568
+            ],
+            [
+              12.9907999,
+              47.2236204
+            ],
+            [
+              12.9906812,
+              47.2235935
+            ],
+            [
+              12.9905304,
+              47.2236295
+            ],
+            [
+              12.9905994,
+              47.2237684
+            ],
+            [
+              12.9910101,
+              47.223808
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "see",
+      "checkedOn": "2026-12-24",
+      "review": "The angled parking banks are visible beside the curving valley road near the lift.",
+      "sources": {
+        "=": {
+          "url": "https://www.kappl-see.com/en/plan-your-trip/mobility",
+          "accessName": "Medrigjochbahn parking areas",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d4f7899458c2199157e1ff52c10041523fcf99e409af6b2bd2a339d9cc70d5ad"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Medrigjochbahn parking",
+          "sector": "Medrigjochbahn",
+          "source": "=",
+          "observation": "The angled parking banks are visible beside the curving valley road near the lift.",
+          "view": "6d936c0de46b104a4334454a3136c96c638e825d089718bb87b002524ff4aee1",
+          "osm": "way/137171324",
+          "point": [
+            10.4639711,
+            47.0809863
+          ],
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.4626186,
+              47.0802262
+            ],
+            [
+              10.4627013,
+              47.0802975
+            ],
+            [
+              10.4628501,
+              47.0804364
+            ],
+            [
+              10.4629912,
+              47.0805515
+            ],
+            [
+              10.463177,
+              47.080703
+            ],
+            [
+              10.4633242,
+              47.0808231
+            ],
+            [
+              10.4635177,
+              47.0809494
+            ],
+            [
+              10.4635888,
+              47.0809957
+            ],
+            [
+              10.4637432,
+              47.0810783
+            ],
+            [
+              10.4638038,
+              47.0811984
+            ],
+            [
+              10.4638639,
+              47.0812676
+            ],
+            [
+              10.4639636,
+              47.0813824
+            ],
+            [
+              10.4641511,
+              47.0815175
+            ],
+            [
+              10.4643771,
+              47.0815776
+            ],
+            [
+              10.464559,
+              47.0816264
+            ],
+            [
+              10.4647189,
+              47.0818215
+            ],
+            [
+              10.4649338,
+              47.0816226
+            ],
+            [
+              10.4647693,
+              47.0814833
+            ],
+            [
+              10.4647299,
+              47.0814499
+            ],
+            [
+              10.4646307,
+              47.081311
+            ],
+            [
+              10.4645149,
+              47.0812435
+            ],
+            [
+              10.4645259,
+              47.0811722
+            ],
+            [
+              10.464344,
+              47.0809582
+            ],
+            [
+              10.464322,
+              47.0808719
+            ],
+            [
+              10.4642172,
+              47.0808043
+            ],
+            [
+              10.4639747,
+              47.0805978
+            ],
+            [
+              10.4637376,
+              47.0805152
+            ],
+            [
+              10.4635392,
+              47.0804477
+            ],
+            [
+              10.4631478,
+              47.0801999
+            ],
+            [
+              10.4629879,
+              47.0801511
+            ],
+            [
+              10.4628281,
+              47.0801511
+            ],
+            [
+              10.4626186,
+              47.0802262
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "spieljoch",
+      "checkedOn": "2026-12-24",
+      "review": "Multiple vehicle rows surround the base buildings on the inside of the road bend.",
+      "sources": {
+        "=": {
+          "url": "https://www.spieljochbahn.at/parken/",
+          "accessName": "Spieljochbahn valley-station parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "1eaa3e44c1212e8298bb4bb7a4e75a317f2dd09f7800598b85a969096988066d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Spieljochbahn valley-station parking",
+          "sector": "Spieljochbahn",
+          "source": "=",
+          "observation": "Multiple vehicle rows surround the base buildings on the inside of the road bend.",
+          "view": "c05bb775a7825d94b3b5f2cd303612374e66488357364921f745e442b29fdd85",
+          "osm": "way/591672964",
+          "point": [
+            11.8430435,
+            47.3382487
+          ],
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.8425067,
+              47.3382293
+            ],
+            [
+              11.8426448,
+              47.3381638
+            ],
+            [
+              11.842905,
+              47.337854
+            ],
+            [
+              11.8434186,
+              47.3380492
+            ],
+            [
+              11.8436425,
+              47.3377838
+            ],
+            [
+              11.8436875,
+              47.3378047
+            ],
+            [
+              11.8438341,
+              47.3379841
+            ],
+            [
+              11.8433959,
+              47.3384801
+            ],
+            [
+              11.8433234,
+              47.3386137
+            ],
+            [
+              11.8430673,
+              47.3385564
+            ],
+            [
+              11.8429291,
+              47.3387136
+            ],
+            [
+              11.8425321,
+              47.33856
+            ],
+            [
+              11.8424596,
+              47.3385668
+            ],
+            [
+              11.8423531,
+              47.3385155
+            ],
+            [
+              11.8423713,
+              47.3383601
+            ],
+            [
+              11.8425067,
+              47.3382293
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "veysonnaz",
+      "checkedOn": "2026-12-24",
+      "review": "The named covered parking site lies under the hotel block near the gondola. The aerial locates the building only.",
+      "sources": {
+        "=0": {
+          "url": "https://www.veysonnaz.ch/fr/Z13645/parkings",
+          "accessName": "Veysonnaz village ski parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parking des Grangettes",
+          "sector": "Veysonnaz village",
+          "source": "=0",
+          "observation": "The named covered parking site lies under the hotel block near the gondola. The aerial locates the building only.",
+          "view": "767636d55a1c67b2d244674520ccd0e378e4bf3807db0efb425eab05247707ff",
+          "osm": "node/2494671096",
+          "point": [
+            7.3418856,
+            46.1957245
+          ],
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "mappedName": "Les Grangettes",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "bergbahnen-hohsaas",
+      "checkedOn": "2026-12-24",
+      "review": "Dense parking rows occupy the rectangular lot between the courts and wooded edge beside the station.",
+      "sources": {
+        "=": {
+          "url": "https://www.saas-fee.ch/de/anreise/parkplaetze-saastal",
+          "accessName": "Bergbahnen valley-station car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "e5babdf04c3770ac33f460f67369f9413014bbeaf246456c081ea0544b686deb"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Bergbahnen valley-station car park",
+          "sector": "Saas-Grund",
+          "source": "=",
+          "observation": "Dense parking rows occupy the rectangular lot between the courts and wooded edge beside the station.",
+          "view": "3744d7fc5d5c0a83f327f20c89001568e19bad641a98a57c1f7c81346b5a4894",
+          "osm": "way/222026794",
+          "point": [
+            7.9391468,
+            46.1274131
+          ],
+          "group": "eu5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.9388247,
+              46.1279895
+            ],
+            [
+              7.939203,
+              46.1279888
+            ],
+            [
+              7.9392617,
+              46.1277514
+            ],
+            [
+              7.9394763,
+              46.1275153
+            ],
+            [
+              7.9394931,
+              46.1274703
+            ],
+            [
+              7.9395088,
+              46.1274312
+            ],
+            [
+              7.9395701,
+              46.1273647
+            ],
+            [
+              7.9395786,
+              46.1270742
+            ],
+            [
+              7.9393747,
+              46.1270705
+            ],
+            [
+              7.9393824,
+              46.1268368
+            ],
+            [
+              7.9387574,
+              46.1269427
+            ],
+            [
+              7.9387762,
+              46.1277625
+            ],
+            [
+              7.938814,
+              46.1279682
+            ],
+            [
+              7.9388247,
+              46.1279895
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

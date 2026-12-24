@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "steinplatte-0-p1": "https://www.steinplatte.tirol/media/steinplatte-tariffolder-630x432mm-2026-27-de-en-web.pdf"
+    "steinplatte-0-p1": "https://www.steinplatte.tirol/media/steinplatte-tariffolder-630x432mm-2026-27-de-en-web.pdf",
+    "large-area-parking-1": "https://www.steinplatte.tirol/de/preise-winter.html",
+    "large-area-parking-2": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html"
   },
   "sourceLabels": {
-    "steinplatte-0-p1": "2026/27 map · p. 1"
+    "steinplatte-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -58,6 +62,282 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45771/70110.jpeg"
       }
+    },
+    {
+      "name": "Waidring gondola car park",
+      "kind": "Parking",
+      "osm": "way/22888022",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.5653246,
+        47.5877472
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.5653246,47.5877472&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The linked parking bays run along the gondola station on the north side of the village."
+      },
+      "outline": [
+        [
+          12.562647,
+          47.5878867
+        ],
+        [
+          12.5627562,
+          47.5876628
+        ],
+        [
+          12.5627142,
+          47.5876562
+        ],
+        [
+          12.5627207,
+          47.5876389
+        ],
+        [
+          12.5627755,
+          47.5876338
+        ],
+        [
+          12.5628401,
+          47.5875508
+        ],
+        [
+          12.5628831,
+          47.5875169
+        ],
+        [
+          12.5629556,
+          47.5874664
+        ],
+        [
+          12.563027,
+          47.5874375
+        ],
+        [
+          12.5631011,
+          47.5874272
+        ],
+        [
+          12.5638002,
+          47.5873421
+        ],
+        [
+          12.5641102,
+          47.5873297
+        ],
+        [
+          12.5642168,
+          47.5874353
+        ],
+        [
+          12.5644675,
+          47.5874911
+        ],
+        [
+          12.5648913,
+          47.5874508
+        ],
+        [
+          12.564957,
+          47.5876027
+        ],
+        [
+          12.5663639,
+          47.5872698
+        ],
+        [
+          12.566392,
+          47.5872627
+        ],
+        [
+          12.5667452,
+          47.5872381
+        ],
+        [
+          12.5669648,
+          47.5872341
+        ],
+        [
+          12.5672142,
+          47.5872535
+        ],
+        [
+          12.5674713,
+          47.5872539
+        ],
+        [
+          12.5677274,
+          47.5872617
+        ],
+        [
+          12.5679502,
+          47.5877383
+        ],
+        [
+          12.5676191,
+          47.5879221
+        ],
+        [
+          12.5670299,
+          47.5880073
+        ],
+        [
+          12.5666338,
+          47.5880053
+        ],
+        [
+          12.5664166,
+          47.5879832
+        ],
+        [
+          12.5659521,
+          47.5877663
+        ],
+        [
+          12.5651005,
+          47.5878908
+        ],
+        [
+          12.5639273,
+          47.5879551
+        ],
+        [
+          12.5635164,
+          47.5882603
+        ],
+        [
+          12.5628838,
+          47.5881943
+        ],
+        [
+          12.5629473,
+          47.5879301
+        ],
+        [
+          12.562647,
+          47.5878867
+        ]
+      ],
+      "sector": "Waidring"
+    },
+    {
+      "name": "Seegatterl P1 parking",
+      "kind": "Parking",
+      "osm": "way/591382742",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.5413503,
+        47.6570318
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.5413503,47.6570318&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named gravel bay lies beside the German valley station. Winter use is subject to lift customer rules."
+      },
+      "outline": [
+        [
+          12.5394795,
+          47.6576436
+        ],
+        [
+          12.5394466,
+          47.6577924
+        ],
+        [
+          12.5399658,
+          47.6579763
+        ],
+        [
+          12.5401427,
+          47.6577354
+        ],
+        [
+          12.5409427,
+          47.6574012
+        ],
+        [
+          12.5414043,
+          47.6573183
+        ],
+        [
+          12.5419658,
+          47.6573105
+        ],
+        [
+          12.5422158,
+          47.6571784
+        ],
+        [
+          12.5420697,
+          47.6571137
+        ],
+        [
+          12.5424081,
+          47.656808
+        ],
+        [
+          12.5428152,
+          47.6562752
+        ],
+        [
+          12.5427712,
+          47.6560873
+        ],
+        [
+          12.5426343,
+          47.6560946
+        ],
+        [
+          12.5424707,
+          47.6561353
+        ],
+        [
+          12.5421354,
+          47.656353
+        ],
+        [
+          12.541776,
+          47.6565409
+        ],
+        [
+          12.541308,
+          47.6566899
+        ],
+        [
+          12.5409164,
+          47.6568354
+        ],
+        [
+          12.5405596,
+          47.6570196
+        ],
+        [
+          12.5402043,
+          47.6572432
+        ],
+        [
+          12.5398649,
+          47.6573331
+        ],
+        [
+          12.5396772,
+          47.6574126
+        ],
+        [
+          12.5394795,
+          47.6576436
+        ]
+      ],
+      "sector": "Seegatterl"
     }
   ]
 }

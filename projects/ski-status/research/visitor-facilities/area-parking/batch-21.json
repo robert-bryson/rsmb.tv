@@ -1,0 +1,819 @@
+{
+  "manifest": "manifests/20261224T084901Z.json",
+  "areas": [
+    {
+      "area": "mount-st-louis-moonstone",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel parking bank follows the diagonal entrance road beside the base buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf",
+          "accessName": "Mount St. Louis base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ad7753c07404a40f0d49bea508dfd7f94132a863346ba2449f5c655423a83fb2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount St. Louis base parking",
+          "sector": "Mount St. Louis",
+          "source": "=0",
+          "observation": "The broad gravel parking bank follows the diagonal entrance road beside the base buildings.",
+          "view": "032d3937ab7c0756113ca144b8b7bd34b26feab3105ac50bdf4eb743073999d6",
+          "osm": "way/1151977058",
+          "point": [
+            -79.6656917,
+            44.6222724
+          ],
+          "group": "na33",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -79.667878,
+              44.6213846
+            ],
+            [
+              -79.6675943,
+              44.6216889
+            ],
+            [
+              -79.6673642,
+              44.6221778
+            ],
+            [
+              -79.6667225,
+              44.6228168
+            ],
+            [
+              -79.6662194,
+              44.6216349
+            ],
+            [
+              -79.6661374,
+              44.6216602
+            ],
+            [
+              -79.6666297,
+              44.6228262
+            ],
+            [
+              -79.6666389,
+              44.6228817
+            ],
+            [
+              -79.6664694,
+              44.6231916
+            ],
+            [
+              -79.6658719,
+              44.6234686
+            ],
+            [
+              -79.6656621,
+              44.6234831
+            ],
+            [
+              -79.6653013,
+              44.623376
+            ],
+            [
+              -79.6646335,
+              44.6231778
+            ],
+            [
+              -79.663978,
+              44.6229832
+            ],
+            [
+              -79.6659004,
+              44.6216297
+            ],
+            [
+              -79.6661961,
+              44.6214935
+            ],
+            [
+              -79.6668488,
+              44.621204
+            ],
+            [
+              -79.6670155,
+              44.621279
+            ],
+            [
+              -79.6674728,
+              44.6210618
+            ],
+            [
+              -79.667878,
+              44.6213846
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mont-rigaud",
+      "checkedOn": "2026-12-24",
+      "review": "The main vehicle rows occupy the open parking bank between the approach road and the base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://montrigaud.com/se-rendre-a-la-montagne/",
+          "accessName": "Mont Rigaud visitor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f415d66e8d7d58a08a6e32baa46245694c04b3d3901a17266318bbeaaa43a9d0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mont Rigaud visitor parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The main vehicle rows occupy the open parking bank between the approach road and the base buildings.",
+          "view": "27a3cf2b5ef55235da4978076a7a3ffaa7076599d548793674825778570080b1",
+          "point": [
+            -74.3402,
+            45.468744
+          ],
+          "pixel": [
+            170,
+            184
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "balme-vallorcine",
+      "checkedOn": "2026-12-24",
+      "review": "The paid lot has several vehicle rows above the village on the approach to the Charamillon gondola.",
+      "sources": {
+        "=0": {
+          "url": "https://domaineschamonix.montblancnaturalresort.com/en/acces-et-plans/balme",
+          "accessName": "Le Tour car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c33261dcef7f22c71d25caed484c31004daf778b3316c24a5f64b06258e6c1fb"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Le Tour car park",
+          "sector": "Le Tour",
+          "source": "=0",
+          "observation": "The paid lot has several vehicle rows above the village on the approach to the Charamillon gondola.",
+          "view": "f4d2197fdb6732b135713b44d517e320e2e0c99467e2f183184e08129db88595",
+          "osm": "way/32859039",
+          "point": [
+            6.945107,
+            46.0034581
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.9441484,
+              46.0029235
+            ],
+            [
+              6.9442506,
+              46.0030109
+            ],
+            [
+              6.9443047,
+              46.0030728
+            ],
+            [
+              6.9443519,
+              46.0031269
+            ],
+            [
+              6.9444484,
+              46.0032458
+            ],
+            [
+              6.9444839,
+              46.0032993
+            ],
+            [
+              6.9445214,
+              46.0033757
+            ],
+            [
+              6.9445362,
+              46.0034214
+            ],
+            [
+              6.9445543,
+              46.0034586
+            ],
+            [
+              6.9445892,
+              46.0034903
+            ],
+            [
+              6.9446254,
+              46.0035178
+            ],
+            [
+              6.9446743,
+              46.0035504
+            ],
+            [
+              6.944732,
+              46.0035779
+            ],
+            [
+              6.9449503,
+              46.0036817
+            ],
+            [
+              6.9450599,
+              46.0037358
+            ],
+            [
+              6.945135,
+              46.0037637
+            ],
+            [
+              6.9452014,
+              46.0037782
+            ],
+            [
+              6.9452523,
+              46.0037791
+            ],
+            [
+              6.9453093,
+              46.0037721
+            ],
+            [
+              6.9453665,
+              46.0037683
+            ],
+            [
+              6.9454193,
+              46.0037732
+            ],
+            [
+              6.9454979,
+              46.0037925
+            ],
+            [
+              6.9455507,
+              46.0038115
+            ],
+            [
+              6.9455856,
+              46.0038265
+            ],
+            [
+              6.9456004,
+              46.0038347
+            ],
+            [
+              6.945641,
+              46.0038537
+            ],
+            [
+              6.9460009,
+              46.0040431
+            ],
+            [
+              6.9462727,
+              46.0040408
+            ],
+            [
+              6.9463668,
+              46.0040333
+            ],
+            [
+              6.9464642,
+              46.0040043
+            ],
+            [
+              6.946575,
+              46.0039286
+            ],
+            [
+              6.9465341,
+              46.003906
+            ],
+            [
+              6.9464854,
+              46.0038671
+            ],
+            [
+              6.9461106,
+              46.0036767
+            ],
+            [
+              6.9456593,
+              46.0034578
+            ],
+            [
+              6.9452605,
+              46.003258
+            ],
+            [
+              6.9448893,
+              46.0030794
+            ],
+            [
+              6.9446808,
+              46.0029387
+            ],
+            [
+              6.9446347,
+              46.0029775
+            ],
+            [
+              6.944449,
+              46.0028731
+            ],
+            [
+              6.9444131,
+              46.0029044
+            ],
+            [
+              6.9443588,
+              46.0029274
+            ],
+            [
+              6.9442698,
+              46.002931
+            ],
+            [
+              6.9442226,
+              46.002931
+            ],
+            [
+              6.9441484,
+              46.0029235
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "whitepia-takasu",
+      "checkedOn": "2026-12-24",
+      "review": "The long paved parking apron runs northwest from the day center to the tree line. The pin represents the general lot.",
+      "sources": {
+        "=": {
+          "url": "https://whitepia.jp/access/",
+          "accessName": "Main resort parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d49ca0b378572aab2c9540416effa10a3c547ab59366d5bf43167e7cfe6bd824"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main resort parking",
+          "sector": "Day center",
+          "source": "=",
+          "observation": "The long paved parking apron runs northwest from the day center to the tree line. The pin represents the general lot.",
+          "view": "56f56bc43ce8fd44d95956b7cfce979b252fcb2c7f39731ae2df5577442abd01",
+          "point": [
+            136.934119,
+            35.957666
+          ],
+          "pixel": [
+            184,
+            69
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "pyha-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Multiple parking aisles back onto the road above the visitor center. The smaller building-front strip is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.pyha.fi/en/pyha-by-car",
+          "accessName": "Front Slopes and Naava parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "08e7a416ef7bdc67fcc796bb51154b6038bb230b99fd57003059010d83fd2c17"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Naava visitor center parking",
+          "sector": "Front Slopes",
+          "source": "=0",
+          "observation": "Multiple parking aisles back onto the road above the visitor center. The smaller building-front strip is excluded.",
+          "view": "39ccf7a69271f1e1ea7c09a748ac29986cde7cd6d9f84e58e165fca7a60e0dcc",
+          "osm": "way/274225559",
+          "point": [
+            27.2531971,
+            67.0201823
+          ],
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              27.2527827,
+              67.0204962
+            ],
+            [
+              27.2540946,
+              67.0202499
+            ],
+            [
+              27.253648,
+              67.0198997
+            ],
+            [
+              27.2519341,
+              67.0198685
+            ],
+            [
+              27.2519279,
+              67.0199587
+            ],
+            [
+              27.2522947,
+              67.0199651
+            ],
+            [
+              27.2523481,
+              67.0200077
+            ],
+            [
+              27.2522039,
+              67.0200384
+            ],
+            [
+              27.2527827,
+              67.0204962
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "destination-owls-head",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel rectangle sits below the bend in the forested access road.",
+      "sources": {
+        "=": {
+          "url": "https://owlshead.com/wp-content/uploads/2026/11/Carte-hiver2027_OH.pdf",
+          "accessName": "Ski base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "1666588c2958700e7624f1f5e94c45d3d41adf26d163ca68a5fcfdbd92a46ab2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ski base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The broad gravel rectangle sits below the bend in the forested access road.",
+          "view": "9680db27827e48b3d5c90c3673961f6114b0579d30c6ae7fe25165c34a76f2bb",
+          "osm": "way/437043710",
+          "point": [
+            -72.300009,
+            45.0737264
+          ],
+          "group": "na33",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.2989306,
+              45.0741873
+            ],
+            [
+              -72.2993405,
+              45.0734399
+            ],
+            [
+              -72.299363,
+              45.0733988
+            ],
+            [
+              -72.3010036,
+              45.0732655
+            ],
+            [
+              -72.3006953,
+              45.0741063
+            ],
+            [
+              -72.2989306,
+              45.0741873
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "ruka-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The named underground garage record locates the village plaza. The visible buildings identify the site without resolving either ramp.",
+      "sources": {
+        "=0": {
+          "url": "https://www.ruka.fi/en/travelling-to-kuusamo/getting-around/ruka-parking-hall",
+          "accessName": "Ruka Village heated parking hall",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ed37fcbcb93df5398ceadf7c3099999d5932feb0c147a2d4d00d39f1bafd8a83"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ruka Village heated parking hall",
+          "sector": "Ruka Village",
+          "source": "=0",
+          "observation": "The named underground garage record locates the village plaza. The visible buildings identify the site without resolving either ramp.",
+          "view": "d075c9665345cbb2eadf06043eb4b8d81bb5b451f542e8fc52bca97f8de841fa",
+          "osm": "way/177207805",
+          "point": [
+            29.1389767,
+            66.1665656
+          ],
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              29.1389484,
+              66.1664131
+            ],
+            [
+              29.138835,
+              66.1667075
+            ],
+            [
+              29.139005,
+              66.1667182
+            ],
+            [
+              29.1391185,
+              66.1664238
+            ],
+            [
+              29.1390416,
+              66.166419
+            ],
+            [
+              29.1389484,
+              66.1664131
+            ]
+          ],
+          "mappedName": "Rukan Parkkihalli",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-cortina",
+      "checkedOn": "2026-12-24",
+      "review": "Marked rows and parked cars fill the paved apron in front of the red-roofed hotel.",
+      "sources": {
+        "=": {
+          "url": "https://www.nori-cor.com/",
+          "accessName": "Hotel Green Plaza Hakuba parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c4f0664480b0455c9b07674f494928bcc18618ae3c5f6aa908519217a4b0fe4b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hotel Green Plaza Hakuba parking",
+          "sector": "Hotel Green Plaza",
+          "source": "=",
+          "observation": "Marked rows and parked cars fill the paved apron in front of the red-roofed hotel.",
+          "view": "4c398ea820b8dcb2d740615eb71d2f4c75e83c3c7dd65b71ba36e4d4ee6476cf",
+          "osm": "way/454962213",
+          "point": [
+            137.8887846,
+            36.7745867
+          ],
+          "group": "as4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.8887438,
+              36.773506
+            ],
+            [
+              137.889865,
+              36.7738948
+            ],
+            [
+              137.8895404,
+              36.7746597
+            ],
+            [
+              137.8889584,
+              36.7755663
+            ],
+            [
+              137.8888216,
+              36.7756673
+            ],
+            [
+              137.8879472,
+              36.7750099
+            ],
+            [
+              137.8880035,
+              36.7745394
+            ],
+            [
+              137.8883549,
+              36.7742687
+            ],
+            [
+              137.8887438,
+              36.773506
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-norikura-onsen",
+      "checkedOn": "2026-12-24",
+      "review": "A tapered paved parking court lies alongside the hotel on the Wakaguri approach.",
+      "sources": {
+        "=": {
+          "url": "https://www.hakunori.com/access/",
+          "accessName": "Wakaguri day-visitor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a7d1f4f5bc67a239388a1163aac121370f72a736b8ede19c97a74f968461a5fe"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Wakaguri day-visitor parking",
+          "sector": "Wakaguri",
+          "source": "=",
+          "observation": "A tapered paved parking court lies alongside the hotel on the Wakaguri approach.",
+          "view": "ffc98fcfa3ad7160fad72126042599a9eebee9876cfea7620bafdd8888e191a0",
+          "imagery": "GSI Japan",
+          "osm": "way/1266259784",
+          "point": [
+            137.8770804,
+            36.7637803
+          ],
+          "group": "as4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.876574,
+              36.7634961
+            ],
+            [
+              137.8771249,
+              36.7640167
+            ],
+            [
+              137.8773221,
+              36.7640539
+            ],
+            [
+              137.8775087,
+              36.7641984
+            ],
+            [
+              137.8776087,
+              36.7641614
+            ],
+            [
+              137.8769867,
+              36.7634269
+            ],
+            [
+              137.8768385,
+              36.7633654
+            ],
+            [
+              137.8767323,
+              36.7633622
+            ],
+            [
+              137.8765681,
+              36.7634005
+            ],
+            [
+              137.876574,
+              36.7634961
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mont-blanc-quebec",
+      "checkedOn": "2026-12-24",
+      "review": "The winter parking symbol and Route 117 approach match the gravel apron beside the main service center.",
+      "sources": {
+        "#1": {
+          "url": "https://skimontblanc.com/wp-content/uploads/2026/12/Ski-Mont-Blanc-Carte-des-pistes-livret-2026-2027.pdf",
+          "label": "2026/27 map",
+          "sha256": "5907032490692eabfced116daf9043e6622892b150e1e7474b94112fd8935a5f"
+        },
+        "ap210_1": {
+          "url": "https://skimontblanc.com/comment-se-rendre/",
+          "label": "Winter parking reference",
+          "sha256": "d7854ab9d1b7a60513d76e1b05e3eef166b72e615de67f75969957eac62e0157"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stationnement du versant Blanc",
+          "sector": "Versant Blanc",
+          "source": "#1",
+          "observation": "The winter parking symbol and Route 117 approach match the gravel apron beside the main service center.",
+          "view": "a54df9454abaecefeaa0e5be94bb710cdf720f793a5ee8049d618ea4c0ff941a",
+          "osm": "way/435311508",
+          "point": [
+            -74.4818816,
+            46.1089563
+          ],
+          "group": "na33",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.483965,
+              46.109489
+            ],
+            [
+              -74.4816882,
+              46.1095162
+            ],
+            [
+              -74.4816882,
+              46.1093918
+            ],
+            [
+              -74.4811948,
+              46.1093568
+            ],
+            [
+              -74.4813181,
+              46.1083965
+            ],
+            [
+              -74.4822883,
+              46.1084898
+            ],
+            [
+              -74.4826808,
+              46.1092907
+            ],
+            [
+              -74.4839482,
+              46.1093062
+            ],
+            [
+              -74.483965,
+              46.109489
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

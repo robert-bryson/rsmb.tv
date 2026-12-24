@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "petzen-0-p2": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download#page=2",
-    "petzen-0-p1": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download#page=1"
+    "petzen-0-p1": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download#page=1",
+    "large-area-parking-1": "https://www.snow-online.de/skigebiet/petzen.html"
   },
   "sourceLabels": {
     "petzen-0-p2": "2026/27 map · p. 2",
-    "petzen-0-p1": "2026/27 map · p. 1"
+    "petzen-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -45,6 +47,112 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46344/70915.jpeg"
       }
+    },
+    {
+      "name": "Petzen valley station parking",
+      "kind": "Parking",
+      "osm": "way/67509853",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        14.7741923,
+        46.5417392
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=14.7741923,46.5417392&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking apron beside the station buildings matches the ski guide’s description of parking by Petzen Nest. Separate uphill touring restrictions may apply."
+      },
+      "outline": [
+        [
+          14.7745353,
+          46.5419333
+        ],
+        [
+          14.7744387,
+          46.542021
+        ],
+        [
+          14.7741774,
+          46.541932
+        ],
+        [
+          14.7740847,
+          46.5418835
+        ],
+        [
+          14.7739734,
+          46.5418291
+        ],
+        [
+          14.7738983,
+          46.5417562
+        ],
+        [
+          14.7738446,
+          46.5417009
+        ],
+        [
+          14.7738259,
+          46.5416585
+        ],
+        [
+          14.7738285,
+          46.541593
+        ],
+        [
+          14.7736005,
+          46.5415385
+        ],
+        [
+          14.7736174,
+          46.5414997
+        ],
+        [
+          14.7742537,
+          46.5416372
+        ],
+        [
+          14.7742791,
+          46.5415902
+        ],
+        [
+          14.7741155,
+          46.541557
+        ],
+        [
+          14.7741544,
+          46.5414574
+        ],
+        [
+          14.7743328,
+          46.5414813
+        ],
+        [
+          14.7744656,
+          46.5415219
+        ],
+        [
+          14.7744495,
+          46.5416105
+        ],
+        [
+          14.7744924,
+          46.5417193
+        ],
+        [
+          14.7745474,
+          46.5418254
+        ],
+        [
+          14.7745353,
+          46.5419333
+        ]
+      ],
+      "sector": "Valley station"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "arizona-snowbowl-0-p1": "https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap_25-26_-Print_Fall-26-update-scaled.png"
+    "arizona-snowbowl-0-p1": "https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap_25-26_-Print_Fall-26-update-scaled.png",
+    "large-area-parking-1": "https://www.snowbowl.ski/the-mountain/how-to-get-to-snowbowl/"
   },
   "sourceLabels": {
-    "arizona-snowbowl-0-p1": "Undated map · p. 1"
+    "arizona-snowbowl-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,68 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7127495,35.3288818,-111.7077945,35.3329242/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-06-18"
       }
+    },
+    {
+      "name": "Snowbowl day parking",
+      "kind": "Parking",
+      "osm": "way/657700200",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.7110006,
+        35.3305978
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.7110006,35.3305978&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Two vehicle rows occupy the narrow lodge-side parking strip despite deep shadow."
+      },
+      "outline": [
+        [
+          -111.7109096,
+          35.3299536
+        ],
+        [
+          -111.7107161,
+          35.3300584
+        ],
+        [
+          -111.7108616,
+          35.3303224
+        ],
+        [
+          -111.7108957,
+          35.3308845
+        ],
+        [
+          -111.7109127,
+          35.3311245
+        ],
+        [
+          -111.711083,
+          35.3312419
+        ],
+        [
+          -111.7111434,
+          35.3309729
+        ],
+        [
+          -111.7111279,
+          35.3307367
+        ],
+        [
+          -111.7111124,
+          35.3303148
+        ],
+        [
+          -111.7109096,
+          35.3299536
+        ]
+      ],
+      "sector": "Base area"
     }
   ]
 }

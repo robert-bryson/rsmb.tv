@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hudson-bay-mountain-0-p1": "https://www.hudsonbaymountain.com/_files/ugd/736eb6_18e11b76be004a9b9e319654db6acfd8.pdf"
+    "hudson-bay-mountain-0-p1": "https://www.hudsonbaymountain.com/_files/ugd/736eb6_18e11b76be004a9b9e319654db6acfd8.pdf",
+    "large-area-parking-1": "https://www.hudsonbaymountain.com/_files/ugd/736eb6_18e11b76be004a9b9e319654db6acfd8.pdf"
   },
   "sourceLabels": {
-    "hudson-bay-mountain-0-p1": "Undated map · p. 1"
+    "hudson-bay-mountain-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,56 @@
         "outcome": "confirmed",
         "note": "The mapped outline fits the long roof at the junction with the front wing."
       }
+    },
+    {
+      "name": "Hudson Bay Mountain base parking",
+      "kind": "Parking",
+      "osm": "way/1135215379",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -127.2694735,
+        54.7645909
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-127.2694735,54.7645909&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel bank is set between the base road and a straight forest edge."
+      },
+      "outline": [
+        [
+          -127.2679532,
+          54.764515
+        ],
+        [
+          -127.2685808,
+          54.764091
+        ],
+        [
+          -127.2712737,
+          54.7647502
+        ],
+        [
+          -127.2710216,
+          54.7650071
+        ],
+        [
+          -127.2708339,
+          54.7650907
+        ],
+        [
+          -127.2697985,
+          54.7648926
+        ],
+        [
+          -127.2679532,
+          54.764515
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

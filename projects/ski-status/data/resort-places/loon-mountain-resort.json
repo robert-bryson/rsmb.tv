@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "loon-mountain-resort-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
-    "loon-mountain-resort-1-p1": "https://cdn.sanity.io/files/k8yfdmw9/loon/1f353276821e184be7550152608c8e662625cd32.pdf"
+    "loon-mountain-resort-1-p1": "https://cdn.sanity.io/files/k8yfdmw9/loon/1f353276821e184be7550152608c8e662625cd32.pdf",
+    "large-area-parking-1": "https://www.loonmtn.com/visitors-guide/getting-here"
   },
   "sourceLabels": {
     "loon-mountain-resort-0-p1": "Undated map · p. 1",
-    "loon-mountain-resort-1-p1": "Undated map · p. 1"
+    "loon-mountain-resort-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,80 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6544974,44.045614,-71.6488732,44.0496564/900x900.jpg?collection=naip&item=nh_m_4407159_se_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-20"
       }
+    },
+    {
+      "name": "South Peak parking",
+      "kind": "Parking",
+      "osm": "way/1569590726",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.6529777,
+        44.0472097
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.6529777,44.0472097&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking apron has parallel gravel rows beside the Pemigewasset base, separate from the river road lots."
+      },
+      "outline": [
+        [
+          -71.6523409,
+          44.047666
+        ],
+        [
+          -71.6525982,
+          44.0476511
+        ],
+        [
+          -71.652935,
+          44.0476103
+        ],
+        [
+          -71.6535292,
+          44.0473573
+        ],
+        [
+          -71.6538149,
+          44.047073
+        ],
+        [
+          -71.6536484,
+          44.0468595
+        ],
+        [
+          -71.6534535,
+          44.0467656
+        ],
+        [
+          -71.6533002,
+          44.0467534
+        ],
+        [
+          -71.6531451,
+          44.0467643
+        ],
+        [
+          -71.6523598,
+          44.0470608
+        ],
+        [
+          -71.6522728,
+          44.0471301
+        ],
+        [
+          -71.6522803,
+          44.0472485
+        ],
+        [
+          -71.6523409,
+          44.047666
+        ]
+      ],
+      "sector": "South Peak"
     }
   ]
 }

@@ -1,0 +1,682 @@
+{
+  "manifest": "manifests/20261224T184923Z.json",
+  "reviews": [
+    {
+      "area": "zao-onsen-ski-resort",
+      "source": "https://zaomountainresort.com/parking/",
+      "before": {
+        "name": "P5 Yokokura ropeway parking",
+        "kind": "Parking",
+        "osm": "node/12801165191",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3948414,
+          38.1619255
+        ],
+        "precision": "site",
+        "sheet": "large-parking-21-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/38.1619255/140.3948414/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "Striped bays lie beside Sanroku Station on the first parking apron. Follow signs for car and bus sections. Lot 3 uses a separate gate."
+        },
+        "parkingPoint": "area",
+        "sector": "Yokokura"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116652/50483.jpg",
+        "sha256": "0e38b0f26e4635e4680572b74c2e5fd92595bfb529d8f888cd3821ddfcc6e9bc"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://zaomountainresort.com/post-7632/",
+          "sha256": "6f03ee76701de66e55a96687b0aa1ccd3d99795ec24ae0c9367cbe411c0e986c"
+        },
+        {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "sha256": "2a13f3af414355a088225fa6125cc4e932dd732d3e9413a16950fcb1a741d134"
+        },
+        {
+          "url": "https://zaomountainresort.com/parking/",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233304/100966.jpg",
+        "sha256": "5d8b0211dd255c1a2a8f69dbc481b7c4483f5bdcc657cb0ca61c0c7d07604036",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15628523.276,4602166.798,15628841.234,4602484.756&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "43887d5ae88163d18784e0797f2f1b746719a21311d9ad9df0d9328608f66225"
+        }
+      ],
+      "observation": "The marked bays form a short row beside Sanroku Station. The operator map links to the station side. Follow the separate gate signs for Yokokura No. 3.",
+      "reference": {
+        "point": [
+          140.39445,
+          38.161528
+        ],
+        "source": "https://netcamcam.net/zao-parking/public/",
+        "type": "station map",
+        "parkingId": "004",
+        "label": "蔵王ロープウェイ山麓駅駐車場"
+      },
+      "boundary": [
+        [
+          77,
+          177
+        ],
+        [
+          115,
+          139
+        ],
+        [
+          134,
+          154
+        ],
+        [
+          93,
+          195
+        ],
+        [
+          77,
+          177
+        ]
+      ]
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "source": "https://zao-takayudo.jp/column/1213",
+      "before": {
+        "name": "Reisen Plaza visitor parking",
+        "kind": "Parking",
+        "osm": "way/854848650",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3969819,
+          38.1681159
+        ],
+        "precision": "site",
+        "sheet": "large-parking-22-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/38.1681159/140.3969819/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "A small court opens off Takayu Street opposite Yoshidaya. Use it for a village visit. Skiers should use the resort’s designated lots."
+        },
+        "parkingPoint": "area",
+        "sector": "Zao Onsen"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116652/50480.jpg",
+        "sha256": "4a0109b4e9bb52d5e05ba6ceea5c1adcef5209dbd526219d091762fd72c79a78"
+      },
+      "method": "mapped",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://zao-takayudo.jp/column/1213",
+          "sha256": "40a1bd54ef6de747d8ef40f43f235387246abfabafeaef7bc3bc6a44271d6201"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15628761.542,4603043.256,15629079.526,4603361.241&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fea4e7485ae56ed8510dd580ba755aaccf33d329f41a78bb384b0c6bc933060d"
+      },
+      "otherViews": [
+        {
+          "provider": "GSI Japan",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233305/100960.jpg",
+          "sha256": "83ca14094a07db02d4f925fa4ccd810bc0dd831f691308ec86c1d05d69fc8f07",
+          "code": "JP",
+          "zoom": 18
+        }
+      ],
+      "observation": "This narrow visitor court is opposite Yoshidaya on Takayu Street. The local guide describes six or seven spaces. Skiers should use the designated ski lots.",
+      "extract": {
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=140.3932685,38.1651964,140.4006953,38.1710354",
+        "sha256": "72a86393d8b641e5488a80506ae781043e52008c90f398c4061a9902941713b6"
+      },
+      "feature": "way/854848650",
+      "reference": {
+        "point": [
+          140.396961,
+          38.168254
+        ],
+        "source": "https://haveagood.holiday/spots/3295684/map",
+        "type": "comparison"
+      }
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "source": "https://zaomountainresort.com/parking/",
+      "before": {
+        "name": "P4 Nakamori Chuo Ropeway parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          140.39551,
+          38.165158
+        ],
+        "precision": "site",
+        "sheet": "large-parking-23-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/38.165158/140.39551/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "The open apron is on the north side of Onsen Station inside the access loop. Follow signs for the ropeway spaces."
+        },
+        "sector": "Nakamori"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116652/50481.jpg",
+        "sha256": "5bb66f5f7fe7aed7b434fef744a220ed067315c3d6de0a48d7233e57fd33adbc"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "sha256": "2a13f3af414355a088225fa6125cc4e932dd732d3e9413a16950fcb1a741d134"
+        },
+        {
+          "url": "https://zaomountainresort.com/parking/",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/233304/100963.jpg",
+        "sha256": "ad913f5ba3227110d2eecea0b9ef12d0cc7859422510862334463662290d0933",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15628597.697,4602624.457,15628915.669,4602942.429&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "c59ce6ae1a2e7100dbe28bde9caee1c6ded61a80aa9ef9415628f0ba07004bcf"
+        }
+      ],
+      "observation": "The northern parking apron lies inside the bend above Onsen Station. Its station map link lands farther south. This section excludes the western permit lot and the station frontage.",
+      "reference": {
+        "point": [
+          140.395669,
+          38.16488
+        ],
+        "source": "https://netcamcam.net/zao-parking/public/",
+        "type": "station map",
+        "parkingId": "003",
+        "label": "蔵王中央ロープウェイ駐車場"
+      },
+      "boundary": [
+        [
+          213,
+          143
+        ],
+        [
+          250,
+          143
+        ],
+        [
+          250,
+          176
+        ],
+        [
+          213,
+          176
+        ],
+        [
+          213,
+          143
+        ]
+      ]
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "source": "https://zaomountainresort.com/parking/",
+      "before": {
+        "name": "P1 Ryuzan parking",
+        "kind": "Parking",
+        "osm": "way/855893217",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          140.3968873,
+          38.1734489
+        ],
+        "precision": "site",
+        "sheet": "large-parking-24-3",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/38.1734489/140.3968873/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "The open benches beside the slope extend beyond the small mapped section. Follow the Ryuzan parking signs for open levels."
+        },
+        "parkingPoint": "area",
+        "sector": "Uwanodai"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116652/50477.jpg",
+        "sha256": "04c88bf21d93ec3f0b3f300efa2468cace07fcf53576e8b96ce680b99414f2c7"
+      },
+      "method": "mapped",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "sha256": "2a13f3af414355a088225fa6125cc4e932dd732d3e9413a16950fcb1a741d134"
+        },
+        {
+          "url": "https://zaomountainresort.com/parking/",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15628750.999,4603798.381,15629069.007,4604116.389&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8c9f3e187919e9e97acab85b04c488a11b0792e9b586bddba7c1619a949d847a"
+      },
+      "otherViews": [
+        {
+          "provider": "GSI Japan",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/58326/25238.jpg",
+          "sha256": "b16d609fa598ce62a8c3340947848b266354549e2dca0b30038fca3d2aaa6cf7",
+          "code": "JP",
+          "zoom": 16
+        }
+      ],
+      "observation": "The resort map points into this central Ryuzan bench. Only the mapped middle terrace is shown. Follow signs for the other levels of P1.",
+      "extract": {
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=140.3931736,38.1705294,140.400601,38.1763684",
+        "sha256": "02505ab6951bdbfa6b537124da4e6fa0c768218b945747bc52ebbf92ea18bae5"
+      },
+      "feature": "way/855893217",
+      "reference": {
+        "point": [
+          140.397153,
+          38.173581000000006
+        ],
+        "source": "https://netcamcam.net/zao-parking/public/",
+        "type": "lot map",
+        "parkingId": "001",
+        "label": "竜山駐車場"
+      }
+    },
+    {
+      "area": "sunlight-mountain-resort",
+      "source": "https://sunlightmtn.com/explore/parking-shuttles/",
+      "before": {
+        "name": "Base lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.337557,
+          39.3998455
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces.",
+          "source": "https://sunlightmtn.com/explore/parking-shuttles/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3414457,39.3978288,-107.3362143,39.4018712/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "22b201254efa1baf52658ac8d6cefd03d2625e90e75d7b618fde2a69adf84fb8",
+        "captured": "2023-09-24"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://sunlightmtn.com/wp-content/uploads/2025/10/Parking-Map-Sunlight-Mountain-hero-1024x512.png",
+          "sha256": "1432e839e9912abeb24a24f0b7ae584bc01124979781ae3170516155d10d22db"
+        },
+        {
+          "url": "https://sunlightmtn.com/explore/parking-shuttles/",
+          "sha256": "676fd35a04cca39cd6b9709c78dca66232f88079dcce7b856df4179f51460d7f"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3401726,39.3978243,-107.3349414,39.4018667/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a6dca242f4ba96b0c116eff6ccde4c8b7879e68ecfbcd61abe26fcf2dab92c35",
+        "captured": "2023-09-24"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11948923.951,4778947.161,-11948600.425,4779270.687&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "401e7d453a2d46b7d4a6572dfa4d4fe90b9eae63aa031bcf0d0591ce523abef5"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.3401726,39.3978243,-107.3349414,39.4018667/900x900.jpg?collection=naip&item=co_m_3910738_sw_13_060_20210812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "fbdde30567f3cba524793745337549d5a544f30493bf857c1c2deb9756964026",
+          "captured": "2021-08-12"
+        }
+      ],
+      "observation": "The operator plan and two flights identify the Main Lot on the lodge side of the wooded divider. The lower lot and the turnaround are excluded.",
+      "pixel": [
+        422,
+        462
+      ],
+      "boundary": [
+        [
+          360,
+          406
+        ],
+        [
+          392,
+          412
+        ],
+        [
+          476,
+          462
+        ],
+        [
+          448,
+          492
+        ],
+        [
+          380,
+          460
+        ],
+        [
+          360,
+          406
+        ]
+      ]
+    },
+    {
+      "area": "eaglecrest-ski-area",
+      "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043",
+      "before": {
+        "name": "Main lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -134.517014,
+          58.278047
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-134.517014,58.278047&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The east parking strip runs beside the wooded median north of the lodges. The pin is now farther inside the strip.",
+          "result": "site"
+        },
+        "sector": "Fish Creek Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14974676.433,8025663.344,-14974086.852,8026252.925&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "ae5f0bf3ed5b3163f813a1528f2234eb441dac2d040a91df9db2bd0072c5c440"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043",
+          "sha256": "1f0dfcb1b6a8ed26ac46bd611f1d59c1a815faa0ab3482a07f5b5a37d20fe27d"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14974603.236,8025717.013,-14974127.767,8026192.481&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "4dac7b54a45393e839d0b3264b828d31e422652df2608a58e6b26924609cdb5a"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14975050.176,8025270.073,-14973680.827,8026639.421&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "dbae3c67c44dc3817001e7b3263fbefca8a6c116de131f43bed0f2ac93abfe68"
+        }
+      ],
+      "observation": "The longer view shows the two parallel gravel strips and a cross lane through the median. The marker stays in the east strip well above the lodge.",
+      "nextCheck": "Obtain a winter parking or snow-clearing plan showing which part of the strip remains open for through traffic."
+    },
+    {
+      "area": "baldy-mountain-resort",
+      "source": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+      "before": {
+        "name": "Day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -119.234764,
+          49.151345
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.234764,49.151345&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The day parking symbols on the village map correspond to the clearing south of the lodge. The pin is now east of the drive.",
+          "result": "site"
+        },
+        "sector": "Baldy Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13273412.457,6300345.492,-13272938.497,6300819.452&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "2d70339485409a0ea20bad995b7d75c43c465a05375ca7096cb0cea852f2e046"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://baldyresort.com/mountain/",
+          "sha256": "d55ae494168a836cca17b048395793069c7219517f82a8fa8866469ec2279ddd"
+        },
+        {
+          "url": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+          "sha256": "6e85a5763029c18dd45403a02b11b5258e8e2377fa6013acc66f682a8d77fce6"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13273344.326,6300389.487,-13272962.1,6300771.713&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "525dce95406ad665fa63308ef2a4a9da7dc4a0f8513a6760e34b7433d0581d0b"
+      },
+      "otherViews": [
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-119.2367555,49.1500424,-119.2327725,49.1526476",
+          "sha256": "04b16081a0675da680c4dc595e337126c9de070b7ca6e787b229c61f992a5bb7"
+        }
+      ],
+      "observation": "The village plan and both aerials show the eastern gravel turnout below the lodge. The older provincial image confirms the road alignment. Plowed edges may vary.",
+      "nextCheck": "Get a current winter aerial that separates the lower parking rows from the bend and snow storage."
+    },
+    {
+      "area": "antelope-butte",
+      "source": "https://images.squarespace-cdn.com/content/v1/5f91dea6536e5854338fe480/1603743089025-NK3OZS6484NX69QZ2LZ2/Nordic-Map-1",
+      "before": {
+        "name": "Lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.5144901,
+          44.6122477
+        ],
+        "sheet": "antelope-butte-1-p1",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The winter trail plan, resort parking guidance and aerials agree on the gravel lot north of the lodge. The pin marks the lot, with no overflow boundary inferred.",
+          "source": "https://www.skiantelopebutte.com/faqs"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5174492,44.6095168,-107.5117708,44.6135592/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20240817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e8950436cfb6e527a313c5149ca0da574a35cc90b21370a06ec781c01849b0b5",
+        "captured": "2024-08-17"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.skiantelopebutte.com/faqs",
+          "sha256": "b32815999775538cd7ceb6f5ec70ee63c2e5fe2ce3a6e1223bb654d3def6d57a"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/5f91dea6536e5854338fe480/1603743089025-NK3OZS6484NX69QZ2LZ2/Nordic-Map-1",
+          "sha256": "40e2a0314f251baf8825af1f54741441e1f60d56285ed451602511a07aa0dd98"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5173294,44.6102265,-107.5116508,44.6142689/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20240817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "60849430387debc59c4772cea14ae95c47232f1edeb995771b2047b834f12150",
+        "captured": "2024-08-17"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11968633.883,5560507.399,-11968282.698,5560858.584&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "357475bf426b3d743aba1d3c2766bde933ca24dbf036ce876281ca16e41b1b87"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5173294,44.6102265,-107.5116508,44.6142689/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20220712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "f0b1e85291e33c0f5a3cea8f5ff6316c18b742d036f896f352558f683776cbe1",
+          "captured": "2022-07-12"
+        }
+      ],
+      "observation": "The gravel bank north of the lodge persists across both flights. Only the interior between the northwest entrance and eastern track is outlined.",
+      "boundary": [
+        [
+          382,
+          406
+        ],
+        [
+          440,
+          412
+        ],
+        [
+          486,
+          430
+        ],
+        [
+          536,
+          462
+        ],
+        [
+          516,
+          488
+        ],
+        [
+          392,
+          456
+        ],
+        [
+          382,
+          406
+        ]
+      ]
+    },
+    {
+      "area": "hakuba-iwatake",
+      "source": "https://iwatake-mountain-resort.com/access",
+      "before": {
+        "name": "Central lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          137.859515,
+          36.716163
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#16/36.716163/137.859515/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-24",
+          "observation": "Both the GSI view and the closer aerial put the marker amid the central vehicle rows across from the gondola. The operator distinguishes this lot from the other ski lots.",
+          "result": "site"
+        },
+        "sector": "Gondola base"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57864/25573.jpg",
+        "sha256": "103f910f9dd639fa19ba0d92292cf3c0478dcd61034c5da33194bd40855693f8"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.travel-inn.co.jp/ski/hotelmap/iwatake.pdf",
+          "sha256": "2a59108bc4227a318c54c9f82a8d1df5a880331b5ad75bb29c60ce9b70444102"
+        },
+        {
+          "url": "https://iwatake-mountain-resort.com/access",
+          "sha256": "4115bd6de467d278e6165d433b186e40b0b2a0f25a434ab4aa62cd529112edfe"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231458/102292.jpg",
+        "sha256": "eeb44825f57a24395d02eec66869c2cdf439c4ddd07ae65662fb420e3a03adca",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15346295.074,4399461.134,15346606.948,4399773.007&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "01ac4247860b8fabb1f49a8f0270a2e7c34925b07ac492e4e8aba4ce1748a11f"
+        }
+      ],
+      "observation": "Parked vehicles trace paired north–south rows across from the gondola. The section stops short of the cross aisle and separate east parking bank.",
+      "boundary": [
+        [
+          51,
+          154
+        ],
+        [
+          74,
+          154
+        ],
+        [
+          72,
+          194
+        ],
+        [
+          51,
+          194
+        ],
+        [
+          51,
+          154
+        ]
+      ]
+    }
+  ]
+}

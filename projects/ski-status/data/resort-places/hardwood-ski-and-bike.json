@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hardwood-ski-and-bike-0-p1": "https://hardwoodskiandbike.ca/wp-content/uploads/2023/12/Dec-23-map-update.png"
+    "hardwood-ski-and-bike-0-p1": "https://hardwoodskiandbike.ca/wp-content/uploads/2023/12/Dec-23-map-update.png",
+    "large-area-parking-1": "https://hardwoodskiandbike.ca/trail-conditions/"
   },
   "sourceLabels": {
-    "hardwood-ski-and-bike-0-p1": "2023 map · p. 1"
+    "hardwood-ski-and-bike-0-p1": "2023 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,64 @@
         "provider": "Ontario Imagery",
         "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-8860269.913,5545780.039,-8859975.396,5546074.556&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image"
       }
+    },
+    {
+      "name": "Main parking",
+      "kind": "Parking",
+      "osm": "way/525821391",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -79.5908106,
+        44.5177958
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/47397/36557",
+        "checkedOn": "2026-12-24",
+        "observation": "The alternate aerial clears the cloud cover and shows the vehicle bank east of the main buildings on the services plan."
+      },
+      "outline": [
+        [
+          -79.5900347,
+          44.5176745
+        ],
+        [
+          -79.5910316,
+          44.5180524
+        ],
+        [
+          -79.5910479,
+          44.5180327
+        ],
+        [
+          -79.5911805,
+          44.5180885
+        ],
+        [
+          -79.5914236,
+          44.5179456
+        ],
+        [
+          -79.5913696,
+          44.5178264
+        ],
+        [
+          -79.5903093,
+          44.5175114
+        ],
+        [
+          -79.5900453,
+          44.5175031
+        ],
+        [
+          -79.5900347,
+          44.5176745
+        ]
+      ],
+      "sector": "Main entrance"
     }
   ]
 }

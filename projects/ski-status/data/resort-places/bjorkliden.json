@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "bjorkliden-0-p1": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
-    "lodges1": "https://bjorkliden.com/en/stay-travel/getting-here/"
+    "lodges1": "https://bjorkliden.com/en/stay-travel/getting-here/",
+    "large-area-parking-1": "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/pister-langdspar/"
   },
   "sourceLabels": {
     "bjorkliden-0-p1": "Undated map · p. 1",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -62,6 +64,72 @@
         "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/30968/72335",
         "observation": "The hotel roof and its connected western wing match clearly in the alternate image."
       }
+    },
+    {
+      "name": "Lower ski-base parking",
+      "kind": "Parking",
+      "osm": "way/1117107966",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        18.68038,
+        68.403894
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.68038,68.403894&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking area shows several vehicles on the lower approach beside the base building."
+      },
+      "outline": [
+        [
+          18.6798723,
+          68.4037533
+        ],
+        [
+          18.6800716,
+          68.4037443
+        ],
+        [
+          18.680108,
+          68.4038528
+        ],
+        [
+          18.6794787,
+          68.4038815
+        ],
+        [
+          18.6795541,
+          68.404106
+        ],
+        [
+          18.6798087,
+          68.4040944
+        ],
+        [
+          18.6798434,
+          68.4041979
+        ],
+        [
+          18.681356,
+          68.404129
+        ],
+        [
+          18.6811751,
+          68.4035901
+        ],
+        [
+          18.679838,
+          68.4036511
+        ],
+        [
+          18.6798723,
+          68.4037533
+        ]
+      ],
+      "sector": "Kåppasliften"
     }
   ]
 }

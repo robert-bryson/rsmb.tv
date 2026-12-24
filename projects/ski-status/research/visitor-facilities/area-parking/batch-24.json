@@ -1,0 +1,813 @@
+{
+  "manifest": "manifests/20261224T085158Z.json",
+  "areas": [
+    {
+      "area": "hyland-hills",
+      "checkedOn": "2026-12-24",
+      "review": "Marked vehicle rows fill the chalet-side bank by the pond, separate from the remote lots.",
+      "sources": {
+        "=1": {
+          "url": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
+          "accessName": "Premium chalet lot",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "3247751c62855725368ee57ed7c4e7ad3c9f92b0814f26594475e76e054662f4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Premium chalet lot",
+          "sector": "Chalet",
+          "source": "=1",
+          "observation": "Marked vehicle rows fill the chalet-side bank by the pond, separate from the remote lots.",
+          "view": "3a5829dd00533e70e142cc027704b512cdc051aacce843605938b5219227d057",
+          "osm": "way/130350712",
+          "point": [
+            -93.3630343,
+            44.8431914
+          ],
+          "group": "na37",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -93.3632113,
+              44.8437494
+            ],
+            [
+              -93.362721,
+              44.8436817
+            ],
+            [
+              -93.362601,
+              44.8432279
+            ],
+            [
+              -93.3627234,
+              44.842983
+            ],
+            [
+              -93.3634294,
+              44.8426468
+            ],
+            [
+              -93.3635128,
+              44.8426616
+            ],
+            [
+              -93.3635511,
+              44.8426414
+            ],
+            [
+              -93.3637329,
+              44.8426334
+            ],
+            [
+              -93.3638011,
+              44.8427633
+            ],
+            [
+              -93.3637281,
+              44.8429894
+            ],
+            [
+              -93.3636591,
+              44.8429853
+            ],
+            [
+              -93.3634556,
+              44.8431745
+            ],
+            [
+              -93.3633229,
+              44.8435369
+            ],
+            [
+              -93.3632855,
+              44.8435596
+            ],
+            [
+              -93.3632113,
+              44.8437494
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "nutt-hill",
+      "checkedOn": "2026-12-24",
+      "review": "The winter plan shows the chalet and tow but no unambiguous visitor parking. The access clearing on the aerial does not establish winter use. Obtain a current arrival plan before assigning the adjacent field.",
+      "sources": {
+        "#0": {
+          "url": "https://cdn.shopify.com/s/files/1/0676/5402/5379/files/Nutt_Hill_MapRendering_11.03.25.pdf?v=1762269512",
+          "label": "Resort map",
+          "sha256": "81363869a34cad9f684fce0e040c4d85ef940ccaeef6f7f85e5cc2aa4ddb7956"
+        },
+        "ap232_0": {
+          "url": "https://nutthillwinterpark.com/pages/faqs",
+          "label": "Winter parking reference",
+          "sha256": "904c706bee60c8a1e862ca93df9f06aff6779f2a430c4549647e6f2c8be65ede"
+        }
+      },
+      "extracts": {},
+      "additions": [],
+      "nextCheck": "The winter plan shows the chalet and tow but no unambiguous visitor parking. The access clearing on the aerial does not establish winter use. Obtain a current arrival plan before assigning the adjacent field.",
+      "otherViews": [
+        {
+          "sha256": "b60a466f83b9fdde13624ffd62f13a1f0b8537c2d9d0275385d326a32e81b545",
+          "point": [
+            -87.990582,
+            43.7505769
+          ],
+          "provider": "Esri World Imagery"
+        }
+      ]
+    },
+    {
+      "area": "innsbruck-region",
+      "checkedOn": "2026-12-24",
+      "review": "The marked C parking terrace parallels the river at the glacier valley stations. This pin serves the mapped Stubai sector of the regional pass.",
+      "sources": {
+        "#1": {
+          "url": "https://www.stubaier-gletscher.com/fileadmin/userdaten/stubaier-gletscher/Downloads/Downloads_EN/Stubaier-Gletscher-Pistenplan-Winter-EN.pdf",
+          "label": "2026/27 map",
+          "sha256": "de617cd4d499b2761fe4585694857c860c1f394a54665a02d920ffcf69d79956"
+        },
+        "tk233_2": {
+          "url": "https://stubaiglacier.com/de/stubaier-gletscher-parken-auto/",
+          "label": "Winter parking reference",
+          "sha256": "a8a28482d12f4c14ec0331d6f33e0299add1016d2f00d424f9c44d1c25f31279"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stubai Glacier parking C",
+          "sector": "Mutterberg – Stubai Glacier",
+          "source": "#1",
+          "observation": "The marked C parking terrace parallels the river at the glacier valley stations. This pin serves the mapped Stubai sector of the regional pass.",
+          "view": "945349a45992ada73e12727d70eba908ad9d7bd4134ceeeb423066acff887608",
+          "osm": "way/84541307",
+          "point": [
+            11.159708,
+            47.0131468
+          ],
+          "group": "eu7",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.1592294,
+              47.0134183
+            ],
+            [
+              11.1591277,
+              47.0132042
+            ],
+            [
+              11.1591067,
+              47.0131158
+            ],
+            [
+              11.1591277,
+              47.0130232
+            ],
+            [
+              11.1591808,
+              47.0129538
+            ],
+            [
+              11.1594462,
+              47.0129146
+            ],
+            [
+              11.1599813,
+              47.0128815
+            ],
+            [
+              11.1602821,
+              47.0128754
+            ],
+            [
+              11.1603175,
+              47.013358
+            ],
+            [
+              11.1598929,
+              47.013361
+            ],
+            [
+              11.1595965,
+              47.0133821
+            ],
+            [
+              11.1592294,
+              47.0134183
+            ]
+          ],
+          "mappedName": "Parkplatz C",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "oberstdorf-kleinwalsertal-bergbahnen",
+      "checkedOn": "2026-12-24",
+      "review": "The L-shaped paved parking bank follows the river side of the valley station.",
+      "sources": {
+        "=0": {
+          "url": "https://www.ok-bergbahnen.com/en/info-service/anreise-parken/",
+          "accessName": "Nebelhornbahn valley-station parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "5c18334fc1993bdb02c83713945abea0abcd8f8474155b7b6c94d6022da8d23c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Nebelhornbahn parking A",
+          "sector": "Nebelhornbahn",
+          "source": "=0",
+          "observation": "The L-shaped paved parking bank follows the river side of the valley station.",
+          "view": "1027246d4a6285dfad6f3fe934c84a1ced61e22fe920ea1f9e71f9e3438786a5",
+          "osm": "way/294684626",
+          "point": [
+            10.2857907,
+            47.4054209
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.2850995,
+              47.4050944
+            ],
+            [
+              10.2851339,
+              47.404998
+            ],
+            [
+              10.2855867,
+              47.4050658
+            ],
+            [
+              10.285652,
+              47.4048734
+            ],
+            [
+              10.2861819,
+              47.4049528
+            ],
+            [
+              10.2861095,
+              47.4051937
+            ],
+            [
+              10.2860593,
+              47.4053336
+            ],
+            [
+              10.2860996,
+              47.4053396
+            ],
+            [
+              10.285774,
+              47.4059685
+            ],
+            [
+              10.2855205,
+              47.4059327
+            ],
+            [
+              10.2855303,
+              47.4058008
+            ],
+            [
+              10.2855072,
+              47.4058011
+            ],
+            [
+              10.2855244,
+              47.4054074
+            ],
+            [
+              10.2855274,
+              47.4051671
+            ],
+            [
+              10.2850995,
+              47.4050944
+            ]
+          ],
+          "mappedName": "Nebelhornbahn",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "zermatt-matterhorn",
+      "checkedOn": "2026-12-24",
+      "review": "The long garage roof lies between the tracks and village road at the transfer station outside car-free Zermatt.",
+      "sources": {
+        "=0": {
+          "url": "https://www.matterhorngotthardbahn.ch/en/stories/parking-matterhorn-terminal-taesch",
+          "accessName": "Matterhorn Terminal Täsch garage",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c1540bb4b683b4e57ded51d061008636789fafb47fba2c44203ebf4fa3bd9b90"
+        },
+        "ta235_0": {
+          "url": "https://zermatt.swiss/en/p/matterhorn-terminal-taesch-01tVj000005DilCIAS",
+          "label": "Winter parking reference",
+          "sha256": "187087418693a5693d3847166f466d78d1194fea5c0da7eb42bda1f2b055e9a1"
+        }
+      },
+      "extracts": {
+        "g_235T": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.7694023,46.0627081,7.7811977,46.0708919",
+          "sha256": "a3667850c623b8529464253adbe713972ddc7e9a4fc5aeede01c1f6e197509f7"
+        }
+      },
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Matterhorn Terminal Täsch garage",
+          "sector": "Täsch railway transfer",
+          "source": "=0",
+          "observation": "The long garage roof lies between the tracks and village road at the transfer station outside car-free Zermatt.",
+          "view": "f933cdbcd5fa59b322ad50f6872ab9b08a4231c5edd1bcf20608e8c31b63ed80",
+          "osm": "way/116561806",
+          "point": [
+            7.7752886,
+            46.0686628
+          ],
+          "group": "g_235T",
+          "osmTimestamp": "2025-04-02T06:16:03Z",
+          "outline": [
+            [
+              7.7745947,
+              46.0693862
+            ],
+            [
+              7.7746068,
+              46.0692773
+            ],
+            [
+              7.7745438,
+              46.0692699
+            ],
+            [
+              7.7745491,
+              46.069241
+            ],
+            [
+              7.7745062,
+              46.0692354
+            ],
+            [
+              7.7746383,
+              46.0686385
+            ],
+            [
+              7.7747068,
+              46.0684778
+            ],
+            [
+              7.7748879,
+              46.0684964
+            ],
+            [
+              7.7750264,
+              46.0678353
+            ],
+            [
+              7.7754495,
+              46.067879
+            ],
+            [
+              7.7755323,
+              46.0678876
+            ],
+            [
+              7.7756877,
+              46.0679037
+            ],
+            [
+              7.7762,
+              46.069419
+            ],
+            [
+              7.7758066,
+              46.0694902
+            ],
+            [
+              7.7745947,
+              46.0693862
+            ]
+          ],
+          "mappedName": "Parkhaus Matterhorn Terminal Täsch",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "3-zinnen-dolomites",
+      "checkedOn": "2026-12-24",
+      "review": "A long bank of parked cars follows the approach directly beside the Punka terminal.",
+      "sources": {
+        "=": {
+          "url": "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971",
+          "accessName": "Punka public parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "27bf86b8a1e31a97f66b42dbc78535f3e2c45b9ef149b9774ab760de55fdf94e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Punka public parking",
+          "sector": "Versciaco",
+          "source": "=",
+          "observation": "A long bank of parked cars follows the approach directly beside the Punka terminal.",
+          "view": "42e4de39066d60573957af68715126fea8ef5bd86a74011378608a6cd4f5d5e1",
+          "osm": "way/238512445",
+          "point": [
+            12.3284434,
+            46.7316453
+          ],
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.3275261,
+              46.7316104
+            ],
+            [
+              12.3281916,
+              46.7317408
+            ],
+            [
+              12.3288978,
+              46.7318834
+            ],
+            [
+              12.329664,
+              46.7320546
+            ],
+            [
+              12.3298607,
+              46.731807
+            ],
+            [
+              12.3287692,
+              46.7315467
+            ],
+            [
+              12.3286344,
+              46.7315234
+            ],
+            [
+              12.3281463,
+              46.7314789
+            ],
+            [
+              12.3281577,
+              46.7314182
+            ],
+            [
+              12.3272844,
+              46.7312361
+            ],
+            [
+              12.3272487,
+              46.7313258
+            ],
+            [
+              12.3271632,
+              46.7315424
+            ],
+            [
+              12.3275261,
+              46.7316104
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pontedilegno-tonale",
+      "checkedOn": "2026-12-24",
+      "review": "The named underground garage lies beneath the elongated forecourt beside the terminal. The aerial supports the site only.",
+      "sources": {
+        "=0": {
+          "url": "https://www.pontedilegnotonale.com/it/cosa-fare-ponte-di-legno-tonale/mercatini-natale/i-mercatini/",
+          "accessName": "Piazzale Cida parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bfd89f3f0d4d3363ff35b48bddafff183879b0de8a9d6081c66bd233a5574780"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parcheggio Cida",
+          "sector": "Ponte di Legno",
+          "source": "=0",
+          "observation": "The named underground garage lies beneath the elongated forecourt beside the terminal. The aerial supports the site only.",
+          "view": "d388b4144e398cf37b9dfe195f1ec3eb5f5f2365373b6f10f23c6a8ddc85e183",
+          "osm": "way/570622626",
+          "point": [
+            10.5104915,
+            46.2548561
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.5092041,
+              46.2549197
+            ],
+            [
+              10.5092088,
+              46.2548656
+            ],
+            [
+              10.5092138,
+              46.2548089
+            ],
+            [
+              10.5092169,
+              46.2547731
+            ],
+            [
+              10.5092245,
+              46.2546859
+            ],
+            [
+              10.511779,
+              46.2547925
+            ],
+            [
+              10.5117763,
+              46.2548238
+            ],
+            [
+              10.5117706,
+              46.2548886
+            ],
+            [
+              10.5117586,
+              46.2550263
+            ],
+            [
+              10.5092041,
+              46.2549197
+            ]
+          ],
+          "mappedName": "Parcheggio Cida",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "domaine-skiable-des-contamines",
+      "checkedOn": "2026-12-24",
+      "review": "The marked parking grid fills the rectangle facing the gondola approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf",
+          "accessName": "Le Pontet parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "46dd34deb690aa6345830b23f708f837eae7c2cb01247c57407a5d418dd74b43"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Le Pontet parking",
+          "sector": "La Gorge",
+          "source": "=0",
+          "observation": "The marked parking grid fills the rectangle facing the gondola approach.",
+          "view": "7f6efb1b9032fc4dbd2a853a6bf94ffc1eb7d92a5000b43f0d7b582114d1417b",
+          "osm": "way/143044098",
+          "point": [
+            6.7209416,
+            45.8006241
+          ],
+          "group": "eu7",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.7205426,
+              45.8010834
+            ],
+            [
+              6.7202458,
+              45.800423
+            ],
+            [
+              6.72132,
+              45.8001648
+            ],
+            [
+              6.7216444,
+              45.8008209
+            ],
+            [
+              6.7213336,
+              45.8010004
+            ],
+            [
+              6.720964,
+              45.801082
+            ],
+            [
+              6.7209387,
+              45.801041
+            ],
+            [
+              6.7206624,
+              45.801057
+            ],
+            [
+              6.7205426,
+              45.8010834
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "crans-montana",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped structure has parked cars on the upper deck beside the Violettes approach bend.",
+      "sources": {
+        "=2": {
+          "url": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en",
+          "accessName": "Violettes and Barzettes car parks",
+          "accessIndex": 2,
+          "label": "Winter parking guide",
+          "sha256": "f0f0ddba21a6b71f3670c66f45807ab2ff56f30e7fc77ec5351d541d23c346a0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parking des Barzettes",
+          "sector": "Violettes Express",
+          "source": "=2",
+          "observation": "The mapped structure has parked cars on the upper deck beside the Violettes approach bend.",
+          "view": "56b1bb355f1b08c91f8b71c6a3d3c20ecd97a5934c9bb551a62e39eb7b1c75f6",
+          "osm": "way/217588412",
+          "point": [
+            7.4991911,
+            46.3202493
+          ],
+          "group": "eu6",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.4990251,
+              46.319946
+            ],
+            [
+              7.4992084,
+              46.320007
+            ],
+            [
+              7.4996,
+              46.3202774
+            ],
+            [
+              7.4995768,
+              46.320318
+            ],
+            [
+              7.4994823,
+              46.3204837
+            ],
+            [
+              7.4991858,
+              46.3205525
+            ],
+            [
+              7.4987121,
+              46.3204155
+            ],
+            [
+              7.498823,
+              46.3202491
+            ],
+            [
+              7.4990251,
+              46.319946
+            ]
+          ],
+          "mappedName": "Parking des Barzettes",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "san-martino-rolle-pass",
+      "checkedOn": "2026-12-24",
+      "review": "The named parking area meets the gondola forecourt. The operator lists covered and outdoor parking, but the aerial does not establish the ramp position.",
+      "sources": {
+        "=0": {
+          "url": "https://www.tognola.it/inverno/inverno-servizi-e-informazioni-utili/inverno-orari-skibus-e-parcheggi/",
+          "accessName": "Tognola covered parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "03bc6610f49bd76c02278e29f4804d6104d32c5e0901bddf85e328dcb9a6b2ed"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Tognola base parking",
+          "sector": "Tognola",
+          "source": "=0",
+          "observation": "The named parking area meets the gondola forecourt. The operator lists covered and outdoor parking, but the aerial does not establish the ramp position.",
+          "view": "b4c2143ccf7fd0081817325148acba4356e73afb077ea5f35e9e350af28648bf",
+          "osm": "way/852292885",
+          "point": [
+            11.7993143,
+            46.2549399
+          ],
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.7996195,
+              46.2552496
+            ],
+            [
+              11.7994156,
+              46.2550475
+            ],
+            [
+              11.7993888,
+              46.2549306
+            ],
+            [
+              11.7994291,
+              46.2547916
+            ],
+            [
+              11.7995524,
+              46.2547433
+            ],
+            [
+              11.7993268,
+              46.254615
+            ],
+            [
+              11.799311,
+              46.2546061
+            ],
+            [
+              11.79854,
+              46.2546366
+            ],
+            [
+              11.7989436,
+              46.2548268
+            ],
+            [
+              11.7991957,
+              46.254875
+            ],
+            [
+              11.7994532,
+              46.2552738
+            ],
+            [
+              11.7996195,
+              46.2552496
+            ]
+          ],
+          "mappedName": "Cabinovia Tognola",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    }
+  ]
+}

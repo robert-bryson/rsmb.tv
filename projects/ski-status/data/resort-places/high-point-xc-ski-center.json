@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "high-point-xc-ski-center-1-p1": "https://www.indyskipass.com/sites/default/files/2023-11/High-Point-XC-Trail-Map.png"
+    "high-point-xc-ski-center-1-p1": "https://www.indyskipass.com/sites/default/files/2023-11/High-Point-XC-Trail-Map.png",
+    "large-area-parking-1": "https://www.xcskihighpoint.com/directions"
   },
   "sourceLabels": {
-    "high-point-xc-ski-center-1-p1": "2024 map · p. 1"
+    "high-point-xc-ski-center-1-p1": "2024 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -44,6 +46,58 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6741638,41.3035868,-74.6687826,41.3076292/900x900.jpg?collection=naip&item=nj_m_4107443_se_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-09"
       }
+    },
+    {
+      "name": "Ski center lodge parking",
+      "kind": "Parking",
+      "point": [
+        -74.6687652,
+        41.3182691
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6706072,41.3178738,-74.6652248,41.3219162/900x900.jpg?collection=naip&item=nj_m_4107443_ne_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-09",
+        "checkedOn": "2026-12-24",
+        "observation": "The upper public lot west of Park Road connects to the lodge by the driveway. The operator reserves the spaces directly at the lodge for accessible parking. Overflow is farther south.",
+        "result": "aligned",
+        "support": "https://www.xcskihighpoint.com/trail-report"
+      },
+      "sector": "Ski lodge",
+      "osm": "way/1479945784",
+      "osmTimestamp": "2026-02-18T01:48:27Z",
+      "outline": [
+        [
+          -74.6692129,
+          41.3181648
+        ],
+        [
+          -74.6690889,
+          41.3183725
+        ],
+        [
+          -74.6684332,
+          41.3184244
+        ],
+        [
+          -74.6682878,
+          41.3181827
+        ],
+        [
+          -74.6683259,
+          41.3180502
+        ],
+        [
+          -74.6685357,
+          41.3179911
+        ],
+        [
+          -74.6692129,
+          41.3181648
+        ]
+      ]
     }
   ]
 }

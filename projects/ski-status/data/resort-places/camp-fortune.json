@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "camp-fortune-0-p1": "https://campfortune.com/wp-content/uploads/2025/11/CF-Sign_Final.jpg",
-    "lodges1": "https://campfortune.com/fr/carte-des-pistes/"
+    "lodges1": "https://campfortune.com/fr/carte-des-pistes/",
+    "large-area-parking-1": "https://campfortune.com/wp-content/uploads/2025/11/CF-Sign_Final.jpg"
   },
   "sourceLabels": {
     "camp-fortune-0-p1": "Undated map · p. 1",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-75.8366236,45.512018&level=17"
       }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "osm": "way/294334455",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -75.8503581,
+        45.5104752
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-75.8503581,45.5104752&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad parking apron narrows into vehicle rows on the approach to the main buildings."
+      },
+      "outline": [
+        [
+          -75.8505318,
+          45.5102887
+        ],
+        [
+          -75.8506605,
+          45.5094839
+        ],
+        [
+          -75.8508852,
+          45.5094553
+        ],
+        [
+          -75.8507461,
+          45.5090691
+        ],
+        [
+          -75.8501099,
+          45.5093719
+        ],
+        [
+          -75.8499715,
+          45.5102576
+        ],
+        [
+          -75.8497608,
+          45.5111054
+        ],
+        [
+          -75.8495803,
+          45.5114597
+        ],
+        [
+          -75.8497789,
+          45.5118182
+        ],
+        [
+          -75.8506155,
+          45.5118814
+        ],
+        [
+          -75.8510608,
+          45.5108903
+        ],
+        [
+          -75.8510428,
+          45.5106457
+        ],
+        [
+          -75.8505318,
+          45.5102887
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

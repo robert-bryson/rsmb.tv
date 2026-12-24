@@ -3,7 +3,7 @@ from collections import defaultdict
 from copy import deepcopy
 from statistics import median
 
-from visitor_facilities import AUDIT, distance, inside, read, require
+from visitor_facilities import AUDIT, distance, evidence_index, inside, read, require
 from visitor_large_areas import (KINDS, counts, coverage, destinations, expand, inventory, metrics,
                                  signed_margin, verify_evidence, verify_geometry)
 
@@ -117,7 +117,7 @@ def replay(outputs, cache, assets, sectors, queue, folder, size):
                 == [(r['area'], r['sector'], r['osm']) for r in queue], 'Changed base order')
     reports = defaultdict(list)
     for number, group in enumerate(groups, 1):
-        archive = {(f['areaId'], f['sha256']): f for f in read(assets / group['manifest'])['files']}
+        archive = evidence_index(assets, group['manifest'])
         for entry in group['bases']:
             area = entry['area']
             if queue is None and area not in outputs:
@@ -159,4 +159,9 @@ def apply(outputs, cache, assets, sectors, queue):
                 local = [s for s in outputs[area]['places'] if s['sector'] == sector]
                 if level == 'base' and metrics(local)['destinations'] == 2:
                     pairs.append(dict(area=area, sector=sector, osm=local[0]['osm']))
-    return first + replay(outputs, cache, assets, sectors, pairs, PAIRS, 2)
+    import visitor_base_parking
+    import visitor_parking_access
+
+    second = replay(outputs, cache, assets, sectors, pairs, PAIRS, 2)
+    parking = visitor_base_parking.apply(outputs, cache, assets, sectors, partial=queue is None)
+    return first + second + parking + visitor_parking_access.apply(outputs, assets, sectors, partial=queue is None)

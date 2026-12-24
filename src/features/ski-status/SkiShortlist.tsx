@@ -200,12 +200,12 @@ export default function SkiShortlist({ visible, areas, results, units, condition
         </> : driving.catalogFailed || driving.catalog ? 'No approach information' : 'Loading approach…' },
         { label: 'Parking', value: ({ visitor, lot }) => {
             const policy = visitor?.parkingPolicy;
-            if (!lot && !policy && !visitor?.parking) return 'Parking information unavailable';
+            if (!lot && !policy && !visitor?.parking) return 'No parking details in the access guide';
             return <>
                 {lot && <DrivingLink href={lot.policySource ?? lot.source}>{lot.name}</DrivingLink>}
                 {policy && <p><DrivingLink href={policy.source}>Resort parking policy</DrivingLink></p>}
                 {(lot?.policy ?? policy?.description) && <details><summary>Parking rules</summary>{lot?.policy ?? policy?.description}</details>}
-                {!lot && visitor?.parking && <details><summary>All resort lots</summary>
+                {!lot && visitor?.parking && <details><summary>Lots in the access guide</summary>
                     {visitor.parking.map(entry => <p key={entry.name}>
                         <DrivingLink href={entry.policySource ?? entry.source}>{entry.name}</DrivingLink>
                         {entry.policy && <small>{entry.policy}</small>}

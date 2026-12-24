@@ -18,6 +18,8 @@ import numpy as np
 from PIL import Image
 import pypdf
 
+from visitor_snapshots import pilot_inventory
+
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / 'research/map-pilot'
 METERS = 111195
@@ -74,7 +76,7 @@ def candidates(key, path, cache):
     return result
 
 
-def label_test(files, sheets, cache, views, out):
+def label_test(files, sheets, cache, views, out, pilot):
     grouped = defaultdict(dict)
     counts, by_sheet = {}, {}
     for key, path in files.items():
@@ -98,18 +100,18 @@ def label_test(files, sheets, cache, views, out):
                 rows.append(dict(area=area, kind=kind, name=name, **(hit or {})))
             result[area][kind] = [sum('sheet' in r for r in rows if r['area'] == area and r['kind'] == kind), len(names)]
     save_rows(out / 'labels.csv', 'area kind name sheet native x y angle confidence', rows)
-    return {'matches': result, 'uniqueTextCandidates': counts, 'visitors': visitor_test(sheets, by_sheet, out)}
+    return {'matches': result, 'uniqueTextCandidates': counts, 'visitors': visitor_test(sheets, by_sheet, out, pilot)}
 
 
 def distance(a, b):
     return METERS * math.hypot((a[0] - b[0]) * math.cos(math.radians(a[1])), a[1] - b[1])
 
 
-def visitor_test(sheets, labels, out):
+def visitor_test(sheets, labels, out, pilot):
     targets = defaultdict(dict)
     inventory = {}
     for area in {m['area'] for m in sheets.values()}:
-        places = read(ROOT / 'data/resort-places' / (area + '.json'))['places']
+        places = pilot[area]['places']
         inventory[area] = places
         for site in places:
             for label in [site['name'], *site.get('food', []), *site.get('services', [])]:
@@ -173,7 +175,7 @@ def inside(point, feature):
                    for (ax, ay), (bx, by) in zip(path, path[1:])) % 2 for path in rings(feature))
 
 
-def verify_anchors(cache, sheets, out):
+def verify_anchors(cache, sheets, out, pilot):
     sources = read(PILOT / 'sources.json')
     with (PILOT / 'building-checks.csv').open() as stream:
         checks = list(csv.DictReader(stream))
@@ -182,7 +184,7 @@ def verify_anchors(cache, sheets, out):
     suggestions = []
     for key in sources['OSM']:
         area = sheets[key + '0']['area']
-        data = read(ROOT / 'data/resort-places' / (area + '.json'))
+        data = pilot[area]
         features = {}
         for suffix in (['base', 'osm'] if key in sources['base'] else ['osm']):
             raw = read(cache / (key + '.' + suffix))
@@ -381,9 +383,10 @@ def main():
             raise ValueError('Changed sheet, verify edition and layers before use: ' + key)
     if args.extract:
         extract(files, args.cache)
+    pilot = pilot_inventory(sheets)
     if args.verify_anchors:
-        verify_anchors(args.cache, sheets, args.out)
-    summary = label_test(files, sheets, args.cache, views, args.out)
+        verify_anchors(args.cache, sheets, args.out, pilot)
+    summary = label_test(files, sheets, args.cache, views, args.out, pilot)
     summary['stations'] = station_test(views, args.out)
     for key in ('nelson2', 'nelson3', 'fernie3'):
         page = pypdf.PdfReader(files[key]).pages[0]

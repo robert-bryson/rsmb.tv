@@ -1,0 +1,1174 @@
+{
+  "manifest": "manifests/20261224T084158Z.json",
+  "areas": [
+    {
+      "area": "donner-ski-ranch",
+      "checkedOn": "2026-12-24",
+      "review": "A triangular paved apron fills the space between the lodge and the highway.",
+      "sources": {
+        "=": {
+          "url": "https://www.donnerskiranch.com/pricing",
+          "accessName": "Day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "89ec608762a4632a177e09a6ae2ad27afa1e76d46e4d830982b7705928cd0d16"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Donner Ski Ranch day parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "A triangular paved apron fills the space between the lodge and the highway.",
+          "view": "0881052f8bf88fc043a3992446c4e899d424ada6c383337598a6e7cfcc6ebc3e",
+          "osm": "way/51939939",
+          "point": [
+            -120.330288,
+            39.3178369
+          ],
+          "group": "na20",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.3311404,
+              39.3175215
+            ],
+            [
+              -120.330767,
+              39.3178246
+            ],
+            [
+              -120.330703,
+              39.3178766
+            ],
+            [
+              -120.330486,
+              39.3180527
+            ],
+            [
+              -120.330325,
+              39.3181523
+            ],
+            [
+              -120.3300461,
+              39.3179531
+            ],
+            [
+              -120.3298637,
+              39.3179531
+            ],
+            [
+              -120.3298101,
+              39.3177954
+            ],
+            [
+              -120.3295418,
+              39.3175547
+            ],
+            [
+              -120.3299388,
+              39.3175796
+            ],
+            [
+              -120.3304216,
+              39.3175879
+            ],
+            [
+              -120.3307757,
+              39.3175713
+            ],
+            [
+              -120.3311404,
+              39.3175215
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pomerelle-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel rectangle extends uphill from the buildings along the tree edge.",
+      "sources": {
+        "=": {
+          "url": "https://www.pomerelle.com/conditions",
+          "accessName": "Upper lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "64e143ee1942c28184608641a1107f81507b2b367695691f4a1d031d753f0609"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Upper lot",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The gravel rectangle extends uphill from the buildings along the tree edge.",
+          "view": "a167aa6d4ad88e1e379945e57d96262358d315c7cccaced6f6a804416d6c6b59",
+          "osm": "way/1441654907",
+          "point": [
+            -113.6068087,
+            42.3186451
+          ],
+          "group": "na20",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -113.6055256,
+              42.3189826
+            ],
+            [
+              -113.6057893,
+              42.3192034
+            ],
+            [
+              -113.6060143,
+              42.3192493
+            ],
+            [
+              -113.6062547,
+              42.3191518
+            ],
+            [
+              -113.6063881,
+              42.3190737
+            ],
+            [
+              -113.6065534,
+              42.3189769
+            ],
+            [
+              -113.6066503,
+              42.3189769
+            ],
+            [
+              -113.6067395,
+              42.3190199
+            ],
+            [
+              -113.6067981,
+              42.3190069
+            ],
+            [
+              -113.6069063,
+              42.3189855
+            ],
+            [
+              -113.607488,
+              42.3186385
+            ],
+            [
+              -113.6080987,
+              42.3183317
+            ],
+            [
+              -113.6077517,
+              42.3180457
+            ],
+            [
+              -113.6075703,
+              42.3180776
+            ],
+            [
+              -113.6074508,
+              42.3180715
+            ],
+            [
+              -113.6073313,
+              42.3180408
+            ],
+            [
+              -113.6072383,
+              42.3180469
+            ],
+            [
+              -113.6069384,
+              42.3182071
+            ],
+            [
+              -113.6057225,
+              42.3188745
+            ],
+            [
+              -113.6055256,
+              42.3189826
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "snow-king-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "Several rows of cars follow the curving public approach beside the Rafferty Center.",
+      "sources": {
+        "=": {
+          "url": "https://snowkingmountain.com/mountain/trail-map/",
+          "accessName": "Snow King base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Snow King base parking",
+          "sector": "Rafferty Center",
+          "source": "=",
+          "observation": "Several rows of cars follow the curving public approach beside the Rafferty Center.",
+          "view": "5720c5d5474bb183d29b921a65185c0bf37cc869fbd7897fc86dec17ac1195f5",
+          "osm": "way/333389211",
+          "point": [
+            -110.7569408,
+            43.4739963
+          ],
+          "group": "na20",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -110.757444,
+              43.4734105
+            ],
+            [
+              -110.7573155,
+              43.4739193
+            ],
+            [
+              -110.7572775,
+              43.4740069
+            ],
+            [
+              -110.7570999,
+              43.474206
+            ],
+            [
+              -110.7568204,
+              43.4744226
+            ],
+            [
+              -110.7564892,
+              43.4745887
+            ],
+            [
+              -110.7563594,
+              43.4744822
+            ],
+            [
+              -110.7561921,
+              43.4743448
+            ],
+            [
+              -110.7561406,
+              43.474292
+            ],
+            [
+              -110.7565447,
+              43.4740424
+            ],
+            [
+              -110.7567513,
+              43.4738687
+            ],
+            [
+              -110.7568139,
+              43.4737864
+            ],
+            [
+              -110.75666,
+              43.4736885
+            ],
+            [
+              -110.7564917,
+              43.4735963
+            ],
+            [
+              -110.7564713,
+              43.4735594
+            ],
+            [
+              -110.7564709,
+              43.4735031
+            ],
+            [
+              -110.7564739,
+              43.4734279
+            ],
+            [
+              -110.7565004,
+              43.4734039
+            ],
+            [
+              -110.7566788,
+              43.4734058
+            ],
+            [
+              -110.7569598,
+              43.4734094
+            ],
+            [
+              -110.7572472,
+              43.4734102
+            ],
+            [
+              -110.757444,
+              43.4734105
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "stowe",
+      "checkedOn": "2026-12-24",
+      "review": "The parking bays are divided by narrow islands just west of the gondola base.",
+      "sources": {
+        "=0": {
+          "url": "https://www.stowe.com/explore-the-resort/about-the-resort/getting-here",
+          "accessName": "Mansfield Base and Gondola lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4f2abd878a818d63b9be8d81cc1b22b0a90555a4c999ffd10d46e5606b3dbb68"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Gondola parking",
+          "sector": "Gondola Base",
+          "source": "=0",
+          "observation": "The parking bays are divided by narrow islands just west of the gondola base.",
+          "view": "488475d347adcc527b78b545247bd304b10781d7cf1479a8c7363d97bf4ac88f",
+          "osm": "way/448607849",
+          "point": [
+            -72.7895891,
+            44.5319793
+          ],
+          "group": "na21",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.7896435,
+              44.532451
+            ],
+            [
+              -72.7899278,
+              44.5323746
+            ],
+            [
+              -72.7900136,
+              44.5322713
+            ],
+            [
+              -72.790019,
+              44.5321566
+            ],
+            [
+              -72.7900297,
+              44.5320801
+            ],
+            [
+              -72.7900082,
+              44.5319272
+            ],
+            [
+              -72.7898473,
+              44.5317512
+            ],
+            [
+              -72.7896005,
+              44.5316786
+            ],
+            [
+              -72.7891982,
+              44.5316365
+            ],
+            [
+              -72.7891499,
+              44.5318621
+            ],
+            [
+              -72.7891821,
+              44.5321566
+            ],
+            [
+              -72.7890716,
+              44.5322627
+            ],
+            [
+              -72.7889085,
+              44.5322866
+            ],
+            [
+              -72.7887798,
+              44.5315524
+            ],
+            [
+              -72.7883238,
+              44.5314797
+            ],
+            [
+              -72.7882509,
+              44.5315629
+            ],
+            [
+              -72.7883345,
+              44.532214
+            ],
+            [
+              -72.7886457,
+              44.5322751
+            ],
+            [
+              -72.788651,
+              44.5323096
+            ],
+            [
+              -72.7881039,
+              44.5322254
+            ],
+            [
+              -72.7879483,
+              44.5315371
+            ],
+            [
+              -72.7876586,
+              44.5315141
+            ],
+            [
+              -72.7874494,
+              44.5315333
+            ],
+            [
+              -72.7874762,
+              44.5318927
+            ],
+            [
+              -72.7878357,
+              44.5321681
+            ],
+            [
+              -72.787908,
+              44.532252
+            ],
+            [
+              -72.788054,
+              44.5322828
+            ],
+            [
+              -72.788254,
+              44.532325
+            ],
+            [
+              -72.788613,
+              44.532351
+            ],
+            [
+              -72.789338,
+              44.532352
+            ],
+            [
+              -72.789415,
+              44.532356
+            ],
+            [
+              -72.78951,
+              44.532386
+            ],
+            [
+              -72.7895572,
+              44.5324789
+            ],
+            [
+              -72.7896435,
+              44.532451
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "tsugaike-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The named central parking area fills a rectangular block on the village side of the main road.",
+      "sources": {
+        "=0": {
+          "url": "https://www.tsugaike.gr.jp/faq",
+          "accessName": "Central lot and Lot 1",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "befd434194e2b199b5be86269345cb8aac50d098c417aff2727de75e2cb9fe01"
+        },
+        "#1": {
+          "url": "https://www.tsugaike.gr.jp/winter/wp-content/uploads/2025/02/parking.pdf",
+          "label": "2024/25 map",
+          "sha256": "604e6c49be0827c811f0b0d0668fcf4d708650cb0606e50a1518bc749002351c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Tsugaike Central parking",
+          "sector": "Gondola base",
+          "source": "=0",
+          "observation": "The named central parking area fills a rectangular block on the village side of the main road.",
+          "view": "dc3965d1cbaa2cd2a632722ddb68ed9aea02065b9644ebe31873452921b39f81",
+          "imagery": "GSI Japan",
+          "osm": "way/330360146",
+          "point": [
+            137.8713356,
+            36.7486538
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.8711849,
+              36.7491949
+            ],
+            [
+              137.8710432,
+              36.7490658
+            ],
+            [
+              137.8712828,
+              36.7489098
+            ],
+            [
+              137.8707128,
+              36.7484179
+            ],
+            [
+              137.8710686,
+              36.7481127
+            ],
+            [
+              137.8711176,
+              36.7481475
+            ],
+            [
+              137.8711987,
+              36.7481565
+            ],
+            [
+              137.8712288,
+              36.7481747
+            ],
+            [
+              137.8712549,
+              36.7481905
+            ],
+            [
+              137.8712287,
+              36.7482405
+            ],
+            [
+              137.8712983,
+              36.7482988
+            ],
+            [
+              137.8713705,
+              36.7483182
+            ],
+            [
+              137.8714929,
+              36.7482798
+            ],
+            [
+              137.8717774,
+              36.7488338
+            ],
+            [
+              137.8711849,
+              36.7491949
+            ]
+          ],
+          "mappedName": "栂池中央駐車場",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cooper",
+      "checkedOn": "2026-12-24",
+      "review": "The road-end parking apron branches around the base buildings and tree edge.",
+      "sources": {
+        "=": {
+          "url": "https://www.skicooper.com/wp-content/uploads/2025/01/historic-ski-cooper.jpg",
+          "accessName": "Cooper day lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a334b67f226d2e68ebc4821be625e685c90dd7f438c3b19a020c115a1f05579c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Cooper day lot",
+          "sector": "Base Lodge",
+          "source": "=",
+          "observation": "The road-end parking apron branches around the base buildings and tree edge.",
+          "view": "08ec16a080561378acff83281aaf4192cb32ff44ecc5a1dd0632eced274fb896",
+          "osm": "way/1326049704",
+          "point": [
+            -106.3020039,
+            39.3603997
+          ],
+          "group": "na21",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.3061062,
+              39.3612
+            ],
+            [
+              -106.3062463,
+              39.3613336
+            ],
+            [
+              -106.3061851,
+              39.3615245
+            ],
+            [
+              -106.3058955,
+              39.3615426
+            ],
+            [
+              -106.30569,
+              39.3616401
+            ],
+            [
+              -106.3053071,
+              39.3616184
+            ],
+            [
+              -106.3048915,
+              39.3615354
+            ],
+            [
+              -106.3044432,
+              39.3615426
+            ],
+            [
+              -106.3041723,
+              39.3616365
+            ],
+            [
+              -106.3038267,
+              39.3616328
+            ],
+            [
+              -106.3032616,
+              39.3615029
+            ],
+            [
+              -106.3028087,
+              39.3612754
+            ],
+            [
+              -106.3024491,
+              39.3611165
+            ],
+            [
+              -106.3021595,
+              39.3609793
+            ],
+            [
+              -106.3020809,
+              39.3607478
+            ],
+            [
+              -106.3019354,
+              39.3606452
+            ],
+            [
+              -106.3017875,
+              39.3606505
+            ],
+            [
+              -106.3015717,
+              39.3607048
+            ],
+            [
+              -106.301332,
+              39.3607015
+            ],
+            [
+              -106.301225,
+              39.3606618
+            ],
+            [
+              -106.3012079,
+              39.3605691
+            ],
+            [
+              -106.301332,
+              39.3604235
+            ],
+            [
+              -106.3016016,
+              39.3603176
+            ],
+            [
+              -106.3017428,
+              39.3601125
+            ],
+            [
+              -106.3018662,
+              39.3600907
+            ],
+            [
+              -106.3019328,
+              39.3596163
+            ],
+            [
+              -106.3019971,
+              39.3591594
+            ],
+            [
+              -106.3022136,
+              39.3591827
+            ],
+            [
+              -106.3023591,
+              39.3595699
+            ],
+            [
+              -106.3025816,
+              39.3597916
+            ],
+            [
+              -106.3026201,
+              39.3604897
+            ],
+            [
+              -106.3027742,
+              39.360804
+            ],
+            [
+              -106.3029068,
+              39.3608901
+            ],
+            [
+              -106.3036044,
+              39.3609033
+            ],
+            [
+              -106.3040841,
+              39.3610122
+            ],
+            [
+              -106.3042008,
+              39.3610158
+            ],
+            [
+              -106.3045511,
+              39.3609183
+            ],
+            [
+              -106.3050087,
+              39.3609147
+            ],
+            [
+              -106.3055831,
+              39.3610303
+            ],
+            [
+              -106.3061062,
+              39.3612
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "furano-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The cleared bank is just north of the ropeway station with a divider on its eastern side. The approach lot shows a row of vehicles along the terminal side of the ski field.",
+      "sources": {
+        "=0": {
+          "url": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg",
+          "accessName": "Furano Zone base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "dd716c28484a72f116437fd0444e7f7281b485604e3f99c3c7d113e11fd8b893"
+        },
+        "=1": {
+          "url": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg",
+          "accessName": "Kitanomine Zone base parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "dd716c28484a72f116437fd0444e7f7281b485604e3f99c3c7d113e11fd8b893"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Furano Zone base parking",
+          "sector": "Furano Zone",
+          "source": "=0",
+          "observation": "The cleared bank is just north of the ropeway station with a divider on its eastern side.",
+          "view": "6a87b93f63e5fba488b6235cd61b2690940695a7915e6928f6d053927601316c",
+          "osm": "way/70079520",
+          "point": [
+            142.353242,
+            43.3265649
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              142.3536167,
+              43.3259113
+            ],
+            [
+              142.3530936,
+              43.3259074
+            ],
+            [
+              142.3528898,
+              43.326163
+            ],
+            [
+              142.3528951,
+              43.3269864
+            ],
+            [
+              142.353673,
+              43.3272206
+            ],
+            [
+              142.3542416,
+              43.3272225
+            ],
+            [
+              142.3543194,
+              43.3259465
+            ],
+            [
+              142.3539224,
+              43.3259426
+            ],
+            [
+              142.3539278,
+              43.3262333
+            ],
+            [
+              142.3537427,
+              43.3262294
+            ],
+            [
+              142.3537105,
+              43.3271133
+            ],
+            [
+              142.3535711,
+              43.3271035
+            ],
+            [
+              142.3536167,
+              43.3259113
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Kitanomine Zone base parking",
+          "sector": "Kitanomine Zone",
+          "source": "=1",
+          "observation": "The approach lot shows a row of vehicles along the terminal side of the ski field.",
+          "view": "4f0a5e7240c9033cfd29a8f61b7e7135244d5bfe848722c58ce997ef15729928",
+          "imagery": "GSI Japan",
+          "osm": "way/667041765",
+          "point": [
+            142.3599416,
+            43.3426726
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              142.3602885,
+              43.343192
+            ],
+            [
+              142.3602682,
+              43.3422291
+            ],
+            [
+              142.3600815,
+              43.3421514
+            ],
+            [
+              142.3598671,
+              43.342183
+            ],
+            [
+              142.3597355,
+              43.3422025
+            ],
+            [
+              142.3595402,
+              43.3423149
+            ],
+            [
+              142.3596426,
+              43.3428748
+            ],
+            [
+              142.3597608,
+              43.3431938
+            ],
+            [
+              142.3602885,
+              43.343192
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "buttermilk",
+      "checkedOn": "2026-12-24",
+      "review": "The broad parking bank is on the lodge side of CO 82, separate from the inn lot.",
+      "sources": {
+        "=0": {
+          "url": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+          "accessName": "Buttermilk Main lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "41a3865cf63b4b1d9c3cb369f0c54c0ae9663a81e90cc991788f4bf2444446ec"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Buttermilk Main lot",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The broad parking bank is on the lodge side of CO 82, separate from the inn lot.",
+          "view": "6464261a695316a0084e6fde934284ce3951b22708fd7f3ebe0f2f24df9d7e83",
+          "osm": "way/699083874",
+          "point": [
+            -106.8613889,
+            39.2067027
+          ],
+          "group": "na21",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.8614253,
+              39.2072202
+            ],
+            [
+              -106.8608775,
+              39.2066216
+            ],
+            [
+              -106.8608733,
+              39.2066079
+            ],
+            [
+              -106.8608751,
+              39.2065922
+            ],
+            [
+              -106.8608847,
+              39.206577
+            ],
+            [
+              -106.8615823,
+              39.2061852
+            ],
+            [
+              -106.8616865,
+              39.2061965
+            ],
+            [
+              -106.8617361,
+              39.206234
+            ],
+            [
+              -106.8617881,
+              39.206321
+            ],
+            [
+              -106.8618254,
+              39.2064181
+            ],
+            [
+              -106.8618349,
+              39.2065128
+            ],
+            [
+              -106.8618268,
+              39.2066643
+            ],
+            [
+              -106.861822,
+              39.206914
+            ],
+            [
+              -106.8618094,
+              39.2069809
+            ],
+            [
+              -106.8617797,
+              39.2070174
+            ],
+            [
+              -106.8614253,
+              39.2072202
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pico-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The open apron is between the US 4 approach and the lodge roof. A distant roadside pullout is excluded.",
+      "sources": {
+        "=": {
+          "url": "https://picomountain.com/transportation-parking-and-shuttles",
+          "accessName": "Pico day lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c561fe7650a835f3958aed590856032f0b7d86406d9b66125ade3a4a7b8cfe63"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Pico day lot",
+          "sector": "Pico Base Lodge",
+          "source": "=",
+          "observation": "The open apron is between the US 4 approach and the lodge roof. A distant roadside pullout is excluded.",
+          "view": "bdd6bcf0be2bfce71f6a36e6042954a6f814f1ff4c2fd2843e5c25923678d626",
+          "point": [
+            -72.843476,
+            43.662691
+          ],
+          "pixel": [
+            236,
+            147
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "nekoma-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The named center parking bay lies immediately beside the resort center above the bend, west of the outlying parking banks.",
+      "sources": {
+        "=0": {
+          "url": "https://www.nekoma.co.jp/access/",
+          "accessName": "South A",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0c5954b40823efad323123956398bb63359c73bc4882362808be5cb003dbafea"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "South A parking",
+          "sector": "South Resort Center",
+          "source": "=0",
+          "observation": "The named center parking bay lies immediately beside the resort center above the bend, west of the outlying parking banks.",
+          "view": "6d292b057c6f291fff7b10dafbfa8a6cc340a2d7c22fc174bb1bbcbaa7c5803f",
+          "imagery": "GSI Japan",
+          "osm": "way/253686538",
+          "point": [
+            140.0357184,
+            37.5858392
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              140.035243,
+              37.5854381
+            ],
+            [
+              140.0354284,
+              37.5856585
+            ],
+            [
+              140.0350826,
+              37.5859353
+            ],
+            [
+              140.0353357,
+              37.5862404
+            ],
+            [
+              140.0355639,
+              37.5863816
+            ],
+            [
+              140.0359346,
+              37.5864042
+            ],
+            [
+              140.0364337,
+              37.5863647
+            ],
+            [
+              140.0364444,
+              37.586246
+            ],
+            [
+              140.0362448,
+              37.5859014
+            ],
+            [
+              140.0362127,
+              37.585715
+            ],
+            [
+              140.0361663,
+              37.5855681
+            ],
+            [
+              140.0355924,
+              37.5853308
+            ],
+            [
+              140.0353322,
+              37.5852743
+            ],
+            [
+              140.035243,
+              37.5854381
+            ]
+          ],
+          "mappedName": "センター駐車場",
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

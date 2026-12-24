@@ -12,6 +12,7 @@ from pyproj import Transformer
 
 from visitor_catalog_review import CatalogReview, DATE, FOLDER
 from visitor_facilities import ASSETS, CACHE, DATA, PLACES, evidence_path, read, require, require_https, rows
+from visitor_winter_parking import baseline, prior_places
 import visitor_arrival_review as arrival_review
 import visitor_entrance_review as entrance_review
 import visitor_winter_review as winter_review
@@ -84,10 +85,11 @@ def build(manifest, destination, winter_manifest=None, entrance_manifest=None, a
     decisions = [review for block in catalog.decisions.values() for review in block]
     areas = {a['id']: a['name'] for a in read(DATA / 'areas.json')}
     # Replay the historical layer for the original report, including superseded names.
+    originals = baseline()
     outputs = {}
     for area in catalog.decisions:
         path = PLACES / (area + '.json')
-        outputs[path] = read(path)
+        outputs[path] = prior_places(area, read(path), originals)
         catalog.restore(area, outputs[path])
     catalog.apply(outputs)
     if winter_manifest:
@@ -107,7 +109,8 @@ def build(manifest, destination, winter_manifest=None, entrance_manifest=None, a
         arrivals = arrival_review.ArrivalReview(entrances)
         arrivals.apply(outputs)
         decisions = arrivals.decisions
-        require(all(read(path) == data for path, data in outputs.items()), 'Stale published positions')
+        require(all(prior_places(path.stem, read(path), originals) == data for path, data in outputs.items()),
+                'Stale published positions')
     cards = []
     for (_, item, _), row in zip(decisions, rows(folder / 'locations.csv'), strict=True):
         area = row['area']

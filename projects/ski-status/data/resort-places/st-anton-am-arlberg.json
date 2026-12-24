@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "st-anton-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+    "st-anton-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2",
+    "large-area-parking-1": "https://www.skiarlberg.at/en/st-anton/getting-here-parking"
   },
   "sourceLabels": {
-    "st-anton-am-arlberg-0-p2": "2026/27 map · p. 2"
+    "st-anton-am-arlberg-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -111,6 +113,80 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46022/69253.jpeg"
       }
+    },
+    {
+      "name": "Nassereinbahn P1 parking",
+      "kind": "Parking",
+      "osm": "way/48199777",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2758947,
+        47.1353542
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2758947,47.1353542&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named vehicle bank follows the long bend between the valley road and lift access."
+      },
+      "outline": [
+        [
+          10.2750428,
+          47.1350189
+        ],
+        [
+          10.2753375,
+          47.1352205
+        ],
+        [
+          10.2758887,
+          47.1355444
+        ],
+        [
+          10.2762978,
+          47.1356968
+        ],
+        [
+          10.2767256,
+          47.1357625
+        ],
+        [
+          10.2768154,
+          47.135507
+        ],
+        [
+          10.27672,
+          47.1354857
+        ],
+        [
+          10.2763394,
+          47.1354094
+        ],
+        [
+          10.2760429,
+          47.135267
+        ],
+        [
+          10.2754816,
+          47.1350127
+        ],
+        [
+          10.2751836,
+          47.1349459
+        ],
+        [
+          10.2751205,
+          47.1349574
+        ],
+        [
+          10.2750428,
+          47.1350189
+        ]
+      ],
+      "sector": "Nasserein"
     }
   ]
 }

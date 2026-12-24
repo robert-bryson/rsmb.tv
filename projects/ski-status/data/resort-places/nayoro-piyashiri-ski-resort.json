@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png"
+    "lodges0": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png",
+    "large-area-parking-1": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Resort map"
   },
   "places": [
     {
@@ -26,6 +28,48 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#17/44.401765/142.515101/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Sunpillar and ski base parking",
+      "kind": "Parking",
+      "osm": "way/513101450",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        142.5141328,
+        44.4013125
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/44.4013125/142.5141328/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter map shows parking along the road beside Sunpillar and the imagery shows the marked bank of cars on that side."
+      },
+      "outline": [
+        [
+          142.5136543,
+          44.4012302
+        ],
+        [
+          142.5139948,
+          44.400975
+        ],
+        [
+          142.5146112,
+          44.4013948
+        ],
+        [
+          142.5142708,
+          44.40165
+        ],
+        [
+          142.5136543,
+          44.4012302
+        ]
+      ],
+      "sector": "Sunpillar"
     }
   ]
 }

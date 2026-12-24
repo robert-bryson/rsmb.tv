@@ -1,0 +1,2109 @@
+{
+  "manifest": "manifests/20261224T072435Z.json",
+  "bases": [
+    {
+      "area": "portes-du-soleil",
+      "sector": "Morzine · Super Morzine",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-25-1": {
+          "url": "https://cartes.hautchablais.fr/fr/commerces-et-services/parking-palais-des-sports",
+          "label": "Visitor guide",
+          "sha256": "3d84ed4a26ac878c2390c34f3b35d9c4ac1508a80d8565b36793370bc0358ee4"
+        },
+        "large-parking-25-2": {
+          "url": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+          "label": "Visitor guide",
+          "sha256": "28a0ecbc3a1ea51c321ac4e247a0557f38e9fba11eae5c3bb225e52209d9c82c"
+        },
+        "large-parking-25-3": {
+          "url": "https://hautesavoiemontblanc-tourisme.com/offres/parking-palais-des-sports-morzine-fr-6060518/",
+          "label": "Visitor guide",
+          "sha256": "d16e7c0899c881da4bb4f4bf9ce1063ef175aa52104c2d0e26089e380a303db2"
+        },
+        "large-parking-25-4": {
+          "url": "https://morzine360.com/sejour/ou-se-garer-a-morzine/",
+          "label": "Visitor guide",
+          "sha256": "61bf4fc11292895da8884ee7f7b26a8f96ab10b16afaefb353623ac8c4cadace"
+        },
+        "large-parking-25-5": {
+          "url": "https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/",
+          "label": "Visitor guide",
+          "sha256": "1cabfc484dea0ba304050f6fcf736a4e2e6c4f7419bb5e453d06a62a462260a8"
+        },
+        "large-parking-25-6": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=745951.933,5809531.732,746506.565,5810086.365&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "5979c7ae0b194b9727536d8ee5882af14f3ad4b30aae9a4001b166babc9013aa"
+        }
+      },
+      "extracts": {},
+      "review": "The outdoor Palais des Sports lot is in the valley below the Super Morzine lift. Local directions place it at number 502. The published point falls within the surface rows.",
+      "additions": [
+        {
+          "name": "Palais des Sports parking",
+          "sector": "Morzine · Super Morzine",
+          "kind": "Parking",
+          "osm": "way/53165453",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-25-1",
+          "view": "165454f61f8a6c4f1aeabdfe791378cbf0ea1126a80406efdf75fc8590104aab",
+          "observation": "The public rows run along the sports hall below the village. Allow for the uphill connection to Super Morzine and check seasonal fees.",
+          "mappedName": "Palais des Sport",
+          "point": [
+            6.7049462,
+            46.1836693
+          ],
+          "outline": [
+            [
+              6.7041912,
+              46.1840656
+            ],
+            [
+              6.7043856,
+              46.183891
+            ],
+            [
+              6.7045152,
+              46.1837852
+            ],
+            [
+              6.7045737,
+              46.1837512
+            ],
+            [
+              6.7046032,
+              46.1837479
+            ],
+            [
+              6.7046837,
+              46.1836857
+            ],
+            [
+              6.7047333,
+              46.1836536
+            ],
+            [
+              6.7047916,
+              46.1836235
+            ],
+            [
+              6.7048606,
+              46.1835998
+            ],
+            [
+              6.7049318,
+              46.1835613
+            ],
+            [
+              6.7050076,
+              46.1835293
+            ],
+            [
+              6.7052583,
+              46.1834304
+            ],
+            [
+              6.7055599,
+              46.1831809
+            ],
+            [
+              6.7056023,
+              46.1831778
+            ],
+            [
+              6.7056204,
+              46.1833083
+            ],
+            [
+              6.7055654,
+              46.1833575
+            ],
+            [
+              6.7054273,
+              46.1834745
+            ],
+            [
+              6.7053211,
+              46.1835592
+            ],
+            [
+              6.7052294,
+              46.1836325
+            ],
+            [
+              6.7050069,
+              46.18381
+            ],
+            [
+              6.7049813,
+              46.1838304
+            ],
+            [
+              6.7046542,
+              46.1840915
+            ],
+            [
+              6.7046141,
+              46.1840688
+            ],
+            [
+              6.704506,
+              46.1841607
+            ],
+            [
+              6.704337,
+              46.1840752
+            ],
+            [
+              6.70425,
+              46.1840949
+            ],
+            [
+              6.7041912,
+              46.1840656
+            ]
+          ],
+          "referenceSource": "large-parking-25-1",
+          "comparison": [
+            6.704899,
+            46.183825
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Tennis court turnout",
+          "sector": "Morzine · Super Morzine",
+          "kind": "Parking",
+          "osm": "way/1086199894",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-25-2",
+          "view": "03c81caeb00ccafa334b1a678fac24f715aaa806f5961ddfa1a38c4aa50c9e13",
+          "observation": "The smaller apron beside the courts has no separate winter visitor designation in the parking guide.",
+          "point": [
+            6.704162,
+            46.1832161
+          ],
+          "outline": [
+            [
+              6.7040572,
+              46.1834098
+            ],
+            [
+              6.7043603,
+              46.1831687
+            ],
+            [
+              6.7041148,
+              46.1830225
+            ],
+            [
+              6.7040838,
+              46.183062
+            ],
+            [
+              6.7040648,
+              46.1830962
+            ],
+            [
+              6.7040488,
+              46.183131
+            ],
+            [
+              6.7040339,
+              46.1831671
+            ],
+            [
+              6.7040237,
+              46.1832095
+            ],
+            [
+              6.7040209,
+              46.1832511
+            ],
+            [
+              6.7040209,
+              46.1832835
+            ],
+            [
+              6.7040228,
+              46.1833093
+            ],
+            [
+              6.7040275,
+              46.183338
+            ],
+            [
+              6.7040388,
+              46.1833798
+            ],
+            [
+              6.7040572,
+              46.1834098
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Check the walking connection and seasonal entry signs. No separate garage entrance was established here.",
+      "use": "village"
+    },
+    {
+      "area": "skiwelt",
+      "sector": "Hopfgarten",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-26-1": {
+          "url": "https://www.kitzbueheler-alpen.com/de/hosa/infra/a-z/parkplatz-haus-p1-bergbahnen-hopfgarten.html",
+          "label": "Visitor guide",
+          "sha256": "14989c4b4c1cb1d000a171e3a7dc79cda93d0d00e1e5991b0d1cc31fd88f0c43"
+        },
+        "large-parking-26-2": {
+          "url": "https://www.skiwelt.at/de/hopfgarten/info/parkplatz-haus-p1-bergbahnen-hopfgarten.html",
+          "label": "Visitor guide",
+          "sha256": "824df88894c9497edda96efad8c42e2e3776b07d484e306e7b8974183f984ba4"
+        },
+        "large-parking-26-3": {
+          "url": "https://www.hohe.salve.at/de/das-parkhaus-an-der-talstation-hopfgarten.html",
+          "label": "Visitor guide",
+          "sha256": "4e119c570310a9432485f5880ffb7183cc945cb2d0eb6c33284d0470d8128421"
+        },
+        "large-parking-26-4": {
+          "url": "https://www.skiwelt.at/de/hopfgarten/info/parkplatz-p1-erweiterung.html",
+          "label": "Visitor guide",
+          "sha256": "9aac9706e318f3308bff921f0f5731284d744aba69c70e2eaf7c5a49a297cec9"
+        },
+        "large-parking-26-5": {
+          "url": "https://www.skiwelt.at/de/kontakt-bergbahnen-hopfgarten.html",
+          "label": "Visitor guide",
+          "sha256": "437140af89b0739fa7a08b00df270df089ff3fdddc381597fb798ee5db838eb3"
+        },
+        "large-parking-26-6": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1353483.43,6014888.8,1354281.92,6015687.29&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "94669e8bc18edae0318650390219d1cfa4bac26f932c0a45e781601ebc581bf0"
+        }
+      },
+      "extracts": {},
+      "review": "The tourism office identifies lift parking by P1 and the mapped Liftparkplatz distinguishes the open apron from the garage and hotel. The SkiWelt P1 and extension pages reuse a general address point.",
+      "additions": [
+        {
+          "name": "Hopfgarten lift parking by P1",
+          "sector": "Hopfgarten",
+          "kind": "Parking",
+          "osm": "way/830292744",
+          "group": "base-eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-26-1",
+          "view": "251fc6342d48d5c063c2a12a0e3afc9361505ac4946ac73cf7d8797c3a269563",
+          "observation": "The triangular surface lot is between the railway and the station complex. Lift customer restrictions apply. Follow signs for garage access.",
+          "mappedName": "Liftparkplatz",
+          "point": [
+            12.1605594,
+            47.4460677
+          ],
+          "outline": [
+            [
+              12.1608616,
+              47.4460826
+            ],
+            [
+              12.1603904,
+              47.4457115
+            ],
+            [
+              12.1603126,
+              47.4457026
+            ],
+            [
+              12.1602467,
+              47.4459628
+            ],
+            [
+              12.1603012,
+              47.4459902
+            ],
+            [
+              12.1602237,
+              47.4462298
+            ],
+            [
+              12.160378,
+              47.4464328
+            ],
+            [
+              12.1605524,
+              47.4463346
+            ],
+            [
+              12.1605001,
+              47.4462901
+            ],
+            [
+              12.1608616,
+              47.4460826
+            ]
+          ],
+          "referenceSource": "large-parking-26-1",
+          "comparison": [
+            12.1607486464188,
+            47.4463437161976
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Hopfgarten north strip",
+          "sector": "Hopfgarten",
+          "kind": "Parking",
+          "osm": "way/978191596",
+          "group": "base-eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-26-4",
+          "view": "3c7d60fef55d5db9864399a9b0135dba6309f783e5b7bd4dbe85c7abfde656f7",
+          "observation": "The north strip runs beside the hotel. The mapped operator is the hotel and the P1 extension address does not establish skier use here.",
+          "point": [
+            12.160166,
+            47.4469327
+          ],
+          "outline": [
+            [
+              12.1596667,
+              47.4472879
+            ],
+            [
+              12.1599058,
+              47.447362
+            ],
+            [
+              12.1606056,
+              47.4466354
+            ],
+            [
+              12.1604308,
+              47.4465034
+            ],
+            [
+              12.1596667,
+              47.4472879
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Find the P1 garage ramp and signed extension independently of the general address.",
+      "use": "lift"
+    },
+    {
+      "area": "skiwelt",
+      "sector": "Brixen im Thale",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-27-1": {
+          "url": "https://www.skiwelt.at/de/kontakt-bergbahnen-brixen.html",
+          "label": "Visitor guide",
+          "sha256": "57fea5d32422144558514e9249b5f156670b2b59939af31cfabc242f6adcceb5"
+        },
+        "large-parking-27-2": {
+          "url": "https://www.skiwelt.at/de/anreise-mit-dem-auto.html",
+          "label": "Visitor guide",
+          "sha256": "0105ed0cd0d7e13747cd624921ca52bd6865c6fbb84b5157878d1fa0c28c5363"
+        },
+        "large-parking-27-3": {
+          "url": "https://www.skiwelt.at/de/brixen-im-thale/info/e-tankstelle-parkplatz-skiweltbahn-brixen.html",
+          "label": "Visitor guide",
+          "sha256": "98a81055b4151e9079ceaee51331064e0df346bab95ba96bc937cc55d91976e2"
+        },
+        "large-parking-27-4": {
+          "url": "https://media.skiwelt.at/media/panorama/winter/SkiWelt-Panorama-26-27-EN.pdf",
+          "label": "2026/27 map",
+          "sha256": "bbeda64db81991faa5b4120a930e597c6aeec33397a31967344692402aaf4ac9"
+        },
+        "large-parking-27-5": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1362519.304,6015354.238,1363323.753,6016158.686&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "22339448e7de027de5bf7680d8158b902be77a8073a4f5a9762bff201ecee34a"
+        }
+      },
+      "extracts": {
+        "geo2_51": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.449475%2C12.243309%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.449475%2C12.243309%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "ef30896065de35bb08e6e3fe18d8bb108163bd293c4790a79b5bd02f86e2c2bb"
+        }
+      },
+      "review": "SkiWelt confirms public parking at the valley stations. The customer area alongside Hochbrixen is distinct from the covered parking and south gravel pads.",
+      "additions": [
+        {
+          "name": "Hochbrixen gondola parking",
+          "sector": "Brixen im Thale",
+          "kind": "Parking",
+          "osm": "way/298124629",
+          "group": "geo2_51",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-parking-27-1",
+          "view": "e74fe62a122dd387f3d6d34d7e1919adb2f5e71e63d87303052534e7350327a7",
+          "observation": "Surface rows run beside the lower station north of the main road. Use signs for the open sections and covered parking.",
+          "point": [
+            12.2427606,
+            47.4498251
+          ],
+          "outline": [
+            [
+              12.242881,
+              47.4503642
+            ],
+            [
+              12.2427802,
+              47.4504762
+            ],
+            [
+              12.242767,
+              47.4504841
+            ],
+            [
+              12.2427619,
+              47.4504781
+            ],
+            [
+              12.2427706,
+              47.4504618
+            ],
+            [
+              12.2427794,
+              47.4504504
+            ],
+            [
+              12.2427875,
+              47.450438
+            ],
+            [
+              12.2427824,
+              47.4504281
+            ],
+            [
+              12.2425555,
+              47.4503608
+            ],
+            [
+              12.242514,
+              47.4504099
+            ],
+            [
+              12.2424746,
+              47.4504712
+            ],
+            [
+              12.2425891,
+              47.4505182
+            ],
+            [
+              12.2426535,
+              47.4505405
+            ],
+            [
+              12.2426667,
+              47.4505559
+            ],
+            [
+              12.2426645,
+              47.4505712
+            ],
+            [
+              12.2426301,
+              47.4506078
+            ],
+            [
+              12.2426147,
+              47.4506103
+            ],
+            [
+              12.2426118,
+              47.4506029
+            ],
+            [
+              12.2426418,
+              47.4505727
+            ],
+            [
+              12.2426411,
+              47.4505653
+            ],
+            [
+              12.2426286,
+              47.4505588
+            ],
+            [
+              12.2425115,
+              47.4505133
+            ],
+            [
+              12.2424807,
+              47.4505108
+            ],
+            [
+              12.2424639,
+              47.4505153
+            ],
+            [
+              12.2424075,
+              47.4506009
+            ],
+            [
+              12.2425122,
+              47.4506351
+            ],
+            [
+              12.2425342,
+              47.4506479
+            ],
+            [
+              12.2425356,
+              47.4506618
+            ],
+            [
+              12.2424829,
+              47.4507024
+            ],
+            [
+              12.2424712,
+              47.450696
+            ],
+            [
+              12.2425063,
+              47.4506687
+            ],
+            [
+              12.2425093,
+              47.4506588
+            ],
+            [
+              12.2424031,
+              47.4506237
+            ],
+            [
+              12.2423284,
+              47.4507489
+            ],
+            [
+              12.2424162,
+              47.4507694
+            ],
+            [
+              12.242471,
+              47.4507821
+            ],
+            [
+              12.2424932,
+              47.4507551
+            ],
+            [
+              12.2425332,
+              47.4507212
+            ],
+            [
+              12.2427065,
+              47.4505775
+            ],
+            [
+              12.242851,
+              47.4504489
+            ],
+            [
+              12.2429275,
+              47.4503727
+            ],
+            [
+              12.2429875,
+              47.4503052
+            ],
+            [
+              12.2430773,
+              47.4501397
+            ],
+            [
+              12.2431173,
+              47.4500686
+            ],
+            [
+              12.2431968,
+              47.4500695
+            ],
+            [
+              12.2434712,
+              47.4500728
+            ],
+            [
+              12.243464,
+              47.4498865
+            ],
+            [
+              12.2432985,
+              47.4498781
+            ],
+            [
+              12.2432868,
+              47.4498613
+            ],
+            [
+              12.2434962,
+              47.4497831
+            ],
+            [
+              12.2434847,
+              47.4497651
+            ],
+            [
+              12.2434867,
+              47.4497399
+            ],
+            [
+              12.2439613,
+              47.4496023
+            ],
+            [
+              12.2439541,
+              47.4495513
+            ],
+            [
+              12.244012,
+              47.4494895
+            ],
+            [
+              12.2439575,
+              47.4494349
+            ],
+            [
+              12.2438345,
+              47.4493533
+            ],
+            [
+              12.243656,
+              47.4492349
+            ],
+            [
+              12.2435263,
+              47.4491488
+            ],
+            [
+              12.243412,
+              47.4491088
+            ],
+            [
+              12.2433856,
+              47.449082
+            ],
+            [
+              12.2433973,
+              47.4490602
+            ],
+            [
+              12.2432542,
+              47.4489579
+            ],
+            [
+              12.2431362,
+              47.4488682
+            ],
+            [
+              12.2429889,
+              47.4491012
+            ],
+            [
+              12.2429704,
+              47.4491055
+            ],
+            [
+              12.2427028,
+              47.4489534
+            ],
+            [
+              12.2421292,
+              47.4498379
+            ],
+            [
+              12.24235,
+              47.4499822
+            ],
+            [
+              12.2425297,
+              47.4500784
+            ],
+            [
+              12.242657,
+              47.4501138
+            ],
+            [
+              12.2425195,
+              47.4503306
+            ],
+            [
+              12.2425703,
+              47.4503433
+            ],
+            [
+              12.2427457,
+              47.4503905
+            ],
+            [
+              12.2427941,
+              47.4503361
+            ],
+            [
+              12.2428206,
+              47.4503447
+            ],
+            [
+              12.242881,
+              47.4503642
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "SkiWeltbahn southern apron",
+          "sector": "Brixen im Thale",
+          "kind": "Parking",
+          "osm": "relation/3964380",
+          "group": "geo2_51",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-parking-27-3",
+          "view": "39c7e092258b7daa70b3e90914ec40c264bf77385703480d966dfcc057eae199",
+          "observation": "Equipment and buildings interrupt the mapped apron south of the main road. The charger listing does not isolate the customer rows.",
+          "point": [
+            12.2432374,
+            47.448167
+          ],
+          "outline": [
+            [
+              12.2439642,
+              47.4477124
+            ],
+            [
+              12.2432255,
+              47.4476083
+            ],
+            [
+              12.243076,
+              47.4479233
+            ],
+            [
+              12.2430044,
+              47.447942
+            ],
+            [
+              12.2429169,
+              47.4479238
+            ],
+            [
+              12.2427861,
+              47.4478967
+            ],
+            [
+              12.2426507,
+              47.448186
+            ],
+            [
+              12.2426839,
+              47.4481937
+            ],
+            [
+              12.2426031,
+              47.4483798
+            ],
+            [
+              12.2426694,
+              47.4484206
+            ],
+            [
+              12.2427,
+              47.4484395
+            ],
+            [
+              12.242713,
+              47.4484186
+            ],
+            [
+              12.24277,
+              47.448429
+            ],
+            [
+              12.2427649,
+              47.4484681
+            ],
+            [
+              12.2429084,
+              47.4485603
+            ],
+            [
+              12.2429426,
+              47.4485823
+            ],
+            [
+              12.2430896,
+              47.4486768
+            ],
+            [
+              12.2431659,
+              47.4487258
+            ],
+            [
+              12.243252,
+              47.4486802
+            ],
+            [
+              12.2433517,
+              47.4484123
+            ],
+            [
+              12.2433924,
+              47.4483406
+            ],
+            [
+              12.2434466,
+              47.4482954
+            ],
+            [
+              12.2435851,
+              47.4483309
+            ],
+            [
+              12.243675,
+              47.4483258
+            ],
+            [
+              12.2437087,
+              47.448217
+            ],
+            [
+              12.2438042,
+              47.4482296
+            ],
+            [
+              12.2438237,
+              47.4481179
+            ],
+            [
+              12.2438434,
+              47.4480575
+            ],
+            [
+              12.2438756,
+              47.447973
+            ],
+            [
+              12.2439196,
+              47.4478419
+            ],
+            [
+              12.2439642,
+              47.4477124
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Check the parking garage entry and south extension after construction.",
+      "use": "lift"
+    },
+    {
+      "area": "mayrhofen",
+      "sector": "Hochschwendberg",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-28-1": {
+          "url": "https://www.mayrhofen.at/de/service-providers/parkplatz-moeslbahn",
+          "label": "Visitor guide",
+          "sha256": "389a7ff5ae68d2b8ac8bd0251758893df120bb59d96359242c50e25b8ff152ba"
+        },
+        "large-parking-28-2": {
+          "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+          "label": "Visitor guide",
+          "sha256": "11dc13c971146f617ef37ce4b53c607d38db956cddc18cf8cf60161f67b8decc"
+        },
+        "large-parking-28-3": {
+          "url": "https://images.contenthub.dev/390osprlshgj/7f0af684ee3810d89b24ccda517e7da0/2026-27_MBB_Pano_MBB_LEGENDE_DE_NEU_kleiner.jpg",
+          "label": "2026/27 map",
+          "sha256": "7f0af684ee3810d89b24ccda517e7da0567cb8e8db83485c4edfb884a74c4695"
+        },
+        "large-parking-28-4": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1315458.313,5975542.899,1315885.182,5975969.768&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "96e5e0e812c7aa78d16bc24d0c48710438c9f2fbbf76472f0852be9042917839"
+        }
+      },
+      "extracts": {},
+      "review": "Mayrhofen confirms a garage for lift users. The underground way lies beneath the terminal approach. The operator waypoint is farther northwest near the main station building.",
+      "additions": [
+        {
+          "name": "Möslbahn parking garage",
+          "sector": "Hochschwendberg",
+          "kind": "Parking",
+          "osm": "way/1056657582",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-28-1",
+          "view": "2eb8632b77328d15750d6aa2c49c4aae04751b34201369298cbf5fbd70e5d4e1",
+          "observation": "The garage is under the broad apron beside the lower station. Check ticket validation and follow the ramp signs.",
+          "point": [
+            11.8193487,
+            47.2056979
+          ],
+          "outline": [
+            [
+              11.8191752,
+              47.2057893
+            ],
+            [
+              11.8193214,
+              47.2055487
+            ],
+            [
+              11.8195889,
+              47.2054593
+            ],
+            [
+              11.8195984,
+              47.2054667
+            ],
+            [
+              11.8193432,
+              47.2059148
+            ],
+            [
+              11.8193221,
+              47.205921
+            ],
+            [
+              11.8192891,
+              47.2059316
+            ],
+            [
+              11.8192661,
+              47.2059365
+            ],
+            [
+              11.819165,
+              47.2058012
+            ],
+            [
+              11.8191752,
+              47.2057893
+            ]
+          ],
+          "referenceSource": "large-parking-28-1",
+          "comparison": [
+            11.8186213398305,
+            47.206097717108
+          ],
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Hochschwendberg bend",
+          "sector": "Hochschwendberg",
+          "kind": "Parking",
+          "osm": "way/560188262",
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-28-2",
+          "view": "e4ad06289a68006c54c97d09a6be03660452f74cd098b4e3f437a411bcb1f4dd",
+          "observation": "The open strip lies farther uphill at the bend. The garage policy does not assign these roadside spaces to lift users.",
+          "point": [
+            11.8173136,
+            47.2067812
+          ],
+          "outline": [
+            [
+              11.8169922,
+              47.2068827
+            ],
+            [
+              11.8175314,
+              47.2066483
+            ],
+            [
+              11.8175622,
+              47.2067111
+            ],
+            [
+              11.817097,
+              47.2069141
+            ],
+            [
+              11.8169922,
+              47.2068827
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Locate the signed vehicle entrance between the building and the underground section.",
+      "use": "lift"
+    },
+    {
+      "area": "alta-badia",
+      "sector": "Corvara · Col Alto",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-29-1": {
+          "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-piazzale-sport-kostner-corvara",
+          "label": "Visitor guide",
+          "sha256": "fe3b8434af954d50a5230c2eb7257404f07080c43ac326e3365d6bfb0a489023"
+        },
+        "large-parking-29-2": {
+          "url": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-chiesa-vecchia-corvara",
+          "label": "Visitor guide",
+          "sha256": "1586e07fb104975d78f7937924cb1b610080bc8f0bb7ae155ad6c737e17b4a51"
+        },
+        "large-parking-29-3": {
+          "url": "https://www.altabadia.org/it/alta-badia-come-arrivare-e-spostarsi/parcheggi",
+          "label": "Visitor guide",
+          "sha256": "67d191fd6496a70fe4b8ff3a0646095ab28ba653c72cc2486b45b67c5f9f8cf4"
+        },
+        "large-parking-29-4": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1321784.598,5868225.273,1322395.282,5868835.958&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "0f577f09cfb42c425e51b929c747b801448ae984b4678c5ecff51c24478ebf87"
+        }
+      },
+      "extracts": {},
+      "review": "Two numbered public lots on Strada Col Alt match the local directory and visible parking bays. Neither is presented as the gondola customer court.",
+      "additions": [
+        {
+          "name": "P12 Sport Kostner parking",
+          "sector": "Corvara · Col Alto",
+          "kind": "Parking",
+          "osm": "way/1104093966",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-29-1",
+          "view": "6b4e9093e55194a19e598a3adcf6c48c7cfe1d7773e1e17c5e92c2de2e575733",
+          "observation": "The narrow paved bay follows the storefront at the bend below the gondola. Check town parking limits.",
+          "point": [
+            11.8753478,
+            46.5472821
+          ],
+          "outline": [
+            [
+              11.875214,
+              46.5471711
+            ],
+            [
+              11.8754339,
+              46.5474281
+            ],
+            [
+              11.8754587,
+              46.5474348
+            ],
+            [
+              11.8754771,
+              46.5473861
+            ],
+            [
+              11.8752584,
+              46.5471346
+            ],
+            [
+              11.87523,
+              46.5471294
+            ],
+            [
+              11.875214,
+              46.5471711
+            ]
+          ],
+          "referenceSource": "large-parking-29-1",
+          "comparison": [
+            11.8754,
+            46.5473
+          ],
+          "precision": "lot"
+        },
+        {
+          "name": "P1 Chiesa Vecchia parking",
+          "sector": "Corvara · Col Alto",
+          "kind": "Parking",
+          "osm": "way/252774682",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-29-2",
+          "view": "e2716c5ef76c05bc815c589e9aa2c6d86729a662db5f3f5afa92bdac73d9a642",
+          "observation": "The roadside spaces are opposite the old church on Strada Col Alt. The tourism waypoint is near the edge of the row.",
+          "point": [
+            11.8764434,
+            46.546743
+          ],
+          "outline": [
+            [
+              11.8762631,
+              46.54688
+            ],
+            [
+              11.876666,
+              46.5466409
+            ],
+            [
+              11.8766274,
+              46.5466059
+            ],
+            [
+              11.8762196,
+              46.5468442
+            ],
+            [
+              11.8762631,
+              46.54688
+            ]
+          ],
+          "referenceSource": "large-parking-29-2",
+          "comparison": [
+            11.8765,
+            46.5468
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Col Alto station court",
+          "sector": "Corvara · Col Alto",
+          "kind": "Parking",
+          "osm": "way/225956636",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-29-3",
+          "view": "dcb44fe9bbcccdb81005255ceccc7d2e5450d54b630d690349600ff95da038de",
+          "observation": "The customer court touches a building and is separate from the numbered public bays.",
+          "point": [
+            11.8762088,
+            46.5478347
+          ],
+          "outline": [
+            [
+              11.8758272,
+              46.547778
+            ],
+            [
+              11.8758992,
+              46.5478192
+            ],
+            [
+              11.8758578,
+              46.5478568
+            ],
+            [
+              11.8759177,
+              46.5478857
+            ],
+            [
+              11.8760973,
+              46.5479669
+            ],
+            [
+              11.8762826,
+              46.5480547
+            ],
+            [
+              11.8766317,
+              46.5477509
+            ],
+            [
+              11.8765764,
+              46.5477202
+            ],
+            [
+              11.8764118,
+              46.5476333
+            ],
+            [
+              11.8763777,
+              46.5476148
+            ],
+            [
+              11.8763569,
+              46.5476294
+            ],
+            [
+              11.8763393,
+              46.5476417
+            ],
+            [
+              11.876181,
+              46.547772
+            ],
+            [
+              11.8760984,
+              46.547729
+            ],
+            [
+              11.8760607,
+              46.5477205
+            ],
+            [
+              11.8759725,
+              46.5476648
+            ],
+            [
+              11.8758441,
+              46.5477648
+            ],
+            [
+              11.8758272,
+              46.547778
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Confirm who can use the station court before adding a third lot.",
+      "use": "village"
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "sector": "Nova Levante",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-30-1": {
+          "url": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+          "label": "Visitor guide",
+          "sha256": "4510cc8d441b1fe66fbb3a7faddf7c152b69048530dd95d414e72e3cbb74bd4e"
+        },
+        "large-parking-30-2": {
+          "url": "https://carezza.it/de/info_service/FAQ/anreise_parken",
+          "label": "Visitor guide",
+          "sha256": "3b8b38d420ceb3a790dab4118f8bf746035fceacbe1e2b58e08f857475fc5347"
+        },
+        "large-parking-30-3": {
+          "url": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf",
+          "label": "Visitor plan",
+          "sha256": "07df1dd3a1092f8a132e6bc4c4537a12d95e07f9d32fa193319b7fd4bdd3b3a1"
+        },
+        "large-parking-30-4": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1284945.487,5849559.792,1285620.171,5850234.476&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "56cfbe06e15ed654ba0dff3f089213dc7aeec1c636565dac7a7f49e33e356839"
+        }
+      },
+      "extracts": {
+        "geo6_46": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.432287%2C11.545844%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.432287%2C11.545844%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "0690de835737fcffd81313c7ee50e01f4a4c84bab9ede870f9d41220732a1fcf"
+        }
+      },
+      "review": "The Eggental tourism route point for the gondola falls inside Plangenbrugg. Its southern mapped end overlaps woodland, so the card shows the site only.",
+      "additions": [
+        {
+          "name": "Plangenbrugg gondola parking",
+          "sector": "Nova Levante",
+          "kind": "Parking",
+          "osm": "way/208620247",
+          "group": "geo6_46",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-parking-30-1",
+          "view": "a05afe698dfaa4be746fec10a6447e5122c60a45e565d1ace0ae7df1b0a05e65",
+          "observation": "Vehicles line the curved access southwest of the lift. Use marked visitor rows away from the hotel.",
+          "mappedName": "Plangenbrugg",
+          "point": [
+            11.5446559,
+            46.4315953
+          ],
+          "outline": [
+            [
+              11.544858,
+              46.4319411
+            ],
+            [
+              11.5451561,
+              46.4321128
+            ],
+            [
+              11.5456453,
+              46.4323535
+            ],
+            [
+              11.5457406,
+              46.4322044
+            ],
+            [
+              11.5455087,
+              46.4321012
+            ],
+            [
+              11.545317,
+              46.4320081
+            ],
+            [
+              11.545299,
+              46.4319929
+            ],
+            [
+              11.544771,
+              46.4315486
+            ],
+            [
+              11.5448418,
+              46.4313963
+            ],
+            [
+              11.544756,
+              46.4311605
+            ],
+            [
+              11.5445065,
+              46.4309212
+            ],
+            [
+              11.544294,
+              46.4309051
+            ],
+            [
+              11.5441181,
+              46.430837
+            ],
+            [
+              11.5440789,
+              46.43087
+            ],
+            [
+              11.5440235,
+              46.4309167
+            ],
+            [
+              11.5440726,
+              46.4309511
+            ],
+            [
+              11.544108,
+              46.4310402
+            ],
+            [
+              11.5441274,
+              46.4310859
+            ],
+            [
+              11.544143,
+              46.4311106
+            ],
+            [
+              11.5441538,
+              46.4311277
+            ],
+            [
+              11.5442132,
+              46.4312219
+            ],
+            [
+              11.5442249,
+              46.4312405
+            ],
+            [
+              11.5442681,
+              46.4313091
+            ],
+            [
+              11.5446262,
+              46.431781
+            ],
+            [
+              11.544858,
+              46.4319411
+            ]
+          ],
+          "referenceSource": "large-parking-30-1",
+          "comparison": [
+            11.5449,
+            46.4318
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Seehauser customer court",
+          "sector": "Nova Levante",
+          "kind": "Parking",
+          "osm": "way/394931069",
+          "group": "geo6_46",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-parking-30-2",
+          "view": "32059f74796faf25392254f29a5d27549b610a81d6113437f57167bb838a1582",
+          "observation": "The small court north of the station is linked to Hotel Seehauser. The gondola waypoint lies elsewhere.",
+          "point": [
+            11.5458613,
+            46.4328784
+          ],
+          "outline": [
+            [
+              11.5455324,
+              46.4329576
+            ],
+            [
+              11.5457449,
+              46.433055
+            ],
+            [
+              11.5461381,
+              46.4328322
+            ],
+            [
+              11.5459644,
+              46.4327017
+            ],
+            [
+              11.5455324,
+              46.4329576
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Confirm how far the public bays extend along the wooded end of Plangenbrugg.",
+      "use": "lift"
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "sector": "Passo Pordoi",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-31-1": {
+          "url": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+          "label": "Visitor guide",
+          "sha256": "56c96be24b7b662431dd8c1afac96f73f0df51fd77a4db069c969bc41180b6bb"
+        },
+        "large-parking-31-2": {
+          "url": "https://www.camperonline.it/sosta-camper/aree-di-sosta/italia/trentino-alto-adige/parcheggio-passo-pordoi/12832",
+          "label": "Visitor guide",
+          "sha256": "07930c5bc24ac3bd2ab4576c163533c1b1d83702a7d3f17b1d34670172a7779c"
+        },
+        "large-parking-31-3": {
+          "url": "https://www.fassa.com/it/scopri-la-val-di-fassa/passi-dolomitici/passo-pordoi",
+          "label": "Visitor guide",
+          "sha256": "26bd394ed91593405ba48a15e7b60613bb8b86e17d6f5565171d80df235f6f5f"
+        },
+        "large-parking-31-4": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1314207.453,5858476.825,1315289.52,5859558.892&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "8875e39d47a5b3d803a7f6ae712584d188a0d0599c8a787c849934a00efcfe14"
+        }
+      },
+      "extracts": {},
+      "review": "The cable car confirms parking at the valley station. The apron opposite the lift has visible rows. The secondary directory covers the wider parking area and the operator link targets the pass.",
+      "additions": [
+        {
+          "name": "Sass Pordoi cable car parking",
+          "sector": "Passo Pordoi",
+          "kind": "Parking",
+          "osm": "way/167968216",
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-31-1",
+          "view": "23cb675aad238af69b48deef582ff1b1da2f3ead27660b085f9df164132a22a8",
+          "observation": "Vehicle rows sit across the pass road from the lower terminal. Check winter signs for the open level.",
+          "point": [
+            11.8109039,
+            46.4877728
+          ],
+          "outline": [
+            [
+              11.8098386,
+              46.4884562
+            ],
+            [
+              11.8099084,
+              46.4884803
+            ],
+            [
+              11.8099892,
+              46.4884706
+            ],
+            [
+              11.8106331,
+              46.4882315
+            ],
+            [
+              11.8110918,
+              46.488085
+            ],
+            [
+              11.8112904,
+              46.4880085
+            ],
+            [
+              11.8112632,
+              46.4879296
+            ],
+            [
+              11.8112333,
+              46.4876305
+            ],
+            [
+              11.8113731,
+              46.4873726
+            ],
+            [
+              11.8116894,
+              46.4872937
+            ],
+            [
+              11.8117515,
+              46.487418
+            ],
+            [
+              11.8119766,
+              46.4876225
+            ],
+            [
+              11.8121843,
+              46.4875049
+            ],
+            [
+              11.812095,
+              46.4873859
+            ],
+            [
+              11.8122968,
+              46.4873459
+            ],
+            [
+              11.8122405,
+              46.4870653
+            ],
+            [
+              11.8117593,
+              46.4871347
+            ],
+            [
+              11.8109514,
+              46.4873433
+            ],
+            [
+              11.8106039,
+              46.4873388
+            ],
+            [
+              11.81044,
+              46.4875021
+            ],
+            [
+              11.8106025,
+              46.487868
+            ],
+            [
+              11.8105632,
+              46.4879642
+            ],
+            [
+              11.8105134,
+              46.4880201
+            ],
+            [
+              11.8102652,
+              46.4881021
+            ],
+            [
+              11.8101912,
+              46.4881309
+            ],
+            [
+              11.8100521,
+              46.4881932
+            ],
+            [
+              11.8099227,
+              46.4882726
+            ],
+            [
+              11.8098244,
+              46.4884095
+            ],
+            [
+              11.8098386,
+              46.4884562
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Pordoi west field",
+          "sector": "Passo Pordoi",
+          "kind": "Parking",
+          "osm": "way/255228203",
+          "group": "eu14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-31-2",
+          "view": "313f1b5e247cf12459ad4456ffe2bf386789b2325e3e27e3030bddb18d491849",
+          "observation": "The outline extends onto grass and the hillside. Vehicles are concentrated along its northern boundary.",
+          "point": [
+            11.8101051,
+            46.4879637
+          ],
+          "outline": [
+            [
+              11.8097114,
+              46.48842
+            ],
+            [
+              11.8097892,
+              46.4884037
+            ],
+            [
+              11.8098652,
+              46.4882077
+            ],
+            [
+              11.8099311,
+              46.4881449
+            ],
+            [
+              11.8101155,
+              46.4880607
+            ],
+            [
+              11.8102746,
+              46.4880166
+            ],
+            [
+              11.8103697,
+              46.4879832
+            ],
+            [
+              11.8104182,
+              46.4879672
+            ],
+            [
+              11.8104435,
+              46.4879071
+            ],
+            [
+              11.8104182,
+              46.4878055
+            ],
+            [
+              11.8102552,
+              46.4875209
+            ],
+            [
+              11.8102203,
+              46.4875075
+            ],
+            [
+              11.8099564,
+              46.4875316
+            ],
+            [
+              11.8098729,
+              46.4875423
+            ],
+            [
+              11.8097526,
+              46.487573
+            ],
+            [
+              11.8097235,
+              46.4876091
+            ],
+            [
+              11.8097798,
+              46.487895
+            ],
+            [
+              11.8098069,
+              46.4880674
+            ],
+            [
+              11.8097681,
+              46.4881756
+            ],
+            [
+              11.8097114,
+              46.48842
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Obtain a winter car and coach layout before splitting levels or drawing the field boundary.",
+      "use": "lift"
+    },
+    {
+      "area": "alpe-cimbra",
+      "sector": "Fondo Piccolo",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-32-1": {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "label": "Visitor plan",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        "large-parking-32-2": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/mappa-skiarea/128-0.html",
+          "label": "Visitor guide",
+          "sha256": "a13e59a99729ad7b7fef0ed9266899072d0ad9467a4d387f35a3ef2c7d336d53"
+        },
+        "large-parking-32-3": {
+          "url": "https://maestridiscifolgaria.it/area-club/",
+          "label": "Visitor guide",
+          "sha256": "b1d3aff3dc587cd97552cbc88697c2e286144a874b2592dba2b94478b49b83ed"
+        },
+        "large-parking-32-4": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+          "label": "Visitor guide",
+          "sha256": "07a23057d86cd42ea84f9a897fcf55ae66d10c3496de868c1b9184c758e49324"
+        },
+        "large-parking-32-5": {
+          "url": "https://www.viaggiapiccoli.com/folgaria-in-camper/",
+          "label": "Visitor guide",
+          "sha256": "251c9eb828783398e5ad02f238f66316c784e4f2570e9d709cd51ba111b61144"
+        },
+        "large-parking-32-6": {
+          "url": "https://www.viaggiapiccoli.com/wp-content/uploads/2023/01/folgaria-camper.jpg",
+          "label": "Visitor guide",
+          "sha256": "b905174b88bd045962756daef55097a70aa813565506ee4193b74f914a5e2fa9"
+        },
+        "large-parking-32-7": {
+          "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ecw-rgb-2015&STYLES=&SRS=EPSG:3857&BBOX=1246355.983,5761167.584,1246844.389,5761655.99&WIDTH=720&HEIGHT=720&FORMAT=image/jpeg",
+          "label": "Visitor guide",
+          "sha256": "11d3f91477c0b0c3b9f3279afdb3b0ef942705412a2e42ac6da8e19c63f33710"
+        },
+        "large-parking-32-8": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1245933.554,5761138.181,1246634.567,5761839.193&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "22b5c4027d0e872696fe2178853587f7f824fb9430dceefe58ed303558d17cf4"
+        }
+      },
+      "extracts": {},
+      "review": "The ski school confirms base parking. The provincial 2015 orthophoto shows the apron between the hotels and ski school, with winter rows visible in a 2023 visitor photo. Another aerial shows earthworks.",
+      "additions": [
+        {
+          "name": "Fondo Piccolo base parking",
+          "sector": "Fondo Piccolo",
+          "kind": "Parking",
+          "osm": "way/96586128",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-32-3",
+          "view": "caf85517e3e0aef0c3fd14c2c05ef589eb2ba59b7ffbfcc518d3485e890387ec",
+          "observation": "The shared apron lies between the lodges and ski school below the road bend. Work on the site has changed the surface. Follow winter signs.",
+          "point": [
+            11.1982004,
+            45.8817382
+          ],
+          "outline": [
+            [
+              11.1978176,
+              45.8822478
+            ],
+            [
+              11.1993017,
+              45.8818169
+            ],
+            [
+              11.1993732,
+              45.8817961
+            ],
+            [
+              11.1988214,
+              45.8813063
+            ],
+            [
+              11.1981199,
+              45.8816093
+            ],
+            [
+              11.1973149,
+              45.8812286
+            ],
+            [
+              11.1968835,
+              45.8816495
+            ],
+            [
+              11.1974473,
+              45.8818883
+            ],
+            [
+              11.1978176,
+              45.8822478
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Check the current limits of car and camper spaces after the ground works.",
+      "use": "lift"
+    },
+    {
+      "area": "alpe-cimbra",
+      "sector": "Serrada",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-33-1": {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "label": "Visitor plan",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        "large-parking-33-2": {
+          "url": "https://www.alpecimbra.it/it/homepage/rifugio-baita-tonda/1524-39119.html",
+          "label": "Visitor guide",
+          "sha256": "706eb5875a6cc87dde96f2f63e1e19c87b28e9c96f5704f47e958b9b452f3231"
+        },
+        "large-parking-33-3": {
+          "url": "https://www.trentinomobilita.it/servizi/comune/folgaria/parcheggi-strisce-blu-folgaria/",
+          "label": "Visitor guide",
+          "sha256": "046092be6dc3bc26ca3876a5ae9d5b7e67f831c6a8536cf81291061ebb1d24e1"
+        },
+        "large-parking-33-4": {
+          "url": "https://www.trentinomobilita.it/comune-di-folgaria-nuove-tariffe-dal-1-dicembre/",
+          "label": "Visitor guide",
+          "sha256": "8981d2f11449d1e0c427c2ab28a1f360667c396d01d0497760a1ae3da2616fbb"
+        },
+        "large-parking-33-5": {
+          "url": "https://www.geniuscamping.com/tutti-i-campeggi/listing/parcheggio-misto-serrada-folgaria",
+          "label": "Visitor guide",
+          "sha256": "569c1c928bb6ac33995bc692486d3fdffad5f37f01030607c7eded16f9039283"
+        },
+        "large-parking-33-6": {
+          "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ecw-rgb-2015&STYLES=&SRS=EPSG:3857&BBOX=1241781.549,5762728.772,1242163.72,5763110.943&WIDTH=720&HEIGHT=720&FORMAT=image/jpeg",
+          "label": "Visitor guide",
+          "sha256": "f9c45a79d9723b6e29312c9af11ba9435e6bb70c74934af907315d4d4ce36e0c"
+        },
+        "large-parking-33-7": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1241635.935,5762450.018,1242509.465,5763323.548&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "c5941d62a03937c3adf4660ff8ebe0a183cf91a0a8fd738917385b51ab8a73fb"
+        }
+      },
+      "extracts": {},
+      "review": "The ski map and Baita Tonda identify parking at the lift. The provincial orthophoto separates gravel bays along the terminal approach. Via Depero in the village is a different site.",
+      "additions": [
+        {
+          "name": "Serrada chairlift parking",
+          "sector": "Serrada",
+          "kind": "Parking",
+          "osm": "way/50364574",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-33-2",
+          "view": "f53038d8432c4d4d0fed46024e3c8b60b5a40f94624215a5f0e98e9d8e044e74",
+          "observation": "The large gravel bay is west of the lift on the station approach. The narrower spaces by the buildings have separate access.",
+          "point": [
+            11.1566558,
+            45.8911856
+          ],
+          "outline": [
+            [
+              11.1569518,
+              45.8912575
+            ],
+            [
+              11.1567206,
+              45.8913414
+            ],
+            [
+              11.1567738,
+              45.891423
+            ],
+            [
+              11.1567023,
+              45.8914695
+            ],
+            [
+              11.1566258,
+              45.8914965
+            ],
+            [
+              11.1562546,
+              45.8909526
+            ],
+            [
+              11.1564693,
+              45.8908747
+            ],
+            [
+              11.1566744,
+              45.8911487
+            ],
+            [
+              11.1568285,
+              45.8910928
+            ],
+            [
+              11.1569518,
+              45.8912575
+            ]
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Serrada village parking near Via Depero",
+          "sector": "Serrada",
+          "kind": "Parking",
+          "osm": "way/67219710",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-33-3",
+          "view": "925e5ec94fa38fcc9839c668a93d9d58d3082c420b45c0769c49713245f1e71d",
+          "observation": "The village lot lies west of the lift. The published address and secondary waypoint do not establish the limits of the regulated bays.",
+          "point": [
+            11.1539576,
+            45.8918425
+          ],
+          "outline": [
+            [
+              11.1543575,
+              45.8921563
+            ],
+            [
+              11.1544245,
+              45.8920422
+            ],
+            [
+              11.1544431,
+              45.8919967
+            ],
+            [
+              11.154162,
+              45.8917994
+            ],
+            [
+              11.1540292,
+              45.8917233
+            ],
+            [
+              11.1538735,
+              45.891759
+            ],
+            [
+              11.1537128,
+              45.8915287
+            ],
+            [
+              11.1535137,
+              45.8915772
+            ],
+            [
+              11.1536947,
+              45.8918468
+            ],
+            [
+              11.1538089,
+              45.8919301
+            ],
+            [
+              11.1539079,
+              45.8918666
+            ],
+            [
+              11.1540067,
+              45.8919211
+            ],
+            [
+              11.1543575,
+              45.8921563
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Check the separate village meter zone on Via Depero and the smaller courts nearest the chair.",
+      "use": "lift"
+    },
+    {
+      "area": "alpe-cimbra",
+      "sector": "Fiorentini",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-34-1": {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "label": "Visitor plan",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        "large-parking-34-2": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/mappa-skiarea/128-0.html",
+          "label": "Visitor guide",
+          "sha256": "a13e59a99729ad7b7fef0ed9266899072d0ad9467a4d387f35a3ef2c7d336d53"
+        },
+        "large-parking-34-3": {
+          "url": "https://www.alpecimbra.it/it/homepage/impianti/12-0.html",
+          "label": "Visitor guide",
+          "sha256": "d20eedcffd48cff0fe608af1508089f616dc3ea8cda85be737613ddf54384082"
+        },
+        "large-parking-34-4": {
+          "url": "https://www.chaletmontecoston.eu/",
+          "label": "Visitor guide",
+          "sha256": "2ba24a694d27d37bd826f12bea21951864108d0c2a5fca85f5f05cc9d1fb369e"
+        },
+        "large-parking-34-5": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1253009.963,5763974.43,1253527.263,5764491.73&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "label": "Visitor guide",
+          "sha256": "addab05c81a24e47a6f99f16bc98578ac6606499646fd65c7f648179ad9c7bc8"
+        }
+      },
+      "extracts": {},
+      "review": "The ski map shows a parking symbol beside the Coston lift. The mapped public strip east of the chalet matches the open apron across from the ticket office.",
+      "additions": [
+        {
+          "name": "Fiorentini Coston parking",
+          "sector": "Fiorentini",
+          "kind": "Parking",
+          "osm": "way/1180440658",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-34-1",
+          "view": "4779edf58fdf0904c33b7ddad409893cd44e823c6d711b3bccfc8c80f3c7f3b0",
+          "observation": "The unpaved strip curves east from the chalet across the road from the ski pass office. Trees obscure its edge. Check snow clearance and posted limits.",
+          "point": [
+            11.2591742,
+            45.8997186
+          ],
+          "outline": [
+            [
+              11.2581733,
+              45.8998282
+            ],
+            [
+              11.2582899,
+              45.8997991
+            ],
+            [
+              11.2597624,
+              45.8994317
+            ],
+            [
+              11.259911,
+              45.8996632
+            ],
+            [
+              11.258828,
+              45.9000056
+            ],
+            [
+              11.2584352,
+              45.8999563
+            ],
+            [
+              11.2581733,
+              45.8998282
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Confirm the winter plough line and separation from chalet customer parking.",
+      "use": "lift"
+    }
+  ]
+}

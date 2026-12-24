@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.murrayridge.com"
+    "lodges0": "https://www.murrayridge.com",
+    "large-area-parking-1": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -27,6 +29,49 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-124.209705,54.517187&level=17"
       }
+    },
+    {
+      "name": "Murray Ridge lodge parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -124.2092284,
+        54.517153
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-124.2107499,54.5160475,-124.2080261,54.5176285",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker moves from the open corner south of the lodge to a vehicle row on the east side. This section stops short of the outer snowbank and leaves the lodge approach clear.",
+        "result": "aligned",
+        "support": "https://images.squarespace-cdn.com/content/v1/585331e89f7456e64f22ade9/1677279149821-TWUEW84SFLMLUXHOGQX6/For+canva+add.jpg"
+      },
+      "sector": "Day lodge",
+      "outline": [
+        [
+          -124.2092231,
+          54.5172425
+        ],
+        [
+          -124.2091273,
+          54.517224
+        ],
+        [
+          -124.2092231,
+          54.517048
+        ],
+        [
+          -124.2093188,
+          54.5170665
+        ],
+        [
+          -124.2092231,
+          54.5172425
+        ]
+      ]
     }
   ]
 }

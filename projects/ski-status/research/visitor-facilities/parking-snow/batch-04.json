@@ -1,0 +1,320 @@
+{
+  "manifest": "manifests/20261224T194540Z.json",
+  "reviews": [
+    {
+      "area": "island-lake-cat-skiing",
+      "source": "https://www.islandlakelodge.com/directions",
+      "before": {
+        "name": "Island Lake winter snowcat pickup lot",
+        "kind": "Parking",
+        "point": [
+          -115.113842,
+          49.492093
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The winter directions specify a sign at the lower lot. Both views show two clearings joined by a narrow track. Confirm pickup with the lodge before leaving the access road.",
+          "result": "site",
+          "support": "https://cdn.islandlakelodge.com/catskiing/faq"
+        },
+        "sector": "Island Lake lower gate",
+        "aerialPoint": true
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814606.715,6358583.101,-12814221.835,6358967.981&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "088da9e12f804511b87fab854118224d755cb12a998dce9f872de5bdb80660d9"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.islandlakelodge.com/winter",
+          "sha256": "5617d178719aaded3f5bef1b2575ecf1e67ddf156974e02d50e344eadb56bc78"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/hiking-trails",
+          "sha256": "d6acb8ae4beaa7bdb9c9366e79bc4ea5ca8113452f61e05851b688f26c65af1b"
+        },
+        {
+          "url": "https://cdn.islandlakelodge.com/catskiing/faq",
+          "sha256": "83b2c08aa93063393ae1024e6f12c88a73fa3c78e7ead2b2a21306ac269e79f4"
+        },
+        {
+          "url": "https://ferniervresort.com/wp-content/uploads/pdfs/trails/fernie-winter-trails.pdf",
+          "sha256": "429b36310ddd110d432bf2ca784b0c661f6fb6f5c8f44ea0b2d58f00becc0a2a"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/directions",
+          "sha256": "9e24f20e16406564ff9d7dc06ed55ed226f868804c48d75fd01f94c799ba79d5"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814600.557,6358589.259,-12814227.993,6358961.823&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0dd4d5d7a65f9558161f53d6bb636259994338e272413e9298284ecee69f6a9e"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260301T184311_R070_T11UPQ_20260301T232510&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "05fccbaba94608730ac16ce8934f2df69bdb7b5111a08d8a2ce362d4a6179878",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-01"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260115T184629_R070_T11UPQ_20260115T223427&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "e579e014afbeaec8fb07171b253539be76d79af1c28731085a14596f2f5c8775",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-15"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260224T184249_R070_T11UPQ_20260224T235227&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "f8ca69cdd82fcd330b4fc238fde2ad02081734997f1267b854c28b0cc8940238",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-24"
+        },
+        {
+          "url": "https://datacube.services.geo.ca/wrapper/ogc/elevation-hrdem-mosaic?FORMAT=image/png&TRANSPARENT=TRUE&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=dtm-hillshade&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=-12814591.32,6358598.496,-12814237.23,6358952.586",
+          "sha256": "fa9db74a25d132e9a1a42a22cb636f55e69b37467e755c35bd2729598986a7fc",
+          "provider": "NRCan terrain"
+        },
+        {
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-115.1152941,49.4911498,-115.1123899,49.4930362",
+          "sha256": "1cbfe59628b28243f2e020795e89180b5135f9cbc39aaba73616c5894303e689",
+          "provider": "Province of British Columbia"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/17/44738/23624",
+          "sha256": "c3828d1ebd29486be70cdf88090f4c98516f5212ebe0a1be4027983508806e32",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        }
+      ],
+      "observation": "The marker is near the connection between two clearings below the lodge. Follow the lodge’s lower lot sign for snowcat pickup. Confirm the meeting point with the lodge.",
+      "winterEvidence": "The January and February snow scenes show the two openings and the neck between them. Terrain and the provincial image confirm the fork. Neither identifies the pickup sign or separates the trailhead from guest parking.",
+      "nextCheck": "Match the winter pickup sign or operator coordinates to one side of the fork before marking a guest row."
+    },
+    {
+      "area": "plain-valley-ski-trails",
+      "source": "https://www.skiplain.com/clinics-lessons",
+      "before": {
+        "name": "Meadow Loop Trailhead parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -120.6568561,
+          47.7589321
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.7569109,-120.6538495,47.7609533/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-08-02",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Both flights place the small gravel apron immediately south of the roof. The track east to storage is shared. The operator has also directed visitors to Plain Hardware in muddy conditions.",
+          "result": "site",
+          "support": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf"
+        },
+        "sector": "Meadow Loop"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.7569109,-120.6538495,47.7609533/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e8af258e36968c1540518f73468dcd0448a27942ba04636553dd9b2bf4afe4b4",
+        "captured": "2023-08-02"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://skileavenworth.com/events/skirennen-nordic-race-1",
+          "sha256": "b7a5684133f31f6d74f9f2d8a4740f13a3dd07c4742b9b6968f90995670c4b3e"
+        },
+        {
+          "url": "https://www.skiplain.com/post/grooming-report-12-24-2025",
+          "sha256": "ec36f7f1c914d5ff946911923df495d3ab14fb1f9821e11f86f0c6c67d0a77b6"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-sunday-2-25-24",
+          "sha256": "eb71e65ad888dc612d755243ecec94e37df3245c8031d74592770483d7b16a13"
+        },
+        {
+          "url": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf",
+          "sha256": "01b2b2b7b7e0e2a20472b2a3c7c06cb411f512d455e9575947bd40c1f36181e8"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-friday-2-23-24",
+          "sha256": "c31f281600747f4aaaaa37a57e6438d3437cb87ef9c4059720c99cefe52a7b74"
+        },
+        {
+          "url": "https://www.skiplain.com/clinics-lessons",
+          "sha256": "c1a660e7942d69872436199dde7980f854c13b6dfe779ebf7e543d7a13ff964c"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6603696,47.7565438,-120.6543564,47.7605862/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "522d2b73096ef468da8c3cbb65dcb2f63657a545e849d3d1b01ccff4dee2ab1b",
+        "captured": "2023-08-02"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.65862,47.7577463,-120.6550922,47.7601179/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20250126T190559_R013_T10TFT_20250126T230112&assets=B04&assets=B03&assets=B02&rescale=600,8500",
+          "sha256": "1905d47f17421528083ba8f2b7fc35bb4650387a2374bec354f94ee1e9eca96d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-26"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.65862,47.7577463,-120.6550922,47.7601179/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20250111T190741_R013_T10TFT_20250111T221411&assets=B04&assets=B03&assets=B02&rescale=600,8500",
+          "sha256": "fb14082a79eab2b1522b3b23d98717c6938abcf7cdf6857967acfee9cc5000ca",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-11"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6591411,47.757396,-120.6545711,47.7604682/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260210T190419_R013_T10TFT_20260211T000515&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "ca58733976cb8f8964544aaafe668aea69b1c1f0f93dac17ecb118169b3c1fe9",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-10"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13431593.66,6066709.141,-13431325.903,6066976.898&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "ca66b3dbc21439b8799def80fcfb7601e587653e30c0221ed6f3d4ba40841e2f"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/17/45693/21606",
+          "sha256": "da235dbc9a7bcd50eb3323b60a4a49d0142bec21cbff7e0eb135a77dee6f1c58",
+          "provider": "Esri Wayback",
+          "release": "2026-12-17"
+        }
+      ],
+      "observation": "The marker stays on the gravel immediately south of the roof, east of the highway. The drive continues toward storage. Check the grooming report for closures or directions to Plain Hardware.",
+      "winterEvidence": "January 2025 snow scenes show a darker patch beside the highway. A February 2026 view shows much less snow. The operator describes variable lot conditions. The images cannot isolate a public row from the drive.",
+      "nextCheck": "Check a recent winter arrival photo or diagram showing where cars stop beside the roof and where the storage drive begins."
+    },
+    {
+      "area": "williams-lake-cross-country-ski-club",
+      "source": "https://wlnordic.ca/trails",
+      "before": {
+        "name": "Lodge lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -122.132095,
+          52.2415
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.132095,52.2415&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The club trail plans and older provincial image agree on the eastern apron. The separate western lot and the trail crossing remain visible. The plans predate the new lodge.",
+          "result": "site",
+          "support": "https://wlnordic.ca/s/WLCCSC-Trails-Map-No-Ortho-2021.pdf"
+        },
+        "sector": "Bull Mountain Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13595886.762,6843705.958,-13595478.488,6844114.232&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "6ca62673da62ae057ba68d11fd9de0fbd4affb864eb3be786b7f6af97e897139"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://crosscountrybc.ca/grand-opening-williams-lake-cross-country-ski-club-lodge-bull-mountain-xat%C5%9B%C5%ABll-first-nation",
+          "sha256": "9b4bbbe1064fcb8f8e1710828cd4966b65fee2181301b5b7a7bad4a5008f31c8"
+        },
+        {
+          "url": "https://crosscountrybc.ca/sites/default/files/u1177/Lodge%20front%20view.jpg",
+          "sha256": "f29f24b49c00f9790bf7e7f17a43aec4ae42c7f69d4f5080a7b209573f8405fc"
+        },
+        {
+          "url": "https://wlnordic.ca/s/WLCCSC-Trails-Map-No-Ortho-2021.pdf",
+          "sha256": "fb67dc2b7c544067d6962045f32cd2130ce3cb23272f6ecb7d4f2331e7a4aa88"
+        },
+        {
+          "url": "https://wlnordic.ca/s/WLCCSC-Trails-Map-Ortho-2018.pdf",
+          "sha256": "fc1e29321662a90bb3111ace03c3588cf75996c8bda413950875304d2e5fb492"
+        },
+        {
+          "url": "https://wlnordic.ca/trails",
+          "sha256": "83fdd6a70c0a3737aee360268848dd8335615b8b4e93bd3301aed0399292002d"
+        }
+      ],
+      "view": {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.1331659,52.2408442,-122.1310241,52.2421558",
+        "sha256": "5303c79d2407ce2ca61cc33db467628b900b7913d677163d97418e76abfe5e50",
+        "provider": "Province of British Columbia"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.1345596,52.2399908,-122.1296304,52.2430092/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260228T191331_R056_T10UEC_20260228T221909&assets=B04&assets=B03&assets=B02&rescale=200,14700",
+          "sha256": "b21606e05964bf939be9f68e23b0c315d36acbb07602d3865d5344700125154a",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-28"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.1346036,52.2399639,-122.1295864,52.2430361/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260124T191559_R056_T10UEC_20260124T211343&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "206bc1d8f863927e3974b04e7ca9e366ed93e90f94ed0772728f3b5e9311f9af",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-24"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.1346036,52.2399639,-122.1295864,52.2430361/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260308T192139_R099_T10UEC_20260308T230933&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "f1dc5611f7f6860d1b60f2a82b8b29b68471e3b6b8c5b204c30b386c54550f03",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-08"
+        },
+        {
+          "url": "https://datacube.services.geo.ca/wrapper/ogc/elevation-hrdem-mosaic?FORMAT=image/png&TRANSPARENT=TRUE&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=dtm-hillshade&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=-13595870.431,6843722.289,-13595494.819,6844097.901",
+          "sha256": "9f8ef9d4310beb66e3f769a8ace21b61691493aba1f5d151a18fb8f9f5891d2a",
+          "provider": "NRCan terrain"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13595880.229,6843712.491,-13595485.021,6844107.7&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "fb4a024ab7cf7ebf23cd6b427494129762a584bb2d84f016c58ccf1b3778a293"
+        }
+      ],
+      "observation": "The section is inside the eastern parking area, east of the driveway and north of the trail crossing. The western lot and the approach to the lodge are separate.",
+      "winterEvidence": "The club map marks both lots. January through March images show the eastern clearing. A terrain view separates the level parking area from the lower approach. The lodge photograph gives no current stall layout.",
+      "boundary": [
+        [
+          228,
+          210
+        ],
+        [
+          278,
+          229
+        ],
+        [
+          298,
+          272
+        ],
+        [
+          282,
+          291
+        ],
+        [
+          238,
+          281
+        ],
+        [
+          228,
+          210
+        ]
+      ]
+    }
+  ]
+}

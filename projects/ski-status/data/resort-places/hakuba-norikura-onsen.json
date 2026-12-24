@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.hakunori.com/guide/"
+    "lodges0": "https://www.hakunori.com/guide/",
+    "large-area-parking-1": "https://www.hakunori.com/access/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,68 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.764411/137.876717/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Wakaguri day-visitor parking",
+      "kind": "Parking",
+      "osm": "way/1266259784",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8770804,
+        36.7637803
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7637803/137.8770804/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "A tapered paved parking court lies alongside the hotel on the Wakaguri approach."
+      },
+      "outline": [
+        [
+          137.876574,
+          36.7634961
+        ],
+        [
+          137.8771249,
+          36.7640167
+        ],
+        [
+          137.8773221,
+          36.7640539
+        ],
+        [
+          137.8775087,
+          36.7641984
+        ],
+        [
+          137.8776087,
+          36.7641614
+        ],
+        [
+          137.8769867,
+          36.7634269
+        ],
+        [
+          137.8768385,
+          36.7633654
+        ],
+        [
+          137.8767323,
+          36.7633622
+        ],
+        [
+          137.8765681,
+          36.7634005
+        ],
+        [
+          137.876574,
+          36.7634961
+        ]
+      ],
+      "sector": "Wakaguri"
     }
   ]
 }

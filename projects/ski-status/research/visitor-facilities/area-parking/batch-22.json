@@ -1,0 +1,1034 @@
+{
+  "manifest": "manifests/20261224T084943Z.json",
+  "areas": [
+    {
+      "area": "pats-peak",
+      "checkedOn": "2026-12-24",
+      "review": "Parking rows extend across the lodge frontage beside the pond and road fork.",
+      "sources": {
+        "=0": {
+          "url": "https://www.patspeak.com/plan-your-visit/planning-tools/beginners-guide/",
+          "accessName": "Main ski area parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main ski area parking",
+          "sector": "Base lodge",
+          "source": "=0",
+          "observation": "Parking rows extend across the lodge frontage beside the pond and road fork.",
+          "view": "e34ba4a90245e02682bcee4ea25b0535c808a2bbc40a49c9a181f30186973499",
+          "osm": "way/255614748",
+          "point": [
+            -71.7968105,
+            43.1630306
+          ],
+          "group": "na33",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.7969311,
+              43.1634937
+            ],
+            [
+              -71.7970805,
+              43.1634188
+            ],
+            [
+              -71.7971531,
+              43.1633562
+            ],
+            [
+              -71.797272,
+              43.1632008
+            ],
+            [
+              -71.7973887,
+              43.1631054
+            ],
+            [
+              -71.7974495,
+              43.16301
+            ],
+            [
+              -71.7974868,
+              43.162884
+            ],
+            [
+              -71.7975048,
+              43.162591
+            ],
+            [
+              -71.7974058,
+              43.1625676
+            ],
+            [
+              -71.7973202,
+              43.1625709
+            ],
+            [
+              -71.7966196,
+              43.162703
+            ],
+            [
+              -71.7965785,
+              43.1626411
+            ],
+            [
+              -71.7961465,
+              43.1627307
+            ],
+            [
+              -71.7962353,
+              43.1628806
+            ],
+            [
+              -71.7965295,
+              43.162809
+            ],
+            [
+              -71.7965575,
+              43.1628669
+            ],
+            [
+              -71.7961419,
+              43.1629964
+            ],
+            [
+              -71.79638,
+              43.1631871
+            ],
+            [
+              -71.7965341,
+              43.1631531
+            ],
+            [
+              -71.7969311,
+              43.1634937
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mont-ripley-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "The cleared parking bank stands out between the snow line and road along the chalet frontage.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mtu.edu/mont-ripley/pdf/trail-map.pdf",
+          "accessName": "Main visitor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b0a05e7f6aaceea1f2939b620c6f68311f6bae09f950c72a06478c6fbd30822b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mont Ripley Parking",
+          "sector": "Mont Ripley Chalet",
+          "source": "=0",
+          "observation": "The cleared parking bank stands out between the snow line and road along the chalet frontage.",
+          "view": "a96c4a5079b0e5d351ded413b519e789dad7d8517d3132114df0a507ba90fc44",
+          "osm": "way/1349146372",
+          "point": [
+            -88.5596674,
+            47.1274861
+          ],
+          "group": "na34",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -88.5587579,
+              47.1272701
+            ],
+            [
+              -88.559112,
+              47.1272746
+            ],
+            [
+              -88.5595062,
+              47.1272856
+            ],
+            [
+              -88.5596631,
+              47.1273056
+            ],
+            [
+              -88.5597881,
+              47.1273537
+            ],
+            [
+              -88.5598831,
+              47.1274133
+            ],
+            [
+              -88.5600977,
+              47.1274206
+            ],
+            [
+              -88.5601151,
+              47.1272965
+            ],
+            [
+              -88.5601352,
+              47.1272408
+            ],
+            [
+              -88.5602974,
+              47.1272445
+            ],
+            [
+              -88.5602199,
+              47.1277314
+            ],
+            [
+              -88.5601172,
+              47.1277284
+            ],
+            [
+              -88.5597932,
+              47.1277189
+            ],
+            [
+              -88.5596672,
+              47.1276396
+            ],
+            [
+              -88.5595344,
+              47.1275876
+            ],
+            [
+              -88.5593694,
+              47.1275584
+            ],
+            [
+              -88.5591897,
+              47.127541
+            ],
+            [
+              -88.5590556,
+              47.1274763
+            ],
+            [
+              -88.5589463,
+              47.1273891
+            ],
+            [
+              -88.5588786,
+              47.1273613
+            ],
+            [
+              -88.5587552,
+              47.1273586
+            ],
+            [
+              -88.5587579,
+              47.1272701
+            ]
+          ],
+          "mappedName": "Mont Ripley Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "dartmouth-skiway",
+      "checkedOn": "2026-12-24",
+      "review": "The divided parking terraces follow the approach through the trees directly below the base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://dartmouthskiway.com/mountain-2/",
+          "accessName": "Dartmouth Skiway base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "145f7e0b55b6bb75847fc7f9a831a8f46e42da4b1ad92fb0221e1a5f13f2e9af"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Dartmouth Skiway base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The divided parking terraces follow the approach through the trees directly below the base buildings.",
+          "view": "e8b60a1eb8b19169463516ece461e4ebfa1415cd40e8b8ca0fbf0ec9644f2858",
+          "osm": "way/602788499",
+          "point": [
+            -72.100319,
+            43.7896391
+          ],
+          "group": "na34",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.1006518,
+              43.7886187
+            ],
+            [
+              -72.1005231,
+              43.7886381
+            ],
+            [
+              -72.100566,
+              43.7888782
+            ],
+            [
+              -72.100566,
+              43.7892112
+            ],
+            [
+              -72.100409,
+              43.7892409
+            ],
+            [
+              -72.1002093,
+              43.7884565
+            ],
+            [
+              -72.1002357,
+              43.7884081
+            ],
+            [
+              -72.0999805,
+              43.7884453
+            ],
+            [
+              -72.0998896,
+              43.7884597
+            ],
+            [
+              -72.099974,
+              43.7888456
+            ],
+            [
+              -72.100091,
+              43.7893533
+            ],
+            [
+              -72.1001886,
+              43.7894359
+            ],
+            [
+              -72.100095,
+              43.7897718
+            ],
+            [
+              -72.1000355,
+              43.7899703
+            ],
+            [
+              -72.100092,
+              43.7899878
+            ],
+            [
+              -72.1003192,
+              43.7900206
+            ],
+            [
+              -72.1003278,
+              43.7900148
+            ],
+            [
+              -72.1004652,
+              43.7899229
+            ],
+            [
+              -72.1005195,
+              43.7897031
+            ],
+            [
+              -72.1004864,
+              43.7895462
+            ],
+            [
+              -72.1004211,
+              43.7893739
+            ],
+            [
+              -72.1006042,
+              43.7893341
+            ],
+            [
+              -72.100684,
+              43.7894901
+            ],
+            [
+              -72.1007645,
+              43.7896682
+            ],
+            [
+              -72.1007966,
+              43.789827
+            ],
+            [
+              -72.1007859,
+              43.7899896
+            ],
+            [
+              -72.100731,
+              43.790096
+            ],
+            [
+              -72.100684,
+              43.7901871
+            ],
+            [
+              -72.1006786,
+              43.7902568
+            ],
+            [
+              -72.1007645,
+              43.7903575
+            ],
+            [
+              -72.100861,
+              43.7904659
+            ],
+            [
+              -72.1010702,
+              43.7907021
+            ],
+            [
+              -72.1012365,
+              43.7908416
+            ],
+            [
+              -72.1013425,
+              43.7908702
+            ],
+            [
+              -72.1014282,
+              43.7908636
+            ],
+            [
+              -72.1014833,
+              43.7907912
+            ],
+            [
+              -72.1014738,
+              43.7907674
+            ],
+            [
+              -72.1014582,
+              43.7907284
+            ],
+            [
+              -72.1011882,
+              43.7900516
+            ],
+            [
+              -72.1010434,
+              43.7897263
+            ],
+            [
+              -72.1009147,
+              43.7894359
+            ],
+            [
+              -72.1007913,
+              43.7890486
+            ],
+            [
+              -72.1006518,
+              43.7886187
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "searchmont-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The rectangular paved lot lies between the turn in the drive and the wooded slope.",
+      "sources": {
+        "=": {
+          "url": "https://searchmont.com/wp-content/uploads/2025/12/Searchmont_TrailMap2025.jpg",
+          "accessName": "Main lodge visitor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "70e1bd9f20c1df853caa51d70eb72990d8134b801e9ff1ddae862015fbe76ce4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main lodge visitor parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The rectangular paved lot lies between the turn in the drive and the wooded slope.",
+          "view": "2b02371bcb53cc6f46e3f30244d2fb8683e9c8de588b641316b637e93036b8cf",
+          "osm": "way/1327373737",
+          "point": [
+            -84.0482036,
+            46.7695875
+          ],
+          "group": "na34",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -84.0496978,
+              46.7700357
+            ],
+            [
+              -84.0491452,
+              46.7691428
+            ],
+            [
+              -84.0472141,
+              46.7691337
+            ],
+            [
+              -84.0470102,
+              46.7692678
+            ],
+            [
+              -84.04697,
+              46.7693229
+            ],
+            [
+              -84.0470156,
+              46.7700412
+            ],
+            [
+              -84.0496978,
+              46.7700357
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-sanosaka",
+      "checkedOn": "2026-12-24",
+      "review": "The roadside parking apron is east of the railway across from Castor Plaza. One pin represents the primary pair.",
+      "sources": {
+        "=0": {
+          "url": "https://sanosaka.jp/access/",
+          "accessName": "Lots 1 and 2",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "35bc1d49c699817e60fe0b4640260778e4b0a2d618d115669c53639e3eb9e25f"
+        },
+        "#0": {
+          "url": "https://sanosaka.jp/wp/wp-content/uploads/2026/10/%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%83%9E%E3%83%83%E3%83%97_2610.pdf",
+          "label": "Resort map",
+          "sha256": "b7c3e366ed5c771a47ec269476f41a4f94e6c68ff829c024d558562fdf54e8d8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lots 1 and 2",
+          "sector": "Castor Plaza",
+          "source": "=0",
+          "observation": "The roadside parking apron is east of the railway across from Castor Plaza. One pin represents the primary pair.",
+          "view": "680b5359274947226e626e466842ae03c9d0acdf4d9d0968203576f9b4a1f324",
+          "point": [
+            137.842932,
+            36.629575
+          ],
+          "pixel": [
+            322,
+            244
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "camp-fortune",
+      "checkedOn": "2026-12-24",
+      "review": "The broad parking apron narrows into vehicle rows on the approach to the main buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://campfortune.com/wp-content/uploads/2025/11/CF-Sign_Final.jpg",
+          "accessName": "Main base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4369f4ce512ddad508085917d79b340e35bcb624a06ea0a6bf991bd4087cdbdc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The broad parking apron narrows into vehicle rows on the approach to the main buildings.",
+          "view": "a775636b47752cb4193edb87d210eadc2b3b9be6b5e60aef98c46279e8aa6455",
+          "osm": "way/294334455",
+          "point": [
+            -75.8503581,
+            45.5104752
+          ],
+          "group": "na34",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -75.8505318,
+              45.5102887
+            ],
+            [
+              -75.8506605,
+              45.5094839
+            ],
+            [
+              -75.8508852,
+              45.5094553
+            ],
+            [
+              -75.8507461,
+              45.5090691
+            ],
+            [
+              -75.8501099,
+              45.5093719
+            ],
+            [
+              -75.8499715,
+              45.5102576
+            ],
+            [
+              -75.8497608,
+              45.5111054
+            ],
+            [
+              -75.8495803,
+              45.5114597
+            ],
+            [
+              -75.8497789,
+              45.5118182
+            ],
+            [
+              -75.8506155,
+              45.5118814
+            ],
+            [
+              -75.8510608,
+              45.5108903
+            ],
+            [
+              -75.8510428,
+              45.5106457
+            ],
+            [
+              -75.8505318,
+              45.5102887
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "val-direne",
+      "checkedOn": "2026-12-24",
+      "review": "Québec’s tourism listing confirms on-site parking. The gravel bank runs southeast from the orange-roofed chalet to the road.",
+      "sources": {
+        "ap217_1": {
+          "url": "https://www.bonjourquebec.com/fr/repertoire/quoi-faire/parc-regional-de-val-d-irene/0q56",
+          "label": "Winter parking reference",
+          "sha256": "34309191854675328e277a667a601cab3d9ac58b824f7e956e89fea736c28374"
+        },
+        "#0": {
+          "url": "https://valdi.ski/images/Upload/montagne/carte_versant_sud_final_2023-2024.jpg",
+          "label": "2023/24 map",
+          "sha256": "20b304d91fb58d64694c52efa9d7751116118f5191e08bfba9f98b98681facfe"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stationnement du chalet principal",
+          "sector": "Chalet principal",
+          "source": "ap217_1",
+          "observation": "Québec’s tourism listing confirms on-site parking. The gravel bank runs southeast from the orange-roofed chalet to the road.",
+          "view": "fd8b430484c6f591f08bd74e64dcce1b4237d577b57be44a2e2daa836a6b5a98",
+          "osm": "way/1017490712",
+          "point": [
+            -67.5712682,
+            48.4708963
+          ],
+          "group": "na35",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -67.572877,
+              48.4717281
+            ],
+            [
+              -67.5725819,
+              48.471937
+            ],
+            [
+              -67.5725235,
+              48.4719622
+            ],
+            [
+              -67.5723889,
+              48.4719868
+            ],
+            [
+              -67.5716928,
+              48.4715396
+            ],
+            [
+              -67.5708545,
+              48.4709126
+            ],
+            [
+              -67.5700598,
+              48.4704
+            ],
+            [
+              -67.5694692,
+              48.4700102
+            ],
+            [
+              -67.5696135,
+              48.4699165
+            ],
+            [
+              -67.569842,
+              48.4698057
+            ],
+            [
+              -67.5707272,
+              48.4704015
+            ],
+            [
+              -67.5712663,
+              48.4705828
+            ],
+            [
+              -67.572877,
+              48.4717281
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "fairmont-hot-springs",
+      "checkedOn": "2026-12-24",
+      "review": "The parking strip follows the loop along the ski chalet frontage. Its mapped outline is distinct from the upper lots.",
+      "sources": {
+        "#0": {
+          "url": "https://document-tc.galaxy.tf/wdpdf-db5so183ffl9taa5ok9hpjeqf/file.pdf?download=true",
+          "label": "Resort map",
+          "sha256": "9089a727f158870fb455ca7e8c55cf620dddc520ce09e7c49f9638bf5573e7e4"
+        },
+        "=0": {
+          "url": "https://www.openstreetmap.org/way/1126753867",
+          "accessName": "Ski Chalet parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d2674943b3e1a0e3ad756cb8e5ef754efe1b97ea6da744510c11e81069a06bf0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ski Chalet parking",
+          "sector": "Ski Chalet",
+          "source": "#0",
+          "observation": "The parking strip follows the loop along the ski chalet frontage. Its mapped outline is distinct from the upper lots.",
+          "view": "17f15925547418ef0282b5fae9bf3e2271e1088e2301d9db05096c2e4dc47546",
+          "osm": "way/1126753867",
+          "point": [
+            -115.8261144,
+            50.33939
+          ],
+          "group": "na35",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -115.826422,
+              50.3392158
+            ],
+            [
+              -115.8263469,
+              50.3391328
+            ],
+            [
+              -115.8265239,
+              50.3388418
+            ],
+            [
+              -115.8266017,
+              50.3387468
+            ],
+            [
+              -115.8265896,
+              50.3386637
+            ],
+            [
+              -115.8264528,
+              50.3386466
+            ],
+            [
+              -115.8263147,
+              50.338674
+            ],
+            [
+              -115.8262503,
+              50.3387819
+            ],
+            [
+              -115.8262034,
+              50.338983
+            ],
+            [
+              -115.8261873,
+              50.3391208
+            ],
+            [
+              -115.8261202,
+              50.3391936
+            ],
+            [
+              -115.8259794,
+              50.339227
+            ],
+            [
+              -115.8259392,
+              50.3392561
+            ],
+            [
+              -115.8259405,
+              50.3393802
+            ],
+            [
+              -115.8258748,
+              50.3395223
+            ],
+            [
+              -115.8258386,
+              50.3396892
+            ],
+            [
+              -115.8258386,
+              50.3398655
+            ],
+            [
+              -115.8259794,
+              50.340011
+            ],
+            [
+              -115.8261108,
+              50.3401334
+            ],
+            [
+              -115.8262865,
+              50.3401171
+            ],
+            [
+              -115.8262503,
+              50.339898
+            ],
+            [
+              -115.8262114,
+              50.3396943
+            ],
+            [
+              -115.8262235,
+              50.3395094
+            ],
+            [
+              -115.826308,
+              50.3393639
+            ],
+            [
+              -115.826422,
+              50.3392158
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "powder-ridge-connecticut",
+      "checkedOn": "2026-12-24",
+      "review": "Parallel day parking rows lie across the approach from the pond, beyond the small building-side bay.",
+      "sources": {
+        "=": {
+          "url": "https://powderridgepark.com/trail-map/",
+          "accessName": "Base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "e14af888a7d997ad74f5c2870ad5ad920306e2f0b0802d941753a11fc748bef4"
+        },
+        "#0": {
+          "url": "https://powderridgepark.com/wp-content/uploads/sites/7/2026/02/pr-winter-map-20260220a.pdf",
+          "label": "Resort map",
+          "sha256": "7d7a363d0ca3814b403db4a9e627a2d499f599290f1d124dc1c20fdde4798c45"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "Parallel day parking rows lie across the approach from the pond, beyond the small building-side bay.",
+          "view": "b3ef9534927b1afee96e78b0a8482fcc165912ff029e6e6b7599e8270806751d",
+          "osm": "way/659457384",
+          "point": [
+            -72.7340218,
+            41.5023349
+          ],
+          "group": "na35",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.7349798,
+              41.5026574
+            ],
+            [
+              -72.734983,
+              41.5028048
+            ],
+            [
+              -72.7347539,
+              41.5029427
+            ],
+            [
+              -72.734104,
+              41.5030768
+            ],
+            [
+              -72.7338347,
+              41.5030837
+            ],
+            [
+              -72.733602,
+              41.5030401
+            ],
+            [
+              -72.7334487,
+              41.502934
+            ],
+            [
+              -72.7330942,
+              41.5029029
+            ],
+            [
+              -72.7331164,
+              41.5020797
+            ],
+            [
+              -72.733173,
+              41.5019215
+            ],
+            [
+              -72.7332699,
+              41.5017784
+            ],
+            [
+              -72.7334487,
+              41.5016222
+            ],
+            [
+              -72.7348281,
+              41.5015862
+            ],
+            [
+              -72.7349798,
+              41.5026574
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "trollhaugen-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "Cars occupy the broad gravel bay between the highway and main lodge buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://trollhaugen.com/wp-content/uploads/2024/09/TrailMap.png",
+          "accessName": "Lower and upper parking lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d1bc1483c4c66ca7dfe533feeebce9d32a9cbd2d6c51b867a496742db521e9a5"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lodge parking",
+          "sector": "Main Lodge",
+          "source": "=0",
+          "observation": "Cars occupy the broad gravel bay between the highway and main lodge buildings.",
+          "view": "2a7ae27be2630f2e60d0fafb2e592871749699526e81d61ddca5971ec0ea606f",
+          "osm": "way/769063301",
+          "point": [
+            -92.6177711,
+            45.3518652
+          ],
+          "group": "na35",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -92.6184572,
+              45.3524827
+            ],
+            [
+              -92.6189018,
+              45.3518814
+            ],
+            [
+              -92.6172704,
+              45.3513161
+            ],
+            [
+              -92.6171615,
+              45.351305
+            ],
+            [
+              -92.6165991,
+              45.3512477
+            ],
+            [
+              -92.6163764,
+              45.3517516
+            ],
+            [
+              -92.6174057,
+              45.3521278
+            ],
+            [
+              -92.6184572,
+              45.3524827
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

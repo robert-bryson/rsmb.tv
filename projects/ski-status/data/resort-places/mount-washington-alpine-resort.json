@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mount-washington-alpine-resort-new25-p1": "https://www.mountwashington.ca/wp-content/uploads/migrated/downloads/resort/village_map.pdf"
+    "mount-washington-alpine-resort-new25-p1": "https://www.mountwashington.ca/wp-content/uploads/migrated/downloads/resort/village_map.pdf",
+    "large-area-parking-1": "https://www.mountwashington.ca/stay/camping/"
   },
   "sourceLabels": {
-    "mount-washington-alpine-resort-new25-p1": "Undated map · p. 1"
+    "mount-washington-alpine-resort-new25-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,76 @@
         "outcome": "confirmed",
         "note": "The pin is within the mapped upper wing along its south wall."
       }
+    },
+    {
+      "name": "Alpine Lodge parking",
+      "kind": "Parking",
+      "osm": "way/425070732",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -125.3012334,
+        49.741127
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-125.3012334,49.741127&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The tapered parking aisle is one of the parallel vehicle rows below the lodge."
+      },
+      "outline": [
+        [
+          -125.3027489,
+          49.7415705
+        ],
+        [
+          -125.3003595,
+          49.7411298
+        ],
+        [
+          -125.2994991,
+          49.7409765
+        ],
+        [
+          -125.2990202,
+          49.7407628
+        ],
+        [
+          -125.2990753,
+          49.7406834
+        ],
+        [
+          -125.2996348,
+          49.7407847
+        ],
+        [
+          -125.3003891,
+          49.7408368
+        ],
+        [
+          -125.3021564,
+          49.7411326
+        ],
+        [
+          -125.3026621,
+          49.7410985
+        ],
+        [
+          -125.3030578,
+          49.7411355
+        ],
+        [
+          -125.3030303,
+          49.7413967
+        ],
+        [
+          -125.3027489,
+          49.7415705
+        ]
+      ],
+      "sector": "Alpine Lodge"
     }
   ]
 }

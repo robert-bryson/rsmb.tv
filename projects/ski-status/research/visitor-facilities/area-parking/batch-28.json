@@ -1,0 +1,703 @@
+{
+  "manifest": "manifests/20261224T085620Z.json",
+  "areas": [
+    {
+      "area": "diavolezza-lagalb",
+      "checkedOn": "2026-12-24",
+      "review": "The broad parking apron adjoins the Lagalb station across from the railway. Diavolezza’s camper site is excluded.",
+      "sources": {
+        "=1": {
+          "url": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+          "accessName": "Lagalb valley car park",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "ca5f67a28eeb05a51f53399aafb2b40c279ef8c60682885375ad1849a0b1f8c4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lagalb valley car park",
+          "sector": "Lagalb",
+          "source": "=1",
+          "observation": "The broad parking apron adjoins the Lagalb station across from the railway. Diavolezza’s camper site is excluded.",
+          "view": "1ee37efc9bf94d878ca39fc561be645efffa741ca7e7833d5f7fd3941fe9ab48",
+          "osm": "way/86518330",
+          "point": [
+            9.9938749,
+            46.4369021
+          ],
+          "group": "eu6",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              9.9946551,
+              46.4368818
+            ],
+            [
+              9.9932384,
+              46.4373919
+            ],
+            [
+              9.9927378,
+              46.4370802
+            ],
+            [
+              9.9942876,
+              46.4364123
+            ],
+            [
+              9.9944048,
+              46.436562
+            ],
+            [
+              9.9944191,
+              46.4365803
+            ],
+            [
+              9.9946551,
+              46.4368818
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "andermatt-gemsstock",
+      "checkedOn": "2026-12-24",
+      "review": "Cars occupy two marked banks in the outdoor lot in front of the cable car.",
+      "sources": {
+        "=": {
+          "url": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/gemsstock-parking",
+          "accessName": "Gemsstock outdoor car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d1b67078e04ca427b140be91c7e5ac544678a6f47f7251c4e0bf9c53b9983512"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Gemsstock outdoor car park",
+          "sector": "Gemsstockbahn",
+          "source": "=",
+          "observation": "Cars occupy two marked banks in the outdoor lot in front of the cable car.",
+          "view": "c33d0a2fcdba7a270d40edc2558aa8c50b21ea6d82bbf409b2b2c507f7b56ecb",
+          "osm": "way/26824365",
+          "point": [
+            8.5918067,
+            46.6321939
+          ],
+          "group": "eu5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              8.5922974,
+              46.6322043
+            ],
+            [
+              8.591531,
+              46.6319548
+            ],
+            [
+              8.5912809,
+              46.6322813
+            ],
+            [
+              8.5915039,
+              46.6323426
+            ],
+            [
+              8.5915373,
+              46.6322824
+            ],
+            [
+              8.5921315,
+              46.6324329
+            ],
+            [
+              8.5922974,
+              46.6322043
+            ]
+          ],
+          "mappedName": "Gemsstockbahn",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bruson",
+      "checkedOn": "2026-12-24",
+      "review": "The named site is in the large vehicle bank beside the railway and gondola terminal. No stall or entry lane is implied.",
+      "sources": {
+        "=": {
+          "url": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/",
+          "accessName": "Curala parking P3",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d8af095ed692572b0345bae46d17a6219025624a5dd8e5d3d8b7068cbba58fb7"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Curala parking P3",
+          "sector": "Le Châble",
+          "source": "=",
+          "observation": "The named site is in the large vehicle bank beside the railway and gondola terminal. No stall or entry lane is implied.",
+          "view": "773b38b3587fd2008865a27afe3ebab27b4664e14144f2a79d2dccb838241d57",
+          "osm": "node/10816246381",
+          "point": [
+            7.2151997,
+            46.0781582
+          ],
+          "group": "eu6",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "mappedName": "Curala",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "crystal-ridge",
+      "checkedOn": "2026-12-24",
+      "review": "The first bank of parking bays follows the frontage of the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://crystalridge.com/mountain-info/trail-map",
+          "accessName": "Main Lodge parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7552a539a253be922c5b1ec066b2c046ba866641d927cf83a322908a778b9009"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lodge parking",
+          "sector": "Main Lodge",
+          "source": "=",
+          "observation": "The first bank of parking bays follows the frontage of the lodge.",
+          "view": "232f00d0efe30c3e5bde25b8a10d3e058332ecb4ef90dd61311602fdd4febf30",
+          "osm": "way/755452812",
+          "point": [
+            -88.0151022,
+            42.9197262
+          ],
+          "group": "na39",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -88.0155789,
+              42.9199138
+            ],
+            [
+              -88.015583,
+              42.9197914
+            ],
+            [
+              -88.0156531,
+              42.9197941
+            ],
+            [
+              -88.0156582,
+              42.9196626
+            ],
+            [
+              -88.0156021,
+              42.9196614
+            ],
+            [
+              -88.0155876,
+              42.9196506
+            ],
+            [
+              -88.0155888,
+              42.9196156
+            ],
+            [
+              -88.0155682,
+              42.9195771
+            ],
+            [
+              -88.0155231,
+              42.9195592
+            ],
+            [
+              -88.0146868,
+              42.9195386
+            ],
+            [
+              -88.0146342,
+              42.9195537
+            ],
+            [
+              -88.0146079,
+              42.9195826
+            ],
+            [
+              -88.0146059,
+              42.9196413
+            ],
+            [
+              -88.0145388,
+              42.9196401
+            ],
+            [
+              -88.0145359,
+              42.9197256
+            ],
+            [
+              -88.014589,
+              42.9197281
+            ],
+            [
+              -88.0145983,
+              42.9197385
+            ],
+            [
+              -88.0146564,
+              42.9198479
+            ],
+            [
+              -88.0146562,
+              42.9198972
+            ],
+            [
+              -88.0151517,
+              42.9199061
+            ],
+            [
+              -88.0155789,
+              42.9199138
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-t",
+      "checkedOn": "2026-12-24",
+      "review": "The terminal complex has a large rectangular roof beside the curved access road. The operator’s indoor parking directions support a building-level site only.",
+      "sources": {
+        "=0": {
+          "url": "https://tanigawadake-joch.com/en/mt-t/route/",
+          "accessName": "Base Plaza indoor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7c741509c84697adb4b8aa46fe9693585083d433369f17382eb90c970cae27b3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Plaza indoor parking",
+          "sector": "Base Plaza",
+          "source": "=0",
+          "observation": "The terminal complex has a large rectangular roof beside the curved access road. The operator’s indoor parking directions support a building-level site only.",
+          "view": "ddfc92c02f2222ea3bae07ce362521fbfc5dcbbc0b62aa205784b986b649756e",
+          "imagery": "GSI Japan",
+          "point": [
+            138.962674,
+            36.836922
+          ],
+          "pixel": [
+            196,
+            110
+          ],
+          "precision": "site",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "st-christoph-am-arlberg",
+      "checkedOn": "2026-12-24",
+      "review": "The public parking strip shows a row of cars along the covered road approach south of the village. The image cannot establish the full winter Galerie allocation.",
+      "sources": {
+        "=": {
+          "url": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+          "accessName": "St. Christoph Galerie car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "06fc2183a7ab5f39900761e18c186163d759419429d65212d7057a7a8f001640"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "St. Christoph parking",
+          "sector": "St. Christoph",
+          "source": "=",
+          "observation": "The public parking strip shows a row of cars along the covered road approach south of the village. The image cannot establish the full winter Galerie allocation.",
+          "view": "cffcedd4781f6867d49883d82fd05fe1ddf40d079935ba7a5ae6e442854638dd",
+          "osm": "way/1182572644",
+          "point": [
+            10.2155232,
+            47.1245936
+          ],
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.2150495,
+              47.1249861
+            ],
+            [
+              10.2151466,
+              47.1249995
+            ],
+            [
+              10.2155296,
+              47.1246684
+            ],
+            [
+              10.2159559,
+              47.12424
+            ],
+            [
+              10.2158488,
+              47.1241877
+            ],
+            [
+              10.2150495,
+              47.1249861
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "tschiertschen-chur",
+      "checkedOn": "2026-12-24",
+      "review": "The long public vehicle bank follows the village approach, distinct from hotel parking.",
+      "sources": {
+        "=": {
+          "url": "https://www.tschiertschen.ch/de/service/information/anreise",
+          "accessName": "Tschiertschen village day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "76cf5e34972d88604b6a710f9c3abcf6d65770215e9f558abfd1c200a1305e18"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Tschiertschen village day parking",
+          "sector": "Village entrance",
+          "source": "=",
+          "observation": "The long public vehicle bank follows the village approach, distinct from hotel parking.",
+          "view": "864f3913c41c92c0d2e9f82f82e781b6300b4c2c60dfa7028e7e0eeff0908819",
+          "osm": "way/405933780",
+          "point": [
+            9.6027961,
+            46.8198994
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              9.6045907,
+              46.8193582
+            ],
+            [
+              9.6033038,
+              46.8196848
+            ],
+            [
+              9.6031262,
+              46.8197358
+            ],
+            [
+              9.6029702,
+              46.8197882
+            ],
+            [
+              9.6027963,
+              46.8198521
+            ],
+            [
+              9.6017091,
+              46.8202723
+            ],
+            [
+              9.6016471,
+              46.8202874
+            ],
+            [
+              9.6015882,
+              46.8202946
+            ],
+            [
+              9.6015347,
+              46.8202969
+            ],
+            [
+              9.6012502,
+              46.8202874
+            ],
+            [
+              9.6012448,
+              46.820363
+            ],
+            [
+              9.6015086,
+              46.8203731
+            ],
+            [
+              9.6015531,
+              46.8203735
+            ],
+            [
+              9.6016005,
+              46.8203717
+            ],
+            [
+              9.6016307,
+              46.8204406
+            ],
+            [
+              9.6016812,
+              46.8204342
+            ],
+            [
+              9.601727,
+              46.8204248
+            ],
+            [
+              9.6017833,
+              46.8204094
+            ],
+            [
+              9.6018462,
+              46.8203874
+            ],
+            [
+              9.6027695,
+              46.8200334
+            ],
+            [
+              9.6027616,
+              46.8199564
+            ],
+            [
+              9.6030513,
+              46.819851
+            ],
+            [
+              9.6031308,
+              46.8198222
+            ],
+            [
+              9.6032233,
+              46.8197934
+            ],
+            [
+              9.6033266,
+              46.8197657
+            ],
+            [
+              9.6034975,
+              46.8197222
+            ],
+            [
+              9.6035312,
+              46.8197818
+            ],
+            [
+              9.6046046,
+              46.8195204
+            ],
+            [
+              9.6047185,
+              46.8194988
+            ],
+            [
+              9.604824,
+              46.819492
+            ],
+            [
+              9.6050082,
+              46.8194932
+            ],
+            [
+              9.6050108,
+              46.8194214
+            ],
+            [
+              9.6048271,
+              46.8194163
+            ],
+            [
+              9.6047556,
+              46.8194195
+            ],
+            [
+              9.6046932,
+              46.8194276
+            ],
+            [
+              9.6046325,
+              46.8194395
+            ],
+            [
+              9.6045907,
+              46.8193582
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "nayoro-piyashiri-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The winter map shows parking along the road beside Sunpillar and the imagery shows the marked bank of cars on that side.",
+      "sources": {
+        "#0": {
+          "url": "https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png",
+          "label": "Resort map",
+          "sha256": "0d7ce035b5116c95125b902b719e50a98489531b8b1cf3f83ba60cf7d3d32b57"
+        },
+        "=0": {
+          "url": "https://www.openstreetmap.org/way/513101450",
+          "accessName": "Sunpillar and ski base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4aedb8e528a1059ad91edbc719c7afee2be6cde21e5b4be88609cd9b1095cc8b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Sunpillar and ski base parking",
+          "sector": "Sunpillar",
+          "source": "#0",
+          "observation": "The winter map shows parking along the road beside Sunpillar and the imagery shows the marked bank of cars on that side.",
+          "view": "2a75364e0e6e89aba28e342c67d8cb74f15d350249bd2d098694f15cfae6912c",
+          "imagery": "GSI Japan",
+          "osm": "way/513101450",
+          "point": [
+            142.5141328,
+            44.4013125
+          ],
+          "group": "as5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              142.5136543,
+              44.4012302
+            ],
+            [
+              142.5139948,
+              44.400975
+            ],
+            [
+              142.5146112,
+              44.4013948
+            ],
+            [
+              142.5142708,
+              44.40165
+            ],
+            [
+              142.5136543,
+              44.4012302
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "big-moose",
+      "checkedOn": "2026-12-24",
+      "review": "The approach ends at a broad gravel apron immediately above the cleared lift line.",
+      "sources": {
+        "=": {
+          "url": "https://skibigmoose.com/trail-map",
+          "accessName": "Base Lodge public lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "07e38b97062e754b30e769224c3f66d0e6387bfd056a925ddc48254c0c922d6c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Lodge public lot",
+          "sector": "Base Lodge",
+          "source": "=",
+          "observation": "The approach ends at a broad gravel apron immediately above the cleared lift line.",
+          "view": "53fca47a7d7af082b8bbc7a8dabe06788202d59bafc6ac816fadae6480f3624b",
+          "point": [
+            -69.700934,
+            45.506981
+          ],
+          "pixel": [
+            253,
+            203
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "brides-les-bains",
+      "checkedOn": "2026-12-24",
+      "review": "The town plan marks parking on the terminal approach below the road. The pin indicates the short parking bank at the end of the drive.",
+      "sources": {
+        "=": {
+          "url": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+          "accessName": "Parking de l’Olympe",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "cd7d8d628f7724ec3ce397d01ddd78f76c26e91dba11783b27a59902ae09eaee"
+        },
+        "#1": {
+          "url": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+          "label": "Resort map",
+          "sha256": "f2fe60bec48ff2bcedd71dffd6fa4148ea189093872bd90599d6b67382a60e68"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parking de l’Olympe",
+          "sector": "Olympe gondola",
+          "source": "=",
+          "observation": "The town plan marks parking on the terminal approach below the road. The pin indicates the short parking bank at the end of the drive.",
+          "view": "574fc899cf2ee7f86fce485681750118aff06f83f526394617b3baf8f22690e0",
+          "point": [
+            6.566039,
+            45.450752
+          ],
+          "pixel": [
+            339,
+            403
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    }
+  ]
+}

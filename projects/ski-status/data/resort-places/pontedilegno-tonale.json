@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "pontedilegno-tonale-0-p2": "https://www.pontedilegnotonale.com/media/bc0g20e1/skimap_26_27_eng_v2_web.pdf#page=2"
+    "pontedilegno-tonale-0-p2": "https://www.pontedilegnotonale.com/media/bc0g20e1/skimap_26_27_eng_v2_web.pdf#page=2",
+    "large-area-parking-1": "https://www.pontedilegnotonale.com/it/cosa-fare-ponte-di-legno-tonale/mercatini-natale/i-mercatini/"
   },
   "sourceLabels": {
-    "pontedilegno-tonale-0-p2": "2026/27 map · p. 2"
+    "pontedilegno-tonale-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,27 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.5798725,46.2276679&level=17"
       }
+    },
+    {
+      "name": "Parcheggio Cida",
+      "kind": "Parking",
+      "osm": "way/570622626",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.5104915,
+        46.2548561
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.5104915,46.2548561&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named underground garage lies beneath the elongated forecourt beside the terminal. The aerial supports the site only."
+      },
+      "parkingPoint": "garage",
+      "sector": "Ponte di Legno"
     }
   ]
 }

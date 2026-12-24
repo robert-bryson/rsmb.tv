@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html"
+    "lodges0": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html",
+    "large-area-parking-1": "https://66ski.com/pages/guides/beidahuguide.html"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -26,6 +28,48 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.614485,43.418344&level=17"
       }
+    },
+    {
+      "name": "Beidahu outdoor parking",
+      "kind": "Parking",
+      "osm": "way/1291642620",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        126.6114893,
+        43.4186424
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.6114893,43.4186424&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The resort-operated surface lot has dense marked parking rows beside the visitor complex, separate from the indoor garage."
+      },
+      "outline": [
+        [
+          126.61151,
+          43.4193287
+        ],
+        [
+          126.6123887,
+          43.4184314
+        ],
+        [
+          126.6114686,
+          43.4179561
+        ],
+        [
+          126.61059,
+          43.4188534
+        ],
+        [
+          126.61151,
+          43.4193287
+        ]
+      ],
+      "sector": "Visitor center"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://snow.tohokukanko.jp/en/resorts/detail_lotte-arai-resort.html"
+    "lodges0": "https://snow.tohokukanko.jp/en/resorts/detail_lotte-arai-resort.html",
+    "large-area-parking-1": "https://app.lottehotel.com/arai-resort/en/about/location"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,64 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.990887/138.180284/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Village Station parking",
+      "kind": "Parking",
+      "osm": "way/1596639278",
+      "osmTimestamp": "2026-12-22T13:48:48Z",
+      "point": [
+        138.1841978,
+        36.9903767
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.9903767/138.1841978/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "This striped outer bay is on the station approach. The individual P1 and P2 numbers cannot be distinguished confidently."
+      },
+      "outline": [
+        [
+          138.1841636,
+          36.98974
+        ],
+        [
+          138.1844887,
+          36.9900193
+        ],
+        [
+          138.1849615,
+          36.9903262
+        ],
+        [
+          138.1842046,
+          36.9910133
+        ],
+        [
+          138.1839329,
+          36.9908148
+        ],
+        [
+          138.1838024,
+          36.9907195
+        ],
+        [
+          138.1836284,
+          36.990595
+        ],
+        [
+          138.1834807,
+          36.9903852
+        ],
+        [
+          138.1841636,
+          36.98974
+        ]
+      ],
+      "sector": "Village Station"
     }
   ]
 }

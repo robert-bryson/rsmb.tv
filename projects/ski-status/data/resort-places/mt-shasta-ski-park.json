@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://images.squarespace-cdn.com/content/v1/5f8deb0fe219602385c17e17/1633619048077-1PL8TJO6PU1QJW8AYK6G/Directory+Print-03.jpg",
-    "mt-shasta-ski-park-1-p1": "https://images.squarespace-cdn.com/content/v1/5f8deb0fe219602385c17e17/1633619048077-1PL8TJO6PU1QJW8AYK6G/Directory+Print-03.jpg"
+    "mt-shasta-ski-park-1-p1": "https://images.squarespace-cdn.com/content/v1/5f8deb0fe219602385c17e17/1633619048077-1PL8TJO6PU1QJW8AYK6G/Directory+Print-03.jpg",
+    "large-area-parking-1": "https://www.skipark.com/winter/roads"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "mt-shasta-ski-park-1-p1": "Undated map · p. 1"
+    "mt-shasta-ski-park-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -37,6 +39,124 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.2061473,41.3190808,-122.2007647,41.3231232/900x900.jpg?collection=naip&item=ca_m_4112247_nw_10_060_20240722&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-22"
       }
+    },
+    {
+      "name": "Mt. Shasta Ski Park parking",
+      "kind": "Parking",
+      "osm": "way/332412617",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -122.2057269,
+        41.3191286
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.2057269,41.3191286&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The curved parking terrace links the two approaches on the lodge side of the base road."
+      },
+      "outline": [
+        [
+          -122.2055608,
+          41.319936
+        ],
+        [
+          -122.2048117,
+          41.3202461
+        ],
+        [
+          -122.2041993,
+          41.3203857
+        ],
+        [
+          -122.2038002,
+          41.3203795
+        ],
+        [
+          -122.2032179,
+          41.3203487
+        ],
+        [
+          -122.2027669,
+          41.3204699
+        ],
+        [
+          -122.2025099,
+          41.3204863
+        ],
+        [
+          -122.2023267,
+          41.3203939
+        ],
+        [
+          -122.2021654,
+          41.32009
+        ],
+        [
+          -122.2021518,
+          41.3198478
+        ],
+        [
+          -122.202313,
+          41.3197061
+        ],
+        [
+          -122.2029035,
+          41.3195172
+        ],
+        [
+          -122.2039014,
+          41.3194618
+        ],
+        [
+          -122.2049265,
+          41.319125
+        ],
+        [
+          -122.2055717,
+          41.3186651
+        ],
+        [
+          -122.2057186,
+          41.3183051
+        ],
+        [
+          -122.2060008,
+          41.3177708
+        ],
+        [
+          -122.2065606,
+          41.3178679
+        ],
+        [
+          -122.2066233,
+          41.3180786
+        ],
+        [
+          -122.2064106,
+          41.3185867
+        ],
+        [
+          -122.2065382,
+          41.3189845
+        ],
+        [
+          -122.2065382,
+          41.3191413
+        ],
+        [
+          -122.2060782,
+          41.3196727
+        ],
+        [
+          -122.2055608,
+          41.319936
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

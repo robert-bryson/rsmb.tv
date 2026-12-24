@@ -31,10 +31,10 @@
       "name": "Main parking",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
         -90.7454936,
-        41.4246417
+        41.4247046
       ],
       "sheet": "snowstar-0-p1",
       "positionCheck": {
@@ -42,6 +42,38 @@
         "outcome": "confirmed",
         "note": "The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking.",
         "source": "https://skisnowstar.com/getting-here-and-parking.html"
+      },
+      "outline": [
+        [
+          -90.7460207,
+          41.4247495
+        ],
+        [
+          -90.7449305,
+          41.4247495
+        ],
+        [
+          -90.7449305,
+          41.4246507
+        ],
+        [
+          -90.7460207,
+          41.4246507
+        ],
+        [
+          -90.7460207,
+          41.4247495
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7481892,41.4226205,-90.742798,41.4266629/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-16",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Snow-cleared strips line up with the central apron on the September flight. The marker shifts north from the edge of a snow ridge into a cleared strip. Follow staff directions for overflow.",
+        "result": "aligned",
+        "support": "https://skisnowstar.com/getting-here-and-parking.html"
       }
     }
   ],

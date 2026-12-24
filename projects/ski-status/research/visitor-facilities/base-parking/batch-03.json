@@ -1,0 +1,1149 @@
+{
+  "manifest": "manifests/20261224T071614Z.json",
+  "bases": [
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Hoppo Onsen",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-15-1": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        },
+        "large-parking-15-2": {
+          "url": "https://shigakogen-ski.or.jp/lift/higashitateyama/",
+          "label": "Visitor guide",
+          "sha256": "a6f5d85eebed73cc2b38c70f836009c6f1bf4fd6cc87a008ee8e194dbef8491d"
+        },
+        "large-parking-15-3": {
+          "url": "https://shigakogen.gr.jp/facility/viewspot/104",
+          "label": "Visitor guide",
+          "sha256": "c1dd391b56fc56d4425497d9838b744599df1be7fd0e4b208e61c6549f73f7a5"
+        }
+      },
+      "extracts": {},
+      "review": "Inset C places P03 by the Hoppo stop above Higashitateyama. The tourism office distinguishes this lot from a few spaces directly at the station.",
+      "additions": [
+        {
+          "name": "P03 Hoppo Onsen parking",
+          "sector": "Hoppo Onsen",
+          "kind": "Parking",
+          "osm": "way/940252369",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-15-1",
+          "view": "e996b6396316a90497a464bc275d6c5e66e932c91f4c753c07aa358b2bdcde77",
+          "observation": "The paved turnout sits by the bus stop uphill from Higashitateyama gondola. Keep the bus bay clear.",
+          "imagery": "GSI Japan",
+          "point": [
+            138.5082816,
+            36.725322
+          ],
+          "outline": [
+            [
+              138.5086362,
+              36.7256255
+            ],
+            [
+              138.5083135,
+              36.7255087
+            ],
+            [
+              138.5081651,
+              36.7253898
+            ],
+            [
+              138.5081703,
+              36.7250185
+            ],
+            [
+              138.5082927,
+              36.7250331
+            ],
+            [
+              138.5083994,
+              36.7250685
+            ],
+            [
+              138.5083968,
+              36.7253564
+            ],
+            [
+              138.5086831,
+              36.7255817
+            ],
+            [
+              138.5086362,
+              36.7256255
+            ]
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Separate the few spaces at the gondola door only if a plan identifies them.",
+      "use": "lift"
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Takamagahara",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-16-1": {
+          "url": "https://shigakogen-ski.or.jp/lift/takamagahara/",
+          "label": "Visitor guide",
+          "sha256": "baebcc05ba22f43989e2c5b3ffeee5bd3d573f5f6e84fd927b46a2d8a458bd95"
+        },
+        "large-parking-16-2": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        },
+        "large-parking-16-3": {
+          "url": "https://tozanguchinavi.com/trailhead/trailhead-3925",
+          "label": "Visitor guide",
+          "sha256": "248246b1887742894b163ac5fa6da2d29d921ee9c21380efcd004b9a7954cb81"
+        }
+      },
+      "extracts": {},
+      "review": "The winter list separates seasonal Mammoth parking from lodging spaces. P04 faces the ski area on the road strip, also identified in a trailhead guide.",
+      "additions": [
+        {
+          "name": "P04 Takamagahara Mammoth parking",
+          "sector": "Takamagahara",
+          "kind": "Parking",
+          "osm": "way/958740983",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-16-1",
+          "view": "65789015b1fa73fd67fcb9f802220a7417d9dc9450e5aba261d37507bedc38ab",
+          "observation": "The long roadside parking strip faces the lift across the slope approach. Check snow-season signs and leave the hotel spaces clear.",
+          "imagery": "GSI Japan",
+          "point": [
+            138.5076863,
+            36.731642
+          ],
+          "outline": [
+            [
+              138.5080817,
+              36.7325935
+            ],
+            [
+              138.5081176,
+              36.7326113
+            ],
+            [
+              138.5081464,
+              36.7324668
+            ],
+            [
+              138.5079692,
+              36.7321431
+            ],
+            [
+              138.5078608,
+              36.7319348
+            ],
+            [
+              138.507791,
+              36.7317713
+            ],
+            [
+              138.5076767,
+              36.731397
+            ],
+            [
+              138.5076542,
+              36.7313182
+            ],
+            [
+              138.5076077,
+              36.7312638
+            ],
+            [
+              138.5075926,
+              36.7309966
+            ],
+            [
+              138.507587,
+              36.7309718
+            ],
+            [
+              138.5075853,
+              36.7309499
+            ],
+            [
+              138.5074568,
+              36.7306727
+            ],
+            [
+              138.5074405,
+              36.7307631
+            ],
+            [
+              138.5074291,
+              36.7308581
+            ],
+            [
+              138.5074298,
+              36.7309947
+            ],
+            [
+              138.5074492,
+              36.7310998
+            ],
+            [
+              138.5075001,
+              36.731284
+            ],
+            [
+              138.5075804,
+              36.731532
+            ],
+            [
+              138.507676,
+              36.7317907
+            ],
+            [
+              138.5077521,
+              36.7319633
+            ],
+            [
+              138.5079336,
+              36.732311
+            ],
+            [
+              138.5080817,
+              36.7325935
+            ]
+          ],
+          "referenceSource": "large-parking-16-3",
+          "comparison": [
+            138.507529,
+            36.731349
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Recheck the winter-only sections when a signed row plan is available.",
+      "use": "lift"
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Ichinose",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-17-1": {
+          "url": "https://shigakogen-ski.or.jp/lift/ichinosefamily/",
+          "label": "Visitor guide",
+          "sha256": "45cffbbac0d32f1c68cc1b75df4d5f6ed3c5420ff0cabf158b81dbca3bc03511"
+        },
+        "large-parking-17-2": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        },
+        "large-parking-17-3": {
+          "url": "https://www.shigakogen.gr.jp/mgzn/4496.html",
+          "label": "Visitor guide",
+          "sha256": "1e3d7e15387928492258a336aa99ba05214c00f28f653aefa49d7aec51e5a7ba"
+        },
+        "large-parking-17-4": {
+          "url": "https://fujisan3776.jp/prospect/430/t0653.html",
+          "label": "Visitor guide",
+          "sha256": "7fa4cf747d64c20e5e6af6ee26dd07a7c1fb1fbc82553cc1e7c2ddf85bcbf91e"
+        },
+        "large-parking-17-5": {
+          "url": "https://www.japanshiga.com/access",
+          "label": "Visitor guide",
+          "sha256": "70004ad057509c0190ccd383ab6a891a1e5b1f1e9bae02338bf036cbdf82a4d1"
+        }
+      },
+      "extracts": {},
+      "review": "Panorama is west of the road on the approach from Takamagahara. The tourism office, winter list and viewpoint coordinates identify the open parking area apart from the hotel strip.",
+      "additions": [
+        {
+          "name": "Ichinose Panorama parking",
+          "sector": "Ichinose",
+          "kind": "Parking",
+          "osm": "way/958740978",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-17-1",
+          "view": "ee8f409826a84955c8807c9e250b1e1cd34e1c3a5c93ad32e708b1e678c94e76",
+          "observation": "The open lot is west of the fork on the approach to Ichinose. Allow for a walk to the lifts.",
+          "imagery": "GSI Japan",
+          "point": [
+            138.5084789,
+            36.7367076
+          ],
+          "outline": [
+            [
+              138.5080146,
+              36.7362401
+            ],
+            [
+              138.5079592,
+              36.7371685
+            ],
+            [
+              138.5084193,
+              36.7371751
+            ],
+            [
+              138.5087746,
+              36.7369397
+            ],
+            [
+              138.5089738,
+              36.7367043
+            ],
+            [
+              138.5090026,
+              36.7365364
+            ],
+            [
+              138.5088794,
+              36.7363982
+            ],
+            [
+              138.5086514,
+              36.7362714
+            ],
+            [
+              138.5080146,
+              36.7362401
+            ]
+          ],
+          "referenceSource": "large-parking-17-4",
+          "comparison": [
+            138.50828,
+            36.73645
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Ichinose hotel frontage",
+          "sector": "Ichinose",
+          "kind": "Parking",
+          "osm": "way/958740976",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-17-5",
+          "view": "bbfdac5f19f08290fb9d965ca8ce7b4d32fe6aebfb8fbfc6f3e7a12a547450de",
+          "observation": "The strip follows a row of lodgings. The winter list distinguishes guest-only spaces from ski parking.",
+          "imagery": "GSI Japan",
+          "point": [
+            138.5137944,
+            36.7402574
+          ],
+          "outline": [
+            [
+              138.5152665,
+              36.741562
+            ],
+            [
+              138.5152572,
+              36.7415886
+            ],
+            [
+              138.5146433,
+              36.7412656
+            ],
+            [
+              138.5145072,
+              36.7410985
+            ],
+            [
+              138.514314,
+              36.740925
+            ],
+            [
+              138.5140726,
+              36.7408335
+            ],
+            [
+              138.5140338,
+              36.7407536
+            ],
+            [
+              138.5139241,
+              36.7407036
+            ],
+            [
+              138.5138848,
+              36.7405527
+            ],
+            [
+              138.5132665,
+              36.7396992
+            ],
+            [
+              138.5133241,
+              36.7396753
+            ],
+            [
+              138.5130278,
+              36.7391809
+            ],
+            [
+              138.5130747,
+              36.7389262
+            ],
+            [
+              138.513906,
+              36.74024
+            ],
+            [
+              138.5140848,
+              36.7405006
+            ],
+            [
+              138.5143315,
+              36.7407471
+            ],
+            [
+              138.514776,
+              36.7411424
+            ],
+            [
+              138.5152462,
+              36.741542
+            ],
+            [
+              138.5152665,
+              36.741562
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Check P07 and the guest-only rows against a winter sign plan before splitting the hotel frontage.",
+      "use": "lift"
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Yakebitaiyama · East",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-18-1": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "label": "Visitor plan",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        },
+        "large-parking-18-2": {
+          "url": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+          "label": "Visitor guide",
+          "sha256": "e4de25e4550559cc2e4ea74ac8604095211645a2042b4d8621432919b17c56a8"
+        },
+        "large-parking-18-3": {
+          "url": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+          "label": "Visitor guide",
+          "sha256": "0f8213313963382ccc58c0276c85bc5ae32cb0235813f7e06b13c90d9767a3cf"
+        },
+        "large-parking-18-4": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        }
+      },
+      "extracts": {},
+      "review": "The East plan shows the day lot across the road from the hotel parking. GSI shows a distinct large paved pad on that side of the road.",
+      "additions": [
+        {
+          "name": "Yakebitaiyama No. 1 gondola day parking",
+          "sector": "Yakebitaiyama · East",
+          "kind": "Parking",
+          "precision": "site",
+          "aerialPoint": true,
+          "source": "large-parking-18-1",
+          "imagery": "GSI Japan",
+          "point": [
+            138.529422,
+            36.750559
+          ],
+          "view": "e78fbdacd8bb45199203ddb29f255f14ce0d41727cdb3064394e875031e418a8",
+          "pixel": [
+            6,
+            178
+          ],
+          "observation": "The open paved area across the road from Prince East serves the No. 1 gondola. Check signs for the day rows."
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Verify the day entrance and seasonal divider by Prince East.",
+      "use": "lift"
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Yakebitaiyama · South",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-19-1": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "label": "Visitor plan",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        },
+        "large-parking-19-2": {
+          "url": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+          "label": "Visitor guide",
+          "sha256": "e4de25e4550559cc2e4ea74ac8604095211645a2042b4d8621432919b17c56a8"
+        },
+        "large-parking-19-3": {
+          "url": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+          "label": "Visitor guide",
+          "sha256": "0f8213313963382ccc58c0276c85bc5ae32cb0235813f7e06b13c90d9767a3cf"
+        },
+        "large-parking-19-4": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        }
+      },
+      "extracts": {},
+      "review": "The South plan puts day parking on the No. 2 gondola side of the shared apron, west of the hotel rows.",
+      "additions": [
+        {
+          "name": "Yakebitaiyama No. 2 gondola day parking",
+          "sector": "Yakebitaiyama · South",
+          "kind": "Parking",
+          "precision": "site",
+          "aerialPoint": true,
+          "source": "large-parking-19-1",
+          "imagery": "GSI Japan",
+          "point": [
+            138.52424,
+            36.746433
+          ],
+          "view": "16c346e5e7dac17133496dbb88eefb0eced7b27dea170d50cc4bdd74110e9ea9",
+          "pixel": [
+            35,
+            146
+          ],
+          "observation": "The open apron curves around the lower station at the west end of Prince South. Follow signs to the day section."
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Locate the winter divider between skier and hotel spaces.",
+      "use": "lift"
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "sector": "Yakebitaiyama · West",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-20-1": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "label": "Visitor plan",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        },
+        "large-parking-20-2": {
+          "url": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+          "label": "Visitor guide",
+          "sha256": "e4de25e4550559cc2e4ea74ac8604095211645a2042b4d8621432919b17c56a8"
+        },
+        "large-parking-20-3": {
+          "url": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+          "label": "Visitor guide",
+          "sha256": "0f8213313963382ccc58c0276c85bc5ae32cb0235813f7e06b13c90d9767a3cf"
+        },
+        "large-parking-20-4": {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+          "label": "2026/27 map",
+          "sha256": "16d29b57e103d7b8cd41f6f7d12c05475ad64225b44f342de58684ca2efa6dd7"
+        }
+      },
+      "extracts": {},
+      "review": "The West plan places a day parking symbol closer to the main road and a guest symbol by the hotel. Both aprons are visible.",
+      "additions": [
+        {
+          "name": "Yakebitaiyama West day parking",
+          "sector": "Yakebitaiyama · West",
+          "kind": "Parking",
+          "precision": "site",
+          "aerialPoint": true,
+          "source": "large-parking-20-1",
+          "imagery": "GSI Japan",
+          "point": [
+            138.517245,
+            36.744524
+          ],
+          "view": "951dfbab365c023baa78090f9397392ba11b0e62865ca6fba0189b21415f9b45",
+          "pixel": [
+            151,
+            112
+          ],
+          "observation": "The outer apron sits between Prince West and the main road. Check the day parking signs before choosing a row."
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Prince West inner court",
+          "sector": "Yakebitaiyama · West",
+          "kind": "Parking",
+          "osm": "way/958740987",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-20-2",
+          "view": "951dfbab365c023baa78090f9397392ba11b0e62865ca6fba0189b21415f9b45",
+          "observation": "The mapped polygon hugs the accommodation block and omits the outer apron. It could direct visitors to hotel spaces.",
+          "imagery": "GSI Japan",
+          "point": [
+            138.5172557,
+            36.7449953
+          ],
+          "outline": [
+            [
+              138.5165215,
+              36.7447242
+            ],
+            [
+              138.5163646,
+              36.7448639
+            ],
+            [
+              138.516062,
+              36.7446924
+            ],
+            [
+              138.5161321,
+              36.7446108
+            ],
+            [
+              138.5162093,
+              36.7445518
+            ],
+            [
+              138.5164125,
+              36.7444493
+            ],
+            [
+              138.5165606,
+              36.7444599
+            ],
+            [
+              138.5166553,
+              36.7445051
+            ],
+            [
+              138.5166952,
+              36.7444673
+            ],
+            [
+              138.5180296,
+              36.7452926
+            ],
+            [
+              138.5180808,
+              36.745324
+            ],
+            [
+              138.5178507,
+              36.7455413
+            ],
+            [
+              138.5165215,
+              36.7447242
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Verify the guest boundary before drawing separate West lot outlines.",
+      "use": "lift"
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "sector": "Yokokura",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-21-1": {
+          "url": "https://zaomountainresort.com/parking/",
+          "label": "Visitor guide",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        },
+        "large-parking-21-2": {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "label": "Visitor guide",
+          "sha256": "226e91c888f4e8d9479891c2e05fffea61535402902925ad04d5f8a2f218dee9"
+        },
+        "large-parking-21-3": {
+          "url": "https://note.com/kta_climbandski/n/n903448f71ee2",
+          "label": "Visitor guide",
+          "sha256": "c81b0aca9c7edad99f55908cd5e5278dca416d4b0ccfad216a5f124df148ae61"
+        },
+        "large-parking-21-4": {
+          "url": "https://zaomountainresort.com/post-7632/",
+          "label": "Visitor guide",
+          "sha256": "6f03ee76701de66e55a96687b0aa1ccd3d99795ec24ae0c9367cbe411c0e986c"
+        },
+        "large-parking-21-5": {
+          "url": "https://zaomountainresort.com/wp-content/uploads/2026/12/ffe237ac4e32be954515f38b1ea36ab7.jpeg",
+          "label": "Visitor guide",
+          "sha256": "1eda09031615028bb463a02aff6bd556fb0c60255ff25253bb834ca637a0b2aa"
+        }
+      },
+      "extracts": {},
+      "review": "The operator groups lots 1 and 2 at Sanroku under P5 and has separate gate instructions for lot 3. The parking node is on stripes immediately north of the restaurant.",
+      "additions": [
+        {
+          "name": "P5 Yokokura ropeway parking",
+          "sector": "Yokokura",
+          "kind": "Parking",
+          "osm": "node/12801165191",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-21-1",
+          "view": "0e38b0f26e4635e4680572b74c2e5fd92595bfb529d8f888cd3821ddfcc6e9bc",
+          "observation": "Striped bays lie beside Sanroku Station on the first parking apron. Follow signs for car and bus sections. Lot 3 uses a separate gate.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.3948414,
+            38.1619255
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Geolocate the new gate and separate lots 2 and 3 before publishing their outlines.",
+      "use": "lift"
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "sector": "Zao Onsen",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-22-1": {
+          "url": "https://zao-takayudo.jp/column/1213",
+          "label": "Visitor guide",
+          "sha256": "40a1bd54ef6de747d8ef40f43f235387246abfabafeaef7bc3bc6a44271d6201"
+        },
+        "large-parking-22-2": {
+          "url": "https://www.visityamagata.jp/topics-zaohigaerionsen-kyodoyokujo/",
+          "label": "Visitor guide",
+          "sha256": "1a9a13cd62e5eb3e84aad9624b4b3fa70ea19464cbccf473eefbda9654984110"
+        },
+        "large-parking-22-3": {
+          "url": "https://haveagood.holiday/spots/3295684/map",
+          "label": "Visitor guide",
+          "sha256": "1df9f8cc2b488c5599fcdec5466e6a30887deac4ca86be5df71eb5958804cb4c"
+        },
+        "large-parking-22-4": {
+          "url": "https://zaomountainresort.com/parking/",
+          "label": "Visitor guide",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        }
+      },
+      "extracts": {},
+      "review": "The bath guide places Reisen Plaza opposite Yoshidaya on Takayu Street. Its directory waypoint is inside the narrow court. This is village visitor parking only.",
+      "additions": [
+        {
+          "name": "Reisen Plaza visitor parking",
+          "sector": "Zao Onsen",
+          "kind": "Parking",
+          "osm": "way/854848650",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-22-1",
+          "view": "4a0109b4e9bb52d5e05ba6ceea5c1adcef5209dbd526219d091762fd72c79a78",
+          "observation": "A small court opens off Takayu Street opposite Yoshidaya. Use it for a village visit. Skiers should use the resort’s designated lots.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.3969819,
+            38.1681159
+          ],
+          "outline": [
+            [
+              140.3968886,
+              38.168262
+            ],
+            [
+              140.3970215,
+              38.1683478
+            ],
+            [
+              140.3970662,
+              38.167916
+            ],
+            [
+              140.3969653,
+              38.167884
+            ],
+            [
+              140.3968886,
+              38.168262
+            ]
+          ],
+          "referenceSource": "large-parking-22-3",
+          "comparison": [
+            140.396961,
+            38.168254
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Bus terminal and pond frontage",
+          "sector": "Zao Onsen",
+          "kind": "Parking",
+          "osm": "way/854857247",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-22-2",
+          "view": "e01eb44867ba6ba471850e64d808b506418ca882785a5ba36a8abf52ab875342",
+          "observation": "The paved frontage by the pond is close to the terminal. No public winter parking designation was found for this strip.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.3940511,
+            38.1680726
+          ],
+          "outline": [
+            [
+              140.3936824,
+              38.1679252
+            ],
+            [
+              140.3938541,
+              38.167987
+            ],
+            [
+              140.3937648,
+              38.1681408
+            ],
+            [
+              140.394304,
+              38.1683037
+            ],
+            [
+              140.394334,
+              38.1682207
+            ],
+            [
+              140.3943317,
+              38.1681438
+            ],
+            [
+              140.3942978,
+              38.1680724
+            ],
+            [
+              140.3942632,
+              38.1680384
+            ],
+            [
+              140.3938072,
+              38.1678459
+            ],
+            [
+              140.3937671,
+              38.1678416
+            ],
+            [
+              140.3937355,
+              38.1678574
+            ],
+            [
+              140.3936824,
+              38.1679252
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Confirm winter signs and the duration limit on Takayu Street. The former filling-station option closes in winter.",
+      "use": "village"
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "sector": "Nakamori",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-23-1": {
+          "url": "https://zaomountainresort.com/parking/",
+          "label": "Visitor guide",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        },
+        "large-parking-23-2": {
+          "url": "https://www.zaochuoropeway.co.jp/jp/winter/access.php",
+          "label": "Visitor guide",
+          "sha256": "29588eb1ec7acb0634d9a9e0ce0dfcc14a24cca9b2a9a8cd107a93860b8889ce"
+        },
+        "large-parking-23-3": {
+          "url": "https://zaochuoropeway.co.jp/jp/winter/nakamori.php",
+          "label": "Visitor guide",
+          "sha256": "1b7273403442e94f31e0e39f5c520c509c3e67539707d19b72cc77787c554306"
+        },
+        "large-parking-23-4": {
+          "url": "https://note.com/kta_climbandski/n/n903448f71ee2",
+          "label": "Visitor guide",
+          "sha256": "c81b0aca9c7edad99f55908cd5e5278dca416d4b0ccfad216a5f124df148ae61"
+        },
+        "large-parking-23-5": {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "label": "Visitor guide",
+          "sha256": "226e91c888f4e8d9479891c2e05fffea61535402902925ad04d5f8a2f218dee9"
+        }
+      },
+      "extracts": {},
+      "review": "The winter list and ropeway operator identify P4 beside Onsen Station. The skier guide places the second section immediately north of the terminal.",
+      "additions": [
+        {
+          "name": "P4 Nakamori Chuo Ropeway parking",
+          "sector": "Nakamori",
+          "kind": "Parking",
+          "precision": "site",
+          "aerialPoint": true,
+          "source": "large-parking-23-1",
+          "imagery": "GSI Japan",
+          "point": [
+            140.39551,
+            38.165158
+          ],
+          "view": "5bb66f5f7fe7aed7b434fef744a220ed067315c3d6de0a48d7233e57fd33adbc",
+          "pixel": [
+            114,
+            213
+          ],
+          "observation": "The open apron is on the north side of Onsen Station inside the access loop. Follow signs for the ropeway spaces."
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Nakamori west customer court",
+          "sector": "Nakamori",
+          "kind": "Parking",
+          "osm": "way/854837191",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-23-2",
+          "view": "5d758e3c56156ce77773cae8ebfca5971a4c3a6823e79afd44aaf0a2e48bdc5c",
+          "observation": "The customer parking west of the road sits alongside a permit section. Public ropeway rights are unclear.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.3951225,
+            38.1644721
+          ],
+          "outline": [
+            [
+              140.3950149,
+              38.1645939
+            ],
+            [
+              140.3950608,
+              38.1646109
+            ],
+            [
+              140.3951895,
+              38.1646244
+            ],
+            [
+              140.3952199,
+              38.1644793
+            ],
+            [
+              140.3952444,
+              38.1643197
+            ],
+            [
+              140.3950997,
+              38.1643295
+            ],
+            [
+              140.3950311,
+              38.164376
+            ],
+            [
+              140.3950149,
+              38.1645939
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Locate the signed south bays and check the permit boundary west of the road.",
+      "use": "lift"
+    },
+    {
+      "area": "zao-onsen-ski-resort",
+      "sector": "Uwanodai",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-24-1": {
+          "url": "https://zaomountainresort.com/post-7544/",
+          "label": "Visitor guide",
+          "sha256": "07dd3aa2480256788525de50795b1146f1acb9c028e2c8d3f3f3462b658e9746"
+        },
+        "large-parking-24-2": {
+          "url": "https://zaomountainresort.com/wp-content/uploads/2026/11/bd1dec708c6df0d24c39c33a563c5576.jpg",
+          "label": "Visitor guide",
+          "sha256": "7d3558613dfdc1776e8b5086fcb93ca914a7f6813b5383cfb8c7266b11da2fc4"
+        },
+        "large-parking-24-3": {
+          "url": "https://zaomountainresort.com/parking/",
+          "label": "Visitor guide",
+          "sha256": "6f445b0f63d444e873378f20b99fbb11cd1f27ca308c3e5e8d68f7215da479ff"
+        },
+        "large-parking-24-4": {
+          "url": "https://netcamcam.net/zao-parking/public/",
+          "label": "Visitor guide",
+          "sha256": "226e91c888f4e8d9479891c2e05fffea61535402902925ad04d5f8a2f218dee9"
+        },
+        "large-parking-24-5": {
+          "url": "https://www.jupeer-zao.com/uwanodai/",
+          "label": "Visitor guide",
+          "sha256": "d1f6881013519feb4109c8cae68f833542ecfa3f88d3aff8204912b14ac7c3d3"
+        },
+        "large-parking-24-6": {
+          "url": "https://note.com/kta_climbandski/n/n903448f71ee2",
+          "label": "Visitor guide",
+          "sha256": "c81b0aca9c7edad99f55908cd5e5278dca416d4b0ccfad216a5f124df148ae61"
+        }
+      },
+      "extracts": {},
+      "review": "The reservation notice and its winter photo identify P2 at the gym. The winter guide identifies P1 separately by the Ryuzan slope.",
+      "additions": [
+        {
+          "name": "P2 Uwanodai No. 1 parking",
+          "sector": "Uwanodai",
+          "kind": "Parking",
+          "osm": "way/855381947",
+          "group": "base-as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-24-1",
+          "view": "4e6d2cae45427eed320c5227b738366d2891cd4eddc565be3bbcf3fccbdd8f7e",
+          "observation": "The lot is alongside the red-roofed gymnasium. The winter entrance sign reads P2. Check advance reservation requirements.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.395774,
+            38.1697932
+          ],
+          "outline": [
+            [
+              140.3956519,
+              38.1693371
+            ],
+            [
+              140.3955026,
+              38.1700765
+            ],
+            [
+              140.3958093,
+              38.1702493
+            ],
+            [
+              140.3958591,
+              38.1701889
+            ],
+            [
+              140.3959711,
+              38.1700529
+            ],
+            [
+              140.395893,
+              38.1700159
+            ],
+            [
+              140.3959153,
+              38.1699673
+            ],
+            [
+              140.3959573,
+              38.1699001
+            ],
+            [
+              140.3960506,
+              38.1699361
+            ],
+            [
+              140.3961162,
+              38.1698373
+            ],
+            [
+              140.3959862,
+              38.1698017
+            ],
+            [
+              140.3960409,
+              38.1695677
+            ],
+            [
+              140.3959949,
+              38.1695593
+            ],
+            [
+              140.3960123,
+              38.1695007
+            ],
+            [
+              140.3960583,
+              38.1695091
+            ],
+            [
+              140.3960896,
+              38.1694532
+            ],
+            [
+              140.3959735,
+              38.1694235
+            ],
+            [
+              140.3959131,
+              38.1694073
+            ],
+            [
+              140.3956519,
+              38.1693371
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "name": "P1 Ryuzan parking",
+          "sector": "Uwanodai",
+          "kind": "Parking",
+          "osm": "way/855893217",
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-24-3",
+          "view": "04c88bf21d93ec3f0b3f300efa2468cace07fcf53576e8b96ce680b99414f2c7",
+          "observation": "The open benches beside the slope extend beyond the small mapped section. Follow the Ryuzan parking signs for open levels.",
+          "imagery": "GSI Japan",
+          "point": [
+            140.3968873,
+            38.1734489
+          ],
+          "outline": [
+            [
+              140.3963462,
+              38.1733948
+            ],
+            [
+              140.3971611,
+              38.1736995
+            ],
+            [
+              140.3973176,
+              38.1734627
+            ],
+            [
+              140.3966685,
+              38.1731984
+            ],
+            [
+              140.3963462,
+              38.1733948
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [],
+      "nextCheck": "Check the upper and lower Ryuzan boundaries separately before outlining P1.",
+      "use": "lift"
+    }
+  ]
+}

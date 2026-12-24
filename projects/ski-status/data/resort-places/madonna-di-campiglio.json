@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "madonna-di-campiglio-0-p1": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf#page=1"
+    "madonna-di-campiglio-0-p1": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf#page=1",
+    "large-area-parking-1": "https://www.campigliodolomiti.it/en/status/infrastrutture/parking-areas-in-madonna-di-campiglio"
   },
   "sourceLabels": {
-    "madonna-di-campiglio-0-p1": "2026/27 map · p. 1"
+    "madonna-di-campiglio-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,120 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8561872,46.2465915&level=17"
       }
+    },
+    {
+      "name": "Grostè car park",
+      "kind": "Parking",
+      "osm": "way/88059930",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.8364403,
+        46.2375083
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8364403,46.2375083&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Several banks of vehicles fill the apron beside the gondola approach."
+      },
+      "outline": [
+        [
+          10.8361983,
+          46.2373497
+        ],
+        [
+          10.8360904,
+          46.2371494
+        ],
+        [
+          10.8359728,
+          46.2371774
+        ],
+        [
+          10.8358931,
+          46.2370169
+        ],
+        [
+          10.8357386,
+          46.2370554
+        ],
+        [
+          10.8356794,
+          46.2370702
+        ],
+        [
+          10.8357056,
+          46.2371701
+        ],
+        [
+          10.8360567,
+          46.2377647
+        ],
+        [
+          10.8362827,
+          46.2380037
+        ],
+        [
+          10.8363926,
+          46.2380464
+        ],
+        [
+          10.8365455,
+          46.2380974
+        ],
+        [
+          10.8366863,
+          46.2381308
+        ],
+        [
+          10.8368701,
+          46.2381512
+        ],
+        [
+          10.8371304,
+          46.2381658
+        ],
+        [
+          10.8371549,
+          46.2381688
+        ],
+        [
+          10.8371484,
+          46.2377972
+        ],
+        [
+          10.8367979,
+          46.2372124
+        ],
+        [
+          10.8366389,
+          46.2370486
+        ],
+        [
+          10.8364262,
+          46.2368479
+        ],
+        [
+          10.8361173,
+          46.2369254
+        ],
+        [
+          10.836288,
+          46.2372691
+        ],
+        [
+          10.8363118,
+          46.2373172
+        ],
+        [
+          10.8361983,
+          46.2373497
+        ]
+      ],
+      "sector": "Grostè"
     }
   ]
 }

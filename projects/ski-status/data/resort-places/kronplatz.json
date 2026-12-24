@@ -33,7 +33,16 @@
     "large-pair-23-3": "https://www.olang.com/en/info/aprs-ski-bar-pizzeria-restaurant-gassl_4315",
     "large-pair-23-4": "https://www.olang.com/en/info/public-parking-cable-car-gassl_184826",
     "large-pair-23-5": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
-    "large-pair-23-6": "https://www.olang.com/de/infos/skiverleih-rent-and-go_3045"
+    "large-pair-23-6": "https://www.olang.com/de/infos/skiverleih-rent-and-go_3045",
+    "large-parking-13-1": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi9b1a203190da7d76136d47d5a1a841a1.sentiero-avventura-piz-de-plaies.pieve-di-marebbe",
+    "large-parking-13-2": "https://www.kronplatz.com/it/il-plan-de-corones/service-info/connecting-skiers",
+    "large-parking-13-3": "https://assets-eu-01.kc-usercontent.com/35feaa56-a701-013e-eaec-7624d40e92a9/d02fb999-ed3f-4037-baa5-4a917443fff3/2025%20programma%20Centro%20visite%20Fanes-Senes-Braies.pdf",
+    "large-parking-13-4": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+    "large-parking-13-5": "https://www.caranva.app/de/parking-esqui/kronplatz",
+    "large-parking-14-1": "https://maestrisciazzurra.it/news/funivie-san-vigilio-di-marebbe-spa-s-vigilio-bz/",
+    "large-parking-14-2": "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi5bddad60cd18b7675c49ebf8266ac521.kronplatz-%3E-furkelpass.san-vigilio",
+    "large-parking-14-3": "https://www.dolomiti.it/it/itinerari/escursioni/dal-passo-furcia-al-plan-de-corones",
+    "large-parking-14-4": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz"
   },
   "sourceLabels": {
     "kronplatz-0-p1": "2026/27 map · p. 1",
@@ -64,7 +73,16 @@
     "large-pair-23-3": "Visitor guide",
     "large-pair-23-4": "Visitor guide",
     "large-pair-23-5": "Visitor guide",
-    "large-pair-23-6": "Visitor guide"
+    "large-pair-23-6": "Visitor guide",
+    "large-parking-13-1": "Visitor guide",
+    "large-parking-13-2": "Visitor guide",
+    "large-parking-13-3": "Visitor plan",
+    "large-parking-13-4": "Visitor guide",
+    "large-parking-13-5": "Visitor guide",
+    "large-parking-14-1": "Visitor guide",
+    "large-parking-14-2": "Visitor guide",
+    "large-parking-14-3": "Visitor guide",
+    "large-parking-14-4": "Visitor guide"
   },
   "places": [
     {
@@ -363,7 +381,13 @@
       },
       "food": [
         "Café Treff Ried"
-      ]
+      ],
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "The ski train connects directly to Ried. The station guide lists disability permits for the lower lot and a parking card for the upper lot. Check access during roadworks or park at Reischach.",
+        "target": "Reischach gondola parking",
+        "source": "https://www.suedtirolfueralle.it/it/stazione_perca"
+      }
     },
     {
       "name": "Miara gondola",
@@ -577,7 +601,13 @@
         "checkedOn": "2026-12-23",
         "observation": "The railway platform and footbridge are beside the lower terminal. The lift point, café and rental reference all fall inside the Via Stazione 2 roof."
       },
-      "sector": "Perca"
+      "sector": "Perca",
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "The ski train connects directly to Ried. The station guide lists disability permits for the lower lot and a parking card for the upper lot. Check access during roadworks or park at Reischach.",
+        "target": "Reischach gondola parking",
+        "source": "https://www.suedtirolfueralle.it/it/stazione_perca"
+      }
     },
     {
       "name": "Piculin ski bus to Alta Badia",
@@ -724,6 +754,184 @@
       "tenantSheets": {
         "Kurt Ladstätter ski depot": "large-pair-23-2"
       }
+    },
+    {
+      "name": "Piculin gondola customer parking",
+      "kind": "Parking",
+      "osm": "way/238217728",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        11.8929054,
+        46.6917057
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-13-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8929054,46.6917057&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Rows of cars fill the wedge alongside the lower terminal. Use the signed customer spaces and check winter restrictions."
+      },
+      "outline": [
+        [
+          11.8925219,
+          46.6920719
+        ],
+        [
+          11.892601,
+          46.6920798
+        ],
+        [
+          11.8926894,
+          46.6920687
+        ],
+        [
+          11.8927359,
+          46.6920495
+        ],
+        [
+          11.8929268,
+          46.6919183
+        ],
+        [
+          11.8930568,
+          46.6918278
+        ],
+        [
+          11.8931778,
+          46.6915885
+        ],
+        [
+          11.8931053,
+          46.6915133
+        ],
+        [
+          11.8929508,
+          46.6913771
+        ],
+        [
+          11.892915,
+          46.691346
+        ],
+        [
+          11.8928661,
+          46.6913316
+        ],
+        [
+          11.8925219,
+          46.6920719
+        ]
+      ],
+      "sector": "Piculin"
+    },
+    {
+      "name": "Passo Furcia parking",
+      "kind": "Parking",
+      "osm": "way/232415606",
+      "osmTimestamp": "2021-09-23T18:45:59Z",
+      "point": [
+        11.963007,
+        46.723586
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-14-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.963007,46.723586&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The two views agree on the Ruis gravel bank below the access bend. The marker is now in the wider part with visible cars. Check snow clearance by the trees.",
+        "result": "aligned",
+        "support": "https://www.suedtirol.info/de/de/information/mobilitaet/paesse-in-suedtirol/furkelpass"
+      },
+      "sector": "Passo Furcia",
+      "outline": [
+        [
+          11.9632866,
+          46.723938
+        ],
+        [
+          11.9629852,
+          46.7237362
+        ],
+        [
+          11.9627746,
+          46.7235813
+        ],
+        [
+          11.9626311,
+          46.7234732
+        ],
+        [
+          11.9625259,
+          46.7233827
+        ],
+        [
+          11.9623279,
+          46.723227
+        ],
+        [
+          11.962042,
+          46.7229895
+        ],
+        [
+          11.9623821,
+          46.7229701
+        ],
+        [
+          11.9624542,
+          46.7230524
+        ],
+        [
+          11.9625885,
+          46.7232309
+        ],
+        [
+          11.9626543,
+          46.7232994
+        ],
+        [
+          11.9627538,
+          46.7233732
+        ],
+        [
+          11.9628534,
+          46.7234337
+        ],
+        [
+          11.9630111,
+          46.7235128
+        ],
+        [
+          11.9632421,
+          46.7236132
+        ],
+        [
+          11.9633008,
+          46.7236796
+        ],
+        [
+          11.963273,
+          46.7237315
+        ],
+        [
+          11.963259,
+          46.7237683
+        ],
+        [
+          11.9632512,
+          46.7238039
+        ],
+        [
+          11.963248,
+          46.7238396
+        ],
+        [
+          11.9632866,
+          46.723938
+        ]
+      ]
     }
   ]
 }

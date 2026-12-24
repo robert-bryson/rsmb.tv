@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "cervino-ski-paradise-access18-p1": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=1",
-    "cervino-ski-paradise-access18-p2": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=2"
+    "cervino-ski-paradise-access18-p2": "https://www.lovevda.it/Media/LovevdaResp/Allegati-PDF/Cartina_Cervinia_Valtournenche.PDF#page=2",
+    "large-area-parking-1": "https://www.cervinia.it/en/parcheggio-cervino-ski-paradise"
   },
   "sourceLabels": {
     "cervino-ski-paradise-access18-p1": "Undated map · p. 1",
-    "cervino-ski-paradise-access18-p2": "Undated map · p. 2"
+    "cervino-ski-paradise-access18-p2": "Undated map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -511,6 +513,124 @@
         "outcome": "confirmed",
         "note": "Both layers meet the bakery frontage on the west side."
       }
+    },
+    {
+      "name": "Cervino Ski Paradise car park",
+      "kind": "Parking",
+      "osm": "way/1037107459",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.6345054,
+        45.9349785
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.6345054,45.9349785&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The vehicle rows occupy a tapered parking bay inside the Plan Maison base approach."
+      },
+      "outline": [
+        [
+          7.6344959,
+          45.9351237
+        ],
+        [
+          7.6346464,
+          45.935158
+        ],
+        [
+          7.6346786,
+          45.9351711
+        ],
+        [
+          7.6347443,
+          45.9352364
+        ],
+        [
+          7.6347899,
+          45.935255
+        ],
+        [
+          7.6348503,
+          45.9352625
+        ],
+        [
+          7.634916,
+          45.9352597
+        ],
+        [
+          7.6350743,
+          45.9352299
+        ],
+        [
+          7.6351547,
+          45.9351991
+        ],
+        [
+          7.6352097,
+          45.9351599
+        ],
+        [
+          7.6352164,
+          45.9351086
+        ],
+        [
+          7.6351883,
+          45.9350638
+        ],
+        [
+          7.6351579,
+          45.935039
+        ],
+        [
+          7.6348702,
+          45.93498
+        ],
+        [
+          7.6344254,
+          45.9348341
+        ],
+        [
+          7.6341307,
+          45.9347416
+        ],
+        [
+          7.6339424,
+          45.9346945
+        ],
+        [
+          7.6337912,
+          45.9346946
+        ],
+        [
+          7.6335226,
+          45.934729
+        ],
+        [
+          7.6335134,
+          45.9347539
+        ],
+        [
+          7.6336606,
+          45.93481
+        ],
+        [
+          7.634144,
+          45.9349781
+        ],
+        [
+          7.6343724,
+          45.9350631
+        ],
+        [
+          7.6344959,
+          45.9351237
+        ]
+      ],
+      "sector": "Breuil-Cervinia"
     }
   ]
 }

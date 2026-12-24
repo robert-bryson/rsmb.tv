@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.stuben-arlberg.at/skigebiet-ski-arlberg"
+    "lodges0": "https://www.stuben-arlberg.at/skigebiet-ski-arlberg",
+    "large-area-parking-1": "https://www.skiarlberg.at/en/st-anton/getting-here-parking"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,56 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46027/69235.jpeg"
       }
+    },
+    {
+      "name": "Stuben car park",
+      "kind": "Parking",
+      "osm": "way/100855772",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.1573459,
+        47.1387232
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1573459,47.1387232&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Vehicles line the outer bank on the village approach beside the highway."
+      },
+      "outline": [
+        [
+          10.1568357,
+          47.1387048
+        ],
+        [
+          10.1569393,
+          47.1385032
+        ],
+        [
+          10.1578145,
+          47.1387298
+        ],
+        [
+          10.1577201,
+          47.1389094
+        ],
+        [
+          10.1577027,
+          47.1389431
+        ],
+        [
+          10.1576475,
+          47.1389273
+        ],
+        [
+          10.1568357,
+          47.1387048
+        ]
+      ],
+      "sector": "Stuben village"
     }
   ]
 }

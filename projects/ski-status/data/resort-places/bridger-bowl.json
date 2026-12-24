@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "bridger-bowl-0-p1": "https://cdn.sanity.io/files/fkchcud5/production/c8582cb8317a3c79e9ec406158b7a325865cd9fc.pdf",
-    "bridger-bowl-1-p1": "https://cdn.sanity.io/files/fkchcud5/production/4ebf056ba215b922b2ff7b79feca6ca9a3d93260.pdf"
+    "bridger-bowl-1-p1": "https://cdn.sanity.io/files/fkchcud5/production/4ebf056ba215b922b2ff7b79feca6ca9a3d93260.pdf",
+    "large-area-parking-1": "https://bridgerbowl.com/pdfs/mountain/parkingLotMap.pdf"
   },
   "sourceLabels": {
     "bridger-bowl-0-p1": "2025/26 map · p. 1",
-    "bridger-bowl-1-p1": "Undated map · p. 1"
+    "bridger-bowl-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -97,6 +99,204 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8992028,45.8146768,-110.8934027,45.8187193/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-31"
       }
+    },
+    {
+      "name": "Bridger Bowl skier parking",
+      "kind": "Parking",
+      "osm": "way/408332550",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -110.8929252,
+        45.816587
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-110.8929252,45.816587&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The striped pattern of parking rows bends around the treed island at the road end."
+      },
+      "outline": [
+        [
+          -110.8914942,
+          45.8182679
+        ],
+        [
+          -110.891006,
+          45.8180997
+        ],
+        [
+          -110.890711,
+          45.8179539
+        ],
+        [
+          -110.890491,
+          45.8177221
+        ],
+        [
+          -110.890373,
+          45.8174342
+        ],
+        [
+          -110.8903086,
+          45.8169033
+        ],
+        [
+          -110.8903355,
+          45.8160658
+        ],
+        [
+          -110.8907163,
+          45.8159424
+        ],
+        [
+          -110.8914244,
+          45.8158677
+        ],
+        [
+          -110.8919931,
+          45.8160023
+        ],
+        [
+          -110.893251,
+          45.816406
+        ],
+        [
+          -110.8935483,
+          45.816272
+        ],
+        [
+          -110.8930096,
+          45.8160182
+        ],
+        [
+          -110.8927942,
+          45.8158687
+        ],
+        [
+          -110.8926364,
+          45.8157117
+        ],
+        [
+          -110.8925813,
+          45.8155908
+        ],
+        [
+          -110.8925694,
+          45.8154473
+        ],
+        [
+          -110.8928706,
+          45.8152462
+        ],
+        [
+          -110.8932581,
+          45.8151253
+        ],
+        [
+          -110.8939396,
+          45.8149061
+        ],
+        [
+          -110.8943703,
+          45.8149746
+        ],
+        [
+          -110.8944996,
+          45.815092
+        ],
+        [
+          -110.8945712,
+          45.8152345
+        ],
+        [
+          -110.8945387,
+          45.8155002
+        ],
+        [
+          -110.8944558,
+          45.8157608
+        ],
+        [
+          -110.8944807,
+          45.8158406
+        ],
+        [
+          -110.8947271,
+          45.8160299
+        ],
+        [
+          -110.8950454,
+          45.8162184
+        ],
+        [
+          -110.8953327,
+          45.8162676
+        ],
+        [
+          -110.8954349,
+          45.8164047
+        ],
+        [
+          -110.8954585,
+          45.8165519
+        ],
+        [
+          -110.8958629,
+          45.8167462
+        ],
+        [
+          -110.896006,
+          45.8168404
+        ],
+        [
+          -110.8960501,
+          45.8169766
+        ],
+        [
+          -110.8961505,
+          45.8171613
+        ],
+        [
+          -110.8961344,
+          45.8172959
+        ],
+        [
+          -110.8965046,
+          45.817666
+        ],
+        [
+          -110.8966333,
+          45.8178679
+        ],
+        [
+          -110.896188,
+          45.817823
+        ],
+        [
+          -110.8955229,
+          45.817752
+        ],
+        [
+          -110.8936292,
+          45.8175912
+        ],
+        [
+          -110.8930713,
+          45.8176024
+        ],
+        [
+          -110.8922774,
+          45.8178193
+        ],
+        [
+          -110.8914942,
+          45.8182679
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

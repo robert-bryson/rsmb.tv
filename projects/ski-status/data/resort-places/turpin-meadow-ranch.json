@@ -3,11 +3,13 @@
   "checkedOn": "2026-12-18",
   "sources": {
     "turpin-meadow-ranch-new130-p1": "https://turpinmeadowranch.com/wp-content/uploads/2026/12/Turpin-Meadow-Ranch-Nordic-Difficulty-Map-pdf-796x1030.jpg",
-    "operator-fd79489f2062": "https://turpinmeadowranch.com/dining/"
+    "operator-fd79489f2062": "https://turpinmeadowranch.com/dining/",
+    "large-area-parking-1": "https://jhnordic.com/trails/turpin-meadow-ranch-groomed-trails/"
   },
   "sourceLabels": {
     "turpin-meadow-ranch-new130-p1": "Undated map · p. 1",
-    "operator-fd79489f2062": "Visitor information"
+    "operator-fd79489f2062": "Visitor information",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -26,6 +28,49 @@
       "tenantSheets": {
         "Trails End Restaurant & Bar": "operator-fd79489f2062"
       }
+    },
+    {
+      "name": "Turpin Meadow Ranch Nordic parking",
+      "kind": "Parking",
+      "point": [
+        -110.2718917,
+        43.8540055
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.2751306,43.8520382,-110.2695248,43.8560806/900x900.jpg?collection=naip&item=wy_m_4311014_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-01",
+        "checkedOn": "2026-12-24",
+        "observation": "The named Nordic parking point is in the turning space. The marked section follows the parked vehicles on the south side of the ranch drive, away from the barns.",
+        "result": "aligned",
+        "support": "https://turpinmeadowranch.com/adventures/nordic-ski/"
+      },
+      "sector": "Ranch trailhead",
+      "aerialPoint": true,
+      "outline": [
+        [
+          -110.272091,
+          43.8540055
+        ],
+        [
+          -110.2716675,
+          43.8540684
+        ],
+        [
+          -110.2716425,
+          43.8540145
+        ],
+        [
+          -110.2720786,
+          43.8539516
+        ],
+        [
+          -110.272091,
+          43.8540055
+        ]
+      ]
     }
   ],
   "imagery": {

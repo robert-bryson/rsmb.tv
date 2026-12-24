@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "destination-owls-head-base1-p1": "https://owlshead.com/wp-content/uploads/2026/12/Carte-hiver2027_OH_v13-scaled.png"
+    "destination-owls-head-base1-p1": "https://owlshead.com/wp-content/uploads/2026/12/Carte-hiver2027_OH_v13-scaled.png",
+    "large-area-parking-1": "https://owlshead.com/wp-content/uploads/2026/11/Carte-hiver2027_OH.pdf"
   },
   "sourceLabels": {
-    "destination-owls-head-base1-p1": "2026/27 map · p. 1"
+    "destination-owls-head-base1-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,52 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.298025,45.074109&level=17"
       }
+    },
+    {
+      "name": "Ski base parking",
+      "kind": "Parking",
+      "osm": "way/437043710",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.300009,
+        45.0737264
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.300009,45.0737264&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel rectangle sits below the bend in the forested access road."
+      },
+      "outline": [
+        [
+          -72.2989306,
+          45.0741873
+        ],
+        [
+          -72.2993405,
+          45.0734399
+        ],
+        [
+          -72.299363,
+          45.0733988
+        ],
+        [
+          -72.3010036,
+          45.0732655
+        ],
+        [
+          -72.3006953,
+          45.0741063
+        ],
+        [
+          -72.2989306,
+          45.0741873
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

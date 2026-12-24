@@ -1,0 +1,658 @@
+{
+  "manifest": "manifests/20261224T185925Z.json",
+  "reviews": [
+    {
+      "area": "snowstar",
+      "source": "https://www.skisnowstar.com/trail-map.pdf",
+      "before": {
+        "name": "Main parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -90.7454936,
+          41.4246417
+        ],
+        "sheet": "snowstar-0-p1",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking.",
+          "source": "https://skisnowstar.com/getting-here-and-parking.html"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7488781,41.4232224,-90.7434869,41.4272648/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "73306151226e78247f741fa53c25c32254fc0075d52937e63064961dd3d1da9f",
+        "captured": "2025-09-16"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://skisnowstar.com/getting-here-and-parking.html",
+          "sha256": "29839066cef7af383f807377bea7905fd4f3a3ede1415fd1061340682967d6a2"
+        },
+        {
+          "url": "https://www.skisnowstar.com/trail-map.pdf",
+          "sha256": "3e367a53b41272325aa676cefb1529179896ef277900454bdd407fe724c0e3ce"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7481892,41.4226205,-90.742798,41.4266629/900x900.jpg?collection=naip&item=il_m_4109035_sw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a29d815c984c5ee688f0c8c6a600cd08dddb7b0ad0773df6b9dfc428eb56ccba",
+        "captured": "2025-09-16"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10101908.845,5075012.727,-10101575.434,5075346.137&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "7e931c8b19a29f3f3d19e1218c59b326bfd8b829a0491c9cc8d5eaa33d0f931b"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7481892,41.4226205,-90.742798,41.4266629/900x900.jpg?collection=naip&item=il_m_4109034_se_15_030_20230707_20230929&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "cacccf64b13c0e6cb3d98c1922300159db8a1a8c1086aaf95eda76e21c89b282",
+          "captured": "2023-07-07"
+        }
+      ],
+      "observation": "Snow-cleared strips line up with the central apron on the September flight. The marker shifts north from the edge of a snow ridge into a cleared strip. Follow staff directions for overflow.",
+      "pixel": [
+        450,
+        436
+      ],
+      "boundary": [
+        [
+          362,
+          426
+        ],
+        [
+          544,
+          426
+        ],
+        [
+          544,
+          448
+        ],
+        [
+          362,
+          448
+        ],
+        [
+          362,
+          426
+        ]
+      ]
+    },
+    {
+      "area": "skiwelt",
+      "source": "https://www.skiwelt.at/de/kontakt-bergbahnen-brixen.html",
+      "before": {
+        "name": "Hochbrixen gondola parking",
+        "kind": "Parking",
+        "osm": "way/298124629",
+        "osmTimestamp": "2026-12-19T21:20:56Z",
+        "point": [
+          12.2427606,
+          47.4498251
+        ],
+        "precision": "site",
+        "sheet": "large-parking-27-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.2427606,47.4498251&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "Surface rows run beside the lower station north of the main road. Use signs for the open sections and covered parking."
+        },
+        "parkingPoint": "area",
+        "sector": "Brixen im Thale"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=12.2410783,47.4486875,12.2444429,47.4509627&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "e74fe62a122dd387f3d6d34d7e1919adb2f5e71e63d87303052534e7350327a7"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.riesenwelt.at/kontakt/",
+          "sha256": "74209dd2ebe2c19a22729f32ca7c7d53564b37c952d94fbbdd26d6da0c98824a"
+        },
+        {
+          "url": "https://www.skiwelt.at/de/kontakt-bergbahnen-brixen.html",
+          "sha256": "57fea5d32422144558514e9249b5f156670b2b59939af31cfabc242f6adcceb5"
+        }
+      ],
+      "view": {
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45860/69993.jpeg",
+        "sha256": "2bc8dad96c535825aaada3b18382fda99f3a58ac8c13cb25ee055e2d6024fde5",
+        "code": "AT",
+        "zoom": 17
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1362673.029,6015623.716,1363042.723,6015993.41&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "b268890857c69bf2da0cbdbeb3eb2a152eba9f700cfc550e583043617e884070"
+        }
+      ],
+      "observation": "The marker moves farther inside the gravel bank west of the gondola, between the tree strip and grass island. This section excludes the building, station access and covered parking.",
+      "pixel": [
+        110,
+        77
+      ],
+      "boundary": [
+        [
+          93,
+          60
+        ],
+        [
+          105,
+          53
+        ],
+        [
+          115,
+          70
+        ],
+        [
+          126,
+          93
+        ],
+        [
+          112,
+          102
+        ],
+        [
+          103,
+          82
+        ],
+        [
+          93,
+          60
+        ]
+      ]
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "source": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+      "before": {
+        "name": "Plangenbrugg gondola parking",
+        "kind": "Parking",
+        "osm": "way/208620247",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          11.5446559,
+          46.4315953
+        ],
+        "precision": "site",
+        "sheet": "large-parking-30-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5446559,46.4315953&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "Vehicles line the curved access southwest of the lift. Use marked visitor rows away from the hotel."
+        },
+        "parkingPoint": "area",
+        "sector": "Nova Levante"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11.5429531,46.4304217,11.5463587,46.4327689&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "a05afe698dfaa4be746fec10a6447e5122c60a45e565d1ace0ae7df1b0a05e65"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://carezza.it/de/info_service/FAQ/anreise_parken",
+          "sha256": "f7f0472392a4eb4fe096a0c30517907c317326ec27d9d988b1c2bae149ffada9"
+        },
+        {
+          "url": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf",
+          "sha256": "07df1dd3a1092f8a132e6bc4c4537a12d95e07f9d32fa193319b7fd4bdd3b3a1"
+        },
+        {
+          "url": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+          "sha256": "4510cc8d441b1fe66fbb3a7faddf7c152b69048530dd95d414e72e3cbb74bd4e"
+        }
+      ],
+      "view": {
+        "provider": "South Tyrol 2023",
+        "url": "https://geoservices.buergernetz.bz.it/mapproxy/p_bz-Orthoimagery/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=Aerial-2023-RGB&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1284934.833,5849574.11,1285355.599,5849994.875",
+        "sha256": "541c8f02bebbfacffe7d2a199e2071afce11dcc0af1617b59f5c9f96f9a39d44"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1284963.852,5849603.128,1285326.581,5849965.857&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "cc8c6f3218b0ab36137d195500774fdd66fa924cdd1e4db8821a46c7f25d9156"
+        }
+      ],
+      "observation": "South Tyrol’s 2023 aerial shows opposing rows. The marker moves from the aisle to the outside bays near the tourism pin. The wooded slope at the south end is excluded.",
+      "reference": {
+        "point": [
+          11.5449,
+          46.4318
+        ],
+        "source": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+        "type": "comparison"
+      },
+      "pixel": [
+        295,
+        212
+      ],
+      "boundary": [
+        [
+          270,
+          253
+        ],
+        [
+          256,
+          245
+        ],
+        [
+          280,
+          208
+        ],
+        [
+          323,
+          172
+        ],
+        [
+          336,
+          184
+        ],
+        [
+          296,
+          217
+        ],
+        [
+          270,
+          253
+        ]
+      ]
+    },
+    {
+      "area": "val-di-fassa-carezza",
+      "source": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+      "before": {
+        "name": "Sass Pordoi cable car parking",
+        "kind": "Parking",
+        "osm": "way/167968216",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.8109039,
+          46.4877728
+        ],
+        "precision": "site",
+        "sheet": "large-parking-31-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8109039,46.4877728&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "Vehicle rows sit across the pass road from the lower terminal. Check winter signs for the open level."
+        },
+        "parkingPoint": "area",
+        "sector": "Passo Pordoi"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11.8089642,46.4864373,11.8128436,46.4891083&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "23cb675aad238af69b48deef582ff1b1da2f3ead27660b085f9df164132a22a8"
+      },
+      "method": "mapped",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.valdifassalift.it/it/inverno/gli-impianti-sciistici-di-risalita",
+          "sha256": "c12e7b8f0ab038b90c871d1358329835c44aa51f48330e3b85a7a85285d98971"
+        },
+        {
+          "url": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+          "sha256": "56c96be24b7b662431dd8c1afac96f73f0df51fd77a4db069c969bc41180b6bb"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1314602.256,5858681.139,1314965.36,5859044.243&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e93019be1c128e18a01a7b24750ca1f1170562e23136d039cd38dd3c01dfe530"
+      },
+      "otherViews": [
+        {
+          "provider": "Trentino 2015",
+          "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1314573.208,5858652.091,1314994.408,5859073.291",
+          "sha256": "581e91efa9212236afdf74b5bfe55b357d60b5c43200a6ff9113d65ef8e9d0f9"
+        },
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/23186/34918",
+          "sha256": "bf0dc49cc4d33004e28165857b058cf583934f3e727a3e9578bc9428192dd7e4",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "observation": "The provincial flight shows vehicles filling the paid lot across from the cable car. The outline follows the road and excludes the separate western bank. Follow winter signs for the open rows.",
+      "extract": {
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.8066636,46.4848533,11.8151442,46.4906923",
+        "sha256": "577d9ed420bdb17c40f458dfdcf00270ced6871c1ea8295d4797549208190c42"
+      },
+      "feature": "way/167968216"
+    },
+    {
+      "area": "alpe-cimbra",
+      "source": "https://maestridiscifolgaria.it/area-club/",
+      "before": {
+        "name": "Fondo Piccolo base parking",
+        "kind": "Parking",
+        "osm": "way/96586128",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1982004,
+          45.8817382
+        ],
+        "precision": "site",
+        "sheet": "large-parking-32-3",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1982004,45.8817382&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "The shared apron lies between the lodges and ski school below the road bend. Work on the site has changed the surface. Follow winter signs."
+        },
+        "parkingPoint": "area",
+        "sector": "Fondo Piccolo"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11.196676,45.880677,11.1997248,45.8827994&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "caf85517e3e0aef0c3fd14c2c05ef589eb2ba59b7ffbfcc518d3485e890387ec"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+          "sha256": "7100a26150a2f333404b017bed87db40aa61817cb2f483babbe74759f009ccc2"
+        },
+        {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        {
+          "url": "https://maestridiscifolgaria.it/area-club/",
+          "sha256": "b1d3aff3dc587cd97552cbc88697c2e286144a874b2592dba2b94478b49b83ed"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246398.405,5761238.334,1246757.527,5761597.456&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "c9cbfc40b648d3d93ab9897593a01d34b8c9c00944146f4c858faf5089bf722e"
+      },
+      "otherViews": [
+        {
+          "provider": "Trentino 2015",
+          "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246369.675,5761209.604,1246786.257,5761626.186",
+          "sha256": "637099cccfa52d5e718d3cfab86251ec47d688248ff17b90294c8c9315869992"
+        },
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/23346/34806",
+          "sha256": "5316ebf9c70c9b140f5f5e7169c0e7eec6ced2377ffee917ede5d5b1772e32bc",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "observation": "The earlier provincial flight shows a through lane between open halves of the apron. Another view shows ground works. The winter map and tourism guide confirm the site but do not separate camper spaces.",
+      "nextCheck": "Check a winter image taken after ground works for the car rows and the through lane."
+    },
+    {
+      "area": "alpe-cimbra",
+      "source": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+      "before": {
+        "name": "Fiorentini Coston parking",
+        "kind": "Parking",
+        "osm": "way/1180440658",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.2591742,
+          45.8997186
+        ],
+        "precision": "site",
+        "sheet": "large-parking-34-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2591742,45.8997186&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "The unpaved strip curves east from the chalet across the road from the ski pass office. Trees obscure its edge. Check snow clearance and posted limits."
+        },
+        "parkingPoint": "area",
+        "sector": "Fiorentini"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11.2580111,45.8989092,11.2603373,45.900528&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "4779edf58fdf0904c33b7ddad409893cd44e823c6d711b3bccfc8c80f3c7f3b0"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpecimbra.it/it/homepage/alpe-cimbra-un-carosello-d-entusiasmo/143-11741.html",
+          "sha256": "ceeffd63730f8b30605ff06c8ae90277ceba2de1454a661fcd28a5f46ef14bc2"
+        },
+        {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1253185.919,5764113.974,1253545.158,5764473.212&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "3a6d73e8354fc1361fd87f7783a4595b4007d135fe456b50442e05023298793a"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/46682/69635",
+          "sha256": "e2e7ba8e28368c33df856321dcfe74128fbdf24647aec87b6ed3df63cc300db5",
+          "code": "CL",
+          "zoom": 17
+        }
+      ],
+      "observation": "The winter plan marks parking at Fiorentini. The current clearing extends farther into the slope than the strip in the older imagery. The mapped footprint also includes a small structure.",
+      "nextCheck": "Get a recent winter view showing where cars stop relative to the hut, hillside and approach road."
+    },
+    {
+      "area": "san-martino-rolle-pass",
+      "source": "https://www.tognola.it/inverno/inverno-servizi-e-informazioni-utili/inverno-orari-skibus-e-parcheggi/",
+      "before": {
+        "name": "Tognola base parking",
+        "kind": "Parking",
+        "osm": "way/852292885",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.7993143,
+          46.2549399
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7993143,46.2549399&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The gondola map and aerial place this site between the bend and the terminal. The outdoor banks and covered parking have separate access.",
+          "result": "site",
+          "support": "https://sanmartinobikearena.com/dove-siamo/"
+        },
+        "parkingPoint": "area",
+        "sector": "Tognola"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1313269.493,5821073.898,1313717.826,5821522.231&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "ff2d734b755224b297cfaaf44da80e70b779c68bbf68dd9cceaaaba8eb1fbfa9"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.tognola.it/inverno/inverno-servizi-e-informazioni-utili/inverno-orari-skibus-e-parcheggi/",
+          "sha256": "03bc6610f49bd76c02278e29f4804d6104d32c5e0901bddf85e328dcb9a6b2ed"
+        }
+      ],
+      "view": {
+        "provider": "Trentino 2015",
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1313283.956,5821088.36,1313703.364,5821507.768",
+        "sha256": "00f9cda5b81253f77cf55e23d8eacbd8dfc4e0771d2ab7977cd8f7b4f2531ce6"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1313312.88,5821117.285,1313674.439,5821478.844&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "4b804cc82440d035a592dccb6533903d5078ddf6c344f29a310642da5374347d"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1313045.327,5820849.732,1313941.992,5821746.397&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d8015172f15633d4c07358099ebf0f9362edd0a8d315de86e851ef51705944d9"
+        }
+      ],
+      "observation": "The 2015 provincial flight shows parked vehicles in a short row below the station. The second view confirms open gravel. The marker shifts away from the bend. The covered garage is separate.",
+      "pixel": [
+        246,
+        278
+      ],
+      "boundary": [
+        [
+          234,
+          264
+        ],
+        [
+          259,
+          279
+        ],
+        [
+          251,
+          291
+        ],
+        [
+          226,
+          276
+        ],
+        [
+          234,
+          264
+        ]
+      ]
+    },
+    {
+      "area": "bruson",
+      "source": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/",
+      "before": {
+        "name": "Curala parking P3",
+        "kind": "Parking",
+        "osm": "node/10816246381",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          7.2151997,
+          46.0781582
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "swisstopo",
+          "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34081/23294.jpeg",
+          "checkedOn": "2026-12-24",
+          "observation": "The Curala P3 marker and the tourism office agree within 5 m. The current winter guide lists P1, P2 and P3 together. Check the overnight restrictions.",
+          "result": "site",
+          "support": "https://www.verbier.ch/app/uploads/ot-verbier/2026/10/HOW-TO-Verbier-hiver-2026-2027.pdf"
+        },
+        "parkingPoint": "area",
+        "sector": "Le Châble"
+      },
+      "original": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34081/23294.jpeg",
+        "sha256": "e7c20ad27be1c12a77a209aa08c9b8af62c2ad79b76141a8f44113d6a64d3f5d"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.valdebagnes.ch/mobilite/48695",
+          "sha256": "6568b8bbba1a44dd8953bbc0dfedc4d64f506f0b8066da2d0adc90acfe481bc9"
+        },
+        {
+          "url": "https://www.verbier.ch/app/uploads/ot-verbier/2026/10/HOW-TO-Verbier-hiver-2026-2027.pdf",
+          "sha256": "332e75bb33ab6ee382d87bd8a3c51e56e589ea1705eb6e04a6d213b053249e8d"
+        },
+        {
+          "url": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/",
+          "sha256": "d8af095ed692572b0345bae46d17a6219025624a5dd8e5d3d8b7068cbba58fb7"
+        }
+      ],
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/18/136325/93178.jpeg",
+        "sha256": "551c84ceb91abdb0efe3dae097b6b821caac3acf839307bff88e9b6229f7d016",
+        "code": "CH",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=803012.157,5792702.786,803372.556,5793063.184&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d7529533537140b23506ef45de39c6393b805d10aeeb57414eb016b0c15ea0c8"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=802637.343,5792327.971,803747.37,5793437.999&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "692ca53a15ef4c07814f217e2486e314e27d4f8647c23f30142ecc2ddaa83c64"
+        }
+      ],
+      "observation": "The municipality lists 45 places for P3. The tourism point and mapped P3 both fall by the aisle. The marker moves to the adjacent row. Only part of that row is shown.",
+      "reference": {
+        "point": [
+          7.215149,
+          46.07814
+        ],
+        "source": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/",
+        "type": "parking"
+      },
+      "pixel": [
+        235,
+        225
+      ],
+      "boundary": [
+        [
+          212,
+          234
+        ],
+        [
+          250,
+          209
+        ],
+        [
+          254,
+          219
+        ],
+        [
+          217,
+          243
+        ],
+        [
+          212,
+          234
+        ]
+      ]
+    }
+  ]
+}

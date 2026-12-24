@@ -9,14 +9,18 @@
     "lodges3": "https://killington.com/transportation-parking-and-shuttles",
     "lodges2": "https://killington.com/transportation-parking-and-shuttles",
     "lodges4": "https://killington.com/transportation-parking-and-shuttles",
-    "lodges1": "https://killington.com/transportation-parking-and-shuttles"
+    "lodges1": "https://killington.com/transportation-parking-and-shuttles",
+    "large-area-parking-1": "https://killington.com/transportation-parking-and-shuttles",
+    "large-area-parking-2": "https://killington.com/transportation-parking-and-shuttles"
   },
   "sourceLabels": {
     "killington-0-p1": "2026/27 map · p. 1",
     "lodges3": "2026/27 directory",
     "lodges2": "2026/27 directory",
     "lodges4": "2026/27 directory",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -154,6 +158,210 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8004584,43.6239529,-72.7948738,43.6279954/900x900.jpg?collection=naip&item=vt_m_4307218_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-15"
       }
+    },
+    {
+      "name": "Snowshed parking",
+      "kind": "Parking",
+      "osm": "way/255677026",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.7969569,
+        43.6267694
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.7969569,43.6267694&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A plowed bay and parked cars sit at the access bend by the pond."
+      },
+      "outline": [
+        [
+          -72.7974167,
+          43.6272424
+        ],
+        [
+          -72.7974269,
+          43.6271264
+        ],
+        [
+          -72.7974448,
+          43.6266402
+        ],
+        [
+          -72.7974679,
+          43.6264116
+        ],
+        [
+          -72.7974474,
+          43.6263536
+        ],
+        [
+          -72.7973885,
+          43.6263152
+        ],
+        [
+          -72.7973229,
+          43.6263007
+        ],
+        [
+          -72.7971949,
+          43.6262964
+        ],
+        [
+          -72.7970695,
+          43.6263135
+        ],
+        [
+          -72.7969493,
+          43.626351
+        ],
+        [
+          -72.7967795,
+          43.6264278
+        ],
+        [
+          -72.7966721,
+          43.6264909
+        ],
+        [
+          -72.7965723,
+          43.6265634
+        ],
+        [
+          -72.7965279,
+          43.6266061
+        ],
+        [
+          -72.7964656,
+          43.6267093
+        ],
+        [
+          -72.7964744,
+          43.6267737
+        ],
+        [
+          -72.7964818,
+          43.6268287
+        ],
+        [
+          -72.7965603,
+          43.6269302
+        ],
+        [
+          -72.796736,
+          43.6271093
+        ],
+        [
+          -72.7968512,
+          43.6271682
+        ],
+        [
+          -72.7969757,
+          43.6271954
+        ],
+        [
+          -72.7972205,
+          43.6272279
+        ],
+        [
+          -72.7974167,
+          43.6272424
+        ]
+      ],
+      "sector": "Snowshed"
+    },
+    {
+      "name": "Ramshead parking",
+      "kind": "Parking",
+      "osm": "way/255677029",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.7985997,
+        43.6273682
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.7985997,43.6273682&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The elongated plowed parking apron follows the road along the forest edge."
+      },
+      "outline": [
+        [
+          -72.7983635,
+          43.6284395
+        ],
+        [
+          -72.7985483,
+          43.62845
+        ],
+        [
+          -72.7988943,
+          43.6284549
+        ],
+        [
+          -72.7990501,
+          43.6280655
+        ],
+        [
+          -72.7991067,
+          43.6274353
+        ],
+        [
+          -72.7991704,
+          43.6271893
+        ],
+        [
+          -72.7992355,
+          43.6270158
+        ],
+        [
+          -72.7992939,
+          43.62686
+        ],
+        [
+          -72.7992695,
+          43.6267077
+        ],
+        [
+          -72.7991813,
+          43.6264484
+        ],
+        [
+          -72.7991411,
+          43.6262815
+        ],
+        [
+          -72.7988448,
+          43.6263593
+        ],
+        [
+          -72.798682,
+          43.6263952
+        ],
+        [
+          -72.7980874,
+          43.6268819
+        ],
+        [
+          -72.798052,
+          43.6283011
+        ],
+        [
+          -72.7981936,
+          43.6283934
+        ],
+        [
+          -72.7983635,
+          43.6284395
+        ]
+      ],
+      "sector": "Ramshead"
     }
   ]
 }

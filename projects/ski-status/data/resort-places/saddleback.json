@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.saddlebackmaine.com/getting-here/"
+    "lodges0": "https://www.saddlebackmaine.com/getting-here/",
+    "large-area-parking-1": "https://www.saddlebackmaine.com/wp-content/uploads/2024/12/Trail-map-web-compress.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,92 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.5300507,44.9440958,-70.5243393,44.9481382/900x900.jpg?collection=naip&item=me_m_4407004_ne_19_030_20231002_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-10-02"
       }
+    },
+    {
+      "name": "Base Lodge parking",
+      "kind": "Parking",
+      "osm": "way/255093848",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.5292866,
+        44.9450599
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.5292866,44.9450599&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The narrow gravel bank lies parallel to the tree breaks on the loop below the lodge."
+      },
+      "outline": [
+        [
+          -70.5311801,
+          44.9449176
+        ],
+        [
+          -70.529993,
+          44.9451133
+        ],
+        [
+          -70.5293344,
+          44.9451421
+        ],
+        [
+          -70.5287327,
+          44.9452341
+        ],
+        [
+          -70.5281702,
+          44.9453216
+        ],
+        [
+          -70.5279025,
+          44.9453633
+        ],
+        [
+          -70.5279684,
+          44.9452399
+        ],
+        [
+          -70.5281961,
+          44.9451248
+        ],
+        [
+          -70.5283831,
+          44.9449234
+        ],
+        [
+          -70.5284514,
+          44.9449364
+        ],
+        [
+          -70.528684,
+          44.9449809
+        ],
+        [
+          -70.5294727,
+          44.9449291
+        ],
+        [
+          -70.5310257,
+          44.9447622
+        ],
+        [
+          -70.5311801,
+          44.9447565
+        ],
+        [
+          -70.5312371,
+          44.9447968
+        ],
+        [
+          -70.5311801,
+          44.9449176
+        ]
+      ],
+      "sector": "Base Lodge"
     }
   ]
 }

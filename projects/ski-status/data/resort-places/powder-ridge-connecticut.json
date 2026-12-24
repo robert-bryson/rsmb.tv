@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "powder-ridge-connecticut-new104-p1": "https://powderridgepark.com/wp-content/uploads/sites/7/2026/02/pr-winter-map-20260220a.webp"
+    "powder-ridge-connecticut-new104-p1": "https://powderridgepark.com/wp-content/uploads/sites/7/2026/02/pr-winter-map-20260220a.webp",
+    "large-area-parking-1": "https://powderridgepark.com/trail-map/"
   },
   "sourceLabels": {
-    "powder-ridge-connecticut-new104-p1": "Undated map · p. 1"
+    "powder-ridge-connecticut-new104-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,84 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7391588,41.4996588,-72.7337612,41.5037012/900x900.jpg?collection=naip&item=ct_m_4107227_sw_18_060_20250802&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-02"
       }
+    },
+    {
+      "name": "Base parking",
+      "kind": "Parking",
+      "osm": "way/659457384",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.7340218,
+        41.5023349
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.7340218,41.5023349&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parallel day parking rows lie across the approach from the pond, beyond the small building-side bay."
+      },
+      "outline": [
+        [
+          -72.7349798,
+          41.5026574
+        ],
+        [
+          -72.734983,
+          41.5028048
+        ],
+        [
+          -72.7347539,
+          41.5029427
+        ],
+        [
+          -72.734104,
+          41.5030768
+        ],
+        [
+          -72.7338347,
+          41.5030837
+        ],
+        [
+          -72.733602,
+          41.5030401
+        ],
+        [
+          -72.7334487,
+          41.502934
+        ],
+        [
+          -72.7330942,
+          41.5029029
+        ],
+        [
+          -72.7331164,
+          41.5020797
+        ],
+        [
+          -72.733173,
+          41.5019215
+        ],
+        [
+          -72.7332699,
+          41.5017784
+        ],
+        [
+          -72.7334487,
+          41.5016222
+        ],
+        [
+          -72.7348281,
+          41.5015862
+        ],
+        [
+          -72.7349798,
+          41.5026574
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

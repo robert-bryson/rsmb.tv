@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hakuba-happo-one-0-p1": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/eng2025-2026/course_map.pdf"
+    "hakuba-happo-one-0-p1": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/eng2025-2026/course_map.pdf",
+    "large-area-parking-1": "https://www.happo-one.jp/access/parking/"
   },
   "sourceLabels": {
-    "hakuba-happo-one-0-p1": "2025/26 map · p. 1"
+    "hakuba-happo-one-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,80 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.701506/137.8457807/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Happo village parking",
+      "kind": "Parking",
+      "osm": "way/630138001",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8436702,
+        36.6999759
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.6999759/137.8436702/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped Happo parking bank has rows of vehicles beside the village road in the cluster on the winter parking plan."
+      },
+      "outline": [
+        [
+          137.844179,
+          36.6995636
+        ],
+        [
+          137.8437562,
+          36.6995832
+        ],
+        [
+          137.8429227,
+          36.6996745
+        ],
+        [
+          137.8429675,
+          36.699932
+        ],
+        [
+          137.8430792,
+          36.6999892
+        ],
+        [
+          137.8430522,
+          36.7001153
+        ],
+        [
+          137.8429059,
+          36.7000912
+        ],
+        [
+          137.8428827,
+          36.7002276
+        ],
+        [
+          137.8431016,
+          36.7003883
+        ],
+        [
+          137.8433903,
+          36.7003166
+        ],
+        [
+          137.8433984,
+          36.7001895
+        ],
+        [
+          137.8443091,
+          36.7000591
+        ],
+        [
+          137.844179,
+          36.6995636
+        ]
+      ],
+      "sector": "Happo village"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "sun-valley-dollar-mountain-0-p1": "https://www.sunvalley.com/getmedia/98c2ed08-7882-42ce-8f76-87a3a74a0aef/Gary_Milliken_SUN-VALLEY-all-01-3-09222025forWEB.pdf"
+    "sun-valley-dollar-mountain-0-p1": "https://www.sunvalley.com/getmedia/98c2ed08-7882-42ce-8f76-87a3a74a0aef/Gary_Milliken_SUN-VALLEY-all-01-3-09222025forWEB.pdf",
+    "large-area-parking-1": "https://www.sunvalley.com/getmedia/98c2ed08-7882-42ce-8f76-87a3a74a0aef/Gary_Milliken_SUN-VALLEY-all-01-3-09222025forWEB.pdf"
   },
   "sourceLabels": {
-    "sun-valley-dollar-mountain-0-p1": "2025/26 map · p. 1"
+    "sun-valley-dollar-mountain-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -32,6 +34,76 @@
         "outcome": "confirmed",
         "note": "The lodge listing and both outlines agree at the joined roofs."
       }
+    },
+    {
+      "name": "Dollar Mountain day parking",
+      "kind": "Parking",
+      "osm": "way/1210440055",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -114.3468092,
+        43.6913979
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.3468092,43.6913979&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Marked angled rows fan out between the highway and the lodge."
+      },
+      "outline": [
+        [
+          -114.346889,
+          43.6908733
+        ],
+        [
+          -114.3467254,
+          43.6907511
+        ],
+        [
+          -114.3462989,
+          43.6908307
+        ],
+        [
+          -114.3462989,
+          43.6908578
+        ],
+        [
+          -114.3462238,
+          43.6908733
+        ],
+        [
+          -114.346484,
+          43.6915754
+        ],
+        [
+          -114.3466127,
+          43.691686
+        ],
+        [
+          -114.3463954,
+          43.6919866
+        ],
+        [
+          -114.3465993,
+          43.6920447
+        ],
+        [
+          -114.3468005,
+          43.6917887
+        ],
+        [
+          -114.3472457,
+          43.6914746
+        ],
+        [
+          -114.346889,
+          43.6908733
+        ]
+      ],
+      "sector": "Dollar Lodge"
     }
   ]
 }

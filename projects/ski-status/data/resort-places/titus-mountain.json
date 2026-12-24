@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.titusmountain.com/contact"
+    "lodges0": "https://www.titusmountain.com/contact",
+    "large-area-parking-1": "https://www.titusmountain.com/trail-map"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,60 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2381687,44.7613448,-74.2324753,44.7653872/900x900.jpg?collection=naip&item=ny_m_4407415_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-28"
       }
+    },
+    {
+      "name": "Lower base lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -74.236386,
+        44.764112
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2392327,44.7620908,-74.2335393,44.7661332/900x900.jpg?collection=naip&item=ny_m_4407415_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-28",
+        "checkedOn": "2026-12-24",
+        "observation": "This is the lower gravel terrace at Johnson Road. The berm separates it from the higher parking rows.",
+        "result": "aligned"
+      },
+      "sector": "Lower base",
+      "outline": [
+        [
+          -74.2367782,
+          44.7642288
+        ],
+        [
+          -74.2364872,
+          44.7643545
+        ],
+        [
+          -74.2360697,
+          44.7643725
+        ],
+        [
+          -74.2357787,
+          44.7642288
+        ],
+        [
+          -74.2360191,
+          44.7640222
+        ],
+        [
+          -74.2364872,
+          44.7639413
+        ],
+        [
+          -74.2368415,
+          44.7639683
+        ],
+        [
+          -74.2367782,
+          44.7642288
+        ]
+      ]
     }
   ]
 }

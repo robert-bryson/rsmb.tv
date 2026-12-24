@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "big-powderhorn-0-p1": "https://bigpowderhorn.net/wp-content/uploads/2026/07/big-powderhorn-trail-map.pdf"
+    "big-powderhorn-0-p1": "https://bigpowderhorn.net/wp-content/uploads/2026/07/big-powderhorn-trail-map.pdf",
+    "large-area-parking-1": "https://bigpowderhorn.net/directions-parking/"
   },
   "sourceLabels": {
-    "big-powderhorn-0-p1": "Undated map · p. 1"
+    "big-powderhorn-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -64,6 +66,76 @@
         "support": "https://www.powdermillinn.com/contact"
       },
       "osmTimestamp": "2026-12-18T21:21:19Z"
+    },
+    {
+      "name": "Caribou Lodge parking",
+      "kind": "Parking",
+      "osm": "way/737322494",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -90.097184,
+        46.5088267
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-90.097184,46.5088267&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Vehicles are parked in front of the western lodge by the tree edge, distinct from the northern approach to Gun Barrel."
+      },
+      "outline": [
+        [
+          -90.0976026,
+          46.5089057
+        ],
+        [
+          -90.0975854,
+          46.5085188
+        ],
+        [
+          -90.0973158,
+          46.5084517
+        ],
+        [
+          -90.0966963,
+          46.5086215
+        ],
+        [
+          -90.0967996,
+          46.5089136
+        ],
+        [
+          -90.0966046,
+          46.508961
+        ],
+        [
+          -90.0963464,
+          46.5091821
+        ],
+        [
+          -90.0964382,
+          46.5092018
+        ],
+        [
+          -90.0969717,
+          46.5090597
+        ],
+        [
+          -90.0973503,
+          46.5090676
+        ],
+        [
+          -90.0974076,
+          46.5089333
+        ],
+        [
+          -90.0976026,
+          46.5089057
+        ]
+      ],
+      "sector": "Caribou Lodge"
     }
   ]
 }

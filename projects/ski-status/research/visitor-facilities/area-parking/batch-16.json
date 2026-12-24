@@ -1,0 +1,1524 @@
+{
+  "manifest": "manifests/20261224T084358Z.json",
+  "areas": [
+    {
+      "area": "yuzawa-nakazato-snow-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long cleared parking bank runs between the railway and the ski field on the way from the Ski Center to Mountain Terrace. The lot number is uncertain.",
+      "sources": {
+        "=0": {
+          "url": "https://www.yuzawa-nakazato.com/winter/access/",
+          "accessName": "First parking lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a4a693094c48aecb7690e230c39a3b496348809845c8d3147b3feb5c6d7bb4b1"
+        },
+        "=1": {
+          "url": "https://www.yuzawa-nakazato.com/winter/access/",
+          "accessName": "Second parking lot",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "a4a693094c48aecb7690e230c39a3b496348809845c8d3147b3feb5c6d7bb4b1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Nakazato ski base parking",
+          "sector": "Ski Center",
+          "source": "=0",
+          "observation": "The long cleared parking bank runs between the railway and the ski field on the way from the Ski Center to Mountain Terrace. The lot number is uncertain.",
+          "view": "b01f7362b24060f6118a7b44f4954ccf5c8832d6dd6c46d55bf9eafc5eac7409",
+          "osm": "way/504313942",
+          "point": [
+            138.8488899,
+            36.9116476
+          ],
+          "group": "as2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              138.8486058,
+              36.9127693
+            ],
+            [
+              138.8491847,
+              36.9127757
+            ],
+            [
+              138.8490775,
+              36.9124155
+            ],
+            [
+              138.8491124,
+              36.9117249
+            ],
+            [
+              138.8491878,
+              36.9106483
+            ],
+            [
+              138.849102,
+              36.9106134
+            ],
+            [
+              138.8488713,
+              36.9105196
+            ],
+            [
+              138.8487453,
+              36.9106097
+            ],
+            [
+              138.8486889,
+              36.9111115
+            ],
+            [
+              138.8486058,
+              36.9127693
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "kandatsu-snow-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The open bank adjoins the Ground Base building on the parking plan. No distinction between reserved and regular stalls is inferred.",
+      "sources": {
+        "=0": {
+          "url": "https://www.kandatsu.com/access/",
+          "accessName": "Kandatsu day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f89433330575536001af9b84da618e0c0b2e0cb32081c831cf5b9c882343f836"
+        },
+        "#1": {
+          "url": "https://www.kandatsu.com/ksr/wp-content/themes/connectitheme/assets/img/access/parking-map.png",
+          "label": "Resort map",
+          "sha256": "bf71f94977206a43444ad4228cfc632bac441f8307a828af389770e7caff8094"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Kandatsu day parking",
+          "sector": "Ground Base",
+          "source": "=0",
+          "observation": "The open bank adjoins the Ground Base building on the parking plan. No distinction between reserved and regular stalls is inferred.",
+          "view": "c1e0e5096956690f9bb2f8bb1792edf2e8323051d98283a56dc9935f96141d7c",
+          "osm": "way/676535569",
+          "point": [
+            138.8131787,
+            36.9122992
+          ],
+          "group": "as2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              138.8125553,
+              36.9122673
+            ],
+            [
+              138.8124323,
+              36.9117785
+            ],
+            [
+              138.8129176,
+              36.9116776
+            ],
+            [
+              138.8128561,
+              36.9114449
+            ],
+            [
+              138.8134835,
+              36.9113163
+            ],
+            [
+              138.8135637,
+              36.9114965
+            ],
+            [
+              138.8134908,
+              36.9116554
+            ],
+            [
+              138.8134967,
+              36.9117845
+            ],
+            [
+              138.8135708,
+              36.9120436
+            ],
+            [
+              138.8136367,
+              36.9122664
+            ],
+            [
+              138.8139638,
+              36.912983
+            ],
+            [
+              138.8135945,
+              36.9132799
+            ],
+            [
+              138.8133514,
+              36.913282
+            ],
+            [
+              138.8131796,
+              36.9126734
+            ],
+            [
+              138.8129823,
+              36.9123579
+            ],
+            [
+              138.8125553,
+              36.9122673
+            ]
+          ],
+          "mappedName": "神立高原;神の湯",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hunter-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The large customer parking area has multiple rows and divided approaches on the lodge side of the highway.",
+      "sources": {
+        "=0": {
+          "url": "https://www.huntermtn.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Hunter Main Parking Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bc90ff435b8b7c037554a2e5521a8b3bfdae146b8bc9f10de1177322c00a6212"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hunter Main Parking Lot",
+          "sector": "Hunter Main",
+          "source": "=0",
+          "observation": "The large customer parking area has multiple rows and divided approaches on the lodge side of the highway.",
+          "view": "e4e7bd4f07f127115c1c91bfd49884a5a98a69b51190d941a6e463972d0dda92",
+          "osm": "way/884019481",
+          "point": [
+            -74.2120423,
+            42.2060748
+          ],
+          "group": "na24",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.2140319,
+              42.2053488
+            ],
+            [
+              -74.214617,
+              42.2055655
+            ],
+            [
+              -74.2146801,
+              42.2055951
+            ],
+            [
+              -74.2147096,
+              42.2056216
+            ],
+            [
+              -74.2147011,
+              42.2056575
+            ],
+            [
+              -74.2146506,
+              42.2056965
+            ],
+            [
+              -74.2145538,
+              42.2057152
+            ],
+            [
+              -74.2144928,
+              42.2057074
+            ],
+            [
+              -74.214215,
+              42.2055951
+            ],
+            [
+              -74.2140508,
+              42.2055265
+            ],
+            [
+              -74.2139645,
+              42.2055016
+            ],
+            [
+              -74.2139119,
+              42.2054969
+            ],
+            [
+              -74.213874,
+              42.2055047
+            ],
+            [
+              -74.2138361,
+              42.2055281
+            ],
+            [
+              -74.2138235,
+              42.205553
+            ],
+            [
+              -74.2143091,
+              42.2057469
+            ],
+            [
+              -74.2143377,
+              42.2057707
+            ],
+            [
+              -74.2143394,
+              42.2057945
+            ],
+            [
+              -74.2143181,
+              42.2058235
+            ],
+            [
+              -74.2142824,
+              42.2058446
+            ],
+            [
+              -74.2142379,
+              42.2058618
+            ],
+            [
+              -74.2141951,
+              42.2058644
+            ],
+            [
+              -74.2141417,
+              42.2058618
+            ],
+            [
+              -74.2140793,
+              42.2058393
+            ],
+            [
+              -74.2137765,
+              42.2057153
+            ],
+            [
+              -74.2137195,
+              42.2057021
+            ],
+            [
+              -74.2136981,
+              42.2057166
+            ],
+            [
+              -74.2136999,
+              42.2057443
+            ],
+            [
+              -74.2137123,
+              42.2057852
+            ],
+            [
+              -74.2137515,
+              42.2058063
+            ],
+            [
+              -74.2140651,
+              42.2059159
+            ],
+            [
+              -74.214115,
+              42.2059383
+            ],
+            [
+              -74.2141363,
+              42.2059594
+            ],
+            [
+              -74.2141399,
+              42.205995
+            ],
+            [
+              -74.2141377,
+              42.2062061
+            ],
+            [
+              -74.2141346,
+              42.2064965
+            ],
+            [
+              -74.214154,
+              42.206541
+            ],
+            [
+              -74.2141804,
+              42.2065871
+            ],
+            [
+              -74.2142437,
+              42.2066278
+            ],
+            [
+              -74.2145254,
+              42.2067676
+            ],
+            [
+              -74.2146678,
+              42.2068309
+            ],
+            [
+              -74.2147279,
+              42.2068481
+            ],
+            [
+              -74.2148176,
+              42.2068606
+            ],
+            [
+              -74.2149294,
+              42.2068614
+            ],
+            [
+              -74.2150434,
+              42.2068466
+            ],
+            [
+              -74.2151277,
+              42.2068294
+            ],
+            [
+              -74.2151848,
+              42.2067975
+            ],
+            [
+              -74.215235,
+              42.2067644
+            ],
+            [
+              -74.2153173,
+              42.2067909
+            ],
+            [
+              -74.2149019,
+              42.2073865
+            ],
+            [
+              -74.2148553,
+              42.207421
+            ],
+            [
+              -74.2148123,
+              42.2074382
+            ],
+            [
+              -74.2147532,
+              42.2074462
+            ],
+            [
+              -74.2147085,
+              42.2074396
+            ],
+            [
+              -74.2146511,
+              42.207421
+            ],
+            [
+              -74.2138214,
+              42.2071266
+            ],
+            [
+              -74.2137389,
+              42.2071134
+            ],
+            [
+              -74.2136632,
+              42.2071101
+            ],
+            [
+              -74.2135785,
+              42.2070986
+            ],
+            [
+              -74.2134204,
+              42.2070474
+            ],
+            [
+              -74.2130661,
+              42.2069236
+            ],
+            [
+              -74.2128679,
+              42.2068626
+            ],
+            [
+              -74.2127208,
+              42.2068048
+            ],
+            [
+              -74.2126362,
+              42.2067553
+            ],
+            [
+              -74.2125716,
+              42.2067306
+            ],
+            [
+              -74.2125136,
+              42.2067207
+            ],
+            [
+              -74.2124802,
+              42.2067091
+            ],
+            [
+              -74.2123087,
+              42.2066167
+            ],
+            [
+              -74.2120074,
+              42.206496
+            ],
+            [
+              -74.2119399,
+              42.206468
+            ],
+            [
+              -74.2118894,
+              42.2064518
+            ],
+            [
+              -74.2118422,
+              42.2064427
+            ],
+            [
+              -74.2117781,
+              42.2064518
+            ],
+            [
+              -74.2117432,
+              42.2064657
+            ],
+            [
+              -74.2117037,
+              42.2065027
+            ],
+            [
+              -74.2116999,
+              42.2064832
+            ],
+            [
+              -74.211681,
+              42.2064664
+            ],
+            [
+              -74.2116433,
+              42.2064581
+            ],
+            [
+              -74.2116056,
+              42.2064643
+            ],
+            [
+              -74.2115643,
+              42.2064916
+            ],
+            [
+              -74.2112827,
+              42.2068354
+            ],
+            [
+              -74.2112668,
+              42.2068471
+            ],
+            [
+              -74.211243,
+              42.2068515
+            ],
+            [
+              -74.2112152,
+              42.2068457
+            ],
+            [
+              -74.2106522,
+              42.2066199
+            ],
+            [
+              -74.2105449,
+              42.2065768
+            ],
+            [
+              -74.2099995,
+              42.2063873
+            ],
+            [
+              -74.2098924,
+              42.2063682
+            ],
+            [
+              -74.2098091,
+              42.2063726
+            ],
+            [
+              -74.2097198,
+              42.2063579
+            ],
+            [
+              -74.2095869,
+              42.2063182
+            ],
+            [
+              -74.2094739,
+              42.2062801
+            ],
+            [
+              -74.2093906,
+              42.2062463
+            ],
+            [
+              -74.2093351,
+              42.206211
+            ],
+            [
+              -74.2093073,
+              42.2061728
+            ],
+            [
+              -74.2092954,
+              42.2061361
+            ],
+            [
+              -74.2093033,
+              42.206092
+            ],
+            [
+              -74.209343,
+              42.2060406
+            ],
+            [
+              -74.2093866,
+              42.2059995
+            ],
+            [
+              -74.2094402,
+              42.2059906
+            ],
+            [
+              -74.2095116,
+              42.2059995
+            ],
+            [
+              -74.2096841,
+              42.2060803
+            ],
+            [
+              -74.2097714,
+              42.2061199
+            ],
+            [
+              -74.2098527,
+              42.2061464
+            ],
+            [
+              -74.2099102,
+              42.2061566
+            ],
+            [
+              -74.2099499,
+              42.2061522
+            ],
+            [
+              -74.2099618,
+              42.2061331
+            ],
+            [
+              -74.2099618,
+              42.2061038
+            ],
+            [
+              -74.209932,
+              42.2060509
+            ],
+            [
+              -74.2098586,
+              42.2060068
+            ],
+            [
+              -74.2097773,
+              42.2059627
+            ],
+            [
+              -74.2096801,
+              42.2059084
+            ],
+            [
+              -74.2096445,
+              42.2058746
+            ],
+            [
+              -74.2096167,
+              42.2058334
+            ],
+            [
+              -74.2096107,
+              42.205785
+            ],
+            [
+              -74.2096167,
+              42.20576
+            ],
+            [
+              -74.2096326,
+              42.2057159
+            ],
+            [
+              -74.2096801,
+              42.2056557
+            ],
+            [
+              -74.2097515,
+              42.2055852
+            ],
+            [
+              -74.2098467,
+              42.2055293
+            ],
+            [
+              -74.2099935,
+              42.2054735
+            ],
+            [
+              -74.2100947,
+              42.2054309
+            ],
+            [
+              -74.210174,
+              42.2054221
+            ],
+            [
+              -74.2102355,
+              42.205428
+            ],
+            [
+              -74.2102811,
+              42.2054353
+            ],
+            [
+              -74.2103327,
+              42.2054324
+            ],
+            [
+              -74.2103783,
+              42.2054133
+            ],
+            [
+              -74.210412,
+              42.2053868
+            ],
+            [
+              -74.2104259,
+              42.2053575
+            ],
+            [
+              -74.210414,
+              42.2053369
+            ],
+            [
+              -74.2104079,
+              42.2053218
+            ],
+            [
+              -74.2104169,
+              42.2053104
+            ],
+            [
+              -74.2104388,
+              42.2053037
+            ],
+            [
+              -74.2105583,
+              42.2052818
+            ],
+            [
+              -74.2106303,
+              42.2052685
+            ],
+            [
+              -74.210692,
+              42.2052475
+            ],
+            [
+              -74.2107884,
+              42.2052066
+            ],
+            [
+              -74.2108539,
+              42.2051818
+            ],
+            [
+              -74.2108789,
+              42.2051782
+            ],
+            [
+              -74.2109002,
+              42.2051752
+            ],
+            [
+              -74.2109374,
+              42.2051752
+            ],
+            [
+              -74.2109606,
+              42.2051752
+            ],
+            [
+              -74.2110031,
+              42.2051837
+            ],
+            [
+              -74.2114259,
+              42.2053694
+            ],
+            [
+              -74.2114372,
+              42.2053738
+            ],
+            [
+              -74.2115085,
+              42.2054015
+            ],
+            [
+              -74.2122906,
+              42.2057057
+            ],
+            [
+              -74.2123348,
+              42.2057057
+            ],
+            [
+              -74.2123527,
+              42.2057007
+            ],
+            [
+              -74.2123701,
+              42.2056959
+            ],
+            [
+              -74.2124532,
+              42.2055792
+            ],
+            [
+              -74.2116096,
+              42.2052717
+            ],
+            [
+              -74.2115665,
+              42.2051172
+            ],
+            [
+              -74.2117888,
+              42.2048054
+            ],
+            [
+              -74.2118852,
+              42.2047174
+            ],
+            [
+              -74.2121431,
+              42.2048178
+            ],
+            [
+              -74.2122692,
+              42.2048521
+            ],
+            [
+              -74.2123768,
+              42.2048741
+            ],
+            [
+              -74.2124759,
+              42.2048596
+            ],
+            [
+              -74.2125476,
+              42.2048248
+            ],
+            [
+              -74.2125656,
+              42.2047949
+            ],
+            [
+              -74.2125783,
+              42.20476
+            ],
+            [
+              -74.2126652,
+              42.2047034
+            ],
+            [
+              -74.2127321,
+              42.2047106
+            ],
+            [
+              -74.2127016,
+              42.2047754
+            ],
+            [
+              -74.21274,
+              42.2047902
+            ],
+            [
+              -74.2128923,
+              42.2048358
+            ],
+            [
+              -74.2129486,
+              42.2048658
+            ],
+            [
+              -74.2130013,
+              42.2048977
+            ],
+            [
+              -74.2130623,
+              42.2049162
+            ],
+            [
+              -74.213216,
+              42.2049651
+            ],
+            [
+              -74.2133988,
+              42.2050315
+            ],
+            [
+              -74.2138055,
+              42.2051779
+            ],
+            [
+              -74.2138727,
+              42.2052222
+            ],
+            [
+              -74.213897,
+              42.2052429
+            ],
+            [
+              -74.2138988,
+              42.2052622
+            ],
+            [
+              -74.2139119,
+              42.2052857
+            ],
+            [
+              -74.2139305,
+              42.2053051
+            ],
+            [
+              -74.2139734,
+              42.2053286
+            ],
+            [
+              -74.213996,
+              42.2053364
+            ],
+            [
+              -74.2140319,
+              42.2053488
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "attitash-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The tapered roadside lot runs along the foot of the wooded slope opposite the base.",
+      "sources": {
+        "=0": {
+          "url": "https://www.attitash.com/explore-the-resort/about-the-resort/attitash-basecamp",
+          "accessName": "Attitash day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "21e58361833725a1b9b878a70fad8864833bbb46711f694a200c2cf2680aabb0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Attitash Main Parking",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The tapered roadside lot runs along the foot of the wooded slope opposite the base.",
+          "view": "1db99428bf3574cd7706ac2a334c6177998f8acbff0e835072b2e8128685440a",
+          "osm": "way/255550878",
+          "point": [
+            -71.2330877,
+            44.0831634
+          ],
+          "group": "na25",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.2366411,
+              44.0827474
+            ],
+            [
+              -71.2365857,
+              44.0825791
+            ],
+            [
+              -71.2315759,
+              44.0831192
+            ],
+            [
+              -71.2317916,
+              44.0837477
+            ],
+            [
+              -71.2348171,
+              44.0831147
+            ],
+            [
+              -71.2366411,
+              44.0827474
+            ]
+          ],
+          "mappedName": "Attitash Main Parking Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-iwatake",
+      "checkedOn": "2026-12-24",
+      "review": "Dense vehicle rows fill the parking apron across the road from the gondola and White Plaza.",
+      "sources": {
+        "=0": {
+          "url": "https://iwatake-mountain-resort.com/access",
+          "accessName": "Central lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4115bd6de467d278e6165d433b186e40b0b2a0f25a434ab4aa62cd529112edfe"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Central lot",
+          "sector": "Gondola base",
+          "source": "=0",
+          "observation": "Dense vehicle rows fill the parking apron across the road from the gondola and White Plaza.",
+          "view": "e69bf1b3663db9dc9251c43b67f905f05e044b01750f6429a6de2f6ba9d43862",
+          "point": [
+            137.859515,
+            36.716163
+          ],
+          "pixel": [
+            392,
+            226
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "folgarida-marilleva",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of vehicles occupy the wedge between the terminal approach and railway.",
+      "sources": {
+        "=0": {
+          "url": "https://www.visitvaldisole.it/it/activity/traillapredan__710-9866",
+          "accessName": "Daolasa gondola parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "589d0bf2b35bc0aec6bb7009ee3ba692a61e55c35410473b6a5e743ae7af1c64"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Daolasa gondola parking",
+          "sector": "Daolasa",
+          "source": "=0",
+          "observation": "Rows of vehicles occupy the wedge between the terminal approach and railway.",
+          "view": "852ef749b9639dc7d4edc233e974b6a26e926361bdba39b0eeed2fa9b12b5a8c",
+          "osm": "way/323265593",
+          "point": [
+            10.8376528,
+            46.3196337
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.8386761,
+              46.3201842
+            ],
+            [
+              10.8387484,
+              46.3200465
+            ],
+            [
+              10.838044,
+              46.3195514
+            ],
+            [
+              10.8378162,
+              46.3193827
+            ],
+            [
+              10.8375525,
+              46.3192136
+            ],
+            [
+              10.8373419,
+              46.3191386
+            ],
+            [
+              10.8370822,
+              46.3190831
+            ],
+            [
+              10.8368498,
+              46.3195552
+            ],
+            [
+              10.8371289,
+              46.3196231
+            ],
+            [
+              10.837555,
+              46.3199128
+            ],
+            [
+              10.8376044,
+              46.3198935
+            ],
+            [
+              10.8378369,
+              46.3199891
+            ],
+            [
+              10.8386761,
+              46.3201842
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "blue-knob-all-season-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The open ground follows the curve below the summit lodge on Overland Pass. Grass obscures the limits of winter parking, so only the site is shown.",
+      "sources": {
+        "=0": {
+          "url": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg",
+          "accessName": "Summit ski-area lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b0aa89635e408adf6988ba2cc2be7cd78bdf01fa4e649b02c35197dd14973651"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Summit ski-area lot",
+          "sector": "Summit Lodge",
+          "source": "=0",
+          "observation": "The open ground follows the curve below the summit lodge on Overland Pass. Grass obscures the limits of winter parking, so only the site is shown.",
+          "view": "df388ec6a47775220a75980c252e4e46b9aff88143583ff62dd58919ae97d74d",
+          "osm": "way/391660702",
+          "point": [
+            -78.5624443,
+            40.28779
+          ],
+          "group": "na25",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -78.5640303,
+              40.2887578
+            ],
+            [
+              -78.564607,
+              40.2886269
+            ],
+            [
+              -78.5645507,
+              40.2883957
+            ],
+            [
+              -78.5643468,
+              40.2882709
+            ],
+            [
+              -78.5642436,
+              40.2881951
+            ],
+            [
+              -78.5639518,
+              40.2879806
+            ],
+            [
+              -78.5639042,
+              40.2879517
+            ],
+            [
+              -78.5634161,
+              40.2876243
+            ],
+            [
+              -78.5628072,
+              40.2873522
+            ],
+            [
+              -78.5614071,
+              40.2868223
+            ],
+            [
+              -78.561096,
+              40.2870821
+            ],
+            [
+              -78.5611711,
+              40.2877246
+            ],
+            [
+              -78.5614125,
+              40.2880151
+            ],
+            [
+              -78.5618228,
+              40.2882156
+            ],
+            [
+              -78.562303,
+              40.2882566
+            ],
+            [
+              -78.5628528,
+              40.2880724
+            ],
+            [
+              -78.5633227,
+              40.2883459
+            ],
+            [
+              -78.5640303,
+              40.2887578
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "bolton-valley-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Parallel parking aisles separated by trees occupy the main lodge approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.boltonvalley.com/plan-your-trip/getting-here/",
+          "accessName": "Main base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "10d28c547aa0b729f78db1f3c28e1efcaca05a321a4f71c3ea208fa0b0174711"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "Parallel parking aisles separated by trees occupy the main lodge approach.",
+          "view": "9b9308d09f9bcefe523c5c082cc776e9fc2ce68d2ccaeecbf35c1c0a08f34e6f",
+          "osm": "way/36079469",
+          "point": [
+            -72.8513825,
+            44.4213278
+          ],
+          "group": "na25",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.8517868,
+              44.4209043
+            ],
+            [
+              -72.8510896,
+              44.4206908
+            ],
+            [
+              -72.8504196,
+              44.4212779
+            ],
+            [
+              -72.8502848,
+              44.4214744
+            ],
+            [
+              -72.8509113,
+              44.4218239
+            ],
+            [
+              -72.8516838,
+              44.4219649
+            ],
+            [
+              -72.8524563,
+              44.4213825
+            ],
+            [
+              -72.8517868,
+              44.4209043
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "devil-s-head-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The dark cleared parking strip lies between the wooded edge and lodge buildings on the snowy view.",
+      "sources": {
+        "=": {
+          "url": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/trail-map/",
+          "accessName": "Ski base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7f94f468f79839c9dcc524ac57867eb23afa676b7caea8dd54f6f69c8c3d192f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ski base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The dark cleared parking strip lies between the wooded edge and lodge buildings on the snowy view.",
+          "view": "4c390ce5aed63c8e2c5bc950587da2aa9ef4736a649861f52be18db579f9c271",
+          "osm": "way/208286087",
+          "point": [
+            -89.6293991,
+            43.4173224
+          ],
+          "group": "na25",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -89.6296403,
+              43.4184425
+            ],
+            [
+              -89.6286639,
+              43.4185086
+            ],
+            [
+              -89.6289543,
+              43.4178062
+            ],
+            [
+              -89.6291414,
+              43.416788
+            ],
+            [
+              -89.6292199,
+              43.4164241
+            ],
+            [
+              -89.6295976,
+              43.4161362
+            ],
+            [
+              -89.6298476,
+              43.4161536
+            ],
+            [
+              -89.6298427,
+              43.4164264
+            ],
+            [
+              -89.6298349,
+              43.4165428
+            ],
+            [
+              -89.6296403,
+              43.4184425
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sandia-peak-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "The named parking area follows the bend around the lodge at the road end.",
+      "sources": {
+        "=": {
+          "url": "https://sandia.ski/visit/",
+          "accessName": "Main ski-area parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d568f3954977cb582332faf5bc363b46046ea2239204b13a97aea4b3edddef2d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Sandia Peak Ski Area parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The named parking area follows the bend around the lodge at the road end.",
+          "view": "f78325f12c67421b425d8b833b2062f083745c07a762c4f01fbecdb986ceb23a",
+          "osm": "way/151810724",
+          "point": [
+            -106.4135588,
+            35.2074808
+          ],
+          "group": "na26",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.4131424,
+              35.2071314
+            ],
+            [
+              -106.4131505,
+              35.2069977
+            ],
+            [
+              -106.4126918,
+              35.2066448
+            ],
+            [
+              -106.4124155,
+              35.2066602
+            ],
+            [
+              -106.4123486,
+              35.2068116
+            ],
+            [
+              -106.4134349,
+              35.2075974
+            ],
+            [
+              -106.4139955,
+              35.2081463
+            ],
+            [
+              -106.4141316,
+              35.2082192
+            ],
+            [
+              -106.414268,
+              35.2082739
+            ],
+            [
+              -106.4143267,
+              35.208287
+            ],
+            [
+              -106.414461,
+              35.2083167
+            ],
+            [
+              -106.4144926,
+              35.2082478
+            ],
+            [
+              -106.4144594,
+              35.2081789
+            ],
+            [
+              -106.4145349,
+              35.2080506
+            ],
+            [
+              -106.4146377,
+              35.2080321
+            ],
+            [
+              -106.4147624,
+              35.2080565
+            ],
+            [
+              -106.4148631,
+              35.2080451
+            ],
+            [
+              -106.4149246,
+              35.2080051
+            ],
+            [
+              -106.4149079,
+              35.2079846
+            ],
+            [
+              -106.4147583,
+              35.2080046
+            ],
+            [
+              -106.4146918,
+              35.2079989
+            ],
+            [
+              -106.4146488,
+              35.2079806
+            ],
+            [
+              -106.4146606,
+              35.2079291
+            ],
+            [
+              -106.4144621,
+              35.207688
+            ],
+            [
+              -106.4135206,
+              35.2073724
+            ],
+            [
+              -106.4131424,
+              35.2071314
+            ]
+          ],
+          "mappedName": "Sandia Peak Ski Area Parking",
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

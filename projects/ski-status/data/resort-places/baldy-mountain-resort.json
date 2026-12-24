@@ -2,10 +2,12 @@
   "season": "2026/27",
   "checkedOn": "2026-12-18",
   "sources": {
-    "baldy-mountain-resort-1-p1": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp"
+    "baldy-mountain-resort-1-p1": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+    "large-area-parking-1": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp"
   },
   "sourceLabels": {
-    "baldy-mountain-resort-1-p1": "Undated map · p. 1"
+    "baldy-mountain-resort-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -20,6 +22,53 @@
       "sheet": "baldy-mountain-resort-1-p1",
       "food": [
         "Day Lodge food service"
+      ]
+    },
+    {
+      "name": "Day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -119.234764,
+        49.151345
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-119.2360001,49.1505365,-119.2335279,49.1521535",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The day lot sits east of Mount Baldy Road. This section stays inside the wider part of the bend, clear of the approach lane. Check signs for overnight parking.",
+        "result": "aligned",
+        "support": "https://www.ehcanadatravel.com/community/photos/45960-baldy-mountain-resort-parking-lot-british-columbia.html"
+      },
+      "sector": "Baldy Day Lodge",
+      "outline": [
+        [
+          -119.2349716,
+          49.151525
+        ],
+        [
+          -119.2347109,
+          49.1514492
+        ],
+        [
+          -119.2346336,
+          49.1512566
+        ],
+        [
+          -119.2347592,
+          49.1511902
+        ],
+        [
+          -119.2348557,
+          49.1513292
+        ],
+        [
+          -119.2349716,
+          49.151525
+        ]
       ]
     }
   ],

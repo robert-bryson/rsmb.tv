@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter parking review</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; max-width:1260px; padding:24px 4%; font:16px/1.45 system-ui,sans-serif; background:#f6f8f7; color:#142f32 }
+header,nav,.line,#legend,.links { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+header,.line { justify-content:space-between }
+h1,h2,p { margin:0 }
+h1 { font-size:21px }
+h2 { font-size:clamp(26px,3vw,40px); line-height:1.1; letter-spacing:-.035em }
+h3 { font-size:18px; font-weight:550; margin:8px 0 20px }
+small,footer { color:#486367; font-size:13px }
+nav { padding:16px 0; border-bottom:1px solid #ccd9d9; margin-bottom:24px }
+select,button { font:inherit; color:inherit; background:white; max-width:100%; border:1px solid #adbfbe; padding:8px 10px; border-radius:7px }
+button { cursor:pointer }
+button:disabled { opacity:.4; cursor:default }
+#resort { flex:1; min-width:min(100%,230px) }
+main { display:grid; grid-template-columns:minmax(0,1.38fr) minmax(315px,1fr); align-items:start; gap:4% }
+section,article { min-width:0 }
+#map { background:#112b30; border-radius:12px; overflow:hidden }
+svg { display:block; width:100%; aspect-ratio:1 }
+#legend { color:white; padding:10px 14px; gap:6px 14px; font-size:14px }
+#legend span::before { content:'●'; margin-right:5px; color:var(--colour) }
+.line { margin:12px 0; font-size:14px }
+#view { flex:1; min-width:135px }
+article small { display:block; font-size:12px; font-weight:700; color:#267065; text-transform:uppercase; letter-spacing:.1em; margin:3px 0 12px }
+dl { margin:0 0 18px; border-top:1px solid #ccd9d9 }
+dl div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:9px 0; border-bottom:1px solid #ccd9d9 }
+dt { color:#486367; font-size:14px }
+dd { margin:0; font-weight:650; text-align:right; font-variant-numeric:tabular-nums }
+p { margin-bottom:12px }
+#next { border-left:3px solid #c88024; background:#fff1d9; padding:12px 15px }
+a { color:#005b61; text-underline-offset:3px }
+.links { margin:20px 0; font-size:14px }
+summary { cursor:pointer; font-weight:600 }
+#files a { display:block; margin:10px 0; font-size:14px; overflow-wrap:anywhere }
+#files img { display:block; width:100%; max-height:340px; object-fit:contain; margin-top:6px; border-radius:6px }
+footer { margin-top:24px; padding-top:14px; border-top:1px solid #ccd9d9 }
+@media (max-width:800px) {
+    main { display:flex; flex-direction:column; gap:16px }
+    section,article { width:100% }
+    body { padding:16px 4% }
+    #filter { flex:1 0 100% }
+    button { flex:1 }
+    #resort { order:1; flex-basis:100% }
+    nav { margin-bottom:16px }
+}
+</style>
+<header><h1>Winter parking review</h1><small id="summary"></small></header>
+<nav aria-label="Review cases">
+    <select id="filter" aria-label="Filter locations">
+        <option value="all">All locations</option>
+        <option value="offset">Initial published gap ≥ 20 m</option>
+        <option value="moved">Moved pins</option>
+        <option value="site">Still approximate</option>
+        <option value="section">Partial sections</option>
+        <option value="mapped">Mapped lots</option>
+        <option value="garage">Garages</option>
+    </select>
+    <select id="resort" aria-label="Ski area"></select>
+    <button id="prev">← Previous</button><button id="nextCase">Next →</button>
+</nav>
+<main>
+    <section aria-label="Parking comparison">
+        <div id="map">
+            <svg viewBox="0 0 640 640" role="img" aria-label="North-up image and parking positions">
+                <image id="photo" width="640" height="640"/>
+                <g id="overlay" stroke-linejoin="round"></g>
+            </svg>
+            <div id="legend"></div>
+        </div>
+        <div class="line">
+            <select id="view" aria-label="Evidence image"></select>
+            <label><input id="show" type="checkbox" checked> Show markers</label>
+        </div>
+        <small id="outside"></small>
+    </section>
+    <article aria-live="polite">
+        <small id="meta"></small>
+        <h2 id="name"></h2><h3 id="place"></h3>
+        <dl id="stats"></dl>
+        <p id="observation"></p><p id="winter" hidden></p><p id="next"></p>
+        <details id="documents" hidden><summary>Saved plans and photos</summary><div id="files"></div></details>
+        <div id="references" class="links"></div>
+        <small id="coordinates"></small>
+    </article>
+</main>
+<footer>Images show the same ground positions at different dates and scales. Each partial outline covers a section of a lot.
+<span id="season" hidden>Copernicus Sentinel-2 pixels span 10 m. Use them for snow patterns across the lot. Wayback dates refer to imagery releases. Terrain shading shows landforms.</span>
+Edge distances measure clearance inside an outline. Published coordinates may refer to an address, terminal or access road.
+Check winter signs and operating rules before arrival. Geometry © OpenStreetMap contributors and reviewed aerial sections.
+Image credits appear in the view selector.</footer>
+<script>
+const data = __REVIEW_DATA__;
+const el = id => document.getElementById(id);
+const label = {mapped:'Mapped lot',section:'Partial section',site:'Approximate site',garage:'Garage',retain:'Retained'};
+const colours = {previous:'#ff835f',current:'#6ffff2',published:'#ffe15c',junction:'#9aff72',directory:'#e9acff'};
+const titles = {previous:'Previous',current:'Current',published:'Published',junction:'Approach',directory:'Garage directory'};
+const join = (...strings) => strings.filter(Boolean).join(' · ');
+const active = () => data[el('resort').value];
+const add = (parent,tag,text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+};
+function draw() {
+    const item = active(), frame = item.frames[el('view').selectedIndex];
+    el('photo').setAttribute('href',frame.src);
+    const group = el('overlay');
+    group.replaceChildren();
+    el('legend').replaceChildren();
+    function shape(tag, attrs) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+        group.append(node);
+    }
+    if (frame.rings.length) {
+        const d = frame.rings.map(r => 'M' + r.join(' L') + 'Z').join(' ');
+        shape('path',{d,stroke:'#62ffef','stroke-width':2.5,fill:'#41fff333','fill-rule':'evenodd'});
+    }
+    const outside = [];
+    for (const [key,colour] of Object.entries(colours)) {
+        const point = frame.points[key];
+        if (!point) continue;
+        const [cx,cy] = point;
+        if (point.some(n => n < 0 || n > 640)) { outside.push(titles[key]); continue; }
+        const radius = {current:5,previous:11,published:8,junction:6,directory:8}[key];
+        shape('circle',{cx,cy,r:radius,fill:'none',stroke:'#061720','stroke-width':5});
+        shape('circle',{cx,cy,r:radius,fill:key==='current' ? colour : 'none',stroke:colour,'stroke-width':2.8});
+        add(el('legend'),'span',titles[key]).style.setProperty('--colour',colour);
+    }
+    el('outside').textContent = outside.length ? outside.join(', ') + ' outside this frame' : '';
+    el('references').replaceChildren();
+    const guides = (item.guides || '').split(' | ').filter(url => url && url !== item.source && url !== item.referenceSource);
+    const seen = new Set();
+    for (const [title,url] of [['Source',item.source],['Published point',item.referenceSource],
+        ...guides.map((url,i) => [guides.length>1?'Guide '+(i+1):'Guide',url]),['Guide',item.additionalGuide],
+        ['Parking plan',item.plan],['Image source',frame.url],['OSM',item.osm && 'https://www.openstreetmap.org/'+item.osm]]) {
+        if (!url || seen.has(url) || !URL.canParse(url)) continue;
+        const address = new URL(url);
+        if (address.protocol !== 'https:' || address.username || address.password) continue;
+        seen.add(url);
+        const link=add(el('references'),'a',title+' ↗');
+        link.href=url;
+        link.target='_blank';
+        link.rel='noreferrer';
+    }
+}
+function render() {
+    const r = active(), menu = el('resort');
+    el('prev').disabled = menu.selectedIndex === 0;
+    el('nextCase').disabled = menu.selectedIndex + 1 === menu.length;
+    el('meta').textContent = join('Batch '+r.batch, r.acres ? Math.round(r.acres).toLocaleString()+' acres':'Acreage unknown',r.checkedOn);
+    el('name').textContent=r.resort;
+    el('place').textContent=r.name;
+    el('stats').replaceChildren();
+    const metric = (title,value) => {
+        const row = add(el('stats'),'div','');
+        add(row,'dt',title);
+        add(row,'dd',value);
+    };
+    metric('Position', r.method==='retain' ? (r.after==='garage'?'Garage retained':'Lot retained') : label[r.method]);
+    metric('Pin movement', +r.movedM ? r.movedM+' m':'Unchanged');
+    if (r.marginM) metric('Inside edge',r.marginM+' m');
+    if (r.referenceType) metric('Published '+r.referenceType,r.priorOffsetM===r.offsetM ? r.offsetM+' m away' : r.priorOffsetM+' → '+r.offsetM+' m');
+    if (r.referenceMarginM) metric('Published point',Math.abs(r.referenceMarginM)+' m '+(+r.referenceMarginM<0?'outside':'inside')+' outline');
+    if (r.approach) {
+        metric('Approach to published point', r.approach.approachToOriginalM+' m');
+        metric('Garage to directory point', r.approach.garageOffsetM+' m');
+    }
+    el('observation').textContent=r.observation;
+    el('winter').hidden=!r.winterEvidence;
+    el('winter').textContent=r.winterEvidence || '';
+    el('next').hidden=!r.nextCheck;
+    el('next').textContent=r.nextCheck;
+    el('documents').hidden=!r.documents.length;
+    el('files').replaceChildren();
+    for (const [i,file] of r.documents.entries()) {
+        const link=add(el('files'),'a',join(i+1+'. '+file.publisher,file.pdf?'PDF ↗':'Image ↗'));
+        link.href=file.src;
+        link.target='_blank';
+        link.rel='noreferrer';
+        if (!file.pdf) {
+            const img=add(link,'img','');
+            img.alt=r.name+' · '+file.publisher;
+            img.src=file.src;
+        }
+    }
+    el('coordinates').textContent='Current pin · '+r.lat+', '+r.lon;
+    el('view').replaceChildren(...r.frames.map((v,i) => new Option((i+1)+' / '+r.frames.length+'   '+v.label)));
+    draw();
+}
+function matches(r,value) {
+    return value==='all' || (value==='offset' && +r.priorOffsetM>=20) ||
+        (value==='moved' && +r.movedM>0) || (value==='garage' && r.after==='garage') ||
+        (value==='mapped' && r.method==='retain' && r.after==='lot') || r.method===value;
+}
+function filter() {
+    const value = el('filter').value, menu = el('resort');
+    const selected = data.map((r,i) => ({r,i})).filter(({r})=>matches(r,value));
+    if (value==='offset' || value==='moved') {
+        const key = value==='offset'?'priorOffsetM':'movedM';
+        selected.sort((a,b)=>b.r[key]-a.r[key]);
+    }
+    menu.replaceChildren(...selected.map(({r,i},n) => new Option((n+1)+' / '+selected.length+'   '+join(r.resort,r.name),i)));
+    render();
+}
+for (const option of [...el('filter').options]) {
+    if (!data.some(r=>matches(r,option.value))) option.remove();
+}
+if (data[0].winterEvidence) {
+    document.querySelector('h1').textContent=document.title='Winter parking and snow clearance';
+    el('season').hidden=false;
+}
+el('summary').textContent=join(data.length+' locations',data.filter(r=>+r.movedM).length+' moved',
+    data.filter(r=>r.method==='site').length+' approximate');
+el('filter').onchange=filter;
+el('resort').onchange=render;
+el('view').onchange=draw;
+el('show').onchange=()=>el('overlay').style.display=el('show').checked?'':'none';
+el('prev').onclick=()=>{el('resort').selectedIndex--;render()};
+el('nextCase').onclick=()=>{el('resort').selectedIndex++;render()};
+filter();
+</script>
+</html>

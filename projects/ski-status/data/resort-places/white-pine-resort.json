@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.whitepineresort.com/buy"
+    "lodges0": "https://www.whitepineresort.com/buy",
+    "large-area-parking-1": "https://www.whitepineresort.com/plan#conditions"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,60 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.7606337,42.9757008,-109.7551083,42.9797432/900x900.jpg?collection=naip&item=wy_m_4210902_ne_12_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-21"
       }
+    },
+    {
+      "name": "Base lodge parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -109.759361,
+        42.977674
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.7621236,42.9756528,-109.7565984,42.9796952/900x900.jpg?collection=naip&item=wy_m_4210902_ne_12_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21",
+        "checkedOn": "2026-12-24",
+        "observation": "The outlined part of the gravel apron runs west from the lodge. It stops before the buildings and the turn near the base.",
+        "result": "aligned"
+      },
+      "sector": "Base lodge",
+      "outline": [
+        [
+          -109.760773,
+          42.9775303
+        ],
+        [
+          -109.759803,
+          42.9778716
+        ],
+        [
+          -109.7589558,
+          42.9780333
+        ],
+        [
+          -109.7584647,
+          42.9780333
+        ],
+        [
+          -109.7586857,
+          42.9777638
+        ],
+        [
+          -109.7594224,
+          42.9775303
+        ],
+        [
+          -109.760331,
+          42.9773237
+        ],
+        [
+          -109.760773,
+          42.9775303
+        ]
+      ]
     }
   ]
 }

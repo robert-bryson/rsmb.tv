@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.nekoma.co.jp/access/"
+    "lodges0": "https://www.nekoma.co.jp/access/",
+    "large-area-parking-1": "https://www.nekoma.co.jp/access/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,84 @@
         "url": "https://maps.gsi.go.jp/#18/37.585828/140.033174/&base=seamlessphoto&ls=seamlessphoto&disp=1",
         "observation": "The marker falls on the round-roofed section of the connected South Resort Center."
       }
+    },
+    {
+      "name": "South A parking",
+      "kind": "Parking",
+      "osm": "way/253686538",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.0357184,
+        37.5858392
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/37.5858392/140.0357184/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The named center parking bay lies immediately beside the resort center above the bend, west of the outlying parking banks."
+      },
+      "outline": [
+        [
+          140.035243,
+          37.5854381
+        ],
+        [
+          140.0354284,
+          37.5856585
+        ],
+        [
+          140.0350826,
+          37.5859353
+        ],
+        [
+          140.0353357,
+          37.5862404
+        ],
+        [
+          140.0355639,
+          37.5863816
+        ],
+        [
+          140.0359346,
+          37.5864042
+        ],
+        [
+          140.0364337,
+          37.5863647
+        ],
+        [
+          140.0364444,
+          37.586246
+        ],
+        [
+          140.0362448,
+          37.5859014
+        ],
+        [
+          140.0362127,
+          37.585715
+        ],
+        [
+          140.0361663,
+          37.5855681
+        ],
+        [
+          140.0355924,
+          37.5853308
+        ],
+        [
+          140.0353322,
+          37.5852743
+        ],
+        [
+          140.035243,
+          37.5854381
+        ]
+      ],
+      "sector": "South Resort Center"
     }
   ]
 }

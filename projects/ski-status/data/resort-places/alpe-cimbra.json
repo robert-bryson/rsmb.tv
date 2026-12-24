@@ -35,7 +35,27 @@
     "large-pair-20-1": "https://www.alpecimbra.it/it/homepage/bertoldi/1353-29672.html",
     "large-pair-20-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/il-drago-in-legno-pi%C3%B9-grande-d-europa/782-16961.html",
     "large-pair-20-3": "https://www.alpecimbra.it/pl/homepage/hotel-cimone/175-1820.html",
-    "large-pair-20-4": "https://www.alpecimbra.it/en/discover-alpe-cimbra/locations/ski-rental-olimpia-sport/137-1350.html"
+    "large-pair-20-4": "https://www.alpecimbra.it/en/discover-alpe-cimbra/locations/ski-rental-olimpia-sport/137-1350.html",
+    "large-parking-32-1": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+    "large-parking-32-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/mappa-skiarea/128-0.html",
+    "large-parking-32-3": "https://maestridiscifolgaria.it/area-club/",
+    "large-parking-32-4": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+    "large-parking-32-5": "https://www.viaggiapiccoli.com/folgaria-in-camper/",
+    "large-parking-32-6": "https://www.viaggiapiccoli.com/wp-content/uploads/2023/01/folgaria-camper.jpg",
+    "large-parking-32-7": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ecw-rgb-2015&STYLES=&SRS=EPSG:3857&BBOX=1246355.983,5761167.584,1246844.389,5761655.99&WIDTH=720&HEIGHT=720&FORMAT=image/jpeg",
+    "large-parking-32-8": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1245933.554,5761138.181,1246634.567,5761839.193&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+    "large-parking-33-1": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+    "large-parking-33-2": "https://www.alpecimbra.it/it/homepage/rifugio-baita-tonda/1524-39119.html",
+    "large-parking-33-3": "https://www.trentinomobilita.it/servizi/comune/folgaria/parcheggi-strisce-blu-folgaria/",
+    "large-parking-33-4": "https://www.trentinomobilita.it/comune-di-folgaria-nuove-tariffe-dal-1-dicembre/",
+    "large-parking-33-5": "https://www.geniuscamping.com/tutti-i-campeggi/listing/parcheggio-misto-serrada-folgaria",
+    "large-parking-33-6": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ecw-rgb-2015&STYLES=&SRS=EPSG:3857&BBOX=1241781.549,5762728.772,1242163.72,5763110.943&WIDTH=720&HEIGHT=720&FORMAT=image/jpeg",
+    "large-parking-33-7": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1241635.935,5762450.018,1242509.465,5763323.548&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+    "large-parking-34-1": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+    "large-parking-34-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/mappa-skiarea/128-0.html",
+    "large-parking-34-3": "https://www.alpecimbra.it/it/homepage/impianti/12-0.html",
+    "large-parking-34-4": "https://www.chaletmontecoston.eu/",
+    "large-parking-34-5": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1253009.963,5763974.43,1253527.263,5764491.73&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
   },
   "sourceLabels": {
     "alpe-cimbra-0-p1": "Undated map · p. 1",
@@ -68,7 +88,27 @@
     "large-pair-20-1": "Visitor guide",
     "large-pair-20-2": "Visitor guide",
     "large-pair-20-3": "Visitor guide",
-    "large-pair-20-4": "Visitor guide"
+    "large-pair-20-4": "Visitor guide",
+    "large-parking-32-1": "Visitor plan",
+    "large-parking-32-2": "Visitor guide",
+    "large-parking-32-3": "Visitor guide",
+    "large-parking-32-4": "Visitor guide",
+    "large-parking-32-5": "Visitor guide",
+    "large-parking-32-6": "Visitor guide",
+    "large-parking-32-7": "Visitor guide",
+    "large-parking-32-8": "Visitor guide",
+    "large-parking-33-1": "Visitor plan",
+    "large-parking-33-2": "Visitor guide",
+    "large-parking-33-3": "Visitor guide",
+    "large-parking-33-4": "Visitor guide",
+    "large-parking-33-5": "Visitor guide",
+    "large-parking-33-6": "Visitor guide",
+    "large-parking-33-7": "Visitor guide",
+    "large-parking-34-1": "Visitor plan",
+    "large-parking-34-2": "Visitor guide",
+    "large-parking-34-3": "Visitor guide",
+    "large-parking-34-4": "Visitor guide",
+    "large-parking-34-5": "Visitor guide"
   },
   "places": [
     {
@@ -973,6 +1013,140 @@
         "observation": "The directory and mapped shop agree on Bertoldi 69. This marks the shop on the street frontage."
       },
       "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "Fondo Piccolo base parking",
+      "kind": "Parking",
+      "point": [
+        11.1980235,
+        45.882073
+      ],
+      "precision": "site",
+      "sheet": "large-parking-32-3",
+      "aerial": {
+        "provider": "Trentino 2015",
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker moves away from the diagonal access lane into the open half of the apron on the building side. Cars and campers share the winter parking area. Follow signs for the current rows.",
+        "result": "site",
+        "support": "https://www.viaggiapiccoli.com/folgaria-in-camper/"
+      },
+      "sector": "Fondo Piccolo",
+      "aerialPoint": true
+    },
+    {
+      "name": "Serrada chairlift parking",
+      "kind": "Parking",
+      "osm": "way/50364574",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1566558,
+        45.8911856
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-33-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1566558,45.8911856&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The large gravel bay is west of the lift on the station approach. The narrower spaces by the buildings have separate access."
+      },
+      "outline": [
+        [
+          11.1569518,
+          45.8912575
+        ],
+        [
+          11.1567206,
+          45.8913414
+        ],
+        [
+          11.1567738,
+          45.891423
+        ],
+        [
+          11.1567023,
+          45.8914695
+        ],
+        [
+          11.1566258,
+          45.8914965
+        ],
+        [
+          11.1562546,
+          45.8909526
+        ],
+        [
+          11.1564693,
+          45.8908747
+        ],
+        [
+          11.1566744,
+          45.8911487
+        ],
+        [
+          11.1568285,
+          45.8910928
+        ],
+        [
+          11.1569518,
+          45.8912575
+        ]
+      ],
+      "sector": "Serrada"
+    },
+    {
+      "name": "Fiorentini Coston parking",
+      "kind": "Parking",
+      "point": [
+        11.2591742,
+        45.8997186
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-34-1",
+      "aerial": {
+        "provider": "Veneto AGEA 2024",
+        "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=rv:ortofoto_agea_2024&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1253207.474,5764135.528,1253523.604,5764451.658",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The section is inside the wide gravel bend west of the small structure and above the grass divider. It excludes the lower access road and the turn at the entrance.",
+        "result": "aligned",
+        "support": "https://www.alpecimbra.it/it/homepage/alpe-cimbra-un-carosello-d-entusiasmo/143-11741.html"
+      },
+      "sector": "Fiorentini",
+      "outline": [
+        [
+          11.2586639,
+          45.8999116
+        ],
+        [
+          11.2588525,
+          45.8999193
+        ],
+        [
+          11.2592519,
+          45.8997958
+        ],
+        [
+          11.2592463,
+          45.8996646
+        ],
+        [
+          11.2590466,
+          45.899707
+        ],
+        [
+          11.2586584,
+          45.8997919
+        ],
+        [
+          11.2586639,
+          45.8999116
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

@@ -8,13 +8,15 @@
     "sugarbush-resort-2-p1": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=1",
     "sugarbush-resort-0-p1": "https://links.imagerelay.com/cdn/1980/ql/7d66b14e89414d4cb778d19f33660efc/2025-26-Sugarbush_Trail_Map.pdf",
     "sugarbush-resort-2-p3": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=3",
-    "sugarbush-resort-2-p2": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=2"
+    "sugarbush-resort-2-p2": "https://links.imagerelay.com/cdn/1980/ql/3e2a987bce8a4536b100dd0016aded97/UphillTravel-All3Maps-MERoute-30x24.pdf#page=2",
+    "large-area-parking-1": "https://www.sugarbush.com/mountain/terrain-and-maps"
   },
   "sourceLabels": {
     "sugarbush-resort-2-p1": "Undated map · p. 1",
     "sugarbush-resort-0-p1": "2025/26 map · p. 1",
     "sugarbush-resort-2-p3": "Undated map · p. 3",
-    "sugarbush-resort-2-p2": "Undated map · p. 2"
+    "sugarbush-resort-2-p2": "Undated map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -89,6 +91,124 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.898773,44.1332464,-72.8931406,44.1372888/900x900.jpg?collection=naip&item=vt_m_4407249_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-15"
       }
+    },
+    {
+      "name": "Lincoln Peak parking",
+      "kind": "Parking",
+      "osm": "way/44972390",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.8932949,
+        44.1363819
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.8932949,44.1363819&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The lodge-side parking apron has multiple marked vehicle rows east of the main buildings."
+      },
+      "outline": [
+        [
+          -72.8925374,
+          44.1371198
+        ],
+        [
+          -72.8935241,
+          44.1369864
+        ],
+        [
+          -72.8935928,
+          44.1370205
+        ],
+        [
+          -72.8936625,
+          44.1370872
+        ],
+        [
+          -72.8937069,
+          44.1371008
+        ],
+        [
+          -72.8938506,
+          44.1371046
+        ],
+        [
+          -72.8939774,
+          44.137094
+        ],
+        [
+          -72.8940418,
+          44.1370751
+        ],
+        [
+          -72.894082,
+          44.1370296
+        ],
+        [
+          -72.8941111,
+          44.1369774
+        ],
+        [
+          -72.8941876,
+          44.1367534
+        ],
+        [
+          -72.8942538,
+          44.1366144
+        ],
+        [
+          -72.8942464,
+          44.1365452
+        ],
+        [
+          -72.8943002,
+          44.1363809
+        ],
+        [
+          -72.894079,
+          44.1357742
+        ],
+        [
+          -72.894004,
+          44.1357205
+        ],
+        [
+          -72.8939316,
+          44.1356834
+        ],
+        [
+          -72.893652,
+          44.135644
+        ],
+        [
+          -72.8932258,
+          44.1356616
+        ],
+        [
+          -72.8930112,
+          44.1357309
+        ],
+        [
+          -72.8927912,
+          44.1358695
+        ],
+        [
+          -72.892464,
+          44.1360158
+        ],
+        [
+          -72.8922078,
+          44.1361372
+        ],
+        [
+          -72.8925374,
+          44.1371198
+        ]
+      ],
+      "sector": "Lincoln Peak"
     }
   ]
 }

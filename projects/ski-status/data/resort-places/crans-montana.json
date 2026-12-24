@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en",
-    "crans-montana-0-p1": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf#page=1"
+    "crans-montana-0-p1": "https://www.crans-montana.ch/img_up/DOCNONPUB/a32e24eaae168cf7ecf9136b1f450ace.CMTC_PlanPistes_2026_compressed.pdf#page=1",
+    "large-area-parking-1": "https://www.crans-montana.ch/en/?idcmt=Partenaire_news_be09ed0c4aa84ee9b0bd99a6dce39d05&lg=en"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "crans-montana-0-p1": "2025/26 map · p. 1"
+    "crans-montana-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -124,6 +126,27 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68271/46455.jpeg"
       }
+    },
+    {
+      "name": "Parking des Barzettes",
+      "kind": "Parking",
+      "osm": "way/217588412",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.4991911,
+        46.3202493
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.4991911,46.3202493&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped structure has parked cars on the upper deck beside the Violettes approach bend."
+      },
+      "parkingPoint": "garage",
+      "sector": "Violettes Express"
     }
   ]
 }

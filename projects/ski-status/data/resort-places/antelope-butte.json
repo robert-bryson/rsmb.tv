@@ -34,7 +34,7 @@
       "name": "Lodge parking",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
         -107.5144901,
         44.6122477
@@ -45,6 +45,46 @@
         "outcome": "confirmed",
         "note": "The winter trail plan, resort parking guidance and aerials agree on the gravel lot north of the lodge. The pin marks the lot, with no overflow boundary inferred.",
         "source": "https://www.skiantelopebutte.com/faqs"
+      },
+      "outline": [
+        [
+          -107.5149191,
+          44.6124453
+        ],
+        [
+          -107.5145532,
+          44.6124184
+        ],
+        [
+          -107.514263,
+          44.6123375
+        ],
+        [
+          -107.5139475,
+          44.6121938
+        ],
+        [
+          -107.5140737,
+          44.612077
+        ],
+        [
+          -107.5148561,
+          44.6122208
+        ],
+        [
+          -107.5149191,
+          44.6124453
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.5173294,44.6102265,-107.5116508,44.6142689/900x900.jpg?collection=naip&item=wy_m_4410728_ne_13_060_20240817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-17",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel bank north of the lodge persists across both flights. Only the interior between the northwest entrance and eastern track is outlined.",
+        "result": "aligned",
+        "support": "https://www.skiantelopebutte.com/faqs"
       }
     }
   ],

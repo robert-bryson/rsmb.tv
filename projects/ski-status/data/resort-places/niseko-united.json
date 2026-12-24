@@ -7,12 +7,14 @@
   "sources": {
     "niseko-united-access4-p1": "https://annupuri.info/en/gelande/img/gelande_map_en.pdf",
     "niseko-united-0-p1": "https://www.niseko.ne.jp/ja/wp-content/uploads/2020/08/2026-27_NU_Trail-Map_EN.pdf",
-    "niseko-united-1-p1": "https://www.grand-hirafu.jp/datas/files/2026/10/07/983fbe900f181d7ff43696aacb99e3d429827cbc.pdf"
+    "niseko-united-1-p1": "https://www.grand-hirafu.jp/datas/files/2026/10/07/983fbe900f181d7ff43696aacb99e3d429827cbc.pdf",
+    "large-area-parking-1": "https://www.grand-hirafu.jp/snow/access/"
   },
   "sourceLabels": {
     "niseko-united-access4-p1": "Undated map · p. 1",
     "niseko-united-0-p1": "2026/27 map · p. 1",
-    "niseko-united-1-p1": "2026/27 map · p. 1"
+    "niseko-united-1-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -340,6 +342,68 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#17/42.8626002/140.6986674/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Grand Hirafu No. 1 parking",
+      "kind": "Parking",
+      "osm": "way/193442810",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.6990734,
+        42.8622983
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.8622983/140.6990734/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The named No. 1 lot meets the diagonal road opposite the large roof. The tile shows parked rows in its western section. Recheck seasonal construction notices."
+      },
+      "outline": [
+        [
+          140.6984099,
+          42.8623502
+        ],
+        [
+          140.6984952,
+          42.8624816
+        ],
+        [
+          140.69864,
+          42.8624
+        ],
+        [
+          140.6990842,
+          42.8628251
+        ],
+        [
+          140.6998274,
+          42.8624469
+        ],
+        [
+          140.6991954,
+          42.8617714
+        ],
+        [
+          140.6990046,
+          42.8618703
+        ],
+        [
+          140.6988068,
+          42.8619727
+        ],
+        [
+          140.6986213,
+          42.8621238
+        ],
+        [
+          140.6984099,
+          42.8623502
+        ]
+      ],
+      "sector": "Grand Hirafu"
     }
   ]
 }

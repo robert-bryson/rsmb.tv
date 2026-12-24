@@ -3,11 +3,13 @@
   "checkedOn": "2026-12-18",
   "sources": {
     "kenora-nordic-biathlon-club-0-p1": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf",
-    "operator-0c56fe62219f": "https://www.skikenora.ca/cross-country/"
+    "operator-0c56fe62219f": "https://www.skikenora.ca/cross-country/",
+    "large-area-parking-1": "https://www.skikenora.ca/cross-country/"
   },
   "sourceLabels": {
     "kenora-nordic-biathlon-club-0-p1": "2023 map · p. 1",
-    "operator-0c56fe62219f": "Visitor information"
+    "operator-0c56fe62219f": "Visitor information",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -29,6 +31,49 @@
         "Nordic pass pickup": "operator-0c56fe62219f",
         "Nordic rentals": "operator-0c56fe62219f"
       }
+    },
+    {
+      "name": "Mount Evergreen Chalet parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -94.414136,
+        49.793138
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Ontario Imagery",
+        "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-10510339.569,6410321.735,-10509927.517,6410733.787&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The club map places parking beside Mount Evergreen Chalet. The provincial image shows a gravel apron between the shoreline and chalet. This section stays south of the trail fork.",
+        "result": "aligned",
+        "support": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf"
+      },
+      "sector": "Mount Evergreen Chalet",
+      "outline": [
+        [
+          -94.4142445,
+          49.7931916
+        ],
+        [
+          -94.4139445,
+          49.7931504
+        ],
+        [
+          -94.4141041,
+          49.7929897
+        ],
+        [
+          -94.4143594,
+          49.7930268
+        ],
+        [
+          -94.4142445,
+          49.7931916
+        ]
+      ]
     }
   ],
   "imagery": {

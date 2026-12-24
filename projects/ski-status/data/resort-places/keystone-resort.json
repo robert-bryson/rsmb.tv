@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "keystone-resort-0-p1": "https://www.keystoneresort.com/-/aemasset/digital-experience-assets-library/destination-resorts/keystone/mountain-operations/winter-2026-2027/20261020_KY_winter-trail_map_001.pdf"
+    "keystone-resort-0-p1": "https://www.keystoneresort.com/-/aemasset/digital-experience-assets-library/destination-resorts/keystone/mountain-operations/winter-2026-2027/20261020_KY_winter-trail_map_001.pdf",
+    "large-area-parking-1": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx"
   },
   "sourceLabels": {
-    "keystone-resort-0-p1": "2026/27 map · p. 1"
+    "keystone-resort-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,116 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9443992,39.5775112,-105.9391544,39.5815536/900x900.jpg?collection=naip&item=co_m_3910525_nw_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-26"
       }
+    },
+    {
+      "name": "River Run Gondola Lot",
+      "kind": "Parking",
+      "osm": "way/119324580",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.9438042,
+        39.6088608
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.9438042,39.6088608&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The large rectangular lot lies between the highway and River Run Village. Use the signed pedestrian route."
+      },
+      "outline": [
+        [
+          -105.9462961,
+          39.6088418
+        ],
+        [
+          -105.9456652,
+          39.6090618
+        ],
+        [
+          -105.9451771,
+          39.6091238
+        ],
+        [
+          -105.9442061,
+          39.6093511
+        ],
+        [
+          -105.9432137,
+          39.6094958
+        ],
+        [
+          -105.9421301,
+          39.609628
+        ],
+        [
+          -105.9416811,
+          39.6095169
+        ],
+        [
+          -105.9413769,
+          39.6092468
+        ],
+        [
+          -105.9413662,
+          39.6088418
+        ],
+        [
+          -105.9414735,
+          39.6084285
+        ],
+        [
+          -105.941511,
+          39.6081681
+        ],
+        [
+          -105.9419616,
+          39.6081929
+        ],
+        [
+          -105.9421923,
+          39.6080937
+        ],
+        [
+          -105.94282,
+          39.6081971
+        ],
+        [
+          -105.9433457,
+          39.6082797
+        ],
+        [
+          -105.9439411,
+          39.6081681
+        ],
+        [
+          -105.9448638,
+          39.6081516
+        ],
+        [
+          -105.9457221,
+          39.6081805
+        ],
+        [
+          -105.9461566,
+          39.6083128
+        ],
+        [
+          -105.9462585,
+          39.6085277
+        ],
+        [
+          -105.9463229,
+          39.6087219
+        ],
+        [
+          -105.9462961,
+          39.6088418
+        ]
+      ],
+      "sector": "River Run"
     }
   ]
 }

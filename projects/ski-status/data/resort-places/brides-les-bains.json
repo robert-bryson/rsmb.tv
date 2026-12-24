@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "brides-les-bains-basev-p1": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf"
+    "brides-les-bains-basev-p1": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+    "large-area-parking-1": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3"
   },
   "sourceLabels": {
-    "brides-les-bains-basev-p1": "Undated map · p. 1"
+    "brides-les-bains-basev-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -63,6 +65,27 @@
         "outcome": "confirmed",
         "note": "French building data and the mapped footprint agree at the end of the row."
       }
+    },
+    {
+      "name": "Parking de l’Olympe",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        6.5660611,
+        45.4508174
+      ],
+      "precision": "site",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=19&TILEROW=187667&TILECOL=271706&FORMAT=image/jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker moves toward a car parked on the tree side of the terminal apron, clear of the long vehicle. The shuttle stops here. Check the signs before parking.",
+        "result": "site",
+        "support": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf"
+      },
+      "sector": "Olympe gondola"
     }
   ]
 }

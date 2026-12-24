@@ -1,0 +1,392 @@
+{
+  "manifest": "manifests/20261224T193040Z.json",
+  "reviews": [
+    {
+      "area": "silverton-mountain",
+      "source": "https://silvertonmountain.com/experience/unguided/",
+      "before": {
+        "name": "Silverton Mountain base parking",
+        "kind": "Parking",
+        "note": "Winter parking area along Highway 110. Follow the parking attendant. The check-in tent is separate.",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.6654981,
+          37.884882
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "deferred",
+          "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
+          "source": "https://silvertonmountain.com/town/directions/"
+        },
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-09-08",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Two flights show buses beside the road at the small turnout. Follow the parking attendant and leave the bus turnaround clear.",
+          "result": "site",
+          "support": "https://silvertonmountain.com/town/directions/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "309bac340607f984d0c26dd8246cd8ec14de2c6a135f5ce87411c72632c1f2e0",
+        "captured": "2023-09-08"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://silvertonmountain.com/town/directions/",
+          "sha256": "40f1e5fbbee4fb4648411bbfb910bcefcfbefa559f54a06b8423a7d7d251c8ae"
+        },
+        {
+          "url": "https://silvertonmountain.com/experience/unguided/",
+          "sha256": "fe7a4842ed51b02b1ff595a23d95ee96f140b89b793fe26717d370c6c3969b9c"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985382.457,4563062.207,-11985154.392,4563290.273&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0c56a1c4c8878bf9176b0bc732b6d4061ca6c0244fe624c833da7ab8be4b2950"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6682867,37.8826811,-107.6627095,37.8870829/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260204T175531_R141_T13SBB_20260204T204708&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "deb2c936380820ef6c55017b641588004cbd71b9797755eab9f40cf8eb84deca",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-04"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6682867,37.8826811,-107.6627095,37.8870829/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260209T175359_R141_T13SBB_20260209T213017&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "3ac0cdc6ea85403fa5f8aa7502358bee799a89a568fb136220b52b8877626dcf",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-09"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_060_20190909_20191120&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "04b0ecc3e8fe8ac975413385102e2380ce1a1fa2bf937e5751e8263b608157f4",
+          "captured": "2019-09-09"
+        }
+      ],
+      "observation": "The turnout shares a narrow shoulder with the ski buses. Winter images do not separate visitor spaces from the turning area. Follow the parking attendant.",
+      "winterEvidence": "February scenes show the cleared road through the trees. The closer summer flight shows buses on the apron.",
+      "nextCheck": "Obtain a dated roadside sign or operator diagram separating visitor parking and the bus turnaround."
+    },
+    {
+      "area": "kvitfjell",
+      "source": "https://www.alpinco.com/no/kvitfjell/parkering",
+      "before": {
+        "name": "Vestsiden Skitorget parking",
+        "kind": "Parking",
+        "osm": "node/9801917303",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.1106581,
+          61.4499487
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1106581,61.4499487&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The Vestsiden guide and the mapped ski parking point agree on the open eastern bank at Skitorget. The dividing strip and outer access loop are visible.",
+          "result": "site",
+          "support": "https://www.alpinco.com/no/kvitfjell/dette-ma-du-vite-om-vare-fjellsider"
+        },
+        "parkingPoint": "area",
+        "sector": "Vestsiden"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125251.765,8729616.476,1125774.858,8730139.569&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a9603adacdbb5258cac878e276f6e6693a0fd25712aabefce7ac1685bc6f1642"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpinco.com/no/kvitfjell/dette-ma-du-vite-om-vare-fjellsider",
+          "sha256": "7ea1af0d09f8f3be1c40b32466402b58557d2e65f50209c8f0966b15603424c5"
+        },
+        {
+          "url": "https://www.alpinco.com/no/kvitfjell/parkering",
+          "sha256": "6319375be4f1bd916a61908c276ca52b786917d0caafe00f21ff041906ff28ab"
+        }
+      ],
+      "view": {
+        "url": "https://wms.geonorge.no/skwms1/wms.topo?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&LAYERS=topo&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=10.1095679,61.4494277,10.1117483,61.4504697",
+        "sha256": "238addde2fcb5ca50784d807fe90b3a49e88dedeeba8b45cbeea774193a408c4",
+        "provider": "Kartverket"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/10.1060531,61.4477478,10.1152631,61.4521496/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260329T103701_R008_T32VNP_20260329T173113&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "fa23f09fb3b5791a1be4e3dac3abd67780993d640a27a2724475ab0cb18cb0ce",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-29"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/10.1060531,61.4477478,10.1152631,61.4521496/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260218T105111_R051_T32VNP_20260218T141119&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "bd057694e8c8160c5c00734a5c114c2723525bc7ae98a18809d04dd30be46743",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-18"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/17/36983/69217",
+          "sha256": "7506cbc57b6b8373905880f1eb25aac1e5f5a99af47bbfc40d3209c299f46f63",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125356.383,8729721.094,1125670.239,8730034.95&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "6dccead90ce51e11f1a9ddb99f30b9ab1ba709a3f1e35fe0b9bb5f14a16107ae"
+        }
+      ],
+      "observation": "The cleared interior of the east parking bank lies between the upper divider and Svinslåvegen. The section excludes the approach loop, building frontage and west parking bank.",
+      "winterEvidence": "A historical snow view shows two parked rows above a clear apron. March imagery and Kartverket show the same east bank inside the bend. The outline covers its interior only.",
+      "boundary": [
+        [
+          163,
+          230
+        ],
+        [
+          312,
+          230
+        ],
+        [
+          328,
+          300
+        ],
+        [
+          214,
+          307
+        ],
+        [
+          163,
+          230
+        ]
+      ]
+    },
+    {
+      "area": "eaglecrest-ski-area",
+      "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043",
+      "before": {
+        "name": "Main lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -134.517014,
+          58.278047
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-134.517014,58.278047&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The longer view shows the two parallel gravel strips and a cross lane through the median. The marker stays in the east strip well above the lodge.",
+          "result": "site"
+        },
+        "sector": "Fish Creek Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14974603.236,8025717.013,-14974127.767,8026192.481&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "4dac7b54a45393e839d0b3264b828d31e422652df2608a58e6b26924609cdb5a"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://juneau.org/newsroom-item/eaglecrest-parking-lot-closed-today-march-23-at-4-p-m-for-snow-removal",
+          "sha256": "941d35ab35701b5722befcdb5a855a8b1d24bc9dc6953827c5b81125be97dd0a"
+        },
+        {
+          "url": "https://skieaglecrest.com/wp-content/uploads/2019/06/Eaglecrest-Master-Plan_FINAL-04022012.pdf",
+          "sha256": "54c71f922fe6b5c375172825856e53774340b2a569ed5a5c6bba1e68b710c585"
+        },
+        {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043",
+          "sha256": "1f0dfcb1b6a8ed26ac46bd611f1d59c1a815faa0ab3482a07f5b5a37d20fe27d"
+        }
+      ],
+      "view": {
+        "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-14974492.883,8025679.446,-14974120.121,8026052.209&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "5dc945dc6f6c9b3ce19845aef245d1740736836bd8eff5d0bce6394d46fd8b6c",
+        "provider": "USGS"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-134.5211998,58.2758461,-134.5128282,58.2802479/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260122T201639_R028_T08VNK_20260122T220217&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "3b48880e96544979193d2b79223ec5bbd803b62117b1d36e3bc09ed27914bfbb",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-22"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-134.5211998,58.2758461,-134.5128282,58.2802479/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260221T201339_R028_T08VNK_20260221T235706&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "6c11970ae75aa4435559aaa365abaaf6215cfea772bbf5e88f13922229c268eb",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-21"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-134.5211998,58.2758461,-134.5128282,58.2802479/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260331T202021_R071_T08VNK_20260401T012654&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "5745c3476222e4b4e36b3856db210a1598ac2bbf660e2fb630df509e626bae73",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-31"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14975050.176,8025270.073,-14973680.827,8026639.421&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "dbae3c67c44dc3817001e7b3263fbefca8a6c116de131f43bed0f2ac93abfe68"
+        }
+      ],
+      "observation": "The marker moves out of the driving aisle to the row beside the median on the lodge side of the crossover. The east strip and west strip have separate lanes.",
+      "winterEvidence": "January, February and March scenes show two parallel cleared strips. The USGS aerial locates vehicles beside the median. The state plowing contract ends at the lot and gives no parking assignments.",
+      "pixel": [
+        281,
+        335
+      ],
+      "boundary": [
+        [
+          253,
+          303
+        ],
+        [
+          266,
+          294
+        ],
+        [
+          304,
+          353
+        ],
+        [
+          289,
+          362
+        ],
+        [
+          253,
+          303
+        ]
+      ]
+    },
+    {
+      "area": "baldy-mountain-resort",
+      "source": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+      "before": {
+        "name": "Day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -119.234764,
+          49.151345
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.234764,49.151345&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The village plan and both aerials show the eastern gravel turnout below the lodge. The older provincial image confirms the road alignment. Plowed edges may vary.",
+          "result": "site",
+          "support": "https://baldyresort.com/mountain/"
+        },
+        "sector": "Baldy Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13273344.326,6300389.487,-13272962.1,6300771.713&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "525dce95406ad665fa63308ef2a4a9da7dc4a0f8513a6760e34b7433d0581d0b"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.ehcanadatravel.com/community/photos/45960-baldy-mountain-resort-parking-lot-british-columbia.html",
+          "sha256": "9c92fcc2f41679acd1824c8fc71a059ce8f8fe0c807c70f4a046d3d70bcbeea7"
+        },
+        {
+          "url": "https://www.ehcanadatravel.com/media/com_easysocial/photos/13195/45960/slope-side-ski-in-and-ski-out-accommodations-baldy-mountain-bc-jpeg_original.jpg",
+          "sha256": "2e688f3bbcd31f4c90e48319c7dd5e0115e902a476aa0b06d885284e96eaa552"
+        },
+        {
+          "url": "https://baldyresort.com/mountain/",
+          "sha256": "d55ae494168a836cca17b048395793069c7219517f82a8fa8866469ec2279ddd"
+        },
+        {
+          "url": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+          "sha256": "6e85a5763029c18dd45403a02b11b5258e8e2377fa6013acc66f682a8d77fce6"
+        }
+      ],
+      "view": {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-119.2360001,49.1505365,-119.2335279,49.1521535",
+        "sha256": "88606d0c28ee9c6f027675f01b731590d52a363b11ac13c1ee74967b492591a0",
+        "provider": "Province of British Columbia"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.2381289,49.1491441,-119.2313991,49.1535459/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260215T190501_R013_T10UGV_20260215T204410&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "377bb5c082b5b93787ab0f142e46363d9c70ef870f8f7c3ea0831c68971c32f9",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-15"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.2381289,49.1491441,-119.2313991,49.1535459/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260302T190209_R013_T11ULQ_20260303T001516&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "aacdeba8cf25ea83b8987191d7a483afd486d72216e0f7a4ab051f2c140c0bf3",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-02"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13273283.17,6300450.643,-13273023.256,6300710.557&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "8c27642d03785ef92013209a1af716d8d373fab0896b576564059e0b6ad665d5"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/17/44928/22123",
+          "sha256": "207aed029042af5c269a6fbe3d3676fcbf47c02fd1dcb9220c9df0ff1b460e65",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        }
+      ],
+      "observation": "The day lot sits east of Mount Baldy Road. This section stays inside the wider part of the bend, clear of the approach lane. Check signs for overnight parking.",
+      "winterEvidence": "February and March images distinguish the road and an open strip to its east. The old provincial aerial and wider recent view agree on the gravel surface. The village plan confirms parking.",
+      "boundary": [
+        [
+          213,
+          199
+        ],
+        [
+          267,
+          223
+        ],
+        [
+          283,
+          284
+        ],
+        [
+          257,
+          305
+        ],
+        [
+          237,
+          261
+        ],
+        [
+          213,
+          199
+        ]
+      ]
+    }
+  ]
+}

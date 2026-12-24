@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "san-martino-rolle-pass-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf"
+    "san-martino-rolle-pass-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Ae40a7869-2293-4f0c-8140-a4554d77ed04/09_San_Martino_di_Castrozza_Passo_Rolle_DSS_Karte_fuer_web_2025-2026.pdf",
+    "large-area-parking-1": "https://www.tognola.it/inverno/inverno-servizi-e-informazioni-utili/inverno-orari-skibus-e-parcheggi/"
   },
   "sourceLabels": {
-    "san-martino-rolle-pass-0-p1": "2026/27 map · p. 1"
+    "san-martino-rolle-pass-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,48 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7674447,46.2442519&level=17"
       }
+    },
+    {
+      "name": "Tognola base parking",
+      "kind": "Parking",
+      "point": [
+        11.7992407,
+        46.254828
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Trentino 2015",
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1313283.956,5821088.36,1313703.364,5821507.768",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The 2015 provincial flight shows parked vehicles in a short row below the station. The second view confirms open gravel. The marker shifts away from the bend. The covered garage is separate.",
+        "result": "aligned"
+      },
+      "sector": "Tognola",
+      "outline": [
+        [
+          11.7991524,
+          46.2548992
+        ],
+        [
+          11.7993364,
+          46.2548229
+        ],
+        [
+          11.7992775,
+          46.2547618
+        ],
+        [
+          11.7990935,
+          46.2548381
+        ],
+        [
+          11.7991524,
+          46.2548992
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

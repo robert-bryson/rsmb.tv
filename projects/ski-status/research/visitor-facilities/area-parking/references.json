@@ -1,0 +1,156 @@
+[
+  {
+    "area": "park-city-mountain",
+    "name": "Main Lot",
+    "point": [
+      -111.5063505,
+      40.652458
+    ],
+    "source": "aa2_0",
+    "type": "parking",
+    "description": "Park City Parking Lot marker in the Mountain Village directions."
+  },
+  {
+    "area": "keystone-resort",
+    "name": "River Run Gondola Lot",
+    "point": [
+      -105.94372630119324,
+      39.608796136331065
+    ],
+    "source": "=",
+    "type": "parking",
+    "description": "Operator link to River Run Gondola Lot."
+  },
+  {
+    "area": "crested-butte-mountain-resort",
+    "name": "Main Lot",
+    "point": [
+      -106.967866,
+      38.902588
+    ],
+    "source": "ap54_1",
+    "type": "address",
+    "description": "Main Lot street address at 32 Emmons Road."
+  },
+  {
+    "area": "ordino-arcalis",
+    "name": "L’Hortell parking",
+    "point": [
+      1.502171,
+      42.631526
+    ],
+    "source": "=0",
+    "type": "section",
+    "description": "L’Hortell parking reference for a designated overnight section."
+  },
+  {
+    "area": "megeve",
+    "name": "Rochebrune surface parking",
+    "point": [
+      6.614499,
+      45.851193
+    ],
+    "source": "ro81_1",
+    "type": "parking",
+    "description": "Tourism office surface parking marker, distinct from underground parking."
+  },
+  {
+    "area": "oberstdorf-kleinwalsertal-bergbahnen",
+    "name": "Nebelhornbahn parking A",
+    "point": [
+      10.2854909896851,
+      47.4050407409668
+    ],
+    "source": "=0",
+    "type": "parking",
+    "description": "Operator parking status marker near the edge of the Nebelhornbahn lot."
+  },
+  {
+    "area": "zermatt-matterhorn",
+    "name": "Matterhorn Terminal Täsch garage",
+    "point": [
+      7.77554,
+      46.06784
+    ],
+    "source": "=0",
+    "type": "terminal",
+    "description": "Combined train station and parking marker south of the garage center."
+  },
+  {
+    "area": "paganella-ski",
+    "name": "Andalo–Doss Pelà gondola parking",
+    "point": [
+      11.006004810333252,
+      46.16372280907239
+    ],
+    "source": "=",
+    "type": "parking",
+    "description": "Operator map marker for the Andalo gondola parking lot."
+  },
+  {
+    "area": "andermatt-sedrun",
+    "name": "Andermatt station P1 and P2",
+    "point": [
+      8.5929677452348,
+      46.6388384554118
+    ],
+    "source": "=0",
+    "type": "parking",
+    "description": "Shared Andermatt P1 and P2 marker."
+  },
+  {
+    "area": "disentis",
+    "name": "Mountain Railways parking garage",
+    "point": [
+      8.84093215621973,
+      46.7006578491305
+    ],
+    "source": "ds261_2",
+    "type": "parking",
+    "description": "Operator garage location on the road side of the structure."
+  },
+  {
+    "area": "andermatt-gemsstock",
+    "name": "Gemsstock outdoor car park",
+    "point": [
+      8.59166100000002,
+      46.632486016812
+    ],
+    "source": "=",
+    "type": "parking",
+    "description": "Operator marker west of the selected bank, in the adjacent paved area."
+  },
+  {
+    "area": "bruson",
+    "name": "Curala parking P3",
+    "point": [
+      7.215149,
+      46.07814
+    ],
+    "source": "=",
+    "type": "parking",
+    "description": "Tourism office map marker for Curala P3."
+  },
+  {
+    "area": "lech-am-arlberg",
+    "name": "Green Garage Rüfiplatz",
+    "point": [
+      10.1419405,
+      47.2080088
+    ],
+    "source": "=1",
+    "type": "parking",
+    "description": "Rüfiplatz garage destination in the operator directions."
+  },
+  {
+    "area": "enchanted-forest-xc",
+    "name": "Day Lodge parking",
+    "point": [
+      -105.3479293,
+      36.7001511
+    ],
+    "source": "operator",
+    "type": "address",
+    "description": "The resort address is at the Day Lodge. The parking area is east of the lodge."
+  }
+]

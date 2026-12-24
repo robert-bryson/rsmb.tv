@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "les-7-laux-base19-p1": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf"
+    "les-7-laux-base19-p1": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf",
+    "large-area-parking-1": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf",
+    "large-area-parking-2": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf"
   },
   "sourceLabels": {
-    "les-7-laux-base19-p1": "2020/21 map · p. 1"
+    "les-7-laux-base19-p1": "2020/21 map · p. 1",
+    "large-area-parking-1": "Winter parking reference",
+    "large-area-parking-2": "Winter parking reference"
   },
   "places": [
     {
@@ -234,6 +238,226 @@
         "provider": "IGN France",
         "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67719&FORMAT=image/jpeg"
       }
+    },
+    {
+      "name": "Prapoutel parking",
+      "kind": "Parking",
+      "osm": "way/48425594",
+      "osmTimestamp": "2026-08-16T19:55:19Z",
+      "point": [
+        5.996377,
+        45.25735
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=5.996377,45.25735&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long Prapoutel strip sits between two roads at the hairpin. The pin is set back from the uphill road. Follow signs for the individual bays.",
+        "result": "aligned"
+      },
+      "sector": "Prapoutel",
+      "outline": [
+        [
+          5.9940309,
+          45.2573996
+        ],
+        [
+          5.9938415,
+          45.2572992
+        ],
+        [
+          5.9938079,
+          45.2571656
+        ],
+        [
+          5.993855,
+          45.2570851
+        ],
+        [
+          5.9940773,
+          45.2570307
+        ],
+        [
+          5.9955394,
+          45.2570767
+        ],
+        [
+          5.9968521,
+          45.2571482
+        ],
+        [
+          5.9970837,
+          45.2571573
+        ],
+        [
+          5.9972988,
+          45.2571941
+        ],
+        [
+          5.9979924,
+          45.2573957
+        ],
+        [
+          5.998112,
+          45.2574426
+        ],
+        [
+          5.9981815,
+          45.257487
+        ],
+        [
+          5.9981856,
+          45.2575385
+        ],
+        [
+          5.9981847,
+          45.2575996
+        ],
+        [
+          5.9981591,
+          45.2576473
+        ],
+        [
+          5.998051,
+          45.2577889
+        ],
+        [
+          5.997026,
+          45.2575266
+        ],
+        [
+          5.9963365,
+          45.2574383
+        ],
+        [
+          5.9956175,
+          45.2574229
+        ],
+        [
+          5.9940309,
+          45.2573996
+        ]
+      ]
+    },
+    {
+      "name": "Le Pleynet parking",
+      "kind": "Parking",
+      "osm": "way/31669313",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.0554069,
+        45.2714225
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.0554069,45.2714225&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad parking aisle follows the base buildings along the edge of the meadow."
+      },
+      "outline": [
+        [
+          6.0552818,
+          45.2721931
+        ],
+        [
+          6.0552443,
+          45.2720299
+        ],
+        [
+          6.0553758,
+          45.2719941
+        ],
+        [
+          6.0552951,
+          45.2718037
+        ],
+        [
+          6.0551968,
+          45.2715464
+        ],
+        [
+          6.0552726,
+          45.2715171
+        ],
+        [
+          6.0552291,
+          45.2713688
+        ],
+        [
+          6.055204,
+          45.2713368
+        ],
+        [
+          6.0550357,
+          45.2707899
+        ],
+        [
+          6.054881,
+          45.2706687
+        ],
+        [
+          6.054916,
+          45.2704735
+        ],
+        [
+          6.0550592,
+          45.2703931
+        ],
+        [
+          6.0552524,
+          45.2704627
+        ],
+        [
+          6.0554287,
+          45.2706245
+        ],
+        [
+          6.0555593,
+          45.2713182
+        ],
+        [
+          6.0556199,
+          45.2719667
+        ],
+        [
+          6.0557648,
+          45.2721523
+        ],
+        [
+          6.0559388,
+          45.2722781
+        ],
+        [
+          6.0559364,
+          45.2723458
+        ],
+        [
+          6.055887,
+          45.2724518
+        ],
+        [
+          6.0556621,
+          45.2724387
+        ],
+        [
+          6.0556036,
+          45.2723952
+        ],
+        [
+          6.0554694,
+          45.2722953
+        ],
+        [
+          6.0552818,
+          45.2721931
+        ]
+      ],
+      "sector": "Le Pleynet"
     }
   ]
 }

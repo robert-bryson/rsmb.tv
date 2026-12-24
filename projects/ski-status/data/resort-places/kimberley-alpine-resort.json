@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "kimberley-alpine-resort-0-p1": "https://skikimberley.com/wp-content/uploads/2024/04/Kimberley-Trail-Map-23-inside-production.pdf",
-    "lodges0": "https://skikimberley.com/discover-kimberley/resort-map/"
+    "lodges0": "https://skikimberley.com/discover-kimberley/resort-map/",
+    "large-area-parking-1": "https://skikimberley.com/purchase/winter-activities/multi-use-trails/"
   },
   "sourceLabels": {
     "kimberley-alpine-resort-0-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -119,6 +121,80 @@
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.004765,49.689083&level=18",
         "observation": "The small school roof is visible immediately northwest of the larger dark roof. Check the resort map for the meeting point."
       }
+    },
+    {
+      "name": "Main resort parking",
+      "kind": "Parking",
+      "osm": "way/172527270",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.0029298,
+        49.6868527
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.0029298,49.6868527&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long cleared parking strip follows the access road next to the wooded edge."
+      },
+      "outline": [
+        [
+          -116.0038084,
+          49.6878129
+        ],
+        [
+          -116.0039628,
+          49.6878442
+        ],
+        [
+          -116.004108,
+          49.6878168
+        ],
+        [
+          -116.0044438,
+          49.6875595
+        ],
+        [
+          -116.0044862,
+          49.6875271
+        ],
+        [
+          -116.0029183,
+          49.6864699
+        ],
+        [
+          -116.0029067,
+          49.6864152
+        ],
+        [
+          -116.0016631,
+          49.6858612
+        ],
+        [
+          -116.0013424,
+          49.6859238
+        ],
+        [
+          -116.0010459,
+          49.6861763
+        ],
+        [
+          -116.0012486,
+          49.6863936
+        ],
+        [
+          -116.0025104,
+          49.6869085
+        ],
+        [
+          -116.0038084,
+          49.6878129
+        ]
+      ],
+      "sector": "Village Core"
     }
   ]
 }

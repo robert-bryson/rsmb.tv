@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "norefjell-ski-resort-0-p1": "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg"
+    "norefjell-ski-resort-0-p1": "https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg",
+    "large-area-parking-1": "https://onepark.no/en/parking/buskerud/norefjell-ski-resort/"
   },
   "sourceLabels": {
-    "norefjell-ski-resort-0-p1": "Undated map · p. 1"
+    "norefjell-ski-resort-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -73,6 +75,68 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.5203089,60.2268605&level=17"
       }
+    },
+    {
+      "name": "Skistua parking",
+      "kind": "Parking",
+      "osm": "way/256678326",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        9.566441,
+        60.2179707
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.566441,60.2179707&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking rectangle and vehicles lie immediately above the long base building. Individual P numbers are not resolved."
+      },
+      "outline": [
+        [
+          9.5659321,
+          60.2179268
+        ],
+        [
+          9.5659,
+          60.2178948
+        ],
+        [
+          9.5659161,
+          60.2178229
+        ],
+        [
+          9.5669943,
+          60.2178682
+        ],
+        [
+          9.5669246,
+          60.2180067
+        ],
+        [
+          9.5668548,
+          60.2181186
+        ],
+        [
+          9.5662165,
+          60.218036
+        ],
+        [
+          9.5659912,
+          60.2179987
+        ],
+        [
+          9.5659321,
+          60.2179668
+        ],
+        [
+          9.5659321,
+          60.2179268
+        ]
+      ],
+      "sector": "Skistua"
     }
   ]
 }

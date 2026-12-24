@@ -7,7 +7,8 @@
   "sources": {
     "2": "https://cms.snowbird.com/sites/default/files/2026-11/snowbird_parking_map_2026_2027.jpg",
     "1": "https://cms.snowbird.com/sites/default/files/2025-02/snowbird_winter_village_map_25.jpg",
-    "0": "https://cms.snowbird.com/sites/default/files/2026-10/TrailMap_1920x2318_2627.jpg"
+    "0": "https://cms.snowbird.com/sites/default/files/2026-10/TrailMap_1920x2318_2627.jpg",
+    "large-area-parking-1": "https://cms.snowbird.com/sites/default/files/2026-11/snowbird_parking_map_2026_2027.jpg"
   },
   "places": [
     {
@@ -302,6 +303,56 @@
         ],
         "previousName": "Cliff Lodge uphill bus stop"
       }
+    },
+    {
+      "name": "Gad Valley parking near Creekside",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -111.666382,
+        40.578749
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6690432,40.5767278,-111.6637208,40.5807702/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16",
+        "checkedOn": "2026-12-24",
+        "observation": "This section is on the Creekside side of the divider. The parking plan separates carpool and reservation spaces. Check the signs for your row.",
+        "result": "aligned"
+      },
+      "sector": "Entry 1",
+      "outline": [
+        [
+          -111.6668433,
+          40.5788298
+        ],
+        [
+          -111.6665121,
+          40.5790005
+        ],
+        [
+          -111.6661573,
+          40.5790544
+        ],
+        [
+          -111.6654358,
+          40.5790634
+        ],
+        [
+          -111.6659917,
+          40.5785963
+        ],
+        [
+          -111.6669024,
+          40.5786053
+        ],
+        [
+          -111.6668433,
+          40.5788298
+        ]
+      ]
     }
   ]
 }

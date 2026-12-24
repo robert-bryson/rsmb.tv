@@ -8600,3 +8600,1004 @@ Of 1,544 mapped listings, 1,521 open in the local app, down one after removing t
 Checked all 11 popups in Chromium and WebKit on the rotated 3D map with the site’s image and frame rules. Each browser decoded ten separate images before any video frame loaded. Confirmed the Unbound player URL on selection, the snapshot switch and the Main Lodge link. All three direct transitions to the neighboring camera passed. The ski suite passed 1,225 tests with one optional NAS archive check skipped. All 18 selected browser tests, TypeScript, targeted ESLint and whitespace checks passed.
 
 This one-resort correction leaves the 716 checked road approaches across 349 ski areas, 55 passes and 600 icons unchanged. No new trail maps, original icons or variants were archived. The NAS was unavailable. Verified local files against `.cache/ski-status-nas/data-quality/batch-313-20261224T053046Z/sha256.json`. Copy to the NAS is pending. The next camera search still starts with Kronplatz, Sölden, Courchevel and Val Thorens.
+
+## Batch 314 · 2026-12-24 · Winter parking, group 1 of 4
+
+Reviewed 9 bases. Added 6 lot outlines, 2 garage pins and 0 entrances. Parking now covers 57 of 84 bases. Withheld 8 candidates. Geometry, source, whitespace and 19 focused checks passed.
+
+| Ski area | Base | Confirmed parking | Next check |
+| --- | --- | --- | --- |
+| Palisades Tahoe | Everline | Everline visitor self-parking | Check winter signs for permitted stays and any reserved sections before marking individual rows. |
+| Palisades Tahoe | Alpine | Alpine Meadows base parking | A current detailed plan is needed to split carpool and reserved rows from general parking. |
+| Big Sky Resort | Moonlight | Deferred | Require signed day access or an operator visitor plan for Moonlight Lodge. Madison Base Lot is already mapped. |
+| Big Sky Resort | Montage | Deferred | Confirm a hotel visitor parking entrance, access terms and a clear view before placing a pin. |
+| Grandvalira | Canillo | Plaça Major parking | Obtain a signed entrance plan for La Arenyeta and Prat del Riu. |
+| Grandvalira | Soldeu | Basers parking (Bassers Grandvalira), Avet parking | Check both ramps against an operator entrance plan, especially the offset at Avet. |
+| Grandvalira | Pas de la Casa | Plaça dels Coprínceps parking | Check the municipal barrier and signed route before naming the slopeside lot. |
+| Deer Valley Resort | Jordanelle | Jordanelle gondola parking | Only extend south with operator confirmation of skier access. |
+| Deer Valley Resort | East Village | Deer Valley East Village parking | Recheck the west parcel and shuttle stop after the next village construction phase. |
+
+## Batch 315 · 2026-12-24 · Winter parking, group 2 of 4
+
+Reviewed 5 bases. Added 1 lot outlines, 1 garage pins, 0 entrances and 2 approximate parking areas. Parking now covers 61 of 84 bases. Withheld 6 candidates. Geometry, source, whitespace and 19 focused checks passed.
+
+| Ski area | Base | Confirmed parking | Next check |
+| --- | --- | --- | --- |
+| Ischgl / Samnaun | Ischgl · Fimba | Parking Lounge Ischgl | Confirm the public inbound lane at Parking Lounge separately from the exit and through route. |
+| Ischgl / Samnaun | Samnaun · Ravaisch | Ravaisch Bergbahnen parking | Obtain a winter row plan that separates the bridge, bus stop and overflow sections. |
+| Kronplatz / Plan de Corones | Perca | Deferred | Check municipal winter signs for day parking and a pedestrian connection to Perca station. |
+| Kronplatz / Plan de Corones | Piculin | Piculin gondola customer parking | Look for signed ski overflow access south of the station. |
+| Kronplatz / Plan de Corones | Passo Furcia | Passo Furcia parking | Check snow-season limits at the forest edge and locate the signed accessible spaces by Ruis. |
+
+## Batch 316 · 2026-12-24 · Winter parking, group 3 of 4
+
+Reviewed 10 bases. Added 4 lot outlines, 0 garage pins, 0 entrances and 7 approximate parking areas. Parking now covers 71 of 84 bases. Withheld 4 candidates. Geometry, source, whitespace and 19 focused checks passed.
+
+| Ski area | Base | Confirmed parking | Next check |
+| --- | --- | --- | --- |
+| Shiga Kogen Mountain Resort | Hoppo Onsen | P03 Hoppo Onsen parking | Separate the few spaces at the gondola door only if a plan identifies them. |
+| Shiga Kogen Mountain Resort | Takamagahara | P04 Takamagahara Mammoth parking | Recheck the winter-only sections when a signed row plan is available. |
+| Shiga Kogen Mountain Resort | Ichinose | Ichinose Panorama parking | Check P07 and the guest-only rows against a winter sign plan before splitting the hotel frontage. |
+| Shiga Kogen Mountain Resort | Yakebitaiyama · East | Yakebitaiyama No. 1 gondola day parking | Verify the day entrance and seasonal divider by Prince East. |
+| Shiga Kogen Mountain Resort | Yakebitaiyama · South | Yakebitaiyama No. 2 gondola day parking | Locate the winter divider between skier and hotel spaces. |
+| Shiga Kogen Mountain Resort | Yakebitaiyama · West | Yakebitaiyama West day parking | Verify the guest boundary before drawing separate West lot outlines. |
+| Zao Onsen Ski Resort | Yokokura | P5 Yokokura ropeway parking | Geolocate the new gate and separate lots 2 and 3 before publishing their outlines. |
+| Zao Onsen Ski Resort | Zao Onsen | Reisen Plaza visitor parking | Confirm winter signs and the duration limit on Takayu Street. The former filling-station option closes in winter. |
+| Zao Onsen Ski Resort | Nakamori | P4 Nakamori Chuo Ropeway parking | Locate the signed south bays and check the permit boundary west of the road. |
+| Zao Onsen Ski Resort | Uwanodai | P2 Uwanodai No. 1 parking, P1 Ryuzan parking | Check the upper and lower Ryuzan boundaries separately before outlining P1. |
+
+## Batch 317 · 2026-12-24 · Winter parking, group 4 of 4
+
+Reviewed 10 bases. Added 5 lot outlines, 1 garage pins, 0 entrances and 5 approximate parking areas. Parking now covers 81 of 84 bases. Withheld 8 candidates. Geometry, source, whitespace and 19 focused checks passed.
+
+| Ski area | Base | Confirmed parking | Next check |
+| --- | --- | --- | --- |
+| Portes du Soleil | Morzine · Super Morzine | Palais des Sports parking | Check the walking connection and seasonal entry signs. No separate garage entrance was established here. |
+| SkiWelt | Hopfgarten | Hopfgarten lift parking by P1 | Find the P1 garage ramp and signed extension independently of the general address. |
+| SkiWelt | Brixen im Thale | Hochbrixen gondola parking | Check the parking garage entry and south extension after construction. |
+| Mayrhofen / Hippach | Hochschwendberg | Möslbahn parking garage | Locate the signed vehicle entrance between the building and the underground section. |
+| Alta Badia | Corvara · Col Alto | P12 Sport Kostner parking, P1 Chiesa Vecchia parking | Confirm who can use the station court before adding a third lot. |
+| Val di Fassa / Carezza | Nova Levante | Plangenbrugg gondola parking | Confirm how far the public bays extend along the wooded end of Plangenbrugg. |
+| Val di Fassa / Carezza | Passo Pordoi | Sass Pordoi cable car parking | Obtain a winter car and coach layout before splitting levels or drawing the field boundary. |
+| Alpe Cimbra – Folgaria / Lavarone | Fondo Piccolo | Fondo Piccolo base parking | Check the current limits of car and camper spaces after the ground works. |
+| Alpe Cimbra – Folgaria / Lavarone | Serrada | Serrada chairlift parking | Check the separate village meter zone on Via Depero and the smaller courts nearest the chair. |
+| Alpe Cimbra – Folgaria / Lavarone | Fiorentini | Fiorentini Coston parking | Confirm the winter plough line and separation from chalet customer parking. |
+
+### Winter parking at 34 bases · Batches 314–317 · December 23, 2026
+
+The [34-base review](visitor-facilities/base-parking/README.md) covered 14 ski areas in four batches. We used descending published skiable acreage, then lift count at the six resorts without acreage. Parking rose from 50 to 81 of the 84 studied bases. Of the 31 gains, 24 have lift parking, six have village options and Everline has a time limit. The [three unresolved bases](visitor-facilities/base-parking/README.md#remaining-gaps) are Moonlight and Montage at Big Sky and Perca at Kronplatz. The [base decisions](visitor-facilities/base-parking/bases.csv) give the next evidence to check.
+
+The 34 new searchable pins include 16 outlined parking sections, four garage locations and 14 approximate sites. No earlier pin moved. The 34 bases rose from 222 to 256 destinations. The [map inventory](visitor-facilities/base-parking/current.csv) has 2,338 destinations on 1,847 pins at 412 areas. It includes 294 parking entries at 106 areas. Search covers 598 resorts and 46,137 features, of which 40,625 have geometry and 5,512 are listings.
+
+The [position review](visitor-facilities/base-parking/locations.csv) records 60 candidates, including 26 withheld. All 16 pins with displayed lot boundaries fall inside the usable outlines. Three lots preserve seven internal exclusions. Thirteen published waypoints differ by 4.5–109.2 m with a median of 33.7 m. Ravaisch used the waypoint latitude for placement. The comparisons measure source agreement. Avet and Möslbahn have the two largest offsets and still need entrance coordinates.
+
+We checked 27 existing road approaches for 12 resorts and two distinct passes, Donner Summit and Passo di Costalunga. Grandvalira and Kronplatz have no approach records. No roads or pass records changed. All 14 runtime resort icons matched their checksums.
+
+Full generation and replay, nine partial replays, visitor controls and report generation, 86 Python tests, 766 ski tests, TypeScript, targeted lint and whitespace checks passed. The Chromium and WebKit suite passed 58 of 60 on the first run. Two WebKit parking menu assertions timed out and both passed on an isolated rerun. Chromium opened all 34 additions through search and verified active pins, links, cards and exact displayed polygon rings on local map fixtures.
+
+All 176 files in `.cache/ski-status-nas/assets/manifests/20261224T072912Z.json` passed size and SHA-256 checks. They comprise 82 visitor references, seven plans, ten geographic extracts, 72 aerial references and five trail maps. The Yakebitaiyama and Alpe Cimbra maps were new to the archive. No original icons or variants were added. The NAS was unavailable. The assets, batch manifests and combined manifest are pending at `N:\projects\ski-status\assets\manifests\20261224T072912Z.json`. Four verified snapshots await copying from `.cache/ski-status-nas/data-quality` to `N:\projects\ski-status\data-quality`.
+
+## Batch 318 · 2026-12-24 UTC · Winter visitor access
+
+The [five checks at four resorts](visitor-facilities/parking-access/README.md) covered the last three parking gaps and the two largest garage offsets. **81 of 84 bases retain mapped parking.** Six cards now link to an alternative lot or a separate vehicle approach. The two new searchable junctions raise the study bases to 607 destinations. No prior pin moved.
+
+| Resort | Base | Confirmed | Remaining evidence |
+| --- | --- | --- | --- |
+| Big Sky | Moonlight | Private lodge. Linked Madison Base Lot. | Explicit public parking terms and signs at the court. |
+| Big Sky | Montage | Public dining and shopping, hotel valet only. Linked Exchange Lot. | Day-visitor terms and a signed valet handoff point. |
+| Grandvalira | Soldeu | P5 Avet approach at the turn toward the bridge, 7.0 m from a second listing. | Signed inbound lane or barrier plan. |
+| Kronplatz | Perca | Ski train, restricted station parking and roadworks. Linked Reischach from the gondola and station. | Current permit route and parking card arrangements during construction. |
+| Mayrhofen | Hochschwendberg | Möslbahn driveway junction, 2.5 m from the winter walk start. | Signed inbound lane or barrier plan. |
+
+The [new comparisons](visitor-facilities/parking-access/positions.csv) measure source agreement at the junctions. The garage pins remain 109.2 m and 70.7 m from their original directory waypoints. The [two restricted Perca sites](visitor-facilities/parking-access/restricted.csv) are review records only. Reopen the checks when signed entrance plans or current winter access terms become available.
+
+The [412-area inventory](visitor-facilities/parking-access/current.csv) now has 2,340 destinations on 1,849 pins. Parking remains at 294 entries across 106 areas. Search covers 598 resorts and 46,139 features, with 40,627 positioned and 5,512 listing only. We checked four existing road approaches across Big Sky and Mayrhofen with zero passes. Grandvalira and Kronplatz have no highway approach records. No highway or pass data changed.
+
+Full replay, three partial replays, visitor controls, 88 Python tests, 767 ski tests, 34 Chromium and WebKit tests, type checking, lint and whitespace checks passed. The local map also opened all 24 affected search results and their links in both desktop 2D and phone 3D with fixture tiles.
+
+We staged 37 files. They include 19 visitor references, seven aerial views, five photos and three geographic extracts. We also staged a transport plan, a winter GPX track and a review note for the Montage FAQ. The site returned HTTP 403 on the direct FAQ download. All file sizes and hashes matched. Seven existing trail map files and four runtime icons matched their hashes. No new trail maps, original icons or variants were archived.
+
+The NAS was unavailable. The local manifest is `.cache/ski-status-nas/assets/manifests/20261224T075327Z.json`. The pending destination is `N:\projects\ski-status\assets\manifests\20261224T075327Z.json`. The local snapshot at `.cache/ski-status-nas/data-quality/batch-318-20261224T080212Z` awaits copying to `N:\projects\ski-status\data-quality`.
+
+## Batch 319 · 2026-12-24 · Area parking, group 1 of 31
+
+Added 15 parking pins at 9 of 10 areas. Coverage reached 115 of 412. Checked 28 existing road approaches at 9 areas and 5 passes. Replay, 35 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| La Thuile – Espace San Bernardo | Funivie parking (lot) | — |
+| Park City Mountain | Main Lot (lot), First Time Lot (lot), Silver King Lot (lot) | — |
+| Vail Mountain | Vail Village Parking Structure (garage), Lionshead Parking Structure (garage) | — |
+| Powder Mountain | Timberline parking (lot), Hidden Lake parking (lot) | — |
+| Heavenly Mountain Resort | California Lodge lot (lot) | — |
+| Corralco Resort de Montaña | Deferred | The 2026 plan identifies parking at Cafetería 1600. The snow-free aerial shows dark ground and equipment beside the building. Obtain the winter plowing limits before choosing a site. |
+| Mt. Bachelor | West Village parking (lot), Sunrise parking (lot) | — |
+| Lake Louise Ski Resort | Lake Louise ski parking (lot) | — |
+| RED Mountain Resort | Topping Creek parking (lot) | — |
+| Les 7 Laux | Prapoutel parking (area), Le Pleynet parking (lot) | — |
+
+Next group starts with Kicking Horse Mountain Resort.
+
+## Batch 320 · 2026-12-24 · Area parking, group 2 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 125 of 412. Checked 21 existing road approaches at 10 areas and 4 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Kicking Horse Mountain Resort | Day Lodge parking (lot) | — |
+| Banff Sunshine Village | Main day lot (lot) | — |
+| Snowmass | Two Creeks parking (lot) | — |
+| SilverStar Mountain Resort | Village day parking (lot) | — |
+| Whitewater Mountain Resort | A-lot parking (lot) | — |
+| Northstar California Resort | Preferred Paid Lot (lot) | — |
+| Keystone Resort | River Run Gondola Lot (lot) | — |
+| Revelstoke Mountain Resort | Village day parking (lot) | — |
+| Snowbasin Resort | Earl’s A (lot), Earl’s B (lot) | — |
+| Panorama Mountain Resort | Upper Village day parking (lot) | — |
+
+Next group starts with Breckenridge Ski Resort.
+
+## Batch 321 · 2026-12-24 · Area parking, group 3 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 135 of 412. Checked 28 existing road approaches at 9 areas and 5 passes. Replay, 23 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Breckenridge Ski Resort | North Gondola Lot (lot), South Gondola Lot (lot) | — |
+| Schweitzer Mountain Resort | Gateway Lot (lot) | — |
+| Alta Ski Area | Wildcat Lot (lot) | — |
+| Grand Targhee Resort | Lot 1 (lot) | — |
+| Bogus Basin | Bogus Creek Lodge parking (area) | — |
+| Sun Valley – Bald Mountain | River Run base parking (lot) | — |
+| Fernie Alpine Resort | Village parking (lot) | — |
+| Snowbird | Gad Valley parking near Creekside (site) | — |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | Schattberg X-press parking (lot) | — |
+| 49° North Mountain Resort | Main base parking (lot) | — |
+
+Next group starts with Kirkwood Mountain Resort.
+
+## Batch 322 · 2026-12-24 · Area parking, group 4 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 145 of 412. Checked 27 existing road approaches at 10 areas and 7 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Kirkwood Mountain Resort | Upper Red Cliffs parking (lot), Lower Red Cliffs parking (lot) | — |
+| Discovery Ski Area | Discovery day lodge parking (site) | — |
+| Bridger Bowl | Bridger Bowl skier parking (lot) | — |
+| Mission Ridge Ski & Board Resort | Mission Ridge skier parking (lot) | — |
+| Montana Snowbowl | Snowbowl day parking (site) | — |
+| Niseko United | Grand Hirafu No. 1 parking (lot) | — |
+| Sierra-at-Tahoe Ski Resort | B Lot (lot) | — |
+| Brundage Mountain Resort | Main Lot (lot) | — |
+| Kimberley Alpine Resort | Main resort parking (lot) | — |
+| Loveland Ski Area | Loveland Basin parking (lot) | — |
+
+Next group starts with Pal Arinsal.
+
+## Batch 323 · 2026-12-24 · Area parking, group 5 of 31
+
+Added 12 parking pins at 10 of 10 areas. Coverage reached 155 of 412. Checked 28 existing road approaches at 9 areas and 6 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Pal Arinsal | La Caubella parking (lot) | — |
+| Marmot Basin | Park and Ski lots 1–4 (site) | — |
+| Valle Nevado | Plaza La Góndola parking (lot) | — |
+| Mt. Spokane Ski & Snowboard Park | Lodge 2 skier lot (lot) | — |
+| Mount Washington Alpine Resort | Alpine Lodge parking (lot) | — |
+| Timberline Lodge Ski Area | Main Lot (lot), Salmon River Lot (lot) | — |
+| Bear Valley Mountain Resort | Main base parking (lot) | — |
+| Sugar Bowl Resort | West Bay parking (lot), East Bay parking (lot) | — |
+| Purgatory Resort | Main Village lot (lot) | — |
+| Red Lodge Mountain | Main Lodge base parking (lot) | — |
+
+Next group starts with Alyeska Resort.
+
+## Batch 324 · 2026-12-24 · Area parking, group 6 of 31
+
+Added 12 parking pins at 10 of 10 areas. Coverage reached 165 of 412. Checked 25 existing road approaches at 10 areas and 1 passes. Replay, 22 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Alyeska Resort | Alyeska Resort parking – tram side (lot), Alyeska Resort parking – west (lot) | — |
+| Powderhorn Mountain Resort | Base Lodge parking (lot) | — |
+| Silver Mountain Resort | Gondola Village parking (lot) | — |
+| Crested Butte Mountain Resort | Main Lot (area) | — |
+| Killington Resort | Snowshed parking (lot), Ramshead parking (lot) | — |
+| Great Divide Ski Area | Base Lodge day lots (site) | — |
+| June Mountain | Lower J1 lot (site) | — |
+| Kitzbühel | P5 Hornbahn parking (lot) | — |
+| White Pass Ski Area | White Pass day parking (lot) | — |
+| Sugarloaf | Parking Lot C (lot) | — |
+
+Next group starts with Homewood Mountain Resort.
+
+## Batch 325 · 2026-12-24 · Area parking, group 7 of 31
+
+Added 12 parking pins at 10 of 10 areas. Coverage reached 175 of 412. Checked 20 existing road approaches at 10 areas and 2 passes. Replay, 22 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Homewood Mountain Resort | North Base Main Parking Lot (lot) | — |
+| Mt. Rose Ski Tahoe | Main Lodge parking (lot), Winters Creek Lodge parking (lot) | — |
+| Solitude Mountain Resort | Moonbeam Lot (site) | — |
+| Thredbo | Friday Flat day parking (lot), P4 Parking (lot) | — |
+| Monarch Mountain | Monarch Lodge parking (lot) | — |
+| Apex Mountain Resort | Apex Main Parking Lot (lot) | — |
+| Falls Creek | The Gully day parking (lot) | — |
+| The Remarkables | P1 parking (lot) | — |
+| Ordino Arcalís | L’Hortell parking (lot) | — |
+| Brighton Resort | Brighton main parking (site) | — |
+
+Next group starts with Aspen Highlands.
+
+## Batch 326 · 2026-12-24 · Area parking, group 8 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 185 of 412. Checked 15 existing road approaches at 10 areas and 2 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Aspen Highlands | Aspen Highlands Base Village Parking Garage (garage) | — |
+| Lookout Pass Ski & Recreation Area | Main parking (lot) | — |
+| Lutsen Mountains | Ski Hill Road parking (lot) | — |
+| Mt. Hood Skibowl | Skibowl West Parking (lot) | — |
+| Powder King Mountain Resort | Powder King main parking (site) | — |
+| Aspen Mountain | Rio Grande Parking Plaza (area) | — |
+| Mt Hutt | Mount Hutt base parking (lot) | — |
+| Sunday River | South Ridge parking (lot) | — |
+| Dodge Ridge | Main Lower Lot (lot) | — |
+| Beaver Mountain | Main base parking (lot) | — |
+
+Next group starts with Megève Ski Area.
+
+## Batch 327 · 2026-12-24 · Area parking, group 9 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 195 of 412. Checked 13 existing road approaches at 9 areas and 0 passes. Replay, 22 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Megève Ski Area | Rochebrune surface parking (area) | — |
+| China Peak | China Peak lower parking (lot) | — |
+| Hoodoo Ski Area | Hoodoo day parking (lot) | — |
+| Hotham Alpine Resort | Alpine Gateway multilevel car park (garage) | — |
+| Kelly Canyon | Kelly Canyon guest parking (lot) | — |
+| Arizona Snowbowl | Snowbowl day parking (lot) | — |
+| Kvitfjell | Vestsiden Skitorget parking (area) | — |
+| Tremblant | P1 parking (lot), P2 parking (lot) | — |
+| Cortina d’Ampezzo | Socrepes parking (lot) | — |
+| Moose Mountain Ski Resort | Base Lodge lot (lot) | — |
+
+Next group starts with Mt Buller.
+
+## Batch 328 · 2026-12-24 · Area parking, group 10 of 31
+
+Added 12 parking pins at 10 of 10 areas. Coverage reached 205 of 412. Checked 11 existing road approaches at 7 areas and 0 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Mt Buller | Horse Hill Carpark (lot) | — |
+| Kitzsteinhorn / Maiskogel | Kitzsteinhorn P1 parking (lot), Maiskogel valley station parking (lot) | — |
+| Beidahu Ski Resort | Beidahu outdoor parking (lot) | — |
+| Hudson Bay Mountain | Hudson Bay Mountain base parking (lot) | — |
+| Eldora Mountain Resort | Eldora base parking (lot) | — |
+| Hintertux Glacier | Hintertux Glacier surface parking (lot), Hintertux Glacier underground garage (garage) | — |
+| Okemo Mountain Resort | Clock Tower base parking (lot) | — |
+| Ski Santa Fe | Lower Parking Lot (lot) | — |
+| Hochfügen-Hochzillertal | Hochzillertal parking garage (garage) | — |
+| Brian Head Resort | Navajo Lodge parking (lot) | — |
+
+Next group starts with Eagle Point.
+
+## Batch 329 · 2026-12-24 · Area parking, group 11 of 31
+
+Added 11 parking pins at 9 of 10 areas. Coverage reached 214 of 412. Checked 15 existing road approaches at 9 areas and 1 passes. Replay, 28 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Eagle Point | Deferred | The village plan and aerial identify the Skyline Lodge clearings. The operator closed the 2026–27 winter season following the Cottonwood Fire. Recheck access after reopening. |
+| Eaglecrest Ski Area | Main lot (site) | — |
+| Showdown Montana | Main parking (lot) | — |
+| Mt. Shasta Ski Park | Mt. Shasta Ski Park parking (lot) | — |
+| Angel Fire Resort | Green Lot (lot), Blue Lot parking (lot) | — |
+| Mount Bohemia | Mount Bohemia parking (lot) | — |
+| Mount Snow | Lot D (lot), Lot E (lot) | — |
+| Baldy Mountain Resort | Day parking (site) | — |
+| Black Mountain of Maine | Base parking (lot) | — |
+| Cypress Mountain | Lot 1A (lot) | — |
+
+Next group starts with Saddleback.
+
+## Batch 330 · 2026-12-24 · Area parking, group 12 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 224 of 412. Checked 23 existing road approaches at 8 areas and 0 passes. Replay, 25 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Saddleback | Base Lodge parking (lot) | — |
+| Terry Peak | Stewart Lodge lot (site) | — |
+| Lake Songhua Resort | Lake Songhua resort parking (lot) | — |
+| Sugarbush Resort | Lincoln Peak parking (lot) | — |
+| Willamette Pass | Main ski lot (site) | — |
+| Mont-Sainte-Anne | South P1 parking (lot) | — |
+| Hakuba Happo-One | Happo village parking (lot) | — |
+| Arai Mountain Resort | Village Station parking (lot) | — |
+| Rusutsu Resort | West Mountain resort parking (lot) | — |
+| St. Moritz – Corviglia | Pradè parking garage (garage) | — |
+
+Next group starts with Donner Ski Ranch.
+
+## Batch 331 · 2026-12-24 · Area parking, group 13 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 234 of 412. Checked 23 existing road approaches at 10 areas and 2 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Donner Ski Ranch | Donner Ski Ranch day parking (lot) | — |
+| Pomerelle Mountain Resort | Upper lot (lot) | — |
+| Snow King Mountain | Snow King base parking (lot) | — |
+| Stowe Mountain Resort | Gondola parking (lot) | — |
+| Tsugaike Mountain Resort | Tsugaike Central parking (lot) | — |
+| Cooper | Cooper day lot (lot) | — |
+| Furano Ski Resort | Furano Zone base parking (lot), Kitanomine Zone base parking (lot) | — |
+| Buttermilk | Buttermilk Main lot (lot) | — |
+| Pico Mountain | Pico day lot (site) | — |
+| Nekoma Mountain | South A parking (lot) | — |
+
+Next group starts with Bretton Woods.
+
+## Batch 332 · 2026-12-24 · Area parking, group 14 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 244 of 412. Checked 22 existing road approaches at 10 areas and 1 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Bretton Woods | Alpine base parking (lot) | — |
+| Gore Mountain | Main base parking (lot) | — |
+| Bluewood | Bluewood base parking (lot) | — |
+| Mont Edouard | Main lot (lot) | — |
+| Mt. Abram | Mainside lot (site) | — |
+| The Highlands at Harbor Springs | Day Lodge visitor parking (site) | — |
+| Massif du Sud | Main station parking (lot) | — |
+| Le Massif de Charlevoix | Summit parking (lot) | — |
+| Granby Ranch | Main day lot (lot) | — |
+| Loon Mountain Resort | South Peak parking (lot) | — |
+
+Next group starts with Harper Mountain.
+
+## Batch 333 · 2026-12-24 · Area parking, group 15 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 254 of 412. Checked 18 existing road approaches at 10 areas and 1 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Harper Mountain | Lodge day parking (lot) | — |
+| Jay Peak Resort | Main Stateside lot (lot), Main Hotel Jay lot (area) | — |
+| Titus Mountain | Lower base lot (site) | — |
+| Beito Resort | P7 Skiparkering nedre (lot) | — |
+| Levi Ski Resort | Levi Zero Point parking (lot) | — |
+| White Pine Resort | Base lodge parking (site) | — |
+| Manning Park | Alpine ski parking (lot) | — |
+| Togari Onsen Snow Resort | Sky Dragon Field parking (lot) | — |
+| Kaunertal Glacier | Glacier Centre parking (lot) | — |
+| Station touristique Stoneham | Stoneham base parking (lot) | — |
+
+Next group starts with Yuzawa Nakazato Snow Resort.
+
+## Batch 334 · 2026-12-24 · Area parking, group 16 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 264 of 412. Checked 19 existing road approaches at 10 areas and 0 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Yuzawa Nakazato Snow Resort | Nakazato ski base parking (lot) | — |
+| Kandatsu Snow Resort | Kandatsu day parking (lot) | — |
+| Hunter Mountain | Hunter Main Parking Lot (lot) | — |
+| Attitash Mountain Resort | Attitash Main Parking (lot) | — |
+| Hakuba Iwatake Snow Field | Central lot (site) | — |
+| Folgarida-Marilleva | Daolasa gondola parking (lot) | — |
+| Blue Knob All Season Resort | Summit ski-area lot (area) | — |
+| Bolton Valley Resort | Main base parking (lot) | — |
+| Devil's Head Resort | Ski base parking (lot) | — |
+| Sandia Peak Ski Area | Sandia Peak Ski Area parking (lot) | — |
+
+Next group starts with Whitecap Mountains Resort.
+
+## Batch 335 · 2026-12-24 · Area parking, group 17 of 31
+
+Added 12 parking pins at 10 of 10 areas. Coverage reached 274 of 412. Checked 22 existing road approaches at 10 areas and 2 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Whitecap Mountains Resort | Whitecap base parking (site) | — |
+| Whiteface Mountain | River Parking Lot (lot), Lake Placid Lot (lot) | — |
+| Hakuba Goryu | Goryu base parking (lot) | — |
+| Pitztal Glacier / Rifflsee | Glacier Express P2 parking (lot), Glacier Express P3 parking (lot) | — |
+| Sun Valley – Dollar Mountain | Dollar Mountain day parking (lot) | — |
+| Cannon Mountain | Lot 2 (lot) | — |
+| Red River Ski & Summer Area | Red River base parking (lot) | — |
+| Seven Springs Mountain Resort | Main Lodge Lot (lot) | — |
+| Pajarito Mountain | Pajarito parking lot (lot) | — |
+| Mona Yongpyong | Dragon Plaza parking (lot) | — |
+
+Next group starts with Mountain High.
+
+## Batch 336 · 2026-12-24 · Area parking, group 18 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 284 of 412. Checked 17 existing road approaches at 9 areas and 0 passes. Replay, 23 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Mountain High | West main parking (lot) | — |
+| Waterville Valley Resort | Waterville Valley day parking (lot) | — |
+| Burke Mountain Resort | Mid Burke parking (lot) | — |
+| Hochzeiger Bergbahnen Pitztal AG | P1 Hochzeigerbahn parking (lot) | — |
+| Big Powderhorn | Caribou Lodge parking (lot) | — |
+| Shames Mountain | Lower parking lot (site) | — |
+| Ragged Mountain Resort | Lot 3 (lot) | — |
+| Nub's Nob | Main day parking (site) | — |
+| Takasu Snow Park | Center House parking (lot) | — |
+| Hafjell | Skitorget parking (site) | — |
+
+Next group starts with Muica Snow Resort.
+
+## Batch 337 · 2026-12-24 · Area parking, group 19 of 31
+
+Added 13 parking pins at 10 of 10 areas. Coverage reached 294 of 412. Checked 28 existing road approaches at 10 areas and 1 passes. Replay, 25 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Muica Snow Resort | Muika day parking (lot) | — |
+| Snow Summit | Snow Summit Upper Lot (lot), Brownie Lane Lot (lot) | — |
+| Mount Sunapee | Lot 1 (lot) | — |
+| Marble Mountain | Main Lodge lot (lot) | — |
+| Gunstock Mountain Resort | Main Parking Lot (lot) | — |
+| Mount Cain | Main Parking Lot (site) | — |
+| Greek Peak Mountain Resort | Main ski-area parking (lot) | — |
+| Sipapu Ski & Summer Resort | Sipapu ski base parking (lot) | — |
+| Magic Mountain Ski Area | Lot A (lot), Lot B (lot) | — |
+| Sasquatch Mountain Resort | P1 Parking Lot (lot), P2 Parking Lot (lot) | — |
+
+Next group starts with Asessippi Ski Area & Resort.
+
+## Batch 338 · 2026-12-24 · Area parking, group 20 of 31
+
+Added 14 parking pins at 10 of 10 areas. Coverage reached 304 of 412. Checked 20 existing road approaches at 8 areas and 2 passes. Replay, 26 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Asessippi Ski Area & Resort | Day Lodge parking (site) | — |
+| Bousquet Mountain | Main parking lot (area) | — |
+| Granite Peak | Main day lot (lot) | — |
+| Middlebury Snowbowl | Snowbowl parking lot (lot) | — |
+| Mount Baldy Ski Area | Chalet parking (lot) | — |
+| Mt Seymour | P4 (lot), P2 (lot), P3 (lot) | — |
+| Bear Mountain | Bear Mountain Base Lot (lot) | — |
+| Mt. Norquay | Norquay base lot (lot) | — |
+| Buffalo Ski Club | Tamarack Lodge parking (lot), Sitzmarker Lodge parking (lot), Buffalo Lodge parking (lot) | — |
+| Spirit Mountain | Grand Avenue Chalet lot (lot) | — |
+
+Next group starts with Mount St. Louis Moonstone.
+
+## Batch 339 · 2026-12-24 · Area parking, group 21 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 314 of 412. Checked 4 existing road approaches at 3 areas and 1 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Mount St. Louis Moonstone | Mount St. Louis base parking (lot) | — |
+| Mont Rigaud | Mont Rigaud visitor parking (site) | — |
+| Balme – Le Tour / Vallorcine | Le Tour car park (lot) | — |
+| WhitePIA Takasu | Main resort parking (site) | — |
+| Pyhä Ski Resort | Naava visitor center parking (lot) | — |
+| Destination Owls Head | Ski base parking (lot) | — |
+| Ruka Ski Resort | Ruka Village heated parking hall (garage) | — |
+| Hakuba Cortina Snow Resort | Hotel Green Plaza Hakuba parking (lot) | — |
+| Hakuba Norikura Onsen Snow Resort | Wakaguri day-visitor parking (lot) | — |
+| Ski Mont Blanc | Stationnement du versant Blanc (lot) | — |
+
+Next group starts with Pats Peak.
+
+## Batch 340 · 2026-12-24 · Area parking, group 22 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 324 of 412. Checked 0 existing road approaches at 0 areas and 0 passes. Replay, 23 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Pats Peak | Main ski area parking (lot) | — |
+| Mont Ripley Ski Area | Mont Ripley Parking (lot) | — |
+| Dartmouth Skiway | Dartmouth Skiway base parking (lot) | — |
+| Searchmont Resort | Main lodge visitor parking (lot) | — |
+| White Resort Hakuba Sanosaka | Lots 1 and 2 (site) | — |
+| Camp Fortune | Main base parking (lot) | — |
+| Val d'Irène | Stationnement du chalet principal (lot) | — |
+| Fairmont Hot Springs | Ski Chalet parking (lot) | — |
+| Powder Ridge Mountain Park (Connecticut) | Base parking (lot) | — |
+| Trollhaugen Ski Area | Main Lodge parking (lot) | — |
+
+Next group starts with Hakuba 47 Winter Sports Park.
+
+## Batch 341 · 2026-12-24 · Area parking, group 23 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 334 of 412. Checked 0 existing road approaches at 0 areas and 0 passes. Replay, 25 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Hakuba 47 Winter Sports Park | Hakuba47 base parking (lot) | — |
+| Cupid Valley | Center House parking (site) | — |
+| Mount Kato | Mount Kato visitor parking (lot) | — |
+| Frost Fire Park | Main parking (area) | — |
+| Cuchara | Cuchara Mountain Park visitor lot (site) | — |
+| Detroit Mountain | Main base parking (lot) | — |
+| Mt. Holiday | Mt. Holiday main lot (lot) | — |
+| Boston Mills | Boston Mills lodge parking (site) | — |
+| Ski Saint-Bruno | Stationnement du chalet principal (lot) | — |
+| Paul Bunyan Ski Hill | Base parking (site) | — |
+
+Next group starts with Hyland Hills.
+
+## Batch 342 · 2026-12-24 · Area parking, group 24 of 31
+
+Added 9 parking pins at 9 of 10 areas. Coverage reached 343 of 412. Checked 9 existing road approaches at 6 areas and 2 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Hyland Hills | Premium chalet lot (lot) | — |
+| Nutt Hill | Deferred | The winter plan shows the chalet and tow but no unambiguous visitor parking. The access clearing on the aerial does not establish winter use. Obtain a current arrival plan before assigning the adjacent field. |
+| Innsbruck Region | Stubai Glacier parking C (lot) | — |
+| Oberstdorf Kleinwalsertal Bergbahnen | Nebelhornbahn parking A (lot) | — |
+| Zermatt Matterhorn | Matterhorn Terminal Täsch garage (garage) | — |
+| 3 Zinnen Dolomites | Punka public parking (lot) | — |
+| Pontedilegno-Tonale | Parcheggio Cida (garage) | — |
+| Domaine skiable des Contamines | Le Pontet parking (lot) | — |
+| Crans-Montana Mountain Resort | Parking des Barzettes (garage) | — |
+| San Martino di Castrozza / Rolle Pass | Tognola base parking (area) | — |
+
+Next group starts with Stöten i Sälen.
+
+## Batch 343 · 2026-12-24 · Area parking, group 25 of 31
+
+Added 11 parking pins at 10 of 10 areas. Coverage reached 353 of 412. Checked 16 existing road approaches at 10 areas and 1 passes. Replay, 21 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Stöten i Sälen | Stötentorget guest parking (lot) | — |
+| Alpe Lusia / San Pellegrino | Ronchi gondola parking (lot) | — |
+| Cervino Ski Paradise | Cervino Ski Paradise car park (lot) | — |
+| Les Menuires | La Croisette outdoor parking (lot) | — |
+| Madonna di Campiglio | Grostè car park (lot) | — |
+| Steinplatte | Waidring gondola car park (lot), Seegatterl P1 parking (lot) | — |
+| Norefjell Ski Resort | Skistua parking (lot) | — |
+| Paganella Ski | Andalo–Doss Pelà gondola parking (lot) | — |
+| St. Moritz – Corvatsch | Corvatsch Surlej outdoor parking (lot) | — |
+| Les Houches – Saint-Gervais | Prarion parking (lot) | — |
+
+Next group starts with Pinzolo.
+
+## Batch 344 · 2026-12-24 · Area parking, group 26 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 363 of 412. Checked 15 existing road approaches at 10 areas and 0 passes. Replay, 18 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Pinzolo | Pinzolo gondola parking (lot) | — |
+| Andermatt – Sedrun | Andermatt station P1 and P2 (lot) | — |
+| Nendaz | Parking des Écluses (lot) | — |
+| St Johann in Tirol | P1 Harschbichl (lot) | — |
+| Thyon | Les Masses parking (garage) | — |
+| Rauriser-Hochalmbahnen | Hochalmbahn valley-station parking (lot) | — |
+| See | Medrigjochbahn parking (lot) | — |
+| Spieljoch | Spieljochbahn valley-station parking (lot) | — |
+| Veysonnaz | Parking des Grangettes (garage) | — |
+| Bergbahnen Hohsaas | Bergbahnen valley-station car park (lot) | — |
+
+Next group starts with Disentis 3000.
+
+## Batch 345 · 2026-12-24 · Area parking, group 27 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 373 of 412. Checked 12 existing road approaches at 9 areas and 1 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Disentis 3000 | Mountain Railways parking garage (site) | — |
+| Engstligenalp | Unter dem Birg car park (lot) | — |
+| La Tzoumaz | Le Taillay parking (lot) | — |
+| Pejo 3000 | Peio Fonti gondola car park (garage) | — |
+| Petzen | Petzen valley station parking (lot) | — |
+| Stranda Ski Resort | Stova 1957 parking (lot) | — |
+| Stuben am Arlberg | Stuben car park (lot) | — |
+| Riksgränsen | Riksgränsen village parking (lot) | — |
+| Snowriver Mountain Resort – Jackson Creek Summit | Sugar Maple Chalet day parking (lot) | — |
+| Björkliden | Lower ski-base parking (lot) | — |
+
+Next group starts with St. Moritz – Diavolezza / Lagalb.
+
+## Batch 346 · 2026-12-24 · Area parking, group 28 of 31
+
+Added 10 parking pins at 10 of 10 areas. Coverage reached 383 of 412. Checked 10 existing road approaches at 10 areas and 0 passes. Replay, 22 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| St. Moritz – Diavolezza / Lagalb | Lagalb valley car park (lot) | — |
+| Andermatt – Gemsstock | Gemsstock outdoor car park (lot) | — |
+| Bruson | Curala parking P3 (area) | — |
+| Crystal Ridge | Main Lodge parking (lot) | — |
+| Mt.T by Hoshino Resorts | Base Plaza indoor parking (site) | — |
+| St. Christoph am Arlberg | St. Christoph parking (area) | — |
+| Tschiertschen - Chur | Tschiertschen village day parking (lot) | — |
+| Nayoro Piyashiri Ski Resort | Sunpillar and ski base parking (lot) | — |
+| Big Moose | Base Lodge public lot (site) | — |
+| Brides-les-Bains | Parking de l’Olympe (site) | — |
+
+Next group starts with Canmore Ski Village.
+
+## Batch 347 · 2026-12-24 · Area parking, group 29 of 31
+
+Added 9 parking pins at 9 of 10 areas. Coverage reached 392 of 412. Checked 12 existing road approaches at 9 areas and 0 passes. Replay, 24 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Canmore Ski Village | Canmore Ski Center parking (lot) | — |
+| Murray Ridge Ski Area | Murray Ridge lodge parking (site) | — |
+| Quarry Road Trails | Event Parking Lot (lot) | — |
+| Bear Valley Adventure Company | Meadow Trailhead parking (lot) | — |
+| Bethel Village Trails | Bethel Village Winter Trail Center parking (lot) | — |
+| Black Jack Cross Country Ski Club | Main trailhead parking (lot) | — |
+| Caledonia Nordic Ski Club | Otway Day Lodge parking (lot) | — |
+| Carters XC Ski Center | Willowbrook Lodge lot (site) | — |
+| Dryden Ski Club Nordic Trails | Chalet lot (lot) | — |
+| Enchanted Forest XC | Deferred | The winter plan and aerial show a trailhead clearing. The announced 2026–27 season closure rules out current guest parking. Recheck on reopening. |
+
+Next group starts with Garnet Hill XC.
+
+## Batch 348 · 2026-12-24 · Area parking, group 30 of 31
+
+Added 9 parking pins at 9 of 10 areas. Coverage reached 401 of 412. Checked 9 existing road approaches at 6 areas and 1 passes. Replay, 28 evidence hashes, 10 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Garnet Hill XC | Garnet Hill Lodge parking (lot) | — |
+| Hardwood Ski and Bike | Main parking (lot) | — |
+| High Point XC Ski Center | Ski center lodge parking (site) | — |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot (area) | — |
+| Kenora Nordic & Biathlon Club | Mount Evergreen Chalet parking (site) | — |
+| Lech am Arlberg | Green Garage Rüfiplatz (garage) | — |
+| Manning Park Nordic Centre | Nordic Centre and Main Lodge parking (lot) | — |
+| Mike Wiegele Helicopter Skiing | Deferred | The Blue River guest listing confirms parking, but neither the winter resort information nor the aerial distinguishes guest stalls from helicopter operations and service space. Request a winter check-in or vehicle arrival diagram. |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking (site) | — |
+| St. Anton am Arlberg | Nassereinbahn P1 parking (lot) | — |
+
+Next group starts with Steamboat Ski Touring Center.
+
+## Batch 349 · 2026-12-24 · Area parking, group 31 of 31
+
+Added 6 parking pins at 6 of 6 areas. Coverage reached 407 of 412. Checked 6 existing road approaches at 4 areas and 2 passes. Replay, 15 evidence hashes, 6 icon hashes, whitespace checks and 21 focused tests passed.
+
+| Area | Confirmed parking | Next check |
+| --- | --- | --- |
+| Steamboat Ski Touring Center | Steamboat Ski Touring Center parking (site) | — |
+| Telemark Nordic Center | Telemark main trailside parking (lot) | — |
+| Turpin Meadow Ranch | Turpin Meadow Ranch Nordic parking (area) | — |
+| Whitehorse Nordic Centre | Mount McIntyre Recreation Centre parking (lot) | — |
+| Williams Lake Cross Country Ski Club | Lodge lot (site) | — |
+| Zürs am Arlberg | Trittkopf day car park (site) | — |
+
+## Batch 350 · 2026-12-24 · Enchanted Forest XC follow-up
+
+A [December update](https://redrivernm.net/article-archive/enchanted-forest-will-open-after-all-beloved-winter-tradition-returns) and the [operator’s weather-dependent opening plan](https://www.enchantedforestxc.com/) supersede the closure report used in batch 347. The current tables apply this correction to group 29. The original snapshot remains intact.
+
+| Area | Confirmed parking | Remaining check |
+| --- | --- | --- |
+| Enchanted Forest XC | Added approximate Day Lodge parking using the [winter map](https://www.enchantedforestxc.com/trail-map), [parking node](https://www.openstreetmap.org/node/144366094), USDA and Esri imagery. The lodge address lies 35.2 m away. | Check the signed winter limits before outlining the gravel area. |
+
+Coverage rose to 408 of 412. Six evidence files for this area and the runtime icon matched their hashes. No road approaches or passes were added. The full and partial replays, search, 91 Python tests, 767 ski tests, 36 browser checks and whitespace checks passed.
+
+## Area parking run summary · December 24, 2026
+
+[Coverage and positioning report](visitor-facilities/area-parking/README.md) · [Batch totals](visitor-facilities/area-parking/batches.csv) · [Area decisions](visitor-facilities/area-parking/areas.csv) · [Coordinates and imagery](visitor-facilities/area-parking/locations.csv)
+
+Batches 319–349 reviewed all 306 areas in descending reported acreage, with lift counts used for the 74 lacking acreage. Batch 350 revisited one of those areas, Enchanted Forest XC, after a change of operator. Across the 31 groups and one correction, 302 areas gained 334 searchable parking destinations. Parking coverage grew from 106 to 408 of 412 areas (25.7% to 99.0%). The separate 84-base study remains at 81 with parking. The inventory grew from 294 to 628 parking destinations, from 1,849 to 2,183 visitor pins and from 2,340 to 2,674 visitor destinations. The full index has 598 areas and 46,299 features.
+
+All 259 new lot pins lie inside their outlines. Median edge clearance is 25.0 m. The other additions are 15 garage sites and 60 approximate sites. No new entrance lanes were identified. Ten comparable published parking markers have a median offset of 15.6 m and a range of 4.4–70.9 m. The sample measures source agreement. Two addresses, a terminal and an overnight section are tracked separately. Thirteen areas use link-only guidance in these batches. Prioritize a replacement for the older Mt Holiday plan and more precise markers for Disentis, Gemsstock and Nebelhornbahn.
+
+Four cases remain. Corralco needs the winter plowing limits. Recheck Eagle Point when it reopens. Nutt Hill needs a signed winter parking plan. Mike Wiegele needs a guest arrival diagram that separates vehicle parking from helicopter operations.
+
+Checked 516 existing road approaches at 254 of the 306 areas and their 43 distinct pass references. Road and pass records are unchanged. All 306 existing runtime icon hashes matched. No new original icons or variants were archived.
+
+The full replay and three partial replays passed. We passed 91 Python tests, 767 ski tests and 36 browser checks in Chromium and WebKit. Type checking, lint and whitespace checks passed. Each new pin resolved by area, name and place index. The 32 batch snapshots contained 600 verified file copies.
+
+The [combined local manifest](../../../.cache/ski-status-nas/assets/manifests/20261224T094232Z.json) indexes 724 files with 716 distinct checksums. All lengths and hashes matched. The files include 339 aerial views, 258 visitor references, 106 trail maps (103 reused and three newly indexed), 15 supporting plans and six geography extracts. The NAS was unavailable. The staged assets and snapshots under `.cache/ski-status-nas` await copying to `N:\projects\ski-status`. The destination manifest is `N:\projects\ski-status\assets\manifests\20261224T094232Z.json`.
+
+## Batch 351 · 2026-12-24 · Parking positions, group 1 of 7
+
+Checked 10 locations. Added 4 mapped lot outlines and 6 sections from aerials. Moved 6 pins. 50 of the original 60 are still approximate. Checked 23 existing road records at 10 areas and 0 passes. Replay, 19 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Les 7 Laux | Prapoutel parking · mapped lot · 6.6 m | — |
+| Bogus Basin | Bogus Creek Lodge parking · aerial section · 134.9 m | — |
+| Snowbird | Gad Valley parking near Creekside · aerial section · 0.0 m | — |
+| Discovery Ski Area | Discovery day lodge parking · aerial section · 116.2 m | — |
+| Montana Snowbowl | Snowbowl day parking · aerial section · 57.5 m | — |
+| Marmot Basin | Park and Ski lots 1–4 · mapped lot · 0.0 m | — |
+| Crested Butte Mountain Resort | Main Lot · aerial section · 29.4 m | — |
+| Great Divide Ski Area | Base Lodge day lots · aerial section · 12.6 m | — |
+| June Mountain | Lower J1 lot · mapped lot · 0.0 m | — |
+| Solitude Mountain Resort | Moonbeam Lot · mapped lot · 0.0 m | — |
+
+Next group starts with Brighton Resort.
+
+## Batch 352 · 2026-12-24 · Parking positions, group 2 of 7
+
+Checked 10 locations. Added 1 mapped lot outline and 4 sections from aerials. Moved 3 pins. 44 of the original 60 are still approximate. Checked 22 existing road records at 10 areas and 2 passes. Replay, 17 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Brighton Resort | Brighton main parking · aerial section · 0.0 m | — |
+| Powder King Mountain Resort | Powder King main parking · mapped lot · 0.0 m | — |
+| Aspen Mountain | Rio Grande Parking Plaza · garage · 0.0 m | — |
+| Megève Ski Area | Rochebrune surface parking · approximate · 0.0 m | Obtain a winter stall plan separating the surface court from the access lanes. |
+| Kvitfjell | Vestsiden Skitorget parking · approximate · 0.0 m | Obtain signed parking limits at Vestsiden and a clear second orthophoto. |
+| Eaglecrest Ski Area | Main lot · approximate · 8.7 m | Check the winter boundary between parking rows and the drive along Fish Creek Road. |
+| Baldy Mountain Resort | Day parking · approximate · 14.6 m | Verify plowed limits where the road meets the downhill side of the clearing. |
+| Terry Peak | Stewart Lodge lot · aerial section · 0.0 m | — |
+| Willamette Pass | Main ski lot · aerial section · 0.0 m | — |
+| Pico Mountain | Pico day lot · aerial section · 29.0 m | — |
+
+Next group starts with Mt. Abram.
+
+## Batch 353 · 2026-12-24 · Parking positions, group 3 of 7
+
+Checked 10 locations. Added 0 mapped lot outlines and 6 sections from aerials. Moved 3 pins. 38 of the original 60 are still approximate. Checked 19 existing road records at 10 areas and 0 passes. Replay, 14 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Mt. Abram | Mainside lot · aerial section · 0.0 m | — |
+| The Highlands at Harbor Springs | Day Lodge visitor parking · aerial section · 0.0 m | — |
+| Jay Peak Resort | Main Hotel Jay lot · aerial section · 34.6 m | — |
+| Titus Mountain | Lower base lot · aerial section · 0.0 m | — |
+| White Pine Resort | Base lodge parking · aerial section · 0.0 m | — |
+| Hakuba Iwatake Snow Field | Central lot · approximate · 0.0 m | Obtain the parking aisle limits by White Plaza before outlining the whole block. |
+| Blue Knob All Season Resort | Summit ski-area lot · approximate · 27.6 m | Confirm which parts of the turnout and grass edge are used for winter parking. |
+| Whitecap Mountains Resort | Whitecap base parking · approximate · 44.0 m | Verify the visitor rows on a ground-level winter plan before drawing a boundary. |
+| Shames Mountain | Lower parking lot · approximate · 0.0 m | Confirm the snow storage limits and the overnight section relative to the driveway. |
+| Nub's Nob | Main day parking · aerial section · 0.0 m | — |
+
+Next group starts with Hafjell.
+
+## Batch 354 · 2026-12-24 · Parking positions, group 4 of 7
+
+Checked 10 locations. Added 2 mapped lot outlines and 2 sections from aerials. Moved 5 pins. 34 of the original 60 are still approximate. Checked 7 existing road records at 4 areas and 0 passes. Replay, 24 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Hafjell | Skitorget parking · mapped lot · 0.0 m | — |
+| Mount Cain | Main Parking Lot · approximate · 75.2 m | Confirm the plowed edges of the downhill strip and the long-vehicle zone. |
+| Asessippi Ski Area & Resort | Day Lodge parking · approximate · 49.3 m | Obtain a winter layout separating visitor spaces from drop-off and equipment parking. |
+| Bousquet Mountain | Main parking lot · aerial section · 0.0 m | — |
+| Mont Rigaud | Mont Rigaud visitor parking · mapped lot · 0.0 m | — |
+| WhitePIA Takasu | Main resort parking · approximate · 0.0 m | Check which parking levels are plowed and how the snowbanks divide them. |
+| White Resort Hakuba Sanosaka | Lots 1 and 2 · approximate · 19.4 m | Verify the boundary and individual lot numbers at the winter entrances. |
+| Cupid Valley | Center House parking · approximate · 46.9 m | Check the P numbers and winter use of the rows beside the footbridge. |
+| Frost Fire Park | Main parking · aerial section · 0.0 m | — |
+| Cuchara | Cuchara Mountain Park visitor lot · approximate · 12.4 m | Check the signed winter limits at the bend and the separate eastern apron. |
+
+Next group starts with Boston Mills.
+
+## Batch 355 · 2026-12-24 · Parking positions, group 5 of 7
+
+Checked 10 locations. Added 0 mapped lot outlines and 2 sections from aerials. Moved 1 pin. 31 of the original 60 are still approximate. Checked 10 existing road records at 7 areas and 1 pass. Replay, 29 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Boston Mills | Boston Mills lodge parking · aerial section · 0.0 m | — |
+| Paul Bunyan Ski Hill | Base parking · aerial section · 7.1 m | — |
+| Oberstdorf Kleinwalsertal Bergbahnen | Nebelhornbahn parking A · retained · 0.0 m | — |
+| Zermatt Matterhorn | Matterhorn Terminal Täsch garage · retained · 0.0 m | — |
+| San Martino di Castrozza / Rolle Pass | Tognola base parking · approximate · 0.0 m | Obtain the winter garage entrance diagram to separate the covered bay from the surface lots. |
+| Paganella Ski | Andalo–Doss Pelà gondola parking · retained · 0.0 m | — |
+| Andermatt – Sedrun | Andermatt station P1 and P2 · retained · 0.0 m | — |
+| Disentis 3000 | Mountain Railways parking garage · garage · 0.0 m | Check the current posted public entry conditions against the private access tag. |
+| Andermatt – Gemsstock | Gemsstock outdoor car park · retained · 0.0 m | — |
+| Bruson | Curala parking P3 · approximate · 0.0 m | Obtain a current P3 boundary that separates it from the other Curala lots. |
+
+Next group starts with Mt.T by Hoshino Resorts.
+
+## Batch 356 · 2026-12-24 · Parking positions, group 6 of 7
+
+Checked 10 locations. Added 2 mapped lot outlines and 3 sections from aerials. Moved 5 pins. 25 of the original 60 are still approximate. Checked 9 existing road records at 8 areas and 0 passes. Replay, 31 evidence hashes, 10 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Mt.T by Hoshino Resorts | Base Plaza indoor parking · garage · 0.0 m | — |
+| St. Christoph am Arlberg | St. Christoph parking · mapped lot · 0.0 m | — |
+| Big Moose | Base Lodge public lot · aerial section · 26.4 m | — |
+| Brides-les-Bains | Parking de l’Olympe · approximate · 0.0 m | Confirm the winter public bays and turnaround on a signed Olympe arrival plan. |
+| Murray Ridge Ski Area | Murray Ridge lodge parking · approximate · 0.0 m | Identify the winter plow limits and bus lane on a current arrival plan. |
+| Carters XC Ski Center | Willowbrook Lodge lot · aerial section · 33.1 m | — |
+| Enchanted Forest XC | Day Lodge parking · aerial section · 0.0 m | — |
+| High Point XC Ski Center | Ski center lodge parking · mapped lot · 194.2 m | — |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot · approximate · 24.8 m | Get the winter pickup sign or a geotagged gate photo to distinguish the two connected clearings. |
+| Kenora Nordic & Biathlon Club | Mount Evergreen Chalet parking · approximate · 26.0 m | Check a winter plan for the boundary between the parked rows, trail access and turn lane. |
+
+Next group starts with Plain Valley Ski Trails.
+
+## Batch 357 · 2026-12-24 · Parking positions, group 7 of 7
+
+Checked 5 locations. Added 1 mapped lot outline and 2 sections from aerials. Moved 5 pins. 22 of the original 60 are still approximate. Checked 4 existing road records at 2 areas and 2 passes. Replay, 15 evidence hashes, 5 icon hashes, 21 focused tests and whitespace checks passed.
+
+| Area | Parking and movement | Next check |
+| --- | --- | --- |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking · approximate · 8.5 m | Get a plowed winter view to distinguish trailhead stalls from the shared drive and storage access. |
+| Steamboat Ski Touring Center | Steamboat Ski Touring Center parking · aerial section · 5.1 m | — |
+| Turpin Meadow Ranch | Turpin Meadow Ranch Nordic parking · aerial section · 35.5 m | — |
+| Williams Lake Cross Country Ski Club | Lodge lot · approximate · 18.8 m | Check a winter layout after the 2023 lodge opening for the current public rows and trail crossing. |
+| Zürs am Arlberg | Trittkopf day car park · mapped lot · 34.4 m | — |
+
+## Parking position review · December 24, 2026
+
+Batches 351–357 reviewed [65 locations](visitor-facilities/parking-precision/locations.csv) at 65 areas. All 60 approximate additions and all eight published gaps of at least 20 m were included. Three locations met both criteria. The first 42 areas had reported acreage. The remaining 23 were ordered by lift count and area ID.
+
+- **Coverage** stayed at 408 of 412 areas with 628 visitor parking pins. We moved 28 pins, added 10 mapped outlines and 25 partial aerial sections and confirmed three garages. The approximate count fell from 60 to 22 for this group and from 82 to 44 overall. The [inventory](visitor-facilities/parking-precision/current.csv) now has 555 outlined lots or sections, 23 garages and six entrances.
+- **Position checks** found all 35 new outlines contain the selected pin. Ten prior points were outside these outlines. Median signed clearance rose from 10.0 to 14.3 m. The median gap to the ten direct published parking references remains 15.6 m. These measures describe different targets and do not establish GPS accuracy. See [comparison decisions](visitor-facilities/parking-precision/README.md#eight-discrepancies-of-at-least-20-m).
+- **Access and search** gained two [approach junctions](visitor-facilities/parking-precision/approaches.csv) at Täsch and Disentis. The garage directory coordinates are within 2.5 m and 3.9 m of the garage pins. The new points identify road connections. We checked 94 existing approach records covering 51 areas and five distinct named passes. No roads or passes changed. Search covers 598 resorts and 46,301 features. All 2,185 visitor pins, including all 334 additions from the prior survey, resolved in the directory. Visitor destinations rose from 2,674 to 2,676.
+- **Verification** included 21 focused tests per group. The full rebuild, independent replay and partial replays 1, 9 and 35 passed. We passed 96 Python tests, 768 ski app tests and 38 Chromium and WebKit checks. TypeScript, targeted lint and whitespace checks passed. Both browsers loaded all 170 images in the local comparison viewer and passed filter, marker, navigation and narrow layout checks.
+- **Evidence** from 65 areas passed SHA-256 and length checks. The 317 files include 174 aerial references, 80 visitor references, 29 trail maps, 16 visitor plans and 18 geography files. One plan was used at two areas. We checked 65 runtime icon hashes and added zero original icons and zero variants. All 121 files in the seven dated checkpoints matched their snapshot indexes. The final snapshot includes the corrected September 25, 2023 Crested Butte flight date. The January 4, 2024 date preserved in batch 351 was the processing date. This change affects only image metadata.
+- **Archive** remains staged locally at `.cache/ski-status-nas/assets/manifests/20261224T180423Z.json`. The NAS was unavailable. Copy the verified assets and seven batch snapshots plus the final summary when mounted. Destination manifest `N:\projects\ski-status\assets\manifests\20261224T180423Z.json`.
+- **Next checks** are listed in [followups.csv](visitor-facilities/parking-precision/followups.csv). Seek winter parking limits at the 22 approximate sites, starting with Megève, Kvitfjell and Eaglecrest. Verify posted access terms at Disentis. The [four original gaps](visitor-facilities/area-parking/README.md#four-areas-without-a-pin) remain separate.
+
+## Batch 358 · 2026-12-24 · Winter parking limits, group 1 of 5
+
+Reviewed 9 locations at 7 areas. Pins moved this batch total 4. New outlines include 1 from mapped lots and 6 from government aerials. The remaining approximate count is 37. Checked 10 existing driving approaches at 6 areas and 3 named passes. Evidence replay, 44 file checks, 7 icon checks, 22 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Silverton Mountain | Silverton Mountain base parking · approximate | 0.0 m | Get a winter plowing plan or a signed view that separates skier spaces from the bus turnaround on Highway 110. |
+| Ischgl / Samnaun | Ravaisch Bergbahnen parking · partial section | 0.0 m | — |
+| Kronplatz / Plan de Corones | Passo Furcia parking · mapped lot | 24.4 m | — |
+| Pebble Creek Ski Area | Main base parking · partial section | 28.0 m | — |
+| Shiga Kogen Mountain Resort | Yakebitaiyama No. 1 gondola day parking · partial section | 17.4 m | — |
+| Shiga Kogen Mountain Resort | Yakebitaiyama No. 2 gondola day parking · partial section | 0.0 m | — |
+| Shiga Kogen Mountain Resort | Yakebitaiyama West day parking · partial section | 19.3 m | — |
+| Megève Ski Area | Rochebrune surface parking · partial section | 0.0 m | — |
+| Kvitfjell | Vestsiden Skitorget parking · approximate | 0.0 m | Confirm where winter parking ends and vehicle circulation begins with a clear orthophoto or a signed snow plan. |
+
+The next batch starts with Zao Onsen Ski Resort.
+
+## Batch 359 · 2026-12-24 · Winter parking limits, group 2 of 5
+
+Reviewed 9 locations at 6 areas. Pins moved this batch total 1. New outlines include 2 from mapped lots and 5 from government aerials. The remaining approximate count is 30. Checked 10 existing driving approaches at 6 areas and 1 named passes. Evidence replay, 44 file checks, 6 icon checks, 22 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Zao Onsen Ski Resort | P5 Yokokura ropeway parking · partial section | 0.0 m | — |
+| Zao Onsen Ski Resort | Reisen Plaza visitor parking · mapped lot | 0.0 m | — |
+| Zao Onsen Ski Resort | P4 Nakamori Chuo Ropeway parking · partial section | 0.0 m | — |
+| Zao Onsen Ski Resort | P1 Ryuzan parking · mapped lot | 0.0 m | — |
+| Sunlight Mountain Resort | Base lot · partial section | 15.2 m | — |
+| Eaglecrest Ski Area | Main lot · approximate | 0.0 m | Obtain a winter parking or snow-clearing plan showing which part of the strip remains open for through traffic. |
+| Baldy Mountain Resort | Day parking · approximate | 0.0 m | Get a current winter aerial that separates the lower parking rows from the bend and snow storage. |
+| Antelope Butte | Lodge parking · partial section | 0.0 m | — |
+| Hakuba Iwatake Snow Field | Central lot · partial section | 0.0 m | — |
+
+The next batch starts with Blue Knob All Season Resort.
+
+## Batch 360 · 2026-12-24 · Winter parking limits, group 3 of 5
+
+Reviewed 10 locations at 10 areas. Pins moved this batch total 1. New outlines include 0 from mapped lots and 6 from government aerials. The remaining approximate count is 24. Checked 8 existing driving approaches at 5 areas and 0 named passes. Evidence replay, 59 file checks, 10 icon checks, 22 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Blue Knob All Season Resort | Summit ski-area lot · partial section | 0.0 m | — |
+| Whitecap Mountains Resort | Whitecap base parking · approximate | 0.0 m | Obtain a winter traffic plan for the rental building and the grass rows along County E. |
+| Shames Mountain | Lower parking lot · approximate | 0.0 m | Confirm the winter section allocated to overnight stays and the plowed limit beside the divider. |
+| Mount Cain | Main Parking Lot · approximate | 0.0 m | Check snow-season images for the boundary with long vehicles and staff parking. |
+| Asessippi Ski Area & Resort | Day Lodge parking · approximate | 0.0 m | Check a plowing or traffic diagram for the limits of the visitor rows across the two access lanes. |
+| WhitePIA Takasu | Main resort parking · partial section | 21.2 m | — |
+| White Resort Hakuba Sanosaka | Lots 1 and 2 · partial section | 0.0 m | — |
+| Cupid Valley | Center House parking · partial section | 0.0 m | — |
+| Powder Ridge | Base parking · partial section | 0.0 m | — |
+| Cuchara | Cuchara Mountain Park visitor lot · partial section | 0.0 m | — |
+
+The next batch starts with Snowstar.
+
+## Batch 361 · 2026-12-24 · Winter parking limits, group 4 of 5
+
+Reviewed 8 locations at 6 areas. Pins moved this batch total 5. New outlines include 1 from mapped lots and 5 from government aerials. The remaining approximate count is 18. Checked 9 existing driving approaches at 5 areas and 2 named passes. Evidence replay, 47 file checks, 6 icon checks, 22 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Snowstar | Main parking · partial section | 7.0 m | — |
+| SkiWelt | Hochbrixen gondola parking · partial section | 4.9 m | — |
+| Val di Fassa / Carezza | Plangenbrugg gondola parking · partial section | 33.3 m | — |
+| Val di Fassa / Carezza | Sass Pordoi cable car parking · mapped lot | 0.0 m | — |
+| Alpe Cimbra – Folgaria / Lavarone | Fondo Piccolo base parking · approximate | 0.0 m | Check a winter image taken after ground works for the car rows and the through lane. |
+| Alpe Cimbra – Folgaria / Lavarone | Fiorentini Coston parking · approximate | 0.0 m | Get a recent winter view showing where cars stop relative to the hut, hillside and approach road. |
+| San Martino di Castrozza / Rolle Pass | Tognola base parking · partial section | 13.7 m | — |
+| Bruson | Curala parking P3 · partial section | 6.3 m | — |
+
+The next batch starts with Snowriver Mountain Resort – Black River Basin.
+
+## Batch 362 · 2026-12-24 · Winter parking limits, group 5 of 5
+
+Reviewed 8 locations at 8 areas. Pins moved this batch total 1. New outlines include 0 from mapped lots and 3 from government aerials. The remaining approximate count is 15. Checked 6 existing driving approaches at 6 areas and 0 named passes. Evidence replay, 50 file checks, 8 icon checks, 22 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Snowriver Mountain Resort – Black River Basin | Black River Chalet day parking · partial section | 0.0 m | — |
+| Brides-les-Bains | Parking de l’Olympe · approximate | 0.0 m | Verify signed winter public bays outside the shuttle turnaround and the loading zone. |
+| Murray Ridge Ski Area | Murray Ridge lodge parking · approximate | 0.0 m | Obtain a plowed view with parked vehicles to separate public spaces from bus circulation. |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot · approximate | 0.0 m | Match a winter photo of the pickup sign to the fork between the two gravel clearings. |
+| Kenora Nordic & Biathlon Club | Mount Evergreen Chalet parking · partial section | 0.0 m | — |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking · approximate | 0.0 m | Check a winter arrival photo for the public stalls and the through drive to storage. |
+| Scotts Cobble Nordic Center | Main lodge parking · partial section | 8.5 m | — |
+| Williams Lake Cross Country Ski Club | Lodge lot · approximate | 0.0 m | Obtain a post-2023 winter layout showing the public row and trail crossing by the new lodge. |
+
+## Winter parking summary · 2026-12-24 · Batches 358–362
+
+All 44 approximate parking sites at 37 ski areas were checked in five batches. Twenty-nine gained outlines, four from existing mapped lots and 25 from identifiable sections of government aerials. Twelve pins moved by 4.9 to 33.3 m. For these 29 outlines the median distance inside the edge rose from 4.2 to 6.1 m. All 29 are inside their outlines. Nine have published comparisons. Plangenbrugg improved from 29.5 to 4.0 m from the tourism point and Curala P3 from 4.4 to 3.5 m. These measures describe geometry and agreement with sources. GPS error is unknown.
+
+[Parking coverage](visitor-facilities/winter-parking/areas.csv) remains at 408 of 412 areas. Areas with an outline, garage or garage entrance rose from 378 to 395. The 628 parking markers include 534 mapped lots, 50 partial sections, 23 garages, six garage entrances and 15 approximate sites at 14 areas. The [open list](visitor-facilities/winter-parking/followups.csv) calls for signed winter plans, plowed views after site changes or a photo of the Island Lake pickup sign. See the [report](visitor-facilities/winter-parking/README.md) and [positions](visitor-facilities/winter-parking/locations.csv).
+
+The full replay and sample rebuilds for groups 1, 9 and 35 passed. We checked all 44 changed records and 2,185 visitor pins. Search passed for 598 resorts and 46,301 features. We passed 97 Python tests, 769 ski tests and 40 map tests in Chromium and WebKit. Both comparison viewers passed at desktop and phone widths. TypeScript, ESLint and whitespace checks passed. Each checkpoint included 22 focused tests. The road inventory check covered 43 previously recorded approaches at 28 areas and six distinct named passes. All 598 runtime icon checksums matched. No roads, passes or icons changed.
+
+The local archive contains 244 verified files. It includes 155 aerial views, 17 reused trail map records, 17 other plans and photos, 51 references and four geographic extracts. No new icon originals or variants were added. The five dated batch snapshots include 82 verified file copies. Network storage was unavailable. Local files remain in `.cache/ski-status-nas`. The combined evidence manifest awaits copying to `N:\projects\ski-status\assets\manifests\20261224T190801Z.json`. The final snapshot is under `data-quality/winter-parking-summary-20261224T191025Z` in the local archive.
+
+## Batch 363 · 2026-12-24 · Winter plowing and traffic, group 1 of 4
+
+We reviewed four locations at four areas. We moved one pin. New outlines include 0 from mapped lots and 3 from government imagery or mapping. The remaining approximate count is 12. Checked 7 existing driving approaches at 4 areas and 3 named passes. Evidence replay, 34 file checks, 4 icon checks, 23 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Silverton Mountain | Silverton Mountain base parking · approximate | 0.0 m | Obtain a dated roadside sign or operator diagram separating visitor parking and the bus turnaround. |
+| Kvitfjell | Vestsiden Skitorget parking · partial section | 0.0 m | — |
+| Eaglecrest Ski Area | Main lot · partial section | 86.9 m | — |
+| Baldy Mountain Resort | Day parking · partial section | 0.0 m | — |
+
+The next batch starts with Whitecap Mountains Resort.
+
+## Batch 364 · 2026-12-24 · Winter plowing and traffic, group 2 of 4
+
+We reviewed four locations at four areas. We moved one pin. New outlines include 0 from mapped lots and 1 from government imagery or mapping. The remaining approximate count is 11. Checked 7 existing driving approaches at 4 areas and 0 named passes. Evidence replay, 37 file checks, 4 icon checks, 23 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Whitecap Mountains Resort | Whitecap base parking · approximate | 0.0 m | Check a signed winter traffic plan for the rental building, the through route and the grass rows along County E. |
+| Shames Mountain | Lower parking lot · approximate | 0.0 m | Find a plowing plan or winter photograph that separates the overnight row, the divider and the drive aisle. |
+| Mount Cain | Main Parking Lot · partial section | 0.0 m | — |
+| Asessippi Ski Area & Resort | Day Lodge parking · approximate | 29.3 m | Check a signed school bus and visitor traffic plan against the plowed edge of the east parking row. |
+
+The next batch starts with Alpe Cimbra – Folgaria / Lavarone.
+
+## Batch 365 · 2026-12-24 · Winter plowing and traffic, group 3 of 4
+
+Reviewed 4 locations at 3 areas. Moved 3 pins. New outlines include 0 from mapped lots and 2 from government imagery or mapping. The remaining approximate count is 9. Checked 4 existing driving approaches at 3 areas and 0 named passes. Evidence replay, 43 file checks, 3 icon checks, 23 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Alpe Cimbra – Folgaria / Lavarone | Fondo Piccolo base parking · approximate | 39.7 m | Obtain an overhead winter view after construction or a plan separating the ski bus, car rows and camper pitches. |
+| Alpe Cimbra – Folgaria / Lavarone | Fiorentini Coston parking · partial section | 0.0 m | — |
+| Brides-les-Bains | Parking de l’Olympe · approximate | 7.5 m | Check dated signs or an operator plan for public bays and the winter turnaround on the terminal apron. |
+| Murray Ridge Ski Area | Murray Ridge lodge parking · partial section | 36.5 m | — |
+
+The next batch starts with Island Lake Catskiing.
+
+## Batch 366 · 2026-12-24 · Winter plowing and traffic, group 4 of 4
+
+Reviewed 3 locations at 3 areas. Moved 0 pins. New outlines include 0 from mapped lots and 1 from government imagery or mapping. The remaining approximate count is 8. Checked 2 existing driving approaches at 2 areas and 0 named passes. Evidence replay, 38 file checks, 3 icon checks, 23 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot · approximate | 0.0 m | Match the winter pickup sign or operator coordinates to one side of the fork before marking a guest row. |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking · approximate | 0.0 m | Check a recent winter arrival photo or diagram showing where cars stop beside the roof and where the storage drive begins. |
+| Williams Lake Cross Country Ski Club | Lodge lot · partial section | 0.0 m | — |
+
+## Winter parking and snow clearance · 2026-12-24 · Batches 363–366
+
+We reviewed all 15 approximate locations at 14 ski areas in four batches. We started with the largest published acreage. For the six areas without acreage we used lift count and area ID. [Seven partial outlines](visitor-facilities/parking-snow/README.md) bring the total to 591 outlines, including 534 mapped lots and 57 sections. All seven pins fall inside the new sections, with a median edge clearance of 4.1 m. No surveyed positions were available to measure GPS error. Five pins moved by 7.5 to 86.9 m. Two of the five gained outlines. Asessippi, Fondo Piccolo and Brides-les-Bains moved and remain approximate.
+
+[Coverage](visitor-facilities/parking-snow/areas.csv) remains 628 visitor parking locations across 408 of 412 ski areas with maps. Areas with an outline, garage or entrance rose from 395 to 401. Approximate markers fell from 15 to eight, with seven areas relying exclusively on approximate parking. The [next checks](visitor-facilities/parking-snow/followups.csv) need winter signs, traffic plans, a view after construction or the Island Lake pickup location. The [location table](visitor-facilities/parking-snow/locations.csv) includes observation dates and source links. Each location has two or three dated winter satellite comparisons.
+
+Evidence replay, three individual batch replays, all 15 pin checks and search across 598 ski areas, 46,301 features and 2,185 visitor pins passed. Each batch passed 23 focused tests. The final runs passed 103 Python tests and 776 ski tests. The map passed 42 Chromium and WebKit checks, including the parking and search cases covered in a 14-test rerun. The three local comparison pages passed desktop and phone checks in both browsers. TypeScript, ESLint and whitespace checks passed. We checked 20 existing road approaches at 13 ski areas and three recorded passes. No road or pass changed.
+
+The combined local archive has 152 verified files. These comprise 103 georeferenced views, including 42 winter Sentinel-2 views, plus 15 PDFs, six images and 28 web pages. Eight trail maps are reused. The 598 runtime icon checks passed. New icon originals and variants both total zero. The four batch snapshots contain 50 verified file copies. Network storage was unavailable. Local copies remain under `.cache/ski-status-nas`. The manifest and supporting files await copying to the NAS. The destination manifest is `N:\projects\ski-status\assets\manifests\20261224T194950Z.json`. The final local snapshot is in `data-quality/parking-snow-summary-20261224T195345Z`.

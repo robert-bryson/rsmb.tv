@@ -2004,6 +2004,66 @@ test('checks aerial sources for Jupeer destinations separately from the nearby S
     await expect(page.getByRole('button', { name: 'Zao Base Center Jupeer', pressed: true })).toBeVisible();
 });
 
+test('checks aerial sources when parking and the original lodge use different images', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=steamboat-ski-touring-center&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await menu.selectOption({ label: 'Steamboat Ski Touring Center parking' });
+    await expect.poll(() => mapCamera(page)?.zoom).toBe(16);
+    await expect(card).toContainText('Parking section from aerial imagery');
+    await expect(card).not.toContainText('Approximate parking area');
+    const photo = card.getByRole('link', { name: /Aerial · USDA NAIP/ });
+    await expect(photo).toHaveAttribute('href', /collection=naip/);
+    const parkingView = await photo.getAttribute('href');
+    await menu.selectOption({ label: 'Steamboat Ski Touring Center' });
+    await expect(photo).toHaveAttribute('href', /collection=naip/);
+    await expect(photo).not.toHaveAttribute('href', parkingView!);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Lionshead Parking Structure');
+    await page.getByRole('listbox', { name: 'Ski areas and features' }).getByText('Lionshead Parking Structure', { exact: true }).first().click();
+    await expect(card).toContainText('Parking garage');
+    await expect(card.getByRole('heading', { name: 'Lionshead Parking Structure' })).toBeVisible();
+});
+
+test('links garage approaches to the separate road and building pins in search', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=disentis&status=all&mountain=2d&details=0');
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await page.getByLabel('Go to a mountain feature').selectOption({ label: 'Mountain Railways parking garage' });
+    await expect(card).toContainText('Parking garage');
+    await expect(card).toContainText('Check posted restrictions');
+    await card.getByRole('button', { name: 'Show Disentis valley station garage approach' }).click();
+    await expect(card).toContainText('Road junction');
+    await expect(card.getByRole('link', { name: 'OSM' })).toHaveAttribute('href', /node\/12131404223$/);
+    await expect(card.getByRole('link', { name: /Aerial · Esri World Imagery/ })).toHaveAttribute('href', /center=/);
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Matterhorn Terminal Tasch garage approach');
+    await page.getByRole('listbox', { name: 'Ski areas and features' })
+        .getByText('Matterhorn Terminal Täsch garage approach', { exact: true }).first().click();
+    await expect(card).toContainText('Road junction');
+    await card.getByRole('button', { name: 'Show Matterhorn Terminal Täsch garage' }).click();
+    await expect(card).toContainText('Parking garage');
+    await expect(card.getByRole('link', { name: /Aerial · swisstopo/ })).toBeVisible();
+});
+
+test('links garage approaches and alternate day parking from winter access notes', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=grandvalira&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    await menu.selectOption({ label: 'Avet parking' });
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await expect(card).toContainText('Parking garage');
+    await card.getByRole('button', { name: 'Show Avet P5 parking approach' }).click();
+    await expect(card).toContainText('Road junction');
+    await expect(card.getByRole('link', { name: 'OSM' })).toHaveAttribute('href', /node\/3846275572$/);
+    await card.getByRole('button', { name: 'Show Avet parking' }).click();
+    await expect(card.getByRole('heading', { name: 'Avet parking' })).toBeVisible();
+    await page.getByRole('searchbox', { name: 'Search areas' }).fill('Moonlight Lodge Big Sky');
+    await page.getByRole('listbox', { name: 'Ski areas and features' }).getByText('Moonlight Lodge', { exact: true }).first().click();
+    await expect(card).toContainText('Moonlight Lodge is private');
+    await card.getByRole('button', { name: 'Show Madison Base Lot' }).click();
+    await expect(card.getByRole('heading', { name: 'Madison Base Lot' })).toBeVisible();
+});
+
 test('uses separate visitor and building sources and selects a multi-way parking lot', async ({ page }) => {
     await prepare(page);
     await page.goto(path + '?area=stevens-pass&status=all&mountain=2d&details=0');
@@ -2154,7 +2214,7 @@ test('checks aerial sources against a second survey of a seasonal cabin', async 
     await expect(card.getByRole('link', { name: /More evidence/ })).toHaveAttribute('href', /wafflecabin.com/);
 });
 
-test('checks aerial sources and approximate parking at a base without mapped runs', async ({ page }) => {
+test('checks aerial sources and a winter parking section at a base without mapped runs', async ({ page }) => {
     await prepare(page);
     await page.goto(path + '?area=snowstar&status=all&mountain=2d&details=0');
     const menu = page.getByLabel('Go to a mountain feature');
@@ -2163,11 +2223,38 @@ test('checks aerial sources and approximate parking at a base without mapped run
     await expect(card.getByRole('link', { name: /Overture/ })).toHaveAttribute('href', /feature=buildings\.building\./);
     await expect(card.getByRole('link', { name: /OSM/ })).toHaveCount(0);
     await menu.selectOption({ label: 'Main parking' });
-    await expect(card).toContainText('Approximate parking area');
+    await expect.poll(() => mapCamera(page)?.zoom).toBe(16);
+    await expect(card).toContainText('Parking section from aerial imagery');
+    await expect(card).toContainText('cleared strip');
+    await expect(card).not.toContainText('Approximate parking area');
     await expect(card).not.toContainText('Lot outline');
     await expect(card.getByRole('link', { name: /Aerial · USDA NAIP · 2025-09-16/ })).toHaveAttribute('href', /collection=naip&item=il_/);
     await expect(card.getByRole('link', { name: /Overture/ })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Main parking', exact: true, pressed: true })).toBeVisible();
+});
+
+test('checks aerial sources and the Kartverket map for a partial winter parking section', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=kvitfjell&status=all&mountain=2d&details=0');
+    await page.getByLabel('Go to a mountain feature').selectOption({ label: 'Vestsiden Skitorget parking' });
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await expect(card).toContainText('Parking section from map and aerial imagery');
+    await expect(card.getByRole('link', { name: /Map · Kartverket/ })).toHaveAttribute('href', /wms\.geonorge\.no/);
+    await expect(card.getByRole('link', { name: /Aerial · Esri World Imagery/ })).toHaveAttribute('href', /arcgis\.com/);
+    await expect(card).toContainText('east parking bank');
+});
+
+test('checks aerial sources for Zao parking sections and mapped lots', async ({ page }) => {
+    await prepare(page);
+    await page.goto(path + '?area=zao-onsen-ski-resort&status=all&mountain=2d&details=0');
+    const menu = page.getByLabel('Go to a mountain feature');
+    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await menu.selectOption({ label: 'P5 Yokokura ropeway parking' });
+    await expect(card).toContainText('Parking section from aerial imagery');
+    await expect(card.getByRole('link', { name: /Aerial · GSI Japan/ })).toHaveAttribute('href', /maps\.gsi\.go\.jp/);
+    await menu.selectOption({ label: 'P1 Ryuzan parking' });
+    await expect(card).toContainText('Lot outline');
+    await expect(card.getByRole('link', { name: /More evidence/ })).toHaveAttribute('href', /zao-parking\/public/);
 });
 
 test('finds a mapped camera from the mountain menu while the layer is hidden and preserves the view angles', { tag: '@ski-terrain' }, async ({ page }) => {

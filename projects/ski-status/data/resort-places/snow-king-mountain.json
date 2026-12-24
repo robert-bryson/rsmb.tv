@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges1": "https://snowkingmountain.com/mountain/terrain-statistics/"
+    "lodges1": "https://snowkingmountain.com/mountain/terrain-statistics/",
+    "large-area-parking-1": "https://snowkingmountain.com/mountain/trail-map/"
   },
   "sourceLabels": {
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -33,6 +35,116 @@
         "note": "The named outline and separate western roof agree. The earlier roof estimate fell toward the larger neighboring building.",
         "source": "https://snowkingmountain.com/mountain/terrain-statistics/"
       }
+    },
+    {
+      "name": "Snow King base parking",
+      "kind": "Parking",
+      "osm": "way/333389211",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -110.7569408,
+        43.4739963
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-110.7569408,43.4739963&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Several rows of cars follow the curving public approach beside the Rafferty Center."
+      },
+      "outline": [
+        [
+          -110.757444,
+          43.4734105
+        ],
+        [
+          -110.7573155,
+          43.4739193
+        ],
+        [
+          -110.7572775,
+          43.4740069
+        ],
+        [
+          -110.7570999,
+          43.474206
+        ],
+        [
+          -110.7568204,
+          43.4744226
+        ],
+        [
+          -110.7564892,
+          43.4745887
+        ],
+        [
+          -110.7563594,
+          43.4744822
+        ],
+        [
+          -110.7561921,
+          43.4743448
+        ],
+        [
+          -110.7561406,
+          43.474292
+        ],
+        [
+          -110.7565447,
+          43.4740424
+        ],
+        [
+          -110.7567513,
+          43.4738687
+        ],
+        [
+          -110.7568139,
+          43.4737864
+        ],
+        [
+          -110.75666,
+          43.4736885
+        ],
+        [
+          -110.7564917,
+          43.4735963
+        ],
+        [
+          -110.7564713,
+          43.4735594
+        ],
+        [
+          -110.7564709,
+          43.4735031
+        ],
+        [
+          -110.7564739,
+          43.4734279
+        ],
+        [
+          -110.7565004,
+          43.4734039
+        ],
+        [
+          -110.7566788,
+          43.4734058
+        ],
+        [
+          -110.7569598,
+          43.4734094
+        ],
+        [
+          -110.7572472,
+          43.4734102
+        ],
+        [
+          -110.757444,
+          43.4734105
+        ]
+      ],
+      "sector": "Rafferty Center"
     }
   ]
 }

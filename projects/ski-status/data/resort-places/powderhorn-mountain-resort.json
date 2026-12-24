@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "powderhorn-mountain-resort-new31-p1": "https://www.powderhorn.com/wp-content/uploads/2026/05/PMRBaseLodgeMapV2.png",
-    "powderhorn-mountain-resort-0-p1": "https://www.powderhorn.com/wp-content/uploads/2026/07/PowderhornTrailMap_Winter21-22.pdf"
+    "powderhorn-mountain-resort-0-p1": "https://www.powderhorn.com/wp-content/uploads/2026/07/PowderhornTrailMap_Winter21-22.pdf",
+    "large-area-parking-1": "https://www.powderhorn.com/first-time-visitors/"
   },
   "sourceLabels": {
     "powderhorn-mountain-resort-new31-p1": "Undated map · p. 1",
-    "powderhorn-mountain-resort-0-p1": "2021/22 map · p. 1"
+    "powderhorn-mountain-resort-0-p1": "2021/22 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -51,6 +53,92 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-24"
       }
+    },
+    {
+      "name": "Base Lodge parking",
+      "kind": "Parking",
+      "osm": "way/357526823",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -108.1508753,
+        39.0702914
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-108.1508753,39.0702914&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The upper terrace follows the tree divider above the parallel lodge parking lot."
+      },
+      "outline": [
+        [
+          -108.1515229,
+          39.0702746
+        ],
+        [
+          -108.1515221,
+          39.0705345
+        ],
+        [
+          -108.1514982,
+          39.0705687
+        ],
+        [
+          -108.1512718,
+          39.0706496
+        ],
+        [
+          -108.1507837,
+          39.070633
+        ],
+        [
+          -108.150435,
+          39.0704289
+        ],
+        [
+          -108.1501775,
+          39.0702581
+        ],
+        [
+          -108.1501292,
+          39.0702415
+        ],
+        [
+          -108.1501131,
+          39.0701957
+        ],
+        [
+          -108.1502741,
+          39.0699999
+        ],
+        [
+          -108.1504082,
+          39.0699333
+        ],
+        [
+          -108.1504779,
+          39.0699624
+        ],
+        [
+          -108.150832,
+          39.0701582
+        ],
+        [
+          -108.1511806,
+          39.0702373
+        ],
+        [
+          -108.1513665,
+          39.0702622
+        ],
+        [
+          -108.1515229,
+          39.0702746
+        ]
+      ],
+      "sector": "Base Lodge"
     }
   ]
 }

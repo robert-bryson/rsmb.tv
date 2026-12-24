@@ -43,7 +43,30 @@
     "large-pair-17-2": "https://www.princehotels.co.jp/shiga/files/map_2.pdf#page=1",
     "large-pair-17-3": "https://www.princehotels.co.jp/shiga/restaurant/main_dining_room/",
     "large-pair-17-4": "https://www.princehotels.co.jp/shiga/restaurant/bar_le_etoile/",
-    "large-pair-17-5": "https://www.princehotels.com/en/ski/shiga_kogen/"
+    "large-pair-17-5": "https://www.princehotels.com/en/ski/shiga_kogen/",
+    "large-parking-15-1": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+    "large-parking-15-2": "https://shigakogen-ski.or.jp/lift/higashitateyama/",
+    "large-parking-15-3": "https://shigakogen.gr.jp/facility/viewspot/104",
+    "large-parking-16-1": "https://shigakogen-ski.or.jp/lift/takamagahara/",
+    "large-parking-16-2": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+    "large-parking-16-3": "https://tozanguchinavi.com/trailhead/trailhead-3925",
+    "large-parking-17-1": "https://shigakogen-ski.or.jp/lift/ichinosefamily/",
+    "large-parking-17-2": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+    "large-parking-17-3": "https://www.shigakogen.gr.jp/mgzn/4496.html",
+    "large-parking-17-4": "https://fujisan3776.jp/prospect/430/t0653.html",
+    "large-parking-17-5": "https://www.japanshiga.com/access",
+    "large-parking-18-1": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+    "large-parking-18-2": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+    "large-parking-18-3": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+    "large-parking-18-4": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+    "large-parking-19-1": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+    "large-parking-19-2": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+    "large-parking-19-3": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+    "large-parking-19-4": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf",
+    "large-parking-20-1": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+    "large-parking-20-2": "https://shigakogen-ski.or.jp/lift/yakebitaiyama/",
+    "large-parking-20-3": "https://www.shigakogen.gr.jp/area/area_detail_yakebitaiyama.html",
+    "large-parking-20-4": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27_Map.pdf"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
@@ -84,7 +107,30 @@
     "large-pair-17-2": "Visitor plan",
     "large-pair-17-3": "Visitor guide",
     "large-pair-17-4": "Visitor guide",
-    "large-pair-17-5": "Visitor guide"
+    "large-pair-17-5": "Visitor guide",
+    "large-parking-15-1": "2026/27 map",
+    "large-parking-15-2": "Visitor guide",
+    "large-parking-15-3": "Visitor guide",
+    "large-parking-16-1": "Visitor guide",
+    "large-parking-16-2": "2026/27 map",
+    "large-parking-16-3": "Visitor guide",
+    "large-parking-17-1": "Visitor guide",
+    "large-parking-17-2": "2026/27 map",
+    "large-parking-17-3": "Visitor guide",
+    "large-parking-17-4": "Visitor guide",
+    "large-parking-17-5": "Visitor guide",
+    "large-parking-18-1": "Visitor plan",
+    "large-parking-18-2": "Visitor guide",
+    "large-parking-18-3": "Visitor guide",
+    "large-parking-18-4": "2026/27 map",
+    "large-parking-19-1": "Visitor plan",
+    "large-parking-19-2": "Visitor guide",
+    "large-parking-19-3": "Visitor guide",
+    "large-parking-19-4": "2026/27 map",
+    "large-parking-20-1": "Visitor plan",
+    "large-parking-20-2": "Visitor guide",
+    "large-parking-20-3": "Visitor guide",
+    "large-parking-20-4": "2026/27 map"
   },
   "places": [
     {
@@ -829,6 +875,373 @@
         ]
       ],
       "sector": "Okushiga Kogen"
+    },
+    {
+      "name": "P03 Hoppo Onsen parking",
+      "kind": "Parking",
+      "osm": "way/940252369",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5082816,
+        36.725322
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-15-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.725322/138.5082816/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The paved turnout sits by the bus stop uphill from Higashitateyama gondola. Keep the bus bay clear."
+      },
+      "outline": [
+        [
+          138.5086362,
+          36.7256255
+        ],
+        [
+          138.5083135,
+          36.7255087
+        ],
+        [
+          138.5081651,
+          36.7253898
+        ],
+        [
+          138.5081703,
+          36.7250185
+        ],
+        [
+          138.5082927,
+          36.7250331
+        ],
+        [
+          138.5083994,
+          36.7250685
+        ],
+        [
+          138.5083968,
+          36.7253564
+        ],
+        [
+          138.5086831,
+          36.7255817
+        ],
+        [
+          138.5086362,
+          36.7256255
+        ]
+      ],
+      "sector": "Hoppo Onsen"
+    },
+    {
+      "name": "P04 Takamagahara Mammoth parking",
+      "kind": "Parking",
+      "osm": "way/958740983",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5076863,
+        36.731642
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-16-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.731642/138.5076863/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The long roadside parking strip faces the lift across the slope approach. Check snow-season signs and leave the hotel spaces clear."
+      },
+      "outline": [
+        [
+          138.5080817,
+          36.7325935
+        ],
+        [
+          138.5081176,
+          36.7326113
+        ],
+        [
+          138.5081464,
+          36.7324668
+        ],
+        [
+          138.5079692,
+          36.7321431
+        ],
+        [
+          138.5078608,
+          36.7319348
+        ],
+        [
+          138.507791,
+          36.7317713
+        ],
+        [
+          138.5076767,
+          36.731397
+        ],
+        [
+          138.5076542,
+          36.7313182
+        ],
+        [
+          138.5076077,
+          36.7312638
+        ],
+        [
+          138.5075926,
+          36.7309966
+        ],
+        [
+          138.507587,
+          36.7309718
+        ],
+        [
+          138.5075853,
+          36.7309499
+        ],
+        [
+          138.5074568,
+          36.7306727
+        ],
+        [
+          138.5074405,
+          36.7307631
+        ],
+        [
+          138.5074291,
+          36.7308581
+        ],
+        [
+          138.5074298,
+          36.7309947
+        ],
+        [
+          138.5074492,
+          36.7310998
+        ],
+        [
+          138.5075001,
+          36.731284
+        ],
+        [
+          138.5075804,
+          36.731532
+        ],
+        [
+          138.507676,
+          36.7317907
+        ],
+        [
+          138.5077521,
+          36.7319633
+        ],
+        [
+          138.5079336,
+          36.732311
+        ],
+        [
+          138.5080817,
+          36.7325935
+        ]
+      ],
+      "sector": "Takamagahara"
+    },
+    {
+      "name": "Ichinose Panorama parking",
+      "kind": "Parking",
+      "osm": "way/958740978",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.5084789,
+        36.7367076
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-17-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7367076/138.5084789/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The open lot is west of the fork on the approach to Ichinose. Allow for a walk to the lifts."
+      },
+      "outline": [
+        [
+          138.5080146,
+          36.7362401
+        ],
+        [
+          138.5079592,
+          36.7371685
+        ],
+        [
+          138.5084193,
+          36.7371751
+        ],
+        [
+          138.5087746,
+          36.7369397
+        ],
+        [
+          138.5089738,
+          36.7367043
+        ],
+        [
+          138.5090026,
+          36.7365364
+        ],
+        [
+          138.5088794,
+          36.7363982
+        ],
+        [
+          138.5086514,
+          36.7362714
+        ],
+        [
+          138.5080146,
+          36.7362401
+        ]
+      ],
+      "sector": "Ichinose"
+    },
+    {
+      "name": "Yakebitaiyama No. 1 gondola day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        138.5295403,
+        36.7504344
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-18-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.7504344/138.5295403/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The black parking symbol on the winter plan identifies the day lot across the road from Prince East. This section sits inside its curved perimeter, away from the hotel rows.",
+        "result": "aligned",
+        "support": "https://www.princehotels.co.jp/file.jsp?id=531919"
+      },
+      "sector": "Yakebitaiyama · East",
+      "outline": [
+        [
+          138.5293901,
+          36.7506493
+        ],
+        [
+          138.529771,
+          36.7504988
+        ],
+        [
+          138.5295832,
+          36.7502065
+        ],
+        [
+          138.5293955,
+          36.7502753
+        ],
+        [
+          138.5293901,
+          36.7506493
+        ]
+      ]
+    },
+    {
+      "name": "Yakebitaiyama No. 2 gondola day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        138.52424,
+        36.746433
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-19-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.746433/138.52424/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter plan separates No. 2 gondola parking from the hotel entrance to the east. The marked section stays inside the curve and off the outer drive.",
+        "result": "aligned",
+        "support": "https://www.princehotels.co.jp/file.jsp?id=531919"
+      },
+      "sector": "Yakebitaiyama · South",
+      "outline": [
+        [
+          138.5240257,
+          36.7464068
+        ],
+        [
+          138.5242349,
+          36.7465358
+        ],
+        [
+          138.5244924,
+          36.7464885
+        ],
+        [
+          138.5242617,
+          36.746338
+        ],
+        [
+          138.5240364,
+          36.7462993
+        ],
+        [
+          138.5240257,
+          36.7464068
+        ]
+      ]
+    },
+    {
+      "name": "Yakebitaiyama West day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        138.5174114,
+        36.7446358
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-20-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.7446358/138.5174114/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The outer apron is on the road side of the Prince West parking complex. The section is set back from the hotel court and the road.",
+        "result": "aligned",
+        "support": "https://www.princehotels.co.jp/file.jsp?id=531919"
+      },
+      "sector": "Yakebitaiyama · West",
+      "outline": [
+        [
+          138.5172451,
+          36.7446229
+        ],
+        [
+          138.5176688,
+          36.7449023
+        ],
+        [
+          138.5178781,
+          36.7446745
+        ],
+        [
+          138.5176581,
+          36.744567
+        ],
+        [
+          138.5172719,
+          36.744567
+        ],
+        [
+          138.5172451,
+          36.7446229
+        ]
+      ]
     }
   ]
 }

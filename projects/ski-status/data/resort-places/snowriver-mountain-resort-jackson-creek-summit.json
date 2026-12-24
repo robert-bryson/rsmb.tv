@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.snowriver.com/mountain-info/hours-of-operation"
+    "lodges0": "https://www.snowriver.com/mountain-info/hours-of-operation",
+    "large-area-parking-1": "https://www.snowriver.com/mountain-info/first-timers-guide"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -32,6 +34,56 @@
         "outcome": "confirmed",
         "note": "Both building sources support the central portion of the long chalet."
       }
+    },
+    {
+      "name": "Sugar Maple Chalet day parking",
+      "kind": "Parking",
+      "osm": "way/1481149033",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -89.9708326,
+        46.4997511
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-89.9708326,46.4997511&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked cars line the cleared rectangle in front of the chalet above the pond."
+      },
+      "outline": [
+        [
+          -89.9717133,
+          46.5000179
+        ],
+        [
+          -89.9717246,
+          46.4995227
+        ],
+        [
+          -89.9716445,
+          46.4994037
+        ],
+        [
+          -89.9706687,
+          46.4994131
+        ],
+        [
+          -89.9698662,
+          46.4994385
+        ],
+        [
+          -89.9700341,
+          46.5000984
+        ],
+        [
+          -89.9717133,
+          46.5000179
+        ]
+      ],
+      "sector": "Sugar Maple Chalet"
     }
   ]
 }

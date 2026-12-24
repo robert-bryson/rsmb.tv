@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mont-blanc-quebec-base2-p1": "https://skimontblanc.com/wp-content/uploads/2026/12/Ski-Mont-Blanc-Carte-des-pistes-livret-2026-2027.pdf#page=1"
+    "mont-blanc-quebec-base2-p1": "https://skimontblanc.com/wp-content/uploads/2026/12/Ski-Mont-Blanc-Carte-des-pistes-livret-2026-2027.pdf#page=1",
+    "large-area-parking-1": "https://skimontblanc.com/wp-content/uploads/2026/12/Ski-Mont-Blanc-Carte-des-pistes-livret-2026-2027.pdf"
   },
   "sourceLabels": {
-    "mont-blanc-quebec-base2-p1": "2026/27 map · p. 1"
+    "mont-blanc-quebec-base2-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "2026/27 map"
   },
   "places": [
     {
@@ -32,6 +34,64 @@
         "outcome": "confirmed",
         "note": "The roof matches the mapped bend in the service center."
       }
+    },
+    {
+      "name": "Stationnement du versant Blanc",
+      "kind": "Parking",
+      "osm": "way/435311508",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -74.4818816,
+        46.1089563
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.4818816,46.1089563&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter parking symbol and Route 117 approach match the gravel apron beside the main service center."
+      },
+      "outline": [
+        [
+          -74.483965,
+          46.109489
+        ],
+        [
+          -74.4816882,
+          46.1095162
+        ],
+        [
+          -74.4816882,
+          46.1093918
+        ],
+        [
+          -74.4811948,
+          46.1093568
+        ],
+        [
+          -74.4813181,
+          46.1083965
+        ],
+        [
+          -74.4822883,
+          46.1084898
+        ],
+        [
+          -74.4826808,
+          46.1092907
+        ],
+        [
+          -74.4839482,
+          46.1093062
+        ],
+        [
+          -74.483965,
+          46.109489
+        ]
+      ],
+      "sector": "Versant Blanc"
     }
   ]
 }

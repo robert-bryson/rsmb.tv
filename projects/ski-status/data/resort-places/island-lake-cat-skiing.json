@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.islandlakelodge.com/catskiing/faq"
+    "lodges0": "https://www.islandlakelodge.com/catskiing/faq",
+    "large-area-parking-1": "https://www.islandlakelodge.com/directions"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,27 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1752836,49.5095206&level=17"
       }
+    },
+    {
+      "name": "Island Lake winter snowcat pickup lot",
+      "kind": "Parking",
+      "point": [
+        -115.113842,
+        49.492093
+      ],
+      "precision": "site",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker is near the connection between two clearings below the lodge. Follow the lodge’s lower lot sign for snowcat pickup. Confirm the meeting point with the lodge.",
+        "result": "site",
+        "support": "https://www.islandlakelodge.com/winter"
+      },
+      "sector": "Island Lake lower gate",
+      "aerialPoint": true
     }
   ]
 }

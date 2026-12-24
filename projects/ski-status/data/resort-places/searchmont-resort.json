@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://searchmont.com/trail-map/"
+    "lodges0": "https://searchmont.com/trail-map/",
+    "large-area-parking-1": "https://searchmont.com/wp-content/uploads/2025/12/Searchmont_TrailMap2025.jpg"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,56 @@
         "outcome": "confirmed",
         "note": "The building layers and aerial show the same broad lodge roof."
       }
+    },
+    {
+      "name": "Main lodge visitor parking",
+      "kind": "Parking",
+      "osm": "way/1327373737",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -84.0482036,
+        46.7695875
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-84.0482036,46.7695875&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The rectangular paved lot lies between the turn in the drive and the wooded slope."
+      },
+      "outline": [
+        [
+          -84.0496978,
+          46.7700357
+        ],
+        [
+          -84.0491452,
+          46.7691428
+        ],
+        [
+          -84.0472141,
+          46.7691337
+        ],
+        [
+          -84.0470102,
+          46.7692678
+        ],
+        [
+          -84.04697,
+          46.7693229
+        ],
+        [
+          -84.0470156,
+          46.7700412
+        ],
+        [
+          -84.0496978,
+          46.7700357
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

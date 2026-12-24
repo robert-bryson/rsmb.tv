@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "white-pass-ski-area-0-p1": "https://whitepass-cdn.nyc3.cdn.digitaloceanspaces.com/11MARKETING/MARKETINGtrailMAPS/May2026V3.jpg",
-    "lodges0": "https://skiwhitepass.com/the-mountain/hours-and-lifts"
+    "lodges0": "https://skiwhitepass.com/the-mountain/hours-and-lifts",
+    "large-area-parking-1": "https://skiwhitepass.com/the-mountain/winter-operations-plan"
   },
   "sourceLabels": {
     "white-pass-ski-area-0-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,48 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.3942127,46.6353808,-121.3883253,46.6394232/900x900.jpg?collection=naip&item=wa_m_4612121_se_10_060_20230718_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-07-18"
       }
+    },
+    {
+      "name": "White Pass day parking",
+      "kind": "Parking",
+      "osm": "way/1236145149",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.3930582,
+        46.6377618
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.3930582,46.6377618&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A rectangular parking terrace lies directly along US 12 at the day lodge approach."
+      },
+      "outline": [
+        [
+          -121.3921111,
+          46.6378985
+        ],
+        [
+          -121.3924233,
+          46.6382576
+        ],
+        [
+          -121.394032,
+          46.637623
+        ],
+        [
+          -121.3936153,
+          46.637266
+        ],
+        [
+          -121.3921111,
+          46.6378985
+        ]
+      ],
+      "sector": "Day Lodge"
     }
   ]
 }

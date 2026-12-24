@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.yongpyong.co.kr/kor/skiNboard/useInfo/house.do",
-    "lodges1": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+    "lodges1": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",
+    "large-area-parking-1": "https://www.yongpyong.co.kr/kor/guide/resortGuideMap.do"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,56 @@
         "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50721/112387",
         "observation": "The older clear view shows the bent Tower Plaza roof and its attached wing under the pin."
       }
+    },
+    {
+      "name": "Dragon Plaza parking",
+      "kind": "Parking",
+      "osm": "way/473058962",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        128.6780648,
+        37.6427311
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50722/112386",
+        "checkedOn": "2026-12-24",
+        "observation": "A clear alternate aerial shows the marked parking rows south of Dragon Plaza beside the main approach on the resort plan."
+      },
+      "outline": [
+        [
+          128.6777657,
+          37.6436403
+        ],
+        [
+          128.6783333,
+          37.6435198
+        ],
+        [
+          128.6787464,
+          37.6434321
+        ],
+        [
+          128.6785921,
+          37.6428318
+        ],
+        [
+          128.6778088,
+          37.6418264
+        ],
+        [
+          128.6774664,
+          37.6418219
+        ],
+        [
+          128.6777657,
+          37.6436403
+        ]
+      ],
+      "sector": "Dragon Plaza"
     }
   ]
 }

@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.ski49n.com/images/uploads/files/2026-27-TrailMap49North_1.jpg",
-    "lodges1": "https://new.ski49n.com/images/uploads/files/nordic_full_page.pdf"
+    "lodges1": "https://new.ski49n.com/images/uploads/files/nordic_full_page.pdf",
+    "large-area-parking-1": "https://www.ski49n.com/mountain-info/getting-here"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,48 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5589032,48.3020336,-117.552826,48.306076/900x900.jpg?collection=naip&item=wa_m_4811744_se_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-07-02"
       }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "osm": "way/1180544955",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.5628622,
+        48.3021369
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.5628622,48.3021369&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long paved area faces the lift base. The overlapping parking outline is counted once."
+      },
+      "outline": [
+        [
+          -117.5645961,
+          48.3026297
+        ],
+        [
+          -117.561127,
+          48.3024569
+        ],
+        [
+          -117.5610591,
+          48.3016442
+        ],
+        [
+          -117.5646366,
+          48.3019164
+        ],
+        [
+          -117.5645961,
+          48.3026297
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

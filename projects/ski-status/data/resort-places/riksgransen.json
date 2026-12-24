@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "riksgransen-0-p1": "https://laplandresorts.se/wp-content/uploads/sites/3/2026/03/riksgransen-pistkarta-web-1-scaled.jpg",
-    "lodges0": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/"
+    "lodges0": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/",
+    "large-area-parking-1": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/"
   },
   "sourceLabels": {
     "riksgransen-0-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,60 @@
         "outcome": "confirmed",
         "note": "The named hotel outline and image match the long wing above the forecourt."
       }
+    },
+    {
+      "name": "Riksgränsen village parking",
+      "kind": "Parking",
+      "osm": "way/609476537",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        18.1238675,
+        68.4297936
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.1238675,68.4297936&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The open parking bank occupies the junction on the village approach near E10, separate from the small building-side bays."
+      },
+      "outline": [
+        [
+          18.1225357,
+          68.4299717
+        ],
+        [
+          18.1239814,
+          68.4294224
+        ],
+        [
+          18.1241986,
+          68.4294658
+        ],
+        [
+          18.1248611,
+          68.429874
+        ],
+        [
+          18.1246734,
+          68.429945
+        ],
+        [
+          18.1238702,
+          68.4300633
+        ],
+        [
+          18.1228843,
+          68.4301649
+        ],
+        [
+          18.1225357,
+          68.4299717
+        ]
+      ],
+      "sector": "E10 approach"
     }
   ]
 }

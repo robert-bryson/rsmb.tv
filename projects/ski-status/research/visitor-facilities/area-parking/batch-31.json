@@ -1,0 +1,333 @@
+{
+  "manifest": "manifests/20261224T090119Z.json",
+  "areas": [
+    {
+      "area": "steamboat-ski-touring-center",
+      "checkedOn": "2026-12-24",
+      "review": "The parking rows are on the loop east of the clubhouse at the winter address. Trail tickets include parking.",
+      "sources": {
+        "ste301_0": {
+          "url": "https://nordicski.net/trail-tickets/",
+          "label": "Winter parking reference",
+          "sha256": "4c429397cd9846293f3a082be390ac8f5ea1bb1988d8ea7653d6e7b39b7142c2"
+        },
+        "ap301_0": {
+          "url": "https://nordicski.net/steamboat-ski-touring-center/",
+          "label": "Winter parking reference",
+          "sha256": "a915e6b20537144b2651ba6f967154285877a8674b309347c9acb31bddd4d5f3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Steamboat Ski Touring Center parking",
+          "sector": "Clubhouse",
+          "source": "ste301_0",
+          "observation": "The parking rows are on the loop east of the clubhouse at the winter address. Trail tickets include parking.",
+          "view": "cabceea4a46af44bfedd6a60dcd986740c75aae2359f8b397a2b4494beef7054",
+          "point": [
+            -106.803701,
+            40.469208
+          ],
+          "pixel": [
+            292,
+            285
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "telemark-nordic-center",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel apron has vehicles at its edges beside the chalet and access junction.",
+      "sources": {
+        "=0": {
+          "url": "https://telemarknordic.com/how-to-find-us/",
+          "accessName": "Telemark main trailside parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d97f6275b5180d647c9e20578f4330912ab92e2248e65dea2f390735b6a87afe"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Telemark main trailside parking",
+          "sector": "Chalet",
+          "source": "=0",
+          "observation": "The gravel apron has vehicles at its edges beside the chalet and access junction.",
+          "view": "720fdf385b0d26cf08064d38b7eaf6c8aa5b9983cb625c3d87953f5c491445c4",
+          "osm": "way/1111162156",
+          "point": [
+            -119.7133952,
+            49.8632684
+          ],
+          "group": "na43",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.7137077,
+              49.8633579
+            ],
+            [
+              -119.7136497,
+              49.8630664
+            ],
+            [
+              -119.7133782,
+              49.8630785
+            ],
+            [
+              -119.7131046,
+              49.8632462
+            ],
+            [
+              -119.7130635,
+              49.8634704
+            ],
+            [
+              -119.7134025,
+              49.8634355
+            ],
+            [
+              -119.7137077,
+              49.8633579
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "turpin-meadow-ranch",
+      "checkedOn": "2026-12-24",
+      "review": "The alternate aerial shows vehicles at the named Nordic network parking node south of the ranch entrance. The winter trail guide confirms ranch parking.",
+      "sources": {
+        "ap303_1": {
+          "url": "https://jhnordic.com/trails/turpin-meadow-ranch-groomed-trails/",
+          "label": "Winter parking reference",
+          "sha256": "9f918c354bf898e167238be612394a7e46704dae0fab8a37edd5bfcab50f1ad1"
+        },
+        "#3": {
+          "url": "https://turpinmeadowranch.com/wp-content/uploads/2026/12/Nordic-Trail-map-2-1030x824.png",
+          "label": "Resort map",
+          "sha256": "b975bdd1152ed6589f205f3846b717f5f6c17771de154e43e717409276922557"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Turpin Meadow Ranch Nordic parking",
+          "sector": "Ranch trailhead",
+          "source": "ap303_1",
+          "observation": "The alternate aerial shows vehicles at the named Nordic network parking node south of the ranch entrance. The winter trail guide confirms ranch parking.",
+          "view": "7038a91564b2e70c2d5fce1d50cdd2618a69967791979febd0f430a6c05bfe5f",
+          "imagery": "Esri Clarity",
+          "osm": "node/10157997323",
+          "point": [
+            -110.2723277,
+            43.8540594
+          ],
+          "group": "na43",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "whitehorse-nordic-centre",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of cars fill the large rectangular bank between the tennis courts and recreation center.",
+      "sources": {
+        "=": {
+          "url": "https://www.whitehorsenordiccentre.ca/",
+          "accessName": "Mount McIntyre Recreation Centre parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7b64fac3ff442b72e20bbe35d70b6f582e746a423c2a570d79add70e075ad090"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount McIntyre Recreation Centre parking",
+          "sector": "Nordic Chalet",
+          "source": "=",
+          "observation": "Rows of cars fill the large rectangular bank between the tennis courts and recreation center.",
+          "view": "9e7cef395b7f2bb8f64fcd90a7a02e55efbff2e34d38cb09655da5540372a93b",
+          "osm": "way/368108835",
+          "point": [
+            -135.101206,
+            60.7312313
+          ],
+          "group": "na44",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -135.1013865,
+              60.7319047
+            ],
+            [
+              -135.1005434,
+              60.7318101
+            ],
+            [
+              -135.1009565,
+              60.7308093
+            ],
+            [
+              -135.1010158,
+              60.7308182
+            ],
+            [
+              -135.101085,
+              60.7307079
+            ],
+            [
+              -135.1012133,
+              60.7307272
+            ],
+            [
+              -135.1012817,
+              60.7306181
+            ],
+            [
+              -135.1012481,
+              60.730613
+            ],
+            [
+              -135.101272,
+              60.7305748
+            ],
+            [
+              -135.1013197,
+              60.730582
+            ],
+            [
+              -135.1013349,
+              60.7305579
+            ],
+            [
+              -135.1014941,
+              60.7305817
+            ],
+            [
+              -135.1015053,
+              60.7305639
+            ],
+            [
+              -135.1016008,
+              60.7305782
+            ],
+            [
+              -135.1014974,
+              60.7307336
+            ],
+            [
+              -135.1018645,
+              60.7307857
+            ],
+            [
+              -135.1015194,
+              60.7314407
+            ],
+            [
+              -135.1015985,
+              60.7314506
+            ],
+            [
+              -135.1013865,
+              60.7319047
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "williams-lake-cross-country-ski-club",
+      "checkedOn": "2026-12-24",
+      "review": "The main road-end clearing meets the chalet approach east of the separate overflow bank. A site point avoids conflating the two lots.",
+      "sources": {
+        "=0": {
+          "url": "https://wlnordic.ca/trails",
+          "accessName": "Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "83fdd6a70c0a3737aee360268848dd8335615b8b4e93bd3301aed0399292002d"
+        },
+        "#1": {
+          "url": "https://wlnordic.ca/s/WLCCSC-Trails-Map-Ortho-2018.pdf",
+          "label": "2018 map",
+          "sha256": "fc1e29321662a90bb3111ace03c3588cf75996c8bda413950875304d2e5fb492"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lodge lot",
+          "sector": "Bull Mountain Day Lodge",
+          "source": "=0",
+          "observation": "The main road-end clearing meets the chalet approach east of the separate overflow bank. A site point avoids conflating the two lots.",
+          "view": "9015f075a7664077ebbd32524c52a6006682b1ab31798bb073de59cfa487eb8e",
+          "point": [
+            -122.13237,
+            52.241484
+          ],
+          "pixel": [
+            212,
+            230
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "zuers-am-arlberg",
+      "checkedOn": "2026-12-24",
+      "review": "The operator’s map centers on the divided parking strip immediately south of the lift. Visible vehicle rows support the site but not a particular side of the road.",
+      "sources": {
+        "=": {
+          "url": "https://www.lechzuers.com/en/arriving/car",
+          "accessName": "Trittkopf day car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a898cfbfa4c1a8e0e989590c7a6ae12643f92a15f3bab0cddd2eb28ae276c900"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Trittkopf day car park",
+          "sector": "Trittkopfbahn",
+          "source": "=",
+          "observation": "The operator’s map centers on the divided parking strip immediately south of the lift. Visible vehicle rows support the site but not a particular side of the road.",
+          "view": "f91dcb8ee23c8d55eb4292d51f0cf69284876d8b878240a58e73aa6092c278d8",
+          "point": [
+            10.164021,
+            47.167416
+          ],
+          "pixel": [
+            218,
+            328
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    }
+  ]
+}

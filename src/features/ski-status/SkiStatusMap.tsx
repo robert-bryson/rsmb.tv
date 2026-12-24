@@ -19,7 +19,7 @@ import { markerLegend, type MarkerMode } from './mapAppearance';
 import { skiMapAttribution } from './mapAttribution';
 import { connectMapPreviews, lineUnderPin, type MapPreview } from './mapPreview';
 import { markerFacts } from './markerFacts';
-import { mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
+import { fitMountainOutline, mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
 import type { FeatureRow } from '../../../shared/skiFeatureDirectory';
 import { mountainZoom } from './mountainZoom';
 import { groupSkiAreas, regionZoom, splitInterval } from './skiGroupLayout';
@@ -1100,10 +1100,11 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         setSite('place' in feature ? { ...feature, opener } : undefined);
         if ('place' in feature) {
             setShowPlaces(true);
-            const lot = feature.place.outline;
-            const zoom = lot ? mountainCamera({ ...mountain, outline: lot }, clientWidth, clientHeight, mountainMode, map.getBearing()).zoom : 16.5;
-            map.easeTo({ center: feature.building?.point ?? feature.place.point,
-                zoom: Math.max(detailZoom.current, feature.building ? 17.5 : zoom), duration });
+            const outline = feature.building?.outline ?? feature.place.outline;
+            const fit = outline
+                ? fitMountainOutline(outline, clientWidth, clientHeight, map.getBearing())
+                : { center: feature.building?.point ?? feature.place.point, zoom: skiMapMaxZoom };
+            map.easeTo({ center: fit.center, zoom: Math.max(detailZoom.current, fit.zoom), duration });
             return;
         }
         if ('point' in feature) {
