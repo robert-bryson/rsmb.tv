@@ -1,8 +1,22 @@
 # Visitor facilities across the winter map inventory
 
-December 18, 2026 · [Current 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
+December 23, 2026 · [Current inventory](two-destinations/current.csv) · [Original 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
 
-**Current coverage** is 412 of 412 areas with map references including the pilot. Visitors can search 1,693 entries on 1,509 pins, with 183 outlined lots and eight approximate parking sites. Coverage means at least one supported destination in each area. Individual facilities can still be missing.
+**Current coverage** is 412 of 412 areas with map references including the pilot. Visitors can search 2,304 entries on 1,813 pins, including 245 outlined parking sections, six garage entrances, one garage point and eight approximate parking sites. Coverage means at least one supported destination in each area. Individual facilities can still be missing.
+
+The [24-base review](two-destinations/README.md) revisited bases with two destinations at 14 resorts. They grew from 48 to 179 destinations. Nineteen now have parking. See [all 84 bases and 37 mountain sectors](two-destinations/sectors.csv), [changes by category](two-destinations/categories.csv), [parking decisions](two-destinations/parking.csv), [position checks](two-destinations/locations.csv), [waypoint comparisons](two-destinations/comparisons.csv) and [remaining questions](two-destinations/followups.csv).
+
+The [32-base review](single-bases/README.md) revisited the bases that had just one destination after the large-area review. They now have 195 destinations across 92 pins. See [all 84 bases and 37 mountain sectors](single-bases/sectors.csv), [changes by category](single-bases/categories.csv), [position checks](single-bases/locations.csv), [waypoint comparisons](single-bases/comparisons.csv) and [remaining questions](single-bases/followups.csv).
+
+The [large-area review](large-areas/README.md) added 317 destinations at 16 resorts. The number of represented bases rose from 17 to 84. See [the category breakdown](large-areas/categories.csv), [base and mountain coverage](large-areas/bases.csv), [position checks](large-areas/locations.csv) and [open questions](large-areas/followups.csv).
+
+The [aerial expansion](aerial-expansion/README.md) checked 1,592 locations across the other 391 areas. Its [40 groups](aerial-expansion/batches.csv) preserve the original results. The [second review](aerial-followup/README.md) revisited all four conflicts and 82 inconclusive locations in seven batches. Three pins moved and 58 matched visible features. The [position review](precision-review/README.md) rechecked the remaining 25 locations at 22 resorts. Six moved and five matched their existing positions. Two of those moves were among the [16 carried forward](precision-review/queue.csv).
+
+The [site review](site-review/README.md) used elevation data, building polygons, photographs and other records to check all 16. Five shelters moved and four buildings matched in place. The [access review](access-review/README.md) revisited the seven remaining locations. Both Sun Peaks shops and the Björkliden ski-pass building moved to supported positions. Eagle Ridge moved to a path between lodging blocks and remains approximate.
+
+The [four-site review](field-review/README.md) moved the approximate Ice Bar pin 12.5 m and verified five lodging buildings at Lutsen. Its [locations](field-review/locations.csv) and [combined grades](field-review/progress.csv) preserve the original observations.
+
+The [December 20 position review](catalog-review/README.md) checked 265 pins at 162 areas. The [winter follow-up](winter-review/README.md) revisited 28 positions, the [entrance review](entrance-review/README.md) checked nine and the [arrival review](arrival-review/README.md) checked six. The [current results](arrival-review/current.csv) show 221 confirmed in place, 39 moved and [five positions still open](arrival-review/remaining.csv). Six earlier corrections also moved primary lodges. That review ended with 1,508 pins and 1,693 searchable destinations at 412 areas. The [measurements](arrival-review/measurements.csv) record the waypoint distances and building margins. The [access list](arrival-review/access.csv) includes the outstanding reception question at Les Menuires.
 
 The [village review](village-review/README.md) added 340 menu entries across the 123 first-pass gaps. The [aerial review](aerial-review/README.md) added 78 entries at the last 21 areas and corrected two lodge markers. The combined [coverage](coverage.csv) and [batches](batches.csv) cover the 403 areas outside the pilot. The first two passes use [review.csv](review.csv). The [aerial decisions](aerial-review/review.json) preserve site and tenant sources separately.
 
@@ -62,18 +76,32 @@ Start with the [aerial follow-ups](aerial-review/coverage.csv) and the 40 `exist
 
 The lodge and parking record columns count source rows. Some rows cover groups of lots and some cover policies. They are unsuitable as totals for all real facilities. Blank control cells mean no eligible comparison. Use counts across batches to compute a combined rate. The pilot remains a separate baseline.
 
-Run from the repository root with Python 3. The default check is read-only. It uses the original asset archive, the local OCR and geographic snapshots, and the tracked CSVs. The batch option restricts verification and suggestions to one group.
+### Check the evidence
+
+Run these commands from the repository root with Python 3. The default check is read-only.
+It uses the original archive, local text and geographic snapshots, and the tracked CSV files.
+Use `--batch` to limit verification and suggestions to one group.
+
+For a building correction without a host, check the new point against each footprint.
+Use two source datasets or one dataset and a verified address.
+For a counter frontage, use aerial images from two different capture dates.
+Two filenames for the same date give only one observation date.
+
+Keep local file paths relative to the archive. A symbolic link must resolve inside the archive.
+Use HTTPS links without credentials for external evidence.
+Keep the local reports and source images out of the published site.
 
 ```sh
 python3 -B projects/ski-status/scripts/visitor_facilities.py --batch 9 --suggest .cache/ski-status-facilities/batch9.csv
 python3 -B projects/ski-status/scripts/visitor_facilities.py
 python3 -B projects/ski-status/scripts/visitor_checks.py
 python3 -B projects/ski-status/scripts/visitor_aerial_report.py
+python3 -B projects/ski-status/scripts/visitor_expansion_report.py
 npm run test:ski-terrain
 npx --no-install vitest run src/test/skiResortPlaces.test.ts
 ```
 
-The default archive is `.cache/ski-status-nas/assets`. The local working files under `.cache/ski-status-facilities` include `geo`, `text` and the [dated aerial crops](aerial-review/README.md#reproduction). On macOS, use Pillow, Poppler and the Swift Vision reader to recreate missing page text. A different OCR version can change the candidate set. Retain the dated snapshot for exact comparisons.
+The default archive is `.cache/ski-status-nas/assets`. The local working files under `.cache/ski-status-facilities` include `geo`, `text`, the [first 21 areas](aerial-review/README.md#reproduction), [expansion crops](aerial-expansion/README.md#reproduce-or-continue) and [alternate surveys](aerial-followup/README.md#inputs-and-replay). Restore the [position references](precision-review/README.md#replay) and [height samples](site-review/README.md#replay). Restore the [regional images](access-review/README.md#coverage-and-replay) for the newest overlays. Open `access-review.html` there for the latest seven checks and follow the links back through the earlier reviews. On macOS, use Pillow, Poppler and the Swift Vision reader to recreate missing page text. A different OCR version can change the candidate set. Retain the dated snapshot for exact comparisons.
 
 ```sh
 swiftc -O projects/ski-status/scripts/read-resort-map.swift -o .cache/ski-status-facilities/read

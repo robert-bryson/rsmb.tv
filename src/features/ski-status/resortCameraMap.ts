@@ -2,11 +2,11 @@ import type { Map as MapLibreMap } from '../../maps/maplibre';
 import { overlaps, type TooltipPoint, type TooltipRect } from '../../maps/screenGeometry';
 import type { SkiArea } from './catalog';
 import type { MountainView, mountainProjector } from './mountainView';
+import { cameraPosition } from '../../../shared/skiCameraPosition';
 import { cameraLink, cameraMedia, type CameraMedia, type WebcamRecords } from './resortCameras';
 
 type Point = [number, number];
 type Webcam = WebcamRecords['cameras'][number];
-type Position = NonNullable<Webcam['position']>;
 
 export interface CameraPin {
     index: number;
@@ -20,75 +20,12 @@ export interface CameraPin {
     link: string;
 }
 
-function liftName(name: string) {
-    return name.toLowerCase().replace(/^(?:the|chair) /, '').replace(/ #\d+$/, '')
-        .replace(/(?:\s+(?:chairlift|lift|chair|quad|triple|express))+$/, '').trim();
-}
-
-// A scene description on its own cannot locate a camera. Only use the
-// location field (or a title if the location is just an elevation).
-function siteLabel(camera: Webcam) {
-    const place = camera.location?.replace(/(?:,? at |, )?[\d,]+ (?:ft|m)$/i, '').trim();
-    return (place || camera.name).replace(/ (?:live )?(?:webcam|cam|camera)$/i, '').trim();
-}
-
-function namedTerminal(camera: Webcam, mountain: MountainView) {
-    const label = siteLabel(camera).split(/,| toward /i)[0].trim();
-    const prefix = /^(top|bottom|base) of (.+)$/i.exec(label) ?? /^(upper|lower) (.+) terminal$/i.exec(label);
-    const suffix = /^(.+?) (top|bottom|base|summit|unload|load|upper terminal|lower terminal|upper station|summit station|valley station)$/i.exec(label);
-    const end = prefix?.[1] ?? suffix?.[2];
-    const elevation = /^([\d,]+) (ft|m)$/i.exec(camera.location ?? '');
-    if (!end && !elevation) return;
-    const raw = prefix?.[2] ?? suffix?.[1] ?? label;
-    const name = liftName(raw);
-    if (!name || /^(?:quad|chair|lift|mountain|gondola|summit)$/.test(name)) return;
-    const number = /^lift (\d+)$/i.exec(raw)?.[1];
-    const matches = mountain.lifts.filter(lift => number ? lift.name.endsWith(' #' + number) : liftName(lift.name) === name);
-    if (matches.length !== 1) return;
-    const [lift] = matches;
-    let lower = /^(?:bottom|base|lower|lower terminal|load|valley station)$/i.test(end ?? '');
-    if (!end && elevation) {
-        // A lift name plus a published height can identify a terminal.
-        // The mapped heights are estimates. Reject short or ambiguous lifts.
-        const meters = Number(elevation[1].replaceAll(',', '')) * (elevation[2].toLowerCase() === 'ft' ? 0.3048 : 1);
-        lower = Math.abs(lift.low - meters) <= 10;
-        if (lower === (Math.abs(lift.high - meters) <= 10)) return;
-    }
-    return { point: lift.path.at(lower ? 0 : -1)!, elevationM: lower ? lift.low : lift.high,
-        site: lift.name + (lower ? ' · lower terminal' : ' · upper terminal') };
-}
-
 const directions = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 function publishedDirection(camera: Webcam) {
     const direction = /^(?:facing )?([a-z]+) towards?\b/i.exec(camera.view ?? '')?.[1]
         ?? /\b([a-z]+)-facing\b/i.exec(camera.location ?? camera.name)?.[1];
     const index = directions.indexOf(direction?.toLowerCase() ?? '');
     return index < 0 ? undefined : index * 45;
-}
-
-function namedLodge(camera: Webcam, area: SkiArea) {
-    const lodge = area.location.lodge;
-    if (!lodge) return;
-    const normalize = (s: string) => s.toLowerCase().replace(/\b(?:the|webcam|live cam|cam|camera)\b/g, '').replace(/[.\s]/g, '');
-    const site = normalize(siteLabel(camera).replace(/ [a-z]+-facing$/i, ''));
-    const named = normalize(lodge.name);
-    const base = lodge.kind === 'lodge' && (/^(?:baselodge|lodgeroof|mainbase|mainlodge|lodge)$/.test(site)
-        || (site === 'daylodgefront' && named.includes('daylodge'))
-        || (site === 'basearea' && /(?:base|main)lodge$/.test(named))
-        || (site.endsWith('base') && named === site + 'lodge')
-        || (site.endsWith('basearea') && named === site.slice(0, -4) + 'lodge')
-        || (site.endsWith('base') && named === site.slice(0, -4) + 'lodge'));
-    if (site === named || base) return { point: lodge.coordinates, site: lodge.name };
-}
-
-function resolveAnchor(anchor: Position['anchor'], area: SkiArea, mountain: MountainView) {
-    if ('coordinates' in anchor) return { point: anchor.coordinates };
-    if ('lodge' in anchor) return { point: area.location.lodge?.coordinates };
-    const matches = mountain.lifts.filter(lift => lift.name === anchor.lift);
-    if (matches.length === 1) {
-        const lower = anchor.terminal === 'lower';
-        return { point: matches[0].path.at(lower ? 0 : -1), elevationM: lower ? matches[0].low : matches[0].high };
-    }
 }
 
 function publishedHeight(location?: string) {
@@ -100,9 +37,8 @@ export function resortCameraPins(webcams: WebcamRecords, area: SkiArea, mountain
     if (area.id !== mountain.id) return [];
     const pins = webcams.cameras.flatMap<CameraPin>((camera, index) => {
         const { position } = camera;
-        const resolved: { point?: Point; site: string; elevationM?: number } | undefined = position
-            ? { ...resolveAnchor(position.anchor, area, mountain), site: position.site }
-            : namedTerminal(camera, mountain) ?? namedLodge(camera, area);
+        const resolved: { point?: Point; site: string; elevationM?: number } | undefined =
+            cameraPosition(camera, area.location.lodge, mountain.lifts);
         if (!resolved?.point) return [];
         return [{
             index, name: camera.name, point: resolved.point, site: resolved.site, areaOnly: position?.areaOnly,
@@ -158,9 +94,14 @@ export function layoutCameraPins(map: MapLibreMap, project: ReturnType<typeof mo
         const anchor = project(pin.point);
         if (anchor.covered || anchor.x < 0 || anchor.x > width || anchor.y < 0 || anchor.y > height) continue;
         const angle = projectedHeading(map, pin, anchor);
-        const neighbor = pins.find(other => other !== pin && other.point[0] === pin.point[0] && other.point[1] === pin.point[1]);
+        const neighbors = pins.filter(other => other !== pin && other.point[0] === pin.point[0] && other.point[1] === pin.point[1]);
         let candidates = offsets;
-        if (neighbor) {
+        if (neighbors.length >= 5) {
+            // Leave the central slot for the panorama. Prefer the side of the
+            // mount matching each detail view, even as the map turns.
+            candidates = angle === undefined ? denseOffsets : directionalOffsets[(Math.round(angle / 45) + 8) % 8];
+        } else if (neighbors.length) {
+            const neighbor = neighbors[0];
             // Fan shared viewpoints outward. For parallel views, put them side by side.
             const parallel = pin.bearing === neighbor.bearing;
             const shift = parallel ? (pin.index < neighbor.index ? 90 : -90) : 0;
@@ -182,7 +123,25 @@ export function layoutCameraPins(map: MapLibreMap, project: ReturnType<typeof mo
     return markers;
 }
 
+// Two nearby panorama stations can share a screen position (19 views
+// at Tognola). Pack full-size targets from the center out, allowing for
+// lodge and lift markers. Compute the eight directional orders only once.
+const denseOffsets: number[][] = [];
+for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) {
+    if (x * x + y * y <= 10) denseOffsets.push([45 * x, 45 * y]);
+}
+denseOffsets.sort(([x, y], [u, v]) => x * x + y * y - u * u - v * v);
+const directionalOffsets = compass.map((_, i) => {
+    const angle = i * Math.PI / 4;
+    const distance = ([x, y]: number[]) => (x - 45 * Math.sin(angle)) ** 2 + (y + 45 * Math.cos(angle)) ** 2;
+    return [...denseOffsets].sort((a, b) => distance(a) - distance(b));
+});
+
 const offsets = [[0, 0], [36, 0], [-36, 0], [0, -36], [0, 36], [34, -34], [-34, -34], [34, 34], [-34, 34],
     [52, 0], [-52, 0], [0, -52], [0, 52],
-    // A final ring leaves enough space for several 44 px targets around a shared terminal.
-    [48, -48], [-48, -48], [48, 48], [-48, 48]];
+    [48, -48], [-48, -48], [48, 48], [-48, 48],
+    // At busy bases the lodge, parking and several cameras can share one anchor.
+    // Try one more row of 44 px targets before hiding a view until the user zooms in.
+    [88, 0], [-88, 0], [0, -88], [0, 88],
+    [76, -44], [-76, -44], [76, 44], [-76, 44],
+    [44, -76], [-44, -76], [44, 76], [-44, 76]];

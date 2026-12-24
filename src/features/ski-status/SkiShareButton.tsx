@@ -1,3 +1,4 @@
+import { mapShareUrl } from '../../utils/shortLinks';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { shareLink } from '../../utils/shareLink';
 import { SkiDialog } from './SkiControls';
@@ -28,7 +29,7 @@ export function SkiShareButton({ getUrl }: { getUrl: () => string }) {
         pending.current = true;
         setCopied(false);
         try {
-            const url = getUrl();
+            const url = mapShareUrl(getUrl());
             const result = await shareLink('ski-status', url);
             if (result === 'copied') setCopied(true);
             if (result === 'manual') setManualLink(url);

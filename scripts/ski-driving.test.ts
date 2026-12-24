@@ -1,11 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
 import { alaskaCameras, cameraListEntries, collectCameraList, montanaCameras } from '../projects/ski-status/scripts/driving-camera-lists';
-import { bigWhiteFrames, skapingFrames, caltransChains, caltransClosures, cotripCameras, driveBcCameras, driveBcEvents, drivingLocalTime, tripCheckCameras, udotCameras, udotEvents,
-    publicMapCameras, southDakotaCameras, wsdotAlerts, wsdotCameras, wsdotPasses } from '../projects/ski-status/scripts/driving-parsers';
+import { northDakotaCameras } from '../projects/ski-status/scripts/north-dakota-cameras';
+import { kentuckyCameras } from '../projects/ski-status/scripts/kentucky-cameras';
+import { rusutsuImage } from '../shared/skiRusutsuCamera';
+import { rusutsuFrames, bigWhiteFrames, skapingFrames, caltransChains, caltransClosures, cotripCameras, driveBcCameras, driveBcEvents, drivingLocalTime, tripCheckCameras, udotCameras, udotEvents,
+    inCameraRegion, mobilitatCameras, publicMapCameras, southDakotaCameras, sunPeaksCapture, wsdotAlerts, wsdotCameras, wsdotPasses } from '../projects/ski-status/scripts/driving-parsers';
 import { drivingDigest, publishDriving } from '../projects/ski-status/scripts/driving-publication';
+import { roadMapCameras, roadMapQuery, virginiaCameras } from '../projects/ski-status/scripts/road-map-cameras';
 import { createDrivingCollectors } from '../projects/ski-status/scripts/sync-driving';
 import { collectWyomingCameras, wyomingCameras } from '../projects/ski-status/scripts/wyoming-cameras';
 import { collectMichiganCameras } from '../projects/ski-status/scripts/michigan-cameras';
+import { collectNewMexicoCameras } from '../projects/ski-status/scripts/new-mexico-cameras';
+import { scotlandCameras } from '../projects/ski-status/scripts/scotland-cameras';
+import { tirolCameras } from '../projects/ski-status/scripts/tirol-cameras';
+import { fintrafficCameras } from '../projects/ski-status/scripts/finland-cameras';
+import { sugarBowlCapture, sugarBowlImage } from '../shared/skiSugarBowlCamera';
+import { sunPeaksImage } from '../shared/skiSunPeaksCamera';
 import type { ConditionsStore } from '../projects/ski-status/scripts/conditions-store';
 import { skapingImage } from '../shared/skiSkapingCameras';
 import { drivingBulletinMatches, drivingBulletinState, type DrivingBulletin } from '../shared/skiDriving';
@@ -23,6 +33,122 @@ const event = { id: 'drivebc.ca/example-512', headline: 'Highway 99 closed', sta
     schedule: { intervals: ['2026-11-22T11:00/2026-11-22T18:00'] } };
 
 describe('road agency adapters', () => {
+    it.each([
+        ['Scotland', () => scotlandCameras({ status: 'ok', results: [{}] })],
+        ['Tirol', () => tirolCameras([{}])],
+        ['North Dakota', () => northDakotaCameras({ features: [{}] })],
+        ['Kentucky', () => kentuckyCameras({ features: [{}] }, { features: [{}] })],
+    ] as const)('rejects a %s directory with no usable stations', (_, parse) => {
+        expect(parse).toThrow('No valid cameras');
+    });
+
+    it('keeps both Tirol camera captions without inferring the second from the first', () => {
+        const site = { id: '601', roadcode: 'L6', name: 'Finkenberg', quelle: '1', lon: '11.805662', lat: '47.149562',
+            blickrichtung: 'Hintertux', lage2: 'Finkenberg Rchtg. Finkenberg, L6 km 4.3',
+            url: 'https://webcams.tirol.gv.at/ftpl6/aktuell/cam1.jpg', url2: 'https://webcams.tirol.gv.at/ftpl6/aktuell/cam2.jpg' };
+        const cameras = tirolCameras([site, site, { ...site, id: '602', lat: '0' }]);
+        expect(cameras).toHaveLength(2);
+        expect(cameras[0]).toMatchObject({ id: '601', view: 'Toward Hintertux', point: [11.805662, 47.149562], image: site.url });
+        expect(cameras[1]).toMatchObject({ id: '601-2', view: 'Toward Finkenberg', point: cameras[0].point, image: site.url2 });
+        expect(tirolCameras([{ ...site, lage2: 'Other view' }])[1].view).toBeUndefined();
+        expect(tirolCameras([{ ...site, id: '17707' }])[1].image).toBeUndefined();
+        expect(tirolCameras([{ ...site, url2: site.url }])).toHaveLength(1);
+        expect(tirolCameras([{ ...site, quelle: '2', blickrichtung: 'variabel',
+            lage2: 'A12, bei Wattens, Blickrichtung Salzburg - Km 61,40' }]).map(c => c.view))
+            .toEqual(['Variable view', 'Toward Salzburg']);
+    });
+
+    it('only pairs a regional Skaping preview with the gallery and folder that publish it', () => {
+        const root = 'https://www.skaping.com/';
+        const lens = { is_online: true, player_url: root + 'portes-du-soleil/avoriaz/arare',
+            last_media: 'https://skaping.s3.gra.io.cloud.ovh.net/avoriaz/CS3/arare/2026/12/23/mini/13-50.jpg' };
+        const html = JSON.stringify({ explore: { data: [{ povs: { a: lens } }], enable: true } });
+        expect(skapingFrames(root + 'avoriaz/fornet', html)).toEqual({ 'pds-avoriaz-arare': '2026/12/23/13-50' });
+        expect(skapingFrames(root + 'morzine/chamossiere', html)).toBeUndefined();
+        expect(skapingFrames(root + 'avoriaz/fornet', html.replace('CS3/arare', 'fornet'))).toBeUndefined();
+    });
+
+    it('matches Traffic Scotland lens captions independently of order, place names and carriageways', () => {
+        const site = { sid: '100', title: 'A82 Tyndrum', lat: '56.4374201', lng: '-4.712435', roadname: 'A82', images: '175,174' };
+        const entries = scotlandCameras({ status: 'ok', results: [
+            site, site, { ...site, sid: '88', title: 'A82 North Junction', images: '174' },
+            { ...site, sid: '99', images: '174/175' }, { ...site, sid: '98', lat: '4' },
+        ] });
+        expect(entries).toHaveLength(3);
+        expect(entries[0]).toMatchObject({ id: '100-175', point: [-4.712435, 56.4374201], view: 'south' });
+        expect(entries[1]).toMatchObject({ id: '100-174', view: 'north' });
+        expect(entries[2].view).toBeUndefined();
+        expect(() => scotlandCameras({ status: 'error', results: [site] })).toThrow();
+    });
+
+    it('accepts only the matching Les Menuires folder and frame layout', () => {
+        const root = 'https://www.skaping.com/';
+        const station = root + 'les-menuires/clocher';
+        const image = 'https://skaping.s3.gra.io.cloud.ovh.net/';
+        const lens = (path: string, file: string) => ({ is_online: true, player_url: root + path, last_media: image + file });
+        const data = [{ povs: {
+            a: lens('lesmenuires/croisette', 'menuires_croisette/2026/12/23/mini/13-50.jpg'),
+            b: lens('les-menuires/depart-masse', 'les-menuires/depart-masse/2026/12/23/13-40.jpg'),
+            c: lens('les-menuires/depart-croisette', 'les-menuires/depart-masse/2026/12/23/13-40.jpg'),
+            d: lens('les-menuires/clocher', 'les-menuires/clocher/2026/12/23/13-40.jpg'),
+        } }];
+        expect(skapingFrames(station, JSON.stringify({ explore: { data, enable: true } }))).toEqual({
+            'menuires-croisette': '2026/12/23/13-50', 'menuires-depart-masse': '2026/12/23/13-40',
+        });
+    });
+
+    it('checks ND Roads lens headings against captions and keeps pavement separate', () => {
+        const root = 'https://www.dot.nd.gov/travel-info/cameras/';
+        const cameras = northDakotaCameras({ features: [{
+            geometry: { type: 'Point', coordinates: [-103.21688, 48.34177] },
+            properties: { Cameras: [
+                { Description: 'Ray - North (US 2 MP 51.3) - NDDOT', LinkPath: root + 'US2RP51Raycenter.jpg ', Direction: 'North' },
+                { Description: 'Ray - East (US 2)', LinkPath: root + 'US2RP51Rayeast.jpg', Direction: 'West' },
+                { Description: 'Ray - Pavement (US 2)', LinkPath: root + 'US2RP51Raypavement.jpg', Direction: 'North' },
+                { Description: 'Tappen - West (I 94)', LinkPath: root + 'I94RP213TappenWest.jpg', Direction: 'West' },
+                { Description: 'Invalid', LinkPath: root + '../file.jpg' },
+            ] },
+        }] });
+        expect(cameras).toHaveLength(4);
+        expect(cameras[0]).toMatchObject({ road: 'US-2', view: 'north', image: root + 'US2RP51Raycenter.jpg' });
+        expect(cameras[1].view).toBeUndefined();
+        expect(cameras[2].view).toBe('Pavement');
+        expect(cameras[3]).toMatchObject({ road: 'I-94', view: 'west', image: undefined });
+    });
+
+    it('keeps GoKY highway and Lexington lenses distinct and rejects offline and unapproved previews', () => {
+        const snapshot = 'https://www.trimarc.org/images/milestone/CCTV_05_71_0103.jpg';
+        const row = { id: 52, state: 'Kentucky', longitude: -85.56, latitude: 38.32, description: 'I-71 at Old Brownsboro Rd',
+            status: 'Online', highway: 'I-71', direction: 'North', snapshot };
+        const city = (lens: string) => ({
+            geometry: { x: -84.46, y: 37.99 }, attributes: { location: 'Alumni/New Circle',
+                still_url: 'https://6855e4345af72.streamlock.net:1935/thumbnail?application=lexington-live&streamname=lex-cam-' +
+                    lens + '.stream&fitmode=stretch&size=600x400' },
+        });
+        const cameras = kentuckyCameras({ features: [
+            { attributes: row }, { attributes: { ...row, id: 53, direction: 'North-South', status: 'Offline', snapshot: snapshot.replace('0103', '0104') } },
+            { attributes: { ...row, state: 'Indiana', id: 54 } },
+        ] }, { features: [city('052'), city('014'), city('invalid')] });
+        expect(cameras.map(c => c.id)).toEqual(['ky-52', 'ky-53', 'lex-052', 'lex-014']);
+        expect(cameras[0]).toMatchObject({ image: snapshot, view: 'north' });
+        expect(cameras[1].view).toBeUndefined();
+        expect(cameras[1].image).toBeUndefined();
+        expect(cameras[2].image).toContain('lex-cam-052.stream');
+        expect(cameras[3].image).toBeUndefined();
+    });
+
+    it('only resolves the current Rusutsu winter caption for its own reviewed lens', () => {
+        const lens = '00000000ba88488c';
+        const page = 'https://powdercam.net/app/show.php?serial_number=' + lens;
+        const frame = 'ExampleFrame1234&20261222121';
+        const html = '<li class="tab02 winter_only "><h4>West Mt.</h4><img src="' + page + '&force=' + frame + '"></li>';
+        expect(rusutsuFrames(html)).toEqual({ [lens]: frame });
+        expect(rusutsuFrames(html.replaceAll('&', '&amp;'))).toEqual({ [lens]: frame });
+        expect(rusutsuImage(page, frame)).toBe(page + '&force=' + frame);
+        for (const altered of [html.replace('winter', 'summer'), html.replace('West', 'East'), html.replace('powdercam.net', 'example.com'),
+            html.replace(lens, '0000000000000000'), html.replace(frame, frame + '&next=bad')]) expect(rusutsuFrames(altered)).toEqual({});
+    });
+
     const lens = { cameraSiteId: 381, id: 518, imageUrl: '/map/Cctv/518', disabled: false, blocked: false,
         isVideoAuthRequired: false, videoUrl: 'https://example.org/unused.m3u8' };
     const site = { id: 381, location: 'I-90 Lookout Pass', roadway: 'I-90', visible: true, direction: 'Southbound',
@@ -37,6 +163,60 @@ describe('road agency adapters', () => {
         expect(entries[0]).toMatchObject({ id: '381-518', view: 'east', point: [-115.695, 47.453], elevationFt: 4526,
             image: 'https://511.idaho.gov/map/Cctv/518' });
         expect(entries[1].view).toBe('Pavement');
+        expect(JSON.stringify(entries)).not.toContain('m3u8');
+    });
+
+    it('matches Sweetzer Summit by lens ID and skips Idaho placeholders even when listed as active', () => {
+        const station = (id: number, ...images: number[]) => ({
+            ...site, id, roadway: 'I-84', location: 'I-84 Sweetzer Summit',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-113.046 42.2078)' } },
+            images: images.map(n => ({ ...lens, cameraSiteId: id, id: n, imageUrl: '/map/Cctv/' + n })),
+        });
+        const summit = station(310, 366, 365, 364, 999);
+        const offline = station(245, 1248);
+        expect(cameraListEntries('itd', [summit, station(470, 665), station(477, 672),
+            { ...offline, images: [{ ...offline.images[0], description: 'Camera offline' }] }])
+            .map(({ view, elevationFt }) => [view, elevationFt]))
+            .toEqual([['west', 5512], ['Pavement', 5512], ['east', 5512], [undefined, 5512]]);
+    });
+
+    it('joins Finnish captures to active station and preset IDs and preserves named destinations', () => {
+        const id = 'C12509';
+        const measuredTime = '2026-12-19T17:45:58Z';
+        const presets = ['01', '03', '07', '09', '99'].map(n => ({ id: id + n, inCollection: n !== '07' }));
+        const ruka = { id, geometry: { type: 'Point', coordinates: [29.11913, 66.165673, 0] },
+            properties: { id, collectionStatus: 'GATHERING', name: 'vt5_Kuusamo_Ruka', presets } };
+        const features = [ruka, { ...ruka, id: 'C14583' }];
+        const stations = [
+            { id, presets: [{ id: 'C1250901', measuredTime }] },
+            { id: 'C14583', presets: [{ id: 'C1250909', measuredTime }] },
+        ];
+        const entries = fintrafficCameras({ features }, { stations });
+        expect(entries.map(c => [c.view, c.imageUpdatedAt])).toEqual([
+            ['Toward Kemijärvi', measuredTime], ['Road 8692 to Ruka', undefined], ['Pavement', undefined],
+        ]);
+        expect(entries[0]).toMatchObject({ road: 'Road 5', point: [29.11913, 66.165673],
+            image: 'https://weathercam.digitraffic.fi/C1250901.jpg' });
+        expect(() => fintrafficCameras({ features: [] }, { stations })).toThrow();
+    });
+
+    it('keeps the labeled Idaho summit views separate from pavement and unknown lenses', () => {
+        const conner = { ...site, id: 367, roadway: 'SH-77', location: 'SH-77 Conner Summit',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-113.499 42.331)' } },
+            images: [489, 488, 487, 490].map(id => ({ ...lens, cameraSiteId: 367, id, imageUrl: '/map/Cctv/' + id })) };
+        expect(cameraListEntries('itd', [conner]).map(c => [c.view, c.elevationFt]))
+            .toEqual([['south', 5690], ['Pavement', 5690], ['north', 5690], [undefined, 5690]]);
+    });
+
+    it('accepts the public 511PA still without collecting a restricted video or a blocked lens', () => {
+        const image = { ...lens, isVideoAuthRequired: true, description: null };
+        const station = { ...site, roadway: 'I-80', location: 'I-80 at Tannersville', direction: 'Westbound',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-75.3142 41.0445)' } },
+            images: [image, { ...image, blocked: true }, { ...image, disabled: true }, { ...image, imageUrl: image.videoUrl }] };
+        const entries = cameraListEntries('511pa', [station, { ...station, visible: false }]);
+        expect(entries).toHaveLength(1);
+        expect(entries[0].image).toBe('https://www.511pa.com/map/Cctv/518');
+        expect(entries[0].view).toBeUndefined();
         expect(JSON.stringify(entries)).not.toContain('m3u8');
     });
 
@@ -60,12 +240,122 @@ describe('road agency adapters', () => {
             { ...lensAt('0', 'Camera Looking North'), image: root + 'camera_unavailable.jpg' }];
         const station = { id: 'CSDRCW', geometry: { type: 'Point', coordinates: [-103.28, 44.13] },
             properties: { name: 'Rapid City West', route: 'I-90', cameras } };
-        const elsewhere = { ...station, geometry: { type: 'Point', coordinates: [-96.73, 43.6] } };
+        const elsewhere = { ...station, geometry: { type: 'Point', coordinates: [-96.39, 43.6] } };
+        expect(inCameraRegion('sd511', 'I-90', [-96.73, 43.6])).toBe(true);
         const entries = southDakotaCameras({ features: [station, elsewhere, { ...station, id: 'CSDDWD' }] });
         expect(entries.map(({ id, view }) => [id, view])).toEqual([['CSDRCW-1', 'south'], ['CSDRCW-2', undefined], ['CSDRCW-3', 'west']]);
         expect(entries[1].name).toContain('road surface');
         expect(entries[2].name).toContain('zoom');
         expect(() => southDakotaCameras({ features: [elsewhere] })).toThrow();
+    });
+
+    it('checks each 511 map lens against its station and uses the lens heading only', () => {
+        const title = 'US 77: South Cortland';
+        const root = 'https://dot511.nebraska.gov/images/';
+        const view = (id: number, suffix: string) => ({
+            uri: 'camera/512/' + id, title: title + ': ' + suffix,
+            url: root + 'vid-001077037-0' + id + '.jpg?1797804960000', category: 'IMAGE',
+        });
+        const row = { __typename: 'Camera', active: true, uri: 'camera/512', title,
+            bbox: [-96.73382, 40.46516, -96.73382, 40.46516],
+            views: [view(3, 'North'), view(4, 'Surface'), view(5, 'South Zoom'), view(6, 'WB Ramp'),
+                { ...view(3, 'West'), uri: 'camera/512/7' }, { ...view(8, 'East'), uri: 'camera/411/8' },
+                { ...view(9, 'East'), url: root + 'vid-001077037-09.jpg?token=123' }] };
+        const data = { mapFeaturesQuery: { mapFeatures: [row, { ...row, active: false }, { ...row, bbox: [0, 0, 0, 0] }], error: null } };
+        const result = roadMapCameras('ne511', { data });
+        expect(result.map(r => r.view)).toEqual(['north', 'Surface', 'south', undefined]);
+        expect(result[0]).toMatchObject({ id: '512-3', name: 'South Cortland', road: 'US 77', image: root + 'vid-001077037-03.jpg' });
+        expect(result[2].name).toBe('South Cortland · Zoom');
+        expect(() => roadMapCameras('ne511', { data, errors: [{ message: 'partial' }] })).toThrow();
+        expect(() => roadMapCameras('ne511', { data: { mapFeaturesQuery: { ...data.mapFeaturesQuery, error: {} } } })).toThrow();
+        expect(JSON.parse(roadMapQuery('ia511')).variables.input.layerSlugs).toEqual(['normalCameras']);
+        expect(roadMapQuery('ia511')).not.toContain('sources');
+    });
+
+    it('keeps agency links for outage notices and restores images when the lens URL changes', () => {
+        const title = 'I-90: Charlton WB';
+        const lens = { uri: 'camera/13312/1', category: 'VIDEO', title: title + ': EAST' };
+        const station = { __typename: 'Camera', active: true, uri: 'camera/13312', title, bbox: [-72.04, 42.13, -72.04, 42.13] };
+        const root = 'https://public.carsprogram.org/cameras/MA/';
+        const get = (file: string) => roadMapCameras('mass511', { data: { mapFeaturesQuery: {
+            mapFeatures: [{ ...station, views: [{ ...lens, url: root + file }] }],
+        } } })[0];
+        expect(get('ma-unavailable.png')).toMatchObject({ image: undefined, view: 'east', source: 'https://mass511.com/list/cameras' });
+        expect(get('407968-fullJpeg.jpg').image).toBeUndefined();
+        expect(get('432530-fullJpeg.jpg').image).toBe(root + '432530-fullJpeg.jpg');
+        expect(inCameraRegion('yukon511', 'Alaska Highway', [-135.1, 60.7])).toBe(true);
+        expect(inCameraRegion('yukon511', 'Alaska Highway', [-72, 45])).toBe(false);
+    });
+
+    it('matches operating VDOT stations to their own thumbnails without inferring a camera heading from a lane', () => {
+        const properties = { id: '100', name: 'HamptonRoads227', route: 'I-64', description: 'I-64 / MM 300.2 / WB',
+            active: true, problem_stream: false, direction: 'WB', image_url: 'https://snapshot.vdotcameras.com/thumbs/HamptonRoads227.flv.png' };
+        const row = { type: 'Feature', properties, geometry: { type: 'Point', coordinates: [-76.25, 36.79] } };
+        const result = virginiaCameras({ data: [row, { ...row, properties: { ...properties, active: false } },
+            { ...row, properties: { ...properties, problem_stream: true } }, { ...row, properties: { ...properties, name: 'HamptonRoads228' } },
+            { ...row, geometry: { type: 'Point', coordinates: [-72, 45] } }] });
+        expect(result).toHaveLength(1);
+        expect(result[0].image).toBe(properties.image_url);
+        expect(result[0].view).toBeUndefined();
+    });
+
+    it('matches INDOT headings to the station and camera and distinguishes the KanDrive heading from the lane', () => {
+        const map = (id: number, title: string, url: string, x = -86.70581) => ({ data: { mapFeaturesQuery: { mapFeatures: [{
+            __typename: 'Camera', active: true, uri: 'camera/' + id, title, bbox: [x, 38.22357, x, 38.22357],
+            views: [{ uri: 'camera/' + id + '/1', category: 'VIDEO', title, url }],
+        }] } } });
+        const indiana = 'https://public.carsprogram.org/cameras/IN/INDOT_711_R-4shxBU4o7Op4Ku.flv.png';
+        const road = 'I-64: BIRDSEYE';
+        expect(roadMapCameras('in511', map(28760, road, indiana))[0].view).toBe('west');
+        expect(roadMapCameras('in511', map(28760, road, indiana.replace('711', '912')))[0].view).toBeUndefined();
+        expect(roadMapCameras('in511', map(28823, road, indiana))[0].view).toBeUndefined();
+        const kansas = 'https://kscam.carsprogram.org/D6_MeadeStateLake_N.jpg';
+        const view = (title: string) => roadMapCameras('kandrive', map(16, title, kansas, -100.45))[0];
+        expect(view('K-23 Meade State Lake, North')).toMatchObject({ view: 'north', road: 'K-23' });
+        expect(view('K-23 Meade State Lake, South').view).toBeUndefined();
+        expect(view('K-23 NB @ crossing').view).toBeUndefined();
+        expect(() => roadMapCameras('kandrive', map(16, 'K-23', indiana, -100.45))).toThrow();
+    });
+
+    it('keeps the Alaska intersection menu separate from RWIS and highway signs', () => {
+        const junction = { ...site, roadway: 'Airport Way', location: 'Airport Way / Noble Street',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-147.7152 64.836)' } },
+            images: [{ ...lens, description: 'Northbound approach' }] };
+        const result = cameraListEntries('ak511', [junction, { ...junction, type: 'RWIS' }, { ...junction, location: 'Airport DMS' }]);
+        expect(result).toHaveLength(1);
+        expect(result[0]).toMatchObject({ name: 'Airport Way / Noble Street · Northbound approach', view: undefined,
+            image: 'https://511.alaska.gov/map/Cctv/518' });
+        expect(cameraListEntries('pei511', [junction])).toHaveLength(0);
+    });
+
+    it('uses only the reviewed lens heading for paired New Brunswick cameras', () => {
+        const grandBay = { ...site, id: 6, roadway: 'Route 7', location: 'Grand Bay-Westfield Route 7 S',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-66.20394 45.26646)' } },
+            images: [6, 7, 8].map(id => ({ ...lens, id, cameraSiteId: 6, description: null, imageUrl: '/map/Cctv/' + id })) };
+        expect(cameraListEntries('nb511', [grandBay]).map(entry => entry.view)).toEqual(['south', 'north', undefined]);
+        expect(cameraListEntries('sk511', [grandBay])).toEqual([]);
+    });
+
+    it('keeps public Connecticut stills separate from restricted video and ignores traffic labels', () => {
+        const ct = { ...site, roadway: 'RT-9', location: 'RT-9 Middletown',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-72.65 41.56)' } },
+            images: [{ ...lens, isVideoAuthRequired: true, description: 'Traffic closest to camera is southbound' },
+                { ...lens, imageUrl: '/map/Cctv/519' }] };
+        const entries = cameraListEntries('ctroads', [ct]);
+        expect(entries).toHaveLength(1);
+        expect(entries[0]).toMatchObject({ source: 'https://ctroads.org/cctv', image: 'https://ctroads.org/map/Cctv/518' });
+        expect(entries[0].view).toBeUndefined();
+        expect(JSON.stringify(entries)).not.toContain('m3u8');
+    });
+
+    it('keeps unavailable views as links and excludes Newfoundland wind signs', () => {
+        const station = { ...site, roadway: 'Route 1', location: 'Corner Brook', id: 2,
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-57.9 48.96)' } },
+            images: [{ ...lens, cameraSiteId: 2, id: 2, imageUrl: '/map/Cctv/2' }] };
+        const entries = cameraListEntries('nl511', [station, { ...station, location: 'DMS wind sign' }]);
+        expect(entries).toHaveLength(1);
+        expect(entries[0].source).toBe('https://511nl.ca/list/cameras');
+        expect(entries[0].image).toBeUndefined();
     });
 
     it('reads Alberta camera labels without turning traffic directions into bearings', () => {
@@ -118,6 +408,29 @@ describe('road agency adapters', () => {
         expect(wyomingCameras('I80ArlingtonEast', html)).toEqual([]);
     });
 
+    it('joins NMRoads capture times to enabled ski approaches without treating traffic labels as bearings', async () => {
+        const base = { name: 'I-25NB@LaCienega', title: 'I-25 NB @ La Cienega', lat: 35.55, lon: -106.12,
+            enabled: true, demo: false, mobile: false };
+        const cameraInfo = [base, base, { ...base, name: 'BobcatPass', title: 'Bobcat Pass' },
+            { ...base, name: 'offline', enabled: false }, { ...base, name: 'other', title: 'I-10 @ Las Cruces' },
+            { ...base, name: 'a&key=bad' }, { ...base, name: 'US84-285@NM502' },
+            { ...base, name: 'missing' }, { ...base, name: 'undated' }];
+        const read = vi.fn(async (url: string) => {
+            if (url.endsWith('GetCameraInfo')) return { cameraInfo };
+            if (url.endsWith('missingTime')) throw Error('Offline');
+            return url.endsWith('undatedTime') ? 0 : Date.parse(now);
+        });
+        const entries = await collectNewMexicoCameras(read);
+        expect(read).toHaveBeenCalledTimes(5);
+        expect(read).toHaveBeenCalledWith('https://nmroads.com/RealMapWAR/GetCachedObject?key=I-25NB%40LaCienegaTime');
+        expect(entries).toHaveLength(2);
+        expect(entries[0]).toMatchObject({ road: 'I-25', point: [-106.12, 35.55], imageUpdatedAt: now,
+            image: 'https://nmroads.com/RealMapWAR/GetCameraImage?ts=0&cameraName=I-25NB%40LaCienega' });
+        expect(entries[0].view).toBeUndefined();
+        expect(entries[1].road).toBe('NM 38');
+        await expect(collectNewMexicoCameras(async () => ({ cameraInfo: [] }))).rejects.toThrow('No dated NMRoads');
+    });
+
     it('joins northern Mi Drive highway cameras to their own station details and separates traffic from headings', async () => {
         const base = { id: 721, latitude: 44.613028, longitude: -84.707583, title: 'I-75 @ Grayling Rest Area' };
         const rwis = { ...base, id: 2063, title: 'M-64 @ 107th Engineers Memorial Highway' };
@@ -151,6 +464,17 @@ describe('road agency adapters', () => {
         await expect(collectCameraList('itd', async () => ({ recordsFiltered: 0, data: [] }))).rejects.toThrow(/No 511/);
     });
 
+    it('keeps a failed Ontario image as an agency link without hiding other cameras on the same pole', () => {
+        const camera = { ...site, id: 163, roadway: 'Highway 401', location: 'Highway 401 at Highway 416',
+            latLng: { geography: { coordinateSystemId: 4326, wellKnownText: 'POINT (-75.488696 44.748608)' } },
+            images: [472, 474].map(id => ({ ...lens, id, cameraSiteId: 163, imageUrl: '/map/Cctv/' + id,
+                description: id === 474 ? 'Looking East' : 'Looking West' })) };
+        const [west, east] = cameraListEntries('ontario511', [camera]);
+        expect(west).toMatchObject({ view: 'west', image: 'https://511on.ca/map/Cctv/472' });
+        expect(east).toMatchObject({ view: 'east', source: 'https://511on.ca/list/cameras' });
+        expect(east.image).toBeUndefined();
+    });
+
     it('keeps Ontario lens directions separate from destinations and multi-direction views', () => {
         const images = ['Looking West', 'Toronto Bound', 'Looking Down', 'Looking West and North'].map((description, i) =>
             ({ ...lens, id: 300 + i, imageUrl: '/map/Cctv/' + (300 + i), description }));
@@ -176,6 +500,23 @@ describe('road agency adapters', () => {
         expect(() => alaskaCameras([{ ...station, properties: { ...properties, siteNotice: 'Camera images currently unavailable' } }])).toThrow();
     });
 
+    it('matches Andorran stations to CG and CS routes without treating place names or cache tokens as camera facts', () => {
+        const station = { title: 'CG2 / PK 5+880 (Encamp Nord) / 1.330 metres', lat: '42.537', lng: '1.589',
+            url_gif: 'https://imgs.mobilitat.ad/prod/EncampN.gif?t=20261220200820' };
+        const second = { ...station, title: 'CS380 / PK 0+750 (Arcalís Sud) / 1.900 metres',
+            url_gif: 'https://imgs.mobilitat.ad/prod/Arcalis.gif' };
+        const entries = mobilitatCameras({ success: true, result: [station, second,
+            { ...station, lng: '-1.59' }, { ...station, url_gif: station.url_gif.replace('prod/', 'prod/other/') },
+            { ...station, url_gif: station.url_gif + '&other=1' }] });
+        expect(entries).toHaveLength(2);
+        expect(entries[0]).toMatchObject({ id: 'EncampN', road: 'CG-2', name: 'CG-2 / PK 5+880 (Encamp Nord)',
+            point: [1.589, 42.537], elevationFt: 4364, image: 'https://imgs.mobilitat.ad/prod/EncampN.gif' });
+        expect(entries[1].road).toBe('CS-380');
+        expect(entries[0].view).toBeUndefined();
+        expect(entries[0].imageUpdatedAt).toBeUndefined();
+        expect(() => mobilitatCameras({ success: false, result: [station] })).toThrow();
+    });
+
     it('limits New York and Minnesota previews to the public camera owner and the matching image service', () => {
         const ny = 'https://public.carsprogram.org/cameras/NYSDOT/R1_071.flv.png';
         const mn = 'https://public.carsprogram.org/cameras/MN/C30436-v1';
@@ -189,7 +530,20 @@ describe('road agency adapters', () => {
         expect(entries[0].view).toBeUndefined();
         const shore = { geometry: { type: 'Point', coordinates: [-90.68, 47.64] },
             properties: { ...properties, cameraOwner: 'Iris', route: 'MN 61', views: [{ ...preview, type: 'STILL_IMAGE', url: mn }] } };
-        expect(publicMapCameras('511mn', { features: [shore] })[0].image).toBe(mn);
+        const [untimed] = publicMapCameras('511mn', { features: [shore] });
+        expect(untimed.image).toBe(mn);
+        expect(untimed.imageUpdatedAt).toBeUndefined();
+        const timed = { ...shore, properties: { ...shore.properties,
+            views: [{ ...shore.properties.views[0], imageTimestamp: Date.parse(now) }] } };
+        expect(publicMapCameras('511mn', { features: [timed] })[0].imageUpdatedAt).toBe(now);
+        const unavailable = { ...shore, properties: { ...shore.properties, id: 527106, views: [
+            { ...preview, videoPreviewUrl: 'https://public.carsprogram.org/cameras/MN/C30041' },
+            { ...preview, videoPreviewUrl: mn },
+        ] } };
+        const [link, working] = publicMapCameras('511mn', { features: [unavailable] });
+        expect(link.image).toBeUndefined();
+        expect(link.source).toContain('511mn.org');
+        expect(working.image).toBe(mn);
         expect(() => publicMapCameras('511mn', { features: [site] })).toThrow();
     });
 
@@ -251,6 +605,35 @@ describe('road agency adapters', () => {
             .toEqual({ hwy33: '612', cliff: '720' });
     });
 
+    it('publishes only the latest recent pair of matching Rusty camera images', () => {
+        const token = '2026-11-22/035500';
+        const base = '/sites/default/files/styles/1920/public/spr_website_data/webcams/archive/rustysnowcam/';
+        const jpg = base + token + '.jpg';
+        const t = Date.parse(now) / 1000 - 300;
+        const frame = { t, jpg, jpg_small: jpg.replace('1920', '960') };
+        const older = { t: t - 300, jpg: jpg.replace('035500', '035000'), jpg_small: frame.jpg_small.replace('035500', '035000') };
+        const gallery = { camera: 'rustysnowcam', frames: [null, frame, older] };
+        expect(sunPeaksCapture(gallery, Date.parse(now))).toBe(token);
+        expect(sunPeaksImage(token, true)).toBe('https://www.sunpeaksresort.com' + jpg);
+        expect(sunPeaksImage('../' + token, false)).toBeUndefined();
+        expect(sunPeaksCapture({ ...gallery, camera: 'other' }, Date.parse(now))).toBeUndefined();
+        for (const invalid of [{ jpg_small: older.jpg_small }, { jpg: '/other/' + token + '.jpg' },
+            { t: t - 1500 }, { t: t + 301 }]) {
+            expect(sunPeaksCapture({ ...gallery, frames: [{ ...frame, ...invalid }] }, Date.parse(now))).toBeUndefined();
+        }
+    });
+
+    it('accepts only the dated East Face file from the Sugar Bowl gallery', () => {
+        const token = '26-12-18_21-04-57-44_00809';
+        const jpeg = 'https://sugar3.sugarbowl.com/graphics/webcams/nobhill/XMasTreeTop' + token + '.jpg';
+        const html = '<img class="flex_bg_img_hide" src="' + jpeg + ' ">';
+        expect(sugarBowlCapture(html)).toBe(token);
+        expect(sugarBowlImage(token)).toBe(jpeg);
+        expect(sugarBowlCapture(html.replace('sugar3.', 'other.'))).toBeUndefined();
+        expect(sugarBowlCapture(html.replace('nobhill', 'royalgorge1'))).toBeUndefined();
+        expect(sugarBowlImage('../' + token)).toBeUndefined();
+    });
+
     it('extracts only online Bromont frames matched to their own dated image folder', () => {
         const viewer = 'https://www.skaping.com/bromont/';
         const root = 'https://skaping.s3.gra.io.cloud.ovh.net/';
@@ -268,6 +651,39 @@ describe('road agency adapters', () => {
         expect(skapingImage('other', '2026/12/19/03-40', 'large')).toBeUndefined();
     });
 
+    it('maps Saint-Bruno’s SNOGO player to its differently named photo directory', () => {
+        const viewer = 'https://www.skaping.com/ski-saint-bruno/';
+        const folder = 'https://skaping.s3.gra.io.cloud.ovh.net/ski-saint-bruno/skigo-snogo/2026/12/19/';
+        const lens = { is_online: true, player_url: viewer + 'snogo', last_media: folder + 'mini/07-10.jpg' };
+        const menu = JSON.stringify({ explore: { data: [{ povs: { 1: lens } }], enable: true } });
+        expect(skapingFrames(viewer + 'chalet-base', menu)).toEqual({ 'bruno-snow': '2026/12/19/07-10' });
+        expect(skapingImage('bruno-snow', '2026/12/19/07-10', 'large')).toBe(folder + 'large/07-10.jpg');
+        expect(skapingFrames(viewer + 'chalet-base', menu.replace('skigo-snogo', 'sommet'))).toBeUndefined();
+    });
+
+    it('accepts the standalone Flégère and Prarion stations only in the Chamonix gallery', () => {
+        const station = { is_online: true, player_url: 'https://www.skaping.com/chamonix-flegere-G1',
+            last_media: 'https://skaping.s3.gra.io.cloud.ovh.net/chamonix-flegere-G1/2026/12/20/mini/20-30.jpg' };
+        const prarion = { is_online: true, player_url: 'https://www.skaping.com/les-houches/prarion',
+            last_media: 'https://skaping.s3.gra.io.cloud.ovh.net/les-houches/prarion/2026/12/20/mini/20-40.jpg' };
+        const menu = JSON.stringify({ explore: { data: [{ povs: { 720: station, 721: prarion } }], enable: true } });
+        expect(skapingFrames('https://www.skaping.com/chamonix/plan-praz', menu)).toEqual({
+            'chamonix-flegere-base': '2026/12/20/20-30', 'houches-prarion': '2026/12/20/20-40',
+        });
+        expect(skapingFrames('https://www.skaping.com/megeve/village', menu)).toBeUndefined();
+    });
+
+    it('matches a nested Skaping sector to its own folder and rejects other resorts and archived lenses', () => {
+        const viewer = 'https://www.skaping.com/les7laux/pipay/grand-cerf';
+        const lens = { is_online: true, player_url: 'https://www.skaping.com/les7laux/pleynet/oursiere',
+            last_media: 'https://skaping.s3.gra.io.cloud.ovh.net/oursiere/panoramique/2026/12/20/mini/20-30.jpg' };
+        const menu = JSON.stringify({ explore: { data: [{ povs: { 720: lens } }], enable: true } });
+        expect(skapingFrames(viewer, menu)).toEqual({ 'laux-pleynet-oursiere': '2026/12/20/20-30' });
+        expect(skapingFrames(viewer, menu.replace('true', 'false'))).toBeUndefined();
+        expect(skapingFrames(viewer, menu.replace('oursiere/panoramique', 'megeve/fontaine'))).toBeUndefined();
+        expect(skapingFrames('https://www.skaping.com/megeve/village', menu)).toBeUndefined();
+    });
+
     it('checks standalone Skaping images and keeps working galleries when another site is down', async () => {
         const base = 'https://www.skaping.com/';
         const cdn = 'https://skaping.s3.gra.io.cloud.ovh.net/';
@@ -276,6 +692,19 @@ describe('road agency adapters', () => {
             last_media: cdn + 'ski-mont-blanc/sommet/panoramique/2026/12/19/mini/05-20.jpg' };
         const menu = JSON.stringify({ explore: { data: [{ povs: { 17: lens } }], enable: true } });
         expect(skapingFrames(base + 'mont-edouard/base', photo.replace('/snap/', '/other/'))).toBeUndefined();
+        expect(skapingFrames(base + 'banff/mount-norquay', photo.replace('mont-edouard/snap', 'banff/mount-norquay')))
+            .toEqual({ norquay: '2026/12/19/05-30' });
+        const sky = base + 'cypress-mountain/mount-strachan';
+        expect(skapingFrames(sky, photo)).toBeUndefined();
+        expect(skapingFrames(sky, photo.replace('mont-edouard/snap', 'bc-canada')))
+            .toEqual({ 'cypress-sky': '2026/12/19/05-30' });
+        expect(skapingImage('cypress-sky', '2026/12/19/05-30', 'mini')).toBe(cdn + 'bc-canada/2026/12/19/mini/05-30.jpg');
+        const irene = base + 'tourisme-gaspesie/parc-regional-val-irene';
+        const regional = menu.replace('ski-mont-blanc/sommet/panoramique', 'tourisme-gaspesie/val-d-irene')
+            .replace('ski-mont-blanc/sommet', 'tourisme-gaspesie/val-irene');
+        expect(skapingFrames(irene, regional)).toEqual({ 'val-irene': '2026/12/19/05-20' });
+        expect(skapingFrames(irene, regional.replace('true', 'false'))).toBeUndefined();
+        expect(skapingFrames(irene, regional.replace('val-d-irene', 'another-site'))).toBeUndefined();
         expect(skapingFrames(base + 'mont-rigaud/base-montagne', menu)).toBeUndefined();
         const collectors = createDrivingCollectors(async url => {
             if (String(url).endsWith('mont-edouard/base')) return new Response(photo);
@@ -358,6 +787,116 @@ describe('road agency adapters', () => {
         expect(driveBcEvents({ events: [], pagination: { next_url: null } })).toEqual([]);
     });
 
+    it('joins WSDOT camera directions on both ID and image and prefers a named view', () => {
+        const cameraUrl = 'https://images.wsdot.wa.gov/nw/090vc11820.jpg';
+        const xml = pass.replace('<strong>Eastbound</strong>', '<img src="' + cameraUrl + '"/>');
+        const station = { cameraId: 11, cameraUrl, direction: 'Westbound' };
+        expect(wsdotCameras(xml, [null, station])[0].view).toBe('west');
+        expect(wsdotCameras(xml.replace('I-90', 'I-90 (View East)'), [station])[0].view).toBe('east');
+        for (const other of [{ cameraId: 12 }, { cameraUrl: cameraUrl.replace('11820', '11821') },
+            { direction: 'Both directions' }]) {
+            expect(wsdotCameras(xml, [{ ...station, ...other }])[0].view).toBeUndefined();
+        }
+    });
+
+    it('still displays Washington cameras when the optional direction service is unavailable', async () => {
+        const collectors = createDrivingCollectors(async url => {
+            if (String(url).includes('/HighwayCameras/')) return new Response(pass);
+            throw Error('Direction directory offline');
+        });
+        expect(await collectors.wsdot!.cameras!()).toMatchObject([{ id: '11', road: 'I-90' }]);
+    });
+
+    it('limits the additional camera inventories to the reviewed highway approaches', () => {
+        expect(inCameraRegion('ontario511', 'Highway 401', [-81.016315, 42.963149])).toBe(true);
+        expect(inCameraRegion('manitoba511', 'Hwy 75', [-97.237482, 49.00545])).toBe(true);
+        expect(inCameraRegion('511pa', 'I-476', [-75.35, 40.08])).toBe(true);
+        expect(inCameraRegion('udot', 'I-80', [-112.43963, 40.6835])).toBe(true);
+        expect(inCameraRegion('drivenc', 'I-40', [-78.98874, 35.93336])).toBe(true);
+        expect(inCameraRegion('itd', 'SH-53', [-117.002398, 47.752716])).toBe(true);
+        expect(inCameraRegion('nvroads', 'I80', [-117.6811, 40.99085])).toBe(true);
+        expect(inCameraRegion('az511', 'SR-95', [-114.566108, 35.172449])).toBe(true);
+        expect(inCameraRegion('511wi', 'I-94', [-91.532477, 44.778462])).toBe(true);
+        expect(inCameraRegion('drivenc', 'I-40', [-77.91, 34.26])).toBeFalsy();
+        expect(inCameraRegion('itd', 'SH-53', [-116.22, 43.61])).toBeFalsy();
+    });
+
+    it('includes reviewed roads to the passes without picking the same road everywhere', () => {
+        expect(inCameraRegion('wsdot', 'SR 525', [-122.3, 47.928])).toBe(true);
+        expect(inCameraRegion('drivebc', 'BC 97', [-121.79, 51.96])).toBe(true);
+        expect(inCameraRegion('tripcheck', 'I-5', [-123.36, 43.22])).toBe(true);
+        expect(inCameraRegion('alberta511', 'Glenmore Trail', [-114.07, 50.99])).toBe(true);
+        expect(inCameraRegion('caltrans', 'I-210', [-118.15, 34.15])).toBe(true);
+        expect(inCameraRegion('caltrans', 'I-5', [-118.15, 34.15])).toBe(true);
+        expect(inCameraRegion('caltrans', 'I-5', [-118.15, 34.95])).toBeFalsy();
+        expect(inCameraRegion('caltrans', 'SR-68', [-121.706, 36.592])).toBe(true);
+        expect(inCameraRegion('caltrans', 'SR-76', [-117.234, 33.276])).toBe(true);
+        expect(inCameraRegion('wsdot', 'I-82', [-119.3695, 46.2504])).toBe(true);
+        expect(inCameraRegion('udot', 'I-215', [-111.95, 40.75])).toBe(true);
+        expect(inCameraRegion('udot', 'I-215', [-113, 37.75])).toBeFalsy();
+        expect(inCameraRegion('nvroads', 'SR-157', [-115.52, 36.28])).toBe(true);
+        expect(inCameraRegion('511mn', 'I-35', [-92.99, 45.64])).toBe(true);
+    });
+
+    it('keeps the new approach cameras inside the reviewed highway windows', () => {
+        expect(inCameraRegion('wsdot', 'I-90', [-118.4, 47.11])).toBe(true);
+        expect(inCameraRegion('wsdot', 'SR 520', [-118.4, 47.11])).toBeFalsy();
+        expect(inCameraRegion('cotrip', 'CO 74', [-105.34, 39.65])).toBe(true);
+        expect(inCameraRegion('ontario511', 'QEW', [-79.62, 43.55])).toBe(true);
+        expect(inCameraRegion('ontario511', 'QEW', [-79.1, 43.12])).toBe(true);
+        expect(inCameraRegion('ontario511', 'QEW', [-80.1, 43.12])).toBeFalsy();
+        expect(inCameraRegion('alberta511', 'Hwy 1', [-112.78, 50.83])).toBe(true);
+    });
+
+    it('limits the connecting roads to the reviewed ski corridors', () => {
+        expect(inCameraRegion('511ny', 'I-490', [-77.6, 43.15])).toBe(true);
+        expect(inCameraRegion('511ny', 'I-495', [-73.47, 40.78])).toBe(true);
+        expect(inCameraRegion('511mn', 'US 14', [-94.0, 44.19])).toBe(true);
+        expect(inCameraRegion('drivebc', 'BC 101', [-123.51, 49.41])).toBe(true);
+        expect(inCameraRegion('tripcheck', 'US101', [-123.82, 46.16])).toBe(true);
+        expect(inCameraRegion('sd511', 'I-29', [-96.77, 43.59])).toBe(true);
+        expect(inCameraRegion('cotrip', 'I-25', [-104.9, 40.88])).toBe(true);
+        expect(inCameraRegion('511ny', 'I-490', [-73.8, 40.84])).toBeFalsy();
+        expect(inCameraRegion('511wi', 'WIS 100', [-88.04, 43.03])).toBe(true);
+        expect(inCameraRegion('drivenc', 'I-77', [-80.87, 35.43])).toBe(true);
+        expect(inCameraRegion('newengland511', 'VT-5A', [-72.03, 44.72])).toBe(true);
+        expect(inCameraRegion('az511', 'SR-202', [-111.8, 33.43])).toBe(true);
+        expect(inCameraRegion('az511', 'SR-202', [-111.9, 35.2])).toBeFalsy();
+        expect(inCameraRegion('alberta511', 'Airport Trail', [-114.001, 51.139])).toBe(true);
+        expect(inCameraRegion('drivebc', 'BC 18', [-123.88, 48.8])).toBe(true);
+        expect(inCameraRegion('tripcheck', 'I-405', [-122.69, 45.53])).toBe(true);
+        expect(inCameraRegion('wsdot', 'SR 28', [-120.29, 47.41])).toBe(true);
+        expect(inCameraRegion('cotrip', 'I-76', [-105.03, 39.80])).toBe(true);
+    });
+
+    it('adds mountain approach cameras without extending the highway report area', () => {
+        const tiger = pass.replace('ID 11', 'ID 5010').replaceAll('Snoqualmie Pass I-90', 'SR 18 at MP 23.5: Tiger Mountain')
+            .replace('-121.405833,47.41', '-121.931452,47.466325');
+        expect(wsdotCameras(tiger)[0]).toMatchObject({ road: 'SR 18', view: 'east' });
+        expect(wsdotAlerts(tiger)).toEqual([]);
+        expect(wsdotCameras(tiger.replace('ID 5010', 'ID 88888'))[0].view).toBeUndefined();
+        expect(inCameraRegion('tripcheck', 'US 20', [-123.108, 44.642])).toBe(true);
+        expect(inCameraRegion('cotrip', 'C-470', [-105.152, 39.623])).toBe(true);
+        expect(inCameraRegion('alberta511', 'Hwy 201', [-113.977, 50.901])).toBe(true);
+        expect(inCameraRegion('ontario511', 'Highway 6', [-80.42, 43.735])).toBe(true);
+        expect(inCameraRegion('ontario511', 'Highway 6', [-80.42, 42.6])).toBeFalsy();
+        expect(inCameraRegion('wsdot', 'SR 18', [-120.25, 47.44])).toBeFalsy();
+    });
+
+    it('limits the additional ski approaches to the selected routes and bounds', () => {
+        expect(inCameraRegion('drivebc', 'BC 17', [-123.412, 48.63])).toBe(true);
+        expect(inCameraRegion('caltrans', 'I-80', [-122.298, 37.847])).toBe(true);
+        expect(inCameraRegion('caltrans', 'I-5', [-122.298, 37.847])).toBeFalsy();
+        expect(inCameraRegion('nvroads', 'I580', [-119.825, 39.306])).toBe(true);
+        expect(inCameraRegion('nvroads', 'I-580', [-119.825, 39.306])).toBe(true);
+        expect(inCameraRegion('nvroads', 'I-80', [-115.1, 40.9])).toBe(true);
+        expect(inCameraRegion('nvroads', 'I-80', [-117.7, 40.9])).toBe(true);
+        expect(inCameraRegion('nvroads', 'I-80', [-113.8, 40.9])).toBeFalsy();
+        expect(inCameraRegion('nvroads', 'US-93', [-115.1, 40.9])).toBeFalsy();
+        expect(inCameraRegion('newengland511', 'I-93', [-71.404, 42.954])).toBe(true);
+        expect(inCameraRegion('newengland511', 'I-93', [-71.1, 42.35])).toBeFalsy();
+    });
+
     it('keeps White Pass cameras separate from WSDOT reports and reads explicit directions only', () => {
         const white = pass.replace('ID 11', 'ID 9464').replaceAll('Snoqualmie Pass I-90', 'US 12 at MP 150.9: White Pass Summit')
             .replace('-121.405833,47.41', '-121.391,46.639');
@@ -374,6 +913,17 @@ describe('road agency adapters', () => {
         expect(driveBcCameras([camera, { ...camera, highway_display: 'Unknown' }, { ...camera, is_on: false }]))
             .toEqual([expect.objectContaining({ view: 'northeast', road: 'Toby Creek Road' })]);
         expect(driveBcEvents({ events: [{ ...event, geography: camera.location }] })).toEqual([]);
+    });
+
+    it('includes the island and northern BC approaches with agency headings and elevations', () => {
+        const camera = { id: 903, name: 'Hwy 1 at 176 Street - N', highway: '1', orientation: 'N', elevation: 64,
+            is_on: true, should_appear: true, location: { type: 'Point', coordinates: [-122.735, 49.181] } };
+        const views = driveBcCameras([camera, { ...camera, id: 2, highway: '19', location: { type: 'Point', coordinates: [-124, 49.2] } },
+            { ...camera, id: 3, highway: '97', elevation: null, location: { type: 'Point', coordinates: [-122.6, 55.35] } },
+            { ...camera, id: 4, highway: '12' }]);
+        expect(views.map(v => v.road)).toEqual(['BC 1', 'BC 19', 'BC 97']);
+        expect(views[0]).toMatchObject({ view: 'north', elevationFt: 210 });
+        expect(views[2].elevationFt).toBeUndefined();
     });
 
     it('keeps third-party, delayed and mismatched camera image URLs as links only', () => {
@@ -487,19 +1037,27 @@ describe('collector requests', () => {
         const fetcher = vi.fn<typeof fetch>(async url => {
             const district = String(url).match(/cctvStatusD(\d+)\.json/)?.[1];
             if (district === '08') throw Error('Unavailable');
-            if (district !== '03' && district !== '06' && district !== '09') return Response.json({ data: [] });
+            if (district === '01') return Response.json({ data: [{ cctv: { index: '1', inService: 'true',
+                location: { route: 'SR-20', longitude: '-123.808', latitude: '39.42', direction: 'West',
+                    locationName: 'SR-20 : At SR-1 - Looking East (C020)' },
+            } }] });
+            if (district !== '03' && district !== '04' && district !== '06' && district !== '09') return Response.json({ data: [] });
             const location = district === '03'
                 ? { route: 'US-50', longitude: '-120.1', latitude: '38.8' }
+                : district === '04' ? { route: 'I-80', longitude: '-122.298', latitude: '37.847' }
                 : district === '06' ? { route: 'SR-168', longitude: '-119.5', latitude: '37.0' }
                 : { route: 'SR-203', longitude: '-118.92', latitude: '37.64' };
             return Response.json({ data: [{ cctv: { index: '1', inService: 'true',
-                location: { ...location, locationName: 'Pass', direction: 'East' },
+                location: { ...location, locationName: district === '04' ? 'Central Avenue Onramp - Looking South' : 'Pass',
+                    direction: 'East' },
                 imageData: { imageDescription: district === '09' ? 'Looking south' : '' },
             } }] });
         });
         try {
             const cameras = await createDrivingCollectors(fetcher).caltrans?.cameras?.();
-            expect(cameras?.map(({ id, view }) => [id, view])).toEqual([['1', undefined], ['d6-1', undefined], ['d9-1', 'south']]);
+            expect(cameras?.map(({ id, view }) => [id, view])).toEqual([
+                ['1', undefined], ['d1-1', 'east'], ['d4-1', 'south'], ['d6-1', undefined], ['d9-1', 'south'],
+            ]);
             expect(warning).toHaveBeenCalledWith('Caltrans district 8 cameras unavailable');
         } finally {
             warning.mockRestore();
@@ -544,16 +1102,33 @@ function memoryStore() {
 }
 
 describe('driving publication', () => {
+    it('keeps the last camera snapshot if every agency record is invalid', async () => {
+        const { store } = memoryStore();
+        const directory = (results: unknown[]) => ({ trafficScotland: {
+            cameras: async () => scotlandCameras({ status: 'ok', results }),
+        } });
+        const site = { sid: '100', title: 'A82 Tyndrum', lat: '56.4374201', lng: '-4.712435', roadname: 'A82', images: '175' };
+        const first = await publishDriving(store, directory([site]), () => new Date(now));
+        const prior = first.providers.trafficScotland!.cameras;
+        expect(prior.status).toBe('available');
+        const failed = await publishDriving(store, directory([{}]), () => new Date(Date.parse(now) + 1000), true);
+        expect(failed.providers.trafficScotland?.cameras).toEqual({ status: 'unavailable', file: prior.file });
+    });
+
     it('expires the gallery on failure without losing agency camera inventories', async () => {
         const { store } = memoryStore();
         const clock = () => new Date(now);
         const agency = { tripcheck: { cameras: async () => [] } };
         const first = await publishDriving(store, { ...agency, bigWhiteFrames: async () => ({ hwy33: '608' }),
+            sunPeaksFrame: async () => '2026-11-22/035500',
             bromontFrames: async () => ({ 'rm-5': '2026/11/22/12-00' }) }, clock);
+        expect(first.sunPeaksFrame).toBe('2026-11-22/035500');
         expect(first.bigWhiteFrames).toEqual({ hwy33: '608' });
         expect(first.bromontFrames).toEqual({ 'rm-5': '2026/11/22/12-00' });
         const next = await publishDriving(store, { ...agency, bigWhiteFrames: async () => { throw Error('offline'); },
+            sunPeaksFrame: async () => { throw Error('offline'); },
             bromontFrames: async () => undefined }, clock);
+        expect(next.sunPeaksFrame).toBeUndefined();
         expect(next.bigWhiteFrames).toBeUndefined();
         expect(next.bromontFrames).toBeUndefined();
         expect(next.providers.tripcheck?.cameras).toEqual(first.providers.tripcheck?.cameras);

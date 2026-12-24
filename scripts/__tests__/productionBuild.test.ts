@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
 import { build, createLogger, createServer, type InlineConfig, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cameraFrameSources, cameraImageSources } from '../../shared/skiCameraSources';
 
 async function checkedBuild(config: InlineConfig) {
     const warnings: unknown[] = [];
@@ -95,6 +96,35 @@ describe('production bundle', () => {
         for (const chunk of chunks) {
             expect(Buffer.byteLength(chunk.code), chunk.fileName).toBeLessThan(1_400_000);
         }
+    });
+
+    it('enforces exact camera paths in every document before fetching any content', () => {
+        const pages = bundle.output.filter(asset => asset.type === 'asset' && asset.fileName.endsWith('.html'));
+        expect(pages.length).toBeGreaterThan(10);
+        const policies = new Set(pages.map(asset => {
+            const html = String(asset.type === 'asset' && asset.source);
+            return html.match(/<head>\s*<meta charset="UTF-8"\s*\/>\s*<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
+        }));
+        expect(policies.size).toBe(1);
+        const [policy] = policies;
+        expect(policy).toBeDefined();
+        expect(policy).not.toMatch(/apt9stream\.com\/snowriver|powdercam|webcams\.tirol|asfinag|snowgatecameras/);
+        for (const [directive, paths] of [['frame-src', cameraFrameSources], ['img-src', cameraImageSources]] as const) {
+            const sources = new Set(policy!.match(new RegExp(directive + ' ([^;]+)'))![1].replaceAll('&amp;', '&').split(' '));
+            for (const path of paths) {
+                expect(sources.has(path), path).toBe(true);
+                if (new URL(path).pathname !== '/') expect(sources.has(new URL(path).origin), path).toBe(false);
+            }
+        }
+    });
+
+    it('ships feature search as a referenced, hashed JSON asset outside initial JavaScript', () => {
+        const asset = bundle.output.find(item => /^assets\/ski-feature-directory-[\w-]+\.json$/.test(item.fileName));
+        if (!asset || asset.type !== 'asset') throw new Error('Missing feature directory');
+        const directory = JSON.parse(String(asset.source));
+        expect(directory.heavenly).toContainEqual(['Lift', 'Sky Express']);
+        expect(chunks.some(chunk => chunk.code.includes(asset.fileName))).toBe(true);
+        expect(staticModules(chunks, 'SkiStatus')).not.toContainEqual(expect.stringContaining('virtual:ski-feature-directory'));
     });
 
     it('loads the catalog with ski-status and defers snow history until it is needed', () => {

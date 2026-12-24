@@ -20,7 +20,13 @@
         -121.4073832,
         47.400734
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4103693,47.3987128,-121.4043971,47.4027552/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
     },
     {
       "name": "Overflow Lot",
@@ -97,7 +103,13 @@
         -121.4064674,
         47.4051757
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4093187,47.4039605,-121.4033458,47.4080029/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
     },
     {
       "name": "Tubing Lot",
@@ -198,7 +210,13 @@
         -121.4061971,
         47.4067877
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4093187,47.4039605,-121.4033458,47.4080029/900x900.jpg?collection=naip&item=wa_m_4712137_se_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
     }
   ]
 }

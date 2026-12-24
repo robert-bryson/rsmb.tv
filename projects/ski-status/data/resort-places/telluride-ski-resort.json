@@ -20,7 +20,18 @@
         -107.8480153,
         37.9388701
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8490379,37.9357273,-107.8439124,37.9397698/900x900.jpg?collection=naip&item=co_m_3710702_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The north wing is supported by both shapes and the hotel listing."
+      }
     },
     {
       "name": "Carhenge",
@@ -81,7 +92,13 @@
         -107.8193844,
         37.9369791
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8219472,37.9349579,-107.8168216,37.9390003/900x900.jpg?collection=naip&item=co_m_3710702_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08"
+      }
     }
   ]
 }

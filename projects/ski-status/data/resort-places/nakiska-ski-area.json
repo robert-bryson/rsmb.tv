@@ -22,7 +22,12 @@
         -115.1789975,
         50.9522825
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1789975,50.9522825&level=17"
+      }
     },
     {
       "name": "Nakiska Day Lodge",
@@ -37,7 +42,12 @@
       "food": [
         "Finish Line Lounge",
         "Nakiska Cafeteria"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.151722,50.942528&level=17"
+      }
     },
     {
       "name": "North Parking Lot",
@@ -127,10 +137,17 @@
         ]
       ],
       "point": [
-        -115.1495049,
-        50.9421298
+        -115.1489808,
+        50.9419105
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1489808,50.9419105&level=18",
+        "observation": "Moved off the wooded divider to a mapped parking aisle in the south half of the north lot. Follow posted signs for vehicle entry.",
+        "support": "https://skinakiska.com/wp-content/uploads/2026/12/Nakiska-Trail-Map-2026-01.png"
+      }
     },
     {
       "name": "South Parking Lot",
@@ -215,7 +232,12 @@
         -115.1514113,
         50.9404087
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1514113,50.9404087&level=15"
+      }
     },
     {
       "name": "Ski Rentals",
@@ -226,7 +248,12 @@
         -115.1523884,
         50.9421657
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.1523884,50.9421657&level=17"
+      }
     }
   ]
 }

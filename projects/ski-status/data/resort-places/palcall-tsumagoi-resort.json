@@ -24,7 +24,12 @@
         138.4639659,
         36.5571682
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.5571682/138.4639659/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Palcall Tsumagoi Resort Hotel",
@@ -35,7 +40,12 @@
         138.4640582,
         36.556482
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.556482/138.4640582/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Palcall ski base parking",
@@ -80,7 +90,12 @@
         138.4658814,
         36.5557197
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#15/36.5557197/138.4658814/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

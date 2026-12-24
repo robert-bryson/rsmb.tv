@@ -20,7 +20,17 @@
         1.499933,
         42.631667
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.499933,42.631667&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The long base building below the road matches the mapped outline."
+      }
     },
     {
       "name": "Telecabina Tristaina",
@@ -31,7 +41,12 @@
         1.5006776,
         42.6315219
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5006776,42.6315219&level=17"
+      }
     }
   ]
 }

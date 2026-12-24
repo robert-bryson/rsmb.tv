@@ -20,7 +20,13 @@
         -114.4020697,
         43.6839662
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.4048647,43.681945,-114.3992747,43.6859874/900x900.jpg?collection=naip&item=id_m_4311421_se_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-06"
+      }
     },
     {
       "name": "River Run Plaza",
@@ -31,7 +37,18 @@
         -114.367392,
         43.67055
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3701863,43.6685288,-114.3645977,43.6725712/900x900.jpg?collection=naip&item=id_m_4311422_sw_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-06"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines and the day lodge listing agree within this roof."
+      }
     }
   ]
 }

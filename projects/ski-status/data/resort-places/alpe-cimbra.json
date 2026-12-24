@@ -5,10 +5,70 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "alpe-cimbra-0-p1": "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg"
+    "alpe-cimbra-0-p1": "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg",
+    "large-1": "https://www.alpecimbra.it/en/homepage/lift/12-0.html",
+    "large-2": "https://www.alpecimbra.it/en/alpe-cimbra-ski-area/skiing-schools/italian-ski-school-folgaria/93-587.html",
+    "large-3": "https://www.sportmaxfolgaria.it/",
+    "large-4": "https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/ristorante-conca-d-oro-dal-baffo/744-9377.html",
+    "large-5": "https://www.pleinairclub.it/listing/area-di-sosta/trentino-alto-adige/parcheggio-fondo-grande/",
+    "large-6": "https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html",
+    "large-7": "https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/bertoldi/744-8655.html",
+    "large-8": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/deposito-sci/91-1580.html",
+    "large-9": "https://www.alpecimbra.it/it/homepage/rifugio-baita-tonda/1517-36796.html",
+    "large-base-21-1": "https://www.alpecimbra.it/it/homepage/grizzly/105-396.html?scrollTo=PortalRequestT1",
+    "large-base-21-2": "https://www.alpecimbra.it/it/homepage/hotel-la-baita/1345-23329.html",
+    "large-base-21-3": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/self-service-la-baita/123-781.html",
+    "large-base-21-4": "https://maestridiscifolgaria.it/contatti/",
+    "large-base-21-5": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+    "large-base-21-6": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/ski-line/130-808.html",
+    "large-base-21-7": "https://www.alpecimbra.it/it/homepage/trasporti/11-0.html",
+    "large-base-22-1": "https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking",
+    "large-base-22-2": "https://www.trentinomobilita.it/servizi/comune/folgaria/parcheggi-strisce-blu-folgaria/",
+    "large-base-22-3": "https://www.alpecimbra.it/it/homepage/ristorante-ski-bar-la-pendana/1578-43805.html",
+    "large-base-23-1": "https://www.alpecimbra.it/it/homepage/golf-hotel/105-421.html",
+    "large-base-23-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/moda-sport/130-803.html",
+    "large-base-23-3": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+    "large-base-23-4": "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg",
+    "large-base-23-5": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/noleggio-dosso/130-15956.html",
+    "large-base-24-1": "https://www.chaletmontecoston.eu/",
+    "large-base-24-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+    "large-pair-20-1": "https://www.alpecimbra.it/it/homepage/bertoldi/1353-29672.html",
+    "large-pair-20-2": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/il-drago-in-legno-pi%C3%B9-grande-d-europa/782-16961.html",
+    "large-pair-20-3": "https://www.alpecimbra.it/pl/homepage/hotel-cimone/175-1820.html",
+    "large-pair-20-4": "https://www.alpecimbra.it/en/discover-alpe-cimbra/locations/ski-rental-olimpia-sport/137-1350.html"
   },
   "sourceLabels": {
-    "alpe-cimbra-0-p1": "Undated map · p. 1"
+    "alpe-cimbra-0-p1": "Undated map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-base-21-1": "Visitor guide",
+    "large-base-21-2": "Visitor guide",
+    "large-base-21-3": "Visitor guide",
+    "large-base-21-4": "Visitor guide",
+    "large-base-21-5": "Visitor guide",
+    "large-base-21-6": "Visitor guide",
+    "large-base-21-7": "Visitor guide",
+    "large-base-22-1": "Visitor guide",
+    "large-base-22-2": "Visitor guide",
+    "large-base-22-3": "Visitor guide",
+    "large-base-23-1": "Visitor guide",
+    "large-base-23-2": "Visitor guide",
+    "large-base-23-3": "Visitor guide",
+    "large-base-23-4": "Undated map",
+    "large-base-23-5": "Visitor guide",
+    "large-base-24-1": "Visitor guide",
+    "large-base-24-2": "Visitor guide",
+    "large-pair-20-1": "Visitor guide",
+    "large-pair-20-2": "Visitor guide",
+    "large-pair-20-3": "Visitor guide",
+    "large-pair-20-4": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +80,899 @@
         11.2053295,
         45.8983366
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2053295,45.8983366&level=17"
+      },
+      "sector": "Ortesino"
+    },
+    {
+      "name": "Fondo Grande–Sommo Alto chairlift",
+      "kind": "Access",
+      "osm": "node/354915621",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1913842,
+        45.8922706
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1913842,45.8922706&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The chairlift departs beside the ski school."
+      },
+      "sector": "Fondo Grande"
+    },
+    {
+      "name": "Scuola Italiana Sci Folgaria",
+      "kind": "Services",
+      "osm": "way/71335698",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1911414,
+        45.8925377
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1911414,45.8925377&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The school occupies the small building beside the lift."
+      },
+      "sector": "Fondo Grande"
+    },
+    {
+      "name": "Sport Max ski rental",
+      "kind": "Services",
+      "osm": "node/14493682705",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1911855,
+        45.8928665
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1911855,45.8928665&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The shop is below Hotel Kube at Fondo Grande 52."
+      },
+      "sector": "Fondo Grande"
+    },
+    {
+      "name": "Conca d’Oro Dal Baffo",
+      "kind": "Dining",
+      "osm": "way/71335703",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1918376,
+        45.892697
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1918376,45.892697&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant building sits on the village side of the ski school."
+      },
+      "sector": "Fondo Grande"
+    },
+    {
+      "name": "Fondo Grande parking on SP143",
+      "kind": "Parking",
+      "osm": "way/71335750",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1889899,
+        45.8935508
+      ],
+      "precision": "lot",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1889899,45.8935508&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published parking waypoint is inside this lot northwest of the lift."
+      },
+      "outline": [
+        [
+          11.1886733,
+          45.893812
+        ],
+        [
+          11.188862,
+          45.8937464
+        ],
+        [
+          11.1890999,
+          45.8937492
+        ],
+        [
+          11.1894814,
+          45.8935779
+        ],
+        [
+          11.1892024,
+          45.8932896
+        ],
+        [
+          11.1884395,
+          45.8935836
+        ],
+        [
+          11.1886733,
+          45.893812
+        ]
+      ],
+      "sector": "Fondo Grande"
+    },
+    {
+      "name": "Fondo Piccolo–Cima Spill chairlift",
+      "kind": "Access",
+      "osm": "node/3337233437",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1955602,
+        45.8821809
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1955602,45.8821809&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The loading point is at the edge of the woods."
+      },
+      "sector": "Fondo Piccolo"
+    },
+    {
+      "name": "Serrada–Dosso Martinella chairlift",
+      "kind": "Access",
+      "osm": "node/811756937",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1577289,
+        45.8909232
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1577289,45.8909232&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lift starts beside the long lower building."
+      },
+      "sector": "Serrada"
+    },
+    {
+      "name": "Costa ski pass office",
+      "kind": "Services",
+      "osm": "way/267743568",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1926031,
+        45.9187309
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1926031,45.9187309&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The ticket kiosk is by the approach to the Costa lifts."
+      },
+      "sector": "Costa"
+    },
+    {
+      "name": "Coston ski pass office",
+      "kind": "Services",
+      "osm": "node/11536541991",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.2583035,
+        45.8993403
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2583035,45.8993403&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The ticket point is at the tree line beside the loading area."
+      },
+      "sector": "Fiorentini"
+    },
+    {
+      "name": "Bertoldi–Tablat chairlift",
+      "kind": "Access",
+      "osm": "node/1118530193",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2646508,
+        45.9497532
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2646508,45.9497532&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The valley terminal faces the village across the road."
+      },
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "Test-One Sport",
+      "kind": "Services",
+      "osm": "node/9427725972",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2643351,
+        45.9494275
+      ],
+      "precision": "point",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2643351,45.9494275&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The rental and storage shop is in the retail building at Bertoldi 55."
+      },
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "Rifugio Baita Tonda",
+      "kind": "Dining",
+      "osm": "way/37014394",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1754848,
+        45.8878794
+      ],
+      "precision": "building",
+      "sheet": "large-9",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1754848,45.8878794&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mountain hut stands at the junction of the upper tracks."
+      },
+      "sector": "Dosso Martinella"
+    },
+    {
+      "name": "Hotel Grizzly",
+      "kind": "Lodging",
+      "osm": "node/3390668787",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1986209,
+        45.882057
+      ],
+      "precision": "site",
+      "sheet": "large-base-21-1",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1986209,45.882057&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named hotel point is at the edge of the visible roof. Use this as an approximate site for guest services."
+      },
+      "sector": "Fondo Piccolo",
+      "services": [
+        "Grizzly guest ski storage",
+        "Grizzly heated boot storage"
+      ],
+      "tenantSheets": {
+        "Grizzly guest ski storage": "large-base-21-1",
+        "Grizzly heated boot storage": "large-base-21-1"
+      }
+    },
+    {
+      "name": "Hotel La Baita",
+      "kind": "Lodging",
+      "osm": "node/4072435028",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1990523,
+        45.8820174
+      ],
+      "precision": "site",
+      "sheet": "large-base-21-2",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1990523,45.8820174&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel and restaurant share Fondo Piccolo 20. The aerial view does not clearly distinguish the building from the adjacent works."
+      },
+      "sector": "Fondo Piccolo",
+      "food": [
+        "Self Service La Baita"
+      ],
+      "tenantSheets": {
+        "Self Service La Baita": "large-base-21-3"
+      }
+    },
+    {
+      "name": "Scuola Italiana Sci e Snowboard Alpe Cimbra",
+      "kind": "Services",
+      "osm": "way/405013157",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1986163,
+        45.8813616
+      ],
+      "precision": "site",
+      "sheet": "large-base-21-4",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1986163,45.8813616&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped ski school is at the edge of the clearing. Check local signs for the office."
+      },
+      "sector": "Fondo Piccolo"
+    },
+    {
+      "name": "Fondo Piccolo–Plaut chairlift",
+      "kind": "Access",
+      "osm": "node/1131446860",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.2002033,
+        45.8810011
+      ],
+      "precision": "point",
+      "sheet": "large-base-21-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2002033,45.8810011&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station is east of the parking area, separate from Cima Spill."
+      },
+      "sector": "Fondo Piccolo"
+    },
+    {
+      "name": "Hotel Martinella",
+      "kind": "Lodging",
+      "osm": "way/67220322",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1567267,
+        45.8908789
+      ],
+      "precision": "building",
+      "sheet": "large-base-22-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1567267,45.8908789&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is opposite the Serrada loading area. Guest facilities share the hotel footprint."
+      },
+      "sector": "Serrada",
+      "food": [
+        "Hotel Martinella restaurant",
+        "Martinella bar"
+      ],
+      "tenantSheets": {
+        "Hotel Martinella restaurant": "large-base-22-1",
+        "Martinella bar": "large-base-22-1",
+        "Martinella heated ski and boot storage": "large-base-22-1",
+        "Martinella sauna": "large-base-22-1"
+      },
+      "services": [
+        "Martinella heated ski and boot storage",
+        "Martinella sauna"
+      ]
+    },
+    {
+      "name": "Golf Hotel Folgaria",
+      "kind": "Lodging",
+      "osm": "way/36782117",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1920087,
+        45.9185268
+      ],
+      "precision": "building",
+      "sheet": "large-base-23-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1920087,45.9185268&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel is opposite the slopes. The building marker is separate from the nearby apartment block."
+      },
+      "sector": "Costa",
+      "services": [
+        "Golf Hotel wellness centre"
+      ],
+      "tenantSheets": {
+        "Golf Hotel wellness centre": "large-base-23-1"
+      }
+    },
+    {
+      "name": "Moda Sport Costa ski rental",
+      "kind": "Services",
+      "osm": "way/152037492",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1925085,
+        45.9181644
+      ],
+      "precision": "building",
+      "sheet": "large-base-23-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1925085,45.9181644&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The sports shop is in the retail building near the base road."
+      },
+      "sector": "Costa"
+    },
+    {
+      "name": "Costa–Moreta chairlift",
+      "kind": "Access",
+      "osm": "node/354914861",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1943825,
+        45.9180297
+      ],
+      "precision": "point",
+      "sheet": "large-base-23-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1943825,45.9180297&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The terminal is in the meadow to the east of the pass office."
+      },
+      "sector": "Costa"
+    },
+    {
+      "name": "Costa–Dosso della Madonna chairlift",
+      "kind": "Access",
+      "osm": "node/1125625518",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1928802,
+        45.9179893
+      ],
+      "precision": "point",
+      "sheet": "large-base-23-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1928802,45.9179893&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower station sits south of the base shops along the tree line."
+      },
+      "sector": "Costa"
+    },
+    {
+      "name": "Costa base parking",
+      "kind": "Parking",
+      "osm": "way/1246264568",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.1929059,
+        45.9189693
+      ],
+      "precision": "lot",
+      "sheet": "large-base-23-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1929059,45.9189693&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named lot sits across the road from the hotel by the Costa pass office. The older map also marks parking farther into town."
+      },
+      "outline": [
+        [
+          11.1924411,
+          45.9187634
+        ],
+        [
+          11.1923922,
+          45.918853
+        ],
+        [
+          11.1924445,
+          45.9193535
+        ],
+        [
+          11.192482,
+          45.9196194
+        ],
+        [
+          11.1929776,
+          45.9195167
+        ],
+        [
+          11.1931137,
+          45.9194566
+        ],
+        [
+          11.1932337,
+          45.9191497
+        ],
+        [
+          11.1932673,
+          45.919047
+        ],
+        [
+          11.1940089,
+          45.9186356
+        ],
+        [
+          11.1940907,
+          45.9185488
+        ],
+        [
+          11.1940813,
+          45.9183193
+        ],
+        [
+          11.1934684,
+          45.918533
+        ],
+        [
+          11.1930996,
+          45.9185955
+        ],
+        [
+          11.1927992,
+          45.9186776
+        ],
+        [
+          11.1926329,
+          45.9188101
+        ],
+        [
+          11.1924411,
+          45.9187634
+        ]
+      ],
+      "sector": "Costa"
+    },
+    {
+      "name": "Chalet Monte Coston",
+      "kind": "Lodging",
+      "osm": "node/13116581535",
+      "osmTimestamp": "2025-09-03T15:59:10Z",
+      "point": [
+        11.2573623,
+        45.9000205
+      ],
+      "precision": "point",
+      "sheet": "large-base-24-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2573623,45.9000205&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The chalet fronts the road northwest of the ticket office. Its operator lists the restaurant, bar and equipment rental on site."
+      },
+      "sector": "Fiorentini",
+      "food": [
+        "Chalet Monte Coston restaurant",
+        "Chalet Monte Coston bar"
+      ],
+      "tenantSheets": {
+        "Chalet Monte Coston restaurant": "large-base-24-1",
+        "Chalet Monte Coston bar": "large-base-24-1",
+        "Chalet Monte Coston ski and snowboard rental": "large-base-24-1"
+      },
+      "services": [
+        "Chalet Monte Coston ski and snowboard rental"
+      ]
+    },
+    {
+      "name": "P2 Cimone parking",
+      "kind": "Parking",
+      "osm": "way/96562447",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2636542,
+        45.9494962
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-20-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2636542,45.9494962&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped name matches the hotel across the road. The pale gravel surface runs along the west side of the street."
+      },
+      "outline": [
+        [
+          11.2634901,
+          45.9499576
+        ],
+        [
+          11.263171,
+          45.9498116
+        ],
+        [
+          11.2632028,
+          45.9497392
+        ],
+        [
+          11.2635172,
+          45.9493725
+        ],
+        [
+          11.2634379,
+          45.9493351
+        ],
+        [
+          11.2637007,
+          45.9490349
+        ],
+        [
+          11.2641509,
+          45.9492087
+        ],
+        [
+          11.2634901,
+          45.9499576
+        ]
+      ],
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "P3 Tennis parking",
+      "kind": "Parking",
+      "osm": "way/1020377673",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2640723,
+        45.9485296
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-20-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2640723,45.9485296&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This small triangular public parking surface is on the bend south of the lift. Trees limit the western edge."
+      },
+      "outline": [
+        [
+          11.2637986,
+          45.9488381
+        ],
+        [
+          11.2637539,
+          45.9487874
+        ],
+        [
+          11.2638209,
+          45.9486907
+        ],
+        [
+          11.2639452,
+          45.9486022
+        ],
+        [
+          11.2640246,
+          45.9484498
+        ],
+        [
+          11.2640388,
+          45.9482212
+        ],
+        [
+          11.2641376,
+          45.9484365
+        ],
+        [
+          11.2641917,
+          45.9486462
+        ],
+        [
+          11.2642814,
+          45.948792
+        ],
+        [
+          11.2637986,
+          45.9488381
+        ]
+      ],
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "P1 Triangolo parking west",
+      "kind": "Parking",
+      "osm": "way/255048171",
+      "osmTimestamp": "2026-09-04T20:50:01Z",
+      "point": [
+        11.2609639,
+        45.9508871
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-20-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2609639,45.9508871&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The western section by the road junction shows marked spaces and parked cars."
+      },
+      "outline": [
+        [
+          11.2612424,
+          45.9509116
+        ],
+        [
+          11.2611807,
+          45.9508863
+        ],
+        [
+          11.2611403,
+          45.9508106
+        ],
+        [
+          11.2609459,
+          45.9506641
+        ],
+        [
+          11.2608529,
+          45.9506973
+        ],
+        [
+          11.2607857,
+          45.9507212
+        ],
+        [
+          11.2607347,
+          45.9508387
+        ],
+        [
+          11.2607562,
+          45.9509375
+        ],
+        [
+          11.2608259,
+          45.9510271
+        ],
+        [
+          11.2610927,
+          45.9511102
+        ],
+        [
+          11.2612424,
+          45.9509116
+        ]
+      ],
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "P1 Triangolo parking east",
+      "kind": "Parking",
+      "osm": "way/1427190263",
+      "osmTimestamp": "2025-12-30T18:58:13Z",
+      "point": [
+        11.2614836,
+        45.9510775
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-20-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2614836,45.9510775&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The second mapped section is a separate paved triangle east of the main bays."
+      },
+      "outline": [
+        [
+          11.2612424,
+          45.9509116
+        ],
+        [
+          11.2610927,
+          45.9511102
+        ],
+        [
+          11.2615206,
+          45.9512434
+        ],
+        [
+          11.2616118,
+          45.9511688
+        ],
+        [
+          11.2617647,
+          45.9511315
+        ],
+        [
+          11.2619525,
+          45.9511119
+        ],
+        [
+          11.2614816,
+          45.9509542
+        ],
+        [
+          11.26133,
+          45.950946
+        ],
+        [
+          11.2612792,
+          45.9509267
+        ],
+        [
+          11.2612424,
+          45.9509116
+        ]
+      ],
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "Hotel Cimone",
+      "kind": "Lodging",
+      "osm": "way/255050638",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2639564,
+        45.9500723
+      ],
+      "precision": "building",
+      "sheet": "large-pair-20-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2639564,45.9500723&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped hotel at Bertoldi faces the gravel parking area. The roof is visible beside the main road."
+      },
+      "sector": "Lavarone · Bertoldi"
+    },
+    {
+      "name": "Olimpia Sport ski rental",
+      "kind": "Services",
+      "osm": "node/367891657",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.2632606,
+        45.9501657
+      ],
+      "precision": "point",
+      "sheet": "large-pair-20-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2632606,45.9501657&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The directory and mapped shop agree on Bertoldi 69. This marks the shop on the street frontage."
+      },
+      "sector": "Lavarone · Bertoldi"
     }
   ]
 }

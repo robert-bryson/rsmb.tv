@@ -22,7 +22,18 @@
         -108.1502262,
         39.069434
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The round bar is visible beside the main building on the second aerial."
+      }
     },
     {
       "name": "Base Lodge",
@@ -33,7 +44,13 @@
         -108.149401,
         39.069339
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.152417,39.0673653,-108.1472102,39.0714077/900x900.jpg?collection=naip&item=co_m_3910863_ne_12_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     }
   ]
 }

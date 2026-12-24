@@ -73,6 +73,12 @@ Its reader tracking and cancellation rules differ from this cache.
 
 ## Published data contracts
 
+The ski map and the build use the same [camera sources](../shared/skiCameraSources.ts) and [image pairs](../shared/skiCameraPairs.ts).
+Keep the host check in the [browser](../src/features/ski-status/cameraPolicy.ts).
+Use [camera positions](../shared/skiCameraPosition.ts) for both map pins and [feature directory records](../shared/skiFeatureDirectory.ts).
+The [directory generator](../scripts/ski-feature-directory.ts) stores each feature name and its reference to the map data.
+The browser validates the directory when the user starts a search.
+
 Use [`shared/skiConditionsScope.ts`](../shared/skiConditionsScope.ts) to identify link-only ski reports and mapped forecast locations.
 The collector, the release verifier and the app use the same rules.
 Keep the location label stable. Version 1 readers use the label to distinguish an area estimate from a base forecast.
@@ -220,6 +226,12 @@ The asset tests use this hash to reject stale variants after a screenshot change
 Do not copy manifest casts into consumers. See [image delivery](image-assets.md) for generation and recovery rules.
 
 ## Search fields and URLs
+
+Use [short links](../src/utils/shortLinks.ts) for project targets and shared addresses.
+Use [site metadata](../src/utils/siteMetadata.ts) for permanent article addresses.
+Routing, prefetch, and analytics must resolve a short link to the same page.
+Run the [name checks](../scripts/project-redirects.ts) before you publish a new slug.
+See [short link rules](site-metadata.md#short-link-rules).
 
 The layout supplies [`SiteSearch`](../src/components/Layout/SiteSearch.tsx) on every reading page.
 Its lazy text index searches complete articles, project content, and other site pages.

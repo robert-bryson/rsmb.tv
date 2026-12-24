@@ -95,7 +95,7 @@ function layout(map: MapLibreMap, view: MountainView, units: SkiUnits, peaks: bo
         const box = element.getBoundingClientRect();
         obstacles.push(rect(box.x - canvas.x, box.y - canvas.y, box.width, box.height));
     }
-    const sites = sitesData ? layoutPlaces(sitesData, selected, project, width, height, obstacles) : [];
+    const sites = sitesData ? layoutPlaces(sitesData, selected?.place, project, width, height, obstacles, selected?.building) : [];
     const markers = pins ? layoutCameraPins(map, project, pins, width, height, obstacles) : [];
     const labels = landmarks.map((item, index) => {
         const title = landmarkTitle(item, units).toUpperCase();

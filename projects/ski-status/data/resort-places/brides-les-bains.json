@@ -20,7 +20,12 @@
         6.5657205,
         45.4504866
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46917&TILECOL=67926&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Les Gourmets",
@@ -31,7 +36,12 @@
         6.5638129,
         45.4537119
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46915&TILECOL=67925&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "L’Atelier du Reve",
@@ -42,7 +52,17 @@
         6.5635897,
         45.4537265
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46915&TILECOL=67925&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "French building data and the mapped footprint agree at the end of the row."
+      }
     }
   ]
 }

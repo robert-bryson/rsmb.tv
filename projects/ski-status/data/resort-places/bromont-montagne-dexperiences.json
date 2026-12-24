@@ -22,7 +22,12 @@
         -72.6382623,
         45.2894059
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.6382623,45.2894059&level=17"
+      }
     },
     {
       "name": "Chalet du Village",
@@ -39,6 +44,16 @@
       ],
       "tenantSheets": {
         "Bistro Bar La Débarque": "bromont-montagne-dexperiences-0-p1"
+      },
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.637211,45.301169&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The two outlines agree at the junction of the chalet wings."
       }
     },
     {
@@ -296,7 +311,12 @@
         -72.6392579,
         45.3026215
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.6392579,45.3026215&level=15"
+      }
     },
     {
       "name": "Parking P2",
@@ -349,7 +369,13 @@
         -72.6418644,
         45.303305
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.6418644,45.303305&level=18",
+        "observation": "The cleared P2 surface and angled edges match, including the shaded southwestern end."
+      }
     },
     {
       "name": "Parking P5",
@@ -598,7 +624,12 @@
         -72.6218565,
         45.2881553
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.6218565,45.2881553&level=15"
+      }
     }
   ]
 }

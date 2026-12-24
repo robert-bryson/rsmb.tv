@@ -22,7 +22,13 @@
         128.679208,
         37.644392
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50722/112386",
+        "observation": "The cloud-free mosaic matches the broad, ridged Dragon Plaza roof beside the gondola."
+      }
     },
     {
       "name": "Tower Plaza",
@@ -33,7 +39,13 @@
         128.6821472,
         37.6451852
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/50721/112387",
+        "observation": "The older clear view shows the bent Tower Plaza roof and its attached wing under the pin."
+      }
     }
   ]
 }

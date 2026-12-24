@@ -20,7 +20,13 @@
         -106.1742587,
         39.4891635
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1768777,39.4871423,-106.1716397,39.4911847/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Aerie",
@@ -31,7 +37,13 @@
         -106.1561317,
         39.4838144
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1587505,39.4817932,-106.1535129,39.4858356/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Alpine lot",
@@ -88,7 +100,13 @@
         -106.1408416,
         39.5007855
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1434611,39.4987643,-106.1382221,39.5028067/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Far East Lot",
@@ -181,7 +199,13 @@
         -106.1369138,
         39.4974531
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1395331,39.4954319,-106.1342945,39.4994743/900x900.jpg?collection=naip&item=co_m_3910639_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Lodging Check-in",
@@ -192,7 +216,13 @@
         -106.1509936,
         39.5021244
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1536131,39.5001032,-106.1483741,39.5041456/900x900.jpg?collection=naip&item=co_m_3910631_se_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     }
   ]
 }

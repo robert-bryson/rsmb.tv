@@ -100,6 +100,47 @@ def main():
     roofs = [r for r in records('aerial-review/coverage.csv') if r['afterRoofM']]
     report('NAIP roof center to earlier lodge', [float(r['beforeRoofM']) for r in roofs])
     report('NAIP roof center to current lodge', [float(r['afterRoofM']) for r in roofs])
+    expansion = records('aerial-expansion/coverage.csv')
+    print(f'{len(expansion)} additional areas, {sum(int(r["locations"]) for r in expansion)} locations checked')
+    report('Expansion sample, roof center to original primary',
+           [float(r['roofOffsetM']) for r in expansion if r['roofOffsetM']])
+    followup = records('aerial-followup/locations.csv')
+    report('Second review, distance to marker at that time',
+           [float(r['roofOffsetM']) for r in followup if r['roofOffsetM']])
+    report('Follow-up named listing offsets, including alternate listings',
+           [float(value) for r in followup for value in r['listingOffsetsM'].split(' / ') if value])
+    latest = records('precision-review/locations.csv')
+    print(f'{len(latest)} precision checks, {sum(float(r["movedM"]) > 0 for r in latest)} moved, '
+          f'{sum(bool(r["nextCheck"]) for r in latest)} still limited')
+    for r in latest:
+        if r['afterCheckM']:
+            print(r['currentName'], 'to alternate roof reference', r['beforeCheckM'], '→', r['afterCheckM'], 'm')
+        if r['leaderOffsetM']:
+            print(r['currentName'], 'to trail end of map leader', r['leaderOffsetM'], 'm')
+
+    sites = records('site-review/locations.csv')
+    print(f"{len(sites)} site checks, {sum(r['result'] == 'corrected' for r in sites)} moved, "
+          f"{sum(r['result'] == 'aligned' for r in sites)} confirmed in place, "
+          f"{sum(bool(r['nextCheck']) for r in sites)} still limited")
+    for r in records('site-review/measurements.csv'):
+        if r['checkM']:
+            print(r['location'], 'to second survey', r['pinToRoofM'], '→', r['checkM'], 'm')
+    for r in sites:
+        if r['afterWaypointM']:
+            print(r['currentName'], 'to independent waypoint', r['beforeWaypointM'], '→', r['afterWaypointM'], 'm')
+
+    access = records('access-review/locations.csv')
+    print(f"{len(access)} access checks, {sum(float(r['movedM']) > 0 for r in access)} moved, "
+          f"{sum(r['result'] == 'corrected' for r in access)} resolved, "
+          f"{sum(bool(r['nextCheck']) for r in access)} still limited")
+    plan = json.loads((AUDIT / 'access-review/peaks-west.json').read_text())
+    for x, y, point in plan['checks']:
+        lon, lat = fit(plan['controls'], x, y)
+        error = 111195 * math.hypot((lon - point[0])*math.cos(math.radians(lat)), lat - point[1])
+        print('Peaks West, withheld parcel vertex', x, y, 'residual', round(error, 3), 'm')
+    for r in access:
+        if r['comparison']:
+            print(r['currentName'], r['comparison'], r['differenceM'], 'm')
 
 
 if __name__ == '__main__':

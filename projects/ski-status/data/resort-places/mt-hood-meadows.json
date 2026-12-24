@@ -22,7 +22,15 @@
         -121.6743613,
         45.3420388
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6772369,45.3400176,-121.6714857,45.34406/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_030_20220824&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-08-24",
+        "observation": "The smaller dark roof in 2022 fits the Mazot outline before the brighter 2024 exposure.",
+        "support": "https://www.skihood.com/explore/Restaurants-and-Bars/Mazot"
+      }
     },
     {
       "name": "Nordic Center",
@@ -33,7 +41,18 @@
         -121.6345957,
         45.325432
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6378038,45.3235776,-121.6320542,45.3276201/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The small building at the lot edge agrees with the Nordic Center listing."
+      }
     },
     {
       "name": "Sahale",
@@ -44,7 +63,13 @@
         -121.6653124,
         45.3312327
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.66698,45.3290309,-121.6612298,45.3330734/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
     },
     {
       "name": "HRM Parking Lot",
@@ -233,7 +258,13 @@
         -121.6352623,
         45.3257657
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6378038,45.3235776,-121.6320542,45.3276201/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
     },
     {
       "name": "Main Parking Lot",
@@ -426,7 +457,13 @@
         -121.6628158,
         45.3303313
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.66698,45.3290309,-121.6612298,45.3330734/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
     },
     {
       "name": "Sunrise Parking Lot",
@@ -471,7 +508,13 @@
         -121.6604245,
         45.3242134
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6632992,45.3221922,-121.6575498,45.3262346/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
     },
     {
       "name": "Twilight Parking Lot",
@@ -516,7 +559,13 @@
         -121.6294892,
         45.3227497
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6323639,45.3207285,-121.6266145,45.3247709/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-28"
+      }
     }
   ]
 }

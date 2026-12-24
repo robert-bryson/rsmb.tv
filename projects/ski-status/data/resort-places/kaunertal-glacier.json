@@ -22,7 +22,12 @@
         10.712678,
         46.863739
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46174/69436.jpeg"
+      }
     },
     {
       "name": "Ochsenalm",
@@ -33,7 +38,12 @@
         10.7190071,
         46.8867382
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46161/69438.jpeg"
+      }
     }
   ]
 }

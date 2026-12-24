@@ -5,10 +5,68 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "alta-badia-0-p1": "https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf"
+    "alta-badia-0-p1": "https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf",
+    "large-1": "https://www.altabadia.org/en/open-lifts-snow-report-dolomites",
+    "large-2": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-corvara",
+    "large-3": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe",
+    "large-4": "https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf",
+    "large-5": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-la-villa",
+    "large-6": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-san-cassiano",
+    "large-7": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/piz-boe-alpine-lounge",
+    "large-8": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bioch",
+    "large-9": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-colfosco",
+    "large-10": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-service-lift-col-alto",
+    "large-base-8-1": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/hotel-la-perla-salus-per-aquam",
+    "large-base-8-2": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-stuea-de-michil-simone-cantafio",
+    "large-base-8-3": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-music-club-bar-la-perla",
+    "large-base-8-4": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/sport-alfredo",
+    "large-base-8-5": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-service-lift-col-alto",
+    "large-base-8-6": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/posta-zirm-taverna",
+    "large-base-8-7": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/lmurin-hotel-la-perla",
+    "large-base-9-1": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistro-la-scola",
+    "large-base-9-2": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/scuola-sci-e-snowboard-colfosco",
+    "large-base-9-3": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-ufficio-skipass-colfosco-pera-ciaslat",
+    "large-base-9-4": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-colfosco",
+    "large-pair-14-1": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites",
+    "large-pair-14-2": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/car-park-piz-la-ila-cable-car",
+    "large-pair-14-3": "https://www.altabadia.org/en/accommodations-alta-badia/hotels-bed-and-breakfast-apartments/details/accommodation/hotel-gran-risa",
+    "large-pair-15-1": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/car-park-piz-sorega",
+    "large-pair-15-2": "https://www.goldenrental.it/it/",
+    "large-pair-15-3": "https://www.goldenrental.it/it/deposito.html",
+    "large-pair-15-4": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-la-sieia",
+    "large-pair-15-5": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites"
   },
   "sourceLabels": {
-    "alta-badia-0-p1": "Undated map · p. 1"
+    "alta-badia-0-p1": "Undated map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Undated map",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-10": "Visitor guide",
+    "large-base-8-1": "Visitor guide",
+    "large-base-8-2": "Visitor guide",
+    "large-base-8-3": "Visitor guide",
+    "large-base-8-4": "Visitor guide",
+    "large-base-8-5": "Visitor guide",
+    "large-base-8-6": "Visitor guide",
+    "large-base-8-7": "Visitor guide",
+    "large-base-9-1": "Visitor guide",
+    "large-base-9-2": "Visitor guide",
+    "large-base-9-3": "Visitor guide",
+    "large-base-9-4": "Visitor guide",
+    "large-pair-14-1": "Visitor guide",
+    "large-pair-14-2": "Visitor guide",
+    "large-pair-14-3": "Visitor guide",
+    "large-pair-15-1": "Visitor guide",
+    "large-pair-15-2": "Visitor guide",
+    "large-pair-15-3": "Visitor guide",
+    "large-pair-15-4": "Visitor guide",
+    "large-pair-15-5": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +78,13 @@
         11.9066742,
         46.5651499
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9066742,46.5651499&level=17"
+      },
+      "sector": "Piz La Ila"
     },
     {
       "name": "La Ütia",
@@ -31,7 +95,13 @@
         11.9312955,
         46.5532576
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9312955,46.5532576&level=17"
+      },
+      "sector": "Piz Sorega"
     },
     {
       "name": "i Tablà",
@@ -42,7 +112,844 @@
         11.907196,
         46.5517447
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.907196,46.5517447&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines and the restaurant listing agree on the hillside building."
+      },
+      "sector": "Pralongià plateau"
+    },
+    {
+      "name": "Boé gondola",
+      "kind": "Access",
+      "osm": "node/224065479",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8715103,
+        46.5487447
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8715103,46.5487447&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower terminal is beside the parking rows. The pass office lists the ropeway address."
+      },
+      "sector": "Corvara · Boé",
+      "services": [
+        "Corvara ski pass office"
+      ],
+      "tenantSheets": {
+        "Corvara ski pass office": "large-2"
+      }
+    },
+    {
+      "name": "Boé parking west",
+      "kind": "Parking",
+      "osm": "way/42161381",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8710831,
+        46.5489808
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8710831,46.5489808&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The pin marks the larger group of spaces west of the gondola."
+      },
+      "outline": [
+        [
+          11.8705195,
+          46.5487285
+        ],
+        [
+          11.8705315,
+          46.5488058
+        ],
+        [
+          11.8704882,
+          46.5488092
+        ],
+        [
+          11.8705025,
+          46.5488841
+        ],
+        [
+          11.8706182,
+          46.5489867
+        ],
+        [
+          11.8706829,
+          46.5490587
+        ],
+        [
+          11.8707347,
+          46.5490997
+        ],
+        [
+          11.8709894,
+          46.5492969
+        ],
+        [
+          11.8710483,
+          46.5492596
+        ],
+        [
+          11.871089,
+          46.5492518
+        ],
+        [
+          11.8711368,
+          46.549256
+        ],
+        [
+          11.8712635,
+          46.5493051
+        ],
+        [
+          11.8713118,
+          46.5492987
+        ],
+        [
+          11.8715848,
+          46.5489412
+        ],
+        [
+          11.871572,
+          46.5489037
+        ],
+        [
+          11.8715425,
+          46.5488174
+        ],
+        [
+          11.8712253,
+          46.548876
+        ],
+        [
+          11.8711136,
+          46.548894
+        ],
+        [
+          11.8710224,
+          46.5486675
+        ],
+        [
+          11.8708708,
+          46.5486566
+        ],
+        [
+          11.8706321,
+          46.5486754
+        ],
+        [
+          11.8706356,
+          46.548719
+        ],
+        [
+          11.8705195,
+          46.5487285
+        ]
+      ],
+      "sector": "Corvara · Boé"
+    },
+    {
+      "name": "Boé roadside parking",
+      "kind": "Parking",
+      "osm": "way/42161380",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8718205,
+        46.5490401
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8718205,46.5490401&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The narrow strip along the road is separate from the west lot."
+      },
+      "outline": [
+        [
+          11.8717785,
+          46.5489739
+        ],
+        [
+          11.871523,
+          46.5493144
+        ],
+        [
+          11.8714834,
+          46.5494269
+        ],
+        [
+          11.8716199,
+          46.5494453
+        ],
+        [
+          11.8717666,
+          46.549246
+        ],
+        [
+          11.8719358,
+          46.5490067
+        ],
+        [
+          11.8719015,
+          46.5489963
+        ],
+        [
+          11.8718667,
+          46.5489788
+        ],
+        [
+          11.8719321,
+          46.5489284
+        ],
+        [
+          11.8719714,
+          46.5488542
+        ],
+        [
+          11.8720622,
+          46.548646
+        ],
+        [
+          11.8719822,
+          46.548635
+        ],
+        [
+          11.8719427,
+          46.5487573
+        ],
+        [
+          11.8718756,
+          46.5488675
+        ],
+        [
+          11.8717785,
+          46.5489739
+        ]
+      ],
+      "sector": "Corvara · Boé"
+    },
+    {
+      "name": "Col Alto gondola",
+      "kind": "Access",
+      "osm": "way/183901431",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.876536,
+        46.5475359
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.876536,46.5475359&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The terminal roof faces the village road."
+      },
+      "sector": "Corvara · Col Alto"
+    },
+    {
+      "name": "Piz La Ila gondola",
+      "kind": "Access",
+      "osm": "way/119392869",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        11.9010287,
+        46.5810028
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9010287,46.5810028&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The ski pass office lists the valley station address. Both labels use its roof."
+      },
+      "sector": "La Villa",
+      "services": [
+        "La Villa ski pass office",
+        "Dolomites Ski and Snowboard School La Villa"
+      ],
+      "tenantSheets": {
+        "La Villa ski pass office": "large-5",
+        "Dolomites Ski and Snowboard School La Villa": "large-pair-14-1"
+      }
+    },
+    {
+      "name": "Piz Sorega gondola",
+      "kind": "Access",
+      "osm": "node/223530229",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9377485,
+        46.56755
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9377485,46.56755&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The ski pass office lists the valley station. The pin marks the gondola departure."
+      },
+      "sector": "San Cassiano",
+      "services": [
+        "San Cassiano ski pass office"
+      ],
+      "tenantSheets": {
+        "San Cassiano ski pass office": "large-6"
+      }
+    },
+    {
+      "name": "Colfosco valley station",
+      "kind": "Access",
+      "osm": "way/42205332",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8532329,
+        46.5502442
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8532329,46.5502442&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower lift building sits beside the junction of the snow routes."
+      },
+      "sector": "Colfosco"
+    },
+    {
+      "name": "Piz Boé Alpine Lounge",
+      "kind": "Dining",
+      "osm": "way/42213610",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8623818,
+        46.52635
+      ],
+      "precision": "site",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8623818,46.52635&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The operator and restaurant points are on opposite sides of the small summit complex. Check signs at the upper station."
+      },
+      "sector": "Boé"
+    },
+    {
+      "name": "Ütia Bioch",
+      "kind": "Dining",
+      "osm": "way/42316314",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9096585,
+        46.5470891
+      ],
+      "precision": "building",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9096585,46.5470891&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The hut roof is beside the open terrace at the trail junction."
+      },
+      "sector": "Pralongià plateau"
+    },
+    {
+      "name": "Hotel La Perla",
+      "kind": "Lodging",
+      "osm": "way/120671698",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8767151,
+        46.5472288
+      ],
+      "precision": "building",
+      "sheet": "large-base-8-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8767151,46.5472288&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The spa is inside the hotel at Strada Col Alt 105 across from the lift."
+      },
+      "sector": "Corvara · Col Alto",
+      "services": [
+        "Salus per Aquam spa"
+      ],
+      "tenantSheets": {
+        "Salus per Aquam spa": "large-base-8-1",
+        "La Stüa de Michil": "large-base-8-2",
+        "Bistrot Music Club & Bar La Perla": "large-base-8-3"
+      },
+      "food": [
+        "La Stüa de Michil",
+        "Bistrot Music Club & Bar La Perla"
+      ]
+    },
+    {
+      "name": "Sport Alfredo Col Alt",
+      "kind": "Services",
+      "osm": "way/235162258",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8757792,
+        46.546849
+      ],
+      "precision": "site",
+      "sheet": "large-base-8-4",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8757792,46.546849&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Several connected structures carry the shop name. The pin marks the complex nearest the published location at number 102."
+      },
+      "sector": "Corvara · Col Alto"
+    },
+    {
+      "name": "Bistro La Scola",
+      "kind": "Dining",
+      "osm": "node/5471423417",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.854164,
+        46.5504398
+      ],
+      "precision": "point",
+      "sheet": "large-base-9-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.854164,46.5504398&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped bistro sits beside the practice slopes. The ski school describes attached rental and storage facilities."
+      },
+      "sector": "Colfosco",
+      "services": [
+        "La Scola ski rental",
+        "La Scola ski depot"
+      ],
+      "tenantSheets": {
+        "La Scola ski rental": "large-base-9-2",
+        "La Scola ski depot": "large-base-9-2"
+      }
+    },
+    {
+      "name": "Pera Ciaslat ski pass office parking",
+      "kind": "Parking",
+      "osm": "way/42158558",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8563878,
+        46.5506239
+      ],
+      "precision": "lot",
+      "sheet": "large-base-9-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8563878,46.5506239&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The directory parking point falls in the large lot in front of the pass office."
+      },
+      "outline": [
+        [
+          11.8570823,
+          46.5508121
+        ],
+        [
+          11.8572639,
+          46.5507062
+        ],
+        [
+          11.8572511,
+          46.5506107
+        ],
+        [
+          11.8572279,
+          46.5505917
+        ],
+        [
+          11.8571878,
+          46.5505778
+        ],
+        [
+          11.8571296,
+          46.5505649
+        ],
+        [
+          11.8570285,
+          46.5505614
+        ],
+        [
+          11.8568826,
+          46.5505631
+        ],
+        [
+          11.8568313,
+          46.5505596
+        ],
+        [
+          11.8567686,
+          46.5505545
+        ],
+        [
+          11.8566912,
+          46.5505422
+        ],
+        [
+          11.8566018,
+          46.5505196
+        ],
+        [
+          11.8565243,
+          46.5504889
+        ],
+        [
+          11.856423,
+          46.5504582
+        ],
+        [
+          11.8563366,
+          46.5504418
+        ],
+        [
+          11.8562323,
+          46.5504356
+        ],
+        [
+          11.8561339,
+          46.5504377
+        ],
+        [
+          11.8560326,
+          46.55045
+        ],
+        [
+          11.8559501,
+          46.5504618
+        ],
+        [
+          11.8558014,
+          46.5504796
+        ],
+        [
+          11.8558015,
+          46.5505714
+        ],
+        [
+          11.8555263,
+          46.5505666
+        ],
+        [
+          11.8555213,
+          46.5506476
+        ],
+        [
+          11.8555209,
+          46.5508065
+        ],
+        [
+          11.8559434,
+          46.5508102
+        ],
+        [
+          11.8560885,
+          46.5508094
+        ],
+        [
+          11.8570823,
+          46.5508121
+        ]
+      ],
+      "sector": "Colfosco"
+    },
+    {
+      "name": "Piz La Ila parking on Strada Colz",
+      "kind": "Parking",
+      "osm": "way/237728772",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9043015,
+        46.5834502
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-14-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9043015,46.5834502&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published parking point lies inside the paved village section northeast of the cable car. This pin marks that section only."
+      },
+      "outline": [
+        [
+          11.9040588,
+          46.5836438
+        ],
+        [
+          11.9045648,
+          46.5835733
+        ],
+        [
+          11.9045419,
+          46.5835072
+        ],
+        [
+          11.9045104,
+          46.5833425
+        ],
+        [
+          11.9044889,
+          46.5832955
+        ],
+        [
+          11.9044769,
+          46.5832567
+        ],
+        [
+          11.9039593,
+          46.5833215
+        ],
+        [
+          11.9039771,
+          46.5833897
+        ],
+        [
+          11.9040674,
+          46.5834323
+        ],
+        [
+          11.904089,
+          46.5835146
+        ],
+        [
+          11.9040401,
+          46.5835759
+        ],
+        [
+          11.9040588,
+          46.5836438
+        ]
+      ],
+      "sector": "La Villa"
+    },
+    {
+      "name": "Hotel Gran Risa",
+      "kind": "Lodging",
+      "osm": "way/446170709",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9009628,
+        46.5813341
+      ],
+      "precision": "building",
+      "sheet": "large-pair-14-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9009628,46.5813341&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel at number 133 is on the opposite side of the forecourt from the gondola. Guest facilities share this building."
+      },
+      "sector": "La Villa",
+      "services": [
+        "Gran Risa indoor pool",
+        "Gran Risa fitness room"
+      ],
+      "tenantSheets": {
+        "Gran Risa indoor pool": "large-pair-14-3",
+        "Gran Risa fitness room": "large-pair-14-3"
+      }
+    },
+    {
+      "name": "Piz Sorega parking northwest",
+      "kind": "Parking",
+      "osm": "way/979468013",
+      "osmTimestamp": "2026-02-07T09:49:21Z",
+      "point": [
+        11.9385525,
+        46.5665396
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-15-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9385525,46.5665396&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published parking point is near the edge of the northwest section next to the rental building. The adjacent strip across the tree line has its own outline."
+      },
+      "outline": [
+        [
+          11.9388464,
+          46.5665951
+        ],
+        [
+          11.9386288,
+          46.5665051
+        ],
+        [
+          11.9381758,
+          46.5662935
+        ],
+        [
+          11.9381519,
+          46.5663183
+        ],
+        [
+          11.9381173,
+          46.5663602
+        ],
+        [
+          11.9383776,
+          46.5665216
+        ],
+        [
+          11.9385549,
+          46.566733
+        ],
+        [
+          11.9386322,
+          46.5667655
+        ],
+        [
+          11.93868,
+          46.5667856
+        ],
+        [
+          11.9388464,
+          46.5665951
+        ]
+      ],
+      "sector": "San Cassiano"
+    },
+    {
+      "name": "Piz Sorega parking southeast",
+      "kind": "Parking",
+      "osm": "way/979468012",
+      "osmTimestamp": "2026-02-07T09:49:21Z",
+      "point": [
+        11.9393165,
+        46.5660208
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-15-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9393165,46.5660208&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This is the second exterior of the same public parking feature. The paved section bends southeast along the forest edge."
+      },
+      "outline": [
+        [
+          11.9380188,
+          46.5661659
+        ],
+        [
+          11.9380617,
+          46.5660402
+        ],
+        [
+          11.9381199,
+          46.5659464
+        ],
+        [
+          11.9384898,
+          46.566063
+        ],
+        [
+          11.9389589,
+          46.5661126
+        ],
+        [
+          11.9394208,
+          46.5657466
+        ],
+        [
+          11.9394876,
+          46.5657628
+        ],
+        [
+          11.9397095,
+          46.5655072
+        ],
+        [
+          11.9399531,
+          46.5655816
+        ],
+        [
+          11.9396067,
+          46.5659861
+        ],
+        [
+          11.9392476,
+          46.5662429
+        ],
+        [
+          11.9389354,
+          46.5665344
+        ],
+        [
+          11.9380188,
+          46.5661659
+        ]
+      ],
+      "sector": "San Cassiano"
+    },
+    {
+      "name": "Golden Eagle ski rental",
+      "kind": "Services",
+      "osm": "way/460410013",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.9383047,
+        46.5667485
+      ],
+      "precision": "building",
+      "sheet": "large-pair-15-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9383047,46.5667485&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The rental building is next to the parking areas south of the gondola. Its depot uses the same roof."
+      },
+      "sector": "San Cassiano",
+      "services": [
+        "Golden Eagle ski depot"
+      ],
+      "tenantSheets": {
+        "Golden Eagle ski depot": "large-pair-15-3"
+      }
     }
   ]
 }

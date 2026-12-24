@@ -21,7 +21,17 @@
         -74.482893,
         46.108917
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.482893,46.108917&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The roof matches the mapped bend in the service center."
+      }
     }
   ]
 }

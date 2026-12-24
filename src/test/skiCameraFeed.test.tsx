@@ -93,9 +93,55 @@ describe('resort webcam snapshots', () => {
         vi.unstubAllGlobals();
     });
 
+    it('loads the indexed Sugar Bowl image without using the gallery page as an image', async () => {
+        const gallery = { version: 1, providers: {}, sugarBowlFrame: '26-12-18_21-04-57-44_00809', updatedAt: new Date().toISOString() };
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(gallery)));
+        render(<CameraFeed name="East Face" media={{ kind: 'snapshot', src: 'https://www.sugarbowl.com/webcams' }} />);
+        const image = await screen.findByRole('img', { name: /East Face/ });
+        expect(image.getAttribute('src')?.split('?')[0]).toBe(
+            'https://sugar3.sugarbowl.com/graphics/webcams/nobhill/XMasTreeTop26-12-18_21-04-57-44_00809.jpg');
+    });
+
+    it('uses the Ski Utah timestamp parameter for Cherry Peak snapshots', () => {
+        const src = 'https://www.skiutah.com/files/blob/webcam/1366276999';
+        render(<CameraFeed name="Summit" media={{ kind: 'snapshot', src }} />);
+        const url = new URL(screen.getByRole('img').getAttribute('src')!);
+        expect([...url.searchParams.keys()]).toEqual(['_ts']);
+    });
+
+    it('disconnects the continuous Whitecap image while hidden and on unmount', () => {
+        const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+        const src = 'https://webcam.whitecapresort.com/';
+        const { unmount } = render(<CameraFeed name="Whitecap" media={{ kind: 'mjpeg', src }} />);
+        const image = screen.getByRole('img');
+        expect(image).toHaveAttribute('src', src);
+        hidden.mockReturnValue(true);
+        fireEvent(document, new Event('visibilitychange'));
+        expect(image).not.toHaveAttribute('src');
+        hidden.mockReturnValue(false);
+        fireEvent(document, new Event('visibilitychange'));
+        expect(image).toHaveAttribute('src', src);
+        unmount();
+        expect(image).not.toHaveAttribute('src');
+    });
+
+    it('loads the smaller Rusty photo on hover and the larger one on selection', async () => {
+        const gallery = { version: 1, providers: {}, updatedAt: new Date().toISOString(), sunPeaksFrame: '2026-12-18/235011' };
+        vi.stubGlobal('fetch', vi.fn(async () => Response.json(gallery)));
+        const camera = { kind: 'snapshot', src: 'https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/rustys-snow-cam' } as const;
+        for (const expanded of [false, true]) {
+            const { unmount } = render(<CameraFeed name="Rusty" media={camera} expanded={expanded} />);
+            const image = await screen.findByRole('img', { name: /Rusty/ });
+            expect(image.getAttribute('src')).toContain('/styles/' + (expanded ? 1920 : 960) +
+                '/public/spr_website_data/webcams/archive/rustysnowcam/2026-12-18/235011.jpg');
+            unmount();
+        }
+    });
+
     it('loads a matching Bromont frame on demand and drops expired gallery images', async () => {
         const gallery = { version: 1, providers: {}, bromontFrames: { 'rm-5': '2026/12/19/03-40' } };
         const fetcher = vi.fn()
+            .mockResolvedValueOnce(Response.json({ ...gallery, updatedAt: new Date().toISOString() }))
             .mockResolvedValueOnce(Response.json({ ...gallery, updatedAt: new Date().toISOString() }))
             .mockResolvedValueOnce(Response.json({ ...gallery, updatedAt: new Date(Date.now() - 31 * 60_000).toISOString() }));
         vi.stubGlobal('fetch', fetcher);
@@ -103,8 +149,13 @@ describe('resort webcam snapshots', () => {
         const preview = <CameraFeed name="Express du Lac" media={camera} />;
         const { unmount } = render(preview);
         const image = await screen.findByRole('img', { name: /Express du Lac/ });
-        expect(image.getAttribute('src')?.split('?')[0]).toBe('https://skaping.s3.gra.io.cloud.ovh.net/Bromont/RM5/2026/12/19/large/03-40.jpg');
+        const folder = 'https://skaping.s3.gra.io.cloud.ovh.net/Bromont/RM5/2026/12/19/';
+        expect(image.getAttribute('src')?.split('?')[0]).toBe(folder + 'mini/03-40.jpg');
         unmount();
+        const full = render(<CameraFeed name="Express du Lac" media={camera} expanded />);
+        const snapshot = await screen.findByRole('img', { name: /Express du Lac/ });
+        expect(snapshot.getAttribute('src')?.split('?')[0]).toBe(folder + 'large/03-40.jpg');
+        full.unmount();
         render(preview);
         expect(await screen.findByText(/Current image unavailable/)).toBeVisible();
         expect(screen.queryByRole('img')).toBeNull();

@@ -22,7 +22,17 @@
         11.6829609,
         46.698143
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6829609,46.698143&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped upper edge of the station matches the narrow attached roof."
+      }
     },
     {
       "name": "Plose P1",
@@ -111,7 +121,12 @@
         11.6816795,
         46.697759
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6816795,46.697759&level=16"
+      }
     },
     {
       "name": "Plose P2",
@@ -164,7 +179,17 @@
         11.683053,
         46.69663
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.683053,46.69663&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline matches the western row of parked cars."
+      }
     },
     {
       "name": "Plose P3",
@@ -221,7 +246,17 @@
         11.6832818,
         46.6966145
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6832818,46.6966145&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline follows the central parking row."
+      }
     },
     {
       "name": "Plose P4",
@@ -286,7 +321,17 @@
         11.6835256,
         46.696546
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6835256,46.696546&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline follows the outer parking row beside the field."
+      }
     }
   ]
 }

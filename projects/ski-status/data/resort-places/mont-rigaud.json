@@ -20,7 +20,12 @@
         -74.339011,
         45.4681286
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.339011,45.4681286&level=17"
+      }
     },
     {
       "name": "Boutique de Mont Rigaud",
@@ -31,7 +36,12 @@
         -74.3390598,
         45.4680827
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.3390598,45.4680827&level=17"
+      }
     }
   ]
 }

@@ -1,10 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import catalog from 'virtual:ski-driving-data';
 import type { DrivingProvider } from '../../shared/skiDriving';
 import { skiAreas } from '../features/ski-status/catalog';
 import type { DrivingFeed } from '../features/ski-status/driving-feed';
-import { DrivingCameraDetails, DrivingReport } from '../features/ski-status/SkiDrivingContent';
+import { DrivingCameraDetails, DrivingReport, DrivingSnapshot } from '../features/ski-status/SkiDrivingContent';
 import SkiDrivingDetails from '../features/ski-status/SkiDrivingDetails';
 import { SkiDrivingMapCard } from '../features/ski-status/SkiDrivingMapCard';
 import type { SkiDriving } from '../features/ski-status/useSkiDriving';
@@ -31,6 +31,31 @@ const stevens = skiAreas.find(area => area.id === 'stevens-pass')!;
 const zao = skiAreas.find(area => area.id === 'zao-onsen-ski-resort')!;
 
 describe('driving access details', () => {
+    it('retries an empty snow gate snapshot once and cancels a pending retry when the image changes', () => {
+        vi.useFakeTimers();
+        try {
+            const entry = { id: 'braemar', name: 'Braemar', road: 'A93', point: [-3.393437, 57.001774] as [number, number],
+                source: 'https://www.snowgatecameras.co.uk/', image: 'https://www.snowgatecameras.co.uk/braemar/image.jpg' };
+            const gate = { entry, available: true, provider: 'snowgate' as const };
+            const next = entry.image + '?t=43';
+            const { rerender } = render(<DrivingSnapshot camera={gate} image={entry.image + '?t=42'} />);
+            fireEvent.error(screen.getByRole('img'));
+            expect(screen.getByText('Retrying camera image…')).toBeVisible();
+            rerender(<DrivingSnapshot camera={gate} image={next} />);
+            act(() => { vi.advanceTimersByTime(2000); });
+            expect(screen.getByRole('img')).toHaveAttribute('src', next);
+            fireEvent.error(screen.getByRole('img'));
+            act(() => { vi.advanceTimersByTime(2000); });
+            expect(screen.getByRole('img')).toHaveAttribute('src', next + '&retry=1');
+            fireEvent.error(screen.getByRole('img'));
+            act(() => { vi.advanceTimersByTime(5000); });
+            expect(screen.getByText('Camera image unavailable.')).toBeVisible();
+            expect(screen.queryByRole('img')).toBeNull();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
     it('shows the recorded arrival when there is no verified connector', () => {
         const approach = { ...catalog.approaches[whistler.id][0], arrivalId: undefined, to: 'Recorded base entrance' };
         const routes = { ...catalog, approaches: { ...catalog.approaches, [whistler.id]: [approach] } };
@@ -156,6 +181,19 @@ describe('driving access details', () => {
         } }} />);
         expect(screen.getByText('Closure', { exact: true })).toBeVisible();
         expect(within(screen.getByText('Planned end')).getByText(/Nov 22/)).toHaveAttribute('datetime', checkedAt);
+    });
+
+    it('credits Fintraffic in the preview and keeps the license link in the interactive details', () => {
+        const image = 'https://weathercam.digitraffic.fi/C1250903.jpg';
+        const entry = { ...camera, id: 'C1250903', source: 'https://liikennetilanne.fintraffic.fi/kartta/?lang=en',
+            name: 'Ruka', road: 'Road 5', view: 'Road 8692 to Ruka', point: [29.11913, 66.165673] as [number, number], image };
+        const view = { entry, available: true, provider: 'fintraffic' as const };
+        const { rerender } = render(<DrivingSnapshot camera={view} image={image} />);
+        expect(screen.getByText(/Fintraffic \/ digitraffic.fi · CC BY 4.0/)).toBeVisible();
+        expect(screen.queryByRole('link')).toBeNull();
+        rerender(<DrivingCameraDetails camera={view} now={now} expanded />);
+        expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+        expect(screen.getByRole('img')).toHaveAttribute('src', image + '?t=' + Date.parse(checkedAt));
     });
 
     it('offers every camera at a shared marker and loads only the chosen view', () => {

@@ -26,7 +26,12 @@
         141.1912942,
         40.083147
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.083147/141.1912942/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Asaake-no-Yu",
@@ -37,7 +42,12 @@
         141.190349,
         40.0810178
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0810178/141.190349/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Center House car park",
@@ -74,7 +84,12 @@
         141.1916572,
         40.0828642
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0828642/141.1916572/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Asaake-no-Yu car park",
@@ -131,7 +146,12 @@
         141.190505,
         40.0815984
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.0815984/141.190505/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

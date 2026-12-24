@@ -1,3 +1,4 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -6,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
 import { parse } from 'yaml';
-import { cameraFrameSources, cameraImageSources } from '../../src/features/ski-status/resortCameras';
-import { alaskaImageRoot, cameraListOrigins, mdtImageRoot, michiganImages, michiganRwis, publicCameraRoots, wyomingImagePath } from '../../shared/skiDriving';
+import { cameraFrameSources, cameraImageSources } from '../../shared/skiCameraSources';
+import { cameraPolicy } from '../camera-policy';
+import { alaskaImageRoot, cameraListOrigins, fintrafficImages, mobilitatImages, mdtImageRoot, michiganImages, michiganRwis, newMexicoImagePath, publicCameraRoots, roadMapImageRoots, wyomingImagePath } from '../../shared/skiDriving';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery';
 
@@ -290,6 +292,15 @@ describe('dependency installation contracts', () => {
 });
 
 describe('Amplify response headers', () => {
+    it('stops the build if the HTTP policy lacks a required media rule or camera origin', () => {
+        expect(() => cameraPolicy("default-src 'self'")).toThrow('Missing img-src');
+        expect(() => cameraPolicy("img-src 'self'")).toThrow('Missing img-src camera origin');
+        const images = cameraImageSources.map(source => new URL(source).origin);
+        const policy = `img-src 'self' ${images.join(' ')};`;
+        expect(() => cameraPolicy(policy)).toThrow('Missing frame-src');
+        expect(() => cameraPolicy(policy + " frame-src 'self'")).toThrow('Missing frame-src camera origin');
+    });
+
     it('allows the configured analytics, data, and map providers', () => {
         const config = parse(readRepoFile('customHttp.yml')) as {
             customHeaders: Array<{
@@ -310,16 +321,22 @@ describe('Amplify response headers', () => {
         expect(imageSources).toContain('https://tiles.mapterhorn.com');
         expect(imageSources).toContain('https://ibasemaps-api.arcgis.com');
         expect(imageSources).toContain('https://planetarycomputer.microsoft.com');
-        expect(policy?.match(/frame-src ([^;]+)/)?.[1]).toBe(["'self'", ...cameraFrameSources].join(' '));
-        expect(imageSources?.split(/\s+/)).toEqual(expect.arrayContaining(cameraImageSources));
+        const origins = (paths: string[]) => [...new Set(paths.map(path => new URL(path).origin))].sort();
+        expect(policy?.match(/frame-src ([^;]+)/)?.[1]).toBe(["'self'", ...origins(cameraFrameSources)].join(' '));
+        expect(imageSources?.split(/\s+/)).toEqual(expect.arrayContaining(origins(cameraImageSources)));
+        expect(policy).not.toMatch(/powdercam|webcams\.tirol|asfinag|snowgatecameras/);
+        const bytes = wildcardHeaders!.reduce((total, { key, value }) => total + Buffer.byteLength(key + ': ' + value + '\r\n'), 0);
+        // Leave room for the CDN, content type, cache policy and deployment headers.
+        expect(bytes).toBeLessThan(14 * 1024);
         expect(imageSources?.split(/\s+/)).toEqual(expect.arrayContaining([
             'https://www.drivebc.ca/images/',
             'https://www.tripcheck.com/roadcams/cams/',
-            mdtImageRoot, alaskaImageRoot, wyomingImagePath, michiganImages, michiganRwis, ...Object.values(publicCameraRoots),
+            mdtImageRoot, alaskaImageRoot, fintrafficImages, mobilitatImages, wyomingImagePath, michiganImages, michiganRwis, newMexicoImagePath, ...Object.values(publicCameraRoots),
+            ...Object.values(roadMapImageRoots),
             ...Object.values(cameraListOrigins).map(origin => origin + '/map/Cctv/'),
             'https://cocam.carsprogram.org/Cellular/', 'https://cocam.carsprogram.org/Snapshots/',
-            ...[2, 3, 6, 8, 9, 10].map(id => `https://cwwp2.dot.ca.gov/data/d${id}/cctv/image/`),
-            ...['nc', 'nw', 'sc', 'SC', 'sw', 'orflow', 'rweather', 'spokane'].map(region => `https://images.wsdot.wa.gov/${region}/`),
+            ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(id => `https://cwwp2.dot.ca.gov/data/d${id}/cctv/image/`),
+            ...['nc', 'nw', 'sc', 'SC', 'sw', 'orflow', 'ORFlow', 'rweather', 'spokane'].map(region => `https://images.wsdot.wa.gov/${region}/`),
         ]));
         for (const sources of [imageSources, connectSources]) {
             expect(sources?.split(/\s+/)).toEqual(expect.arrayContaining([naipEndpoint, usgsTiles]));

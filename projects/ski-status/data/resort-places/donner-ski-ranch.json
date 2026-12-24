@@ -12,15 +12,21 @@
   },
   "places": [
     {
-      "name": "Donner Day Lodge",
+      "name": "Donner Ski Ranch Main Lodge",
       "kind": "Lodges",
-      "osm": "way/187356788",
+      "osm": "way/187436501",
       "sheet": "lodges0",
       "point": [
-        -120.33684,
-        39.326224
+        -120.3301336,
+        39.3182953
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3333326,39.3160988,-120.3281074,39.3201412/900x900.jpg?collection=naip&item=ca_m_3912046_nw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30"
+      }
     }
   ]
 }

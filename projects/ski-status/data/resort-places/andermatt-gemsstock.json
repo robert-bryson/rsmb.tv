@@ -20,7 +20,17 @@
         8.5937343,
         46.6375623
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68664/46294.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss cadastral outline includes the planted station roof. Both Andermatt maps use this station."
+      }
     }
   ]
 }

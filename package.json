@@ -16,7 +16,8 @@
     "verify-temperature-publication": "node scripts/verify-temperature-publication.js",
     "build-blog": "npm run sync-blogs && npm run build-blog-artifacts",
     "build-blog:dev": "npm run sync-blogs:dev && npm run build-blog-artifacts",
-    "build-blog-artifacts": "npm run build-site-icons && npm run build-og && npm run build-rss && npm run build-json-feed && npm run build-sitemap",
+    "build-blog-artifacts": "npm run build-short-links && npm run build-site-icons && npm run build-og && npm run build-rss && npm run build-json-feed && npm run build-sitemap",
+    "build-short-links": "node scripts/project-redirects.ts",
     "build-site-icons": "node scripts/generate-site-icons.js",
     "build-flights": "node projects/flights/scripts/convertFlights.js && node projects/flights/scripts/generateAllAirports.js && node projects/flights/scripts/generateUSStates.js",
     "build-pins": "python3 projects/pins-of-inaccessibility/generate.py",
@@ -74,6 +75,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-cloudfront": "^3.1194.0",
+    "hls.js": "1.7.5",
     "maplibre-gl": "^6.23.0",
     "photoswipe": "^5.4.4",
     "photoswipe-dynamic-caption-plugin": "^1.2.7",

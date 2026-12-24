@@ -22,7 +22,13 @@
         -121.661284,
         43.9921566
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6640934,43.9901354,-121.6584746,43.9941778/900x900.jpg?collection=naip&item=or_m_4312103_ne_10_060_20241006&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-06"
+      }
     },
     {
       "name": "West Village Lodge",
@@ -33,7 +39,13 @@
         -121.678165,
         44.002865
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6809749,44.0008438,-121.6753551,44.0048862/900x900.jpg?collection=naip&item=or_m_4412159_se_10_060_20240814&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-14"
+      }
     }
   ]
 }

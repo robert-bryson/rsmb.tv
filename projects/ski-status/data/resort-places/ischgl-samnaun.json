@@ -5,10 +5,64 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "ischgl-samnaun-0-p2": "https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf#page=2"
+    "ischgl-samnaun-0-p2": "https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf#page=2",
+    "large-1": "https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf",
+    "large-2": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/silvretta-sports-silvrettabahn-talstation-skiverleih-depot-shop-service_infra_100004925",
+    "large-3": "https://www.ischgl.com/de/reise-planen/mobilitaet/parken",
+    "large-4": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-pardatschgratbahn-talstation-ski-rental-depot-shop-service_infra_100006255",
+    "large-5": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756",
+    "large-6": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100005219",
+    "large-7": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-h-llboden_infra_100002612",
+    "large-8": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+    "large-base-19-1": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-fimbabahn-talstation-depot-service_infra_100005416",
+    "large-base-19-2": "https://www.fliana.com/en/fliana-feel-good/best-location/",
+    "large-base-19-3": "https://www.fliana.com/en/fliana-feel-good/apres-ski-lounge/",
+    "large-base-19-4": "https://www.fliana.com/en/",
+    "large-base-19-5": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/freeride_infra_100002963",
+    "large-base-19-6": "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+    "large-base-20-1": "https://www.samnaun.ch/de/ski-arena/skischulen-verleih-und-skidepot",
+    "large-base-20-2": "https://www.samnaun.ch/de/cafe-sot-punt",
+    "large-base-20-3": "https://www.samnaun.ch/en/bergpraxis-samnaun",
+    "large-base-20-4": "https://www.samnaun.ch/de/touren/alptrider-sattel-piz-munschuns-samnaun-compatsch",
+    "large-base-20-5": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+    "large-pair-18-1": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-pardatschgratbahn-talstation-ski-rental-depot-shop-service_infra_100006255",
+    "large-pair-18-2": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/pardatschgratbahn-a2_infra_100164326",
+    "large-pair-18-3": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/florianparkplatz_infra_100001746",
+    "large-pair-18-4": "https://www.ischgl.com/el/parkgarage-florian_infra_100003269",
+    "large-pair-18-5": "https://kitzloch.com/en/apres-ski/",
+    "large-pair-18-6": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/bruendl-sports-pardatschgratbahn_infra_100003144",
+    "large-pair-18-7": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/x-rental-hotel-elizabeth_infra_100004264",
+    "large-pair-18-8": "https://www.ischgl.com/en/plan-your-trip/mobility/parking"
   },
   "sourceLabels": {
-    "ischgl-samnaun-0-p2": "2026/27 map · p. 2"
+    "ischgl-samnaun-0-p2": "2026/27 map · p. 2",
+    "large-1": "2026/27 map",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-base-19-1": "Visitor guide",
+    "large-base-19-2": "Visitor guide",
+    "large-base-19-3": "Visitor guide",
+    "large-base-19-4": "Visitor guide",
+    "large-base-19-5": "Visitor guide",
+    "large-base-19-6": "Visitor guide",
+    "large-base-20-1": "Visitor guide",
+    "large-base-20-2": "Visitor guide",
+    "large-base-20-3": "Visitor guide",
+    "large-base-20-4": "Visitor guide",
+    "large-base-20-5": "Visitor guide",
+    "large-pair-18-1": "Visitor guide",
+    "large-pair-18-2": "Visitor guide",
+    "large-pair-18-3": "Visitor guide",
+    "large-pair-18-4": "Visitor guide",
+    "large-pair-18-5": "Visitor guide",
+    "large-pair-18-6": "Visitor guide",
+    "large-pair-18-7": "Visitor guide",
+    "large-pair-18-8": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +74,13 @@
         10.2923949,
         46.9715989
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46116/69283.jpeg"
+      },
+      "sector": "Paznauner Thaya"
     },
     {
       "name": "Salaas",
@@ -31,7 +91,590 @@
         10.353026,
         46.9700498
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.353026,46.9700498&level=17"
+      },
+      "sector": "Salaas"
+    },
+    {
+      "name": "Silvrettabahn A1",
+      "kind": "Access",
+      "osm": "node/247908090",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.288008,
+        47.0101374
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.288008,47.0101374&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The station includes a rental and ski service shop. Both labels use the terminal."
+      },
+      "sector": "Ischgl · Silvretta",
+      "services": [
+        "Silvretta Sports at Silvrettabahn"
+      ],
+      "tenantSheets": {
+        "Silvretta Sports at Silvrettabahn": "large-2"
+      }
+    },
+    {
+      "name": "Silvretta West P1",
+      "kind": "Parking",
+      "osm": "way/137093967",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.286558,
+        47.0106619
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.286558,47.0106619&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The west lot is the long strip beside the meadow."
+      },
+      "outline": [
+        [
+          10.2859105,
+          47.0108536
+        ],
+        [
+          10.2868729,
+          47.0100629
+        ],
+        [
+          10.2872806,
+          47.0103665
+        ],
+        [
+          10.2873299,
+          47.0104024
+        ],
+        [
+          10.2871693,
+          47.0105087
+        ],
+        [
+          10.2862016,
+          47.011261
+        ],
+        [
+          10.2859105,
+          47.0108536
+        ]
+      ],
+      "sector": "Ischgl · Silvretta"
+    },
+    {
+      "name": "Silvretta East P2",
+      "kind": "Parking",
+      "osm": "way/54793985",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2875435,
+        47.0116826
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2875435,47.0116826&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The east lot sits across the road from the west parking rows."
+      },
+      "outline": [
+        [
+          10.2878032,
+          47.0109307
+        ],
+        [
+          10.2879051,
+          47.0110379
+        ],
+        [
+          10.2879793,
+          47.011172
+        ],
+        [
+          10.2880749,
+          47.0113447
+        ],
+        [
+          10.2882482,
+          47.0116577
+        ],
+        [
+          10.2886546,
+          47.0123273
+        ],
+        [
+          10.2885148,
+          47.0124345
+        ],
+        [
+          10.2880787,
+          47.0123146
+        ],
+        [
+          10.287506,
+          47.012098
+        ],
+        [
+          10.2872175,
+          47.0119497
+        ],
+        [
+          10.2868224,
+          47.0116817
+        ],
+        [
+          10.2878032,
+          47.0109307
+        ]
+      ],
+      "sector": "Ischgl · Silvretta"
+    },
+    {
+      "name": "Pardatschgratbahn A2",
+      "kind": "Access",
+      "osm": "node/1560449011",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2945027,
+        47.0126825
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2945027,47.0126825&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The rental shop and ski depot share the lower station building."
+      },
+      "sector": "Ischgl · Pardatschgrat",
+      "services": [
+        "Silvretta Sports at Pardatschgratbahn",
+        "Pardatschgratbahn ski depot",
+        "Pardatschgratbahn ski service"
+      ],
+      "tenantSheets": {
+        "Silvretta Sports at Pardatschgratbahn": "large-4",
+        "Pardatschgratbahn ski depot": "large-pair-18-1",
+        "Pardatschgratbahn ski service": "large-pair-18-1"
+      }
+    },
+    {
+      "name": "Fimbabahn A3",
+      "kind": "Access",
+      "osm": "node/247908235",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2937278,
+        47.011564
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2937278,47.011564&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The lower terminal is separate from the nearby Pardatschgratbahn."
+      },
+      "sector": "Ischgl · Fimba",
+      "services": [
+        "Silvretta Sports Fimba heated ski depot",
+        "Silvretta Sports Fimba ski service"
+      ],
+      "tenantSheets": {
+        "Silvretta Sports Fimba heated ski depot": "large-base-19-1",
+        "Silvretta Sports Fimba ski service": "large-base-19-1"
+      }
+    },
+    {
+      "name": "Twinliner valley station",
+      "kind": "Access",
+      "osm": "way/138957401",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3747282,
+        46.9514102
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3747282,46.9514102&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The cabin leaves from the terminal beside the bridge."
+      },
+      "sector": "Samnaun · Ravaisch"
+    },
+    {
+      "name": "Idalp Panorama Restaurant",
+      "kind": "Dining",
+      "osm": "way/51031829",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.3174462,
+        46.9824597
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3174462,46.9824597&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The pin marks the large restaurant roof at the lift interchange."
+      },
+      "sector": "Idalp"
+    },
+    {
+      "name": "Alpenhaus",
+      "kind": "Dining",
+      "osm": "way/51031836",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.3159487,
+        46.982142
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3159487,46.982142&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The restaurant occupies the separate roof west of the panorama complex."
+      },
+      "sector": "Idalp"
+    },
+    {
+      "name": "Bergrestaurant Höllboden",
+      "kind": "Dining",
+      "osm": "node/247908421",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.3120354,
+        46.9748904
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3120354,46.9748904&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The restaurant is beside the lifts on the mountain. A separate village business has a similar name."
+      },
+      "sector": "Höllboden"
+    },
+    {
+      "name": "Bergrestaurant Alp Trida",
+      "kind": "Dining",
+      "osm": "way/138957789",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3730398,
+        46.9786716
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3730398,46.9786716&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The main restaurant is west of the lift complex."
+      },
+      "sector": "Alp Trida"
+    },
+    {
+      "name": "Skihaus Alp Trida",
+      "kind": "Dining",
+      "osm": "node/324007508",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3749,
+        46.9785522
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3749,46.9785522&level=18",
+        "checkedOn": "2026-12-21",
+        "observation": "The small separate roof is east of the lower terminal."
+      },
+      "sector": "Alp Trida"
+    },
+    {
+      "name": "Hotel Fliana",
+      "kind": "Lodging",
+      "osm": "way/173046658",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2931953,
+        47.0123055
+      ],
+      "precision": "building",
+      "sheet": "large-base-19-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2931953,47.0123055&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel sits between the Fimba and Pardatschgrat terminals. The Freeride point lies inside the hotel outline."
+      },
+      "sector": "Ischgl · Fimba",
+      "food": [
+        "Freeride Après-Ski Bar"
+      ],
+      "tenantSheets": {
+        "Freeride Après-Ski Bar": "large-base-19-3",
+        "Hotel Fliana spa": "large-base-19-4"
+      },
+      "services": [
+        "Hotel Fliana spa"
+      ]
+    },
+    {
+      "name": "Sport Sot Punt ski rental",
+      "kind": "Services",
+      "osm": "way/130871986",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3718788,
+        46.9508019
+      ],
+      "precision": "building",
+      "sheet": "large-base-20-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3718788,46.9508019&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The building at Talstrasse 65 contains the rental shop and café."
+      },
+      "sector": "Samnaun · Ravaisch",
+      "food": [
+        "Café Sot Punt"
+      ],
+      "tenantSheets": {
+        "Café Sot Punt": "large-base-20-2"
+      }
+    },
+    {
+      "name": "Bergpraxis Samnaun",
+      "kind": "Services",
+      "osm": "way/138957817",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3746407,
+        46.9523821
+      ],
+      "precision": "building",
+      "sheet": "large-base-20-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3746407,46.9523821&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The medical practice address at Pozstrasse 3 matches this building. The pin identifies the building only."
+      },
+      "sector": "Samnaun · Ravaisch"
+    },
+    {
+      "name": "Samnaun-Ravaisch Bergbahnen bus stop",
+      "kind": "Access",
+      "osm": "node/289054012",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.3752393,
+        46.9512139
+      ],
+      "precision": "point",
+      "sheet": "large-base-20-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3752393,46.9512139&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The stop is on the forecourt of the lower cable car station."
+      },
+      "sector": "Samnaun · Ravaisch"
+    },
+    {
+      "name": "Florianparkplatz P3",
+      "kind": "Parking",
+      "osm": "way/724801945",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2952912,
+        47.0150664
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-18-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2952912,47.0150664&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The marked surface lot is north of the gondola. The rows are visible beside the garage building."
+      },
+      "outline": [
+        [
+          10.2950521,
+          47.0155018
+        ],
+        [
+          10.2951588,
+          47.0155172
+        ],
+        [
+          10.2954543,
+          47.0155455
+        ],
+        [
+          10.2954844,
+          47.0152334
+        ],
+        [
+          10.2954354,
+          47.0152257
+        ],
+        [
+          10.2954637,
+          47.015078
+        ],
+        [
+          10.2954107,
+          47.0145873
+        ],
+        [
+          10.295234,
+          47.0146217
+        ],
+        [
+          10.2951909,
+          47.0147892
+        ],
+        [
+          10.2951093,
+          47.0151084
+        ],
+        [
+          10.295082,
+          47.0152349
+        ],
+        [
+          10.2950521,
+          47.0155018
+        ]
+      ],
+      "sector": "Ischgl · Pardatschgrat"
+    },
+    {
+      "name": "Florian garage entrance",
+      "kind": "Parking",
+      "osm": "node/13127683270",
+      "osmTimestamp": "2026-12-20T21:21:20Z",
+      "point": [
+        10.2949606,
+        47.0150687
+      ],
+      "precision": "point",
+      "sheet": "large-pair-18-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2949606,47.0150687&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped entrance lies between the garage roof and surface spaces. The garage directory marker is near this access."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Ischgl · Pardatschgrat"
+    },
+    {
+      "name": "Kitzloch",
+      "kind": "Dining",
+      "osm": "node/1838724944",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2951439,
+        47.0131423
+      ],
+      "precision": "point",
+      "sheet": "large-pair-18-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2951439,47.0131423&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named restaurant and après-ski bar is opposite the valley terminal."
+      },
+      "sector": "Ischgl · Pardatschgrat"
+    },
+    {
+      "name": "Bründl Sports Pardatschgratbahn",
+      "kind": "Services",
+      "osm": "node/1105445483",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.29452,
+        47.013475
+      ],
+      "precision": "point",
+      "sheet": "large-pair-18-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.29452,47.013475&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The regional shop reference and the roof across the station forecourt agree."
+      },
+      "sector": "Ischgl · Pardatschgrat"
+    },
+    {
+      "name": "Elizabeth Arthotel",
+      "kind": "Lodging",
+      "osm": "node/2234565918",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2937577,
+        47.0131973
+      ],
+      "precision": "point",
+      "sheet": "large-pair-18-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2937577,47.0131973&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named hotel is west of the gondola. The tourism listing places X-Rental at the hotel."
+      },
+      "sector": "Ischgl · Pardatschgrat",
+      "services": [
+        "X-Rental Elizabeth"
+      ],
+      "tenantSheets": {
+        "X-Rental Elizabeth": "large-pair-18-7"
+      }
     }
   ]
 }

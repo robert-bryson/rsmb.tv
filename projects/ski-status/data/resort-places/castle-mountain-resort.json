@@ -21,7 +21,12 @@
         -114.414382,
         49.318567
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.414382,49.318567&level=17"
+      }
     },
     {
       "name": "T-Bar Pub",
@@ -32,7 +37,12 @@
         -114.4143566,
         49.3181802
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4143566,49.3181802&level=17"
+      }
     },
     {
       "name": "Castle Ski Lodge & Hostel",
@@ -43,7 +53,12 @@
         -114.4126729,
         49.318692
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4126729,49.318692&level=17"
+      }
     },
     {
       "name": "Main parking (day lodge side)",
@@ -88,7 +103,12 @@
         -114.4138203,
         49.3189751
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4138203,49.3189751&level=16"
+      }
     },
     {
       "name": "Main parking (pub side)",
@@ -133,7 +153,12 @@
         -114.4130592,
         49.3177391
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.4130592,49.3177391&level=16"
+      }
     }
   ]
 }

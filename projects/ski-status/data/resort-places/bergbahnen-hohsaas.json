@@ -20,7 +20,12 @@
         7.9778782,
         46.1437625
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68440/46554.jpeg"
+      }
     }
   ]
 }

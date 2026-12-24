@@ -6,7 +6,7 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://skihomewood.com/parking/",
-    "lodges1": "https://skihomewood.com/wp-content/uploads/2026/06/HW-Trail-Map-Sign-EDIT-2026.04.16-V1.png"
+    "lodges1": "https://skihomewood.com/wp-content/uploads/2026/12/Homewood-Trail-Map-2026-2027-full.jpg"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
@@ -22,18 +22,40 @@
         -120.160508,
         39.085579
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.163112,39.0835578,-120.157904,39.0876002/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
-      "name": "The South Lodge",
-      "kind": "Lodges",
+      "name": "Quail Village (South Base)",
+      "kind": "Access",
       "osm": "node/2635421032",
       "sheet": "lodges1",
+      "note": "Approximate base area. Confirm current services and access with the resort.",
       "point": [
         -120.1603592,
         39.0791377
       ],
-      "precision": "point"
+      "precision": "site",
+      "aerial": {
+        "result": "site",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12",
+        "observation": "The South Lodge was lost in the 2016 fire. The pin marks Quail Village on the winter map. Madden Village is the main parking area. The Quail staging notice is for summer. Confirm winter access with Homewood.",
+        "support": "https://skihomewood.com/parking/",
+        "checkedOn": "2026-12-19"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "deferred",
+        "note": "The resort directs children’s lessons to the Quail Village Children’s Center at 105 Tahoe Ski Bowl Way. Adult lessons meet at Madden Village. The public walk-in route here is unverified.",
+        "source": "https://skihomewood.com/lessons/childrens-lessons/"
+      }
     }
   ]
 }

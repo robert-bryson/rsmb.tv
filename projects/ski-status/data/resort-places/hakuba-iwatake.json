@@ -22,7 +22,15 @@
         137.8378734,
         36.7214338
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.7214338/137.8378734/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "observation": "Japan’s GSI building outline and two mapped doors agree with this café pin. The resort identifies the terrace at Hitotoki-no-Mori. The photo predates completion.",
+        "support": "https://iwatake-mountain-resort.com/hakuba_hitotoki-no_mori",
+        "method": "footprint"
+      }
     },
     {
       "name": "White Plaza",
@@ -33,7 +41,12 @@
         137.857893,
         36.715876
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.715876/137.857893/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

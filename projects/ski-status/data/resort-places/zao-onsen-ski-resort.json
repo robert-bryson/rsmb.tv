@@ -5,10 +5,66 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "zao-onsen-ski-resort-base5-p1": "https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1"
+    "zao-onsen-ski-resort-base5-p1": "https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1",
+    "large-1": "https://zaomountainresort.com/school/",
+    "large-2": "https://www.zaochuoropeway.co.jp/jp/winter/guide.php",
+    "large-3": "https://zaomountainresort.com/restaurant/",
+    "large-4": "https://zaomountainresort.com/parking/",
+    "large-5": "https://www.zaoropeway.co.jp/winter/guide.php",
+    "large-6": "https://www.jupeer-zao.com/jupeer/access/",
+    "large-7": "https://zaoropeway.co.jp/winter/rest.php",
+    "large-base-31-1": "https://yamagatakanko.com/attractions/detail_7322.html",
+    "large-base-31-2": "https://ekinavi-net.jp/ja/kotsu/zao-onsen/",
+    "large-base-31-3": "https://www.tsuruyahotel.co.jp/access/",
+    "large-base-31-4": "https://www.tsuruyahotel.co.jp/faq/",
+    "large-base-31-5": "https://zao-spa.or.jp/english/foods/",
+    "large-base-31-6": "https://yamagatakanko.com/transport/detail_13116.html",
+    "large-base-32-1": "https://yamagatakanko.com/attractions/detail_12116.html",
+    "large-base-32-2": "https://www.jupeer-zao.com/jupeer/",
+    "large-base-32-3": "https://zaomountainresort.com/school/",
+    "large-base-32-4": "https://ekinavi-net.jp/ja/kotsu/zao-onsen/",
+    "large-base-32-5": "https://www.jupeer-zao.com/jupeer/restaurant/",
+    "large-base-32-6": "https://www.jupeer-zao.com/gourmet/",
+    "large-base-32-7": "https://zaomountainresort.com/author/best/",
+    "large-base-32-8": "https://zaomountainresort.com/author/g_square/",
+    "large-base-32-9": "https://zaomountainresort.com/restaurant/",
+    "large-pair-24-1": "https://zaochuoropeway.co.jp/jp/winter/rest.php",
+    "large-pair-24-2": "https://zaomountainresort.com/author/shibamama/",
+    "large-pair-24-3": "https://www.murasaki.co.jp/news/2038/",
+    "large-pair-24-4": "https://feel-the-zao.jp/stay/stay-675/",
+    "large-pair-24-5": "https://zaochuoropeway.co.jp/jp/summer/access.php",
+    "large-pair-24-6": "https://zaomountainresort.com/parking/"
   },
   "sourceLabels": {
-    "zao-onsen-ski-resort-base5-p1": "2026/27 map · p. 1"
+    "zao-onsen-ski-resort-base5-p1": "2026/27 map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-base-31-1": "Visitor guide",
+    "large-base-31-2": "Visitor guide",
+    "large-base-31-3": "Visitor guide",
+    "large-base-31-4": "Visitor guide",
+    "large-base-31-5": "Visitor guide",
+    "large-base-31-6": "Visitor guide",
+    "large-base-32-1": "Visitor guide",
+    "large-base-32-2": "Visitor guide",
+    "large-base-32-3": "Visitor guide",
+    "large-base-32-4": "Visitor guide",
+    "large-base-32-5": "Visitor guide",
+    "large-base-32-6": "Visitor guide",
+    "large-base-32-7": "Visitor guide",
+    "large-base-32-8": "Visitor guide",
+    "large-base-32-9": "Visitor guide",
+    "large-pair-24-1": "Visitor guide",
+    "large-pair-24-2": "Visitor guide",
+    "large-pair-24-3": "Visitor guide",
+    "large-pair-24-4": "Visitor guide",
+    "large-pair-24-5": "Visitor guide",
+    "large-pair-24-6": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +76,19 @@
         140.395187,
         38.161659
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.161659/140.395187/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "sector": "Yokokura",
+      "services": [
+        "Zao Utopia Ski School"
+      ],
+      "tenantSheets": {
+        "Zao Utopia Ski School": "large-1"
+      }
     },
     {
       "name": "Zao Onsen bus terminal",
@@ -31,7 +99,21 @@
         140.3937007,
         38.1674321
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1674321/140.3937007/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "sector": "Zao Onsen",
+      "services": [
+        "Zao Onsen tourist information desk",
+        "Bus terminal coin lockers"
+      ],
+      "tenantSheets": {
+        "Zao Onsen tourist information desk": "large-base-31-1",
+        "Bus terminal coin lockers": "large-base-31-2"
+      }
     },
     {
       "name": "Zao Chuo Ropeway Onsen Station",
@@ -42,7 +124,533 @@
         140.3956679,
         38.1648822
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1648822/140.3956679/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "sector": "Nakamori",
+      "services": [
+        "Zao Grand Ski School"
+      ],
+      "tenantSheets": {
+        "Zao Grand Ski School": "large-1"
+      }
+    },
+    {
+      "name": "Sky Cable Uwanodai Station",
+      "kind": "Access",
+      "osm": "way/310732759",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3979863,
+        38.1708557
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1708557/140.3979863/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The station building is at the foot of the Sky Cable line."
+      },
+      "sector": "Uwanodai"
+    },
+    {
+      "name": "Restaurant Omori",
+      "kind": "Dining",
+      "osm": "node/11052523463",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3836904,
+        38.15761
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.15761/140.3836904/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant is mapped at the base near the south end of the parking area."
+      },
+      "sector": "Omori"
+    },
+    {
+      "name": "P7 Omori parking east",
+      "kind": "Parking",
+      "osm": "way/1372666371",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3830382,
+        38.1586406
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1586406/140.3830382/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The east section of P7 follows the edge of the forest."
+      },
+      "outline": [
+        [
+          140.3831487,
+          38.1593249
+        ],
+        [
+          140.3827817,
+          38.1590021
+        ],
+        [
+          140.3827726,
+          38.1579563
+        ],
+        [
+          140.3829721,
+          38.1580194
+        ],
+        [
+          140.3831808,
+          38.1580266
+        ],
+        [
+          140.3832886,
+          38.1580735
+        ],
+        [
+          140.3832886,
+          38.1580302
+        ],
+        [
+          140.3833642,
+          38.1580374
+        ],
+        [
+          140.3833757,
+          38.1584503
+        ],
+        [
+          140.3832977,
+          38.1586379
+        ],
+        [
+          140.3833069,
+          38.1588669
+        ],
+        [
+          140.3833482,
+          38.1590725
+        ],
+        [
+          140.3833597,
+          38.1593231
+        ],
+        [
+          140.3831487,
+          38.1593249
+        ]
+      ],
+      "sector": "Omori"
+    },
+    {
+      "name": "P7 Omori parking west",
+      "kind": "Parking",
+      "osm": "way/1372666384",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3824018,
+        38.1583926
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1583926/140.3824018/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "This is the west section of P7 across the central divider."
+      },
+      "outline": [
+        [
+          140.3821345,
+          38.1588714
+        ],
+        [
+          140.3821402,
+          38.1581336
+        ],
+        [
+          140.3823464,
+          38.1579762
+        ],
+        [
+          140.3824455,
+          38.1577632
+        ],
+        [
+          140.38249,
+          38.1577632
+        ],
+        [
+          140.3826456,
+          38.1577219
+        ],
+        [
+          140.382684,
+          38.1590189
+        ],
+        [
+          140.3826193,
+          38.1590634
+        ],
+        [
+          140.3823687,
+          38.1588886
+        ],
+        [
+          140.3821345,
+          38.1588714
+        ]
+      ],
+      "sector": "Omori"
+    },
+    {
+      "name": "Restaurant Yokokura",
+      "kind": "Dining",
+      "osm": "node/11052523533",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3944766,
+        38.1616004
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1616004/140.3944766/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant marker sits by the parking entrance west of the ropeway."
+      },
+      "sector": "Yokokura"
+    },
+    {
+      "name": "Jizo Summit Station",
+      "kind": "Access",
+      "osm": "way/310732770",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.4310869,
+        38.1547218
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1547218/140.4310869/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The station roof is at the upper end of the ropeway."
+      },
+      "sector": "Jizo",
+      "food": [
+        "Restaurant Sancho"
+      ],
+      "tenantSheets": {
+        "Restaurant Sancho": "large-3"
+      }
+    },
+    {
+      "name": "Juhyo Kogen Station",
+      "kind": "Access",
+      "osm": "way/310732767",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.410059,
+        38.1518011
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1518011/140.410059/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The roof marks the transfer between the two ropeway sections."
+      },
+      "sector": "Juhyo Kogen"
+    },
+    {
+      "name": "Torikabuto Station",
+      "kind": "Access",
+      "osm": "way/310732761",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.4152158,
+        38.1657792
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1657792/140.4152158/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The building is at the top of the Chuo Ropeway."
+      },
+      "sector": "Torikabuto"
+    },
+    {
+      "name": "Chuo Kogen Sky Cable Station",
+      "kind": "Access",
+      "osm": "way/488304960",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.4160065,
+        38.1708135
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1708135/140.4160065/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The upper terminal is at the edge of the clearing."
+      },
+      "sector": "Chuo Kogen"
+    },
+    {
+      "name": "Gokan no Yu Tsuruya",
+      "kind": "Lodging",
+      "osm": "way/854848628",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3942625,
+        38.167599
+      ],
+      "precision": "building",
+      "sheet": "large-base-31-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.167599/140.3942625/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel faces the terminal across the road. Use the main hotel as the shared location for bath access."
+      },
+      "sector": "Zao Onsen",
+      "services": [
+        "Tsuruya day-use hot springs"
+      ],
+      "tenantSheets": {
+        "Tsuruya day-use hot springs": "large-base-31-4"
+      }
+    },
+    {
+      "name": "Restaurant Kikuchi",
+      "kind": "Dining",
+      "osm": "way/759535053",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.394639,
+        38.1672569
+      ],
+      "precision": "building",
+      "sheet": "large-base-31-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1672569/140.394639/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The small restaurant roof east of the bus terminal matches the address at Zao Onsen 710."
+      },
+      "sector": "Zao Onsen"
+    },
+    {
+      "name": "Zao Base Center Jupeer",
+      "kind": "Lodges",
+      "osm": "way/310732757",
+      "osmTimestamp": "2026-09-16T13:35:12Z",
+      "point": [
+        140.3979577,
+        38.1702546
+      ],
+      "precision": "building",
+      "sheet": "large-base-32-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1702546/140.3979577/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The long curved roof south of Sky Cable contains the prefecture’s marker. The mapped ski school at number 18 has the same phone number as the school inside Jupeer. The chairlift equipment at the south end is separate."
+      },
+      "sector": "Uwanodai",
+      "services": [
+        "Jupeer ticket counter",
+        "Jupeer information desk",
+        "Pocket ski rental",
+        "Zao Ski School reception",
+        "Jupeer coin lockers"
+      ],
+      "tenantSheets": {
+        "Jupeer ticket counter": "large-base-32-2",
+        "Jupeer information desk": "large-base-32-2",
+        "Pocket ski rental": "large-base-32-2",
+        "Zao Ski School reception": "large-base-32-3",
+        "Jupeer coin lockers": "large-base-32-4",
+        "Restaurant Cheery": "large-base-32-5",
+        "Zao Ken": "large-base-32-6",
+        "Ume-chan Hompo": "large-base-32-6",
+        "Habu Soba": "large-base-32-6"
+      },
+      "food": [
+        "Restaurant Cheery",
+        "Zao Ken",
+        "Ume-chan Hompo",
+        "Habu Soba"
+      ]
+    },
+    {
+      "name": "Best Rental Pro Shop",
+      "kind": "Services",
+      "osm": "node/5461796061",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3975482,
+        38.1706253
+      ],
+      "precision": "point",
+      "sheet": "large-base-32-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1706253/140.3975482/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The shop point sits on the red roof across the access lane from the Sky Cable building."
+      },
+      "sector": "Uwanodai"
+    },
+    {
+      "name": "G-Square",
+      "kind": "Lodging",
+      "osm": "way/484655981",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3977685,
+        38.1713625
+      ],
+      "precision": "building",
+      "sheet": "large-base-32-8",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1713625/140.3977685/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The narrow lodge roof is on the western edge of the piste north of the Sky Cable station."
+      },
+      "sector": "Uwanodai"
+    },
+    {
+      "name": "Rest House 101",
+      "kind": "Dining",
+      "osm": "way/854837180",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3959425,
+        38.1645668
+      ],
+      "precision": "building",
+      "sheet": "large-pair-24-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1645668/140.3959425/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped building is on the slope side of the lower station. The operator describes direct access to the ropeway, slopes and parking."
+      },
+      "sector": "Nakamori"
+    },
+    {
+      "name": "Shiba Mama",
+      "kind": "Dining",
+      "osm": "way/854837183",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3955734,
+        38.1643535
+      ],
+      "precision": "building",
+      "sheet": "large-pair-24-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1643535/140.3955734/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped restaurant roof is along the street south of the station, beside Rest House 101."
+      },
+      "sector": "Nakamori"
+    },
+    {
+      "name": "Murasaki Sports Zao Onsen",
+      "kind": "Services",
+      "osm": "node/13445030510",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3950792,
+        38.1650093
+      ],
+      "precision": "point",
+      "sheet": "large-pair-24-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1650093/140.3950792/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The shop point sits along the west frontage of the street opposite the station. The rental counter shares the shop position."
+      },
+      "sector": "Nakamori",
+      "services": [
+        "Murasaki premium snowboard rental"
+      ],
+      "tenantSheets": {
+        "Murasaki premium snowboard rental": "large-pair-24-3"
+      }
+    },
+    {
+      "name": "Zao Center Plaza",
+      "kind": "Lodging",
+      "osm": "way/854848607",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.3958959,
+        38.1656487
+      ],
+      "precision": "building",
+      "sheet": "large-pair-24-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1656487/140.3958959/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped hotel roof is north of the ropeway. The hot spring, restaurant and shop share this building."
+      },
+      "sector": "Nakamori",
+      "services": [
+        "Zao Center Plaza hot spring",
+        "Zao Center Plaza local products shop"
+      ],
+      "tenantSheets": {
+        "Zao Center Plaza hot spring": "large-pair-24-4",
+        "Zao Center Plaza local products shop": "large-pair-24-4",
+        "Zao Center Plaza restaurant": "large-pair-24-4"
+      },
+      "food": [
+        "Zao Center Plaza restaurant"
+      ]
     }
   ]
 }

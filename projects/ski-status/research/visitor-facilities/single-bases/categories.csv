@@ -1,0 +1,225 @@
+batch,area,sector,category,before,added,after
+1,portes-du-soleil,Morzine · Super Morzine,Access,1,0,1
+1,portes-du-soleil,Morzine · Super Morzine,Parking,0,0,0
+1,portes-du-soleil,Morzine · Super Morzine,Lodges,0,0,0
+1,portes-du-soleil,Morzine · Super Morzine,Services,0,3,3
+1,portes-du-soleil,Morzine · Super Morzine,Dining,0,1,1
+1,portes-du-soleil,Morzine · Super Morzine,Lodging,0,0,0
+1,portes-du-soleil,Morzine · Super Morzine,Shelters,0,0,0
+1,portes-du-soleil,Champéry · Village,Access,1,1,2
+1,portes-du-soleil,Champéry · Village,Parking,0,1,1
+1,portes-du-soleil,Champéry · Village,Lodges,0,0,0
+1,portes-du-soleil,Champéry · Village,Services,0,2,2
+1,portes-du-soleil,Champéry · Village,Dining,0,1,1
+1,portes-du-soleil,Champéry · Village,Lodging,0,1,1
+1,portes-du-soleil,Champéry · Village,Shelters,0,0,0
+1,skiwelt,Hopfgarten,Access,1,0,1
+1,skiwelt,Hopfgarten,Parking,0,0,0
+1,skiwelt,Hopfgarten,Lodges,0,0,0
+1,skiwelt,Hopfgarten,Services,0,5,5
+1,skiwelt,Hopfgarten,Dining,0,1,1
+1,skiwelt,Hopfgarten,Lodging,0,1,1
+1,skiwelt,Hopfgarten,Shelters,0,0,0
+1,skiwelt,Itter,Access,1,0,1
+1,skiwelt,Itter,Parking,0,1,1
+1,skiwelt,Itter,Lodges,0,0,0
+1,skiwelt,Itter,Services,0,2,2
+1,skiwelt,Itter,Dining,0,1,1
+1,skiwelt,Itter,Lodging,0,0,0
+1,skiwelt,Itter,Shelters,0,0,0
+1,grandvalira,Soldeu,Access,1,0,1
+1,grandvalira,Soldeu,Parking,0,0,0
+1,grandvalira,Soldeu,Lodges,0,0,0
+1,grandvalira,Soldeu,Services,0,0,0
+1,grandvalira,Soldeu,Dining,0,3,3
+1,grandvalira,Soldeu,Lodging,0,1,1
+1,grandvalira,Soldeu,Shelters,0,0,0
+1,grandvalira,Pas de la Casa,Access,1,0,1
+1,grandvalira,Pas de la Casa,Parking,0,0,0
+1,grandvalira,Pas de la Casa,Lodges,0,0,0
+1,grandvalira,Pas de la Casa,Services,0,3,3
+1,grandvalira,Pas de la Casa,Dining,0,1,1
+1,grandvalira,Pas de la Casa,Lodging,0,1,1
+1,grandvalira,Pas de la Casa,Shelters,0,0,0
+1,mayrhofen,Hochschwendberg,Access,1,0,1
+1,mayrhofen,Hochschwendberg,Parking,0,0,0
+1,mayrhofen,Hochschwendberg,Lodges,0,0,0
+1,mayrhofen,Hochschwendberg,Services,0,2,2
+1,mayrhofen,Hochschwendberg,Dining,0,1,1
+1,mayrhofen,Hochschwendberg,Lodging,0,1,1
+1,mayrhofen,Hochschwendberg,Shelters,0,0,0
+1,alta-badia,Corvara · Col Alto,Access,1,0,1
+1,alta-badia,Corvara · Col Alto,Parking,0,0,0
+1,alta-badia,Corvara · Col Alto,Lodges,0,0,0
+1,alta-badia,Corvara · Col Alto,Services,0,2,2
+1,alta-badia,Corvara · Col Alto,Dining,0,2,2
+1,alta-badia,Corvara · Col Alto,Lodging,0,1,1
+1,alta-badia,Corvara · Col Alto,Shelters,0,0,0
+1,alta-badia,Colfosco,Access,1,0,1
+1,alta-badia,Colfosco,Parking,0,1,1
+1,alta-badia,Colfosco,Lodges,0,0,0
+1,alta-badia,Colfosco,Services,0,2,2
+1,alta-badia,Colfosco,Dining,0,1,1
+1,alta-badia,Colfosco,Lodging,0,0,0
+1,alta-badia,Colfosco,Shelters,0,0,0
+2,val-di-fassa-carezza,Pozza di Fassa,Access,1,0,1
+2,val-di-fassa-carezza,Pozza di Fassa,Parking,0,1,1
+2,val-di-fassa-carezza,Pozza di Fassa,Lodges,0,0,0
+2,val-di-fassa-carezza,Pozza di Fassa,Services,0,1,1
+2,val-di-fassa-carezza,Pozza di Fassa,Dining,0,1,1
+2,val-di-fassa-carezza,Pozza di Fassa,Lodging,0,1,1
+2,val-di-fassa-carezza,Pozza di Fassa,Shelters,0,0,0
+2,val-di-fassa-carezza,Nova Levante,Access,1,0,1
+2,val-di-fassa-carezza,Nova Levante,Parking,0,0,0
+2,val-di-fassa-carezza,Nova Levante,Lodges,0,0,0
+2,val-di-fassa-carezza,Nova Levante,Services,0,2,2
+2,val-di-fassa-carezza,Nova Levante,Dining,0,0,0
+2,val-di-fassa-carezza,Nova Levante,Lodging,0,0,0
+2,val-di-fassa-carezza,Nova Levante,Shelters,0,0,0
+2,val-di-fassa-carezza,Passo Pordoi,Access,1,0,1
+2,val-di-fassa-carezza,Passo Pordoi,Parking,0,0,0
+2,val-di-fassa-carezza,Passo Pordoi,Lodges,0,0,0
+2,val-di-fassa-carezza,Passo Pordoi,Services,0,0,0
+2,val-di-fassa-carezza,Passo Pordoi,Dining,0,2,2
+2,val-di-fassa-carezza,Passo Pordoi,Lodging,0,2,2
+2,val-di-fassa-carezza,Passo Pordoi,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Access,1,0,1
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Parking,0,0,0
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Services,0,2,2
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Dining,0,1,1
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Lodging,0,1,1
+2,shiga-kogen-mountain-resort,Hoppo Onsen,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Takamagahara,Access,0,2,2
+2,shiga-kogen-mountain-resort,Takamagahara,Parking,0,0,0
+2,shiga-kogen-mountain-resort,Takamagahara,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Takamagahara,Services,0,3,3
+2,shiga-kogen-mountain-resort,Takamagahara,Dining,1,0,1
+2,shiga-kogen-mountain-resort,Takamagahara,Lodging,0,1,1
+2,shiga-kogen-mountain-resort,Takamagahara,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Ichinose,Access,0,2,2
+2,shiga-kogen-mountain-resort,Ichinose,Parking,0,0,0
+2,shiga-kogen-mountain-resort,Ichinose,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Ichinose,Services,0,5,5
+2,shiga-kogen-mountain-resort,Ichinose,Dining,1,1,2
+2,shiga-kogen-mountain-resort,Ichinose,Lodging,0,2,2
+2,shiga-kogen-mountain-resort,Ichinose,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Access,0,1,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Parking,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Services,0,1,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Dining,0,2,2
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Lodging,1,0,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Access,0,1,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Parking,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Services,0,1,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Dining,0,2,2
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Lodging,1,0,1
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,Shelters,0,0,0
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Access,1,0,1
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Parking,0,1,1
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Lodges,0,0,0
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Services,0,5,5
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Dining,0,0,0
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Lodging,0,0,0
+2,shiga-kogen-mountain-resort,Okushiga Kogen,Shelters,0,0,0
+3,ischgl-samnaun,Ischgl · Fimba,Access,1,0,1
+3,ischgl-samnaun,Ischgl · Fimba,Parking,0,0,0
+3,ischgl-samnaun,Ischgl · Fimba,Lodges,0,0,0
+3,ischgl-samnaun,Ischgl · Fimba,Services,0,3,3
+3,ischgl-samnaun,Ischgl · Fimba,Dining,0,1,1
+3,ischgl-samnaun,Ischgl · Fimba,Lodging,0,1,1
+3,ischgl-samnaun,Ischgl · Fimba,Shelters,0,0,0
+3,ischgl-samnaun,Samnaun · Ravaisch,Access,1,1,2
+3,ischgl-samnaun,Samnaun · Ravaisch,Parking,0,0,0
+3,ischgl-samnaun,Samnaun · Ravaisch,Lodges,0,0,0
+3,ischgl-samnaun,Samnaun · Ravaisch,Services,0,2,2
+3,ischgl-samnaun,Samnaun · Ravaisch,Dining,0,1,1
+3,ischgl-samnaun,Samnaun · Ravaisch,Lodging,0,0,0
+3,ischgl-samnaun,Samnaun · Ravaisch,Shelters,0,0,0
+3,alpe-cimbra,Fondo Piccolo,Access,1,1,2
+3,alpe-cimbra,Fondo Piccolo,Parking,0,0,0
+3,alpe-cimbra,Fondo Piccolo,Lodges,0,0,0
+3,alpe-cimbra,Fondo Piccolo,Services,0,3,3
+3,alpe-cimbra,Fondo Piccolo,Dining,0,1,1
+3,alpe-cimbra,Fondo Piccolo,Lodging,0,2,2
+3,alpe-cimbra,Fondo Piccolo,Shelters,0,0,0
+3,alpe-cimbra,Serrada,Access,1,0,1
+3,alpe-cimbra,Serrada,Parking,0,0,0
+3,alpe-cimbra,Serrada,Lodges,0,0,0
+3,alpe-cimbra,Serrada,Services,0,2,2
+3,alpe-cimbra,Serrada,Dining,0,2,2
+3,alpe-cimbra,Serrada,Lodging,0,1,1
+3,alpe-cimbra,Serrada,Shelters,0,0,0
+3,alpe-cimbra,Costa,Access,0,2,2
+3,alpe-cimbra,Costa,Parking,0,1,1
+3,alpe-cimbra,Costa,Lodges,0,0,0
+3,alpe-cimbra,Costa,Services,1,2,3
+3,alpe-cimbra,Costa,Dining,0,0,0
+3,alpe-cimbra,Costa,Lodging,0,1,1
+3,alpe-cimbra,Costa,Shelters,0,0,0
+3,alpe-cimbra,Fiorentini,Access,0,0,0
+3,alpe-cimbra,Fiorentini,Parking,0,0,0
+3,alpe-cimbra,Fiorentini,Lodges,0,0,0
+3,alpe-cimbra,Fiorentini,Services,1,1,2
+3,alpe-cimbra,Fiorentini,Dining,0,2,2
+3,alpe-cimbra,Fiorentini,Lodging,0,1,1
+3,alpe-cimbra,Fiorentini,Shelters,0,0,0
+3,big-sky-resort,Moonlight,Access,0,0,0
+3,big-sky-resort,Moonlight,Parking,0,0,0
+3,big-sky-resort,Moonlight,Lodges,1,0,1
+3,big-sky-resort,Moonlight,Services,0,4,4
+3,big-sky-resort,Moonlight,Dining,0,1,1
+3,big-sky-resort,Moonlight,Lodging,0,0,0
+3,big-sky-resort,Moonlight,Shelters,0,0,0
+3,big-sky-resort,Montage,Access,0,0,0
+3,big-sky-resort,Montage,Parking,0,0,0
+3,big-sky-resort,Montage,Lodges,0,0,0
+3,big-sky-resort,Montage,Services,0,1,1
+3,big-sky-resort,Montage,Dining,0,6,6
+3,big-sky-resort,Montage,Lodging,1,0,1
+3,big-sky-resort,Montage,Shelters,0,0,0
+3,deer-valley-resort,Jordanelle,Access,1,0,1
+3,deer-valley-resort,Jordanelle,Parking,0,0,0
+3,deer-valley-resort,Jordanelle,Lodges,0,0,0
+3,deer-valley-resort,Jordanelle,Services,0,2,2
+3,deer-valley-resort,Jordanelle,Dining,0,0,0
+3,deer-valley-resort,Jordanelle,Lodging,0,0,0
+3,deer-valley-resort,Jordanelle,Shelters,0,0,0
+4,kronplatz,Perca,Access,1,1,2
+4,kronplatz,Perca,Parking,0,0,0
+4,kronplatz,Perca,Lodges,0,0,0
+4,kronplatz,Perca,Services,0,3,3
+4,kronplatz,Perca,Dining,0,1,1
+4,kronplatz,Perca,Lodging,0,0,0
+4,kronplatz,Perca,Shelters,0,0,0
+4,kronplatz,Piculin,Access,1,1,2
+4,kronplatz,Piculin,Parking,0,0,0
+4,kronplatz,Piculin,Lodges,0,0,0
+4,kronplatz,Piculin,Services,0,4,4
+4,kronplatz,Piculin,Dining,0,0,0
+4,kronplatz,Piculin,Lodging,0,0,0
+4,kronplatz,Piculin,Shelters,0,0,0
+4,kronplatz,Passo Furcia,Access,1,2,3
+4,kronplatz,Passo Furcia,Parking,0,0,0
+4,kronplatz,Passo Furcia,Lodges,0,0,0
+4,kronplatz,Passo Furcia,Services,0,0,0
+4,kronplatz,Passo Furcia,Dining,0,0,0
+4,kronplatz,Passo Furcia,Lodging,0,2,2
+4,kronplatz,Passo Furcia,Shelters,0,0,0
+4,zao-onsen-ski-resort,Zao Onsen,Access,1,0,1
+4,zao-onsen-ski-resort,Zao Onsen,Parking,0,0,0
+4,zao-onsen-ski-resort,Zao Onsen,Lodges,0,0,0
+4,zao-onsen-ski-resort,Zao Onsen,Services,0,3,3
+4,zao-onsen-ski-resort,Zao Onsen,Dining,0,1,1
+4,zao-onsen-ski-resort,Zao Onsen,Lodging,0,1,1
+4,zao-onsen-ski-resort,Zao Onsen,Shelters,0,0,0
+4,zao-onsen-ski-resort,Uwanodai,Access,1,0,1
+4,zao-onsen-ski-resort,Uwanodai,Parking,0,0,0
+4,zao-onsen-ski-resort,Uwanodai,Lodges,0,1,1
+4,zao-onsen-ski-resort,Uwanodai,Services,0,6,6
+4,zao-onsen-ski-resort,Uwanodai,Dining,0,4,4
+4,zao-onsen-ski-resort,Uwanodai,Lodging,0,1,1
+4,zao-onsen-ski-resort,Uwanodai,Shelters,0,0,0

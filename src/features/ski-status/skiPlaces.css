@@ -53,5 +53,20 @@
 .ski-place-card :is(p, small) { color: var(--ski-muted); }
 .ski-place-card small { font-size: 0.75rem; }
 .ski-place-card button { float: right; margin: -0.25rem -0.5rem 0 0; }
+.ski-lodging-buildings { margin-block: 0.375rem; border: 0; padding: 0; }
+.ski-lodging-buildings legend { color: var(--ski-muted); }
+.ski-lodging-buildings button,
+.ski-place-card .ski-show-check-in {
+    float: none;
+    width: 44px;
+    height: 44px;
+    margin: 0.125rem 0.25rem 0 0;
+    border: 1px solid var(--ski-line);
+    border-radius: var(--ski-radius);
+    color: var(--ski-link);
+    cursor: pointer;
+}
+.ski-lodging-buildings button[aria-pressed="true"] { background: #93d9ff; color: #073251; }
+.ski-place-card .ski-show-check-in { width: auto; padding: 0 0.75rem; }
 .ski-place-card div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .ski-place-card a { color: var(--ski-link); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

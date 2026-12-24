@@ -21,11 +21,11 @@ describe('public page discovery', () => {
         const publicPaths = routes.filter(route => !route.includes(':') && route !== '*' && !Object.hasOwn(siteAliases, route));
         expect([...STATIC_PAGE_PATHS].sort()).toEqual(publicPaths.sort());
         expect(STATIC_ROUTES.map(route => route.path).sort()).toEqual([...STATIC_PAGE_PATHS].sort());
-        const cards = new Set(DEFAULT_PAGES.map(page => `https://rsmb.tv/og/${page.slug}.png`));
+        const cards = new Set(DEFAULT_PAGES.map(page => `https://www.rsmb.tv/og/${page.slug}.png`));
         for (const pathname of STATIC_PAGE_PATHS) {
             const project = projects.find(project => project.slug === pathname.split('/')[2]);
             const image = staticPageMetadata(pathname).ogImage;
-            if (project?.previewImage) expect(image).toBe(`https://rsmb.tv${project.previewImage}`);
+            if (project?.previewImage) expect(image).toBe(`https://www.rsmb.tv${project.previewImage}`);
             else expect(cards.has(image)).toBe(true);
         }
     });
@@ -36,11 +36,11 @@ describe('public page discovery', () => {
             subjectOf: { codeRepository: 'https://github.com/robert-bryson/parc' },
         });
         const map = staticPageMetadata('/projects/flights/map');
-        expect(map.jsonLd).toMatchObject({ '@type': 'WebPage', mainEntity: { '@id': 'https://rsmb.tv/projects/flights#application' } });
+        expect(map.jsonLd).toMatchObject({ '@type': 'WebPage', mainEntity: { '@id': 'https://www.rsmb.tv/projects/flights#application' } });
         expect(map.breadcrumb).toMatchObject({ itemListElement: [
             { position: 1, name: 'Home' }, { position: 2, name: 'Projects' },
-            { position: 3, name: 'Flights', item: 'https://rsmb.tv/projects/flights' },
-            { position: 4, item: 'https://rsmb.tv/projects/flights/map' },
+            { position: 3, name: 'Flights', item: 'https://www.rsmb.tv/projects/flights' },
+            { position: 4, item: 'https://www.rsmb.tv/projects/flights/map' },
         ] });
     });
 
@@ -52,7 +52,7 @@ describe('public page discovery', () => {
     });
 
     it.each(['/about', '/about/', '/about.html', '/about.html/?source=share#heading'])('uses the same canonical URL for %s', pathname => {
-        expect(canonicalUrl(pathname)).toBe('https://rsmb.tv/about');
+        expect(canonicalUrl(pathname)).toBe('https://www.rsmb.tv/about');
     });
 });
 
@@ -110,7 +110,7 @@ describe('crawler HTML', () => {
         const template = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
         const metadata = staticPageMetadata(pathname);
         const page = new JSDOM(pageMetadataHtml(template, metadata)).window.document;
-        const image = 'https://rsmb.tv/images/flights/flight-globe.webp';
+        const image = 'https://www.rsmb.tv/images/flights/flight-globe.webp';
         expect(page.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe('Flights — rsmb');
         expect(page.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(image);
         expect(page.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(image);
@@ -124,31 +124,31 @@ describe('crawler HTML', () => {
         const article = pageMetadataHtml(template, post);
         const page = new JSDOM(pageMetadataHtml(article, staticPageMetadata('/projects/parc'))).window.document;
         expect(page.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
-        expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://rsmb.tv/projects/parc');
+        expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://www.rsmb.tv/projects/parc');
         expect(page.querySelector('meta[property="article:published_time"]')).toBeNull();
-        expect(page.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe('https://rsmb.tv/images/parc/update-live-progress.webp');
+        expect(page.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe('https://www.rsmb.tv/images/parc/update-live-progress.webp');
         expect(page.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(1);
         expect(page.documentElement.innerHTML).not.toContain('BlogPosting');
     });
 
     it('uses the same absolute hero URL and accessible description in social and article metadata', () => {
         const page = articleMetadata({ slug: 'coast', title: 'Coast', description: 'A ride', date: '2026-01-01', tags: [], format: 'trip' }, { src: '/coast.webp', alt: 'Coast from above', width: 1600, height: 1000 });
-        expect(page).toMatchObject({ ogImage: 'https://rsmb.tv/coast.webp', ogUrl: 'https://rsmb.tv/trips/coast', imageAlt: 'Coast from above', imageWidth: 1600, imageHeight: 1000 });
-        expect(page.jsonLd).toMatchObject({ image: page.ogImage, mainEntityOfPage: { '@id': page.ogUrl }, author: { '@id': 'https://rsmb.tv/#person' } });
+        expect(page).toMatchObject({ ogImage: 'https://www.rsmb.tv/coast.webp', ogUrl: 'https://www.rsmb.tv/trips/coast', imageAlt: 'Coast from above', imageWidth: 1600, imageHeight: 1000 });
+        expect(page.jsonLd).toMatchObject({ image: page.ogImage, mainEntityOfPage: { '@id': page.ogUrl }, author: { '@id': 'https://www.rsmb.tv/#person' } });
     });
 
     it('uses a regular post image in social tags and JSON-LD', () => {
         const post = { slug: 'illustrated', title: 'Illustrated', description: 'A post', date: '2026-01-01', tags: [], image: { src: '/photos/coast.jpg', alt: 'Coast', width: 1600, height: 900 } };
         const metadata = articleMetadata(post);
-        expect(metadata).toMatchObject({ ogImage: 'https://rsmb.tv/photos/coast.jpg', imageAlt: 'Coast', imageWidth: 1600, imageHeight: 900 });
+        expect(metadata).toMatchObject({ ogImage: 'https://www.rsmb.tv/photos/coast.jpg', imageAlt: 'Coast', imageWidth: 1600, imageHeight: 900 });
         expect(metadata.jsonLd.image).toBe(metadata.ogImage);
-        expect(articleMetadata(post, { src: '/hero.webp' }).ogImage).toBe('https://rsmb.tv/hero.webp');
+        expect(articleMetadata(post, { src: '/hero.webp' }).ogImage).toBe('https://www.rsmb.tv/hero.webp');
     });
 
     it.each([
-        ['./coast.jpg', 'https://rsmb.tv/blog/coast.jpg'],
-        ['../photos/coast.jpg', 'https://rsmb.tv/photos/coast.jpg'],
-        ['/photos/coast.jpg', 'https://rsmb.tv/photos/coast.jpg'],
+        ['./coast.jpg', 'https://www.rsmb.tv/blog/coast.jpg'],
+        ['../photos/coast.jpg', 'https://www.rsmb.tv/photos/coast.jpg'],
+        ['/photos/coast.jpg', 'https://www.rsmb.tv/photos/coast.jpg'],
         ['https://example.com/coast.jpg?size=large&v=2', 'https://example.com/coast.jpg?size=large&v=2'],
     ])('resolves article image %s as the browser does', (src, expected) => {
         const metadata = articleMetadata({ slug: 'illustrated', title: 'Illustrated', description: 'A post', date: '2026-01-01', tags: [], image: { src } });
@@ -158,17 +158,17 @@ describe('crawler HTML', () => {
 
     it.each(['', '  ', '#heading', 'javascript:alert(1)', 'data:image/png;base64,AAAA', 'https://[invalid'])('uses a fallback card for unusable image %s', src => {
         const metadata = articleMetadata({ slug: 'plain', title: 'Plain', description: 'Text only', date: '2026-01-01', tags: [], image: { src, width: 1, height: 1 } });
-        expect(metadata).toMatchObject({ ogImage: 'https://rsmb.tv/og/blog/plain.png', imageWidth: 1200, imageHeight: 630, imageAlt: 'Plain' });
+        expect(metadata).toMatchObject({ ogImage: 'https://www.rsmb.tv/og/blog/plain.png', imageWidth: 1200, imageHeight: 630, imageAlt: 'Plain' });
     });
 
     it('uses the post image when an optional hero URL is unusable', () => {
         const metadata = articleMetadata({ slug: 'illustrated', title: 'Illustrated', description: 'A post', date: '2026-01-01', tags: [], image: { src: '/photo.jpg' } }, { src: '' });
-        expect(metadata.ogImage).toBe('https://rsmb.tv/photo.jpg');
+        expect(metadata.ogImage).toBe('https://www.rsmb.tv/photo.jpg');
     });
 
     it('retains generated cards for pages and posts without images', () => {
-        expect(staticPageMetadata('/projects/aborg')).toMatchObject({ ogImage: 'https://rsmb.tv/og/aborg.png', imageWidth: 1200, imageHeight: 630 });
+        expect(staticPageMetadata('/projects/aborg')).toMatchObject({ ogImage: 'https://www.rsmb.tv/og/aborg.png', imageWidth: 1200, imageHeight: 630 });
         expect(articleMetadata({ slug: 'plain', title: 'Plain', description: 'Text only', date: '2026-01-01', tags: [] }))
-            .toMatchObject({ ogImage: 'https://rsmb.tv/og/blog/plain.png', imageWidth: 1200, imageHeight: 630 });
+            .toMatchObject({ ogImage: 'https://www.rsmb.tv/og/blog/plain.png', imageWidth: 1200, imageHeight: 630 });
     });
 });

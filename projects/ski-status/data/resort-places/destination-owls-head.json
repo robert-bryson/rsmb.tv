@@ -21,7 +21,12 @@
         -72.298025,
         45.074109
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.298025,45.074109&level=17"
+      }
     }
   ]
 }

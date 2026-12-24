@@ -18,7 +18,7 @@
 .ski-preview:empty { display: none; }
 .ski-preview:is([data-type="road"], [data-type="camera"]):not([data-compact]) { width: min(19rem, calc(100% - 1.25rem)); }
 .ski-preview[data-compact] { width: min(12.5rem, calc(100% - 1rem)); padding: 0.5rem 0.625rem; }
-.ski-preview[data-compact] :is(.ski-camera-snapshot, .ski-driving-snapshot) { display: none; }
+.ski-preview[data-text-only] :is(.ski-camera-snapshot, .ski-driving-snapshot) { display: none; }
 .ski-preview-metric { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.375rem; }
 .ski-preview-metric strong { font-size: 1.125rem; font-weight: 650; color: var(--ski-highlight); }
 .ski-preview .ski-area-popup-hover .maplibregl-popup-content {

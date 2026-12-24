@@ -20,7 +20,13 @@
         -70.613395,
         44.577052
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.6162326,44.5750308,-70.6105574,44.5790732/900x900.jpg?collection=naip&item=me_m_4407028_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-27"
+      }
     }
   ]
 }

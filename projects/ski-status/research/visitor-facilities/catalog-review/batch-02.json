@@ -1,0 +1,1025 @@
+[
+  {
+    "area": "whitewater-mountain-resort",
+    "feature": "way/426438712",
+    "name": "Whitewater main day lodge",
+    "origin": [
+      -117.145426,
+      49.442941
+    ],
+    "point": [
+      -117.145426,
+      49.442941
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines enclose the main day lodge roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 4.4,
+        "afterM": 4.4
+      },
+      {
+        "source": "buildings",
+        "feature": "121a585b-5cf8-4fc4-b7a2-7e4a9e65b272",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.9,
+        "afterM": 11.9
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13040822.937,6350102.398,-13040315.405,6350609.931&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213221/part-00196-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "northstar-california-resort",
+    "feature": "node/12549329697",
+    "name": "Coffeebar",
+    "origin": [
+      -120.1217302,
+      39.2756926
+    ],
+    "point": [
+      -120.1217302,
+      39.2756926
+    ],
+    "outcome": "confirmed",
+    "note": "The café pin sits on the corner of the north village block.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 1.5,
+        "afterM": 1.5
+      },
+      {
+        "source": "buildings",
+        "feature": "5e293ce2-bc03-42fd-9a79-f1c855fe2fdc",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.3,
+        "afterM": 2.3
+      }
+    ],
+    "lidar": {
+      "survey": "CA_SierraNevada_6_2022",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_6_2022/ept.json",
+      "before": [
+        353,
+        150,
+        0
+      ],
+      "after": [
+        353,
+        150,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1226005,39.2750189,-120.1208599,39.2763663/512x512.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "northstar-california-resort",
+    "feature": "node/8264920183",
+    "name": "Euro Snack",
+    "origin": [
+      -120.1206688,
+      39.2747103
+    ],
+    "point": [
+      -120.1206688,
+      39.2747103
+    ],
+    "outcome": "confirmed",
+    "note": "The snack counter is on the southwest side of the mapped building.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "12",
+        "geometry": "ms",
+        "beforeM": 4.2,
+        "afterM": 4.2
+      },
+      {
+        "source": "buildings",
+        "feature": "5f3e1678-ff43-4828-ba0e-8ee74574b2bd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.5,
+        "afterM": 2.5,
+        "name": "Great Bear Lodge"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1215391,39.2740366,-120.1197985,39.275384/512x512.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "northstar-california-resort",
+    "feature": "node/8276598437",
+    "name": "Frites",
+    "origin": [
+      -120.1212677,
+      39.2749472
+    ],
+    "point": [
+      -120.1212677,
+      39.2749472
+    ],
+    "outcome": "deferred",
+    "note": "A small kiosk outline lies beside the large roof. The aerial does not isolate it.",
+    "nextCheck": "Check a winter kiosk photo at the skating rink.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "12",
+        "geometry": "ms",
+        "beforeM": -4.2,
+        "afterM": -4.2
+      },
+      {
+        "source": "buildings",
+        "feature": "e4408156-3368-44ca-a314-ee1e1bfb3000",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.9,
+        "afterM": 1.9
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.122138,39.2742735,-120.1203974,39.2756209/512x512.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "northstar-california-resort",
+    "feature": "node/8276588221",
+    "name": "Day Lockers",
+    "origin": [
+      -120.121339,
+      39.2747838
+    ],
+    "point": [
+      -120.121339,
+      39.2747838
+    ],
+    "outcome": "deferred",
+    "note": "The plaza outline includes open space and several locker locations are possible.",
+    "nextCheck": "Locate the locker bank on the current village directory.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "9",
+        "geometry": "ms",
+        "beforeM": -13.4,
+        "afterM": -13.4
+      },
+      {
+        "source": "buildings",
+        "feature": "06be3667-1334-4ebb-bdbd-8ef1d84a23e8",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.2,
+        "afterM": 5.2,
+        "name": "Village Overlook"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1222093,39.2741101,-120.1204687,39.2754575/512x512.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "northstar-california-resort",
+    "feature": "node/8280054939",
+    "name": "Surefoot",
+    "origin": [
+      -120.1213553,
+      39.2756994
+    ],
+    "point": [
+      -120.1213553,
+      39.2756994
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines meet along the shop frontage.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 0.7,
+        "afterM": 0.7
+      },
+      {
+        "source": "buildings",
+        "feature": "182c3bb8-1803-450a-bb59-a1496f310868",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.0,
+        "afterM": 2.0,
+        "name": "Iron Horse North"
+      }
+    ],
+    "listing": {
+      "name": "Surefoot",
+      "point": [
+        -120.121057,
+        39.2755413
+      ],
+      "id": "6a13a524-d1a6-4ad3-8ade-0a2ddc1418c9",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1222256,39.2750257,-120.120485,39.2763731/512x512.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20220721&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023010123/part-00075-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "revelstoke",
+    "feature": "way/172816196",
+    "name": "Mackenzie Outpost",
+    "origin": [
+      -118.1269826,
+      50.969134
+    ],
+    "point": [
+      -118.1269826,
+      50.969134
+    ],
+    "outcome": "confirmed",
+    "note": "The isolated summit roof and Outpost listing agree.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "6fab6c92-6b4f-4361-90c2-dcfdc395c59d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.0,
+        "afterM": 5.0,
+        "name": "Mackenzie Outpost"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13149954.649,6615716.603,-13149716.455,6615954.797&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021212133/part-00142-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "winter-park-resort",
+    "feature": "way/785666504",
+    "name": "Lunch Rock",
+    "origin": [
+      -105.7732476,
+      39.8579704
+    ],
+    "point": [
+      -105.7732476,
+      39.8579704
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the aerials show the same cross-shaped lodge.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 7.7,
+        "afterM": 7.7
+      },
+      {
+        "source": "buildings",
+        "feature": "0b3c350d-1f07-40ec-84b0-72beded77275",
+        "geometry": "OpenStreetMap",
+        "beforeM": 8.5,
+        "afterM": 8.5,
+        "name": "Lunch Rock"
+      }
+    ],
+    "listing": {
+      "name": "Lunch Rock",
+      "point": [
+        -105.7732558,
+        39.8578906
+      ],
+      "id": "aa26850f-8837-43e7-a064-73444cae2cfb",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "CO_DRCOG_3_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_3_2020/ept.json",
+      "before": [
+        243,
+        0,
+        0
+      ],
+      "after": [
+        243,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7758806,39.8559492,-105.7706146,39.8599916/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7741253,39.8572967,-105.7723699,39.8586441/512x512.jpg?collection=naip&item=co_m_3910510_ne_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101021/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "winter-park-resort",
+    "feature": "way/207435264",
+    "name": "Balcony House",
+    "origin": [
+      -105.762912,
+      39.88653
+    ],
+    "point": [
+      -105.762912,
+      39.88653
+    ],
+    "outcome": "confirmed",
+    "note": "The pin lies on the inside wing of Balcony House in both outlines.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 6.3,
+        "afterM": 6.3
+      },
+      {
+        "source": "buildings",
+        "feature": "0f4cfee2-8411-4597-a5fb-0114a27270db",
+        "geometry": "OpenStreetMap",
+        "beforeM": 8.2,
+        "afterM": 8.2,
+        "name": "Balcony House"
+      }
+    ],
+    "listing": {
+      "name": "Balcony House",
+      "point": [
+        -105.7624948,
+        39.8867923
+      ],
+      "id": "0639f328-c0fc-4f7b-8d04-4635591961d4",
+      "provider": "foursquare"
+    },
+    "lidar": {
+      "survey": "CO_DRCOG_3_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_3_2020/ept.json",
+      "before": [
+        350,
+        0,
+        0
+      ],
+      "after": [
+        350,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7653865,39.8833079,-105.7601184,39.8873504/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.76379,39.8858563,-105.762034,39.8872037/512x512.jpg?collection=naip&item=co_m_3910502_se_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101021/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "panorama-mountain-resort",
+    "feature": "way/475367166",
+    "name": "Ski Tip Lodge",
+    "origin": [
+      -116.237629,
+      50.457003
+    ],
+    "point": [
+      -116.237629,
+      50.457003
+    ],
+    "outcome": "confirmed",
+    "note": "The main roof and both shapes line up across the lodge.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": 9.9,
+        "afterM": 9.9
+      },
+      {
+        "source": "buildings",
+        "feature": "105893a8-53b2-478a-8901-b75f6211e2d0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.0,
+        "afterM": 12.0,
+        "name": "Ski Tip Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Ski Tip Lodge",
+      "point": [
+        -116.2378514,
+        50.4572103
+      ],
+      "id": "48a0ceba-df88-4b23-a6c9-26aebbf724c8",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12939772.837,6525540.957,-12939254.505,6526059.289&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213210/part-00018-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "breckenridge-ski-resort",
+    "feature": "way/225853062",
+    "name": "Crystal Peak Lodge",
+    "origin": [
+      -106.0672934,
+      39.4850753
+    ],
+    "point": [
+      -106.0672934,
+      39.4850753
+    ],
+    "outcome": "confirmed",
+    "note": "The lodge wing contains the pin in both outlines.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 13.5,
+        "afterM": 13.5
+      },
+      {
+        "source": "buildings",
+        "feature": "10e4883a-d096-451c-9003-65160dd6941f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.7,
+        "afterM": 9.7,
+        "name": "Crystal Peak Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Crystal Peak Lodge",
+      "point": [
+        -106.0670435,
+        39.4852012
+      ],
+      "id": "e9b253d4-c673-43ae-bb08-07737edda9e2",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0702364,39.4837248,-106.0649987,39.4877672/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0681664,39.4844016,-106.0664204,39.485749/512x512.jpg?collection=naip&item=co_m_3910640_nw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101021/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "breckenridge-ski-resort",
+    "feature": "way/225852975",
+    "name": "Grand Lodge on Peak 7",
+    "origin": [
+      -106.0679417,
+      39.4864167
+    ],
+    "point": [
+      -106.0679417,
+      39.4864167
+    ],
+    "outcome": "confirmed",
+    "note": "The two outlines support the west wing beside the courtyard.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 2.7,
+        "afterM": 2.7
+      },
+      {
+        "source": "buildings",
+        "feature": "ea67033d-24fe-4b2a-b861-b0d50ab3000b",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.9,
+        "afterM": 2.9,
+        "name": "Grand Lodge on Peak 7"
+      }
+    ],
+    "listing": {
+      "name": "Grand Lodge on Peak 7",
+      "point": [
+        -106.067065,
+        39.4861203
+      ],
+      "id": "10ea957d-7ce1-453c-b839-9488416f2814",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0702364,39.4837248,-106.0649987,39.4877672/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0688147,39.485743,-106.0670687,39.4870904/512x512.jpg?collection=naip&item=co_m_3910640_nw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101021/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "breckenridge-ski-resort",
+    "feature": "way/174394365",
+    "name": "One Ski Hill Place",
+    "origin": [
+      -106.066517,
+      39.480345
+    ],
+    "point": [
+      -106.066517,
+      39.480345
+    ],
+    "outcome": "confirmed",
+    "note": "The orthophoto supports this roof at the junction of the two wings.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 2.7,
+        "afterM": 2.7
+      },
+      {
+        "source": "buildings",
+        "feature": "24263806-ec08-4637-84d3-25bee17b3ff7",
+        "geometry": "OpenStreetMap",
+        "beforeM": 0.4,
+        "afterM": 0.4,
+        "name": "One Ski Hill Place"
+      }
+    ],
+    "listing": {
+      "name": "One Ski Hill Place Bowling Alley",
+      "point": [
+        -106.0666734,
+        39.4803736
+      ],
+      "id": "76ee4234-0bd9-42ea-ad26-f96a9493f4db",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CO_Central_Western_2016_LAS_2018/ept.json",
+      "before": [
+        255,
+        1,
+        0
+      ],
+      "after": [
+        255,
+        1,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0691357,39.4783238,-106.0638983,39.4823662/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0673899,39.4796713,-106.0656441,39.4810187/512x512.jpg?collection=naip&item=co_m_3910640_nw_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101021/part-00020-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "alta",
+    "feature": "way/232711109",
+    "name": "Peruvian Lodge",
+    "origin": [
+      -111.6424312,
+      40.5884348
+    ],
+    "point": [
+      -111.6424312,
+      40.5884348
+    ],
+    "outcome": "confirmed",
+    "note": "The lodge and street address agree on the long poolside building.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "14",
+        "geometry": "ms",
+        "beforeM": 2.9,
+        "afterM": 2.9
+      },
+      {
+        "source": "buildings",
+        "feature": "334e4ee4-365b-4154-b2b8-3eef98891da8",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.6,
+        "afterM": 6.6,
+        "name": "Peruvian Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Alta Peruvian Lodge",
+      "point": [
+        -111.6424763,
+        40.5885819
+      ],
+      "id": "5959c133-9197-400f-bf18-94275f8eb244",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "10000 E LITTLE COTTONWOOD CYN",
+      "point": [
+        -111.6424031,
+        40.5887888
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.6433184%2C40.5877611%2C-111.641544%2C40.5891085&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6450928,40.5864136,-111.6397696,40.590456/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6433184,40.5877611,-111.641544,40.5891085/512x512.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "grand-targhee-resort",
+    "feature": "way/508537227",
+    "name": "Targhee Lodge",
+    "origin": [
+      -110.9581864,
+      43.7884909
+    ],
+    "point": [
+      -110.9581864,
+      43.7884909
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines put the pin along the northwest wall of this lodge.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "12",
+        "geometry": "ms",
+        "beforeM": 1.6,
+        "afterM": 1.6
+      },
+      {
+        "source": "buildings",
+        "feature": "35c11311-9a26-4428-a402-5e9b7d31e9a3",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.2,
+        "afterM": 2.2,
+        "name": "Targhee Lodge"
+      }
+    ],
+    "lidar": {
+      "survey": "WY_NConverse_3_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WY_NConverse_3_2020/ept.json",
+      "before": [
+        179,
+        16,
+        0
+      ],
+      "after": [
+        179,
+        16,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9591197,43.7878172,-110.9572531,43.7891646/512x512.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322030/part-00150-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "crystal-mountain",
+    "feature": "node/1889339106",
+    "name": "Snorting Elk Cellar",
+    "origin": [
+      -121.475786,
+      46.9368241
+    ],
+    "point": [
+      -121.4758255,
+      46.9366624
+    ],
+    "outcome": "corrected",
+    "note": "The hotel identifies the cellar beneath Alpine Inn. The venue listing also falls inside this wing.",
+    "sources": [
+      "https://www.crystalhotels.com/dining"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -1.0,
+        "afterM": 1.5,
+        "ring": [
+          [
+            -121.4758787,
+            46.9367705
+          ],
+          [
+            -121.4757714,
+            46.9364253
+          ],
+          [
+            -121.4756713,
+            46.9364398
+          ],
+          [
+            -121.4756806,
+            46.9364696
+          ],
+          [
+            -121.475465,
+            46.9365008
+          ],
+          [
+            -121.4754977,
+            46.936606
+          ],
+          [
+            -121.4757466,
+            46.9365699
+          ],
+          [
+            -121.4758033,
+            46.9367521
+          ],
+          [
+            -121.4757776,
+            46.9367558
+          ],
+          [
+            -121.4758158,
+            46.9368785
+          ],
+          [
+            -121.4760776,
+            46.9368405
+          ],
+          [
+            -121.4760378,
+            46.9367126
+          ],
+          [
+            -121.475948,
+            46.9367256
+          ],
+          [
+            -121.4759681,
+            46.9367905
+          ],
+          [
+            -121.4759168,
+            46.9367979
+          ],
+          [
+            -121.475907,
+            46.9367664
+          ],
+          [
+            -121.4758787,
+            46.9367705
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "24433385-5f81-4de9-8f9c-43277d27a6ce",
+        "geometry": "OpenStreetMap",
+        "beforeM": -1.3,
+        "afterM": 3.2,
+        "name": "Alpine Inn",
+        "ring": [
+          [
+            -121.4758247,
+            46.9368872
+          ],
+          [
+            -121.4757818,
+            46.9367627
+          ],
+          [
+            -121.4758193,
+            46.936759
+          ],
+          [
+            -121.4757496,
+            46.9365759
+          ],
+          [
+            -121.4755028,
+            46.9366198
+          ],
+          [
+            -121.4754599,
+            46.9365026
+          ],
+          [
+            -121.4758569,
+            46.9364367
+          ],
+          [
+            -121.4759588,
+            46.9367224
+          ],
+          [
+            -121.4760876,
+            46.9367004
+          ],
+          [
+            -121.4761358,
+            46.9368359
+          ],
+          [
+            -121.4758247,
+            46.9368872
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Snorting Elk",
+      "point": [
+        -121.4758354,
+        46.9366491
+      ],
+      "id": "6c75ae8d-d26a-4c02-b52c-910d9057fee0",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4767727,46.9361504,-121.4747993,46.9374978/512x512.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230211/part-00084-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "crystal-mountain",
+    "feature": "way/1491977272",
+    "name": "Mountain Commons Lodge",
+    "origin": [
+      -121.474361,
+      46.935285
+    ],
+    "point": [
+      -121.474361,
+      46.935285
+    ],
+    "outcome": "confirmed",
+    "note": "The named outline matches the new base lodge. The resort dates its opening to 2024 and older imagery shows construction.",
+    "sources": [
+      "https://www.crystalmountainresort.com/discover-crystal/about-crystal"
+    ],
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": -30.3,
+        "afterM": -30.3
+      },
+      {
+        "source": "buildings",
+        "feature": "023eab5e-2202-4972-9fec-318a0087e439",
+        "geometry": "OpenStreetMap",
+        "beforeM": 8.0,
+        "afterM": 8.0,
+        "name": "Mountain Commons Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Mountain Commons Lodge",
+      "point": [
+        -121.4746445,
+        46.9351876
+      ],
+      "id": "507485e8-2eb7-46d2-9046-3a06e1c4f3da",
+      "provider": "foursquare"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4753477,46.9346113,-121.4733743,46.9359587/512x512.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230211/part-00084-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "crystal-mountain",
+    "feature": "way/904613938",
+    "name": "Upper C Lot",
+    "origin": [
+      -121.4723466,
+      46.9404742
+    ],
+    "point": [
+      -121.4723466,
+      46.9404742
+    ],
+    "outcome": "confirmed",
+    "note": "The parking outline follows the narrow cleared strip beside the tree line.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4738926,46.9394187,-121.4708006,46.9415297/512x512.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230211/part-00084-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "sun-valley-bald-mountain",
+    "feature": "way/13727963",
+    "name": "River Run Plaza",
+    "origin": [
+      -114.367392,
+      43.67055
+    ],
+    "point": [
+      -114.367392,
+      43.67055
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines and the day lodge listing agree within this roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 13.7,
+        "afterM": 13.7
+      },
+      {
+        "source": "buildings",
+        "feature": "f100462e-b974-4976-8c98-a5da901cddc0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 15.5,
+        "afterM": 15.5,
+        "name": "River Run Plaza"
+      }
+    ],
+    "lidar": {
+      "survey": "ID_SouthernID_13_2018",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ID_SouthernID_13_2018/ept.json",
+      "before": [
+        601,
+        0,
+        0
+      ],
+      "after": [
+        601,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3701863,43.6685288,-114.3645977,43.6725712/900x900.jpg?collection=naip&item=id_m_4311422_sw_11_030_20250806&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.3683234,43.6698763,-114.3664606,43.6712237/512x512.jpg?collection=naip&item=id_m_4311422_sw_11_060_20230726_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021233121/part-00092-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

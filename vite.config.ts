@@ -16,6 +16,7 @@ import { skiAssetsRoot } from './scripts/ski-asset-files.ts'
 import { skiAssetsPlugin } from './scripts/ski-assets-plugin.ts'
 import { skiMountainDataPlugin } from './scripts/ski-mountain-data-plugin.ts'
 import { skiVisitorDataPlugin } from './scripts/ski-visitor-data-plugin.ts'
+import { cameraPolicyPlugin } from './scripts/camera-policy.ts'
 import packageMetadata from './package.json' with { type: 'json' }
 
 const buildDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -51,6 +52,7 @@ export default defineConfig(({ mode, command }) => {
     }),
     react(),
     globeWebglPlugin(),
+    cameraPolicyPlugin(),
     tripContentPlugin(),
     siteSearchPlugin(),
     publicAssetsPlugin(),

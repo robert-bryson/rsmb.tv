@@ -20,7 +20,17 @@
         -126.352174,
         50.2186696
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-126.352174,50.2186696&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The isolated lodge roof agrees with the footprint despite sparse automated coverage."
+      }
     },
     {
       "name": "Mount Cain Ticket Booth",
@@ -31,7 +41,13 @@
         -126.3524654,
         50.2187175
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44328/19532",
+        "observation": "The clearer view separates the small square booth from the long building east of it."
+      }
     }
   ]
 }

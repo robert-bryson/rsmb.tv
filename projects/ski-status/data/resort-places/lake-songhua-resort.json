@@ -20,7 +20,13 @@
         126.619449,
         43.683642
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.619449,43.683642&level=18",
+        "observation": "The connected east wing of the west sector hall follows the mapped outline by lift C."
+      }
     }
   ]
 }

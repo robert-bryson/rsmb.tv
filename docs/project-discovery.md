@@ -52,9 +52,34 @@ Keep source URLs on GitHub. Do not add URLs with credentials.
 Registry tests parse these URLs and check their origins and schemes.
 Project metadata is maintained in the repository. The directory does not accept user-supplied destinations.
 
-Each action sends one `project-link-click` event with the project, destination, and placement.
+Each navigation link sends one `project-link-click` event with the project, destination, and placement.
 Search text and selected categories do not enter that event.
 See the [analytics contract](umami-analytics.md#event-contract).
+
+## Short links
+
+**Copy link** shares `https://rsmb.tv/<slug>`. A preview keeps its own origin.
+The project card omits directory filters. A map's share control retains its current filters, selection, and camera.
+
+| Project record | Short link | Destination |
+| --- | --- | --- |
+| Local `demoUrl` | [Flights](https://rsmb.tv/flights) | `/projects/flights/map` |
+| External `demoUrl` | [Bookend](https://rsmb.tv/bookend) | `https://bookend.rsmb.tv` |
+| No `demoUrl` | [parc](https://rsmb.tv/parc) | `/projects/parc` |
+
+1. Choose a stable, unused [slug](site-metadata.md#short-link-rules).
+2. Add the project to [the catalog](../src/content/projects.ts).
+3. Register its [public pages](site-metadata.md#add-or-change-a-public-page), including the project description.
+4. For a demo, set `demoUrl` to a registered project path or an independent HTTPS app.
+   Use the final address with a lowercase hostname. Omit credentials, query strings, and fragments.
+5. Run `npm run build-short-links`. The development and publication builds also run this command.
+6. Commit [the generated file](../infra/project-redirects.json) with the project. CI checks this file against the catalog.
+7. Check the live destination before you apply the [hosting rules](../infra/main.tf).
+
+New projects receive HTML and browser navigation on the first site build.
+Terraform adds direct HTTP 302 redirects to both hosts. Apply it when a project name or destination changes.
+Both hosts accept a trailing slash. A redirect matches the exact project name and leaves deeper paths alone.
+An existing HTTP redirect takes priority over the generated HTML.
 
 ## Code ownership
 

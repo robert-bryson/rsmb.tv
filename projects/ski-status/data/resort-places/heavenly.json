@@ -20,7 +20,13 @@
         -119.9159359,
         38.9241765
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9185339,38.9221553,-119.9133379,38.9261977/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     },
     {
       "name": "Steins",
@@ -31,7 +37,15 @@
         -119.9263995,
         38.9257808
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9289976,38.9237596,-119.9238014,38.927802/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20220813&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-08-13",
+        "observation": "The 2022 view shows the small structure and deck at the pin near the base of Patsy’s.",
+        "support": "https://www.skiheavenly.com/explore-the-resort/experience-heavenly/experience-checklist.aspx"
+      }
     },
     {
       "name": "East Peak Lodge",
@@ -42,7 +56,13 @@
         -119.8966121,
         38.94189
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.8992108,38.9398688,-119.8940134,38.9439112/900x900.jpg?collection=naip&item=ca_m_3811901_ne_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     },
     {
       "name": "Lakeview Lodge",
@@ -53,7 +73,13 @@
         -119.9308082,
         38.9294989
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9334064,38.9274777,-119.92821,38.9315201/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     },
     {
       "name": "Tamarack Lodge",
@@ -64,7 +90,13 @@
         -119.9099855,
         38.9364722
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.912584,38.934451,-119.907387,38.9384934/900x900.jpg?collection=naip&item=ca_m_3811901_se_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     },
     {
       "name": "Heavenly Sports",
@@ -75,7 +107,13 @@
         -119.9429565,
         38.9565832
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9455557,38.954562,-119.9403573,38.9586044/900x900.jpg?collection=naip&item=ca_m_3811901_nw_11_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     }
   ]
 }

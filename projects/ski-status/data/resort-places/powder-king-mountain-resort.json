@@ -20,7 +20,12 @@
         -122.611332,
         55.36423
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.611332,55.36423&level=17"
+      }
     }
   ]
 }

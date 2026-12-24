@@ -21,7 +21,12 @@
         142.353669,
         43.325411
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/43.325411/142.353669/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

@@ -20,7 +20,17 @@
         -115.611826,
         51.1994081
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.611826,51.1994081&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant outline matches the end of the summit building."
+      }
     },
     {
       "name": "Cascade Lodge",
@@ -31,7 +41,12 @@
         -115.598171,
         51.203744
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.598171,51.203744&level=17"
+      }
     }
   ]
 }

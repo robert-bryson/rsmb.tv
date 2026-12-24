@@ -345,8 +345,9 @@ The image generator reads project titles and summaries from `src/content/project
 It uses the project description when no summary is set.
 Other page cards use `DEFAULT_PAGES` in `scripts/generate-og-images.js`.
 Commit static page images under `public/og/`.
-For a new project, add its slug to `src/content/projects.ts`.
-Add its route to `src/App.tsx`. Its social card is added from the project record.
+For a new project, add its slug and optional `demoUrl` to `src/content/projects.ts`.
+Add the project page and its metadata. The build creates the social card and `https://rsmb.tv/<slug>`.
+See [project shortcuts](docs/project-discovery.md#short-links) for redirect deployment and [blog publication](docs/blog-publishing.md#share-a-post) for article links.
 Run `npm run build-og`.
 The command checks all card records and renders all images before it writes files.
 It replaces each file with an atomic rename. It then removes stale blog cards.

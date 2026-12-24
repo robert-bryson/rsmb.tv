@@ -24,7 +24,12 @@
         -115.764118,
         51.115037
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.764118,51.115037&level=17"
+      }
     },
     {
       "name": "Goat's Eye Lodge",
@@ -35,7 +40,12 @@
         -115.771636,
         51.0951436
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.771636,51.0951436&level=17"
+      }
     },
     {
       "name": "Sunshine Mountain Lodge",
@@ -46,7 +56,12 @@
         -115.7838759,
         51.0783218
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.7838759,51.0783218&level=17"
+      }
     }
   ]
 }

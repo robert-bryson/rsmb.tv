@@ -23,7 +23,13 @@
         -114.829307,
         43.485406
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.8323707,43.4840181,-114.8267992,43.4880606/900x900.jpg?collection=naip&item=id_m_4311434_nw_11_030_20250723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-07-23"
+      }
     },
     {
       "name": "Base parking",
@@ -76,7 +82,13 @@
         -114.8298629,
         43.4866727
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.8323707,43.4840181,-114.8267992,43.4880606/900x900.jpg?collection=naip&item=id_m_4311434_nw_11_030_20250723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-07-23"
+      }
     }
   ]
 }

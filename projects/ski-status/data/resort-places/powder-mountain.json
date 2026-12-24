@@ -22,7 +22,13 @@
         -111.7645868,
         41.3696597
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7672801,41.3676385,-111.7618935,41.3716809/900x900.jpg?collection=naip&item=ut_m_4111142_ne_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "Sundown Lodge",
@@ -33,7 +39,13 @@
         -111.7869951,
         41.376968
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7896887,41.3749468,-111.7843015,41.3789892/900x900.jpg?collection=naip&item=ut_m_4111134_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "Timberline Lodge",
@@ -44,7 +56,13 @@
         -111.780874,
         41.378824
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7835677,41.3768028,-111.7781803,41.3808452/900x900.jpg?collection=naip&item=ut_m_4111134_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     }
   ]
 }

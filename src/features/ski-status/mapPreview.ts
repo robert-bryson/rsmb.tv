@@ -20,7 +20,7 @@ export type MapPreview = {
 export const mapObstacles = '.maplibregl-ctrl-group, .ski-map-attribution, .ski-map-notices > *, .ski-map-utilities, .ski-mountain-tools, .ski-mountain-explore';
 
 export function previewPosition(anchor: TooltipPoint, width: number, height: number, w: number, h: number,
-    obstacles: TooltipRect[], gap: number, media = false) {
+    obstacles: TooltipRect[], gap: number, media: boolean | 'compact' = false) {
     const { x, y } = anchor;
     const inset = 8;
     if (w + 2 * inset > width || h + 2 * inset > height) return;
@@ -33,10 +33,17 @@ export function previewPosition(anchor: TooltipPoint, width: number, height: num
         ...tops.flatMap(top => columns.map(left => [left, top])),
     ];
     if (media) {
-        // A lodge label and a row of adjacent pins can block every edge.
-        // Try the corners, then step outward by half a pin at a time.
-        for (const offset of [gap, gap + 22, gap + 44]) {
+        // Step out by half a pin. After the nearby corners, slide alongside
+        // the pin cluster so a toolbar doesn't squeeze the picture offscreen.
+        // Narrowing a card shouldn't reduce how far it can slide past a group of pins.
+        for (let offset = gap; offset <= gap + 7 * 22; offset += 22) {
+            const vertical = offset <= gap + 44 ? offset : gap;
             for (const left of [x + offset, x - offset - w]) {
+                candidates.push([left, y - h - vertical], [left, y + vertical]);
+            }
+            // A row of lift labels or other pins can leave room directly
+            // above or below the group, but block both diagonal corners.
+            if (offset > gap) for (const left of lefts) {
                 candidates.push([left, y - h - offset], [left, y + offset]);
             }
         }
@@ -46,8 +53,42 @@ export function previewPosition(anchor: TooltipPoint, width: number, height: num
         const left = Math.round(clamp(px, inset, width - w - inset));
         const top = Math.round(clamp(py, inset, height - h - inset));
         const rect = { left, top, right: left + w, bottom: top + h };
-        if (!overlaps(trigger, rect) && !obstacles.some(box => overlaps(box, expandRect(rect, 3)))) return rect;
+        const padded = expandRect(rect, 3);
+        if (!overlaps(trigger, rect) && !obstacles.some(box => overlaps(box, padded))) return rect;
     }
+    if (media !== 'compact') return;
+
+    // On a dense map the clear space can be between two clusters, beyond the
+    // nearby positions. Horizontal gaps change only at the edges of obstacles.
+    const blocked = [trigger, ...obstacles.map(box => expandRect(box, 3))].sort((a, b) => a.left - b.left);
+    const levels = new Set([inset, height - inset - h, Math.round(y - h / 2)]);
+    for (const box of blocked) {
+        levels.add(Math.floor(box.top - h));
+        levels.add(Math.ceil(box.bottom));
+    }
+    let best: TooltipRect | undefined;
+    let distance = Infinity;
+    for (const top of levels) {
+        if (top < inset || top + h > height - inset) continue;
+        let start = inset;
+        const tryGap = (end: number) => {
+            if (end - start < w) return;
+            const left = clamp(Math.round(x - w / 2), start, end - w);
+            const score = (left + w / 2 - x) ** 2 + (top + h / 2 - y) ** 2;
+            if (score < distance) {
+                best = { left, top, right: left + w, bottom: top + h };
+                distance = score;
+            }
+        };
+        for (const box of blocked) {
+            if (box.bottom <= top || box.top >= top + h) continue;
+            if (box.left >= width - inset) break;
+            tryGap(Math.floor(box.left));
+            start = Math.max(start, Math.ceil(box.right));
+        }
+        tryGap(width - inset);
+    }
+    return best;
 }
 
 // The space between the mark and the facing edge stays traversable even
@@ -162,13 +203,16 @@ export function connectMapPreviews(map: MapLibreMap, { identify, highlight, show
             if (event.target.closest('.ski-preview')) return keep();
             const rect = root.getBoundingClientRect();
             const x = event.clientX - rect.left, y = event.clientY - rect.top;
-            if (visible && current) {
+            const trigger = event.target.closest<HTMLElement>(triggerSelector);
+            // A displaced card can put a neighboring camera in the path to it.
+            // Let that pin start its own hover delay instead of keeping the old image.
+            const anotherCamera = trigger?.matches('.ski-camera-pin') && trigger !== current?.trigger;
+            if (visible && current && !anotherCamera) {
                 const card = root.querySelector<HTMLElement>('.ski-preview');
                 if (card && card.style.visibility !== 'hidden' && travellingToPreview(
                     { x: current.anchor.x + rect.left, y: current.anchor.y + rect.top },
                     { x: event.clientX, y: event.clientY }, card.getBoundingClientRect())) return keep();
             }
-            const trigger = event.target.closest<HTMLElement>(triggerSelector);
             if (trigger) {
                 const line = trigger.matches('.ski-area-group') ? undefined : identify(new Point(x, y), trigger);
                 return enter(line ?? pinPreview(trigger, root));

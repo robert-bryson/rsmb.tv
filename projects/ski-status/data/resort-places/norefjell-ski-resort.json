@@ -13,14 +13,34 @@
   "places": [
     {
       "name": "NorefjellHytta",
-      "kind": "Dining",
+      "kind": "Lodging",
       "osm": "node/5482682872",
       "sheet": "norefjell-ski-resort-0-p1",
       "point": [
-        9.573659,
-        60.2181432
+        9.5734365,
+        60.2183363
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.573659,60.2181432&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The operator now offers NorefjellHytta as a 14-bed rental cabin. The address at Norefjell alpingrend 41 matches this building beside the slope. Walk-in dining is unconfirmed.",
+        "source": "https://unikefjellhytter.no/norefjellhytta/",
+        "previous": [
+          9.573659,
+          60.2181432
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.5734365,60.2183363&level=17"
+        },
+        "previousKind": "Dining"
+      }
     },
     {
       "name": "Skistua",
@@ -31,7 +51,12 @@
         9.566588,
         60.217589
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.566588,60.217589&level=17"
+      }
     },
     {
       "name": "Norefjell Ski & Spa",
@@ -42,7 +67,12 @@
         9.5203089,
         60.2268605
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.5203089,60.2268605&level=17"
+      }
     }
   ]
 }

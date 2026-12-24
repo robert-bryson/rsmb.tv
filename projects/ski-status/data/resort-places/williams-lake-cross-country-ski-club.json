@@ -20,7 +20,14 @@
         -122.131529,
         52.241212
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/43152/21069",
+        "observation": "The alternate view resolves the light rectangular lodge roof at the junction of the access road and trail clearing.",
+        "support": "https://wlnordic.ca/about"
+      }
     }
   ]
 }

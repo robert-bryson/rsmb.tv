@@ -17,10 +17,29 @@
       "osm": "node/2626354397",
       "sheet": "lodges0",
       "point": [
-        -57.8314614,
-        48.9481945
+        -57.8310921,
+        48.9481226
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-57.8314614,48.9481945&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The resort places Knotty Pine Lounge in the base lodge. Its listing and the resort listing both fall in the larger eastern building.",
+        "source": "https://skimarble.com/amenities/",
+        "previous": [
+          -57.8314614,
+          48.9481945
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-57.8310921,48.9481226&level=17"
+        }
+      }
     }
   ]
 }

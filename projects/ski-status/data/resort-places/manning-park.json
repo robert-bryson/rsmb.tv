@@ -22,7 +22,12 @@
         -120.916901,
         49.067868
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.916901,49.067868&level=17"
+      }
     },
     {
       "name": "Alpine Guest Services",
@@ -33,7 +38,12 @@
         -120.9169775,
         49.0683734
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.9169775,49.0683734&level=17"
+      }
     }
   ]
 }

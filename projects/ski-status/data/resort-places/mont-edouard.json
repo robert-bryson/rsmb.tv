@@ -20,7 +20,17 @@
         -70.287557,
         48.167816
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.287557,48.167816&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped center wing and the bistro listing coincide. Tree shadows obscure part of the roof."
+      }
     }
   ]
 }

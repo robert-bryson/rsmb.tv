@@ -21,7 +21,13 @@
         -74.235322,
         44.763366
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2381687,44.7613448,-74.2324753,44.7653872/900x900.jpg?collection=naip&item=ny_m_4407415_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-28"
+      }
     }
   ]
 }

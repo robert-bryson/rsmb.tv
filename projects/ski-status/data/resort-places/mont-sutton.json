@@ -20,7 +20,12 @@
         -72.561755,
         45.104395
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.561755,45.104395&level=17"
+      }
     },
     {
       "name": "Parking P1",
@@ -53,7 +58,12 @@
         -72.5659409,
         45.1032648
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5659409,45.1032648&level=16"
+      }
     },
     {
       "name": "Parking P2A",
@@ -126,7 +136,12 @@
         -72.5610995,
         45.1048504
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5610995,45.1048504&level=17"
+      }
     },
     {
       "name": "Parking P2B",
@@ -207,7 +222,12 @@
         -72.5636304,
         45.1049569
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5636304,45.1049569&level=15"
+      }
     },
     {
       "name": "Parking P2C",
@@ -272,7 +292,12 @@
         -72.5616949,
         45.1053691
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5616949,45.1053691&level=16"
+      }
     },
     {
       "name": "Parking P3A",
@@ -349,7 +374,12 @@
         -72.5585984,
         45.1034696
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5585984,45.1034696&level=16"
+      }
     },
     {
       "name": "Parking P3B",
@@ -442,7 +472,12 @@
         -72.5591111,
         45.1044704
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5591111,45.1044704&level=16"
+      }
     },
     {
       "name": "Parking P5A",
@@ -475,7 +510,12 @@
         -72.5507089,
         45.0974178
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5507089,45.0974178&level=17"
+      }
     },
     {
       "name": "Parking P5B",
@@ -520,7 +560,17 @@
         -72.5506819,
         45.0976214
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5506819,45.0976214&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cleared parking strip narrows at the bend. The pin sits inside the usable width."
+      }
     },
     {
       "name": "Parking P5C",
@@ -577,7 +627,12 @@
         -72.5518488,
         45.0980637
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5518488,45.0980637&level=16"
+      }
     },
     {
       "name": "Parking P5D",
@@ -614,7 +669,12 @@
         -72.5502309,
         45.0977625
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.5502309,45.0977625&level=17"
+      }
     }
   ]
 }

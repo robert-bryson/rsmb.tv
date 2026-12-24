@@ -20,7 +20,12 @@
         10.7806185,
         47.1537429
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46019/69461.jpeg"
+      }
     },
     {
       "name": "Talstation",
@@ -31,7 +36,12 @@
         10.758742,
         47.152284
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46020/69453.jpeg"
+      }
     }
   ]
 }

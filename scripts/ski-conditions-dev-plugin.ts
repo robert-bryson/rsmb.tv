@@ -1,3 +1,4 @@
+import { scotlandImages } from './traffic-scotland-image.ts';
 import { execFile } from 'node:child_process';
 import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -53,6 +54,7 @@ export function skiDrivingDevPlugin(enabled: boolean, udotKey?: string): Plugin 
                 }
                 void waitForManifest(refreshIfDue(), 17_000).then(() => next(), next);
             });
+            server.middlewares.use(scotlandImages());
         },
     };
 }

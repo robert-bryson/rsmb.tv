@@ -24,7 +24,12 @@
         -117.8657399,
         49.1004659
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8657399,49.1004659&level=17"
+      }
     },
     {
       "name": "Nowhere Special",
@@ -35,7 +40,12 @@
         -117.8179653,
         49.1038904
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8179653,49.1038904&level=17"
+      }
     },
     {
       "name": "Red Shutter Inn",
@@ -46,7 +56,12 @@
         -117.8199349,
         49.1045534
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8199349,49.1045534&level=17"
+      }
     },
     {
       "name": "Silvertip Lodge",
@@ -57,7 +72,12 @@
         -117.8215437,
         49.1052267
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8215437,49.1052267&level=17"
+      }
     },
     {
       "name": "The Crescent",
@@ -68,7 +88,12 @@
         -117.8192031,
         49.1035718
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8192031,49.1035718&level=17"
+      }
     }
   ]
 }

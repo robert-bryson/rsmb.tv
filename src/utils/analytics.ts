@@ -2,6 +2,8 @@ import sitePages from '../content/sitePages.json' with { type: 'json' }
 import siteAliases from '../content/siteAliases.json' with { type: 'json' }
 import { metadata as postMetadata } from 'virtual:post-content'
 import { projects } from '../content/projects'
+import { canonicalPathname } from './siteMetadata'
+import { shortLinkTarget } from './shortLinks'
 
 const UMAMI_SCRIPT_ID = 'umami-analytics'
 const UMAMI_HOSTNAME = 'www.rsmb.tv'
@@ -87,7 +89,9 @@ function cleanUrl(value: unknown, referrer = false): string {
     const url = new URL(value, `https://${UMAMI_HOSTNAME}`)
     if (!['http:', 'https:'].includes(url.protocol)) return ''
     if (url.hostname !== UMAMI_HOSTNAME) return referrer ? url.origin : '/404'
-    return pageTitles.has(url.pathname) ? url.pathname : '/404'
+    const path = canonicalPathname(url.pathname)
+    const target = shortLinkTarget(path, slug => postMetadata.find(post => post.slug === slug)) ?? path
+    return pageTitles.has(target) ? target : '/404'
   } catch { return '' }
 }
 

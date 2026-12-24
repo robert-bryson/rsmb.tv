@@ -20,7 +20,15 @@
         29.1555653,
         66.1692697
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "NLS Finland",
+        "url": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3245340.13,9923085.112,3245825.236,9923570.218",
+        "observation": "The pin is 8 m inside the Finnish National Land Survey’s building outline at Saarua. The map supports the restaurant building. The aerial predates the terrace.",
+        "support": "https://www.ruka.fi/en/skiresort/news/all-this-awaits-in-Rukas-anniversary-year",
+        "method": "footprint"
+      }
     },
     {
       "name": "Hanki Baari",
@@ -31,7 +39,12 @@
         29.1389815,
         66.1672074
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1389815,66.1672074&level=17"
+      }
     },
     {
       "name": "Monomesta",
@@ -42,7 +55,12 @@
         29.1561954,
         66.1775569
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1561954,66.1775569&level=17"
+      }
     },
     {
       "name": "Pitäjän Pirtti",
@@ -53,7 +71,17 @@
         29.1399844,
         66.1669077
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1399844,66.1669077&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The chalet outline and aerial align with the restaurant listing."
+      }
     },
     {
       "name": "Pizzeria Ruka",
@@ -64,7 +92,12 @@
         29.1443685,
         66.1621022
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1443685,66.1621022&level=17"
+      }
     },
     {
       "name": "Rax Pizzabuffet",
@@ -75,7 +108,12 @@
         29.1739638,
         66.1686579
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1739638,66.1686579&level=17"
+      }
     },
     {
       "name": "Riipisen riistaravintola",
@@ -86,7 +124,12 @@
         29.1437553,
         66.1635246
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1437553,66.1635246&level=17"
+      }
     },
     {
       "name": "Rukan Olkkari",
@@ -97,7 +140,12 @@
         29.1754126,
         66.1679656
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1754126,66.1679656&level=17"
+      }
     },
     {
       "name": "SkiBistro",
@@ -108,7 +156,12 @@
         29.1706641,
         66.1699293
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1706641,66.1699293&level=17"
+      }
     },
     {
       "name": "Maston Tupa",
@@ -119,7 +172,13 @@
         29.1708044,
         66.1619383
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "NLS Finland",
+        "url": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3247036.609,9921065.537,3247521.574,9921550.502",
+        "observation": "The national orthophoto shows the rectangular roof between the trees beside the caravan parking area."
+      }
     },
     {
       "name": "Royal Ruka",
@@ -130,7 +189,12 @@
         29.1536061,
         66.1549263
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1536061,66.1549263&level=17"
+      }
     },
     {
       "name": "Ruka Ski Chalets",
@@ -141,7 +205,12 @@
         29.1399555,
         66.1664978
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1399555,66.1664978&level=17"
+      }
     },
     {
       "name": "RukaValley",
@@ -155,7 +224,13 @@
       "precision": "building",
       "food": [
         "CAMP Kitchen&Bar"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "NLS Finland",
+        "url": "https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=352&HEIGHT=352&BBOX=3246977.438,9923441.768,3247462.569,9923926.898",
+        "observation": "The curved RukaValley building is visible under the marker at the edge of the courtyard."
+      }
     },
     {
       "name": "Rukatonttu",
@@ -166,7 +241,12 @@
         29.1352895,
         66.1724856
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1352895,66.1724856&level=17"
+      }
     },
     {
       "name": "Scandic Rukahovi",
@@ -177,7 +257,12 @@
         29.1403908,
         66.1678218
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1403908,66.1678218&level=17"
+      }
     },
     {
       "name": "Ski-inn MastonAitio",
@@ -188,7 +273,18 @@
         29.173183,
         66.157252
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.173183,66.157252&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cabins line Rinnekyläntie 1 and 3. The pin marks the complex. Ski-Inn sends each guest the cabin number and door code, with parking beside the assigned unit.",
+        "source": "https://www.ruka.fi/en/skiresort/ski-inn-arrival-instructions"
+      }
     },
     {
       "name": "Kauppakeskus Kumpare",
@@ -199,7 +295,12 @@
         29.1379676,
         66.167061
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1379676,66.167061&level=17"
+      }
     },
     {
       "name": "Kuusamo Safaris",
@@ -210,7 +311,12 @@
         29.1283498,
         66.1657976
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1283498,66.1657976&level=17"
+      }
     },
     {
       "name": "Pistevuokraamo",
@@ -221,7 +327,12 @@
         29.1410241,
         66.1674244
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1410241,66.1674244&level=17"
+      }
     },
     {
       "name": "RukaStore",
@@ -232,7 +343,12 @@
         29.139587,
         66.1670949
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.139587,66.1670949&level=17"
+      }
     }
   ]
 }

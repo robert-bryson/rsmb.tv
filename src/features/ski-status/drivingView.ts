@@ -1,9 +1,12 @@
 import {
-    alaskaImageTime, cameraListImage, drivingBulletinMatches, drivingBulletinState, drivingCameraRefreshMs, drivingDistanceMeters, drivingProviders, drivingStaleMs,
-    isCotripImageUrl, isDriveBcImageUrl, isMdtImageUrl, isMichiganImageUrl, isTripCheckImageUrl, isWyomingImageUrl, normalizeCameraRoad, normalizeDrivingRoad, publicCameraImage,
+    alaskaImageTime, fintrafficImage, mobilitatImage, cameraListImage, drivingBulletinMatches, drivingBulletinState, drivingCameraRefreshMs, drivingDistanceMeters, drivingProviders, drivingStaleMs,
+    isCotripImageUrl, isDriveBcImageUrl, isMdtImageUrl, isMichiganImageUrl, isRoadMapImage, isTripCheckImageUrl, isWyomingImageUrl,
+    newMexicoImage, normalizeCameraRoad, normalizeDrivingRoad, publicCameraImage,
     type DrivingBulletin, type DrivingCamera, type DrivingPoint, type DrivingProvider,
 } from '../../../shared/skiDriving';
-import { drivingAreaProviders, drivingPassReports, type DrivingApproach, type DrivingArrival, type DrivingPass } from '../../../shared/skiDrivingCatalog';
+import { scotlandImage } from '../../../shared/skiTrafficScotland';
+import { isTirolImage } from '../../../shared/skiTirolCameras';
+import { drivingAreaProviders, drivingPassReports, drivingProviderSources, type DrivingApproach, type DrivingArrival, type DrivingPass } from '../../../shared/skiDrivingCatalog';
 import { isLocalCameraHost } from './cameraPolicy';
 import type { SkiArea } from './catalog';
 import type { SkiDriving } from './useSkiDriving';
@@ -30,7 +33,15 @@ export const drivingProviderZones: Record<DrivingProvider, string> = {
     ontario511: 'America/Toronto', '511wi': 'America/Chicago', '511pa': 'America/New_York',
     '511ny': 'America/New_York', '511mn': 'America/Chicago', alaska: 'America/Anchorage',
     wydot: 'America/Denver', manitoba511: 'America/Winnipeg',
-    sd511: 'America/Denver', drivenc: 'America/New_York', midrive: 'America/Detroit',
+    sd511: 'America/Denver', drivenc: 'America/New_York', midrive: 'America/Detroit', nmroads: 'America/Denver',
+    ctroads: 'America/New_York', nb511: 'America/Moncton', ns511: 'America/Halifax',
+    trafficScotland: 'Europe/London', snowgate: 'Europe/London', tirol: 'Europe/Vienna',
+    nddot: 'America/Chicago', goky: 'America/Kentucky/Louisville',
+    in511: 'America/Indiana/Indianapolis', kandrive: 'America/Chicago', ak511: 'America/Anchorage', pei511: 'America/Halifax',
+    yukon511: 'America/Whitehorse', mass511: 'America/New_York', ia511: 'America/Chicago',
+    ne511: 'America/Chicago', vdot: 'America/New_York',
+    nl511: 'America/St_Johns', sk511: 'America/Regina',
+    fintraffic: 'Europe/Helsinki', mobilitat: 'Europe/Andorra',
 };
 const nearbyMeters = 35_000;
 const sortByKind = { closure: 0, restriction: 1, delay: 2, condition: 3 };
@@ -99,14 +110,28 @@ const cameraProviders: Partial<Record<string, DrivingProvider>> = {
     WA: 'wsdot', CO: 'cotrip', OR: 'tripcheck', CA: 'caltrans', NV: 'nvroads', AZ: 'az511', UT: 'udot',
     ID: 'itd', MT: 'mdt', VT: 'newengland511', NH: 'newengland511', ME: 'newengland511',
     AK: 'alaska', NY: '511ny', MN: '511mn', PA: '511pa', WI: '511wi',
-    WY: 'wydot', SD: 'sd511', NC: 'drivenc', MI: 'midrive',
+    ND: 'nddot', KY: 'goky',
+    MA: 'mass511', IA: 'ia511', NE: 'ne511', VA: 'vdot', IN: 'in511', KS: 'kandrive',
+    CT: 'ctroads', WY: 'wydot', SD: 'sd511', NC: 'drivenc', MI: 'midrive', NM: 'nmroads',
 };
 
 export function drivingCameraProvider(area: Pick<SkiArea, 'id' | 'country' | 'region'>): DrivingProvider | undefined {
+    if (area.id === 'glenshee-ski-centre') return 'snowgate';
+    if (area.id === 'glencoe-mountain-resort') return 'trafficScotland';
+    if (area.id === 'snow-creek') return 'kandrive';
+    if (area.country === 'CA' && area.region === 'PE') return 'pei511';
+    if (area.country === 'AD') return 'mobilitat';
+    if (area.country === 'AT') return 'tirol';
+    if (area.country === 'FI') return 'fintraffic';
     if (area.country === 'CA' && area.region === 'BC') return 'drivebc';
     if (area.country === 'CA' && area.region === 'AB') return 'alberta511';
     if (area.country === 'CA' && area.region === 'ON') return 'ontario511';
     if (area.country === 'CA' && area.region === 'MB') return 'manitoba511';
+    if (area.country === 'CA' && area.region === 'NB') return 'nb511';
+    if (area.country === 'CA' && area.region === 'NS') return 'ns511';
+    if (area.country === 'CA' && area.region === 'NL') return 'nl511';
+    if (area.country === 'CA' && area.region === 'YT') return 'yukon511';
+    if (area.country === 'CA' && area.region === 'SK') return 'sk511';
     if (area.country === 'US' && area.region) {
         const states = area.region.split('/');
         if (states.includes('CA')) return 'caltrans';
@@ -115,20 +140,35 @@ export function drivingCameraProvider(area: Pick<SkiArea, 'id' | 'country' | 're
     return drivingAreaProviders[area.id];
 }
 
-function approachCameraRoads(road: string) {
+// Nearby road cameras can come from multiple agencies.
+export function drivingCameraProviders(area: Pick<SkiArea, 'id' | 'country' | 'region'>): DrivingProvider[] {
+    const primary = drivingCameraProvider(area);
+    if (!primary) return [];
+    if (primary === 'snowgate') return [primary, 'trafficScotland'];
+    return primary === 'alaska' ? [primary, 'ak511'] : [primary];
+}
+
+function approachCameraRoads(road: string, provider: DrivingProvider) {
+    if (provider === 'fintraffic') {
+        if (road === 'Kittilä–Levi main road') return ['ROAD 79'];
+        const route = /^(?:Highway|Route) (\d+)\b/.exec(road);
+        if (route) return ['ROAD ' + route[1]];
+    }
     // Some highway names also include a street name, or two signed numbers.
     const alaska = /^AK \d+ \(([^)]+ Highway)\)$/.exec(road);
     if (alaska) return [normalizeCameraRoad(alaska[1])];
     const label = road.replace(/\s+\([^)]*\)$/, '').replace(/^BC Highway /, 'BC ');
+    if (provider === 'tirol') return [label.replace(/^([ABLS])\s+(?=\d)/, '$1')];
     const shared = /^BC (\d+)\s*\/\s*(?:BC )?(\d+)$/.exec(label);
-    return shared ? [normalizeCameraRoad('BC ' + shared[1]), normalizeCameraRoad('BC ' + shared[2])] : [normalizeCameraRoad(label)];
+    if (shared) return [normalizeCameraRoad('BC ' + shared[1]), normalizeCameraRoad('BC ' + shared[2])];
+    return label.split(/\s+\/\s+/).map(normalizeCameraRoad);
 }
 
 function approachCameras(data: SkiDriving, area: SkiArea, destination: DrivingPoint, approach?: DrivingApproach) {
-    const provider = drivingCameraProvider(area);
-    if (!provider) return [];
-    const selectedRoads = new Set(approach?.roads.flatMap(approachCameraRoads));
-    return drivingCameras(data, provider)
+    const providers = drivingCameraProviders(area);
+    if (!providers.length) return [];
+    const selectedRoads = new Set(approach?.roads.flatMap(road => approachCameraRoads(road, providers[0])));
+    return providers.flatMap(provider => drivingCameras(data, provider))
         .map(camera => ({ camera, distance: drivingDistanceMeters(destination, camera.entry.point) }))
         .filter(({ camera, distance }) => distance <= nearbyMeters && (!selectedRoads.size || selectedRoads.has(normalizeCameraRoad(camera.entry.road))))
         // One pole can include a pavement close-up, a stale frame and a
@@ -196,9 +236,38 @@ export function drivingCameraImage({ entry, provider, available }: DrivingCamera
     if (entry.imageUpdatedAt === undefined) {
         if (!isLocalCameraHost()) return;
     } else if (!Number.isFinite(updated) || updated > now || now - updated > 60 * 60_000) return;
+    if (provider === 'tirol') {
+        if (isLocalCameraHost() && entry.source === drivingProviderSources.tirol && entry.image && isTirolImage(entry.image)) {
+            return entry.image + (entry.image.includes('?') ? '&t=' : '?t=') + Math.floor(now / 60_000);
+        }
+        return;
+    }
+    if (provider === 'trafficScotland') {
+        if (isLocalCameraHost() && entry.source === drivingProviderSources.trafficScotland) return scotlandImage(entry.id, now);
+        return;
+    }
+    if (provider === 'snowgate') {
+        const file = entry.id === 'glenshee' ? 'image00003.jpg' : 'image.jpg';
+        if (isLocalCameraHost() && ['braemar', 'glenshee', 'strathdon'].includes(entry.id)
+            && entry.image === drivingProviderSources.snowgate + entry.id + '/' + file) {
+            return entry.image + '?t=' + Math.floor(now / 60_000);
+        }
+        return;
+    }
+    if (entry.image && provider === 'mobilitat' && entry.image === mobilitatImage(entry.id)) {
+        return entry.image + '?t=' + Math.floor(now / 60_000);
+    }
     if (entry.image && ((provider === 'wydot' && isWyomingImageUrl(entry.image))
         || (provider === 'midrive' && isMichiganImageUrl(entry.id, entry.image)))) {
         return entry.image + (entry.image.includes('?') ? '&t=' : '?t=') + Math.floor(now / 60_000);
+    }
+    if (provider === 'fintraffic') {
+        if (entry.imageUpdatedAt && entry.image && entry.image === fintrafficImage(entry.id)) return entry.image + '?t=' + updated;
+        return;
+    }
+    if (provider === 'nmroads') {
+        if (entry.imageUpdatedAt && entry.image && entry.image === newMexicoImage(entry.id)) return entry.image + '&' + updated;
+        return;
     }
     if (provider === 'drivebc' || provider === 'cotrip' || provider === 'mdt' || provider === 'alaska') {
         if (!entry.imageUpdatedAt || !entry.image) return;
@@ -209,12 +278,13 @@ export function drivingCameraImage({ entry, provider, available }: DrivingCamera
         return;
     }
     if (entry.image && (entry.image === cameraListImage(provider, entry.id)
+        || isRoadMapImage(provider, entry.image)
         || entry.image === publicCameraImage(provider, entry.id)
         || (provider === 'tripcheck' && isTripCheckImageUrl(entry.id, entry.image)))) {
-        return entry.image + '?t=' + Math.floor(now / 60_000);
+        return entry.image + (entry.image.includes('?') ? '&t=' : '?t=') + Math.floor(now / 60_000);
     }
-    const wa = provider === 'wsdot' && /^https:\/\/images\.wsdot\.wa\.gov\/(?:(?:nc|nw|sc|SC|sw|orflow)\/\d{3}(?:vc|VC)\d{5}|spokane\/wsdot_[a-z\d_]+|rweather\/[\w-]+)\.jpg$/.test(entry.source);
-    const ca = provider === 'caltrans' && /^https:\/\/cwwp2\.dot\.ca\.gov\/data\/d(?:2|3|6|8|9|10)\/cctv\/image\/([a-z\d]+)\/\1\.jpg$/.test(entry.source);
+    const wa = provider === 'wsdot' && /^https:\/\/images\.wsdot\.wa\.gov\/(?:(?:nc|nw|sc|SC|sw|orflow|ORFlow)\/\d{3}(?:vc|VC)\d{5}|spokane\/wsdot_[a-z\d_]+|wsf\/clinton\/clint(?:east|west)|rweather\/[\w-]+(?:@[\w-]+)?)\.jpg$/.test(entry.source);
+    const ca = provider === 'caltrans' && /^https:\/\/cwwp2\.dot\.ca\.gov\/data\/d(?:[1-9]|1[0-2])\/cctv\/image\/([a-z\d]+)\/\1\.jpg$/.test(entry.source);
     // These cameras always publish to the same filename. Reuse a preview when
     // opening it, then request a new frame each minute on the driving clock.
     if (wa || ca) return `${entry.source}?t=${Math.floor(now / 60_000)}`;

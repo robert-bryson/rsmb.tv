@@ -20,7 +20,12 @@
         10.46383,
         47.0824
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46057/69345.jpeg"
+      }
     }
   ]
 }

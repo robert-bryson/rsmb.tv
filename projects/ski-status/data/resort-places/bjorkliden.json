@@ -22,7 +22,13 @@
         18.6790776,
         68.4013475
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/30973/72336",
+        "observation": "The clear view shows the small roof by the terrace below the lift. The bar listing agrees within 5 m."
+      }
     },
     {
       "name": "Gammelgården",
@@ -33,7 +39,12 @@
         18.686623,
         68.4040124
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.686623,68.4040124&level=16"
+      }
     },
     {
       "name": "Hotell Fjället",
@@ -44,7 +55,13 @@
         18.675799,
         68.4066744
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/30968/72335",
+        "observation": "The hotel roof and its connected western wing match clearly in the alternate image."
+      }
     }
   ]
 }

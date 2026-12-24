@@ -18,20 +18,45 @@
       "sheet": "plain-valley-ski-trails-0-p1",
       "point": [
         -120.6583986,
-        47.7576163
+        47.7576792
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6611789,47.7561028,-120.6551658,47.7601452/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Both dated photos and two building outlines place the southern lodge wing just north of the driveway. This pin marks the property.",
+        "source": "https://beavervalleylodge.com/contact-us-1",
+        "previous": [
+          -120.6583986,
+          47.7576163
+        ]
+      }
     },
     {
       "name": "Mountain Springs Lodge",
       "kind": "Lodging",
-      "osm": "node/4233521499",
+      "osm": "way/1297258380",
       "sheet": "plain-valley-ski-trails-0-p1",
       "point": [
-        -120.6527526,
-        47.7671463
+        -120.6529957,
+        47.7676849
       ],
-      "precision": "point"
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6557597,47.7651251,-120.6497455,47.7691675/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20210709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-09",
+        "observation": "The commercial building at 19115 Chiwawa Loop Road matches the lodge address and both surveys. The previous pin was in trees beside the lot. Confirm the check-in door locally.",
+        "support": "https://www.mtsprings.com/contact/"
+      },
+      "osmTimestamp": "2026-12-18T21:21:19Z"
     },
     {
       "name": "Plain Hardware",
@@ -42,7 +67,13 @@
         -120.6579461,
         47.7586317
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6611789,47.7561028,-120.6551658,47.7601452/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
     }
   ]
 }

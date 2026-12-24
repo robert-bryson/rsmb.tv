@@ -24,7 +24,17 @@
         9.9552957,
         46.5979587
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69160/46315.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin coincides with the mapped lower lift endpoint beside the road. The visible machinery supports the station position."
+      }
     },
     {
       "name": "Chastlatsch parking",
@@ -81,7 +91,12 @@
         9.9548513,
         46.5970019
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34580/23157.jpeg"
+      }
     },
     {
       "name": "Dorta",
@@ -92,7 +107,12 @@
         9.960938,
         46.5984171
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69162/46315.jpeg"
+      }
     },
     {
       "name": "Klarer",
@@ -103,7 +123,12 @@
         9.9592558,
         46.6019151
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69162/46313.jpeg"
+      }
     },
     {
       "name": "Badilatti",
@@ -114,7 +139,12 @@
         9.9654012,
         46.5973216
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69164/46315.jpeg"
+      }
     },
     {
       "name": "Crusch Alva",
@@ -125,7 +155,12 @@
         9.9595497,
         46.6019294
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69162/46313.jpeg"
+      }
     },
     {
       "name": "Butia purila",
@@ -136,7 +171,12 @@
         9.9619588,
         46.5972385
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69163/46315.jpeg"
+      }
     },
     {
       "name": "Restaurant Purtum",
@@ -147,7 +187,17 @@
         9.9568149,
         46.6015843
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69161/46313.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss cadastral building and address agree with the restaurant roof beside the field."
+      }
     },
     {
       "name": "Restaurant Pizzet",
@@ -158,7 +208,12 @@
         9.9464063,
         46.6007429
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69157/46313.jpeg"
+      }
     }
   ]
 }

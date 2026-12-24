@@ -24,7 +24,13 @@
         -116.608557,
         48.3969928
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6116011,48.3949716,-116.6055129,48.399014/900x900.jpg?collection=naip&item=id_m_4811636_sw_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-22"
+      }
     },
     {
       "name": "Sky House",
@@ -35,7 +41,13 @@
         -116.6341629,
         48.3804804
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6372061,48.3784592,-116.6311197,48.3825016/900x900.jpg?collection=naip&item=id_m_4811635_se_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-22"
+      }
     },
     {
       "name": "Ski & Ride Center",
@@ -46,7 +58,13 @@
         -116.6235768,
         48.3680112
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6261973,48.3659909,-116.6201125,48.3700333/900x900.jpg?collection=naip&item=id_m_4811644_nw_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-22"
+      }
     }
   ]
 }

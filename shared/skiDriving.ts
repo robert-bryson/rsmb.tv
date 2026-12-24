@@ -1,10 +1,15 @@
 import { z } from 'zod';
+import { rusutsuFrame, rusutsuLenses } from './skiRusutsuCamera.ts';
+import { sugarBowlFrame } from './skiSugarBowlCamera.ts';
+import { sunPeaksFrame } from './skiSunPeaksCamera.ts';
 import { skapingFrame } from './skiSkapingCameras.ts';
 import { httpsUrl, isoTime, skiCoordinates } from '../src/features/ski-status/schemas.ts';
 
 export const drivingProviders = ['wsdot', 'drivebc', 'udot', 'tripcheck', 'caltrans', 'cotrip',
     'itd', 'nvroads', 'alberta511', 'az511', 'newengland511', 'mdt',
-    'ontario511', '511wi', '511pa', '511ny', '511mn', 'alaska', 'wydot', 'manitoba511', 'sd511', 'drivenc', 'midrive'] as const;
+    'ontario511', '511wi', '511pa', '511ny', '511mn', 'alaska', 'wydot', 'manitoba511', 'sd511', 'drivenc', 'midrive', 'nmroads',
+    'fintraffic', 'mobilitat', 'ctroads', 'nb511', 'ns511', 'nl511', 'sk511', 'yukon511', 'mass511', 'ia511', 'ne511', 'vdot',
+    'in511', 'kandrive', 'ak511', 'pei511', 'nddot', 'goky', 'trafficScotland', 'snowgate', 'tirol'] as const;
 export const drivingProvider = z.enum(drivingProviders);
 export type DrivingProvider = z.infer<typeof drivingProvider>;
 
@@ -13,13 +18,20 @@ export const drivingProviderNames: Record<DrivingProvider, string> = {
     itd: 'Idaho 511', nvroads: 'Nevada 511', alberta511: '511 Alberta', az511: 'AZ 511', newengland511: 'New England 511', mdt: 'Montana DOT',
     ontario511: 'Ontario 511', '511wi': '511 Wisconsin', '511pa': '511PA', '511ny': '511NY', '511mn': 'Minnesota 511', alaska: 'Alaska DOT&PF',
     wydot: 'WYDOT', manitoba511: 'Manitoba 511', sd511: 'SD511', drivenc: 'DriveNC', midrive: 'MDOT Mi Drive',
+    ctroads: 'CTroads', nb511: 'New Brunswick 511', ns511: '511 Nova Scotia',
+    yukon511: '511 Yukon', mass511: 'Mass511', ia511: 'Iowa 511', ne511: 'Nebraska 511', vdot: 'Virginia 511',
+    nddot: 'ND Roads', goky: 'GoKY', trafficScotland: 'Traffic Scotland', snowgate: 'Snowgate Cameras', tirol: 'Land Tirol',
+    in511: 'INDOT TrafficWise', kandrive: 'KanDrive', ak511: 'Alaska 511', pei511: 'PEI 511',
+    nl511: '511 Newfoundland and Labrador', sk511: 'Saskatchewan Highway Hotline',
+    nmroads: 'NMRoads', fintraffic: 'Fintraffic', mobilitat: 'Mobilitat Andorra',
 };
 export const drivingDirectory = '.cache/ski-driving';
 export const drivingPrefix = 'ski-status/driving/';
 export const drivingRefreshMs = 5 * 60_000;
 export const drivingStaleMs = 15 * 60_000;
 export function drivingCameraRefreshMs(provider: DrivingProvider) {
-    if (provider === 'cotrip' || provider === 'mdt' || provider === 'alaska') return 15 * 60_000;
+    if (provider === 'cotrip' || provider === 'mdt' || provider === 'alaska'
+        || provider === 'nmroads' || provider === 'fintraffic' || provider === '511mn') return 15 * 60_000;
     return (provider === 'drivebc' ? 30 : 6 * 60) * 60_000;
 }
 export const drivingManifestLimit = 32 * 1024;
@@ -73,6 +85,14 @@ export const cameraListOrigins = {
     newengland511: 'https://newengland511.org',
     ontario511: 'https://511on.ca',
     manitoba511: 'https://www.manitoba511.ca',
+    ctroads: 'https://ctroads.org',
+    nb511: 'https://511.gnb.ca',
+    ns511: 'https://511.novascotia.ca',
+    nl511: 'https://511nl.ca',
+    yukon511: 'https://511yukon.ca',
+    ak511: 'https://511.alaska.gov',
+    pei511: 'https://511.gov.pe.ca',
+    sk511: 'https://hotline.gov.sk.ca',
     drivenc: 'https://www.drivenc.gov',
     '511wi': 'https://511wi.gov',
     '511pa': 'https://www.511pa.com',
@@ -102,8 +122,64 @@ export function publicCameraImage(provider: DrivingProvider, id: string) {
     if (file) return publicCameraRoots[provider] + file;
 }
 
+export const roadMapImageRoots = {
+    mass511: 'https://public.carsprogram.org/cameras/MA/',
+    iaMetro: 'https://atmsqf.iowadot.gov/SNAPSHOTS/PUBLIC/',
+    iaRwis: 'https://atmsqf.iowadot.gov/snapshots/public/',
+    iaRural: 'https://atmsqf.iowadot.gov/snapshots/Public/',
+    ne511: 'https://dot511.nebraska.gov/images/',
+    ne511Alternate: 'https://public.carsprogram.org/cameras/NE/Snapshots/',
+    vdot: 'https://snapshot.vdotcameras.com/thumbs/',
+    nddot: 'https://www.dot.nd.gov/travel-info/cameras/',
+    trimarc: 'https://www.trimarc.org/images/milestone/',
+    lexington: 'https://6855e4345af72.streamlock.net:1935/thumbnail',
+    in511: 'https://public.carsprogram.org/cameras/IN/',
+    kandrive: 'https://kscam.carsprogram.org/',
+    kcScout: 'https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/',
+};
+
+// Match the same public image paths in both the collector and the map.
+// Reject directory URLs, arbitrary query strings and player or video links.
+export function isRoadMapImage(provider: DrivingProvider, url: string) {
+    const roots = roadMapImageRoots;
+    const matches = (root: string, path: RegExp) => url.startsWith(root) && path.test(url.slice(root.length));
+    switch (provider) {
+        case 'nddot': return matches(roots.nddot, /^[\w@-]+(?:\.[\w@-]+)?\.jpg$/i);
+        case 'goky': return matches(roots.trimarc, /^CCTV_[\w&-]+\.jpg$/)
+            || matches(roots.lexington, /^\?application=lexington-live&streamname=lex-cam-\d{3}\.stream&fitmode=stretch&size=600x400$/);
+        case 'in511': return matches(roots.in511, /^InDOT_\d+_[\w-]+\.flv\.png$/i);
+        case 'kandrive': return matches(roots.kandrive, /^(?:snapshots\/)?[\w&-]+(?:\.[\w&-]+)?\.(?:jpe?g|png)$/i)
+            || matches(roots.kcScout, /^[\w-]+\.jpg$/);
+        case 'mass511': return matches(roots.mass511, /^\d+-fullJpeg\.jpg$/);
+        case 'ia511': return matches(roots.iaMetro, /^(?:Metro|Rural)\/[\w-]+\.jpe?g$/)
+            || matches(roots.iaRwis, /^(?:RWIS|Rural)\/[\w-]+\.jpe?g$/)
+            || matches(roots.iaRural, /^(?:RestAreas|RWIS|WWD|Rural)\/[\w-]+\.jpe?g$/);
+        case 'ne511': {
+            const file = /^(?:vid|VID)-[\w-]+(?:\.\d[\w-]*)?\.jpg$/;
+            return matches(roots.ne511, file) || matches(roots.ne511Alternate, file);
+        }
+        case 'vdot': return matches(roots.vdot, /^[a-zA-Z0-9_-]{5,64}\.flv\.png$/);
+        default: return false;
+    }
+}
+
 export const wyomingImagePath = 'https://www.wyoroad.info/web-cam/cache';
 export const wyomingStationPage = 'https://www.wyoroad.info/highway/webcameras/view?site=';
+
+export const mobilitatImages = 'https://imgs.mobilitat.ad/prod/';
+export function mobilitatImage(id: string) {
+    if (/^[A-Za-z0-9_]{1,64}$/.test(id)) return mobilitatImages + id + '.gif';
+}
+
+export const fintrafficImages = 'https://weathercam.digitraffic.fi/';
+export function fintrafficImage(id: string) {
+    if (/^C\d{7}$/.test(id)) return fintrafficImages + id + '.jpg';
+}
+
+export const newMexicoImagePath = 'https://nmroads.com/RealMapWAR/GetCameraImage';
+export function newMexicoImage(id: string) {
+    if (/^[a-z0-9][\w@ /-]{0,79}$/i.test(id)) return newMexicoImagePath + '?ts=0&cameraName=' + encodeURIComponent(id);
+}
 
 export const michiganImages = 'https://micamerasimages.net/';
 export const michiganRwis = 'https://mdotjboss.state.mi.us/docs/drive/camfiles/rwis/';
@@ -156,7 +232,7 @@ export const drivingReportsSchema = z.strictObject({
     ...snapshot, entries: z.array(drivingBulletin).max(1_000).refine(uniqueEntries, 'Duplicate road bulletin ID'),
 });
 export const drivingCamerasSchema = z.strictObject({
-    ...snapshot, entries: z.array(drivingCamera).max(1_000).refine(uniqueEntries, 'Duplicate road camera ID'),
+    ...snapshot, entries: z.array(drivingCamera).max(3_000).refine(uniqueEntries, 'Duplicate road camera ID'),
 });
 export type DrivingReports = z.infer<typeof drivingReportsSchema>;
 export type DrivingCameras = z.infer<typeof drivingCamerasSchema>;
@@ -169,6 +245,9 @@ function drivingFeed(kind: 'reports' | 'cameras') {
 }
 export const drivingManifestSchema = z.strictObject({
     version: z.literal(1), updatedAt: isoTime,
+    rusutsuFrames: z.record(z.string().refine(id => rusutsuLenses.has(id)), z.string().regex(rusutsuFrame)).optional(),
+    sugarBowlFrame: z.string().regex(sugarBowlFrame).optional(),
+    sunPeaksFrame: z.string().regex(sunPeaksFrame).optional(),
     bigWhiteFrames: z.record(z.string().regex(/^[a-z0-9]+$/), z.string().regex(/^\d{1,10}$/)).optional(),
     // Retain the v1 field name for existing clients of the Skaping gallery.
     bromontFrames: z.record(z.string().regex(/^[a-z0-9-]+$/), z.string().regex(skapingFrame)).optional(),
@@ -189,7 +268,7 @@ export function normalizeDrivingRoad(value: string) {
 
 // Match signed routes in the camera inventories without widening bulletin matching.
 export function normalizeCameraRoad(value: string) {
-    return normalizeDrivingRoad(value.replace(/^(?:ID|SH|NV|MT|AZ|AB|VT|ME|NH|ON|WI|WIS|PA|NY|MN|WY|MB|SD|NC|MI|M)[ -]?(?=\d)/i, 'SR '));
+    return normalizeDrivingRoad(value.replace(/^(?:ID|SH|NV|MT|AZ|AB|VT|ME|NH|ON|WI|WIS|PA|NY|MN|WY|MB|SD|NC|MI|NM|M|CT|RT|NL|NB|NS|SK|MA|IA|NE|VA|IN|MO|K|ROUTE)[ -]?(?=\d)/i, 'SR '));
 }
 
 export function normalizeDrivingDirection(value: string | undefined): DrivingDirection | undefined {

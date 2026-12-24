@@ -34,7 +34,13 @@
         -73.945984,
         44.2499495
       ],
-      "sheet": "operator-3c8f8a66a02e"
+      "sheet": "operator-3c8f8a66a02e",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial.",
+        "source": "https://www.scottscobblenordic.com/trail-map-conditions"
+      }
     }
   ],
   "imagery": {

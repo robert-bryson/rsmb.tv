@@ -43,7 +43,7 @@ wolf-creek-ski-area,way/1047025031,Lower Lot,Second row immediately across from 
 great-divide-ski-area,way/953809944,Base Lodge,Prior approximate base site retained. Individual rooms and doors unverified.
 great-divide-ski-area,way/1133008775,Huggin’s Lodge,Operator names the mid-mountain lodge. Named Huggins Lodge northwest of the base.
 homewood-mountain-resort,way/598966431,The North Lodge,North Base public services at the named North Lodge.
-homewood-mountain-resort,node/2635421032,The South Lodge,South Base services at the named visitor information point 716 m south of North Lodge.
+homewood-mountain-resort,node/2635421032,Quail Village (South Base),The operator plan marks Quail Village at the south base. The 2024 view shows no south lodge at the node.
 soldier-mountain-ski-area,way/341688230,Base Lodge,Base lodge in the trail key. Retained approximate building site.
 soldier-mountain-ski-area,way/1365830657,Base parking,Single mapped day lot on the approach beside the base lodge.
 monarch-mountain,way/171886605,Monarch Lodge,Public base name and prior facility feature agree.
@@ -74,8 +74,8 @@ coronet-peak,way/297323778,Carpark 2,One of seven individually named parking pol
 coronet-peak,way/1300657511,Carpark 6,One of seven individually named parking polygons on the access road. Number as mapped.
 coronet-peak,way/1300657510,Carpark 7,One of seven individually named parking polygons on the access road. Number as mapped.
 mount-bohemia,way/1022658174,Basecamp Cafeteria Yurt,Named Cafeteria Yurt at the published Basecamp. No patrol or lodging yurts included.
-sundance-mountain-resort,way/1428915175,Mountain Camp Day Lodge,Building 17 in the Mountain Camp key. Approximate base site retained.
-sundance-mountain-resort,node/11380236706,Jake’s Ticket Office,Ticket office by Jake’s Lift in Mountain Camp with a matching ticket node.
+sundance-mountain-resort,way/1428915175,Mountain Camp Day Lodge,Building 19 in the Mountain Camp key. The 2024 view shows construction. Retain approximate site.
+sundance-mountain-resort,node/11380236706,Ticket Office,The full village key lists Ticket Office in Day Lodge 19. Jake’s is lift 17. Retire the separate point on the road.
 sundance-mountain-resort,node/3734753640,Sundance Mountain Outfitters,Named outfitters shop by the resort village ticket office.
 sundance-mountain-resort,way/975780338,Art Studio,Named art studio north of the resort village.
 sundance-mountain-resort,relation/17685265,Mountain Camp parking,Main parking footprint beside Jake’s Lift. No individual row assignments.
@@ -85,7 +85,7 @@ ski-land,way/1018881650,Upper ski-area parking,Inset shows upper skier parking b
 arai-mountain-resort,way/666562003,Village Station,Prior approximate base site retained. Individual rooms and doors unverified.
 arctic-valley,way/1125376105,Alpenglow Lodge,Public base name and prior facility feature agree.
 arctic-valley,way/363381091,Upper lodge parking,"Uppermost lot adjoining Alpenglow Lodge, distinct from the two lower lots to the west."
-donner-ski-ranch,way/187356788,Donner Day Lodge,Public base name and prior facility feature agree.
+donner-ski-ranch,way/187436501,Donner Ski Ranch Main Lodge,Public lodge by Chair 1 and Old 40 confirmed on the dated aerial and operator directions.
 furano-ski-resort,way/1013917553,Furano Ropeway Station,Furano Zone ropeway base on the new trail plan. Prior site remains approximate.
 mt-abram,way/255088002,Mainside Lodge,Mapped Main Lodge by the Way Back Machine lift at the Mainside base.
 schmittenhoehe,way/137263339,P1,One of P1–P6 on the Schmittenhöhebahn approach. Named polygon in the valley station cluster.

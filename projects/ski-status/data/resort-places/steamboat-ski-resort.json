@@ -26,7 +26,13 @@
         -106.7572526,
         40.4555813
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7599089,40.4535601,-106.7545963,40.4576025/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-26"
+      }
     },
     {
       "name": "Thunderhead Lodge",
@@ -37,7 +43,13 @@
         -106.7737536,
         40.4535141
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7764098,40.4514929,-106.7710974,40.4555353/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-26"
+      }
     },
     {
       "name": "Lower Knoll Lot",
@@ -74,7 +86,13 @@
         -106.8073065,
         40.4556341
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8086769,40.4541384,-106.8033642,40.4581809/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-26"
+      }
     },
     {
       "name": "Upper Knoll Lot",
@@ -143,7 +161,13 @@
         -106.8084105,
         40.4556058
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8110668,40.4535846,-106.8057542,40.457627/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-26"
+      }
     }
   ]
 }

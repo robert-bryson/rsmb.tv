@@ -22,7 +22,13 @@
         -123.1925046,
         49.3788501
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.1925046,49.3788501&level=19",
+        "observation": "The smaller freestanding roof beside the road matches the café footprint."
+      }
     },
     {
       "name": "Black Mountain Lodge",
@@ -33,7 +39,12 @@
         -123.2021865,
         49.394611
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.2021865,49.394611&level=17"
+      }
     },
     {
       "name": "Cypress Creek Lodge",
@@ -44,7 +55,12 @@
         -123.204599,
         49.395994
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.204599,49.395994&level=17"
+      }
     },
     {
       "name": "Hollyburn Lodge",
@@ -55,7 +71,12 @@
         -123.184664,
         49.3755707
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.184664,49.3755707&level=17"
+      }
     },
     {
       "name": "Ski Rentals",
@@ -66,7 +87,12 @@
         -123.1933484,
         49.3789651
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.1933484,49.3789651&level=17"
+      }
     },
     {
       "name": "Warming Hut",
@@ -77,7 +103,12 @@
         -123.1927627,
         49.378585
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.1927627,49.378585&level=17"
+      }
     }
   ]
 }

@@ -21,7 +21,12 @@
         138.180284,
         36.990887
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.990887/138.180284/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

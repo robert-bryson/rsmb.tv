@@ -38,7 +38,13 @@
         -94.3046679,
         45.3426818
       ],
-      "sheet": "powder-ridge-base0-p1"
+      "sheet": "powder-ridge-base0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "deferred",
+        "note": "The pin marks the large east lot. The equipment drop-off is at the entrance. Follow current signs for main and overflow parking.",
+        "source": "https://powderridge.com/about-us-amenities/frequently-asked-questions/"
+      }
     }
   ],
   "imagery": {

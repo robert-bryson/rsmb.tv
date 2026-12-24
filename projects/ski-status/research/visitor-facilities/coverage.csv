@@ -49,7 +49,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 5,bridger-bowl,2026/27,3,2,0,2,2,5,0,0,5,1,4,0,5,0,0,0,0,ambiguous,more-labels
 5,mission-ridge,2026/27,2,2,0,2,1,2,0,0,2,1,1,0,2,0,0,0,0,same-feature,more-labels
 5,montana-snowbowl,2026/27,2,2,0,1,1,1,0,0,1,1,0,0,1,0,0,0,0,,more-labels
-6,niseko-united,2026/27,2,3,2,6,6,19,18,0,19,1,18,0,12,7,0,0,0,,more-labels
+6,niseko-united,2026/27,2,3,2,6,6,19,18,0,19,1,18,0,13,6,0,0,0,,more-labels
 6,sierra-at-tahoe-ski-resort,2026/27,1,1,0,2,1,2,0,1,3,1,2,0,3,0,0,0,0,,more-labels
 6,brundage-mountain-resort,2026/27,5,5,0,1,4,1,0,0,1,1,0,0,1,0,0,0,0,,more-labels
 6,kimberley-alpine-resort,2026/27,1,1,0,1,1,5,0,1,6,1,5,0,6,0,0,0,0,,more-labels
@@ -80,7 +80,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 8,sugarloaf,2026/27,1,1,0,1,1,2,0,1,3,1,2,0,3,0,0,0,0,same-feature,more-labels
 8,taos-ski-valley,2026/27,2,3,0,2,2,16,0,0,14,1,13,0,7,0,0,7,2,,more-labels
 9,ischgl-samnaun,2026/27,1,1,1,3,2,2,2,0,2,0,2,0,2,0,0,0,0,miss,more-labels
-9,homewood-mountain-resort,2026/27,1,2,1,2,2,0,0,2,2,1,1,0,1,1,0,0,0,,identify-facilities
+9,homewood-mountain-resort,2026/27,1,2,1,2,2,0,0,2,2,1,1,0,1,0,1,0,0,,identify-facilities
 9,kronplatz,2026/27,1,1,1,0,0,1,1,0,1,0,1,0,1,0,0,0,0,,more-labels
 9,mt-rose-ski-tahoe,2026/27,4,4,0,2,1,1,0,0,1,0,1,0,1,0,0,0,0,,more-labels
 9,solitude-mountain-resort,2026/27,2,3,1,2,2,3,3,1,4,1,3,0,2,2,0,0,0,same-feature,more-labels
@@ -91,7 +91,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 9,stevens-pass,2026/27,1,2,1,1,1,22,15,0,15,1,14,0,4,0,0,11,7,,more-labels
 10,apex-mountain-resort,2026/27,1,1,0,1,1,2,0,0,2,1,1,0,2,0,0,0,0,,more-labels
 10,falls-creek,2026,3,4,0,2,2,4,0,0,4,0,4,0,2,2,0,0,0,,more-labels
-10,the-remarkables,2026,2,2,1,1,2,1,1,0,1,0,1,0,0,1,0,0,0,,more-labels
+10,the-remarkables,2026,2,2,1,1,2,1,1,0,1,0,1,0,0,0,1,0,0,,more-labels
 10,pebble-creek-ski-area,2026/27,1,1,0,1,1,1,0,2,2,1,1,0,0,0,2,0,1,,aerial-review
 10,ordino-arcalis,2026/27,1,1,0,2,2,2,0,0,2,1,1,0,1,0,1,0,0,,more-labels
 10,brighton-resort,2026/27,2,2,0,1,1,1,0,0,1,1,0,0,1,0,0,0,0,miss,more-labels
@@ -137,7 +137,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 14,showdown-montana,2026/27,1,1,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0,miss,identify-facilities
 14,mt-shasta-ski-park,2026/27,2,2,0,1,1,2,0,1,1,1,0,0,1,0,0,0,2,same-feature,more-labels
 14,mount-bohemia,2026/27,1,1,0,1,0,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
-14,sundance-mountain-resort,2026/27,3,6,1,1,2,4,0,1,5,1,4,0,1,2,1,1,0,,more-labels
+14,sundance-mountain-resort,2026/27,3,6,1,1,2,4,0,1,4,1,3,0,2,1,0,1,1,,more-labels
 14,mount-snow,2026/27,2,2,0,2,3,7,0,1,7,1,6,0,7,0,0,0,1,same-feature,more-labels
 15,baldy-mountain-resort,2026/27,3,3,0,1,1,2,0,0,1,1,0,0,0,0,1,0,1,,aerial-review
 15,black-mountain-of-maine,2026/27,3,3,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
@@ -217,7 +217,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 22,waterville-valley-resort,2026/27,4,4,0,1,3,3,0,0,3,1,2,0,3,0,0,0,0,same-feature,more-labels
 22,burke-mountain-resort,2026/27,2,2,0,1,1,2,0,0,2,1,1,0,2,0,0,0,0,same-feature,more-labels
 22,hochzeiger-bergbahnen-pitztal-ag,2026/27,1,1,1,0,0,2,2,0,2,1,1,0,2,0,0,0,0,,more-labels
-22,big-powderhorn,2026/27,1,1,0,2,2,3,0,0,3,1,2,0,2,0,1,0,0,same-feature,more-labels
+22,big-powderhorn,2026/27,1,1,0,2,2,3,0,0,3,1,2,0,3,0,0,0,0,same-feature,more-labels
 22,shames-mountain,2026/27,1,1,0,1,1,0,0,1,1,1,0,0,0,0,1,0,0,,identify-facilities
 23,ragged-mountain-resort,2026/27,2,2,0,2,2,0,0,2,2,1,1,0,2,0,0,0,0,miss,identify-facilities
 23,snowy-range-ski-area,2026/27,1,1,0,1,1,0,0,2,2,1,1,0,0,0,1,1,0,,identify-facilities
@@ -302,7 +302,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 31,andermatt-sedrun,2026/27,1,1,1,2,2,4,4,0,4,0,4,0,3,1,0,0,0,,more-labels
 31,aomori-spring-ski-resort,2026/27,1,1,1,3,1,2,2,1,3,1,2,0,2,0,0,1,0,,more-labels
 31,bear-basin-nordic-center,2026/27,1,1,1,2,1,0,0,1,1,0,1,1,0,0,0,1,0,,identify-facilities
-31,bear-valley-adventure-company,2026/27,1,1,0,2,1,3,0,1,4,1,3,0,1,3,0,0,0,miss,more-labels
+31,bear-valley-adventure-company,2026/27,1,1,0,2,1,3,0,1,4,1,3,0,2,2,0,0,0,miss,more-labels
 31,bergbahnen-hohsaas,2026/27,2,1,1,1,1,1,1,0,1,0,1,0,0,1,0,0,0,,more-labels
 31,bethel-village-trails,2026/27,2,2,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
 31,big-moose,2026/27,2,2,0,1,1,0,0,1,1,1,0,0,0,0,1,0,0,,identify-facilities
@@ -364,7 +364,7 @@ batch,area,season,references,sheets,currentSheets,lodges,parkingRecords,mapLabel
 37,pejo-3000,2026/27,1,1,0,2,1,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
 37,petzen,2026/27,1,1,1,1,0,2,2,0,2,0,2,0,0,2,0,0,0,,more-labels
 37,pinzolo,2026/27,2,2,1,2,2,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
-37,plain-valley-ski-trails,2026/27,2,1,1,0,0,3,3,0,3,1,2,0,1,1,1,0,0,,more-labels
+37,plain-valley-ski-trails,2026/27,2,1,1,0,0,3,3,0,3,1,2,0,2,0,1,0,0,,more-labels
 37,pontedilegno-tonale,2026/27,2,1,1,2,2,2,2,0,2,0,2,0,1,1,0,0,0,,more-labels
 37,portes-du-soleil,2026/27,2,11,10,2,2,0,0,1,1,1,0,0,1,0,0,0,0,,identify-facilities
 37,quarry-road-trails,2026/27,1,1,1,1,2,1,1,0,1,1,0,0,0,1,0,0,0,miss,more-labels

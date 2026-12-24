@@ -22,7 +22,12 @@
         -119.953185,
         49.383668
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.953185,49.383668&level=17"
+      }
     },
     {
       "name": "Nickel Plate visitor parking",
@@ -99,7 +104,15 @@
         -119.955677,
         49.3848496
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44798/21861",
+        "observation": "The pin is on the parking clearing, about 31 m south of the mapped road centerline. The outline crosses the road. Follow winter signs for the plowed limits.",
+        "support": "https://nickelplatenordic.org/find-us/"
+      },
+      "note": "The outline includes part of the road. Check posted parking limits."
     }
   ]
 }

@@ -1,0 +1,33 @@
+batch,area,sector,level,kind,name,added,host,precision,osm,source
+1,portes-du-soleil,Morzine · Super Morzine,base,Access,Super Morzine gondola,1,,building,way/225313589,https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/
+1,portes-du-soleil,Champéry · Village,base,Access,Champéry–Croix de Culet cable car,1,,building,way/256405742,https://www.regiondentsdumidi.ch/files/PDS_PLAN-HIVER-2026-27_RDDM.pdf
+1,skiwelt,Hopfgarten,base,Access,Salvenbahn I valley station,0,,building,way/221480890,https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html
+1,skiwelt,Itter,base,Access,Salvistabahn valley station,1,,point,node/3946944930,https://www.skiwelt.at/en/arrival-by-car.html
+1,grandvalira,Soldeu,base,Access,Soldeu gondola,1,,point,node/53278175,https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf
+1,grandvalira,Pas de la Casa,base,Access,Pas de la Casa chairlift,1,,point,node/664651846,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,mayrhofen,Hochschwendberg,base,Access,Möslbahn valley station,1,,building,way/769045963,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+2,alta-badia,Corvara · Col Alto,base,Access,Col Alto gondola,1,,building,way/183901431,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,Colfosco,base,Access,Colfosco valley station,1,,building,way/42205332,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,val-di-fassa-carezza,Pozza di Fassa,base,Access,Pozza–Buffaure gondola,1,,point,node/725415798,https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf
+2,val-di-fassa-carezza,Nova Levante,base,Access,Nova Levante gondola,1,,site,way/394926964,https://carezza.it/en/lift-systems/lift-systems/tickets-prices
+2,val-di-fassa-carezza,Passo Pordoi,base,Access,Sass Pordoi cable car,1,,point,node/29916899,https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella
+2,shiga-kogen-mountain-resort,Hoppo Onsen,base,Access,Higashitateyama gondola,1,,building,way/255524073,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Takamagahara,base,Dining,Restaurant Dakekanba,1,,building,way/310225433,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Ichinose,base,Dining,Restaurant & Café Hi Happy,1,,building,way/310225431,https://www.shigakogen-ski.or.jp/restaurant/2026/11/01/hihappy/
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,base,Lodging,Shiga Kogen Prince Hotel South,1,,point,node/1070163011,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,base,Lodging,Shiga Kogen Prince Hotel West,1,,point,node/1070163014,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Okushiga Kogen,base,Access,Okushiga gondola,1,,point,node/1070200267,https://www.shigakogen-ski.or.jp/lift/index.php
+2,ischgl-samnaun,Ischgl · Fimba,base,Access,Fimbabahn A3,1,,point,node/247908235,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Samnaun · Ravaisch,base,Access,Twinliner valley station,1,,building,way/138957401,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+3,alpe-cimbra,Fondo Piccolo,base,Access,Fondo Piccolo–Cima Spill chairlift,1,,point,node/3337233437,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Serrada,base,Access,Serrada–Dosso Martinella chairlift,1,,point,node/811756937,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Costa,base,Services,Costa ski pass office,1,,building,way/267743568,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,alpe-cimbra,Fiorentini,base,Services,Coston ski pass office,1,,point,node/11536541991,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,big-sky-resort,Moonlight,base,Lodges,Moonlight Lodge,0,,building,way/209633073,https://cdn.sanity.io/files/8ts88bij/big-sky/b60b44b9f074e91b58345e424f3237dd7f5d60e7.pdf
+3,big-sky-resort,Montage,base,Lodging,Montage Big Sky,0,,point,node/14345664706,https://www.bigskyresort.com/getting-here/base-areas
+4,deer-valley-resort,Jordanelle,base,Access,Jordanelle Express Gondola,1,,point,node/1201257798,https://www.deervalley.com/plan-your-trip/getting-here
+4,kronplatz,Perca,base,Access,Ried gondola,1,,point,node/1573070001,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Piculin,base,Access,Piculin gondola,1,,point,node/354932042,https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers
+4,kronplatz,Passo Furcia,base,Access,Ruis gondola,1,,point,node/325696901,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,zao-onsen-ski-resort,Zao Onsen,base,Access,Zao Onsen bus terminal,0,,building,way/310732755,https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1
+4,zao-onsen-ski-resort,Uwanodai,base,Access,Sky Cable Uwanodai Station,1,,building,way/310732759,https://www.zaochuoropeway.co.jp/jp/winter/guide.php

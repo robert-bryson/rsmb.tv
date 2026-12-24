@@ -27,7 +27,13 @@
       "precision": "building",
       "services": [
         "Country Store"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7899561,44.5869454,-72.7842798,44.5909879/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "The Meeting House",
@@ -38,7 +44,13 @@
         -72.7873239,
         44.5891783
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7899561,44.5869454,-72.7842798,44.5909879/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Madonna & Sterling Base Lodge",
@@ -55,6 +67,12 @@
       ],
       "tenantSheets": {
         "Black Bear Tavern": "smugglers-notch-resort-base13-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7776422,44.5703384,-72.7719676,44.5743808/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
       }
     },
     {
@@ -156,7 +174,13 @@
         -72.780311,
         44.5705016
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7827356,44.5695095,-72.7770611,44.573552/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Parking Lot 2",
@@ -333,7 +357,18 @@
         -72.7794857,
         44.5722063
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7827356,44.5695095,-72.7770611,44.573552/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outline follows the upper parking surface along the tree line."
+      }
     },
     {
       "name": "Parking Lot 3",
@@ -442,7 +477,18 @@
         -72.7802392,
         44.5725599
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7827356,44.5695095,-72.7770611,44.573552/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin sits just inside the south edge of the lower parking strip."
+      }
     },
     {
       "name": "Owls 17-32",
@@ -453,7 +499,13 @@
         -72.7829041,
         44.5950679
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Tamaracks 25-36",
@@ -464,7 +516,18 @@
         -72.7861707,
         44.5935356
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both building layers contain the indicated Tamaracks wing."
+      }
     },
     {
       "name": "Tamaracks 37-42",
@@ -475,7 +538,13 @@
         -72.7856903,
         44.59319
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Tamaracks 43-48",
@@ -486,7 +555,13 @@
         -72.785737,
         44.5940918
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Tamaracks 49-60",
@@ -497,7 +572,13 @@
         -72.785012,
         44.5943197
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Tamaracks 61-70",
@@ -508,7 +589,13 @@
         -72.7843689,
         44.5939365
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Owls 9-16",
@@ -519,7 +606,13 @@
         -72.7837669,
         44.5944026
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Owls 1-8",
@@ -530,7 +623,13 @@
         -72.7842036,
         44.5948986
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7873758,44.5921077,-72.781699,44.5961502/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Tamaracks 1-12",
@@ -541,7 +640,13 @@
         -72.7902604,
         44.5924762
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7917822,44.5908688,-72.7861056,44.5949112/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Kestrels 13-18",
@@ -552,7 +657,13 @@
         -72.7896981,
         44.5933038
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7917822,44.5908688,-72.7861056,44.5949112/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Kestrels 1-6",
@@ -563,7 +674,13 @@
         -72.7885731,
         44.5930299
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7917822,44.5908688,-72.7861056,44.5949112/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Eagles 1-6",
@@ -574,7 +691,13 @@
         -72.7876274,
         44.5926398
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7917822,44.5908688,-72.7861056,44.5949112/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Mountain Laurels 1-16",
@@ -585,7 +708,13 @@
         -72.780814,
         44.5870797
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.783652,44.5850585,-72.777976,44.5891009/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     },
     {
       "name": "Aspens 1-25",
@@ -596,7 +725,13 @@
         -72.7758338,
         44.589287
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.778672,44.5872658,-72.7729956,44.5913082/900x900.jpg?collection=naip&item=vt_m_4407226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-15"
+      }
     }
   ]
 }

@@ -22,7 +22,12 @@
         10.374202,
         47.060422
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46069/69313.jpeg"
+      }
     },
     {
       "name": "Diasbahn parking (south)",
@@ -107,7 +112,17 @@
         10.3747873,
         47.0599116
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/23034/34656.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lot contains the clear valley-side strip alongside the road."
+      }
     },
     {
       "name": "Diasbahn parking (north)",
@@ -152,7 +167,12 @@
         10.3755536,
         47.0609463
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46068/69313.jpeg"
+      }
     }
   ]
 }

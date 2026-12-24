@@ -20,7 +20,13 @@
         -90.0963885,
         46.5088925
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.09907,46.507041,-90.0931965,46.5110835/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-04"
+      }
     },
     {
       "name": "Gun Barrel Lodge",
@@ -31,18 +37,33 @@
         -90.095878,
         46.509232
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.09907,46.507041,-90.0931965,46.5110835/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-04"
+      }
     },
     {
       "name": "Powdermill Inn",
       "kind": "Lodging",
-      "osm": "way/961145258",
+      "osm": "way/961145259",
       "sheet": "big-powderhorn-0-p1",
       "point": [
-        -90.0826548,
-        46.5077798
+        -90.0822034,
+        46.5078707
       ],
-      "precision": "site"
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0855915,46.5057586,-90.0797181,46.509801/900x900.jpg?collection=naip&item=mi_m_4609032_sw_15_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-04",
+        "observation": "Moved from the forecourt to the connected hotel wings at 11330 Powderhorn Road. Four surveys show the same roof. Check signs for reception.",
+        "support": "https://www.powdermillinn.com/contact"
+      },
+      "osmTimestamp": "2026-12-18T21:21:19Z"
     }
   ]
 }

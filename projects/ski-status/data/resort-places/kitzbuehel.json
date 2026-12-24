@@ -22,7 +22,12 @@
         12.3291754,
         47.4282778
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45871/70024.jpeg"
+      }
     },
     {
       "name": "BichlAlm",
@@ -33,7 +38,12 @@
         12.4512946,
         47.4405481
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45865/70069.jpeg"
+      }
     },
     {
       "name": "Gasthaus z'Röhrmoos",
@@ -44,7 +54,17 @@
         12.324624,
         47.4386649
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45866/70023.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines include the inn along its southeast side."
+      }
     },
     {
       "name": "Gauxerstadl",
@@ -55,7 +75,12 @@
         12.3176815,
         47.4049945
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45884/70020.jpeg"
+      }
     },
     {
       "name": "Hochbrunn",
@@ -66,7 +91,12 @@
         12.3580029,
         47.40557
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45884/70035.jpeg"
+      }
     },
     {
       "name": "Hocheckhütte",
@@ -77,7 +107,17 @@
         12.3724752,
         47.4275389
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45872/70040.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the mountain hut listing agree."
+      }
     },
     {
       "name": "Hochkitzbühel bei Tomschy",
@@ -88,7 +128,12 @@
         12.3723597,
         47.4266237
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45872/70040.jpeg"
+      }
     },
     {
       "name": "Hornköpflhütte",
@@ -99,7 +144,12 @@
         12.4340005,
         47.4668924
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45851/70063.jpeg"
+      }
     },
     {
       "name": "Kitzalm",
@@ -110,7 +160,12 @@
         12.3161952,
         47.4163722
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45878/70020.jpeg"
+      }
     },
     {
       "name": "Schi-Alm",
@@ -121,7 +176,12 @@
         12.3325174,
         47.4356026
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45867/70026.jpeg"
+      }
     },
     {
       "name": "Seidlalm",
@@ -132,7 +192,12 @@
         12.3722788,
         47.4378764
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45866/70040.jpeg"
+      }
     },
     {
       "name": "Staudachstub'n",
@@ -143,7 +208,12 @@
         12.3360876,
         47.4430547
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45863/70027.jpeg"
+      }
     },
     {
       "name": "s'Ochsal",
@@ -154,7 +224,12 @@
         12.3434227,
         47.4185141
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45877/70030.jpeg"
+      }
     },
     {
       "name": "Rasmushof",
@@ -165,7 +240,12 @@
         12.3854336,
         47.4448311
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45862/70045.jpeg"
+      }
     },
     {
       "name": "Adlerhütte",
@@ -176,7 +256,17 @@
         12.4083886,
         47.4621236
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45853/70053.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes support the chalet at the edge of the trees."
+      }
     }
   ]
 }

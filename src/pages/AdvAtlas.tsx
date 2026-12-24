@@ -1,3 +1,4 @@
+import { mapShareUrl } from '../utils/shortLinks';
 import { useMapInteraction } from '../hooks/useMapInteraction';
 import { analyticsResultBucket, trackAnalyticsEvent } from '../utils/analytics';
 import { loadTripAtlasMap } from '../features/trips/atlas/loadTripAtlasMap';
@@ -191,7 +192,7 @@ export default function AdvAtlas() {
         const camera = session.current.camera && encodeAtlasCamera(session.current.camera);
         if (camera) next.set('camera', camera);
         updateParams(() => next);
-        return new URL(`${location.pathname}?${next}${location.hash}`, window.location.origin).href;
+        return mapShareUrl(new URL(`${location.pathname}?${next}${location.hash}`, window.location.origin).href);
     };
 
     useLayoutEffect(() => {

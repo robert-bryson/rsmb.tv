@@ -20,7 +20,18 @@
         -73.277058,
         42.419133
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.2797959,42.4171118,-73.2743201,42.4211542/900x900.jpg?collection=naip&item=me_m_4207338_se_18_060_20250803&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-03"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both dated photos and the outlines agree on the long lodge roof."
+      }
     }
   ]
 }

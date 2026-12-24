@@ -12,6 +12,8 @@ A canonical URL identifies the preferred public address for a page.
 | `src/content/sitePages.json` | Public page titles, descriptions, fallback social cards, and platforms |
 | `src/content/siteAliases.json` | Legacy paths and their canonical pages |
 | `src/content/projects.ts` | Project descriptions, screenshots, repositories, and feature dates |
+| `src/utils/shortLinks.ts` | Shared URL construction and lookup for navigation, prefetch, and analytics |
+| `scripts/project-redirects.ts` | Validate the shared names and export project destinations for Terraform |
 | `src/utils/pageMetadata.ts` | Shared page and article metadata |
 | `src/utils/siteMetadata.ts` | Site identity, absolute URLs, and path normalization |
 | `src/hooks/usePageMetadata.ts` | Apply page metadata in React |
@@ -57,9 +59,22 @@ Each public page except Home also includes a `BreadcrumbList`.
 Project metadata includes screenshots, known feature dates, technology keywords, and source repositories when available.
 Do not invent prices, ratings, or reviews to satisfy search result requirements.
 
+## Short link rules
+
+Use `https://rsmb.tv/<slug>` for sharing. Use the destination on `https://www.rsmb.tv` for canonical site URLs, discovery, and search.
+Each [project](project-discovery.md#short-links) and [published post](blog-publishing.md#share-a-post) owns one name.
+Use lowercase letters and digits. Separate words with single hyphens.
+
+The build checks names against each other, site routes, legacy paths, and top-level public files and directories.
+It also reserves `index`, `404`, `api`, `assets`, and retired names.
+Keep the original slug when you rename a project or edit a title.
+Reserve retired slugs in [the validator](../scripts/project-redirects.ts) before removing their records.
+The production build checks the actual import. CI uses fixture posts.
+
 ## Routes and indexing
 
-The build emits `index.html` for Home and `<path>.html` for each public page and legacy path.
+The build emits `index.html` for Home.
+Each public page, legacy path, and short link has a `<path>.html` file and a `<path>/index.html` file.
 Each article has directory indexes under both `/blog/<slug>/index.html` and `/trips/<slug>/index.html`.
 Legacy `<slug>.html` files remain available in both collections. Every copy identifies the article's current collection as canonical.
 
@@ -70,14 +85,14 @@ Legacy post indexes also retain these values when redirecting to `/posts`.
 Tracking parameters and fragments remain outside canonical URLs.
 
 Amplify rewrites public page paths to their generated HTML files.
-Article rewrites preserve the full request path so Amplify can select HTML files or directory indexes.
+The general fallback skips single-segment names. Article and project collection rewrites preserve the full request path for native file lookup.
 Do not append extensions or remove trailing slashes in these rules.
 Those changes can break file URLs or make a missing article redirect to itself during Amplify's automatic URL cleanup.
 The page and article rules must precede the single-page application fallback.
 The default error handler follows normal rewrites and serves the app for missing files.
 Use Amplify's `404-200` rewrite type to keep the requested URL.
 The `404` type redirects to the fallback URL and prevents React from identifying the missing article.
-The local preview selects equivalent metadata and returns HTTP 404 for missing articles.
+The local preview selects equivalent metadata and returns HTTP 404 for missing articles and unknown short names.
 Apply `infra/main.tf` with the HTML deployment. Otherwise direct requests can receive Home metadata.
 Deploy new article directory indexes before you replace existing article rewrites with native file lookup.
 
@@ -105,12 +120,14 @@ It adds no offline cache or service worker. The existing SVG and Apple touch ico
 The icon build derives 48-, 192-, and 512-pixel PNGs from `public/apple-touch-icon.svg`.
 Regenerate the PNGs when the artwork changes. Declared icon dimensions must match their files.
 
-JSON Feed 1.1 supplies summary-length `content_text`, canonical item IDs, and publication dates.
+JSON Feed 1.1 supplies summary-length `content_text`, stable item IDs, and publication dates.
+RSS GUIDs and JSON Feed IDs keep the original `https://rsmb.tv/<collection>/<slug>` format to prevent duplicate subscriptions.
+Article links in both feeds use the canonical `www` host.
 RSS and JSON Feed share their site identity, post selection, and URL construction.
 Neither feed publishes development-only fields. A title edit does not change an item's ID.
 The importer marks unpublished posts in both all-draft and single-draft preview modes.
 This marker also excludes preview-only posts from the sitemap and production page registries.
-Changing an article's canonical collection changes its ID; review this as a subscription migration.
+Changing an article's canonical collection changes its ID. Review this as a subscription migration.
 `npm run build-blog-artifacts` regenerates both feeds and the browser icons without importing source documents.
 
 Production HTML permits `max-image-preview:large`. This allows larger search previews; it does not guarantee them.

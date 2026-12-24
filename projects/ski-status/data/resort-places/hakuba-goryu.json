@@ -22,7 +22,12 @@
         137.8144871,
         36.6638057
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.6638057/137.8144871/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "エスカルプラザ",
@@ -33,7 +38,12 @@
         137.836479,
         36.663025
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.663025/137.836479/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import date as calendar_date
 from pathlib import Path
 from statistics import median
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -136,7 +137,7 @@ def labels(folder):
                     yield key(row['text'] + ' ' + lower['text']), 'stack' + page.stem
 
 
-def inventory():
+def inventory(*, include_pilot=False):
     records = {}
     for name in ['2026', '2026-27']:
         document = read(RESEARCH / f'resort-access-{name}.json')
@@ -150,7 +151,8 @@ def inventory():
         r = areas[area]
         return -(r.get('acres', 0) if r.get('skiing', 'downhill') in ('both', 'downhill') else 0), area
 
-    return {i: records[i] for i in sorted(records.keys() - pilot, key=rank)}
+    ids = records.keys() if include_pilot else records.keys() - pilot
+    return {i: records[i] for i in sorted(ids, key=rank)}
 
 
 def names(tags):
@@ -254,6 +256,19 @@ def table(path, lines, fields=None):
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
+
+
+def require_https(url):
+    parsed = urlsplit(url)
+    require(parsed.scheme == 'https' and parsed.hostname and parsed.username is None and url.isprintable()
+            and not any(char.isspace() or char == '\\' for char in url), 'Expected an HTTPS source')
+
+
+def evidence_path(root, relative):
+    """Keep local evidence inside its archive, including through symlinks."""
+    path = (root / relative).resolve()
+    require(not Path(relative).is_absolute() and path.is_relative_to(root.resolve()), 'Invalid archive path')
+    return path
 
 
 def checked_sources(cache, sheets, assets):
@@ -380,19 +395,28 @@ def build(area, record, decisions, primary, maps, features, anchors, cache, stam
             require(kind == 'Parking' and feature['tags']['name'] == row['asRead'], f'Changed lot code {row}')
         elif row['match'] == 'anchor':
             require(ident == base and name == primary['name'] and not primary.get('approximate'), f'Invalid reuse {row}')
+        elif row['match'] == 'base-site':
+            require(kind == 'Access' and row['label'] == 'directory' and not row['host'],
+                    f'Invalid base site {row}')
         elif row['match'] != 'visual':
             require(key(row['asRead'] or name) in map(key, names(feature['tags'])), f'Name changed {row}')
         if row['host']:
             host, footprint = hosts[row['host']]
-            require(kind in ('Dining', 'Services') and host['precision'] == 'building', f'Bad tenant {row}')
+            assigned = row['label'].startswith('directory-host')
+            approximate = assigned and row['host'] == base and primary.get('approximate') and footprint
+            require(kind in ('Dining', 'Services') and (host['precision'] == 'building' or approximate),
+                    f'Bad tenant {row}')
             # Explicit building assignment on a directory takes precedence over a conflicting shop node.
-            require(inside(footprint, point) or row['label'].startswith('directory-host'), f'Outside host {row}')
+            require(inside(footprint, point) or assigned, f'Outside host {row}')
             host.setdefault('food' if kind == 'Dining' else 'services', []).append(name)
             if code != host['sheet']:
                 host.setdefault('tenantSheets', {})[name] = code
             continue
         precision = 'point' if not ring else 'building' if feature['tags'].get('building') else 'site'
         site = dict(name=name, kind=kind, osm=ident, sheet=code)
+        if row['match'] == 'base-site':
+            precision = 'site'
+            site['note'] = 'Approximate base area. Confirm current services and access with the resort.'
         if ident == base:
             require((ring and inside(ring, primary['coordinates'])) or distance(point, primary['coordinates']) < 1,
                     f'Anchor moved {row}')
@@ -667,9 +691,21 @@ def aerial_batches(results):
 
 
 def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
+    from visitor_expansion import Expansion
+    from visitor_followup import FollowUp
+    from visitor_precision import Precision
+    from visitor_site_review import SiteReview
+    from visitor_catalog_checks import catalog_checks
+    from visitor_catalog_review import CatalogReview
+    from visitor_winter_review import WinterReview
+    from visitor_entrance_review import EntranceReview
+    from visitor_arrival_review import ArrivalReview
+    import visitor_large_areas
+
     records = inventory()
     maps = {x['sheet']: x for x in rows(AUDIT / 'maps.csv')}
-    primary = read(DATA / 'resort-lodges.json')['lodges']
+    catalog = CatalogReview(read(DATA / 'resort-lodges.json')['lodges'])
+    primary = catalog.primary.copy()
     networks = read(DATA / 'resort-mountains.json')
     decisions = defaultdict(list)
     for row in rows(AUDIT / 'review.csv'):
@@ -677,6 +713,13 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
     require(set(decisions) <= records.keys() and {s['id'] for s in maps.values()} == records.keys(),
             'Map inventory changed. Refresh the batch queue before publishing.')
     aerial = read(AUDIT / 'aerial-review/review.json')
+    expansion = Expansion(primary, aerial, cache)
+    followup = FollowUp(expansion)
+    precision = Precision(followup)
+    site_review = SiteReview(precision)
+    access_review = SiteReview(precision, site_review)
+    field_review = SiteReview(precision, access_review)
+    primary = expansion.primary
     expected = {area for area in records if decisions[area]} | {i for i, review in aerial.items() if review['places']}
     stale = {f.stem for f in PLACES.glob('*.json') if f.stem in records and f.stem not in expected}
     require(not stale, f'Review stale files before continuing: {stale}')
@@ -694,13 +737,21 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
         base = primary.get(area, {})
         chosen = decisions[area]
         # Retain the original control sample across subsequent corrections.
-        baseline = aerial.get(area, {}).get('previousLodge', base)
+        previous = aerial.get(area) or expansion.corrections.get(area, {})
+        baseline = previous.get('previousLodge', base)
         test = control(area, record, baseline, features[area])
         if test:
             compare(test, anchors, features[area], baseline)
             controls.append(dict(batch=group, **test))
-        data, reuse = build(area, record, chosen, base, maps, features[area] | closeups[area],
+        geo = features[area] | closeups[area]
+        # A later correction can select a polygon already in the original area survey.
+        ident = osm(base.get('source', ''))
+        if area in expansion.corrections and ident in geo:
+            anchors[ident] = geo[ident]
+        data, reuse = build(area, record, chosen, base, maps, geo,
                             anchors, cache, stamp, date)
+        if area in expansion.corrections and ident:
+            expansion.check_building(area, data, geo[ident])
         linked[area] = reuse
         sites = data['places']
         if sites:
@@ -755,7 +806,49 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
                                 terrain='network' if area in networks else 'base', **stats))
     if not batch:
         reports.extend([('aerial-review/coverage', results), ('aerial-review/batches', list(aerial_batches(results)))])
+    # The hand-edited pilot starts with current data. Restore moved points for the historical checks.
+    for area in expansion.order:
+        path = PLACES / (area + '.json')
+        if area not in records and not batch:
+            outputs[path] = read(path)
+            catalog.restore(area, outputs[path])
+            field_review.restore_pilot(area, outputs[path])
+            access_review.restore_pilot(area, outputs[path])
+            site_review.restore_pilot(area, outputs[path])
+            precision.restore_pilot(area, outputs[path])
+        if path in outputs:
+            expansion.apply(area, outputs[path], decisions[area])
+            followup.apply(area, outputs[path], maps, assets, networks[area])
+            precision.apply(area, outputs[path], networks[area], maps, assets)
+            site_review.apply(area, outputs[path], networks[area])
+            access_review.apply(area, outputs[path], networks[area])
+            field_review.apply(area, outputs[path], networks[area])
+            if area in current and area in followup.review:
+                kinds = Counter(site['precision'] for site in outputs[path]['places'])
+                current[area].update(buildings=kinds['building'], points=kinds['point'], sites=kinds['site'])
     reports.extend([('coverage', coverage), ('controls', controls), ('batches', batches(coverage))])
+    if not batch:
+        reports.extend(expansion.reports())
+        reports.extend(followup.reports())
+        reports.extend(precision.reports())
+        reports.extend(site_review.reports())
+        reports.extend(access_review.reports())
+        reports.extend(field_review.reports())
+        reports.extend(catalog_checks(outputs, expansion, anchors, features, closeups, catalog.primary))
+    catalog.apply(outputs, partial=bool(batch))
+    if not batch:
+        reports.extend(catalog.reports())
+    winter = WinterReview(catalog)
+    winter.apply(outputs, partial=bool(batch))
+    entrances = EntranceReview(winter)
+    entrances.apply(outputs, partial=bool(batch))
+    arrivals = ArrivalReview(entrances)
+    arrivals.apply(outputs, partial=bool(batch))
+    if not batch:
+        reports.extend(winter.reports())
+        reports.extend(entrances.reports())
+        reports.extend(arrivals.reports())
+    reports.extend(visitor_large_areas.apply(outputs, networks, cache, assets, partial=bool(batch)))
     for path, data in outputs.items():
         if write:
             if not path.exists() or data != read(path):
@@ -771,7 +864,8 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
                     [r for r in rows(path) if not batch or int(r['batch']) == batch], f'Stale {name}')
     if suggest:
         table(suggest, candidates, ['batch', 'area', 'osm', 'name', 'kind', 'sheet', 'page', 'rule'])
-    print(len(coverage), 'areas checked,', len(outputs), 'with places,', sum(r['pins'] for r in coverage), 'pins')
+    print(len(coverage), 'non-pilot areas checked,', len(outputs), 'with places,',
+          sum(len(d['places']) for d in outputs.values()), 'pins')
     print('Controls:', dict(Counter(r['result'] for r in controls)))
 
 

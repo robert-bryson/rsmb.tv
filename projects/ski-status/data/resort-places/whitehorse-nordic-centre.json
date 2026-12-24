@@ -22,7 +22,12 @@
         -135.0990568,
         60.7311112
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-135.0990568,60.7311112&level=17"
+      }
     },
     {
       "name": "Mount McIntyre Recreation Centre",
@@ -33,7 +38,12 @@
         -135.101177,
         60.730489
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-135.101177,60.730489&level=17"
+      }
     }
   ]
 }

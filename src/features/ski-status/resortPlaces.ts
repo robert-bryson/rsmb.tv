@@ -6,30 +6,89 @@ import type { mountainProjector } from './mountainView';
 import { httpsUrl, isoTime, passSeasonId, skiCoordinates } from './schemas';
 
 const nonempty = z.string().trim().min(1);
+const imagerySources = {
+    'Utah County': 'https://gisaerials.utahcounty.gov/arcgis/rest/services/Imagery_WGS84_WebMercator/2025_Pictometry_WGS84/ImageServer/exportImage?',
+    'Queenstown Lakes District Council': 'https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?',
+    'Lantmäteriet': 'https://minkarta.lantmateriet.se/map/ortofoto?',
+    'USDA NAIP': 'https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/',
+    'Esri World Imagery': 'https://www.arcgis.com/apps/mapviewer/',
+    'Esri Clarity': 'https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/',
+    'NLS Finland': 'https://tiles.kartat.kapsi.fi/ortokuva?',
+    'Vermont VCGI': 'https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR',
+    'GSI Japan': 'https://maps.gsi.go.jp/',
+    swisstopo: 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/',
+    'basemap.at': 'https://maps.wien.gv.at/basemap/bmaporthofoto30cm/',
+    'IGN France': 'https://data.geopf.fr/wmts?',
+    'Fairbanks North Star Borough': 'https://gisportal.fnsb.gov/image/rest/services/Imagery_2023_Pict_Fairbanks/MapServer/export?',
+    'Ontario Imagery': 'https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?',
+};
 const imagery = z.strictObject({
-    provider: z.enum(['USDA NAIP', 'GSI Japan', 'Esri World Imagery']),
+    provider: z.enum(Object.keys(imagerySources) as (keyof typeof imagerySources)[]),
     url: httpsUrl,
     captured: z.iso.date().optional(),
-}).refine(({ provider, url, captured }) => {
-    if (provider === 'USDA NAIP') return !!captured && url.startsWith('https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/');
-    return !captured && url.startsWith(provider === 'GSI Japan' ? 'https://maps.gsi.go.jp/' : 'https://www.arcgis.com/');
-});
+}).refine(({ provider, url, captured }) =>
+    url.startsWith(imagerySources[provider]) && !!captured === (provider === 'USDA NAIP'));
+const placeKind = z.enum(['Lodges', 'Parking', 'Dining', 'Services', 'Access', 'Shelters', 'Lodging']);
 const place = z.strictObject({
     name: nonempty,
-    kind: z.enum(['Lodges', 'Parking', 'Dining', 'Services', 'Access', 'Shelters', 'Lodging']),
+    sector: nonempty.optional(),
+    kind: placeKind,
     precision: z.enum(['point', 'junction', 'lot', 'building', 'site']),
     point: skiCoordinates,
+    positionCheck: z.strictObject({
+        checkedOn: z.iso.date(),
+        outcome: z.enum(['confirmed', 'corrected', 'deferred']),
+        note: nonempty,
+        source: httpsUrl.optional(),
+        previous: skiCoordinates.optional(),
+        previousName: nonempty.optional(),
+        previousKind: placeKind.optional(),
+        checkIn: nonempty.optional(),
+        view: imagery.optional(),
+    }).optional(),
     osm: z.string().regex(/^(node|way|relation)\/[1-9]\d*$/).optional(),
+    osmTimestamp: isoTime.optional(),
     overture: httpsUrl.refine(url => url.startsWith('https://explore.overturemaps.org/?mode=inspect&feature=buildings.building.')).optional(),
     aerialPoint: z.literal(true).optional(),
+    parkingPoint: z.enum(['entrance', 'garage']).optional(),
+    aerial: imagery.safeExtend({
+        result: z.enum(['aligned', 'edge', 'unclear', 'conflict', 'corrected', 'site']),
+        method: z.enum(['lidar', 'footprint', 'construction', 'plan']).optional(),
+        checkedOn: z.iso.date().optional(),
+        observation: nonempty.optional(),
+        support: httpsUrl.optional(),
+    }).refine(check => !!check.observation || (check.result !== 'site' && !check.support && !check.method))
+        .refine(check => {
+            if (check.method === 'plan') return check.result === 'corrected' && !!check.support;
+            return !check.method || check.result === 'aligned' || (check.method === 'lidar' && check.result === 'corrected');
+        }).optional(),
     sheet: nonempty,
     food: nonempty.array().min(1).optional(),
     services: nonempty.array().min(1).optional(),
     tenantSheets: z.record(nonempty, nonempty).optional(),
     note: nonempty.optional(),
+    buildings: z.array(z.strictObject({
+        label: nonempty,
+        osm: z.string().regex(/^way\/\d+$/),
+        point: skiCoordinates,
+        outline: skiCoordinates.array().min(4).refine(ring => ring[0].every((v, i) => v === ring.at(-1)![i])),
+    })).min(1).optional(),
+    buildingSource: httpsUrl.optional(),
     outline: skiCoordinates.array().min(4).optional(),
-}).refine(({ kind, precision, outline, osm, overture, aerialPoint }) => {
+}).refine(({ positionCheck: check, point }) => {
+    if (!check) return true;
+    if (check.outcome !== 'corrected') return !check.previous && !check.view && !check.previousName && !check.previousKind;
+    return check.previous?.some((value, i) => value !== point[i]) === true;
+}, 'A correction needs a distinct previous position').refine(({
+    kind, precision, outline, osm, osmTimestamp, overture, aerialPoint, parkingPoint, buildings, buildingSource,
+}) => {
+    if (!!buildings !== !!buildingSource) return false;
+    if (buildings && (kind !== 'Lodging' || !osm || precision !== 'site'
+        || new Set(buildings.map(b => b.label)).size !== buildings.length
+        || new Set(buildings.map(b => b.osm)).size !== buildings.length)) return false;
+    if (osmTimestamp && !osm) return false;
     if ([osm, overture, aerialPoint].filter(Boolean).length !== 1) return false;
+    if (parkingPoint) return kind === 'Parking' && precision === 'point' && !!osm?.startsWith('node/') && !outline;
     if (aerialPoint) return kind === 'Parking' && precision === 'site' && !outline;
     if (overture) return kind !== 'Parking' && precision === 'site' && !outline;
     if (kind !== 'Parking') return !outline && precision !== 'lot';
@@ -53,7 +112,13 @@ export const placesSchema = z.strictObject({
 }).refine(({ sources, sourceLabels, places, osmTimestamp, attribution, license, imagery }) => {
     const hasOsm = places.some(p => p.osm);
     if ([osmTimestamp, attribution, license].some(value => Boolean(value) !== hasOsm)) return false;
+    if (places.some(p => p.aerial) && (imagery || places.some(p => !p.aerial || !p.osm))) return false;
     if (places.some(p => (p.aerialPoint && imagery?.provider !== 'USDA NAIP') || (p.overture && !imagery))) return false;
+    for (const place of places) {
+        const target = place.positionCheck?.checkIn;
+        if (target && (place.kind !== 'Lodging' || target === place.name
+            || places.filter(p => p.name === target).length !== 1)) return false;
+    }
     const backed = (sheet: string) => Object.hasOwn(sources, sheet)
         && (!sourceLabels || Object.hasOwn(sourceLabels, sheet));
     return places.every(p => backed(p.sheet) && Object.entries(p.tenantSheets ?? {}).every(([name, sheet]) =>
@@ -63,7 +128,11 @@ export const placesSchema = z.strictObject({
 
 export type Places = z.infer<typeof placesSchema>;
 export type ResortPlace = Places['places'][number];
-export interface PlaceTarget { place: ResortPlace; name: string }
+export interface PlaceTarget {
+    place: ResortPlace;
+    name: string;
+    building?: NonNullable<ResortPlace['buildings']>[number];
+}
 
 export function placeGroups(places: ResortPlace[]) {
     const byKind = new Map<string, PlaceTarget[]>();
@@ -82,10 +151,10 @@ export function placeGroups(places: ResortPlace[]) {
 
 // Keep markers at their actual locations. Crowded sites remain reachable in Go to.
 export function layoutPlaces(places: ResortPlace[], selected: ResortPlace | undefined, project: ReturnType<typeof mountainProjector>,
-    width: number, height: number, obstacles: TooltipRect[]) {
+    width: number, height: number, obstacles: TooltipRect[], building?: PlaceTarget['building']) {
     const ordered = selected ? [selected, ...places.filter(p => p !== selected)] : places;
     return ordered.flatMap(place => {
-        const { x, y, covered } = project(place.point);
+        const { x, y, covered } = project(place === selected && building ? building.point : place.point);
         if (covered || x < 22 || x > width - 22 || y < 22 || y > height - 22) return [];
         const box = { left: x - 22, right: x + 22, top: y - 22, bottom: y + 22 };
         if (place !== selected && obstacles.some(other => overlaps(box, other))) return [];
@@ -96,7 +165,7 @@ export function layoutPlaces(places: ResortPlace[], selected: ResortPlace | unde
 
 export interface PlaceOverlay {
     sites: ResortPlace[];
-    selected?: ResortPlace;
+    selected?: PlaceTarget;
     onChoose: (target: PlaceTarget, opener: HTMLButtonElement) => void;
 }
 

@@ -22,7 +22,12 @@
         9.8018508,
         46.5024975
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69104/46365.jpeg"
+      }
     },
     {
       "name": "Glüna",
@@ -33,7 +38,12 @@
         9.8112281,
         46.5182381
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69108/46357.jpeg"
+      }
     },
     {
       "name": "Langosteria",
@@ -44,7 +54,12 @@
         9.8283411,
         46.4995824
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69114/46367.jpeg"
+      }
     },
     {
       "name": "Quattro Bar",
@@ -55,7 +70,12 @@
         9.8192634,
         46.5082695
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69111/46362.jpeg"
+      }
     },
     {
       "name": "Trutz",
@@ -66,7 +86,17 @@
         9.8117917,
         46.4930263
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69108/46370.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss cadastral plan and address support the inside corner of the restaurant."
+      }
     },
     {
       "name": "White Marmot Restaurant & Bar",
@@ -77,7 +107,12 @@
         9.8189255,
         46.5075649
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69110/46363.jpeg"
+      }
     },
     {
       "name": "Alpina Hütte",
@@ -88,7 +123,12 @@
         9.8142213,
         46.508526
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69109/46362.jpeg"
+      }
     },
     {
       "name": "Chamanna Saluver",
@@ -99,7 +139,17 @@
         9.8051466,
         46.5240997
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69105/46354.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut coincides with the Swiss cadastral building and register address."
+      }
     }
   ]
 }

@@ -22,7 +22,13 @@
         -106.5079584,
         39.5993805
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5105816,39.5973593,-106.5053352,39.6014017/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Beano's Cabin",
@@ -33,7 +39,13 @@
         -106.5305114,
         39.5816154
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5331339,39.5795942,-106.5278889,39.5836366/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Spruce Saddle Lodge",
@@ -44,7 +56,13 @@
         -106.5089707,
         39.5835721
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5115933,39.5815509,-106.5063481,39.5855933/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Elk Lot",
@@ -153,7 +171,18 @@
         -106.5264841,
         39.6318706
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5291085,39.6298494,-106.5238597,39.6338918/900x900.jpg?collection=naip&item=co_m_3910620_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The existing outline follows the paved lot at the road bend."
+      }
     },
     {
       "name": "Candy Cabin",
@@ -164,7 +193,13 @@
         -106.5404434,
         39.5945371
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5430664,39.5925159,-106.5378204,39.5965583/900x900.jpg?collection=naip&item=co_m_3910628_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     }
   ]
 }

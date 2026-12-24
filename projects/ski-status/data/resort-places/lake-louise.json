@@ -20,7 +20,12 @@
         -116.1614829,
         51.442825
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1614829,51.442825&level=17"
+      }
     },
     {
       "name": "Kuma Yama",
@@ -31,7 +36,12 @@
         -116.1621617,
         51.4417082
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1621617,51.4417082&level=17"
+      }
     },
     {
       "name": "Temple Lodge",
@@ -42,7 +52,17 @@
         -116.1137127,
         51.4501025
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1137127,51.4501025&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines include the lodge near the terrace."
+      }
     }
   ]
 }

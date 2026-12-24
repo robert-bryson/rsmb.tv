@@ -20,7 +20,12 @@
         10.8622539,
         46.9126588
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46148/69490.jpeg"
+      }
     },
     {
       "name": "Riffelseehütte",
@@ -31,7 +36,12 @@
         10.8574839,
         46.9612357
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46122/69489.jpeg"
+      }
     }
   ]
 }

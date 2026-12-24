@@ -24,7 +24,18 @@
         -105.7732476,
         39.8579704
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7758806,39.8559492,-105.7706146,39.8599916/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the aerials show the same cross-shaped lodge."
+      }
     },
     {
       "name": "Snoasis",
@@ -35,7 +46,13 @@
         -105.7765767,
         39.885726
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7792108,39.8837048,-105.7739426,39.8877472/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Sunspot",
@@ -46,7 +63,13 @@
         -105.7760156,
         39.8748962
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7786493,39.872875,-105.7733819,39.8769174/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Balcony House",
@@ -57,7 +80,18 @@
         -105.762912,
         39.88653
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7653865,39.8833079,-105.7601184,39.8873504/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin lies on the inside wing of Balcony House in both outlines."
+      }
     },
     {
       "name": "Corona Siding Parking",
@@ -126,7 +160,13 @@
         -105.753943,
         39.8675302
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.75614,39.8659078,-105.7508732,39.8699502/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Dotsero Junction Parking",
@@ -195,7 +235,13 @@
         -105.7593134,
         39.8748372
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7619471,39.872816,-105.7566797,39.8768584/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Rollins Pass Parking",
@@ -240,7 +286,13 @@
         -105.7530702,
         39.8683278
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.75614,39.8659078,-105.7508732,39.8699502/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Utah Junction Parking",
@@ -305,7 +357,13 @@
         -105.7584788,
         39.8700068
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7611123,39.8679856,-105.7558453,39.872028/900x900.jpg?collection=naip&item=co_m_3910510_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Village Parking Garage",
@@ -358,7 +416,13 @@
         -105.7625929,
         39.8841283
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7653865,39.8833079,-105.7601184,39.8873504/900x900.jpg?collection=naip&item=co_m_3910502_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     }
   ]
 }

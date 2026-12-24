@@ -20,7 +20,12 @@
         6.5045641,
         45.3767064
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Intersport - Front de Neige",
@@ -31,7 +36,12 @@
         6.504109,
         45.376575
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Sport 2000",
@@ -42,7 +52,12 @@
         6.5041513,
         45.3772522
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46954&TILECOL=67904&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Proxi",
@@ -53,7 +68,17 @@
         6.5039366,
         45.3771992
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The French building layer includes the store along the inside bend."
+      }
     },
     {
       "name": "SIMPLE & MEILLEUR",
@@ -64,7 +89,12 @@
         6.5056942,
         45.3764064
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67904&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Cochet",
@@ -185,7 +215,12 @@
         6.5044579,
         45.3752901
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=23478&TILECOL=33952&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Skiset - Togosports",
@@ -196,7 +231,12 @@
         6.5045485,
         45.3788398
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46954&TILECOL=67904&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Maison du Tourisme",
@@ -207,7 +247,12 @@
         6.5038534,
         45.3797683
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46953&TILECOL=67903&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Lodji",
@@ -218,7 +263,12 @@
         6.5035279,
         45.3769781
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46955&TILECOL=67903&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "La Rissole",
@@ -229,7 +279,12 @@
         6.5046269,
         45.3791702
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46953&TILECOL=67904&FORMAT=image/jpeg"
+      }
     }
   ]
 }

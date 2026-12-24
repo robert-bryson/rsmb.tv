@@ -22,7 +22,12 @@
         -75.851219,
         45.509086
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-75.851219,45.509086&level=17"
+      }
     },
     {
       "name": "Skyline Lodge",
@@ -33,7 +38,12 @@
         -75.8366236,
         45.512018
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-75.8366236,45.512018&level=17"
+      }
     }
   ]
 }

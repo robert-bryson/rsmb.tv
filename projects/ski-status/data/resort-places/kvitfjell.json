@@ -20,7 +20,12 @@
         10.1364241,
         61.4698302
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1364241,61.4698302&level=17"
+      }
     },
     {
       "name": "Tyrihanstunet",
@@ -28,10 +33,29 @@
       "osm": "node/649417485",
       "sheet": "kvitfjell-0-p1",
       "point": [
-        10.1086415,
-        61.4527386
+        10.1085189,
+        61.4526135
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1086415,61.4527386&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Tyrihanstunet includes several dining rooms. The operator’s Bjønnlia 45 address matches this roof in the cluster. Check your reservation for the individual room.",
+        "source": "https://www.tyrihanstunet.no/",
+        "previous": [
+          10.1086415,
+          61.4527386
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1085189,61.4526135&level=17"
+        }
+      }
     },
     {
       "name": "Varden Restaurant",
@@ -42,7 +66,12 @@
         10.091845,
         61.434765
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.091845,61.434765&level=17"
+      }
     }
   ]
 }

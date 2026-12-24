@@ -22,7 +22,13 @@
         -121.4042394,
         46.6126573
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4071818,46.6106361,-121.401297,46.6146785/900x900.jpg?collection=naip&item=wa_m_4612129_ne_10_060_20230703_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-03"
+      }
     },
     {
       "name": "White Pass Day Lodge",
@@ -33,7 +39,13 @@
         -121.391269,
         46.637402
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.3942127,46.6353808,-121.3883253,46.6394232/900x900.jpg?collection=naip&item=wa_m_4612121_se_10_060_20230718_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
     }
   ]
 }

@@ -20,7 +20,17 @@
         10.1246812,
         47.2483797
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45968/69222.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut outline and nearby listing match the larger roof by the track."
+      }
     },
     {
       "name": "Balmalp",
@@ -31,7 +41,12 @@
         10.1079062,
         47.2106844
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45988/69216.jpeg"
+      }
     },
     {
       "name": "Der Wolf",
@@ -42,7 +57,12 @@
         10.1227146,
         47.2195637
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45984/69221.jpeg"
+      }
     },
     {
       "name": "Kriegeralpe",
@@ -53,7 +73,12 @@
         10.1153866,
         47.2186913
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45984/69218.jpeg"
+      }
     },
     {
       "name": "Rud-Alpe",
@@ -64,7 +89,12 @@
         10.134508,
         47.2108892
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45988/69225.jpeg"
+      }
     },
     {
       "name": "sport.park.lech",
@@ -75,7 +105,12 @@
         10.1490169,
         47.2139423
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45987/69231.jpeg"
+      }
     }
   ]
 }

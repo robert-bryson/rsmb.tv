@@ -74,7 +74,12 @@
         -72.220369,
         45.3176342
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.220369,45.3176342&level=16"
+      }
     },
     {
       "name": "Parking P2",
@@ -155,7 +160,12 @@
         -72.2195815,
         45.3185304
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2195815,45.3185304&level=16"
+      }
     },
     {
       "name": "Parking P3",
@@ -244,7 +254,12 @@
         -72.2218276,
         45.3198898
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2218276,45.3198898&level=16"
+      }
     },
     {
       "name": "Parking P6",
@@ -289,7 +304,12 @@
         -72.2078928,
         45.31153
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2078928,45.31153&level=17"
+      }
     },
     {
       "name": "Location d'équipement",
@@ -300,7 +320,12 @@
         -72.2209549,
         45.3180163
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.2209549,45.3180163&level=17"
+      }
     }
   ]
 }

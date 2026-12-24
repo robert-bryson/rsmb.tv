@@ -17,10 +17,18 @@
       "osm": "node/3117489092",
       "sheet": "black-jack-cross-country-ski-club-0-p1",
       "point": [
-        -117.843547,
-        49.1470901
+        -117.8437192,
+        49.1471621
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.843547,49.1470901&level=18",
+        "observation": "Moved 14.9 m northwest to the pitched roof at the edge of the clearing by Gibbard’s. The club map places the cabin here but its symbol spans several dozen metres.",
+        "support": "https://www.skiblackjack.ca/s/Black-Jack-Ski-Club-Biathlon-2022.pdf",
+        "method": "lidar"
+      }
     },
     {
       "name": "Torresan's Cabin",
@@ -28,10 +36,29 @@
       "osm": "node/3841348061",
       "sheet": "black-jack-cross-country-ski-club-0-p1",
       "point": [
-        -117.81694,
-        49.1311756
+        -117.8170388,
+        49.1312052
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.81694,49.1311756&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The club map places the cabin at the loop. A provincial orthophoto and a second aerial show the isolated roof just west of the trail waypoint.",
+        "source": "https://www.skiblackjack.ca/trail-maps",
+        "previous": [
+          -117.81694,
+          49.1311756
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8170388,49.1312052&level=17"
+        }
+      }
     }
   ]
 }

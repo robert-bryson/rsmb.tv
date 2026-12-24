@@ -379,9 +379,11 @@ export function competingHits(hits: TerrainHit[]) {
 
 export function namedTerrainHit(mountain: MountainView, line: MountainLine): TerrainHit {
     const { name: title, type, paths } = line;
-    const lifts = type === 'lift' ? mountain.lifts.filter(item => item.name === title) : [];
-    const trails = type === 'trail' ? mountain.trails.filter(item => item.name === title) : [];
-    const runs = type === 'trail' ? mountain.runs.filter(item => item.name === title) : [];
+    const matches = (item: { name: string; path: MountainLine['paths'][number] }) =>
+        item.name === title || (!item.name.trim() && paths.includes(item.path));
+    const lifts = type === 'lift' ? mountain.lifts.filter(matches) : [];
+    const trails = type === 'trail' ? mountain.trails.filter(matches) : [];
+    const runs = type === 'trail' ? mountain.runs.filter(matches) : [];
     const uses = new Set([...trails.map(item => item.use), ...runs.map(() => 'downhill')]);
     const grades = new Set([...trails.map(item => item.difficulty), ...runs.map(item => item.grade)]);
     return { key: JSON.stringify([mountain.id, type, title]), title, type, areaId: mountain.id, paths, distance: 0,

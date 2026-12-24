@@ -1,0 +1,194 @@
+[
+  {
+    "area": "the-remarkables",
+    "name": "Ice Bar",
+    "feature": "node/11118425345",
+    "origin": [
+      168.8216578,
+      -45.0616996
+    ],
+    "point": [
+      168.8216578,
+      -45.0616996
+    ],
+    "scope": "winter counter on the Ice Bar terrace",
+    "outcome": "deferred",
+    "note": "From the Curvey Basin lift, look for the seasonal Ice Bar above Colosseum. This pin marks the terrace. The serving cabins can move.",
+    "evidence": "Public location tags for the terrace photo and the food photo fall 205.6 m and 452.9 m from the pin. They are 298.2 m apart and neither identifies the prepared pad on the council image. Schedule 4.1, page 72 of the concession describes portable cabins. The site is known but the winter counter position is still uncertain.",
+    "nextCheck": "Compare a surveyed winter cabin corner or a clear winter orthophoto with the two sets of terrace supports.",
+    "references": [
+      {
+        "url": "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/",
+        "file": "rtravel.html",
+        "kind": "reference",
+        "sha256": "f64afe1ffcf3b69df1db6565719b04fb1b4c0eedfb3a0d7e81f2d67d7a588293",
+        "format": "html"
+      },
+      {
+        "url": "https://www.flickr.com/photo.gne?id=55254341753",
+        "file": "rfl0.html",
+        "kind": "reference",
+        "sha256": "c44e2998d40849a774e47a2f62053bfaa9c455462059471daefd75f98ec7fd32",
+        "format": "html"
+      },
+      {
+        "url": "https://live.staticflickr.com/65535/55254341753_bc93f2ec67_b.jpg",
+        "file": "rf0.jpg",
+        "kind": "photo",
+        "sha256": "37df1012d40a9ec5a58067605630db9911efeff88ba9291efeef5522adad21d4",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://www.flickr.com/photo.gne?id=55253301592",
+        "file": "rfl1.html",
+        "kind": "reference",
+        "sha256": "20fca41785c759d94a714062e67d47e3542473ab2829f06df876a1ab05479675",
+        "format": "html"
+      },
+      {
+        "url": "https://live.staticflickr.com/65535/55253301592_484461a824_b.jpg",
+        "file": "rf1.jpg",
+        "kind": "photo",
+        "sha256": "a9fef335c3de74cdaaff845d17a4a6ade713f287760a26a0f3b9fa44d8546825",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.81514642,-45.06372076,168.82532038,-45.05653424&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=2048,2048&format=jpg&f=image",
+        "file": "rwide.jpg",
+        "kind": "aerial",
+        "sha256": "bb5ac46aa053c227fa3c1be3040d00dd0e7b008a9d809894a842e2622f988c5f",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=-45.0616996%7C168.8216578&gsradius=350&gslimit=75",
+        "file": "commons82.json",
+        "kind": "reference",
+        "sha256": "fe7aaf7c3731b7e17db4566c4c3a0b4884e25c558c01406870861111e7b838a3",
+        "format": "json"
+      },
+      {
+        "url": "https://www.theremarkables.co.nz/mountain-info"
+      },
+      {
+        "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0018/29160/D.06A-DOC-Concession-No-96118-SKI-Remarkables-Ski-AreaRedacted.pdf#page=72"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "photo tag",
+        "label": "Outdoor Ice Bar view",
+        "file": "rfl0.html",
+        "point": [
+          168.820663,
+          -45.059989
+        ],
+        "captured": "2024-09-16"
+      },
+      {
+        "kind": "photo tag",
+        "label": "Food photo tagged at Ice Bar",
+        "file": "rfl1.html",
+        "point": [
+          168.822597,
+          -45.057681
+        ],
+        "captured": "2024-08-17"
+      }
+    ]
+  },
+  {
+    "area": "powder-ridge",
+    "name": "Base parking",
+    "feature": "",
+    "origin": [
+      -94.3046679,
+      45.3426818
+    ],
+    "point": [
+      -94.3046679,
+      45.3426818
+    ],
+    "scope": "main and overflow parking",
+    "outcome": "deferred",
+    "note": "The pin marks the large east lot. The equipment drop-off is at the entrance. Follow current signs for main and overflow parking.",
+    "evidence": "The operator’s map posted in 2021 marks tubing ticket sales beside the smaller western lot. The newer plan shades all three lots as parking. The operator’s published coordinates land at the chalet about 124 m from the pin. The winter visitor account describes the climb from the lots without designating an overflow side.",
+    "nextCheck": "Obtain the current traffic assignment for skiers or a dated sign showing which side of the entrance median serves overflow.",
+    "references": [
+      {
+        "url": "https://powderridge.com/about-us-amenities/frequently-asked-questions/",
+        "file": "pfaq.html",
+        "kind": "reference",
+        "sha256": "f73066a901dbf10e646c2655071256b976243c76460bc975a2c29c6a0bb4e234",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/directions-to-powder-ridge/",
+        "file": "pdir.html",
+        "kind": "reference",
+        "sha256": "7e68cb9739ce07c63b2e0d4101fab257555c3db489c38cd31dbd0bcd5a526739",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/ski-ride/groups/",
+        "file": "pgroup.html",
+        "kind": "reference",
+        "sha256": "bc57ae9c3992f79c942cfa9c34634cac339863e5f9d8dcd5e9434515369ca342",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/tube/snowtubing-groups/",
+        "file": "ptgroup.html",
+        "kind": "reference",
+        "sha256": "ad409fceac9e1408d4ffbc0a95e2b234c94143ae3c0f8725f8bb58b6cfd0f092",
+        "format": "html"
+      },
+      {
+        "url": "https://powderridge.com/wp-content/uploads/2021/09/trail-map_800x600.jpg",
+        "file": "pm2.jpg",
+        "kind": "plan",
+        "sha256": "3b826983208a9be9b64a5de7fa58c792cc296615df4c384f3c42e141437fac34",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://powderridge.com/wp-content/uploads/2023/09/Powder-Ridge-Trail-Map.jpg",
+        "file": "pm1.jpg",
+        "kind": "plan",
+        "sha256": "b9d60bdc483678b1aea7a9fb68e106a53a033207fda1ce3ce64bf7b01c8660e9",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.30758189,45.34166673,-94.30328751,45.34468507/1216x1216.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "file": "pwide.jpg",
+        "kind": "aerial",
+        "sha256": "813c2528380bf89a91845b54a4f08fe60f85851e827109352f399f3f4532a6b4",
+        "format": "jpeg",
+        "captured": "2025-09-26"
+      },
+      {
+        "url": "https://twincitiesskisnowboard.wordpress.com/test-page/beyond-the-metro/powder-ridge/",
+        "file": "pvisit.html",
+        "kind": "reference",
+        "sha256": "b5c3235a1e84081262acb40e6a0543116f3299541f83e56bfdfa19da263b397a",
+        "format": "html"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=45.3426818%7C-94.3046679&gsradius=350&gslimit=75",
+        "file": "commons177.json",
+        "kind": "reference",
+        "sha256": "5b9a3e49850ea05b1a20ec8bf5d745292fb9384f6f1901c18eff7d1e7bc54e1e",
+        "format": "json"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "operator",
+        "label": "Resort location on directions page",
+        "file": "pdir.html",
+        "point": [
+          -94.3053399,
+          45.343693
+        ]
+      }
+    ]
+  }
+]

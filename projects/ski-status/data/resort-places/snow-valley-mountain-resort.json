@@ -23,7 +23,18 @@
         -117.035573,
         34.224857
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The orthophoto and outline put the pin well inside the long roof. Lidar returns also separate it from the lot."
+      }
     },
     {
       "name": "Snow Valley Upper Lot",
@@ -164,7 +175,13 @@
         -117.0372104,
         34.2243523
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.0388362,34.2225834,-117.0339472,34.2266259/900x900.jpg?collection=naip&item=ca_m_3411756_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     }
   ]
 }

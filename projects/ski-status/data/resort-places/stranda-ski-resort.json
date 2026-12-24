@@ -22,7 +22,12 @@
         6.8505428,
         62.3070845
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8505428,62.3070845&level=17"
+      }
     },
     {
       "name": "Stova 1957",
@@ -33,7 +38,12 @@
         6.83996,
         62.290423
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.83996,62.290423&level=17"
+      }
     }
   ]
 }

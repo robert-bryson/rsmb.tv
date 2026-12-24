@@ -23,7 +23,12 @@
         137.825525,
         36.596819
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.596819/137.825525/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Nakatsuna parking (lift side)",
@@ -132,7 +137,12 @@
         137.8374339,
         36.5941021
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.5941021/137.8374339/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Nakatsuna parking (entrance side)",
@@ -181,7 +191,12 @@
         137.8375723,
         36.5931781
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.5931781/137.8375723/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

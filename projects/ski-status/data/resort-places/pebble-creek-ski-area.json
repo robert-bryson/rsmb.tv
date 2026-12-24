@@ -38,7 +38,13 @@
         -112.1600683,
         42.7784751
       ],
-      "sheet": "pebble-creek-ski-area-0-p1"
+      "sheet": "pebble-creek-ski-area-0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow.",
+        "source": "https://pebblecreekskiarea.com/the-mountain/things-to-know/"
+      }
     }
   ],
   "imagery": {

@@ -36,7 +36,12 @@
       },
       "services": [
         "Whistler Guest Services"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.95453,50.112753&level=17"
+      }
     },
     {
       "name": "Chic Pea",
@@ -47,7 +52,12 @@
         -122.9504473,
         50.0769772
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9504473,50.0769772&level=17"
+      }
     },
     {
       "name": "Crystal Hut",
@@ -58,7 +68,12 @@
         -122.8923408,
         50.1074809
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.8923408,50.1074809&level=17"
+      }
     },
     {
       "name": "Dusty’s Bar & BBQ",
@@ -69,7 +84,12 @@
         -122.9890365,
         50.0942146
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9890365,50.0942146&level=17"
+      }
     },
     {
       "name": "Horstman Hut",
@@ -80,7 +100,14 @@
         -122.8843872,
         50.0918519
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.8843872,50.0918519&level=19",
+        "observation": "The hut roof matches the footprint beside the top of 7th Heaven.",
+        "support": "https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/horstman-hut.aspx"
+      }
     },
     {
       "name": "Merlin’s",
@@ -91,7 +118,17 @@
         -122.9483868,
         50.1156239
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9483868,50.1156239&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The day lodge outline supports this location near its east wall."
+      }
     },
     {
       "name": "Glacier Creek Lodge",
@@ -102,7 +139,12 @@
         -122.9003354,
         50.1072151
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9003354,50.1072151&level=17"
+      }
     },
     {
       "name": "Roundhouse Lodge",
@@ -113,7 +155,12 @@
         -122.9466119,
         50.069741
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9466119,50.069741&level=17"
+      }
     },
     {
       "name": "Adara Hotel",
@@ -124,7 +171,12 @@
         -122.9567365,
         50.1142452
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9567365,50.1142452&level=17"
+      }
     },
     {
       "name": "Carleton Lodge",
@@ -135,7 +187,12 @@
         -122.954462,
         50.1135197
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.954462,50.1135197&level=17"
+      }
     },
     {
       "name": "Fairmont Chateau Whistler",
@@ -143,10 +200,29 @@
       "osm": "way/295166836",
       "sheet": "whistler-blackcomb-2-p1",
       "point": [
-        -122.94504,
-        50.1172569
+        -122.9463009,
+        50.1167089
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.94504,50.1172569&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The front drive leads to reception in the south wing. The pin marks that wing, well southwest of the conference rooms.",
+        "source": "https://www.chateau-whistler.com/stay/accessibility/",
+        "previous": [
+          -122.94504,
+          50.1172569
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9463009,50.1167089&level=17"
+        }
+      }
     },
     {
       "name": "First Tracks Lodge",
@@ -157,7 +233,12 @@
         -122.9894766,
         50.0932854
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9894766,50.0932854&level=17"
+      }
     },
     {
       "name": "Glacier Lodge",
@@ -168,7 +249,12 @@
         -122.9469621,
         50.1171312
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9469621,50.1171312&level=17"
+      }
     },
     {
       "name": "Greystone Lodge",
@@ -179,7 +265,12 @@
         -122.943798,
         50.115873
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.943798,50.115873&level=17"
+      }
     },
     {
       "name": "Horstman House",
@@ -190,7 +281,12 @@
         -122.9363574,
         50.1210698
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9363574,50.1210698&level=17"
+      }
     },
     {
       "name": "Lake Placid Lodge",
@@ -201,7 +297,12 @@
         -122.9906588,
         50.0937621
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9906588,50.0937621&level=17"
+      }
     },
     {
       "name": "Le Chamois",
@@ -212,7 +313,12 @@
         -122.948206,
         50.116515
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.948206,50.116515&level=17"
+      }
     },
     {
       "name": "Lost Lake Lodge",
@@ -223,7 +329,12 @@
         -122.9349532,
         50.1224872
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9349532,50.1224872&level=17"
+      }
     },
     {
       "name": "Mountainside Lodge",
@@ -234,7 +345,12 @@
         -122.9537848,
         50.1144601
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9537848,50.1144601&level=17"
+      }
     },
     {
       "name": "Pan Pacific Whistler Mountainside",
@@ -245,7 +361,12 @@
         -122.9533204,
         50.113879
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9533204,50.113879&level=17"
+      }
     },
     {
       "name": "Pan Pacific Whistler Village Centre",
@@ -256,7 +377,17 @@
         -122.9542437,
         50.1158636
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9542437,50.1158636&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both building outlines contain the hotel pin."
+      }
     },
     {
       "name": "Pangea Pod Hotel",
@@ -267,7 +398,12 @@
         -122.955731,
         50.11433
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.955731,50.11433&level=17"
+      }
     },
     {
       "name": "Summit Lodge Boutique Hotel",
@@ -278,7 +414,12 @@
         -122.9568242,
         50.1183881
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9568242,50.1183881&level=17"
+      }
     },
     {
       "name": "Sundial Boutique Hotel",
@@ -286,10 +427,28 @@
       "osm": "node/7901808970",
       "sheet": "whistler-blackcomb-2-p1",
       "point": [
-        -122.9541636,
-        50.1139759
+        -122.9542336,
+        50.1138861
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9541636,50.1139759&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The hotel listing and two outlines place the hotel farther inside the same roof.",
+        "previous": [
+          -122.9541636,
+          50.1139759
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9542336,50.1138861&level=17"
+        }
+      }
     },
     {
       "name": "The Marquise",
@@ -300,7 +459,12 @@
         -122.9432458,
         50.1170185
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9432458,50.1170185&level=17"
+      }
     },
     {
       "name": "The Westin Resort & Spa Whistler",
@@ -311,7 +475,12 @@
         -122.9558031,
         50.1119804
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9558031,50.1119804&level=17"
+      }
     },
     {
       "name": "Whistler Village Inn & Suites",
@@ -322,7 +491,12 @@
         -122.9539123,
         50.1149438
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9539123,50.1149438&level=17"
+      }
     },
     {
       "name": "Woodrun Lodge",
@@ -333,7 +507,12 @@
         -122.943832,
         50.1150821
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.943832,50.1150821&level=17"
+      }
     },
     {
       "name": "Lot 1",
@@ -406,7 +585,12 @@
         -122.9520946,
         50.1145113
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9520946,50.1145113&level=16"
+      }
     },
     {
       "name": "Lot 2",
@@ -503,7 +687,12 @@
         -122.9524354,
         50.1158459
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9524354,50.1158459&level=16"
+      }
     },
     {
       "name": "Lot 3",
@@ -668,7 +857,12 @@
         -122.952544,
         50.1169769
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.952544,50.1169769&level=16"
+      }
     },
     {
       "name": "Lot 4",
@@ -773,7 +967,12 @@
         -122.9528991,
         50.1195145
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9528991,50.1195145&level=16"
+      }
     },
     {
       "name": "Lot 5",
@@ -842,7 +1041,12 @@
         -122.9508034,
         50.1192832
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9508034,50.1192832&level=16"
+      }
     },
     {
       "name": "Audain Art Museum",
@@ -853,7 +1057,12 @@
         -122.9527985,
         50.1181787
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9527985,50.1181787&level=17"
+      }
     },
     {
       "name": "Creekside Market",
@@ -864,7 +1073,12 @@
         -122.9914511,
         50.0948927
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9914511,50.0948927&level=17"
+      }
     },
     {
       "name": "Squamish Lil'wat Cultural Centre",
@@ -878,7 +1092,12 @@
       "precision": "building",
       "food": [
         "Thunderbird Cafe"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9474369,50.1187787&level=17"
+      }
     }
   ]
 }

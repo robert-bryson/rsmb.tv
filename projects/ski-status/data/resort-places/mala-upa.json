@@ -20,7 +20,17 @@
         15.8218247,
         50.7455286
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8218247,50.7455286&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The brewery listing and aerial agree on the road-facing wing."
+      }
     },
     {
       "name": "SKiMU House",
@@ -31,7 +41,12 @@
         15.8207865,
         50.7466134
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8207865,50.7466134&level=17"
+      }
     },
     {
       "name": "Sokolí boudy",
@@ -42,7 +57,12 @@
         15.8133846,
         50.7233013
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8133846,50.7233013&level=17"
+      }
     },
     {
       "name": "U dědka a báby",
@@ -53,7 +73,12 @@
         15.8176037,
         50.7278572
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8176037,50.7278572&level=17"
+      }
     },
     {
       "name": "Parking P1",
@@ -126,7 +151,12 @@
         15.8239936,
         50.7459471
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=15.8239936,50.7459471&level=16"
+      }
     }
   ]
 }

@@ -17,10 +17,24 @@
       "osm": "node/11118425345",
       "sheet": "the-remarkables-0-p1",
       "point": [
-        168.8215008,
-        -45.0616804
+        168.8216578,
+        -45.0616996
       ],
-      "precision": "point"
+      "precision": "site",
+      "aerial": {
+        "result": "site",
+        "provider": "Queenstown Lakes District Council",
+        "url": "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8207676,-45.0623284,168.8225480,-45.0610708&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=600,600&format=jpg&f=image",
+        "observation": "Two sets of blocks are visible on the flat above Colosseum in both LINZ surveys. The pin estimates the Ice Bar site between them. The cabins are portable. Check their winter location with the resort.",
+        "support": "https://www.theremarkables.co.nz/mountain-info",
+        "checkedOn": "2026-12-19"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "deferred",
+        "note": "From the Curvey Basin lift, look for the seasonal Ice Bar above Colosseum. This pin marks the terrace. The serving cabins can move.",
+        "source": "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/"
+      }
     }
   ]
 }

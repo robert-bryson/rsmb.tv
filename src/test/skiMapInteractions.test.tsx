@@ -92,6 +92,27 @@ describe('map interactions', () => {
         expect(show).toHaveBeenLastCalledWith();
     });
 
+    it('switches cameras when the next pin lies between the first pin and its preview', () => {
+        const { pin, pointer, root, show } = ui;
+        pin.className = 'ski-camera-pin';
+        pin.dataset.cameraIndex = '6';
+        const next = document.createElement('a');
+        next.className = 'ski-camera-pin';
+        next.dataset.cameraIndex = '3';
+        const card = document.createElement('div');
+        card.className = 'ski-preview';
+        root.append(next, card);
+        vi.spyOn(pin, 'getBoundingClientRect').mockReturnValue(new DOMRect(28, 28, 44, 44));
+        vi.spyOn(next, 'getBoundingClientRect').mockReturnValue(new DOMRect(87, 57, 44, 44));
+        vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(new DOMRect(120, 120, 304, 162));
+        pointer(pin, 'pointermove', { clientX: 50, clientY: 50 });
+        vi.advanceTimersByTime(450);
+        expect(show).toHaveBeenLastCalledWith(expect.objectContaining({ index: 6 }));
+        pointer(next, 'pointermove', { clientX: 109, clientY: 79 });
+        vi.advanceTimersByTime(450);
+        expect(show).toHaveBeenLastCalledWith(expect.objectContaining({ index: 3 }));
+    });
+
     it('dismisses the top overlay first and leaves focus outside the map alone', () => {
         const { pin, pointer, root, escape, show } = ui;
         const card = document.createElement('div');

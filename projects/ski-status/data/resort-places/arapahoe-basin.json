@@ -22,7 +22,13 @@
         -105.871112,
         39.627499
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8737362,39.6254778,-105.8684878,39.6295202/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     },
     {
       "name": "il Rifugio",
@@ -33,7 +39,13 @@
         -105.8751643,
         39.6250397
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8777884,39.6230185,-105.8725402,39.6270609/900x900.jpg?collection=naip&item=co_m_3910526_nw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     },
     {
       "name": "Black Mountain Lodge",
@@ -44,7 +56,13 @@
         -105.8700511,
         39.6342188
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8726756,39.6321976,-105.8674266,39.63624/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     },
     {
       "name": "Early Riser Lot",
@@ -145,7 +163,13 @@
         -105.8731926,
         39.6421303
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8750761,39.6401029,-105.8698265,39.6441454/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     },
     {
       "name": "Kids Center",
@@ -156,7 +180,13 @@
         -105.8723342,
         39.6419483
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8750761,39.6401029,-105.8698265,39.6441454/900x900.jpg?collection=naip&item=co_m_3910518_sw_13_030_20230924_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-24"
+      }
     }
   ]
 }

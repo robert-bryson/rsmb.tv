@@ -22,7 +22,17 @@
         136.8489874,
         35.998237
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/35.998237/136.8489874/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The station roof and the terrace outline agree along the snow side."
+      }
     },
     {
       "name": "Center House",
@@ -33,7 +43,12 @@
         136.877308,
         35.998196
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/35.998196/136.877308/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

@@ -6258,3 +6258,2345 @@ Type checking, targeted lint, diff checks and 1,130 tests across 62 files passed
 The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
 The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-203-20261219T050443Z/sha256.json`.
 Next camera checks include the disconnected Sasquatch queue, Seven Springs players, Michigan outage frames and the Arlington pavement lens.
+
+## Batch 204 · 2026-12-18 · Resort cameras, DriveBC and NMRoads
+
+Reviewed ten resort galleries. In-app coverage grew from 683 views at 153 ski areas to 720 at 161. All 720 views have map pins.
+The map has 758 viewpoints at 175 ski areas and 353 headings. Of the 720 in-app views, 346 have directions and 132 use approximate area markers.
+The app pairs snapshots with 90 video players, 17 panoramas and eight photo viewers. A further 297 views use snapshots alone. All 38 existing external map links remain available.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Mission Ridge | 3 | 3 | 2 | Confirmed three YouTube players and live previews. Midway and Mimi have uphill directions. | Verify the precise Sunspot mount. |
+| Sugar Bowl | 5 | 3 | 2 | Confirmed live previews for Mid Mtn and Mt. Disney and added a dated East Face image. | Recheck Powder, Judah Lodge and Race Arena when the gallery restores them. |
+| Alyeska | 14 | 14 | 6 | Confirmed the Glacier Bowl panorama and 13 individual daytime stills. Six views have headings. | Recheck Sundeck after the outage and Rocky Point after the lift queue image changes. |
+| Crested Butte | 5 | 5 | 0 | Confirmed five Brownrice players and posters, including both snow stakes, Ten Peaks and Paradise. | Check lens headings in clear weather and verify the two stake locations. |
+| Brighton | 5 | 5 | 2 | Confirmed five YouTube players and matching previews. Explorer and Milly use the working HQ size. | Check the orientation at Crest, Molly Green’s and Milly in daylight. |
+| Brian Head | 4 | 4 | 1 | Confirmed four HDRelay snapshots and published elevations. Giant Steps Base faces uphill. | Check the snow stake location and daylight views from Navajo and the summit. |
+| Cannon | 1 | 1 | 0 | Confirmed the IPCamLive player and matching still. The map shows an approximate resort location. | Check the camera mount and heading when the view clears. |
+| Sipapu | 2 | 2 | 1 | Confirmed both Brownrice players and stills at the two published elevations. The base view faces southwest. | Verify the cross-slope direction at the upper terminal. |
+| Mt. Norquay | 5 | 5 | 1 | Confirmed a Skaping panorama above North American and retained four JPEG camera views. | Check the remaining fixed headings at Cascade, the tube park and Mystic. |
+| Val-d’Irène | 1 | 1 | 1 | Confirmed the fixed Skaping viewer, dated still and northwest view toward the summit. | Recheck the player alias if the regional gallery changes. |
+
+The local inventory grew from 4,641 views at 3,062 sites to 4,926 at 3,224. At collection, 1,948 views had compass directions and 4,871 qualified for local previews.
+DriveBC and NMRoads added 285 views at the time of this check. Availability changes with agency updates. Live road report coverage is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| DriveBC | 754 | 358 | 753 | 712 | Added 212 directional views and used agency elevations on all 754 views. Retained delay, stale image and third-party restrictions. |
+| NMRoads | 73 | 72 | 0 | 73 | The inventory reported 73 dated views at the check. Require a matching station and capture time. The agency labels lanes but gives no fixed bearings. |
+
+WebKit decoded all 43 resort previews and 272 eligible road images from the added sites after retrying six images. It opened a map preview and the selected view at each resort.
+Checked the Angel Fire, Red River and Sandia Peak route panels, the US 64 marker and the four-view selector on BC 1. All seven new Brownrice players showed video in WebKit and Chromium.
+All 1,138 tests passed on the first run. On the second run, two failures cleared on a focused rerun of 157 tests. All 42 Chromium and WebKit checks passed across runs. Six initially timed out. A temporary configuration allowed more time for map loading on the final rerun. Type checking, lint and diff checks passed.
+
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-204-20261219T054154Z/sha256.json`.
+Next camera checks include the Alyeska Sundeck outage, Sugar Bowl broadcasts, Crested Butte snow stakes and New Mexico highway placeholders.
+
+## Batches 205–244 · December 18, 2026 · Aerial review across the remaining ski areas
+
+The [results and limitations](visitor-facilities/aerial-expansion/README.md) accompany the [per-location observations](visitor-facilities/aerial-expansion/review.csv), [area scores](visitor-facilities/aerial-expansion/coverage.csv) and [batch scores](visitor-facilities/aerial-expansion/batches.csv). A visible roof supports a location. Individual tenants and winter access require separate evidence.
+
+Counts include distinct primary markers. Offsets compare an original marker with an visually selected roof center. A blank means no measurable offset. The two corrected lodge positions are tracked separately. The 21 areas in the earlier review are excluded.
+
+<details><summary>Batch 205 · Group 1 · 31/412 areas checked · 87 locations · 5 roof measurements</summary>
+
+84 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Whistler Blackcomb | Esri World Imagery | 36 | 31 | 4 | 1 | 0 | 0 / 0 |  | Recheck Horstman Hut. Hut lies by snow or rock in the view. Check the roof in a snow-free image. |
+| La Thuile – Espace San Bernardo | Esri World Imagery | 13 | 12 | 1 | 0 | 0 | 0 / 0 |  | Recheck Lo Ratrak. Verify the edge or entrance on a closer view. |
+| Park City Mountain | USDA NAIP | 10 | 6 | 4 | 0 | 0 | 0 / 0 | 1.9 | Recheck Jupiter Java. Verify the edge or entrance on a closer view. |
+| Palisades Tahoe | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Big Sky Resort | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 3.6 | Recheck if the operator plan, imagery or position changes. |
+| Vail Mountain | USDA NAIP | 7 | 4 | 2 | 1 | 0 | 0 / 0 |  | Recheck Nature Discovery Center. Small structures by trees. Confirm which houses the nature center. |
+| Powder Mountain | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+| Grandvalira | Esri World Imagery | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck l'Abarset. Verify the edge or entrance on a closer view. |
+| Heavenly Mountain Resort | USDA NAIP | 7 | 6 | 0 | 1 | 0 | 0 / 0 | 6.1 | Recheck Steins. Small service structures among equipment. Confirm on the next Mountain Guide. |
+| Deer Valley Resort | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 5.6 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Corralco Resort de Montaña.
+
+</details>
+
+<details><summary>Batch 206 · Group 2 · 41/412 areas checked · 77 locations · 2 roof measurements</summary>
+
+73 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Corralco Resort de Montaña | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Sun Peaks Resort | Esri World Imagery | 23 | 19 | 2 | 2 | 0 | 0 / 0 |  | Recheck The Magic Cattle Guard Diner. Canopy and open adjacent parcel. A newer village view is needed. |
+| Mt. Bachelor | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.2 | Recheck if the operator plan, imagery or position changes. |
+| Lake Louise Ski Resort | Esri World Imagery | 4 | 3 | 1 | 0 | 0 | 0 / 0 |  | Recheck Temple Lodge. Verify the edge or entrance on a closer view. |
+| RED Mountain Resort | Esri World Imagery | 6 | 6 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Steamboat Ski Resort | USDA NAIP | 5 | 4 | 1 | 0 | 0 | 0 / 0 |  | Recheck Steamboat Square ticket office. Verify the edge or entrance on a closer view. |
+| Les 7 Laux | IGN France | 14 | 14 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Castle Mountain Resort | Esri World Imagery | 5 | 5 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mammoth Mountain | USDA NAIP | 9 | 9 | 0 | 0 | 0 | 0 / 0 | 11.5 | Recheck if the operator plan, imagery or position changes. |
+| Kicking Horse Mountain Resort | Esri World Imagery | 7 | 3 | 4 | 0 | 0 | 0 / 0 |  | Recheck Eagle's Eye. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Banff Sunshine Village.
+
+</details>
+
+<details><summary>Batch 207 · Group 3 · 51/412 areas checked · 61 locations · 2 roof measurements</summary>
+
+56 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Banff Sunshine Village | Esri World Imagery | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Snowmass | USDA NAIP | 6 | 5 | 1 | 0 | 0 | 0 / 0 |  | Recheck Ullrhof. Verify the edge or entrance on a closer view. |
+| SilverStar Mountain Resort | Esri World Imagery | 12 | 9 | 2 | 1 | 0 | 0 / 0 |  | Recheck Mountain View Cabin. Trees obscure the cabin. |
+| Whitewater Mountain Resort | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Whitewater main day lodge. Verify the edge or entrance on a closer view. |
+| Northstar California Resort | USDA NAIP | 18 | 11 | 5 | 2 | 0 | 0 / 0 |  | Recheck Village at Northstar, Village Overlook. Village Overlook is at the plaza. No single check-in roof can be identified. |
+| Keystone Resort | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck River Run Guest Services. Verify the edge or entrance on a closer view. |
+| Revelstoke Mountain Resort | Esri World Imagery | 4 | 3 | 1 | 0 | 0 | 0 / 0 |  | Recheck Mackenzie Outpost. Verify the edge or entrance on a closer view. |
+| Winter Park Resort | USDA NAIP | 9 | 8 | 1 | 0 | 0 | 0 / 0 | 15.9 | Recheck Lunch Rock. Verify the edge or entrance on a closer view. |
+| Perisher | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Snowbasin Resort | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 | 7.2 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Whitefish Mountain Resort.
+
+</details>
+
+<details><summary>Batch 208 · Group 4 · 61/412 areas checked · 68 locations · 5 roof measurements</summary>
+
+66 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 1 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Whitefish Mountain Resort | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 | 1.1 | Recheck if the operator plan, imagery or position changes. |
+| Panorama Mountain Resort | Esri World Imagery | 6 | 4 | 1 | 1 | 0 | 0 / 0 |  | Recheck Central Check-In. Trees and a small roof. Confirm the check-in address. |
+| Breckenridge Ski Resort | USDA NAIP | 10 | 7 | 3 | 0 | 0 | 0 / 0 |  | Recheck One Ski Hill Place. Verify the edge or entrance on a closer view. |
+| Schweitzer Mountain Resort | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 | 7.6 | Recheck if the operator plan, imagery or position changes. |
+| Big White Ski Resort | Esri World Imagery | 16 | 14 | 0 | 1 | 1 | 0 / 0 |  | Recheck Black Forest Day Lodge. The 2026/27 village map labels the lodge. The undated view shows a clearing. Check for a newer photo. |
+| Alta Ski Area | USDA NAIP | 6 | 5 | 1 | 0 | 0 | 0 / 0 | 1.1 | Recheck Peruvian Lodge. Verify the edge or entrance on a closer view. |
+| Grand Targhee Resort | USDA NAIP | 5 | 4 | 1 | 0 | 0 | 0 / 0 | 1.0 | Recheck Targhee Lodge. Verify the edge or entrance on a closer view. |
+| Bogus Basin | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.8 | Recheck if the operator plan, imagery or position changes. |
+| Crystal Mountain | USDA NAIP | 9 | 4 | 3 | 2 | 0 | 0 / 0 |  | Recheck Midway Yurt. Seasonal yurt site. No reliable roof in the summer view. |
+| Copper Mountain | USDA NAIP | 6 | 6 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Sun Valley – Bald Mountain.
+
+</details>
+
+<details><summary>Batch 209 · Group 5 · 71/412 areas checked · 89 locations · 6 roof measurements</summary>
+
+85 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Sun Valley – Bald Mountain | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 8.5 | Recheck River Run Plaza. Verify the edge or entrance on a closer view. |
+| Fernie Alpine Resort | Esri World Imagery | 7 | 7 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Jackson Hole Mountain Resort | USDA NAIP | 24 | 19 | 4 | 1 | 0 | 0 / 0 | 5.9 | Recheck The General Store. Canopy at the storefront. Check on a leaf-off view. |
+| Snowbird | USDA NAIP | 14 | 9 | 4 | 1 | 0 | 0 / 0 |  | Recheck The Nest. Construction at the marked facility. |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | basemap.at | 27 | 26 | 1 | 0 | 0 | 0 / 0 |  | Recheck Soul House. Verify the edge or entrance on a closer view. |
+| 49° North Mountain Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.7 | Recheck if the operator plan, imagery or position changes. |
+| Kirkwood Mountain Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 0.5 | Recheck if the operator plan, imagery or position changes. |
+| Discovery Ski Area | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.6 | Recheck if the operator plan, imagery or position changes. |
+| Mt. Hood Meadows | USDA NAIP | 8 | 6 | 1 | 1 | 0 | 0 / 0 | 2.9 | Recheck Mazot. Possible small shelter with little contrast against the slope. |
+| Telluride Ski Resort | USDA NAIP | 3 | 1 | 2 | 0 | 0 | 0 / 0 |  | Recheck Heritage Plaza ticket office. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Beaver Creek Resort.
+
+</details>
+
+<details><summary>Batch 210 · Group 6 · 81/412 areas checked · 61 locations · 4 roof measurements</summary>
+
+59 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 1 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Beaver Creek Resort | USDA NAIP | 6 | 5 | 1 | 0 | 0 | 0 / 0 |  | Recheck Elk Lot. Verify the edge or entrance on a closer view. |
+| Bridger Bowl | USDA NAIP | 5 | 5 | 0 | 0 | 0 | 0 / 0 | 1.9 | Recheck if the operator plan, imagery or position changes. |
+| Mission Ridge Ski & Board Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 8.1 | Recheck if the operator plan, imagery or position changes. |
+| Montana Snowbowl | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 11.5 | Recheck if the operator plan, imagery or position changes. |
+| Niseko United | GSI Japan | 19 | 14 | 3 | 1 | 1 | 0 / 0 |  | Recheck BBQ House Moku-moku tei. Grass between walkways in this view. Check for an outdoor or seasonal facility. |
+| Sierra-at-Tahoe Ski Resort | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Brundage Mountain Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 6.4 | Recheck if the operator plan, imagery or position changes. |
+| Val Gardena / Alpe di Siusi | Esri World Imagery | 16 | 15 | 1 | 0 | 0 | 0 / 0 |  | Recheck Rifugio Emilio Comici. Verify the edge or entrance on a closer view. |
+| Kimberley Alpine Resort | Esri World Imagery | 6 | 3 | 2 | 1 | 0 | 0 / 0 |  | Recheck Ski School. Small structure next to two roofs. Check the school desk location. |
+| Lost Trail | USDA NAIP | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Lost Trail base lodge. Entry apron at the lodge complex. Confirm the building rather than relying on the approximate base. |
+
+The next batch begins with Loveland Ski Area.
+
+</details>
+
+<details><summary>Batch 211 · Group 7 · 91/412 areas checked · 23 locations · 6 roof measurements</summary>
+
+22 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Loveland Ski Area | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 7.6 | Recheck if the operator plan, imagery or position changes. |
+| Pal Arinsal | Esri World Imagery | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck La Caubella. Verify the edge or entrance on a closer view. |
+| Marmot Basin | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Caribou Chalet. Verify the edge or entrance on a closer view. |
+| Valle Nevado | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mt. Spokane Ski & Snowboard Park | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 2.1 | Recheck if the operator plan, imagery or position changes. |
+| Mount Washington Alpine Resort | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Alpine Lodge. Verify the edge or entrance on a closer view. |
+| Timberline Lodge Ski Area | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 0.7 | Recheck if the operator plan, imagery or position changes. |
+| Bear Valley Mountain Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.0 | Recheck if the operator plan, imagery or position changes. |
+| Sugar Bowl Resort | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 27.4 | Recheck Main Lodge. Verify the edge or entrance on a closer view. |
+| Purgatory Resort | USDA NAIP | 5 | 3 | 1 | 1 | 0 | 0 / 0 | 13.9 | Recheck Ticket Office. Shadowed ticket office frontage. |
+
+The next batch begins with Red Lodge Mountain.
+
+</details>
+
+<details><summary>Batch 212 · Group 8 · 101/412 areas checked · 38 locations · 8 roof measurements</summary>
+
+35 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 1 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Red Lodge Mountain | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 1.8 | Recheck Main Lodge. Verify the edge or entrance on a closer view. |
+| Alyeska Resort | Esri World Imagery | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Tamarack Resort | USDA NAIP | 5 | 2 | 3 | 0 | 0 | 0 / 0 |  | Recheck Tamarack Outfitters. Verify the edge or entrance on a closer view. |
+| Powderhorn Mountain Resort | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 1.7 | Recheck Umbrella Bar. Verify the edge or entrance on a closer view. |
+| Silver Mountain Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 7.6 | Recheck if the operator plan, imagery or position changes. |
+| Wolf Creek Ski Area | USDA NAIP | 4 | 3 | 1 | 0 | 0 | 0 / 0 | 9.0 | Recheck Upper Lot. Verify the edge or entrance on a closer view. |
+| Crested Butte Mountain Resort | USDA NAIP | 9 | 7 | 2 | 0 | 0 | 0 / 0 | 5.2 | Recheck Crested Butte Burger Company. Verify the edge or entrance on a closer view. |
+| Killington Resort | USDA NAIP | 7 | 4 | 2 | 0 | 1 | 0 / 0 | 32.4 | Recheck Waffle Cabin. Grass or track above the lodge. Check the seasonal cabin location. |
+| Great Divide Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 5.4 | Recheck if the operator plan, imagery or position changes. |
+| June Mountain | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.7 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Arapahoe Basin.
+
+</details>
+
+<details><summary>Batch 213 · Group 9 · 111/412 areas checked · 54 locations · 6 roof measurements</summary>
+
+49 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Arapahoe Basin | USDA NAIP | 6 | 5 | 1 | 0 | 0 | 0 / 0 | 5.5 | Recheck Arapahoe Basin Base Lodge. Verify the edge or entrance on a closer view. |
+| Kitzbühel | basemap.at | 16 | 13 | 3 | 0 | 0 | 0 / 0 |  | Recheck Gasthaus z'Röhrmoos. Verify the edge or entrance on a closer view. |
+| White Pass Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 5.0 | Recheck if the operator plan, imagery or position changes. |
+| Sugarloaf | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 2.6 | Recheck Sugarloaf Base Lodge. Verify the edge or entrance on a closer view. |
+| Taos Ski Valley | USDA NAIP | 14 | 14 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Ischgl / Samnaun | Esri World Imagery / basemap.at | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Homewood Mountain Resort | USDA NAIP | 2 | 1 | 0 | 1 | 0 | 0 / 0 | 4.7 | Recheck Quail Village (South Base). Former South Lodge pin on cleared ground. Only the general location of Quail Village is supported. Check current access. |
+| Kronplatz / Plan de Corones | Esri World Imagery | 2 | 0 | 2 | 0 | 0 | 0 / 0 |  | Recheck Riscone ski pass office. Verify the edge or entrance on a closer view. |
+| Mt. Rose Ski Tahoe | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.0 | Recheck if the operator plan, imagery or position changes. |
+| Solitude Mountain Resort | USDA NAIP | 4 | 3 | 0 | 1 | 0 | 0 / 0 | 4.3 | Recheck Thirsty Squirrel. Open plaza or terrace. Confirm the current pub entrance. |
+
+The next batch begins with Thredbo.
+
+</details>
+
+<details><summary>Batch 214 · Group 10 · 121/412 areas checked · 49 locations · 5 roof measurements</summary>
+
+45 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Thredbo | Esri World Imagery | 15 | 12 | 3 | 0 | 0 | 0 / 0 |  | Recheck Alpine Pizzeria. Verify the edge or entrance on a closer view. |
+| The Summit at Snoqualmie | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+| Soldier Mountain Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.8 | Recheck if the operator plan, imagery or position changes. |
+| Monarch Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 11.9 | Recheck if the operator plan, imagery or position changes. |
+| Stevens Pass | USDA NAIP | 15 | 10 | 1 | 4 | 0 | 0 / 0 | 3.5 | Recheck Lot 2. Snow and shadow limit the strip check. |
+| Apex Mountain Resort | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Falls Creek | Esri World Imagery | 5 | 5 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| The Remarkables | Esri World Imagery | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Ice Bar. Seasonal ice bar on an open slope. |
+| Ordino Arcalís | Esri World Imagery | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck L’Hortell. Verify the edge or entrance on a closer view. |
+| Brighton Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Aspen Highlands.
+
+</details>
+
+<details><summary>Batch 215 · Group 11 · 131/412 areas checked · 26 locations · 5 roof measurements</summary>
+
+22 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Aspen Highlands | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 2.1 | Recheck Cloud Nine Alpine Bistro. Verify the edge or entrance on a closer view. |
+| Lookout Pass Ski & Recreation Area | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 11.7 | Recheck Historic Lodge. Verify the edge or entrance on a closer view. |
+| Nakiska Ski Area | Esri World Imagery | 5 | 4 | 0 | 1 | 0 | 0 / 0 |  | Recheck North Parking Lot. Trees separate parking rows through the marker. Check aisle access. |
+| Lutsen Mountains | USDA NAIP | 4 | 2 | 1 | 1 | 0 | 0 / 0 | 5.0 | Recheck Eagle Ridge Resort. Site point is in the driveway between resort roofs. Check the reception door. |
+| Mt. Baker Ski Area | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 | 5.5 | Recheck if the operator plan, imagery or position changes. |
+| Shiga Kogen Mountain Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mt. Hood Skibowl | USDA NAIP | 3 | 1 | 2 | 0 | 0 | 0 / 0 | 3.2 | Recheck Historic Warming Hut. Verify the edge or entrance on a closer view. |
+| Powder King Mountain Resort | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Aspen Mountain | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Bonnie's. Verify the edge or entrance on a closer view. |
+| Mt Hutt | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Sunday River.
+
+</details>
+
+<details><summary>Batch 216 · Group 12 · 141/412 areas checked · 21 locations · 6 roof measurements</summary>
+
+20 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Sunday River | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Dodge Ridge | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.0 | Recheck if the operator plan, imagery or position changes. |
+| Beaver Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.4 | Recheck if the operator plan, imagery or position changes. |
+| Alpental | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Alpental Lodge. Verify the edge or entrance on a closer view. |
+| Megève Ski Area | IGN France | 9 | 6 | 3 | 0 | 0 | 0 / 0 |  | Recheck Chalet Lupo. Verify the edge or entrance on a closer view. |
+| China Peak | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.1 | Recheck if the operator plan, imagery or position changes. |
+| Hoodoo Ski Area | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.5 | Recheck if the operator plan, imagery or position changes. |
+| Hotham Alpine Resort | Esri World Imagery | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Hotham Central. Low resolution in shadow over the main complex. |
+| Kelly Canyon | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.6 | Recheck if the operator plan, imagery or position changes. |
+| Arizona Snowbowl | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 4.6 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Kvitfjell.
+
+</details>
+
+<details><summary>Batch 217 · Group 13 · 151/412 areas checked · 35 locations · 0 roof measurements</summary>
+
+31 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Kvitfjell | Esri World Imagery | 4 | 3 | 1 | 0 | 0 | 0 / 0 |  | Recheck Tyrihanstunet. Verify the edge or entrance on a closer view. |
+| Tremblant | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Cortina d’Ampezzo | Esri World Imagery | 15 | 11 | 2 | 2 | 0 | 0 / 0 |  | Recheck Rifugio Lagazuoi. High contrast snow and terrain edge. Check on a summer image. |
+| Zao Onsen Ski Resort | GSI Japan | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Moose Mountain Ski Resort | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Ski Apache | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Ski Apache main lodge. Verify the edge or entrance on a closer view. |
+| Mt Buller | Esri World Imagery | 5 | 5 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Kitzsteinhorn / Maiskogel | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Beidahu Ski Resort | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Hudson Bay Mountain | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Panorama Lodge. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Coronet Peak.
+
+</details>
+
+<details><summary>Batch 218 · Group 14 · 161/412 areas checked · 43 locations · 5 roof measurements</summary>
+
+39 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Coronet Peak | Esri World Imagery | 8 | 7 | 1 | 0 | 0 | 0 / 0 |  | Recheck Coronet Peak Base Building. Verify the edge or entrance on a closer view. |
+| Eldora Mountain Resort | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 1.1 | Recheck Nordic Center. Verify the edge or entrance on a closer view. |
+| Stratton Mountain Resort | USDA NAIP | 5 | 4 | 1 | 0 | 0 | 0 / 0 |  | Recheck Mid Mountain Lodge. Verify the edge or entrance on a closer view. |
+| Hintertux Glacier | basemap.at | 6 | 5 | 1 | 0 | 0 | 0 / 0 |  | Recheck Bichlalm. Verify the edge or entrance on a closer view. |
+| Okemo Mountain Resort | USDA NAIP | 5 | 3 | 2 | 0 | 0 | 0 / 0 | 4.7 | Recheck Waffle Cabin. Beside the small hut at the edge of the path. |
+| Ski Santa Fe | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.5 | Recheck if the operator plan, imagery or position changes. |
+| Hochfügen-Hochzillertal | basemap.at | 11 | 10 | 1 | 0 | 0 | 0 / 0 |  | Recheck Wedelhütte. Verify the edge or entrance on a closer view. |
+| Brian Head Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 0.5 | Recheck if the operator plan, imagery or position changes. |
+| Eagle Point | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.8 | Recheck if the operator plan, imagery or position changes. |
+| Eaglecrest Ski Area | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Showdown Montana.
+
+</details>
+
+<details><summary>Batch 219 · Group 15 · 171/412 areas checked · 29 locations · 6 roof measurements</summary>
+
+28 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 1 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Showdown Montana | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 11.1 | Recheck Showdown main lodge. Verify the edge or entrance on a closer view. |
+| Mt. Shasta Ski Park | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.0 | Recheck if the operator plan, imagery or position changes. |
+| Angel Fire Resort | USDA NAIP | 5 | 4 | 1 | 0 | 0 | 0 / 0 | 2.2 | Recheck Lift ticket office. Verify the edge or entrance on a closer view. |
+| Mount Bohemia | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Basecamp Cafeteria Yurt. Yurts appear rearranged between views. Exact one is uncertain. |
+| Sundance Mountain Resort | USDA NAIP | 5 | 2 | 1 | 1 | 0 | 0 / 1 |  | Recheck Mountain Camp Day Lodge. Aerial shows construction at the new lodge site. |
+| Mount Snow | USDA NAIP | 7 | 5 | 2 | 0 | 0 | 0 / 0 |  | Recheck Main Base Lodge. Verify the edge or entrance on a closer view. |
+| Black Mountain of Maine | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 5.1 | Recheck if the operator plan, imagery or position changes. |
+| Cypress Mountain | Esri World Imagery | 6 | 5 | 0 | 1 | 0 | 0 / 0 |  | Recheck Nordic Cafe. Very bright roof near road. |
+| Saddleback | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 5.1 | Recheck if the operator plan, imagery or position changes. |
+| Terry Peak | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.4 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Lake Songhua Resort.
+
+</details>
+
+<details><summary>Batch 220 · Group 16 · 181/412 areas checked · 29 locations · 2 roof measurements</summary>
+
+25 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Lake Songhua Resort | Esri World Imagery | 1 | 0 | 0 | 1 | 0 | 0 / 0 |  | Recheck West sector visitor center. Very dark imagery over main building. |
+| Sugarbush Resort | USDA NAIP | 4 | 3 | 1 | 0 | 0 | 0 / 0 | 4.0 | Recheck Glen House. Verify the edge or entrance on a closer view. |
+| Willamette Pass | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 6.7 | Recheck Willamette Pass Lodge. Verify the edge or entrance on a closer view. |
+| Ski Land | Fairbanks North Star Borough | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mont-Sainte-Anne | Esri World Imagery | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Hakuba Happo-One | GSI Japan | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Arai Mountain Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Rusutsu Resort | GSI Japan | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| St. Moritz – Corviglia | swisstopo | 9 | 6 | 3 | 0 | 0 | 0 / 0 |  | Recheck Ski Service Corvatsch, St. Moritz Dorf. Verify the edge or entrance on a closer view. |
+| Arctic Valley | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Donner Ski Ranch.
+
+</details>
+
+<details><summary>Batch 221 · Group 17 · 191/412 areas checked · 22 locations · 5 roof measurements</summary>
+
+19 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 1 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Donner Ski Ranch | USDA NAIP | 1 | 0 | 0 | 0 | 0 | 1 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Pomerelle Mountain Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.6 | Recheck if the operator plan, imagery or position changes. |
+| Snow King Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 17.1 | Recheck if the operator plan, imagery or position changes. |
+| Stowe Mountain Resort | USDA NAIP | 10 | 9 | 1 | 0 | 0 | 0 / 0 | 8.3 | Recheck Adventure Center. Verify the edge or entrance on a closer view. |
+| Tsugaike Mountain Resort | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Cooper | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Ski Cooper Lodge. Verify the edge or entrance on a closer view. |
+| Furano Ski Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Buttermilk | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 3.2 | Recheck Buttermilk Mountain Lodge. Verify the edge or entrance on a closer view. |
+| Pico Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 5.8 | Recheck if the operator plan, imagery or position changes. |
+| Nekoma Mountain | GSI Japan | 1 | 0 | 0 | 1 | 0 | 0 / 0 |  | Recheck South Resort Center. Soft image over the large complex. |
+
+The next batch begins with Bretton Woods.
+
+</details>
+
+<details><summary>Batch 222 · Group 18 · 201/412 areas checked · 36 locations · 6 roof measurements</summary>
+
+34 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Bretton Woods | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 1.5 | Recheck if the operator plan, imagery or position changes. |
+| Gore Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 7.1 | Recheck if the operator plan, imagery or position changes. |
+| Bluewood | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 8.5 | Recheck if the operator plan, imagery or position changes. |
+| Bromont, montagne d’expériences | Esri World Imagery | 5 | 3 | 1 | 1 | 0 | 0 / 0 |  | Recheck Parking P2. Open grassy footprint. Check seasonal surface. |
+| Mont Edouard | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Chalet principal. Verify the edge or entrance on a closer view. |
+| Mt. Abram | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 4.3 | Recheck if the operator plan, imagery or position changes. |
+| Schmittenhöhe | basemap.at | 7 | 7 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| The Highlands at Harbor Springs | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 11.9 | Recheck Heather Highlands Inn. Verify the edge or entrance on a closer view. |
+| Massif du Sud | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Boyne Mountain | USDA NAIP | 13 | 9 | 3 | 1 | 0 | 0 / 0 | 1.4 | Recheck Victor Warming House. Canopy above warming house. |
+
+The next batch begins with Le Massif de Charlevoix.
+
+</details>
+
+<details><summary>Batch 223 · Group 19 · 211/412 areas checked · 45 locations · 5 roof measurements</summary>
+
+45 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Le Massif de Charlevoix | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Granby Ranch | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.0 | Recheck if the operator plan, imagery or position changes. |
+| Loon Mountain Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 3.2 | Recheck if the operator plan, imagery or position changes. |
+| Harper Mountain | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Jay Peak Resort | USDA NAIP | 8 | 8 | 0 | 0 | 0 | 0 / 0 | 5.5 | Recheck if the operator plan, imagery or position changes. |
+| Titus Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 10.8 | Recheck if the operator plan, imagery or position changes. |
+| Beito Resort | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Beito Resort Hotel. Verify the edge or entrance on a closer view. |
+| Levi Ski Resort | Esri World Imagery | 5 | 4 | 1 | 0 | 0 | 0 / 0 |  | Recheck Palovartija. Verify the edge or entrance on a closer view. |
+| Blue Mountain Resort | Esri World Imagery | 23 | 15 | 7 | 1 | 0 | 0 / 0 |  | Recheck Village Market. Shadow or canopy over the market. |
+| White Pine Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Manning Park.
+
+</details>
+
+<details><summary>Batch 224 · Group 20 · 221/412 areas checked · 40 locations · 3 roof measurements</summary>
+
+38 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Manning Park | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Togari Onsen Snow Resort | GSI Japan | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Earth Dragon Field day base. Verify the edge or entrance on a closer view. |
+| Kaunertal Glacier | basemap.at | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Station touristique Stoneham | Esri World Imagery | 2 | 0 | 2 | 0 | 0 | 0 / 0 |  | Recheck Stoneham main lodge. Verify the edge or entrance on a closer view. |
+| Yuzawa Nakazato Snow Resort | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Kandatsu Snow Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Hunter Mountain | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 14.2 | Recheck if the operator plan, imagery or position changes. |
+| Attitash Mountain Resort | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 6.8 | Recheck if the operator plan, imagery or position changes. |
+| Smugglers' Notch Resort | USDA NAIP | 20 | 18 | 2 | 0 | 0 | 0 / 0 | 1.2 | Recheck Parking Lot 2. Lot narrows at the bend. Check how the two sections connect. |
+| Hakuba Iwatake Snow Field | GSI Japan | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck CHAVATY. Construction or gravel by a small roof on the summit. Check for later builds. |
+
+The next batch begins with Folgarida-Marilleva.
+
+</details>
+
+<details><summary>Batch 225 · Group 21 · 231/412 areas checked · 23 locations · 8 roof measurements</summary>
+
+21 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Folgarida-Marilleva | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Afton Alps | USDA NAIP | 7 | 7 | 0 | 0 | 0 | 0 / 0 | 8.9 | Recheck if the operator plan, imagery or position changes. |
+| Blue Knob All Season Resort | USDA NAIP | 2 | 0 | 1 | 1 | 0 | 0 / 0 | 5.4 | Recheck Mid-Way Barbecue. A clearing beside the trees. This may be a seasonal barbecue. |
+| Bolton Valley Resort | USDA NAIP | 3 | 1 | 1 | 1 | 0 | 0 / 0 | 11.5 | Recheck Bryant Camp. Closed tree canopy above the cabin location. |
+| Devil's Head Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 7.2 | Recheck if the operator plan, imagery or position changes. |
+| Loup Loup Ski Bowl | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 15.8 | Recheck Wolf Den Day Lodge. Verify the edge or entrance on a closer view. |
+| Sandia Peak Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 5.1 | Recheck if the operator plan, imagery or position changes. |
+| Whitecap Mountains Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.2 | Recheck if the operator plan, imagery or position changes. |
+| Whiteface Mountain | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 6.7 | Recheck if the operator plan, imagery or position changes. |
+| Hakuba Goryu | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Pitztal Glacier / Rifflsee.
+
+</details>
+
+<details><summary>Batch 226 · Group 22 · 241/412 areas checked · 37 locations · 7 roof measurements</summary>
+
+32 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Pitztal Glacier / Rifflsee | basemap.at | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Pitztal Glacier Express valley station. Grass just beyond the station. Check which entrance is public. |
+| Sun Valley – Dollar Mountain | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 5.1 | Recheck Dollar Mountain Lodge. Verify the edge or entrance on a closer view. |
+| Cannon Mountain | USDA NAIP | 6 | 6 | 0 | 0 | 0 | 0 / 0 | 6.0 | Recheck if the operator plan, imagery or position changes. |
+| Red River Ski & Summer Area | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 2.6 | Recheck Youth Center. Verify the edge or entrance on a closer view. |
+| Seven Springs Mountain Resort | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Helen's. At the shaded western edge of the red roof just inside the tree line. |
+| Pajarito Mountain | USDA NAIP | 3 | 1 | 0 | 2 | 0 | 0 / 0 | 0.6 | Recheck Aspen House. Material on the ground. The other view suggests a small nearby roof. Check the hut in winter. |
+| Mona Yongpyong | Esri World Imagery | 2 | 0 | 0 | 2 | 0 | 0 / 0 |  | Recheck Dragon Plaza. Cloud cover prevents a roof check. |
+| Mountain High | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.1 | Recheck if the operator plan, imagery or position changes. |
+| Snowshoe Mountain | USDA NAIP | 12 | 9 | 3 | 0 | 0 | 0 / 0 | 5.9 | Recheck Allegheny Springs. Verify the edge or entrance on a closer view. |
+| Waterville Valley Resort | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 4.3 | Recheck Waffle Cabin. Small structure beside the track. Check its seasonal position. |
+
+The next batch begins with Burke Mountain Resort.
+
+</details>
+
+<details><summary>Batch 227 · Group 23 · 251/412 areas checked · 27 locations · 4 roof measurements</summary>
+
+25 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Burke Mountain Resort | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 5.1 | Recheck if the operator plan, imagery or position changes. |
+| Hochzeiger Bergbahnen Pitztal AG | basemap.at | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Big Powderhorn | USDA NAIP | 3 | 2 | 0 | 1 | 0 | 0 / 0 | 8.8 | Recheck Powdermill Inn. Site falls between buildings on an open apron. |
+| Shames Mountain | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Ragged Mountain Resort | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 1.3 | Recheck Elmwood Lodge. Complex includes a courtyard. Pin touches the inner roof edge. |
+| Snowy Range Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.9 | Recheck if the operator plan, imagery or position changes. |
+| Nub's Nob | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Takasu Snow Park | GSI Japan | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck TAKASU TERRACE. Verify the edge or entrance on a closer view. |
+| Hafjell | Esri World Imagery | 5 | 2 | 1 | 2 | 0 | 0 / 0 |  | Recheck Gaiastova. Grassy or turf roof. Verify with a clearer oblique view. |
+| Mont Orford | Esri World Imagery | 6 | 6 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Muica Snow Resort.
+
+</details>
+
+<details><summary>Batch 228 · Group 24 · 261/412 areas checked · 31 locations · 5 roof measurements</summary>
+
+27 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Muica Snow Resort | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Snow Summit | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 7.7 | Recheck if the operator plan, imagery or position changes. |
+| Snow Valley Mountain Resort | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 6.7 | Recheck Snow Valley Base Lodge. Verify the edge or entrance on a closer view. |
+| Mount Sunapee | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 3.9 | Recheck if the operator plan, imagery or position changes. |
+| Marble Mountain | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Marble Mountain Main Lodge. Verify the edge or entrance on a closer view. |
+| Mont SUTTON | Esri World Imagery | 11 | 11 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Gunstock Mountain Resort | USDA NAIP | 3 | 2 | 1 | 0 | 0 | 0 / 0 | 3.6 | Recheck Welcome Center. Verify the edge or entrance on a closer view. |
+| Mount Cain | Esri World Imagery | 3 | 1 | 1 | 1 | 0 | 0 / 0 |  | Recheck Mount Cain Ticket Booth. Small hut or deep shade beside the long roof. |
+| Wildcat Mountain | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.4 | Recheck if the operator plan, imagery or position changes. |
+| Myoko Suginohara Ski Resort | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Cherry Peak.
+
+</details>
+
+<details><summary>Batch 229 · Group 25 · 271/412 areas checked · 20 locations · 5 roof measurements</summary>
+
+19 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Cherry Peak | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 2.4 | Recheck Grand Lodge base parking. A divider crosses the lot at its center. |
+| Greek Peak Mountain Resort | USDA NAIP | 4 | 4 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Sipapu Ski & Summer Resort | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+| Magic Mountain Ski Area | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.0 | Recheck if the operator plan, imagery or position changes. |
+| Sasquatch Mountain Resort | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Bousquet Mountain | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Bousquet Base Lodge. Verify the edge or entrance on a closer view. |
+| Granite Peak | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 3.6 | Recheck Historic Chalet. Verify the edge or entrance on a closer view. |
+| Middlebury Snowbowl | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 1.1 | Recheck if the operator plan, imagery or position changes. |
+| Mount Baldy Ski Area | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mt Seymour | Esri World Imagery | 6 | 4 | 1 | 1 | 0 | 0 / 0 |  | Recheck The Yurt. Round, light patch among trees. Yurt is hard to distinguish. |
+
+The next batch begins with Bear Mountain.
+
+</details>
+
+<details><summary>Batch 230 · Group 26 · 281/412 areas checked · 31 locations · 3 roof measurements</summary>
+
+29 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Bear Mountain | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 2.1 | Recheck if the operator plan, imagery or position changes. |
+| Mt. Norquay | Esri World Imagery | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Cliffhouse Bistro. Verify the edge or entrance on a closer view. |
+| Madarao Mountain Resort | GSI Japan | 11 | 8 | 0 | 3 | 0 | 0 / 0 |  | Recheck Aki’s Burger in Tirol. Split between two image dates. Roof visible in only one half. |
+| Buffalo Ski Club | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 3.0 | Recheck if the operator plan, imagery or position changes. |
+| Spirit Mountain | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 16.7 | Recheck Skyline Chalet. Verify the edge or entrance on a closer view. |
+| Mount St. Louis Moonstone | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Kashimayari Snow Resort | GSI Japan | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Mont Rigaud | Esri World Imagery | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Balme – Le Tour / Vallorcine | IGN France | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Le Tour ticket office. Long lift building adjacent to marker. Check for a separate ticket office. |
+| Amihari Onsen Ski Resort | GSI Japan | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Pyhä Ski Resort.
+
+</details>
+
+<details><summary>Batch 231 · Group 27 · 291/412 areas checked · 43 locations · 4 roof measurements</summary>
+
+41 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Pyhä Ski Resort | Esri World Imagery | 12 | 8 | 3 | 1 | 0 | 0 / 0 |  | Recheck Kurula's Resort. Forest at the resort location. Check newer imagery. |
+| Destination Owls Head | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Ruka Ski Resort | Esri World Imagery | 21 | 16 | 2 | 3 | 0 | 0 / 0 |  | Recheck BASE Eat & Heat. Trees at the restaurant pin. |
+| Hakuba Cortina Snow Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Hakuba Norikura Onsen Snow Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Magic Mountain Resort (Idaho) | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 3.8 | Recheck if the operator plan, imagery or position changes. |
+| Ski Mont Blanc | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Versant Blanc Service Center. Verify the edge or entrance on a closer view. |
+| Pats Peak | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 10.2 | Recheck if the operator plan, imagery or position changes. |
+| Mont Ripley Ski Area | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.9 | Recheck if the operator plan, imagery or position changes. |
+| Camden Snow Bowl | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 9.4 | Recheck Snow Bowl Ski Lodge. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Dartmouth Skiway.
+
+</details>
+
+<details><summary>Batch 232 · Group 28 · 301/412 areas checked · 15 locations · 5 roof measurements</summary>
+
+14 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Dartmouth Skiway | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 3.5 | Recheck McLane Family Lodge. Verify the edge or entrance on a closer view. |
+| Saskadena Six Ski Area | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.0 | Recheck if the operator plan, imagery or position changes. |
+| Searchmont Resort | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Searchmont Resort main lodge. Verify the edge or entrance on a closer view. |
+| Camp Fortune | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Val d'Irène | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Big Rock Mountain | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 2.7 | Recheck General guest parking. Lot spans a grassy median. |
+| Fairmont Hot Springs | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Powder Ridge Mountain Park (Connecticut) | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.5 | Recheck if the operator plan, imagery or position changes. |
+| Trollhaugen Ski Area | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 4.6 | Recheck if the operator plan, imagery or position changes. |
+| Hakuba 47 Winter Sports Park | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Jigatake Snow Resort.
+
+</details>
+
+<details><summary>Batch 233 · Group 29 · 311/412 areas checked · 14 locations · 7 roof measurements</summary>
+
+12 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 1 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Jigatake Snow Resort | GSI Japan | 4 | 1 | 1 | 2 | 0 | 0 / 0 |  | Recheck Parking P2. Grassy area. Winter overflow use needs confirmation. |
+| Mount Kato | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 9.6 | Recheck Mount Kato Chalet. Verify the edge or entrance on a closer view. |
+| Frost Fire Park | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 7.5 | Recheck Frost Fire Park Lodge. Verify the edge or entrance on a closer view. |
+| Brandywine | USDA NAIP | 2 | 1 | 0 | 0 | 0 | 1 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Cuchara | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.6 | Recheck if the operator plan, imagery or position changes. |
+| Detroit Mountain | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.6 | Recheck if the operator plan, imagery or position changes. |
+| Mt. Holiday | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 5.1 | Recheck if the operator plan, imagery or position changes. |
+| Boston Mills | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.1 | Recheck if the operator plan, imagery or position changes. |
+| Ski Saint-Bruno | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Paul Bunyan Ski Hill | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.3 | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Hyland Hills.
+
+</details>
+
+<details><summary>Batch 234 · Group 30 · 321/412 areas checked · 32 locations · 1 roof measurements</summary>
+
+26 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Hyland Hills | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 4.3 | Recheck if the operator plan, imagery or position changes. |
+| 3 Zinnen Dolomites | Esri World Imagery | 7 | 7 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Alpe Cimbra – Folgaria / Lavarone | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Alpe Lusia / San Pellegrino | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Alta Badia | Esri World Imagery | 4 | 2 | 2 | 0 | 0 | 0 / 0 |  | Recheck Boé gondola at Corvara. Verify the edge or entrance on a closer view. |
+| Andermatt – Gemsstock | swisstopo | 2 | 0 | 2 | 0 | 0 | 0 / 0 |  | Recheck Gemsstockbahn public valley station. Verify the edge or entrance on a closer view. |
+| Andermatt – Sedrun | swisstopo | 5 | 3 | 2 | 0 | 0 | 0 / 0 |  | Recheck Bahnhof Andermatt. Green section of station or adjacent embankment. |
+| Aomori Spring Ski Resort | GSI Japan | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Gondola building. Verify the edge or entrance on a closer view. |
+| Bear Basin Nordic Center | USDA NAIP | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Bear Basin warming hut. Clearing with canopy and shadows. Check winter hut setup. |
+| Bear Valley Adventure Company | USDA NAIP | 4 | 1 | 1 | 2 | 0 | 0 / 0 |  | Recheck Bjornloppet Hut. No identifiable summer roof. Check seasonal hut placement. |
+
+The next batch begins with Bergbahnen Hohsaas.
+
+</details>
+
+<details><summary>Batch 235 · Group 31 · 331/412 areas checked · 38 locations · 1 roof measurements</summary>
+
+35 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 1 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Bergbahnen Hohsaas | swisstopo | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Bethel Village Trails | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Big Moose | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.2 | Recheck if the operator plan, imagery or position changes. |
+| Björkliden | Esri World Imagery | 4 | 1 | 0 | 3 | 0 | 0 / 0 |  | Recheck Kåppasliften ski-pass centre. Shadow and grass at the lift. Confirm where passes are sold. |
+| Black Jack Cross Country Ski Club | Esri World Imagery | 3 | 1 | 1 | 1 | 0 | 0 / 0 |  | Recheck Johan's Cabin. Clearing beside trees. No visible cabin. |
+| Brévent / Flégère | IGN France | 9 | 9 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Brides-les-Bains | IGN France | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck L’Atelier du Reve. Verify the edge or entrance on a closer view. |
+| Bruson | swisstopo | 13 | 7 | 5 | 0 | 1 | 0 / 0 |  | Recheck Office du tourisme. The office is listed at Place de Curala. Check the premises on the square before moving it. |
+| Caledonia Nordic Ski Club | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Canmore Ski Village | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Carters XC Ski Center.
+
+</details>
+
+<details><summary>Batch 236 · Group 32 · 341/412 areas checked · 54 locations · 4 roof measurements</summary>
+
+50 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Carters XC Ski Center | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 3.8 | Recheck if the operator plan, imagery or position changes. |
+| Catamount Outdoor Family Center | USDA NAIP | 2 | 1 | 1 | 0 | 0 | 0 / 0 | 6.4 | Recheck The Hub. Verify the edge or entrance on a closer view. |
+| Cervino Ski Paradise | Esri World Imagery | 29 | 19 | 8 | 2 | 0 | 0 / 0 |  | Recheck Au Chamois. Narrow shaded street. |
+| St. Moritz – Corvatsch | swisstopo | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Crans-Montana Mountain Resort | swisstopo | 7 | 7 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Crosscut Mountain Sports Center | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 1.1 | Recheck if the operator plan, imagery or position changes. |
+| Crystal Ridge | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 2.2 | Recheck if the operator plan, imagery or position changes. |
+| Devil's Thumb Ranch | USDA NAIP | 7 | 7 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| St. Moritz – Diavolezza / Lagalb | swisstopo | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Disentis 3000 | swisstopo | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Pizzeria Stiva Ursus. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Domaine skiable des Contamines.
+
+</details>
+
+<details><summary>Batch 237 · Group 33 · 351/412 areas checked · 25 locations · 3 roof measurements</summary>
+
+23 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Domaine skiable des Contamines | IGN France | 5 | 4 | 1 | 0 | 0 | 0 / 0 |  | Recheck Auberge du Télé. Verify the edge or entrance on a closer view. |
+| Dutch Hill Recreation Area | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Dutch Hill trailhead parking. Roadside strip. Check where winter parking ends. |
+| Enchanted Forest XC | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 4.1 | Recheck if the operator plan, imagery or position changes. |
+| Engstligenalp | swisstopo | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Galtür | basemap.at | 4 | 2 | 2 | 0 | 0 | 0 / 0 |  | Recheck Wirl P1. Verify the edge or entrance on a closer view. |
+| Garnet Hill XC | USDA NAIP | 3 | 3 | 0 | 0 | 0 | 0 / 0 | 1.0 | Recheck if the operator plan, imagery or position changes. |
+| Grands Montets | IGN France | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Hardwood Ski and Bike | Ontario Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| High Point XC Ski Center | USDA NAIP | 2 | 2 | 0 | 0 | 0 | 0 / 0 | 4.2 | Recheck if the operator plan, imagery or position changes. |
+| Innsbruck Region | basemap.at | 4 | 4 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Island Lake Catskiing.
+
+</details>
+
+<details><summary>Batch 238 · Group 34 · 361/412 areas checked · 65 locations · 0 roof measurements</summary>
+
+60 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Island Lake Catskiing | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Kappl | basemap.at | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Diasbahn parking (south). Verify the edge or entrance on a closer view. |
+| Kimberley Nordic Club | Esri World Imagery | 4 | 1 | 1 | 2 | 0 | 0 / 0 |  | Recheck Kimberley Nordic Club Day Lodge. Unclear small building by trees. |
+| La Tzoumaz | swisstopo | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Lech am Arlberg | basemap.at | 7 | 6 | 1 | 0 | 0 | 0 / 0 |  | Recheck Auenfelder Hütte. Verify the edge or entrance on a closer view. |
+| Les Houches – Saint-Gervais | IGN France | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Les Menuires | Esri World Imagery / IGN France | 37 | 28 | 9 | 0 | 0 | 0 / 0 |  | Recheck La Ferme de Reberty. Verify the edge or entrance on a closer view. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | swisstopo | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Parking Torrent-Bahnen. Green strip beside road. Check season and underground extent. |
+| Madonna di Campiglio | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Malá Úpa | Esri World Imagery | 6 | 5 | 1 | 0 | 0 | 0 / 0 |  | Recheck Pivovar Trautenberk. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Maloja.
+
+</details>
+
+<details><summary>Batch 239 · Group 35 · 371/412 areas checked · 18 locations · 0 roof measurements</summary>
+
+17 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Maloja | swisstopo | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Manning Park Nordic Centre | Esri World Imagery | 1 | 0 | 1 | 0 | 0 | 0 / 0 |  | Recheck Nordic Centre. Verify the edge or entrance on a closer view. |
+| Mayrhofen / Hippach | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Monterosa Ski | Esri World Imagery | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Piazza Rolandi car park. Green field with no conventional parking visible. Check seasonal use. |
+| Mt.T by Hoshino Resorts | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Murray Ridge Ski Area | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Nayoro Piyashiri Ski Resort | GSI Japan | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Nelson Nordic Ski Club | Esri World Imagery | 5 | 2 | 1 | 2 | 0 | 0 / 0 |  | Recheck Euphrates A-Frame. Trees conceal the A-frame. |
+| Nendaz | swisstopo | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Nickel Plate Cross Country Ski Club | Esri World Imagery | 2 | 1 | 0 | 1 | 0 | 0 / 0 |  | Recheck Nickel Plate visitor parking. Dirt and grass clearing. Verify winter limits. |
+
+The next batch begins with Norefjell Ski Resort.
+
+</details>
+
+<details><summary>Batch 240 · Group 36 · 381/412 areas checked · 36 locations · 1 roof measurements</summary>
+
+32 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Norefjell Ski Resort | Esri World Imagery | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck NorefjellHytta. Verify the edge or entrance on a closer view. |
+| Oberstdorf Kleinwalsertal Bergbahnen | Esri World Imagery / basemap.at | 6 | 5 | 1 | 0 | 0 | 0 / 0 |  | Recheck Nordic Zentrum Oberstdorf / Allgäu. Esri resolves a curved roof beyond Austrian coverage. Verify the entrance. |
+| Okunakayama Kogen | GSI Japan | 4 | 4 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Paganella Ski | Esri World Imagery | 9 | 6 | 3 | 0 | 0 | 0 / 0 |  | Recheck Baita Lovara. Verify the edge or entrance on a closer view. |
+| Palcall Tsumagoi Resort | GSI Japan | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Pejo 3000 | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Petzen | basemap.at | 3 | 2 | 0 | 1 | 0 | 0 / 0 |  | Recheck Emmi's Mosthütte. Small structure under tree cover. |
+| Pinzolo | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Plain Valley Ski Trails | USDA NAIP | 3 | 1 | 1 | 1 | 0 | 0 / 0 | 1.1 | Recheck Mountain Springs Lodge. Canopy beside the parking area. Check which building is the lodge. |
+| Pontedilegno-Tonale | Esri World Imagery | 3 | 3 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Portes du Soleil.
+
+</details>
+
+<details><summary>Batch 241 · Group 37 · 391/412 areas checked · 27 locations · 2 roof measurements</summary>
+
+25 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Portes du Soleil | IGN France | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Quarry Road Trails | USDA NAIP | 1 | 1 | 0 | 0 | 0 | 0 / 0 | 6.1 | Recheck if the operator plan, imagery or position changes. |
+| Rauriser-Hochalmbahnen | basemap.at | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck Gasthof Maislau. Verify the edge or entrance on a closer view. |
+| Riksgränsen | Esri World Imagery | 2 | 1 | 1 | 0 | 0 | 0 / 0 |  | Recheck Hotell Riksgränsen. Verify the edge or entrance on a closer view. |
+| Rio Pusteria / Bressanone | Esri World Imagery | 5 | 1 | 4 | 0 | 0 | 0 / 0 |  | Recheck Plose gondola valley station. Verify the edge or entrance on a closer view. |
+| Saint-Martin-de-Belleville | IGN France | 10 | 9 | 1 | 0 | 0 | 0 / 0 |  | Recheck Proxi. Verify the edge or entrance on a closer view. |
+| San Martino di Castrozza / Rolle Pass | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| See | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| SkiWelt | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Snowriver Mountain Resort – Jackson Creek Summit | USDA NAIP | 1 | 0 | 1 | 0 | 0 | 0 / 0 | 5.0 | Recheck Sugar Maple Chalet. Verify the edge or entrance on a closer view. |
+
+The next batch begins with Sovereign Lake Nordic Club.
+
+</details>
+
+<details><summary>Batch 242 · Group 38 · 401/412 areas checked · 32 locations · 0 roof measurements</summary>
+
+26 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Sovereign Lake Nordic Club | Esri World Imagery | 4 | 3 | 0 | 1 | 0 | 0 / 0 |  | Recheck Black Prince Cabin. Trees and shade over the small building. |
+| Spieljoch | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| St. Anton am Arlberg | basemap.at | 7 | 6 | 1 | 0 | 0 | 0 / 0 |  | Recheck Rendlbeach. Verify the edge or entrance on a closer view. |
+| St. Christoph am Arlberg | basemap.at | 3 | 2 | 1 | 0 | 0 | 0 / 0 |  | Recheck St. Christophbahn public valley station. Verify the edge or entrance on a closer view. |
+| St Johann in Tirol | basemap.at | 6 | 6 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Steinplatte | Esri World Imagery / basemap.at | 4 | 4 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Stöten i Sälen | Esri World Imagery | 3 | 0 | 2 | 1 | 0 | 0 / 0 |  | Recheck Ski Lodge Soltorget. Trees or clearing at the Soltorget site. Check for recent construction. |
+| Stranda Ski Resort | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Stuben am Arlberg | basemap.at | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Telemark Nordic Center | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Thyon.
+
+</details>
+
+<details><summary>Batch 243 · Group 39 · 411/412 areas checked · 81 locations · 0 roof measurements</summary>
+
+78 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Thyon | swisstopo | 15 | 10 | 4 | 1 | 0 | 0 / 0 |  | Recheck Office Du Tourisme. Tree at the tourist office point. |
+| Tschiertschen - Chur | swisstopo | 5 | 5 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Val di Fassa / Carezza | Esri World Imagery | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Val di Fiemme / Obereggen | Esri World Imagery | 2 | 0 | 1 | 1 | 0 | 0 / 0 |  | Recheck Alpe Cermis Fondovalle gondola. Cloud over the gondola. |
+| Verbier | swisstopo | 47 | 33 | 14 | 0 | 0 | 0 / 0 |  | Recheck Migros. Verify the edge or entrance on a closer view. |
+| Veysonnaz | swisstopo | 1 | 1 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Whitehorse Nordic Centre | Esri World Imagery | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+| Williams Lake Cross Country Ski Club | Esri World Imagery | 1 | 0 | 0 | 1 | 0 | 0 / 0 |  | Recheck Bull Mountain Day Lodge. Clearing with a very small patch at the forest edge. Check for a newer building. |
+| Zermatt Matterhorn | swisstopo | 5 | 2 | 3 | 0 | 0 | 0 / 0 |  | Recheck Matterhorn Express public valley station in Zermatt. Construction on the station roof in this image. |
+| Zürs am Arlberg | basemap.at | 2 | 2 | 0 | 0 | 0 | 0 / 0 |  | Recheck if the operator plan, imagery or position changes. |
+
+The next batch begins with Zuoz / Pizzet.
+
+</details>
+
+<details><summary>Batch 244 · Group 40 · 412/412 areas checked · 10 locations · 0 roof measurements</summary>
+
+9 visitor pins with source links. Verified the per-area checks, menu selection and crop hashes where applicable. 0 markers moved and 0 retired. 0 conflicts remain in this batch.
+
+| Ski area | Imagery | Checks | Aligned | Edge | Unclear | Conflict | Moved / retired | Roof offset (m) | Next check |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Zuoz / Pizzet | swisstopo | 10 | 8 | 2 | 0 | 0 | 0 / 0 |  | Recheck Chastlatsch valley station. Small lift station at the edge of a slope. |
+
+Review Big White, Niseko, Killington and Bruson when closer or newer evidence is available.
+
+</details>
+
+### Aerial expansion summary
+
+All 412 map areas have had an imagery review. This pass checked 391 areas and 1,592 locations in 40 groups. Of those, 1,235 aligned, 268 were near an edge, 82 were unclear, four conflicted, two moved and one was retired. Donner and Brandywine moved 1,053.6 m and 60.1 m. Sundance ticketing shares a lodge pin. Homewood South Base is approximate. The current inventory has 1,693 entries, 1,508 visitor pins and 183 lot outlines.
+
+For 152 of the 187 dated primary markers, roof offsets had a median of 3.8 m and p90 of 10.8 m. Both displaced markers were outside the measurable set. The full rebuild, 56 Python tests, 661 ski tests, one build test, typecheck, lint and diff checks passed. Verified 391 resort views and all 12 focused browser tests after retries.
+
+Road coverage remains 716 approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. This pass added zero trail maps, original icons or icon variants.
+
+Verified 403 dated image files in `.cache/ski-status-nas/assets/manifests/20261219T053519Z.json`. NAS copy pending. The checkpoint index is `.cache/ski-status-nas/data-quality/batches-205-244-20261219T054658Z/sha256.json`. The local report is `.cache/ski-status-facilities/aerial-expansion.html`.
+
+## Batch 245 · 2026-12-18 · Resort cameras and five highway networks
+
+Confirmed ten resort galleries. Of 22 additional views inside the app, 17 previously opened externally and five are new listings. The catalog now has 1,102 camera listings at 297 ski areas.
+The map shows 778 viewpoints at 182 areas. Of those, 361 have directions and 36 link out. All 742 local views at 170 areas have map entries, including 354 with directions and 138 approximate locations.
+The app pairs snapshots with 97 of 405 video players, 17 of 24 panoramas and all eight fixed photo viewers. A further 305 views are snapshots. Camera popups can move past closely spaced markers to keep the picture visible.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Powder Mountain | 5 | 5 | 1 | Confirmed five snapshots including the stake and SR-158. Kept three previous camera locations. | Recheck Village Base after the December 5 frame changes. |
+| Mt. Hood Skibowl | 1 | 1 | 0 | Confirmed West Base video in the Nest player. | Recheck East Base playback and establish which live stream covers Upper Bowl. |
+| Sunlight | 3 | 3 | 1 | Confirmed three videos and previews. Leonard’s Lookout faces southeast toward Mount Sopris. | Locate the snow board and verify the patrol view in daylight. |
+| Cooper | 3 | 3 | 2 | Confirmed three videos including the 11,700 ft stake. The Piney Basin and Ridgeview views have bearings. | Confirm the stake mount on the summit. |
+| Jay Peak | 2 | 2 | 0 | Confirmed separate snapshots for Tramside and Stateside. | Check both base directions when glare and darkness clear. |
+| Pajarito | 1 | 1 | 0 | Confirmed a Brownrice player and matching snapshot. | Identify the camera mount and bearing. |
+| Big Powderhorn | 3 | 3 | 1 | Confirmed three local Twitch videos with matching previews. Base looks south. | Check the Double Barrel and summit viewpoints in daylight. |
+| Shames | 2 | 2 | 0 | Confirmed timestamped chairlift and parking snapshots. | Verify both sightlines across the base. |
+| Gunstock | 3 | 3 | 2 | Confirmed three WetMet players. The summit and Historic Lodge views have bearings. | Verify the tubing hill camera location and viewing direction. |
+| Granite Peak | 2 | 2 | 2 | Confirmed snapshots and bearings at the Historic Chalet and top of Dasher. | Recheck the downhill alignment if Dasher moves. |
+
+The inventory grew from 4,926 views at 3,224 sites to 5,512 views at 3,680 sites. At 10:01 p.m. Pacific, 2,134 views had compass directions and 5,454 qualified for local previews.
+The five corridor changes added 584 views when applied to identical inventories. The live refresh also added a net two views across Colorado and New Mexico. The camera changes leave the road report areas unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WSDOT | 264 | 242 | 47 | 264 | Confirmed 134 more views. Matched ten additional WSDOT headings by camera ID and image URL. Two new titles also describe the view. |
+| ODOT TripCheck | 280 | 231 | 33 | 280 | Confirmed 87 more views and six more directions. Kept ODOT credit. |
+| CDOT COtrip | 595 | 475 | 181 | 591 | Confirmed 108 additional views in the matched inventory. Two others appeared and one left on refresh. Traffic lanes do not establish the camera heading. |
+| 511 Alberta | 208 | 89 | 189 | 208 | Confirmed 139 more views and 121 more directions. Checked three different viewpoints at the Stoney Trail and Deerfoot Trail interchange. |
+| Ontario 511 | 501 | 221 | 323 | 501 | Confirmed 116 more listings and 47 more directions. The east view at Huntmar Drive returned HTTP 502. The agency link remains available. |
+
+WebKit decoded 18 resort previews and 583 of 584 road images in the additions after retries. Two more Colorado images also loaded. Ontario 511 returned HTTP 502 for view 2867. The app retains the agency link.
+Confirmed playback from all 14 added players, hover and selection at all ten ski areas and a sample from each road agency. Checked Gunstock controls on narrow screens and the full SR-158 hover picture at Powder Mountain.
+All 1,142 unit and integration tests and 44 browser checks passed on the final runs. TypeScript, lint and the diff check passed. The browser tests used matching Chromium and WebKit installations in temporary storage.
+
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-245-20261219T060817Z/sha256.json`.
+Next camera checks include the Powder Mountain Village Base timestamp, Skibowl Upper Bowl identification and East Base playback, and Ontario 511 at Huntmar Drive.
+
+## Batches 246–252 · December 18, 2026 · Second review of 86 visitor locations
+
+The [methods and results](visitor-facilities/aerial-followup/README.md), [location ledger](visitor-facilities/aerial-followup/locations.csv), [batch totals](visitor-facilities/aerial-followup/batches.csv) and [remaining checks](visitor-facilities/aerial-followup/queue.csv) preserve the original and current assessments. The first 45 areas follow downhill acreage. The remaining 18 follow by ID.
+
+<details><summary>Batch 246 · Group 1 · 10/63 areas · 14/86 locations reviewed</summary>
+
+14 checks, 1 moves and 2 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Whistler Blackcomb | 1 | 1 | 0 | 0 | 0 | The hut roof matches the footprint beside the top of 7th Heaven. |
+| Vail Mountain | 1 | 0 | 1 | 0 | 0 | Nature Discovery Center moved 3113.4 m. Nature Discovery Center roof offset 0.7 m. |
+| Heavenly Mountain Resort | 1 | 1 | 0 | 0 | 0 | The 2022 view shows the small structure and deck at the pin near the base of Patsy’s. |
+| Sun Peaks Resort | 2 | 0 | 0 | 2 | 0 | The Magic Cattle Guard Diner — Check a post-construction image and the entrance for unit 12. Ohana Deli Market & Meals To-Go — Check a newer village image for the deli door. |
+| SilverStar Mountain Resort | 1 | 1 | 0 | 0 | 0 | The higher-detail view separates the small cabin roof from trees at the edge of the trail. |
+| Northstar California Resort | 2 | 2 | 0 | 0 | 0 | The pin sits on the broad plaza beside the rink. The resort identifies the overlook on the upper level. |
+| Panorama Mountain Resort | 1 | 1 | 0 | 0 | 0 | The detached check-in roof sits in the driveway loop at 2000 Panorama Drive. |
+| Big White Ski Resort | 2 | 2 | 0 | 0 | 0 | Black Forest Day Lodge now matches a visible structure. |
+| Crystal Mountain | 2 | 2 | 0 | 0 | 0 | Quicksilver Lodge roof offset 1.0 m. |
+| Jackson Hole Mountain Resort | 1 | 1 | 0 | 0 | 0 | The General Store roof offset 1.5 m. |
+
+Next up is Snowbird.
+
+</details>
+
+<details><summary>Batch 247 · Group 2 · 20/63 areas · 28/86 locations reviewed</summary>
+
+14 checks, 1 moves and 5 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Snowbird | 1 | 0 | 0 | 0 | 1 | The Nest — Check which side of the new building serves winter visitors. |
+| Mt. Hood Meadows | 1 | 1 | 0 | 0 | 0 | Mazot roof offset 0.5 m. |
+| Niseko United | 2 | 0 | 1 | 1 | 0 | BBQ House Moku-moku tei moved 62.9 m. Moxy Niseko Village — Check the completed roof and driveway in a post-opening survey. |
+| Kimberley Alpine Resort | 1 | 1 | 0 | 0 | 0 | The small school roof is visible immediately northwest of the larger dark roof. Check the resort map for the meeting point. |
+| Lost Trail | 1 | 0 | 0 | 0 | 1 | Lost Trail base lodge — Confirm the public entrance on the east end of the lodge. |
+| Purgatory Resort | 1 | 0 | 0 | 0 | 1 | Ticket Office — Check which window handles in-person sales. |
+| Killington Resort | 1 | 1 | 0 | 0 | 0 | Waffle Cabin now matches a visible structure. Waffle Cabin roof offset 2.2 m. |
+| Homewood Mountain Resort | 1 | 0 | 0 | 1 | 0 | Quail Village (South Base) — Check the South Base plan for a replacement facility. |
+| Solitude Mountain Resort | 1 | 1 | 0 | 0 | 0 | The clearer view places the pin on the southwest corner of the village building. The pub listing is within 5 m. |
+| Stevens Pass | 4 | 4 | 0 | 0 | 0 | The snow-free survey shows the full narrow upper parking strip beside the highway. |
+
+Next up is The Remarkables.
+
+</details>
+
+<details><summary>Batch 248 · Group 3 · 30/63 areas · 39/86 locations reviewed</summary>
+
+11 checks, 0 moves and 4 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| The Remarkables | 1 | 0 | 0 | 1 | 0 | Ice Bar — Check a winter image for the exact bar position. |
+| Nakiska Ski Area | 1 | 0 | 0 | 0 | 1 | North Parking Lot — Check the winter vehicle entrance. Do not navigate to the divider. |
+| Lutsen Mountains | 1 | 0 | 0 | 0 | 1 | Eagle Ridge Resort — Check which building has reception. |
+| Hotham Alpine Resort | 1 | 1 | 0 | 0 | 0 | The alternate scale resolves the linked roofs at 27 Great Alpine Road, including the wing under the marker. |
+| Cortina d’Ampezzo | 2 | 2 | 0 | 0 | 0 | The clear snow-season view shows the hut roof by the upper station and resolves the apparent downslope offset. |
+| Sundance Mountain Resort | 1 | 0 | 0 | 1 | 0 | Mountain Camp Day Lodge — Check a post-opening roof and the door to ticket sales. |
+| Cypress Mountain | 1 | 1 | 0 | 0 | 0 | The smaller freestanding roof beside the road matches the café footprint. |
+| Lake Songhua Resort | 1 | 1 | 0 | 0 | 0 | The connected east wing of the west sector hall follows the mapped outline by lift C. |
+| Nekoma Mountain | 1 | 1 | 0 | 0 | 0 | The marker falls on the round-roofed section of the connected South Resort Center. |
+| Bromont, montagne d’expériences | 1 | 1 | 0 | 0 | 0 | The cleared P2 surface and angled edges match, including the shaded southwestern end. |
+
+Next up is Boyne Mountain.
+
+</details>
+
+<details><summary>Batch 249 · Group 4 · 40/63 areas · 52/86 locations reviewed</summary>
+
+13 checks, 0 moves and 4 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Boyne Mountain | 1 | 0 | 0 | 1 | 0 | Victor Warming House — Check a winter or leaf-off view of the tree strip between Victor and Hemlock. |
+| Blue Mountain Resort | 1 | 1 | 0 | 0 | 0 | The provincial image places the pin on the roof of the village block at 156 Jozo Weider Boulevard. Check signs for the shop door. |
+| Hakuba Iwatake Snow Field | 1 | 0 | 0 | 1 | 0 | CHAVATY — Check the finished café and viewing deck. |
+| Blue Knob All Season Resort | 1 | 1 | 0 | 0 | 0 | Mid-Way Barbecue roof offset 2.9 m. |
+| Bolton Valley Resort | 1 | 1 | 0 | 0 | 0 | Vermont’s 2016–20 imagery shows the cabin roof in a snowy clearing. Foliage obscures it in the later surveys. |
+| Pajarito Mountain | 2 | 2 | 0 | 0 | 0 | Aspen House roof offset 1.8 m. Snow Sports School roof offset 1.6 m. |
+| Mona Yongpyong | 2 | 2 | 0 | 0 | 0 | The cloud-free mosaic matches the broad, ridged Dragon Plaza roof beside the gondola. |
+| Big Powderhorn | 1 | 0 | 0 | 0 | 1 | Powdermill Inn — Verify the public entrance to the inn. |
+| Hafjell | 2 | 1 | 0 | 1 | 0 | Skavlen — Check a newer image of the restaurant roof. |
+| Mount Cain | 1 | 1 | 0 | 0 | 0 | The clearer view separates the small square booth from the long building east of it. |
+
+Next up is Mt Seymour.
+
+</details>
+
+<details><summary>Batch 250 · Group 5 · 50/63 areas · 70/86 locations reviewed</summary>
+
+18 checks, 0 moves and 5 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Mt Seymour | 1 | 1 | 0 | 0 | 0 | The round white roof matches the mapped yurt at the trail junction. |
+| Madarao Mountain Resort | 3 | 3 | 0 | 0 | 0 | A continuous red roof matches the long Tirol footprint across the seam in the other mosaic. |
+| Pyhä Ski Resort | 1 | 1 | 0 | 0 | 0 | The Finnish orthophoto shows the long lakeside hotel roof where the other image showed forest. |
+| Ruka Ski Resort | 3 | 2 | 0 | 1 | 0 | BASE Eat & Heat — Check the restaurant roof and terrace in a later survey. |
+| Jigatake Snow Resort | 2 | 2 | 0 | 0 | 0 | The snow-season view shows rows of parked vehicles within the western P2 boundary. |
+| Bear Basin Nordic Center | 1 | 1 | 0 | 0 | 0 | A small light roof at the north end of the lot matches the hut footprint. Summer surveys show bare ground. Check the winter setup. |
+| Bear Valley Adventure Company | 2 | 0 | 0 | 1 | 1 | Equipe Hut roof offset 2.5 m. Bjornloppet Hut — Check a winter close-up or club location for the hut. Equipe Hut — Verify the hut center on a winter survey of the ridge. |
+| Björkliden | 3 | 2 | 0 | 0 | 1 | Kåppasliften ski-pass centre — Confirm winter ticket sales at the lift or hotel. |
+| Black Jack Cross Country Ski Club | 1 | 0 | 0 | 1 | 0 | Johan's Cabin — Obtain a cabin waypoint or clearer winter image before moving the marker. |
+| Bruson | 1 | 1 | 0 | 0 | 0 | Office du tourisme now matches a visible structure. |
+
+Next up is Cervino Ski Paradise.
+
+</details>
+
+<details><summary>Batch 251 · Group 6 · 60/63 areas · 83/86 locations reviewed</summary>
+
+13 checks, 1 moves and 5 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Cervino Ski Paradise | 2 | 2 | 0 | 0 | 0 | The alternate view clears the shadow over the street-facing roof. The restaurant listing is within 6 m. |
+| Kimberley Nordic Club | 2 | 2 | 0 | 0 | 0 | A distinct square roof appears at the edge of the lodge parking area, south of the longer building. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | 1 | 0 | 0 | 1 | 0 | Parking Torrent-Bahnen — Verify the ramp and underground extent on the operator’s parking plan. |
+| Monterosa Ski | 1 | 1 | 0 | 0 | 0 | The alternate image shows bay markings on the strip between the sports hall and river. Check seasonal restrictions. |
+| Nelson Nordic Ski Club | 2 | 0 | 0 | 2 | 0 | Euphrates A-Frame — Check a club waypoint or leaf-off image at the end of Euphrates. Clearwater A-Frame — Check a club waypoint near the junction with Cabin Loop. |
+| Nickel Plate Cross Country Ski Club | 1 | 0 | 0 | 0 | 1 | Nickel Plate visitor parking — Confirm the plowed winter perimeter and entrance. |
+| Petzen | 1 | 1 | 0 | 0 | 0 | The Austrian orthophoto resolves the small roadside roof. A named listing agrees within 5 m. |
+| Plain Valley Ski Trails | 1 | 0 | 1 | 0 | 0 | Mountain Springs Lodge moved 62.6 m. |
+| Sovereign Lake Nordic Club | 1 | 1 | 0 | 0 | 0 | The alternate view shows the small cabin in a trail clearing. Its mapped roof sits by the Black Prince junction. |
+| Stöten i Sälen | 1 | 0 | 0 | 1 | 0 | Ski Lodge Soltorget — Check the new wing and entrance in post-construction imagery. |
+
+Next up is Thyon.
+
+</details>
+
+<details><summary>Batch 252 · Group 7 · 63/63 areas · 86/86 locations reviewed</summary>
+
+3 checks, 0 moves and 0 site or edge follow-ups. Resort cards and per-location data checks passed. Coverage stayed at 412 areas and 1,508 pins.
+
+| Resort | Locations | Aligned | Moved | Site only | Edge | Result or remaining check |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Thyon | 1 | 1 | 0 | 0 | 0 | The alternate view shows a small roadside roof beside the larger block. The visitor office listing agrees within 3 m. |
+| Val di Fiemme / Obereggen | 1 | 1 | 0 | 0 | 0 | The clear mosaic matches the three-wing valley station at the gondola endpoint. |
+| Williams Lake Cross Country Ski Club | 1 | 1 | 0 | 0 | 0 | The alternate view resolves the light rectangular lodge roof at the junction of the access road and trail clearing. |
+
+The next precision check starts with Peaks West at Sun Peaks when a post-construction image becomes available.
+
+</details>
+
+### Follow-up results
+
+Across 63 areas, 58 locations matched visible features, three moved, 16 have site support and nine sit on edges. Three of the original conflicts matched a structure in another view. The fourth, at Niseko, moved 62.9 m. Vail moved 3,113.4 m and Plain Valley moved 62.6 m. The 25 remaining precision checks span 22 areas. Earlier edge checks outside this queue remain separate.
+
+Nine selected roof centers were a median 1.6 m from the current markers. The nearest-rank p90 was 2.9 m. The 35 named listing comparisons had a median separation of 13.6 m and p90 of 37.3 m. Neither sample estimates overall accuracy. All 59 terrain tests, 666 ski tests, one build test and 12 browser tests passed. Checked the map in all 63 areas and the report at two widths. Typecheck, lint and diff checks passed.
+
+No route, map, pass or icon changes were needed. The catalog retains 716 road approaches across 349 areas, 55 passes and 600 icons.
+Verified 30 additional aerial references in `.cache/ski-status-nas/assets/manifests/20261219T062137Z.json`. The NAS share was unavailable. Copy of the local checkpoint at `.cache/ski-status-nas/data-quality/batches-246-252-20261219T062508Z` remains pending.
+
+## Batch 253 · 2026-12-18 · Resort cameras and five road networks
+
+Confirmed 17 former external views at ten resorts. All 17 now offer a hover image and open in the local viewer. The catalog has 1,102 camera listings at 297 ski areas.
+The map shows 793 viewpoints at 187 areas. The local viewer supports 759 at 176 areas, up from 742 at 170. Of the 759, 360 have directions and 144 mark approximate areas. Another 34 map pins open operator pages.
+The app pairs stills with 102 of 410 video players, 20 of 27 panoramas and all nine photo viewers. A further 313 views use snapshots. On crowded maps, cameras can use more space around the base and previews can show a smaller photo. Skaping provides smaller hover images and large snapshots on selection.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Winter Park | 6 | 6 | 3 | Confirmed the town snapshot at the Best Western Alpenglo roof. It opens on loopback only. | Check the direction along US 40 in daylight. |
+| Jackson Hole | 17 | 17 | 7 | Confirmed the Mountain View and Stilson parking stills. Marked Mountain View as approximate and used the Wilson lot for Stilson. | Confirm the Mountain View mount and both headings. |
+| Loveland | 6 | 6 | 3 | Confirmed the 24-hour snow stake image. Used the mid-mountain Ptarmigan loading area as a reference. | Check for a surveyed stake position. |
+| Lookout Pass | 4 | 4 | 0 | Confirmed both the restored Chair 5 video and the preview at the upper terminal. | Check the heading when the falling snow clears. |
+| Ski Apache | 1 | 1 | 0 | Confirmed Brownrice playback and the slope image. The lodge marks the approximate area. | Locate the mount and identify the slope in daylight. |
+| Sandia Peak | 1 | 1 | 0 | Confirmed IPCamLive playback and the preview. The view was obscured. | Recheck the mount and bearing in clear weather. |
+| Magic Mountain | 1 | 1 | 1 | Confirmed the Vermont YouTube feed and its matching preview. The camera looks southeast up the base slope. | Recheck the video ID when the broadcast changes. |
+| Spirit Mountain | 1 | 1 | 1 | Confirmed the ResortCams player and poster. The view follows Spirit Express II downhill to the east. | Check the heading after any change to the camera mount. |
+| Ski Saint-Bruno | 4 | 4 | 1 | Confirmed three adjustable panoramas and the southeast-facing SKIGO / SNOGO photo. Matched each preview to the gallery. | Check for a precise Forêt Enchantée camera position. |
+| Crystal Ridge | 4 | 4 | 3 | Confirmed four current thumbnails. Three base views look south, and the tower has an approximate pin. | Check for a published tower location and direction. |
+
+The local road inventory grew from 5,512 views at 3,680 sites to 6,618 views at 4,565 sites across 24 providers. At 10:39 p.m. Pacific, 2,373 views had directions and 6,547 qualified for previews.
+The five expanded networks contributed 1,106 additional views. Of those, 239 had directions and 1,093 qualified for previews. Existing highway report coverage is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| DriveBC | 942 | 428 | 941 | 890 | Confirmed 188 additional views with published directions. Of those, 175 were eligible for a local preview at collection. |
+| Caltrans | 691 | 636 | 9 | 691 | Confirmed 524 more views including 285 from District 4. Five I-80 names and four US 395 descriptions explicitly identify the lens direction. Kept the existing District 3 road report coverage. |
+| Idaho 511 | 419 | 213 | 204 | 419 | Confirmed 113 more views. Matched 65 lenses at 22 stations to elevations and view labels, including 42 compass headings. Excluded four offline labels, 13 placeholders, one old construction image and three duplicate views. |
+| Nevada 511 | 126 | 122 | 0 | 126 | Confirmed 102 additional views. Reading the directory with the existing page limit includes three cameras missed by the previous route searches. Lane direction alone does not establish a bearing. |
+| New England 511 | 306 | 295 | 0 | 306 | Confirmed 179 additional views. Kept station labels and omitted unsupported compass headings. |
+
+Confirmed all 17 new resort hover previews and selections in WebKit. Checked the five video players, the smaller images for all 18 Skaping cameras and the larger Saint-Bruno stills.
+WebKit decoded all 1,093 eligible new road previews. Confirmed lens switching at Sweetzer Summit, Clearbrook and San Pablo Dam Road. Provider availability and timestamps can change.
+All 1,150 unit and integration tests and 46 Chromium and WebKit checks passed on the final runs. TypeScript, lint and the diff check passed.
+
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-253-20261219T064616Z/sha256.json`.
+Next camera checks include the daytime Mont Orford and Ski Santa Fe players, Powder Mountain Village Base, Skibowl East Base, Ontario 511 at Huntmar Drive, deferred Idaho images and Québec 511 public previews.
+
+## Batches 254–256 · December 18, 2026 · Position checks for 25 visitor locations
+
+The [position review](visitor-facilities/precision-review/README.md) covered the 25 site and edge cases from the previous review. The first 15 areas follow published downhill acreage. Seven unranked areas follow by ID. See the [location ledger](visitor-facilities/precision-review/locations.csv), [batch totals](visitor-facilities/precision-review/batches.csv) and [remaining checks](visitor-facilities/precision-review/queue.csv).
+
+<details><summary>Batch 254 · Group 1 · 10/22 areas · 11/25 locations reviewed</summary>
+
+Of 11 locations, 3 moved onto a confirmed feature, 2 matched in place and 6 retain site-level evidence. Moves can include approximate sites. Coverage stayed at 412 areas and 1,508 visitor pins. Geometry, map and data checks passed.
+
+| Ski area | Checked | Moved | Site only | Evidence and next checks |
+| --- | ---: | ---: | ---: | --- |
+| Sun Peaks Resort | 2 | 0 | 2 | The Magic Cattle Guard Diner · Peaks West, unit 12 at 1240 Alpine Road. The address and mapped building agree. The image predates the shops. Ohana Deli Market & Meals To-Go · Ohana lists unit 8 at 1240 Alpine Road. The pin is in the same building as units 5 and 6. The image predates the shops. Check the storefront on a newer orthophoto or a unit plan. |
+| Snowbird | 1 | 1 | 0 | The Nest · 10.5 m move. The pin now sits on the north part of the rebuilt restaurant. The 2024 construction footprint lines up with the finished roof in the newer view. |
+| Niseko United | 1 | 0 | 1 | Moxy Niseko Village · The winter guide places Moxy beside the Niseko Gondola. The hotel opened in September 2026. The available aerial predates completion. Check the roof and arrival drive on post-opening imagery. |
+| Lost Trail | 1 | 1 | 0 | Lost Trail base lodge · 18.3 m move. Moved from the apron to the east wing of the L-shaped lodge. The roof is visible on two 2025 flights and the 2023 survey. The marker is approximate. Offset to the alternate roof reference fell from 18.7 to 2.5 m. |
+| Purgatory Resort | 1 | 0 | 0 | Ticket Office · The plaza plan puts ticket sales on the plaza side of Purgatory Lodge, between Purgy’s and the front desk. The pin matches that frontage. Check the open window on arrival. |
+| Homewood Mountain Resort | 1 | 0 | 1 | Quail Village (South Base) · The former lodge site is clear in successive photos. The operator lists Madden Village as the main lot. Its summer guidance reserves Quail Village for construction. Check an updated South Base plan before identifying a new facility. |
+| The Remarkables | 1 | 0 | 1 | Ice Bar · The Queenstown Lakes image shows a bare slope beside the track. The resort places the seasonal bar off Curvey. Check its winter position locally. Check the winter setup against a dated on-snow photo or a resort waypoint. |
+| Nakiska Ski Area | 1 | 1 | 0 | North Parking Lot · 44.1 m move. Moved off the wooded divider to a mapped parking aisle in the south half of the north lot. Follow posted signs for vehicle entry. |
+| Lutsen Mountains | 1 | 0 | 1 | Eagle Ridge Resort · This drive serves the lodging complex. For check-in, see the separate Eagle Ridge Registration marker about 200 m north. Confirm the arrival point for each lodging block on a current guest plan. |
+| Sundance Mountain Resort | 1 | 0 | 0 | Mountain Camp Day Lodge · Utah County’s 2025 aerial shows the completed white roof on the 2024 foundation between the upper lots. Ticket sales are in this lodge. |
+
+Next up is Boyne Mountain.
+
+</details>
+
+<details><summary>Batch 255 · Group 2 · 20/22 areas · 23/25 locations reviewed</summary>
+
+Of 12 locations, 1 moved onto a confirmed feature, 1 matched in place and 10 retain site-level evidence. Moves can include approximate sites. Coverage stayed at 412 areas and 1,508 visitor pins. Geometry, map and data checks passed.
+
+| Ski area | Checked | Moved | Site only | Evidence and next checks |
+| --- | ---: | ---: | ---: | --- |
+| Boyne Mountain | 1 | 0 | 1 | Victor Warming House · The operator marks the warming house between Victor and Hemlock. Five flights from 2018 to 2024 still show tree cover over the mapped cabin. Look for a leaf-off survey or a geolocated winter photo between the runs. |
+| Hakuba Iwatake Snow Field | 1 | 0 | 1 | CHAVATY · Two mapped doors are about 3 m from the café pin. The operator confirms Hitotoki-no-Mori, but the aerial predates the finished terrace. Check the finished terrace in newer Nagano imagery. |
+| Big Powderhorn | 1 | 1 | 0 | Powdermill Inn · 36.0 m move. Moved from the forecourt to the connected hotel wings at 11330 Powderhorn Road. Four surveys show the same roof. Check signs for reception. Offset to the alternate roof reference fell from 34.3 to 1.7 m. |
+| Hafjell | 1 | 0 | 1 | Skavlen · Kartverket maps a building under the pin at the gondola summit. Skavlen confirms the location and a separate restaurant listing is 4 m away. The aerial predates the building. Check the roof and access terrace in newer photography. |
+| Ruka Ski Resort | 1 | 0 | 1 | BASE Eat & Heat · Finland’s base map shows a building at the pin beside the Saarua gondola. Ruka confirms the restaurant here. The aerial predates it. Verify the terrace and roof extent when the orthophoto updates. |
+| Bear Valley Adventure Company | 2 | 1 | 1 | Bjornloppet Hut · 3.3 m move. Moved to the named cabin footprint beside Scenic Vista. A recurring shadow supports the site, but the roof blends into rock and trees. Equipe Hut · The pin is inside the small mapped cabin. The rectangular structure and shifting shadow recur in the 2018, 2022 and 2024 views by Equipe Trail. Confirm the small roof with a club waypoint or winter survey. |
+| Björkliden | 1 | 1 | 1 | Ski-pass centre by Rakkasliften · 283.1 m move. The piste key puts ski passes (S) beside Rakkasliften (B). Kåppasliften (C) is a separate base. Several roofs are visible by B. The ticket window remains approximate. Confirm the building used for pass pickup at the lower end of Rakkasliften. |
+| Black Jack Cross Country Ski Club | 1 | 0 | 1 | Johan's Cabin · The earlier provincial aerial shows the clearing. The club symbol is 34 m northwest toward Biathlon Connector. Its width spans the discrepancy, and no roof is distinct enough to move the pin. Obtain a cabin waypoint from the club or a leaf-off view of the clearing. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | 1 | 0 | 1 | Parking Torrent-Bahnen · This garage is underground. The national map shows the station above it. Neither the surface photo nor the mapped garage outline identifies the vehicle ramp. Locate a signed ramp on an operator access plan or a verified entrance waypoint. |
+| Nelson Nordic Ski Club | 2 | 0 | 2 | Euphrates A-Frame · The club’s Busk plan points to the Euphrates turnaround, about 37 m from the pin. Both aerials show tree cover. The map line ends at the trail, so the cabin position remains approximate. Clearwater A-Frame · The club’s Clearwater plan points to Cabin Loop, about 19 m from the pin. Both aerials show tree cover. The map line ends at the trail, so the cabin position remains approximate. Check a club GPS waypoint or leaf-off image before relocating the shelter. |
+
+Next up is Nickel Plate Cross Country Ski Club.
+
+</details>
+
+<details><summary>Batch 256 · Group 3 · 22/22 areas · 25/25 locations reviewed</summary>
+
+Of 2 locations, 0 moved onto a confirmed feature, 2 matched in place and 0 retain site-level evidence. Moves can include approximate sites. Coverage stayed at 412 areas and 1,508 visitor pins. Geometry, map and data checks passed.
+
+| Ski area | Checked | Moved | Site only | Evidence and next checks |
+| --- | ---: | ---: | ---: | --- |
+| Nickel Plate Cross Country Ski Club | 1 | 0 | 0 | Nickel Plate visitor parking · The pin is on the parking clearing, about 31 m south of the mapped road centerline. The outline crosses the road. Follow winter signs for the plowed limits. |
+| Stöten i Sälen | 1 | 0 | 0 | Ski Lodge Soltorget · The Swedish orthophoto shows the completed T-shaped lodge. Its two side wings and rear wing match the resort’s floor plan. |
+
+Resume at Peaks West in Sun Peaks when newer imagery or a storefront plan becomes available.
+
+</details>
+
+### Position review results
+
+Six markers moved. Four now match visible features and two remain approximate. Five matched in place. Sixteen locations across 14 areas still need precise evidence. The [three-review totals](visitor-facilities/precision-review/progress.csv) preserve the original 268 edge checks outside this queue. The catalog now labels 121 of 590 primary facility markers approximate.
+
+Separate flights put the new Lost Trail and Powdermill Inn markers 2.5 m and 1.7 m from the selected roof references. These two examples cannot estimate overall accuracy. Data checks, 61 terrain tests, 674 ski tests, one build test, 14 browser tests and three review layouts passed. TypeScript, lint and the diff check passed.
+
+The road catalog retains 716 approaches for 349 areas and 55 named passes. No new trail maps, original icons or icon variants were added to those collections. All 600 resort icons remain bundled.
+Verified 16 NAIP frames and five operator plans in `.cache/ski-status-nas/assets/manifests/20261219T065951Z.json`. The NAS share was unavailable. The local checkpoint at `.cache/ski-status-nas/data-quality/batches-254-256-20261219T070448Z` awaits a copy to the share.
+
+## Batch 257 · 2026-12-18 · Resort cameras and eight road networks
+
+Confirmed 11 more in-app views at ten US and Canadian ski areas. Ten were external listings and one is new. Eleven existing players gained matching hover images.
+The local map now has 802 pins at 191 areas. Of these, 369 have directions and 32 open operator pages. All 770 in-app views at 182 areas have map pins. Of those, 363 have directions and 150 show an approximate area. The catalog has 1,103 camera listings at 297 areas.
+The 411 video players include 114 with still previews. Whitecap also streams live JPEGs locally. Of 27 panoramas, 20 have stills. All nine photo viewers have stills. The remaining 322 listings show snapshots alone.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Sun Peaks | 12 | 12 | 9 | Confirmed the Rusty the Fox close-up at about 1,800 m and matched the latest small and large images. Crystal marks the general area. | Check for a published mount location. |
+| Keystone | 6 | 6 | 3 | Confirmed the 11,237 ft North Peak snow stake and five matching Brownrice video previews on loopback. Lower Bergman represents the sector. | Check for a precise stake site and stable headings on the moving cameras. |
+| Breckenridge | 4 | 4 | 2 | Confirmed the 11,237 ft Peak 8 stake and three Brownrice video previews on loopback. The upper Colorado terminal represents the sector. | Check for a precise stake location. |
+| Sierra-at-Tahoe | 4 | 4 | 2 | Confirmed the HDRelay image at Grandview summit and three matching YouTube live previews. | Check the summit direction and watch for changed broadcast IDs. |
+| Arctic Valley | 1 | 1 | 1 | Confirmed the lodge roof image looking east toward Ptarmigan Bowl. | Use the operator’s approximate east heading until a more precise angle is published. |
+| Blue Knob | 1 | 1 | 0 | Confirmed a live IPCamLive player and matching poster. The Summit Lodge area is approximate. | Verify the specific lift and heading in daylight. |
+| Whitecap Mountains | 1 | 1 | 0 | Confirmed a continuous JPEG stream on loopback. Whitecap Lodge represents the resort. | Confirm the camera mount and direction. |
+| Dollar Mountain | 1 | 1 | 0 | Confirmed the 5,951 ft Quarter Dollar view at the lower terminal with an HDRelay image. | Check the fixed heading against the slope in daylight. |
+| Waterville Valley | 2 | 1 | 0 | Confirmed the summit image near upper High Country. The base player showed a standby screen. | Check the summit mount and direction. Recheck Base Area during operating hours. |
+| Cherry Peak | 2 | 2 | 2 | Confirmed the west-facing summit image at 7,000 ft and added the south-facing snow stake at 6,600 ft. Vista Valley still showed May 21. | Check the exact snow stake location near Vista and wait for a new Vista Valley image. |
+
+The December 18 local refresh at 23:00 Pacific increased coverage from 6,618 to 8,154 road views at 5,944 sites across 24 providers. The app showed 2,608 road camera headings and 8,073 views qualified for local previews. Image age affects eligibility.
+The eight networks added 1,536 road views at 1,379 more sites and 235 more directions. Report and closure coverage remained unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WSDOT | 647 | 611 | 127 | 647 | Added 383 views and 80 directions, including 26 on existing cameras. Joined camera ID and image URL. Explicit views take priority over general station labels. |
+| CDOT COtrip | 834 | 709 | 183 | 829 | Added 239 views and two explicit directions along the Front Range and mountain approaches. One new capture was too old at the first check. |
+| 511 Wisconsin | 318 | 318 | 0 | 318 | Added 118 views around Madison, the Fox Valley and the southern approach to Wausau. |
+| 511NY | 323 | 307 | 0 | 323 | Added 191 views in the Hudson Valley, Southern Tier, Rochester area and Niagara region. |
+| Ontario 511 | 888 | 517 | 424 | 888 | Added 387 views and 101 directions on approaches through Toronto and toward the escarpment and Kawarthas. |
+| 511 Alberta | 265 | 115 | 241 | 265 | Added 57 views and 52 directions toward the Rockies, Castle and Marmot Basin. |
+| AZ 511 | 225 | 208 | 0 | 225 | Added 151 views toward Arizona Snowbowl and Sunrise Park. |
+| Manitoba 511 | 25 | 25 | 0 | 25 | Added ten views on the Perimeter Highway and western approaches. |
+
+Verified hover and selection for all 11 new resort views. Fixed the Cherry Peak refresh parameter and kept the Breckenridge stake visible on the crowded map. Keystone and Breckenridge snow stakes, eight Brownrice thumbnails and the Whitecap stream are local only.
+WebKit decoded all 1,535 initially eligible new road images, including five successful Washington retries. One Colorado capture was stale at collection. Verified a map preview and selection in each expanded network.
+All 1,161 unit and integration tests and 48 Chromium and WebKit checks passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-257-20261219T071521Z/sha256.json`.
+Next camera batch. Recheck Waterville Valley Base Area, Cherry Peak Vista Valley, the Aspen lift lines, Mont Orford, Ski Santa Fe and Powder Mountain in daylight. Check Ontario 511 at Huntmar Drive and Québec 511 when the public viewers recover.
+
+## Batches 258–259 · December 18, 2026 · Site checks for 16 locations
+
+The [site review](visitor-facilities/site-review/README.md) covered the last 16 positions in the [earlier queue](visitor-facilities/precision-review/queue.csv). Nine areas with comparable acreage came first, largest to smallest. Five others followed by ID. Coverage held at 412 mapped areas, 1,693 destinations, 1,508 pins, 183 lot outlines and eight approximate parking sites.
+
+<details><summary>Batch 258 · 10/14 areas · 11/16 positions reviewed</summary>
+
+Checked 11 locations. 2 moved to measured roofs, 4 matched buildings in place and 5 stayed approximate. 10 positions still need evidence. Source, survey and geometry checks passed.
+
+| Ski area | Checked | Moved | Site only | Evidence and next checks |
+| --- | ---: | ---: | ---: | --- |
+| Sun Peaks Resort | 2 | 0 | 2 | The Magic Cattle Guard Diner · The diner lists unit 12 at 1240 Alpine Road. The four-bay plan and unit 9 at the other end support the east building. The storefront is approximate. Ohana Deli Market & Meals To-Go · Ohana lists unit 8 at 1240 Alpine Road. The four-bay plan and nearby units 5 and 6 support the angled middle building. The storefront is approximate. Find a labeled, current storefront plan for units 9–12 in the east building. Find a labeled, current storefront plan for units 5–8 in the middle building. |
+| Niseko United | 1 | 0 | 0 | Moxy Niseko Village · The builder’s October 2026 photos show the finished U-shaped hotel. The pin falls on the wing beside the parking rows in the earlier GSI construction image. |
+| Homewood Mountain Resort | 1 | 0 | 1 | Quail Village (South Base) · The 2012 laser survey shows a roof here. In 2022 the same spot was at ground level. Quail Village marks the former lodge site. Check current access with Homewood. Check for a new winter South Base access plan after construction. |
+| The Remarkables | 1 | 0 | 1 | Ice Bar · The concession places two portable cabins on the flat above Colosseum near Curvey Basin. The district photo shows bare ground. The winter setup can move. Check a dated winter installation photo or a current resort waypoint for the cabins. |
+| Lutsen Mountains | 1 | 0 | 1 | Eagle Ridge Resort · The pin marks the lodging grounds near the parking aisle. Check in at 450 Ski Hill Road, at Eagle Ridge Registration about 200 m north. Check block entrances on a guest arrival map. Keep the registration building separate. |
+| Boyne Mountain | 1 | 1 | 0 | Victor Warming House · Moved 3.1 m southeast to the pitched roof between Victor and Hemlock. The 2018 USGS laser survey shows it beneath the tree cover in the summer photos. |
+| Hakuba Iwatake Snow Field | 1 | 0 | 0 | CHAVATY · Japan’s GSI building outline and two mapped doors agree with this café pin. The resort identifies the terrace at Hitotoki-no-Mori. The photo predates completion. |
+| Hafjell | 1 | 0 | 0 | Skavlen · Kartverket’s 1 m elevation grids show a roof about 7 m above the ground at the pin, near the gondola summit. The terrace entrance is unverified. |
+| Ruka Ski Resort | 1 | 0 | 0 | BASE Eat & Heat · The pin is 8 m inside the Finnish National Land Survey’s building outline at Saarua. The map supports the restaurant building. The aerial predates the terrace. |
+| Bear Valley Adventure Company | 1 | 1 | 0 | Bjornloppet Hut · Moved 2.8 m southeast to the small roof beside Scenic Vista. USGS surveys from 2017 and 2021 place its center within half a meter of each other. |
+
+Next is Björkliden, followed by Black Jack, Leukerbad and Nelson Nordic.
+
+</details>
+
+<details><summary>Batch 259 · 14/14 areas · 16/16 positions reviewed</summary>
+
+Checked 5 locations. 3 moved to measured roofs, 0 matched buildings in place and 2 stayed approximate. 7 positions still need evidence. Source, survey and geometry checks passed.
+
+| Ski area | Checked | Moved | Site only | Evidence and next checks |
+| --- | ---: | ---: | ---: | --- |
+| Björkliden | 1 | 0 | 1 | Ski-pass centre by Rakkasliften · The piste key and preseason pass page both point to Rakkasliften. Three small roofs lie within 22 m of the lower lift. The ticket window remains approximate. Check an annotated ticket office or pickup-machine photo at the lower station. |
+| Black Jack Cross Country Ski Club | 1 | 1 | 0 | Johan's Cabin · Moved 14.9 m northwest to the pitched roof at the edge of the clearing by Gibbard’s. The club map places the cabin here but its symbol spans several dozen metres. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | 1 | 0 | 1 | Parking Torrent-Bahnen · Two short drives reach the garage outline from Ringstrasse. Neither the aerial view nor the address records distinguish entry from exit. The pin marks the garage area. Check a signed ramp photo or official entrance plan before routing vehicles. |
+| Nelson Nordic Ski Club | 2 | 2 | 0 | Euphrates A-Frame · Moved 9.7 m southwest to a steep A-frame roof visible beneath the trees in LidarBC. It is about 12 m from Euphrates trail. The club map’s line points to the trail turnaround. Clearwater A-Frame · Moved 10.9 m southeast to a steep A-frame beside Clearwater trail. A skier’s independent 2016 hut waypoint falls within 5 m of the roof in the 2018 survey. |
+
+Resume at Sun Peaks when labeled storefront imagery or a tenant plan becomes available. See the seven triggers in the [queue](visitor-facilities/site-review/queue.csv).
+
+</details>
+
+### Site review results
+
+Five pins moved between 2.8 and 14.9 m. Four buildings matched in place. Seven locations at six ski areas remain approximate. The [four-pass totals](visitor-facilities/site-review/progress.csv) preserve the 1,592 original observations. Distances to separate references fell from 2.7 to 0.4 m for Bjornloppet Hut and from 15.1 to 4.8 m for Clearwater. These two comparisons cannot establish general accuracy.
+
+Full replay, nine partial groups, ten survey extracts, four interactive reports, 63 terrain tests, 684 ski tests, one build test, 14 browser tests, 22 local place checks, typechecking, targeted lint and whitespace checks passed. Road coverage stayed at 716 approaches across 349 areas with 55 named passes. No new trail maps, original icons or icon variants entered the catalog.
+
+Verified 81 original point-cloud files, two height grids and eight supporting files in `.cache/ski-status-nas/assets/manifests/20261219T073317Z.json`. The NAS share was unavailable. The [site decisions](visitor-facilities/site-review/locations.csv) and local checkpoint at `.cache/ski-status-nas/data-quality/batches-258-259-20261219T075748Z` await the NAS copy.
+
+## Batch 260 · December 19, 2026 · Visitor positions, group 1 of 2
+
+Reviewed 4 locations at 3 areas. 2 moved, 0 confirmed in place. The queue went from 7 to 5. Catalog coverage stayed at 412 mapped areas and 1,508 visitor pins.
+
+| Area | Locations | Moved | Finding and next check |
+| --- | ---: | ---: | --- |
+| Sun Peaks Resort | 2 | 2 | The Magic Cattle Guard Diner · 4.0 m move. Unit 12 is estimated at the east end of Building 3. The building plan and neighboring unit numbers support this bay. The entrance is approximate. Ohana Deli Market & Meals To-Go · 12.3 m move. The shop photo shows an end storefront. Unit 8 is placed in the right end bay of Building 2 facing the parking court. The entrance is approximate.  |
+| Homewood Mountain Resort | 1 | 0 | Quail Village (South Base) · The 2026–27 map labels Quail Village at the former lodge site. Homewood lists the lot for construction staging and directs visitors to Madden Village for main parking. Check current access. Look for a current South Base skier entrance or reopening plan once the construction notice changes. |
+| The Remarkables | 1 | 0 | Ice Bar · A September 2024 photo shows two cabins alongside the Curvey chair. The photo locations disagree and the cabins are portable. Check the current setup with the resort. Check the next winter setup against an operator waypoint or a dated aerial image with the cabins in place. |
+
+The four original positions and two bay centers passed replay. Ten visitor tests passed. The two withheld parcel corners agreed within 0.1 m. This checks the drawing fit only. Next are Lutsen, Björkliden and Leukerbad.
+
+## Batch 261 · 2026-12-19 · Resort cameras and nine road networks
+
+Confirmed 17 additional in-app views across ten US and Canadian ski areas. Fifteen previously opened external pages. The other two are new snow stake cameras at Cypress Mountain. Five more ski areas now have in-app cameras.
+The local map has 814 camera pins at 195 areas. Of these, 373 show directions and 27 open operator pages. All 787 in-app views at 187 areas have map pins, with 368 directions and 158 approximate areas. The catalog lists 1,105 views at 297 areas.
+Of 423 video players, 119 have a still preview. Whitecap also supplies a continuous JPEG stream. Of 28 panoramas, 21 have stills, as do all nine photo viewers. The remaining 326 views show snapshots alone.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Banff Sunshine | 21 | 21 | 8 | Confirmed the restored Goat’s Eye Base video and matching operator previews for that view and Standish and Strawberry. | Recheck the images when a broadcast ID changes. |
+| Snowbird | 8 | 8 | 2 | Confirmed a daylight Little Cloud image. The map identifies the bowl approximately. | Look for the mount and camera heading. |
+| Red Lodge Mountain | 4 | 4 | 2 | Confirmed live Stache summit and Turnpike players. Turnpike looks northeast from Midway Chalet along the mapped run. | Check for a published Stache camera heading. |
+| Cypress Mountain | 6 | 6 | 2 | Confirmed the Sky Chair panorama and preview, the replacement Lions Chair player and two new snow stake videos. The Lions lens was obscured. | Check the lens and look for exact stake locations. |
+| Massif du Sud | 1 | 1 | 0 | Confirmed the summit refuge player at 915 m beside the quad. | Check for a fixed heading at the refuge. |
+| Waterville Valley | 2 | 2 | 1 | Confirmed a working Base Area image and the player’s coordinates. The view faces west toward the slopes. | Check for a standby image after hours. |
+| Mont Orford | 1 | 1 | 0 | Confirmed a base player with a matching still during broadcast hours. The summit remains external. | Check for a new summit listing and an exact base location. |
+| Caledonia Nordic | 2 | 2 | 2 | Confirmed the club’s west-facing lodge and east-facing technical building images. The range still showed No Signal. | Recheck when the biathlon image returns. |
+| Kimberley Nordic | 2 | 2 | 1 | Confirmed both Nest videos. The parking view faces northwest toward the lot. The stadium placement is approximate. | Check for a surveyed stadium position and bearing. |
+| Sovereign Lake Nordic | 2 | 2 | 0 | Confirmed the stadium and Passmore players and both previews. The lodge and trailhead mark approximate areas. | Check for camera mounting points and headings. |
+
+At 09:02 Pacific on December 19 the local inventory had 10,397 road camera views at 8,086 sites across 24 providers, up from 8,154 views at 5,944 sites. There were 2,777 directions and 10,318 views qualified for a local preview. Preview availability changes as agencies update their images.
+Nine networks added 2,244 views at 2,143 more sites with 169 more directions. One Colorado camera dropped out of the inventory, bringing the net increase to 2,243 views and 2,142 sites. Road reports and closure coverage remain unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WSDOT | 936 | 892 | 159 | 936 | Added 289 views and 32 headings around Puget Sound, the Olympic Peninsula and the Columbia River. |
+| DriveBC | 969 | 439 | 968 | 918 | Added 27 views with headings in the Peace region, Cariboo, northern Vancouver Island and along Highway 23. |
+| 511 Alberta | 379 | 184 | 340 | 379 | Added 114 views and 99 headings including Calgary and the route to Vista Ridge. |
+| TripCheck | 460 | 386 | 44 | 460 | Added 180 views and 11 headings along the Willamette Valley, the Columbia Gorge and routes across eastern Oregon. |
+| Caltrans | 947 | 892 | 9 | 947 | Added 256 views along Southern California and Fresno approaches, including districts 7 and 12. |
+| UDOT | 667 | 667 | 0 | 667 | Added 479 views along the Wasatch Front and the approaches to Brian Head and Eagle Point. |
+| Nevada 511 | 231 | 227 | 0 | 231 | Added 105 views on the Lee Canyon and Brian Head approaches and sections of I-80. |
+| Minnesota 511 | 937 | 832 | 0 | 931 | Added 252 views between the Twin Cities and Duluth and around the Twin Cities. Six keep agency links only. |
+| 511PA | 558 | 556 | 0 | 558 | Added 542 views on the Poconos, Lehigh Valley, Laurel Highlands and Erie approaches. Matched public stills to the agency directory. No restricted video is requested. |
+
+Verified hover and selection on the 17 new in-app views and the existing Standish and Strawberry player. Both Kimberley Nest players advanced despite a script error inside the provider frame. IPCamLive can require pressing Play.
+WebKit decoded all 2,238 eligible new road previews after retries. Verified the image and selection at ten locations across the nine networks, including both new Caltrans districts.
+All 1,165 unit and integration tests and 50 Chromium and WebKit checks passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-261-20261219T171356Z/sha256.json`.
+For the next camera batch, recheck the Cypress Lions lens, Caledonia range, Cherry Peak Vista Valley, Powder Mountain Village Base, Ski Santa Fe and the Aspen lift lines after recovery. Retry the six Minnesota images, Ontario 511 at Huntmar Drive and the Québec 511 viewer when the providers restore access.
+
+## Batch 262 · December 19, 2026 · Visitor positions, group 2 of 2
+
+Reviewed 3 locations at 3 areas. 2 moved, 0 confirmed in place. The queue went from 5 to 4. Catalog coverage stayed at 412 mapped areas and 1,508 visitor pins.
+
+| Area | Locations | Moved | Finding and next check |
+| --- | ---: | ---: | --- |
+| Lutsen Mountains | 1 | 1 | Eagle Ridge Resort · 28.0 m move. The grounds pin is on the path between lodging buildings D and E. For check-in, use Eagle Ridge Registration at 450 Ski Hill Road, about 230 m north. Confirm individual building entrances against a labeled guest arrival plan. |
+| Björkliden | 1 | 1 | Ski-pass centre by Rakkasliften · 31.9 m move. The signed SKIDPASS window and winter drone views identify the gabled building between the campground and parking lot east of lift B. The national map and orthophoto agree on the roof. Check sales hours locally.  |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | 1 | 0 | Parking Torrent-Bahnen · A winter photo shows Parkhalle 1 on the north side. The Ringstrasse 322 listing points near the south drive. The public entry direction is unconfirmed. Use posted signs. Confirm which Ringstrasse ramp admits public parking with a current operator plan or readable entry signage. |
+
+### Visitor positions, batches 260 and 262
+
+Reviewed all seven locations at six areas. Four pins moved. Three now have building or bay evidence. The Lutsen path remains approximate, leaving [four open checks](visitor-facilities/access-review/queue.csv). The [five-pass results](visitor-facilities/access-review/progress.csv) include 1,302 aligned, 17 corrected, four site only, 268 near an edge and one retired out of 1,592 observations. There are 1,693 destinations on 1,508 pins at 412 mapped areas, 183 parking outlines, eight approximate parking sites and 120 approximate primary points out of 590.
+
+The [measurement notes](visitor-facilities/access-review/README.md) explain the two withheld parcel corners within 0.1 m, the 1.2 m difference between Eagle Ridge path picks and the 0.7 m difference between Björkliden’s mapped building and aerial roof. These measure agreement between sources. Absolute positioning error remains unknown.
+
+Full replay, four partial groups, 65 terrain tests, 688 ski and script tests, one build test, 16 browser tests and 16 local 2D and 3D place selections passed. Five review pages passed layout and filter checks. Type checking, targeted lint and whitespace checks passed. All 33 earlier CSVs stayed unchanged.
+
+Road coverage remains 716 approaches at 349 areas with 55 named mountain passes. No new trail maps, original icons or icon variants were added. Verified 25 files in `.cache/ski-status-nas/assets/manifests/20261219T172012Z.json`, including 12 orthophotos or imagery tiles and 13 supporting records. The NAS was unavailable. The asset transfer and copies of `.cache/ski-status-nas/data-quality/batch-260-20261219T170405Z` and `.cache/ski-status-nas/data-quality/batch-262-20261219T172420Z` are pending. Revisit Homewood after a change in South Base access, then follow the evidence triggers for The Remarkables, Lutsen and Leukerbad.
+
+## Batch 263 · 2026-12-19 · Resort cameras and twelve road networks
+
+Confirmed 91 additional in-app views at ten resorts in the United States, Canada, Austria and Norway. Replaced 32 external listings across six resorts and added 59 listings. All 91 are mapped, including 12 with headings based on identifiable landmarks or mapped lift lines. Of the new pins, 43 show approximate areas.
+The local map has 903 camera pins at 203 areas. Of these, 385 show directions and 25 open operator pages. All 878 in-app views at 197 areas have map pins, with 380 directions and 201 approximate locations. The catalog lists 1,164 views at 301 areas.
+Of 436 video players, 128 have a still preview. Whitecap also supplies a continuous JPEG stream. Of 41 interactive panoramas, 34 have stills, as do all nine photo viewers. The remaining 391 views show snapshots alone.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Lost Trail | 1 | 1 | 1 | Confirmed the Chair 1 Nest player. The lodge deck faces west up the chair line. | Look for a current still from the same camera. |
+| Eaglecrest | 5 | 5 | 2 | Confirmed three summit and two base images at Ptarmigan. The lift line faces north from the summit and south from the base. Two summit lenses were obscured. | Recheck the frozen lenses and adjacent slopes for fixed headings. |
+| Showdown Montana | 2 | 2 | 1 | Confirmed two Nest players. The lodge faces west toward the lifts. The snow stake uses a ski area marker. | Look for the exact stake location and player previews. |
+| Baldy Mountain Resort | 2 | 2 | 2 | Confirmed both IPCamLive players with matching stills. Eagle looks northwest and Sugarlump looks northeast from the lodge area. | Check the lift line bearings if the resort moves either player. |
+| Skicircus Saalbach | 14 | 14 | 0 | Matched 11 Panomax players to the camera coordinates and reduced images. Confirmed three Asitz station stills. | Check whether the Asitz stations publish fixed viewing directions. |
+| Schmittenhöhe | 10 | 10 | 2 | Matched seven Live Panorama players to seven stills and added three Feratel images. Mitterberg looks southwest across the lake and Ebenberg looks east-northeast toward town. | Check for exact mounts on the east shore and other fixed headings. |
+| Kitzbühel | 10 | 10 | 2 | Replaced a single gallery link with ten Feratel images. Hahnenkamm looks northeast and Bichlalm looks west. | Confirm mount locations where the gallery names a sector. Check daylight capture times. |
+| SkiWelt | 17 | 17 | 2 | Matched the Fleiding and Astberg panoramas, three operator stills and 12 Feratel images. Jochbahn looks south and the Ellmau panorama looks northeast. | Check the lakeside mounts and the time on the daylight images. |
+| Kvitfjell | 13 | 13 | 0 | Confirmed 13 numbered images at Toppen, Varden, Mellomstasjonen and Skitorget. Each station represents the area of its views. | Check for published camera coordinates and stable preset headings. |
+| Hafjell | 17 | 17 | 0 | Confirmed 16 numbered views at four stations and the rotating Norway Live broadcast. The broadcast thumbnail was promotional. Some views showed fog or ice. | Recheck Vidsynexpressen when clear and look for exact station coordinates. |
+
+At 09:25 Pacific on December 19 the local inventory had 11,525 road views at 9,095 sites across 24 providers, up from 10,397 views at 8,086 sites. There were 2,933 directions and 11,451 views qualified for local preview. Availability varies with agency updates.
+The 12 expanded networks gained 1,125 views at 1,006 more sites. The refresh included one newly seen I-25 camera while one other I-25 camera was missing. The Pennsylvania inventory added three views, for an overall increase of 1,128 views at 1,009 more sites with 156 more headings. Coverage of closures and road reports is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WSDOT | 965 | 920 | 170 | 965 | Added 29 views with 11 headings on the Redmond, Wenatchee and Yakima Valley approaches. |
+| DriveBC | 984 | 449 | 983 | 931 | Added 15 directed views on Vancouver Island and at Burns Lake. One new view retained the agency link alone. |
+| TripCheck | 508 | 427 | 50 | 508 | Added 48 views with six headings between Idaho and Anthony Lakes and on the approaches to Mount Hood. |
+| COtrip | 897 | 771 | 183 | 892 | Added 64 views on the northern Front Range, near Denver and on the approaches to Eldora. |
+| 511NY | 525 | 494 | 0 | 525 | Added 202 views on Thruway and lower Hudson Valley connections. |
+| Ontario 511 | 971 | 573 | 452 | 971 | Added 83 views and 28 headings from the Niagara border crossings to the QEW, near Durham and toward Sudbury. |
+| 511 Wisconsin | 396 | 396 | 0 | 396 | Added 78 views around Milwaukee, Madison and Green Bay. |
+| 511 Alberta | 445 | 229 | 396 | 445 | Added 66 views and 56 headings in Calgary and on the Drumheller, Grande Prairie and Vista Ridge approaches. |
+| New England 511 | 337 | 326 | 0 | 337 | Added 31 views near Burke, in New Hampshire and along the Maine approaches. |
+| Idaho 511 | 480 | 235 | 244 | 480 | Added 61 views. Matched 40 headings and 19 pavement labels to image IDs at 20 stations on the Pomerelle, Lost Trail, Bear Lake and Palouse approaches. |
+| DriveNC | 252 | 252 | 0 | 252 | Added 172 stills for trips from Charlotte and the Triad to the High Country. |
+| AZ 511 | 501 | 481 | 0 | 501 | Added 276 views on Phoenix and Prescott connections toward Snowbowl and the US 60 approach to Sunrise Park. |
+
+Verified hover and selection on all 91 resort pins. Under the hosting policy, all 87 preview images decoded, all 13 panoramas rendered and all 13 videos played. Baldy and Hafjell required pressing Play. The three Nest videos and the rotating Hafjell broadcast open on selection without a still.
+WebKit decoded all 1,125 eligible newly seen road previews across the expanded networks. Verified hover and selection at 12 locations, including switching views at Conner Summit.
+All 1,169 ski and hosting tests and 52 Chromium and WebKit checks passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-263-20261219T174139Z/sha256.json`.
+The next camera batch should recheck the obscured views at Eaglecrest and Hafjell, the Copper terrain park poster and player availability at Eagle Point and Powder King. Retry the Québec 511 viewer and the Highway 417 image at Huntmar Drive when the agencies restore access.
+
+## Batch 264 · December 19, 2026 · Visitor site checks, group 1 of 2
+
+Reviewed 2 locations at 2 areas. 1 moved, 0 confirmed in place. The queue went from 4 to 4. Catalog coverage stayed at 412 mapped areas and 1,508 visitor pins.
+
+| Area | Locations | Moved | Finding and next check |
+| --- | ---: | ---: | --- |
+| Homewood Mountain Resort | 1 | 0 | Quail Village (South Base) · The South Lodge was lost in the 2016 fire. The pin marks Quail Village on the winter map. Madden Village is the main parking area. The Quail staging notice is for summer. Confirm winter access with Homewood. Look for a signed Quail winter arrival point or an operator plan identifying the current skier entrance. |
+| The Remarkables | 1 | 1 | Ice Bar · 12.5 m move. Two sets of blocks are visible on the flat above Colosseum in both LINZ surveys. The pin estimates the Ice Bar site between them. The cabins are portable. Check their winter location with the resort. Confirm the blocks serve the Ice Bar with an operator waypoint or a dated winter image showing the deployed cabins. |
+
+Checked two site records and the current Homewood map. Both sites remain approximate. The two Ice Bar estimates agree within 0.1 m on visible blocks, with no winter cabin or door visible. All 70 focused tests passed. Next are Lutsen Mountains and Leukerbad.
+
+## Batch 265 · 2026-12-19 · Resort cameras and three road networks
+
+Confirmed 88 additional in-app views at ten ski areas. The seven previous link-only galleries held 19 listings. One still requires the operator page. The catalog gained 70 listings overall. Each of the 88 in-app additions has a position and a preview, 23 have directions and 32 show approximate locations.
+The local map has 992 camera pins at 213 ski areas. Of these, 408 have directions and 26 open operator pages. All 966 in-app views at 207 areas have map pins, with 403 directions and 233 approximate locations. The catalog lists 1,234 views at 304 areas.
+Of 452 video players, 144 have a still preview. Whitecap also supplies a continuous JPEG stream. Of 64 interactive panoramas, 57 have stills, as do all 23 photo viewers. The remaining 426 views show snapshots alone.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Willamette Pass | 2 | 2 | 1 | Confirmed two video feeds with matching live thumbnails. The base camera faces ENE along Eagle Peak Accelerator. Its second feed has an approximate lift location. | Check the EPA mount and refresh the CamStreamer broadcast ID if it changes. |
+| Grouse Mountain | 4 | 4 | 1 | Confirmed the peak panorama and three videos. The chalet looks ENE over the skating pond. Gravity and Zips use Skaping player coordinates. | Check the coaster and zipline angles against clear terrain. The bear den is outside slope coverage. |
+| Sundance | 1 | 1 | 0 | Confirmed the Mandan Summit HDRelay player locally and its still at the top of Outlaw Express. Presets change the view. | Recheck the snow stake when the operator offers a working public view. |
+| Levi | 9 | 9 | 4 | Confirmed eight videos and the Tuikku panorama. Zero Point looks SSE, the village view NNW, the gondola east and Levi West NE. Three pins show sectors. | Retry Glacier Express after the technical difficulties message clears. Check the Activity Park and summit mounts. |
+| Ruka | 11 | 11 | 9 | Confirmed eleven PanoCloud viewers with previews. Nine fixed views use the published compass offset, including due north at Pessari. Two panoramas have no fixed bearing. | Reconfirm the view offsets if the operator changes presets. |
+| Pyhä | 5 | 5 | 5 | Confirmed five fixed PanoCloud views and five headings from the viewer settings. The PohjoisExpress summit looks NW and the base looks south. | Recheck the image paths and bearings if the provider moves a station. |
+| Stöten i Sälen | 5 | 5 | 1 | Confirmed two videos and three stills. Skidtorget looks south along Sälen Express. Fog limited the other sightlines. | Recheck World Cup, Familjebacken and Farfars Fartvind in clear daylight. |
+| Norefjell | 18 | 18 | 0 | Confirmed 18 images at six approximate stations. The hotel-side Hotellheisen locates the spa sector. Each numbered image has a separate pin. | Look for published mounts and orientations before adding arrows. |
+| Oberstdorf Kleinwalsertal | 23 | 22 | 2 | Confirmed eight panoramas and 14 stills. Foto-Webcam gives 130° at Nebelhorn and 140° at Fellhorn. Walmendingerhorn remains an external link. | Retry Walmendingerhorn once the provider replaces its unavailable image. |
+| Zermatt | 11 | 11 | 0 | Confirmed eleven Roundshot panoramas at published positions and elevations. Each opens a small thumbnail on hover and a larger still on request. | Reconfirm each viewer and both image sizes if the provider changes station IDs. |
+
+At 10:12 Pacific on December 19 the local inventory had 13,708 road views at 10,911 sites across 25 providers, up from 11,525 views at 9,095 sites. There were 3,144 compass directions and 13,619 views qualified for local preview. Agency updates can change eligibility.
+Three networks gained 2,187 road views, with 2,176 eligible previews. Colorado returned one fewer view and Pennsylvania three fewer. The net gain was 2,183 views, 1,816 sites, 211 compass directions and 2,168 eligible previews. Coverage of road closures and alerts is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WSDOT | 1298 | 1179 | 265 | 1297 | Added 333 views and 95 headings. Camera IDs and image paths identify lens directions. The SR 516 image returned HTTP 404. |
+| Caltrans | 2491 | 2359 | 123 | 2487 | Added 1,544 views and 114 headings. All 12 districts now contribute. Explicit look directions can include a trailing camera number. Four unavailable images retain agency links. |
+| Fintraffic | 310 | 94 | 2 | 304 | Added 310 views from 94 stations. Retained translated destinations, pavement and landscape labels and two explicit compass directions. Six presets lacked capture times. |
+
+Verified hover and selection on all 88 new in-app resort pins. Two required recentering the map. All 88 previews and all 11 large Zermatt stills decoded under the hosting policy, including four large images that needed a retry. Check operator capture times, especially on stills that show the last daylight frame.
+WebKit decoded all 2,176 eligible newly seen road images in the three networks. Verified hover and selection at 13 sites, including switching lenses in Finland. The credit remains visible in the tooltip and the license link is in the selected card.
+All 1,178 ski and hosting tests and 54 Chromium and WebKit checks passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-265-20261219T182534Z/sha256.json`.
+The next camera batch should revisit the Levi Glacier Express feed, Walmendingerhorn, the Sundance snow stake and Stöten sightlines in clear weather. Retry the five unavailable WSDOT and Caltrans images after agency updates and check capture times at Fintraffic C12622.
+
+## Batch 266 · December 19, 2026 · Visitor site checks, group 2 of 2
+
+Reviewed 2 locations at 2 areas. 0 moved, 0 confirmed in place. The queue went from 4 to 4. Catalog coverage stayed at 412 mapped areas and 1,508 visitor pins.
+
+| Area | Locations | Moved | Finding and next check |
+| --- | ---: | ---: | --- |
+| Lutsen Mountains | 1 | 0 | Eagle Ridge Resort · The grounds pin is on the path between lodging buildings D and E. Buildings B through F match Cook County addresses at 445 Ski Hill Road. For check-in, use Eagle Ridge Registration at 450 Ski Hill Road, about 230 m north. Check guest entry doors against a labeled arrival plan. Confirm the remaining building letters before adding them. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | 1 | 0 | Parking Torrent-Bahnen · The garage pin lies between two Ringstrasse ramps. Addresses 322 and 324 share a building and some bays are reserved. Follow local parking signs for the public entry. The way to the cable car includes stairs. Check both ramp signs for public day parking, entry direction and restrictions, or obtain the operator’s vehicle access plan. |
+
+### Visitor site review · December 19, 2026
+
+Batches 264 and 266 reviewed four locations at four ski areas, largest first. One approximate marker moved 12.5 m and visitors can select five Eagle Ridge buildings. All four original cases remain open for winter placement or access evidence. [Findings and source guide](visitor-facilities/field-review/README.md) · [Queue](visitor-facilities/field-review/queue.csv) · [Progress](visitor-facilities/field-review/progress.csv)
+
+Coverage remains 412 of 412 areas with map references, 1,508 pins, 1,693 menu entries, 183 outlined lots and eight approximate parking sites. All 183 tested parking pins are inside their outlines. The earlier 187-site sample yields 152 measurable roof differences with median 3.8 m and 90th percentile 10.8 m. These are comparisons against previous image picks. The [audit list](visitor-facilities/field-review/audit-priorities.csv) contains 265 leads across 162 areas, including 247 edge results and all four open sites.
+
+Full replay, three partial groups, 68 terrain tests, 702 ski, script and build tests, 18 Chromium and WebKit checks, type checking, linting and diff checks passed. All four sites and five lodging outlines passed in both 2D and 3D. The comparison viewer passed checks at desktop and mobile widths. Road coverage remains 716 approaches across 349 ski areas and 55 mountain passes.
+
+Archive checks verified 23 reference files, including eight original byte ranges from two LINZ images. The current Homewood map matched an archived copy. No new trail maps, original icons or icon variants were added. Local manifest `.cache/ski-status-nas/assets/manifests/20261219T182316Z.json`. The NAS was unavailable. Transfer of the assets and the snapshots at `.cache/ski-status-nas/data-quality/batch-264-20261219T180850Z` and `.cache/ski-status-nas/data-quality/batch-266-20261219T183025Z` is pending.
+
+## Batch 267 · December 20, 2026 · Visitor positions, group 1 of 17
+
+Checked 22 pins at 10 areas. Confirmed 11 positions, selected 7 corrections and deferred 4. Unchecked pins fell from 265 to 243. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| whistler-blackcomb | 2 | 1 | 1 | Merlin’s — The day lodge outline supports this location near its east wall. Fairmont Chateau Whistler — The hotel grounds include courts and a gap between wings. Check the hotel floor plan for the lobby wing. Pan Pacific Whistler Village Centre — Both building outlines contain the hotel pin. Sundial Boutique Hotel — The hotel listing and two outlines place the hotel farther inside the same roof. |
+| la-thuile-espace-san-bernardo | 1 | 0 | 0 | Lo Ratrak — The small standalone roof and restaurant listing agree. |
+| park-city-mountain | 1 | 1 | 2 | Jupiter Java — A shadowed passage separates the shops here. Check the current plaza tenant plan for the coffee counter. Pendry Park City — The pin falls in the shared hotel courtyard. Find the reception wing on a Pendry site plan. YOTELPAD Park City — The named building contains the pin. The second outline follows the offset roof edge. RockResorts Spa — The resort places the spa inside Grand Summit Hotel. This pin marks the hotel. |
+| vail-mountain | 1 | 0 | 1 | Buffalo's — The two summit building outlines agree at the restaurant. Rocky's Roadhouse — The pin is beside the restaurant block and could mark seasonal service. Find a winter photo showing the named stand. |
+| grandvalira | 0 | 1 | 0 | l'Abarset — The restaurant sits on the El Tarter building beside the road. Both outlines cover the new pin. |
+| sun-peaks-resort | 1 | 1 | 0 | Sun Peaks Grand Hotel & Conference Centre — The village address and hotel outline agree on this wing. Pinnacle Lodge — The municipal address and two outlines place the lodge east of the original pin. |
+| lake-louise | 1 | 0 | 0 | Temple Lodge — Both outlines include the lodge near the terrace. |
+| kicking-horse | 1 | 3 | 0 | Eagle's Eye — The roof matches the summit building on the plan. The automated outline is offset downhill. Copper Horse Lodge — The 1587 Cache Close lodge sits west of its parking apron. Vagabond Lodge — The 1581 Cache Close lodge sits southwest of the driveway pin. Winston Lodge — The 1593 Cache Close lodge sits northwest of its parking area. |
+| snowmass | 1 | 0 | 0 | Ullrhof — The restaurant roof extends to this side of the terrace. |
+| silverstar-mountain-resort | 2 | 0 | 0 | Firelight Lodge — The hotel outline and roof agree along the inside of the bend. Village Ski Shop — The village block contains the shop pin near the southeast wall. |
+
+## Batch 268 · December 20, 2026 · Visitor positions, group 2 of 17
+
+Checked 19 pins at 10 areas. Confirmed 16 positions, selected 1 corrections and deferred 2. Unchecked pins fell from 243 to 224. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| whitewater-mountain-resort | 1 | 0 | 0 | Whitewater main day lodge — Both outlines enclose the main day lodge roof. |
+| northstar-california-resort | 3 | 0 | 2 | Coffeebar — The café pin sits on the corner of the north village block. Euro Snack — The snack counter is on the southwest side of the mapped building. Frites — A small kiosk outline lies beside the large roof. The aerial does not isolate it. Check a winter kiosk photo at the skating rink. Day Lockers — The plaza outline includes open space and several locker locations are possible. Locate the locker bank on the current village directory. Surefoot — Both outlines meet along the shop frontage. |
+| revelstoke | 1 | 0 | 0 | Mackenzie Outpost — The isolated summit roof and Outpost listing agree. |
+| winter-park-resort | 2 | 0 | 0 | Lunch Rock — Both shapes and the aerials show the same cross-shaped lodge. Balcony House — The pin lies on the inside wing of Balcony House in both outlines. |
+| panorama-mountain-resort | 1 | 0 | 0 | Ski Tip Lodge — The main roof and both shapes line up across the lodge. |
+| breckenridge-ski-resort | 3 | 0 | 0 | Crystal Peak Lodge — The lodge wing contains the pin in both outlines. Grand Lodge on Peak 7 — The two outlines support the west wing beside the courtyard. One Ski Hill Place — The orthophoto supports this roof at the junction of the two wings. |
+| alta | 1 | 0 | 0 | Peruvian Lodge — The lodge and street address agree on the long poolside building. |
+| grand-targhee-resort | 1 | 0 | 0 | Targhee Lodge — Both outlines put the pin along the northwest wall of this lodge. |
+| crystal-mountain | 2 | 1 | 0 | Snorting Elk Cellar — The hotel identifies the cellar beneath Alpine Inn. The venue listing also falls inside this wing. Mountain Commons Lodge — The named outline matches the new base lodge. The resort dates its opening to 2024 and older imagery shows construction. Upper C Lot — The parking outline follows the narrow cleared strip beside the tree line. |
+| sun-valley-bald-mountain | 1 | 0 | 0 | River Run Plaza — Both outlines and the day lodge listing agree within this roof. |
+
+## Batch 269 · December 20, 2026 · Visitor positions, group 3 of 17
+
+Checked 19 pins at 10 areas. Confirmed 16 positions, selected 1 corrections and deferred 2. Unchecked pins fell from 224 to 205. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| jackson-hole-mountain-resort | 4 | 0 | 0 | Corbet's Cabin — The isolated tram-side cabin matches the named outline. The automated shape is offset on the slope. Four Seasons Resort — Both building layers place the pin in the hotel wing. Snake River Lodge & Spa — The mapped wing matches the visible roof where the two sections meet. Bodega — Both outlines include the store beside the road. |
+| snowbird | 3 | 0 | 1 | Snowbird Center — The street address, mapped building and classified lidar returns agree at Snowbird Center. The Lodge at Snowbird — The address, hotel listing, roof and lidar all support the existing pin. Snowbird Center bus stop — Utah Transit Authority stop 18323 is within 4 m of the pin in the December 2026 feed. Cliff Lodge uphill bus stop — The roadside bay is visible. The December 2026 UTA feed has no stop within 250 m. Check service before travelling. Verify the current uphill stop sign and shuttle operator. |
+| skicircus-saalbach | 0 | 1 | 0 | Soul House — The venue directions lead past the Bernkogelbahn station to the chalet. Both outlines cover the new pin. |
+| mt-hood-meadows | 1 | 0 | 0 | Nordic Center — The small building at the lot edge agrees with the Nordic Center listing. |
+| telluride-ski-resort | 1 | 0 | 0 | Peaks Resort & Spa — The north wing is supported by both shapes and the hotel listing. |
+| beaver-creek-resort | 1 | 0 | 0 | Elk Lot — The existing outline follows the paved lot at the road bend. |
+| niseko-united | 2 | 0 | 1 | HANA1 Cafe — A small object is visible outside Hanazono EDGE. The current dining guide does not identify the kiosk here. Confirm the winter stand and its current name with Hanazono. The Lookout Cafe — The sloping roof matches the isolated mapped café and nearby listing. Ikoi-no Yuyado Iroha — Both shapes and the Japanese hotel listing support the entrance wing. |
+| val-gardena-alpe-di-siusi | 1 | 0 | 0 | Rifugio Emilio Comici — The refuge listing and both footprints agree at the central roof. |
+| kimberley-alpine-resort | 2 | 0 | 0 | Kootenay Haus — The mapped summit hut and its shadow identify the same isolated building. Polaris Lodge — Both building layers and the lodge listing support this hotel wing. |
+| pal-arinsal | 1 | 0 | 0 | La Caubella — The base building footprint follows the roof beside the forecourt. |
+
+## Batch 270 · December 20, 2026 · Visitor positions, group 4 of 17
+
+Checked 15 pins at 10 areas. Confirmed 14 positions, selected 1 corrections and deferred 0. Unchecked pins fell from 205 to 190. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| marmot-basin | 1 | 0 | 0 | Caribou Chalet — The base chalet roof spans both wings. The resort lists Eagle at mid-mountain, so its nearby directory point was excluded. |
+| mount-washington-alpine-resort | 1 | 0 | 0 | Alpine Lodge — The pin is within the mapped upper wing along its south wall. |
+| sugar-bowl-resort | 1 | 0 | 0 | Main Lodge — Both footprints and the aerial put the pin on the lodge corner. |
+| purgatory-resort | 1 | 0 | 0 | Village Center — The connected village wing includes the pin in both building layers. |
+| tamarack-resort | 2 | 0 | 0 | Arling Lot — The narrow parking strip follows the mapped north to south lot. Trillium Lots (south section) — The lot outline follows the drive and cleared southern segment. |
+| powderhorn-mountain-resort | 1 | 0 | 0 | Umbrella Bar — The round bar is visible beside the main building on the second aerial. |
+| wolf-creek-ski-area | 1 | 0 | 0 | Upper Lot — The outline and pavement agree along the bend in the upper lot. |
+| crested-butte-mountain-resort | 2 | 0 | 0 | Crested Butte Burger Company — The roof reaches the restaurant frontage along the southwest wall. Iron Horse Tap — The mapped pub sits at the inside corner of the roof facing the courtyard. |
+| killington | 1 | 1 | 0 | Bear Mountain Lodge — Both shapes and the imagery show the east side of the lodge here. K-1 Lodge — The resort documents the rebuilt K-1 lodge. The August 2025 orthophoto places its roof northeast of the old foundation. |
+| kitzbuehel | 3 | 0 | 0 | Gasthaus z'Röhrmoos — Both outlines include the inn along its southeast side. Hocheckhütte — Both shapes and the mountain hut listing agree. Adlerhütte — Both shapes support the chalet at the edge of the trees. |
+
+## Batch 271 · December 20, 2026 · Visitor positions, group 5 of 17
+
+Checked 12 pins at 10 areas. Confirmed 8 positions, selected 1 corrections and deferred 3. Unchecked pins fell from 190 to 178. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| sugarloaf | 1 | 0 | 0 | Sugarloaf Base Lodge — Both footprints agree on the large base lodge roof. |
+| homewood-mountain-resort | 0 | 0 | 1 | Quail Village (South Base) — Both aerials show the South Base clearing. They cannot establish a current winter entrance. Check a signed winter access point with Homewood. |
+| kronplatz | 1 | 0 | 0 | LUMEN — The museum listing and both layered outlines match this upper station roof. |
+| thredbo | 3 | 0 | 0 | Alpine Pizzeria — Both outlines support the restaurant on the terrace side of the block. Black Sallees — The narrow standalone chalet is visible in both building layers. Eagles Nest — The café listing and roof align at the outer corner of the station. |
+| stevens-pass | 1 | 0 | 0 | Lot B — The cleared strip follows the lot outline parallel to the highway. |
+| the-remarkables | 0 | 0 | 1 | Ice Bar — The listing is nearby but the summer aerial only shows the prepared pad. Obtain a dated winter view of the bar or an operator coordinate. |
+| pebble-creek-ski-area | 0 | 0 | 1 | Main base parking — The gravel parking area is visible between the approach and the lodge. Obtain a winter lot diagram with the usable limits. |
+| ordino-arcalis | 1 | 0 | 0 | L’Hortell — The long base building below the road matches the mapped outline. |
+| aspen-highlands | 1 | 0 | 0 | Cloud Nine Alpine Bistro — The bistro listing and two shapes support this roof beside the deck. |
+| lookout-pass | 0 | 1 | 0 | Historic Lodge — The new pin sits on the south wing of the historic lodge. Both outlines agree there and lidar shows ground mixed into the former edge point. |
+
+## Batch 272 · December 20, 2026 · Visitor positions, group 6 of 17
+
+Checked 14 pins at 10 areas. Confirmed 9 positions, selected 1 corrections and deferred 4. Unchecked pins fell from 178 to 164. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| lutsen-mountains | 1 | 0 | 1 | Charlie's Alpine Bistro — The September 2025 orthophoto shows the replacement restaurant on the former Papa Charlie’s site. Eagle Ridge Resort — The address points support the lodging grounds between buildings D and E. Registration is separate. Obtain a signed resort arrival plan for the lodging paths. |
+| mt-hood-skibowl | 1 | 0 | 1 | Historic Warming Hut — The hut footprint and listing agree on this isolated roof. Collins Lake Resort — A driveway between multiple rental buildings accounts for the site pin. Check the operator map for guest registration and building numbers. |
+| aspen-mountain | 1 | 0 | 0 | Bonnie's — The mapped building and aerials agree at the terrace side of the restaurant. |
+| alpental | 1 | 0 | 0 | Alpental Lodge — The lodge wings meet at this mapped position on both outlines. |
+| megeve | 2 | 1 | 0 | Chalet Lupo — The French building layer and chalet listing agree with the outlined corner within a metre. L'Alpage — The national address point for 1690 Route des Communailles leads to the chalet north of the road. Its roof matches the cadastral plan. Sous les Freddy's — The chalet outline and imagery agree along the southeast wall. |
+| kvitfjell | 0 | 0 | 1 | Tyrihanstunet — Several small roofs surround the courtyard. The directory point falls west of the pin. Check an operator plan naming the dining hut. |
+| cortina-d-ampezzo | 1 | 0 | 0 | Rifugio Pomedes — The refuge listing and mapped roof agree on the side facing the open slope. |
+| ski-apache | 1 | 0 | 0 | Ski Apache main lodge — Both aerials show the connector between the two lodge wings here. |
+| sunlight-mountain-resort | 0 | 0 | 1 | Base lot — The parking aisle is visible between tree rows. Winter lot edges remain approximate. Check the operator plan for marked winter parking limits. |
+| hudson-bay-mountain | 1 | 0 | 0 | Panorama Lodge — The mapped outline fits the long roof at the junction with the front wing. |
+
+## Batch 273 · December 20, 2026 · Visitor positions, group 7 of 17
+
+Checked 12 pins at 10 areas. Confirmed 11 positions, selected 1 corrections and deferred 0. Unchecked pins fell from 164 to 152. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| coronet-peak | 2 | 0 | 0 | Coronet Peak Base Building — The district orthophoto and base building outline agree on this corner beside the terrace. Carpark 6 — The long parking strip is visible between the hairpin and the slope. |
+| eldora-mountain-resort | 1 | 0 | 0 | Nordic Center — Both outlines include the isolated Nordic building beside the lot. |
+| stratton-mountain-resort | 1 | 0 | 0 | Mid Mountain Lodge — The two building layers and aerial agree on the mid-mountain roof. |
+| hintertux-glacier | 1 | 0 | 0 | Bichlalm — Two outlines and the inn listing align beside the road. |
+| okemo-mountain-resort | 2 | 0 | 0 | Waffle Cabin — The small mapped cabin and listing coincide beside the footpath. Jackson Gore Inn — Both outlines locate the inn on the curved hotel wing. |
+| hochfuegen-hochzillertal | 1 | 0 | 0 | Wedelhütte — The hut listing and outlined roof agree at the central ridge. |
+| showdown-montana | 0 | 1 | 0 | Showdown main lodge — The former pin touched the outside corner. Two aerials and both outlines support the main lodge roof farther northwest. |
+| angel-fire-resort | 1 | 0 | 0 | Lift ticket office — Both shapes cover the small ticket building along the approach. |
+| mount-bohemia | 1 | 0 | 0 | Basecamp Cafeteria Yurt — Both images show the circular roof at the east end of the yurt cluster. |
+| sundance-mountain-resort | 1 | 0 | 0 | Mountain Camp parking — The aerials identify the parking surface above the hairpin. The approach has changed since the older image. |
+
+## Batch 274 · December 20, 2026 · Visitor positions, group 8 of 17
+
+Checked 12 pins at 10 areas. Confirmed 11 positions, selected 0 corrections and deferred 1. Unchecked pins fell from 152 to 140. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| mount-snow | 2 | 0 | 0 | Waffle Cabin — Both aerials show the small cabin at the path junction beside the lot. Main Base Lodge — The covered link between the main lodge wings lies within both polygons. |
+| sugarbush-resort | 1 | 0 | 0 | Glen House — The named chalet and two outlines overlap beside the ski trail. |
+| willamette-pass | 1 | 0 | 0 | Willamette Pass Lodge — Both geometry sources agree well inside the isolated base lodge. |
+| corviglia | 2 | 0 | 0 | Trutz — The Swiss cadastral plan and address support the inside corner of the restaurant. Chamanna Saluver — The hut coincides with the Swiss cadastral building and register address. |
+| antelope-butte | 0 | 0 | 1 | Lodge parking — The cleared area above the lodge is visible in both aerials. Confirm the signed parking boundary and winter overflow area. |
+| snow-king-mountain | 1 | 0 | 0 | Rafferty Center — The named outline and separate western roof agree. The earlier roof estimate fell toward the larger neighboring building. |
+| stowe | 1 | 0 | 0 | Adventure Center — Both shapes contain the Adventure Center roof alongside the plaza. |
+| bromont-montagne-dexperiences | 1 | 0 | 0 | Chalet du Village — The two outlines agree at the junction of the chalet wings. |
+| mont-edouard | 1 | 0 | 0 | Chalet principal — The mapped center wing and the bistro listing coincide. Tree shadows obscure part of the roof. |
+| schmittenhoehe | 1 | 0 | 0 | P6 — The strip is only about five metres wide here. The pin sits near its middle. |
+
+## Batch 275 · December 20, 2026 · Visitor positions, group 9 of 17
+
+Checked 20 pins at 10 areas. Confirmed 17 positions, selected 3 corrections and deferred 0. Unchecked pins fell from 140 to 120. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| the-highlands-at-harbor-springs | 1 | 0 | 0 | Heather Highlands Inn — Both outlines and the inn listing place the pin on the long wing. |
+| boyne-mountain | 3 | 0 | 0 | Eagle's Nest — The café sits on the standalone roof facing the lift. Othmar Chalet — The small square roof and outline agree next to the track. Helga Haus Learning Center — Both layers include this connected part of the learning center. |
+| beito-resort | 1 | 0 | 0 | Beito Resort Hotel — Both shapes support the hotel where its long wing meets the courtyard. |
+| levi-ski-resort | 1 | 0 | 0 | Palovartija — The Finnish map, satellite view and nearby listing agree on the small shelter beside the path. |
+| blue-mountain-resort-on | 7 | 0 | 0 | Beavertails — Both layers include this storefront near the bend in the village block. Camino Taco — Both polygons cover the narrow wing facing the plaza. Chuck Burger — The mapped shop falls along the southwest wall of the short connecting wing. Magnone's Italian Kitchen — The Italian restaurant listing agrees within a few metres of the storefront. Royal Majesty Espresso Bar — Both shapes support the café on the inside bend of the block. Sunset Grill — Both shapes and the grill listing support this village frontage. Columbia Sportswear — Both outlines cover the shop on the same block beyond the courtyard. |
+| station-touristique-stoneham | 0 | 1 | 0 | Hôtel Stoneham — The hotel listing falls on the wing behind the driveway. Both outlines cover the revised pin. |
+| smugglers-notch-resort | 3 | 0 | 0 | Parking Lot 2 — The outline follows the upper parking surface along the tree line. Parking Lot 3 — The pin sits just inside the south edge of the lower parking strip. Tamaracks 25-36 — Both building layers contain the indicated Tamaracks wing. |
+| blue-knob-all-season-resort | 1 | 0 | 0 | Summit Lodge — Both outlines and aerials agree on the long summit building. |
+| bolton-valley-resort | 0 | 1 | 0 | Main Base Lodge — The lodge roof continues north from the corner. Lidar ground returns increase toward the courtyard to the south. |
+| loup-loup-ski-bowl | 0 | 1 | 0 | Wolf Den Day Lodge — The resort confirms the lodge was rebuilt. The orthophoto, two building outlines and lidar agree on the new roof north of the former footprint. |
+
+## Batch 276 · December 20, 2026 · Visitor positions, group 10 of 17
+
+Checked 12 pins at 10 areas. Confirmed 10 positions, selected 2 corrections and deferred 0. Unchecked pins fell from 120 to 108. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| sun-valley-dollar-mountain | 1 | 0 | 0 | Dollar Mountain Lodge — The lodge listing and both outlines agree at the joined roofs. |
+| red-river-ski-summer-area | 1 | 0 | 0 | Youth Center — The youth building is visible as a separate roof beside the larger lodge. |
+| seven-springs-mountain-resort | 1 | 0 | 0 | Helen's — The named building and the restaurant listing agree under the trees. |
+| snowshoe-mountain | 3 | 0 | 0 | Allegheny Springs — Both outlines include the hotel wing alongside the courtyard. Corduroy Inn — Both outlines support the inn beside its covered driveway. Top of the World Rentals — The rental shop falls on the southeast side of the mapped building. |
+| waterville-valley-resort | 1 | 0 | 0 | Waffle Cabin — The second aerial shows the small mapped cabin beside the lift. The distant directory match was excluded. |
+| ragged-mountain-resort | 0 | 1 | 0 | Elmwood Lodge — Both images show a narrow roof south of the row of trees. The revised pin is inside the mapped lodge. |
+| takasu-snow-park | 1 | 0 | 0 | TAKASU TERRACE — The station roof and the terrace outline agree along the snow side. |
+| hafjell | 1 | 0 | 0 | Ilsetra — The named hotel location and mapped building agree despite the incomplete automated outline. |
+| snow-valley-mountain-resort | 1 | 0 | 0 | Snow Valley Base Lodge — The orthophoto and outline put the pin well inside the long roof. Lidar returns also separate it from the lot. |
+| marble-mountain | 0 | 1 | 0 | Marble Mountain Main Lodge — The resort places Knotty Pine Lounge in the base lodge. Its listing and the resort listing both fall in the larger eastern building. |
+
+## Batch 277 · December 20, 2026 · Visitor positions, group 11 of 17
+
+Checked 10 pins at 10 areas. Confirmed 9 positions, selected 1 corrections and deferred 0. Unchecked pins fell from 108 to 98. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| mont-sutton | 1 | 0 | 0 | Parking P5B — The cleared parking strip narrows at the bend. The pin sits inside the usable width. |
+| gunstock-mountain-resort | 1 | 0 | 0 | Welcome Center — The named connector between the two larger buildings matches the roof on both images. |
+| mount-cain | 1 | 0 | 0 | Kapitany Lodge — The isolated lodge roof agrees with the footprint despite sparse automated coverage. |
+| cherry-peak | 0 | 1 | 0 | Grand Lodge base parking — Two aerials show a planted divider at the old pin. The revised pin sits on the open eastern parking surface within the same lot. |
+| bousquet-mountain-0 | 1 | 0 | 0 | Bousquet Base Lodge — Both dated photos and the outlines agree on the long lodge roof. |
+| granite-peak | 1 | 0 | 0 | Historic Chalet — The chalet spans the roof between the terrace and the drive. |
+| mt-seymour | 1 | 0 | 0 | Guest Services Hut — A separate small hut is visible between the larger buildings beside the lot. |
+| mt-norquay | 1 | 0 | 0 | Cliffhouse Bistro — The restaurant outline matches the end of the summit building. |
+| spirit-mountain | 1 | 0 | 0 | Skyline Chalet — The address and both shapes support the connector. Lidar shows mostly ground at the alternate roof estimate. |
+| balme-vallorcine | 1 | 0 | 0 | Le Tour ticket office — The French aerial and cadastral layer agree on the rounded end of the station. |
+
+## Batch 278 · December 20, 2026 · Visitor positions, group 12 of 17
+
+Checked 12 pins at 10 areas. Confirmed 9 positions, selected 1 corrections and deferred 2. Unchecked pins fell from 98 to 86. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| pyha-ski-resort | 2 | 0 | 0 | Hanki Baari — The small bar roof matches the Finnish map and the named listing. Kultakero vuokraamo — The Finnish map and the rental building outline agree at the road end of the roof. |
+| ruka-ski-resort | 1 | 0 | 1 | Pitäjän Pirtti — The chalet outline and aerial align with the restaurant listing. Ski-inn MastonAitio — The apartment cluster surrounds a common drive. The listing does not identify a particular building. Check a numbered chalet plan and guest arrival instructions. |
+| mont-blanc-quebec | 1 | 0 | 0 | Versant Blanc Service Center — The roof matches the mapped bend in the service center. |
+| camden-snow-bowl | 1 | 0 | 0 | Snow Bowl Ski Lodge — The independent outline covers the lodge above the parking area. |
+| dartmouth-skiway | 1 | 0 | 0 | McLane Family Lodge — Both shapes agree at the lodge corner by the drive. |
+| searchmont-resort | 1 | 0 | 0 | Searchmont Resort main lodge — The building layers and aerial show the same broad lodge roof. |
+| big-rock-mountain | 0 | 1 | 0 | General guest parking — Both orthophotos show a grassy divider. The revised pin lies inside the eastern parking aisle. |
+| jigatake | 1 | 0 | 0 | Parking P1 — The Japanese national orthophoto shows a cleared strip within the lot outline beneath the larger roof. |
+| powder-ridge | 0 | 0 | 1 | Base parking — The gravel base lot is clear on the imagery but there is no signed winter boundary. Find an operator plan separating the base lot from the west overflow. |
+| mount-kato | 1 | 0 | 0 | Mount Kato Chalet — Both outlines include the long chalet at the edge of the lot. |
+
+## Batch 279 · December 20, 2026 · Visitor positions, group 13 of 17
+
+Checked 15 pins at 10 areas. Confirmed 11 positions, selected 2 corrections and deferred 2. Unchecked pins fell from 86 to 71. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| frost-fire-park | 1 | 0 | 0 | Frost Fire Park Lodge — Classified building returns and the lodge listing support the corner under the trees. |
+| snowstar | 0 | 0 | 1 | Main parking — The large paved lot is visible. Snow storage and circulation limits are unclear. Request an operator plan of winter parking limits. |
+| alta-badia | 1 | 0 | 0 | i Tablà — Both outlines and the restaurant listing agree on the hillside building. |
+| andermatt-gemsstock | 1 | 0 | 0 | Bahnhof Andermatt — The Swiss cadastral outline includes the planted station roof. Both Andermatt maps use this station. |
+| andermatt-sedrun | 2 | 0 | 0 | Bahnhof Andermatt — This is the same station roof and address as the Gemsstock map. Alp-Hittä — The Swiss register and the cadastral map match the chalet beside the track. |
+| aomori-spring-ski-resort | 1 | 0 | 0 | Gondola building — Both shapes and the wide aerial agree at the gondola roof. |
+| bear-valley-adventure-company | 1 | 0 | 0 | Meadow Café — Two images show the isolated café roof at the meadow edge beside its named listing. |
+| black-jack-cross-country-ski-club | 0 | 0 | 1 | Torresan's Cabin — A small roof is visible roughly eight metres west of the point. No second footprint identifies it. Locate a georeferenced club track or cabin waypoint. |
+| brides-les-bains | 1 | 0 | 0 | L’Atelier du Reve — French building data and the mapped footprint agree at the end of the row. |
+| bruson | 3 | 2 | 0 | Michellod — The register and both footprints support this corner shop. L'Escale — The hotel gives Route de Verbier 22. The registered address and restaurant listing identify the building north of the former pin. k kiosk — The register and both shapes place the kiosk within the station block. L'Alternatif — The café gives Route de Verbier 13. The register, cadastral plan and venue listing identify the building beyond the stairs. BnB Claudy et Elizabeth Michellod-Dutheil — The Swiss address and both building layers support the guesthouse here. |
+
+## Batch 280 · December 20, 2026 · Visitor positions, group 14 of 17
+
+Checked 26 pins at 10 areas. Confirmed 22 positions, selected 0 corrections and deferred 4. Unchecked pins fell from 71 to 45. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| cervino-ski-paradise | 7 | 0 | 1 | Al Solito Posto — Both shapes and the restaurant listing agree beside the lane. Baita Cretaz — The hut roof and outline meet on the side facing the track. Birdy Bakery — The mapped bakery is at the south corner beside the village square. Giuggi's Bistrot — The current pin is on the road edge and the similarly named listing is across the street. Check the storefront number or a village directory marking Giuggi’s entrance. La Grotta — The restaurant roof and outline meet within a metre along the inside corner. Lo Yeti — The venue listing and the two outlines align on this village block. Excelsior Planet — The hotel pin falls inside both outlines at the west wing. Antico Forno Flamini — Both layers meet the bakery frontage on the west side. |
+| disentis | 0 | 0 | 1 | Pizzeria Stiva Ursus — The resort gives Via Acletta 5 for the pizzeria. Several buildings share the plaza and the directory point is 29 m north. Check the Catrina tenant plan for the specific entrance. |
+| domaine-skiable-des-contamines | 1 | 0 | 0 | Auberge du Télé — The French footprint and the mapped restaurant agree next to the lift. |
+| dutch-hill-recreation-area | 1 | 0 | 0 | Dutch Hill trailhead parking — The outline traces the widened shoulder at the trailhead. |
+| galtuer | 2 | 0 | 0 | Wirl P1 — The cleared parking strip is visible between the road and the trees. Wirl P2 — The second lot follows the open rectangle on the field side. |
+| kappl | 1 | 0 | 0 | Diasbahn parking (south) — The lot contains the clear valley-side strip alongside the road. |
+| kimberley-nordic-club | 1 | 0 | 0 | Kimberley Nordic Welcome Centre — The mapped hut sits at the corner of the cleared Nordic base. |
+| lech-am-arlberg | 1 | 0 | 0 | Auenfelder Hütte — The hut outline and nearby listing match the larger roof by the track. |
+| les-menuires | 8 | 0 | 1 | La Ferme de Reberty — The terrace side of the building matches the mapped restaurant in the village plan. La Trattoria — The French building layer and mapped restaurant overlap at the corner facing the plaza. Le Challenge — Both shapes put the restaurant in the long wing beside the path. Lili Pizza — The cadastral frontage and shop pin agree at the south end of the block. Là-Haut — The listing and building outlines agree on the lodge facing the snow. Les Arcosses — The long curved roof matches both outlines on the uphill side. Les Chalets de l'Adonis — The roof links the two chalet wings at this position. Les Montagnettes — The point is in an open courtyard among several Sapinière chalets. The operator describes a complex. Locate a numbered check-in office on a residence plan. Salle Léo Lacroix — Both building layers support the connection between the hall and adjoining block. |
+| leukerbad-torrent-ski-resort-gemmi-resort | 0 | 0 | 1 | Parking Torrent-Bahnen — The Swiss register and cadastral plan locate the garage but do not identify a public ramp. Verify public ski parking signs and the entrance at Ringstrasse 322 or 324. |
+
+## Batch 281 · December 20, 2026 · Visitor positions, group 15 of 17
+
+Checked 15 pins at 10 areas. Confirmed 13 positions, selected 1 corrections and deferred 1. Unchecked pins fell from 45 to 30. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| mala-upa | 1 | 0 | 0 | Pivovar Trautenberk — The brewery listing and aerial agree on the road-facing wing. |
+| manning-park-xc | 1 | 0 | 0 | Nordic Centre — Both outlines cover the narrow building beside the access road. |
+| nelson-nordic-ski-club | 1 | 0 | 0 | Apex Day Lodge — The club places its day lodge at the back of the Apex parking area. The roof is visible through the trees. |
+| norefjell-ski-resort | 0 | 0 | 1 | NorefjellHytta — The pin falls by the run, between two buildings. The nearby lodging and restaurant listings are ambiguous. Obtain a current dining plan or signed frontage photo from Norefjell. |
+| oberstdorf-kleinwalsertal-bergbahnen | 1 | 0 | 0 | Nordic Zentrum Oberstdorf / Allgäu — The outlined Nordic building follows the curved roof near the approach. |
+| paganella-ski | 3 | 0 | 0 | Baita Lovara — Both shapes and the hut listing agree beside the track. Chalet Forst — The chalet occupies the long roof parallel to the neighboring structure. Malga Zambana — The outlined restaurant is visible at the north end of the roof. |
+| plain-valley-ski-trails | 0 | 1 | 0 | Beaver Valley Lodge — Both dated photos and two building outlines place the southern lodge wing just north of the driveway. This pin marks the property. |
+| rauriser-hochalmbahnen | 1 | 0 | 0 | Gasthof Maislau — The inn sits on the roadside wing in both geometry layers. |
+| riksgransen | 1 | 0 | 0 | Hotell Riksgränsen — The named hotel outline and image match the long wing above the forecourt. |
+| rio-pusteria-bressanone | 4 | 0 | 0 | Plose gondola valley station — The mapped upper edge of the station matches the narrow attached roof. Plose P2 — The outline matches the western row of parked cars. Plose P3 — The outline follows the central parking row. Plose P4 — The outline follows the outer parking row beside the field. |
+
+## Batch 282 · December 20, 2026 · Visitor positions, group 16 of 17
+
+Checked 26 pins at 10 areas. Confirmed 19 positions, selected 4 corrections and deferred 3. Unchecked pins fell from 30 to 4. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| saint-martin-de-belleville | 1 | 0 | 0 | Proxi — The French building layer includes the store along the inside bend. |
+| scotts-cobble-nordic-center | 0 | 0 | 1 | Main lodge parking — Both images show the main parking surface by the lodge. Winter limits are unmarked. Obtain a signed winter parking boundary for the Nordic center. |
+| silverton-mountain | 0 | 0 | 1 | Silverton Mountain base parking — Both aerials show the roadside staging strip. Vehicle positions vary along Highway 110. Check a current winter parking plan with the attendant. |
+| snowriver-mountain-resort-black-river-basin | 0 | 0 | 1 | Black River Chalet day parking — The cleared lot is visible east of the chalet. Its winter limits are unclear. Find a signed winter lot or an operator boundary. |
+| snowriver-mountain-resort-jackson-creek-summit | 1 | 0 | 0 | Sugar Maple Chalet — Both building sources support the central portion of the long chalet. |
+| st-anton-am-arlberg | 1 | 0 | 0 | Rendlbeach — The restaurant pin sits on the separate terrace building by the station. |
+| stoten-i-salen | 1 | 0 | 0 | Våffelstugan — Both footprints match the isolated waffle hut roof. |
+| thyon | 4 | 0 | 0 | La Maya — The Swiss register and the mapped restaurant agree at the street end of the building. Le Grenier — Both layers cover the building beside the address on Rue des Collons. La Luge — The Swiss address and both shapes support the restaurant wing. Genolet Sports — Both outlines place the shop in the long roadside block. |
+| val-di-fiemme-obereggen | 1 | 0 | 0 | Alpe Cermis Fondovalle car park — The parking outline follows the narrow strip parallel to the road. |
+| verbier | 10 | 4 | 0 | Migros — The register and building layers support the supermarket roof beside the works. Coop — The Swiss address and shop listing agree on this planted roof. L'Ecurie — The restaurant listing and the building agree at the northwest corner. Fer à Cheval — The Swiss plan supports the street side of the building at Médran 16. Vieux Verbier — The visitor directory and Swiss register place the restaurant at Rue de Médran 43. The new pin is inside that building. Offshore — The café at Rue de Médran 27 occupies the corner building behind the sidewalk. Both outlines support the new pin. Big Ben — The address and pub listing support the projection beside Rue de Médran 25. Office du Tourisme — The winter office listings in French and English and the Swiss register agree on Route de Verbier Station 61. A separate contact entry gives 88. Check before visiting. Le Caveau — The street corner and building geometry support the restaurant beside Place Centrale. Mountain Air — Both layers and the registered address support this connected shop wing. Chalet Gourmand — The visitor directory places the shop at Place Centrale 2. Both building outlines cover the revised position behind the frontage. Galerie du chocolat — The address at Place Centrale 16 and nearby listing match the shopfront. Intenso — The restaurant shares the Place Centrale 2 building. The register and outline agree on the block. Shed. Burgers — Both outlines and the named listing agree at the corner of Rue de Médran. |
+
+## Batch 283 · December 20, 2026 · Visitor positions, group 17 of 17
+
+Checked 4 pins at 2 areas. Confirmed 3 positions, selected 1 corrections and deferred 0. Unchecked pins fell from 4 to 0. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| zermatt-matterhorn | 1 | 1 | 0 | Zermatt Tourismus — The Swiss cadastral outline and Bahnhofplatz address support the station-side office. Gandegghütte — The Swiss orthophoto shows the main hut roof northwest of the old pin. The register and hut listing also place it northwest. |
+| zuoz-pizzet | 2 | 0 | 0 | Chastlatsch valley station — The pin coincides with the mapped lower lift endpoint beside the road. The visible machinery supports the station position. Restaurant Purtum — The Swiss cadastral building and address agree with the restaurant roof beside the field. |
+
+## Batch 284 · 2026-12-20 · Resort cameras and seven road networks
+
+Confirmed 69 new in-app views at ten ski areas. Nine gained their first in-app coverage. The ten galleries now offer 73 views including the four existing Silver Mountain stills. There are 1,269 camera records at 305 resorts.
+The local map now has 1,061 camera pins at 222 ski areas, including 425 with a direction and 26 that open an operator page. All 1,035 in-app views at 216 areas have pins. Of these, 420 have directions and 264 use approximate areas. The added views include 17 bearings and 31 approximate pins.
+Of 453 video players, 144 include a still. There is also one Motion JPEG stream. Stills accompany 74 of 81 interactive panoramas and all 25 fixed photo viewers. The other 475 views are snapshots. The Feratel players tested returned 404, so the map uses verified stills that may retain the last daylight view.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Grandvalira | 8 | 8 | 1 | Confirmed eight Feratel sector stills. Pas de la Casa faces southwest up the lift. Seven pins show approximate sectors. | Check station coordinates and fixed targets for the other sectors. |
+| Pal Arinsal | 2 | 2 | 0 | Confirmed the La Caubella and Arinsal base stills and elevations. Both show approximate snow fronts. | Check for camera coordinates and directions at each base. |
+| Ordino Arcalís | 1 | 1 | 0 | Confirmed a new La Coma still at the lift loading area. | Check for a published fixed target and additional operating views. |
+| Silver Mountain | 5 | 5 | 3 | Confirmed the KREM video on Kellogg Peak facing northeast down Chair 2. Four existing views remain available. | Recheck the missing KREM poster for an image on hover. |
+| Val Gardena and Alpe di Siusi | 23 | 23 | 4 | Confirmed 14 players with matching previews and nine more stills. The player compasses and two fixed Foto-Webcam views establish four bearings. | Check for precise camera positions at seven Feratel sectors. |
+| Kitzsteinhorn | 6 | 6 | 0 | Confirmed all six Feratel stills from Kaprun to the summit with elevations and approximate pins. | Check for published station coordinates and fixed targets. |
+| Pitztal Glacier | 4 | 4 | 1 | Confirmed three Feratel views and the southwest view from Braunschweiger Hütte. Located Rifflsee using the tourism listing. | Check for published directions for the other three views. |
+| St. Anton am Arlberg | 8 | 8 | 2 | Confirmed the Kapall panorama, Galzig and Kartell stills with bearings and five Feratel views. | Recheck the three FlyingCam images when they update. |
+| Lech am Arlberg | 13 | 13 | 7 | Confirmed three panoramas, seven directed Foto-Webcam images and three Feratel stills. | Recheck the second Mohnenfluh camera after service resumes. |
+| Stuben am Arlberg | 3 | 3 | 1 | Confirmed the village panorama, Albona still and southwest view from Flexengalerie. | Check for a precise location and lens direction at Albona. |
+
+At 11:26 Pacific on December 20, the local inventory had 15,112 road views at 12,079 sites across 26 providers, with 3,296 directions and 14,968 eligible previews. This adds 1,404 views, 1,168 sites, 152 directions and 1,349 eligible previews. Image availability varies by capture time.
+The seven changed networks gained 1,403 views overall. Four Pennsylvania views appeared and three disappeared. Minnesota now preserves agency capture times. The hosted map requires an image within the past hour. The 69 Andorran cameras have local previews because the directory publishes a shared cache token.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mobilitat Andorra | 69 | 69 | 0 | 69 | Confirmed 69 new local previews and 67 published elevations. Names of tunnel entrances do not establish viewing direction. |
+| DriveBC | 1031 | 477 | 1030 | 974 | Added 47 directed views from Vancouver Island, the Sunshine Coast, the Interior and northern BC. |
+| ODOT TripCheck | 669 | 547 | 70 | 669 | Added 161 views including 20 bearings along coastal routes, east of Bend and near the Blue Mountains. |
+| CDOT COtrip | 1039 | 903 | 198 | 1032 | Confirmed 144 newly seen views and one departure, a net gain of 143 views and 15 bearings. |
+| 511NY | 783 | 747 | 0 | 783 | Added 258 views on Long Island, the Queens and Bronx crossings, and western and central New York connections. |
+| Minnesota 511 | 1570 | 1376 | 0 | 1519 | Added 633 views. At collection 1,509 images qualified for hosted previews using agency capture times. Lane labels stay separate from camera headings. |
+| SD511 | 158 | 37 | 119 | 158 | Added 92 views including 70 bearings between Sioux Falls and the Black Hills and along I-29. |
+
+Verified all 69 new resort selections and hovers. The KREM video plays on selection. The other 68 views have still previews. At crowded resorts, the map now searches gaps around clusters for the nearest clear space for a small image. This restored three Val Gardena previews.
+WebKit decoded all 1,369 eligible newly seen road images under the hosting policy. Checked map hover and selection at seven sites and switched views in South Dakota and British Columbia. The 24 Minnesota images that returned 403 retain the agency link.
+All 1,183 ski and hosting tests and 56 Chromium and WebKit tests passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-284-20261220T193938Z/sha256.json`.
+The next camera batch should recheck Copper Mountain’s Woodward image, the St. Anton FlyingCam updates and the second Mohnenfluh camera, then look for additional verified road directions and restored agency previews.
+
+### Visitor position review · December 20, 2026 · Batches 267–283
+
+Completed all 265 checks at 162 areas in 17 batches, largest first. The [catalog review](visitor-facilities/catalog-review/README.md) confirmed 209 in place, [moved 28](visitor-facilities/catalog-review/corrections.csv) at 22 areas and retained [28 open checks](visitor-facilities/catalog-review/remaining.csv) at 26 areas. The next evidence needed includes winter parking plans, tenant and arrival directories, public ramp and transit confirmation and seasonal site photos. Six corrections also updated the primary lodge. Coverage remains 412 areas, 1,508 visitor pin records and 1,693 destinations, including 183 lot outlines and eight approximate parking areas.
+
+The median move was about 14 m. The largest was 325.7 m at Park City. Inside the selected Microsoft footprint, the count rose from 4 to 24 of 24 comparable moves. For the 152 earlier roof picks the median offset fell from 3.8 m to 3.7 m and the 90th percentile fell from 10.8 m to 9.0 m. Some of the same evidence guided placement, so these numbers describe reference agreement. The complete road inventory remains 716 approaches at 349 areas and 55 passes. The batch checks covered existing road records at 138 of the reviewed areas without changing the routes.
+
+All 70 Python tests, 708 Vitest tests, 20 selected Chromium and WebKit tests, 265 local map selections, data replay, 18 partial replays, type checks, lint and whitespace checks passed. The local report loaded 501 map and image views. Verified 2,102 unique files in 2,163 manifest entries. No new trail maps, original icons or icon variants. The NAS is unavailable. All 17 snapshots and the asset transfer are pending. Local manifest `.cache/ski-status-nas/assets/manifests/20261220T194010Z.json` and final snapshot `.cache/ski-status-nas/data-quality/batch-283-20261220T193441Z`. Target manifest `N:\projects\ski-status\assets\manifests\20261220T194010Z.json`.
+
+## Batch 285 · December 20, 2026 · Winter positions, group 1 of 3
+
+Checked 12 pins at 10 areas. Confirmed 4 positions, selected 4 corrections and deferred 4. Unchecked pins fell from 28 to 16. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| whistler-blackcomb | 0 | 1 | 0 | Fairmont Chateau Whistler — The front drive leads to reception in the south wing. The pin marks that wing, well southwest of the conference rooms. |
+| park-city-mountain | 0 | 2 | 0 | Jupiter Java — The winter directory places the counter on the Payday side of the plaza. Both roof outlines and lidar support the revised position inside that frontage. Pendry Park City — Check-in is in Building 1 at the High Mountain Road arrival drive. The pin marks the west wing beside the courtyard. |
+| vail-mountain | 0 | 0 | 1 | Rocky's Roadhouse — The winter photo shows the deck outside Buffalo’s. The roadhouse is associated with that deck, but its service window is unclear. Find a current winter photo showing the Rocky’s sign and which side of the deck serves food. |
+| northstar-california-resort | 2 | 0 | 0 | Frites — The signed Frites kiosk matches the small structure beside the skating rink on the winter directory. Day Lockers — The day lockers are under the Village Overlook beside the skating rink and skate rentals. The marker shows the complex. |
+| snowbird | 0 | 1 | 0 | Cliff Lodge uphill bus stop — The 2026/27 Alta Town Shuttle picks up at the Cliff Lodge portico. Follow signs at the covered hotel drive. UTA route 994 does not list a stop here. |
+| niseko-united | 1 | 0 | 0 | HANA1 Cafe — The winter directory and signed storefront show the café beside the boarding area for Hanazono Lift 1. The pin marks the stand area. |
+| homewood-mountain-resort | 0 | 0 | 1 | Quail Village (South Base) — The winter map identifies Quail Village near the South Carpet. The resort directs drivers to Madden Village and does not specify a South Base arrival point. Confirm winter pedestrian access at Quail Village from a signed arrival plan or a dated entrance photo. |
+| the-remarkables | 0 | 0 | 1 | Ice Bar — The winter photo shows the bar on an open snow terrace. The resort places it partway down Curvey Basin. The portable bar may shift within the site. Obtain a winter image tied to fixed landmarks or a current operator waypoint for the bar itself. |
+| pebble-creek-ski-area | 0 | 0 | 1 | Main base parking — The winter map shows skiers parking in rows below the lodge and ticket windows. The marked gravel strip matches one row, but its winter limits are unclear. Check a signed winter site plan for the end of the west parking row and any overflow restrictions. |
+| lutsen-mountains | 1 | 0 | 0 | Eagle Ridge Resort — The lodging grounds are between buildings D and E. The resort confirms check-in at the ticket office, 450 Ski Hill Road. |
+
+## Batch 286 · December 20, 2026 · Winter positions, group 2 of 3
+
+Checked 10 pins at 10 areas. Confirmed 4 positions, selected 4 corrections and deferred 2. Unchecked pins fell from 16 to 6. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| mt-hood-skibowl | 0 | 1 | 0 | Collins Lake Resort — The chalet front desk is in the first unit at 88149 E Creek Ridge Road. Oregon address points and two aerials place it in the northeast end unit near the entrance. |
+| kvitfjell | 0 | 1 | 0 | Tyrihanstunet — Tyrihanstunet includes several dining rooms. The operator’s Bjønnlia 45 address matches this roof in the cluster. Check your reservation for the individual room. |
+| sunlight-mountain-resort | 1 | 0 | 0 | Base lot — The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces. |
+| antelope-butte | 1 | 0 | 0 | Lodge parking — The winter trail plan, resort parking guidance and aerials agree on the gravel lot north of the lodge. The pin marks the lot, with no overflow boundary inferred. |
+| ruka-ski-resort | 1 | 0 | 0 | Ski-inn MastonAitio — The cabins line Rinnekyläntie 1 and 3. The pin marks the complex. Ski-Inn sends each guest the cabin number and door code, with parking beside the assigned unit. |
+| powder-ridge | 0 | 0 | 1 | Base parking — Two lots flank the entrance drive. The pin marks the eastern gravel area. The resort mentions a main lot and overflow without assigning either side. Look for a signed winter view identifying the main lot on the east or west side of the entrance drive. |
+| snowstar | 1 | 0 | 0 | Main parking — The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking. |
+| black-jack-cross-country-ski-club | 0 | 1 | 0 | Torresan's Cabin — The club map places the cabin at the loop. A provincial orthophoto and a second aerial show the isolated roof just west of the trail waypoint. |
+| cervino-ski-paradise | 0 | 1 | 0 | Giuggi's Bistrot — Hotel Perruquet lists Giuggi’s inside the hotel at Via J. A. Carrel 46. The hotel location and both roof outlines agree on this side of the street. |
+| disentis | 0 | 0 | 1 | Pizzeria Stiva Ursus — The pizzeria’s virtual tour places the dining room near the east side of the plaza. The resort’s street address points to the northwest building. The public entrance is unclear. Match a signed view of the terrace to the east or west side of the square before moving the pin. |
+
+## Batch 287 · 2026-12-20 · Resort cameras and nine road networks
+
+Added 67 in-app views at ten ski areas. Eight previously offered only external links, Mt Buller had no listing and Mt Hood Skibowl already had one in-app player. The catalog gained 46 listings overall. Ten new views have a direction estimated from terrain or a lift line. Another 28 have an approximate marker without a heading.
+The local catalog lists 1,315 cameras at 306 areas. The map shows 1,127 cameras at 230 areas, including 435 directions and 25 external links. All 1,102 in-app views at 225 areas have pins. Of these, 430 have directions and 292 have approximate locations.
+The 67 additions include 29 snapshot-only views, 14 video players, 20 interactive panoramas and four photo viewers. Of 467 video players, 157 have preview images. There is also a continuous Motion JPEG stream. There are 504 snapshot-only views, 101 panoramas with 94 previews and 29 photo viewers with 25 previews.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Les 7 Laux | 3 | 3 | 0 | Opened three Skaping panoramas with hover stills at Prapoutel, Pipay and Le Pleynet. | Recheck Les Loups after a new capture. |
+| Perisher | 13 | 13 | 3 | Restored the gallery link, mapped 12 snapshots and added Blue Cow live video. Front Valley, Village Eight and Mt Perisher follow the visible lift lines. | Retry the Blue Cow summit still when the signal returns. |
+| Ischgl–Samnaun | 11 | 11 | 0 | Added five Panomax panoramas and six stills with published elevations. The six stills use approximate sectors. | Check for a fresh FlyingCam frame and fixed camera coordinates. |
+| Thredbo | 5 | 5 | 3 | Mapped five stills. Central Spur, Lower Super Trail and Friday Flat have estimated headings. | Confirm the coaster mount and walking track sightline. |
+| Mt Hood Skibowl | 3 | 3 | 1 | Added the northeast Upper Bowl stream and a snow stake stream with a still preview. West Base remains available. | Retry the East Base player and check for a snow stake location. |
+| Megève | 11 | 11 | 0 | Mapped 11 Skaping panoramas with stills, including the two Rochebrune views. | Verify whether Altiport has a separate current viewer. |
+| Hakuba Happo-One | 5 | 5 | 0 | Matched five broadcasts and preview images to named locations and elevations. Lot 3 uses an approximate marker. | Check the daylight views for fixed landmarks and camera directions. |
+| Tsugaike | 6 | 6 | 0 | Opened four SKIDAY photo viewers, a Panomax panorama and an Otari TV stream. Used the panorama provider’s coordinates and 941 m elevation. | Check for stable hover photos and confirm the village broadcast location. |
+| Mt Buller | 9 | 9 | 2 | Added five streams and four stills. Bourke Street and Skyline look west along the chairs. | Check six approximate locations against published mounting points. |
+| Mont Ripley | 2 | 2 | 1 | Added the campus view across the waterway and the north-facing chalet still. | Confirm the waterfront mount before assigning its bearing. |
+
+At 12:02 Pacific on December 20 the local road inventory had 16,646 views at 13,354 sites from 26 providers, up from 15,112 views at 12,079 sites. It included 3,569 compass directions and 16,502 views eligible for local preview.
+The nine networks below gained 1,539 views overall. Colorado had one new view and lost six. The net gain was 1,534 views, 1,275 sites, 273 directions and 1,534 eligible previews. These are camera changes only. Agency inventories and image availability can change between refreshes.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Ontario 511 | 1521 | 880 | 723 | 1519 | Added 550 views and 271 directions from the southwest border crossings through Toronto to Muskoka, Haliburton and Ottawa. Two images remain agency links. |
+| 511PA | 847 | 845 | 0 | 847 | Added 288 views, including Philadelphia, the Northeast Extension and the Reading approaches. |
+| UDOT | 936 | 936 | 0 | 936 | Added 269 views along I-15, I-80 and the approaches from eastern Utah. |
+| DriveNC | 432 | 430 | 0 | 432 | Added 181 views around Charlotte, the Triad and the Triangle. One prior view left the inventory. |
+| AZ 511 | 596 | 568 | 0 | 596 | Added 95 views toward the White Mountains and Flagstaff from Tucson and the lower Colorado River. |
+| Nevada 511 | 310 | 306 | 0 | 310 | Added 79 views on I-80 through northern Nevada and the Fallon and Las Vegas approaches. |
+| Idaho 511 | 514 | 263 | 246 | 514 | Added 34 views and two directions along routes near Boise, Twin Falls and the Washington line. |
+| 511 Wisconsin | 427 | 427 | 0 | 427 | Added 31 views around Milwaukee, the Fox Valley and Eau Claire. |
+| Manitoba 511 | 38 | 38 | 0 | 38 | Added 13 views approaching Winnipeg from the border and Kenora and on western routes. |
+
+Opened all 67 new resort cameras from the map. All 62 hover images and 14 larger Skaping photos decoded under the hosting policy. The four SKIDAY photo viewers and the Upper Bowl stream open on selection. Retested the Blue Cow card in WebKit after fixing a resize warning when weather arrives.
+WebKit decoded all 1,539 newly seen road images eligible for preview. Verified hover and selection on all nine expanded networks and switched lenses in Ontario and Idaho. Two other Ontario images repeatedly returned HTTP 502 and retain agency links.
+All 1,189 ski and hosting tests in 62 files and 58 Chromium and WebKit tests passed. Type checking, focused lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-287-20261220T201015Z/sha256.json`.
+Retry the Skibowl East player, Blue Cow summit and the two Ontario 401 images after provider updates. Revisit Hotham after the four offline photos return, and check Hakuba in daylight for bearings.
+
+## Batch 288 · December 20, 2026 · Winter positions, group 3 of 3
+
+Checked 6 pins at 6 areas. Confirmed 2 positions, selected 1 corrections and deferred 3. Unchecked pins fell from 6 to 0. Coverage remains 1,508 visitor pins at 412 areas. Coordinates and source checks passed.
+
+| Area | Confirmed | Corrections | Deferred | Findings |
+| --- | ---: | ---: | ---: | --- |
+| les-menuires | 0 | 0 | 1 | Les Montagnettes — The resort lists Sapinière Sport at 103 rue des Sapins. This locates the ski shop within the chalet group. The check-in office may have a separate entrance. Find a residence plan or signed arrival photo identifying reception separately from the sports shop. |
+| leukerbad-torrent-ski-resort-gemmi-resort | 0 | 0 | 1 | Parking Torrent-Bahnen — A parking directory lists Ringstrasse 322. The cadastral plan also shows 324 on the same garage. The public ramp is still unconfirmed. Follow local parking signs. Look for a dated photo of the public parking sign and barrier at the southern ramp marked 322. |
+| norefjell-ski-resort | 0 | 1 | 0 | NorefjellHytta — The operator now offers NorefjellHytta as a 14-bed rental cabin. The address at Norefjell alpingrend 41 matches this building beside the slope. Walk-in dining is unconfirmed. |
+| scotts-cobble-nordic-center | 1 | 0 | 0 | Main lodge parking — The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial. |
+| silverton-mountain | 0 | 0 | 1 | Silverton Mountain base parking — Winter guidance describes small dirt lots just beyond the buildings. The resort’s driving coordinates point to the road southwest of here. Check with staff for the day’s parking area. Check a winter arrival photo for the first skier parking sign beyond the buildings, separate from bus staging. |
+| snowriver-mountain-resort-black-river-basin | 1 | 0 | 0 | Black River Chalet day parking — The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet. |
+
+### Winter visitor positions · December 20, 2026 · Batches 285, 286 and 288
+
+Reviewed [all 28 open pins](visitor-facilities/winter-review/README.md) across 26 areas in three groups. The first 17 areas had comparable acreage. Nine followed in catalog order. Ten positions were confirmed, [nine moved](visitor-facilities/winter-review/corrections.csv) and [nine still need evidence](visitor-facilities/winter-review/remaining.csv). No checks were skipped. The [current list](visitor-facilities/winter-review/current.csv) now has 219 confirmed in place, 37 moved and nine open across 162 areas. The supported share of the flagged list rose from 237 of 265 (89.4%) to 256 (96.6%).
+
+The median shift was 24.7 m. Eight moved pins fit all 12 selected outlines, compared with three of the 12 outlines before the changes. Two image readings for Torresan’s Cabin now differ from the marker by 1.1 m and 2.3 m. The [measurements](visitor-facilities/winter-review/measurements.csv) describe agreement with the selected references. Doorways and winter restrictions need separate evidence. Registry, imagery and operator checks also changed NorefjellHytta from dining to lodging and linked Eagle Ridge to its existing check-in point.
+
+Coverage remains 412 of 412 areas, 1,508 pins and 1,693 searchable destinations. All 183 lot outlines and eight approximate parking sites are unchanged. Existing access coverage remains 716 approaches at 349 areas and 55 mountain passes. No new road checks were counted.
+
+The full replay and 18 affected non-pilot groups passed, as did 71 Python tests, 713 JavaScript tests, 20 browser tests, type checking, lint and whitespace checks. All 28 selections passed on the map. The 66 winter views and 501 historical views loaded in Chromium and WebKit.
+
+Verified 87 winter references, including two reused files, and all three local snapshots. No new trail maps, original icons or icon variants. The NAS is unavailable. Three snapshots and the asset transfer remain pending. The local manifest is `.cache/ski-status-nas/assets/manifests/20261220T203740Z.json`. The final snapshot is `.cache/ski-status-nas/data-quality/batch-288-20261220T203644Z`. The destination manifest is `N:\projects\ski-status\assets\manifests\20261220T203740Z.json`.
+
+## Batch 289 · December 20, 2026 · Visitor entrances, group 1 of 3
+
+Revisited three locations. Unchecked pins fell from 9 to 6. Across the nine original cases, 0 moved, 1 were confirmed and 8 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| Vail Mountain | Rocky's Roadhouse | confirmed | Look for the outdoor counter to the right as you face the signed Buffalo’s entrance. The pin marks that frontage. Check on site for seasonal service. |
+| Silverton Mountain | Silverton Mountain base parking | deferred | The ski-area sign and buses identify the roadside arrival area. Follow the attendant to a space before walking up to the check-in tent. Keep the bus turnaround clear. Find a photo looking along the parked skier vehicles toward the bus row or an operator parking diagram separating the two. |
+| Homewood Mountain Resort | Quail Village (South Base) | deferred | The winter map marks a ski base here. For day parking, use Madden Village. A public winter walk-in route at Quail Village remains unverified. Check an operational winter wayfinding sign where Tahoe Ski Bowl Way meets the Quail base path. |
+
+## Batch 290 · 2026-12-20 · Resort cameras and eleven road networks
+
+Confirmed 60 new in-app resort views across ten ski areas. Nine previously linked to operator galleries and Hotham is new. All 60 have hover images. The catalog grew from 1,315 listings at 306 resorts to 1,349 at 307.
+The map now places 1,185 cameras at 238 areas with 439 viewing directions. All 1,162 in-app views at 235 areas have map entries, including 433 with headings and 302 approximate locations. Another 23 pins open operator pages.
+The new views include 27 Feratel players, 17 interactive panoramas and 16 stand-alone stills. Feratel may show recorded footage or a night panorama. The local viewer supports 494 video players, one continuous Motion JPEG stream, 520 snapshot-only views, 118 panoramas and 29 photo viewers. Stills accompany 184 video players, 111 panoramas and 25 photo viewers.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Hotham | 3 | 2 | 0 | Confirmed Summit 360 and a Whiskey Flat daylight still. The east-facing Heights pin links to the operator. | Retry the frozen and offline cameras when their image timestamps advance. |
+| Balme–Vallorcine | 3 | 3 | 0 | Confirmed Charamillon, Tête de Balme and the Vallorcine Nordic panorama. | Check for a separate fixed view of the Le Tour base. |
+| 3 Zinnen Dolomites | 12 | 12 | 2 | Confirmed ten Feratel viewers and two stills. Sexten Süd faces 285° and Drei Zinnen Blick faces 115°. | Retry Racing Arena and verify the two approximate locations. |
+| Alta Badia | 7 | 7 | 0 | Confirmed seven Feratel viewers with coordinates from the operator’s station map. | Look for a current separate Vallon listing. |
+| Andermatt–Gemsstock | 4 | 4 | 1 | Confirmed the summit panorama, north-facing Gurschen, the snow stake and the base parking image. | Verify the stake location and parking camera direction. |
+| Brévent–Flégère | 4 | 4 | 0 | Confirmed the Brévent, Planpraz, Flégère and Index panoramas, including the separate Flégère station. | Check for additional fixed station views. |
+| Cervino Ski Paradise | 14 | 14 | 0 | Confirmed three Panomax panoramas, two Feratel players and nine resort stills. | Review daylight images to verify five sector locations and fixed headings. |
+| Crans-Montana | 5 | 5 | 0 | Confirmed two Roundshot and three Skaping panoramas including La Tsa. | Check for a separate current Aminona camera. |
+| Kappl | 4 | 4 | 0 | Confirmed four Feratel views including both Diasbahn stations. Alblitt uses a sector marker. | Reconcile the Alblitt and Diasbahn valley elevations. |
+| See | 5 | 5 | 0 | Confirmed four Feratel views and the Versing mountain station still. | Retry the North Slope image when it clears. |
+
+At 12:53 Pacific on December 20, all 31 camera providers were available. The local inventory rose from 16,646 to 17,990 road views and from 13,354 to 14,521 distinct sites. Compass headings rose from 3,569 to 3,932 and views eligible for a local preview from 16,502 to 17,866. Eligibility varies as agency timestamps change.
+Five new agencies contributed 556 road views and six existing networks added 787. The Pennsylvania inventory gained one. Colorado gained and lost five each. Matched 121 headings to labels on individual frames in New Brunswick, Nova Scotia and Saskatchewan. One more came from Newfoundland and Labrador. Eleven unavailable images from the new agencies retain links. Public 511 images with unverified times remain local only.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| CTroads | 347 | 347 | 0 | 342 | Added 347 cameras. The public still is independent of video sign-in. Five views retain agency links. |
+| New Brunswick 511 | 63 | 52 | 41 | 62 | Added 63 views, including the north and south pair at Grand Bay-Westfield. Matched 41 headings to site and lens. One agency link remains. |
+| 511 Nova Scotia | 57 | 55 | 41 | 53 | Added 57 views and 41 headings on the Halifax, Wentworth and Cape Breton routes. Four views retain agency links. |
+| 511 Newfoundland and Labrador | 46 | 46 | 1 | 45 | Added 46 cameras with one explicit direction. Excluded two electronic wind signs. One camera links to the agency. |
+| Saskatchewan Highway Hotline | 43 | 42 | 39 | 43 | Added 43 images and 39 lens headings on the Trans-Canada, Yellowhead and connecting routes. |
+| WSDOT | 1432 | 1302 | 322 | 1430 | Added 134 views and 57 headings. Enabled both Clinton ferry images. Morton at SR 508 remains a link. |
+| 511 Alberta | 489 | 247 | 440 | 489 | Added 44 views with 44 headings, including routes east of Edmonton and in northern Alberta. |
+| Ontario 511 | 1713 | 963 | 863 | 1711 | Added 192 images and 140 headings, including Manitoulin Island, Niagara and Highway 17. |
+| New England 511 | 366 | 355 | 0 | 366 | Added 29 images in New Hampshire and Maine. Carriageway labels do not give a fixed viewing direction. |
+| 511NY | 1162 | 1109 | 0 | 1162 | Added 379 views around Long Island and Staten Island. No fixed bearings confirmed. |
+| Manitoba 511 | 47 | 47 | 0 | 47 | Added nine images on Highways 6, 10 and 68. No new lens headings confirmed. |
+
+Checked all 60 new map previews and selection targets. Checked the 44 provider viewers separately. WebKit decoded 60 preview images and 14 expanded stills under the site policy. Rechecked Hotham’s full panorama after its first load failed. Verified player and still selection in both Chromium and WebKit.
+WebKit decoded all 1,337 eligible new road images after adding the two Clinton ferry files to the image policy. Verified hover and selection across the eleven networks, including lens switching at Grand Bay-Westfield. Left two older Ontario cameras as links after repeated HTTP 502 responses.
+All 1,195 ski and hosting tests in 62 files and 62 Chromium and WebKit checks passed. TypeScript, ESLint and the diff check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-290-20261220T220420Z/sha256.json`.
+Next camera batch should revisit Hotham, the 3 Zinnen Racing Arena and the unavailable road images once their operators publish usable new frames. Recheck the Cervino sightlines in daylight.
+
+## Batch 291 · December 20, 2026 · Visitor entrances, group 2 of 3
+
+Revisited three locations. Unchecked pins fell from 6 to 3. Across the nine original cases, 0 moved, 2 were confirmed and 7 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| The Remarkables | Ice Bar | deferred | The seasonal counter sits on a snow terrace off Curvey Basin. The photo shows the chairlift beside it, but the cabins can move within the site. Check a winter orthophoto showing the cabin in place or a surveyed waypoint from the operator. |
+| Pebble Creek Ski Area | Main base parking | confirmed | The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow. |
+| Powder Ridge | Base parking | deferred | The pin is in the large lot east of the entrance drive. The ski map shows two more lots to the west. Follow signs for the main lot and overflow. Check a winter traffic sign at the entrance median or a current arrival diagram explicitly marking main and overflow. |
+
+## Batch 292 · December 20, 2026 · Visitor entrances, group 3 of 3
+
+Revisited three locations. Unchecked pins fell from 3 to 0. Across the nine original cases, 1 moved, 2 were confirmed and 6 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| Disentis 3000 | Pizzeria Stiva Ursus | corrected | The pizzeria is in the northwest building facing the square, west of reception and north of the sports shop. The pin marks the frontage near the terrace. |
+| Les Menuires | Les Montagnettes | deferred | The signed stone archway is the Sapinière ski shop. The pin marks the chalet complex. The reception entrance is still uncertain. Find a signed reception photo with the adjacent archways visible or a key collection plan naming the chalet. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | Parking Torrent-Bahnen | deferred | A winter photo shows a garage signed Parkhalle 1 beside Tarbeya B. The public vehicle entrance for Torrent remains unclear. Follow the parking signs on Ringstrasse. Look for an operator parking diagram or a continuous street view linking the public Torrent sign to the numbered ramps. |
+
+### Visitor entrance review · December 20, 2026
+
+Batches 289, 291 and 292 covered [all nine unresolved locations](visitor-facilities/entrance-review/README.md) across nine ski areas. Six areas were ordered by recorded acreage including Silverton’s freeride acreage. Three without comparable data followed. Vail’s counter frontage and Pebble Creek’s parking row were confirmed. At Disentis, the restaurant pin moved 18.3 m to the terrace side of the northwest building, from 6.2 m outside its footprint to 4.4 m inside. The exact door remains unverified. [Six positions need more evidence](visitor-facilities/entrance-review/remaining.csv) and none were skipped.
+
+The [current 265 results](visitor-facilities/entrance-review/current.csv) now show 221 confirmed, 38 corrected and six open across 162 ski areas. Support for the flagged positions rose from 256 of 265 (96.6%) to 259 (97.7%). These percentages describe this review sample. Coverage remains 1,508 pins and 1,693 searchable destinations at 412 of 412 areas. No lot outlines or primary lodge coordinates changed. Road coverage remains 716 approaches across 349 ski areas and 55 mountain passes. No new road checks were counted.
+
+All nine map selections, full replay, seven applicable non-pilot groups, 72 Python tests, 719 JavaScript tests and 22 Chromium and WebKit tests passed. Type checking, lint and whitespace checks passed. Both browsers loaded all 38 entrance, 66 winter and 501 original views. The [measurements](visitor-facilities/entrance-review/measurements.csv) include seven original pixel readings and one outline comparison.
+
+Verified 2,244 local files across the three reviews. The latest 55 references include 15 photographs, 14 aerials, three plans and 23 other sources. Three files reuse earlier originals. No new trail maps, original icons or icon variants were archived. The NAS is unavailable. The assets and three snapshots await transfer. The local manifest is `.cache/ski-status-nas/assets/manifests/20261220T221533Z.json`. The final snapshot is `.cache/ski-status-nas/data-quality/batch-292-20261220T221458Z`. The destination manifest is `N:\projects\ski-status\assets\manifests\20261220T221533Z.json`.
+
+## Batch 293 · December 20, 2026 · Winter arrivals, group 1 of 3
+
+Revisited two locations. Unchecked pins fell from 6 to 4. Across the six original cases, 0 moved, 0 were confirmed and 6 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| Silverton Mountain | Silverton Mountain base parking | deferred | The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear. Check a winter parking diagram that separates car and bus lanes, or a dated geotagged view from the skier row toward the sign. |
+| Homewood Mountain Resort | Quail Village (South Base) | deferred | The resort directs children’s lessons to the Quail Village Children’s Center at 105 Tahoe Ski Bowl Way. Adult lessons meet at Madden Village. The public walk-in route here is unverified. Use a current Quail check-in diagram or a photo locating the Children’s Center sign and the path from Tahoe Ski Bowl Way. |
+
+## Batch 294 · 2026-12-20 · Resort cameras and five road networks
+
+Confirmed 67 new in-app camera views across ten previously external resort galleries. All have a map pin and a hover preview. The additions include 16 Feratel players, 27 interactive panoramas, one photo viewer and 23 snapshot-only views. The operator specifies west at Milez. The other nine new headings are estimates toward mapped landmarks.
+The catalog now has 1,387 camera listings at 307 resorts. Of 1,252 mapped views at 248 resorts, 449 have a direction. All 1,229 in-app views at 245 resorts are mapped, including 443 with a direction and 318 with an approximate position. Another 23 pins open an operator page.
+The local viewer supports 510 video players, one continuous JPEG stream, 543 snapshot-only views, 145 interactive panoramas and 30 fixed photo viewers. Stills accompany 200 video players, 138 panoramas and 26 photo viewers. Some players show the latest recording or nighttime image.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Folgarida-Marilleva | 6 | 6 | 1 | Confirmed six previews, including the Monte Vigo panorama and a fixed view toward Val Panciana. The latter has an estimated bearing of 337°. | Confirm the precise Doss della Pesa and Monte Spolverino mounts. |
+| Andermatt–Sedrun | 7 | 7 | 1 | Confirmed three Roundshot panoramas and four stills. Milez faces west according to the operator. | Check the precise Valtgeva mount and any other published directions. |
+| Corvatsch | 4 | 4 | 0 | Confirmed Feratel at the summit and Murtèl, plus Alpetta and Hossa Bar stills. | Recheck the gallery for Furtschellas. |
+| Diavolezza–Lagalb | 2 | 2 | 0 | Confirmed two summit players with still previews. | Retry the Palü and Pers glacier images. |
+| Disentis | 4 | 4 | 0 | Confirmed three panoramas and the Lai Alv still. | Look for a current Catrina base camera. |
+| Grands Montets | 2 | 2 | 0 | Confirmed the Plateau de Lognan panorama and a fixed image of Argentière. | Check the Argentière bearing and a separate Bochard listing. |
+| Les Houches | 2 | 2 | 0 | Confirmed Prarion and the Chamonix valley panorama. | Look for a separate Bellevue view. |
+| Madonna di Campiglio | 15 | 15 | 0 | Confirmed 15 views including Spinale, Grostè, Pradalago and the snowpark. Fortini Lab opens on the operator site. | Retry Fortini Lab if the operator changes its viewer. |
+| Pinzolo | 7 | 7 | 0 | Confirmed seven views, including two formats at Doss del Sabion and five more panoramas. | Check exact mounts around Grual and Prà Rodont. |
+| Val di Fassa/Carezza | 18 | 18 | 8 | Confirmed 18 previews, including seven Feratel players and eight estimated bearings toward named landmarks. | Check the bearings in daylight and retry the dated Pordoi and dark Buffaure images. |
+
+At 15:05 Pacific on December 20, the local inventory had 22,100 road views at 17,493 sites across 36 providers, including 5,044 compass directions and 21,589 eligible local previews. Compared with batch 290, the net gain was 4,110 views, 2,972 sites, 1,112 directions and 3,723 eligible previews.
+The five new agencies supplied 4,119 views at 2,981 sites. Of these, 3,744 qualified for local previews. The other 375 retain agency links. Inventories at existing providers changed between checks.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 511 Yukon | 19 | 19 | 0 | 19 | Confirmed 19 stills. Snow obscured parts of several images. Road names alone do not indicate a lens direction. |
+| Mass511 | 310 | 310 | 303 | 148 | Confirmed bearings from individual lens labels. Kept agency links for outage cards and blank images. |
+| Iowa 511 | 1232 | 822 | 177 | 1081 | Confirmed wide and zoomed views at Manchester. Kept links for missing images. |
+| Nebraska 511 | 1058 | 334 | 632 | 996 | Confirmed both I-80 lenses at West Kimball. Excluded duplicate image addresses and left surface views without a heading. |
+| Virginia 511 | 1500 | 1496 | 0 | 1500 | Matched each still to an active station. Lane direction does not establish where the lens points. |
+
+Checked all 67 new map pins and hover images. Opened real viewers from five providers inside the app. Rechecked the refreshed Skaping images at both sizes. Fortini Lab remains external. Some images were obscured by weather.
+WebKit decoded the image addresses of all 3,744 eligible new road views. Verified hover and selection for all five networks, including lens switching in Iowa and Nebraska. The checks found 213 persistent missing image paths on Iowa and Nebraska 511, plus intermittent outages and blank images in Massachusetts.
+All 1,200 ski and hosting tests in 62 files passed, along with 64 camera and driving tests in Chromium and WebKit. TypeScript, ESLint and git diff --check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-294-20261220T231249Z/sha256.json`.
+The next camera batch should revisit restored road images, recheck the remaining operator-only views and confirm the estimated Alpine headings in daylight.
+
+## Batch 295 · December 20, 2026 · Winter arrivals, group 2 of 3
+
+Revisited two locations. Unchecked pins fell from 4 to 2. Across the six original cases, 0 moved, 0 were confirmed and 6 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| The Remarkables | Ice Bar | deferred | From the Curvey Basin lift, look for the seasonal Ice Bar above Colosseum. This pin marks the terrace. The serving cabins can move. Compare a surveyed winter cabin corner or a clear winter orthophoto with the two sets of terrace supports. |
+| Powder Ridge | Base parking | deferred | The pin marks the large east lot. The equipment drop-off is at the entrance. Follow current signs for main and overflow parking. Obtain the current traffic assignment for skiers or a dated sign showing which side of the entrance median serves overflow. |
+
+## Batch 296 · December 20, 2026 · Winter arrivals, group 3 of 3
+
+Revisited two locations. Unchecked pins fell from 2 to 0. Across the six original cases, 1 moved, 0 were confirmed and 5 remain open including those awaiting review. Coverage holds at 1,508 pins across 412 areas. Coordinate, source and file checks passed.
+
+| Area | Target | Decision | Finding and next check |
+| --- | --- | --- | --- |
+| Les Menuires | Les Montagnettes | corrected | The regional tourism office directs guests to this part of Le Hameau de la Sapinière. The pin marks the chalet complex. The signed ski shop and the reception door may be separate. |
+| Leukerbad Torrent Ski Resort & Gemmi Resort | Parking Torrent-Bahnen | deferred | The garage is on Ringstrasse below the Torrent station. The photographed stairs lead toward the station. Follow public parking signs for the vehicle entrance. Check a vehicle entry plan or continuous ground views linking a public Torrent parking sign to one of the two ramps. |
+
+### Winter arrivals and GPS evidence · December 20, 2026
+
+Batches 293, 295 and 296 covered [all six unresolved locations](visitor-facilities/arrival-review/README.md). The first four had recorded acreage including Silverton’s freeride terrain. Les Menuires and Leukerbad followed in the previous order. One pin moved. No additional positions were confirmed in place. [Five positions still need evidence](visitor-facilities/arrival-review/remaining.csv), and the [access list](visitor-facilities/arrival-review/access.csv) also retains the reception question at Les Menuires. No cases were skipped.
+
+The Les Menuires lodging pin moved 28.9 m northwest to the tourism office waypoint. The distances to three booking map references decreased from 35.3–41.6 m to 12.0–18.7 m. The revised point lies 0.9–4.0 m inside three building outlines. These [comparisons](visitor-facilities/arrival-review/measurements.csv) support the complex. The reception door remains unverified. Operator base coordinates, street estimates and photos were kept separate from arrival points.
+
+The [current results](visitor-facilities/arrival-review/current.csv) cover 265 flagged positions at 162 areas, with 221 confirmed, 39 corrected and five open. Supported placements rose from 259 of 265 (97.7%) to 260 (98.1%). Coverage remains 1,508 pins and 1,693 searchable destinations across 412 of 412 areas. All lot outlines and primary lodges are unchanged. Existing road coverage remains 716 approaches at 349 areas and 55 mountain passes. No road checks were added.
+
+The full replay, five affected non-pilot groups, six map selections, 73 Python tests, 724 JavaScript tests and 24 browser tests passed. Type checking, lint and whitespace checks passed. Chromium and WebKit loaded all 31 arrival views and 605 earlier views. All 15 comparison points and three footprint margins reproduced.
+
+Verified 2,282 files across the four reviews. The latest manifest covers 50 references in 48 distinct files, including 11 reused originals. It records seven photographs, six aerial views, three plans and 34 other references. One historical Powder Ridge trail map was added for comparison. No current trail map editions, original icons or icon variants were added. The NAS is unavailable. The assets and three snapshots await transfer. The local manifest is `.cache/ski-status-nas/assets/manifests/20261221T000054Z.json`. The final snapshot is `.cache/ski-status-nas/data-quality/batch-296-20261221T000018Z`. The destination manifest is `N:\projects\ski-status\assets\manifests\20261221T000054Z.json`.
+
+## Batch 297 · 2026-12-20 · Resort cameras and four road networks
+
+Confirmed 28 new in-app views across ten ski areas whose galleries previously opened only on operator sites. The galleries went from 27 listings to 36. Eight listings still need the operator page. All 28 additions have map pins and hover previews. Five have estimated directions and nine have approximate locations.
+The map has 1,280 camera pins at 257 ski areas, including 454 with directions and 23 that open operator pages. All 1,257 in-app views at 255 ski areas have pins. Of these, 448 have directions and 327 show approximate locations. The catalog has 1,396 listings at 307 ski areas.
+There are 516 embedded video players, ten local HLS streams and one continuous JPEG stream. Of these, 209 have still previews. There are 544 snapshot-only views, 156 panoramas with 149 still previews and 30 photo viewers with 26 still previews.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Homewood | 1 | 1 | 0 | Confirmed the Big Blue View player and matching SkyFiber lake preview. | Check for a published mount and sightline. |
+| Rusutsu | 1 | 1 | 0 | Confirmed a Mt. Isola snow stake image. Five other labels retain links to the operator. | Retry the Powdercam previews and match the shared camera IDs to individual views. |
+| Kaunertal Glacier | 2 | 2 | 0 | Confirmed Feratel players and stills at Karlesjoch (3,108 m) and Glacier Centre (2,750 m). | Revisit the empty Ochsenalmbahn player. |
+| Mona Yongpyong | 7 | 7 | 2 | Confirmed seven streams covering four slopes, Skywalk, Yew Forest and the entrance. Estimated bearings up Red (172°) and Pink (184°). | Confirm mounts and directions for the remaining views. |
+| Takasu Snow Park | 2 | 1 | 1 | Confirmed the gondola summit player and preview. Estimated 68° down Diamond Course. | Recheck Center House and the parking gate for working players. |
+| Camp Fortune | 1 | 1 | 1 | Confirmed the Valley player and still at the main lodge. Estimated 84° toward Pineault. | Verify the exact mount and sightline. |
+| Snowriver · Black River Basin | 2 | 2 | 1 | Confirmed summit and chalet streams with fallback stills. Estimated 235° toward chairs A and B from the chalet. | Recheck intermittent lower video failures and the summit sightline. |
+| Snowriver · Jackson Creek Summit | 1 | 1 | 0 | Confirmed a stream and paired still near upper Voyageur Express. | Check the mount, sightline and stream availability. |
+| Verbier | 7 | 7 | 0 | Confirmed six Roundshot panoramas at Les Attelas, Fontanet, Croix de Cœur, La Pasay, Mont Fort and Le Carrefour, plus the W hotel village player. | Confirm the hotel mount and bearing. |
+| Nendaz | 5 | 5 | 0 | Confirmed five Roundshot panoramas at Col des Gentianes, Plan du Fou, Combatseline, Lac de Tracouet and Siviez in the 4 Vallées directory. | Recheck the Nendaz tourism page for other cameras. |
+
+At 16:04 Pacific on December 20 the local inventory had 23,585 road views at 18,706 sites across 40 providers. Of these, 5,736 had compass directions and 23,036 qualified for local preview. Compared with batch 294 the refresh added a net 1,485 views, 1,213 sites, 692 directions and 1,447 eligible previews.
+The four new networks contributed 1,478 road views at 1,210 sites with 678 directions and 1,447 previews. Two Indiana, 25 KanDrive and four Alaska views still open the agency page. Eleven Massachusetts and three Nebraska previews returned to service. Caltrans and Iowa gained directions. Inventory and capture times change with each refresh. Coverage of road alerts is unchanged.
+
+| Source | Views | Sites | Bearings | Eligible | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| INDOT TrafficWise | 722 | 628 | 642 | 720 | Matched visible compass labels by station ID and INDOT camera number. Excluded message signs. |
+| KanDrive | 494 | 489 | 30 | 469 | Kept directions where camera labels and image names agree. Lane directions alone do not establish a sightline. |
+| Alaska 511 | 254 | 85 | 0 | 250 | Added intersection views in Anchorage and Fairbanks. Kept the existing road weather stations separate. Lens captions identify views without an assumed compass direction. |
+| PEI 511 | 8 | 8 | 6 | 8 | Used the agency’s directional captions for six views. |
+
+Verified hover and selection on all 28 new in-app resort pins. All 21 still previews and 11 enlarged panorama photos decoded under the hosting policy. The seven Yongpyong pins play muted video after a short hover. Snowriver loads video on selection. Black River Basin bottom played during a standalone check, then returned HTTP 403 in the app. Its paired still appeared automatically. All nine other streams played in the app. Direct HLS playback is local only.
+Matched all 1,447 eligible new road previews to decoded images. Verified map hover and selection for all four providers, including switching views in Fairbanks. Check timestamps on agency photos.
+All 1,203 ski and hosting tests in 62 files and all 68 Chromium and WebKit checks passed. Type checking, lint and the whitespace check passed.
+The road catalog has 716 reviewed approaches for 349 areas and 55 named passes. All 600 resort icons remain bundled. Archived zero trail maps, original icons, icon variants and webcam images. No new asset manifest was needed.
+The NAS share was unavailable. The copy remains pending. Verified the local checkpoint at `.cache/ski-status-nas/data-quality/batch-297-20261221T001459Z/sha256.json`.
+The next camera batch should review La Tzoumaz and Thyon, check Rusutsu’s shared camera IDs and retry the intermittent Black River Basin stream. Recheck the 31 unavailable road images after agency updates.
+
+## Batch 298 · December 21, 2026 · Large ski areas, group 1 of 4
+
+This group grew from 5 to 60 destinations. The 49 new pins include 18 buildings, 18 mapped points, 12 lots and 1 approximate sites. The map now has 1,748 destinations at 1,557 pins across 412 areas. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Area | Destinations | Bases | New destinations | Next evidence |
+| --- | --- | --- | --- | --- |
+| Portes du Soleil | 1 → 16 | 1 → 8 | 7 access, 1 dining, 4 parking, 3 services | Pléney underground parking, Châtel and Les Crosets |
+| SkiWelt | 1 → 16 | 1 → 7 | 7 access, 4 parking, 2 services, 2 dining | Hopfgarten P1 Salvena, Going and Ki-West |
+| Grandvalira | 2 → 15 | 2 → 6 | 4 access, 4 services, 3 dining, 2 parking | Avet and Basers garages, Grau Roig medical centre |
+| Mayrhofen / Hippach | 1 → 13 | 1 → 4 | 3 access, 2 parking, 1 services, 6 dining | Bründl Sports at Ahornbahn, Möslbahn parking |
+
+## Batch 299 · December 21, 2026 · Large ski areas, group 2 of 4
+
+This group grew from 7 to 70 destinations. The 50 new pins include 19 buildings, 18 mapped points, 10 lots and 3 approximate sites. The map now has 1,811 destinations at 1,607 pins across 412 areas. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Area | Destinations | Bases | New destinations | Next evidence |
+| --- | --- | --- | --- | --- |
+| Alta Badia | 3 → 15 | 0 → 5 | 2 dining, 5 access, 3 services, 2 parking | Colfosco pass office, Col Alto ski service, Boé parking numbers |
+| Val di Fassa / Carezza | 1 → 18 | 1 → 7 | 7 access, 2 services, 5 parking, 3 dining | Campitello arrival, Frommer Alm parking |
+| Shiga Kogen Mountain Resort | 1 → 22 | 1 → 8 | 6 services, 7 dining, 1 parking, 4 access, 3 lodging | Prince Hotel parking, Ichinose lunch venues |
+| Ischgl / Samnaun | 2 → 15 | 0 → 4 | 5 dining, 4 access, 2 services, 2 parking | Ravaisch public parking, Parking Lounge |
+
+## Batch 300 · December 23, 2026 · Large ski areas, group 3 of 4
+
+This group grew from 7 to 127 destinations. The 42 new pins include 19 buildings, 13 mapped points, 9 lots and 1 approximate sites. The map now has 1,931 destinations at 1,649 pins across 412 areas. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Area | Destinations | Bases | New destinations | Next evidence |
+| --- | --- | --- | --- | --- |
+| Val di Fiemme / Obereggen | 2 → 16 | 1 → 5 | 5 access, 4 services, 3 parking, 2 dining | Pampeago parking, Obereggen services |
+| Perisher | 1 → 44 | 1 → 3 | 1 lodges, 20 dining, 15 services, 2 access, 3 parking, 2 lodging | Perisher ski patrol, Bullocks Flat |
+| Alpe Cimbra – Folgaria / Lavarone | 1 → 13 | 0 → 6 | 2 dining, 4 access, 5 services, 1 parking | Bertoldi parking, Fondo Piccolo and Serrada tickets |
+| Big Sky Resort | 3 → 54 | 3 → 4 | 3 lodges, 22 dining, 21 services, 3 lodging, 2 parking | Mountain Village free and carpool lots, Madison counters |
+
+## Batch 301 · December 23, 2026 · Large ski areas, group 4 of 4
+
+This group grew from 9 to 88 destinations. The 42 new pins include 13 buildings, 19 mapped points, 9 lots and 1 approximate sites. The map now has 2,010 destinations at 1,691 pins across 412 areas. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Area | Destinations | Bases | New destinations | Next evidence |
+| --- | --- | --- | --- | --- |
+| Deer Valley Resort | 3 → 25 | 1 → 3 | 4 dining, 12 services, 1 parking, 5 access | Patrol buildings at Sterling, Empire, Lady Morgan, Carpenter, Northside, Mountaineer, Jordanelle, Keetley, Pioche, Big Dutch Peak and Park Peak, East Village winter parking, restaurant, rentals and ski storage, Jordanelle parking and Richardson Flat shuttle |
+| Palisades Tahoe | 2 → 32 | 1 → 3 | 3 lodges, 13 services, 9 dining, 2 access, 3 parking | Alpine parking sections, Village storefronts and clinic |
+| Kronplatz / Plan de Corones | 1 → 16 | 0 → 6 | 3 services, 1 dining, 8 access, 3 parking | Ticket offices at Miara, Piculin, Perca and Olang, Piculin parking and Perca rentals |
+| Zao Onsen Ski Resort | 3 → 15 | 3 → 5 | 5 access, 2 services, 3 dining, 2 parking | Jupeer restaurants, rental shop and schools at Uwanodai, Bell Bell Chuo and Kurohime restaurants, P2, P4, P5 and P8 parking |
+
+### Visitor facilities at 16 large ski areas · December 23, 2026
+
+Batches 298–301 covered the 16 mapped areas that had at least 30 lifts and at most three searchable destinations. We used lift count to order the groups, since seven areas lack published acreage. The [16-area report](visitor-facilities/large-areas/README.md) tracks 28 → 345 destinations and 28 → 211 pins at 17 → 84 bases and 10 → 37 mountain sectors. The [full inventory](visitor-facilities/large-areas/current.csv) covers 412 of 412 areas with 2,010 entries, 1,691 pins and 223 lot outlines. The [category counts](visitor-facilities/large-areas/categories.csv) show 98 more services, 92 dining options, 72 access points, 40 parking sections, eight lodging destinations and seven day lodges. Of the additions, 134 share a pin with their host.
+
+We checked all 183 new locations against imagery. Of those, 177 matched the visible feature and six remain approximate. We measured a median separation of about 16 m for 22 published waypoints across seven areas. Those references include different parts of shared buildings. The [position table](visitor-facilities/large-areas/locations.csv) records the source and observation for each check. Revisit the [35 grouped questions](visitor-facilities/large-areas/followups.csv) when more detailed plans or seasonal imagery appear. The [32 bases with just one destination](visitor-facilities/large-areas/single-destination-bases.csv) include 24 with an access point alone. The five earlier pending position checks are unchanged.
+
+We cross-checked 32 existing approach records for 14 resorts. They reference Passo di Costalunga and Donner Summit. Grandvalira and Kronplatz lack approach records in that file. No new road routes or passes were added. All 16 existing runtime icon checksums matched. The registry stayed at 600 resort icons.
+
+Full and partial replays passed, including the evidence, crop and geometry checks. TypeScript, targeted lint, whitespace, 731 Vitest tests, 75 Python tests and 26 Chromium and WebKit tests passed. A separate local Chromium check selected all 317 new names, checked the source and aerial links, active markers and card layout, and displayed all 40 new lot outlines. The browser checks used local map fixtures.
+
+All 360 local source files matched the manifest. The archive reuses 11 trail maps and adds 11 visitor plans and directories, 114 other references, 33 geographic extracts and 191 aerial images. There are no new trail map editions, icon originals or variants. The share was unavailable. The manifest at `.cache/ski-status-nas/assets/manifests/20261223T174831Z.json` awaits copying to `N:\projects\ski-status\assets\manifests\20261223T174831Z.json`. The four checked snapshots are staged under `.cache/ski-status-nas/data-quality` for the corresponding NAS folder.
+
+## Batch 302 · 2026-12-23 · Resort cameras, North Dakota and Kentucky
+
+Ten resorts gained 56 in-app camera views, including 17 panoramas with still previews and 39 snapshot views. Nine areas gained their first in-app camera. The 1,436 listings at 307 areas include 1,336 map entries at 266 areas, 464 directions and 23 mapped links to external viewers. All 1,313 in-app views at 264 areas have pins. Of those, 458 have directions and 347 use approximate locations. The ten new bearings are estimates from mapped targets. The 20 new approximate locations use dashed pins without arrows.
+
+The local viewer supports 527 videos, 583 snapshots, 173 panoramas and 30 photo viewers. The paired stills cover 209 videos, 166 panoramas and 26 photo viewers. Counts describe listings and can include several crops from one camera. The table includes the existing Rusutsu snow stake.
+
+| Resort | Pins | In app | With direction in app | Findings | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| La Tzoumaz | 2 | 2 | 0 | Confirmed the La Tzoumaz and Savoleyres panoramas and both hover images. | Check for fixed slope cameras when the gallery changes. |
+| Thyon | 3 | 3 | 0 | Confirmed the Trabanta, Matze and Snowpark panoramas. | Revisit the other village cameras if the operator identifies slope locations. |
+| Bergbahnen Hohsaas | 2 | 2 | 0 | Confirmed two panoramas at Hohsaas and Kreuzboden. | Check for fixed lenses at either station. |
+| Zuoz–Pizzet | 1 | 1 | 0 | Confirmed the Zuoz village panorama at 1,750 m. | Look for a separate on-mountain view. |
+| Engstligenalp | 1 | 1 | 0 | Confirmed the Ebene panorama and its still after a slow initial load. | Look for another angle when the gallery changes. |
+| Pontedilegno–Tonale | 3 | 3 | 0 | Confirmed panoramas at Passo del Tonale, Ponte di Legno and Ghiacciaio Presena. | Review any future fixed cameras separately from the moving panoramas. |
+| Pejo 3000 | 11 | 11 | 4 | Confirmed three panoramas and eight fixed crops. Estimated four bearings from the cable car, valley and named peaks. | Match the other four fixed crops to mapped targets before adding arrows. |
+| Monterosa Ski · Alagna | 21 | 21 | 5 | Confirmed 21 Alagna stills and estimated five bearings from landmarks and lifts near Cimalegna and Pianalunga. Excluded the separate Alpe di Mera gallery. | Check the 12 approximate positions and 16 remaining angles against published mounts or landmarks. |
+| Alpe Cimbra | 9 | 9 | 1 | Confirmed two panoramas and seven refreshing SkylineWebcams previews. Estimated the view uphill from Fondo Grande toward Salizzona. Selecting a preview in the viewer opens the corresponding video page. | Review the five approximate positions and six remaining fixed angles. Recheck for an embeddable broadcast when the player changes. |
+| Rusutsu Resort | 4 | 4 | 0 | Confirmed three more winter images at West Mountain, East Mountain and Mt. Isola alongside the existing snow stake. The gallery supplies fresh image identifiers for local use. | Check the mountain sectors in daylight. Keep the two summer views external until the operator switches the captions. |
+
+ND Roads added 814 views at 190 sites with 589 directions and 798 previews. GoKY added 354 views at 354 sites with 213 directions and 312 previews. The remaining 58 views have agency links because the images were missing or showed maintenance cards. Eight previous previews returned across Indiana, KanDrive and Alaska. The December 23 local inventory across 42 providers had 24,795 views at 19,275 sites, 6,547 directions and 24,222 eligible previews. Those changes include other providers’ inventory updates.
+
+TypeScript, targeted lint and whitespace checks passed. The focused suite passed 1,206 tests across 62 files. The Heavenly archive test skipped because the NAS was unavailable. All 72 Chromium and WebKit checks passed with longer timeouts. WebKit opened all 56 new map previews on hover and selection. Chromium rendered all 17 panorama players. Six road checks covered both new networks and the three returning providers.
+
+The road approach catalog still covers 716 approaches at 349 ski areas and 55 named passes. The icon count remains 600. This run archived zero trail maps, original icons or icon variants and saved no camera frames to the archive. The NAS copy is pending. The local checkpoint and SHA-256 manifest are at `.cache/ski-status-nas/data-quality/batch-302-20261223T175840Z/sha256.json`.
+
+Next camera batch — check the Scottish ski areas and Traffic Scotland, then the Alpe Lusia and Val di Fiemme winter galleries. Retry withheld road previews when agency images change.
+
+## Batch 303 · 2026-12-23 · Single-destination bases, group 1 of 4
+
+Checked 9 bases. Added 18 pins and 25 shared destinations. The full catalog has 2,053 destinations at 1,709 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Portes du Soleil | 2 → 12 | Morzine · Super Morzine (5), Champéry · Village (7) | Super Morzine parking, Champéry station toilets |
+| SkiWelt | 2 → 13 | Hopfgarten (8), Itter (5) | Hopfgarten P1 Salvena, Itter west parking |
+| Grandvalira | 2 → 11 | Soldeu (5), Pas de la Casa (6) | Soldeu lockers and Avet garage, Pas de la Casa rentals and Els Pioners lockers |
+| Mayrhofen / Hippach | 1 → 5 | Hochschwendberg (5) | Möslbahn garage entrance |
+| Alta Badia | 2 → 11 | Corvara · Col Alto (6), Colfosco (5) | Col Alto ski service, Posta Zirm and L’Murin, Colfosco ski school and pass windows |
+
+## Batch 304 · 2026-12-23 · Single-destination bases, group 2 of 4
+
+Checked 9 bases. Added 16 pins and 28 shared destinations. The full catalog has 2,097 destinations at 1,725 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Val di Fassa / Carezza | 3 → 13 | Pozza di Fassa (5), Nova Levante (3), Passo Pordoi (5) | Pozza village pass office, Nova Levante public parking, Passo Pordoi cable car parking |
+| Shiga Kogen Mountain Resort | 6 → 40 | Hoppo Onsen (5), Takamagahara (7), Ichinose (11), Yakebitaiyama · South (5), Yakebitaiyama · West (5), Okushiga Kogen (7) | Hoppo Onsen parking, Takamagahara parking and patrol, Ichinose parking, patrol and clinic, No. 2 Gondola parking, West day parking and adjacent food court, Okushiga rental and ski school |
+
+## Batch 305 · 2026-12-23 · Single-destination bases, group 3 of 4
+
+Checked 9 bases. Added 15 pins and 30 shared destinations. The full catalog has 2,142 destinations at 1,740 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Ischgl / Samnaun | 2 → 11 | Ischgl · Fimba (6), Samnaun · Ravaisch (5) | Fimba toilets, Ravaisch public parking |
+| Alpe Cimbra – Folgaria / Lavarone | 4 → 26 | Fondo Piccolo (8), Serrada (6), Costa (7), Fiorentini (5) | Fondo Piccolo parking and ski rental, Serrada parking and La Pendana, Costa ski school and Dosso rental, Fiorentini parking and lift loading point |
+| Big Sky Resort | 2 → 14 | Moonlight (6), Montage (8) | Moonlight Lodge guest parking, Montage ski services and parking |
+| Deer Valley Resort | 1 → 3 | Jordanelle (3) | Jordanelle premium parking |
+
+## Batch 306 · 2026-12-23 · Single-destination bases, group 4 of 4
+
+Checked 5 bases. Added 11 pins and 20 shared destinations. The full catalog has 2,173 destinations at 1,751 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Kronplatz / Plan de Corones | 3 → 17 | Perca (6), Piculin (6), Passo Furcia (5) | Perca platform and shop entrances, Piculin skier parking and shop doors, Passo Furcia dining and winter arrivals |
+| Zao Onsen Ski Resort | 2 → 19 | Zao Onsen (6), Uwanodai (13) | Zao Onsen taxi and parking access, Uwanodai ski schools and food outlets |
+
+### Visitor facilities at 32 bases · December 23, 2026
+
+Batches 303–306 reviewed all 32 bases that had one destination in the 16-resort review. The [32-base report](visitor-facilities/single-bases/README.md) tracks 13 ski areas in descending lift count. Six lack published acreage. The bases grew from 32 to 195 destinations on 32 → 92 pins. Each now has at least three destinations and two categories. Of the 163 additions, 103 share a pin with their host. The [category counts](visitor-facilities/single-bases/categories.csv) show 77 more services, 41 dining options, 23 lodging destinations, 15 access points, six parking outlines and one day lodge. The [412-area inventory](visitor-facilities/single-bases/current.csv) now totals 2,173 destinations, 1,751 pins and 229 parking outlines.
+
+All 60 new positions have [imagery checks](visitor-facilities/single-bases/locations.csv). Of these, 55 align with visible features and five remain approximate. The [28 waypoint comparisons](visitor-facilities/single-bases/comparisons.csv) covered 16 bases at eight resorts. The 8.6 m median measures agreement with published coordinates. Individual doors remain uncertain, especially at Möslbahn. No previous pins moved. The [32 grouped follow-ups](visitor-facilities/single-bases/followups.csv) include 20 for parking or garages. The five earlier pending position checks remain open.
+
+We checked 21 existing road approaches across 11 resorts, with one recorded mountain pass, Passo di Costalunga. Grandvalira and Kronplatz have no approach records in this file. The review added no roads or passes. All 13 existing runtime icon hashes matched.
+
+Full replay and all nine affected partial replays passed. TypeScript, targeted lint, whitespace checks, 736 Vitest tests, 78 Python tests and 28 Chromium and WebKit tests passed. A local Chromium run selected all 163 additions in 2D or 3D with local map fixtures. It checked the active pins, card layout, source and aerial links and all six new lot outlines.
+
+We verified all 208 files in the combined manifest at `.cache/ski-status-nas/assets/manifests/20261223T183918Z.json`. It lists 133 visitor references, three visitor plans or directories, 14 geographic extracts, 57 aerial views and one existing trail map. There were no new trail map editions, original icons or icon variants. The NAS was unavailable. The combined manifest awaits copying to `N:\projects\ski-status\assets\manifests\20261223T183918Z.json`, along with the four batch manifests and source files under the corresponding assets folder. Four checked snapshots remain staged under `.cache/ski-status-nas/data-quality`.
+
+## Batch 307 · 2026-12-23 · Resort cameras and Scottish road approaches
+
+Confirmed 112 new in-app views at ten ski areas. Eight areas previously offered a total of 17 external listings. Glencoe and Glenshee are new to the camera inventory. Counts refer to selectable views. Several close-ups share a physical camera.
+
+| Resort | Pins | In app | With direction in app | Confirmed | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Glenshee Ski Centre | 1 | 1 | 0 | Confirmed the interactive Webcam HD panorama and its current image. The viewer includes the slope close-ups. The ticket office marks the approximate area. | Look for a published mount. Revisit the council camera when its image endpoint responds. |
+| Glencoe Mountain Resort | 12 | 12 | 8 | Confirmed 12 daylight images and eight estimated directions. Matched the Access Chair crops to the mapped runs and the Rannoch view to the Coire Pollach tow. | Retry Coire Pollach after maintenance and the summit after the December 20 frame changes. Check the three approximate positions. |
+| Alpe Lusia / San Pellegrino | 29 | 29 | 21 | Confirmed 29 views including three Feratel players and 21 directed close-ups. The 18 VRealCam crops and three Bellamonte presets open on their matching scenes. | Recheck the crop angles if the operator changes a preset or recalibrates a station. |
+| Val di Fiemme / Obereggen | 10 | 10 | 0 | Confirmed eight Feratel players, the Pampeago panorama and a Gardonè still. The Gardonè pin marks the sector. | Recheck Pampeago detail images dated November 21 or December 16 when new frames appear. Confirm the Gardonè mount. |
+| San Martino di Castrozza / Rolle Pass | 32 | 32 | 28 | Confirmed four full panoramas and 28 directed close-ups. The Tognola map check covered all 19 views at two nearby stations. | Review new close-ups or changes in the stations’ compass calibration. |
+| Steinplatte | 5 | 5 | 0 | Confirmed Kammerkör, Schwarzlofer, the snowpark, Plattenkogel and the recorded FlyingCam tour. The moving tour has an approximate pin. | Check whether the operator publishes a new tour or a fixed view with a bearing. |
+| Rio Pusteria / Bressanone | 4 | 4 | 0 | Confirmed three Plose panoramas and the Kreuztal player. Excluded the separate cathedral square camera. | Look for separate Gitschberg and Jochtal slope views. |
+| Galtür | 5 | 5 | 0 | Confirmed four fixed station players and the recorded FlyingCam tour. The moving tour has an approximate pin. | Review the outer Jamtal and Silvretta sites if the operator identifies on-mountain viewpoints. |
+| Spieljoch | 1 | 1 | 0 | Confirmed the Onkeljoch player with a paired still. | Check the separate Spieljoch viewer for a distinct mount or published sightline. |
+| Les Menuires | 13 | 13 | 0 | Confirmed 11 Skaping views including the Bruyères video and two Roundshot panoramas. Matched each preview to the same gallery and image folder. | Check sightlines on the fixed shots when the operator publishes compass labels or identifiable daytime targets. |
+
+### Coverage and checks
+
+- The inventory grew from 1,436 listings at 307 areas to 1,533 at 309. Mapped views rose from 1,336 to 1,448 at 276 areas. Of those, 521 have directions and 23 open operator pages.
+- The local viewer grew from 1,313 views at 264 areas to 1,425 at 274. All are mapped. Of those, 515 have directions and 354 use approximate areas. The 57 new directions include 46 calculated from calibrated VRealCam views, three estimated from Bellamonte presets and eight estimated at Glencoe.
+- Added 71 panorama views, 23 videos, five photo viewers and 13 snapshots. The two FlyingCam tours are recordings. Hover and selection worked for all 112 new entries. Sampled 51 players in Chromium and retested the slower panoramas. At busy stations the map gives more adjacent markers room to open.
+- Confirmed 500 Traffic Scotland views at 415 sites. Matched 166 directions by lens ID. Of those 500 views, 458 returned camera images and 42 returned identical outage graphics. The latter keep their agency links. Confirmed three additional snow gate images and sightlines on the A93 and A939. An empty snow gate image gets one retry while the preview is open. Braemar and Cock Bridge occasionally returned empty images twice. In that case the app retains the link to the camera operator. The B974 gate needs a location. Rechecked 16 North Dakota and 42 Kentucky images. All still returned errors or placeholders.
+- The two new providers account for 503 views, 418 locations, 169 directions and 461 local preview candidates. Existing feeds also changed. At 18:30 UTC all 44 inventories were available. Road totals went from 24,795 to 25,297 views, 19,275 to 19,694 sites, 6,547 to 6,719 directions and 24,222 to 24,665 eligible previews. The 716 checked approaches at 349 areas and 55 named passes are unchanged.
+- The ski suite passed 1,214 tests in 62 files. One optional Heavenly terrain archive check skipped. All 74 targeted Chromium and WebKit tests passed. TypeScript, targeted ESLint and git diff --check passed.
+
+### Run summary
+
+One batch covered ten ski areas and two new road sources. All 600 resort icons remain recorded. No new trail maps, original icons or icon variants required archiving. The NAS was unavailable. Verified the local checkpoint against `.cache/ski-status-nas/data-quality/batch-307-20261223T184427Z/sha256.json`. The NAS copy is pending. No transient camera images were saved in the checkpoint.
+
+Next camera batch — Saint-Martin-de-Belleville, Portes du Soleil, Mayrhofen and Innsbruck. Retry Bridge of Dye on location evidence and the withheld road images when the sources change.
+
+## Batch 308 · 2026-12-23 · Bases with two destinations, group 1 of 4
+
+Checked 7 bases. Added 19 pins and 16 shared destinations, including 5 parking outlines and 4 garage entrances. The full catalog has 2,208 destinations at 1,770 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Portes du Soleil | 8 → 25 | Morzine · Pléney (9), Morzine · Nyon (5), Les Gets · Chavannes (6), Morgins (5) | Pléney garage circulation, Nyon parking shuttle, Chavannes pedestrian exits, Morgins P3 |
+| SkiWelt | 6 → 24 | Ellmau (8), Westendorf (7), Scheffau (9) | Hartkaiserbahn garage, Westendorf multi-day parking, Scheffau overflow and new rental signage |
+
+## Batch 309 · 2026-12-23 · Bases with two destinations, group 2 of 4
+
+Checked 6 bases. Added 13 pins and 18 shared destinations, including 1 parking outlines and 1 garage entrances. The full catalog has 2,239 destinations at 1,783 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Grandvalira | 6 → 24 | Encamp (9), Canillo (9), Grau Roig (6) | Feixes del Funicamp and garage ramp, Canillo garage and upper lockers, Grau Roig medical centre and Antenes parking |
+| Mayrhofen / Hippach | 6 → 19 | Schwendau · Horbergbahn (6), Mayrhofen · Penkenbahn (6), Mayrhofen · Ahornbahn (7) | Horbergbahn north parking, Penkenbahn garage walking route, Ahornstraße storefront and parking |
+
+## Batch 310 · 2026-12-23 · Bases with two destinations, group 3 of 4
+
+Checked 6 bases. Added 15 pins and 19 shared destinations, including 6 parking outlines and 1 garage entrances. The full catalog has 2,273 destinations at 1,798 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Alta Badia | 4 → 13 | La Villa (7), San Cassiano (6) | La Villa closer parking and ski school entrance, La Sieia and ski school |
+| Val di Fassa / Carezza | 2 → 6 | Campitello (6) | Campitello ticket office and permit area |
+| Shiga Kogen Mountain Resort | 2 → 8 | Yakebitaiyama · East (8) | Prince East parking |
+| Ischgl / Samnaun | 2 → 10 | Ischgl · Pardatschgrat (10) | Parking Lounge entry |
+| Val di Fiemme / Obereggen | 2 → 9 | Pampeago (9) | Pampeago Parking 3 and 4 and rental shops |
+
+## Batch 311 · 2026-12-23 · Bases with two destinations, group 4 of 4
+
+Checked 5 bases. Added 15 pins and 16 shared destinations, including 4 parking outlines and 0 garage entrances. The full catalog has 2,304 destinations at 1,813 pins. Source, geometry and whitespace checks and 19 focused tests passed.
+
+| Ski area | Target destinations | Bases (destinations) | Next evidence |
+| --- | --- | --- | --- |
+| Alpe Cimbra – Folgaria / Lavarone | 2 → 8 | Lavarone · Bertoldi (8) | Bertoldi winter parking details |
+| Deer Valley Resort | 2 → 6 | East Village (6) | East Village day parking, shuttle, restaurant, rental and ski storage |
+| Palisades Tahoe | 2 → 12 | Everline (12) | Everline parking and ski bar |
+| Kronplatz / Plan de Corones | 2 → 5 | Olang (5) | Gassl restaurant and southern lot |
+| Zao Onsen Ski Resort | 2 → 10 | Nakamori (10) | Nakamori winter parking |
+
+## Batch 312 · 2026-12-23 · Resort cameras and Tirol roads
+
+Replaced 25 external listings at ten ski areas with 97 mapped in-app views. These include 28 videos, 49 panoramas, four photo viewers and 16 snapshot-only views. Four videos are recorded Feratel tours. Six Saint-Martin listings share feeds with Les Menuires. The update adds 91 distinct feed URLs and 85 new map positions. Of 11 new directions, six come from Foto-Webcam metadata and five are estimates from a named destination or visible lift line. Touring and panoramic viewers have no single fixed heading.
+
+| Resort | Pins | In app | With direction in app | Confirmed | Follow-up |
+| --- | ---: | ---: | ---: | --- | --- |
+| Innsbruck region | 18 | 18 | 1 | Confirmed 18 views across six sectors, including the Seegrube bearing and three recorded tours. | Recheck the Panoramasee feed when Feratel replaces its outage image. |
+| Stranda | 5 | 5 | 3 | Confirmed three Motion JPEG views and two CamStreamer players. Three bearings are estimated from the named town and the Fursetheisa lift line. | Verify the pavilion sightline and recheck paired preview IDs after stream restarts. |
+| Portes du Soleil | 38 | 38 | 0 | Confirmed 15 Skaping, 18 Webcam HD and five Roundshot panoramas. Fourteen locations are approximate. | Check for mount coordinates at Lac de la Mouille and the other approximate pins. |
+| Mayrhofen | 6 | 6 | 1 | Confirmed six views including Neuhaus at 220° and the Mayrhofen FlyingCam recording. | Check for fixed presets when the aerial tour changes. |
+| Paganella | 5 | 5 | 0 | Confirmed the Andalo, Teresat, Meriz, Cima Paganella and Life Park panoramas. | Check future presets for fixed headings. |
+| Saint-Martin-de-Belleville | 6 | 6 | 0 | Confirmed six gallery views shared with Les Menuires, including the village and La Masse. | Watch for a separate Saint-Martin camera site. |
+| Zürs am Arlberg | 2 | 2 | 0 | Confirmed the two Feratel stations at Seekopf and Trittkopf. Both cycle through scenes. | Check for fixed views if the players change. |
+| Les Contamines | 8 | 8 | 1 | Confirmed eight images and the estimated direction up Bûche Croisée. | Verify the village and six other approximate mounts. |
+| Rauris | 2 | 2 | 1 | Confirmed Hochalm and the 10° Gamskopf view. Excluded distant sites outside the ski area. | Check for a fixed Hochalm preset. |
+| St. Johann in Tirol | 7 | 7 | 4 | Confirmed seven views, three published bearings and an estimated Eichenhof direction. | Verify the village camera mount. |
+
+### Coverage and checks
+
+- The local catalog has 1,605 listings across 309 ski areas. Map coverage rose from 1,448 to 1,544 listings at 285 areas. The map shows directions for 532. Local in-app coverage rose from 1,425 to 1,522 at 284 ski areas. Every in-app view has a pin, 526 have bearings and 380 have approximate locations.
+- The [Tirol directory](https://verkehrsinformation.tirol.gv.at/web/html/wc.html) added 299 road views at 203 sites on 62 roads. There are 293 local previews. Six unavailable images retain agency links. The app uses 276 named destinations and 17 other captions and leaves six views without direction labels. Nearby cameras appear within 35 km of 29 Austrian ski areas. The Québec 511 directory responded but the camera viewers still returned HTTP 403.
+- At 19:11 UTC, 45 agencies supplied 25,596 road views at 19,897 sites, up from 25,297 views at 19,694 sites. Of these, 24,970 qualified for local previews and 6,718 had compass bearings. Eligibility varies with the refresh. The road catalog still contains 716 checked approaches for 349 areas and 55 mountain passes.
+- Checked live hover images and selection for all 97 views in WebKit, including both Zürs previews on retry. Sampled 21 real provider embeds in Chromium. Checked both lenses at four Tirol stations. All 74 camera and driving browser tests passed in an isolated run with hot reload off after three failures during visitor data edits. The focused suite passed 1,219 tests. One optional Heavenly archive check skipped. TypeScript, targeted ESLint and git diff --check passed.
+
+### Run summary
+
+One batch covered ten areas and one new road network. All 600 resort icon records remain. No new trail maps, original icons or icon variants required archiving. The NAS was unavailable. Verified the local checkpoint against `.cache/ski-status-nas/data-quality/batch-312-20261223T192411Z/sha256.json`. The NAS copy is pending. Camera images were excluded from this checkpoint.
+
+### Next camera batch
+
+The 83 remaining external listings span 25 external-only and 32 mixed resorts. Of these listings, 58 have no individual camera URL. Of the 289 areas without camera records, 237 offer downhill skiing. Start with the public galleries at [Kronplatz](https://www.kronplatz.com/en/the-kronplatz/webcams), [Sölden](https://www.soelden.com/en/live-information/livecams/region-soelden/gaislachkogl.lc-134983), [Courchevel](https://booking.courchevel.com/courchevel-webcams.html) and [Val Thorens](https://www.valthorens.com/en/webcams/). Check overlap with neighboring areas and confirm individual sources and camera positions. Retry the six unavailable Tirol lenses when the providers update their images.
+
+### Visitor facilities at 24 bases and resort-wide feature search · December 23, 2026
+
+Batches 308–311 reviewed all 24 bases with two destinations at 14 ski areas. Resorts were ranked by lift count, with acreage and ID as tie-breakers. The [24-base report](visitor-facilities/two-destinations/README.md) records 48 → 179 destinations and 39 → 101 pins. Every reviewed base now has at least five destinations in three or more categories. The [category changes](visitor-facilities/two-destinations/categories.csv) include 65 services, 24 dining options, 23 parking entries, 12 lodging destinations, six access points and a day lodge. Of 131 additions, 69 share a host position. The [412-area map inventory](visitor-facilities/two-destinations/current.csv) now has 2,304 destinations, 1,813 pins and 245 parking outlines. The [84 bases](visitor-facilities/two-destinations/sectors.csv) all have three or more destinations.
+
+[Parking](visitor-facilities/two-destinations/parking.csv) increased from nine to 19 covered bases with 16 new outlined sections, six garage entrances and an underground garage point. Canillo, Shiga Kogen Prince East, East Village, Everline and Nakamori still lack mapped visitor parking. The [24 follow-ups](visitor-facilities/two-destinations/followups.csv) also cover winter restrictions and entrances. Five earlier position checks remain deferred.
+
+The [imagery review](visitor-facilities/two-destinations/locations.csv) found 60 aligned pins and two approximate sites out of 62 new locations. Bründl Sports at Ahornbahn and Park Hotel Fedora account for five approximate additions including shared facilities. The [29 comparisons](visitor-facilities/two-destinations/comparisons.csv) cover 16 bases at eight resorts. The median separation was 11.1 m overall and 8.9 m for 23 comparisons of new positions. The sample measures agreement with published waypoints. No earlier pins moved.
+
+The header searches all 598 resorts and [46,103 feature records](visitor-facilities/two-destinations/README.md#search-coverage). Of those, 40,591 have a position or line and 5,512 open the resort as listings. Named sections are grouped within a resort. Unnamed paths have descriptive numbers. All 2,304 visitor entries are included. The index loads separately from resort geometry.
+
+We checked 25 existing road approaches at 12 resorts and two mountain passes, Donner Summit and Passo di Costalunga. Grandvalira and Kronplatz have no approach records. No roads or passes changed. All 14 existing runtime icon hashes matched.
+
+Full generation and replay, all nine affected partial replays, TypeScript, targeted lint, whitespace, the production fixture build, 745 ski tests, 80 Python tests and 58 Chromium and WebKit checks passed. A separate site-wide build test expected rsmb.tv while current site metadata generated www.rsmb.tv. With local map fixtures, Chromium selected every new destination through both the header and Go to, checked the active markers, cards, source and imagery links, and verified all 16 outlined parking sections.
+
+All 191 files in `.cache/ski-status-nas/assets/manifests/20261223T192623Z.json` passed size and checksum checks. The manifest covers 112 visitor references, three plans, 14 geography extracts, 60 images and two previously archived trail maps. No new trail map editions, icon originals or variants were added. The NAS was unavailable. The combined manifest is pending at `N:\projects\ski-status\assets\manifests\20261223T192623Z.json` with the four batch manifests and assets. Four verified snapshots await copying from `.cache/ski-status-nas/data-quality` to `N:\projects\ski-status\data-quality`.
+
+## Batch 313 · 2026-12-23 · Mammoth camera popups
+
+**Mammoth Mountain** — Confirmed the status of all 11 mapped cameras against the [resort gallery](https://www.mammothmountain.com/on-the-mountain/mammoth-webcam). Ten pins now show hover images, up from zero. The nine matching YouTube thumbnails include [Unbound Main Park](https://www.mammothmountain.com/on-the-mountain/mammoth-webcam/unbound-main-park). For The Village, the [resort gallery](https://media.mammothresorts.com/mmsa/mammoth/cams/Default.html) supplies the current plaza image in place of an undated summer poster. [Main Lodge](https://www.mammothmountain.com/on-the-mountain/mammoth-webcam/main-lodge) is under maintenance. Recheck its player and preview after service resumes.
+
+Moving directly from Unbound to the Main Lodge pin used to leave Unbound’s popup open. A different camera in the path to the popup now starts its own hover delay. The popup can also show a dated availability note for a camera with no preview.
+
+Of 1,544 mapped listings, 1,521 open in the local app, down one after removing the offline player. Of those 1,521, 1,200 support still previews, up from 1,190. Another 11 preview a stream. The remaining 310 open a viewer on selection. There are still 532 mapped directions, including 525 on in-app views.
+
+Checked all 11 popups in Chromium and WebKit on the rotated 3D map with the site’s image and frame rules. Each browser decoded ten separate images before any video frame loaded. Confirmed the Unbound player URL on selection, the snapshot switch and the Main Lodge link. All three direct transitions to the neighboring camera passed. The ski suite passed 1,225 tests with one optional NAS archive check skipped. All 18 selected browser tests, TypeScript, targeted ESLint and whitespace checks passed.
+
+This one-resort correction leaves the 716 checked road approaches across 349 ski areas, 55 passes and 600 icons unchanged. No new trail maps, original icons or variants were archived. The NAS was unavailable. Verified local files against `.cache/ski-status-nas/data-quality/batch-313-20261224T053046Z/sha256.json`. Copy to the NAS is pending. The next camera search still starts with Kronplatz, Sölden, Courchevel and Val Thorens.

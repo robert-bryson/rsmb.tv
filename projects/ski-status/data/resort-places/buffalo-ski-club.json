@@ -20,7 +20,13 @@
         -78.6993908,
         42.6729603
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021399,42.6709391,-78.6966417,42.6749815/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
     },
     {
       "name": "Sitzmarker Lodge",
@@ -31,7 +37,13 @@
         -78.6993925,
         42.6771348
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.7021418,42.6751136,-78.6966432,42.679156/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
     },
     {
       "name": "Tamarack Lodge",
@@ -42,7 +54,13 @@
         -78.6906881,
         42.6820582
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.6934376,42.680037,-78.6879386,42.6840794/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-05-31"
+      }
     }
   ]
 }

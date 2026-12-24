@@ -20,7 +20,12 @@
         10.2497778,
         47.14803
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46022/69267.jpeg"
+      }
     },
     {
       "name": "Rendl Restaurant",
@@ -31,7 +36,12 @@
         10.2682213,
         47.10481
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46045/69274.jpeg"
+      }
     },
     {
       "name": "Rendlbeach",
@@ -42,7 +52,17 @@
         10.2676925,
         47.1045812
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46045/69274.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant pin sits on the separate terrace building by the station."
+      }
     },
     {
       "name": "Valluga View",
@@ -53,7 +73,12 @@
         10.2132933,
         47.1546631
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46018/69254.jpeg"
+      }
     },
     {
       "name": "Verwallstube",
@@ -64,7 +89,12 @@
         10.2306932,
         47.1302927
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46031/69260.jpeg"
+      }
     },
     {
       "name": "Ulmer Hütte",
@@ -75,7 +105,12 @@
         10.209212,
         47.1470622
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46022/69253.jpeg"
+      }
     }
   ]
 }

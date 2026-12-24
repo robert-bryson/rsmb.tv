@@ -20,7 +20,13 @@
         -74.667763,
         41.320124
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6704542,41.3181028,-74.6650718,41.3221452/900x900.jpg?collection=naip&item=nj_m_4107443_ne_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-09"
+      }
     },
     {
       "name": "Park Office",
@@ -31,7 +37,13 @@
         -74.6714732,
         41.305608
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6741638,41.3035868,-74.6687826,41.3076292/900x900.jpg?collection=naip&item=nj_m_4107443_se_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-09"
+      }
     }
   ]
 }

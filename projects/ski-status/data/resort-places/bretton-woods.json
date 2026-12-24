@@ -24,7 +24,13 @@
         -71.4679421,
         44.2470216
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4720675,44.2439884,-71.4664244,44.2480308/900x900.jpg?collection=naip&item=nh_m_4407153_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Bretton Woods Base Lodge",
@@ -35,7 +41,13 @@
         -71.46011,
         44.259787
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4629322,44.2577658,-71.4572878,44.2618082/900x900.jpg?collection=naip&item=nh_m_4407145_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Rosebrook Lodge",
@@ -46,7 +58,13 @@
         -71.4705498,
         44.2449976
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4720675,44.2439884,-71.4664244,44.2480308/900x900.jpg?collection=naip&item=nh_m_4407153_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     }
   ]
 }

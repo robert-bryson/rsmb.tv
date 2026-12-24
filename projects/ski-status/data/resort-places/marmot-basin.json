@@ -20,7 +20,18 @@
         -118.082849,
         52.80099
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.082849,52.80099&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The base chalet roof spans both wings. The resort lists Eagle at mid-mountain, so its nearby directory point was excluded.",
+        "source": "https://www.skimarmot.com/mountain/facilities-amenities/"
+      }
     }
   ]
 }

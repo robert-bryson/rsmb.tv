@@ -30,6 +30,12 @@
       "tenantSheets": {
         "Bull’s Tooth Pub & Eatery": "stevens-pass-0s0-p2",
         "Cascadian Kitchen": "stevens-pass-0s0-p2"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
       }
     },
     {
@@ -57,7 +63,13 @@
       },
       "services": [
         "Fall Line Sports"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Tye Creek Lodge",
@@ -68,7 +80,13 @@
         -121.0908341,
         47.7446473
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot 1",
@@ -125,7 +143,13 @@
         -121.0937227,
         47.745148
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0980426,47.7429359,-121.092031,47.7469783/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot 2",
@@ -234,7 +258,15 @@
         -121.0950334,
         47.7452782
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0980392,47.743257,-121.0920276,47.7472994/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-23",
+        "observation": "The snow-free survey shows the full narrow upper parking strip beside the highway.",
+        "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+      }
     },
     {
       "name": "Lot 3",
@@ -303,7 +335,15 @@
         -121.0952562,
         47.7448331
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.098262,47.7428119,-121.0922504,47.7468543/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-23",
+        "observation": "The summer survey shows the lower strip separated from Lot 2 by trees.",
+        "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+      }
     },
     {
       "name": "Lot 4",
@@ -352,7 +392,13 @@
         -121.0963509,
         47.744636
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0980426,47.7429359,-121.092031,47.7469783/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot A",
@@ -445,7 +491,13 @@
         -121.0888425,
         47.7455018
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot B",
@@ -522,7 +574,18 @@
         -121.0875721,
         47.746657
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cleared strip follows the lot outline parallel to the highway."
+      }
     },
     {
       "name": "Lot C",
@@ -615,7 +678,13 @@
         -121.0889729,
         47.7463436
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot D",
@@ -724,7 +793,13 @@
         -121.0879884,
         47.747174
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Lot E",
@@ -785,7 +860,15 @@
         -121.0862217,
         47.746722
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0892276,47.7447008,-121.0832158,47.7487432/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-23",
+        "observation": "The snow-free view shows the angled lot and its bend alongside the road.",
+        "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+      }
     },
     {
       "name": "Lot F",
@@ -834,7 +917,15 @@
         -121.0871755,
         47.74559
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0901814,47.7435688,-121.0841696,47.7476112/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20210723&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-23",
+        "observation": "The summer image shows the long, separate gravel strip used for RV parking.",
+        "support": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+      }
     },
     {
       "name": "Lot G",
@@ -907,7 +998,13 @@
         -121.0904264,
         47.7461173
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.092209,47.7438331,-121.0861972,47.7478755/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     },
     {
       "name": "Ski & Snowboard School",
@@ -918,7 +1015,13 @@
         -121.0904947,
         47.7437741
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.0935005,47.7417529,-121.0874889,47.7457953/900x900.jpg?collection=naip&item=wa_m_4712124_nw_10_060_20231029_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-10-29"
+      }
     }
   ]
 }

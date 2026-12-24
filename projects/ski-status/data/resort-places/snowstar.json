@@ -36,7 +36,13 @@
         -90.7454936,
         41.4246417
       ],
-      "sheet": "snowstar-0-p1"
+      "sheet": "snowstar-0-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The resort directs drivers to one main lot before opening overflow areas. Winter imagery shows cleared rows at this pin southeast of the lodge. Follow staff signs for parking.",
+        "source": "https://skisnowstar.com/getting-here-and-parking.html"
+      }
     }
   ],
   "imagery": {

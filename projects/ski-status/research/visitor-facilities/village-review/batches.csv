@@ -1,7 +1,7 @@
 group,first,last,areas,withNewSheets,withNewPins,existingOnly,held,mapAreas,directoryOnly,addedSheets,mapLabels,currentLabels,otherDatedLabels,undatedLabels,directoryLabels,pins,newPins,newMapPins,newDirectoryPins,linkedToExisting,approximateReuses,lots,tenants,compared,medianOffsetM
 1,la-thuile-espace-san-bernardo,soldier-mountain-ski-area,10,6,9,1,0,7,3,7,41,0,32,9,6,47,40,37,3,7,4,10,0,3,0.0
 2,monarch-mountain,sunlight-mountain-resort,10,3,5,3,2,3,5,6,9,4,5,0,10,16,8,6,2,8,2,2,3,5,2.1
-3,coronet-peak,arctic-valley,10,1,4,4,2,3,5,1,6,0,1,5,14,20,13,4,9,7,4,10,0,3,0.0
+3,coronet-peak,arctic-valley,10,1,4,4,2,3,5,1,6,0,1,5,14,19,12,3,9,7,4,10,1,3,0.0
 4,donner-ski-ranch,afton-alps,10,3,3,7,0,4,6,3,30,1,28,1,12,40,31,24,7,9,4,12,2,5,2.8
 5,devil-s-head-resort,mount-cain,10,3,7,3,0,5,5,3,8,2,2,4,9,16,9,5,4,7,5,3,1,2,15.6
 6,wildcat-mountain,destination-owls-head,10,6,6,2,2,5,3,11,9,3,1,5,6,15,8,5,3,7,4,5,0,3,2.0

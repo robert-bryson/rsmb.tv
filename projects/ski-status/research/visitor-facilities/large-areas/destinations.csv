@@ -1,0 +1,346 @@
+batch,area,sector,level,kind,name,added,host,precision,osm,source
+1,portes-du-soleil,Morzine · Pléney,base,Access,Morzine Pléney gondola,0,,building,way/736720053,https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/
+1,portes-du-soleil,Morzine · Pléney,base,Dining,Le Tremplin,1,,point,node/9942134308,https://www.morzine-avoriaz.com/restaurant/restaurant-le-tremplin/
+1,portes-du-soleil,Morzine · Super Morzine,base,Access,Super Morzine gondola,1,,building,way/225313589,https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/
+1,portes-du-soleil,Morzine · Nyon,base,Access,Nyon cable car,1,,point,node/364631146,https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/
+1,portes-du-soleil,Morzine · Nyon,base,Parking,Nyon parking by the cable car,1,,lot,way/1319352356,https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/
+1,portes-du-soleil,Les Prodains,base,Access,Prodains Express,1,,point,node/2340863508,https://www.avoriaz.com/sejourner/acces-et-transport/telepherique-des-prodains/
+1,portes-du-soleil,Les Prodains,base,Parking,Prodains P0,1,,lot,way/100977577,https://www.avoriaz.com/sejourner/acces-et-transport/telepherique-des-prodains/
+1,portes-du-soleil,Les Prodains,base,Parking,Prodains P1,1,,lot,way/100977584,https://www.avoriaz.com/sejourner/acces-et-transport/telepherique-des-prodains/
+1,portes-du-soleil,Les Gets · Chavannes,base,Access,Chavannes gondola,1,,point,node/629062139,https://pass.lesgets.com/retrait-forfait/
+1,portes-du-soleil,Les Gets · Chavannes,base,Services,Chavannes central ticket office,1,Chavannes gondola,point,node/629062139,https://pass.lesgets.com/retrait-forfait/
+1,portes-du-soleil,Champéry · Village,base,Access,Champéry–Croix de Culet cable car,1,,building,way/256405742,https://www.regiondentsdumidi.ch/files/PDS_PLAN-HIVER-2026-27_RDDM.pdf
+1,portes-du-soleil,Champéry · Grand Paradis,base,Access,Grand Paradis chairlift,1,,point,node/1627739351,https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/
+1,portes-du-soleil,Champéry · Grand Paradis,base,Services,Grand Paradis ticket office,1,Grand Paradis chairlift,point,node/1627739351,https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/
+1,portes-du-soleil,Champéry · Grand Paradis,base,Parking,Grand Paradis parking,1,,lot,way/39460184,https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/
+1,portes-du-soleil,Morgins,base,Access,Morgins gondola,1,,site,node/617262,https://www.regiondentsdumidi.ch/fr/590620-telecabine-de-morgins-7063/
+1,portes-du-soleil,Morgins,base,Services,Morgins ticket office,1,Morgins gondola,site,node/617262,https://www.regiondentsdumidi.ch/fr/589604-caisses-de-la-telecabine-de-morgins-24925/
+1,skiwelt,Hopfgarten,base,Access,Salvenbahn I valley station,0,,building,way/221480890,https://www.skiwelt.at/en/contact-hopfgarten-mountain-railways.html
+1,skiwelt,Ellmau,base,Access,Hartkaiserbahn valley station,1,,building,way/361330920,https://www.skiwelt.at/en/ellmau/info/car-park-ellmau-hartkaiserbahn.html
+1,skiwelt,Ellmau,base,Parking,Hartkaiserbahn P3,1,,lot,way/147390604,https://www.skiwelt.at/en/ellmau/info/car-park-ellmau-hartkaiserbahn.html
+1,skiwelt,Söll,base,Access,Hexenwasser gondola,1,,point,node/9937613388,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Söll,base,Parking,Hexenwasser P1,1,,lot,way/26221469,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Söll,base,Services,Sporthaus Edinger ski rental,1,,point,node/3658217871,https://www.skiwelt.at/en/sporthaus-edinger.html
+1,skiwelt,Westendorf,base,Access,Alpenrosenbahn valley station,1,,point,node/27117555,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Westendorf,base,Parking,Alpenrosenbahn day parking,1,,lot,way/68926348,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Scheffau,base,Access,Brandstadlbahn valley station,1,,point,node/1585509153,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Scheffau,base,Parking,Brandstadlbahn P1,1,,lot,way/395178788,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Brixen im Thale,base,Access,Hochbrixen gondola,1,,building,way/148676838,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Brixen im Thale,base,Services,Sport Fuchs ski rental,1,Hochbrixen gondola,building,way/148676838,https://www.skiwelt.at/de/sport-fuchs.html
+1,skiwelt,Brixen im Thale,base,Access,SkiWeltbahn valley station,1,,point,node/329576914,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Itter,base,Access,Salvistabahn valley station,1,,point,node/3946944930,https://www.skiwelt.at/en/arrival-by-car.html
+1,skiwelt,Hohe Salve,mountain,Dining,Gipfelalm Hohe Salve,1,,building,way/138647958,https://www.skiwelt.at/de/info/gipfelalm-Hohe-Salve.html
+1,skiwelt,Hochsöll,mountain,Dining,Gründlalm,1,,building,way/139599324,https://www.skiwelt.at/de/soell/info/gruendlalm.html
+1,grandvalira,Encamp,base,Access,Funicamp,0,,building,way/183033048,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,grandvalira,Encamp,base,Services,Viladomat Funicamp,1,Funicamp,building,way/183033048,https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard
+1,grandvalira,El Tarter,base,Dining,l'Abarset,0,,point,node/1568150111,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,grandvalira,Canillo,base,Access,Canillo gondola,1,,building,way/542627594,https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf
+1,grandvalira,Canillo,base,Services,Pic Negre 9 ski rental,1,Canillo gondola,building,way/542627594,https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard
+1,grandvalira,El Tarter,base,Access,El Tarter gondola,1,,point,node/664061747,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,grandvalira,El Tarter,base,Parking,El Tarter gondola parking,1,,lot,way/143299087,https://www.grandvalira.com/en/resort/how-to-arrive-park
+1,grandvalira,Soldeu,base,Access,Soldeu gondola,1,,point,node/53278175,https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf
+1,grandvalira,Pas de la Casa,base,Access,Pas de la Casa chairlift,1,,point,node/664651846,https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf
+1,grandvalira,Grau Roig,base,Parking,Cubil parking,1,,lot,way/174888991,https://www.grandvalira.com/en/resort/how-to-arrive-park
+1,grandvalira,Grau Roig,base,Services,Viladomat Ríbuls ski rental,1,,point,node/12033527427,https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard
+1,grandvalira,El Tarter · Riba Escorxada,mountain,Dining,L’Arrosseria Pi de Migdia,1,,building,way/385225376,https://www.grandvalira.com/en/leisure-dining/restaurants/arrosseria-pi-de-migdia
+1,grandvalira,Grau Roig · Pessons,mountain,Dining,Refugi del Llac de Pessons,1,,point,node/1894423912,https://www.grandvalira.com/en/leisure-dining/restaurants/llac-de-pessons
+1,grandvalira,Encamp · Solanelles,mountain,Dining,Racó de Solanelles,1,,building,way/330829054,https://www.grandvalira.com/en/leisure-dining/restaurants/solanelles
+1,grandvalira,Encamp · Solanelles,mountain,Services,Viladomat Solanelles,1,,point,node/12033533209,https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard
+1,mayrhofen,Schwendau · Horbergbahn,base,Access,Horbergbahn public valley entrance,0,,building,way/96638794,https://images.contenthub.dev/390osprlshgj/7f0af684ee3810d89b24ccda517e7da0/2026-27_MBB_Pano_MBB_LEGENDE_DE_NEU_kleiner.jpg
+1,mayrhofen,Schwendau · Horbergbahn,base,Parking,Horbergbahn day parking,1,,lot,way/96638799,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Mayrhofen · Penkenbahn,base,Access,Penkenbahn valley station,1,,building,way/236173117,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Mayrhofen · Penkenbahn,base,Services,Penkenbahn ticket office,1,,building,way/598618366,https://www.mayrhofen.at/de/service-providers/ticketautomat-penkenbahn
+1,mayrhofen,Mayrhofen · Ahornbahn,base,Access,Ahornbahn valley station,1,,building,way/129120739,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Mayrhofen · Ahornbahn,base,Parking,Ahornbahn day parking,1,,lot,way/122671522,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Hochschwendberg,base,Access,Möslbahn valley station,1,,building,way/769045963,https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei
+1,mayrhofen,Penken,mountain,Dining,Panorahma Restaurant,1,,building,way/141122856,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+1,mayrhofen,Penken,mountain,Dining,Penkenjochhaus,1,,building,way/141195792,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+1,mayrhofen,Penken,mountain,Dining,Penkentenne,1,,building,way/141195977,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+1,mayrhofen,Horberg,mountain,Dining,Schneekarhütte,1,,building,way/139080669,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+1,mayrhofen,Horberg,mountain,Dining,Unterbergalm,1,,building,way/371684540,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+1,mayrhofen,Horberg,mountain,Dining,Bergrestaurant Horberg,1,,point,node/357331196,https://www.mayrhofen.at/en/pages/mountain-restaurants-and-huts
+2,alta-badia,Piz La Ila,mountain,Dining,Club Moritzino,0,,building,way/121606209,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,Piz Sorega,mountain,Dining,La Ütia,0,,building,way/121606192,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,Pralongià plateau,mountain,Dining,i Tablà,0,,building,way/255567587,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,Corvara · Boé,base,Access,Boé gondola,1,,point,node/224065479,https://www.altabadia.org/en/open-lifts-snow-report-dolomites
+2,alta-badia,Corvara · Boé,base,Services,Corvara ski pass office,1,Boé gondola,point,node/224065479,https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-corvara
+2,alta-badia,Corvara · Boé,base,Parking,Boé parking west,1,,lot,way/42161381,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe
+2,alta-badia,Corvara · Boé,base,Parking,Boé roadside parking,1,,lot,way/42161380,https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggi-ovovia-boe
+2,alta-badia,Corvara · Col Alto,base,Access,Col Alto gondola,1,,building,way/183901431,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,La Villa,base,Access,Piz La Ila gondola,1,,building,way/119392869,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,La Villa,base,Services,La Villa ski pass office,1,Piz La Ila gondola,building,way/119392869,https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-la-villa
+2,alta-badia,San Cassiano,base,Access,Piz Sorega gondola,1,,point,node/223530229,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,San Cassiano,base,Services,San Cassiano ski pass office,1,Piz Sorega gondola,point,node/223530229,https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-pass-office-san-cassiano
+2,alta-badia,Colfosco,base,Access,Colfosco valley station,1,,building,way/42205332,https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf
+2,alta-badia,Boé,mountain,Dining,Piz Boé Alpine Lounge,1,,site,way/42213610,https://www.altabadia.org/en/info/restaurants/detail/gastronomy/piz-boe-alpine-lounge
+2,alta-badia,Pralongià plateau,mountain,Dining,Ütia Bioch,1,,building,way/42316314,https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bioch
+2,val-di-fassa-carezza,Canazei,base,Access,Canazei–Pecol gondola,0,,building,way/59275431,https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf
+2,val-di-fassa-carezza,Canazei,base,Services,Canazei ski pass office,1,,building,way/59276373,https://www.fassa.com/it/servizi/ufficio-skipass-canazei
+2,val-di-fassa-carezza,Canazei,base,Parking,Canazei gondola parking,1,,lot,way/321830494,https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa
+2,val-di-fassa-carezza,Campitello,base,Access,Col Rodella 3S gondola,1,,site,way/1464341739,https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa
+2,val-di-fassa-carezza,Campitello,base,Parking,Col Rodella public parking,1,,lot,way/208117209,https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa
+2,val-di-fassa-carezza,Alba,base,Access,Alba–Col dei Rossi cable car,1,,point,node/3705559087,https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella
+2,val-di-fassa-carezza,Alba,base,Access,Alba–Ciampac gondola,1,,point,node/626852263,https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf
+2,val-di-fassa-carezza,Alba,base,Services,Alba ski pass office,1,,point,node/9809544972,https://www.fassa.com/it/servizi/ufficio-skipass-alba-di-canazei
+2,val-di-fassa-carezza,Alba,base,Parking,Alba lift parking,1,,lot,way/84648072,https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa
+2,val-di-fassa-carezza,Pozza di Fassa,base,Access,Pozza–Buffaure gondola,1,,point,node/725415798,https://www.dolomitisuperski.com/dam/jcr%3Aec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf
+2,val-di-fassa-carezza,Nova Levante,base,Access,Nova Levante gondola,1,,site,way/394926964,https://carezza.it/en/lift-systems/lift-systems/tickets-prices
+2,val-di-fassa-carezza,Carezza · Paolina,base,Access,Paolina chairlift,1,,point,node/29883850,https://carezza.it/en/lift-systems/lift-systems/tickets-prices
+2,val-di-fassa-carezza,Carezza · Paolina,base,Parking,Paolina public parking,1,,lot,way/1230108822,https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf
+2,val-di-fassa-carezza,Carezza · Paolina,base,Parking,Paolina 2 parking,1,,lot,relation/19761142,https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf
+2,val-di-fassa-carezza,Passo Pordoi,base,Access,Sass Pordoi cable car,1,,point,node/29916899,https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella
+2,val-di-fassa-carezza,Col Rodella,mountain,Dining,Rifugio Des Alpes,1,,building,way/65400061,https://www.fassa.com/it/servizi/rifugio-des-alpes
+2,val-di-fassa-carezza,Col Rodella,mountain,Dining,Rifugio Salei,1,,building,way/95420782,https://www.fassa.com/it/servizi/rifugio-salei
+2,val-di-fassa-carezza,Belvedere,mountain,Dining,Rifugio Fredarola,1,,building,way/199516790,https://www.fassa.com/it/servizi/rifugio-fredarola
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Shiga Kogen Yama no Eki,0,,building,way/311115366,https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf
+2,shiga-kogen-mountain-resort,Hasuike,base,Dining,Yama no Kitchen,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Alpina Sports rental,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Yama no Eki lift tickets,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Yama no Eki bus tickets,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Yama no Eki lockers and changing rooms,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Yama no Baiten gift shop,1,Shiga Kogen Yama no Eki,building,way/311115366,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Parking,Yama no Eki parking,1,,lot,way/349795993,https://www.shigakogen.gr.jp/english/topics/guide-to-yama-no-eki-the-heart-of-shiga-kogen.html
+2,shiga-kogen-mountain-resort,Hasuike,base,Services,Shiga Kogen Visitor Center,1,,building,way/311115367,https://visitor-center.shigakogen.gr.jp/about/
+2,shiga-kogen-mountain-resort,Hoppo Onsen,base,Access,Higashitateyama gondola,1,,building,way/255524073,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Higashitateyama,mountain,Access,Higashitateyama summit station,1,,building,way/255524055,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Higashitateyama,mountain,Dining,Stand Café Alpina,1,Higashitateyama summit station,building,way/255524055,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Higashitateyama,mountain,Dining,The Roof Top Dining,1,Higashitateyama summit station,building,way/255524055,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Takamagahara,base,Dining,Restaurant Dakekanba,1,,building,way/310225433,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Ichinose,base,Dining,Restaurant & Café Hi Happy,1,,building,way/310225431,https://www.shigakogen-ski.or.jp/restaurant/2026/11/01/hihappy/
+2,shiga-kogen-mountain-resort,Terakoya,mountain,Dining,Rest House Terakoya,1,,building,way/310225432,https://shigakogen-ski.or.jp/e-book/2026-jp/pageindices/index11.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · East,base,Access,Yakebitaiyama No. 1 gondola,1,,point,node/1070163052,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · East,base,Lodging,Shiga Kogen Prince Hotel East,1,,building,way/1164586241,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · South,base,Lodging,Shiga Kogen Prince Hotel South,1,,point,node/1070163011,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Yakebitaiyama · West,base,Lodging,Shiga Kogen Prince Hotel West,1,,point,node/1070163014,https://www.shigakogen.gr.jp/english/area/area_detail_yakebitaiyama.html
+2,shiga-kogen-mountain-resort,Okushiga Kogen,base,Access,Okushiga gondola,1,,point,node/1070200267,https://www.shigakogen-ski.or.jp/lift/index.php
+2,shiga-kogen-mountain-resort,Yokoteyama,mountain,Dining,Yokote Sancho Hütte,1,,point,node/14141868273,https://www.shigakogen.gr.jp/english/facility/stay/206
+2,ischgl-samnaun,Paznauner Thaya,mountain,Dining,Paznauner Thaya,0,,building,way/51030778,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf#page=2
+2,ischgl-samnaun,Salaas,mountain,Dining,Salaas,0,,building,way/138957448,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf#page=2
+2,ischgl-samnaun,Ischgl · Silvretta,base,Access,Silvrettabahn A1,1,,point,node/247908090,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Ischgl · Silvretta,base,Services,Silvretta Sports at Silvrettabahn,1,Silvrettabahn A1,point,node/247908090,https://www.ischgl.com/de/reise-planen/ischgl-a-z/silvretta-sports-silvrettabahn-talstation-skiverleih-depot-shop-service_infra_100004925
+2,ischgl-samnaun,Ischgl · Silvretta,base,Parking,Silvretta West P1,1,,lot,way/137093967,https://www.ischgl.com/de/reise-planen/mobilitaet/parken
+2,ischgl-samnaun,Ischgl · Silvretta,base,Parking,Silvretta East P2,1,,lot,way/54793985,https://www.ischgl.com/de/reise-planen/mobilitaet/parken
+2,ischgl-samnaun,Ischgl · Pardatschgrat,base,Access,Pardatschgratbahn A2,1,,point,node/1560449011,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Ischgl · Pardatschgrat,base,Services,Silvretta Sports at Pardatschgratbahn,1,Pardatschgratbahn A2,point,node/1560449011,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-pardatschgratbahn-talstation-ski-rental-depot-shop-service_infra_100006255
+2,ischgl-samnaun,Ischgl · Fimba,base,Access,Fimbabahn A3,1,,point,node/247908235,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Samnaun · Ravaisch,base,Access,Twinliner valley station,1,,building,way/138957401,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Idalp,mountain,Dining,Idalp Panorama Restaurant,1,,building,way/51031829,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756
+2,ischgl-samnaun,Idalp,mountain,Dining,Alpenhaus,1,,building,way/51031836,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100005219
+2,ischgl-samnaun,Höllboden,mountain,Dining,Bergrestaurant Höllboden,1,,point,node/247908421,https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-h-llboden_infra_100002612
+2,ischgl-samnaun,Alp Trida,mountain,Dining,Bergrestaurant Alp Trida,1,,building,way/138957789,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+2,ischgl-samnaun,Alp Trida,mountain,Dining,Skihaus Alp Trida,1,,point,node/324007508,https://www.samnaun.ch/sites/samnaun/files/2026-10/Samnaun%20Liftinfos%2026_27-Webversion.pdf
+3,val-di-fiemme-obereggen,Fondovalle,base,Access,Alpe Cermis Fondovalle gondola,0,,building,way/58780468,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Fondovalle,base,Services,Fondovalle ticket office,1,Alpe Cermis Fondovalle gondola,building,way/58780468,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Fondovalle,base,Parking,Alpe Cermis Fondovalle car park,0,,lot,way/1190587754,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Cavalese,base,Access,Cavalese gondola,1,,building,way/58779165,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Cavalese,base,Services,Cavalese ticket office,1,Cavalese gondola,building,way/58779165,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Cavalese,base,Parking,Cavalese gondola parking,1,,lot,way/25163770,https://www.alpecermis.it/ticket/
+3,val-di-fiemme-obereggen,Obereggen,base,Access,Oberholz chairlift,1,,building,way/292600469,https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf
+3,val-di-fiemme-obereggen,Obereggen,base,Access,Ochsenweide gondola,1,,building,way/292600471,https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf
+3,val-di-fiemme-obereggen,Obereggen,base,Parking,Obereggen valley parking,1,,lot,way/40446714,https://eggental.com/it/info/parcheggio-a-valle-di-obereggen_2403
+3,val-di-fiemme-obereggen,Predazzo · Stalimen,base,Access,Stalimen–Gardonè gondola,1,,point,node/282715923,https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf
+3,val-di-fiemme-obereggen,Predazzo · Stalimen,base,Services,Latemar Predazzo ski pass office,1,,point,node/13097656289,https://www.latemar.it/en/contacts/
+3,val-di-fiemme-obereggen,Predazzo · Stalimen,base,Parking,Stalimen parking,1,,lot,way/663151874,https://www.latemar.it/predazzo/
+3,val-di-fiemme-obereggen,Pampeago,base,Access,Monte Agnello chairlift,1,,point,node/325140257,https://www.dolomitisuperski.com/dam/jcr%3Ae210fb18-d523-49b0-9b15-2205d9b7d631/08_Val_di_Fiemme_DSS_Karte_fuer_web_2025-2026.pdf
+3,val-di-fiemme-obereggen,Pampeago,base,Services,Pampeago ski pass office,1,,point,node/6397206521,https://www.latemar.it/en/contacts/
+3,val-di-fiemme-obereggen,Cermis,mountain,Dining,Rifugio Paion del Cermis,1,,building,way/335980497,https://www.alpecermis.it/funivie-alpe-cermis/rifugi-in-quota/il-paion/
+3,val-di-fiemme-obereggen,Latemar,mountain,Dining,Oberholz Hut,1,,point,node/13009445957,https://obereggen.com/en/ropeways/winter/skihuts_restaurants
+3,perisher,Perisher Valley,base,Lodges,Perisher Centre,0,,building,way/231158829,https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here
+3,perisher,Perisher Valley,base,Dining,Brunelli’s Café,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,Base Grind,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,JAX Bar,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,Ski Rock Café,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,Snow Gums Restaurant & Bar,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,Sundance Bakery,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Services,Perisher Valley rentals,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Adis Waxatorium,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Slopestyle,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Perisher Sports,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Perisher Snow Dome,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Mountain Air Gifts at Perisher Centre,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Perisher Centre parents room,1,Perisher Centre,building,way/231158829,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Access,Perisher Valley Skitube terminal,1,,building,way/231158652,https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here
+3,perisher,Perisher Valley,base,Dining,Aldo’s Café & Pizzeria,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Dining,Tube Takeaway,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Perisher Valley,base,Services,Sotero Medical Centre,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Perisher Pharmacy,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Perisher Valley Post Office,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,FoodWorks supermarket,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,4Site Oversnow Transport,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Skitube parents room,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Services,Mountain Air Gifts at Skitube,1,Perisher Valley Skitube terminal,building,way/231158652,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Perisher Valley,base,Parking,Perisher Valley day parking,1,,lot,way/231158830,https://www.perisher.com.au/plan-your-trip/getting-to-perisher/getting-here
+3,perisher,Smiggin Holes,base,Parking,Smiggins day parking,1,,lot,way/30104659,https://www.nationalparks.nsw.gov.au/things-to-do/snow-sports-facilities/perisher/visitor-info
+3,perisher,Smiggin Holes,base,Lodging,Smiggins Hotel,1,,building,way/257406651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Smiggin Holes,base,Dining,Smiggs Diggs,1,Smiggins Hotel,building,way/257406651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Smiggin Holes,base,Dining,Smiggins Hotel Burger Bar,1,Smiggins Hotel,building,way/257406651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Smiggin Holes,base,Dining,Smiggins Hotel Bistro,1,Smiggins Hotel,building,way/257406651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Smiggin Holes,base,Services,Smiggins rentals,1,Smiggins Hotel,building,way/257406651,https://www.perisher.com.au/resort-info/know-perisher/resort-amenities-services
+3,perisher,Blue Cow,mountain,Access,Blue Cow Skitube terminal,1,,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,Blue Cow Bistro,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,Subarista Café,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,Holy Cow Café,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,Stamping Ground Café,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,Top Spot Bar,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Blue Cow,mountain,Dining,The BBQ,1,Blue Cow Skitube terminal,building,way/231158651,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Guthega,base,Parking,Guthega day parking,1,,lot,way/231658508,https://www.nationalparks.nsw.gov.au/things-to-do/snow-sports-facilities/perisher/visitor-info
+3,perisher,Guthega,base,Lodges,Guthega Mountain Centre,1,,building,way/231659357,https://www.perisher.com.au/images/2025/Trail_Maps/20109_PSR_FA2_WebsiteTrailMaps_Guthega_A0_Feb25_LR.pdf
+3,perisher,Guthega,base,Dining,Basecamp Café,1,Guthega Mountain Centre,building,way/231659357,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Guthega,base,Lodging,Guthega Inn,1,,building,way/250080082,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Guthega,base,Dining,Guthega Inn Restaurants & Bar,1,Guthega Inn,building,way/250080082,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,perisher,Pretty Valley,mountain,Dining,Pretty Valley Kiosk,1,,point,node/1694592826,https://www.perisher.com.au/resort-info/know-perisher/restaurants-and-cafe-guide
+3,alpe-cimbra,Ortesino,mountain,Dining,Malga Ortesino,0,,building,way/225333422,https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg
+3,alpe-cimbra,Fondo Grande,base,Access,Fondo Grande–Sommo Alto chairlift,1,,point,node/354915621,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Fondo Grande,base,Services,Scuola Italiana Sci Folgaria,1,,building,way/71335698,https://www.alpecimbra.it/en/alpe-cimbra-ski-area/skiing-schools/italian-ski-school-folgaria/93-587.html
+3,alpe-cimbra,Fondo Grande,base,Services,Sport Max ski rental,1,,point,node/14493682705,https://www.sportmaxfolgaria.it/
+3,alpe-cimbra,Fondo Grande,base,Dining,Conca d’Oro Dal Baffo,1,,building,way/71335703,https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/ristorante-conca-d-oro-dal-baffo/744-9377.html
+3,alpe-cimbra,Fondo Grande,base,Parking,Fondo Grande parking on SP143,1,,lot,way/71335750,https://www.pleinairclub.it/listing/area-di-sosta/trentino-alto-adige/parcheggio-fondo-grande/
+3,alpe-cimbra,Fondo Piccolo,base,Access,Fondo Piccolo–Cima Spill chairlift,1,,point,node/3337233437,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Serrada,base,Access,Serrada–Dosso Martinella chairlift,1,,point,node/811756937,https://www.alpecimbra.it/en/homepage/lift/12-0.html
+3,alpe-cimbra,Costa,base,Services,Costa ski pass office,1,,building,way/267743568,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,alpe-cimbra,Fiorentini,base,Services,Coston ski pass office,1,,point,node/11536541991,https://www.alpecimbra.it/en/homepage/skipass-offices/1524-39121.html
+3,alpe-cimbra,Lavarone · Bertoldi,base,Access,Bertoldi–Tablat chairlift,1,,point,node/1118530193,https://www.alpecimbra.it/it/esperienze/scopri-tutte-le-esperienze/bertoldi/744-8655.html
+3,alpe-cimbra,Lavarone · Bertoldi,base,Services,Test-One Sport,1,,point,node/9427725972,https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/deposito-sci/91-1580.html
+3,alpe-cimbra,Dosso Martinella,mountain,Dining,Rifugio Baita Tonda,1,,building,way/37014394,https://www.alpecimbra.it/it/homepage/rifugio-baita-tonda/1517-36796.html
+3,big-sky-resort,Moonlight,base,Lodges,Moonlight Lodge,0,,building,way/209633073,https://cdn.sanity.io/files/8ts88bij/big-sky/b60b44b9f074e91b58345e424f3237dd7f5d60e7.pdf
+3,big-sky-resort,Mountain Village,base,Lodges,Snowcrest Lodge,0,,building,way/232702246,https://www.bigskyresort.com/getting-here/base-areas
+3,big-sky-resort,Mountain Village,base,Dining,Yeti Dogs,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Sports Rentals at Snowcrest,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Sports Demo Center,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Mountain Sports,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Adult lessons meeting area,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Lone Peak Playhouse at Mountain Village,1,Snowcrest Lodge,building,way/232702246,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Montage,base,Lodging,Montage Big Sky,0,,point,node/14345664706,https://www.bigskyresort.com/getting-here/base-areas
+3,big-sky-resort,Mountain Village,base,Lodges,The Exchange,1,,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Hungry Moose Market,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Montana Jack,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Westward Social,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Vista Hall,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Café + Bakery,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,3 Forks Deli,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,Deluxe Grill,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,Taqueria,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,Stone Fired Pizza,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,Sushi + Bowls,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Dining,Vista Bar,1,The Exchange,building,way/232593604,https://www.bigskyresort.com/dining/vista-hall
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Cap Co.,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Candy Bar,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Sports,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Lone Peak Logo,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Ski & Snowboard Tuning & Repair,1,The Exchange,building,way/232593604,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Parking,Exchange Lot,1,,lot,way/232654653,https://cdn.sanity.io/images/8ts88bij/big-sky/3d5ff4da43c44ab439972cf992825998d91a2012-4375x2036.png
+3,big-sky-resort,Mountain Village,base,Lodging,Huntley Lodge,1,,building,way/174360629,https://www.bigskyresort.com/lodging/hotels/huntley-lodge
+3,big-sky-resort,Mountain Village,base,Dining,Mocha in the Huntley,1,Huntley Lodge,building,way/174360629,https://www.bigskyresort.com/dining/mocha
+3,big-sky-resort,Mountain Village,base,Dining,Chet’s Bar & Grill,1,Huntley Lodge,building,way/174360629,https://www.bigskyresort.com/lodging/hotels/huntley-lodge
+3,big-sky-resort,Mountain Village,base,Services,Huntley Trading Post,1,Huntley Lodge,building,way/174360629,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Sports Huntley Rental,1,Huntley Lodge,building,way/174360629,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Solace Spa & Recovery Lounge,1,Huntley Lodge,building,way/174360629,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Lodging,Summit Hotel,1,,building,way/231656270,https://www.bigskyresort.com/lodging/hotels/summit-hotel
+3,big-sky-resort,Mountain Village,base,Dining,Carabiner,1,Summit Hotel,building,way/231656270,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Peaks Chophouse & Wine Lounge,1,Summit Hotel,building,way/231656270,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Provisions,1,Summit Hotel,building,way/231656270,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Big Sky Sports Summit Performance Rental,1,Summit Hotel,building,way/231656270,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Lodging,Village Center Hotel,1,,building,way/232792696,https://www.bigskyresort.com/lodging/hotels/village-center
+3,big-sky-resort,Mountain Village,base,Dining,M by The Alinea Group,1,Village Center Hotel,building,way/232792696,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Treeline Coffee,1,Village Center Hotel,building,way/232792696,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Peak Pros,1,Village Center Hotel,building,way/232792696,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Rider’s Room,1,Village Center Hotel,building,way/232792696,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Services,Ski valet,1,Village Center Hotel,building,way/232792696,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Lodges,Arrowhead Mall,1,,building,way/232792699,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,The Cabin,1,Arrowhead Mall,building,way/232792699,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Mountain Village,base,Dining,Scissorbills,1,Arrowhead Mall,building,way/232792699,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Madison,base,Lodges,Madison Base,1,,site,node/6030568881,https://www.bigskyresort.com/getting-here/base-areas
+3,big-sky-resort,Madison,base,Dining,Headwaters Grille,1,Madison Base,site,node/6030568881,https://www.bigskyresort.com/dining/headwaters-grille
+3,big-sky-resort,Madison,base,Services,Madison Mercantile,1,Madison Base,site,node/6030568881,https://www.bigskyresort.com/shopping/madison-mercantile
+3,big-sky-resort,Madison,base,Services,Big Sky Sports Madison Rental & Repair,1,Madison Base,site,node/6030568881,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Madison,base,Services,Lone Peak Playhouse at Madison,1,Madison Base,site,node/6030568881,https://cdn.sanity.io/files/8ts88bij/big-sky/2da6f7ead48001ab4c17fb8ef1155fd34cdb2d5e.jpg
+3,big-sky-resort,Madison,base,Parking,Madison Base Lot,1,,lot,way/629308181,https://cdn.sanity.io/files/8ts88bij/big-sky/35b0e06e97ccfbad9181e88f20167775c6c36287.pdf
+3,big-sky-resort,Andesite Mountain,mountain,Dining,Everett’s 8800,1,,building,way/556032598,https://www.bigskyresort.com/dining/everetts-8800
+4,deer-valley-resort,Empire Canyon,mountain,Lodges,Empire Canyon Lodge,0,,building,way/251098893,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Empire Canyon,mountain,Dining,Empire Canyon Grill,1,Empire Canyon Lodge,building,way/251098893,https://www.deervalley.com/things-to-do/restaurants/empire-canyon-grill
+4,deer-valley-resort,Silver Lake,mountain,Lodges,Silver Lake Lodge,0,,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Silver Lake,mountain,Dining,Silver Lake Restaurant,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/things-to-do/restaurants/silver-lake-restaurant
+4,deer-valley-resort,Silver Lake,mountain,Dining,Royal Street Café,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/things-to-do/restaurants/royal-street-cafe
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake Rental Shop,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/plan-your-trip/ski-rentals
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake ski storage,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake basket check,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake day lockers,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake information desk,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Silver Lake,mountain,Services,Silver Lake lost and found,1,Silver Lake Lodge,building,way/241190808,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Lodges,Snow Park Lodge,0,,building,way/224293845,https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627
+4,deer-valley-resort,Snow Park,base,Dining,Snow Park Restaurant,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/things-to-do/restaurants/snow-park-restaurant
+4,deer-valley-resort,Snow Park,base,Services,Snow Park Rental Shop,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/plan-your-trip/ski-rentals
+4,deer-valley-resort,Snow Park,base,Services,Snow Park ski storage,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Services,Snow Park basket check,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Services,Snow Park day lockers,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Services,Snow Park information desk,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Services,Snow Park lost and found,1,Snow Park Lodge,building,way/224293845,https://www.deervalley.com/explore-the-mountain/guest-services
+4,deer-valley-resort,Snow Park,base,Parking,Snow Park parking,1,,lot,way/1104496906,https://www.deervalley.com/plan-your-trip/getting-here
+4,deer-valley-resort,Snow Park,base,Access,Carpenter Express,1,,point,node/427143562,https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627
+4,deer-valley-resort,Snow Park,base,Access,Silver Lake Express,1,,point,node/427109030,https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627
+4,deer-valley-resort,Jordanelle,base,Access,Jordanelle Express Gondola,1,,point,node/1201257798,https://www.deervalley.com/plan-your-trip/getting-here
+4,deer-valley-resort,East Village,base,Access,East Village Gondola,1,,point,node/7876076097,https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627
+4,deer-valley-resort,East Village,base,Access,Keetley Express,1,,point,node/7876048182,https://www.deervalley.com/-/media/deer-valley/skier-services/maps/DeerValleyWinterTrailMap2627
+4,palisades-tahoe,High Camp,mountain,Lodges,High Camp,0,,building,way/81601784,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139
+4,palisades-tahoe,Everline,base,Lodging,Everline Resort & Spa,0,,building,way/385887763,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139
+4,palisades-tahoe,Everline,base,Services,Everline ticket kiosk,1,Everline Resort & Spa,building,way/385887763,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Lodges,Olympic House,1,,building,way/187059229,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Dining,Wildflour Baking Company,1,Olympic House,building,way/187059229,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/wildflour
+4,palisades-tahoe,Palisades Village,base,Dining,Bar One,1,Olympic House,building,way/187059229,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/2324-the-village-at-palisades-tahoe-directory.pdf?hash=C039CC622FAABE842C06F9C137080690&rev=3f51ca6f359f4140b21e9c053a201d8c
+4,palisades-tahoe,Palisades Village,base,Services,Olympic House ski and snowboard check,1,Olympic House,building,way/187059229,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Access,Aerial Tram,1,,point,node/952550380,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Services,Aerial Tram ticket kiosk,1,Aerial Tram,point,node/952550380,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Access,Gold Coast Funitel,1,,building,way/187059280,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139
+4,palisades-tahoe,Palisades Village,base,Parking,Palisades general parking south,1,,lot,way/733061061,https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program
+4,palisades-tahoe,Palisades Village,base,Parking,Palisades general parking north,1,,lot,way/733061062,https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program
+4,palisades-tahoe,Palisades Village,base,Parking,POW carpool parking,1,,lot,way/733061088,https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program
+4,palisades-tahoe,Palisades Village,base,Services,Parallel Mountain Sports,1,,point,node/8779584788,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Palisades Village,base,Dining,Le Chamois and Loft Bar,1,,point,node/952636347,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/2324-the-village-at-palisades-tahoe-directory.pdf?hash=C039CC622FAABE842C06F9C137080690&rev=3f51ca6f359f4140b21e9c053a201d8c
+4,palisades-tahoe,Palisades Village,base,Dining,Rocker,1,,point,node/7981714016,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/rocker
+4,palisades-tahoe,Palisades Village,base,Dining,Coffeebar Olympic Valley,1,,point,node/8303785525,https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/2324-the-village-at-palisades-tahoe-directory.pdf?hash=C039CC622FAABE842C06F9C137080690&rev=3f51ca6f359f4140b21e9c053a201d8c
+4,palisades-tahoe,Gold Coast,mountain,Lodges,Gold Coast Lodge,1,,building,way/81601781,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/arc-at-gold-coast
+4,palisades-tahoe,Gold Coast,mountain,Dining,The Arc,1,Gold Coast Lodge,building,way/81601781,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/arc-at-gold-coast
+4,palisades-tahoe,Gold Coast,mountain,Dining,Starbucks at Gold Coast,1,Gold Coast Lodge,building,way/81601781,https://www.palisadestahoe.com/footer/ada-accessibility-services
+4,palisades-tahoe,Alpine,base,Lodges,Alpine Lodge,1,,building,way/452732179,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Alpine,base,Dining,Alpine Café,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/alpine-cafe
+4,palisades-tahoe,Alpine,base,Dining,Alpine Bar,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/events-and-activities/dining-and-apres/alpine-cafe
+4,palisades-tahoe,Alpine,base,Services,Alpine Rental Shop,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Alpine,base,Services,Alpine Kids,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Alpine,base,Services,Alpine ticket windows,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Alpine,base,Services,Alpine ticket kiosks,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide
+4,palisades-tahoe,Alpine,base,Services,Alpine Guest Services,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a
+4,palisades-tahoe,Alpine,base,Services,Alpine lost and found,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a
+4,palisades-tahoe,Alpine,base,Services,Alpine lockers,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a
+4,palisades-tahoe,Alpine,base,Services,Alpine demo and tuning shop,1,Alpine Lodge,building,way/452732179,https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-ground.pdf?rev=13e28d914d1c4d41b1c29ca8e165083b
+4,palisades-tahoe,Alpine,base,Services,Alpine Lodge first aid,1,,point,node/14381768181,https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a
+4,kronplatz,Kronplatz summit,mountain,Services,LUMEN,0,,building,way/150551160,https://www.dolomitisuperski.com/dam/jcr%3A6c09fbcc-805b-4500-b55c-5f879438043f/02_Kronplatz_2025-2026_web.pdf
+4,kronplatz,Kronplatz summit,mountain,Dining,AlpiNN,1,LUMEN,building,way/150551160,https://www.kronplatz.com/en/experience/cook-the-mountain
+4,kronplatz,Riscone,base,Services,Riscone ski pass office,1,,site,way/29203384,https://www.kronplatz.com/en/the-kronplatz/tickets-prices/points-of-sale-winter
+4,kronplatz,Riscone,base,Access,Kronplatz I,1,,building,way/150413306,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Riscone,base,Access,Kronplatz 2000,1,,point,node/321223196,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Riscone,base,Parking,Reischach gondola parking,1,,lot,way/151355452,https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz
+4,kronplatz,Olang,base,Access,Olang I,1,,point,node/283553882,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Olang,base,Parking,Olang gondola parking,1,,lot,way/311153894,https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz
+4,kronplatz,Perca,base,Access,Ried gondola,1,,point,node/1573070001,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Miara,base,Access,Miara gondola,1,,building,way/205880123,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Miara,base,Access,Skitrans Bronta,1,,building,way/205880122,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Miara,base,Services,Sporting Ski & Snowboard School,1,,point,node/2162288924,https://skisporting.com/en/contact-and-directions/
+4,kronplatz,Miara,base,Parking,Miara and Bronta parking,1,,lot,way/205880144,https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz
+4,kronplatz,Piculin,base,Access,Piculin gondola,1,,point,node/354932042,https://www.kronplatz.com/en/the-kronplatz/service-info/connecting-skiers
+4,kronplatz,Passo Furcia,base,Access,Ruis gondola,1,,point,node/325696901,https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter
+4,kronplatz,Kronplatz summit,mountain,Services,Messner Mountain Museum Corones,1,,building,way/362253228,https://www.kronplatz.com/en/the-kronplatz/activity/mmm-corones
+4,zao-onsen-ski-resort,Yokokura,base,Access,Zao Ropeway Sanroku Station,0,,building,way/310732765,https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1
+4,zao-onsen-ski-resort,Yokokura,base,Services,Zao Utopia Ski School,1,Zao Ropeway Sanroku Station,building,way/310732765,https://zaomountainresort.com/school/
+4,zao-onsen-ski-resort,Zao Onsen,base,Access,Zao Onsen bus terminal,0,,building,way/310732755,https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1
+4,zao-onsen-ski-resort,Nakamori,base,Access,Zao Chuo Ropeway Onsen Station,0,,building,way/310732763,https://zaomountainresort.com/wp-content/uploads/2026/12/2026_ZAO_SHUTTLE_BUS.pdf#page=1
+4,zao-onsen-ski-resort,Nakamori,base,Services,Zao Grand Ski School,1,Zao Chuo Ropeway Onsen Station,building,way/310732763,https://zaomountainresort.com/school/
+4,zao-onsen-ski-resort,Uwanodai,base,Access,Sky Cable Uwanodai Station,1,,building,way/310732759,https://www.zaochuoropeway.co.jp/jp/winter/guide.php
+4,zao-onsen-ski-resort,Omori,base,Dining,Restaurant Omori,1,,point,node/11052523463,https://zaomountainresort.com/restaurant/
+4,zao-onsen-ski-resort,Omori,base,Parking,P7 Omori parking east,1,,lot,way/1372666371,https://zaomountainresort.com/parking/
+4,zao-onsen-ski-resort,Omori,base,Parking,P7 Omori parking west,1,,lot,way/1372666384,https://zaomountainresort.com/parking/
+4,zao-onsen-ski-resort,Yokokura,base,Dining,Restaurant Yokokura,1,,point,node/11052523533,https://zaomountainresort.com/restaurant/
+4,zao-onsen-ski-resort,Jizo,mountain,Access,Jizo Summit Station,1,,building,way/310732770,https://www.zaoropeway.co.jp/winter/guide.php
+4,zao-onsen-ski-resort,Jizo,mountain,Dining,Restaurant Sancho,1,Jizo Summit Station,building,way/310732770,https://zaomountainresort.com/restaurant/
+4,zao-onsen-ski-resort,Juhyo Kogen,mountain,Access,Juhyo Kogen Station,1,,building,way/310732767,https://www.zaoropeway.co.jp/winter/guide.php
+4,zao-onsen-ski-resort,Torikabuto,mountain,Access,Torikabuto Station,1,,building,way/310732761,https://www.zaochuoropeway.co.jp/jp/winter/guide.php
+4,zao-onsen-ski-resort,Chuo Kogen,mountain,Access,Chuo Kogen Sky Cable Station,1,,building,way/488304960,https://www.zaochuoropeway.co.jp/jp/winter/guide.php

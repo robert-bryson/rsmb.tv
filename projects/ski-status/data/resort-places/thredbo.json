@@ -22,7 +22,12 @@
         148.303664,
         -36.5040585
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.303664,-36.5040585&level=17"
+      }
     },
     {
       "name": "Alpine Pizzeria",
@@ -33,7 +38,17 @@
         148.3046793,
         -36.5044421
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3046793,-36.5044421&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines support the restaurant on the terrace side of the block."
+      }
     },
     {
       "name": "Black Sallees",
@@ -44,7 +59,17 @@
         148.2907835,
         -36.492707
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.2907835,-36.492707&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The narrow standalone chalet is visible in both building layers."
+      }
     },
     {
       "name": "Cascades",
@@ -55,7 +80,12 @@
         148.3048386,
         -36.5044981
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3048386,-36.5044981&level=17"
+      }
     },
     {
       "name": "Eagles Nest",
@@ -66,7 +96,17 @@
         148.2876643,
         -36.4937704
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.2876643,-36.4937704&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The café listing and roof align at the outer corner of the station."
+      }
     },
     {
       "name": "Friday Flat Bar & Bistro",
@@ -77,7 +117,12 @@
         148.311222,
         -36.4988783
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.311222,-36.4988783&level=17"
+      }
     },
     {
       "name": "Izakaya By Yamagen",
@@ -88,7 +133,12 @@
         148.3048407,
         -36.5044132
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3048407,-36.5044132&level=17"
+      }
     },
     {
       "name": "Kareela Hutte",
@@ -99,7 +149,12 @@
         148.290919,
         -36.4951573
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.290919,-36.4951573&level=17"
+      }
     },
     {
       "name": "Merritts Mountain House",
@@ -110,7 +165,12 @@
         148.3076564,
         -36.4917419
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3076564,-36.4917419&level=17"
+      }
     },
     {
       "name": "Schuss Bar",
@@ -121,7 +181,12 @@
         148.3050427,
         -36.5044243
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3050427,-36.5044243&level=17"
+      }
     },
     {
       "name": "The Local Pub",
@@ -132,7 +197,12 @@
         148.3051137,
         -36.5043812
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3051137,-36.5043812&level=17"
+      }
     },
     {
       "name": "Thredbo Leisure Centre",
@@ -143,7 +213,12 @@
         148.3107017,
         -36.5013289
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3107017,-36.5013289&level=17"
+      }
     },
     {
       "name": "Thredbo Alpine Hotel",
@@ -154,7 +229,12 @@
         148.3043153,
         -36.5047753
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3043153,-36.5047753&level=17"
+      }
     },
     {
       "name": "Thredboland",
@@ -165,7 +245,12 @@
         148.3110427,
         -36.4993842
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3110427,-36.4993842&level=17"
+      }
     }
   ]
 }

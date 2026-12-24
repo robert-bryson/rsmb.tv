@@ -1,0 +1,8 @@
+group,area,currentName,currentFeature,result,basis,nextCheck
+1,sun-peaks-resort,The Magic Cattle Guard Diner,node/12963720634,site,unit,"Find a labeled, current storefront plan for units 9–12 in the east building."
+1,sun-peaks-resort,Ohana Deli Market & Meals To-Go,node/12963720631,site,unit,"Find a labeled, current storefront plan for units 5–8 in the middle building."
+1,homewood-mountain-resort,Quail Village (South Base),node/2635421032,site,former building,Check for a new winter South Base access plan after construction.
+1,the-remarkables,Ice Bar,node/11118425345,site,seasonal,Check a dated winter installation photo or a current resort waypoint for the cabins.
+1,lutsen-mountains,Eagle Ridge Resort,way/1489234718,site,grounds,Check block entrances on a guest arrival map. Keep the registration building separate.
+2,bjorkliden,Ski-pass centre by Rakkasliften,primary,site,lift,Check an annotated ticket office or pickup-machine photo at the lower station.
+2,leukerbad-torrent-ski-resort-gemmi-resort,Parking Torrent-Bahnen,way/1094305737,site,ramps,Check a signed ramp photo or official entrance plan before routing vehicles.

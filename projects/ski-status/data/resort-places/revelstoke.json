@@ -22,7 +22,17 @@
         -118.1269826,
         50.969134
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.1269826,50.969134&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The isolated summit roof and Outpost listing agree."
+      }
     },
     {
       "name": "Revelation Lodge",
@@ -33,7 +43,12 @@
         -118.1505295,
         50.9545767
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.1505295,50.9545767&level=17"
+      }
     },
     {
       "name": "Sutton Place Hotel Revelstoke Mountain Resort",
@@ -44,7 +59,12 @@
         -118.1642354,
         50.9582747
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.1642354,50.9582747&level=17"
+      }
     }
   ]
 }

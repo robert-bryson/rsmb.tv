@@ -24,7 +24,13 @@
         -72.8900226,
         42.9645721
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8927847,42.9625509,-72.8872605,42.9665933/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
     },
     {
       "name": "Waffle Cabin",
@@ -35,7 +41,18 @@
         -72.8911262,
         42.9595516
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both aerials show the small cabin at the path junction beside the lot."
+      }
     },
     {
       "name": "Carinthia Base Lodge",
@@ -46,7 +63,13 @@
         -72.8906764,
         42.9582228
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8936631,42.956866,-72.8881395,42.9609084/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
     },
     {
       "name": "Main Base Lodge",
@@ -57,7 +80,18 @@
         -72.894391,
         42.967911
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The covered link between the main lodge wings lies within both polygons."
+      }
     },
     {
       "name": "Summit Lodge",
@@ -71,7 +105,13 @@
       "precision": "building",
       "food": [
         "The Bullwheel"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9230191,42.9581641,-72.9174953,42.9622065/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
     },
     {
       "name": "Discovery Center",
@@ -82,7 +122,13 @@
         -72.8962734,
         42.9689174
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
     },
     {
       "name": "Training Center",
@@ -93,7 +139,13 @@
         -72.8944267,
         42.9686933
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
+      }
     }
   ]
 }

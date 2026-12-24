@@ -22,7 +22,13 @@
         -116.103115,
         43.764529
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1059137,43.7625078,-116.1003163,43.7665502/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     },
     {
       "name": "Pioneer Lodge",
@@ -33,7 +39,13 @@
         -116.1019589,
         43.7713341
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1047579,43.7693129,-116.0991599,43.7733553/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     }
   ]
 }

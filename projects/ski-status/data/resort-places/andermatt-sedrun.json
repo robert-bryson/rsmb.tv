@@ -22,7 +22,17 @@
         8.5937343,
         46.6375623
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68664/46294.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "This is the same station roof and address as the Gemsstock map."
+      }
     },
     {
       "name": "Alp-Hittä",
@@ -33,7 +43,17 @@
         8.6131028,
         46.6423283
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68671/46291.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss register and the cadastral map match the chalet beside the track."
+      }
     },
     {
       "name": "GÜTSCH by Markus Neff",
@@ -44,7 +64,12 @@
         8.6216868,
         46.6559974
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68675/46284.jpeg"
+      }
     },
     {
       "name": "Restaurant Schneehüenerstock",
@@ -55,7 +80,12 @@
         8.6557424,
         46.6695136
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68687/46277.jpeg"
+      }
     }
   ]
 }

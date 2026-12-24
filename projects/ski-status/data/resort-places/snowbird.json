@@ -27,7 +27,18 @@
         "Baked & Brewed Café",
         "Tram Car Pizza"
       ],
-      "note": "Baked & Brewed Café and Tram Car Pizza are on level 2."
+      "note": "Baked & Brewed Café and Tram Car Pizza are on level 2.",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The street address, mapped building and classified lidar returns agree at Snowbird Center."
+      }
     },
     {
       "name": "Creekside Lodge",
@@ -41,7 +52,13 @@
       "precision": "building",
       "food": [
         "Creekside Café & Grill"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6715824,40.5763286,-111.66626,40.580371/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "The Cliff Lodge",
@@ -57,7 +74,13 @@
         "The Aerie",
         "The Atrium",
         "SeventyOne"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "The Lodge at Snowbird",
@@ -71,7 +94,18 @@
       "precision": "building",
       "food": [
         "Lodge Bistro"
-      ]
+      ],
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The address, hotel listing, roof and lidar all support the existing pin."
+      }
     },
     {
       "name": "The Inn",
@@ -82,7 +116,13 @@
         -111.6602454,
         40.5810884
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Iron Blosam Lodge",
@@ -96,7 +136,13 @@
       "precision": "building",
       "food": [
         "The Wildflower"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "The Nest",
@@ -104,11 +150,18 @@
       "osm": "way/564872333",
       "sheet": "0",
       "point": [
-        -111.659086,
-        40.5692097
+        -111.6590978,
+        40.569304
       ],
       "precision": "site",
-      "note": "Rebuilt near the top of Mid-Gad. The mapped site still carries the old restaurant name."
+      "note": "The Nest replaced Mid-Gad. Check the winter entrance on arrival.",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.6590978,40.569304&level=19",
+        "observation": "The pin now sits on the north part of the rebuilt restaurant. The 2024 construction footprint lines up with the finished roof in the newer view.",
+        "support": "https://www.snowbird.com/dining-shopping/dining/dining-overview/the-nest/"
+      }
     },
     {
       "name": "Entry 1",
@@ -120,7 +173,13 @@
         40.5782072
       ],
       "precision": "junction",
-      "note": "Gad Valley Drive · Creekside and the Gad Valley lots"
+      "note": "Gad Valley Drive · Creekside and the Gad Valley lots",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6715824,40.5763286,-111.66626,40.580371/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Entry 2",
@@ -132,7 +191,13 @@
         40.5803547
       ],
       "precision": "junction",
-      "note": "Snowbird Center Drive · Main and Pond lots"
+      "note": "Snowbird Center Drive · Main and Pond lots",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6671522,40.5783335,-111.6618296,40.5823759/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Entry 3",
@@ -144,7 +209,13 @@
         40.5812768
       ],
       "precision": "junction",
-      "note": "Lodge Drive · lodging access"
+      "note": "Lodge Drive · lodging access",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Entry 4",
@@ -156,7 +227,13 @@
         40.58331
       ],
       "precision": "junction",
-      "note": "Bypass Road · Cliff Lodge"
+      "note": "Bypass Road · Cliff Lodge",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Snowbird Center bus stop",
@@ -167,7 +244,19 @@
         -111.657656,
         40.581046
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Utah Transit Authority stop 18323 is within 4 m of the pin in the December 2026 feed.",
+        "source": "https://gtfsfeed.rideuta.com/GTFS.zip"
+      }
     },
     {
       "name": "Creekside uphill bus stop",
@@ -178,18 +267,41 @@
         -111.667465,
         40.578518
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6715824,40.5763286,-111.66626,40.580371/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
-      "name": "Cliff Lodge uphill bus stop",
+      "name": "Cliff Lodge portico (Alta Town Shuttle)",
       "kind": "Access",
       "osm": "node/8877961431",
       "sheet": "1",
       "point": [
-        -111.653868,
-        40.583541
+        -111.6536669,
+        40.5827954
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6565294,40.5815198,-111.6512066,40.5855622/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The 2026/27 Alta Town Shuttle picks up at the Cliff Lodge portico. Follow signs at the covered hotel drive. UTA route 994 does not list a stop here.",
+        "source": "https://www.alta.com/getting-here/alta-resort-shuttle",
+        "previous": [
+          -111.653868,
+          40.583541
+        ],
+        "previousName": "Cliff Lodge uphill bus stop"
+      }
     }
   ]
 }

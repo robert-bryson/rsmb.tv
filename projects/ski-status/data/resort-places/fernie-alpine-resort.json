@@ -24,7 +24,12 @@
       "services": [
         "Lockers",
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.086708,49.463188&level=17"
+      }
     },
     {
       "name": "Lost Boys Café",
@@ -35,7 +40,12 @@
         -115.0999057,
         49.4402381
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0999057,49.4402381&level=17"
+      }
     },
     {
       "name": "Cornerstone Lodge",
@@ -53,7 +63,12 @@
       ],
       "services": [
         "Griz Kids Centre"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0874529,49.4633908&level=17"
+      }
     },
     {
       "name": "Lizard Creek Lodge",
@@ -68,7 +83,12 @@
       "food": [
         "Cirque",
         "Ice Bar"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0862941,49.4654212&level=17"
+      }
     },
     {
       "name": "Snow Creek Lodge",
@@ -79,7 +99,12 @@
         -115.0887582,
         49.4646116
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0887582,49.4646116&level=17"
+      }
     },
     {
       "name": "The Griz Inn",
@@ -90,7 +115,12 @@
         -115.0855717,
         49.4640088
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0855717,49.4640088&level=17"
+      }
     },
     {
       "name": "Mountain Pantry Grocery & Liquor",
@@ -101,7 +131,12 @@
         -115.0850509,
         49.4627811
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0850509,49.4627811&level=17"
+      }
     }
   ]
 }

@@ -20,7 +20,12 @@
         138.3888029,
         36.9303843
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.9303843/138.3888029/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "戸狩温泉 望の湯",
@@ -31,7 +36,12 @@
         138.3938076,
         36.9374045
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.9374045/138.3938076/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

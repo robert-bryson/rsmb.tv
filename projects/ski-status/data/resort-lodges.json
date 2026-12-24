@@ -6,7 +6,9 @@
     "Overture Maps Foundation": "https://docs.overturemaps.org/attribution/",
     "Microsoft Building Footprints": "https://github.com/microsoft/GlobalMLBuildingFootprints",
     "USGS NAIP": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
-    "GSI Japan": "https://maps.gsi.go.jp/"
+    "GSI Japan": "https://maps.gsi.go.jp/",
+    "USDA NAIP": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "Lantmäteriet": "https://www.lantmateriet.se/"
   },
   "lodges": {
     "3-zinnen-dolomites": {
@@ -498,13 +500,13 @@
     },
     "bjorkliden": {
       "coordinates": [
-        18.6784911,
-        68.4015732
+        18.6797231,
+        68.4041719
       ],
-      "name": "Kåppasliften ski-pass centre",
+      "name": "Ski-pass centre by Rakkasliften",
       "kind": "skier-services",
-      "source": "https://www.openstreetmap.org/way/1150453428",
-      "approximate": true
+      "source": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=720&HEIGHT=720&SRS=EPSG:3006&BBOX=650995.19,7592367.44,651139.19,7592511.44",
+      "checkedOn": "2026-12-19"
     },
     "black-jack-cross-country-ski-club": {
       "coordinates": [
@@ -581,12 +583,13 @@
     },
     "bolton-valley-resort": {
       "coordinates": [
-        -72.849076,
-        44.421362
+        -72.8490634,
+        44.4214428
       ],
       "name": "Main Base Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/91536946"
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.851906,44.4193408,-72.846246,44.4233832/900x900.jpg?collection=naip&item=vt_m_4407234_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
     },
     "bosques-de-monterreal": {
       "coordinates": [
@@ -636,12 +639,14 @@
     },
     "brandywine": {
       "coordinates": [
-        -81.552428,
-        41.284797
+        -81.5517285,
+        41.2849229
       ],
       "name": "Brandywine Ski Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/node/654122032"
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.5555361,41.2834991,-81.5501565,41.2875415/900x900.jpg?collection=naip&item=oh_m_4108144_se_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
     },
     "breckenridge-ski-resort": {
       "coordinates": [
@@ -1356,12 +1361,13 @@
     },
     "donner-ski-ranch": {
       "coordinates": [
-        -120.33684,
-        39.326224
+        -120.3301336,
+        39.3182953
       ],
-      "name": "Donner Day Lodge",
+      "name": "Donner Ski Ranch Main Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/187356788"
+      "source": "https://www.openstreetmap.org/way/187436501",
+      "checkedOn": "2026-12-18"
     },
     "dry-hill-ski-area": {
       "coordinates": [
@@ -2199,12 +2205,13 @@
     },
     "killington": {
       "coordinates": [
-        -72.803686,
-        43.617071
+        -72.8035185,
+        43.617336
       ],
       "name": "K-1 Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/255677020"
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8064779,43.6150498,-72.8008941,43.6190922/900x900.jpg?collection=naip&item=vt_m_4307226_ne_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
     },
     "kimberley-alpine-resort": {
       "coordinates": [
@@ -2471,13 +2478,14 @@
     },
     "lookout-pass": {
       "coordinates": [
-        -115.697306,
-        47.456109
+        -115.6972396,
+        47.4559922
       ],
       "name": "Historic Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/828505881",
-      "approximate": true
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.7002953,47.4540878,-115.6943167,47.4581302/900x900.jpg?collection=naip&item=mt_m_4711535_nw_11_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-20"
     },
     "loon-mountain-resort": {
       "coordinates": [
@@ -2490,13 +2498,14 @@
     },
     "lost-trail": {
       "coordinates": [
-        -113.951939,
-        45.691979
+        -113.9521645,
+        45.6920266
       ],
       "name": "Lost Trail base lodge",
       "kind": "lodge",
-      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-113.9581155,45.6877282,-113.9458845,45.6962718&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=860,860&format=jpg&f=image",
-      "approximate": true
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9547816,45.6905533,-113.9489943,45.6945958/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
     },
     "lost-valley": {
       "coordinates": [
@@ -2509,13 +2518,14 @@
     },
     "loup-loup-ski-bowl": {
       "coordinates": [
-        -119.9110615,
-        48.3941608
+        -119.9109939,
+        48.3943315
       ],
       "name": "Wolf Den Day Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/266484156",
-      "approximate": true
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9146056,48.392642,-119.9085175,48.3966845/900x900.jpg?collection=naip&item=wa_m_4811933_se_11_060_20230722_20230912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "approximate": true,
+      "checkedOn": "2026-12-20"
     },
     "loveland-ski-area": {
       "coordinates": [
@@ -2659,12 +2669,13 @@
     },
     "marble-mountain": {
       "coordinates": [
-        -57.831461,
-        48.948194
+        -57.8310921,
+        48.9481226
       ],
       "name": "Marble Mountain Main Lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/node/2626354397"
+      "source": "https://skimarble.com/amenities/",
+      "checkedOn": "2026-12-20"
     },
     "marmot-basin": {
       "coordinates": [
@@ -4090,12 +4101,13 @@
     },
     "showdown-montana": {
       "coordinates": [
-        -110.700325,
-        46.838118
+        -110.700371,
+        46.8382123
       ],
       "name": "Showdown main lodge",
       "kind": "lodge",
-      "source": "https://www.openstreetmap.org/way/837402311"
+      "source": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.7032797,46.8360968,-110.6973703,46.8401392/900x900.jpg?collection=naip&item=mt_m_4611011_nw_12_030_20250818&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "checkedOn": "2026-12-20"
     },
     "sierra-at-tahoe-ski-resort": {
       "coordinates": [
@@ -4711,7 +4723,7 @@
       "name": "Mountain Camp Day Lodge",
       "kind": "lodge",
       "source": "https://www.openstreetmap.org/way/1428915175",
-      "approximate": true
+      "checkedOn": "2026-12-18"
     },
     "sunday-river": {
       "coordinates": [

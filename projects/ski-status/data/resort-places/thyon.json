@@ -20,7 +20,12 @@
         7.3947436,
         46.1776759
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68228/46537.jpeg"
+      }
     },
     {
       "name": "La Maya",
@@ -31,7 +36,17 @@
         7.3868597,
         46.1803571
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46535.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss register and the mapped restaurant agree at the street end of the building."
+      }
     },
     {
       "name": "Le Grenier",
@@ -42,7 +57,17 @@
         7.386444,
         46.182935
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46534.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both layers cover the building beside the address on Rue des Collons."
+      }
     },
     {
       "name": "Office Du Tourisme",
@@ -53,7 +78,14 @@
         7.3862404,
         46.1854616
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/93066/136450",
+        "observation": "The alternate view shows a small roadside roof beside the larger block. The visitor office listing agrees within 3 m.",
+        "support": "https://www.thyon.ch/ete/preparer-mon-sejour/thyon-pratique/office-de-tourisme/"
+      }
     },
     {
       "name": "Theytaz Sports",
@@ -64,7 +96,12 @@
         7.3864798,
         46.1855388
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46532.jpeg"
+      }
     },
     {
       "name": "La Luge",
@@ -75,7 +112,17 @@
         7.3846725,
         46.1809329
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46535.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss address and both shapes support the restaurant wing."
+      }
     },
     {
       "name": "Genolet Sports",
@@ -86,7 +133,17 @@
         7.3851852,
         46.179497
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46536.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines place the shop in the long roadside block."
+      }
     },
     {
       "name": "La Cambuse",
@@ -97,7 +154,12 @@
         7.3838201,
         46.18305
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46534.jpeg"
+      }
     },
     {
       "name": "Hameau A",
@@ -108,7 +170,12 @@
         7.3852739,
         46.1815886
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46535.jpeg"
+      }
     },
     {
       "name": "Hameau B",
@@ -119,7 +186,12 @@
         7.3852795,
         46.1817544
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46534.jpeg"
+      }
     },
     {
       "name": "Hameau C",
@@ -130,7 +202,12 @@
         7.3851181,
         46.1819693
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46534.jpeg"
+      }
     },
     {
       "name": "Hameau D",
@@ -141,7 +218,12 @@
         7.3851014,
         46.1821293
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68224/46534.jpeg"
+      }
     },
     {
       "name": "Les Gentianes",
@@ -152,7 +234,12 @@
         7.3864961,
         46.1822344
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46534.jpeg"
+      }
     },
     {
       "name": "Horizon",
@@ -163,7 +250,12 @@
         7.3867817,
         46.1808791
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46535.jpeg"
+      }
     },
     {
       "name": "Les Cimes",
@@ -174,7 +266,12 @@
         7.3869411,
         46.1794597
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68225/46536.jpeg"
+      }
     }
   ]
 }

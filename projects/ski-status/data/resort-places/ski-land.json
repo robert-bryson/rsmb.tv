@@ -50,7 +50,12 @@
         -147.4097628,
         65.0455084
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Fairbanks North Star Borough",
+        "url": "https://gisportal.fnsb.gov/image/rest/services/Imagery_2023_Pict_Fairbanks/MapServer/export?bbox=-16409839.375,9620187.011,-16409341.62,9620684.766&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image"
+      }
     }
   ]
 }

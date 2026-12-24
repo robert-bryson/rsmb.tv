@@ -20,7 +20,12 @@
         11.1407992,
         46.997076
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46103/69592.jpeg"
+      }
     },
     {
       "name": "Jochdohle Restaurant",
@@ -31,7 +36,12 @@
         11.1088969,
         46.9753963
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46114/69580.jpeg"
+      }
     },
     {
       "name": "Eisgrat Restaurant",
@@ -42,7 +52,12 @@
         11.1153915,
         46.9870361
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46108/69582.jpeg"
+      }
     },
     {
       "name": "Gamsgarten Restaurant",
@@ -53,7 +68,12 @@
         11.1200845,
         46.9963205
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46103/69584.jpeg"
+      }
     }
   ]
 }

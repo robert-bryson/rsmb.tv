@@ -48,7 +48,13 @@
         -89.9971615,
         46.5047743
       ],
-      "sheet": "parking0"
+      "sheet": "parking0",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet.",
+        "source": "https://www.snowriver.com/mountain-info/trail-map-mountain-stats"
+      }
     }
   ],
   "imagery": {

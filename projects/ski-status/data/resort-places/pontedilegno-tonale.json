@@ -20,7 +20,12 @@
         10.4890556,
         46.2392051
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.4890556,46.2392051&level=17"
+      }
     },
     {
       "name": "Capanna Presena",
@@ -31,7 +36,12 @@
         10.5798725,
         46.2276679
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.5798725,46.2276679&level=17"
+      }
     }
   ]
 }

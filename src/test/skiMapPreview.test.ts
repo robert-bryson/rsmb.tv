@@ -54,6 +54,45 @@ describe('map preview placement', () => {
         expect(obstacles.some(rect => overlaps(rect, box))).toBe(false);
     });
 
+    it('keeps the SR-158 snapshot above the Powder Mountain base cluster', () => {
+        const obstacles = [
+            [10, 10, 781, 44], [197, 536, 145, 51], [360, 298, 149, 51], [124, 240, 135, 51],
+            [6, 567, 157, 51], [485, 495, 44, 44], [308, 444, 44, 44], [358, 425, 44, 44],
+            [429, 394, 44, 44], [333, 374, 44, 44], [358, 477, 44, 44], [264, 365, 44, 44], [495, 377, 44, 44],
+        ].map(([left, top, w, h]) => ({ left, top, right: left + w, bottom: top + h }));
+        const anchor = { x: 355, y: 396 };
+        const box = previewPosition(anchor, 1030, 790, 304, 245, obstacles, 26, true)!;
+        expect(box.left).toBeGreaterThan(509);
+        expect(box.bottom).toBeLessThan(anchor.y);
+        expect(obstacles.some(rect => overlaps(rect, box))).toBe(false);
+        expect(travellingToPreview(anchor, { x: 462, y: 383 }, box)).toBe(true);
+    });
+
+    it('keeps the Breckenridge snow stake image above the nearby camera pins', () => {
+        const obstacles = [
+            [10, 10, 781, 44], [259, 581, 199, 51], [576, 177, 165, 51], [579, 232, 142, 51],
+            [173, 77, 75, 51], [581, 338, 44, 44], [343, 373, 44, 44], [525, 533, 44, 44],
+            [474, 521, 44, 44], [665, 421, 44, 44], [494, 294, 44, 44], [326, 322, 44, 44],
+            [292, 390, 44, 44], [627, 338, 44, 44], [448, 352, 44, 44],
+        ].map(([left, top, w, h]) => ({ left, top, right: left + w, bottom: top + h }));
+        const box = previewPosition({ x: 470, y: 374 }, 1030, 790, 200, 234, obstacles, 26, true)!;
+        expect(box.bottom).toBeLessThan(322);
+        expect(obstacles.some(rect => overlaps(rect, box))).toBe(false);
+    });
+
+    it('finds space beyond a dense camera cluster before dropping the compact image', () => {
+        const anchor = { x: 659, y: 493 };
+        const cluster = { left: 422, top: 187, right: 1078, bottom: 707 };
+        const toolbar = { left: 10, top: 10, right: 1142, bottom: 54 };
+        const obstacles = [toolbar, cluster];
+        expect(previewPosition(anchor, 1152, 910, 200, 220, obstacles, 26, true)).toBeUndefined();
+        const card = previewPosition(anchor, 1152, 910, 200, 220, obstacles, 26, 'compact')!;
+        expect(card.right).toBe(cluster.left - 3);
+        expect(card.top).toBe(anchor.y - 110);
+        expect(previewPosition(anchor, 1152, 910, 200, 220, [...obstacles,
+            { ...cluster, left: 0, right: 422 }], 26, 'compact')).toBeUndefined();
+    });
+
     it('protects diagonal travel across a gap without swallowing a neighboring marker', () => {
         const origin = { x: 150, y: 230 };
         const card = { left: 50, right: 250, top: 70, bottom: 200 };

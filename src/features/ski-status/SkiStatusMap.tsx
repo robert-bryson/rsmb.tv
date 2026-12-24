@@ -19,7 +19,8 @@ import { markerLegend, type MarkerMode } from './mapAppearance';
 import { skiMapAttribution } from './mapAttribution';
 import { connectMapPreviews, lineUnderPin, type MapPreview } from './mapPreview';
 import { markerFacts } from './markerFacts';
-import { mountainCamera, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
+import { mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
+import type { FeatureRow } from '../../../shared/skiFeatureDirectory';
 import { mountainZoom } from './mountainZoom';
 import { groupSkiAreas, regionZoom, splitInterval } from './skiGroupLayout';
 import { SkiAreaGroups } from './SkiAreaGroups';
@@ -63,6 +64,7 @@ const providerStyle = () => cartoVectorStyleUrl('dark-matter');
 
 export interface SkiTerrainRequest {
     id: string;
+    feature?: FeatureRow;
     mode?: MountainMode;
     previousView?: MapCamera;
 }
@@ -288,6 +290,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const places = useResortPlaces(visible ? mountain?.id : undefined);
     const [showPlaces, setShowPlaces] = useState(true);
     const [site, setSite] = useState<PlaceTarget & { opener?: HTMLElement }>();
+    const [landmark, setLandmark] = useState<FeatureRow>();
+    const located = useRef<SkiTerrainRequest>(undefined);
+    if (landmark && (!mountain || terrainRequest?.feature !== landmark || (landmark[0] === 'Peak' && !peaks))) setLandmark(undefined);
     if (site && (!showPlaces || !places.data?.places.includes(site.place))) setSite(undefined);
     const [showCameras, setShowCameras] = useState(true);
     const [inspection, setInspection] = useState<Inspection>();
@@ -355,7 +360,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const updateDrivingMap = useEffectEvent((map: maplibre.Map) => {
         if (map.getLayer(pointLayer)) syncDrivingMap(map, drivingGeoJson);
     });
-    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, willDockDetails, mountainMode }));
+    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, willDockDetails, mountainMode, terrainRequest }));
     const initialCamera = useEffectEvent((element: HTMLElement) => {
         if (camera) return camera;
         if (searchedArea) return { center: searchedArea.center, zoom: searchedArea.zoom };
@@ -372,7 +377,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         setInspection(undefined);
         restoreMapFocus(inspection?.opener);
     }
+    const clearSearchTarget = useCallback((request: Props['terrainRequest']) => {
+        located.current = request;
+        setLandmark(undefined);
+    }, []);
     function inspect(hits: Inspection['hits'], opener: HTMLElement, pin?: HTMLElement) {
+        clearSearchTarget(terrainRequest);
         setDrivingItem(undefined);
         setSite(undefined);
         setLayersOpen(false);
@@ -392,6 +402,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const clearSelection = useEffectEvent(() => {
         if (inspection) clearInspection();
         else if (site) clearPlace();
+        else if (landmark) setLandmark(undefined);
         else if (drivingItemId) closeDrivingInfo();
         else return false;
         return true;
@@ -604,6 +615,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         if (mountain && mountainMode) {
             if (showRequestedTerrain) {
                 appliedTerrainRequest.current = terrainRequest;
+                if (terrainRequest.feature && previous?.mode === mountainMode && !selectionChanged) return;
                 if (terrainAnimation.current?.id === terrainRequest.id) return;
                 if (!previous?.mode) previousView.current ??= terrainRequest.previousView ?? readCamera(map);
                 terrainAnimation.current = terrainRequest;
@@ -758,7 +770,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 syncCamera(instance);
                 queueViewport();
             });
-            instance.on('movestart', () => {
+            instance.on('movestart', event => {
+                // Programmatic fits and resizes also emit movestart. Only user input supersedes a pending lookup.
+                if (event.originalEvent) located.current = current().terrainRequest;
                 window.clearTimeout(markerClickTimer);
                 clickedMarker = undefined;
                 setMoving(true);
@@ -827,6 +841,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 if (!item && !area && inspectPoint(instance, event.point, touch)) return;
                 const road = item ?? (!area && drivingHit(instance, event.point, 6));
                 if (road) {
+                    clearSearchTarget(data.terrainRequest);
                     drivingOpener.current = canvas;
                     setLayersOpen(false);
                     setInspection(undefined);
@@ -883,7 +898,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             appliedDrivingRequest.current = undefined;
             terrainAnimation.current = undefined;
         };
-    }, [attempt, cameraReader, mapRegion, setHovered]);
+    }, [attempt, cameraReader, clearSearchTarget, mapRegion, setHovered]);
 
     useEffect(() => {
         mapRef.current?.getSource<maplibre.GeoJSONSource>(sourceId)?.setData(points);
@@ -1052,6 +1067,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         .filter(feature => mapZoom >= visibleDrivingZoom(feature) && containsDrivingPoint(feature.point))
         .map(feature => ({ id: feature.id, label: `${mapDrivingLabel(feature)} · ${feature.label}` })) : [];
     function refitMountain() {
+        clearSearchTarget(terrainRequest);
         setSite(undefined);
         setInspection(undefined);
         const map = mapRef.current;
@@ -1073,6 +1089,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         restoreMapFocus(site?.opener);
     }
     function locateFeature(feature: MountainTarget | CameraPin | PlaceTarget, opener?: HTMLElement) {
+        clearSearchTarget(terrainRequest);
         clearMapPreview();
         const map = mapRef.current;
         if (!map || !mountain || !mountainMode) return;
@@ -1085,7 +1102,8 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             setShowPlaces(true);
             const lot = feature.place.outline;
             const zoom = lot ? mountainCamera({ ...mountain, outline: lot }, clientWidth, clientHeight, mountainMode, map.getBearing()).zoom : 16.5;
-            map.easeTo({ center: feature.place.point, zoom: Math.max(detailZoom.current, zoom), duration });
+            map.easeTo({ center: feature.building?.point ?? feature.place.point,
+                zoom: Math.max(detailZoom.current, feature.building ? 17.5 : zoom), duration });
             return;
         }
         if ('point' in feature) {
@@ -1100,6 +1118,50 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         if ('landmark' in feature) map.getCanvas().focus({ preventScroll: true });
         map.easeTo({ center: target.center, zoom: Math.max(detailZoom.current, target.zoom), duration });
     }
+    // The fitter, local network, places and cameras can finish in any order.
+    // Only consume the latest request, and never refocus it after a manual pan.
+    const locateSearch = useEffectEvent(() => {
+        const map = mapRef.current;
+        if (!map || !mountain || !terrainRequest?.feature || terrainRequest.id !== mountain.id ||
+            terrainRequest === located.current) return;
+        const [kind, name, location] = terrainRequest.feature;
+        let target: MountainTarget | PlaceTarget | CameraPin | undefined;
+        if (location?.place !== undefined) {
+            const place = places.data?.places[location.place];
+            if (!place) return;
+            const building = location.building === undefined ? undefined : place.buildings?.[location.building];
+            target = { place, name: building ? place.name : name, building };
+        } else if (location?.camera !== undefined) {
+            target = cameras?.pins.find(pin => pin.index === location.camera);
+        } else if (location?.point) {
+            target = { name, landmark: { kind: kind === 'Peak' ? 'peak' : 'base', name, title: kind, point: location.point } };
+        } else if (location?.segment !== undefined) {
+            const line = (kind === 'Lift' ? mountain.lifts : [...mountain.runs, ...mountain.trails])[location.segment];
+            if (line && !line.name.trim()) target = { name, type: kind === 'Lift' ? 'lift' : 'trail', paths: [line.path] };
+        } else {
+            const type = kind === 'Lift' ? 'lift' : 'trail';
+            target = mountainTargets(mountain, true, true).flatMap(group => group.items)
+                .find(item => 'paths' in item && item.type === type && item.name === name);
+        }
+        if (!target) return;
+        locateFeature(target, map.getCanvas());
+        if (location?.point) setLandmark(terrainRequest.feature);
+    });
+    useEffect(() => {
+        if (!interactive || !terrainRequest?.feature || terrainRequest.id !== mountain?.id || located.current === terrainRequest) return;
+        const frame = requestAnimationFrame(() => locateSearch());
+        return () => cancelAnimationFrame(frame);
+    }, [interactive, terrainRequest, mountain, places.data, cameras?.pins]);
+    useEffect(() => {
+        const map = mapRef.current;
+        const point = landmark?.[2]?.point;
+        if (!map || !interactive || !landmark || !point) return;
+        const element = document.createElement('span');
+        element.className = 'ski-search-landmark';
+        element.textContent = (landmark[2]?.approximate ? 'Approx. ' : '') + landmark[1];
+        const marker = new maplibre.Marker({ element, anchor: 'bottom' }).setLngLat(point).addTo(map);
+        return () => { marker.remove(); };
+    }, [interactive, landmark]);
     function showFeature(hit: Inspection['hits'][number], paths?: [number, number][][]) {
         const map = mapRef.current;
         if (!map) return;
@@ -1137,6 +1199,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         const button = event.target.closest<HTMLElement>('.ski-place-pin, .ski-camera-pin');
         const map = mapRef.current;
         if (!button || !map) return;
+        clearSearchTarget(terrainRequest);
         clearMapPreview();
         setInspection(undefined);
         setDrivingItem(undefined);
@@ -1156,6 +1219,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             event.preventDefault();
             event.stopPropagation();
             dismissOverlay();
+            return;
+        }
+        if (landmark) {
+            event.preventDefault();
+            event.stopPropagation();
+            setLandmark(undefined);
             return;
         }
         if (inspection) {
@@ -1244,6 +1313,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                     setLayersOpen(false);
                     setInspection(undefined);
                     setSite(undefined);
+                    clearSearchTarget(terrainRequest);
                     setDrivingItem(id);
                 }}
                 onChange={(key, value) => {
@@ -1261,7 +1331,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         {motionPaths && <SkiMountainMotion mapRef={mapRef} paths={motionPaths} onSceneChange={setSceneKey} runsVisible={terrainConventions.length > 0} />}
         {interactive && localView && (mountain || (tilted && localView.mapped)) &&
             <SkiMountainLabels mapRef={mapRef} view={localView} units={units} peaks={peaks} preview={!mountain}
-                places={showPlaces && places.data ? { sites: places.data.places, selected: site?.place, onChoose: locateFeature } : undefined}
+                places={showPlaces && places.data ? { sites: places.data.places, selected: site, onChoose: locateFeature } : undefined}
                 network={showResortTerrain} operations={operations} cameras={showCameras ? cameras : undefined} />}
         {interactive && inspection && <SkiFeatureDetails key={inspection.hits.map(hit => hit.key).join('|')} inspection={inspection}
             mapRef={mapRef} dock={featureDock} units={units} area={inspectedArea}
@@ -1304,7 +1374,8 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                     onClick={retrySkiTerrain}>Retry ski terrain</button></p>}
             </div>}
             {interactive && site && mountain && places.data && <SkiPlaceDetails area={mountain.id} target={site}
-                data={places.data} mapRef={mapRef} onClear={clearPlace} />}
+                data={places.data} mapRef={mapRef} onClear={clearPlace}
+                onLocate={next => locateFeature(next, site.opener)} />}
             {interactive && places.data === null && <p className="ski-mountain-note" role="status">
                 Resort places unavailable. <button type="button" className="pointer-events-auto text-cyan-200 underline" onClick={places.retry}>Retry places</button>
             </p>}

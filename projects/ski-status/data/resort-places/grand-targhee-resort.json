@@ -22,7 +22,13 @@
         -110.9576541,
         43.7886583
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-12"
+      }
     },
     {
       "name": "Rendezvous Lodge",
@@ -40,6 +46,12 @@
       ],
       "tenantSheets": {
         "Powder Cache": "grand-targhee-resort-0-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-12"
       }
     },
     {
@@ -51,7 +63,18 @@
         -110.9581864,
         43.7884909
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines put the pin along the northwest wall of this lodge."
+      }
     },
     {
       "name": "Teewinot Lodge",
@@ -62,7 +85,13 @@
         -110.9581199,
         43.7877657
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-12"
+      }
     },
     {
       "name": "Habitat Dirt + Snow",
@@ -73,7 +102,13 @@
         -110.95783,
         43.7885
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9607201,43.7862986,-110.9551204,43.7903411/900x900.jpg?collection=naip&item=wy_m_4311009_sw_12_060_20240712&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-12"
+      }
     }
   ]
 }

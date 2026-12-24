@@ -26,7 +26,14 @@
         -120.1211469,
         39.2748048
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/99927/43602",
+        "observation": "A small structure sits by the rink in the alternate view. Confirm seasonal bar service locally.",
+        "support": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/overlook-bar.aspx"
+      }
     },
     {
       "name": "Coffeebar",
@@ -37,7 +44,18 @@
         -120.1217302,
         39.2756926
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The café pin sits on the corner of the north village block."
+      }
     },
     {
       "name": "Euro Snack",
@@ -48,7 +66,18 @@
         -120.1206688,
         39.2747103
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The snack counter is on the southwest side of the mapped building."
+      }
     },
     {
       "name": "Frites",
@@ -59,7 +88,19 @@
         -120.1212677,
         39.2749472
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The signed Frites kiosk matches the small structure beside the skating rink on the winter directory.",
+        "source": "https://www.northstarcalifornia.com/explore-the-resort/the-village/dining/frites.aspx"
+      }
     },
     {
       "name": "Los Arcos",
@@ -70,7 +111,13 @@
         -120.1206405,
         39.2755423
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Petra",
@@ -81,7 +128,13 @@
         -120.120613,
         39.2753976
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Rubicon Pizza Company",
@@ -92,7 +145,13 @@
         -120.1211441,
         39.2752566
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "The Lodge at Big Springs",
@@ -103,7 +162,13 @@
         -120.1261167,
         39.2641641
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1279686,39.2615755,-120.1227474,39.2656179/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "The Ritz-Carlton, Lake Tahoe",
@@ -114,7 +179,13 @@
         -120.1276434,
         39.2671007
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1302541,39.2650795,-120.1250327,39.2691219/900x900.jpg?collection=naip&item=ca_m_3912047_se_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Timber Creek Lodge",
@@ -125,7 +196,13 @@
         -120.1204144,
         39.2756372
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Cross Country, Telemark & Snowshoe Center",
@@ -136,7 +213,13 @@
         -120.1245993,
         39.2630293
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1279686,39.2615755,-120.1227474,39.2656179/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Day Lockers",
@@ -147,7 +230,19 @@
         -120.121339,
         39.2747838
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The day lockers are under the Village Overlook beside the skating rink and skate rentals. The marker shows the complex.",
+        "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/guest-services.aspx"
+      }
     },
     {
       "name": "My Epic Gear Member Services",
@@ -158,7 +253,13 @@
         -120.1204554,
         39.2739807
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Northstar Logo Co",
@@ -169,7 +270,13 @@
         -120.1211041,
         39.2755207
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Northstar Sports Village Rentals",
@@ -180,7 +287,13 @@
         -120.1197186,
         39.2748735
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Surefoot",
@@ -191,7 +304,18 @@
         -120.1213553,
         39.2756994
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1233354,39.2728188,-120.1181134,39.2768613/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines meet along the shop frontage."
+      }
     },
     {
       "name": "Caboose Hut",
@@ -202,7 +326,13 @@
         -120.1121365,
         39.2552158
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1147468,39.2531946,-120.1095262,39.257237/900x900.jpg?collection=naip&item=ca_m_3912048_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     }
   ]
 }

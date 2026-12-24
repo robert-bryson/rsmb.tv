@@ -22,7 +22,14 @@
         -121.4882163,
         46.9288334
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.4882163,46.9288334&level=18",
+        "observation": "The alternate view shows the round roof on a square pad at the base of Rainier Express. Both summer surveys show the clearing.",
+        "support": "https://www.crystalmountainresort.com/things-to-do/event-calendar/25over-the-top-rail-jam"
+      }
     },
     {
       "name": "Snorting Elk Cellar",
@@ -30,10 +37,26 @@
       "osm": "node/1889339106",
       "sheet": "crystal-mountain-0-p1",
       "point": [
-        -121.475786,
-        46.9368241
+        -121.4758255,
+        46.9366624
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The hotel identifies the cellar beneath Alpine Inn. The venue listing also falls inside this wing.",
+        "source": "https://www.crystalhotels.com/dining",
+        "previous": [
+          -121.475786,
+          46.9368241
+        ]
+      }
     },
     {
       "name": "Summit House",
@@ -44,7 +67,13 @@
         -121.5003315,
         46.9350997
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5032916,46.9330785,-121.4973714,46.9371209/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
     },
     {
       "name": "Campbell Basin Lodge",
@@ -55,7 +84,13 @@
         -121.5017411,
         46.9248848
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.5047006,46.9228636,-121.4987816,46.926906/900x900.jpg?collection=naip&item=wa_m_4612104_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
     },
     {
       "name": "Mountain Commons Lodge",
@@ -66,7 +101,19 @@
         -121.474361,
         46.935285
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named outline matches the new base lodge. The resort dates its opening to 2024 and older imagery shows construction.",
+        "source": "https://www.crystalmountainresort.com/discover-crystal/about-crystal"
+      }
     },
     {
       "name": "Alpine Inn",
@@ -80,7 +127,13 @@
       "precision": "building",
       "food": [
         "Alpine Inn Restaurant"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4770464,46.9342968,-121.4711261,46.9383392/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
     },
     {
       "name": "Quicksilver Lodge",
@@ -91,7 +144,14 @@
         -121.4723134,
         46.937351
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4752736,46.9353298,-121.4693532,46.9393722/900x900.jpg?collection=naip&item=wa_m_4612105_sw_10_060_20210718&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2021-07-18",
+        "observation": "The July 2021 photo shows the long lodge roof beneath the shadow in the 2023 survey."
+      }
     },
     {
       "name": "Village Inn",
@@ -102,7 +162,13 @@
         -121.4725846,
         46.9381225
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      }
     },
     {
       "name": "Upper C Lot",
@@ -159,7 +225,18 @@
         -121.4723466,
         46.9404742
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.4754259,46.9372771,-121.4695053,46.9413196/900x900.jpg?collection=naip&item=wa_m_4612105_nw_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-02"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The parking outline follows the narrow cleared strip beside the tree line."
+      }
     }
   ]
 }

@@ -24,7 +24,12 @@
         -119.059306,
         50.3593403
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.059306,50.3593403&level=17"
+      }
     },
     {
       "name": "The Bulldog Grand Cafe",
@@ -35,7 +40,12 @@
         -119.0588529,
         50.3591752
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0588529,50.3591752&level=17"
+      }
     },
     {
       "name": "Paradise Camp",
@@ -46,7 +56,12 @@
         -119.0424972,
         50.3818136
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0424972,50.3818136&level=17"
+      }
     },
     {
       "name": "Firelight Lodge",
@@ -57,7 +72,17 @@
         -119.0615582,
         50.3575694
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0615582,50.3575694&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hotel outline and roof agree along the inside of the bend."
+      }
     },
     {
       "name": "Lord Aberdeen Hotel",
@@ -68,7 +93,12 @@
         -119.0591496,
         50.3594422
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0591496,50.3594422&level=17"
+      }
     },
     {
       "name": "Snowbird Lodge",
@@ -79,7 +109,12 @@
         -119.0582834,
         50.3607374
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0582834,50.3607374&level=17"
+      }
     },
     {
       "name": "The Bulldog Hotel",
@@ -90,7 +125,12 @@
         -119.0587279,
         50.3591929
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0587279,50.3591929&level=17"
+      }
     },
     {
       "name": "Vance Creek Hotel",
@@ -101,7 +141,12 @@
         -119.0586533,
         50.3600861
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0586533,50.3600861&level=17"
+      }
     },
     {
       "name": "Lord Aberdeen Market",
@@ -112,7 +157,12 @@
         -119.0593001,
         50.3595587
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0593001,50.3595587&level=17"
+      }
     },
     {
       "name": "Village Ski Shop",
@@ -123,7 +173,17 @@
         -119.0586795,
         50.3599421
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0586795,50.3599421&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The village block contains the shop pin near the southeast wall."
+      }
     },
     {
       "name": "Mountain View Cabin",
@@ -134,7 +194,13 @@
         -119.0491745,
         50.3449967
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0491745,50.3449967&level=19",
+        "observation": "The higher-detail view separates the small cabin roof from trees at the edge of the trail."
+      }
     }
   ]
 }

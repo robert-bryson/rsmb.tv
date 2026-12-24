@@ -20,7 +20,12 @@
         12.9909196,
         47.2233815
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45981/70265.jpeg"
+      }
     },
     {
       "name": "Gasthof Maislau",
@@ -31,7 +36,17 @@
         12.9929023,
         47.2235345
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45981/70266.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The inn sits on the roadside wing in both geometry layers."
+      }
     }
   ]
 }

@@ -20,7 +20,13 @@
         -74.107285,
         43.712416
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.1090735,43.7092177,-74.1034811,43.7132601/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
     },
     {
       "name": "Ski Shop",
@@ -31,7 +37,13 @@
         -74.1052696,
         43.7100618
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.1090735,43.7092177,-74.1034811,43.7132601/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
     },
     {
       "name": "Sugar House",
@@ -42,7 +54,13 @@
         -74.0781455,
         43.724386
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.0809424,43.7223648,-74.0753486,43.7264072/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-10-04"
+      }
     }
   ]
 }

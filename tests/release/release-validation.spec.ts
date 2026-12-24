@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateReleasePreview, type ReleaseValidationReport } from '../../scripts/validate-release-preview.js';
 import { expectedHostingHeaders } from '../../scripts/release-headers.js';
+import { pageMetadataHtml } from '../../scripts/pageMetadataHtml';
+import { articleMetadata, staticPageMetadata } from '../../src/utils/pageMetadata';
 import { SKI_TERRAIN_ROUTE } from '../../scripts/release-ski-terrain.ts';
 import { makeAirport, makeFlight } from '../../src/test/helpers/flights';
 import { flightsSchema, visitedAirportsSchema } from '../../shared/flightSchemas';
@@ -29,7 +31,7 @@ const routes = ['/', '/about', '/posts', '/projects', '/projects/flights/map?sta
     '/projects/temperature-records/map', '/projects/temperature-records/map?view=state',
     '/projects/temperature-records/map?view=county', '/projects/tornado-tracks/map', SKI_TERRAIN_ROUTE];
 type Failure = 'aborted-css' | 'aborted-worker' | 'track-http' | 'csp' | 'cache' | 'image' | 'about' | 'deployment' | 'map-console'
-    | 'deployment-redirect' | 'deployment-job-changed'
+    | 'deployment-redirect' | 'deployment-job-changed' | 'pins-home' | 'lost-query' | 'article-home' | 'article-image'
     | 'terrain-full' | 'terrain-range' | 'terrain-bytes' | 'terrain-run' | 'terrain-no-requests' | 'terrain-digest' | 'terrain-path';
 
 const flights = flightsSchema.parse({ type: 'FeatureCollection', features: [{ type: 'Feature',
@@ -121,6 +123,10 @@ if (location.pathname === '/projects/flights/map') {
 `;
 
 async function startPreview(failure?: Failure, localOnly = false) {
+    const articles = [
+        articleMetadata({ title: 'New post', slug: 'new-post', description: 'A new post', tags: [], date: '2026-12-23' }),
+        articleMetadata({ title: 'Older trip', slug: 'older-trip', format: 'trip', description: 'A trip', tags: [], date: '2026-12-22' }),
+    ];
     const servedPreviews = new Set<string>();
     const requests: string[] = [];
     let deploymentReads = 0;
@@ -134,7 +140,28 @@ async function startPreview(failure?: Failure, localOnly = false) {
         if (failure === 'cache' && pathname === '/assets/application.js') headers['cache-control'] = 'public, max-age=0';
         let body: string | Buffer;
         let contentType: string;
-        if (pathname === '/deployment.json' && failure === 'deployment-redirect') {
+        if (pathname === '/flights' || pathname === '/bookend') {
+            const search = failure === 'lost-query' ? '' : new URL(request.url!, 'http://fixture.invalid').search;
+            const location = pathname === '/flights' ? '/projects/flights/map' + search : 'https://bookend.rsmb.tv/';
+            response.writeHead(302, { ...headers, location }).end();
+            return;
+        } else if (pathname === '/feed.json') {
+            body = JSON.stringify({ items: articles.map(({ title, ogUrl }) => ({ title, url: ogUrl })) });
+            contentType = 'application/feed+json; charset=utf-8';
+        } else if (pathname === '/older-trip' || pathname === '/older-trip/') {
+            response.writeHead(302, { ...headers, location: '/trips/older-trip' }).end();
+            return;
+        } else if (['/new-post', '/new-post/', '/blog/new-post', '/older-trip.html', '/older-trip/index.html', '/trips/older-trip'].includes(pathname)) {
+            let metadata = pathname.includes('older-trip') ? articles[1] : articles[0];
+            if (pathname === '/new-post' && failure === 'article-home') metadata = staticPageMetadata('/');
+            if (pathname === '/new-post/' && failure === 'article-image') metadata = { ...metadata, ogImage: 'https://www.rsmb.tv/wrong.jpg' };
+            body = pageMetadataHtml('<html><head><title>Site</title></head></html>', metadata);
+            contentType = 'text/html; charset=utf-8';
+        } else if (pathname.startsWith('/projects/pins-of-inaccessibility')) {
+            const route = failure === 'pins-home' && pathname.endsWith('/map') ? '/' : pathname.replace(/\/$/, '');
+            body = pageMetadataHtml('<html><head><title>Site</title></head></html>', staticPageMetadata(route));
+            contentType = 'text/html; charset=utf-8';
+        } else if (pathname === '/deployment.json' && failure === 'deployment-redirect') {
             response.writeHead(302, { ...headers, location: '/alternate-deployment.json' }).end();
             return;
         } else if (pathname === '/deployment.json' || pathname === '/alternate-deployment.json') {
@@ -264,6 +291,10 @@ test('rejects an aborted stylesheet even when headings remain visible', async ({
 });
 
 for (const [description, failure, diagnostic] of [
+    ['a map link that drops the filter', 'lost-query', /Wrong redirect for \/flights/],
+    ['homepage metadata on a published article shortcut', 'article-home', /Wrong initial HTML metadata for \/new-post/],
+    ['wrong preview image on a trailing slash shortcut', 'article-image', /Wrong initial HTML metadata for \/new-post\//],
+    ['homepage metadata on the Pins map', 'pins-home', /Wrong initial HTML metadata for \/projects\/pins-of-inaccessibility\/map/],
     ['a failed worker whose onerror handler suppresses the page error', 'aborted-worker', /Request failed:.*map-worker\.js/i],
     ['an HTTP failure for external tornado geometry', 'track-http', /HTTP 503.*tornadoes\/tracks\/2025\.geojson/i],
     ['a changed document security policy', 'csp', /content-security-policy mismatch/i],

@@ -1,0 +1,1243 @@
+{
+  "manifest": "manifests/20261223T182040Z.json",
+  "bases": [
+    {
+      "area": "ischgl-samnaun",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Fimbabahn A3",
+        "osm": "node/247908235",
+        "sector": "Ischgl · Fimba",
+        "tenants": [
+          {
+            "name": "Silvretta Sports Fimba heated ski depot",
+            "kind": "Services",
+            "source": "large-base-19-1"
+          },
+          {
+            "name": "Silvretta Sports Fimba ski service",
+            "kind": "Services",
+            "source": "large-base-19-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Hotel Fliana",
+          "sector": "Ischgl · Fimba",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/173046658",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-19-2",
+          "point": [
+            10.2931953,
+            47.0123055
+          ],
+          "view": "8b6d57e8823552f3d3602d70ee967909d78810b23aed87e2baf99e95dd9c904a",
+          "observation": "The hotel sits between the Fimba and Pardatschgrat terminals. The Freeride point lies inside the hotel outline.",
+          "outline": [
+            [
+              10.2930226,
+              47.0121702
+            ],
+            [
+              10.2931675,
+              47.0124751
+            ],
+            [
+              10.2933571,
+              47.0124387
+            ],
+            [
+              10.2932996,
+              47.0122953
+            ],
+            [
+              10.293269,
+              47.0122995
+            ],
+            [
+              10.2932004,
+              47.0121359
+            ],
+            [
+              10.2930226,
+              47.0121702
+            ]
+          ],
+          "mappedName": "Fliana",
+          "tenants": [
+            {
+              "name": "Freeride Après-Ski Bar",
+              "kind": "Dining",
+              "source": "large-base-19-3"
+            },
+            {
+              "name": "Hotel Fliana spa",
+              "kind": "Services",
+              "source": "large-base-19-4"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/247908235",
+          "source": "large-base-19-1",
+          "point": [
+            10.293635,
+            47.0116185
+          ],
+          "destination": "Silvretta Sports Fimba heated ski depot"
+        },
+        {
+          "osm": "way/173046658",
+          "source": "large-base-19-5",
+          "point": [
+            10.293261408806,
+            47.012328863098
+          ],
+          "destination": "Freeride Après-Ski Bar"
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Fimba toilets",
+          "nextCheck": "Confirm public access and the entrance to the toilets mapped near the station.",
+          "sources": [
+            "large-base-19-6"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-19-1": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-fimbabahn-talstation-depot-service_infra_100005416",
+          "label": "Visitor guide",
+          "sha256": "4ffc1053bed3bbcd59717d08c297fd26111c0e6e6d05d707607340fdd42537fb"
+        },
+        "large-base-19-2": {
+          "url": "https://www.fliana.com/en/fliana-feel-good/best-location/",
+          "label": "Visitor guide",
+          "sha256": "97f9eed3222d8425c6f369033323b7d30c4131d148456186465d1baf6a1831b9"
+        },
+        "large-base-19-3": {
+          "url": "https://www.fliana.com/en/fliana-feel-good/apres-ski-lounge/",
+          "label": "Visitor guide",
+          "sha256": "38cb99848a85b12b2a6d46634e3f13317ec7aee1d22780cd1798a26bb99d3c2c"
+        },
+        "large-base-19-4": {
+          "url": "https://www.fliana.com/en/",
+          "label": "Visitor guide",
+          "sha256": "962f417822bc7201bdf3a3568ca9ff02850b73fb8b19c8411748a2bc7c34bdee"
+        },
+        "large-base-19-5": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/freeride_infra_100002963",
+          "label": "Visitor guide",
+          "sha256": "83508b8d76ce553611d386b32b14e804b607d48d0fd53b83a7e452f439e6397a"
+        },
+        "large-base-19-6": {
+          "url": "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+          "label": "Visitor guide",
+          "sha256": "337e1a1492b98216ca142e75f8bd5ce7e9a6f5607c1242d1353cffba2c2317e2"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "ischgl-samnaun",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Twinliner valley station",
+        "osm": "way/138957401",
+        "sector": "Samnaun · Ravaisch"
+      },
+      "additions": [
+        {
+          "name": "Sport Sot Punt ski rental",
+          "sector": "Samnaun · Ravaisch",
+          "kind": "Services",
+          "precision": "building",
+          "osm": "way/130871986",
+          "group": "geo8_25",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-20-1",
+          "point": [
+            10.3718788,
+            46.9508019
+          ],
+          "view": "dacafca472e6c88a04186384412b7a84c834faaff200caa301f03406bbff778e",
+          "observation": "The building at Talstrasse 65 contains the rental shop and café.",
+          "outline": [
+            [
+              10.3717998,
+              46.9508763
+            ],
+            [
+              10.3719331,
+              46.9508552
+            ],
+            [
+              10.3719909,
+              46.9507899
+            ],
+            [
+              10.3719356,
+              46.9507664
+            ],
+            [
+              10.3718441,
+              46.9507276
+            ],
+            [
+              10.3717584,
+              46.9507395
+            ],
+            [
+              10.3717998,
+              46.9508763
+            ]
+          ],
+          "tenants": [
+            {
+              "name": "Café Sot Punt",
+              "kind": "Dining",
+              "source": "large-base-20-2"
+            }
+          ]
+        },
+        {
+          "name": "Bergpraxis Samnaun",
+          "sector": "Samnaun · Ravaisch",
+          "kind": "Services",
+          "precision": "building",
+          "osm": "way/138957817",
+          "group": "geo8_25",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-20-3",
+          "point": [
+            10.3746407,
+            46.9523821
+          ],
+          "view": "1f95e22316ffc1029da499162dfca59fa25e57a6e64703e915b6932bb39494bd",
+          "observation": "The medical practice address at Pozstrasse 3 matches this building. The pin identifies the building only.",
+          "outline": [
+            [
+              10.3744931,
+              46.952381
+            ],
+            [
+              10.3746867,
+              46.9524811
+            ],
+            [
+              10.3747927,
+              46.9523855
+            ],
+            [
+              10.3747173,
+              46.9523465
+            ],
+            [
+              10.3747302,
+              46.952335
+            ],
+            [
+              10.3746299,
+              46.9522832
+            ],
+            [
+              10.3745829,
+              46.9523256
+            ],
+            [
+              10.3745649,
+              46.9523163
+            ],
+            [
+              10.3744931,
+              46.952381
+            ]
+          ]
+        },
+        {
+          "name": "Samnaun-Ravaisch Bergbahnen bus stop",
+          "sector": "Samnaun · Ravaisch",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/289054012",
+          "group": "geo8_25",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-base-20-4",
+          "point": [
+            10.3752393,
+            46.9512139
+          ],
+          "view": "0d062ed5cf50348f2503b44ad1998acb3ef50a7a76d766f224dfa5ce28dd5b7f",
+          "observation": "The stop is on the forecourt of the lower cable car station.",
+          "mappedName": "Samnaun-Ravaisch (Bergbahn)"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/130871986",
+          "source": "large-base-20-2",
+          "point": [
+            10.371924,
+            46.950746
+          ],
+          "destination": "Café Sot Punt"
+        },
+        {
+          "osm": "way/138957817",
+          "source": "large-base-20-3",
+          "point": [
+            10.374691,
+            46.952337
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Ravaisch public parking and café entrance",
+          "nextCheck": "Confirm which car park sections serve visitors near the bus apron and bridge. The Café Sot Punt waypoint falls 1.5 m beyond the building outline. Check the entrance.",
+          "sources": [
+            "large-base-20-2",
+            "large-base-20-5"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-20-1": {
+          "url": "https://www.samnaun.ch/de/ski-arena/skischulen-verleih-und-skidepot",
+          "label": "Visitor guide",
+          "sha256": "de2fb27169b12a6e40c004e646a5e3ec069e78b5b9cab72aa36e85c7f4884c3d"
+        },
+        "large-base-20-2": {
+          "url": "https://www.samnaun.ch/de/cafe-sot-punt",
+          "label": "Visitor guide",
+          "sha256": "25cd1b6d4568995da201805e4cbbdc04220bfe0558205689f9d4d6d113a6999b"
+        },
+        "large-base-20-3": {
+          "url": "https://www.samnaun.ch/en/bergpraxis-samnaun",
+          "label": "Visitor guide",
+          "sha256": "6adb57122ef0acf88e853841fe09e8e5b193cb5aaecfd35d6dd6112260b136f9"
+        },
+        "large-base-20-4": {
+          "url": "https://www.samnaun.ch/de/touren/alptrider-sattel-piz-munschuns-samnaun-compatsch",
+          "label": "Visitor guide",
+          "sha256": "964eb52085c220033cb4f18f7579085a24a84962296f36a7e449d3d47d49f374"
+        },
+        "large-base-20-5": {
+          "url": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+          "label": "Visitor guide",
+          "sha256": "66ca6c9d4651f918cf5e38d364f538a49c5351488270431168647190b4bb3878"
+        }
+      },
+      "extracts": {
+        "geo8_25": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.951401%2C10.374724%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "cbbb0ad881ea4f561d4dedd69c17a530fc73819c1885a6114326c6fd429a2d5c"
+        }
+      }
+    },
+    {
+      "area": "alpe-cimbra",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Fondo Piccolo–Cima Spill chairlift",
+        "osm": "node/3337233437",
+        "sector": "Fondo Piccolo"
+      },
+      "additions": [
+        {
+          "name": "Hotel Grizzly",
+          "sector": "Fondo Piccolo",
+          "kind": "Lodging",
+          "precision": "site",
+          "osm": "node/3390668787",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-21-1",
+          "point": [
+            11.1986209,
+            45.882057
+          ],
+          "view": "259ae6d4985919dbdfe1c52a7f2150163fbb11a7aad50681ef669b3fe216ebe1",
+          "observation": "The named hotel point is at the edge of the visible roof. Use this as an approximate site for guest services.",
+          "mappedName": "Hotel Grizzly",
+          "tenants": [
+            {
+              "name": "Grizzly guest ski storage",
+              "kind": "Services",
+              "source": "large-base-21-1"
+            },
+            {
+              "name": "Grizzly heated boot storage",
+              "kind": "Services",
+              "source": "large-base-21-1"
+            }
+          ]
+        },
+        {
+          "name": "Hotel La Baita",
+          "sector": "Fondo Piccolo",
+          "kind": "Lodging",
+          "precision": "site",
+          "osm": "node/4072435028",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-21-2",
+          "point": [
+            11.1990523,
+            45.8820174
+          ],
+          "view": "d62e036b205221432d304b0a50fbb8bc16fe5f5eafb9367125a05dbc45c38bf7",
+          "observation": "The hotel and restaurant share Fondo Piccolo 20. The aerial view does not clearly distinguish the building from the adjacent works.",
+          "mappedName": "La baita",
+          "tenants": [
+            {
+              "name": "Self Service La Baita",
+              "kind": "Dining",
+              "source": "large-base-21-3"
+            }
+          ]
+        },
+        {
+          "name": "Scuola Italiana Sci e Snowboard Alpe Cimbra",
+          "sector": "Fondo Piccolo",
+          "kind": "Services",
+          "precision": "site",
+          "osm": "way/405013157",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-21-4",
+          "point": [
+            11.1986163,
+            45.8813616
+          ],
+          "view": "0fa90001d95714477af88c92c0e74a40116fe8d794e25358caa4660c4423f36a",
+          "observation": "The mapped ski school is at the edge of the clearing. Check local signs for the office.",
+          "outline": [
+            [
+              11.1986559,
+              45.881383
+            ],
+            [
+              11.1986441,
+              45.8813907
+            ],
+            [
+              11.1986294,
+              45.8813953
+            ],
+            [
+              11.1986134,
+              45.8813965
+            ],
+            [
+              11.1985976,
+              45.8813941
+            ],
+            [
+              11.1985838,
+              45.8813884
+            ],
+            [
+              11.1985732,
+              45.8813799
+            ],
+            [
+              11.1985671,
+              45.8813696
+            ],
+            [
+              11.1985659,
+              45.8813584
+            ],
+            [
+              11.1985703,
+              45.8813469
+            ],
+            [
+              11.19858,
+              45.8813371
+            ],
+            [
+              11.1985938,
+              45.8813301
+            ],
+            [
+              11.1986102,
+              45.8813267
+            ],
+            [
+              11.1986273,
+              45.8813273
+            ],
+            [
+              11.198643,
+              45.8813319
+            ],
+            [
+              11.1986557,
+              45.8813399
+            ],
+            [
+              11.1986638,
+              45.8813504
+            ],
+            [
+              11.1986664,
+              45.8813621
+            ],
+            [
+              11.1986636,
+              45.8813732
+            ],
+            [
+              11.1986559,
+              45.881383
+            ]
+          ],
+          "mappedName": "Scuola Italiana sci e snowboard Alpe Cimbra"
+        },
+        {
+          "name": "Fondo Piccolo–Plaut chairlift",
+          "sector": "Fondo Piccolo",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1131446860",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-21-5",
+          "point": [
+            11.2002033,
+            45.8810011
+          ],
+          "view": "dbead483d514014de52929abac32cb3e1efe5db2dfdbc8a17365008cf74c1826",
+          "observation": "The lower station is east of the parking area, separate from Cima Spill.",
+          "mappedName": "Fondo Piccolo"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Fondo Piccolo parking and ski rental",
+          "nextCheck": "Obtain a winter arrival plan that separates the rental shop, construction area and marked parking rows.",
+          "sources": [
+            "large-base-21-6",
+            "large-base-21-7"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-21-1": {
+          "url": "https://www.alpecimbra.it/it/homepage/grizzly/105-396.html?scrollTo=PortalRequestT1",
+          "label": "Visitor guide",
+          "sha256": "fcc7eb8a819b42823871b7cc7fdf25bccc1e1b4b4a7cb76bac366c2b2b3b7c47"
+        },
+        "large-base-21-2": {
+          "url": "https://www.alpecimbra.it/it/homepage/hotel-la-baita/1345-23329.html",
+          "label": "Visitor guide",
+          "sha256": "6bcd350900cad2f30362d3c644ec679a422f463dc50095c2ac9c0a0b4d82aeef"
+        },
+        "large-base-21-3": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/self-service-la-baita/123-781.html",
+          "label": "Visitor guide",
+          "sha256": "7d884143ebcc5bb98a6f8cfd9b28897f14770ebe83a11cf63107c03f7d1a1fb6"
+        },
+        "large-base-21-4": {
+          "url": "https://maestridiscifolgaria.it/contatti/",
+          "label": "Visitor guide",
+          "sha256": "ced6ad50b7aa3ca06f8241c52171f247afdefc99318949e14978e2f5de85cd75"
+        },
+        "large-base-21-5": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+          "label": "Visitor guide",
+          "sha256": "72bb673640225b7e6cf69af6bd890c47f4a9d1e5068eb113ba0397dd7a65456e"
+        },
+        "large-base-21-6": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/ski-line/130-808.html",
+          "label": "Visitor guide",
+          "sha256": "63afc7cb68f75fe4db322941c611e9e512ddfb743bbefc34649b00475d2ad3e1"
+        },
+        "large-base-21-7": {
+          "url": "https://www.alpecimbra.it/it/homepage/trasporti/11-0.html",
+          "label": "Visitor guide",
+          "sha256": "9e34cf9a0bf27f714fd35752a35c6646081b7b88c0a318900fe2a160f595a7a4"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "alpe-cimbra",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Serrada–Dosso Martinella chairlift",
+        "osm": "node/811756937",
+        "sector": "Serrada"
+      },
+      "additions": [
+        {
+          "name": "Hotel Martinella",
+          "sector": "Serrada",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/67220322",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-22-1",
+          "point": [
+            11.1567267,
+            45.8908789
+          ],
+          "view": "2e864085d8061950ab4609d7ca1945a6acd1c5a3c002c3cd05fde6c04aadee17",
+          "observation": "The hotel is opposite the Serrada loading area. Guest facilities share the hotel footprint.",
+          "outline": [
+            [
+              11.1566957,
+              45.8910112
+            ],
+            [
+              11.1570656,
+              45.8909413
+            ],
+            [
+              11.1569901,
+              45.8907477
+            ],
+            [
+              11.1568376,
+              45.8907766
+            ],
+            [
+              11.1568987,
+              45.8909333
+            ],
+            [
+              11.1568351,
+              45.8909453
+            ],
+            [
+              11.1567576,
+              45.8907466
+            ],
+            [
+              11.1566039,
+              45.8907756
+            ],
+            [
+              11.1566957,
+              45.8910112
+            ]
+          ],
+          "mappedName": "Hotel Martinella",
+          "tenants": [
+            {
+              "name": "Hotel Martinella restaurant",
+              "kind": "Dining",
+              "source": "large-base-22-1"
+            },
+            {
+              "name": "Martinella bar",
+              "kind": "Dining",
+              "source": "large-base-22-1"
+            },
+            {
+              "name": "Martinella heated ski and boot storage",
+              "kind": "Services",
+              "source": "large-base-22-1"
+            },
+            {
+              "name": "Martinella sauna",
+              "kind": "Services",
+              "source": "large-base-22-1"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Serrada parking and La Pendana",
+          "nextCheck": "Match the signed public bays on Via Depero and the restaurant door at the foot of the lift.",
+          "sources": [
+            "large-base-22-2",
+            "large-base-22-3"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-22-1": {
+          "url": "https://www.alpecimbra.it/it/homepage/martinella/105-304.html?scrollTo=Booking",
+          "label": "Visitor guide",
+          "sha256": "cca455e319213626392b52eb758fc441288d56315506f43b5221c3b09d358924"
+        },
+        "large-base-22-2": {
+          "url": "https://www.trentinomobilita.it/servizi/comune/folgaria/parcheggi-strisce-blu-folgaria/",
+          "label": "Visitor guide",
+          "sha256": "0d69ff4485262337fe444a9173bd8d0fe691803358e9cf66d9cdf4dbccc0f8e8"
+        },
+        "large-base-22-3": {
+          "url": "https://www.alpecimbra.it/it/homepage/ristorante-ski-bar-la-pendana/1578-43805.html",
+          "label": "Visitor guide",
+          "sha256": "0c8d8bb6e645255f5a73f58c8eebf550070a051435912567cd12cb32d0c6ebfd"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "alpe-cimbra",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Costa ski pass office",
+        "osm": "way/267743568",
+        "sector": "Costa"
+      },
+      "additions": [
+        {
+          "name": "Golf Hotel Folgaria",
+          "sector": "Costa",
+          "kind": "Lodging",
+          "precision": "building",
+          "osm": "way/36782117",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-23-1",
+          "point": [
+            11.1920087,
+            45.9185268
+          ],
+          "view": "3559f356ee42e91ca4c01d4a60cff349fcf00085f0941d14f784418b7b373370",
+          "observation": "The hotel is opposite the slopes. The building marker is separate from the nearby apartment block.",
+          "outline": [
+            [
+              11.1917585,
+              45.9186636
+            ],
+            [
+              11.1919704,
+              45.9187257
+            ],
+            [
+              11.1920311,
+              45.9186254
+            ],
+            [
+              11.1921036,
+              45.9186467
+            ],
+            [
+              11.19218,
+              45.9185205
+            ],
+            [
+              11.1921018,
+              45.9184976
+            ],
+            [
+              11.1921671,
+              45.9183896
+            ],
+            [
+              11.1921679,
+              45.9183883
+            ],
+            [
+              11.1919617,
+              45.9183279
+            ],
+            [
+              11.1917585,
+              45.9186636
+            ]
+          ],
+          "mappedName": "Golf Hotel",
+          "tenants": [
+            {
+              "name": "Golf Hotel wellness centre",
+              "kind": "Services",
+              "source": "large-base-23-1"
+            }
+          ]
+        },
+        {
+          "name": "Moda Sport Costa ski rental",
+          "sector": "Costa",
+          "kind": "Services",
+          "precision": "building",
+          "osm": "way/152037492",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-23-2",
+          "point": [
+            11.1925085,
+            45.9181644
+          ],
+          "view": "424621bceeab0be5276f097af3ab1fb22d02c0ffb8121838cf24714c0d8cc867",
+          "observation": "The sports shop is in the retail building near the base road.",
+          "outline": [
+            [
+              11.1925064,
+              45.9183472
+            ],
+            [
+              11.1924394,
+              45.9182249
+            ],
+            [
+              11.1922919,
+              45.9180085
+            ],
+            [
+              11.192413,
+              45.9179816
+            ],
+            [
+              11.1924984,
+              45.9181316
+            ],
+            [
+              11.1926271,
+              45.9181279
+            ],
+            [
+              11.192599,
+              45.9182529
+            ],
+            [
+              11.1925578,
+              45.9183324
+            ],
+            [
+              11.1925064,
+              45.9183472
+            ]
+          ],
+          "mappedName": "Moda Sport Ski&Bike"
+        },
+        {
+          "name": "Costa–Moreta chairlift",
+          "sector": "Costa",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/354914861",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-23-3",
+          "point": [
+            11.1943825,
+            45.9180297
+          ],
+          "view": "0987d94e62f912140a953efc797ceb671142c950c41b9d2b8aac68e97d1f0d24",
+          "observation": "The terminal is in the meadow to the east of the pass office.",
+          "mappedName": "Costa"
+        },
+        {
+          "name": "Costa–Dosso della Madonna chairlift",
+          "sector": "Costa",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/1125625518",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-23-3",
+          "point": [
+            11.1928802,
+            45.9179893
+          ],
+          "view": "979c310345a19d117bcf6351187fa109d18bf94e0b15d1f0247b356cdd5f989c",
+          "observation": "The lower station sits south of the base shops along the tree line.",
+          "mappedName": "Dosso della Madonna"
+        },
+        {
+          "name": "Costa base parking",
+          "sector": "Costa",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/1246264568",
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-base-23-4",
+          "point": [
+            11.1929059,
+            45.9189693
+          ],
+          "view": "5dd39df0743d378f8a636b4ea1af0e1638c81802db3206f59d9c3b9456c86ed2",
+          "observation": "The named lot sits across the road from the hotel by the Costa pass office. The older map also marks parking farther into town.",
+          "outline": [
+            [
+              11.1924411,
+              45.9187634
+            ],
+            [
+              11.1923922,
+              45.918853
+            ],
+            [
+              11.1924445,
+              45.9193535
+            ],
+            [
+              11.192482,
+              45.9196194
+            ],
+            [
+              11.1929776,
+              45.9195167
+            ],
+            [
+              11.1931137,
+              45.9194566
+            ],
+            [
+              11.1932337,
+              45.9191497
+            ],
+            [
+              11.1932673,
+              45.919047
+            ],
+            [
+              11.1940089,
+              45.9186356
+            ],
+            [
+              11.1940907,
+              45.9185488
+            ],
+            [
+              11.1940813,
+              45.9183193
+            ],
+            [
+              11.1934684,
+              45.918533
+            ],
+            [
+              11.1930996,
+              45.9185955
+            ],
+            [
+              11.1927992,
+              45.9186776
+            ],
+            [
+              11.1926329,
+              45.9188101
+            ],
+            [
+              11.1924411,
+              45.9187634
+            ]
+          ],
+          "mappedName": "Costa"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Costa ski school and Dosso rental",
+          "nextCheck": "Identify the signed school office and the rental storefront beside the chairlift. The rental point falls in shadow.",
+          "sources": [
+            "large-base-23-5",
+            "large-base-23-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-23-1": {
+          "url": "https://www.alpecimbra.it/it/homepage/golf-hotel/105-421.html",
+          "label": "Visitor guide",
+          "sha256": "9269873dadd83d087408c2873db3f16560219416424a97c6220de7c6f8119a74"
+        },
+        "large-base-23-2": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/moda-sport/130-803.html",
+          "label": "Visitor guide",
+          "sha256": "087752a129f5e3d5c69cdca2b7221cb13ce0eb3e4ca5eef58fda884d94c81ea7"
+        },
+        "large-base-23-3": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+          "label": "Visitor guide",
+          "sha256": "72bb673640225b7e6cf69af6bd890c47f4a9d1e5068eb113ba0397dd7a65456e"
+        },
+        "large-base-23-4": {
+          "url": "https://www.alpecimbra.it/files/content/99569_12053_2_0/mappa-piste-nuova-2019-2020.jpg",
+          "label": "Undated map",
+          "sha256": "83b65f0542117a0e8cad5585ab75003254fbfc1ca93e199cfe5807713c4d7e28"
+        },
+        "large-base-23-5": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/servizi-sulle-piste/noleggio-dosso/130-15956.html",
+          "label": "Visitor guide",
+          "sha256": "ca1ff929452fb0e103ac918503ee74cc7429a5982fa9ae233fb0d22a17d2f5cc"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "alpe-cimbra",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Coston ski pass office",
+        "osm": "node/11536541991",
+        "sector": "Fiorentini"
+      },
+      "additions": [
+        {
+          "name": "Chalet Monte Coston",
+          "sector": "Fiorentini",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/13116581535",
+          "group": "geo11_jp24sing",
+          "osmTimestamp": "2025-09-03T15:59:10Z",
+          "source": "large-base-24-1",
+          "point": [
+            11.2573623,
+            45.9000205
+          ],
+          "view": "0aa74fbe2962a4b513d146266946b52697e438c715d770cdffd31356d8650f8a",
+          "observation": "The chalet fronts the road northwest of the ticket office. Its operator lists the restaurant, bar and equipment rental on site.",
+          "mappedName": "Chalet Monte Coston",
+          "tenants": [
+            {
+              "name": "Chalet Monte Coston restaurant",
+              "kind": "Dining",
+              "source": "large-base-24-1"
+            },
+            {
+              "name": "Chalet Monte Coston bar",
+              "kind": "Dining",
+              "source": "large-base-24-1"
+            },
+            {
+              "name": "Chalet Monte Coston ski and snowboard rental",
+              "kind": "Services",
+              "source": "large-base-24-1"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Fiorentini parking and lift loading point",
+          "nextCheck": "Verify the unpaved strip independently of chalet customer parking. A nearby building marked Coston is an electrical substation.",
+          "sources": [
+            "large-base-24-1",
+            "large-base-24-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-24-1": {
+          "url": "https://www.chaletmontecoston.eu/",
+          "label": "Visitor guide",
+          "sha256": "2ba24a694d27d37bd826f12bea21951864108d0c2a5fca85f5f05cc9d1fb369e"
+        },
+        "large-base-24-2": {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html",
+          "label": "Visitor guide",
+          "sha256": "72bb673640225b7e6cf69af6bd890c47f4a9d1e5068eb113ba0397dd7a65456e"
+        }
+      },
+      "extracts": {
+        "geo11_jp24sing": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.2544267,45.8966423,11.2621803,45.9020383",
+          "sha256": "4f461cd478f8c1a75402485d5fb51d2290c1f5f276504d160e62a5994aee70d5"
+        }
+      }
+    },
+    {
+      "area": "big-sky-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Moonlight Lodge",
+        "osm": "way/209633073",
+        "sector": "Moonlight",
+        "tenants": [
+          {
+            "name": "Moonlight members’ lounge",
+            "kind": "Services",
+            "source": "large-base-25-1"
+          },
+          {
+            "name": "Moonlight members’ slopeside lockers",
+            "kind": "Services",
+            "source": "large-base-25-1"
+          },
+          {
+            "name": "Moonlight members’ ski valet",
+            "kind": "Services",
+            "source": "large-base-25-1"
+          },
+          {
+            "name": "Moonlight members’ pool and fitness centre",
+            "kind": "Services",
+            "source": "large-base-25-1"
+          },
+          {
+            "name": "Moonlight Tavern (members and guests)",
+            "kind": "Dining",
+            "source": "large-base-25-1"
+          }
+        ]
+      },
+      "additions": [],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Moonlight Lodge guest parking",
+          "nextCheck": "Check guest and member restrictions before identifying either nearby lot as visitor parking.",
+          "sources": [
+            "large-base-25-1",
+            "large-base-25-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-25-1": {
+          "url": "https://www.moonlightbasin.com/wp-content/uploads/MB_Membership-Details.pdf#page=2",
+          "label": "Visitor plan",
+          "sha256": "9e867be2cce72740dbe2186e3ca7f0e7199f11c9e600b85c5a1a27decf23ce9b"
+        },
+        "large-base-25-2": {
+          "url": "https://bigskyrealestategroup.com/moonlight-lodge/",
+          "label": "Visitor guide",
+          "sha256": "d03cf0705825ecb20feff227445648bd62325d044979edbed2d1ab80fb9a315b"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "big-sky-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Montage Big Sky",
+        "osm": "node/14345664706",
+        "sector": "Montage",
+        "tenants": [
+          {
+            "name": "Cortina",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Alpenglow",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Wildflower Market",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Beartooth Pub & Rec",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Backcast Bar & Grill",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Rivalry Room",
+            "kind": "Dining",
+            "source": "large-base-26-1"
+          },
+          {
+            "name": "Spa Montage Big Sky",
+            "kind": "Services",
+            "source": "large-base-26-1"
+          }
+        ]
+      },
+      "additions": [],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Montage ski services and parking",
+          "nextCheck": "Obtain a winter hotel plan that distinguishes the rental and valet entrances and public day parking.",
+          "sources": [
+            "large-base-26-1",
+            "large-base-26-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-26-1": {
+          "url": "https://spanishpeaks.com/montage-big-sky/",
+          "label": "Visitor guide",
+          "sha256": "43687eb897332832f0b00603f0fe3247a57b5d0050eed07bb0505fa07cd0f7a2"
+        },
+        "large-base-26-2": {
+          "url": "https://www.bigskyresort.com/getting-here/base-areas",
+          "label": "Visitor guide",
+          "sha256": "fc18a6545104e4b0bfbcc776d213b8a0321c7406a83c8e8863d9af33318576ef"
+        }
+      },
+      "extracts": {}
+    },
+    {
+      "area": "deer-valley-resort",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Jordanelle Express Gondola",
+        "osm": "node/1201257798",
+        "sector": "Jordanelle",
+        "tenants": [
+          {
+            "name": "Jordanelle Ticket Office",
+            "kind": "Services",
+            "source": "large-base-27-1"
+          },
+          {
+            "name": "Jordanelle self-service ticket kiosk",
+            "kind": "Services",
+            "source": "large-base-27-1"
+          }
+        ]
+      },
+      "additions": [],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Jordanelle premium parking",
+          "nextCheck": "Verify the signed lot and the pedestrian route to the gondola. The mapped paved lots overlap the edge of development in the imagery.",
+          "sources": [
+            "large-base-27-2",
+            "large-base-27-3",
+            "large-base-27-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-base-27-1": {
+          "url": "https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets",
+          "label": "Visitor guide",
+          "sha256": "2596951c4c54ceb11afbc2a54ea67a9f5f5059285e206cdd4ed64908fb6ba237"
+        },
+        "large-base-27-2": {
+          "url": "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks",
+          "label": "Visitor guide",
+          "sha256": "cee8ff540920e9aa7881514031c9637f4d547c785d6cc5e1b9cc07b67a7e1924"
+        },
+        "large-base-27-3": {
+          "url": "https://www.deervalley.com/explore-the-mountain/guest-services",
+          "label": "Visitor guide",
+          "sha256": "5819bcdd58d55dd5b9180d51e22854d6185a8aa89b9a74e2f7b23997f23010be"
+        },
+        "large-base-27-4": {
+          "url": "https://www.deervalley.com/plan-your-trip/getting-here",
+          "label": "Visitor guide",
+          "sha256": "8f4833da439bfe823febe5ccdd798e9333350d40a4dbed043fde9a3ac92f4369"
+        }
+      },
+      "extracts": {}
+    }
+  ]
+}

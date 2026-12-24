@@ -17,10 +17,28 @@
       "osm": "node/440512270",
       "sheet": "station-touristique-stoneham-0-p1",
       "point": [
-        -71.3830019,
-        47.0276421
+        -71.3829755,
+        47.027705
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.3830019,47.0276421&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The hotel listing falls on the wing behind the driveway. Both outlines cover the revised pin.",
+        "previous": [
+          -71.3830019,
+          47.0276421
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.3829755,47.027705&level=17"
+        }
+      }
     }
   ]
 }

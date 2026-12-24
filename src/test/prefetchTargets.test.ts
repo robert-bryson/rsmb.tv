@@ -16,6 +16,9 @@ describe('prefetch targets', () => {
     });
 
     it('normalizes aliases and temperature views without changing navigation URLs', () => {
+        expect(resolvePrefetchTarget('/flights/', origin)?.map).toBe('flights');
+        expect(resolvePrefetchTarget('/known?x=1#photos', origin)).toMatchObject({ key: '/trips/known', slug: 'known', search: '?x=1' });
+        expect(resolvePrefetchTarget('/bookend', origin)).toBeNull();
         expect(resolvePrefetchTarget('/projects/adv-atlas', origin)).toMatchObject({ page: '/projects/adv-atlas/map', map: 'atlas' });
         expect(resolvePrefetchTarget('/projects/motorcycle-trips/map', origin)?.key).toBe('/projects/adv-atlas/map');
         expect(resolvePrefetchTarget('/trips', origin)?.page).toBe('/posts');

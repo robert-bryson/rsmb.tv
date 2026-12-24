@@ -22,7 +22,17 @@
         140.2822135,
         40.6951359
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.6951359/140.2822135/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the wide aerial agree at the gondola roof."
+      }
     },
     {
       "name": "Rockwood Hotel & Spa",
@@ -33,7 +43,12 @@
         140.2833365,
         40.6952309
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/40.6952309/140.2833365/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Aomori Spring ski base parking",
@@ -130,7 +145,12 @@
         140.2811702,
         40.6945767
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#15/40.6945767/140.2811702/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

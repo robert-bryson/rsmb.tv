@@ -20,7 +20,18 @@
         -72.099652,
         43.787816
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.1024518,43.7857948,-72.0968522,43.7898372/900x900.jpg?collection=naip&item=nh_m_4307216_sw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes agree at the lodge corner by the drive."
+      }
     }
   ]
 }

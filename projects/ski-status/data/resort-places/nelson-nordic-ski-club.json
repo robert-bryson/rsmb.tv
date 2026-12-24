@@ -17,7 +17,18 @@
         -117.21138,
         49.4091087
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.21138,49.4091087&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The club places its day lodge at the back of the Apex parking area. The roof is visible through the trees.",
+        "source": "https://nelsonnordicski.ca/trails-facilities"
+      }
     },
     {
       "name": "Euphrates A-Frame",
@@ -25,10 +36,18 @@
       "osm": "node/8410394824",
       "sheet": "0",
       "point": [
-        -117.222192,
-        49.3880241
+        -117.2222788,
+        49.3879582
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.222192,49.3880241&level=18",
+        "observation": "Moved 9.7 m southwest to a steep A-frame roof visible beneath the trees in LidarBC. It is about 12 m from Euphrates trail. The club map’s line points to the trail turnaround.",
+        "support": "https://api.nordic-pulse.com/static/uploads/1793021091340-296405.pdf",
+        "method": "lidar"
+      }
     },
     {
       "name": "Clearwater A-Frame",
@@ -36,10 +55,18 @@
       "osm": "node/8410394825",
       "sheet": "0",
       "point": [
-        -117.170703,
-        49.3854118
+        -117.1706533,
+        49.3853188
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.170703,49.3854118&level=18",
+        "observation": "Moved 10.9 m southeast to a steep A-frame beside Clearwater trail. A skier’s independent 2016 hut waypoint falls within 5 m of the roof in the 2018 survey.",
+        "support": "https://sonnybou.ca/ssbou2016/nelsonnordicskiclub.html",
+        "method": "lidar"
+      }
     },
     {
       "name": "Apex parking",
@@ -80,7 +107,12 @@
         -117.2110914,
         49.4094019
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.2110914,49.4094019&level=17"
+      }
     },
     {
       "name": "Busk Camp parking",
@@ -133,7 +165,12 @@
         -117.2039662,
         49.4049338
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.2039662,49.4049338&level=17"
+      }
     }
   ]
 }

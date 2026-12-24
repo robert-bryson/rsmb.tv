@@ -20,7 +20,12 @@
         11.6738545,
         47.0579793
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46070/69786.jpeg"
+      }
     },
     {
       "name": "Sommerbergalm",
@@ -31,7 +36,12 @@
         11.6632779,
         47.0973082
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46049/69782.jpeg"
+      }
     },
     {
       "name": "Spannagelhaus",
@@ -42,7 +52,12 @@
         11.6712548,
         47.079946
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46058/69785.jpeg"
+      }
     },
     {
       "name": "Tuxer Fernerhaus",
@@ -53,7 +68,12 @@
         11.6703144,
         47.077041
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46060/69785.jpeg"
+      }
     },
     {
       "name": "Bichlalm",
@@ -64,7 +84,17 @@
         11.6791246,
         47.1188326
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46037/69788.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Two outlines and the inn listing align beside the road."
+      }
     }
   ]
 }

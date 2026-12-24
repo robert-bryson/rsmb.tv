@@ -1,3 +1,8 @@
+declare module 'virtual:ski-feature-directory' {
+    const directory: string | import('../shared/skiFeatureDirectory').FeatureDirectory;
+    export default directory;
+}
+
 declare module 'virtual:ski-mountain-base' {
     const base: string;
     export default base;

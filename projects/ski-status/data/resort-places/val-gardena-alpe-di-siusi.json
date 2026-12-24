@@ -18,7 +18,17 @@
         11.7480643,
         46.5286618
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7480643,46.5286618&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The refuge listing and both footprints agree at the central roof."
+      }
     },
     {
       "name": "Tirler Alm",
@@ -29,7 +39,12 @@
         11.6669639,
         46.5206455
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6669639,46.5206455&level=17"
+      }
     },
     {
       "name": "Sanon",
@@ -40,7 +55,12 @@
         11.655017,
         46.5476762
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.655017,46.5476762&level=17"
+      }
     },
     {
       "name": "Odles",
@@ -51,7 +71,12 @@
         11.7456164,
         46.5858015
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7456164,46.5858015&level=17"
+      }
     },
     {
       "name": "Baita Sofie",
@@ -62,7 +87,12 @@
         11.7271316,
         46.5977155
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7271316,46.5977155&level=17"
+      }
     },
     {
       "name": "Baita Troier",
@@ -73,7 +103,12 @@
         11.7395411,
         46.5980311
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7395411,46.5980311&level=17"
+      }
     },
     {
       "name": "Baita Fermeda",
@@ -84,7 +119,12 @@
         11.7368118,
         46.5911044
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7368118,46.5911044&level=17"
+      }
     },
     {
       "name": "Piz Sella",
@@ -95,7 +135,12 @@
         11.750905,
         46.531886
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.750905,46.531886&level=17"
+      }
     },
     {
       "name": "Piz Seteur",
@@ -106,7 +151,12 @@
         11.7631267,
         46.5262191
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7631267,46.5262191&level=17"
+      }
     },
     {
       "name": "Zallinger",
@@ -117,7 +167,12 @@
         11.6878191,
         46.5111544
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6878191,46.5111544&level=17"
+      }
     },
     {
       "name": "Rifugio Resciesa",
@@ -128,7 +183,12 @@
         11.6621492,
         46.6004462
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6621492,46.6004462&level=17"
+      }
     },
     {
       "name": "Utia Seceda",
@@ -139,7 +199,12 @@
         11.724484,
         46.598015
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.724484,46.598015&level=17"
+      }
     },
     {
       "name": "Seiser Alm gondola valley station",
@@ -150,7 +215,12 @@
         11.5637402,
         46.540206
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.5637402,46.540206&level=17"
+      }
     },
     {
       "name": "Mont Sëuc valley station",
@@ -161,7 +231,12 @@
         11.6712802,
         46.5728649
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6712802,46.5728649&level=17"
+      }
     },
     {
       "name": "Ortisei–Seceda lift base",
@@ -172,7 +247,12 @@
         11.6750721,
         46.5764208
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6750721,46.5764208&level=17"
+      }
     },
     {
       "name": "Monte Pana chairlift parking",
@@ -245,7 +325,12 @@
         11.7242882,
         46.5564375
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.7242882,46.5564375&level=17"
+      }
     }
   ]
 }

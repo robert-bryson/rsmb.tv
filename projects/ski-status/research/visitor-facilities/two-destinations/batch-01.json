@@ -1,0 +1,1175 @@
+{
+  "manifest": "manifests/20261223T185034Z.json",
+  "bases": [
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Morzine Pléney gondola",
+        "osm": "way/736720053",
+        "sector": "Morzine · Pléney",
+        "tenants": [
+          {
+            "name": "Pléney ticket office",
+            "kind": "Services",
+            "source": "large-pair-1-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Pléney parking entrance",
+          "sector": "Morzine · Pléney",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/9950764580",
+          "group": "geo1_pp",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-1-3",
+          "point": [
+            6.7005725,
+            46.1805377
+          ],
+          "view": "0a711a7e1b526577552c19415b1228327114e579c9c661d926510e456dc7a037",
+          "observation": "The named garage entrance is on the short access road northwest of the gondola. The published height agrees with the mapped entrance. Check signs for the ramp.",
+          "mappedName": "Pleney",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Office du Tourisme parking entrance",
+          "sector": "Morzine · Pléney",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/634191358",
+          "group": "geo1_pp",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-1-3",
+          "point": [
+            6.702608,
+            46.1816311
+          ],
+          "view": "c5f7ce8465af2badae3dbc71726a764ad42121c4fb816e0390611dc59ff0f1c9",
+          "observation": "The mapped garage entrance lies beside the village square on Taille du Grand Mas. The paved plaza is above the garage.",
+          "mappedName": "Office du Tourisme",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Berger Ski rental",
+          "sector": "Morzine · Pléney",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/9942127723",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-1-4",
+          "point": [
+            6.702111,
+            46.1801507
+          ],
+          "view": "b9d11574f2dbdb8de207bc0382d35736c28d363e512aca9af20322cb528aed9a",
+          "observation": "The named shop on the road facing the station matches number 179. The published reference is closer to the slope.",
+          "mappedName": "Berger Ski Service"
+        },
+        {
+          "name": "Hôtel L’Équipe",
+          "sector": "Morzine · Pléney",
+          "kind": "Lodging",
+          "precision": "point",
+          "osm": "node/9942120602",
+          "group": "base-eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-1-5",
+          "point": [
+            6.7024645,
+            46.1800605
+          ],
+          "view": "5128d02b132fae1c3e5f29cf32d5bc71b458603a413ff55e77f3bb6e000beab3",
+          "observation": "The hotel at 733 avenue de Joux Plane is just east of the terminal. The pool and sauna share this pin.",
+          "mappedName": "L'Équipe",
+          "tenants": [
+            {
+              "name": "L’Équipe indoor pool",
+              "kind": "Services",
+              "source": "large-pair-1-5"
+            },
+            {
+              "name": "L’Équipe sauna",
+              "kind": "Services",
+              "source": "large-pair-1-5"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/736720053",
+          "source": "large-pair-1-2",
+          "point": [
+            6.701907,
+            46.180002
+          ]
+        },
+        {
+          "osm": "node/9942127723",
+          "source": "large-pair-1-4",
+          "point": [
+            6.702165,
+            46.179954
+          ]
+        },
+        {
+          "osm": "node/9942120602",
+          "source": "large-pair-1-5",
+          "point": [
+            6.702518,
+            46.179964
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Pléney garage circulation",
+          "nextCheck": "Confirm which lanes are open to inbound traffic. Check the signed ski shop door at number 179.",
+          "sources": [
+            "large-pair-1-3",
+            "large-pair-1-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-1-1": {
+          "url": "https://www.ski-morzine.com/ouverture-des-caisses/",
+          "label": "Visitor guide",
+          "sha256": "4ae05a14d834af80c888c09ace68465d05b765067c3d1f945d86510d9623aeac"
+        },
+        "large-pair-1-2": {
+          "url": "https://www.morzine-avoriaz.com/domaine-skiable/domaine-skiable-de-morzine/",
+          "label": "Visitor guide",
+          "sha256": "ba59e4410f34de2d1a596bc1e65df89b77b295ea6da11126845842b75bfc6962"
+        },
+        "large-pair-1-3": {
+          "url": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+          "label": "Visitor guide",
+          "sha256": "47f85b8f71561dfb65bbc560f521c508811e1e6bb95d74d3e5f2984cc72337f4"
+        },
+        "large-pair-1-4": {
+          "url": "https://www.morzine-avoriaz.com/commerce-service/berger-ski/",
+          "label": "Visitor guide",
+          "sha256": "675740855e4ea550687c590d70f9ec0068592e64f5d0f547ad86e8bae38d7bc6"
+        },
+        "large-pair-1-5": {
+          "url": "https://www.morzine-avoriaz.com/hotel-restaurant/hotel-lequipe/",
+          "label": "Visitor guide",
+          "sha256": "5a4f9c2278f1eff2343b354e1a4ea51eb455f550a18172097994648eb9ebb880"
+        }
+      },
+      "extracts": {
+        "geo1_pp": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.1799048%2C6.7019377%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "58fc14969c5461c5f00b0a1c0579351f1b1f17698e87367322c0a843070e3d5e"
+        }
+      },
+      "parkingReview": "Two underground garage access points. No surface boundary inferred.",
+      "hosts": [
+        {
+          "osm": "way/736720053",
+          "name": "Morzine Pléney gondola"
+        },
+        {
+          "osm": "node/9942134308",
+          "name": "Le Tremplin"
+        }
+      ]
+    },
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Nyon cable car",
+        "osm": "node/364631146",
+        "sector": "Morzine · Nyon",
+        "tenants": [
+          {
+            "name": "Nyon ticket office",
+            "kind": "Services",
+            "source": "large-pair-2-1"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Nyon south parking",
+          "sector": "Morzine · Nyon",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/304240309",
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-2-2",
+          "point": [
+            6.7165072,
+            46.1657692
+          ],
+          "view": "f6afcc94ecf75ef6f4e3a55362075c90839fb2a4cbecf6d951a6a3d298450e38",
+          "observation": "The named public parking strip follows the forest edge south of the separate cable car lot. The shelters across the road are excluded.",
+          "outline": [
+            [
+              6.7162446,
+              46.1658295
+            ],
+            [
+              6.7164632,
+              46.1656771
+            ],
+            [
+              6.7165264,
+              46.1656595
+            ],
+            [
+              6.7166739,
+              46.1656353
+            ],
+            [
+              6.7167303,
+              46.1656316
+            ],
+            [
+              6.716851,
+              46.1656279
+            ],
+            [
+              6.7169507,
+              46.1656135
+            ],
+            [
+              6.7169475,
+              46.165653
+            ],
+            [
+              6.7169395,
+              46.1656646
+            ],
+            [
+              6.7169065,
+              46.1656873
+            ],
+            [
+              6.7168635,
+              46.1657005
+            ],
+            [
+              6.7168297,
+              46.1657089
+            ],
+            [
+              6.7167865,
+              46.1657208
+            ],
+            [
+              6.7167492,
+              46.1657356
+            ],
+            [
+              6.7167124,
+              46.1657523
+            ],
+            [
+              6.7166851,
+              46.1657681
+            ],
+            [
+              6.7164731,
+              46.1658944
+            ],
+            [
+              6.7164222,
+              46.1659248
+            ],
+            [
+              6.7162446,
+              46.1658295
+            ]
+          ],
+          "mappedName": "Parking de Nyon"
+        },
+        {
+          "name": "Téléphérique de Nyon shuttle stop",
+          "sector": "Morzine · Nyon",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/3087597756",
+          "group": "geo1_gate2",
+          "osmTimestamp": "2020-05-01T12:01:03Z",
+          "source": "large-pair-2-3",
+          "point": [
+            6.7149691,
+            46.1679816
+          ],
+          "view": "44a0e3c8356ac7abaaa96664c8883cf7926a93859fa5d428f997c8ae4b39dc5b",
+          "observation": "The winter line N stop is at the bend north of the lower terminal. Check signs for travel direction.",
+          "mappedName": "Téléphérique de Nyon"
+        }
+      ],
+      "comparisons": [],
+      "followUp": [
+        {
+          "target": "Nyon parking shuttle",
+          "nextCheck": "Identify the separate Parking de Nyon stop. Nearby mapped names belong to walking signposts.",
+          "sources": [
+            "large-pair-2-3",
+            "large-pair-2-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-2-1": {
+          "url": "https://www.ski-morzine.com/ouverture-des-caisses/",
+          "label": "Visitor guide",
+          "sha256": "4ae05a14d834af80c888c09ace68465d05b765067c3d1f945d86510d9623aeac"
+        },
+        "large-pair-2-2": {
+          "url": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+          "label": "Visitor guide",
+          "sha256": "47f85b8f71561dfb65bbc560f521c508811e1e6bb95d74d3e5f2984cc72337f4"
+        },
+        "large-pair-2-3": {
+          "url": "https://www.morzine-avoriaz.com/app/uploads/2025/11/affiche-90x65-hiver-2026-2027.pdf#page=1",
+          "label": "Visitor plan",
+          "sha256": "eb80ffc8928d42f39c69444852b4a678ca74d8fe31737cc9e174fa354a838a74"
+        }
+      },
+      "extracts": {
+        "geo1_gate2": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=6.7116816,46.1642638,6.7194728,46.1696598",
+          "sha256": "375295d7ebb0ed178e5848341224a5aaeb1f121001bd26118bebe7a4e524f8c8"
+        }
+      },
+      "parkingReview": "Second public surface section south of the cable car. The earlier lot remains separate.",
+      "hosts": [
+        {
+          "osm": "node/364631146",
+          "name": "Nyon cable car"
+        },
+        {
+          "osm": "way/1319352356",
+          "name": "Nyon parking by the cable car"
+        }
+      ]
+    },
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Chavannes gondola",
+        "osm": "node/629062139",
+        "sector": "Les Gets · Chavannes"
+      },
+      "additions": [
+        {
+          "name": "Chavannes underground parking entrance",
+          "sector": "Les Gets · Chavannes",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/13613927270",
+          "group": "geo1_gate3",
+          "osmTimestamp": "2026-03-03T09:01:07Z",
+          "source": "large-pair-3-1",
+          "point": [
+            6.6683275,
+            46.1569911
+          ],
+          "view": "9ff6e93e266f8779a5cf80690131a59303acaf85874cddc15eeda588d1872039",
+          "observation": "The mapped Parking du Centre entrance has the alternate name Les Chavannes and sits on the approach beside the lift.",
+          "mappedName": "Parking du Centre",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Chavannes Express chairlift",
+          "sector": "Les Gets · Chavannes",
+          "kind": "Access",
+          "precision": "point",
+          "osm": "node/629062103",
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-3-2",
+          "point": [
+            6.668282,
+            46.1567815
+          ],
+          "view": "bbe305909da0701e04afe1123c3adbfdd83e522500c737f01ccd0ccafec38b37",
+          "observation": "The chairlift loading area is separate from the gondola building.",
+          "mappedName": "TSD Chavannes Express"
+        },
+        {
+          "name": "École de ski 360° Les Gets",
+          "sector": "Les Gets · Chavannes",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/11432186940",
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-3-3",
+          "point": [
+            6.6679211,
+            46.1568938
+          ],
+          "view": "f4434c3fc2377801c0675460d560887be6b084b733498cd9fa36d5bf2e1f511f",
+          "observation": "The ski school is in the snowfront shop row west of the lift.",
+          "mappedName": "École de ski les Gets 360"
+        },
+        {
+          "name": "Michaud Sports Ranfolly ski rental",
+          "sector": "Les Gets · Chavannes",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/13361326180",
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-pair-3-4",
+          "point": [
+            6.6679767,
+            46.1569318
+          ],
+          "view": "1612901f8ea05cc64427ff821f0448e1907bb1ede591682d2253bab09d2fcbae",
+          "observation": "The rental point is on the adjacent shop frontage near the garage access.",
+          "mappedName": "Michaud Sports Ranfolly"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/13613927270",
+          "source": "large-pair-3-1",
+          "point": [
+            6.668379,
+            46.15702
+          ]
+        },
+        {
+          "osm": "node/11432186940",
+          "source": "large-pair-3-3",
+          "point": [
+            6.667983,
+            46.156863
+          ]
+        },
+        {
+          "osm": "node/13361326180",
+          "source": "large-pair-3-4",
+          "point": [
+            6.668004,
+            46.156938
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Chavannes pedestrian exits",
+          "nextCheck": "Identify the accessible garage exit and the winter ski school meeting flag separately from the sales office.",
+          "sources": [
+            "large-pair-3-5",
+            "large-pair-3-3"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-3-1": {
+          "url": "https://explore.lesgets.com/fr/commerces-et-services/parking-souterrain-chavannes",
+          "label": "Visitor guide",
+          "sha256": "de3c7fda09b4b1de088942e69d1a44866f88f9f6e8babcb4d83189ca9ca9d3cc"
+        },
+        "large-pair-3-2": {
+          "url": "https://explore.lesgets.com/fr/remontees-mecaniques/tsd-chavannes-express",
+          "label": "Visitor guide",
+          "sha256": "4638b302ab5867f7e36ddd973d8bfc4d77f2f3a418ed9246d91a14b35c71634d"
+        },
+        "large-pair-3-3": {
+          "url": "https://explore.lesgets.com/fr/commerces-et-services/ecole-de-ski-360-international",
+          "label": "Visitor guide",
+          "sha256": "e0e5fb5aad98eb7edea338deaaa09e2a1136e12be877cf45340727ffcb326c2b"
+        },
+        "large-pair-3-4": {
+          "url": "https://explore.lesgets.com/fr/commerces-et-services/michaud-sports-ranfolly-skiset",
+          "label": "Visitor guide",
+          "sha256": "c718ef9b31bc1241e65de0d0fe3ef2dbc72b60992a2b6a49c34576cc9dd7dd70"
+        },
+        "large-pair-3-5": {
+          "url": "https://pass.lesgets.com/parking-souterrain-des-chavannes/",
+          "label": "Visitor guide",
+          "sha256": "2da38f5fbf9b70c714433cb88930b6988e35434061e4798e72c5acbad6e9f0f6"
+        }
+      },
+      "extracts": {
+        "geo1_gate3": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=6.6648342,46.1542659,6.672624,46.1596619",
+          "sha256": "064429eb4d226ffe94fe9a5c77189f744f5a362b8185556c1a49bdb085f8b43c"
+        }
+      },
+      "parkingReview": "The published Chavannes garage waypoint agrees with the mapped entrance under the slope.",
+      "hosts": [
+        {
+          "osm": "node/629062139",
+          "name": "Chavannes gondola"
+        }
+      ]
+    },
+    {
+      "area": "portes-du-soleil",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Morgins gondola",
+        "osm": "node/617262",
+        "sector": "Morgins"
+      },
+      "additions": [
+        {
+          "name": "Morgins P6",
+          "sector": "Morgins",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/1000454601",
+          "group": "geo1_66",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-4-1",
+          "point": [
+            6.8567384,
+            46.2368099
+          ],
+          "view": "506790e0e9f033b7c4a12838ce1df2dffc29244d37fb04951106f37a94d618c9",
+          "observation": "The published Place du 6 Août point falls within the parking area. The view shows an irregular surface near construction. Verify current bay access on arrival.",
+          "outline": [
+            [
+              6.8569817,
+              46.2370364
+            ],
+            [
+              6.8571846,
+              46.2370052
+            ],
+            [
+              6.8571469,
+              46.2365564
+            ],
+            [
+              6.8567937,
+              46.2365934
+            ],
+            [
+              6.8567407,
+              46.2366036
+            ],
+            [
+              6.8564124,
+              46.2365812
+            ],
+            [
+              6.8562081,
+              46.2370317
+            ],
+            [
+              6.8564292,
+              46.2370635
+            ],
+            [
+              6.8569817,
+              46.2370364
+            ]
+          ]
+        },
+        {
+          "name": "Morgins P5",
+          "sector": "Morgins",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/1008909477",
+          "group": "geo1_66",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-4-2",
+          "point": [
+            6.8572066,
+            46.2376348
+          ],
+          "view": "e8b0432304650893e4b89ac41321eb2fc57874508d1e8bd9c06d91f94bd19649",
+          "observation": "The published coordinate lies inside the north–south row of parked cars on the central square.",
+          "outline": [
+            [
+              6.8570385,
+              46.2378503
+            ],
+            [
+              6.8571655,
+              46.2378759
+            ],
+            [
+              6.8573746,
+              46.2374212
+            ],
+            [
+              6.857247,
+              46.2373938
+            ],
+            [
+              6.8570385,
+              46.2378503
+            ]
+          ]
+        },
+        {
+          "name": "Morgins tourist office",
+          "sector": "Morgins",
+          "kind": "Services",
+          "precision": "point",
+          "osm": "node/11723185135",
+          "group": "geo1_66",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-4-3",
+          "point": [
+            6.8581617,
+            46.2374176
+          ],
+          "view": "5233fe1e27ce15c799f82267da9cc3181f5f04fb74bb1a7bd6f62ee2c835c5a0",
+          "observation": "The tourism office is on the north side of the lift approach beside the square.",
+          "mappedName": "Office de  Tourism"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/1000454601",
+          "source": "large-pair-4-1",
+          "point": [
+            6.85684,
+            46.236842
+          ]
+        },
+        {
+          "osm": "way/1008909477",
+          "source": "large-pair-4-2",
+          "point": [
+            6.857237,
+            46.237584
+          ]
+        },
+        {
+          "osm": "node/11723185135",
+          "source": "large-pair-4-3",
+          "point": [
+            6.858108,
+            46.237426
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Morgins P3",
+          "nextCheck": "The P3 waypoint is behind the gondola but does not match a complete lot polygon. Check the post-construction arrival plan.",
+          "sources": [
+            "large-pair-4-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-4-1": {
+          "url": "https://www.regiondentsdumidi.ch/fr/7486902-parking-p6-morgins-75444/",
+          "label": "Visitor guide",
+          "sha256": "d1baf97d36be931a527e027522302abe0c3bcad50e176d1d6ca68de784105143"
+        },
+        "large-pair-4-2": {
+          "url": "https://www.regiondentsdumidi.ch/en/7486284-parking-p5-morgins-75438/",
+          "label": "Visitor guide",
+          "sha256": "9fbf2fcc4d334142acb5dd6eb82fd494dc7b39088a5d0996427261023704ada9"
+        },
+        "large-pair-4-3": {
+          "url": "https://www.regiondentsdumidi.ch/fr/4749509-office-du-tourisme-rddm-a-morgins-12885/",
+          "label": "Visitor guide",
+          "sha256": "0dbbc9329b755660a9b21b9293215cf1564af8badda3ea5a87fd400c6613634b"
+        },
+        "large-pair-4-4": {
+          "url": "https://www.regiondentsdumidi.ch/fr/7486278-parking-p3-morgins-75431/",
+          "label": "Visitor guide",
+          "sha256": "26e885b34572c2d5960f71283d190afd03f1ef3f9acbd54e34978f4cf4c647f7"
+        }
+      },
+      "extracts": {
+        "geo1_66": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.236692%2C6.858124%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.236692%2C6.858124%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "f5975e4fd2f6bbf4d84fc85694d9bb1cfe0472012a2bcda1ef57c450fe12c3bb"
+        }
+      },
+      "parkingReview": "P5 and P6 have separate references inside mapped lots. The P3 limit remains unresolved.",
+      "hosts": [
+        {
+          "osm": "node/617262",
+          "name": "Morgins gondola"
+        }
+      ]
+    },
+    {
+      "area": "skiwelt",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Hartkaiserbahn valley station",
+        "osm": "way/361330920",
+        "sector": "Ellmau",
+        "tenants": [
+          {
+            "name": "Hartkaiserbahn ticket office",
+            "kind": "Services",
+            "source": "large-pair-5-1"
+          },
+          {
+            "name": "Intersport Winkler Hartkaiserbahn",
+            "kind": "Services",
+            "source": "large-pair-5-2"
+          },
+          {
+            "name": "Hartkaiserbahn ski depot",
+            "kind": "Services",
+            "source": "large-pair-5-3"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Hartkaiserbahn P1",
+          "sector": "Ellmau",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/540241427",
+          "group": "geo2_39",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-5-4",
+          "point": [
+            12.2939861,
+            47.5070546
+          ],
+          "view": "8611ebe686f08f5458b4f69c54c8b376639a6420bac40239c6dd9e22f53d799b",
+          "observation": "The named surface lot occupies the paved approach southeast of the station, separate from P3. Check customer restrictions.",
+          "outline": [
+            [
+              12.2940125,
+              47.5066953
+            ],
+            [
+              12.2938141,
+              47.5069453
+            ],
+            [
+              12.2935622,
+              47.5072633
+            ],
+            [
+              12.2936527,
+              47.507283
+            ],
+            [
+              12.29362,
+              47.5073575
+            ],
+            [
+              12.2939979,
+              47.5074215
+            ],
+            [
+              12.2942234,
+              47.5071159
+            ],
+            [
+              12.2943584,
+              47.5067258
+            ],
+            [
+              12.2942882,
+              47.5067397
+            ],
+            [
+              12.2942656,
+              47.5066877
+            ],
+            [
+              12.2942103,
+              47.5066987
+            ],
+            [
+              12.2940125,
+              47.5066953
+            ]
+          ],
+          "mappedName": "P1"
+        },
+        {
+          "name": "T.B.G. by da Vinci family",
+          "sector": "Ellmau",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/6184414393",
+          "group": "geo2_39",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-5-5",
+          "point": [
+            12.293496,
+            47.5075194
+          ],
+          "view": "4e4e9d7916efe4444ae32f88e3b74bfb1b45dc87b03d20f777d18f27c56b8272",
+          "observation": "The mapped Tyrol Bar and Grill roof is southeast of the terminal at Weißachgraben 5. The regional listing supplies the current name.",
+          "mappedName": "Tyrol Bar & Grill"
+        },
+        {
+          "name": "Ellmauer Hex",
+          "sector": "Ellmau",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/2177337450",
+          "group": "geo2_39",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-5-6",
+          "point": [
+            12.2943234,
+            47.5070192
+          ],
+          "view": "42f7a987f3ce2e9691ff52e7120b0f1399885d70db56f205f71b5d4f89646c9b",
+          "observation": "The named restaurant point sits on the next building along the car park.",
+          "mappedName": "Ellmauer Hex"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "way/361330920",
+          "source": "large-pair-5-1",
+          "point": [
+            12.2931025,
+            47.5078526
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Hartkaiserbahn garage",
+          "nextCheck": "Confirm the garage ramp. The single mapped underground parking point gives no direction or ramp outline.",
+          "sources": [
+            "large-pair-5-4"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-5-1": {
+          "url": "https://www.skiwelt.at/de/ellmau/info/kassa-ellmau.html",
+          "label": "Visitor guide",
+          "sha256": "c46acfeabd816def747b04c65559f228403bb5bc6948b26f394873ae5ceee13b"
+        },
+        "large-pair-5-2": {
+          "url": "https://www.wilderkaiser.info/de/ellmau/info/intersport-winkler-talstation-hartkaiserbahn.html",
+          "label": "Visitor guide",
+          "sha256": "80c897caa34d83678e4433db1c9a90a9a2c1215967c0a9ae13eb10b573c13f04"
+        },
+        "large-pair-5-3": {
+          "url": "https://www.wilderkaiser.info/de/ellmau/info/skidepot-talstation-hartkaiserbahn-ellmau.html",
+          "label": "Visitor guide",
+          "sha256": "2b829a834c0a755601fb51bf0b2611b4a1009bfc49668747892af871a0101f05"
+        },
+        "large-pair-5-4": {
+          "url": "https://www.skiwelt.at/en/ellmau/info/hartkaiserbahn-car-park-ellmau.html",
+          "label": "Visitor guide",
+          "sha256": "af8827778b1116e010d306bb1da36e84e523b01011d2130ae8f1babd4908bc68"
+        },
+        "large-pair-5-5": {
+          "url": "https://www.wilderkaiser.info/en/ellmau/info/tbg-by-da-vinci-family.html",
+          "label": "Visitor guide",
+          "sha256": "294ee54a9abc81747842fc92190830f2242c32fae13ad8e798f3a2b95c84e4de"
+        },
+        "large-pair-5-6": {
+          "url": "https://www.wilderkaiser.info/de/ellmau/info/ellmauer-hex-apres-ski-stadl.html",
+          "label": "Visitor guide",
+          "sha256": "d7fa721a3f9a1a489b9f7fcd28d0024307e7bbb26885d3734b2245ad2ffdf519"
+        }
+      },
+      "extracts": {
+        "geo2_39": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.507844%2C12.293131%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.507844%2C12.293131%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "9492ae99ebe62446e8513870e5ddf96d2daa72e28d7adf47d98aeab1811ae238"
+        }
+      },
+      "parkingReview": "Added station P1 alongside P3. No outline drawn over underground spaces.",
+      "hosts": [
+        {
+          "osm": "way/361330920",
+          "name": "Hartkaiserbahn valley station"
+        },
+        {
+          "osm": "way/147390604",
+          "name": "Hartkaiserbahn P3"
+        }
+      ]
+    },
+    {
+      "area": "skiwelt",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Alpenrosenbahn valley station",
+        "osm": "node/27117555",
+        "sector": "Westendorf",
+        "tenants": [
+          {
+            "name": "Westendorf ticket office",
+            "kind": "Services",
+            "source": "large-pair-6-1"
+          },
+          {
+            "name": "Alpenrosenbahn ticket machine",
+            "kind": "Services",
+            "source": "large-pair-6-2"
+          },
+          {
+            "name": "Rent & Sport Steinbach ski rental",
+            "kind": "Services",
+            "source": "large-pair-6-3"
+          },
+          {
+            "name": "RENThier Sportshop ski rental",
+            "kind": "Services",
+            "source": "large-pair-6-4"
+          },
+          {
+            "name": "RENThier ski and boot depot",
+            "kind": "Services",
+            "source": "large-pair-6-4"
+          }
+        ]
+      },
+      "additions": [],
+      "comparisons": [
+        {
+          "osm": "node/27117555",
+          "source": "large-pair-6-1",
+          "point": [
+            12.213977,
+            47.4273527
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Westendorf multi-day parking",
+          "nextCheck": "Confirm the signed boundary and overnight restrictions of the separate customer lot at Bergliftstraße.",
+          "sources": [
+            "large-pair-6-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-6-1": {
+          "url": "https://kitzskiwelttour.skiwelt.at/en/westendorf/info/ticketoffice-westendorf.html",
+          "label": "Visitor guide",
+          "sha256": "5bafc12d8526b14b590994914ff0f0715ba278771591698c5c710b6bd9b072ae"
+        },
+        "large-pair-6-2": {
+          "url": "https://www.skiwelt.at/de/kontakt-bergbahnen-westendorf.html",
+          "label": "Visitor guide",
+          "sha256": "7895b9ff8e36779f1c33a9a054405517f38be8fe3dd3c2abc0bf2380cb0453ab"
+        },
+        "large-pair-6-3": {
+          "url": "https://www.kitzbueheler-alpen.com/de/bri/infra/a-z/rent-sport-steinbach.html",
+          "label": "Visitor guide",
+          "sha256": "0367fdb37653a16fb387f5a8b51d673da1273a1297122311c5839e5f7d091f31"
+        },
+        "large-pair-6-4": {
+          "url": "https://www.kitzbueheler-alpen.com/de/bri/infra/a-z/renthier-sportshop.html",
+          "label": "Visitor guide",
+          "sha256": "a403a754ee93ddf3c4ff41905821835a8e40052cfb16140ad4e9add7f485f2b9"
+        }
+      },
+      "extracts": {},
+      "parkingReview": "Day parking is already mapped. The additional multi-day area needs a public winter rule.",
+      "hosts": [
+        {
+          "osm": "node/27117555",
+          "name": "Alpenrosenbahn valley station"
+        },
+        {
+          "osm": "way/68926348",
+          "name": "Alpenrosenbahn day parking"
+        }
+      ]
+    },
+    {
+      "area": "skiwelt",
+      "checkedOn": "2026-12-23",
+      "original": {
+        "name": "Brandstadlbahn valley station",
+        "osm": "node/1585509153",
+        "sector": "Scheffau",
+        "tenants": [
+          {
+            "name": "Scheffau ticket office",
+            "kind": "Services",
+            "source": "large-pair-7-1"
+          },
+          {
+            "name": "Sporthaus Edinger Scheffau ski rental",
+            "kind": "Services",
+            "source": "large-pair-7-2"
+          },
+          {
+            "name": "Edinger Scheffau ski service",
+            "kind": "Services",
+            "source": "large-pair-7-2"
+          },
+          {
+            "name": "Der Kaiser bar",
+            "kind": "Dining",
+            "source": "large-pair-7-3"
+          }
+        ]
+      },
+      "additions": [
+        {
+          "name": "Brandstadlbahn parking garage entrance",
+          "sector": "Scheffau",
+          "kind": "Parking",
+          "precision": "point",
+          "osm": "node/5856526753",
+          "group": "geo2_54",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-7-4",
+          "point": [
+            12.2493503,
+            47.5196109
+          ],
+          "view": "9d3f933d0e672aacb25f14e9338041a8449b5fc858f4a772e755309dbc461e3b",
+          "observation": "The lower station garage ramp is mapped along the south edge of the complex. Check customer restrictions.",
+          "parkingPoint": "entrance"
+        },
+        {
+          "name": "Brandstadlbahn P3",
+          "sector": "Scheffau",
+          "kind": "Parking",
+          "precision": "lot",
+          "osm": "way/303254550",
+          "group": "geo2_54",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-7-4",
+          "point": [
+            12.2460136,
+            47.5203971
+          ],
+          "view": "201e77cd79b324688f54086050928ac85480225fdf6a72635809c130219a8728",
+          "observation": "The marked P3 surface section is west of P1 by the main road. A gravel section is visible beside the parked cars.",
+          "outline": [
+            [
+              12.2453371,
+              47.5202496
+            ],
+            [
+              12.2456561,
+              47.5200471
+            ],
+            [
+              12.2466427,
+              47.5203495
+            ],
+            [
+              12.2466722,
+              47.5204934
+            ],
+            [
+              12.2465919,
+              47.5207471
+            ],
+            [
+              12.2457285,
+              47.5206979
+            ],
+            [
+              12.2453946,
+              47.5204752
+            ],
+            [
+              12.2453371,
+              47.5202496
+            ]
+          ],
+          "mappedName": "Bergbahn Scheffau P3"
+        },
+        {
+          "name": "Waldhof Alm",
+          "sector": "Scheffau",
+          "kind": "Dining",
+          "precision": "point",
+          "osm": "node/1010816678",
+          "group": "geo2_54",
+          "osmTimestamp": "2026-12-19T21:20:56Z",
+          "source": "large-pair-7-5",
+          "point": [
+            12.2512314,
+            47.5203015
+          ],
+          "view": "47515d08f6b163ed6c3d05a5add258c1d68042dd9df6f610a2913e716aaaa96c",
+          "observation": "The named restaurant is in the group of roofs across the meadow beside the hotel.",
+          "mappedName": "Waldhof Alm"
+        }
+      ],
+      "comparisons": [
+        {
+          "osm": "node/1585509153",
+          "source": "large-pair-7-1",
+          "point": [
+            12.24846,
+            47.5199
+          ]
+        }
+      ],
+      "followUp": [
+        {
+          "target": "Scheffau overflow and new rental signage",
+          "nextCheck": "Confirm which eastern lots are public and the individual Edinger storefront in the former rental complex.",
+          "sources": [
+            "large-pair-7-4",
+            "large-pair-7-2"
+          ]
+        }
+      ],
+      "sources": {
+        "large-pair-7-1": {
+          "url": "https://kitzskiwelttour.skiwelt.at/en/scheffau/info/ticketoffice-scheffau.html",
+          "label": "Visitor guide",
+          "sha256": "9b6f8f2b9b913486619670c4db7a496d801e85deeb1d2bf592e6c8be1ed20930"
+        },
+        "large-pair-7-2": {
+          "url": "https://www.wilderkaiser.info/de/scheffau/info/sporthaus-edinger-talstation-bergbahn-scheffau.html",
+          "label": "Visitor guide",
+          "sha256": "f43be590e8989427b6b3f1f82f5e4c14132a99016e99ec41f8076ede6ed21df9"
+        },
+        "large-pair-7-3": {
+          "url": "https://www.wilderkaiser.info/de/scheffau/info/der-kaiser-bar.html",
+          "label": "Visitor guide",
+          "sha256": "c0af557f8a59a6d862217f4882f5f9f0af87a90f1adcccec37b5f6fae57363f6"
+        },
+        "large-pair-7-4": {
+          "url": "https://www.skiwelt.at/de/scheffau/info/parkplatz-bergbahn-scheffau-mit-elektro-tankstelle.html",
+          "label": "Visitor guide",
+          "sha256": "b82fbc4f0aee824602417cd499477ad844629e6ecfd1104e0fa2d1e57a779097"
+        },
+        "large-pair-7-5": {
+          "url": "https://www.wilderkaiser.info/de/scheffau/info/waldhof-alm.html",
+          "label": "Visitor guide",
+          "sha256": "f228cc334199438d076f042fefa9f08110d345cdd17e2e58455195e122df93eb"
+        }
+      },
+      "extracts": {
+        "geo2_54": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C47.52002%2C12.248951%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Bamenity%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Bshop%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Btourism%5D%3Bnwr%28around%3A320%2C47.52002%2C12.248951%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "98efe0c09600d24ccb6de128cb00fe584cb70ddb4bef61e74847d411e4b3264c"
+        }
+      },
+      "parkingReview": "Added P3 and the garage entrance. Retained P1. Unnumbered overflow lots held.",
+      "hosts": [
+        {
+          "osm": "node/1585509153",
+          "name": "Brandstadlbahn valley station"
+        },
+        {
+          "osm": "way/395178788",
+          "name": "Brandstadlbahn P1"
+        }
+      ]
+    }
+  ]
+}

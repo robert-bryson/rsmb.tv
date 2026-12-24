@@ -210,7 +210,8 @@ describe('ski-status results and comparison', () => {
 });
 
 describe('ski-status share control', () => {
-    const url = 'https://rsmb.tv/projects/ski-status/map?view=results&q=whaleback';
+    const viewUrl = 'https://www.rsmb.tv/projects/ski-status/map?view=results&q=whaleback';
+    const url = 'https://rsmb.tv/ski-status?view=results&q=whaleback';
     const shareButton = () => screen.getByRole('button', { name: 'Share current view' });
     function navigatorApis(share?: ReturnType<typeof vi.fn>, writeText?: ReturnType<typeof vi.fn>) {
         vi.stubGlobal('navigator', Object.defineProperties(Object.create(navigator), {
@@ -224,7 +225,7 @@ describe('ski-status share control', () => {
         vi.useFakeTimers();
         const copy = vi.fn().mockResolvedValue(undefined);
         navigatorApis(undefined, copy);
-        render(<SkiShareButton getUrl={() => url} />);
+        render(<SkiShareButton getUrl={() => viewUrl} />);
         await act(async () => fireEvent.click(shareButton()));
         expect(copy).toHaveBeenCalledExactlyOnceWith(url);
         expect(shareButton()).toHaveAccessibleName('Share current view');
@@ -239,7 +240,7 @@ describe('ski-status share control', () => {
         const native = vi.fn(() => new Promise<void>((_resolve, reject) => { cancel = reject; }));
         const copy = vi.fn();
         navigatorApis(native, copy);
-        render(<SkiShareButton getUrl={() => url} />);
+        render(<SkiShareButton getUrl={() => viewUrl} />);
         await act(async () => { fireEvent.click(shareButton()); fireEvent.click(shareButton()); });
         expect(native).toHaveBeenCalledExactlyOnceWith({ title: 'ski-status', url });
         await act(async () => { cancel(new DOMException('Cancelled', 'AbortError')); });
@@ -253,7 +254,7 @@ describe('ski-status share control', () => {
         const original = Object.getOwnPropertyDescriptor(prototype, 'showModal');
         Object.defineProperty(prototype, 'showModal', { configurable: true, value(this: HTMLDialogElement) { this.open = true; } });
         try {
-            render(<SkiShareButton getUrl={() => url} />);
+            render(<SkiShareButton getUrl={() => viewUrl} />);
             await act(async () => fireEvent.click(shareButton()));
             const link = screen.getByRole<HTMLInputElement>('textbox', { name: 'Copy this link' });
             expect(link).toHaveValue(url);

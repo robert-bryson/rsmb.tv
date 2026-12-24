@@ -1113,7 +1113,7 @@ describe('syncBlogPosts', () => {
             expect(count).toBe(withPublished ? 1 : 0);
             const content = fs.readFileSync(outPath, 'utf8');
             expect(content).not.toMatch(/private-preview|Private preview|Do not publish this summary|other-draft/);
-            if (withPublished) expect(content).toContain('https://rsmb.tv/blog/public-post');
+            if (withPublished) expect(content).toContain('https://www.rsmb.tv/blog/public-post');
         }
         const preview = posts.find((post: { slug: string }) => post.slug === 'private-preview');
         expect(preview.development.published).toBe(false);

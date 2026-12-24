@@ -20,7 +20,17 @@
         8.901897,
         61.249052
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=8.901897,61.249052&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes support the hotel where its long wing meets the courtyard."
+      }
     }
   ]
 }

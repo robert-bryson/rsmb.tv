@@ -6,9 +6,8 @@ import re
 from html import escape
 from pathlib import Path
 from statistics import median
-from urllib.parse import urlsplit
 
-from visitor_facilities import AUDIT, CACHE, DATA, PLACES, photo_bounds, read, require, rows
+from visitor_facilities import AUDIT, CACHE, DATA, PLACES, photo_bounds, read, require, require_https, rows
 
 FOLDER = AUDIT / 'aerial-review'
 STYLE = """
@@ -27,9 +26,7 @@ li a{display:inline-block}.photo{display:grid;grid-template-columns:minmax(280px
 
 
 def link(url, label):
-    parsed = urlsplit(url)
-    require(parsed.scheme == 'https' and parsed.hostname and parsed.username is None
-            and not any(char.isspace() or char == '\\' for char in url), 'Expected an HTTPS source')
+    require_https(url)
     return f'<a href="{escape(url)}">{escape(label)}</a>'
 
 

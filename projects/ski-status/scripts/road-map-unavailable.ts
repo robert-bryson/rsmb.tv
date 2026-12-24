@@ -1,0 +1,102 @@
+import { roadMapImageRoots as roots } from '../../../shared/skiDriving.ts';
+
+// Checked 2026-12-23. Keep the agency link for these exact image paths.
+// Recheck on the next camera pass. A new URL for a lens works immediately.
+// Only exclude paths with missing images, blank frames or outage notices.
+export const unavailableRoadImages = new Set([
+    ...[
+        'INDOT_770_2HnSkyeVE01AZWpH.flv.png',
+    ].map(file => roots.in511 + file),
+    ...[
+        'K069NBC-02.jpg', 'K069NBIPC-64.jpg', 'K069SBC-03.jpg', 'K069SBC-04.jpg', 'K069SBC-52.jpg',
+        'K069SBIPC-66.jpg', 'M071NBIPC-21.jpg',
+        'PTCCTV0021-LQ.jpg', 'PTCCTV0022-LQ.jpg', 'PTCCTV0024-LQ.jpg',
+        'PTCCTV0044-LQ.jpg', 'PTCCTV0045-LQ.jpg', 'PTCCTV0046-LQ.jpg', 'PTCCTV0047-LQ.jpg', 'PTCCTV0048-LQ.jpg',
+        'PTCCTV0049-LQ.jpg',
+    ].map(file => roots.kcScout + file),
+    ...[
+        'snapshots/5-015-0695-2-K-15&Venture.jpeg',
+        'snapshots/GEN_1-040-3841-2-K-10atWakarusa.jpeg',
+        'snapshots/GEN_C25-0009-C25-0009.jpeg',
+    ].map(file => roots.kandrive + file),
+    ...[
+        '80TV186hd.jpeg', '80TV188hd.jpeg', '80TV190hd.jpeg', '80tv053hd.jpeg', 'cbtv45hd.jpeg', 'crtv04hd.jpeg',
+        'crtv07qhd.jpeg', 'crtv31hd.jpeg', 'dmtv076hd.jpeg', 'dmtv078hd.jpeg', 'dmtv080hd.jpeg', 'dqtv20lb.jpeg',
+        'dqtv31lb.jpeg', 'dqtv32lb.jpeg', 'dqtv35lb.jpeg', 'ictv19qhd.jpeg', 'ictv36hd.jpeg', 'nvtv01hd.jpeg',
+        'qctv15hd.jpeg', 'wltv200clb.jpeg', 'wltv201clb.jpeg', 'wltv202clb.jpeg', 'wltv203clb.jpeg',
+        'wltv204clb.jpeg', 'wltv205clb.jpeg', 'wltv206clb.jpeg', 'wltv207clb.jpeg', 'wltv208clb.jpeg',
+        'wltv209clb.jpeg', 'wltv210clb.jpeg', 'wltv211clb.jpeg', 'wltv212clb.jpeg', 'wltv213clb.jpeg',
+        'wltv214clb.jpeg', 'wltv215clb.jpeg', 'wltv216clb.jpeg', 'wltv217clb.jpeg', 'wltv218clb.jpeg',
+        'wltv219clb.jpeg', 'wwd67hd.jpeg', 'wwdtv024hd.jpeg', 'wwdtv026hd.jpeg', 'wwdtv051hd.jpeg',
+        'wwdtv081hd.jpeg', 'wwdtv84hb.jpeg',
+    ].map(file => roots.iaMetro + 'Metro/' + file),
+    ...[
+        'RWIS_0-02.jpg', 'RWIS_1-03.jpg', 'RWIS_10-00.jpg', 'RWIS_11-03.jpg', 'RWIS_14-05.jpg', 'RWIS_2-01.jpg',
+        'RWIS_40-02.jpg', 'RWIS_47-03.jpg', 'RWIS_50-03.jpg', 'RWIS_52-03.jpg', 'RWIS_57-02.jpg', 'RWIS_6-01.jpg',
+        'RWIS_7-00.jpg', 'RWIS_74-00.jpg', 'RWIS_8-04.jpg', 'RWIS_9-02.jpg', 'RWIS_96-01.jpg',
+    ].map(file => roots.iaRural + 'RWIS/' + file),
+    ...[
+        'RA35NB212-Entrance.jpg', 'RA35NB212-Exit.jpg', 'RA35NB212-Parking.jpg', 'RA35SB98-02-CENTER.jpg',
+        'RA35SB98-02-ENTRY.jpg', 'RA35SB98-02-EXIT.jpg', 'RA80EB19-01-CENTER.jpg', 'RA80EB19-01-ENTRY.jpg',
+        'RA80EB19-01-EXIT.jpg',
+    ].map(file => roots.iaRural + 'RestAreas/' + file),
+    ...[
+        'D1TV13.jpg',
+    ].map(file => roots.iaRural + 'Rural/' + file),
+    ...[
+        'WWD47MIC.jpg', 'WWDDMTT01.jpg', 'WWDDMTT02.jpg', 'WWDDMTT03B.jpg',
+    ].map(file => roots.iaRural + 'WWD/' + file),
+    ...[
+        'RWIS_0-00.jpg', 'RWIS_0-01.jpg', 'RWIS_0-03.jpg', 'RWIS_1-00.jpg', 'RWIS_1-01.jpg', 'RWIS_1-02.jpg',
+        'RWIS_10-01.jpg', 'RWIS_10-02.jpg', 'RWIS_10-03.jpg', 'RWIS_14-00.jpg', 'RWIS_14-01.jpg', 'RWIS_14-02.jpg',
+        'RWIS_14-03.jpg', 'RWIS_14-04.jpg', 'RWIS_14-06.jpg', 'RWIS_14-07.jpg', 'RWIS_2-00.jpg', 'RWIS_2-02.jpg',
+        'RWIS_2-03.jpg', 'RWIS_40-00.jpg', 'RWIS_40-01.jpg', 'RWIS_40-03.jpg', 'RWIS_40-04.jpg', 'RWIS_43-05.jpg',
+        'RWIS_47-00.jpg', 'RWIS_47-01.jpg', 'RWIS_47-02.jpg', 'RWIS_47-04.jpg', 'RWIS_47-05.jpg', 'RWIS_47-06.jpg',
+        'RWIS_50-00.jpg', 'RWIS_50-01.jpg', 'RWIS_50-02.jpg', 'RWIS_50-04.jpg', 'RWIS_50-05.jpg', 'RWIS_50-06.jpg',
+        'RWIS_50-07.jpg', 'RWIS_52-00.jpg', 'RWIS_52-01.jpg', 'RWIS_52-02.jpg', 'RWIS_52-04.jpg', 'RWIS_52-05.jpg',
+        'RWIS_52-06.jpg', 'RWIS_52-07.jpg', 'RWIS_57-00.jpg', 'RWIS_57-01.jpg', 'RWIS_57-03.jpg', 'RWIS_57-04.jpg',
+        'RWIS_57-05.jpg', 'RWIS_6-00.jpg', 'RWIS_6-02.jpg', 'RWIS_6-03.jpg', 'RWIS_64-00.jpg', 'RWIS_7-01.jpg',
+        'RWIS_7-02.jpg', 'RWIS_7-03.jpg', 'RWIS_7-04.jpg', 'RWIS_7-05.jpg', 'RWIS_70-07.jpg', 'RWIS_74-01.jpg',
+        'RWIS_74-02.jpg', 'RWIS_74-03.jpg', 'RWIS_74-04.jpg', 'RWIS_74-05.jpg', 'RWIS_78-05.jpg', 'RWIS_78-06.jpg',
+        'RWIS_8-00.jpg', 'RWIS_8-01.jpg', 'RWIS_8-02.jpg', 'RWIS_8-03.jpg', 'RWIS_9-00.jpg', 'RWIS_9-01.jpg',
+        'RWIS_9-03.jpg', 'RWIS_9-04.jpg', 'RWIS_96-01.jpg',
+    ].map(file => roots.iaRwis + 'RWIS/' + file),
+    ...[
+        'vid-001077058-00.jpg', 'vid-002006363-00.jpg', 'vid-00200636420-00.jpg', 'vid-002370134100-00.jpg',
+        'vid-003012189-01.jpg', 'vid-003012189-02.jpg', 'vid-003012189-03.jpg', 'vid-003012189-04.jpg',
+        'vid-003012189-05.jpg', 'vid-003012189-06.jpg', 'vid-003051036-03.jpg', 'vid-003051036-04.jpg',
+        'vid-003051036-05.jpg', 'vid-003051036-06.jpg', 'vid-004081006-00.jpg', 'vid-005080020-04.jpg',
+        'vid-005080020-05.jpg', 'vid-005080020-06.jpg', 'vid-005080020-07.jpg', 'vid-005080020-08.jpg',
+        'vid-006030200-01.jpg', 'vid-006030200-02.jpg',
+        'vid-006030200-03.jpg', 'vid-006030200-04.jpg', 'vid-006030200-05.jpg', 'vid-006080152-01.jpg',
+        'vid-006080152-05.jpg', 'vid-006080193-01.jpg', 'vid-006080193-02.jpg', 'vid-006080193-05.jpg',
+        'vid-006080193-07.jpg', 'vid-006080206-01.jpg', 'vid-006080206-05.jpg', 'vid-006080222-03.jpg',
+        'vid-006080227-01.jpg', 'vid-006080227-02.jpg', 'vid-006080227-05.jpg', 'vid-006080227-06.jpg',
+        'vid-006080227-07.jpg', 'vid-006080237-01.jpg', 'vid-006080237-02.jpg', 'vid-006080237-03.jpg',
+        'vid-006080237-04.jpg', 'vid-007006085-01.jpg', 'vid-007006085-02.jpg',
+        'vid-007006085-03.jpg', 'vid-007006085-05.jpg', 'vid-007089052-01.jpg', 'vid-007089052-02.jpg',
+        'vid-007089052-03.jpg', 'vid-007089052-05.jpg', 'vid-opstrailer2.jpg',
+    ].map(file => roots.ne511 + file),
+    ...[
+        '1106', '1119', '1187', '1188', '1211', '1215', '1226', '1231', '1239', '1251', '1278', '1279',
+        '1302', '1332', '1334', '1340', '1413', '1415', '1426', '1472', '1478', '1484', '1500',
+        '1501', '1516', '1602', '1609', '1615', '1620', '1670', '1671', '1673', '1674', '1677', '406429', '406430',
+        '406446', '406456', '406458', '406497', '406498', '406499', '406548', '406556', '406561', '406567',
+        '406569', '406571', '406572', '406578', '406579', '406580', '406600', '406602',
+        '406605', '406606', '407714', '407715', '407719', '407725', '407728', '407729', '407733', '407735',
+        '407957', '407963', '407966', '407968', '423640', '430708', '430719', '430737', '432478',
+        '432480', '432497', '432504', '432505', '432506', '432507', '432519', '432520',
+        '432525', '432527', '432543', '432545', '435420', '435426', '435453', '435455', '435460',
+        '435464', '435500', '435502', '435506', '435507', '435508', '435509', '435511',
+        '435512', '435513', '435514', '435515', '435516', '435517', '435518', '435519', '435520', '435521',
+        '435522', '435523', '435530', '435533', '435535', '435536', '435541', '435544', '435549', '435550',
+        '435551', '435552', '435555', '435556', '435557', '435558', '435559', '435560', '435561', '435562',
+        '435563', '435564', '435565', '435566', '435567', '435568', '435569', '435570', '435571', '435572',
+        '435573', '435574', '435576', '435577', '435578', '435579', '435581', '435582', '435583', '435586',
+        '435588', '435589', '455433',
+    ].map(file => roots.mass511 + file + '-fullJpeg.jpg'),
+    ...[
+        'vid-003015127-01.jpg', 'vid-003056020-01.jpg', 'vid-003077187-01.jpg', 'vid-003081117-06.jpg',
+        'vid-003275066-02.jpg', 'vid-003275096-01.jpg', 'vid-005080052-02.jpg',
+    ].map(file => roots.ne511Alternate + file),
+]);

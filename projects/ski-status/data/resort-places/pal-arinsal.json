@@ -20,7 +20,12 @@
         1.4706489,
         42.5731314
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.4706489,42.5731314&level=17"
+      }
     },
     {
       "name": "La Caubella",
@@ -31,7 +36,17 @@
         1.491613,
         42.536138
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.491613,42.536138&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The base building footprint follows the roof beside the forecourt."
+      }
     }
   ]
 }

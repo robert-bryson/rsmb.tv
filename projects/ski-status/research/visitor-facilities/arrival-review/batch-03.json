@@ -1,0 +1,439 @@
+[
+  {
+    "area": "les-menuires",
+    "name": "Les Montagnettes",
+    "feature": "node/613607889",
+    "origin": [
+      6.5422833,
+      45.3200166
+    ],
+    "point": [
+      6.542101,
+      45.320243
+    ],
+    "scope": "lodging complex, reception unverified",
+    "outcome": "corrected",
+    "note": "The regional tourism office directs guests to this part of Le Hameau de la Sapinière. The pin marks the chalet complex. The signed ski shop and the reception door may be separate.",
+    "evidence": "The published lodging waypoint is on the central row of chalets. Three booking maps are 12–19 m from it, compared with 35–42 m from the old courtyard pin. The new point is inside the IGN, Microsoft and OpenStreetMap outlines, close to two edges. Winter photos show the access lane and covered parking. The ski shop is nearby, so the lodging waypoint cannot establish a check-in door.",
+    "controls": [
+      {
+        "source": "bdtopo",
+        "feature": "BATIMENT0000000217002198",
+        "provider": "IGN BD TOPO",
+        "ring": [
+          [
+            6.5420955,
+            45.3202253
+          ],
+          [
+            6.5420773,
+            45.3202412
+          ],
+          [
+            6.5422187,
+            45.3203151
+          ],
+          [
+            6.5422368,
+            45.3202984
+          ],
+          [
+            6.5422183,
+            45.320289
+          ],
+          [
+            6.5420955,
+            45.3202253
+          ]
+        ],
+        "beforeM": -27.5,
+        "afterM": 0.9
+      },
+      {
+        "source": "ms",
+        "feature": "3",
+        "provider": "Microsoft",
+        "ring": [
+          [
+            6.5422754,
+            45.3206192
+          ],
+          [
+            6.5420131,
+            45.3206533
+          ],
+          [
+            6.5419935,
+            45.3206426
+          ],
+          [
+            6.5419746,
+            45.3206596
+          ],
+          [
+            6.5417792,
+            45.3205527
+          ],
+          [
+            6.5418097,
+            45.320525
+          ],
+          [
+            6.5417864,
+            45.3205122
+          ],
+          [
+            6.5418644,
+            45.3204418
+          ],
+          [
+            6.5418343,
+            45.3204253
+          ],
+          [
+            6.5421723,
+            45.32012
+          ],
+          [
+            6.542316,
+            45.3201986
+          ],
+          [
+            6.5422284,
+            45.3202777
+          ],
+          [
+            6.5422331,
+            45.3202953
+          ],
+          [
+            6.5421631,
+            45.3203585
+          ],
+          [
+            6.5421255,
+            45.3203634
+          ],
+          [
+            6.5419703,
+            45.3205035
+          ],
+          [
+            6.5420455,
+            45.3205447
+          ],
+          [
+            6.5420811,
+            45.3205125
+          ],
+          [
+            6.5422418,
+            45.3204916
+          ],
+          [
+            6.5422754,
+            45.3206192
+          ]
+        ],
+        "beforeM": -14.4,
+        "afterM": 4.0
+      },
+      {
+        "source": "buildings",
+        "feature": "7bb8dd21-782c-4702-a7ad-f33f2ba1f7a1",
+        "provider": "OpenStreetMap via Overture",
+        "ring": [
+          [
+            6.5419346,
+            45.3202661
+          ],
+          [
+            6.5419936,
+            45.3202925
+          ],
+          [
+            6.5420043,
+            45.320285
+          ],
+          [
+            6.542058,
+            45.3203114
+          ],
+          [
+            6.5420473,
+            45.3203227
+          ],
+          [
+            6.542117,
+            45.3203566
+          ],
+          [
+            6.5421975,
+            45.3202812
+          ],
+          [
+            6.5420526,
+            45.3202058
+          ],
+          [
+            6.5420687,
+            45.3201907
+          ],
+          [
+            6.5420365,
+            45.3201718
+          ],
+          [
+            6.5419346,
+            45.3202661
+          ]
+        ],
+        "beforeM": -25.6,
+        "afterM": 1.1
+      }
+    ],
+    "references": [
+      {
+        "url": "https://www.inauvergnerhonealpes.com/fiches/groupe-montagnettes-le-hameau-de-la-sapiniere/",
+        "file": "loffice.html",
+        "kind": "reference",
+        "sha256": "1cb911e5260a0d5bf8aa6dece118a7dc97e3be80dc16e189a6dca7178307346b",
+        "format": "html"
+      },
+      {
+        "url": "https://www.montagnettes.com/hameau-de-la-sapiniere",
+        "file": "lhome.html",
+        "kind": "reference",
+        "sha256": "230acb581756b8a89d745ebdce756a9efa58b370334da2c01d78c746770d5988",
+        "format": "html"
+      },
+      {
+        "url": "https://www.lesstations.com/sejours/location-F3-Les-Menuires-Le-hameau-de-la-sapiniere-139918.html",
+        "file": "lsta.html",
+        "kind": "reference",
+        "sha256": "711fb602af97b010143177f54ba150872ecd3464628c8908e9fad45ce8dd6042",
+        "format": "html"
+      },
+      {
+        "url": "https://www.leskidunordausud.fr/residence-le-hameau-de-la-sapiniere_75037.html",
+        "file": "ltr.html",
+        "kind": "reference",
+        "sha256": "2a82076635ed1fa1d8feeba71e9731ab97f90f13e4dd7ccbc3eb95aae4c04ed9",
+        "format": "html"
+      },
+      {
+        "url": "https://www.peakretreats.co.uk/winter/ski-resorts/3-valleys/les-menuires/le-hameau-de-la-sapiniere",
+        "file": "lpeak.html",
+        "kind": "reference",
+        "sha256": "f69a7a3abf9d3fb3981d0d1992165dcdb5647cf551d40d85476a7f2fa3b56ec0",
+        "format": "html"
+      },
+      {
+        "url": "https://lesmenuires.com/fr/sapiniere-sport",
+        "file": "lsport.html",
+        "kind": "reference",
+        "sha256": "3876d231eefbf041b3fdd13a28af90481bd81e2ea87c4744079b99a4fdb325a4",
+        "format": "html"
+      },
+      {
+        "url": "https://www.peakretreats.co.uk/media/19564/montagnettes_sapinie-%C3%A7re-thiebaut-156.webp",
+        "file": "lpx123.jpg",
+        "kind": "photo",
+        "sha256": "917c58310e09ef94aadfa922ab07b96e821c66b74169b13943f9f76f3a53b701",
+        "format": "webp"
+      },
+      {
+        "url": "https://www.peakretreats.co.uk/media/19569/sapiniere-exterior.webp",
+        "file": "lpx126.jpg",
+        "kind": "photo",
+        "sha256": "55541abbf5f42657038d447580c4912dc634754f944aff0b68efb91d9551a893",
+        "format": "webp"
+      },
+      {
+        "url": "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728163.471,5671951.311,728403.820,5672191.660&WIDTH=1408&HEIGHT=1408&FORMAT=image/jpeg",
+        "file": "lwide.jpg",
+        "kind": "aerial",
+        "sha256": "a466cf55cd061f86223186231b2e759eaa4a6c6b319f74d9820da3174775946e",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=45.3200166%7C6.5422833&gsradius=350&gslimit=75",
+        "file": "commons217.json",
+        "kind": "reference",
+        "sha256": "87f1840b60e24a388d13d903697182fe7fdb85a774938cfa95792ca638178ff4",
+        "format": "json"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "tourism",
+        "label": "Tourism office lodging directions",
+        "file": "loffice.html",
+        "point": [
+          6.542101,
+          45.320243
+        ]
+      },
+      {
+        "kind": "directory",
+        "label": "Les Stations lodging map",
+        "file": "lsta.html",
+        "point": [
+          6.542133,
+          45.320349
+        ]
+      },
+      {
+        "kind": "directory",
+        "label": "Ski du Nord au Sud lodging map",
+        "file": "ltr.html",
+        "point": [
+          6.542261,
+          45.320334
+        ]
+      },
+      {
+        "kind": "directory",
+        "label": "Peak Retreats lodging map",
+        "file": "lpeak.html",
+        "point": [
+          6.542222,
+          45.320388
+        ]
+      }
+    ],
+    "entranceCheck": "Locate a signed reception or key collection door separately from Sapinière Sport on the chalet arrival lane."
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "name": "Parking Torrent-Bahnen",
+    "feature": "way/1094305737",
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "scope": "public garage ramp",
+    "outcome": "deferred",
+    "note": "The garage is on Ringstrasse below the Torrent station. The photographed stairs lead toward the station. Follow public parking signs for the vehicle entrance.",
+    "evidence": "Two March 2026 photo positions by the stairs are 6–10 m from the 324 address. A stall photograph is tagged beyond the garage outline. The register puts 322 and 324 on the same residential building. Both driveways meet the parking outline, but the pedestrian route does not distinguish public parking from reserved access.",
+    "nextCheck": "Check a vehicle entry plan or continuous ground views linking a public Torrent parking sign to one of the two ramps.",
+    "references": [
+      {
+        "url": "https://www.ginto.guide/en/entries/661c6679-7f09-4fdc-9b73-5d3839d47e38",
+        "file": "usurvey.html",
+        "kind": "reference",
+        "sha256": "487390b969180ada81fd0b5523b7b3c375adcb9f64d2c758c828304a4d96b143",
+        "format": "html"
+      },
+      {
+        "url": "https://images.ginto.guide/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTk0Nzc2LCJwdXIiOiJibG9iX2lkIn19--287320d7c540664cf2921ceea30d37d71d467592/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpdCI6WzEyODAsMTI4MF0sInNhdmVyIjp7InNtYXJ0X3N1YnNhbXBsZSI6dHJ1ZSwicXVhbGl0eSI6ODB9fSwicHVyIjoidmFyaWF0aW9uIn19--b068072e53e306df6c619fe9077bf6399e8b345a/15461cd1-aa1d-48be-ba31-3914e779a3304195494133117241919.jpg",
+        "file": "gar21.jpg",
+        "kind": "photo",
+        "sha256": "567b73aade334b658f5cb12a2c19f7af79cf2fd271a384a0dd8070208f3e2ddb",
+        "format": "webp"
+      },
+      {
+        "url": "https://images.ginto.guide/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTk0NzgxLCJwdXIiOiJibG9iX2lkIn19--89d1ee50bfd389c26610f30eeab42cf337dfe527/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpdCI6WzEyODAsMTI4MF0sInNhdmVyIjp7InNtYXJ0X3N1YnNhbXBsZSI6dHJ1ZSwicXVhbGl0eSI6ODB9fSwicHVyIjoidmFyaWF0aW9uIn19--b068072e53e306df6c619fe9077bf6399e8b345a/d6614311-acff-4151-8378-0834799d07f05746656994978703449.jpg",
+        "file": "gar22.jpg",
+        "kind": "photo",
+        "sha256": "cb8c3db8f01c66a68bb9cbee686f0043c01c5f731164f6f4f4c2b89fc5f74f8f",
+        "format": "webp"
+      },
+      {
+        "url": "https://images.ginto.guide/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTk0Nzg2LCJwdXIiOiJibG9iX2lkIn19--3676e6d10abca6abe4ff4efbf40f16a7704f52bc/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpdCI6WzEyODAsMTI4MF0sInNhdmVyIjp7InNtYXJ0X3N1YnNhbXBsZSI6dHJ1ZSwicXVhbGl0eSI6ODB9fSwicHVyIjoidmFyaWF0aW9uIn19--b068072e53e306df6c619fe9077bf6399e8b345a/992dc55c-fbf8-487e-96cb-bdfa4783d1ca1600280165359003832.jpg",
+        "file": "gar12.jpg",
+        "kind": "photo",
+        "sha256": "7510c69718119aa65e4edb8b4baf4d9109d4efc4dd3bc8fc835f900e2e874e0b",
+        "format": "webp"
+      },
+      {
+        "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?f=json&geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=135&mapExtent=7.6276005%2C46.3733389%2C7.6295535%2C46.3746863&imageDisplay=400%2C400%2C96&returnGeometry=true&lang=de",
+        "file": "ureg.json",
+        "kind": "reference",
+        "sha256": "c65bda8666e8837d5e257f74358a5759a657ce030484e4eae0b8ebecb088f72c",
+        "format": "json"
+      },
+      {
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.626077,46.372413,7.631077,46.375613",
+        "file": "map219.json",
+        "kind": "reference",
+        "sha256": "bc3ce1a8af2e682448423f1a7f7239d8c369c8026e12d7c7fea38fc18388e18b",
+        "format": "json"
+      },
+      {
+        "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2614537.913,1135782.799,2614706.812,1135951.972&WIDTH=1408&HEIGHT=1408&FORMAT=image/png",
+        "file": "uwide.png",
+        "kind": "aerial",
+        "sha256": "6c897a007ee5ca89c3184fc4f4f4ca43af4f652fcdd1263471204c1ea352273d",
+        "format": "png"
+      },
+      {
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gscoord=46.3740126%7C7.628577&gsradius=350&gslimit=75",
+        "file": "commons219.json",
+        "kind": "reference",
+        "sha256": "32e1e2883104f571db74ccff0b5f0596780e22bef010ef9c922d6a4a668bb4a1",
+        "format": "json"
+      },
+      {
+        "url": "https://leukerbad.ch/aufenthalt"
+      },
+      {
+        "url": "https://coparking.ch/en/parking/parkhaus-torrent-bahnen-2m15-5887"
+      }
+    ],
+    "anchors": [
+      {
+        "kind": "camera",
+        "label": "Stair door from parking",
+        "file": "gar21.jpg",
+        "point": [
+          7.628593,
+          46.374073
+        ],
+        "captured": "2026-03-17"
+      },
+      {
+        "kind": "camera",
+        "label": "Exterior stairs toward the station",
+        "file": "gar22.jpg",
+        "point": [
+          7.6285529,
+          46.3741194
+        ],
+        "captured": "2026-03-17"
+      },
+      {
+        "kind": "camera",
+        "label": "Indoor stalls, uncertain GPS",
+        "file": "gar12.jpg",
+        "point": [
+          7.6283174,
+          46.3742248
+        ],
+        "captured": "2026-03-17"
+      },
+      {
+        "kind": "address",
+        "label": "Ringstrasse 324",
+        "file": "ureg.json",
+        "point": [
+          7.628479,
+          46.374098
+        ]
+      },
+      {
+        "kind": "address",
+        "label": "Ringstrasse 322",
+        "file": "ureg.json",
+        "point": [
+          7.628574,
+          46.373821
+        ]
+      }
+    ]
+  }
+]

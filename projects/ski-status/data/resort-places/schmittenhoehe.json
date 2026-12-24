@@ -98,7 +98,12 @@
         12.7725804,
         47.326983
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45926/70186.jpeg"
+      }
     },
     {
       "name": "P2",
@@ -159,7 +164,12 @@
         12.7725037,
         47.3267122
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45926/70186.jpeg"
+      }
     },
     {
       "name": "P3",
@@ -276,7 +286,12 @@
         12.7731028,
         47.326433
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45926/70186.jpeg"
+      }
     },
     {
       "name": "P4",
@@ -309,7 +324,12 @@
         12.7742184,
         47.3260926
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45926/70186.jpeg"
+      }
     },
     {
       "name": "P5",
@@ -354,7 +374,12 @@
         12.7751174,
         47.3259676
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45926/70187.jpeg"
+      }
     },
     {
       "name": "P6",
@@ -399,7 +424,17 @@
         12.777064,
         47.3264049
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/22963/35093.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The strip is only about five metres wide here. The pin sits near its middle."
+      }
     }
   ]
 }

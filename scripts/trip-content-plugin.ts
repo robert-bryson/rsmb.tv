@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Plugin, ResolvedConfig } from 'vite';
+import type { Connect, Plugin, ResolvedConfig } from 'vite';
 import { tripManifestSchema, type TripManifest, type TripSummary } from '../shared/tripManifestSchema.ts';
 import { localTripAssetUrl, localTripPhoto } from '../shared/tripAssetUrls.ts';
 import { validateBundledTripMedia } from './trip-media-assets.ts';
@@ -8,8 +8,19 @@ import { articleMetadata, staticPageMetadata, STATIC_PAGE_PATHS } from '../src/u
 import { pageMetadataHtml } from './pageMetadataHtml.ts';
 import siteAliases from '../src/content/siteAliases.json' with { type: 'json' };
 import { canonicalPathname } from '../src/utils/siteMetadata.ts';
+import { projectLinks, shortPathPattern } from '../src/utils/shortLinks.ts';
+import { validateShortLinks } from './project-redirects.ts';
 import { readPostRegistry } from './post-registry.ts';
 import type { BlogPostMeta } from '../src/content/postMetadata.ts';
+
+// Mirror the host's exact project redirects without sending preview sessions to production.
+const redirectProject: Connect.NextHandleFunction = (request, response, next) => {
+    const url = new URL(request.url ?? '/', 'http://localhost');
+    const target = projectLinks.get(url.pathname.replace(/\/$/, ''));
+    if (!target || (request.method !== 'GET' && request.method !== 'HEAD')) return next();
+    response.writeHead(302, { Location: target + url.search, 'Cache-Control': 'no-store' });
+    response.end();
+};
 
 /** Generate a small card registry, with full manifests behind async imports. */
 export function tripContentPlugin(): Plugin {
@@ -25,6 +36,7 @@ export function tripContentPlugin(): Plugin {
             const postsPath = path.join(config.root, contentDir, 'posts.json');
             const production = config.command === 'build' && config.mode !== 'development';
             const posts = readPostRegistry(postsPath, production);
+            if (id === '\0virtual:post-content') validateShortLinks(posts, config.publicDir);
             if (fs.existsSync(postsPath)) this.addWatchFile(postsPath);
             if (id === '\0virtual:post-content') {
                 const metadata = posts.map(post => {
@@ -79,14 +91,26 @@ export function tripContentPlugin(): Plugin {
             const postsPath = path.join(config.root, contentDir, 'posts.json');
             const development = config.mode === 'development';
             const visible = readPostRegistry(postsPath, !development);
+            validateShortLinks(visible, config.publicDir);
             const originalTemplate = String(template.source);
+            const emitPage = (pathname: string, source: string) => {
+                const name = pathname.slice(1);
+                for (const fileName of [`${name}.html`, `${name}/index.html`]) {
+                    this.emitFile({ type: 'asset', fileName, source });
+                }
+            };
             for (const pathname of STATIC_PAGE_PATHS) {
                 const source = pageMetadataHtml(originalTemplate, staticPageMetadata(pathname, visible));
                 if (pathname === '/') template.source = source;
-                else this.emitFile({ type: 'asset', fileName: `${pathname.slice(1)}.html`, source });
+                else emitPage(pathname, source);
             }
             for (const [alias, pathname] of Object.entries(siteAliases)) {
-                this.emitFile({ type: 'asset', fileName: `${alias.slice(1)}.html`, source: pageMetadataHtml(originalTemplate, staticPageMetadata(pathname, visible)) });
+                emitPage(alias, pageMetadataHtml(originalTemplate, staticPageMetadata(pathname, visible)));
+            }
+            // Native files also cover newly added projects until their HTTP redirects are applied.
+            for (const [alias, target] of projectLinks) {
+                const page = target.startsWith('/') ? target : `/projects${alias}`;
+                emitPage(alias, pageMetadataHtml(originalTemplate, staticPageMetadata(page, visible)));
             }
             for (const post of visible) {
                 let manifest: TripManifest | undefined;
@@ -100,10 +124,8 @@ export function tripContentPlugin(): Plugin {
                 const hero = manifest?.photos.find(photo => photo.id === manifest.hero);
                 const source = pageMetadataHtml(originalTemplate, articleMetadata(post, hero), hero);
                 // Both historic collections still redirect client-side to the canonical collection.
-                for (const collection of ['blog', 'trips']) {
-                    this.emitFile({ type: 'asset', fileName: `${collection}/${post.slug}.html`, source });
-                    this.emitFile({ type: 'asset', fileName: `${collection}/${post.slug}/index.html`, source });
-                }
+                for (const collection of ['blog', 'trips']) emitPage(`/${collection}/${post.slug}`, source);
+                if (post.development?.published !== false) emitPage(`/${post.slug}`, source);
             }
         } },
         transformIndexHtml(html) {
@@ -113,15 +135,19 @@ export function tripContentPlugin(): Plugin {
                 tags: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' as const }],
             };
         },
+        configureServer(server) {
+            server.middlewares.use(redirectProject);
+        },
         configurePreviewServer(server) {
+            server.middlewares.use(redirectProject);
             server.middlewares.use((request, response, next) => {
                 const url = new URL(request.url ?? '/', 'http://localhost');
                 const pathname = canonicalPathname(url.pathname);
                 const article = /^\/(blog|trips)\/[a-z0-9-]+$/.test(pathname);
-                if (STATIC_PAGE_PATHS.includes(pathname) || Object.hasOwn(siteAliases, pathname) || article) {
+                if (STATIC_PAGE_PATHS.includes(pathname) || Object.hasOwn(siteAliases, pathname) || article || shortPathPattern.test(pathname)) {
                     const htmlPath = `${pathname}.html`;
                     if (fs.existsSync(path.resolve(config.root, config.build.outDir, `.${htmlPath}`))) request.url = htmlPath + url.search;
-                    else if (article && (request.method === 'GET' || request.method === 'HEAD')) {
+                    else if ((article || shortPathPattern.test(pathname)) && (request.method === 'GET' || request.method === 'HEAD')) {
                         response.statusCode = 404;
                         response.setHeader('Content-Type', 'text/html; charset=utf-8');
                         response.end(request.method === 'HEAD' ? undefined : fs.readFileSync(path.resolve(config.root, config.build.outDir, 'index.html')));

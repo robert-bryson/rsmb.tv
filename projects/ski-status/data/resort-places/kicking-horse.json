@@ -22,7 +22,17 @@
         -117.0785647,
         51.2744384
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0785647,51.2744384&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The roof matches the summit building on the plan. The automated outline is offset downhill."
+      }
     },
     {
       "name": "Heaven's Door Yurt cafe",
@@ -33,7 +43,12 @@
         -117.0739579,
         51.2830855
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0739579,51.2830855&level=17"
+      }
     },
     {
       "name": "Kicking Horse Day Lodge",
@@ -44,7 +59,12 @@
         -117.04912,
         51.297907
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.04912,51.297907&level=17"
+      }
     },
     {
       "name": "Copper Horse Lodge",
@@ -52,10 +72,29 @@
       "osm": "node/348109279",
       "sheet": "kicking-horse-new7-p1",
       "point": [
-        -117.0511169,
-        51.3003749
+        -117.0513899,
+        51.300339
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0511169,51.3003749&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The 1587 Cache Close lodge sits west of its parking apron.",
+        "source": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+        "previous": [
+          -117.0511169,
+          51.3003749
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0513899,51.300339&level=17"
+        }
+      }
     },
     {
       "name": "Palliser Lodge",
@@ -66,7 +105,12 @@
         -117.0457577,
         51.2954702
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0457577,51.2954702&level=17"
+      }
     },
     {
       "name": "Vagabond Lodge",
@@ -74,10 +118,29 @@
       "osm": "node/1589375896",
       "sheet": "kicking-horse-new7-p1",
       "point": [
-        -117.0511666,
-        51.2997509
+        -117.0513677,
+        51.2996162
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0511666,51.2997509&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The 1581 Cache Close lodge sits southwest of the driveway pin.",
+        "source": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+        "previous": [
+          -117.0511666,
+          51.2997509
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0513677,51.2996162&level=17"
+        }
+      }
     },
     {
       "name": "Winston Lodge",
@@ -85,10 +148,29 @@
       "osm": "node/348109258",
       "sheet": "kicking-horse-new7-p1",
       "point": [
-        -117.0510706,
-        51.3007081
+        -117.0512717,
+        51.3008428
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0510706,51.3007081&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The 1593 Cache Close lodge sits northwest of its parking area.",
+        "source": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+        "previous": [
+          -117.0510706,
+          51.3007081
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0512717,51.3008428&level=17"
+        }
+      }
     }
   ]
 }

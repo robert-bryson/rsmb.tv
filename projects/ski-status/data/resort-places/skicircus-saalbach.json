@@ -20,7 +20,12 @@
         12.6483149,
         47.4003424
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45886/70141.jpeg"
+      }
     },
     {
       "name": "Bergeralm",
@@ -31,7 +36,12 @@
         12.6647049,
         47.4005302
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45886/70147.jpeg"
+      }
     },
     {
       "name": "Bergstadl",
@@ -42,7 +52,12 @@
         12.6047939,
         47.3672018
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45904/70125.jpeg"
+      }
     },
     {
       "name": "Breitfußalm",
@@ -53,7 +68,12 @@
         12.5755955,
         47.356387
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45910/70114.jpeg"
+      }
     },
     {
       "name": "Bärnalm",
@@ -64,7 +84,12 @@
         12.6152138,
         47.4037537
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45885/70129.jpeg"
+      }
     },
     {
       "name": "Ederalm",
@@ -75,7 +100,12 @@
         12.651862,
         47.4005384
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45886/70142.jpeg"
+      }
     },
     {
       "name": "Ellmaualm",
@@ -86,7 +116,12 @@
         12.5789707,
         47.3488233
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45914/70115.jpeg"
+      }
     },
     {
       "name": "Gerstreitalm",
@@ -97,7 +132,12 @@
         12.5969778,
         47.3690501
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45903/70122.jpeg"
+      }
     },
     {
       "name": "Hinterhagalm",
@@ -108,7 +148,12 @@
         12.6396187,
         47.395631
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45889/70137.jpeg"
+      }
     },
     {
       "name": "Hintermaisalm",
@@ -119,7 +164,12 @@
         12.5889073,
         47.36409
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45906/70119.jpeg"
+      }
     },
     {
       "name": "Hochwart Tenne",
@@ -130,7 +180,12 @@
         12.6755779,
         47.3789337
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45898/70151.jpeg"
+      }
     },
     {
       "name": "Hochwartalm",
@@ -141,7 +196,12 @@
         12.6837077,
         47.3911592
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45891/70153.jpeg"
+      }
     },
     {
       "name": "Limbergalm",
@@ -152,7 +212,12 @@
         12.6477903,
         47.3639311
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45906/70140.jpeg"
+      }
     },
     {
       "name": "Luis Alm",
@@ -163,7 +228,12 @@
         12.6159557,
         47.4045555
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45884/70129.jpeg"
+      }
     },
     {
       "name": "Pfefferalm",
@@ -174,7 +244,12 @@
         12.5855673,
         47.3841419
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45895/70118.jpeg"
+      }
     },
     {
       "name": "Reiteralm",
@@ -185,7 +260,12 @@
         12.5995464,
         47.3964988
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45888/70123.jpeg"
+      }
     },
     {
       "name": "Roßwaldhütte",
@@ -196,7 +276,12 @@
         12.568541,
         47.3893556
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45892/70112.jpeg"
+      }
     },
     {
       "name": "Simalalm",
@@ -207,7 +292,12 @@
         12.6465018,
         47.3627499
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45907/70140.jpeg"
+      }
     },
     {
       "name": "Sonnalm",
@@ -218,7 +308,12 @@
         12.6012853,
         47.3907607
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45892/70123.jpeg"
+      }
     },
     {
       "name": "Soul House",
@@ -226,10 +321,25 @@
       "osm": "node/5424118321",
       "sheet": "skicircus-saalbach-0-p1",
       "point": [
-        12.6350804,
-        47.3925224
+        12.6349477,
+        47.3925673
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45891/70136.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The venue directions lead past the Bernkogelbahn station to the chalet. Both outlines cover the new pin.",
+        "source": "https://soul-house.at/en/",
+        "previous": [
+          12.6350804,
+          47.3925224
+        ]
+      }
     },
     {
       "name": "Spielberghaus",
@@ -240,7 +350,12 @@
         12.6199218,
         47.4165518
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45878/70130.jpeg"
+      }
     },
     {
       "name": "Thurneralm",
@@ -251,7 +366,12 @@
         12.6638361,
         47.4028414
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45885/70146.jpeg"
+      }
     },
     {
       "name": "Westgipfelhütte",
@@ -262,7 +382,12 @@
         12.6227361,
         47.3640551
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45906/70131.jpeg"
+      }
     },
     {
       "name": "Wieseralm",
@@ -273,7 +398,12 @@
         12.5882191,
         47.3882047
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45893/70119.jpeg"
+      }
     },
     {
       "name": "Wildenkarhütte",
@@ -284,7 +414,12 @@
         12.6850871,
         47.4014122
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45886/70154.jpeg"
+      }
     },
     {
       "name": "Winkler Alm",
@@ -295,7 +430,12 @@
         12.5821169,
         47.3627472
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45907/70117.jpeg"
+      }
     }
   ]
 }

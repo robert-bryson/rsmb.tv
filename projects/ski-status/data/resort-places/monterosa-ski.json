@@ -22,7 +22,12 @@
         7.9351294,
         45.8532948
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.9351294,45.8532948&level=17"
+      }
     },
     {
       "name": "Piazza Rolandi car park",
@@ -71,7 +76,14 @@
         7.9391888,
         45.8521789
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/93415/136853",
+        "observation": "The alternate image shows bay markings on the strip between the sports hall and river. Check seasonal restrictions.",
+        "support": "https://www.alagna.it/en/parking/"
+      }
     }
   ]
 }

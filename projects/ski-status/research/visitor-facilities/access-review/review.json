@@ -1,0 +1,524 @@
+[
+  {
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720634",
+    "currentFeature": "node/12963720634",
+    "name": "The Magic Cattle Guard Diner",
+    "group": 1,
+    "origin": [
+      -119.9076937,
+      50.8784704
+    ],
+    "point": [
+      -119.9077501,
+      50.8784641
+    ],
+    "result": "corrected",
+    "basis": "plan",
+    "observation": "Unit 12 is estimated at the east end of Building 3. The building plan and neighboring unit numbers support this bay. The entrance is approximate.",
+    "support": "https://www.sunpeaksresort.com/events-things-to-do/dining-apres/magic-cattle-guard-diner",
+    "sources": [
+      "https://www.sunpeaksresort.com/events-things-to-do/dining-apres/magic-cattle-guard-diner",
+      "https://www.sunpeaksresort.com/sites/default/files/styles/1536/public/dining-apres/Cattleguard.jpg?itok=hg9yAwir",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=182",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=34",
+      "https://peakswest.ca/development/",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Footprint-Peaks-West-III-solds-08-02-01.jpg",
+      "https://peakswest.ca/wp-content/uploads/2020/12/June-10-2020-3-1.jpg",
+      "https://peakswest.ca/commercial/",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Sun_Peaks_Mountain_Resort_Parcels/FeatureServer/0/query?f=json&geometry=-119.9086903%2C50.8778416%2C-119.9066971%2C50.8790992&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=%2A&outSR=4326",
+      "https://www.openstreetmap.org/node/12544998455"
+    ],
+    "unit": "12",
+    "outline": [
+      [
+        -119.9078002,
+        50.8783902
+      ],
+      [
+        -119.9077002,
+        50.8783902
+      ],
+      [
+        -119.9076999,
+        50.878538
+      ],
+      [
+        -119.9077999,
+        50.8785381
+      ],
+      [
+        -119.9078002,
+        50.8783902
+      ]
+    ],
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "sun-peaks-resort",
+    "feature": "node/12963720631",
+    "currentFeature": "node/12963720631",
+    "name": "Ohana Deli Market & Meals To-Go",
+    "group": 1,
+    "origin": [
+      -119.9080629,
+      50.8784066
+    ],
+    "point": [
+      -119.9082382,
+      50.8784116
+    ],
+    "result": "corrected",
+    "basis": "plan",
+    "observation": "The shop photo shows an end storefront. Unit 8 is placed in the right end bay of Building 2 facing the parking court. The entrance is approximate.",
+    "support": "https://www.ohanasunpeaks.com/visit-us",
+    "sources": [
+      "https://www.ohanasunpeaks.com/visit-us",
+      "https://images.squarespace-cdn.com/content/v1/651f814df6897f19b2db380a/2334ca04-020a-4993-9240-5612b33c4310/OHANA+INTERIOR-63+-+Copy.jpg",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=182",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Disclosure-Statement-Final-combined.pdf#page=34",
+      "https://peakswest.ca/development/",
+      "https://peakswest.ca/wp-content/uploads/2021/02/Footprint-Peaks-West-III-solds-08-02-01.jpg",
+      "https://peakswest.ca/wp-content/uploads/2020/12/June-10-2020-3-1.jpg",
+      "https://peakswest.ca/commercial/",
+      "https://services3.arcgis.com/Byd0XH4lLctQNFNt/ArcGIS/rest/services/Sun_Peaks_Mountain_Resort_Parcels/FeatureServer/0/query?f=json&geometry=-119.9086903%2C50.8778416%2C-119.9066971%2C50.8790992&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=%2A&outSR=4326",
+      "https://www.openstreetmap.org/node/12963720632"
+    ],
+    "unit": "8",
+    "outline": [
+      [
+        -119.9081973,
+        50.8783355
+      ],
+      [
+        -119.9081229,
+        50.8783778
+      ],
+      [
+        -119.9082791,
+        50.8784877
+      ],
+      [
+        -119.9083535,
+        50.8784455
+      ],
+      [
+        -119.9081973,
+        50.8783355
+      ]
+    ],
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "currentFeature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "group": 1,
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "result": "site",
+    "basis": "former building",
+    "observation": "The 2026–27 map labels Quail Village at the former lodge site. Homewood lists the lot for construction staging and directs visitors to Madden Village for main parking. Check current access.",
+    "support": "https://skihomewood.com/parking/",
+    "sources": [
+      "https://skihomewood.com/parking/",
+      "https://skihomewood.com/trailmap/",
+      "https://skihomewood.com/wp-content/uploads/2026/12/Homewood-Trail-Map-2026-2027-full.jpg",
+      "https://www.trpa.gov/wp-content/uploads/Attachment-E-IEC_Homewood_MP_Amendment.pdf",
+      "https://www.trpa.gov/wp-content/uploads/Agenda-Item-No-V.A-Homewood-Mountain-Resort-Lake-Tahoe-Project-APC-Final-12-11-2024.pdf#page=48"
+    ],
+    "nextCheck": "Look for a current South Base skier entrance or reopening plan once the construction notice changes.",
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "currentFeature": "node/11118425345",
+    "name": "Ice Bar",
+    "group": 1,
+    "origin": [
+      168.8215008,
+      -45.0616804
+    ],
+    "point": [
+      168.8215008,
+      -45.0616804
+    ],
+    "result": "site",
+    "basis": "seasonal",
+    "observation": "A September 2024 photo shows two cabins alongside the Curvey chair. The photo locations disagree and the cabins are portable. Check the current setup with the resort.",
+    "support": "https://www.theremarkables.co.nz/mountain-info",
+    "sources": [
+      "https://www.theremarkables.co.nz/mountain-info",
+      "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0018/29160/D.06A-DOC-Concession-No-96118-SKI-Remarkables-Ski-AreaRedacted.pdf#page=72",
+      "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/",
+      "https://live.staticflickr.com/65535/55254341753_bc93f2ec67_b.jpg",
+      "https://www.flickr.com/photos/quirrow/55254341753/meta/",
+      "https://www.flickr.com/photos/quirrow/55253301592/meta/",
+      "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8173008,-45.0636804,168.8237008,-45.0590804&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=1600,1624&format=jpg&f=image"
+    ],
+    "nextCheck": "Check the next winter setup against an operator waypoint or a dated aerial image with the cabins in place.",
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "currentFeature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "group": 2,
+    "origin": [
+      -90.7144274,
+      47.6621298
+    ],
+    "point": [
+      -90.7144074,
+      47.6618783
+    ],
+    "result": "site",
+    "basis": "walkway",
+    "observation": "The grounds pin is on the path between lodging buildings D and E. For check-in, use Eagle Ridge Registration at 450 Ski Hill Road, about 230 m north.",
+    "support": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+    "sources": [
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/lodging-policies",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20190731_20191126&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20210703&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://www.openstreetmap.org/way/1489234718",
+      "https://www.openstreetmap.org/way/144029650",
+      "https://www.openstreetmap.org/way/143938071",
+      "https://www.openstreetmap.org/way/143938109",
+      "https://www.openstreetmap.org/way/143938362"
+    ],
+    "nextCheck": "Confirm individual building entrances against a labeled guest arrival plan.",
+    "photos": [
+      {
+        "frame": "lutsen-mountains-619",
+        "pixel": [
+          453,
+          506
+        ],
+        "point": [
+          -90.7144074,
+          47.6618783
+        ],
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3"
+      },
+      {
+        "frame": "lutsen-mountains-0",
+        "pixel": [
+          425,
+          736
+        ],
+        "point": [
+          -90.714402,
+          47.6618888
+        ],
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3"
+      }
+    ],
+    "path": [
+      [
+        -90.7146264,
+        47.6618089
+      ],
+      [
+        -90.7145915,
+        47.6618161
+      ],
+      [
+        -90.7144611,
+        47.6618595
+      ],
+      [
+        -90.714407,
+        47.661906
+      ],
+      [
+        -90.7143974,
+        47.6619282
+      ],
+      [
+        -90.7143931,
+        47.6619614
+      ],
+      [
+        -90.7144011,
+        47.6619996
+      ],
+      [
+        -90.7144306,
+        47.6620347
+      ]
+    ],
+    "outline": [
+      [
+        -90.713532,
+        47.6609015
+      ],
+      [
+        -90.7132534,
+        47.660863
+      ],
+      [
+        -90.7127392,
+        47.6609769
+      ],
+      [
+        -90.7131583,
+        47.6615601
+      ],
+      [
+        -90.7136631,
+        47.6622375
+      ],
+      [
+        -90.7137598,
+        47.6625546
+      ],
+      [
+        -90.7137849,
+        47.6633523
+      ],
+      [
+        -90.7138258,
+        47.6633967
+      ],
+      [
+        -90.7140368,
+        47.6633425
+      ],
+      [
+        -90.7150623,
+        47.6628227
+      ],
+      [
+        -90.7153139,
+        47.6625778
+      ],
+      [
+        -90.7152633,
+        47.6620364
+      ],
+      [
+        -90.7145576,
+        47.661713
+      ],
+      [
+        -90.713654,
+        47.6609391
+      ],
+      [
+        -90.713532,
+        47.6609015
+      ]
+    ],
+    "blocks": [
+      [
+        [
+          -90.7141262,
+          47.661677
+        ],
+        [
+          -90.7142717,
+          47.6618243
+        ],
+        [
+          -90.7144452,
+          47.6617341
+        ],
+        [
+          -90.7142939,
+          47.6615959
+        ],
+        [
+          -90.7141262,
+          47.661677
+        ]
+      ],
+      [
+        [
+          -90.7147962,
+          47.6621544
+        ],
+        [
+          -90.7145069,
+          47.6619588
+        ],
+        [
+          -90.7146772,
+          47.6618446
+        ],
+        [
+          -90.7149665,
+          47.6620401
+        ],
+        [
+          -90.7147962,
+          47.6621544
+        ]
+      ]
+    ],
+    "registration": [
+      -90.7138666,
+      47.6639165
+    ],
+    "checkedOn": "2026-12-19",
+    "registrationFeature": "way/143938362"
+  },
+  {
+    "area": "bjorkliden",
+    "feature": "primary",
+    "currentFeature": "primary",
+    "name": "Ski-pass centre by Rakkasliften",
+    "group": 2,
+    "origin": [
+      18.678961,
+      68.404113
+    ],
+    "point": [
+      18.6797231,
+      68.4041719
+    ],
+    "result": "corrected",
+    "basis": "ticket office",
+    "observation": "The signed SKIDPASS window and winter drone views identify the gabled building between the campground and parking lot east of lift B. The national map and orthophoto agree on the roof. Check sales hours locally.",
+    "support": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/03/2020-vinter-skidpass-huset-rakkas-bilar.jpg",
+    "sources": [
+      "https://laplandresorts.se/wp-content/uploads/sites/2/2026/03/2020-vinter-skidpass-huset-rakkas-bilar.jpg",
+      "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/2025-vinter-camping-dronare-westers.jpg",
+      "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/2020-vinter-anlaggningen-dronare-matt-robinson.jpg",
+      "https://minkarta.lantmateriet.se/map/topowebb?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=topowebbkartan&WIDTH=960&HEIGHT=640&SRS=EPSG:3006&BBOX=650996,7592392,651116,7592472",
+      "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=960&HEIGHT=640&SRS=EPSG:3006&BBOX=650996,7592392,651116,7592472",
+      "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=720&HEIGHT=720&SRS=EPSG:3006&BBOX=650995.19,7592367.44,651139.19,7592511.44",
+      "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/skidpass-arctic-skipass/",
+      "https://bjorkliden.com/en/about-us/opening-hours-winter/",
+      "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png"
+    ],
+    "previousLodge": {
+      "coordinates": [
+        18.678961,
+        68.404113
+      ],
+      "name": "Ski-pass centre by Rakkasliften",
+      "kind": "skier-services",
+      "source": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
+      "approximate": true,
+      "checkedOn": "2026-12-18"
+    },
+    "buildingPixels": [
+      [
+        538,
+        217
+      ],
+      [
+        610,
+        225
+      ],
+      [
+        601,
+        304
+      ],
+      [
+        529,
+        296
+      ],
+      [
+        538,
+        217
+      ]
+    ],
+    "roofPixel": [
+      575,
+      262
+    ],
+    "regional": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=720&HEIGHT=720&SRS=EPSG:3006&BBOX=650995.19,7592367.44,651139.19,7592511.44",
+    "footprintMap": "https://minkarta.lantmateriet.se/map/topowebb?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=topowebbkartan&WIDTH=960&HEIGHT=640&SRS=EPSG:3006&BBOX=650996,7592392,651116,7592472",
+    "ortho": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=Ortofoto_0.5,Ortofoto_0.4,Ortofoto_0.25,Ortofoto_0.16&WIDTH=960&HEIGHT=640&SRS=EPSG:3006&BBOX=650996,7592392,651116,7592472",
+    "outline": [
+      [
+        18.6796354,
+        68.4042227
+      ],
+      [
+        18.6798526,
+        68.4042089
+      ],
+      [
+        18.6798109,
+        68.4041211
+      ],
+      [
+        18.6795937,
+        68.4041349
+      ],
+      [
+        18.6796354,
+        68.4042227
+      ]
+    ],
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "currentFeature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "group": 2,
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "result": "site",
+    "basis": "ramps",
+    "observation": "A winter photo shows Parkhalle 1 on the north side. The Ringstrasse 322 listing points near the south drive. The public entry direction is unconfirmed. Use posted signs.",
+    "support": "https://www.leukerbad.ch/anreise",
+    "sources": [
+      "https://www.leukerbad.ch/anreise",
+      "https://www.skiresort.ch/skigebiet/leukerbad/bewertung/anfahrt/",
+      "https://www.skiresort.ch/fileadmin/_processed_/8f/fa/a1/1f/c3dd4f6306.jpg",
+      "https://coparking.ch/en/parking/parkhaus-torrent-bahnen-2m15-5887",
+      "https://www.parking.ch/de/parkings/leukerbad/parking-talstation-torrentbahn-leukerbad",
+      "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=70&mapExtent=7.628%2C46.3735%2C7.629%2C46.3745&imageDisplay=300%2C300%2C96&returnGeometry=true&lang=de",
+      "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/19/273253/185734.jpeg",
+      "https://www.openstreetmap.org/way/1094305738",
+      "https://www.openstreetmap.org/way/1094305739"
+    ],
+    "nextCheck": "Confirm which Ringstrasse ramp admits public parking with a current operator plan or readable entry signage.",
+    "drives": [
+      [
+        [
+          7.6284644,
+          46.3737917
+        ],
+        [
+          7.6285894,
+          46.3738114
+        ]
+      ],
+      [
+        [
+          7.6284669,
+          46.3741654
+        ],
+        [
+          7.6283381,
+          46.3741477
+        ]
+      ]
+    ],
+    "checkedOn": "2026-12-19"
+  }
+]

@@ -22,7 +22,13 @@
         -117.562988,
         48.301092
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5660264,48.2990708,-117.5599496,48.3031132/900x900.jpg?collection=naip&item=wa_m_4811744_sw_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-02"
+      }
     },
     {
       "name": "49 North Nordic Center",
@@ -33,7 +39,13 @@
         -117.5558646,
         48.3040548
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.5589032,48.3020336,-117.552826,48.306076/900x900.jpg?collection=naip&item=wa_m_4811744_se_11_060_20230702_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-02"
+      }
     }
   ]
 }

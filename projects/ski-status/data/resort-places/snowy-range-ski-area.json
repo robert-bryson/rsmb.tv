@@ -23,7 +23,13 @@
         -106.183464,
         41.341206
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1867069,41.3396125,-106.1813227,41.343655/900x900.jpg?collection=naip&item=wy_m_4110647_ne_13_060_20240827&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-27"
+      }
     },
     {
       "name": "Main day parking",
@@ -68,7 +74,13 @@
         -106.1845656,
         41.3420615
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.1867069,41.3396125,-106.1813227,41.343655/900x900.jpg?collection=naip&item=wy_m_4110647_ne_13_060_20240827&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-27"
+      }
     }
   ]
 }

@@ -22,7 +22,12 @@
         -134.515096,
         58.275927
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-134.515096,58.275927&level=17"
+      }
     },
     {
       "name": "Porcupine Lodge",
@@ -33,7 +38,12 @@
         -134.5158381,
         58.2763097
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-134.5158381,58.2763097&level=17"
+      }
     }
   ]
 }

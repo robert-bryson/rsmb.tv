@@ -22,7 +22,12 @@
         140.9019445,
         42.7536261
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.7536261/140.9019445/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "The Westin Rusutsu Resort",
@@ -33,7 +38,12 @@
         140.9052947,
         42.7476294
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/42.7476294/140.9052947/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

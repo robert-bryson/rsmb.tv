@@ -22,7 +22,12 @@
         146.4435667,
         -37.1460671
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.4435667,-37.1460671&level=17"
+      }
     },
     {
       "name": "Ski & Snowboard School",
@@ -33,7 +38,12 @@
         146.447379,
         -37.1467185
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.447379,-37.1467185&level=17"
+      }
     },
     {
       "name": "Tirol",
@@ -44,7 +54,12 @@
         146.4398735,
         -37.1447699
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.4398735,-37.1447699&level=17"
+      }
     },
     {
       "name": "Lift Ticket Office",
@@ -55,7 +70,12 @@
         146.4490478,
         -37.1462152
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.4490478,-37.1462152&level=17"
+      }
     }
   ]
 }

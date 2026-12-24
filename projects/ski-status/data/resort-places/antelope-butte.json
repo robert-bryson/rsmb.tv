@@ -39,7 +39,13 @@
         -107.5144901,
         44.6122477
       ],
-      "sheet": "antelope-butte-1-p1"
+      "sheet": "antelope-butte-1-p1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The winter trail plan, resort parking guidance and aerials agree on the gravel lot north of the lodge. The pin marks the lot, with no overflow boundary inferred.",
+        "source": "https://www.skiantelopebutte.com/faqs"
+      }
     }
   ],
   "imagery": {

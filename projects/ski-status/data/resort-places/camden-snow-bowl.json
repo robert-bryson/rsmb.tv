@@ -22,7 +22,18 @@
         -69.1345176,
         44.2166777
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-06"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The independent outline covers the lodge above the parking area."
+      }
     },
     {
       "name": "Snow Bowl base parking",
@@ -95,7 +106,13 @@
         -69.1336902,
         44.2166043
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-06"
+      }
     }
   ]
 }

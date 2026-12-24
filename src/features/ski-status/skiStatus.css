@@ -147,6 +147,61 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
     max-width: 31rem;
 }
 .ski-search { position: relative; flex: 1 1 0; min-width: 0; }
+.ski-suggestions {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    z-index: 3;
+    width: clamp(19rem, 100%, 30rem);
+    border: 1px solid var(--ski-input-line);
+    border-radius: var(--ski-radius);
+    background: var(--ski-panel);
+    box-shadow: var(--ski-panel-shadow);
+    overflow: hidden;
+}
+.ski-suggestions [role=status] {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ski-muted);
+    background: var(--ski-header);
+}
+.ski-suggestions [role=listbox] { overflow-y: auto; overscroll-behavior: contain; max-height: min(42dvh, 22rem); }
+.ski-suggestions [role=option] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.125rem 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-block-start: 1px solid var(--ski-line);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.ski-suggestions [role=option]:hover { background: var(--ski-hover); }
+.ski-suggestions [aria-selected=true] { background: var(--ski-selected); box-shadow: inset 3px 0 var(--ski-highlight); }
+.ski-suggestions [role=option] span + span { color: var(--ski-highlight); font-size: 0.75rem; }
+.ski-suggestions small { grid-column: 1 / -1; font-weight: 400; color: var(--ski-muted); font-size: 0.8125rem; }
+.ski-listed-feature { padding: 0.75rem; background: var(--ski-selected); font-size: 0.875rem; }
+.ski-search-landmark {
+    border: 1px solid var(--ski-highlight);
+    border-radius: var(--ski-radius);
+    padding: 0.375rem 0.625rem;
+    background: var(--ski-header);
+    color: var(--ski-text);
+    max-width: 15rem;
+    text-align: center;
+    pointer-events: none;
+}
+.ski-search-landmark::after {
+    content: '';
+    position: absolute;
+    inset: auto 50% -0.3rem auto;
+    transform: translateX(50%);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--ski-highlight);
+}
 .ski-search > .ski-icon {
     position: absolute;
     top: 50%;
@@ -1390,6 +1445,9 @@ html:has(.ski-status) :is(body, #root) { min-height: 0; }
         gap: 0.3rem;
     }
     .ski-page-actions { gap: 0.3rem; }
+    .ski-suggestions { right: -3rem; width: min(24rem, 100vw - 2rem); }
+    .ski-suggestions [role=listbox] { max-height: min(32dvh, 7.75rem); }
+    .ski-topbar:has(.ski-search input:focus) .ski-brand a { display: none; }
     .ski-search:has(.ski-search-clear) > .ski-icon { display: none; }
     .ski-search:has(.ski-search-clear) .ski-input { padding-inline-start: 0.625rem; }
     .ski-filter-button > .ski-icon { display: none; }

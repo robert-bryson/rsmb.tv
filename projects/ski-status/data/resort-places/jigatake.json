@@ -62,7 +62,18 @@
         137.8033413,
         36.5577942
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.5577942/137.8033413/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Japanese national orthophoto shows a cleared strip within the lot outline beneath the larger roof.",
+        "source": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231417/102436.jpg"
+      }
     },
     {
       "name": "Parking P2",
@@ -127,7 +138,13 @@
         137.805261,
         36.5599629
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.805261,36.5599629&level=18",
+        "observation": "The snow-season view shows rows of parked vehicles within the western P2 boundary."
+      }
     },
     {
       "name": "Parking P3",
@@ -196,7 +213,13 @@
         137.8062904,
         36.5599881
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.8062904,36.5599881&level=18",
+        "observation": "The eastern P3 vehicle rows are distinct from P2 across the curved access road."
+      }
     }
   ]
 }

@@ -20,7 +20,17 @@
         -84.046249,
         46.768923
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-84.046249,46.768923&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The building layers and aerial show the same broad lodge roof."
+      }
     }
   ]
 }

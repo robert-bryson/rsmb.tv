@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { PreviewMedia } from './previewMedia';
 import { cameraPinCaption, facingDirection, type CameraMarker } from './resortCameraMap';
 import type { SkiUnits } from './browse';
 import { SkiCameraConditions } from './SkiCameraConditions';
@@ -30,14 +32,19 @@ function CameraSymbol({ x, y, pin, anchor, angle }: CameraMarker) {
 }
 
 export function MountainCameraPreview({ index, cameras, units }: { index: number; cameras: MountainCameras; units: SkiUnits }) {
+    const showMedia = useContext(PreviewMedia);
     const pin = cameras.pins.find(pin => pin.index === index);
     if (!pin) return null;
-    const still = cameraSnapshot(cameras.webcams.cameras[index]);
-    return <div className="ski-camera-preview">
-        <strong>{pin.name}{still && ' · Snapshot'}{!pin.media && ' ↗'}</strong>
+    const camera = cameras.webcams.cameras[index];
+    const preview = cameraSnapshot(camera)
+        ?? (pin.media?.kind === 'mjpeg' || pin.media?.kind === 'hls' ? pin.media : undefined);
+    return <div className="ski-camera-preview" data-approximate={pin.areaOnly}>
+        <strong>{pin.name}{preview && (preview.kind !== 'snapshot' ? ' · Live' : ' · Snapshot')}{!pin.media && ' ↗'}</strong>
         <SkiCameraConditions point={pin.point} elevationM={pin.elevationM} units={units}
             direction={facingDirection(pin.bearing)} approximate={pin.areaOnly} />
-        {still?.kind === 'snapshot' && <CameraFeed name={pin.name} media={still} />}
+        {preview && (showMedia ? <CameraFeed name={pin.name} media={preview} />
+            : <div className="ski-camera-snapshot" aria-hidden="true" />)}
+        {!preview && camera.availability && <p>{camera.availability}</p>}
         <p>{pin.media ? 'Select to view' : 'Open operator viewer ↗'}</p>
     </div>;
 }

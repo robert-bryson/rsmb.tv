@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useContext, useEffect, useId, useState } from 'react';
+import { PreviewMedia } from './previewMedia';
 import { drivingProviderNames, drivingTimeZone, type DrivingPoint } from '../../../shared/skiDriving';
 import type { DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import { cameraViewLabel, drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels,
@@ -38,11 +39,25 @@ export function DrivingReport({ report: { entry, state, provider } }: { report: 
 type CameraProps = { camera: DrivingCameraView; now: number };
 
 export function DrivingSnapshot({ camera: { entry, provider }, image }: { camera: DrivingCameraView; image: string }) {
+    const showMedia = useContext(PreviewMedia);
     const [failed, setFailed] = useState<string>();
-    const credit = provider === 'wsdot' ? 'Camera image provided by WSDOT' : entry.credit ?? drivingProviderNames[provider];
-    if (failed === image) return <p role="status">Camera image unavailable.</p>;
+    const [retried, setRetried] = useState<string>();
+    // Snowgate sometimes responds with an empty JPEG during a refresh. Retry
+    // once, only if this exact preview stays open.
+    const retrying = provider === 'snowgate' && failed === image && retried !== image;
+    useEffect(() => {
+        if (!retrying) return;
+        const timer = window.setTimeout(() => setRetried(image), 1500);
+        return () => window.clearTimeout(timer);
+    }, [retrying, image]);
+    const src = retried === image ? image + '&retry=1' : image;
+    const credit = provider === 'wsdot' ? 'Camera image provided by WSDOT'
+        : provider === 'fintraffic' ? 'Fintraffic / digitraffic.fi · CC BY 4.0 · Translated labels'
+        : entry.credit ?? drivingProviderNames[provider];
+    if (retrying) return <p role="status">Retrying camera image…</p>;
+    if (failed === src) return <p role="status">Camera image unavailable.</p>;
     return <figure className="ski-driving-snapshot">
-        <img src={image} alt={entry.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(image)} />
+        <img src={showMedia ? src : undefined} alt={entry.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(src)} />
         <figcaption className="ski-driving-note">{credit} · {entry.imageUpdatedAt
             ? <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} />
             : provider === '511pa' ? 'Capture time unverified. Camera clocks can be inaccurate.'
@@ -61,6 +76,7 @@ export function DrivingCameraDetails({ camera, now, expanded = false }: CameraPr
         {entry.imageUpdatedAt && !(image && shown) && <p className="ski-driving-note">Image updated <DrivingTime value={entry.imageUpdatedAt} zone={drivingProviderZones[provider]} /></p>}
         <div className="ski-driving-actions">
             <DrivingLink href={entry.source}>View on {drivingProviderNames[provider]}</DrivingLink>
+            {provider === 'fintraffic' && <DrivingLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</DrivingLink>}
             {image && <button type="button" className="ski-control" aria-expanded={shown} aria-controls={id}
                 onClick={() => setShown(!shown)}>{shown ? 'Hide image' : 'Show image'}</button>}
         </div>

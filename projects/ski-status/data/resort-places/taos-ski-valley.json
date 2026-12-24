@@ -24,7 +24,13 @@
         -105.4389295,
         36.5763947
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4413392,36.5749783,-105.4363055,36.5790208/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "The Bavarian Restaurant",
@@ -35,7 +41,13 @@
         -105.4387152,
         36.5776044
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4413392,36.5749783,-105.4363055,36.5790208/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Snakedance Condominiums",
@@ -46,7 +58,13 @@
         -105.4500931,
         36.5947655
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "The Blake Residences",
@@ -60,7 +78,13 @@
       "precision": "building",
       "services": [
         "Le Ski Mastery"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "The Blake at Taos Ski Valley",
@@ -74,7 +98,13 @@
       "precision": "building",
       "services": [
         "Taos Sports"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Armadillo Parking",
@@ -147,7 +177,13 @@
         -105.453861,
         36.5967325
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4556442,36.5945747,-105.4506092,36.5986171/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Bear Parking",
@@ -336,7 +372,13 @@
         -105.4523924,
         36.5969409
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4556442,36.5945747,-105.4506092,36.5986171/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Bison Parking",
@@ -429,7 +471,13 @@
         -105.4535673,
         36.5971203
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4556442,36.5945747,-105.4506092,36.5986171/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Coyote Parking",
@@ -554,7 +602,13 @@
         -105.4505687,
         36.5969922
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Deer Parking",
@@ -627,7 +681,13 @@
         -105.4561547,
         36.5966125
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4588531,36.594926,-105.4538181,36.5989684/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Eagle Parking",
@@ -692,7 +752,13 @@
         -105.4563198,
         36.5969222
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4588531,36.594926,-105.4538181,36.5989684/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Gila Monster Parking",
@@ -761,7 +827,13 @@
         -105.4565165,
         36.5972819
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4588531,36.594926,-105.4538181,36.5989684/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Lake Fork Ticket Office",
@@ -772,7 +844,13 @@
         -105.449214,
         36.595263
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4524089,36.5938576,-105.4473738,36.5979001/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     },
     {
       "name": "Rio Hondo Learning Center",
@@ -783,7 +861,13 @@
         -105.4538324,
         36.5960715
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4556442,36.5945747,-105.4506092,36.5986171/900x900.jpg?collection=naip&item=nm_m_3610529_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      }
     }
   ]
 }

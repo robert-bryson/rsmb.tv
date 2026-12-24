@@ -26,7 +26,13 @@
         -80.0155697,
         38.4238182
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-80.0181496,38.421797,-80.0129898,38.4258394/900x900.jpg?collection=naip&item=wv_m_3808040_se_17_060_20221010&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-10"
+      }
     },
     {
       "name": "Black Run Sugar Shack",
@@ -37,7 +43,13 @@
         -79.9906524,
         38.4462039
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9932331,38.4441827,-79.9880717,38.4482251/900x900.jpg?collection=naip&item=wv_m_3807933_nw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "The Boathouse",
@@ -48,7 +60,13 @@
         -79.9835434,
         38.4151594
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.986123,38.4131382,-79.9809638,38.4171806/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Allegheny Springs",
@@ -59,7 +77,18 @@
         -79.9947147,
         38.4107949
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.998269,38.4095031,-79.9931101,38.4135456/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines include the hotel wing alongside the courtyard."
+      }
     },
     {
       "name": "Corduroy Inn",
@@ -70,7 +99,18 @@
         -79.9969707,
         38.4160326
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.999325,38.4128406,-79.9941657,38.416883/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both outlines support the inn beside its covered driveway."
+      }
     },
     {
       "name": "Rimfire Lodge",
@@ -81,7 +121,13 @@
         -79.9959699,
         38.4107942
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.998269,38.4095031,-79.9931101,38.4135456/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Seneca",
@@ -92,7 +138,13 @@
         -79.9966644,
         38.4122545
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.998269,38.4095031,-79.9931101,38.4135456/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Soaring Eagle Lodge",
@@ -103,7 +155,13 @@
         -79.9934572,
         38.4008482
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Top of the World - Lot A",
@@ -176,7 +234,13 @@
         -79.994606,
         38.4009001
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Top of the World - Lot B",
@@ -225,7 +289,13 @@
         -79.9942994,
         38.4019883
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      }
     },
     {
       "name": "Top of the World Rentals",
@@ -236,7 +306,18 @@
         -79.9931859,
         38.4015956
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.9964751,38.399397,-79.9913168,38.4034395/900x900.jpg?collection=naip&item=wv_m_3807933_sw_17_060_20221009&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-10-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The rental shop falls on the southeast side of the mapped building."
+      }
     }
   ]
 }

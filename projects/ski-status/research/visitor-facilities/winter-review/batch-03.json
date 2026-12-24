@@ -1,0 +1,330 @@
+[
+  {
+    "area": "les-menuires",
+    "name": "Les Montagnettes",
+    "feature": "node/613607889",
+    "origin": [
+      6.5422833,
+      45.3200166
+    ],
+    "outcome": "deferred",
+    "scope": "lodging grounds",
+    "note": "The resort lists Sapinière Sport at 103 rue des Sapins. This locates the ski shop within the chalet group. The check-in office may have a separate entrance.",
+    "nextCheck": "Find a residence plan or signed arrival photo identifying reception separately from the sports shop.",
+    "point": [
+      6.5422833,
+      45.3200166
+    ],
+    "references": [
+      {
+        "url": "https://www.montagnettes.com/etablissements/le-hameau-de-la-sapiniere/",
+        "sha256": "230acb581756b8a89d745ebdce756a9efa58b370334da2c01d78c746770d5988",
+        "file": "mont217.html"
+      },
+      {
+        "url": "https://lesmenuires.com/fr/sapiniere-sport",
+        "sha256": "3d7057330a8595519c1d4726be85d3aed13788388b8ede3a08287fe14c8b6350",
+        "file": "sh217.html"
+      },
+      {
+        "url": "https://data.geopf.fr/geocodage/search?q=103%20Rue%20des%20Sapins%2073440&limit=3",
+        "sha256": "418d30719d5c655b8e757e8c9614a7b638c9251036a5046a08001fe3680bcae3",
+        "file": "ban2a217.json"
+      },
+      {
+        "url": "https://www.inauvergnerhonealpes.com/fiches/groupe-montagnettes-le-hameau-de-la-sapiniere/",
+        "sha256": "1cb911e5260a0d5bf8aa6dece118a7dc97e3be80dc16e189a6dca7178307346b",
+        "file": "visit217.html"
+      }
+    ]
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "name": "Parking Torrent-Bahnen",
+    "feature": "way/1094305737",
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "outcome": "deferred",
+    "scope": "garage access",
+    "note": "A parking directory lists Ringstrasse 322. The cadastral plan also shows 324 on the same garage. The public ramp is still unconfirmed. Follow local parking signs.",
+    "nextCheck": "Look for a dated photo of the public parking sign and barrier at the southern ramp marked 322.",
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "references": [
+      {
+        "url": "https://leukerbad.ch/aufenthalt"
+      },
+      {
+        "url": "https://coparking.ch/en/parking/parkhaus-torrent-bahnen-2m15-5887"
+      },
+      {
+        "url": "https://leukerbad.ch/barrierefreies-reisen"
+      }
+    ]
+  },
+  {
+    "area": "norefjell-ski-resort",
+    "name": "NorefjellHytta",
+    "feature": "node/5482682872",
+    "origin": [
+      9.573659,
+      60.2181432
+    ],
+    "outcome": "corrected",
+    "scope": "building",
+    "note": "The operator now offers NorefjellHytta as a 14-bed rental cabin. The address at Norefjell alpingrend 41 matches this building beside the slope. Walk-in dining is unconfirmed.",
+    "point": [
+      9.5734365,
+      60.2183363
+    ],
+    "references": [
+      {
+        "url": "https://unikefjellhytter.no/norefjellhytta/",
+        "sha256": "cd1e0ceddf0f06c643fdba18759b8bb96a674d710689158e84cec63ee4befc93",
+        "file": "rent223.html"
+      },
+      {
+        "url": "https://www.norefjellhytta.com/",
+        "sha256": "7815eba3a6c9aea1a8a64dd797f790e98c7ecff50812183f2bad292a9fe04c90",
+        "file": "nore223.html"
+      },
+      {
+        "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Norefjell%20alpingrend%2041",
+        "sha256": "b9ecfec43ab9f8cc0d3e56eb970cb1e4707cc7b0f6cf1d2eeb6b5a48e02c91f7",
+        "file": "no223.json"
+      },
+      {
+        "url": "https://unikefjellhytter.no/wp-content/uploads/2022/10/IMG_1370-scaled.jpg",
+        "sha256": "b2a92941be0545fe87d418ccb8daf2e3e426486998270d1878054cf33fbd8873",
+        "file": "villa2233.jpg"
+      },
+      {
+        "url": "https://www.norefjell.com/matogdrikke",
+        "sha256": "4bf60e8a6b2c1b06d0d5d9d90dc81f015a42730141f512878964195ed8e36756",
+        "file": "op223.html"
+      },
+      {
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g1188634-d3879264-Reviews-Norefjellhytta_Overnatting-Noresund_Krodsherad_Municipality_Buskerud_Eastern_Nor.html"
+      }
+    ],
+    "controls": [
+      {
+        "provider": "OpenStreetMap",
+        "source": "buildings",
+        "feature": "241e4366-816c-4374-bb44-607905381870",
+        "ring": [
+          [
+            9.5734423,
+            60.2184144
+          ],
+          [
+            9.5734906,
+            60.2184037
+          ],
+          [
+            9.5735013,
+            60.2184144
+          ],
+          [
+            9.5735496,
+            60.2184037
+          ],
+          [
+            9.5735389,
+            60.2183931
+          ],
+          [
+            9.5735925,
+            60.2183798
+          ],
+          [
+            9.5735282,
+            60.2183131
+          ],
+          [
+            9.5735228,
+            60.2183131
+          ],
+          [
+            9.5735121,
+            60.2183051
+          ],
+          [
+            9.5735496,
+            60.2182972
+          ],
+          [
+            9.5734906,
+            60.2182359
+          ],
+          [
+            9.5734531,
+            60.2182465
+          ],
+          [
+            9.5734102,
+            60.2182012
+          ],
+          [
+            9.5733726,
+            60.2182092
+          ],
+          [
+            9.5733565,
+            60.2181959
+          ],
+          [
+            9.5732546,
+            60.2182199
+          ],
+          [
+            9.5733136,
+            60.2182785
+          ],
+          [
+            9.5732814,
+            60.2182865
+          ],
+          [
+            9.5733404,
+            60.2183451
+          ],
+          [
+            9.5733672,
+            60.2183371
+          ],
+          [
+            9.5734423,
+            60.2184144
+          ]
+        ],
+        "beforeM": -13.9,
+        "afterM": 3.5
+      }
+    ],
+    "kind": "Lodging",
+    "address": {
+      "label": "Norefjell alpingrend 41",
+      "point": [
+        9.5734361,
+        60.2183361
+      ],
+      "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Norefjell%20alpingrend%2041"
+    }
+  },
+  {
+    "area": "scotts-cobble-nordic-center",
+    "name": "Main lodge parking",
+    "feature": "",
+    "origin": [
+      -73.945984,
+      44.2499495
+    ],
+    "outcome": "confirmed",
+    "scope": "parking lot",
+    "note": "The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial.",
+    "point": [
+      -73.945984,
+      44.2499495
+    ],
+    "references": [
+      {
+        "url": "https://www.scottscobblenordic.com/trail-map-conditions",
+        "sha256": "ea7fee46f5a72c01354b6c28f2831e04ad9391d7bf1eecc58732b903a0cc6fd9",
+        "file": "trails236.html"
+      },
+      {
+        "url": "https://www.scottscobblenordic.com/location-hours",
+        "sha256": "069c9840affda6f7097be2a28b3b590f93f961c9bf7a105a5f197d76fe72e5d7",
+        "file": "cc236.html"
+      },
+      {
+        "url": "https://drive.google.com/uc?export=download&id=1T9AlfH4sIsDHtgucQf2Tr7jVjqfmIUvS"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8231831.714,5504001.844,-8231426.857,5504406.701&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "531eeda41e0e79e8914945cdf427807c7bf8fcc092b1478b68516c783fb85bc4",
+        "file": "es236.jpg"
+      }
+    ]
+  },
+  {
+    "area": "silverton-mountain",
+    "name": "Silverton Mountain base parking",
+    "feature": "",
+    "origin": [
+      -107.6654981,
+      37.884882
+    ],
+    "outcome": "deferred",
+    "scope": "parking",
+    "note": "Winter guidance describes small dirt lots just beyond the buildings. The resort’s driving coordinates point to the road southwest of here. Check with staff for the day’s parking area.",
+    "nextCheck": "Check a winter arrival photo for the first skier parking sign beyond the buildings, separate from bus staging.",
+    "point": [
+      -107.6654981,
+      37.884882
+    ],
+    "references": [
+      {
+        "url": "https://silvertonmountain.com/experience/unguided/",
+        "sha256": "fe7a4842ed51b02b1ff595a23d95ee96f140b89b793fe26717d370c6c3969b9c",
+        "file": "plan237.html"
+      },
+      {
+        "url": "https://silvertonmountain.com/town/directions/",
+        "sha256": "fabce02733cc31fc51cea1afb5124c89384952aed5d6cbb631d303087d883b92",
+        "file": "dir237.html"
+      },
+      {
+        "url": "https://www.denvergazette.com/outtherecolorado/2025/12/29/a-skiers-guide-to-silverton-mountain-ski-area-terrain-dining-lodging-parking-and-more/",
+        "sha256": "65361385730770cadcb66badefff4ff33c324b70ddf2b7ea2ed66e5fc636d741",
+        "file": "lot237.html"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985521.831,4562922.834,-11985015.018,4563429.646&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "992d2ed280580b6a54614cd75822da32c46ebcdcf5a6adde41d52e4259a3fc08",
+        "file": "es237.jpg"
+      }
+    ]
+  },
+  {
+    "area": "snowriver-mountain-resort-black-river-basin",
+    "name": "Black River Chalet day parking",
+    "feature": "",
+    "origin": [
+      -89.9971615,
+      46.5047743
+    ],
+    "outcome": "confirmed",
+    "scope": "parking lot",
+    "note": "The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet.",
+    "point": [
+      -89.9971615,
+      46.5047743
+    ],
+    "references": [
+      {
+        "url": "https://www.snowriver.com/mountain-info/trail-map-mountain-stats",
+        "sha256": "7a0579d01ae4aa1878ca74191387482e5608c1b3bd14430e4a3f93bc5b168a74",
+        "file": "tm238.html"
+      },
+      {
+        "url": "https://www.snowriver.com/sites/default/files/2025-11/SNOWRIVER-01.5%2009292025forWEB.pdf"
+      },
+      {
+        "url": "https://www.snowriver.com/mountain-info/first-timers-guide",
+        "sha256": "610015b439832abcb0b65fbf00befbacf643878727a19b262db3f6082c666988",
+        "file": "op238.html"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10018699.707,5861350.439,-10018176.675,5861873.471&bboxSR=3857&imageSR=3857&size=1024,1024&format=jpg&f=image",
+        "sha256": "4196a7d7ec72535150dca9eea93f84be67c42fd29102bc21ab8904d203c362da",
+        "file": "es238.jpg"
+      }
+    ]
+  }
+]

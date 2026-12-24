@@ -22,7 +22,12 @@
         140.936273,
         39.821235
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/39.821235/140.936273/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Ski Center visitor parking",
@@ -135,7 +140,12 @@
         140.9368402,
         39.8212304
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#16/39.8212304/140.9368402/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

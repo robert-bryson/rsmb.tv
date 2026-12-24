@@ -51,6 +51,58 @@ describe('resort cameras', () => {
         }
     });
 
+    it('accepts the reviewed Spirit Mountain player, poster and Crystal Ridge thumbnail paths only', () => {
+        const embedUrl = 'https://www.resortcams.com/webcams/spirit-mountain/iframe/';
+        const poster = 'https://preview.resortcams.com/thumbnail?application=live&streamname=spiritmtn.stream&size=1280x720';
+        const ridge = 'https://wms.apt9stream.com/ridge/crystal-bowl_output/dvr_thumbnail.jpg';
+        expect(cameraPlayer({ name, embedUrl })).toBe(embedUrl);
+        expect(cameraPlayer({ name, embedUrl: embedUrl + '?src=other' })).toBeUndefined();
+        expect(cameraPlayer({ name, embedUrl: embedUrl.replace('spirit-mountain', 'another') })).toBeUndefined();
+        for (const feedUrl of [poster, ridge]) {
+            expect(cameraSnapshot({ name, feedUrl })?.src).toBe(feedUrl);
+            expect(cameraSnapshot({ name, feedUrl: feedUrl.replace(/spiritmtn|crystal-bowl/, 'other') })).toBeUndefined();
+            expect(cameraSnapshot({ name, feedUrl: feedUrl + '&extra=1' })).toBeUndefined();
+        }
+    });
+
+    it('pairs Powderhorn previews with the correct channel and builds the player parent locally', () => {
+        const embedUrl = 'https://player.twitch.tv/?channel=bigpowderhorn1';
+        const feedUrl = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_bigpowderhorn1-1280x720.jpg';
+        const camera = { name, embedUrl, feedUrl };
+        try {
+            for (const hostname of ['localhost', '127.0.0.1']) {
+                vi.stubGlobal('location', { hostname });
+                expect(cameraPlayer(camera)).toBe(embedUrl + '&parent=' + hostname + '&autoplay=false&muted=true');
+                expect(cameraLink(camera, resort)).toBe('https://www.twitch.tv/bigpowderhorn1');
+                expect(cameraSnapshot(camera)?.src).toBe(feedUrl);
+                expect(cameraSnapshot({ ...camera, feedUrl: feedUrl.replace('horn1', 'horn3') })).toBeUndefined();
+                expect(cameraPlayer({ ...camera, embedUrl: embedUrl + '&parent=example.com' })).toBeUndefined();
+                expect(cameraPlayer({ ...camera, embedUrl: embedUrl.replace('horn1', 'horn4') })).toBeUndefined();
+                expect(cameraMedia({ ...camera, externalOnly: true })).toBeUndefined();
+            }
+            vi.stubGlobal('location', { hostname: 'localhost.example.com' });
+            expect(cameraMedia(camera)).toEqual({ kind: 'snapshot', src: feedUrl });
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('allows only the reviewed resort frames and image files', () => {
+        for (const embedUrl of [
+            'https://skicooper.com:8443/ridge/',
+            'https://video.nest.com/embedded/live/yuJOHWDpwf?autoplay=1',
+            'https://api.wetmet.net/client-content/PlayerFrame.php?CAMERA=196-03-01&CFVER=CB&WIDTH=640&HEIGHT=480',
+            'https://g0.ipcamlive.com/player/player.php?alias=sopris',
+        ]) {
+            expect(cameraPlayer({ name, embedUrl })).toBe(embedUrl);
+            expect(cameraPlayer({ name, embedUrl: embedUrl + '&extra=1' })).toBeUndefined();
+            expect(cameraPlayer({ name, embedUrl: embedUrl.replace(/ridge|yuJOHWDpwf|196-03-01|sopris/, 'other') })).toBeUndefined();
+        }
+        const feedUrl = 'https://storage.googleapis.com/shames_webcam_images/camera1-latest-timestamp.png';
+        expect(cameraSnapshot({ name, feedUrl })?.src).toBe(feedUrl);
+        expect(cameraSnapshot({ name, feedUrl: feedUrl.replace('camera1', 'camera3') })).toBeUndefined();
+    });
+
     it('uses the approved local players on loopback and the gallery on other hosts', () => {
         const embedUrl = 'https://cams.seejh.ai/embed/gtrdream';
         try {

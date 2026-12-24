@@ -21,7 +21,7 @@ group,area,acres,status,season,pagesRead,addedSheets,sheets,currentSheets,mapLab
 2,sunlight-mountain-resort,730,held,2026/27,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,The previous Sunlight feature is a resort outline. Identify the public lodge among the buildings south of the marker.
 3,coronet-peak,691.895068108063,additional,2026,0,0,2,1,1,0,1,0,7,8,7,0,7,1,1,7,0,,Check car park codes against the current shuttle diagram and confirm the main building.
 3,mount-bohemia,625,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Basecamp Cafeteria Yurt.
-3,sundance-mountain-resort,608,additional,2026/27,5,1,6,1,4,0,4,0,1,5,4,3,1,1,1,1,0,,Recheck the Mountain Camp facility and lot layout after construction.
+3,sundance-mountain-resort,608,additional,2026/27,5,1,6,1,4,0,4,0,1,4,3,2,1,1,1,1,1,,Recheck the Mountain Camp facility and lot layout after construction.
 3,baldy-mountain-resort,600,held,2026/27,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Baldy Day Lodge has no eligible mapped building in the base survey. Verify an official coordinate.
 3,black-mountain-of-maine,600,existing-only,2026/27,5,0,3,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.8,Find a 2026/27 base plan for the directory entries near Black Mountain Ski Lodge.
 3,willamette-pass,555,existing-only,2026/27,6,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Willamette Pass Lodge marker against a dated base plan.
@@ -29,7 +29,7 @@ group,area,acres,status,season,pagesRead,addedSheets,sheets,currentSheets,mapLab
 3,arai-mountain-resort,528.8055163397339,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,1,0,0,,Verify the approximate Village Station marker against a dated base plan.
 3,antelope-butte,500,held,2026/27,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,Confirm which building contains the Antelope Butte day lodge. Neither candidate is named.
 3,arctic-valley,500,additional,2026/27,3,0,1,0,0,0,0,0,2,2,1,0,1,1,0,1,0,0.0,Find a 2026/27 base plan for the directory entries near Alpenglow Lodge.
-4,donner-ski-ranch,500,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Donner Day Lodge.
+4,donner-ski-ranch,500,existing-only,2026/27,4,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0.0,Find a 2026/27 base plan for the directory entries near Donner Ski Ranch Main Lodge.
 4,furano-ski-resort,479.4,existing-only,2026/27,3,0,1,1,1,1,0,0,0,1,0,0,0,1,1,0,0,,Verify the approximate Furano Ropeway Station marker against a dated base plan.
 4,mt-abram,450,existing-only,2026/27,5,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,3.6,Find a 2026/27 base plan for the directory entries near Mainside Lodge.
 4,schmittenhoehe,449.7,additional,2026/27,5,0,0,0,0,0,0,0,6,6,6,0,6,0,0,6,0,,Inspect the separate areitXpress base before mapping its lots.

@@ -20,7 +20,13 @@
         -92.788062,
         44.857638
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7897702,44.8555422,-92.7840676,44.8595846/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Alpine Lodge",
@@ -31,7 +37,13 @@
         -92.7904472,
         44.8543576
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7932984,44.8523364,-92.787596,44.8563788/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Meadows Lodge",
@@ -42,7 +54,13 @@
         -92.7801434,
         44.8564451
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7825999,44.8547689,-92.7768973,44.8588114/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Highlands Lodge",
@@ -53,7 +71,13 @@
         -92.787549,
         44.8505637
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.790928,44.8485197,-92.7852261,44.8525622/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Alps parking",
@@ -114,7 +138,13 @@
         -92.7857758,
         44.8574888
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7897702,44.8555422,-92.7840676,44.8595846/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Meadows parking",
@@ -159,7 +189,13 @@
         -92.7793538,
         44.8571352
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.7825999,44.8547689,-92.7768973,44.8588114/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     },
     {
       "name": "Highlands parking",
@@ -204,7 +240,13 @@
         -92.7886051,
         44.8505182
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-92.790928,44.8485197,-92.7852261,44.8525622/900x900.jpg?collection=naip&item=mn_m_4409210_ne_15_060_20250928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-28"
+      }
     }
   ]
 }

@@ -94,7 +94,13 @@
         -113.9518369,
         45.6931701
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.9547816,45.6905533,-113.9489943,45.6945958/900x900.jpg?collection=naip&item=mt_m_4511317_nw_12_030_20250924&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-24"
+      }
     }
   ]
 }

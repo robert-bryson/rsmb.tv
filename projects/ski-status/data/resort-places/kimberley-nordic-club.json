@@ -26,7 +26,17 @@
         -116.007283,
         49.682352
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.007283,49.682352&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped hut sits at the corner of the cleared Nordic base."
+      }
     },
     {
       "name": "Kimberley Nordic Club Day Lodge",
@@ -37,7 +47,14 @@
         -116.0069007,
         49.6822953
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44631/23299",
+        "observation": "A distinct square roof appears at the edge of the lodge parking area, south of the longer building.",
+        "support": "https://www.kimberleynordic.org/facilities"
+      }
     },
     {
       "name": "Waxing Hut",
@@ -48,7 +65,14 @@
         -116.0066582,
         49.6821284
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44631/23299",
+        "observation": "The small roof is visible at the tree line southeast of the day lodge. The club identifies a separate wax hut.",
+        "support": "https://www.kimberleynordic.org/facilities"
+      }
     },
     {
       "name": "Welcome Centre lot",
@@ -109,7 +133,12 @@
         -116.0078143,
         49.6828175
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.0078143,49.6828175&level=17"
+      }
     }
   ]
 }

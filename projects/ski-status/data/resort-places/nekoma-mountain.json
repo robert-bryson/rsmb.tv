@@ -20,7 +20,13 @@
         140.033174,
         37.585828
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/37.585828/140.033174/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "observation": "The marker falls on the round-roofed section of the connected South Resort Center."
+      }
     }
   ]
 }

@@ -20,7 +20,13 @@
         -111.6196923,
         40.5800321
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6223535,40.5780109,-111.6170311,40.5820533/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-30"
+      }
     },
     {
       "name": "Watson Shelter",
@@ -31,7 +37,13 @@
         -111.6372575,
         40.5805457
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6399188,40.5785245,-111.6345962,40.5825669/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Albion Day Lodge",
@@ -49,7 +61,13 @@
       ],
       "services": [
         "Alta Ski Shop"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6308027,40.5886778,-111.6254793,40.5927202/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Peruvian Lodge",
@@ -60,7 +78,18 @@
         -111.6424312,
         40.5884348
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6450928,40.5864136,-111.6397696,40.590456/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lodge and street address agree on the long poolside building."
+      }
     },
     {
       "name": "Rustler Lodge",
@@ -71,7 +100,13 @@
         -111.6333697,
         40.5907555
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     },
     {
       "name": "Snowpine Lodge",
@@ -82,7 +117,13 @@
         -111.632325,
         40.5911384
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-16"
+      }
     }
   ]
 }

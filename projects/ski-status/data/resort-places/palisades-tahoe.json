@@ -5,10 +5,52 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "palisades-tahoe-0-p1": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139"
+    "palisades-tahoe-0-p1": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139",
+    "large-1": "https://www.palisadestahoe.com/plan-your-visit/pre-arrival-guide",
+    "large-2": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/wildflour",
+    "large-3": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/2324-the-village-at-palisades-tahoe-directory.pdf?hash=C039CC622FAABE842C06F9C137080690&rev=3f51ca6f359f4140b21e9c053a201d8c",
+    "large-4": "https://www.palisadestahoe.com/-/media/palisades-tahoe/pdfs/trail-maps/palisadesmaintrailmap.pdf?rev=4a11b9e6cc8848bc8fa504fd1ff12139",
+    "large-5": "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program",
+    "large-6": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/rocker",
+    "large-7": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/arc-at-gold-coast",
+    "large-8": "https://www.palisadestahoe.com/footer/ada-accessibility-services",
+    "large-9": "https://www.palisadestahoe.com/events-and-activities/dining-and-apres/alpine-cafe",
+    "large-10": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-lev1.pdf?rev=4c79a780f72145d08369d88bd3103f7a",
+    "large-11": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-path-11x85-ground.pdf?rev=13e28d914d1c4d41b1c29ca8e165083b",
+    "large-12": "https://www.palisadestahoe.com/-/media/palisades-tahoe/footer/2425-alp-direct-ada-parking-11x85.pdf?rev=2c10b5f2102d4016a024e2f8eedc73fe",
+    "large-pair-22-1": "https://www.everlineresort.com/eat-drink/sandys-pub/",
+    "large-pair-22-2": "https://www.everlineresort.com/eat-drink/six-peaks-grille/",
+    "large-pair-22-3": "https://www.everlineresort.com/eat-drink/cascades/",
+    "large-pair-22-4": "https://www.everlineresort.com/eat-drink/bearshine-cafe/",
+    "large-pair-22-5": "https://www.everlineresort.com/eat-drink/left-of-the-lift-pizza/",
+    "large-pair-22-6": "https://www.everlineresort.com/resort-activities/experiences/ski-snowboard-rentals/",
+    "large-pair-22-7": "https://www.everlineresort.com/resort-activities/skiing-snowboarding/",
+    "large-pair-22-8": "https://www.everlineresort.com/spa/",
+    "large-pair-22-9": "https://www.everlineresort.com/resort/know-before-you-go/"
   },
   "sourceLabels": {
-    "palisades-tahoe-0-p1": "Undated map · p. 1"
+    "palisades-tahoe-0-p1": "Undated map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "2023/24 village directory",
+    "large-4": "Undated map",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-10": "2024/25 lodge plan",
+    "large-11": "2024/25 lodge plan",
+    "large-12": "Visitor plan",
+    "large-pair-22-1": "Visitor guide",
+    "large-pair-22-2": "Visitor guide",
+    "large-pair-22-3": "Visitor guide",
+    "large-pair-22-4": "Visitor guide",
+    "large-pair-22-5": "Visitor guide",
+    "large-pair-22-6": "Visitor guide",
+    "large-pair-22-7": "Visitor guide",
+    "large-pair-22-8": "Visitor guide",
+    "large-pair-22-9": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +62,14 @@
         -120.2609721,
         39.1950531
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.2635801,39.1930319,-120.2583641,39.1970743/900x900.jpg?collection=naip&item=ca_m_3912054_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "sector": "High Camp"
     },
     {
       "name": "Everline Resort & Spa",
@@ -31,7 +80,638 @@
         -120.2179347,
         39.1988308
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.2205429,39.1968096,-120.2153265,39.200852/900x900.jpg?collection=naip&item=ca_m_3912055_nw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      },
+      "sector": "Everline",
+      "services": [
+        "Everline ticket kiosk",
+        "Everline ski and snowboard rentals",
+        "Everline seasonal ski lockers",
+        "Everline Ski Check",
+        "The Spa at Everline"
+      ],
+      "tenantSheets": {
+        "Everline ticket kiosk": "large-1",
+        "Sandy’s Pub": "large-pair-22-1",
+        "Six Peaks Grille": "large-pair-22-2",
+        "Cascades Restaurant": "large-pair-22-3",
+        "Bearshine Cafe": "large-pair-22-4",
+        "Iron Road Pizza": "large-pair-22-5",
+        "Everline ski and snowboard rentals": "large-pair-22-6",
+        "Everline seasonal ski lockers": "large-pair-22-7",
+        "Everline Ski Check": "large-pair-22-7",
+        "The Spa at Everline": "large-pair-22-8"
+      },
+      "food": [
+        "Sandy’s Pub",
+        "Six Peaks Grille",
+        "Cascades Restaurant",
+        "Bearshine Cafe",
+        "Iron Road Pizza"
+      ]
+    },
+    {
+      "name": "Olympic House",
+      "kind": "Lodges",
+      "osm": "way/187059229",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        -120.236138,
+        39.196029
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.236138,39.196029&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lodge marker falls inside the roof west of the Funitel plaza."
+      },
+      "sector": "Palisades Village",
+      "food": [
+        "Wildflour Baking Company",
+        "Bar One"
+      ],
+      "tenantSheets": {
+        "Wildflour Baking Company": "large-2",
+        "Bar One": "large-3",
+        "Olympic House ski and snowboard check": "large-1"
+      },
+      "services": [
+        "Olympic House ski and snowboard check"
+      ]
+    },
+    {
+      "name": "Aerial Tram",
+      "kind": "Access",
+      "osm": "node/952550380",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        -120.2359559,
+        39.1968096
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2359559,39.1968096&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The tram building is on the north side of the plaza."
+      },
+      "sector": "Palisades Village",
+      "services": [
+        "Aerial Tram ticket kiosk"
+      ],
+      "tenantSheets": {
+        "Aerial Tram ticket kiosk": "large-1"
+      }
+    },
+    {
+      "name": "Gold Coast Funitel",
+      "kind": "Access",
+      "osm": "way/187059280",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2353243,
+        39.1959035
+      ],
+      "precision": "building",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2353243,39.1959035&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower terminal roof sits immediately east of Olympic House."
+      },
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Palisades general parking south",
+      "kind": "Parking",
+      "osm": "way/733061061",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2312939,
+        39.1965944
+      ],
+      "precision": "lot",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2312939,39.1965944&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This is the larger of the two adjoining general parking sections east of the village."
+      },
+      "outline": [
+        [
+          -120.2309471,
+          39.1975776
+        ],
+        [
+          -120.2308223,
+          39.1973383
+        ],
+        [
+          -120.2307264,
+          39.1973151
+        ],
+        [
+          -120.2305677,
+          39.1971964
+        ],
+        [
+          -120.2306172,
+          39.1970413
+        ],
+        [
+          -120.2306785,
+          39.1969772
+        ],
+        [
+          -120.2308318,
+          39.1969624
+        ],
+        [
+          -120.2310454,
+          39.1970237
+        ],
+        [
+          -120.2311009,
+          39.1971341
+        ],
+        [
+          -120.2310733,
+          39.1972382
+        ],
+        [
+          -120.2310252,
+          39.1972912
+        ],
+        [
+          -120.2311242,
+          39.1974986
+        ],
+        [
+          -120.2326262,
+          39.1968376
+        ],
+        [
+          -120.2325887,
+          39.1966796
+        ],
+        [
+          -120.2324653,
+          39.1964177
+        ],
+        [
+          -120.2325703,
+          39.196328
+        ],
+        [
+          -120.2323876,
+          39.1959471
+        ],
+        [
+          -120.2322829,
+          39.1959604
+        ],
+        [
+          -120.2321917,
+          39.1959355
+        ],
+        [
+          -120.232138,
+          39.1958232
+        ],
+        [
+          -120.2320468,
+          39.1957484
+        ],
+        [
+          -120.2320147,
+          39.195686
+        ],
+        [
+          -120.2319557,
+          39.195395
+        ],
+        [
+          -120.2319288,
+          39.1953493
+        ],
+        [
+          -120.2317679,
+          39.1953659
+        ],
+        [
+          -120.2316821,
+          39.1953742
+        ],
+        [
+          -120.2316256,
+          39.1954349
+        ],
+        [
+          -120.2311961,
+          39.1955282
+        ],
+        [
+          -120.2309927,
+          39.195541
+        ],
+        [
+          -120.2307271,
+          39.1955234
+        ],
+        [
+          -120.2307061,
+          39.1956072
+        ],
+        [
+          -120.2305465,
+          39.1962439
+        ],
+        [
+          -120.2303224,
+          39.1962728
+        ],
+        [
+          -120.2301377,
+          39.1963532
+        ],
+        [
+          -120.2302068,
+          39.196451
+        ],
+        [
+          -120.2301961,
+          39.1965133
+        ],
+        [
+          -120.2299547,
+          39.1966381
+        ],
+        [
+          -120.2298632,
+          39.1966622
+        ],
+        [
+          -120.2298358,
+          39.1968653
+        ],
+        [
+          -120.2304,
+          39.1968542
+        ],
+        [
+          -120.2304,
+          39.1978395
+        ],
+        [
+          -120.2309471,
+          39.1975776
+        ]
+      ],
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Palisades general parking north",
+      "kind": "Parking",
+      "osm": "way/733061062",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2318224,
+        39.197642
+      ],
+      "precision": "lot",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2318224,39.197642&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The triangular parking area abuts the north side of the larger section."
+      },
+      "outline": [
+        [
+          -120.2326316,
+          39.1969457
+        ],
+        [
+          -120.2326262,
+          39.1983384
+        ],
+        [
+          -120.2325509,
+          39.1983026
+        ],
+        [
+          -120.2320791,
+          39.198295
+        ],
+        [
+          -120.2314012,
+          39.1982358
+        ],
+        [
+          -120.2303769,
+          39.1980311
+        ],
+        [
+          -120.2303946,
+          39.1979351
+        ],
+        [
+          -120.2304482,
+          39.1978936
+        ],
+        [
+          -120.2325404,
+          39.1969665
+        ],
+        [
+          -120.2326316,
+          39.1969457
+        ]
+      ],
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "POW carpool parking",
+      "kind": "Parking",
+      "osm": "way/733061088",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2343282,
+        39.1977427
+      ],
+      "precision": "lot",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2343282,39.1977427&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The designated carpool lot faces the north side of the village."
+      },
+      "outline": [
+        [
+          -120.2355659,
+          39.1981575
+        ],
+        [
+          -120.2355756,
+          39.1974536
+        ],
+        [
+          -120.2345256,
+          39.1972204
+        ],
+        [
+          -120.2344239,
+          39.1971512
+        ],
+        [
+          -120.2334921,
+          39.1976803
+        ],
+        [
+          -120.233268,
+          39.197727
+        ],
+        [
+          -120.2328177,
+          39.1977656
+        ],
+        [
+          -120.2327737,
+          39.1977584
+        ],
+        [
+          -120.2327871,
+          39.1983342
+        ],
+        [
+          -120.2328356,
+          39.1983071
+        ],
+        [
+          -120.2341071,
+          39.1983275
+        ],
+        [
+          -120.2347617,
+          39.1983095
+        ],
+        [
+          -120.2355659,
+          39.1981575
+        ]
+      ],
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Parallel Mountain Sports",
+      "kind": "Services",
+      "osm": "node/8779584788",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.235861,
+        39.1965447
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.235861,39.1965447&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped shop is on the plaza between Olympic House and the tram."
+      },
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Le Chamois and Loft Bar",
+      "kind": "Dining",
+      "osm": "node/952636347",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.236157,
+        39.1963784
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.236157,39.1963784&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped dining point sits north of Olympic House beside the plaza."
+      },
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Rocker",
+      "kind": "Dining",
+      "osm": "node/7981714016",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.234952,
+        39.1965665
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.234952,39.1965665&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped restaurant is on the village side of the plaza."
+      },
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Coffeebar Olympic Valley",
+      "kind": "Dining",
+      "osm": "node/8303785525",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2330492,
+        39.1970324
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2330492,39.1970324&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The café marker is along the north side of the village."
+      },
+      "sector": "Palisades Village"
+    },
+    {
+      "name": "Gold Coast Lodge",
+      "kind": "Lodges",
+      "osm": "way/81601781",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2655682,
+        39.1890772
+      ],
+      "precision": "building",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2655682,39.1890772&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lodge is part of the complex at the top of the Funitel."
+      },
+      "sector": "Gold Coast",
+      "food": [
+        "The Arc",
+        "Starbucks at Gold Coast"
+      ],
+      "tenantSheets": {
+        "The Arc": "large-7",
+        "Starbucks at Gold Coast": "large-8"
+      }
+    },
+    {
+      "name": "Alpine Lodge",
+      "kind": "Lodges",
+      "osm": "way/452732179",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        -120.2386393,
+        39.1645228
+      ],
+      "precision": "building",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2386393,39.1645228&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The main lodge fronts the parking area. Rentals and Alpine Kids are on the lower level."
+      },
+      "sector": "Alpine",
+      "services": [
+        "Alpine Rental Shop",
+        "Alpine Kids",
+        "Alpine ticket windows",
+        "Alpine ticket kiosks",
+        "Alpine Guest Services",
+        "Alpine lost and found",
+        "Alpine lockers",
+        "Alpine demo and tuning shop"
+      ],
+      "tenantSheets": {
+        "Alpine Rental Shop": "large-1",
+        "Alpine Kids": "large-1",
+        "Alpine ticket windows": "large-1",
+        "Alpine ticket kiosks": "large-1",
+        "Alpine Café": "large-9",
+        "Alpine Bar": "large-9",
+        "Alpine Guest Services": "large-10",
+        "Alpine lost and found": "large-10",
+        "Alpine lockers": "large-10",
+        "Alpine demo and tuning shop": "large-11"
+      },
+      "food": [
+        "Alpine Café",
+        "Alpine Bar"
+      ]
+    },
+    {
+      "name": "Alpine Lodge first aid",
+      "kind": "Services",
+      "osm": "node/14381768181",
+      "osmTimestamp": "2026-12-22T21:21:12Z",
+      "point": [
+        -120.2391917,
+        39.1643855
+      ],
+      "precision": "point",
+      "sheet": "large-10",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2391917,39.1643855&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped entrance at the west end of the lodge agrees with the first-floor plan."
+      },
+      "sector": "Alpine"
+    },
+    {
+      "name": "Resort Chair base",
+      "kind": "Access",
+      "osm": "way/187265272",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.2188999,
+        39.1979129
+      ],
+      "precision": "building",
+      "sheet": "large-pair-22-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.2188999,39.1979129&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lower chair terminal is visible at the edge of the open run southwest of the resort."
+      },
+      "sector": "Everline"
     }
   ]
 }

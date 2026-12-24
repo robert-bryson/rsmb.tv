@@ -22,7 +22,12 @@
         7.4673134,
         46.3085835
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68254/46468.jpeg"
+      }
     },
     {
       "name": "Cabane des Taules",
@@ -33,7 +38,12 @@
         7.5072859,
         46.3459663
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68269/46448.jpeg"
+      }
     },
     {
       "name": "Cabane des Violettes",
@@ -44,7 +54,12 @@
         7.5000486,
         46.3423835
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68266/46450.jpeg"
+      }
     },
     {
       "name": "Cave du Sex",
@@ -55,7 +70,12 @@
         7.538398,
         46.3463021
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68280/46448.jpeg"
+      }
     },
     {
       "name": "Chez Erwin",
@@ -66,7 +86,12 @@
         7.4656731,
         46.3173631
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68254/46463.jpeg"
+      }
     },
     {
       "name": "Mayen de la Cure",
@@ -77,7 +102,12 @@
         7.5365063,
         46.3347371
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68279/46454.jpeg"
+      }
     },
     {
       "name": "Plumachit",
@@ -88,7 +118,12 @@
         7.5142901,
         46.3327747
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68271/46455.jpeg"
+      }
     }
   ]
 }

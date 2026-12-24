@@ -20,7 +20,17 @@
         -127.268936,
         54.765265
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-127.268936,54.765265&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped outline fits the long roof at the junction with the front wing."
+      }
     }
   ]
 }

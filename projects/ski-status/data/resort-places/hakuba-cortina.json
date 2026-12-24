@@ -20,7 +20,12 @@
         137.8876045,
         36.7755471
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.7755471/137.8876045/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

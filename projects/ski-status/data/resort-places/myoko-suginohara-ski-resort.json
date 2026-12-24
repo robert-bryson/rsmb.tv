@@ -23,7 +23,12 @@
         138.157068,
         36.855753
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.855753/138.157068/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Parking lot 1",
@@ -68,7 +73,12 @@
         138.1565736,
         36.8574924
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#15/36.8574924/138.1565736/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

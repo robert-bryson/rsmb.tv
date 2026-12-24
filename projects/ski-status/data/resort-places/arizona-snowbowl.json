@@ -20,7 +20,13 @@
         -111.7058136,
         35.3306688
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7082911,35.3286476,-111.7033361,35.33269/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     },
     {
       "name": "Hart Prairie Lodge",
@@ -31,7 +37,13 @@
         -111.710272,
         35.330903
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7127495,35.3288818,-111.7077945,35.3329242/900x900.jpg?collection=naip&item=az_m_3511143_NW_12_060_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     }
   ]
 }

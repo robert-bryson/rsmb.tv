@@ -23,7 +23,17 @@
         168.736466,
         -44.927045
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.736466,-44.927045&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The district orthophoto and base building outline agree on this corner beside the terrace."
+      }
     },
     {
       "name": "Carpark 1",
@@ -84,7 +94,12 @@
         168.7344422,
         -44.9272468
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7344422,-44.9272468&level=17"
+      }
     },
     {
       "name": "Carpark 4",
@@ -133,7 +148,12 @@
         168.735757,
         -44.9284459
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.735757,-44.9284459&level=17"
+      }
     },
     {
       "name": "Carpark 3",
@@ -210,7 +230,12 @@
         168.7326453,
         -44.927894
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7326453,-44.927894&level=17"
+      }
     },
     {
       "name": "Carpark 5",
@@ -295,7 +320,12 @@
         168.7324958,
         -44.9284797
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7324958,-44.9284797&level=16"
+      }
     },
     {
       "name": "Carpark 2",
@@ -352,7 +382,12 @@
         168.7320215,
         -44.9275806
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7320215,-44.9275806&level=16"
+      }
     },
     {
       "name": "Carpark 6",
@@ -405,7 +440,17 @@
         168.7314462,
         -44.9288934
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7314462,-44.9288934&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The long parking strip is visible between the hairpin and the slope."
+      }
     },
     {
       "name": "Carpark 7",
@@ -454,7 +499,12 @@
         168.7252759,
         -44.9314931
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.7252759,-44.9314931&level=16"
+      }
     }
   ]
 }

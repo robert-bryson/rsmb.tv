@@ -22,7 +22,12 @@
         147.276915,
         -36.8617361
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.276915,-36.8617361&level=17"
+      }
     },
     {
       "name": "Dicky Knees",
@@ -33,7 +38,12 @@
         147.2699783,
         -36.8774395
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.2699783,-36.8774395&level=17"
+      }
     },
     {
       "name": "Cloud 9",
@@ -44,7 +54,12 @@
         147.2789782,
         -36.87164
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.2789782,-36.87164&level=17"
+      }
     },
     {
       "name": "Alpine Woodsmoke",
@@ -55,7 +70,12 @@
         147.2845645,
         -36.8636969
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.2845645,-36.8636969&level=17"
+      }
     }
   ]
 }

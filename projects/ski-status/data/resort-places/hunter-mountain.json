@@ -20,7 +20,13 @@
         -74.210845,
         42.204537
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2135736,42.2025158,-74.2081164,42.2065582/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
     },
     {
       "name": "Summit Lodge",
@@ -31,7 +37,13 @@
         -74.2300591,
         42.2007401
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2327875,42.1987189,-74.2273307,42.2027613/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
     },
     {
       "name": "Kaatskill Mountain Club",
@@ -42,7 +54,13 @@
         -74.216029,
         42.2045965
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2187576,42.2025753,-74.2133004,42.2066177/900x900.jpg?collection=naip&item=ny_m_4207455_nw_18_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-28"
+      }
     }
   ]
 }

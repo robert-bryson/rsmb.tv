@@ -20,7 +20,12 @@
         12.4180027,
         47.4991457
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45833/70057.jpeg"
+      }
     },
     {
       "name": "Grander Schupf",
@@ -31,7 +36,12 @@
         12.4453175,
         47.5066163
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45829/70067.jpeg"
+      }
     },
     {
       "name": "Hochfeldalm",
@@ -42,7 +52,12 @@
         12.4242736,
         47.5057308
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45830/70059.jpeg"
+      }
     },
     {
       "name": "Müllneralm",
@@ -53,7 +68,12 @@
         12.4167366,
         47.4954135
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45835/70056.jpeg"
+      }
     },
     {
       "name": "Rolba Run Stüberl",
@@ -64,7 +84,12 @@
         12.4212191,
         47.5161571
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45824/70058.jpeg"
+      }
     }
   ]
 }

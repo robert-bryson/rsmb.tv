@@ -22,7 +22,12 @@
         -149.532453,
         61.246587
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.532453,61.246587&level=17"
+      }
     },
     {
       "name": "Upper lodge parking",
@@ -123,7 +128,12 @@
         -149.5337837,
         61.2466664
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.5337837,61.2466664&level=17"
+      }
     }
   ]
 }

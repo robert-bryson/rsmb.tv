@@ -1,0 +1,1103 @@
+[
+  {
+    "area": "jackson-hole-mountain-resort",
+    "feature": "way/401834395",
+    "name": "Corbet's Cabin",
+    "origin": [
+      -110.8707332,
+      43.5969743
+    ],
+    "point": [
+      -110.8707332,
+      43.5969743
+    ],
+    "outcome": "confirmed",
+    "note": "The isolated tram-side cabin matches the named outline. The automated shape is offset on the slope.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -11.3,
+        "afterM": -11.3
+      },
+      {
+        "source": "buildings",
+        "feature": "cd62af1e-a075-465f-af07-fc62d23e77ae",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.4,
+        "afterM": 5.4,
+        "name": "Corbet's Cabin"
+      }
+    ],
+    "listing": {
+      "name": "Corbet's Cabin Top of the World Waffles",
+      "point": [
+        -110.8706009,
+        43.5969858
+      ],
+      "id": "a3f38e14-9de3-4f93-a46c-1c4bf4e33bb1",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "WY_GrandTetonNP_1_D22",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WY_GrandTetonNP_1_D22/ept.json",
+      "before": null,
+      "after": null
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8735241,43.5949531,-110.8679423,43.5989955/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8716635,43.5963006,-110.8698029,43.597648/512x512.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322030/part-00150-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "jackson-hole-mountain-resort",
+    "feature": "way/319673464",
+    "name": "Four Seasons Resort",
+    "origin": [
+      -110.8271422,
+      43.589421
+    ],
+    "point": [
+      -110.8271422,
+      43.589421
+    ],
+    "outcome": "confirmed",
+    "note": "Both building layers place the pin in the hotel wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 11.8,
+        "afterM": 11.8
+      },
+      {
+        "source": "buildings",
+        "feature": "57275697-563c-4f65-b000-bf94d93e9de0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 11.2,
+        "afterM": 11.2,
+        "name": "Four Seasons Resort and Residences"
+      }
+    ],
+    "listing": {
+      "name": "Four Seasons Resort and Residences Jackson Hole",
+      "point": [
+        -110.8267629,
+        43.5893436
+      ],
+      "id": "92cef30f-eebb-4ecd-af68-309216dc1789",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8280724,43.5887473,-110.826212,43.5900947/512x512.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322030/part-00150-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "jackson-hole-mountain-resort",
+    "feature": "way/235170095",
+    "name": "Snake River Lodge & Spa",
+    "origin": [
+      -110.8266096,
+      43.5881009
+    ],
+    "point": [
+      -110.8266096,
+      43.5881009
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped wing matches the visible roof where the two sections meet.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "9",
+        "geometry": "ms",
+        "beforeM": -1.1,
+        "afterM": -1.1
+      },
+      {
+        "source": "buildings",
+        "feature": "d9073941-7fda-4a0e-84e3-1d56815cfa25",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.6,
+        "afterM": 6.6,
+        "name": "Snake River Lodge and Spa"
+      }
+    ],
+    "listing": {
+      "name": "Snake River Lodge & Spa",
+      "point": [
+        -110.8265162,
+        43.5882595
+      ],
+      "id": "10e56800-5319-4416-b1ee-ad4e17e91446",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.83071,43.586661,-110.825129,43.5907034/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8275398,43.5874272,-110.8256794,43.5887746/512x512.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322030/part-00150-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "jackson-hole-mountain-resort",
+    "feature": "way/235231735",
+    "name": "Bodega",
+    "origin": [
+      -110.8261825,
+      43.5857258
+    ],
+    "point": [
+      -110.8261825,
+      43.5857258
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the store beside the road.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": 6.4,
+        "afterM": 6.4
+      },
+      {
+        "source": "buildings",
+        "feature": "78858a3c-0f2a-48c8-92a6-6c1d68065053",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.6,
+        "afterM": 6.6,
+        "name": "Teton Village Market –– Bodega"
+      }
+    ],
+    "listing": {
+      "name": "Bodega",
+      "point": [
+        -110.826323,
+        43.585629
+      ],
+      "id": "88c38e2d-9501-4369-b694-1adff65780a8",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "WY_NConverse_5_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WY_NConverse_5_2020/ept.json",
+      "before": [
+        856,
+        0,
+        0
+      ],
+      "after": [
+        856,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8305409,43.5843632,-110.82496,43.5884057/900x900.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8271126,43.5850521,-110.8252524,43.5863995/512x512.jpg?collection=naip&item=wy_m_4311026_nw_12_060_20220719&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021322030/part-00150-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowbird",
+    "feature": "way/256023700",
+    "name": "Snowbird Center",
+    "origin": [
+      -111.65716,
+      40.58101
+    ],
+    "point": [
+      -111.65716,
+      40.58101
+    ],
+    "outcome": "confirmed",
+    "note": "The street address, mapped building and classified lidar returns agree at Snowbird Center.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": -41.8,
+        "afterM": -41.8
+      },
+      {
+        "source": "buildings",
+        "feature": "b4f70745-fb1e-4d8f-868d-0ddae9f9eb55",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.1,
+        "afterM": 5.1,
+        "name": "Snowbird Center"
+      }
+    ],
+    "listing": {
+      "name": "Snowbird Center Plaza",
+      "point": [
+        -111.6568583,
+        40.5810247
+      ],
+      "id": "f7149366-5376-4814-8b15-643be2d3f5ca",
+      "provider": "foursquare"
+    },
+    "address": {
+      "label": "9385 S SNOWBIRD CENTER DR",
+      "point": [
+        -111.657113,
+        40.581241
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.6580471%2C40.5803363%2C-111.6562729%2C40.5816837&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        326,
+        0,
+        287
+      ],
+      "after": [
+        326,
+        0,
+        287
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6580471,40.5803363,-111.6562729,40.5816837/512x512.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowbird",
+    "feature": "way/152251469",
+    "name": "The Lodge at Snowbird",
+    "origin": [
+      -111.6587988,
+      40.5812654
+    ],
+    "point": [
+      -111.6587988,
+      40.5812654
+    ],
+    "outcome": "confirmed",
+    "note": "The address, hotel listing, roof and lidar all support the existing pin.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 7.3,
+        "afterM": 7.3
+      },
+      {
+        "source": "buildings",
+        "feature": "89eaeed1-c9eb-4a58-b935-65d05b433bbd",
+        "geometry": "OpenStreetMap",
+        "beforeM": 5.9,
+        "afterM": 5.9,
+        "name": "The Lodge at Snowbird"
+      }
+    ],
+    "listing": {
+      "name": "The Lodge At Snowbird",
+      "point": [
+        -111.6588324,
+        40.5812773
+      ],
+      "id": "d4c40be6-d3f9-44d7-a3c1-91deaf1d81a9",
+      "provider": "brightquery"
+    },
+    "address": {
+      "label": "9260 E LODGE DR # 703",
+      "point": [
+        -111.6588283,
+        40.5811118
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.6596859%2C40.5805917%2C-111.6579117%2C40.5819391&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        294,
+        0,
+        248
+      ],
+      "after": [
+        294,
+        0,
+        248
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.662796,40.5790012,-111.6574735,40.5830437/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6596859,40.5805917,-111.6579117,40.5819391/512x512.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "snowbird",
+    "feature": "node/8551588711",
+    "name": "Snowbird Center bus stop",
+    "origin": [
+      -111.657656,
+      40.581046
+    ],
+    "point": [
+      -111.657656,
+      40.581046
+    ],
+    "outcome": "confirmed",
+    "note": "Utah Transit Authority stop 18323 is within 4 m of the pin in the December 2026 feed.",
+    "sources": [
+      "https://gtfsfeed.rideuta.com/GTFS.zip"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "8",
+        "geometry": "ms",
+        "beforeM": -10.0,
+        "afterM": -10.0
+      },
+      {
+        "source": "buildings",
+        "feature": "b4f70745-fb1e-4d8f-868d-0ddae9f9eb55",
+        "geometry": "OpenStreetMap",
+        "beforeM": 1.2,
+        "afterM": 1.2,
+        "name": "Snowbird Center"
+      }
+    ],
+    "listing": {
+      "name": "Snowbird",
+      "point": [
+        -111.6563863,
+        40.5810817
+      ],
+      "id": "fd77429e-9900-433a-ae5c-3adad4eab950",
+      "provider": "meta"
+    },
+    "address": {
+      "label": "9385 S SNOWBIRD CENTER DR",
+      "point": [
+        -111.657113,
+        40.581241
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.6585431%2C40.5803723%2C-111.6567689%2C40.5817197&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        304,
+        45,
+        150
+      ],
+      "after": [
+        304,
+        45,
+        150
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585335,40.5801388,-111.6532108,40.5841812/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6585431,40.5803723,-111.6567689,40.5817197/512x512.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles",
+    "transit": {
+      "service": "UTA",
+      "stop": "18323",
+      "point": [
+        -111.657615,
+        40.581046
+      ],
+      "feedVersion": "2026 DEC_20261216"
+    }
+  },
+  {
+    "area": "snowbird",
+    "feature": "node/8877961431",
+    "name": "Cliff Lodge uphill bus stop",
+    "origin": [
+      -111.653868,
+      40.583541
+    ],
+    "point": [
+      -111.653868,
+      40.583541
+    ],
+    "outcome": "deferred",
+    "note": "The roadside bay is visible. The December 2026 UTA feed has no stop within 250 m. Check service before travelling.",
+    "nextCheck": "Verify the current uphill stop sign and shuttle operator.",
+    "sources": [
+      "https://gtfsfeed.rideuta.com/GTFS.zip"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": -43.4,
+        "afterM": -43.4
+      },
+      {
+        "source": "buildings",
+        "feature": "ad03c8fd-4e65-410b-b6fd-f1b6e6a2594b",
+        "geometry": "OpenStreetMap",
+        "beforeM": -13.5,
+        "afterM": -13.5,
+        "name": "Cliff Lodge"
+      }
+    ],
+    "address": {
+      "label": "9320 S CLIFF LODGE DR",
+      "point": [
+        -111.6538785,
+        40.5832625
+      ],
+      "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahAddressPoints/FeatureServer/0/query?f=json&geometry=-111.6547551%2C40.5828673%2C-111.6529809%2C40.5842147&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&returnGeometry=true"
+    },
+    "lidar": {
+      "survey": "NV_USFSR4_2_D23",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_USFSR4_2_D23/ept.json",
+      "before": [
+        245,
+        129,
+        0
+      ],
+      "after": [
+        245,
+        129,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6565294,40.5815198,-111.6512066,40.5855622/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6547551,40.5828673,-111.6529809,40.5842147/512x512.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20211121&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "skicircus-saalbach",
+    "feature": "node/5424118321",
+    "name": "Soul House",
+    "origin": [
+      12.6350804,
+      47.3925224
+    ],
+    "point": [
+      12.6349477,
+      47.3925673
+    ],
+    "outcome": "corrected",
+    "note": "The venue directions lead past the Bernkogelbahn station to the chalet. Both outlines cover the new pin.",
+    "sources": [
+      "https://soul-house.at/en/"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "16",
+        "geometry": "ms",
+        "beforeM": -2.4,
+        "afterM": 7.6,
+        "ring": [
+          [
+            12.6347532,
+            47.3924569
+          ],
+          [
+            12.6348591,
+            47.3924346
+          ],
+          [
+            12.6348325,
+            47.3923767
+          ],
+          [
+            12.6348823,
+            47.3923662
+          ],
+          [
+            12.6348828,
+            47.3923781
+          ],
+          [
+            12.6348886,
+            47.3923769
+          ],
+          [
+            12.6349873,
+            47.392375
+          ],
+          [
+            12.6350035,
+            47.3924103
+          ],
+          [
+            12.6350435,
+            47.3924096
+          ],
+          [
+            12.6350496,
+            47.3925541
+          ],
+          [
+            12.635074,
+            47.3926073
+          ],
+          [
+            12.6350122,
+            47.3926203
+          ],
+          [
+            12.6350139,
+            47.3926617
+          ],
+          [
+            12.6349622,
+            47.3926726
+          ],
+          [
+            12.6348209,
+            47.3926753
+          ],
+          [
+            12.6348125,
+            47.3926572
+          ],
+          [
+            12.6348101,
+            47.3925992
+          ],
+          [
+            12.634754,
+            47.3924769
+          ],
+          [
+            12.6347532,
+            47.3924569
+          ]
+        ]
+      },
+      {
+        "source": "buildings",
+        "feature": "cb2a37ae-9f6e-4c4e-9b7f-1d8b75e740c2",
+        "geometry": "OpenStreetMap",
+        "beforeM": -0.0,
+        "afterM": 6.2,
+        "ring": [
+          [
+            12.634787,
+            47.3925063
+          ],
+          [
+            12.6347655,
+            47.3925136
+          ],
+          [
+            12.6348299,
+            47.3926298
+          ],
+          [
+            12.6347816,
+            47.3926443
+          ],
+          [
+            12.634846,
+            47.3927569
+          ],
+          [
+            12.635082,
+            47.3926988
+          ],
+          [
+            12.635023,
+            47.3925971
+          ],
+          [
+            12.6351088,
+            47.3925753
+          ],
+          [
+            12.6350552,
+            47.3924773
+          ],
+          [
+            12.6349103,
+            47.3925172
+          ],
+          [
+            12.6348889,
+            47.3924809
+          ],
+          [
+            12.634787,
+            47.3925063
+          ]
+        ]
+      }
+    ],
+    "listing": {
+      "name": "Soul House",
+      "point": [
+        12.6351893,
+        47.3923538
+      ],
+      "id": "2b6f746a-5864-4b7f-a561-bfe6dfb0af5c",
+      "provider": "brightquery"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1406419.929,6006269.943,1406641.504,6006491.518&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Austria/quadkey=120230023/part-00166-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mt-hood-meadows",
+    "feature": "way/368564729",
+    "name": "Nordic Center",
+    "origin": [
+      -121.6345957,
+      45.325432
+    ],
+    "point": [
+      -121.6345957,
+      45.325432
+    ],
+    "outcome": "confirmed",
+    "note": "The small building at the lot edge agrees with the Nordic Center listing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": 1.6,
+        "afterM": 1.6
+      },
+      {
+        "source": "buildings",
+        "feature": "3edeb276-3c58-4bda-8712-08b743ea5aac",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.3,
+        "afterM": 2.3,
+        "name": "Nordic Center"
+      }
+    ],
+    "listing": {
+      "name": "Mt Hood Meadows Nordic Center",
+      "point": [
+        -121.6346544,
+        45.3254259
+      ],
+      "id": "96fc305b-8000-447b-9cfc-468888cc086e",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6378038,45.3235776,-121.6320542,45.3276201/900x900.jpg?collection=naip&item=or_m_4512143_ne_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.635554,45.3247583,-121.6336374,45.3261057/512x512.jpg?collection=naip&item=or_m_4512143_ne_10_030_20220824&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021230233/part-00104-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "telluride-ski-resort",
+    "feature": "way/913757399",
+    "name": "Peaks Resort & Spa",
+    "origin": [
+      -107.8480153,
+      37.9388701
+    ],
+    "point": [
+      -107.8480153,
+      37.9388701
+    ],
+    "outcome": "confirmed",
+    "note": "The north wing is supported by both shapes and the hotel listing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 4.2,
+        "afterM": 4.2
+      },
+      {
+        "source": "buildings",
+        "feature": "9ee1a8d2-0a1d-4517-887c-591ed959cfee",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.9,
+        "afterM": 9.9,
+        "name": "Peaks Resort & Spa"
+      }
+    ],
+    "listing": {
+      "name": "The Peaks Resort and Spa",
+      "point": [
+        -107.8480142,
+        37.9387866
+      ],
+      "id": "e363bf2b-ab9c-4d18-a6a9-0a9f7ade1bc9",
+      "provider": "meta"
+    },
+    "lidar": {
+      "survey": "CO_SanLuisJuanMiguel_4_2020",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_SanLuisJuanMiguel_4_2020/ept.json",
+      "before": [
+        104,
+        0,
+        0
+      ],
+      "after": [
+        104,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8490379,37.9357273,-107.8439124,37.9397698/900x900.jpg?collection=naip&item=co_m_3710702_sw_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.8488696,37.9381964,-107.847161,37.9395438/512x512.jpg?collection=naip&item=co_m_3710702_sw_13_060_20210824&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023100312/part-00084-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "beaver-creek-resort",
+    "feature": "way/198994138",
+    "name": "Elk Lot",
+    "origin": [
+      -106.5264841,
+      39.6318706
+    ],
+    "point": [
+      -106.5264841,
+      39.6318706
+    ],
+    "outcome": "confirmed",
+    "note": "The existing outline follows the paved lot at the road bend.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5291085,39.6298494,-106.5238597,39.6338918/900x900.jpg?collection=naip&item=co_m_3910620_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.5278546,39.6308151,-106.5251136,39.6329261/512x512.jpg?collection=naip&item=co_m_3910620_se_13_060_20210825&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=023101020/part-00090-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "niseko-united",
+    "feature": "node/5442187779",
+    "name": "HANA1 Cafe",
+    "origin": [
+      140.6996932,
+      42.8914961
+    ],
+    "point": [
+      140.6996932,
+      42.8914961
+    ],
+    "outcome": "deferred",
+    "note": "A small object is visible outside Hanazono EDGE. The current dining guide does not identify the kiosk here.",
+    "nextCheck": "Confirm the winter stand and its current name with Hanazono.",
+    "sources": [
+      "https://hanazononiseko.com/en/winter/resort/restaurants"
+    ],
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "0",
+        "geometry": "ms",
+        "beforeM": -45.8,
+        "afterM": -45.8
+      },
+      {
+        "source": "buildings",
+        "feature": "55c8d626-27b4-4134-b5dc-597869e9a1b2",
+        "geometry": "OpenStreetMap",
+        "beforeM": -5.2,
+        "afterM": -5.2,
+        "name": "Hanazono EDGE"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15662392.99,5295245.791,15662843.414,5295696.214&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=131223200/part-00154-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "niseko-united",
+    "feature": "way/194602111",
+    "name": "The Lookout Cafe",
+    "origin": [
+      140.6663186,
+      42.8618814
+    ],
+    "point": [
+      140.6663186,
+      42.8618814
+    ],
+    "outcome": "confirmed",
+    "note": "The sloping roof matches the isolated mapped café and nearby listing.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "1c7fdf72-b5ed-4f2f-a2cc-68957c14bd38",
+        "geometry": "OpenStreetMap",
+        "beforeM": 3.6,
+        "afterM": 3.6,
+        "name": "The Lookout Cafe"
+      }
+    ],
+    "listing": {
+      "name": "Lookout cafe",
+      "point": [
+        140.6662631,
+        42.8618102
+      ],
+      "id": "db6c7605-3557-41d4-b210-ff2a7cd51ba0",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15658677.855,5290747.258,15659128.062,5291197.465&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=131223200/part-00154-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "niseko-united",
+    "feature": "node/1957047186",
+    "name": "Ikoi-no Yuyado Iroha",
+    "origin": [
+      140.6414158,
+      42.8499893
+    ],
+    "point": [
+      140.6414158,
+      42.8499893
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes and the Japanese hotel listing support the entrance wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 0.8,
+        "afterM": 0.8
+      },
+      {
+        "source": "buildings",
+        "feature": "686a2cc2-a111-4f8f-9adb-42fdf4259659",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.2,
+        "afterM": 12.2
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15655905.731,5288941.431,15656355.852,5289391.551&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=131223200/part-00154-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "val-gardena-alpe-di-siusi",
+    "feature": "way/41964731",
+    "name": "Rifugio Emilio Comici",
+    "origin": [
+      11.7480643,
+      46.5286618
+    ],
+    "point": [
+      11.7480643,
+      46.5286618
+    ],
+    "outcome": "confirmed",
+    "note": "The refuge listing and both footprints agree at the central roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 5.3,
+        "afterM": 5.3
+      },
+      {
+        "source": "buildings",
+        "feature": "a1a1edae-ef0b-4858-869d-35c01191eab0",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.9,
+        "afterM": 9.9,
+        "name": "Emilio-Comici-Hütte - Rifugio Emilio Comici"
+      }
+    ],
+    "listing": {
+      "name": "Emilio Comici Hutte",
+      "point": [
+        11.7481238,
+        46.5286531
+      ],
+      "id": "a3825368-51e7-4cab-a2ab-a662a51ad29b",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1307679.523,5865367.175,1307897.549,5865585.201&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Italy/quadkey=120230202/part-00176-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kimberley-alpine-resort",
+    "feature": "way/172466345",
+    "name": "Kootenay Haus",
+    "origin": [
+      -116.030299,
+      49.6788528
+    ],
+    "point": [
+      -116.030299,
+      49.6788528
+    ],
+    "outcome": "confirmed",
+    "note": "The mapped summit hut and its shadow identify the same isolated building.",
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "38b0c67f-1a7d-439e-bc6c-31851961b47a",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.6,
+        "afterM": 6.6,
+        "name": "Kootenay Haus"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12916688.796,6390588.453,-12916178.806,6391098.444&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213230/part-00181-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "kimberley-alpine-resort",
+    "feature": "way/172527161",
+    "name": "Polaris Lodge",
+    "origin": [
+      -116.0045581,
+      49.6884441
+    ],
+    "point": [
+      -116.0045581,
+      49.6884441
+    ],
+    "outcome": "confirmed",
+    "note": "Both building layers and the lodge listing support this hotel wing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "6",
+        "geometry": "ms",
+        "beforeM": 5.8,
+        "afterM": 5.8
+      },
+      {
+        "source": "buildings",
+        "feature": "1a681478-2f32-477d-84aa-50c776f16167",
+        "geometry": "OpenStreetMap",
+        "beforeM": 9.0,
+        "afterM": 9.0,
+        "name": "Polaris Lodge"
+      }
+    ],
+    "listing": {
+      "name": "Polaris Lodge",
+      "point": [
+        -116.0045314,
+        49.6885211
+      ],
+      "id": "adabc499-fcfc-42f7-bfbf-34f4dd47d8ca",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12913823.383,6392238.614,-12913313.292,6392748.705&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=021213231/part-00090-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "pal-arinsal",
+    "feature": "way/225147550",
+    "name": "La Caubella",
+    "origin": [
+      1.491613,
+      42.536138
+    ],
+    "point": [
+      1.491613,
+      42.536138
+    ],
+    "outcome": "confirmed",
+    "note": "The base building footprint follows the roof beside the forecourt.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 2.0,
+        "afterM": 2.0
+      },
+      {
+        "source": "buildings",
+        "feature": "6304f080-2392-41f8-9d14-34707942e131",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.2,
+        "afterM": 7.2,
+        "name": "La Caubella"
+      }
+    ],
+    "listing": {
+      "name": "Planell de la Caubella",
+      "point": [
+        1.490922,
+        42.5358603
+      ],
+      "id": "72bc9345-73b8-4a20-a1c3-4ef881f886f0",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=165943.815,5241529.955,166147.384,5241733.524&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Andorra/quadkey=120222212/part-00154-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

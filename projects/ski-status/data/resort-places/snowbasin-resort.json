@@ -20,7 +20,13 @@
         -111.856822,
         41.216046
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "John Paul Lodge",
@@ -31,7 +37,13 @@
         -111.8797716,
         41.2043611
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8824581,41.2023399,-111.8770851,41.2063823/900x900.jpg?collection=naip&item=ut_m_4111149_ne_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "Needles Lodge",
@@ -42,7 +54,13 @@
         -111.8736743,
         41.1935183
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8763603,41.1914971,-111.8709883,41.1955395/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "Grizzly Center",
@@ -53,7 +71,13 @@
         -111.8578076,
         41.2159205
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     }
   ]
 }

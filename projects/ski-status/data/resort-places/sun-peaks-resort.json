@@ -30,7 +30,12 @@
         "Sun Peaks Sports",
         "Ticket kiosk",
         "Sports School bookings"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.886071,50.884298&level=17"
+      }
     },
     {
       "name": "The Annex",
@@ -44,7 +49,12 @@
       "precision": "building",
       "services": [
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8882978,50.8842825&level=17"
+      }
     },
     {
       "name": "East Village Centre",
@@ -59,7 +69,12 @@
       "services": [
         "Nordic rentals",
         "Ticket kiosk"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8707947,50.8827603&level=17"
+      }
     },
     {
       "name": "Parking P1",
@@ -109,7 +124,12 @@
         50.8768397
       ],
       "precision": "lot",
-      "note": "Burfield base"
+      "note": "Burfield base",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9115041,50.8768397&level=17"
+      }
     },
     {
       "name": "Parking P2",
@@ -207,7 +227,12 @@
         50.8838011
       ],
       "precision": "lot",
-      "note": "The Annex"
+      "note": "The Annex",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8896673,50.8838011&level=15"
+      }
     },
     {
       "name": "Parking P3",
@@ -305,7 +330,12 @@
         50.8839491
       ],
       "precision": "lot",
-      "note": "Village Day Lodge"
+      "note": "Village Day Lodge",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8863007,50.8839491&level=16"
+      }
     },
     {
       "name": "Parking P5",
@@ -379,7 +409,12 @@
         50.882206
       ],
       "precision": "lot",
-      "note": "East Village. Use the east entrance for the designated overnight section."
+      "note": "East Village. Use the east entrance for the designated overnight section.",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8673812,50.882206&level=16"
+      }
     },
     {
       "name": "Sundance Lodge",
@@ -399,7 +434,12 @@
       "services": [
         "John Tod Trading Co.",
         "Lone Wolf Gallery & Willow Tree Gifts"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8845909,50.8844957&level=17"
+      }
     },
     {
       "name": "Hearthstone Lodge",
@@ -421,7 +461,12 @@
       "services": [
         "Jardines",
         "Sun Peaks Yoga"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8839832,50.8843118&level=17"
+      }
     },
     {
       "name": "Sun Peaks Grand Hotel & Conference Centre",
@@ -440,7 +485,17 @@
         "Alpine Images",
         "Elevation Bike, Ski & Board",
         "The North Face Mountain Outfitters"
-      ]
+      ],
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8834824,50.8849355&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The village address and hotel outline agree on this wing."
+      }
     },
     {
       "name": "Sun Peaks Lodge",
@@ -457,7 +512,12 @@
       ],
       "services": [
         "McSporties"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8827218,50.8843343&level=17"
+      }
     },
     {
       "name": "Sun Peaks Lodge Studios",
@@ -475,7 +535,12 @@
       ],
       "services": [
         "District Bicycle Co."
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8819323,50.8843822&level=17"
+      }
     },
     {
       "name": "The Residences at Sun Peaks Grand",
@@ -496,7 +561,12 @@
         "Sundance Liquor Store",
         "Sneaky Scallywags",
         "Three Peaks"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8817779,50.8846237&level=17"
+      }
     },
     {
       "name": "Nancy Greene’s Cahilty Lodge",
@@ -510,7 +580,12 @@
       "precision": "building",
       "food": [
         "Cahilty Creek Kitchen & Taproom"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.881857,50.8852965&level=17"
+      }
     },
     {
       "name": "Fireside Lodge",
@@ -529,7 +604,12 @@
       "services": [
         "Freefall",
         "JuggerBean Tattoo Parlour"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8803642,50.8844345&level=17"
+      }
     },
     {
       "name": "Kookaburra Lodge",
@@ -543,7 +623,12 @@
       "precision": "building",
       "services": [
         "Sun Peaks Mountain Resort Municipality"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8794684,50.8842255&level=17"
+      }
     },
     {
       "name": "Pinnacle Lodge",
@@ -551,10 +636,29 @@
       "osm": "way/1425607495",
       "sheet": "2",
       "point": [
-        -119.8894593,
-        50.8813988
+        -119.8892742,
+        50.8814257
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8894593,50.8813988&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The municipal address and two outlines place the lodge east of the original pin.",
+        "source": "https://www.sunpeaksresort.com/explore/business-directory/pinnacle-lodge-vi-resorts-by-westgate",
+        "previous": [
+          -119.8894593,
+          50.8813988
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8892742,50.8814257&level=17"
+        }
+      }
     },
     {
       "name": "Umbrella Café",
@@ -569,7 +673,12 @@
       "food": [
         "That Churro Place"
       ],
-      "note": "That Churro Place is a seasonal food truck nearby. Its exact spot can vary."
+      "note": "That Churro Place is a seasonal food truck nearby. Its exact spot can vary.",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8713856,50.8827014&level=17"
+      }
     },
     {
       "name": "The Magic Cattle Guard Diner",
@@ -577,10 +686,19 @@
       "osm": "node/12963720634",
       "sheet": "2",
       "point": [
-        -119.9076937,
-        50.8784704
+        -119.9077501,
+        50.8784641
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9077501,50.8784641&level=18",
+        "observation": "Unit 12 is estimated at the east end of Building 3. The building plan and neighboring unit numbers support this bay. The entrance is approximate.",
+        "support": "https://www.sunpeaksresort.com/events-things-to-do/dining-apres/magic-cattle-guard-diner",
+        "checkedOn": "2026-12-19",
+        "method": "plan"
+      }
     },
     {
       "name": "Ohana Deli Market & Meals To-Go",
@@ -588,10 +706,19 @@
       "osm": "node/12963720631",
       "sheet": "2",
       "point": [
-        -119.9080629,
-        50.8784066
+        -119.9082382,
+        50.8784116
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "corrected",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9082382,50.8784116&level=18",
+        "observation": "The shop photo shows an end storefront. Unit 8 is placed in the right end bay of Building 2 facing the parking court. The entrance is approximate.",
+        "support": "https://www.ohanasunpeaks.com/visit-us",
+        "checkedOn": "2026-12-19",
+        "method": "plan"
+      }
     },
     {
       "name": "Tourism Sun Peaks",
@@ -602,7 +729,12 @@
         -119.8811354,
         50.8846544
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8811354,50.8846544&level=17"
+      }
     },
     {
       "name": "Sunburst Bar & Eatery",
@@ -613,7 +745,12 @@
         -119.9093721,
         50.8990676
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9093721,50.8990676&level=17"
+      }
     },
     {
       "name": "Village Day Lodge bus stop",
@@ -624,7 +761,12 @@
         -119.8865911,
         50.883993
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8865911,50.883993&level=17"
+      }
     }
   ]
 }

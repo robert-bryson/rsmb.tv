@@ -20,7 +20,13 @@
         -71.6983102,
         44.1582406
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7011275,44.1562194,-71.6954929,44.1602618/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Notchview Base Lodge",
@@ -31,7 +37,13 @@
         -71.701033,
         44.177424
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7045077,44.1754716,-71.6988711,44.1795141/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Peabody Base Lodge",
@@ -42,7 +54,13 @@
         -71.7018723,
         44.177352
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7045077,44.1754716,-71.6988711,44.1795141/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Brookside Learning Center",
@@ -53,7 +71,13 @@
         -71.7023458,
         44.1776337
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7045077,44.1754716,-71.6988711,44.1795141/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "Mittersill Performance Center",
@@ -64,7 +88,13 @@
         -71.7118905,
         44.1793907
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.7147088,44.1773695,-71.7090722,44.1814119/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     },
     {
       "name": "New England Ski Museum",
@@ -75,7 +105,13 @@
         -71.6892777,
         44.1705736
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6920956,44.1685524,-71.6864598,44.1725948/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-20"
+      }
     }
   ]
 }

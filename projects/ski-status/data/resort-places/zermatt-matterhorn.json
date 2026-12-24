@@ -20,7 +20,12 @@
         7.8109299,
         46.0127444
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68379/46623.jpeg"
+      }
     },
     {
       "name": "Zermatt Tourismus",
@@ -31,7 +36,17 @@
         7.7475902,
         46.0236965
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68356/46617.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Swiss cadastral outline and Bahnhofplatz address support the station-side office."
+      }
     },
     {
       "name": "Gandegghütte",
@@ -39,10 +54,24 @@
       "osm": "way/332895975",
       "sheet": "zermatt-matterhorn-1-p1",
       "point": [
-        7.725649,
-        45.9641386
+        7.7255068,
+        45.9641835
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68348/46649.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The Swiss orthophoto shows the main hut roof northwest of the old pin. The register and hut listing also place it northwest.",
+        "previous": [
+          7.725649,
+          45.9641386
+        ]
+      }
     },
     {
       "name": "Hörnlihütte",
@@ -53,7 +82,12 @@
         7.6770109,
         45.9821974
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68331/46639.jpeg"
+      }
     }
   ]
 }

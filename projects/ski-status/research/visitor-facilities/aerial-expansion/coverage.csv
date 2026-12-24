@@ -1,0 +1,392 @@
+group,rank,area,acres,pins,entries,lots,primary,separate,locations,dated,aligned,edge,unclear,conflict,corrected,retired,providers,sample,roofOffsetM,movedM,nextCheck
+1,1,whistler-blackcomb,8171,36,39,5,1,0,36,0,31,4,1,0,0,0,Esri World Imagery,,,,Recheck Horstman Hut. Hut lies by snow or rock in the view. Check the roof in a snow-free image.
+1,2,la-thuile-espace-san-bernardo,7413.2,12,12,0,1,1,13,0,12,1,0,0,0,0,Esri World Imagery,,,,Recheck Lo Ratrak. Verify the edge or entrance on a closer view.
+1,3,park-city-mountain,7300,10,13,0,1,0,10,10,6,4,0,0,0,0,USDA NAIP,measured,1.9,,Recheck Jupiter Java. Verify the edge or entrance on a closer view.
+1,4,palisades-tahoe,6000,2,2,0,1,1,3,3,3,0,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,
+1,5,big-sky-resort,5850,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,3.6,,
+1,6,vail-mountain,5317,7,8,0,1,0,7,7,4,2,1,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,Recheck Nature Discovery Center. Small structures by trees. Confirm which houses the nature center.
+1,7,powder-mountain,5000,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,2.5,,
+1,8,grandvalira,4907.5,2,2,0,1,0,2,0,1,1,0,0,0,0,Esri World Imagery,,,,Recheck l'Abarset. Verify the edge or entrance on a closer view.
+1,9,heavenly,4800,6,6,0,1,1,7,7,6,0,1,0,0,0,USDA NAIP,measured,6.1,,Recheck Steins. Small service structures among equipment. Confirm on the next Mountain Guide.
+1,10,deer-valley-resort,4500,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,5.6,,
+2,11,corralco-resort-de-montana,4447.8,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+2,12,sun-peaks-resort,4400,23,68,4,1,0,23,0,19,2,2,0,0,0,Esri World Imagery,,,,Recheck The Magic Cattle Guard Diner. Canopy and open adjacent parcel. A newer village view is needed.
+2,13,mt-bachelor,4323,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.2,,
+2,14,lake-louise,4200,3,3,0,1,1,4,0,3,1,0,0,0,0,Esri World Imagery,,,,Recheck Temple Lodge. Verify the edge or entrance on a closer view.
+2,15,red-mountain-resort,3850,5,5,0,1,1,6,0,6,0,0,0,0,0,Esri World Imagery,,,,
+2,16,steamboat-ski-resort,3741,4,4,2,1,1,5,5,4,1,0,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,Recheck Steamboat Square ticket office. Verify the edge or entrance on a closer view.
+2,17,les-7-laux,3706.6,14,14,0,1,0,14,0,14,0,0,0,0,0,IGN France,,,,
+2,18,castle-mountain-resort,3592,5,5,2,1,0,5,0,5,0,0,0,0,0,Esri World Imagery,,,,
+2,19,mammoth-mountain,3500,9,9,1,1,0,9,9,9,0,0,0,0,0,USDA NAIP,measured,11.5,,
+2,20,kicking-horse,3486,7,7,0,1,0,7,0,3,4,0,0,0,0,Esri World Imagery,,,,Recheck Eagle's Eye. Verify the edge or entrance on a closer view.
+3,21,banff-sunshine,3358,3,3,0,1,0,3,0,3,0,0,0,0,0,Esri World Imagery,,,,
+3,22,snowmass,3342,5,5,0,1,1,6,6,5,1,0,0,0,0,USDA NAIP,Ticket office within a multi-building village,,,Recheck Ullrhof. Verify the edge or entrance on a closer view.
+3,23,silverstar-mountain-resort,3304,11,11,0,1,1,12,0,9,2,1,0,0,0,Esri World Imagery,,,,Recheck Mountain View Cabin. Trees obscure the cabin.
+3,24,whitewater-mountain-resort,3247,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Whitewater main day lodge. Verify the edge or entrance on a closer view.
+3,25,northstar-california-resort,3170,17,17,0,1,1,18,18,11,5,2,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,"Recheck Village at Northstar, Village Overlook. Village Overlook is at the plaza. No single check-in roof can be identified."
+3,26,keystone-resort,3149,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,Insufficient detail under trees or shadow,,,Recheck River Run Guest Services. Verify the edge or entrance on a closer view.
+3,27,revelstoke,3121,3,3,0,1,1,4,0,3,1,0,0,0,0,Esri World Imagery,,,,Recheck Mackenzie Outpost. Verify the edge or entrance on a closer view.
+3,28,winter-park-resort,3081,9,9,5,1,0,9,9,8,1,0,0,0,0,USDA NAIP,measured,15.9,,Recheck Lunch Rock. Verify the edge or entrance on a closer view.
+3,29,perisher,3076,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+3,30,snowbasin-resort,3000,4,4,0,1,0,4,4,4,0,0,0,0,0,USDA NAIP,measured,7.2,,
+4,31,whitefish-mountain-resort,3000,4,4,2,1,0,4,4,4,0,0,0,0,0,USDA NAIP,measured,1.1,,
+4,32,panorama-mountain-resort,2975,6,6,0,1,0,6,0,4,1,1,0,0,0,Esri World Imagery,,,,Recheck Central Check-In. Trees and a small roof. Confirm the check-in address.
+4,33,breckenridge-ski-resort,2908,10,10,0,1,0,10,10,7,3,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck One Ski Hill Place. Verify the edge or entrance on a closer view.
+4,34,schweitzer-mountain-resort,2900,3,3,0,1,1,4,4,4,0,0,0,0,0,USDA NAIP,measured,7.6,,
+4,35,big-white-ski-resort,2834,16,40,4,1,0,16,0,14,0,1,1,0,0,Esri World Imagery,,,,Recheck Black Forest Day Lodge. The 2026/27 village map labels the lodge. The undated view shows a clearing. Check for a newer photo.
+4,36,alta,2614,6,9,0,1,0,6,6,5,1,0,0,0,0,USDA NAIP,measured,1.1,,Recheck Peruvian Lodge. Verify the edge or entrance on a closer view.
+4,37,grand-targhee-resort,2602,5,7,0,1,0,5,5,4,1,0,0,0,0,USDA NAIP,measured,1.0,,Recheck Targhee Lodge. Verify the edge or entrance on a closer view.
+4,38,bogus-basin,2600,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.8,,
+4,39,crystal-mountain,2600,9,10,1,1,0,9,9,4,3,2,0,0,0,USDA NAIP,Active construction in the image,,,Recheck Midway Yurt. Seasonal yurt site. No reliable roof in the summer view.
+4,40,copper-mountain,2538,5,5,2,1,1,6,6,6,0,0,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,
+5,41,sun-valley-bald-mountain,2533,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,8.5,,Recheck River Run Plaza. Verify the edge or entrance on a closer view.
+5,42,fernie-alpine-resort,2500,7,15,0,1,0,7,0,7,0,0,0,0,0,Esri World Imagery,,,,
+5,43,jackson-hole-mountain-resort,2500,23,23,4,1,1,24,24,19,4,1,0,0,0,USDA NAIP,measured,5.9,,Recheck The General Store. Canopy at the storefront. Check on a leaf-off view.
+5,44,snowbird,2500,14,25,0,1,0,14,14,9,4,1,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck The Nest. Construction at the marked facility.
+5,45,skicircus-saalbach,2471.1,26,26,0,1,1,27,0,26,1,0,0,0,0,basemap.at,,,,Recheck Soul House. Verify the edge or entrance on a closer view.
+5,46,49-north-mountain-resort,2325,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.7,,
+5,47,kirkwood-mountain-resort,2300,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,0.5,,
+5,48,discovery-ski-area,2200,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.6,,
+5,49,mt-hood-meadows,2150,7,7,4,1,1,8,8,6,1,1,0,0,0,USDA NAIP,measured,2.9,,Recheck Mazot. Possible small shelter with little contrast against the slope.
+5,50,telluride-ski-resort,2100,2,2,1,1,1,3,3,1,2,0,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,Recheck Heritage Plaza ticket office. Verify the edge or entrance on a closer view.
+6,51,beaver-creek-resort,2082,5,5,1,1,1,6,6,5,1,0,0,0,0,USDA NAIP,Complex with multiple joined roofs and terraces,,,Recheck Elk Lot. Verify the edge or entrance on a closer view.
+6,52,bridger-bowl,2000,5,5,0,1,0,5,5,5,0,0,0,0,0,USDA NAIP,measured,1.9,,
+6,53,mission-ridge,2000,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,8.1,,
+6,54,montana-snowbowl,2000,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,11.5,,
+6,55,niseko-united,2000,19,19,0,1,0,19,0,14,3,1,1,0,0,GSI Japan,,,,Recheck BBQ House Moku-moku tei. Grass between walkways in this view. Check for an outdoor or seasonal facility.
+6,56,sierra-at-tahoe-ski-resort,2000,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,
+6,57,brundage-mountain-resort,1920,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,6.4,,
+6,58,val-gardena-alpe-di-siusi,1884.4,16,16,1,1,0,16,0,15,1,0,0,0,0,Esri World Imagery,,,,Recheck Rifugio Emilio Comici. Verify the edge or entrance on a closer view.
+6,59,kimberley-alpine-resort,1800,6,6,0,1,0,6,0,3,2,1,0,0,0,Esri World Imagery,,,,Recheck Ski School. Small structure next to two roofs. Check the school desk location.
+6,60,lost-trail,1800,1,1,1,1,1,2,2,1,0,1,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Lost Trail base lodge. Entry apron at the lodge complex. Confirm the building rather than relying on the approximate base.
+7,61,loveland-ski-area,1800,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,7.6,,
+7,62,pal-arinsal,1747,2,2,0,1,0,2,0,1,1,0,0,0,0,Esri World Imagery,,,,Recheck La Caubella. Verify the edge or entrance on a closer view.
+7,63,marmot-basin,1720,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Caribou Chalet. Verify the edge or entrance on a closer view.
+7,64,valle-nevado,1705,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+7,65,mt-spokane-ski-snowboard-park,1704,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,2.1,,
+7,66,mount-washington-alpine-resort,1700,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Alpine Lodge. Verify the edge or entrance on a closer view.
+7,67,timberline-lodge-ski-area,1685,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,0.7,,
+7,68,bear-valley-mountain-resort,1680,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.0,,
+7,69,sugar-bowl-resort,1650,3,3,0,1,0,3,3,2,1,0,0,0,0,USDA NAIP,measured,27.4,,Recheck Main Lodge. Verify the edge or entrance on a closer view.
+7,70,purgatory-resort,1635,5,6,0,1,0,5,5,3,1,1,0,0,0,USDA NAIP,measured,13.9,,Recheck Ticket Office. Shadowed ticket office frontage.
+8,71,red-lodge-mountain,1635,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,measured,1.8,,Recheck Main Lodge. Verify the edge or entrance on a closer view.
+8,72,alyeska-resort,1610,2,2,0,1,1,3,0,3,0,0,0,0,0,Esri World Imagery,,,,
+8,73,tamarack-resort,1610,4,4,4,1,1,5,5,2,3,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Tamarack Outfitters. Verify the edge or entrance on a closer view.
+8,74,powderhorn-mountain-resort,1600,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,1.7,,Recheck Umbrella Bar. Verify the edge or entrance on a closer view.
+8,75,silver-mountain-resort,1600,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,7.6,,
+8,76,wolf-creek-ski-area,1600,4,4,2,1,0,4,4,3,1,0,0,0,0,USDA NAIP,measured,9.0,,Recheck Upper Lot. Verify the edge or entrance on a closer view.
+8,77,crested-butte-mountain-resort,1547,9,12,0,1,0,9,9,7,2,0,0,0,0,USDA NAIP,measured,5.2,,Recheck Crested Butte Burger Company. Verify the edge or entrance on a closer view.
+8,78,killington,1509,7,7,0,1,0,7,7,4,2,0,1,0,0,USDA NAIP,measured,32.4,,Recheck Waffle Cabin. Grass or track above the lodge. Check the seasonal cabin location.
+8,79,great-divide-ski-area,1500,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,5.4,,
+8,80,june-mountain,1500,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.7,,
+9,81,arapahoe-basin,1428,5,5,1,1,1,6,6,5,1,0,0,0,0,USDA NAIP,measured,5.5,,Recheck Arapahoe Basin Base Lodge. Verify the edge or entrance on a closer view.
+9,82,kitzbuehel,1425.8,15,15,0,1,1,16,0,13,3,0,0,0,0,basemap.at,,,,Recheck Gasthaus z'Röhrmoos. Verify the edge or entrance on a closer view.
+9,83,white-pass-ski-area,1402,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,5.0,,
+9,84,sugarloaf,1360,3,3,0,1,0,3,3,2,1,0,0,0,0,USDA NAIP,measured,2.6,,Recheck Sugarloaf Base Lodge. Verify the edge or entrance on a closer view.
+9,85,taos-ski-valley,1294,14,16,7,1,0,14,14,14,0,0,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,
+9,86,ischgl-samnaun,1272.6,2,2,0,1,1,3,0,3,0,0,0,0,0,Esri World Imagery / basemap.at,,,,
+9,87,homewood-mountain-resort,1260,2,2,0,1,0,2,2,1,0,1,0,0,0,USDA NAIP,measured,4.7,,Recheck Quail Village (South Base). Former South Lodge pin on cleared ground. Only the general location of Quail Village is supported. Check current access.
+9,88,kronplatz,1200.2,1,1,0,1,1,2,0,0,2,0,0,0,0,Esri World Imagery,,,,Recheck Riscone ski pass office. Verify the edge or entrance on a closer view.
+9,89,mt-rose-ski-tahoe,1200,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.0,,
+9,90,solitude-mountain-resort,1200,4,4,0,1,0,4,4,3,0,1,0,0,0,USDA NAIP,measured,4.3,,Recheck Thirsty Squirrel. Open plaza or terrace. Confirm the current pub entrance.
+10,91,thredbo,1186,14,14,0,1,1,15,0,12,3,0,0,0,0,Esri World Imagery,,,,Recheck Alpine Pizzeria. Verify the edge or entrance on a closer view.
+10,92,the-summit-at-snoqualmie,1169,3,3,2,1,1,4,4,4,0,0,0,0,0,USDA NAIP,measured,2.5,,
+10,93,soldier-mountain-ski-area,1150,2,2,1,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.8,,
+10,94,monarch-mountain,1146,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,11.9,,
+10,95,stevens-pass,1125,15,22,11,1,0,15,15,10,1,4,0,0,0,USDA NAIP,measured,3.5,,Recheck Lot 2. Snow and shadow limit the strip check.
+10,96,apex-mountain-resort,1112,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+10,97,falls-creek,1111.974216602244,4,4,0,1,1,5,0,5,0,0,0,0,0,Esri World Imagery,,,,
+10,98,the-remarkables,1109.5031627875724,1,1,0,1,1,2,0,1,0,1,0,0,0,Esri World Imagery,,,,Recheck Ice Bar. Seasonal ice bar on an open slope.
+10,99,ordino-arcalis,1092.2,2,2,0,1,0,2,0,1,1,0,0,0,0,Esri World Imagery,,,,Recheck L’Hortell. Verify the edge or entrance on a closer view.
+10,100,brighton-resort,1050,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.5,,
+11,101,aspen-highlands,1040,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,measured,2.1,,Recheck Cloud Nine Alpine Bistro. Verify the edge or entrance on a closer view.
+11,102,lookout-pass,1023,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,11.7,,Recheck Historic Lodge. Verify the edge or entrance on a closer view.
+11,103,nakiska-ski-area,1021,5,7,2,1,0,5,0,4,0,1,0,0,0,Esri World Imagery,,,,Recheck North Parking Lot. Trees separate parking rows through the marker. Check aisle access.
+11,104,lutsen-mountains,1000,3,3,0,1,1,4,4,2,1,1,0,0,0,USDA NAIP,measured,5.0,,Recheck Eagle Ridge Resort. Site point is in the driveway between resort roofs. Check the reception door.
+11,105,mt-baker-ski-area,1000,4,4,1,1,0,4,4,4,0,0,0,0,0,USDA NAIP,measured,5.5,,
+11,106,shiga-kogen-mountain-resort,988.4,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+11,107,mt-hood-skibowl,960,2,2,0,1,1,3,3,1,2,0,0,0,0,USDA NAIP,measured,3.2,,Recheck Historic Warming Hut. Verify the edge or entrance on a closer view.
+11,108,powder-king-mountain-resort,925,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+11,109,aspen-mountain,906,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,Ticket or service point within a larger complex,,,Recheck Bonnie's. Verify the edge or entrance on a closer view.
+11,110,mt-hutt,901.9346423551535,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+12,111,sunday-river,884,1,2,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,Interconnected buildings and courtyards,,,
+12,112,dodge-ridge,862,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.0,,
+12,113,beaver-mountain,828,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.4,,
+12,114,alpental,825,2,5,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Alpental Lodge. Verify the edge or entrance on a closer view.
+12,115,megeve,800.6,8,8,0,1,1,9,0,6,3,0,0,0,0,IGN France,,,,Recheck Chalet Lupo. Verify the edge or entrance on a closer view.
+12,116,china-peak,800,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.1,,
+12,117,hoodoo-ski-area,800,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.5,,
+12,118,hotham,790.7372206949292,2,2,0,1,0,2,0,1,0,1,0,0,0,Esri World Imagery,,,,Recheck Hotham Central. Low resolution in shadow over the main complex.
+12,119,kelly-canyon,778,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.6,,
+12,120,arizona-snowbowl,777,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,4.6,,
+13,121,kvitfjell,768,3,3,0,1,1,4,0,3,1,0,0,0,0,Esri World Imagery,,,,Recheck Tyrihanstunet. Verify the edge or entrance on a closer view.
+13,122,tremblant,763.16,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+13,123,cortina-d-ampezzo,761.1,14,14,0,1,1,15,0,11,2,2,0,0,0,Esri World Imagery,,,,Recheck Rifugio Lagazuoi. High contrast snow and terrain edge. Check on a summer image.
+13,124,zao-onsen-ski-resort,753.7,3,3,0,1,0,3,0,3,0,0,0,0,0,GSI Japan,,,,
+13,125,moose-mountain-ski-resort,750,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+13,126,ski-apache,750,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,Several connected wings,,,Recheck Ski Apache main lodge. Verify the edge or entrance on a closer view.
+13,127,mt-buller,741.3161444014961,4,4,0,1,1,5,0,5,0,0,0,0,0,Esri World Imagery,,,,
+13,128,kitzsteinhorn,724.0,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+13,129,beidahu-ski-resort,704.2503371814203,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+13,130,hudson-bay-mountain,700,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Panorama Lodge. Verify the edge or entrance on a closer view.
+14,131,coronet-peak,691.895068108063,8,8,7,1,0,8,0,7,1,0,0,0,0,Esri World Imagery,,,,Recheck Coronet Peak Base Building. Verify the edge or entrance on a closer view.
+14,132,eldora-mountain-resort,680,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,1.1,,Recheck Nordic Center. Verify the edge or entrance on a closer view.
+14,133,stratton-mountain-resort,670,5,5,2,1,0,5,5,4,1,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Mid Mountain Lodge. Verify the edge or entrance on a closer view.
+14,134,hintertux-glacier,667.2,5,5,0,1,1,6,0,5,1,0,0,0,0,basemap.at,,,,Recheck Bichlalm. Verify the edge or entrance on a closer view.
+14,135,okemo-mountain-resort,667,4,4,0,1,1,5,5,3,2,0,0,0,0,USDA NAIP,measured,4.7,,Recheck Waffle Cabin. Beside the small hut at the edge of the path.
+14,136,ski-santa-fe,660,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.5,,
+14,137,hochfuegen-hochzillertal,659.8,10,10,0,1,1,11,0,10,1,0,0,0,0,basemap.at,,,,Recheck Wedelhütte. Verify the edge or entrance on a closer view.
+14,138,brian-head-resort,650,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,0.5,,
+14,139,eagle-point,650,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.8,,
+14,140,eaglecrest-ski-area,640,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+15,141,showdown-montana,640,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,11.1,,Recheck Showdown main lodge. Verify the edge or entrance on a closer view.
+15,142,mt-shasta-ski-park,635,1,3,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.0,,
+15,143,angel-fire-resort,627,5,7,0,1,0,5,5,4,1,0,0,0,0,USDA NAIP,measured,2.2,,Recheck Lift ticket office. Verify the edge or entrance on a closer view.
+15,144,mount-bohemia,625,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,Several small yurts with similar roofs,,,Recheck Basecamp Cafeteria Yurt. Yurts appear rearranged between views. Exact one is uncertain.
+15,145,sundance-mountain-resort,608,4,5,1,1,0,5,5,2,1,1,0,0,1,USDA NAIP,Active construction in the image,,,Recheck Mountain Camp Day Lodge. Aerial shows construction at the new lodge site.
+15,146,mount-snow,601,7,8,0,1,0,7,7,5,2,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Main Base Lodge. Verify the edge or entrance on a closer view.
+15,147,black-mountain-of-maine,600,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,5.1,,
+15,148,cypress-mountain,600,6,6,0,1,0,6,0,5,0,1,0,0,0,Esri World Imagery,,,,Recheck Nordic Cafe. Very bright roof near road.
+15,149,saddleback,600,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,5.1,,
+15,150,terry-peak,600,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.4,,
+16,151,lake-songhua-resort,593.0529155207965,1,1,0,1,0,1,0,0,0,1,0,0,0,Esri World Imagery,,,,Recheck West sector visitor center. Very dark imagery over main building.
+16,152,sugarbush-resort,581,4,4,0,1,0,4,4,3,1,0,0,0,0,USDA NAIP,measured,4.0,,Recheck Glen House. Verify the edge or entrance on a closer view.
+16,153,willamette-pass,555,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,6.7,,Recheck Willamette Pass Lodge. Verify the edge or entrance on a closer view.
+16,154,ski-land,550,1,1,1,1,1,2,0,2,0,0,0,0,0,Fairbanks North Star Borough,,,,
+16,155,mont-sainte-anne,547,3,3,0,1,0,3,0,3,0,0,0,0,0,Esri World Imagery,,,,
+16,156,hakuba-happo-one,543.6318392277637,2,2,0,1,1,3,0,3,0,0,0,0,0,GSI Japan,,,,
+16,157,arai-mountain-resort,528.8055163397339,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+16,158,rusutsu-resort,523.9,2,2,0,1,1,3,0,3,0,0,0,0,0,GSI Japan,,,,
+16,159,corviglia,514,8,8,0,1,1,9,0,6,3,0,0,0,0,swisstopo,,,,"Recheck Ski Service Corvatsch, St. Moritz Dorf. Verify the edge or entrance on a closer view."
+16,160,arctic-valley,500,2,2,1,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+17,161,donner-ski-ranch,500,1,1,0,1,0,1,1,0,0,0,0,1,0,USDA NAIP,No building at the original location,,1053.6,
+17,162,pomerelle-mountain-resort,500,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.6,,
+17,163,snow-king-mountain,500,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,17.1,,
+17,164,stowe,485,10,10,0,1,0,10,10,9,1,0,0,0,0,USDA NAIP,measured,8.3,,Recheck Adventure Center. Verify the edge or entrance on a closer view.
+17,165,tsugaike-mountain-resort,484.3265476756441,1,1,0,1,1,2,0,2,0,0,0,0,0,GSI Japan,,,,
+17,166,cooper,480,1,1,0,1,1,2,2,1,1,0,0,0,0,USDA NAIP,Deep shade obscures the roof,,,Recheck Ski Cooper Lodge. Verify the edge or entrance on a closer view.
+17,167,furano-ski-resort,479.4,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+17,168,buttermilk,470,1,1,0,1,1,2,2,1,1,0,0,0,0,USDA NAIP,measured,3.2,,Recheck Buttermilk Mountain Lodge. Verify the edge or entrance on a closer view.
+17,169,pico-mountain,468,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,5.8,,
+17,170,nekoma-mountain,467,1,1,0,1,0,1,0,0,0,1,0,0,0,GSI Japan,,,,Recheck South Resort Center. Soft image over the large complex.
+18,171,bretton-woods,464,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,1.5,,
+18,172,gore-mountain,453,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,7.1,,
+18,173,bluewood,450,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,8.5,,
+18,174,bromont-montagne-dexperiences,450,5,6,3,1,0,5,0,3,1,1,0,0,0,Esri World Imagery,,,,Recheck Parking P2. Open grassy footprint. Check seasonal surface.
+18,175,mont-edouard,450,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Chalet principal. Verify the edge or entrance on a closer view.
+18,176,mt-abram,450,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,4.3,,
+18,177,schmittenhoehe,449.7,6,6,6,1,1,7,0,7,0,0,0,0,0,basemap.at,,,,
+18,178,the-highlands-at-harbor-springs,435,3,3,0,1,0,3,3,2,1,0,0,0,0,USDA NAIP,measured,11.9,,Recheck Heather Highlands Inn. Verify the edge or entrance on a closer view.
+18,179,massif-du-sud,420,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+18,180,boyne-mountain,415,12,12,3,1,1,13,13,9,3,1,0,0,0,USDA NAIP,measured,1.4,,Recheck Victor Warming House. Canopy above warming house.
+19,181,le-massif,406.3,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+19,182,granby-ranch,406,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.0,,
+19,183,loon-mountain-resort,403,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,3.2,,
+19,184,harper-mountain,400,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+19,185,jay-peak-resort,385,8,9,0,1,0,8,8,8,0,0,0,0,0,USDA NAIP,measured,5.5,,
+19,186,titus-mountain,380,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,10.8,,
+19,187,beito-resort,371,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Beito Resort Hotel. Verify the edge or entrance on a closer view.
+19,188,levi-ski-resort,370,5,5,0,1,0,5,0,4,1,0,0,0,0,Esri World Imagery,,,,Recheck Palovartija. Verify the edge or entrance on a closer view.
+19,189,blue-mountain-resort-on,365,23,24,2,1,0,23,0,15,7,1,0,0,0,Esri World Imagery,,,,Recheck Village Market. Shadow or canopy over the market.
+19,190,white-pine-resort,363,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.5,,
+20,191,manning-park,346,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+20,192,togari-onsen-snow-resort,345.9,2,2,0,1,1,3,0,2,1,0,0,0,0,GSI Japan,,,,Recheck Earth Dragon Field day base. Verify the edge or entrance on a closer view.
+20,193,kaunertal-glacier,341,2,2,0,1,0,2,0,2,0,0,0,0,0,basemap.at,,,,
+20,194,station-touristique-stoneham,335.6,1,1,0,1,1,2,0,0,2,0,0,0,0,Esri World Imagery,,,,Recheck Stoneham main lodge. Verify the edge or entrance on a closer view.
+20,195,yuzawa-nakazato-snow-resort,326,2,2,0,1,0,2,0,2,0,0,0,0,0,GSI Japan,,,,
+20,196,kandatsu-snow-resort,321.2,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+20,197,hunter-mountain,320,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,14.2,,
+20,198,attitash-mountain-resort,311,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,6.8,,
+20,199,smugglers-notch-resort,311,20,22,3,1,0,20,20,18,2,0,0,0,0,USDA NAIP,measured,1.2,,Recheck Parking Lot 2. Lot narrows at the bend. Check how the two sections connect.
+20,200,hakuba-iwatake,308.8817268339567,2,2,0,1,0,2,0,1,0,1,0,0,0,GSI Japan,,,,Recheck CHAVATY. Construction or gravel by a small roof on the summit. Check for later builds.
+21,201,folgarida-marilleva,301.6,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+21,202,afton-alps,300,7,7,3,1,0,7,7,7,0,0,0,0,0,USDA NAIP,measured,8.9,,
+21,203,blue-knob-all-season-resort,300,2,2,0,1,0,2,2,0,1,1,0,0,0,USDA NAIP,measured,5.4,,Recheck Mid-Way Barbecue. A clearing beside the trees. This may be a seasonal barbecue.
+21,204,bolton-valley-resort,300,3,3,0,1,0,3,3,1,1,1,0,0,0,USDA NAIP,measured,11.5,,Recheck Bryant Camp. Closed tree canopy above the cabin location.
+21,205,devil-s-head-resort,300,1,2,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,7.2,,
+21,206,loup-loup-ski-bowl,300,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,15.8,,Recheck Wolf Den Day Lodge. Verify the edge or entrance on a closer view.
+21,207,sandia-peak-ski-area,300,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,5.1,,
+21,208,whitecap-mountains-resort,300,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.2,,
+21,209,whiteface,299,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,6.7,,
+21,210,hakuba-goryu,296.5264577605984,2,2,0,1,0,2,0,2,0,0,0,0,0,GSI Japan,,,,
+22,211,pitztal-glacier,296.5,2,2,0,1,1,3,0,2,1,0,0,0,0,basemap.at,,,,Recheck Pitztal Glacier Express valley station. Grass just beyond the station. Check which entrance is public.
+22,212,sun-valley-dollar-mountain,296,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,5.1,,Recheck Dollar Mountain Lodge. Verify the edge or entrance on a closer view.
+22,213,cannon-mountain,287,6,6,0,1,0,6,6,6,0,0,0,0,0,USDA NAIP,measured,6.0,,
+22,214,red-river-ski-summer-area,285,1,1,0,1,1,2,2,1,1,0,0,0,0,USDA NAIP,measured,2.6,,Recheck Youth Center. Verify the edge or entrance on a closer view.
+22,215,seven-springs-mountain-resort,285,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,Recheck Helen's. At the shaded western edge of the red roof just inside the tree line.
+22,216,pajarito-mountain,280,3,3,0,1,0,3,3,1,0,2,0,0,0,USDA NAIP,measured,0.6,,Recheck Aspen House. Material on the ground. The other view suggests a small nearby roof. Check the hut in winter.
+22,217,mona-yongpyong,272.66818607456213,2,2,0,1,0,2,0,0,0,2,0,0,0,Esri World Imagery,,,,Recheck Dragon Plaza. Cloud cover prevents a roof check.
+22,218,mountain-high,270,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.1,,
+22,219,snowshoe-mountain,270,11,11,2,1,1,12,12,9,3,0,0,0,0,USDA NAIP,measured,5.9,,Recheck Allegheny Springs. Verify the edge or entrance on a closer view.
+22,220,waterville-valley-resort,265,3,3,0,1,0,3,3,2,1,0,0,0,0,USDA NAIP,measured,4.3,,Recheck Waffle Cabin. Small structure beside the track. Check its seasonal position.
+23,221,burke-mountain-resort,260,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,5.1,,
+23,222,hochzeiger-bergbahnen-pitztal-ag,259.5,2,2,0,1,0,2,0,2,0,0,0,0,0,basemap.at,,,,
+23,223,big-powderhorn,253,3,3,0,1,0,3,3,2,0,1,0,0,0,USDA NAIP,measured,8.8,,Recheck Powdermill Inn. Site falls between buildings on an open apron.
+23,224,shames-mountain,252,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+23,225,ragged-mountain-resort,250,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,1.3,,Recheck Elmwood Lodge. Complex includes a courtyard. Pin touches the inner roof edge.
+23,226,snowy-range-ski-area,250,2,2,1,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.9,,
+23,227,nub-s-nob,248,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,
+23,228,takasu-snow-park,247.105381467165,2,2,0,1,0,2,0,1,1,0,0,0,0,GSI Japan,,,,Recheck TAKASU TERRACE. Verify the edge or entrance on a closer view.
+23,229,hafjell,247,4,4,0,1,1,5,0,2,1,2,0,0,0,Esri World Imagery,,,,Recheck Gaiastova. Grassy or turf roof. Verify with a clearer oblique view.
+23,230,mont-orford,245,5,5,4,1,1,6,0,6,0,0,0,0,0,Esri World Imagery,,,,
+24,231,muica-snow-resort,244,1,1,0,1,1,2,0,2,0,0,0,0,0,GSI Japan,,,,
+24,232,snow-summit,240,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,7.7,,
+24,233,snow-valley-mountain-resort,240,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,6.7,,Recheck Snow Valley Base Lodge. Verify the edge or entrance on a closer view.
+24,234,mount-sunapee,233,3,4,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,3.9,,
+24,235,marble-mountain,230,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Marble Mountain Main Lodge. Verify the edge or entrance on a closer view.
+24,236,mont-sutton,230,11,11,10,1,0,11,0,11,0,0,0,0,0,Esri World Imagery,,,,
+24,237,gunstock-mountain-resort,227,2,2,0,1,1,3,3,2,1,0,0,0,0,USDA NAIP,measured,3.6,,Recheck Welcome Center. Verify the edge or entrance on a closer view.
+24,238,mount-cain,225,2,2,0,1,1,3,0,1,1,1,0,0,0,Esri World Imagery,,,,Recheck Mount Cain Ticket Booth. Small hut or deep shade beside the long roof.
+24,239,wildcat-mountain,225,2,2,1,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.4,,
+24,240,myoko-suginohara-ski-resort,222.3948433204488,2,2,1,1,0,2,0,2,0,0,0,0,0,GSI Japan,,,,
+25,241,cherry-peak,220,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,2.4,,Recheck Grand Lodge base parking. A divider crosses the lot at its center.
+25,242,greek-peak-mountain-resort,220,3,3,0,1,1,4,4,4,0,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,
+25,243,sipapu-ski-summer-resort,215,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.5,,
+25,244,magic-mountain-ski-area,205,1,2,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.0,,
+25,245,sasquatch-mountain-resort,205,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+25,246,bousquet-mountain-0,200,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,Active construction in the image,,,Recheck Bousquet Base Lodge. Verify the edge or entrance on a closer view.
+25,247,granite-peak,200,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,3.6,,Recheck Historic Chalet. Verify the edge or entrance on a closer view.
+25,248,middlebury-snowbowl,200,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,1.1,,
+25,249,mount-baldy-ski-area,200,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+25,250,mt-seymour,200,6,6,0,1,0,6,0,4,1,1,0,0,0,Esri World Imagery,,,,"Recheck The Yurt. Round, light patch among trees. Yurt is hard to distinguish."
+26,251,bear-mountain,198,1,1,0,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,2.1,,
+26,252,mt-norquay,190,2,2,0,1,0,2,0,1,1,0,0,0,0,Esri World Imagery,,,,Recheck Cliffhouse Bistro. Verify the edge or entrance on a closer view.
+26,253,madarao-mountain-resort,185.3,11,11,5,1,0,11,0,8,0,3,0,0,0,GSI Japan,,,,Recheck Aki’s Burger in Tirol. Split between two image dates. Roof visible in only one half.
+26,254,buffalo-ski-club,175,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,3.0,,
+26,255,spirit-mountain,175,2,2,0,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,16.7,,Recheck Skyline Chalet. Verify the edge or entrance on a closer view.
+26,256,mount-st-louis-moonstone,170,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+26,257,kashimayari,168.03165939767246,3,3,2,1,0,3,0,3,0,0,0,0,0,GSI Japan,,,,
+26,258,mont-rigaud,161,2,2,0,1,1,3,0,3,0,0,0,0,0,Esri World Imagery,,,,
+26,259,balme-vallorcine,148.3,2,2,0,1,0,2,0,1,1,0,0,0,0,IGN France,,,,Recheck Le Tour ticket office. Long lift building adjacent to marker. Check for a separate ticket office.
+26,260,amihari-onsen-ski-resort,143,2,2,1,1,0,2,0,2,0,0,0,0,0,GSI Japan,,,,
+27,261,pyha-ski-resort,130,11,12,0,1,1,12,0,8,3,1,0,0,0,Esri World Imagery,,,,Recheck Kurula's Resort. Forest at the resort location. Check newer imagery.
+27,262,destination-owls-head,125,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+27,263,ruka-ski-resort,124,20,21,0,1,1,21,0,16,2,3,0,0,0,Esri World Imagery,,,,Recheck BASE Eat & Heat. Trees at the restaurant pin.
+27,264,hakuba-cortina,123.55269073358268,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+27,265,hakuba-norikura-onsen,123.55269073358268,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+27,266,magic-mountain-idaho,120,2,2,1,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,3.8,,
+27,267,mont-blanc-quebec,118,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Versant Blanc Service Center. Verify the edge or entrance on a closer view.
+27,268,pats-peak,115,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,10.2,,
+27,269,mont-ripley-ski-area,112,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.9,,
+27,270,camden-snow-bowl,105,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,9.4,,Recheck Snow Bowl Ski Lodge. Verify the edge or entrance on a closer view.
+28,271,dartmouth-skiway,104,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,3.5,,Recheck McLane Family Lodge. Verify the edge or entrance on a closer view.
+28,272,saskadena-six-ski-area,100,1,1,1,1,1,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.0,,
+28,273,searchmont-resort,100,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Searchmont Resort main lodge. Verify the edge or entrance on a closer view.
+28,274,camp-fortune,93,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+28,275,val-direne,92,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+28,276,big-rock-mountain,90,2,2,1,1,0,2,2,1,1,0,0,0,0,USDA NAIP,measured,2.7,,Recheck General guest parking. Lot spans a grassy median.
+28,277,fairmont-hot-springs,88,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+28,278,powder-ridge-connecticut,80,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.5,,
+28,279,trollhaugen-ski-area,80,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,4.6,,
+28,280,hakuba-47,79.07372206949292,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+29,281,jigatake,74.1316144401496,3,3,3,1,1,4,0,1,1,2,0,0,0,GSI Japan,,,,Recheck Parking P2. Grassy area. Winter overflow use needs confirmation.
+29,282,mount-kato,55,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,9.6,,Recheck Mount Kato Chalet. Verify the edge or entrance on a closer view.
+29,283,frost-fire-park,50,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,7.5,,Recheck Frost Fire Park Lodge. Verify the edge or entrance on a closer view.
+29,284,brandywine,48,1,1,1,1,1,2,2,1,0,0,0,1,0,USDA NAIP,Lawn at the original pin. Correct building outside the measurement window,,60.1,
+29,285,cuchara,47,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.6,,
+29,286,detroit-mountain,45,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.6,,
+29,287,mt-holiday,45,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,5.1,,
+29,288,boston-mills,40,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.1,,
+29,289,ski-saint-bruno,35,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+29,290,paul-bunyan-ski-hill,30,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.3,,
+30,291,hyland-hills,29,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,4.3,,
+30,292,3-zinnen-dolomites,,7,7,0,1,0,7,0,7,0,0,0,0,0,Esri World Imagery,,,,
+30,293,alpe-cimbra,,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+30,294,alpe-lusia-san-pellegrino,,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+30,295,alta-badia,,3,3,0,1,1,4,0,2,2,0,0,0,0,Esri World Imagery,,,,Recheck Boé gondola at Corvara. Verify the edge or entrance on a closer view.
+30,296,andermatt-gemsstock,,1,1,0,1,1,2,0,0,2,0,0,0,0,swisstopo,,,,Recheck Gemsstockbahn public valley station. Verify the edge or entrance on a closer view.
+30,297,andermatt-sedrun,,4,4,0,1,1,5,0,3,2,0,0,0,0,swisstopo,,,,Recheck Bahnhof Andermatt. Green section of station or adjacent embankment.
+30,298,aomori-spring-ski-resort,,3,3,1,1,0,3,0,2,1,0,0,0,0,GSI Japan,,,,Recheck Gondola building. Verify the edge or entrance on a closer view.
+30,299,bear-basin-nordic-center,,1,1,1,1,1,2,2,1,0,1,0,0,0,USDA NAIP,Insufficient detail under trees or shadow,,,Recheck Bear Basin warming hut. Clearing with canopy and shadows. Check winter hut setup.
+30,300,bear-valley-adventure-company,,4,4,0,1,0,4,4,1,1,2,0,0,0,USDA NAIP,Several small structures at the complex,,,Recheck Bjornloppet Hut. No identifiable summer roof. Check seasonal hut placement.
+31,301,bergbahnen-hohsaas,,1,1,0,1,1,2,0,2,0,0,0,0,0,swisstopo,,,,
+31,302,bethel-village-trails,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,Multiple attached wings around an interior courtyard,,,
+31,303,big-moose,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.2,,
+31,304,bjorkliden,,3,3,0,1,1,4,0,1,0,3,0,0,0,Esri World Imagery,,,,Recheck Kåppasliften ski-pass centre. Shadow and grass at the lift. Confirm where passes are sold.
+31,305,black-jack-cross-country-ski-club,,2,2,0,1,1,3,0,1,1,1,0,0,0,Esri World Imagery,,,,Recheck Johan's Cabin. Clearing beside trees. No visible cabin.
+31,306,brevent-flegere,,9,9,4,1,0,9,0,9,0,0,0,0,0,IGN France,,,,
+31,307,brides-les-bains,,3,3,0,1,0,3,0,2,1,0,0,0,0,IGN France,,,,Recheck L’Atelier du Reve. Verify the edge or entrance on a closer view.
+31,308,bruson,,13,13,0,1,0,13,0,7,5,0,1,0,0,swisstopo,,,,Recheck Office du tourisme. The office is listed at Place de Curala. Check the premises on the square before moving it.
+31,309,caledonia-nordic-ski-club,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+31,310,canmore-ski-village,,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+32,311,carters-xc-ski-center,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,3.8,,
+32,312,catamount-outdoor-family-center,,1,1,1,1,1,2,2,1,1,0,0,0,0,USDA NAIP,measured,6.4,,Recheck The Hub. Verify the edge or entrance on a closer view.
+32,313,cervino-ski-paradise,,28,28,0,1,1,29,0,19,8,2,0,0,0,Esri World Imagery,,,,Recheck Au Chamois. Narrow shaded street.
+32,314,corvatsch,,1,1,0,1,0,1,0,1,0,0,0,0,0,swisstopo,,,,
+32,315,crans-montana,,7,7,0,1,0,7,0,7,0,0,0,0,0,swisstopo,,,,
+32,316,crosscut-mountain-sports-center,,2,2,1,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,1.1,,
+32,317,crystal-ridge,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,2.2,,
+32,318,devils-thumb-ranch,,6,6,1,1,1,7,7,7,0,0,0,0,0,USDA NAIP,Multiple adjoining buildings or roof sections,,,
+32,319,diavolezza-lagalb,,1,1,0,1,0,1,0,1,0,0,0,0,0,swisstopo,,,,
+32,320,disentis,,2,2,0,1,1,3,0,2,1,0,0,0,0,swisstopo,,,,Recheck Pizzeria Stiva Ursus. Verify the edge or entrance on a closer view.
+33,321,domaine-skiable-des-contamines,,4,4,0,1,1,5,0,4,1,0,0,0,0,IGN France,,,,Recheck Auberge du Télé. Verify the edge or entrance on a closer view.
+33,322,dutch-hill-recreation-area,,1,1,1,0,0,1,1,0,1,0,0,0,0,USDA NAIP,,,,Recheck Dutch Hill trailhead parking. Roadside strip. Check where winter parking ends.
+33,323,enchanted-forest-xc,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,4.1,,
+33,324,engstligenalp,,1,1,0,1,1,2,0,2,0,0,0,0,0,swisstopo,,,,
+33,325,galtuer,,4,4,3,1,0,4,0,2,2,0,0,0,0,basemap.at,,,,Recheck Wirl P1. Verify the edge or entrance on a closer view.
+33,326,garnet-hill-xc,,3,3,0,1,0,3,3,3,0,0,0,0,0,USDA NAIP,measured,1.0,,
+33,327,grands-montets,,2,2,1,1,0,2,0,2,0,0,0,0,0,IGN France,,,,
+33,328,hardwood-ski-and-bike,,1,1,0,1,0,1,0,1,0,0,0,0,0,Ontario Imagery,,,,
+33,329,high-point-xc-ski-center,,2,2,0,1,0,2,2,2,0,0,0,0,0,USDA NAIP,measured,4.2,,
+33,330,innsbruck-region,,4,4,0,0,0,4,0,4,0,0,0,0,0,basemap.at,,,,
+34,331,island-lake-cat-skiing,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+34,332,kappl,,3,3,2,1,0,3,0,2,1,0,0,0,0,basemap.at,,,,Recheck Diasbahn parking (south). Verify the edge or entrance on a closer view.
+34,333,kimberley-nordic-club,,4,4,1,1,0,4,0,1,1,2,0,0,0,Esri World Imagery,,,,Recheck Kimberley Nordic Club Day Lodge. Unclear small building by trees.
+34,334,la-tzoumaz,,1,1,0,1,0,1,0,1,0,0,0,0,0,swisstopo,,,,
+34,335,lech-am-arlberg,,6,6,0,1,1,7,0,6,1,0,0,0,0,basemap.at,,,,Recheck Auenfelder Hütte. Verify the edge or entrance on a closer view.
+34,336,les-houches,,1,1,0,1,1,2,0,2,0,0,0,0,0,IGN France,,,,
+34,337,les-menuires,,36,39,0,1,1,37,0,28,9,0,0,0,0,Esri World Imagery / IGN France,,,,Recheck La Ferme de Reberty. Verify the edge or entrance on a closer view.
+34,338,leukerbad-torrent-ski-resort-gemmi-resort,,2,2,1,1,0,2,0,1,0,1,0,0,0,swisstopo,,,,Recheck Parking Torrent-Bahnen. Green strip beside road. Check season and underground extent.
+34,339,madonna-di-campiglio,,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+34,340,mala-upa,,5,5,1,1,1,6,0,5,1,0,0,0,0,Esri World Imagery,,,,Recheck Pivovar Trautenberk. Verify the edge or entrance on a closer view.
+35,341,maloja,,2,2,2,0,0,2,0,2,0,0,0,0,0,swisstopo,,,,
+35,342,manning-park-xc,,1,1,0,1,0,1,0,0,1,0,0,0,0,Esri World Imagery,,,,Recheck Nordic Centre. Verify the edge or entrance on a closer view.
+35,343,mayrhofen,,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+35,344,monterosa-ski,,2,2,1,1,0,2,0,1,0,1,0,0,0,Esri World Imagery,,,,Recheck Piazza Rolandi car park. Green field with no conventional parking visible. Check seasonal use.
+35,345,mt-t,,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+35,346,murray-ridge-ski-area,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+35,347,nayoro-piyashiri-ski-resort,,1,1,0,1,0,1,0,1,0,0,0,0,0,GSI Japan,,,,
+35,348,nelson-nordic-ski-club,,5,5,2,1,0,5,0,2,1,2,0,0,0,Esri World Imagery,,,,Recheck Euphrates A-Frame. Trees conceal the A-frame.
+35,349,nendaz,,1,1,0,1,1,2,0,2,0,0,0,0,0,swisstopo,,,,
+35,350,nickel-plate-cross-country-ski-club,,2,2,1,1,0,2,0,1,0,1,0,0,0,Esri World Imagery,,,,Recheck Nickel Plate visitor parking. Dirt and grass clearing. Verify winter limits.
+36,351,norefjell-ski-resort,,3,3,0,1,0,3,0,2,1,0,0,0,0,Esri World Imagery,,,,Recheck NorefjellHytta. Verify the edge or entrance on a closer view.
+36,352,oberstdorf-kleinwalsertal-bergbahnen,,5,5,0,1,1,6,0,5,1,0,0,0,0,Esri World Imagery / basemap.at,,,,Recheck Nordic Zentrum Oberstdorf / Allgäu. Esri resolves a curved roof beyond Austrian coverage. Verify the entrance.
+36,353,okunakayama-kogen,,4,4,2,1,0,4,0,4,0,0,0,0,0,GSI Japan,,,,
+36,354,paganella-ski,,8,8,0,1,1,9,0,6,3,0,0,0,0,Esri World Imagery,,,,Recheck Baita Lovara. Verify the edge or entrance on a closer view.
+36,355,palcall-tsumagoi-resort,,3,3,1,1,0,3,0,3,0,0,0,0,0,GSI Japan,,,,
+36,356,pejo-3000,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+36,357,petzen,,2,2,0,1,1,3,0,2,0,1,0,0,0,basemap.at,,,,Recheck Emmi's Mosthütte. Small structure under tree cover.
+36,358,pinzolo,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+36,359,plain-valley-ski-trails,,3,3,0,1,0,3,3,1,1,1,0,0,0,USDA NAIP,measured,1.1,,Recheck Mountain Springs Lodge. Canopy beside the parking area. Check which building is the lodge.
+36,360,pontedilegno-tonale,,2,2,0,1,1,3,0,3,0,0,0,0,0,Esri World Imagery,,,,
+37,361,portes-du-soleil,,1,1,0,1,0,1,0,1,0,0,0,0,0,IGN France,,,,
+37,362,quarry-road-trails,,1,1,0,1,0,1,1,1,0,0,0,0,0,USDA NAIP,measured,6.1,,
+37,363,rauriser-hochalmbahnen,,2,2,0,1,1,3,0,2,1,0,0,0,0,basemap.at,,,,Recheck Gasthof Maislau. Verify the edge or entrance on a closer view.
+37,364,riksgransen,,2,2,0,1,0,2,0,1,1,0,0,0,0,Esri World Imagery,,,,Recheck Hotell Riksgränsen. Verify the edge or entrance on a closer view.
+37,365,rio-pusteria-bressanone,,5,5,4,1,0,5,0,1,4,0,0,0,0,Esri World Imagery,,,,Recheck Plose gondola valley station. Verify the edge or entrance on a closer view.
+37,366,saint-martin-de-belleville,,10,10,1,1,0,10,0,9,1,0,0,0,0,IGN France,,,,Recheck Proxi. Verify the edge or entrance on a closer view.
+37,367,san-martino-rolle-pass,,1,1,0,1,1,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+37,368,see,,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+37,369,skiwelt,,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+37,370,snowriver-mountain-resort-jackson-creek-summit,,1,1,0,1,0,1,1,0,1,0,0,0,0,USDA NAIP,measured,5.0,,Recheck Sugar Maple Chalet. Verify the edge or entrance on a closer view.
+38,371,sovereign-lake-nordic-club,,3,3,2,1,1,4,0,3,0,1,0,0,0,Esri World Imagery,,,,Recheck Black Prince Cabin. Trees and shade over the small building.
+38,372,spieljoch,,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+38,373,st-anton-am-arlberg,,6,6,0,1,1,7,0,6,1,0,0,0,0,basemap.at,,,,Recheck Rendlbeach. Verify the edge or entrance on a closer view.
+38,374,st-christoph-am-arlberg,,2,2,0,1,1,3,0,2,1,0,0,0,0,basemap.at,,,,Recheck St. Christophbahn public valley station. Verify the edge or entrance on a closer view.
+38,375,st-johann-in-tirol,,5,5,0,1,1,6,0,6,0,0,0,0,0,basemap.at,,,,
+38,376,steinplatte,,3,3,0,1,1,4,0,4,0,0,0,0,0,Esri World Imagery / basemap.at,,,,
+38,377,stoten-i-salen,,2,2,0,1,1,3,0,0,2,1,0,0,0,Esri World Imagery,,,,Recheck Ski Lodge Soltorget. Trees or clearing at the Soltorget site. Check for recent construction.
+38,378,stranda-ski-resort,,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+38,379,stuben-am-arlberg,,1,1,0,1,0,1,0,1,0,0,0,0,0,basemap.at,,,,
+38,380,telemark-nordic-center,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+39,381,thyon,,15,15,0,1,0,15,0,10,4,1,0,0,0,swisstopo,,,,Recheck Office Du Tourisme. Tree at the tourist office point.
+39,382,tschiertschen-chur,,4,4,0,1,1,5,0,5,0,0,0,0,0,swisstopo,,,,
+39,383,val-di-fassa-carezza,,1,1,0,1,0,1,0,1,0,0,0,0,0,Esri World Imagery,,,,
+39,384,val-di-fiemme-obereggen,,2,2,1,1,0,2,0,0,1,1,0,0,0,Esri World Imagery,,,,Recheck Alpe Cermis Fondovalle gondola. Cloud over the gondola.
+39,385,verbier,,47,47,1,1,0,47,0,33,14,0,0,0,0,swisstopo,,,,Recheck Migros. Verify the edge or entrance on a closer view.
+39,386,veysonnaz,,1,1,0,1,0,1,0,1,0,0,0,0,0,swisstopo,,,,
+39,387,whitehorse-nordic-centre,,2,2,0,1,0,2,0,2,0,0,0,0,0,Esri World Imagery,,,,
+39,388,williams-lake-cross-country-ski-club,,1,1,0,1,0,1,0,0,0,1,0,0,0,Esri World Imagery,,,,Recheck Bull Mountain Day Lodge. Clearing with a very small patch at the forest edge. Check for a newer building.
+39,389,zermatt-matterhorn,,4,4,0,1,1,5,0,2,3,0,0,0,0,swisstopo,,,,Recheck Matterhorn Express public valley station in Zermatt. Construction on the station roof in this image.
+39,390,zuers-am-arlberg,,1,1,0,1,1,2,0,2,0,0,0,0,0,basemap.at,,,,
+40,391,zuoz-pizzet,,9,9,1,1,1,10,0,8,2,0,0,0,0,swisstopo,,,,Recheck Chastlatsch valley station. Small lift station at the edge of a slope.

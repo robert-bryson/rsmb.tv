@@ -22,7 +22,12 @@
         138.8488461,
         36.9130969
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.9130969/138.8488461/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Nakazato Ski center",
@@ -33,7 +38,12 @@
         138.849008,
         36.909757
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.909757/138.849008/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

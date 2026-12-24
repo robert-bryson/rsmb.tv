@@ -22,7 +22,12 @@
         10.162302,
         46.96479
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46120/69235.jpeg"
+      }
     },
     {
       "name": "Wirl P1",
@@ -107,7 +112,17 @@
         10.1614343,
         46.9644009
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/23060/34617.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The cleared parking strip is visible between the road and the trees."
+      }
     },
     {
       "name": "Wirl P2",
@@ -156,7 +171,17 @@
         10.1635392,
         46.9650035
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46120/69236.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The second lot follows the open rectangle on the field side."
+      }
     },
     {
       "name": "Wirl P3",
@@ -217,7 +242,12 @@
         10.1645537,
         46.9656225
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/16/23059/34618.jpeg"
+      }
     }
   ]
 }

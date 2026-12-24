@@ -22,7 +22,13 @@
         -110.9115961,
         45.8162682
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9144961,45.814247,-110.9086961,45.8182894/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-31"
+      }
     },
     {
       "name": "Jim Bridger Lodge",
@@ -33,7 +39,13 @@
         -110.89759,
         45.817621
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8992028,45.8146768,-110.8934027,45.8187193/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-31"
+      }
     },
     {
       "name": "Saddle Peak Lodge",
@@ -44,7 +56,13 @@
         -110.896616,
         45.8173233
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8992028,45.8146768,-110.8934027,45.8187193/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-31"
+      }
     },
     {
       "name": "Alpine Cabin",
@@ -55,7 +73,13 @@
         -110.9105721,
         45.8259919
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.9134726,45.8239707,-110.9076716,45.8280131/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-31"
+      }
     },
     {
       "name": "Snowflake Hut",
@@ -66,7 +90,13 @@
         -110.8950155,
         45.8157751
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8992028,45.8146768,-110.8934027,45.8187193/900x900.jpg?collection=naip&item=mt_m_4511009_ne_12_030_20250831&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-31"
+      }
     }
   ]
 }

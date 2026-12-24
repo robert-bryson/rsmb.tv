@@ -10,6 +10,9 @@ type Collectors = {
     cameras?: () => Promise<DrivingCamera[]>;
 };
 export type DrivingCollectors = Partial<Record<DrivingProvider, Collectors>> & {
+    sugarBowlFrame?: () => Promise<string | undefined>;
+    sunPeaksFrame?: () => Promise<string | undefined>;
+    rusutsuFrames?: () => Promise<Record<string, string>>;
     bigWhiteFrames?: () => Promise<Record<string, string>>;
     bromontFrames?: () => Promise<Record<string, string> | undefined>;
 };
@@ -31,6 +34,9 @@ export async function publishDriving(store: ConditionsStore, collectors: Driving
     const checkedAt = new Date(now).toISOString();
     // Share the camera refresh schedule, independent of agency availability.
     // Never advance the age of a previously observed gallery on failure.
+    const sugarBowl = collectors.sugarBowlFrame?.().catch(() => undefined);
+    const sunPeaks = collectors.sunPeaksFrame?.().catch(() => undefined);
+    const rusutsu = collectors.rusutsuFrames?.().catch(() => undefined);
     const gallery = collectors.bigWhiteFrames?.().catch(() => undefined);
     const bromont = collectors.bromontFrames?.().catch(() => undefined);
     // Wait for every write before the store removes the staging directory, even when a write fails.
@@ -44,9 +50,12 @@ export async function publishDriving(store: ConditionsStore, collectors: Driving
         const { provider, kind, feed } = result.value;
         (providers[provider] ??= {})[kind] = feed;
     }
-    const [bigWhiteFrames, bromontFrames] = await Promise.all([gallery, bromont]);
+    const [bigWhiteFrames, bromontFrames, sugarBowlFrame, sunPeaksFrame, rusutsuFrames] =
+        await Promise.all([gallery, bromont, sugarBowl, sunPeaks, rusutsu]);
     const updatedAt = new Date(Math.max(now, +clock(), previousTime + 1)).toISOString();
-    const manifest = drivingManifestSchema.parse({ version: 1, updatedAt, providers, bigWhiteFrames, bromontFrames });
+    const manifest = drivingManifestSchema.parse({
+        version: 1, updatedAt, providers, bigWhiteFrames, bromontFrames, sugarBowlFrame, sunPeaksFrame, rusutsuFrames,
+    });
     await store.commit(Buffer.from(JSON.stringify(manifest)), old);
     return manifest;
 

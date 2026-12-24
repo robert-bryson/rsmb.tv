@@ -22,7 +22,13 @@
         -120.0628769,
         38.7959935
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0654702,38.7939723,-120.0602836,38.7980147/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Baja Grill",
@@ -33,7 +39,13 @@
         -120.0982345,
         38.8011341
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.100828,38.7991129,-120.095641,38.8031553/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     },
     {
       "name": "Base Lodge",
@@ -44,7 +56,13 @@
         -120.080501,
         38.800336
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0830945,38.7983148,-120.0779075,38.8023572/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-12"
+      }
     }
   ]
 }

@@ -61,6 +61,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-23 | [Short links and ski-status implementation review](reviews/2026-12-23-implementation-review.md) |
+| 2026-12-23 | [Short URLs for projects and posts](reviews/2026-12-23-short-urls.md) |
 | 2026-12-18 | [Ski-status code review and regression tests](reviews/2026-12-18-ski-status-code-review.md) |
 | 2026-12-18 | [Ski-status map popups on hover, click and tap](reviews/2026-12-18-ski-status-map-popups.md) |
 | 2026-12-18 | [Ski-status personal tracks, fitness connections and trail matching](reviews/2026-12-18-ski-status-fitness-tracks.md) |

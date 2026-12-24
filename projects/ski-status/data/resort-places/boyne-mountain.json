@@ -24,7 +24,13 @@
         -84.9308371,
         45.1640797
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Eagle's Nest",
@@ -35,7 +41,18 @@
         -84.93789,
         45.1613251
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.940188,45.1592451,-84.9344549,45.1632876/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The café sits on the standalone roof facing the lift."
+      }
     },
     {
       "name": "Mountain Express Deli & Provisions",
@@ -46,7 +63,13 @@
         -84.9317296,
         45.1642178
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Kitz Cabin",
@@ -57,7 +80,13 @@
         -84.9374682,
         45.1565691
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9403345,45.1545479,-84.9346019,45.1585903/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Othmar Chalet",
@@ -68,7 +97,18 @@
         -84.9290082,
         45.1591185
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9324918,45.1583154,-84.9267589,45.1623579/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The small square roof and outline agree next to the track."
+      }
     },
     {
       "name": "Chalet Edelweiss",
@@ -79,7 +119,13 @@
         -84.9332115,
         45.1631206
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Clock Tower Lodge",
@@ -90,7 +136,13 @@
         -84.9320363,
         45.1628106
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Avalanche Bay Waterpark Parking",
@@ -159,7 +211,13 @@
         -84.9284413,
         45.1653855
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9331329,45.163177,-84.9273996,45.1672195/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Day Parking",
@@ -200,7 +258,13 @@
         -84.9293355,
         45.1618629
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9341401,45.1610191,-84.9284069,45.1650616/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Premier Parking",
@@ -249,7 +313,13 @@
         -84.9302425,
         45.1615548
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9324918,45.1583154,-84.9267589,45.1623579/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      }
     },
     {
       "name": "Helga Haus Learning Center",
@@ -260,7 +330,18 @@
         -84.9320912,
         45.165011
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9331329,45.163177,-84.9273996,45.1672195/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both layers include this connected part of the learning center."
+      }
     },
     {
       "name": "Victor Warming House",
@@ -268,10 +349,19 @@
       "osm": "way/1444531437",
       "sheet": "boyne-mountain-0-p1",
       "point": [
-        -84.9367529,
-        45.1612076
+        -84.9367215,
+        45.1611911
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "corrected",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9396194,45.1591864,-84.9338864,45.1632288/900x900.jpg?collection=naip&item=mi_m_4508449_se_16_060_20220909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-09-09",
+        "observation": "Moved 3.1 m southeast to the pitched roof between Victor and Hemlock. The 2018 USGS laser survey shows it beneath the tree cover in the summer photos.",
+        "support": "https://www.boynemountain.com/mountain-maps",
+        "method": "lidar"
+      }
     }
   ]
 }

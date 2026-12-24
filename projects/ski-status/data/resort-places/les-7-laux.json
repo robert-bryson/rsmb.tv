@@ -20,7 +20,12 @@
         5.9926441,
         45.2532503
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67717&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Perce-Neige",
@@ -31,7 +36,12 @@
         5.9931227,
         45.2521151
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Les Ayes",
@@ -42,7 +52,12 @@
         5.9939571,
         45.2565195
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Les Agnelins",
@@ -53,7 +68,12 @@
         5.9943757,
         45.2565604
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Cottepens",
@@ -64,7 +84,12 @@
         5.9948675,
         45.2566793
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Les Cortillets",
@@ -75,7 +100,12 @@
         5.9956636,
         45.2567465
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Cabris",
@@ -86,7 +116,12 @@
         5.9931374,
         45.2527256
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Bouquetins",
@@ -97,7 +132,12 @@
         5.9925451,
         45.2523939
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67717&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Chamois",
@@ -108,7 +148,12 @@
         5.9926792,
         45.2561291
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67717&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Edelweiss",
@@ -119,7 +164,12 @@
         5.9930935,
         45.2554457
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47018&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Dôme",
@@ -130,7 +180,12 @@
         5.9927047,
         45.2517312
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67717&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Sapins",
@@ -141,7 +196,12 @@
         5.9931262,
         45.2534007
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47019&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Centre 7",
@@ -152,7 +212,12 @@
         5.9933639,
         45.2564155
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67718&FORMAT=image/jpeg"
+      }
     },
     {
       "name": "Prapoutel ticket office",
@@ -163,7 +228,12 @@
         5.9957944,
         45.2566267
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=47017&TILECOL=67719&FORMAT=image/jpeg"
+      }
     }
   ]
 }

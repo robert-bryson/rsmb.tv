@@ -22,7 +22,12 @@
         24.818498,
         67.7981449
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.818498,67.7981449&level=16"
+      }
     },
     {
       "name": "Palovartija",
@@ -33,7 +38,17 @@
         24.8540174,
         67.7846246
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8540174,67.7846246&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The Finnish map, satellite view and nearby listing agree on the small shelter beside the path."
+      }
     },
     {
       "name": "Tuikku",
@@ -44,7 +59,12 @@
         24.8465884,
         67.7910875
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8465884,67.7910875&level=16"
+      }
     },
     {
       "name": "Zero Point",
@@ -55,7 +75,12 @@
         24.8083,
         67.804046
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8083,67.804046&level=16"
+      }
     },
     {
       "name": "Levi Hotel Spa",
@@ -66,7 +91,12 @@
         24.8032405,
         67.8037653
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8032405,67.8037653&level=16"
+      }
     }
   ]
 }

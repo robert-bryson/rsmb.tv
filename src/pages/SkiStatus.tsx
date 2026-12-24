@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { drivingAreaProviders, type DrivingApproach } from '../../shared/skiDrivingCatalog';
-import { approachLine, drivingCameraProvider, selectedApproach } from '../features/ski-status/drivingView';
+import { approachLine, drivingCameraProviders, selectedApproach } from '../features/ski-status/drivingView';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { IntentLink } from '../components/IntentLink';
 import { MapSkipLink } from '../components/MapSkipLink';
@@ -26,11 +26,14 @@ import { SkiDrivingNotice } from '../features/ski-status/SkiDrivingNotice';
 import { SkiIcon, SkiIconButton } from '../features/ski-status/SkiIcon';
 import { SkiPassIcon } from '../features/ski-status/SkiPassIcon';
 import { SkiProjectInfo } from '../features/ski-status/SkiProjectInfo';
+import { useSkiSearch } from '../features/ski-status/useSkiSearch';
+import { SkiSearch } from '../features/ski-status/SkiSearch';
+import type { SkiMatch } from '../features/ski-status/featureSearch';
 import { SkiShareButton } from '../features/ski-status/SkiShareButton';
 import type { SkiDrivingRequest, SkiTerrainRequest } from '../features/ski-status/SkiStatusMap';
 import { comparisonLimit, readSkiFilters, removeSkiExclusions, skiLocationActions, skiLocationLabels, skiLocationModes, skiLocationParams, writeTripDate,
     toggleSkiPassFilter, updateSavedSkiExclusions, writeSkiLocations, writeSkiPassProduct, type SkiStatusFilter } from '../features/ski-status/skiFilters';
-import { matchesSkiLocations, type SkiLocationFilters } from '../features/ski-status/skiGeography';
+import { matchesSkiLocation, matchesSkiLocations, type SkiLocationFilters } from '../features/ski-status/skiGeography';
 import { readSkiMapArea, readSkiMapCamera } from '../features/ski-status/skiMapArea';
 import { seasonMonths } from '../features/ski-status/seasons';
 import { downloadSkiAreaCsv, skiAreaCsv } from '../features/ski-status/skiCsv';
@@ -160,8 +163,10 @@ export default function SkiStatus() {
     const passSelection = useMemo<SkiPassSelection>(() => ({
         passes, product: product && { pass: product, date: skiDate, now: passNow, homeAreaId },
     }), [passes, product, skiDate, passNow, homeAreaId]);
-    const discoveryFilters = useMemo(() => ({ query, locations, night, skiing, seasonMonth }),
-        [query, locations, night, skiing, seasonMonth]);
+    const search = useSkiSearch(query, selected?.id);
+    const { featureAreas } = search;
+    const discoveryFilters = useMemo(() => ({ query, featureAreas, locations, night, skiing, seasonMonth }),
+        [query, featureAreas, locations, night, skiing, seasonMonth]);
     const cameraFitKey = JSON.stringify(discoveryFilters);
     const discovered = useMemo(() => filterSkiAreas(skiAreas, discoveryFilters), [discoveryFilters]);
     const catalogMatches = useMemo(() => passSelection.product || passSelection.passes?.length
@@ -199,6 +204,8 @@ export default function SkiStatus() {
     const officialArea = catalogLookup && scoped.length === 1 ? scoped[0].id : undefined;
     const currentReports = scoped.filter(area => statuses.get(area.id) !== 'unknown').length;
     const [terrainRequest, setTerrainRequest] = useState<SkiTerrainRequest>();
+    const [listed, setListed] = useState<SkiMatch>();
+    if (listed && (listed.area !== selected || mountainMode)) setListed(undefined);
     const restoreHiddenTerrain = useRef(false);
     const [locationRequest, setLocationRequest] = useState<{ place: string } | { results: true }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
@@ -237,7 +244,7 @@ export default function SkiStatus() {
     const drivingVisible = driving && showMap;
     const provider = selected && drivingAreaProviders[selected.id];
     const drivingAreas = showShortlist ? pinned : selected && detailsOpen && drivingExpanded ? [selected] : [];
-    const requestedProviders = drivingAreas.flatMap(area => [drivingCameraProvider(area), drivingAreaProviders[area.id]])
+    const requestedProviders = drivingAreas.flatMap(area => [...drivingCameraProviders(area), drivingAreaProviders[area.id]])
         .filter(id => id !== undefined);
     const drivingData = useSkiDriving(drivingVisible || drivingAreas.length > 0, drivingVisible ? 'all' : requestedProviders);
     const routes = selected && drivingData.catalog?.approaches[selected.id];
@@ -429,20 +436,38 @@ export default function SkiStatus() {
         else if (id !== selected?.id) params.delete('approach');
     }
 
-    function selectArea(id?: string, control?: HTMLElement) {
+    function revealSearchArea(params: URLSearchParams, area: SkiArea) {
+        params.delete('q');
+        if (locations.include.length && !locations.include.some(place => matchesSkiLocation(area, place))) {
+            writeSkiLocations(params, 'include', []);
+        }
+        const keep = locations.exclude.filter(place => !matchesSkiLocation(area, place));
+        if (keep.length !== locations.exclude.length) writeSkiLocations(params, 'exclude', keep);
+    }
+
+    function chooseSearchResult(hit: SkiMatch) {
+        const { area, feature } = hit;
+        const opener = searchInput.current ?? undefined;
+        if (feature && !feature[2]?.listed) showTerrain({ id: area.id, feature, mode: selected === area ? mountainMode : undefined }, opener);
+        else selectArea(area.id, opener, hit);
+    }
+
+    function selectArea(id?: string, control?: HTMLElement, hit?: SkiMatch) {
+        setListed(hit?.feature ? hit : undefined);
         setTerrainRequest(undefined);
         setLocationRequest(undefined);
         setDrivingRequest(undefined);
         if (id) {
             sourceControl.current = control ?? null;
             nextFocus.current = 'details';
-            if (selected?.id === id && detailsOpen) {
+            if (!hit && selected?.id === id && detailsOpen) {
                 detailSection.current?.focus({ preventScroll: true });
                 nextFocus.current = undefined;
                 return;
             }
         }
         if (id || selected) updateSkiParams(params => {
+            if (hit) revealSearchArea(params, hit.area);
             params.delete('mountain');
             writeArea(params, id);
             params.delete('details');
@@ -468,10 +493,14 @@ export default function SkiStatus() {
         setTerrainRequest(request);
         nextFocus.current = 'map';
         updateSkiParams(params => {
+            if (request.feature) {
+                revealSearchArea(params, areaById.get(request.id)!);
+                if (request.feature[0] === 'Peak') params.delete('peaks');
+            }
             writeArea(params, request.id);
             params.set('mountain', request.mode ?? (nearby?.id === request.id && camera?.pitch ? '3d' : '2d'));
             if (!comparing) params.set('view', 'map');
-            if (request.mode === '3d' && !wide && !passMap) params.set('details', '0');
+            if (request.feature || (request.mode === '3d' && !wide && !passMap)) params.set('details', '0');
             else params.delete('details');
             params.delete('skiTerrain');
         });
@@ -708,17 +737,9 @@ export default function SkiStatus() {
                     <h1>ski-status</h1>
                 </div>
                 <div className="ski-page-actions">
-                    <div className="ski-search">
-                        <label htmlFor="ski-area-search" className="sr-only">Search areas</label>
-                        <SkiIcon name="search" />
-                        <input ref={searchInput} className="ski-input" type="search" id="ski-area-search" value={query}
-                            onChange={event => updateQuery(event.target.value, params => params.set('status', status))}
-                            onBlur={commitQuery} onKeyDown={event => { if (event.key === 'Enter') commitQuery(); }} placeholder="Search areas" />
-                        {query && <SkiIconButton className="ski-search-clear ski-quiet-button" icon="close" label="Clear search" onClick={() => {
-                            searchInput.current?.focus({ preventScroll: true });
-                            setParam('q');
-                        }} />}
-                    </div>
+                    <SkiSearch input={searchInput} query={query} search={search}
+                        onChange={value => updateQuery(value, params => params.set('status', status))}
+                        onChoose={chooseSearchResult} onCommit={commitQuery} onClear={() => setParam('q')} />
                     <SkiIconButton ref={filterButton} icon="filter" label="Filters" showLabel className="ski-filter-button" count={additionalFilters}
                         aria-haspopup="dialog" aria-controls="ski-filters" data-active={additionalFilters > 0 || undefined}
                         aria-description={additionalFilters > 0 ? `${additionalFilters} additional ${additionalFilters === 1 ? 'filter' : 'filters'} active` : undefined}
@@ -910,6 +931,9 @@ export default function SkiStatus() {
             </aside>}
             {selected && detailsOpen && <aside key={selected.id} className="ski-sidebar min-h-0 min-w-0 overflow-auto overscroll-y-contain">
                 <div ref={setFeatureDock} className="ski-feature-dock" />
+                {listed?.feature && <p className="ski-listed-feature" role="status">
+                    <strong>{listed.feature[1]}</strong> · {listed.feature[0]} · No mapped position
+                </p>}
                 <SkiAreaDetails area={selected} facts={markerFacts(selected, colors, units, { ...conditions, tripDate: regions ? skiDate : tripDate },
                     passSelection, comparison?.coverage.get(selected.id), comparedProduct?.name)} sectionRef={detailSection} units={units} onClose={closeDetails} conditions={conditions}
                     archive={archive?.get(selected.id)}

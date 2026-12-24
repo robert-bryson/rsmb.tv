@@ -20,7 +20,12 @@
         9.5930863,
         46.8121903
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69028/46201.jpeg"
+      }
     },
     {
       "name": "Bergrestaurant Hühnerköpfe",
@@ -31,7 +36,12 @@
         9.5938326,
         46.8027825
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69029/46206.jpeg"
+      }
     },
     {
       "name": "Eisbahnhüttli",
@@ -42,7 +52,12 @@
         9.603928,
         46.8178326
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69032/46198.jpeg"
+      }
     },
     {
       "name": "Waldstafel-Hock",
@@ -53,7 +68,12 @@
         9.5981215,
         46.806536
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69030/46204.jpeg"
+      }
     }
   ]
 }

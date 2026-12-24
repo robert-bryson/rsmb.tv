@@ -38,7 +38,13 @@
         -107.337557,
         39.3998455
       ],
-      "sheet": "parking0"
+      "sheet": "parking0",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The winter plan puts the main lot between the lodge and the tree strip above the lower lot. The pin marks the main lot. Follow signs for individual spaces.",
+        "source": "https://sunlightmtn.com/explore/parking-shuttles/"
+      }
     }
   ],
   "imagery": {

@@ -34,6 +34,17 @@
         "Powder House": "operator-e92fa6edab6c",
         "Backcountry Bar": "operator-e92fa6edab6c",
         "Tiroler Stube": "operator-e92fa6edab6c"
+      },
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.427634,47.4423616,-121.4216568,47.446404/900x900.jpg?collection=naip&item=wa_m_4712137_ne_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lodge wings meet at this mapped position on both outlines."
       }
     },
     {
@@ -175,7 +186,13 @@
         -121.4236778,
         47.4444986
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.427634,47.4423616,-121.4216568,47.446404/900x900.jpg?collection=naip&item=wa_m_4712137_ne_10_060_20230718_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-07-18"
+      }
     }
   ]
 }

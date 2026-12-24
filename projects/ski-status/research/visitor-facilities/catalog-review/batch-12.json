@@ -1,0 +1,465 @@
+[
+  {
+    "area": "pyha-ski-resort",
+    "feature": "node/1260154507",
+    "name": "Hanki Baari",
+    "origin": [
+      27.2243499,
+      67.0361482
+    ],
+    "point": [
+      27.2243499,
+      67.0361482
+    ],
+    "outcome": "confirmed",
+    "note": "The small bar roof matches the Finnish map and the named listing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": -1.8,
+        "afterM": -1.8
+      },
+      {
+        "source": "buildings",
+        "feature": "d3634440-67ec-44df-906e-42bdadb4ad7d",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.0,
+        "afterM": 6.0
+      }
+    ],
+    "listing": {
+      "name": "Hanki Baari Pyhä",
+      "point": [
+        27.2244483,
+        67.0361349
+      ],
+      "id": "e0923e0c-f317-4bff-a427-b7ec40a28404",
+      "provider": "meta"
+    },
+    "images": [
+      "https://tiles.kartat.kapsi.fi/ortokuva?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ortokuva&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3030408.534,10166172.791,3030793.002,10166557.258",
+      "https://tiles.kartat.kapsi.fi/peruskartta?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=peruskartta&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3030408.534,10166172.791,3030793.002,10166557.258"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Finland/quadkey=102322330/part-00003-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "pyha-ski-resort",
+    "feature": "node/10942842259",
+    "name": "Kultakero vuokraamo",
+    "origin": [
+      27.2420466,
+      67.0219587
+    ],
+    "point": [
+      27.2420466,
+      67.0219587
+    ],
+    "outcome": "confirmed",
+    "note": "The Finnish map and the rental building outline agree at the road end of the roof.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "9",
+        "geometry": "ms",
+        "beforeM": -2.1,
+        "afterM": -2.1
+      },
+      {
+        "source": "buildings",
+        "feature": "9e1465ca-7812-4467-9735-fce9238e83d5",
+        "geometry": "OpenStreetMap",
+        "beforeM": 2.3,
+        "afterM": 2.3,
+        "name": "Kultakero I"
+      }
+    ],
+    "images": [
+      "https://tiles.kartat.kapsi.fi/ortokuva?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=ortokuva&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3032378.634,10162125.472,3032762.877,10162509.714",
+      "https://tiles.kartat.kapsi.fi/peruskartta?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=peruskartta&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3032378.634,10162125.472,3032762.877,10162509.714"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Finland/quadkey=102322330/part-00003-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "ruka-ski-resort",
+    "feature": "node/3041580142",
+    "name": "Pitäjän Pirtti",
+    "origin": [
+      29.1399844,
+      66.1669077
+    ],
+    "point": [
+      29.1399844,
+      66.1669077
+    ],
+    "outcome": "confirmed",
+    "note": "The chalet outline and aerial align with the restaurant listing.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "13",
+        "geometry": "ms",
+        "beforeM": -9.1,
+        "afterM": -9.1
+      },
+      {
+        "source": "buildings",
+        "feature": "1228f16d-1be4-4f45-b6e4-a88258552845",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.1,
+        "afterM": 6.1
+      }
+    ],
+    "listing": {
+      "name": "Pitajan Pirtti",
+      "point": [
+        29.1401893,
+        66.166908
+      ],
+      "id": "04236193-8e83-4ace-9b6d-3385e9068289",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=3243662.615,9922491.31,3244033.835,9922862.53&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://tiles.kartat.kapsi.fi/peruskartta?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=peruskartta&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3243662.615,9922491.31,3244033.835,9922862.53"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Finland/quadkey=120101003/part-00000-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "ruka-ski-resort",
+    "feature": "way/209825530",
+    "name": "Ski-inn MastonAitio",
+    "origin": [
+      29.173183,
+      66.157252
+    ],
+    "point": [
+      29.173183,
+      66.157252
+    ],
+    "outcome": "deferred",
+    "note": "The apartment cluster surrounds a common drive. The listing does not identify a particular building.",
+    "nextCheck": "Check a numbered chalet plan and guest arrival instructions.",
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "4",
+        "geometry": "ms",
+        "beforeM": -11.0,
+        "afterM": -11.0
+      },
+      {
+        "source": "buildings",
+        "feature": "b0cc767d-c75a-4812-ab21-74d1ffac4b6a",
+        "geometry": "OpenStreetMap",
+        "beforeM": -10.5,
+        "afterM": -10.5
+      }
+    ],
+    "listing": {
+      "name": "Mastonaitio Ruka",
+      "point": [
+        29.1730356,
+        66.1573709
+      ],
+      "id": "72eb17ab-1374-415f-80e3-b7df99638706",
+      "provider": "meta"
+    },
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=3247358.337,9919831.81,3247729.415,9920202.888&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://tiles.kartat.kapsi.fi/peruskartta?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=peruskartta&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:3857&BBOX=3247358.337,9919831.81,3247729.415,9920202.888"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Finland/quadkey=120101003/part-00000-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mont-blanc-quebec",
+    "feature": "way/435311506",
+    "name": "Versant Blanc Service Center",
+    "origin": [
+      -74.482893,
+      46.108917
+    ],
+    "point": [
+      -74.482893,
+      46.108917
+    ],
+    "outcome": "confirmed",
+    "note": "The roof matches the mapped bend in the service center.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "buildings",
+        "feature": "4d5e412b-36b4-43df-b848-85ad5d7816ae",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.4,
+        "afterM": 6.4
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8291505.901,5797712.278,-8291289.542,5797928.638&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030230312/part-00033-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "camden-snow-bowl",
+    "feature": "node/6286722604",
+    "name": "Snow Bowl Ski Lodge",
+    "origin": [
+      -69.1345176,
+      44.2166777
+    ],
+    "point": [
+      -69.1345176,
+      44.2166777
+    ],
+    "outcome": "confirmed",
+    "note": "The independent outline covers the lodge above the parking area.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "5",
+        "geometry": "ms",
+        "beforeM": 6.2,
+        "afterM": 6.2
+      },
+      {
+        "source": "buildings",
+        "feature": "98846411-84ea-44c0-810f-525547d2b616",
+        "geometry": "Microsoft ML Buildings",
+        "beforeM": 6.1,
+        "afterM": 6.1
+      }
+    ],
+    "lidar": {
+      "survey": "ME_MidCoast_2_2021",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ME_MidCoast_2_2021/ept.json",
+      "before": [
+        92,
+        0,
+        0
+      ],
+      "after": [
+        92,
+        0,
+        0
+      ]
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.136924,44.2146198,-69.1312838,44.2186622/900x900.jpg?collection=naip&item=me_m_4406955_ne_19_030_20230806_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.1354576,44.216004,-69.1335776,44.2173514/512x512.jpg?collection=naip&item=me_m_4406955_ne_19_060_20211006&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233103/part-00115-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "dartmouth-skiway",
+    "feature": "way/296382919",
+    "name": "McLane Family Lodge",
+    "origin": [
+      -72.099652,
+      43.787816
+    ],
+    "point": [
+      -72.099652,
+      43.787816
+    ],
+    "outcome": "confirmed",
+    "note": "Both shapes agree at the lodge corner by the drive.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "1",
+        "geometry": "ms",
+        "beforeM": 7.3,
+        "afterM": 7.3
+      },
+      {
+        "source": "buildings",
+        "feature": "8ecd9efa-4c35-4e86-8fa3-fb5731e5d69e",
+        "geometry": "OpenStreetMap",
+        "beforeM": 6.7,
+        "afterM": 6.7,
+        "name": "McLane Family Lodge"
+      }
+    ],
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.1024518,43.7857948,-72.0968522,43.7898372/900x900.jpg?collection=naip&item=nh_m_4307216_sw_18_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.1005853,43.7871423,-72.0987187,43.7884897/512x512.jpg?collection=naip&item=nh_m_4307216_sw_18_030_20230622_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030233021/part-00092-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "searchmont-resort",
+    "feature": "way/266674805",
+    "name": "Searchmont Resort main lodge",
+    "origin": [
+      -84.046249,
+      46.768923
+    ],
+    "point": [
+      -84.046249,
+      46.768923
+    ],
+    "outcome": "confirmed",
+    "note": "The building layers and aerial show the same broad lodge roof.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "3",
+        "geometry": "ms",
+        "beforeM": 11.3,
+        "afterM": 11.3
+      },
+      {
+        "source": "buildings",
+        "feature": "6112ef83-886b-4c0a-937c-7beac364d617",
+        "geometry": "OpenStreetMap",
+        "beforeM": 12.9,
+        "afterM": 12.9,
+        "name": "Searchmont Resort"
+      }
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9356095.14,5904328.153,-9355876.144,5904547.15&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Canada/quadkey=030221200/part-00054-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "big-rock-mountain",
+    "feature": "way/255064168",
+    "name": "General guest parking",
+    "origin": [
+      -67.8295962,
+      46.5221835
+    ],
+    "point": [
+      -67.8294134,
+      46.5221835
+    ],
+    "outcome": "corrected",
+    "note": "Both orthophotos show a grassy divider. The revised pin lies inside the eastern parking aisle.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-67.8321751,46.520266,-67.8263001,46.5243085/900x900.jpg?collection=naip&item=me_m_4606726_sw_19_030_20231106_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-67.8311302,46.521128,-67.8280622,46.523239/512x512.jpg?collection=naip&item=me_m_4606726_sw_19_060_20210831&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=030231313/part-00159-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "jigatake",
+    "feature": "way/324162820",
+    "name": "Parking P1",
+    "origin": [
+      137.8033413,
+      36.5577942
+    ],
+    "point": [
+      137.8033413,
+      36.5577942
+    ],
+    "outcome": "confirmed",
+    "note": "The Japanese national orthophoto shows a cleared strip within the lot outline beneath the larger roof.",
+    "sources": [
+      "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231417/102436.jpg"
+    ],
+    "images": [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15340051.504,4377500.662,15340344.063,4377793.221&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15339992.369,4377441.527,15340403.197,4377852.355&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=133002011/part-00138-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "powder-ridge",
+    "feature": "",
+    "name": "Base parking",
+    "origin": [
+      -94.3046679,
+      45.3426818
+    ],
+    "point": [
+      -94.3046679,
+      45.3426818
+    ],
+    "outcome": "deferred",
+    "note": "The gravel base lot is clear on the imagery but there is no signed winter boundary.",
+    "nextCheck": "Find an operator plan separating the base lot from the west overflow.",
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3082338,45.3417431,-94.3024824,45.3457855/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3061696,45.3416263,-94.3031662,45.3437373/512x512.jpg?collection=naip&item=mn_m_4509446_ne_15_030_20230725_20240119&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021331223/part-00047-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  },
+  {
+    "area": "mount-kato",
+    "feature": "way/461449889",
+    "name": "Mount Kato Chalet",
+    "origin": [
+      -94.033246,
+      44.13312
+    ],
+    "point": [
+      -94.033246,
+      44.13312
+    ],
+    "outcome": "confirmed",
+    "note": "Both outlines include the long chalet at the edge of the lot.",
+    "shared": true,
+    "footprints": [
+      {
+        "source": "ms",
+        "feature": "2",
+        "geometry": "ms",
+        "beforeM": 4.2,
+        "afterM": 4.2
+      },
+      {
+        "source": "buildings",
+        "feature": "00a453f0-5d05-4dd1-99a9-3d4fd442324f",
+        "geometry": "OpenStreetMap",
+        "beforeM": 7.3,
+        "afterM": 7.3,
+        "name": "Chalet"
+      }
+    ],
+    "listing": {
+      "name": "Mount Kato Ski Area",
+      "point": [
+        -94.0333664,
+        44.1331385
+      ],
+      "id": "43eb308c-d9c2-4bfe-89ec-6d81748922f4",
+      "provider": "meta"
+    },
+    "images": [
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.0360621,44.1310988,-94.0304299,44.1351412/900x900.jpg?collection=naip&item=mn_m_4409456_se_15_060_20250701&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.0341847,44.1324463,-94.0323073,44.1337937/512x512.jpg?collection=naip&item=mn_m_4409456_se_15_030_20230726_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3"
+    ],
+    "ms": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=021333012/part-00194-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+    "buildings": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles",
+    "places": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles"
+  }
+]

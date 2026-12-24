@@ -22,7 +22,12 @@
         18.1245321,
         68.4265138
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.1245321,68.4265138&level=16"
+      }
     },
     {
       "name": "Hotell Riksgränsen",
@@ -33,7 +38,17 @@
         18.1249828,
         68.426456
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=18.1249828,68.426456&level=16"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named hotel outline and image match the long wing above the forecourt."
+      }
     }
   ]
 }

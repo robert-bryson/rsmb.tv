@@ -20,7 +20,13 @@
         -106.9354054,
         39.187476
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9380131,39.1854548,-106.9327977,39.1894972/900x900.jpg?collection=naip&item=co_m_3910649_se_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "High Alpine",
@@ -31,7 +37,13 @@
         -106.9534313,
         39.1814601
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9560388,39.1794389,-106.9508238,39.1834813/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Sam's",
@@ -42,7 +54,13 @@
         -106.9730827,
         39.1875632
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9756904,39.185542,-106.970475,39.1895844/900x900.jpg?collection=naip&item=co_m_3910649_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Two Creeks Café",
@@ -53,7 +71,13 @@
         -106.9205727,
         39.2129918
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9231814,39.2109706,-106.917964,39.215013/900x900.jpg?collection=naip&item=co_m_3910649_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      }
     },
     {
       "name": "Ullrhof",
@@ -64,7 +88,18 @@
         -106.9634614,
         39.1893065
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9660692,39.1872853,-106.9608536,39.1913277/900x900.jpg?collection=naip&item=co_m_3910649_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-07"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The restaurant roof extends to this side of the terrace."
+      }
     }
   ]
 }

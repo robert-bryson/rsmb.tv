@@ -22,7 +22,12 @@
         -70.9398545,
         47.0986598
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.9398545,47.0986598&level=17"
+      }
     },
     {
       "name": "Chalet Principal",
@@ -33,7 +38,12 @@
         -70.906636,
         47.075321
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.906636,47.075321&level=17"
+      }
     },
     {
       "name": "Chalet du Sommet",
@@ -44,7 +54,12 @@
         -70.9304684,
         47.0869534
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.9304684,47.0869534&level=17"
+      }
     }
   ]
 }

@@ -1,0 +1,259 @@
+[
+  {
+    "area": "disentis",
+    "name": "Pizzeria Stiva Ursus",
+    "feature": "node/7523583714",
+    "origin": [
+      8.8410722,
+      46.6999835
+    ],
+    "point": [
+      8.841086,
+      46.700148
+    ],
+    "scope": "restaurant building and frontage",
+    "outcome": "corrected",
+    "note": "The pizzeria is in the northwest building facing the square, west of reception and north of the sports shop. The pin marks the frontage near the terrace.",
+    "evidence": "The resort plan labels both restaurants and the six buildings around the square. Swiss imagery shows tables on the east side of the northwest building. The registered address at Via Acletta 5f and the business listing agree on this building. The tour also places the sports shop over 100 m west of its mapped building, so its panorama coordinates are unreliable. The roof pick targets the terrace side, with no door-level claim.",
+    "readings": [
+      {
+        "file": "ortho202.png",
+        "pixel": [
+          478,
+          270
+        ],
+        "point": [
+          8.841086,
+          46.700148
+        ],
+        "mark": "Roof beside plaza seating"
+      }
+    ],
+    "controls": [
+      {
+        "source": "buildings",
+        "feature": "9f7bac0a-e024-42f7-a935-27c5cbd79795",
+        "provider": "OpenStreetMap",
+        "ring": [
+          [
+            8.8411725,
+            46.7002302
+          ],
+          [
+            8.8411081,
+            46.7000353
+          ],
+          [
+            8.8408291,
+            46.7000794
+          ],
+          [
+            8.8408935,
+            46.7002744
+          ],
+          [
+            8.8411725,
+            46.7002302
+          ]
+        ],
+        "beforeM": -6.2,
+        "afterM": 4.4
+      }
+    ],
+    "references": [
+      {
+        "url": "https://catrinaresort.ch/en/resort",
+        "file": "dresort.html",
+        "kind": "reference",
+        "sha256": "62166887b329dc2d6ff52fcbed584b2a6ce93568e1ad6d348ccf17ff95cae0d8",
+        "format": "html"
+      },
+      {
+        "url": "https://catrinaresort.ch/assets/ce_map_catrina_so23.jpg",
+        "file": "site202.jpg",
+        "kind": "plan",
+        "sha256": "81a7639e3ed9485e06efe9f6e7b1f7900ef671dbe717e7cf5f31f1de549b4a31",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2707212.342,1173000.621,2707298.342,1173086.621&WIDTH=940&HEIGHT=940&FORMAT=image/png",
+        "file": "ortho202.png",
+        "kind": "aerial",
+        "sha256": "d76ac71cec8923fa89e4b5ec21672127ee7265317cecac051279345e83d7411d",
+        "format": "png"
+      },
+      {
+        "url": "https://vr.panotour.ch/F1avjbXKZJ/31065432p&171h&81.17t",
+        "file": "dt432.html",
+        "kind": "reference",
+        "sha256": "d72c656b3e29b44196abfd42b2ddba3535f4a924776c4370ac58ef301865658e",
+        "format": "html"
+      },
+      {
+        "url": "https://img.gothru.org/cube/354/000000000000000718001/20261003225659.1635fe818545_thumb_4.jpg?save=optimize,progressive,qual:70",
+        "file": "dt432.jpg",
+        "kind": "photo",
+        "sha256": "a9fabbdf222732bb554fe88aac91ab7d844c58dba1e3cfd2d8f16f18d7ba8f0d",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://catrinaresort.ch/en/resort/catrina-sportshop",
+        "file": "dcatrina-sportshop.html",
+        "kind": "reference",
+        "sha256": "12304ef8f738c779b0673ac699747ddb1beab63f3df67ee3beacf4aa833ccc0c",
+        "format": "html"
+      },
+      {
+        "url": "https://catrinaresort.ch/en/restaurants/restaurants-at-the-resort/steak-house-chevrina",
+        "file": "steak202.html",
+        "kind": "reference",
+        "sha256": "c054298e6b3a2aa1e4594f91abde65264dc1a3fc4a031fa1d060ba0054fc2198",
+        "format": "html"
+      },
+      {
+        "url": "https://catrinaresort.ch/en/restaurants/restaurants-at-the-resort/pizzeria-stiva-ursus"
+      }
+    ]
+  },
+  {
+    "area": "les-menuires",
+    "name": "Les Montagnettes",
+    "feature": "node/613607889",
+    "origin": [
+      6.5422833,
+      45.3200166
+    ],
+    "point": [
+      6.5422833,
+      45.3200166
+    ],
+    "scope": "reception entrance",
+    "outcome": "deferred",
+    "note": "The signed stone archway is the Sapinière ski shop. The pin marks the chalet complex. The reception entrance is still uncertain.",
+    "evidence": "Two winter views show ski rental signs at the double doors under the balconies, next to covered parking. The residence gallery and the winter accessibility guide (page 13) identify the lodging but do not label a separate check-in door among the chalets.",
+    "nextCheck": "Find a signed reception photo with the adjacent archways visible or a key collection plan naming the chalet.",
+    "references": [
+      {
+        "url": "https://www.montagnettes.com/hameau-de-la-sapiniere/galerie",
+        "file": "lmgalerie.html",
+        "kind": "reference",
+        "sha256": "c988079a3bd68249aca5a76e2afe1d95d4c1438ba13afb8205553aee441536cd",
+        "format": "html"
+      },
+      {
+        "url": "https://static.lesmenuires.com/medias/hero/m/601d0dbe1527e.jpg",
+        "file": "lesn1.jpg",
+        "kind": "photo",
+        "sha256": "db2dd39866aaff05ab276629224b420243baddcd09f0383258957976d6bccc94",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://nl.snowell.com/le-hameau-de-la-sapiniere-quartier-de-reberty-les-montagnettes-3-vallees-la-sapiniere-sport-skiverhuur-les-menuires_800_1.jpg",
+        "file": "lesn2.jpg",
+        "kind": "photo",
+        "sha256": "cad5e90753a30362cd29c7fbe4e3b2d2337abb020ccc71b5234b62b885f4e913",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://www.montagnettes.com/hameau-de-la-sapiniere/skishop",
+        "file": "lmskishop.html",
+        "kind": "reference",
+        "sha256": "7ae3e6d46109947c4b98a3793b869679c9ae8172b2e7c5c4fb071270c4d44202",
+        "format": "html"
+      },
+      {
+        "url": "https://www.montagnettes.com/sites/default/files/styles/img_header_residence_mobile/public/2026-08/montagnettes_header_hameaudelasapiniere_%202.jpg.webp?itok=e9TUUrIO",
+        "file": "lmgalerie-11.jpg",
+        "kind": "photo",
+        "sha256": "9bc9ae5da435928bc73aea4cec7efce230ea3e6daa97ffaa80f241451c982b2a",
+        "format": "webp"
+      },
+      {
+        "url": "https://www.montagnettes.com/sites/default/files/styles/img_header_residence_mobile/public/2026-08/montagnettes_header_hameaudelasapiniere_%201.jpg.webp?itok=VJjRc4iG",
+        "file": "lmgalerie-12.jpg",
+        "kind": "photo",
+        "sha256": "861513640d10c09dae1668ad7fad921beeaf6ed71bb6476cc35ddfa289d592ec",
+        "format": "webp"
+      },
+      {
+        "url": "https://static.lesmenuires.com/files/guide-accessibilite-menuires-hiver-fr-en.pdf",
+        "file": "leacc.pdf",
+        "kind": "reference",
+        "sha256": "3f01373f453767bc6d4a328f510bd56da36d79ba08f7eb84229dd1334fb30c84",
+        "format": "pdf"
+      },
+      {
+        "url": "https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=728204.004,5671963.393,728363.288,5672122.677&WIDTH=800&HEIGHT=800&FORMAT=image/jpeg",
+        "file": "ortho217.jpg",
+        "kind": "aerial",
+        "sha256": "ff0e5f0ef74f45f49425be4158320106027d476801f72c6a465faf2f6d506022",
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "name": "Parking Torrent-Bahnen",
+    "feature": "way/1094305737",
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "scope": "public vehicle entrance",
+    "outcome": "deferred",
+    "note": "A winter photo shows a garage signed Parkhalle 1 beside Tarbeya B. The public vehicle entrance for Torrent remains unclear. Follow the parking signs on Ringstrasse.",
+    "evidence": "The photograph shows the height bar and a numbered garage. The ski school confirms parking at the lower station. The accessibility photos show spaces and stairs. None ties public access to 322 or 324, and a building number alone cannot identify the correct lane.",
+    "nextCheck": "Look for an operator parking diagram or a continuous street view linking the public Torrent sign to the numbered ramps.",
+    "references": [
+      {
+        "url": "https://www.skischule-leukerbad.ch/infos/kontakt-lage/",
+        "file": "llschool.html",
+        "kind": "reference",
+        "sha256": "157713aa28305659c538327b2f5eac4c423b771cf45f9eeb1ad278156b397268",
+        "format": "html"
+      },
+      {
+        "url": "https://www.skiresort.ch/fileadmin/_processed_/8f/fa/a1/1f/c3dd4f6306.jpg",
+        "file": "lphoto0.jpg",
+        "kind": "photo",
+        "sha256": "bdb6670f6d166a4dba7d924497f22a9ebde5981e886a45a09eded1066b21c5c2",
+        "format": "jpeg"
+      },
+      {
+        "url": "https://www.ginto.guide/en/entries/661c6679-7f09-4fdc-9b73-5d3839d47e38",
+        "file": "lginto.html",
+        "kind": "reference",
+        "sha256": "ecddc30513f51cea56f6b47a51c48e2234320c1c99d7a3bdeac655676c6afc3f",
+        "format": "html"
+      },
+      {
+        "url": "https://images.ginto.guide/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTk0Nzg2LCJwdXIiOiJibG9iX2lkIn19--3676e6d10abca6abe4ff4efbf40f16a7704f52bc/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpdCI6WzEyODAsMTI4MF0sInNhdmVyIjp7InNtYXJ0X3N1YnNhbXBsZSI6dHJ1ZSwicXVhbGl0eSI6ODB9fSwicHVyIjoidmFyaWF0aW9uIn19--b068072e53e306df6c619fe9077bf6399e8b345a/992dc55c-fbf8-487e-96cb-bdfa4783d1ca1600280165359003832.jpg",
+        "file": "gar12.jpg",
+        "kind": "photo",
+        "sha256": "7510c69718119aa65e4edb8b4baf4d9109d4efc4dd3bc8fc835f900e2e874e0b",
+        "format": "webp"
+      },
+      {
+        "url": "https://images.ginto.guide/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6OTk0NzgxLCJwdXIiOiJibG9iX2lkIn19--89d1ee50bfd389c26610f30eeab42cf337dfe527/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpdCI6WzEyODAsMTI4MF0sInNhdmVyIjp7InNtYXJ0X3N1YnNhbXBsZSI6dHJ1ZSwicXVhbGl0eSI6ODB9fSwicHVyIjoidmFyaWF0aW9uIn19--b068072e53e306df6c619fe9077bf6399e8b345a/d6614311-acff-4151-8378-0834799d07f05746656994978703449.jpg",
+        "file": "gar22.jpg",
+        "kind": "photo",
+        "sha256": "cb8c3db8f01c66a68bb9cbee686f0043c01c5f731164f6f4f4c2b89fc5f74f8f",
+        "format": "webp"
+      },
+      {
+        "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2614571.349,1135823.365,2614657.349,1135909.365&WIDTH=940&HEIGHT=940&FORMAT=image/png",
+        "file": "ortho219.png",
+        "kind": "aerial",
+        "sha256": "a8d60c8694e990ae9c00eb849d6663e29388b6b7037b9e86d5bd3d54518e30d9",
+        "format": "png"
+      },
+      {
+        "url": "https://www.skiresort.ch/skigebiet/leukerbad/bewertung/anfahrt/"
+      }
+    ]
+  }
+]

@@ -45,13 +45,13 @@ describe('useDocumentHead', () => {
     it('sets og:url from current route', () => {
         renderHook(() => useDocumentHead({ title: 'About' }), { wrapper });
         const ogUrl = document.querySelector('meta[property="og:url"]');
-        expect(ogUrl?.getAttribute('content')).toBe('https://rsmb.tv/about');
+        expect(ogUrl?.getAttribute('content')).toBe('https://www.rsmb.tv/about');
     });
 
     it('sets canonical link', () => {
         renderHook(() => useDocumentHead({ title: 'About' }), { wrapper });
         const canonical = document.querySelector('link[rel="canonical"]');
-        expect(canonical?.getAttribute('href')).toBe('https://rsmb.tv/about');
+        expect(canonical?.getAttribute('href')).toBe('https://www.rsmb.tv/about');
     });
 
     it('sets Twitter card tags', () => {
@@ -101,7 +101,7 @@ describe('useDocumentHead', () => {
     it('uses default OG image when none provided', () => {
         renderHook(() => useDocumentHead({ title: 'Test' }), { wrapper });
         const ogImage = document.querySelector('meta[property="og:image"]');
-        expect(ogImage?.getAttribute('content')).toBe('https://rsmb.tv/og-image.png');
+        expect(ogImage?.getAttribute('content')).toBe('https://www.rsmb.tv/og-image.png');
     });
 
     it('uses custom OG image when provided', () => {
@@ -125,7 +125,7 @@ describe('useDocumentHead', () => {
         published.content = '2026-01-01';
         document.head.append(link, published);
         const { unmount } = renderHook(() => useDocumentHead({ title: 'About' }), { wrapper });
-        expect(link.href).toBe('https://rsmb.tv/about');
+        expect(link.href).toBe('https://www.rsmb.tv/about');
         expect(document.querySelector('meta[property="article:published_time"]')).toBeNull();
         unmount();
         expect(link.href).toBe('https://rsmb.tv/trips/coast');

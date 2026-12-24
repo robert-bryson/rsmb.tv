@@ -21,10 +21,26 @@
       "osm": "node/2402837925",
       "sheet": "park-city-mountain-0-p2",
       "point": [
-        -111.5076833,
-        40.6510569
+        -111.5076123,
+        40.65103
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5097568,40.6492226,-111.5044286,40.6532651/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The winter directory places the counter on the Payday side of the plaza. Both roof outlines and lidar support the revised position inside that frontage.",
+        "source": "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/dining/jupiter-java.aspx",
+        "previous": [
+          -111.5076833,
+          40.6510569
+        ]
+      }
     },
     {
       "name": "Umbrella Bar",
@@ -35,7 +51,13 @@
         -111.5564676,
         40.6849665
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      }
     },
     {
       "name": "Legacy Lodge",
@@ -46,7 +68,13 @@
         -111.506784,
         40.651269
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5097568,40.6492226,-111.5044286,40.6532651/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      }
     },
     {
       "name": "Grand Summit Hotel",
@@ -65,6 +93,12 @@
       "tenantSheets": {
         "Red Tail Grill": "park-city-mountain-0-p1",
         "The Farm": "park-city-mountain-1-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
       }
     },
     {
@@ -73,10 +107,26 @@
       "osm": "way/992345959",
       "sheet": "park-city-mountain-0-p2",
       "point": [
-        -111.555546,
-        40.6836163
+        -111.5560317,
+        40.683796
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Check-in is in Building 1 at the High Mountain Road arrival drive. The pin marks the west wing beside the courtyard.",
+        "source": "https://gastronomicslc.com/pendry-park-city-what-you-need-to-know/",
+        "previous": [
+          -111.555546,
+          40.6836163
+        ]
+      }
     },
     {
       "name": "Silverado Lodge",
@@ -87,7 +137,13 @@
         -111.5536114,
         40.6850891
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      }
     },
     {
       "name": "Sundial Lodge",
@@ -101,7 +157,13 @@
       "precision": "building",
       "services": [
         "Canyon Mountain Sports"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      }
     },
     {
       "name": "The Lowell",
@@ -112,7 +174,13 @@
         -111.5065021,
         40.6514308
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5097568,40.6492226,-111.5044286,40.6532651/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      }
     },
     {
       "name": "YOTELPAD Park City",
@@ -123,7 +191,18 @@
         -111.5545546,
         40.685407
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The named building contains the pin. The second outline follows the offset roof edge."
+      }
     },
     {
       "name": "RockResorts Spa",
@@ -131,10 +210,31 @@
       "osm": "node/6512157106",
       "sheet": "park-city-mountain-0-p2",
       "point": [
-        -111.556944,
-        40.6832122
+        -111.5565095,
+        40.6861231
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5585983,40.6822884,-111.5532674,40.6863308/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-09"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The resort places the spa inside Grand Summit Hotel. This pin marks the hotel.",
+        "source": "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/spa.aspx",
+        "previous": [
+          -111.556944,
+          40.6832122
+        ],
+        "view": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5577259,40.6828485,-111.552395,40.6868909/900x900.jpg?collection=naip&item=ut_m_4011120_se_12_060_20240709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2024-07-09"
+        }
+      }
     }
   ]
 }

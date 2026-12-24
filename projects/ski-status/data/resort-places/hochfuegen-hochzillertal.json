@@ -22,7 +22,12 @@
         11.8448541,
         47.2738056
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45954/69848.jpeg"
+      }
     },
     {
       "name": "Kaltenbacher Skihütte",
@@ -33,7 +38,12 @@
         11.8397648,
         47.2738709
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45954/69846.jpeg"
+      }
     },
     {
       "name": "Kashütte",
@@ -44,7 +54,12 @@
         11.8341387,
         47.2513141
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45966/69844.jpeg"
+      }
     },
     {
       "name": "Kristallhütte",
@@ -55,7 +70,12 @@
         11.8385679,
         47.2502008
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45967/69846.jpeg"
+      }
     },
     {
       "name": "Marendalm",
@@ -66,7 +86,12 @@
         11.8526326,
         47.2645524
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45959/69851.jpeg"
+      }
     },
     {
       "name": "Postalm",
@@ -77,7 +102,12 @@
         11.8734267,
         47.2881627
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45947/69858.jpeg"
+      }
     },
     {
       "name": "Wedelhütte",
@@ -88,7 +118,17 @@
         11.8106187,
         47.2559582
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45964/69836.jpeg"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The hut listing and outlined roof agree at the central ridge."
+      }
     },
     {
       "name": "Zirmstadl",
@@ -99,7 +139,12 @@
         11.8444175,
         47.2698608
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45957/69848.jpeg"
+      }
     },
     {
       "name": "First Mountain Zillertal",
@@ -110,7 +155,12 @@
         11.8933397,
         47.2597246
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45962/69866.jpeg"
+      }
     },
     {
       "name": "VAYA Zillertal",
@@ -121,7 +171,12 @@
         11.8927685,
         47.2638247
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45960/69866.jpeg"
+      }
     }
   ]
 }

@@ -20,7 +20,12 @@
         11.0239554,
         46.146392
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0239554,46.146392&level=17"
+      }
     },
     {
       "name": "Baita Lovara",
@@ -31,7 +36,17 @@
         10.997615,
         46.1471827
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.997615,46.1471827&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "Both shapes and the hut listing agree beside the track."
+      }
     },
     {
       "name": "Chalet Forst",
@@ -42,7 +57,17 @@
         10.9963239,
         46.1501275
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.9963239,46.1501275&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The chalet occupies the long roof parallel to the neighboring structure."
+      }
     },
     {
       "name": "Chalet Malga Terlaga",
@@ -53,7 +78,12 @@
         11.021764,
         46.1416285
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.021764,46.1416285&level=17"
+      }
     },
     {
       "name": "Chalet Paganella 2",
@@ -64,7 +94,12 @@
         11.0150019,
         46.1413642
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0150019,46.1413642&level=17"
+      }
     },
     {
       "name": "Malga Zambana",
@@ -75,7 +110,17 @@
         11.0283673,
         46.1502717
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0283673,46.1502717&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outlined restaurant is visible at the north end of the roof."
+      }
     },
     {
       "name": "Rifugio La Roda",
@@ -86,7 +131,12 @@
         11.036931,
         46.1424517
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.036931,46.1424517&level=17"
+      }
     },
     {
       "name": "Rifugio Dosso Larici",
@@ -97,7 +147,12 @@
         11.0433472,
         46.1527201
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0433472,46.1527201&level=17"
+      }
     }
   ]
 }

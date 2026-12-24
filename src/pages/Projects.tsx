@@ -1,5 +1,6 @@
 import { useId, useRef } from 'react';
 import { IntentLink } from '../components/IntentLink';
+import { CopyShortLink } from '../components/CopyShortLink';
 import { TechBadges } from '../components/TechBadges';
 import { ProjectPreview } from '../components/ProjectPreview';
 import { projects, projectCategories, formatProjectDate, type Project, type ProjectCategory } from '../content/projects';
@@ -74,14 +75,13 @@ export function Projects() {
               >
                 <ProjectContent project={project} priority={index === 0} />
               </IntentLink>
-              {(project.demoUrl || project.sourceUrl) && (
-                <div className="flex flex-wrap items-center gap-x-5 border-t border-zinc-800/70 px-4">
-                  {project.demoUrl && <ProjectAction project={project} destination="demo" href={project.demoUrl}>
-                    {project.demoUrl.startsWith('/') ? 'Open map' : 'Live demo'}
-                  </ProjectAction>}
-                  {project.sourceUrl && <ProjectAction project={project} destination="source" href={project.sourceUrl}>Source</ProjectAction>}
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-x-5 border-t border-zinc-800/70 px-4">
+                {project.demoUrl && <ProjectAction project={project} destination="demo" href={project.demoUrl}>
+                  {project.demoUrl.startsWith('/') ? 'Open map' : 'Live demo'}
+                </ProjectAction>}
+                {project.sourceUrl && <ProjectAction project={project} destination="source" href={project.sourceUrl}>Source</ProjectAction>}
+                <CopyShortLink slug={project.slug} title={project.title} />
+              </div>
             </li>
           ))}
         </ul>

@@ -22,7 +22,12 @@
         147.137666,
         -36.9745133
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.137666,-36.9745133&level=17"
+      }
     },
     {
       "name": "Hotham Central",
@@ -33,7 +38,13 @@
         147.142678,
         -36.981892
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.142678,-36.981892&level=18",
+        "observation": "The alternate scale resolves the linked roofs at 27 Great Alpine Road, including the wing under the marker."
+      }
     }
   ]
 }

@@ -20,7 +20,13 @@
         -106.0475635,
         39.4848025
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0501823,39.4827813,-106.0449447,39.4868237/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Pioneer Crossing",
@@ -31,7 +37,13 @@
         -106.0939819,
         39.4821991
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0966007,39.4801779,-106.0913631,39.4842203/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "TenMile Station",
@@ -42,7 +54,13 @@
         -106.0593868,
         39.4632765
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0620048,39.4612553,-106.0567688,39.4652977/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "The Maggie",
@@ -53,7 +71,13 @@
         -106.0472127,
         39.4760147
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0498312,39.4739935,-106.0445942,39.4780359/900x900.jpg?collection=naip&item=co_m_3910640_ne_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "The Overlook",
@@ -64,7 +88,13 @@
         -106.0768261,
         39.4628508
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0794441,39.4608296,-106.0742081,39.464872/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Crystal Peak Lodge",
@@ -75,7 +105,18 @@
         -106.0672934,
         39.4850753
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0702364,39.4837248,-106.0649987,39.4877672/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lodge wing contains the pin in both outlines."
+      }
     },
     {
       "name": "Grand Lodge on Peak 7",
@@ -86,7 +127,18 @@
         -106.0679417,
         39.4864167
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0702364,39.4837248,-106.0649987,39.4877672/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The two outlines support the west wing beside the courtyard."
+      }
     },
     {
       "name": "One Ski Hill Place",
@@ -97,7 +149,18 @@
         -106.066517,
         39.480345
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0691357,39.4783238,-106.0638983,39.4823662/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The orthophoto supports this roof at the junction of the two wings."
+      }
     },
     {
       "name": "Horizon Hut",
@@ -108,7 +171,13 @@
         -106.0873303,
         39.492774
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0899494,39.4907528,-106.0847112,39.4947952/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     },
     {
       "name": "Warming Hut",
@@ -119,7 +188,13 @@
         -106.094,
         39.4728145
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.0966184,39.4707933,-106.0913816,39.4748357/900x900.jpg?collection=naip&item=co_m_3910640_nw_13_030_20230831_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-31"
+      }
     }
   ]
 }

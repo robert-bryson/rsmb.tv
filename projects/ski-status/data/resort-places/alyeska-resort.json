@@ -22,7 +22,12 @@
         -149.0959234,
         60.9706677
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0959234,60.9706677&level=17"
+      }
     },
     {
       "name": "Roundhouse",
@@ -33,7 +38,12 @@
         -149.0804393,
         60.9615096
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0804393,60.9615096&level=17"
+      }
     }
   ]
 }

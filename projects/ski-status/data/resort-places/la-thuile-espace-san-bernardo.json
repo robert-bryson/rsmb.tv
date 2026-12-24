@@ -20,7 +20,12 @@
         6.8858814,
         45.6831495
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8858814,45.6831495&level=17"
+      }
     },
     {
       "name": "Lo Riondet",
@@ -31,7 +36,12 @@
         6.9138504,
         45.7094153
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9138504,45.7094153&level=17"
+      }
     },
     {
       "name": "La Crèche",
@@ -42,7 +52,12 @@
         6.9477923,
         45.71881
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9477923,45.71881&level=17"
+      }
     },
     {
       "name": "Lo Tata",
@@ -53,7 +68,12 @@
         6.9434686,
         45.7121204
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9434686,45.7121204&level=17"
+      }
     },
     {
       "name": "Taverna Coppapan",
@@ -64,7 +84,12 @@
         6.9497313,
         45.7094421
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9497313,45.7094421&level=17"
+      }
     },
     {
       "name": "Le petit Skieur",
@@ -75,7 +100,12 @@
         6.9426194,
         45.7116495
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9426194,45.7116495&level=17"
+      }
     },
     {
       "name": "Lo Ratrak",
@@ -86,7 +116,17 @@
         6.9383368,
         45.6989834
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9383368,45.6989834&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The small standalone roof and restaurant listing agree."
+      }
     },
     {
       "name": "Le Foyer",
@@ -97,7 +137,12 @@
         6.9252351,
         45.6933909
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9252351,45.6933909&level=17"
+      }
     },
     {
       "name": "il Punto Gi",
@@ -108,7 +153,12 @@
         6.9393821,
         45.7024806
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9393821,45.7024806&level=17"
+      }
     },
     {
       "name": "Le Miramonti",
@@ -119,7 +169,12 @@
         6.9471661,
         45.717936
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9471661,45.717936&level=17"
+      }
     },
     {
       "name": "Sala manifestazioni Arly",
@@ -130,7 +185,12 @@
         6.9507186,
         45.7140325
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9507186,45.7140325&level=17"
+      }
     },
     {
       "name": "Scuola Sci La Thuile",
@@ -141,7 +201,12 @@
         6.9478763,
         45.7115189
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9478763,45.7115189&level=17"
+      }
     }
   ]
 }

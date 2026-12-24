@@ -1,0 +1,737 @@
+[
+  {
+    "area": "homewood-mountain-resort",
+    "feature": "node/2635421032",
+    "currentFeature": "node/2635421032",
+    "name": "Quail Village (South Base)",
+    "support": "https://skihomewood.com/parking/",
+    "group": 1,
+    "origin": [
+      -120.1603592,
+      39.0791377
+    ],
+    "point": [
+      -120.1603592,
+      39.0791377
+    ],
+    "result": "site",
+    "basis": "former lodge",
+    "observation": "The South Lodge was lost in the 2016 fire. The pin marks Quail Village on the winter map. Madden Village is the main parking area. The Quail staging notice is for summer. Confirm winter access with Homewood.",
+    "nextCheck": "Look for a signed Quail winter arrival point or an operator plan identifying the current skier entrance.",
+    "sources": [
+      "https://skihomewood.com/parking/",
+      "https://skihomewood.com/trailmap/",
+      "https://skihomewood.com/wp-content/uploads/2026/12/Homewood-Trail-Map-2026-2027-full.jpg",
+      "https://skihomewood.com/future/",
+      "https://skihomewood.com/gondola/",
+      "https://www.trpa.gov/wp-content/uploads/HomewoodMasterPlanDraft_clean_241121.pdf#page=22",
+      "https://maps.trpa.org/server/rest/services/2015_Imagery/MapServer/export?bbox=-13376479.845%2C4732723.872%2C-13375900.154%2C4733303.562&bboxSR=3857&imageSR=3857&size=900%2C900&format=jpg&f=image",
+      "https://maps.trpa.org/server/rest/services/2018_Imagery/MapServer/export?bbox=-13376479.845%2C4732723.872%2C-13375900.154%2C4733303.562&bboxSR=3857&imageSR=3857&size=900%2C900&format=jpg&f=image",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.1629629,39.0771165,-120.1577555,39.0811589/900x900.jpg?collection=naip&item=ca_m_3912063_ne_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://maps.trpa.org/server/rest/services/Parking_Lots/MapServer/0/query?f=json&geometry=-120.1631944%2C39.0769368%2C-120.157524%2C39.0813386&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=%2A&outSR=4326"
+    ],
+    "checkedOn": "2026-12-19"
+  },
+  {
+    "area": "the-remarkables",
+    "feature": "node/11118425345",
+    "currentFeature": "node/11118425345",
+    "name": "Ice Bar",
+    "support": "https://www.theremarkables.co.nz/mountain-info",
+    "group": 1,
+    "origin": [
+      168.8215008,
+      -45.0616804
+    ],
+    "point": [
+      168.8216578,
+      -45.0616996
+    ],
+    "result": "site",
+    "basis": "seasonal site",
+    "observation": "Two sets of blocks are visible on the flat above Colosseum in both LINZ surveys. The pin estimates the Ice Bar site between them. The cabins are portable. Check their winter location with the resort.",
+    "nextCheck": "Confirm the blocks serve the Ice Bar with an operator waypoint or a dated winter image showing the deployed cabins.",
+    "sources": [
+      "https://www.theremarkables.co.nz/mountain-info",
+      "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0018/29160/D.06A-DOC-Concession-No-96118-SKI-Remarkables-Ski-AreaRedacted.pdf#page=72",
+      "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/",
+      "https://data.linz.govt.nz/layer/122156-otago-02m-rural-aerial-photos-2025/",
+      "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/otago/otago_2025_0.2m/rgb/2193/CC11_5000_0308.json",
+      "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/otago/otago_2025-2026_0.15m/rgb/2193/collection.json",
+      "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/otago/otago_2025-2026_0.15m/rgb/2193/CC11_5000_0308.json",
+      "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8207676,-45.0623284,168.8225480,-45.0610708&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=600,600&format=jpg&f=image"
+    ],
+    "checkedOn": "2026-12-19",
+    "regional": "https://gis.qldc.govt.nz/server/rest/services/Imagery/QLDC_Aerial_Imagery/ImageServer/exportImage?bbox=168.8207676,-45.0623284,168.8225480,-45.0610708&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=600,600&format=jpg&f=image",
+    "frames": [
+      {
+        "item": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/otago/otago_2025-2026_0.15m/rgb/2193/CC11_5000_0308.json",
+        "tileSha256": "4336b9b758143df9f700995dcba7cb288badf8217f2254851c58b90f07fdc7b0",
+        "resolution": 0.15,
+        "offset": [
+          14468,
+          6983
+        ],
+        "controls": [
+          [
+            0,
+            0,
+            [
+              168.8208522946,
+              -45.0611716352
+            ]
+          ],
+          [
+            719,
+            0,
+            [
+              168.8222184956,
+              -45.061221709
+            ]
+          ],
+          [
+            719,
+            719,
+            [
+              168.8221478521,
+              -45.0621899722
+            ]
+          ],
+          [
+            0,
+            719,
+            [
+              168.8207816282,
+              -45.0621398968
+            ]
+          ]
+        ],
+        "pixels": [
+          [
+            409,
+            349
+          ],
+          [
+            419,
+            343
+          ],
+          [
+            423,
+            369
+          ],
+          [
+            434,
+            364
+          ],
+          [
+            452,
+            371
+          ],
+          [
+            448,
+            382
+          ],
+          [
+            481,
+            382
+          ],
+          [
+            478,
+            393
+          ]
+        ]
+      },
+      {
+        "item": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/otago/otago_2025_0.2m/rgb/2193/CC11_5000_0308.json",
+        "tileSha256": "43b6d886b42dcaaf453797aa8542c08658298f937b4adb83d7b633e78dfc917a",
+        "resolution": 0.2,
+        "offset": [
+          10851,
+          5237
+        ],
+        "controls": [
+          [
+            0,
+            0,
+            [
+              168.8208526277,
+              -45.0611714224
+            ]
+          ],
+          [
+            539,
+            0,
+            [
+              168.8222181953,
+              -45.061221473
+            ]
+          ],
+          [
+            539,
+            539,
+            [
+              168.8221475845,
+              -45.0621892873
+            ]
+          ],
+          [
+            0,
+            539,
+            [
+              168.820781994,
+              -45.062139235
+            ]
+          ]
+        ],
+        "pixels": [
+          [
+            306,
+            262
+          ],
+          [
+            315,
+            257
+          ],
+          [
+            317,
+            277
+          ],
+          [
+            325,
+            272
+          ],
+          [
+            338,
+            278
+          ],
+          [
+            336,
+            286
+          ],
+          [
+            361,
+            287
+          ],
+          [
+            359,
+            294
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "area": "lutsen-mountains",
+    "feature": "way/1489234718",
+    "currentFeature": "way/1489234718",
+    "name": "Eagle Ridge Resort",
+    "support": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+    "group": 2,
+    "origin": [
+      -90.7144074,
+      47.6618783
+    ],
+    "point": [
+      -90.7144074,
+      47.6618783
+    ],
+    "result": "site",
+    "basis": "lodging buildings",
+    "observation": "The grounds pin is on the path between lodging buildings D and E. Buildings B through F match Cook County addresses at 445 Ski Hill Road. For check-in, use Eagle Ridge Registration at 450 Ski Hill Road, about 230 m north.",
+    "nextCheck": "Check guest entry doors against a labeled arrival plan. Confirm the remaining building letters before adding them.",
+    "sources": [
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+      "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-90.7164414%2C47.6605084%2C-90.7123734%2C47.6632482&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&outFields=add_id%2Canumber%2Cst_name%2Cst_pos_typ%2Csub_type1%2Csub_id1%2Cloc_desc%2Cco_name%2Csource%2Cstatus%2Cedit_date&where=loc_desc%3D%27EAGLE+RIDGE+RESORT%27+AND+anumber%3D445&orderByFields=sub_id1",
+      "https://gisdata.mn.gov/dataset/loc-addresses-open",
+      "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/lodging-policies",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7174284,47.6601086,-90.7114264,47.664151/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_030_20230815_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+      "https://www.openstreetmap.org/way/143938070",
+      "https://www.openstreetmap.org/way/143938073",
+      "https://www.openstreetmap.org/way/143938071",
+      "https://www.openstreetmap.org/way/143938109",
+      "https://www.openstreetmap.org/way/143938108"
+    ],
+    "checkedOn": "2026-12-19",
+    "buildingSource": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-90.7164414%2C47.6605084%2C-90.7123734%2C47.6632482&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&outFields=add_id%2Canumber%2Cst_name%2Cst_pos_typ%2Csub_type1%2Csub_id1%2Cloc_desc%2Cco_name%2Csource%2Cstatus%2Cedit_date&where=loc_desc%3D%27EAGLE+RIDGE+RESORT%27+AND+anumber%3D445&orderByFields=sub_id1",
+    "frames": [
+      "lutsen-mountains-619",
+      "lutsen-mountains-0"
+    ],
+    "buildings": [
+      {
+        "label": "B",
+        "osm": "way/143938070",
+        "point": [
+          -90.71355,
+          47.6615686
+        ],
+        "outline": [
+          [
+            -90.7135038,
+            47.661397
+          ],
+          [
+            -90.7133637,
+            47.661455
+          ],
+          [
+            -90.7133766,
+            47.6614691
+          ],
+          [
+            -90.7133564,
+            47.6614775
+          ],
+          [
+            -90.7133695,
+            47.6614918
+          ],
+          [
+            -90.7133278,
+            47.6615091
+          ],
+          [
+            -90.7133551,
+            47.661539
+          ],
+          [
+            -90.7133974,
+            47.6615214
+          ],
+          [
+            -90.7134129,
+            47.6615385
+          ],
+          [
+            -90.7134312,
+            47.6615309
+          ],
+          [
+            -90.7134584,
+            47.6615607
+          ],
+          [
+            -90.7134308,
+            47.6615721
+          ],
+          [
+            -90.7134437,
+            47.6615864
+          ],
+          [
+            -90.7134076,
+            47.6616013
+          ],
+          [
+            -90.7134376,
+            47.6616341
+          ],
+          [
+            -90.7134795,
+            47.6616168
+          ],
+          [
+            -90.713492,
+            47.6616305
+          ],
+          [
+            -90.7135107,
+            47.6616228
+          ],
+          [
+            -90.7135386,
+            47.6616533
+          ],
+          [
+            -90.7135137,
+            47.6616636
+          ],
+          [
+            -90.7135225,
+            47.6616733
+          ],
+          [
+            -90.7134831,
+            47.6616896
+          ],
+          [
+            -90.7135152,
+            47.6617247
+          ],
+          [
+            -90.7135526,
+            47.6617091
+          ],
+          [
+            -90.7135646,
+            47.6617223
+          ],
+          [
+            -90.7135906,
+            47.6617115
+          ],
+          [
+            -90.7136117,
+            47.6617345
+          ],
+          [
+            -90.7136412,
+            47.6617223
+          ],
+          [
+            -90.7136577,
+            47.6617403
+          ],
+          [
+            -90.7137737,
+            47.6616922
+          ],
+          [
+            -90.7135038,
+            47.661397
+          ]
+        ],
+        "pixels": [
+          [
+            580,
+            579
+          ],
+          [
+            555,
+            812
+          ]
+        ]
+      },
+      {
+        "label": "C",
+        "osm": "way/143938073",
+        "point": [
+          -90.7138187,
+          47.6618512
+        ],
+        "outline": [
+          [
+            -90.713955,
+            47.6618858
+          ],
+          [
+            -90.7138112,
+            47.6619492
+          ],
+          [
+            -90.7136957,
+            47.6618303
+          ],
+          [
+            -90.713763,
+            47.6618006
+          ],
+          [
+            -90.7137402,
+            47.6617772
+          ],
+          [
+            -90.7137943,
+            47.6617533
+          ],
+          [
+            -90.7138292,
+            47.6617892
+          ],
+          [
+            -90.7138515,
+            47.6617793
+          ],
+          [
+            -90.713955,
+            47.6618858
+          ]
+        ],
+        "pixels": [
+          [
+            540,
+            510
+          ],
+          [
+            515,
+            747
+          ]
+        ]
+      },
+      {
+        "label": "D",
+        "osm": "way/143938071",
+        "point": [
+          -90.7142889,
+          47.6617101
+        ],
+        "outline": [
+          [
+            -90.7141262,
+            47.661677
+          ],
+          [
+            -90.7142717,
+            47.6618243
+          ],
+          [
+            -90.7144452,
+            47.6617341
+          ],
+          [
+            -90.7142939,
+            47.6615959
+          ],
+          [
+            -90.7141262,
+            47.661677
+          ]
+        ],
+        "pixels": [
+          [
+            473,
+            546
+          ],
+          [
+            450,
+            778
+          ]
+        ]
+      },
+      {
+        "label": "E",
+        "osm": "way/143938109",
+        "point": [
+          -90.7147368,
+          47.6619995
+        ],
+        "outline": [
+          [
+            -90.7147962,
+            47.6621544
+          ],
+          [
+            -90.7145069,
+            47.6619588
+          ],
+          [
+            -90.7146772,
+            47.6618446
+          ],
+          [
+            -90.7149665,
+            47.6620401
+          ],
+          [
+            -90.7147962,
+            47.6621544
+          ]
+        ],
+        "pixels": [
+          [
+            403,
+            483
+          ],
+          [
+            381,
+            715
+          ]
+        ]
+      },
+      {
+        "label": "F",
+        "osm": "way/143938108",
+        "point": [
+          -90.7150587,
+          47.6623834
+        ],
+        "outline": [
+          [
+            -90.7151948,
+            47.6625038
+          ],
+          [
+            -90.7149791,
+            47.6625319
+          ],
+          [
+            -90.7149591,
+            47.6624621
+          ],
+          [
+            -90.714979,
+            47.6624595
+          ],
+          [
+            -90.71494,
+            47.6623239
+          ],
+          [
+            -90.7149146,
+            47.6623272
+          ],
+          [
+            -90.7148964,
+            47.6622638
+          ],
+          [
+            -90.7151176,
+            47.6622349
+          ],
+          [
+            -90.7151948,
+            47.6625038
+          ]
+        ],
+        "pixels": [
+          [
+            353,
+            397
+          ],
+          [
+            330,
+            629
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "area": "leukerbad-torrent-ski-resort-gemmi-resort",
+    "feature": "way/1094305737",
+    "currentFeature": "way/1094305737",
+    "name": "Parking Torrent-Bahnen",
+    "support": "https://leukerbad.ch/fr/voyager-sans-barriere",
+    "group": 2,
+    "origin": [
+      7.628577,
+      46.3740126
+    ],
+    "point": [
+      7.628577,
+      46.3740126
+    ],
+    "result": "site",
+    "basis": "garage parcel",
+    "observation": "The garage pin lies between two Ringstrasse ramps. Addresses 322 and 324 share a building and some bays are reserved. Follow local parking signs for the public entry. The way to the cable car includes stairs.",
+    "nextCheck": "Check both ramp signs for public day parking, entry direction and restrictions, or obtain the operator’s vehicle access plan.",
+    "sources": [
+      "https://www.leukerbad.ch/anreise",
+      "https://leukerbad.ch/fr/voyager-sans-barriere",
+      "https://www.leukerbad.ch/aufenthalt/",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.kantone.cadastralwebmap-farbe&STYLES=&CRS=EPSG:2056&BBOX=2614534.35,1135786.37,2614694.35,1135946.37&WIDTH=1100&HEIGHT=1100&FORMAT=image/png",
+      "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ch.swisstopo.swissimage&STYLES=&CRS=EPSG:2056&BBOX=2614534.35,1135786.37,2614694.35,1135946.37&WIDTH=1100&HEIGHT=1100&FORMAT=image/png",
+      "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo-vd.amtliche-vermessung&tolerance=115&mapExtent=7.628%2C46.3735%2C7.629%2C46.3745&imageDisplay=300%2C300%2C96&returnGeometry=true&lang=de",
+      "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.swisstopo.amtliches-gebaeudeadressverzeichnis&tolerance=115&mapExtent=7.628%2C46.3735%2C7.629%2C46.3745&imageDisplay=300%2C300%2C96&returnGeometry=true&lang=de",
+      "https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=7.628577%2C46.3740126&geometryType=esriGeometryPoint&sr=4326&layers=all%3Ach.bfs.gebaeude_wohnungs_register&tolerance=115&mapExtent=7.628%2C46.3735%2C7.629%2C46.3745&imageDisplay=300%2C300%2C96&returnGeometry=true&lang=de",
+      "https://www.swisstopo.admin.ch/en/official-directory-of-building-addresses-20240407",
+      "https://www.airbnb.ch/rooms/806452036769898205",
+      "https://www.skiresort.ch/skigebiet/leukerbad/bewertung/anfahrt/",
+      "https://www.skiresort.ch/fileadmin/_processed_/8f/fa/a1/1f/c3dd4f6306.jpg",
+      "https://coparking.ch/en/parking/parkhaus-torrent-bahnen-2m15-5887",
+      "https://www.parking.ch/de/parkings/leukerbad/parking-talstation-torrentbahn-leukerbad",
+      "https://www.openstreetmap.org/way/1094305738",
+      "https://www.openstreetmap.org/way/1094305739"
+    ],
+    "checkedOn": "2026-12-19",
+    "drives": [
+      [
+        [
+          7.6284644,
+          46.3737917
+        ],
+        [
+          7.6285894,
+          46.3738114
+        ]
+      ],
+      [
+        [
+          7.6284669,
+          46.3741654
+        ],
+        [
+          7.6283381,
+          46.3741477
+        ]
+      ]
+    ],
+    "outline": [
+      [
+        7.6285531,
+        46.3742469
+      ],
+      [
+        7.6284448,
+        46.3742291
+      ],
+      [
+        7.6284669,
+        46.3741654
+      ],
+      [
+        7.6285894,
+        46.3738114
+      ],
+      [
+        7.6286008,
+        46.3737784
+      ],
+      [
+        7.6287092,
+        46.3737963
+      ],
+      [
+        7.6285531,
+        46.3742469
+      ]
+    ],
+    "parcel": [
+      [
+        7.628416,
+        46.374253
+      ],
+      [
+        7.628882,
+        46.374272
+      ],
+      [
+        7.629297,
+        46.374258
+      ],
+      [
+        7.62918,
+        46.374021
+      ],
+      [
+        7.628779,
+        46.37406
+      ],
+      [
+        7.628876,
+        46.37377
+      ],
+      [
+        7.628531,
+        46.373795
+      ],
+      [
+        7.628446,
+        46.374046
+      ],
+      [
+        7.628491,
+        46.374051
+      ],
+      [
+        7.628418,
+        46.37425
+      ],
+      [
+        7.628416,
+        46.374253
+      ]
+    ]
+  }
+]

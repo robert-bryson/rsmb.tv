@@ -1,5 +1,7 @@
 # Base and village maps, second pass
 
+This page describes the original second pass. The [later aerial checks](../aerial-expansion/README.md) corrected Donner, narrowed the claim for Homewood and moved Sundance ticketing to a shared marker. The updated CSVs now show 333 pins and seven additional searches at existing hosts for these same 340 destinations.
+
 December 18, 2026 · [123 area results](coverage.csv) · [13 groups](batches.csv) · [Placement evidence](evidence.csv) · [Visual checks](spot-checks.csv) · [Map editions and URLs](../maps.csv)
 
 **62 ski areas gained at least one location beyond the existing base marker.** Another 40 gained searchable entries at locations already marked. The remaining 21 were held at the end of this pass and subsequently covered in the [aerial review](../aerial-review/README.md). All 123 began this review with zero visitor pins. The [first pass](../README.md) and [pilot](../../map-pilot/README.md) are separate baselines.

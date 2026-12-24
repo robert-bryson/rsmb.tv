@@ -28,6 +28,12 @@
       ],
       "tenantSheets": {
         "Devil's Den": "devil-s-head-resort-0-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6303667,43.4157968,-89.6248013,43.4198392/900x900.jpg?collection=naip&item=wi_m_4308935_se_16_060_20240928&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-28"
       }
     }
   ]

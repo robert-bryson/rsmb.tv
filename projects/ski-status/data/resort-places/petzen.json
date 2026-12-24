@@ -22,7 +22,13 @@
         14.784743,
         46.5331523
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/18/92699/141837.jpeg",
+        "observation": "The Austrian orthophoto resolves the small roadside roof. A named listing agrees within 5 m."
+      }
     },
     {
       "name": "Petzen Nest",
@@ -33,7 +39,12 @@
         14.7748071,
         46.5423736
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46344/70915.jpeg"
+      }
     }
   ]
 }

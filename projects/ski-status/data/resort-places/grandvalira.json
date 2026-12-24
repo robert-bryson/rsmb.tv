@@ -5,10 +5,84 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "grandvalira-0-p1": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf"
+    "grandvalira-0-p1": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
+    "large-1": "https://www.grandvalira.com/en/faqs/tracks/material-clothing-rental/does-grandvalira-have-shops-where-i-can-hire-ski-and-snowboard",
+    "large-2": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf",
+    "large-3": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
+    "large-4": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-5": "https://www.grandvalira.com/en/leisure-dining/restaurants/arrosseria-pi-de-migdia",
+    "large-6": "https://www.grandvalira.com/en/leisure-dining/restaurants/llac-de-pessons",
+    "large-7": "https://www.grandvalira.com/en/leisure-dining/restaurants/solanelles",
+    "large-base-5-1": "https://www.hotelvillage.sporthotels.ad/",
+    "large-base-5-2": "https://www.hotelvillage.sporthotels.ad/hotel-andorra/gastronomia.html",
+    "large-base-5-3": "https://www.hotelhermitage.sporthotels.ad/gastronomia-andorra/los-restaurantes/restaurante-sol-i-neu.html",
+    "large-base-5-4": "https://www.grandvalira.com/en/services/ski-lockers",
+    "large-base-5-5": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_espv2_compressed.pdf",
+    "large-base-6-1": "https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra",
+    "large-base-6-2": "https://www.hotelkandahar.com/en/hotel-pas-de-la-casa-andorra/services",
+    "large-base-6-3": "https://www.govern.ad/documents/d/guest/farmacies_guardia_desembre_2026#page=1",
+    "large-base-6-4": "https://www.precisionski-rent.com/en/resorts/pas-de-la-case/viladomat-pas-de-la-casa",
+    "large-base-6-5": "https://www.grandvalira.com/en/services/ski-lockers",
+    "large-pair-8-1": "https://www.grandvalira.com/en/services/ski-lockers",
+    "large-pair-8-2": "https://www.grandvalira.com/en/ski-pass/where-pick-up",
+    "large-pair-8-3": "https://www.encamp.ad/ca/encamp-el-pas-de-la-casa/planol/%40%40place_view/aparcament-funicamp",
+    "large-pair-8-4": "https://www.encamp.ad/en/practical-information/accommodations/%40%40accommodation_view/aparthotel-shusski",
+    "large-pair-8-5": "https://www.shusski.com/en/node/13161",
+    "large-pair-8-6": "https://www.nextahotels.com/en/shusski-apartments.html",
+    "large-pair-8-7": "https://www.encamp.ad/ca/encamp-el-pas-de-la-casa/planol/%40%40place_view/aparcament-feixes-del-funicamp",
+    "large-pair-8-8": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-pair-9-1": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+    "large-pair-9-2": "https://www.grandvalira.com/en/ski-adapte",
+    "large-pair-9-3": "https://visitandorra.com/en/points-of-interest/motorcycle-museum/",
+    "large-pair-9-4": "https://www.hotelfontdargentcanillo.com/en/",
+    "large-pair-9-5": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-pair-9-6": "https://www.grandvalira.com/en/services/ski-lockers",
+    "large-pair-10-1": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+    "large-pair-10-2": "https://www.grandvalira.com/en/leisure-dining/restaurants/self-service-cubil",
+    "large-pair-10-3": "https://www.grandvalira.com/en/services/ski-lockers",
+    "large-pair-10-4": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
+    "large-pair-10-5": "https://www.grandvalira.com/en/services/medical-centre",
+    "large-pair-10-6": "https://www.grandvalira.com/en/resort/how-to-arrive-park"
   },
   "sourceLabels": {
-    "grandvalira-0-p1": "Undated map · p. 1"
+    "grandvalira-0-p1": "Undated map · p. 1",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor plan",
+    "large-3": "Undated map",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "Visitor guide",
+    "large-7": "Visitor guide",
+    "large-base-5-1": "Visitor guide",
+    "large-base-5-2": "Visitor guide",
+    "large-base-5-3": "Visitor guide",
+    "large-base-5-4": "Visitor guide",
+    "large-base-5-5": "Visitor plan",
+    "large-base-6-1": "Visitor guide",
+    "large-base-6-2": "Visitor guide",
+    "large-base-6-3": "Visitor plan",
+    "large-base-6-4": "Visitor guide",
+    "large-base-6-5": "Visitor guide",
+    "large-pair-8-1": "Visitor guide",
+    "large-pair-8-2": "Visitor guide",
+    "large-pair-8-3": "Visitor guide",
+    "large-pair-8-4": "Visitor guide",
+    "large-pair-8-5": "Visitor guide",
+    "large-pair-8-6": "Visitor guide",
+    "large-pair-8-7": "Visitor guide",
+    "large-pair-8-8": "Visitor guide",
+    "large-pair-9-1": "Visitor plan",
+    "large-pair-9-2": "Visitor guide",
+    "large-pair-9-3": "Visitor guide",
+    "large-pair-9-4": "Visitor guide",
+    "large-pair-9-5": "Visitor guide",
+    "large-pair-9-6": "Visitor guide",
+    "large-pair-10-1": "Visitor plan",
+    "large-pair-10-2": "Visitor guide",
+    "large-pair-10-3": "Visitor guide",
+    "large-pair-10-4": "Undated map",
+    "large-pair-10-5": "Visitor guide",
+    "large-pair-10-6": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +94,23 @@
         1.5873258,
         42.535698
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5873258,42.535698&level=17"
+      },
+      "sector": "Encamp",
+      "services": [
+        "Viladomat Funicamp",
+        "Funicamp ski lockers",
+        "Funicamp ski pass collection"
+      ],
+      "tenantSheets": {
+        "Viladomat Funicamp": "large-1",
+        "Funicamp ski lockers": "large-pair-8-1",
+        "Funicamp ski pass collection": "large-pair-8-2"
+      }
     },
     {
       "name": "l'Abarset",
@@ -28,10 +118,713 @@
       "osm": "node/1568150111",
       "sheet": "grandvalira-0-p1",
       "point": [
-        1.6452286,
-        42.5782538
+        1.645192,
+        42.5781819
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6452286,42.5782538&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "The restaurant sits on the El Tarter building beside the road. Both outlines cover the new pin.",
+        "source": "https://www.grandvalira.com/en/leisure-dining/restaurants/labarset",
+        "previous": [
+          1.6452286,
+          42.5782538
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.645192,42.5781819&level=17"
+        }
+      },
+      "sector": "El Tarter"
+    },
+    {
+      "name": "Canillo gondola",
+      "kind": "Access",
+      "osm": "way/542627594",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6013515,
+        42.5658129
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6013515,42.5658129&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The gondola building spans the street corner. Pic Negre 9 is inside."
+      },
+      "sector": "Canillo",
+      "services": [
+        "Pic Negre 9 ski rental",
+        "Canillo ticket office",
+        "Canillo gondola accessible restrooms",
+        "Canillo Motorcycle Museum"
+      ],
+      "tenantSheets": {
+        "Pic Negre 9 ski rental": "large-1",
+        "Canillo ticket office": "large-pair-9-1",
+        "Canillo gondola accessible restrooms": "large-pair-9-2",
+        "Canillo Motorcycle Museum": "large-pair-9-3"
+      }
+    },
+    {
+      "name": "El Tarter gondola",
+      "kind": "Access",
+      "osm": "node/664061747",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.646087,
+        42.57851
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.646087,42.57851&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The oval valley terminal is on the south edge of the lot."
+      },
+      "sector": "El Tarter"
+    },
+    {
+      "name": "El Tarter gondola parking",
+      "kind": "Parking",
+      "osm": "way/143299087",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.6468606,
+        42.5789597
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6468606,42.5789597&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "This surface lot adjoins the curved gondola building."
+      },
+      "outline": [
+        [
+          1.6477609,
+          42.5786204
+        ],
+        [
+          1.6478747,
+          42.5788124
+        ],
+        [
+          1.648037,
+          42.5791114
+        ],
+        [
+          1.6480548,
+          42.5791441
+        ],
+        [
+          1.6480169,
+          42.5791964
+        ],
+        [
+          1.6478747,
+          42.5792348
+        ],
+        [
+          1.6476519,
+          42.5793116
+        ],
+        [
+          1.6474717,
+          42.5794373
+        ],
+        [
+          1.647343,
+          42.5795244
+        ],
+        [
+          1.6472183,
+          42.5796024
+        ],
+        [
+          1.6471311,
+          42.5796647
+        ],
+        [
+          1.6470574,
+          42.5796656
+        ],
+        [
+          1.646926,
+          42.5796518
+        ],
+        [
+          1.6468093,
+          42.5796261
+        ],
+        [
+          1.646706,
+          42.5795797
+        ],
+        [
+          1.646592,
+          42.5794938
+        ],
+        [
+          1.6464163,
+          42.5793714
+        ],
+        [
+          1.6462594,
+          42.5792637
+        ],
+        [
+          1.6461655,
+          42.5791956
+        ],
+        [
+          1.6459885,
+          42.5790801
+        ],
+        [
+          1.64579,
+          42.5789724
+        ],
+        [
+          1.6454025,
+          42.5787621
+        ],
+        [
+          1.6451061,
+          42.5786159
+        ],
+        [
+          1.6451624,
+          42.5784648
+        ],
+        [
+          1.6453242,
+          42.5783591
+        ],
+        [
+          1.6456345,
+          42.5782737
+        ],
+        [
+          1.6458718,
+          42.5782705
+        ],
+        [
+          1.645892,
+          42.5783562
+        ],
+        [
+          1.6457364,
+          42.5783987
+        ],
+        [
+          1.6455783,
+          42.5785332
+        ],
+        [
+          1.6459351,
+          42.5787193
+        ],
+        [
+          1.6459623,
+          42.5787154
+        ],
+        [
+          1.6461521,
+          42.578688
+        ],
+        [
+          1.6462227,
+          42.5786054
+        ],
+        [
+          1.646417,
+          42.5783191
+        ],
+        [
+          1.6465328,
+          42.5783268
+        ],
+        [
+          1.6466865,
+          42.5783369
+        ],
+        [
+          1.6467437,
+          42.5783361
+        ],
+        [
+          1.6468067,
+          42.578333
+        ],
+        [
+          1.6471541,
+          42.5782993
+        ],
+        [
+          1.6474385,
+          42.5782644
+        ],
+        [
+          1.6475902,
+          42.5782539
+        ],
+        [
+          1.6477609,
+          42.5786204
+        ]
+      ],
+      "sector": "El Tarter"
+    },
+    {
+      "name": "Soldeu gondola",
+      "kind": "Access",
+      "osm": "node/53278175",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6683711,
+        42.5761147
+      ],
+      "precision": "point",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6683711,42.5761147&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The pin marks the lower end of the gondola line at the village complex."
+      },
+      "sector": "Soldeu"
+    },
+    {
+      "name": "Pas de la Casa chairlift",
+      "kind": "Access",
+      "osm": "node/664651846",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.7329659,
+        42.5409044
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.7329659,42.5409044&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The chairlift loading point faces the village across the snow front."
+      },
+      "sector": "Pas de la Casa"
+    },
+    {
+      "name": "Cubil parking",
+      "kind": "Parking",
+      "osm": "way/174888991",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6968293,
+        42.5324593
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6968293,42.5324593&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "This section of the car park is alongside the Cubil rental building."
+      },
+      "outline": [
+        [
+          1.696034,
+          42.5318516
+        ],
+        [
+          1.6967916,
+          42.5316517
+        ],
+        [
+          1.6972261,
+          42.5323073
+        ],
+        [
+          1.6973708,
+          42.5325962
+        ],
+        [
+          1.6973682,
+          42.5327829
+        ],
+        [
+          1.6970345,
+          42.5328716
+        ],
+        [
+          1.6971889,
+          42.5331869
+        ],
+        [
+          1.696681,
+          42.533267
+        ],
+        [
+          1.6966507,
+          42.5330145
+        ],
+        [
+          1.696034,
+          42.5318516
+        ]
+      ],
+      "sector": "Grau Roig"
+    },
+    {
+      "name": "Viladomat Ríbuls ski rental",
+      "kind": "Services",
+      "osm": "node/12033527427",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6959499,
+        42.5320113
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6959499,42.5320113&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The shop is in the building on the west side of the Cubil lot."
+      },
+      "sector": "Grau Roig"
+    },
+    {
+      "name": "L’Arrosseria Pi de Migdia",
+      "kind": "Dining",
+      "osm": "way/385225376",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.643381,
+        42.568511
+      ],
+      "precision": "building",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.643381,42.568511&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The restaurant is above the village, beside the slopes."
+      },
+      "sector": "El Tarter · Riba Escorxada"
+    },
+    {
+      "name": "Refugi del Llac de Pessons",
+      "kind": "Dining",
+      "osm": "node/1894423912",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6878845,
+        42.5260011
+      ],
+      "precision": "point",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6878845,42.5260011&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The restaurant is in the lakeside building on the north shore."
+      },
+      "sector": "Grau Roig · Pessons"
+    },
+    {
+      "name": "Racó de Solanelles",
+      "kind": "Dining",
+      "osm": "way/330829054",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6612518,
+        42.5422675
+      ],
+      "precision": "building",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6612518,42.5422675&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The mapped restaurant point is at the west edge of this roof east of the Funicamp arrival."
+      },
+      "sector": "Encamp · Solanelles"
+    },
+    {
+      "name": "Viladomat Solanelles",
+      "kind": "Services",
+      "osm": "node/12033533209",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.660443,
+        42.5423032
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.660443,42.5423032&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The rental shop is at the upper Funicamp complex, separate from the Encamp village branch."
+      },
+      "sector": "Encamp · Solanelles"
+    },
+    {
+      "name": "Sport Hotel Village",
+      "kind": "Lodging",
+      "osm": "way/398297654",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6687885,
+        42.5761133
+      ],
+      "precision": "building",
+      "sheet": "large-base-5-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6687885,42.5761133&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel extends along the main road above the gondola. The dining room and bar share this roof."
+      },
+      "sector": "Soldeu",
+      "food": [
+        "Sport Hotel Village buffet",
+        "Sport Hotel Village café bar"
+      ],
+      "tenantSheets": {
+        "Sport Hotel Village buffet": "large-base-5-2",
+        "Sport Hotel Village café bar": "large-base-5-2"
+      }
+    },
+    {
+      "name": "Sol i Neu Club Hermitage",
+      "kind": "Dining",
+      "osm": "way/761782609",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6678402,
+        42.5760509
+      ],
+      "precision": "building",
+      "sheet": "large-base-5-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6678402,42.5760509&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant has its own roof near the cable car at the edge of the ski platform."
+      },
+      "sector": "Soldeu"
+    },
+    {
+      "name": "Hotel Kandahar",
+      "kind": "Lodging",
+      "osm": "way/781535618",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.7320231,
+        42.5411493
+      ],
+      "precision": "building",
+      "sheet": "large-base-6-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.7320231,42.5411493&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel fronts the slopes. The restaurant, ski room and spa are hotel facilities."
+      },
+      "sector": "Pas de la Casa",
+      "services": [
+        "Kandahar guest ski storage",
+        "Kandahar spa"
+      ],
+      "tenantSheets": {
+        "Kandahar guest ski storage": "large-base-6-2",
+        "Kandahar spa": "large-base-6-2",
+        "Hotel Kandahar restaurant": "large-base-6-2"
+      },
+      "food": [
+        "Hotel Kandahar restaurant"
+      ]
+    },
+    {
+      "name": "Farmàcia de les Pistes",
+      "kind": "Services",
+      "osm": "node/690708653",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.7338899,
+        42.5413859
+      ],
+      "precision": "point",
+      "sheet": "large-base-6-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.7338899,42.5413859&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named pharmacy is on the row of shops on Avinguda d’Encamp. The directory lists number 9."
+      },
+      "sector": "Pas de la Casa"
+    },
+    {
+      "name": "Funicamp underground parking",
+      "kind": "Parking",
+      "osm": "node/1933942547",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.5876803,
+        42.5354027
+      ],
+      "precision": "point",
+      "sheet": "large-pair-8-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5876803,42.5354027&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The municipal point matches the underground garage beneath the station complex. It identifies the facility only. Check signs for the ramp."
+      },
+      "parkingPoint": "garage",
+      "sector": "Encamp"
+    },
+    {
+      "name": "Shusski Apartments",
+      "kind": "Lodging",
+      "osm": "node/6313717322",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.5875247,
+        42.5349916
+      ],
+      "precision": "point",
+      "sheet": "large-pair-8-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5875247,42.5349916&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The aparthotel faces the station across the access road. Its restaurant, ski storage and rental services use the same host."
+      },
+      "sector": "Encamp",
+      "services": [
+        "Shusski guest ski storage",
+        "Shusski Funicamp equipment rental"
+      ],
+      "tenantSheets": {
+        "Shusski guest ski storage": "large-pair-8-4",
+        "Shusski Funicamp equipment rental": "large-pair-8-5",
+        "La Terrasseta Restaurant": "large-pair-8-6"
+      },
+      "food": [
+        "La Terrasseta Restaurant"
+      ]
+    },
+    {
+      "name": "Hotel Font d’Argent Canillo",
+      "kind": "Lodging",
+      "osm": "node/3928793750",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.600783,
+        42.5672131
+      ],
+      "precision": "point",
+      "sheet": "large-pair-9-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.600783,42.5672131&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel point matches the building by the curve northwest of the gondola. Guest facilities share the hotel."
+      },
+      "sector": "Canillo",
+      "food": [
+        "Font d’Argent buffet restaurant"
+      ],
+      "tenantSheets": {
+        "Font d’Argent buffet restaurant": "large-pair-9-4",
+        "Font d’Argent wellness centre": "large-pair-9-4",
+        "Font d’Argent guest ski lockers": "large-pair-9-4"
+      },
+      "services": [
+        "Font d’Argent wellness centre",
+        "Font d’Argent guest ski lockers"
+      ]
+    },
+    {
+      "name": "Cubil service building",
+      "kind": "Lodges",
+      "osm": "node/621473071",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.695954,
+        42.5320767
+      ],
+      "precision": "point",
+      "sheet": "large-pair-10-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.695954,42.5320767&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped Cubil restaurant sits on the roof at the west end of the car park beside the rental shop. The operator places lockers in this service building."
+      },
+      "sector": "Grau Roig",
+      "food": [
+        "Self-Service Cubil"
+      ],
+      "tenantSheets": {
+        "Self-Service Cubil": "large-pair-10-2",
+        "Cubil ski lockers": "large-pair-10-3"
+      },
+      "services": [
+        "Cubil ski lockers"
+      ]
+    },
+    {
+      "name": "Pic Blanc chairlift",
+      "kind": "Access",
+      "osm": "node/621165020",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6972112,
+        42.5307152
+      ],
+      "precision": "point",
+      "sheet": "large-pair-10-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6972112,42.5307152&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The terminal in the meadow matches the lower end of the Pic Blanc lift line. It is south of the car park."
+      },
+      "sector": "Grau Roig"
     }
   ]
 }

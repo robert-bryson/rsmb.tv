@@ -22,7 +22,18 @@
         -106.9654069,
         38.9003382
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The roof reaches the restaurant frontage along the southwest wall."
+      }
     },
     {
       "name": "Iron Horse Tap",
@@ -33,7 +44,18 @@
         -106.9669406,
         38.8980402
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The mapped pub sits at the inside corner of the roof facing the courtyard."
+      }
     },
     {
       "name": "Umbrella Bar",
@@ -44,7 +66,13 @@
         -106.952103,
         38.9078477
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9547004,38.9058265,-106.9495056,38.9098689/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "Treasury Center",
@@ -65,7 +93,13 @@
       },
       "services": [
         "Butte & Co."
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "Elevation Hotel & Spa",
@@ -76,7 +110,13 @@
         -106.9665227,
         38.8992876
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "Grand Lodge",
@@ -87,7 +127,13 @@
         -106.9675183,
         38.9010826
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9697353,38.8986341,-106.964541,38.9026765/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "The Lodge At Mountaineer Square",
@@ -101,7 +147,13 @@
       "precision": "building",
       "food": [
         "Coffee Lab"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9697353,38.8986341,-106.964541,38.9026765/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "Christy Sports",
@@ -112,7 +164,13 @@
         -106.966758,
         38.900228
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9697353,38.8986341,-106.964541,38.9026765/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     },
     {
       "name": "Whetstone Building",
@@ -123,7 +181,13 @@
         -106.9659339,
         38.8983362
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25"
+      }
     }
   ]
 }

@@ -106,7 +106,13 @@
         -116.1241342,
         44.6699982
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1256973,44.6675621,-116.1200132,44.6716045/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     },
     {
       "name": "Arling Lot",
@@ -139,7 +145,18 @@
         -116.1237773,
         44.6686382
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1256973,44.6675621,-116.1200132,44.6716045/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The narrow parking strip follows the mapped north to south lot."
+      }
     },
     {
       "name": "Trillium Lots (south section)",
@@ -172,7 +189,18 @@
         -116.1211867,
         44.6716136
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1240289,44.6695924,-116.1183445,44.6736348/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lot outline follows the drive and cleared southern segment."
+      }
     },
     {
       "name": "Aspen Lot",
@@ -225,7 +253,13 @@
         -116.113114,
         44.6714844
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1159562,44.6694632,-116.1102718,44.6735056/900x900.jpg?collection=naip&item=id_m_4411624_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18"
+      }
     }
   ]
 }

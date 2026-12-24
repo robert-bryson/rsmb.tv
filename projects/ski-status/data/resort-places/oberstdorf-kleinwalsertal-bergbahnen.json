@@ -20,7 +20,12 @@
         10.2461271,
         47.3990314
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45887/69266.jpeg"
+      }
     },
     {
       "name": "Berggasthof Seealpe",
@@ -31,7 +36,12 @@
         10.3129599,
         47.4085291
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3129599,47.4085291&level=17"
+      }
     },
     {
       "name": "Berghaus Schönblick",
@@ -42,7 +52,12 @@
         10.2405619,
         47.3815928
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45897/69264.jpeg"
+      }
     },
     {
       "name": "Berghaus am Söller",
@@ -53,7 +68,12 @@
         10.2411339,
         47.380761
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45897/69264.jpeg"
+      }
     },
     {
       "name": "Nordic Zentrum Oberstdorf / Allgäu",
@@ -64,7 +84,17 @@
         10.2824797,
         47.3843131
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2824797,47.3843131&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The outlined Nordic building follows the curved roof near the approach."
+      }
     }
   ]
 }

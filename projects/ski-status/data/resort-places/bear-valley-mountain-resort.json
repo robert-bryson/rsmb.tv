@@ -22,7 +22,13 @@
         -120.0442661,
         38.4926051
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0468485,38.4905839,-120.0416837,38.4946263/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30"
+      }
     },
     {
       "name": "Bear Valley Lodge",
@@ -33,7 +39,13 @@
         -120.0403394,
         38.4652067
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0429208,38.4631855,-120.037758,38.4672279/900x900.jpg?collection=naip&item=ca_m_3812040_ne_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-30"
+      }
     }
   ]
 }

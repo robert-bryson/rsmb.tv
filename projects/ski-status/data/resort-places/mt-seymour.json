@@ -22,7 +22,12 @@
         -122.9503988,
         49.362136
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9503988,49.362136&level=17"
+      }
     },
     {
       "name": "Three Peaks Lodge",
@@ -33,7 +38,12 @@
         -122.948329,
         49.365391
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.948329,49.365391&level=17"
+      }
     },
     {
       "name": "Alpine Activity Centre",
@@ -44,7 +54,12 @@
         -122.9482334,
         49.3649092
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9482334,49.3649092&level=17"
+      }
     },
     {
       "name": "Guest Services",
@@ -55,7 +70,12 @@
         -122.9478487,
         49.3661644
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9478487,49.3661644&level=17"
+      }
     },
     {
       "name": "Guest Services Hut",
@@ -66,7 +86,17 @@
         -122.9484291,
         49.3650546
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.9484291,49.3650546&level=17"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "A separate small hut is visible between the larger buildings beside the lot."
+      }
     },
     {
       "name": "The Yurt",
@@ -77,7 +107,14 @@
         -122.9499902,
         49.3625375
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/18/89622/41542",
+        "observation": "The round white roof matches the mapped yurt at the trail junction.",
+        "support": "https://mtseymour.ca/groups/group-spaces"
+      }
     }
   ]
 }

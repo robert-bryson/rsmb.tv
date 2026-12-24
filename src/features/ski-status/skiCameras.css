@@ -16,8 +16,24 @@
     border-radius: var(--ski-radius);
     background: #000;
 }
+/* WetMet fixes the controls and video at 640 × 480 with 8px page margins.
+   Scale the whole frame to the stage width, including on a narrow phone. */
+.ski-camera-wetmet {
+    container-type: inline-size;
+    width: min(100%, 656px);
+    aspect-ratio: 656/496;
+    overflow: hidden;
+    align-self: center;
+}
+.ski-camera-wetmet iframe {
+    width: 656px;
+    height: 496px;
+    transform-origin: top left;
+    /* Unitless width ratio in browsers without CSS length division. */
+    transform: scale(tan(atan2(100cqw, 656px)));
+}
 .ski-camera-snapshot { position: relative; overflow: hidden; }
-.ski-camera-snapshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ski-camera-snapshot img, .ski-camera-snapshot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .ski-camera-snapshot [role=status] {
     position: absolute;
     inset: 0;
@@ -69,6 +85,9 @@
 .ski-camera-pin:is(:focus-visible, [data-preview]) { color: white; }
 .ski-camera-pin:is(:focus-visible, [data-preview]) .ski-camera-body { fill: #7143a0; }
 .ski-camera-preview p { font-size: 0.8125rem; color: var(--ski-muted); }
+/* The area qualifier leaves the weather credit on a second line. Reserve
+   it before the estimate arrives so the photo stays in place. */
+.ski-camera-preview[data-approximate] .ski-camera-conditions { min-height: 2lh; align-content: flex-start; }
 .ski-camera-preview .ski-camera-snapshot { margin-top: 0.4rem; min-height: 0; }
 @media (min-width: 48rem) {
     .ski-camera-viewer:has(.ski-camera-list) { grid-template-columns: minmax(0, 1fr) 15rem; }

@@ -20,7 +20,12 @@
         137.8715273,
         36.7491708
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.7491708/137.8715273/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

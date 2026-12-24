@@ -21,7 +21,13 @@
         -109.757871,
         42.977722
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.7606337,42.9757008,-109.7551083,42.9797432/900x900.jpg?collection=naip&item=wy_m_4210902_ne_12_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-21"
+      }
     }
   ]
 }

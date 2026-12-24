@@ -20,7 +20,18 @@
         -105.4124485,
         36.7063656
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.4151714,36.7042846,-105.4101291,36.708327/900x900.jpg?collection=naip&item=nm_m_3610521_ne_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The youth building is visible as a separate roof beside the larger lodge."
+      }
     }
   ]
 }

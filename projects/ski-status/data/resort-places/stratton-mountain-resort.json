@@ -22,7 +22,13 @@
         -72.9205036,
         43.095931
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9232716,43.0939098,-72.9177356,43.0979522/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
     },
     {
       "name": "Main Base Lodge",
@@ -33,7 +39,13 @@
         -72.907994,
         43.113439
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9107628,43.1114178,-72.9052252,43.1154602/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
     },
     {
       "name": "Mid Mountain Lodge",
@@ -44,7 +56,18 @@
         -72.9108806,
         43.105692
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.913649,43.1036708,-72.9081122,43.1077132/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The two building layers and aerial agree on the mid-mountain roof."
+      }
     },
     {
       "name": "Lot 1",
@@ -157,7 +180,13 @@
         -72.9013471,
         43.1123529
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.9041158,43.1103317,-72.8985784,43.1143741/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
     },
     {
       "name": "Lot 2",
@@ -246,7 +275,13 @@
         -72.8920989,
         43.1077631
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8948674,43.1057419,-72.8893304,43.1097843/900x900.jpg?collection=naip&item=vt_m_4307257_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11"
+      }
     }
   ]
 }

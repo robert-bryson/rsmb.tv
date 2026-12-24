@@ -20,7 +20,19 @@
         -90.7148166,
         47.6640755
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-27"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The September 2025 orthophoto shows the replacement restaurant on the former Papa Charlie’s site.",
+        "source": "https://www.krausanderson.com/news/kraus-anderson-completes-papa-charlies-event-center/"
+      }
     },
     {
       "name": "Eagle Ridge Resort",
@@ -28,10 +40,315 @@
       "osm": "way/1489234718",
       "sheet": "lutsen-mountains-0-p1",
       "point": [
-        -90.7144274,
-        47.6621298
+        -90.7144074,
+        47.6618783
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "site",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-27",
+        "observation": "The grounds pin is on the path between lodging buildings D and E. Buildings B through F match Cook County addresses at 445 Ski Hill Road. For check-in, use Eagle Ridge Registration at 450 Ski Hill Road, about 230 m north.",
+        "support": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+        "checkedOn": "2026-12-19"
+      },
+      "buildings": [
+        {
+          "label": "B",
+          "osm": "way/143938070",
+          "point": [
+            -90.71355,
+            47.6615686
+          ],
+          "outline": [
+            [
+              -90.7135038,
+              47.661397
+            ],
+            [
+              -90.7133637,
+              47.661455
+            ],
+            [
+              -90.7133766,
+              47.6614691
+            ],
+            [
+              -90.7133564,
+              47.6614775
+            ],
+            [
+              -90.7133695,
+              47.6614918
+            ],
+            [
+              -90.7133278,
+              47.6615091
+            ],
+            [
+              -90.7133551,
+              47.661539
+            ],
+            [
+              -90.7133974,
+              47.6615214
+            ],
+            [
+              -90.7134129,
+              47.6615385
+            ],
+            [
+              -90.7134312,
+              47.6615309
+            ],
+            [
+              -90.7134584,
+              47.6615607
+            ],
+            [
+              -90.7134308,
+              47.6615721
+            ],
+            [
+              -90.7134437,
+              47.6615864
+            ],
+            [
+              -90.7134076,
+              47.6616013
+            ],
+            [
+              -90.7134376,
+              47.6616341
+            ],
+            [
+              -90.7134795,
+              47.6616168
+            ],
+            [
+              -90.713492,
+              47.6616305
+            ],
+            [
+              -90.7135107,
+              47.6616228
+            ],
+            [
+              -90.7135386,
+              47.6616533
+            ],
+            [
+              -90.7135137,
+              47.6616636
+            ],
+            [
+              -90.7135225,
+              47.6616733
+            ],
+            [
+              -90.7134831,
+              47.6616896
+            ],
+            [
+              -90.7135152,
+              47.6617247
+            ],
+            [
+              -90.7135526,
+              47.6617091
+            ],
+            [
+              -90.7135646,
+              47.6617223
+            ],
+            [
+              -90.7135906,
+              47.6617115
+            ],
+            [
+              -90.7136117,
+              47.6617345
+            ],
+            [
+              -90.7136412,
+              47.6617223
+            ],
+            [
+              -90.7136577,
+              47.6617403
+            ],
+            [
+              -90.7137737,
+              47.6616922
+            ],
+            [
+              -90.7135038,
+              47.661397
+            ]
+          ]
+        },
+        {
+          "label": "C",
+          "osm": "way/143938073",
+          "point": [
+            -90.7138187,
+            47.6618512
+          ],
+          "outline": [
+            [
+              -90.713955,
+              47.6618858
+            ],
+            [
+              -90.7138112,
+              47.6619492
+            ],
+            [
+              -90.7136957,
+              47.6618303
+            ],
+            [
+              -90.713763,
+              47.6618006
+            ],
+            [
+              -90.7137402,
+              47.6617772
+            ],
+            [
+              -90.7137943,
+              47.6617533
+            ],
+            [
+              -90.7138292,
+              47.6617892
+            ],
+            [
+              -90.7138515,
+              47.6617793
+            ],
+            [
+              -90.713955,
+              47.6618858
+            ]
+          ]
+        },
+        {
+          "label": "D",
+          "osm": "way/143938071",
+          "point": [
+            -90.7142889,
+            47.6617101
+          ],
+          "outline": [
+            [
+              -90.7141262,
+              47.661677
+            ],
+            [
+              -90.7142717,
+              47.6618243
+            ],
+            [
+              -90.7144452,
+              47.6617341
+            ],
+            [
+              -90.7142939,
+              47.6615959
+            ],
+            [
+              -90.7141262,
+              47.661677
+            ]
+          ]
+        },
+        {
+          "label": "E",
+          "osm": "way/143938109",
+          "point": [
+            -90.7147368,
+            47.6619995
+          ],
+          "outline": [
+            [
+              -90.7147962,
+              47.6621544
+            ],
+            [
+              -90.7145069,
+              47.6619588
+            ],
+            [
+              -90.7146772,
+              47.6618446
+            ],
+            [
+              -90.7149665,
+              47.6620401
+            ],
+            [
+              -90.7147962,
+              47.6621544
+            ]
+          ]
+        },
+        {
+          "label": "F",
+          "osm": "way/143938108",
+          "point": [
+            -90.7150587,
+            47.6623834
+          ],
+          "outline": [
+            [
+              -90.7151948,
+              47.6625038
+            ],
+            [
+              -90.7149791,
+              47.6625319
+            ],
+            [
+              -90.7149591,
+              47.6624621
+            ],
+            [
+              -90.714979,
+              47.6624595
+            ],
+            [
+              -90.71494,
+              47.6623239
+            ],
+            [
+              -90.7149146,
+              47.6623272
+            ],
+            [
+              -90.7148964,
+              47.6622638
+            ],
+            [
+              -90.7151176,
+              47.6622349
+            ],
+            [
+              -90.7151948,
+              47.6625038
+            ]
+          ]
+        }
+      ],
+      "buildingSource": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/loc_addresses_open/FeatureServer/0/query?f=json&geometry=-90.7164414%2C47.6605084%2C-90.7123734%2C47.6632482&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&outFields=add_id%2Canumber%2Cst_name%2Cst_pos_typ%2Csub_type1%2Csub_id1%2Cloc_desc%2Cco_name%2Csource%2Cstatus%2Cedit_date&where=loc_desc%3D%27EAGLE+RIDGE+RESORT%27+AND+anumber%3D445&orderByFields=sub_id1",
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "confirmed",
+        "note": "The lodging grounds are between buildings D and E. The resort confirms check-in at the ticket office, 450 Ski Hill Road.",
+        "source": "https://www.lutsen.com/plan-purchase/lodging-at-lutsen/eagle-ridge-resort-at-lutsen-mountains",
+        "checkIn": "Eagle Ridge Registration"
+      }
     },
     {
       "name": "Eagle Ridge Registration",
@@ -42,7 +359,13 @@
         -90.7138666,
         47.6639165
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.7172364,47.6611522,-90.7112342,47.6651946/900x900.jpg?collection=naip&item=mn_m_4709019_sw_15_060_20250927&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-27"
+      }
     }
   ]
 }

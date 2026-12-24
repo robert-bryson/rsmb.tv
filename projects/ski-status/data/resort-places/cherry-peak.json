@@ -22,7 +22,13 @@
         -111.756853,
         41.926488
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7599765,41.9244772,-111.7545432,41.9285197/900x900.jpg?collection=naip&item=ut_m_4111102_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      }
     },
     {
       "name": "Grand Lodge base parking",
@@ -92,10 +98,25 @@
         ]
       ],
       "point": [
-        -111.7576667,
-        41.9265089
+        -111.7574735,
+        41.9265718
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "edge",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.7599765,41.9244772,-111.7545432,41.9285197/900x900.jpg?collection=naip&item=ut_m_4111102_se_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-06-24"
+      },
+      "positionCheck": {
+        "checkedOn": "2026-12-20",
+        "outcome": "corrected",
+        "note": "Two aerials show a planted divider at the old pin. The revised pin sits on the open eastern parking surface within the same lot.",
+        "previous": [
+          -111.7576667,
+          41.9265089
+        ]
+      }
     }
   ]
 }

@@ -28,6 +28,12 @@
       ],
       "tenantSheets": {
         "Black Line Tavern": "magic-mountain-ski-area-0-p1"
+      },
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7753818,43.1997048,-72.7698362,43.2037472/900x900.jpg?collection=naip&item=vt_m_4307250_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-10"
       }
     }
   ]

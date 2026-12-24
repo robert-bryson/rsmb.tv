@@ -20,7 +20,12 @@
         137.8417633,
         36.6911117
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.6911117/137.8417633/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     },
     {
       "name": "Happo Information Center",
@@ -31,7 +36,12 @@
         137.8457807,
         36.701506
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.701506/137.8457807/&base=seamlessphoto&ls=seamlessphoto&disp=1"
+      }
     }
   ]
 }

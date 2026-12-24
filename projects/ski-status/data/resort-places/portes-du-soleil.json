@@ -5,10 +5,86 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/"
+    "lodges0": "https://www.morzine-avoriaz.com/equipement/telecabine-du-pleney/",
+    "large-1": "https://www.morzine-avoriaz.com/restaurant/restaurant-le-tremplin/",
+    "large-2": "https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/",
+    "large-3": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+    "large-4": "https://www.avoriaz.com/sejourner/acces-et-transport/telepherique-des-prodains/",
+    "large-5": "https://pass.lesgets.com/retrait-forfait/",
+    "large-6": "https://www.regiondentsdumidi.ch/files/PDS_PLAN-HIVER-2026-27_RDDM.pdf",
+    "large-7": "https://www.regiondentsdumidi.ch/fr/575261-telesiege-grand-paradis-planachaux-6187/",
+    "large-8": "https://www.regiondentsdumidi.ch/fr/590620-telecabine-de-morgins-7063/",
+    "large-9": "https://www.regiondentsdumidi.ch/fr/589604-caisses-de-la-telecabine-de-morgins-24925/",
+    "large-10": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_CHATEL.pdf",
+    "large-base-1-1": "https://www.avoriaz.com/fiche/caisse-vente-de-forfaits-morzine---centre-village---gare-inferieure-de-la-telecabine-de-super-morzine/",
+    "large-base-1-2": "https://www.avoriaz.com/fiche/caisse-automatique-vente-de-forfaits-gare-inferieure-de-la-telecabine-de-super-morzine/",
+    "large-base-1-3": "https://www.morzine-avoriaz.com/commerce-service/intersport-morzine-super-morzine/",
+    "large-base-1-4": "https://www.morzine-avoriaz.com/restaurant/la-flamme/",
+    "large-base-1-5": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+    "large-base-2-1": "https://www.regiondentsdumidi.ch/fr/7057592-caisses-du-telepherique-66777/",
+    "large-base-2-2": "https://www.regiondentsdumidi.ch/fr/551655-parking-champery-telepherique-5642/",
+    "large-base-2-3": "https://www.regiondentsdumidi.ch/fr/597105-le-petit-baroudeur-backpacker-7390/",
+    "large-base-2-4": "https://www.regiondentsdumidi.ch/fr/546013-borgeat-sports-location-5447/",
+    "large-base-2-5": "https://www.regiondentsdumidi.ch/fr/396366-cafe-restaurant-le-gueullhi-759/",
+    "large-base-2-6": "https://www.regiondentsdumidi.ch/fr/6880488-arret-de-train-champery-63832/",
+    "large-pair-1-1": "https://www.ski-morzine.com/ouverture-des-caisses/",
+    "large-pair-1-2": "https://www.morzine-avoriaz.com/domaine-skiable/domaine-skiable-de-morzine/",
+    "large-pair-1-3": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+    "large-pair-1-4": "https://www.morzine-avoriaz.com/commerce-service/berger-ski/",
+    "large-pair-1-5": "https://www.morzine-avoriaz.com/hotel-restaurant/hotel-lequipe/",
+    "large-pair-2-1": "https://www.ski-morzine.com/ouverture-des-caisses/",
+    "large-pair-2-2": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+    "large-pair-2-3": "https://www.morzine-avoriaz.com/app/uploads/2025/11/affiche-90x65-hiver-2026-2027.pdf#page=1",
+    "large-pair-3-1": "https://explore.lesgets.com/fr/commerces-et-services/parking-souterrain-chavannes",
+    "large-pair-3-2": "https://explore.lesgets.com/fr/remontees-mecaniques/tsd-chavannes-express",
+    "large-pair-3-3": "https://explore.lesgets.com/fr/commerces-et-services/ecole-de-ski-360-international",
+    "large-pair-3-4": "https://explore.lesgets.com/fr/commerces-et-services/michaud-sports-ranfolly-skiset",
+    "large-pair-3-5": "https://pass.lesgets.com/parking-souterrain-des-chavannes/",
+    "large-pair-4-1": "https://www.regiondentsdumidi.ch/fr/7486902-parking-p6-morgins-75444/",
+    "large-pair-4-2": "https://www.regiondentsdumidi.ch/en/7486284-parking-p5-morgins-75438/",
+    "large-pair-4-3": "https://www.regiondentsdumidi.ch/fr/4749509-office-du-tourisme-rddm-a-morgins-12885/",
+    "large-pair-4-4": "https://www.regiondentsdumidi.ch/fr/7486278-parking-p3-morgins-75431/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-1": "Visitor guide",
+    "large-2": "Visitor guide",
+    "large-3": "Visitor guide",
+    "large-4": "Visitor guide",
+    "large-5": "Visitor guide",
+    "large-6": "2026/27 map",
+    "large-7": "Visitor guide",
+    "large-8": "Visitor guide",
+    "large-9": "Visitor guide",
+    "large-10": "2026/27 map",
+    "large-base-1-1": "Visitor guide",
+    "large-base-1-2": "Visitor guide",
+    "large-base-1-3": "Visitor guide",
+    "large-base-1-4": "Visitor guide",
+    "large-base-1-5": "Visitor guide",
+    "large-base-2-1": "Visitor guide",
+    "large-base-2-2": "Visitor guide",
+    "large-base-2-3": "Visitor guide",
+    "large-base-2-4": "Visitor guide",
+    "large-base-2-5": "Visitor guide",
+    "large-base-2-6": "Visitor guide",
+    "large-pair-1-1": "Visitor guide",
+    "large-pair-1-2": "Visitor guide",
+    "large-pair-1-3": "Visitor guide",
+    "large-pair-1-4": "Visitor guide",
+    "large-pair-1-5": "Visitor guide",
+    "large-pair-2-1": "Visitor guide",
+    "large-pair-2-2": "Visitor guide",
+    "large-pair-2-3": "Visitor plan",
+    "large-pair-3-1": "Visitor guide",
+    "large-pair-3-2": "Visitor guide",
+    "large-pair-3-3": "Visitor guide",
+    "large-pair-3-4": "Visitor guide",
+    "large-pair-3-5": "Visitor guide",
+    "large-pair-4-1": "Visitor guide",
+    "large-pair-4-2": "Visitor guide",
+    "large-pair-4-3": "Visitor guide",
+    "large-pair-4-4": "Visitor guide"
   },
   "places": [
     {
@@ -20,7 +96,1250 @@
         6.7019377,
         46.1799048
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46535&TILECOL=67976&FORMAT=image/jpeg"
+      },
+      "sector": "Morzine · Pléney",
+      "services": [
+        "Pléney ticket office"
+      ],
+      "tenantSheets": {
+        "Pléney ticket office": "large-pair-1-1"
+      }
+    },
+    {
+      "name": "Le Tremplin",
+      "kind": "Dining",
+      "osm": "node/9942134308",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7016057,
+        46.1801656
+      ],
+      "precision": "point",
+      "sheet": "large-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7016057,46.1801656&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The restaurant is in the hotel by the gondola. The directory point falls at the edge of the same building."
+      },
+      "sector": "Morzine · Pléney"
+    },
+    {
+      "name": "Super Morzine gondola",
+      "kind": "Access",
+      "osm": "way/225313589",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7034914,
+        46.1835305
+      ],
+      "precision": "building",
+      "sheet": "large-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7034914,46.1835305&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The station spans the gap between the village street and the footbridge."
+      },
+      "sector": "Morzine · Super Morzine",
+      "services": [
+        "Super Morzine ticket office",
+        "Super Morzine ticket machine"
+      ],
+      "tenantSheets": {
+        "Super Morzine ticket office": "large-base-1-1",
+        "Super Morzine ticket machine": "large-base-1-2"
+      }
+    },
+    {
+      "name": "Nyon cable car",
+      "kind": "Access",
+      "osm": "node/364631146",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7155772,
+        46.1669618
+      ],
+      "precision": "point",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7155772,46.1669618&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The lower terminal sits across the road from the car park."
+      },
+      "sector": "Morzine · Nyon",
+      "services": [
+        "Nyon ticket office"
+      ],
+      "tenantSheets": {
+        "Nyon ticket office": "large-pair-2-1"
+      }
+    },
+    {
+      "name": "Nyon parking by the cable car",
+      "kind": "Parking",
+      "osm": "way/1319352356",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7151526,
+        46.1665047
+      ],
+      "precision": "lot",
+      "sheet": "large-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7151526,46.1665047&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "This outline covers the strip closest to the lift. More parking extends up the valley."
+      },
+      "outline": [
+        [
+          6.7160441,
+          46.1659645
+        ],
+        [
+          6.7162026,
+          46.166085
+        ],
+        [
+          6.7161035,
+          46.1661597
+        ],
+        [
+          6.7158866,
+          46.1663231
+        ],
+        [
+          6.7158363,
+          46.1663591
+        ],
+        [
+          6.7157781,
+          46.1663972
+        ],
+        [
+          6.7156487,
+          46.1664772
+        ],
+        [
+          6.7154191,
+          46.1666192
+        ],
+        [
+          6.715162,
+          46.1667733
+        ],
+        [
+          6.7147808,
+          46.1669933
+        ],
+        [
+          6.714705,
+          46.1670449
+        ],
+        [
+          6.7146474,
+          46.1670433
+        ],
+        [
+          6.7145917,
+          46.1670419
+        ],
+        [
+          6.7145616,
+          46.1669162
+        ],
+        [
+          6.7145428,
+          46.1668397
+        ],
+        [
+          6.7145215,
+          46.1666793
+        ],
+        [
+          6.7145562,
+          46.1666171
+        ],
+        [
+          6.7146006,
+          46.166579
+        ],
+        [
+          6.7147198,
+          46.1664908
+        ],
+        [
+          6.7147493,
+          46.1664796
+        ],
+        [
+          6.7147815,
+          46.166474
+        ],
+        [
+          6.7148995,
+          46.1664703
+        ],
+        [
+          6.7149639,
+          46.1664629
+        ],
+        [
+          6.7150485,
+          46.1664415
+        ],
+        [
+          6.7151865,
+          46.1664016
+        ],
+        [
+          6.7152938,
+          46.1663514
+        ],
+        [
+          6.7160441,
+          46.1659645
+        ]
+      ],
+      "sector": "Morzine · Nyon"
+    },
+    {
+      "name": "Prodains Express",
+      "kind": "Access",
+      "osm": "node/2340863508",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7559532,
+        46.1889283
+      ],
+      "precision": "point",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7559532,46.1889283&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The station is below Avoriaz, across from the short-stay lot."
+      },
+      "sector": "Les Prodains"
+    },
+    {
+      "name": "Prodains P0",
+      "kind": "Parking",
+      "osm": "way/100977577",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7559883,
+        46.1893984
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7559883,46.1893984&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The narrow short-stay section is on the station side of the parking area."
+      },
+      "outline": [
+        [
+          6.7564778,
+          46.1893082
+        ],
+        [
+          6.7564626,
+          46.1893609
+        ],
+        [
+          6.7564565,
+          46.1893686
+        ],
+        [
+          6.7564454,
+          46.1893796
+        ],
+        [
+          6.7564344,
+          46.1893868
+        ],
+        [
+          6.7564199,
+          46.1893931
+        ],
+        [
+          6.7564044,
+          46.1893984
+        ],
+        [
+          6.7563852,
+          46.1894028
+        ],
+        [
+          6.7559817,
+          46.1894785
+        ],
+        [
+          6.7559383,
+          46.1894772
+        ],
+        [
+          6.7556095,
+          46.1895319
+        ],
+        [
+          6.7555685,
+          46.1893852
+        ],
+        [
+          6.7559015,
+          46.1893435
+        ],
+        [
+          6.7559512,
+          46.189339
+        ],
+        [
+          6.7564736,
+          46.1892649
+        ],
+        [
+          6.7564778,
+          46.1893082
+        ]
+      ],
+      "sector": "Les Prodains"
+    },
+    {
+      "name": "Prodains P1",
+      "kind": "Parking",
+      "osm": "way/100977584",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7576343,
+        46.1887989
+      ],
+      "precision": "lot",
+      "sheet": "large-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7576343,46.1887989&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The larger long-stay section follows the bend farther up the valley."
+      },
+      "outline": [
+        [
+          6.7567986,
+          46.1893625
+        ],
+        [
+          6.7567956,
+          46.1892205
+        ],
+        [
+          6.7567872,
+          46.1891104
+        ],
+        [
+          6.7568183,
+          46.1890406
+        ],
+        [
+          6.7568588,
+          46.1889891
+        ],
+        [
+          6.7571183,
+          46.1887905
+        ],
+        [
+          6.757156,
+          46.1887529
+        ],
+        [
+          6.7571781,
+          46.1887019
+        ],
+        [
+          6.7571877,
+          46.1883088
+        ],
+        [
+          6.7572006,
+          46.1882726
+        ],
+        [
+          6.7572372,
+          46.1882501
+        ],
+        [
+          6.7572984,
+          46.1882372
+        ],
+        [
+          6.7573689,
+          46.1882353
+        ],
+        [
+          6.7574308,
+          46.1882427
+        ],
+        [
+          6.757722,
+          46.18836
+        ],
+        [
+          6.7577584,
+          46.1883803
+        ],
+        [
+          6.7578254,
+          46.1884176
+        ],
+        [
+          6.757913,
+          46.1884737
+        ],
+        [
+          6.757933,
+          46.188495
+        ],
+        [
+          6.7579861,
+          46.1885514
+        ],
+        [
+          6.7581039,
+          46.1887174
+        ],
+        [
+          6.7581436,
+          46.1887733
+        ],
+        [
+          6.7582252,
+          46.1888913
+        ],
+        [
+          6.7582706,
+          46.1889909
+        ],
+        [
+          6.7583034,
+          46.1890728
+        ],
+        [
+          6.758234,
+          46.1890841
+        ],
+        [
+          6.7580244,
+          46.1891183
+        ],
+        [
+          6.7577806,
+          46.1891581
+        ],
+        [
+          6.7576254,
+          46.1891834
+        ],
+        [
+          6.7575438,
+          46.1892005
+        ],
+        [
+          6.7573229,
+          46.1892467
+        ],
+        [
+          6.7570856,
+          46.1892963
+        ],
+        [
+          6.7569965,
+          46.189315
+        ],
+        [
+          6.7569179,
+          46.1893344
+        ],
+        [
+          6.7567986,
+          46.1893625
+        ]
+      ],
+      "sector": "Les Prodains"
+    },
+    {
+      "name": "Chavannes gondola",
+      "kind": "Access",
+      "osm": "node/629062139",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.6687291,
+        46.1569639
+      ],
+      "precision": "point",
+      "sheet": "large-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.6687291,46.1569639&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The ticket office is below the gondola departure. Use the station as a meeting point."
+      },
+      "sector": "Les Gets · Chavannes",
+      "services": [
+        "Chavannes central ticket office"
+      ],
+      "tenantSheets": {
+        "Chavannes central ticket office": "large-5"
+      }
+    },
+    {
+      "name": "Champéry–Croix de Culet cable car",
+      "kind": "Access",
+      "osm": "way/256405742",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8711105,
+        46.1749219
+      ],
+      "precision": "building",
+      "sheet": "large-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8711105,46.1749219&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The cable car leaves from the smaller of the adjacent station roofs beside the tracks."
+      },
+      "sector": "Champéry · Village",
+      "services": [
+        "Champéry cable car ticket office"
+      ],
+      "tenantSheets": {
+        "Champéry cable car ticket office": "large-base-2-1"
+      }
+    },
+    {
+      "name": "Grand Paradis chairlift",
+      "kind": "Access",
+      "osm": "node/1627739351",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8595968,
+        46.1638794
+      ],
+      "precision": "point",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8595968,46.1638794&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "Ticket sales are at the foot of the lift. This marks the loading area by the car park."
+      },
+      "sector": "Champéry · Grand Paradis",
+      "services": [
+        "Grand Paradis ticket office"
+      ],
+      "tenantSheets": {
+        "Grand Paradis ticket office": "large-7"
+      }
+    },
+    {
+      "name": "Grand Paradis parking",
+      "kind": "Parking",
+      "osm": "way/39460184",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8600751,
+        46.1641487
+      ],
+      "precision": "lot",
+      "sheet": "large-7",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8600751,46.1641487&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The lot follows the road just east of the lift."
+      },
+      "outline": [
+        [
+          6.8599378,
+          46.1645113
+        ],
+        [
+          6.8600469,
+          46.1646604
+        ],
+        [
+          6.8600688,
+          46.1647856
+        ],
+        [
+          6.8601797,
+          46.1648562
+        ],
+        [
+          6.8602598,
+          46.1648682
+        ],
+        [
+          6.8603214,
+          46.1648628
+        ],
+        [
+          6.8603579,
+          46.1636134
+        ],
+        [
+          6.8602049,
+          46.1634851
+        ],
+        [
+          6.8601337,
+          46.1634292
+        ],
+        [
+          6.859725,
+          46.1636311
+        ],
+        [
+          6.8598335,
+          46.1643087
+        ],
+        [
+          6.8599378,
+          46.1645113
+        ]
+      ],
+      "sector": "Champéry · Grand Paradis"
+    },
+    {
+      "name": "Morgins gondola",
+      "kind": "Access",
+      "osm": "node/617262",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.858124,
+        46.2366924
+      ],
+      "precision": "site",
+      "sheet": "large-8",
+      "aerial": {
+        "result": "site",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.858124,46.2366924&level=18",
+        "checkedOn": "2026-12-20",
+        "observation": "The image shows construction at the valley station. Use this as a general location for the gondola and ticket counters."
+      },
+      "sector": "Morgins",
+      "services": [
+        "Morgins ticket office"
+      ],
+      "tenantSheets": {
+        "Morgins ticket office": "large-9"
+      }
+    },
+    {
+      "name": "Intersport Super Morzine",
+      "kind": "Services",
+      "osm": "node/7631858553",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7032883,
+        46.1833347
+      ],
+      "precision": "point",
+      "sheet": "large-base-1-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7032883,46.1833347&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The shop at 9 Taille de Mas de la Passerelle faces the lower station."
+      },
+      "sector": "Morzine · Super Morzine"
+    },
+    {
+      "name": "La Flamme",
+      "kind": "Dining",
+      "osm": "node/672801727",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7031065,
+        46.1833968
+      ],
+      "precision": "point",
+      "sheet": "large-base-1-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7031065,46.1833968&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The restaurant and ski rental occupy different buildings on the approach to the gondola."
+      },
+      "sector": "Morzine · Super Morzine"
+    },
+    {
+      "name": "Champéry cable car parking",
+      "kind": "Parking",
+      "osm": "way/246108104",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8695588,
+        46.1748364
+      ],
+      "precision": "lot",
+      "sheet": "large-base-2-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8695588,46.1748364&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The lot is west of the cable car and railway station. The published parking point is inside the outline."
+      },
+      "outline": [
+        [
+          6.8693449,
+          46.1752277
+        ],
+        [
+          6.8693988,
+          46.1752354
+        ],
+        [
+          6.8694599,
+          46.1752361
+        ],
+        [
+          6.8695264,
+          46.1752267
+        ],
+        [
+          6.8702,
+          46.175096
+        ],
+        [
+          6.8702633,
+          46.1749953
+        ],
+        [
+          6.8701948,
+          46.174836
+        ],
+        [
+          6.8701759,
+          46.1748401
+        ],
+        [
+          6.869978,
+          46.1744367
+        ],
+        [
+          6.8696617,
+          46.1745442
+        ],
+        [
+          6.8696858,
+          46.1745762
+        ],
+        [
+          6.8688719,
+          46.1748615
+        ],
+        [
+          6.8691131,
+          46.1750923
+        ],
+        [
+          6.8692607,
+          46.1751964
+        ],
+        [
+          6.8692991,
+          46.1752165
+        ],
+        [
+          6.8693449,
+          46.1752277
+        ]
+      ],
+      "sector": "Champéry · Village"
+    },
+    {
+      "name": "Le Petit Baroudeur Backpacker",
+      "kind": "Lodging",
+      "osm": "way/275620521",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8710313,
+        46.1753162
+      ],
+      "precision": "building",
+      "sheet": "large-base-2-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8710313,46.1753162&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hostel, sports shop and restaurant share Route de la Fin 11 just north of the cable car."
+      },
+      "sector": "Champéry · Village",
+      "services": [
+        "Borgeat Sports ski rental"
+      ],
+      "tenantSheets": {
+        "Borgeat Sports ski rental": "large-base-2-4",
+        "Café Restaurant Le Gueullhi": "large-base-2-5"
+      },
+      "food": [
+        "Café Restaurant Le Gueullhi"
+      ]
+    },
+    {
+      "name": "Champéry railway station",
+      "kind": "Access",
+      "osm": "node/339478753",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8713721,
+        46.1750001
+      ],
+      "precision": "point",
+      "sheet": "large-base-2-6",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8713721,46.1750001&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The station point is on the railway line just east of the cable car building."
+      },
+      "sector": "Champéry · Village"
+    },
+    {
+      "name": "Pléney parking entrance",
+      "kind": "Parking",
+      "osm": "node/9950764580",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.7005725,
+        46.1805377
+      ],
+      "precision": "point",
+      "sheet": "large-pair-1-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7005725,46.1805377&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named garage entrance is on the short access road northwest of the gondola. The published height agrees with the mapped entrance. Check signs for the ramp."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Morzine · Pléney"
+    },
+    {
+      "name": "Office du Tourisme parking entrance",
+      "kind": "Parking",
+      "osm": "node/634191358",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.702608,
+        46.1816311
+      ],
+      "precision": "point",
+      "sheet": "large-pair-1-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.702608,46.1816311&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped garage entrance lies beside the village square on Taille du Grand Mas. The paved plaza is above the garage."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Morzine · Pléney"
+    },
+    {
+      "name": "Berger Ski rental",
+      "kind": "Services",
+      "osm": "node/9942127723",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.702111,
+        46.1801507
+      ],
+      "precision": "point",
+      "sheet": "large-pair-1-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.702111,46.1801507&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named shop on the road facing the station matches number 179. The published reference is closer to the slope."
+      },
+      "sector": "Morzine · Pléney"
+    },
+    {
+      "name": "Hôtel L’Équipe",
+      "kind": "Lodging",
+      "osm": "node/9942120602",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7024645,
+        46.1800605
+      ],
+      "precision": "point",
+      "sheet": "large-pair-1-5",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7024645,46.1800605&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The hotel at 733 avenue de Joux Plane is just east of the terminal. The pool and sauna share this pin."
+      },
+      "sector": "Morzine · Pléney",
+      "services": [
+        "L’Équipe indoor pool",
+        "L’Équipe sauna"
+      ],
+      "tenantSheets": {
+        "L’Équipe indoor pool": "large-pair-1-5",
+        "L’Équipe sauna": "large-pair-1-5"
+      }
+    },
+    {
+      "name": "Nyon south parking",
+      "kind": "Parking",
+      "osm": "way/304240309",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7165072,
+        46.1657692
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-2-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7165072,46.1657692&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The named public parking strip follows the forest edge south of the separate cable car lot. The shelters across the road are excluded."
+      },
+      "outline": [
+        [
+          6.7162446,
+          46.1658295
+        ],
+        [
+          6.7164632,
+          46.1656771
+        ],
+        [
+          6.7165264,
+          46.1656595
+        ],
+        [
+          6.7166739,
+          46.1656353
+        ],
+        [
+          6.7167303,
+          46.1656316
+        ],
+        [
+          6.716851,
+          46.1656279
+        ],
+        [
+          6.7169507,
+          46.1656135
+        ],
+        [
+          6.7169475,
+          46.165653
+        ],
+        [
+          6.7169395,
+          46.1656646
+        ],
+        [
+          6.7169065,
+          46.1656873
+        ],
+        [
+          6.7168635,
+          46.1657005
+        ],
+        [
+          6.7168297,
+          46.1657089
+        ],
+        [
+          6.7167865,
+          46.1657208
+        ],
+        [
+          6.7167492,
+          46.1657356
+        ],
+        [
+          6.7167124,
+          46.1657523
+        ],
+        [
+          6.7166851,
+          46.1657681
+        ],
+        [
+          6.7164731,
+          46.1658944
+        ],
+        [
+          6.7164222,
+          46.1659248
+        ],
+        [
+          6.7162446,
+          46.1658295
+        ]
+      ],
+      "sector": "Morzine · Nyon"
+    },
+    {
+      "name": "Téléphérique de Nyon shuttle stop",
+      "kind": "Access",
+      "osm": "node/3087597756",
+      "osmTimestamp": "2020-05-01T12:01:03Z",
+      "point": [
+        6.7149691,
+        46.1679816
+      ],
+      "precision": "point",
+      "sheet": "large-pair-2-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7149691,46.1679816&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The winter line N stop is at the bend north of the lower terminal. Check signs for travel direction."
+      },
+      "sector": "Morzine · Nyon"
+    },
+    {
+      "name": "Chavannes underground parking entrance",
+      "kind": "Parking",
+      "osm": "node/13613927270",
+      "osmTimestamp": "2026-03-03T09:01:07Z",
+      "point": [
+        6.6683275,
+        46.1569911
+      ],
+      "precision": "point",
+      "sheet": "large-pair-3-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.6683275,46.1569911&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The mapped Parking du Centre entrance has the alternate name Les Chavannes and sits on the approach beside the lift."
+      },
+      "parkingPoint": "entrance",
+      "sector": "Les Gets · Chavannes"
+    },
+    {
+      "name": "Chavannes Express chairlift",
+      "kind": "Access",
+      "osm": "node/629062103",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.668282,
+        46.1567815
+      ],
+      "precision": "point",
+      "sheet": "large-pair-3-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.668282,46.1567815&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The chairlift loading area is separate from the gondola building."
+      },
+      "sector": "Les Gets · Chavannes"
+    },
+    {
+      "name": "École de ski 360° Les Gets",
+      "kind": "Services",
+      "osm": "node/11432186940",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.6679211,
+        46.1568938
+      ],
+      "precision": "point",
+      "sheet": "large-pair-3-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.6679211,46.1568938&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The ski school is in the snowfront shop row west of the lift."
+      },
+      "sector": "Les Gets · Chavannes"
+    },
+    {
+      "name": "Michaud Sports Ranfolly ski rental",
+      "kind": "Services",
+      "osm": "node/13361326180",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.6679767,
+        46.1569318
+      ],
+      "precision": "point",
+      "sheet": "large-pair-3-4",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.6679767,46.1569318&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The rental point is on the adjacent shop frontage near the garage access."
+      },
+      "sector": "Les Gets · Chavannes"
+    },
+    {
+      "name": "Morgins P6",
+      "kind": "Parking",
+      "osm": "way/1000454601",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8567384,
+        46.2368099
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-4-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8567384,46.2368099&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published Place du 6 Août point falls within the parking area. The view shows an irregular surface near construction. Verify current bay access on arrival."
+      },
+      "outline": [
+        [
+          6.8569817,
+          46.2370364
+        ],
+        [
+          6.8571846,
+          46.2370052
+        ],
+        [
+          6.8571469,
+          46.2365564
+        ],
+        [
+          6.8567937,
+          46.2365934
+        ],
+        [
+          6.8567407,
+          46.2366036
+        ],
+        [
+          6.8564124,
+          46.2365812
+        ],
+        [
+          6.8562081,
+          46.2370317
+        ],
+        [
+          6.8564292,
+          46.2370635
+        ],
+        [
+          6.8569817,
+          46.2370364
+        ]
+      ],
+      "sector": "Morgins"
+    },
+    {
+      "name": "Morgins P5",
+      "kind": "Parking",
+      "osm": "way/1008909477",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8572066,
+        46.2376348
+      ],
+      "precision": "lot",
+      "sheet": "large-pair-4-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8572066,46.2376348&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The published coordinate lies inside the north–south row of parked cars on the central square."
+      },
+      "outline": [
+        [
+          6.8570385,
+          46.2378503
+        ],
+        [
+          6.8571655,
+          46.2378759
+        ],
+        [
+          6.8573746,
+          46.2374212
+        ],
+        [
+          6.857247,
+          46.2373938
+        ],
+        [
+          6.8570385,
+          46.2378503
+        ]
+      ],
+      "sector": "Morgins"
+    },
+    {
+      "name": "Morgins tourist office",
+      "kind": "Services",
+      "osm": "node/11723185135",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        6.8581617,
+        46.2374176
+      ],
+      "precision": "point",
+      "sheet": "large-pair-4-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.8581617,46.2374176&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The tourism office is on the north side of the lift approach beside the square."
+      },
+      "sector": "Morgins"
     }
   ]
 }

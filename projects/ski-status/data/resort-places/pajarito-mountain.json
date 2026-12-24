@@ -22,7 +22,14 @@
         -106.3952581,
         35.8867111
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3977529,35.8846899,-106.3927633,35.8887323/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-06-14",
+        "observation": "The 2022 photo shows a small pale roof between the trees by the top of Aspen Triple. The later view is shaded."
+      }
     },
     {
       "name": "Pajarito Lodge",
@@ -33,7 +40,13 @@
         -106.390701,
         35.894815
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3930494,35.8925829,-106.3880593,35.8966254/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_030_20240710&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-10"
+      }
     },
     {
       "name": "Snow Sports School",
@@ -44,7 +57,14 @@
         -106.3904077,
         35.8943933
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3929027,35.8923721,-106.3879127,35.8964145/900x900.jpg?collection=naip&item=nm_m_3510605_se_13_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-06-14",
+        "observation": "The oblong roof matches the school footprint near the beginner lift. Confirm the lesson meeting point with the resort."
+      }
     }
   ]
 }

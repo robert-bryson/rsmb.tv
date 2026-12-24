@@ -20,7 +20,12 @@
         10.2306932,
         47.1302927
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46031/69260.jpeg"
+      }
     },
     {
       "name": "Maiensee",
@@ -31,7 +36,12 @@
         10.214938,
         47.1277896
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46033/69255.jpeg"
+      }
     }
   ]
 }

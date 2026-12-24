@@ -22,7 +22,12 @@
         12.329646,
         46.7311203
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.329646,46.7311203&level=17"
+      }
     },
     {
       "name": "Helmhanghütte",
@@ -33,7 +38,12 @@
         12.3722888,
         46.6974468
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3722888,46.6974468&level=17"
+      }
     },
     {
       "name": "Jägerhütte",
@@ -44,7 +54,12 @@
         12.3535086,
         46.7150407
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3535086,46.7150407&level=17"
+      }
     },
     {
       "name": "Lärchenhütte",
@@ -55,7 +70,12 @@
         12.371472,
         46.7067459
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.371472,46.7067459&level=17"
+      }
     },
     {
       "name": "Zin Fux",
@@ -66,7 +86,12 @@
         12.3828812,
         46.680259
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3828812,46.680259&level=17"
+      }
     },
     {
       "name": "Punka Service Center",
@@ -77,7 +102,12 @@
         12.328495,
         46.731269
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.328495,46.731269&level=17"
+      }
     },
     {
       "name": "Reinhold Messner Haus",
@@ -88,7 +118,12 @@
         12.3636757,
         46.7156019
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3636757,46.7156019&level=17"
+      }
     }
   ]
 }

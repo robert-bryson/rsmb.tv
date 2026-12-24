@@ -174,6 +174,7 @@ export function selectedSkiPasses({ passes = [], product }: SkiPassSelection = {
 
 interface SkiAreaFilters extends SkiPassSelection {
     query?: string;
+    featureAreas?: ReadonlySet<string>;
     region?: string;
     locations?: SkiLocationFilters;
     night?: boolean;
@@ -190,10 +191,23 @@ export function matchesSkiPass(area: SkiArea, filter: PassFilter, product?: SkiP
     return area.passes.some(membership => matchesPassFilter(membership, filter));
 }
 
+export function normalizeSkiSearch(text: string) {
+    return normalizeSearch(text.replace(/[’']/g, '')).replaceAll('ß', 'ss').replaceAll('ø', 'o');
+}
+
+/** The list, map and feature suggestions must agree on which resorts match. */
+export function skiAreaSearchText(area: SkiArea) {
+    const { regions, countries } = skiLocationParts(area);
+    return normalizeSkiSearch([
+        area.name, area.id, area.locality, area.region, ...regions.map(place => place.label), ...skiAreaCountries(area),
+        ...countries.map(place => place.label), skiingSuspension(area) ?? skiingLabels[area.skiing], ...(area.aliases ?? []),
+    ].join(' '));
+}
+
 export function filterSkiAreas(areas: readonly SkiArea[], {
-    query = '', region, locations, passes = [], night, skiing, product, operations, seasonMonth,
+    query = '', featureAreas, region, locations, passes = [], night, skiing, product, operations, seasonMonth,
 }: SkiAreaFilters = {}) {
-    const words = normalizeSearch(query).split(' ').filter(Boolean);
+    const words = normalizeSkiSearch(query).split(' ').filter(Boolean);
     const selectedPasses = selectedSkiPasses({ passes, product });
     return areas.filter(area => {
         if (region && !matchesSkiLocation(area, region)) return false;
@@ -208,12 +222,8 @@ export function filterSkiAreas(areas: readonly SkiArea[], {
             if (!matchesOperatingStatus(status, operations.filter)) return false;
         }
         if (seasonMonth && !includesSeasonMonth(typicalSkiSeason(area), seasonMonth)) return false;
-        if (!words.length) return true;
-        const { regions, countries } = skiLocationParts(area);
-        const searchable = normalizeSearch([
-            area.name, area.locality, area.region, ...regions.map(place => place.label), ...skiAreaCountries(area),
-            ...countries.map(place => place.label), suspension ?? skiingLabels[area.skiing], ...(area.aliases ?? []),
-        ].join(' '));
+        if (!words.length || featureAreas?.has(area.id)) return true;
+        const searchable = skiAreaSearchText(area);
         return words.every(word => searchable.includes(word));
     });
 }

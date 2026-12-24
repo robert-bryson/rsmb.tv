@@ -27,7 +27,12 @@
       ],
       "services": [
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.921228,49.717917&level=17"
+      }
     },
     {
       "name": "Ridge Day Lodge",
@@ -45,7 +50,12 @@
       "services": [
         "Rentals",
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9329902,49.7163589&level=17"
+      }
     },
     {
       "name": "Black Forest Day Lodge",
@@ -60,7 +70,14 @@
       "services": [
         "Rentals",
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44607/22240",
+        "observation": "The alternate mosaic shows a square roof matching the lodge footprint beside Black Forest Express. The operator also lists the lodge.",
+        "support": "https://www.bigwhite.com/explore/food-dining/restaurants-food-trucks-market/vista-black-forest-day-lodge"
+      }
     },
     {
       "name": "Village Centre Mall",
@@ -83,7 +100,12 @@
         "Ski & Board School",
         "Kids Centre",
         "Washrooms"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9264314,49.7215763&level=17"
+      }
     },
     {
       "name": "Black Forest parking",
@@ -140,7 +162,14 @@
         -118.9125107,
         49.7242743
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44608/22241",
+        "observation": "The gravel parking area follows the broad clearing beside the day lodge. Check the signed winter limits.",
+        "support": "https://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free"
+      }
     },
     {
       "name": "Happy Valley parking",
@@ -230,7 +259,12 @@
         49.7169308
       ],
       "precision": "lot",
-      "note": "Shared lot. The overnight permit section is only part of this area."
+      "note": "Shared lot. The overnight permit section is only part of this area.",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9237911,49.7169308&level=15"
+      }
     },
     {
       "name": "Gem Lake parking",
@@ -287,7 +321,12 @@
         -118.9802972,
         49.7445313
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9802972,49.7445313&level=15"
+      }
     },
     {
       "name": "Ridge parking",
@@ -328,7 +367,12 @@
         -118.9342661,
         49.7159588
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9342661,49.7159588&level=16"
+      }
     },
     {
       "name": "The Woods",
@@ -339,7 +383,12 @@
         -118.9262293,
         49.7221618
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9262293,49.7221618&level=17"
+      }
     },
     {
       "name": "White Crystal Inn",
@@ -353,7 +402,12 @@
       "precision": "building",
       "food": [
         "The BullWheel"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9252466,49.7220466&level=17"
+      }
     },
     {
       "name": "Chateau Big White",
@@ -367,7 +421,12 @@
       "precision": "building",
       "food": [
         "Black Diamond Bar & Grill"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9284776,49.7215047&level=17"
+      }
     },
     {
       "name": "Snowshoe Sam’s",
@@ -382,7 +441,12 @@
       "food": [
         "Toasty",
         "Sopra Italian Kitchen"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9289673,49.7218582&level=17"
+      }
     },
     {
       "name": "The Market",
@@ -396,7 +460,12 @@
       "precision": "building",
       "services": [
         "Wine Store"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9278022,49.7219466&level=17"
+      }
     },
     {
       "name": "Snow Ghost Inn",
@@ -410,7 +479,12 @@
       "precision": "building",
       "food": [
         "Fourth Ace Bar & Smokehouse"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.9311612,49.7212907&level=17"
+      }
     },
     {
       "name": "Inn at Big White",
@@ -424,7 +498,12 @@
       "precision": "building",
       "food": [
         "The Fat Marmot"
-      ]
+      ],
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.929193,49.7210005&level=17"
+      }
     },
     {
       "name": "Urban Retreat Hostel",
@@ -435,7 +514,12 @@
         -118.929521,
         49.7241358
       ],
-      "precision": "site"
+      "precision": "site",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.929521,49.7241358&level=17"
+      }
     }
   ]
 }

@@ -66,7 +66,12 @@
         -119.1018185,
         50.3606088
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.1018185,50.3606088&level=17"
+      }
     },
     {
       "name": "Main lodge lot",
@@ -127,7 +132,12 @@
         -119.1048229,
         50.3623195
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.1048229,50.3623195&level=15"
+      }
     },
     {
       "name": "Black Prince Cabin",
@@ -138,7 +148,13 @@
         -119.0938838,
         50.3796609
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44236/22175",
+        "observation": "The alternate view shows the small cabin in a trail clearing. Its mapped roof sits by the Black Prince junction."
+      }
     }
   ]
 }

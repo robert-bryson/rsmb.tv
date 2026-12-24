@@ -22,7 +22,13 @@
         -105.7833043,
         39.9676539
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7864181,39.9652529,-105.7811437,39.9692953/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Heck's Tavern",
@@ -33,7 +39,13 @@
         -105.7831769,
         39.9678584
       ],
-      "precision": "point"
+      "precision": "point",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7864181,39.9652529,-105.7811437,39.9692953/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Traveler's Rest",
@@ -44,7 +56,13 @@
         -105.7760659,
         39.9681611
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7787032,39.9661399,-105.7734286,39.9701823/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Yager House",
@@ -55,7 +73,13 @@
         -105.7841291,
         39.9666898
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7864181,39.9652529,-105.7811437,39.9692953/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Activities Center and Day Lodge parking",
@@ -92,7 +116,13 @@
         -105.7843849,
         39.967442
       ],
-      "precision": "lot"
+      "precision": "lot",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7864181,39.9652529,-105.7811437,39.9692953/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     },
     {
       "name": "Cabin Creek Stables",
@@ -103,7 +133,13 @@
         -105.7770015,
         39.9710798
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.7796389,39.9690586,-105.7743641,39.973101/900x900.jpg?collection=naip&item=co_m_3910502_ne_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-08-21"
+      }
     }
   ]
 }

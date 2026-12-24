@@ -20,7 +20,12 @@
         -119.9029808,
         49.3900976
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9029808,49.3900976&level=17"
+      }
     },
     {
       "name": "Ticket Office",
@@ -31,7 +36,12 @@
         -119.903843,
         49.390635
       ],
-      "precision": "building"
+      "precision": "building",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.903843,49.390635&level=17"
+      }
     }
   ]
 }
