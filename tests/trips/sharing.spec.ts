@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { atlas, atlasCamera, mockAtlasAssets, paintedRoute } from './atlasTestHelpers';
+import { atlas, atlasCamera, expectedAtlasShareUrl, mockAtlasAssets, paintedRoute } from './atlasTestHelpers';
 
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); await mockAtlasAssets(page); });
 
@@ -38,7 +38,7 @@ test('selection, panel, presentation, pan, and zoom produce a shareable view in 
     await page.getByRole('button', { name: 'Share map' }).click();
     await expect(page.getByRole('status')).toContainText('Link copied');
     const copied = await page.evaluate(() => (window as unknown as { copiedAtlasUrl: string }).copiedAtlasUrl);
-    expect(copied).toBe(page.url().replace(atlas, '/adv-atlas'));
+    expect(copied).toBe(expectedAtlasShareUrl(page));
     expect(new URL(copied).searchParams.get('country')).toBe('CA');
     expect(new URL(copied).searchParams.get('sort')).toBe('miles-desc');
     expect(await page.evaluate(() => history.length)).toBe(historyLength);
@@ -95,7 +95,7 @@ test('manual sharing remains usable without native sharing or clipboard permissi
     const share = page.getByRole('button', { name: 'Share map' });
     await share.click();
     const input = page.getByRole('textbox', { name: 'Copy this map link' });
-    await expect(input).toHaveValue(page.url().replace(atlas, '/adv-atlas'));
+    await expect(input).toHaveValue(expectedAtlasShareUrl(page));
     await expect(input).toBeFocused();
     await input.press('Escape');
     await expect(input).toHaveCount(0);
