@@ -344,13 +344,18 @@ test('shows a selectable share link when the browser cannot copy it', { tag: '@s
         Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('Clipboard denied')) } });
     });
     await page.goto(`${path}?status=all&view=results&pass=ikon&pass=indy`);
-    await page.getByRole('searchbox', { name: 'Search areas' }).fill('whaleback');
+    const search = page.getByRole('searchbox', { name: 'Search areas' });
+    await search.fill('whaleback');
+    await search.press('Enter');
+    await expect(page.getByRole('listbox', { name: 'Ski areas and features' })).toBeHidden();
     const share = page.getByRole('button', { name: 'Share current view', exact: true });
     await share.click();
     const dialog = page.getByRole('dialog', { name: 'Share current view', exact: true });
     const link = dialog.getByRole('textbox', { name: 'Copy this link' });
     await expect(link).toBeFocused();
-    const params = new URL(await link.inputValue()).searchParams;
+    const url = new URL(await link.inputValue());
+    expect(url.pathname).toBe('/ski-status');
+    const params = url.searchParams;
     expect(Object.fromEntries(params)).toMatchObject({ view: 'results', q: 'whaleback' });
     expect(params.getAll('pass')).toEqual(['ikon', 'indy']);
     await link.press('Escape');
@@ -1889,6 +1894,7 @@ test('restores feature queries, scrolls past the first matches and marks a speci
     await expect(list.getByRole('option').nth(30)).toBeAttached();
     await search.fill('aiguille croche');
     await list.getByRole('option', { name: /Aiguille Croche.*Peak/ }).first().click();
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready', { timeout: 15_000 });
     await expect(page.locator('.ski-search-landmark')).toHaveText('Aiguille Croche');
     const layers = page.getByRole('button', { name: 'Layers', exact: true });
     await layers.click();

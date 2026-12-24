@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import SkiStatus from '../pages/SkiStatus';
+import { SkiSearch } from '../features/ski-status/SkiSearch';
+import { skiAreas } from '../features/ski-status/catalog';
 import { loadConditionsFeed, type ConditionsFeed } from '../features/ski-status/conditions-feed';
 import { captureSkiMapArea, encodeSkiMapArea } from '../features/ski-status/skiMapArea';
 
@@ -136,6 +138,26 @@ it('commits a searched area and applies the same matches in Compare', async () =
     fireEvent.click(within(compare).getByRole('button', { name: 'Clear map area' }));
     expect(compare).toHaveFocus();
     expect(await screen.findByRole('button', { name: 'Whaleback Mountain' })).toBeVisible();
+});
+
+it('keeps suggestions closed when the directory arrives after Enter commits an area filter', () => {
+    const commit = vi.fn();
+    const requestIndex = vi.fn();
+    const props = { input: { current: null }, query: 'whaleback', onChange: vi.fn(), onChoose: vi.fn(), onClear: vi.fn(), onCommit: commit };
+    const loading = { results: [], featureAreas: undefined, hasAreas: false, loading: true, offline: false, requestIndex };
+    const view = render(<SkiSearch {...props} search={loading} />);
+    const input = screen.getByRole('searchbox');
+    fireEvent.focus(input);
+    expect(screen.getByRole('status')).toHaveTextContent('Searching features');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(commit).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('status')).toBeNull();
+    const area = skiAreas.find(area => area.id === 'whaleback')!;
+    const loaded = { ...loading, loading: false, hasAreas: true, results: [{ area, rank: 0 }] };
+    view.rerender(<SkiSearch {...props} search={loaded} />);
+    expect(screen.queryByRole('listbox')).toBeNull();
+    fireEvent.click(input);
+    expect(screen.getByRole('option')).toHaveTextContent(area.name);
 });
 
 it('starts a new comparison at the first row after a search or pass change', async () => {

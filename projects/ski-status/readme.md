@@ -29,6 +29,7 @@ For one unverified partner, follow its pass link. For several, remove the produc
 - Search by name, alternative name, town, state, province, country, or skiing type. Select **Clear search** to remove the search text.
 - Use the same search field for lifts, runs, trails, peaks, cameras, parking, lodges, cafés and other facilities. Try **Café Soleil Sun Peaks**, **Ridge Run Heavenly** or **P2 Cimone**. Results include the resort and, when available, the base or host building. Accents are optional.
 - Choose a suggestion with the arrow keys and Enter. Press Escape to close the suggestions.
+- To share an area filter, enter the resort name. Press Enter without selecting a suggestion, then select **Share current view**.
 - A search can find resorts outside the selected region. Selecting a result removes conflicting location filters for that view.
   If only features match, the list shows their ski areas.
 - Selecting the search field loads the feature directory. A saved query also starts the download.

@@ -62,7 +62,8 @@ export function SkiSearch({ input, query, search, onChange, onChoose, onCommit, 
                     event.preventDefault();
                     if (current >= 0) choose(results[current]);
                     else if (visible && !hasAreas) choose(results[0]);
-                    else { reset(loading); onCommit(); }
+                    // A late directory response must not reopen the list over the controls.
+                    else { reset(false); onCommit(); }
                 }
             }} placeholder="Search areas & features" />
         {query && <SkiIconButton className="ski-search-clear ski-quiet-button" icon="close" label="Clear search"
