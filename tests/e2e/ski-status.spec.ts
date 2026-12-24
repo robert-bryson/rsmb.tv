@@ -5780,6 +5780,28 @@ test('keeps phone results and comparisons usable when the basemap fails', async 
     await renderer!.dispose();
 });
 
+test('keeps Getting there under the pointer while the camera button loads', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 411, height: 796 });
+    await prepare(page);
+    let loadCameras!: () => void;
+    const gate = new Promise<void>(resolve => { loadCameras = resolve; });
+    await page.route('**/SkiResortCameras.tsx*', async route => {
+        await gate;
+        await route.continue();
+    });
+    await page.goto(`${path}?view=results&status=all&area=whistler-blackcomb`);
+    const details = resort(page, 'Whistler Blackcomb');
+    const directions = details.getByRole('button', { name: 'Getting there' });
+    const cameras = details.getByRole('button', { name: /^Cameras \(/ });
+    await expect(directions).toBeInViewport();
+    await expect(cameras).toHaveCount(0);
+    const target = (await directions.boundingBox())!;
+    loadCameras();
+    await expect(cameras).toBeVisible();
+    await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
+    await expect(details.getByText('Driving access', { exact: true })).toBeFocused();
+});
+
 for (const [width, height] of [[320, 780], [390, 844], [1366, 900]]) {
     test(`Getting there scrolls only the details panel at ${width}px`, { tag: '@ski-webkit' }, async ({ page }) => {
         await page.setViewportSize({ width, height });

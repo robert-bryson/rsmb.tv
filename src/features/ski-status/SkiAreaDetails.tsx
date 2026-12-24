@@ -339,13 +339,14 @@ export function SkiAreaDetails({ facts, area, units, sectionRef, onClose, onShow
                 {officialConditions && <a className={linkClass} href={officialConditions.url}>{officialConditions.label}</a>}
             </div>
             <div className="ski-today-actions">
-                <ResortCameraControl area={area} />
                 {onShowDriving && <button type="button" className="ski-control" aria-controls="ski-driving-access" onClick={onShowDriving}>Getting there</button>}
                 {onShowTerrain && <button type="button" className="ski-control" aria-controls="ski-results-map"
                     onClick={onShowTerrain}>{terrainMapped ? 'Show runs and lifts' : 'Show mountain view'}</button>}
                 {onExplore3d && area.skiing !== 'indoor' && <button type="button" className="ski-control"
                     aria-controls="ski-results-map" onClick={onExplore3d}>Explore 3D</button>}
                 {comparisonControl}
+                {/* Load cameras last so the other buttons stay under the user's finger. */}
+                <ResortCameraControl area={area} />
             </div>
             {opening && <p>Planned opening <time dateTime={opening}>{opening}</time></p>}
             {report && <div>
