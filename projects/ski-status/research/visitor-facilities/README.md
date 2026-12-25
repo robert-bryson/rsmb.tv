@@ -1,6 +1,6 @@
 # Visitor facilities across the winter map inventory
 
-December 24, 2026 · [Current inventory](parking-snow/current.csv) · [Original 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
+December 24, 2026 · [Current inventory](parking-onsite/current.csv) · [Original 41 groups](batches.csv) · [403 area results](coverage.csv) · [Destination evidence](review.csv) · [Source inventory](maps.csv) · [Lodge checks](controls.csv)
 
 ## Current coverage
 
@@ -10,19 +10,23 @@ A single pin can represent several destinations in one building.
 | Parking feature | Count |
 | --- | ---: |
 | Mapped lot outlines | 534 |
-| Partial outlines | 57 |
+| Partial outlines | 60 |
 | Garage locations | 23 |
 | Garage entrances | 6 |
-| Approximate sites | 8 |
+| Approximate sites | 5 |
 | **Total parking pins** | **628** |
 
-[Parking by area](parking-snow/areas.csv) lists 408 areas with parking. Of these, 401 have an outline, garage or garage entrance.
+[Parking by area](parking-onsite/areas.csv) lists 408 areas with parking. Of these, 404 have an outline, garage or garage entrance.
 One parking pin counts toward coverage even if other bases lack parking.
 The map records locations. The seasonal access guide records driving destinations and parking rules separately.
 
 ## Review history
 
-Each review preserves its own totals. Start with the [current inventory](parking-snow/current.csv) to check the published map.
+Each review preserves its own totals. Start with the [current inventory](parking-onsite/current.csv) to check the published map.
+
+The [winter photo review](parking-onsite/README.md) checked the six remaining sites in [three batches](parking-onsite/batches.csv). Whitecap gained a partial outline. The Fondo Piccolo marker moved 30.2 m toward the car rows near Grizzly. Its position remains approximate. See the [12 photos](parking-onsite/photos.csv), [decisions and coordinates](parking-onsite/locations.csv) and [five open checks](parking-onsite/followups.csv).
+
+The [photo and coordinate review](parking-ground/README.md) revisited eight sites. Shames and Brides-les-Bains gained partial outlines. The Plain Valley marker moved to the winter field. Its position remains approximate. See the [three batches](parking-ground/batches.csv), [18 reference positions](parking-ground/checks.csv), [marker movements](parking-ground/locations.csv) and [six open checks](parking-ground/followups.csv).
 
 The [snow and traffic review](parking-snow/README.md) compared winter images and plans for 15 markers at 14 areas. Five moved and seven gained partial outlines. Areas with an outline, garage or garage entrance rose from 395 to 401. See [parking by area](parking-snow/areas.csv), [four batches](parking-snow/batches.csv), [positions and winter dates](parking-snow/locations.csv) and [eight remaining checks](parking-snow/followups.csv).
 
@@ -104,7 +108,7 @@ The drawing check leaves out one label at a time and fits an affine transformati
 
 ## Continuing the review
 
-For parking, check the [eight approximate sites](parking-snow/followups.csv) and the [four areas without pins](area-parking/README.md#four-areas-without-a-pin).
+For parking, check the [five approximate sites](parking-onsite/followups.csv), [operator questions](parking-onsite/questions.md) and [four areas without pins](area-parking/README.md#four-areas-without-a-pin).
 For other facilities, compare the [aerial follow-ups](aerial-review/coverage.csv) with the 40 `existing-only` rows of the [village review](village-review/coverage.csv). The original visual checklist also has unlocated labels at Teton Village, Mont Sutton and Jigatake. Prioritize current operator base maps, larger source images and local-language directories. Recheck undated or older evidence before relying on a tenant name.
 
 The lodge and parking record columns count source rows. Some rows cover groups of lots and some cover policies. They are unsuitable as totals for all real facilities. Blank control cells mean no eligible comparison. Use counts across batches to compute a combined rate. The pilot remains a separate baseline.
@@ -114,6 +118,9 @@ The lodge and parking record columns count source rows. Some rows cover groups o
 Run these commands from the repository root with Python 3. The default check is read-only.
 It uses the original archive, local text and geographic snapshots, and the tracked CSV files.
 Use `--batch` to limit verification and suggestions to one group.
+The tools read `.cache/ski-status-nas/assets` by default.
+For another location, export `SKI_ASSETS_ROOT` in the shell that runs Python.
+Install NumPy and Pillow for the photo archive check.
 
 For a building correction without a host, check the new point against each footprint.
 Use two source datasets or one dataset and a verified address.
@@ -131,11 +138,14 @@ The reports restore the positions from each review before they compare images.
 python3 -B projects/ski-status/scripts/visitor_facilities.py --batch 9 --suggest .cache/ski-status-facilities/batch9.csv
 python3 -B projects/ski-status/scripts/visitor_facilities.py
 python3 -B projects/ski-status/scripts/visitor_checks.py
+python3 -B projects/ski-status/scripts/visitor_catalog_archive.py --ground
 python3 -B projects/ski-status/scripts/visitor_aerial_report.py
 python3 -B projects/ski-status/scripts/visitor_expansion_report.py
 python3 -B projects/ski-status/scripts/visitor_parking_report.py
 python3 -B projects/ski-status/scripts/visitor_parking_report.py --winter
 python3 -B projects/ski-status/scripts/visitor_parking_report.py --snow
+python3 -B projects/ski-status/scripts/visitor_parking_report.py --ground
+python3 -B projects/ski-status/scripts/visitor_parking_report.py --onsite
 npm run test:ski-terrain
 npx --no-install vitest run src/test/skiResortPlaces.test.ts src/test/skiResortPlacesDetails.test.tsx
 ```
@@ -147,12 +157,19 @@ Open the local reports in `.cache/ski-status-facilities`.
 | No option | `parking-precision.html` | 65 | 170 |
 | `--winter` | `winter-parking.html` | 44 | 155 |
 | `--snow` | `parking-snow.html` | 15 | 103 |
+| `--ground` | `parking-ground.html` | 8 | 33 |
+| `--onsite` | `parking-onsite.html` | 6 | 33 |
 
 The reports revisit some sites. Do not add the location counts to calculate coverage.
 Use the **Mapped lots** filter to see new and retained lot outlines.
 Select **Partial sections** for outlines that cover only part of a lot.
 
-The default archive is `.cache/ski-status-nas/assets`. The working directory is `.cache/ski-status-facilities`.
+The `--ground` archive check reads GPS coordinates and capture dates from the original photos in both photo reviews.
+Each camera marker identifies the photographer's position. A camera position cannot establish a parking boundary.
+The reports compare each winter review with its saved coordinates and counts.
+If a row is stale, check the batch evidence before you regenerate the CSV files.
+
+The working directory is `.cache/ski-status-facilities`.
 Restore `geo`, `text`, the [first 21 areas](aerial-review/README.md#reproduction), [expansion crops](aerial-expansion/README.md#reproduce-or-continue) and [alternate surveys](aerial-followup/README.md#inputs-and-replay).
 Restore the [position references](precision-review/README.md#replay), [height samples](site-review/README.md#replay) and [regional images](access-review/README.md#coverage-and-replay).
 Open `access-review.html` for the seven access checks.
@@ -164,6 +181,17 @@ swiftc -O projects/ski-status/scripts/read-resort-map.swift -o .cache/ski-status
 python3 -B projects/ski-status/scripts/prepare_visitor_maps.py --reader .cache/ski-status-facilities/read --area stevens-pass
 ```
 
-For a refresh, keep the original checksums and update the working inventory and geographic snapshot together. Review the candidate file against the specific operator page and map feature. Update the approved rows and run the generator with `--write --date YYYY-MM-DD` for the full reviewed set. Check the diff and run the tests. The generator stops on missing pages, changed sources, stale files and invalid geometry. Retire a file explicitly if an area loses its last supported destination.
+### Refresh the inventory
+
+1. Keep the original checksums.
+2. Update the working inventory and the geographic snapshot together.
+3. Compare the candidate file with the operator page and the map feature.
+4. Update the approved rows.
+5. Run `visitor_facilities.py --write --date YYYY-MM-DD` for the full reviewed set.
+6. Check the diff for unrelated changes.
+7. Run the tests.
+
+The generator stops on missing pages, changed sources, stale files and invalid geometry.
+Retire a file explicitly if an area loses its last supported destination.
 
 At review time, 120 additional map files for 81 areas passed the local archive check. The manifest is `.cache/ski-status-nas/assets/manifests/20261219T023417Z.json`. Copying the archive and checkpoint to the NAS is pending. Raw map images, OCR output and geographic query responses stay outside the website bundle.

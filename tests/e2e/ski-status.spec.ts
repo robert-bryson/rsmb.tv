@@ -1852,6 +1852,9 @@ test('searches all ski areas for facilities, parking and terrain from the header
     await search.fill('heavenly unnamed magic carpet 2');
     await list.getByRole('option', { name: /^Unnamed magic carpet 2.*Heavenly/ }).click();
     await expect(report.getByRole('heading', { name: 'Unnamed magic carpet 2' })).toBeVisible();
+    await search.fill('zao unnamed downhill run 1');
+    await list.getByRole('option', { name: /^Unnamed downhill run 1.*Zao/i }).click();
+    await expect(report.getByRole('heading', { name: 'Unnamed downhill run 1' })).toBeVisible();
     await search.fill('upper powder bowl heavenly');
     await list.getByRole('option', { name: /Upper Powder Bowl.*No mapped position/ }).click();
     await expect(page.locator('.ski-listed-feature')).toContainText('Upper Powder Bowl');
@@ -2233,15 +2236,42 @@ test('checks aerial sources and a winter parking section at a base without mappe
     await expect(page.getByRole('button', { name: 'Main parking', exact: true, pressed: true })).toBeVisible();
 });
 
-test('checks aerial sources and the Kartverket map for a partial winter parking section', { tag: '@ski-webkit' }, async ({ page }) => {
+async function selectParkingPlace(page: Page, area: string, label: string) {
     await prepare(page);
-    await page.goto(path + '?area=kvitfjell&status=all&mountain=2d&details=0');
-    await page.getByLabel('Go to a mountain feature').selectOption({ label: 'Vestsiden Skitorget parking' });
-    const card = page.getByRole('region', { name: 'Selected resort place' });
+    await page.goto(path + '?area=' + area + '&status=all&mountain=2d&details=0');
+    await page.getByLabel('Go to a mountain feature').selectOption({ label });
+    return page.getByRole('region', { name: 'Selected resort place' });
+}
+
+test('checks aerial sources and the Kartverket map for a partial winter parking section', { tag: '@ski-webkit' }, async ({ page }) => {
+    const card = await selectParkingPlace(page, 'kvitfjell', 'Vestsiden Skitorget parking');
     await expect(card).toContainText('Parking section from map and aerial imagery');
     await expect(card.getByRole('link', { name: /Map · Kartverket/ })).toHaveAttribute('href', /wms\.geonorge\.no/);
     await expect(card.getByRole('link', { name: /Aerial · Esri World Imagery/ })).toHaveAttribute('href', /arcgis\.com/);
     await expect(card).toContainText('east parking bank');
+});
+
+test('checks aerial sources for the lower switchback at Shames', { tag: '@ski-webkit' }, async ({ page }) => {
+    const card = await selectParkingPlace(page, 'shames-mountain', 'Lower parking lot');
+    await expect(card).toContainText('Parking section from aerial imagery');
+    await expect(card).toContainText('lower switchback');
+    await expect(card.getByRole('link', { name: /Aerial · Province of British Columbia/ }))
+        .toHaveAttribute('href', /openmaps\.gov\.bc\.ca/);
+    await expect(card.getByRole('link', { name: /More evidence/ })).toHaveAttribute('href', /Backcountry-Access-MAP/);
+});
+
+test('checks aerial sources for the partial front lot at Whitecap', { tag: '@ski-webkit' }, async ({ page }) => {
+    const card = await selectParkingPlace(page, 'whitecap-mountains-resort', 'Whitecap base parking');
+    await expect(card).toContainText('Parking section from aerial imagery');
+    await expect(card).toContainText('curved rental building');
+    await expect(card.getByRole('link', { name: /Aerial · USDA NAIP/ })).toHaveAttribute('href', /collection=naip&item=wi_/);
+});
+
+test('checks aerial sources for the seasonal Meadow Loop field at Plain Valley', { tag: '@ski-webkit' }, async ({ page }) => {
+    const card = await selectParkingPlace(page, 'plain-valley-ski-trails', 'Meadow Loop Trailhead parking');
+    await expect(card).toContainText('Approximate parking area');
+    await expect(card).toContainText('field north of the trees');
+    await expect(card.getByRole('link', { name: /Aerial · USDA NAIP/ })).toHaveAttribute('href', /collection=naip&item=wa_/);
 });
 
 test('checks aerial sources for Zao parking sections and mapped lots', async ({ page }) => {

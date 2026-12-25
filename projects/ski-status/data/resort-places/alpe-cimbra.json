@@ -1018,8 +1018,8 @@
       "name": "Fondo Piccolo base parking",
       "kind": "Parking",
       "point": [
-        11.1980235,
-        45.882073
+        11.1983773,
+        45.8819593
       ],
       "precision": "site",
       "sheet": "large-parking-32-3",
@@ -1028,9 +1028,9 @@
         "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker moves away from the diagonal access lane into the open half of the apron on the building side. Cars and campers share the winter parking area. Follow signs for the current rows.",
+        "observation": "Look for the signed visitor rows on the apron in front of Hotel Grizzly. Leave the bus approach at the bend clear and check for reserved and camper spaces.",
         "result": "site",
-        "support": "https://www.viaggiapiccoli.com/folgaria-in-camper/"
+        "support": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html"
       },
       "sector": "Fondo Piccolo",
       "aerialPoint": true

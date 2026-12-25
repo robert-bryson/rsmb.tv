@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import scorecard from '../../projects/ski-status/research/visitor-facilities/coverage.csv?raw';
-import current from '../../projects/ski-status/research/visitor-facilities/parking-snow/current.csv?raw';
+import current from '../../projects/ski-status/research/visitor-facilities/parking-onsite/current.csv?raw';
 import { skiAreas } from '../features/ski-status/catalog';
 import { mountainView } from '../features/ski-status/mountainView';
 import { layoutPlaces, placeFile, placeGroups, placesSchema, type ResortPlace } from '../features/ski-status/resortPlaces';
@@ -165,9 +165,9 @@ describe('reviewed resort places', () => {
     it('distinguishes partial winter parking sections from mapped lots and unresolved sites', () => {
         const pins = Object.values(resorts).flatMap(data => data.places.filter(p => p.aerial?.method === 'winter'));
         expect(pins).toHaveLength(44);
-        expect(pins.filter(p => p.aerialPoint && p.outline)).toHaveLength(32);
+        expect(pins.filter(p => p.aerialPoint && p.outline)).toHaveLength(35);
         expect(pins.filter(p => p.osm && p.outline)).toHaveLength(4);
-        expect(pins.filter(p => p.precision === 'site' && !p.outline)).toHaveLength(8);
+        expect(pins.filter(p => p.precision === 'site' && !p.outline)).toHaveLength(5);
         const data = resorts['zao-onsen-ski-resort'];
         const section = data.places.find(p => p.name === 'P5 Yokokura ropeway parking')!;
         const aerial = section.aerial!;

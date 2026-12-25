@@ -2,6 +2,8 @@
 
 December 24, 2026 · [All 15 decisions](locations.csv) · [Eight open checks](followups.csv) · [Parking by ski area](areas.csv) · [Batch totals](batches.csv) · [Visitor categories](current.csv)
 
+The [subsequent photo and coordinate review](../parking-ground/README.md) revisited all eight open locations. This report retains the earlier positions for comparison.
+
 **Seven of the 15 approximate parking locations gained partial outlines.** Five markers moved. At Eaglecrest and Murray Ridge the new positions fall inside the identified vehicle rows. At Asessippi, Fondo Piccolo and Brides-les-Bains we improved the position but kept the approximate label. Five other locations still have the original approximate position.
 
 The review covered the [previous open list](../winter-parking/followups.csv) in full. The first eight ski areas had published acreage, from Silverton Mountain at 1,819 acres to Asessippi at 200. The other six followed in descending lift count, with ties resolved by area ID. Both Alpe Cimbra bases stayed together.

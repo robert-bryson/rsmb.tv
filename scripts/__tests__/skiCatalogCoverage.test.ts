@@ -30,7 +30,10 @@ describe('catalog monitoring', () => {
         try {
             const { rows, summary, pilot, sharedSites, operators } = sourceInventory();
             expect(rows.map(row => row.areaId)).toEqual(skiAreas.map(area => area.id));
-            expect(summary.catalog).toEqual({ total: 598, personal: 441, hosted: 133, partnerCandidates: 307, withoutSource: 157 });
+            expect(rows.find(area => area.areaId === 'garnet-hill-xc')).toMatchObject({
+                hostedSuspended: 'HTTP 403', personal: ['Operator pages'], hosted: [], reportUrl: expect.stringMatching(/^https:\/\//),
+            });
+            expect(summary.catalog).toEqual({ total: 598, personal: 441, hosted: 132, partnerCandidates: 307, withoutSource: 157 });
             expect(summary.benchmark).toMatchObject({ total: 30, personal: 30, hosted: 13, partnerCandidates: 17 });
             expect(pilot).toEqual(expect.arrayContaining(['vail-mountain', 'mammoth-mountain', 'castle-mountain-resort']));
             expect(pilot).not.toContain('mt-bachelor');
@@ -223,7 +226,7 @@ describe('catalog monitoring', () => {
             expect(result).toMatchObject({ catalogGaps: 0, gaps: 0, requests: 0, hostedConfigured: 13 });
             expect(result.catalog.flatMap(window => window.rows)).toHaveLength(1794);
             for (const window of result.catalog) {
-                expect(window).toMatchObject({ configured: 133, current: 0, closed: 0, skiing: 0, gaps: 0 });
+                expect(window).toMatchObject({ configured: 132, current: 0, closed: 0, skiing: 0, gaps: 0 });
                 expect(new Set(window.rows.map(row => row.areaId)).size).toBe(598);
             }
             expect(result.catalog[0].rows.find(row => row.areaId === 'coronet-peak')).toMatchObject({

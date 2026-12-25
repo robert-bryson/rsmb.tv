@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -18,7 +19,7 @@ RESEARCH = ROOT / 'research'
 AUDIT = RESEARCH / 'visitor-facilities'
 CACHE = ROOT.parents[1] / '.cache/ski-status-facilities'
 PLACES = DATA / 'resort-places'
-ASSETS = CACHE.parent / 'ski-status-nas/assets'
+ASSETS = Path(os.environ.get('SKI_ASSETS_ROOT') or CACHE.parent / 'ski-status-nas/assets')
 
 
 def read(path):
@@ -844,9 +845,8 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
     by_area = {path.stem: data for path, data in outputs.items()}
     reports.extend(visitor_area_parking.apply(by_area, cache, assets, partial=bool(batch)))
     reports.extend(visitor_parking_precision.apply(by_area, assets, partial=bool(batch)))
-    reports.extend(visitor_winter_parking.apply(by_area, assets, partial=bool(batch)))
-    reports.extend(visitor_winter_parking.apply(by_area, assets, partial=bool(batch),
-                                                folder=visitor_winter_parking.SNOW))
+    for folder in visitor_winter_parking.REVIEWS:
+        reports.extend(visitor_winter_parking.apply(by_area, assets, partial=bool(batch), folder=folder))
     for path, data in outputs.items():
         if write:
             if not path.exists() or data != read(path):

@@ -43,9 +43,9 @@
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker is near the connection between two clearings below the lodge. Follow the lodge’s lower lot sign for snowcat pickup. Confirm the meeting point with the lodge.",
+        "observation": "For booked lodge guests, follow the Island Lake sign to the lower snowcat pickup lot. Check your arrival instructions and keep the snowcat route clear. Other trail users should follow the posted parking restrictions.",
         "result": "site",
-        "support": "https://www.islandlakelodge.com/winter"
+        "support": "https://www.islandlakebc.com/directions/"
       },
       "sector": "Island Lake lower gate",
       "aerialPoint": true

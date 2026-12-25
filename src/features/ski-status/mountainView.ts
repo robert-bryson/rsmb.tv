@@ -1,6 +1,6 @@
 import type { MapCamera } from '../../maps/mapCamera';
 import type { Map as MapLibreMap } from '../../maps/maplibre';
-import { formatElevation, type SkiUnits } from './browse';
+import { formatElevation, normalizeSkiSearch, type SkiUnits } from './browse';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
 import type { MountainLift, MountainNetwork, MountainRun } from './mountainNetwork';
 import { resortPeaks } from './resortPeaks';
@@ -70,7 +70,7 @@ const featureNames = new Intl.Collator('en', { numeric: true });
 function namedTargets(type: MountainLine['type'], lines: { name: string; path: Point[] }[]) {
     const byName = new Map<string, MountainLine>();
     for (const { name, path } of lines) {
-        if (!name.trim()) continue;
+        if (!normalizeSkiSearch(name)) continue;
         const existing = byName.get(name);
         if (existing) existing.paths.push(path);
         else byName.set(name, { type, name, paths: [path] });

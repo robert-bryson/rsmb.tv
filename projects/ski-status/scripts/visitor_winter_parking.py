@@ -10,12 +10,16 @@ from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from visitor_area_parking import ordered_areas
-from visitor_facilities import AUDIT, DATA, distance, evidence_index, read, ref, require, rows
+from visitor_facilities import AUDIT, DATA, distance, evidence_index, read, ref, require, require_https, rows
 from visitor_large_areas import check_ring, inventory
-from visitor_parking_precision import checked, clearance, image_link, image_point, outline
+from visitor_parking_precision import FOLDER as PRECISION, checked, clearance, image_link, image_point, outline
 
 FOLDER = AUDIT / 'winter-parking'
 SNOW = AUDIT / 'parking-snow'
+GROUND = AUDIT / 'parking-ground'
+ONSITE = AUDIT / 'parking-onsite'
+PHOTO_REVIEWS = (GROUND, ONSITE)
+REVIEWS = (FOLDER, SNOW, *PHOTO_REVIEWS)
 GEOGRAPHIC = {
     'Kartverket': ('https://wms.geonorge.no/skwms1/wms.topo?', 'topo'),
     'Province of British Columbia': ('https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?', 'bc_bc_bc_xc1m_bcalb_1995_2004'),
@@ -173,7 +177,116 @@ def check_reference(case, files, assets):
                 'Changed Zao map target')
 
 
-def revise(data, case, files, assets):
+def ground_summary(case):
+    kinds = Counter(control['kind'] for control in case['controls'])
+    return dict(groundEvidence=case['groundEvidence'], cameraPositions=kinds['camera'],
+                parkingCoordinates=kinds['parking'])
+
+
+def onsite_summary(case):
+    return dict(operatorSource=case['operatorSource'], onsiteEvidence=case['onsiteEvidence'],
+                winterPhotos=len(case['photos']), cameraPositions=sum('point' in p for p in case['photos']),
+                contact=case['contact'], question=case['question'], outreach='not sent')
+
+
+def onsite_photos(case, end, files, assets):
+    """Keep winter observations distinct from GPS measurements and private correspondence."""
+    guides = {g['url'] for g in case['guides']}
+    require(case['operatorSource'] in guides and case['contact'] in guides and case['question'].strip()
+            and case['onsiteEvidence'], 'Missing operator reference or follow-up')
+    require(case['photos'], 'Missing winter photograph')
+    seen = set()
+    for photo in case['photos']:
+        image = photo['image']
+        require_https(photo['page'])
+        require_https(image['url'])
+        require(photo['page'] == image['url'] or photo['page'] in guides, 'Unverified photograph source')
+        require(image['sha256'] not in seen and all(photo[k].strip() for k in ('timing', 'caption', 'credit', 'alt')),
+                'Missing or duplicated winter photograph')
+        seen.add(image['sha256'])
+        checked(image, case['area'], files, assets)
+        lon, lat, gap = '', '', ''
+        if 'point' in photo:
+            lon, lat = photo['point']
+            require(-180 <= lon <= 180 and -90 <= lat <= 90, 'Invalid camera coordinates')
+            require(date.fromisoformat(photo['captured']) <= date.fromisoformat(case['checkedOn']),
+                    'Photo taken after parking review')
+            gap = round(distance(end, photo['point']), 1)
+        yield dict(area=case['area'], name=case['before']['name'], page=photo['page'], image=image['url'],
+                   credit=photo['credit'], timing=photo['timing'], caption=photo['caption'],
+                   cameraLon=lon, cameraLat=lat, cameraDistanceM=gap)
+
+
+COORDINATE = re.compile(r"(?<![+\d.-])([+-]?\d+\.\d+)(?![\d.])(?:['°]?\s*([NSEW])\b)?")
+
+
+def check_coordinate_source(content, control, area):
+    """Read complete signed values from the archive, including any hemisphere after the excerpt."""
+    excerpt = control['excerpt']
+    expected = control['point'] if control.get('longitudeFirst') else control['point'][::-1]
+    axes = ('EW', 'NS') if control.get('longitudeFirst') else ('NS', 'EW')
+    tokens = list(COORDINATE.finditer(excerpt))
+    require(len(tokens) == 2, f'Expected two coordinates at {area}')
+    for token, axis, coordinate in zip(tokens, axes, expected, strict=True):
+        number, direction = token.groups()
+        if direction:
+            require(direction in axis and not number.startswith(('+', '-')), f'Changed coordinate source at {area}')
+        value = float(number) * (-1 if direction in ('S', 'W') else 1)
+        require(math.isclose(value, coordinate, abs_tol=1e-8, rel_tol=0), f'Changed coordinate source at {area}')
+
+    # Match the full tokens again in the source. A cropped sign, decimal or hemisphere changes the point.
+    for match in re.finditer(re.escape(excerpt), content):
+        if all((full := COORDINATE.match(content, match.start() + token.start())) and full[0] == token[0]
+               for token in tokens):
+            return
+    raise ValueError(f'Changed coordinate source at {area}')
+
+
+def ground_checks(case, end, files, assets):
+    """A camera or a route destination is a comparison point, never a parking coordinate by default."""
+    area, old = case['area'], case['before']
+    require(case['groundEvidence'] and case['controls'], f'Missing ground checks at {area}')
+    for control in case['controls']:
+        kind, source, point = control['kind'], control['source'], control['point']
+        require_https(source)
+        x, y = point
+        require(kind in ('address', 'route', 'parking', 'camera', 'facility', 'community')
+                and control['note'] and -180 <= x <= 180 and -90 <= y <= 90, 'Invalid ground control')
+        if kind == 'camera':
+            image = control['image']
+            require(control['alt'].strip(), 'Missing ground photo description')
+            checked(image, area, files, assets)
+            require(date.fromisoformat(control['captured']) <= date.fromisoformat(case['checkedOn']),
+                    'Photo taken after parking review')
+            if 'sequence' in control:
+                sequence = checked(control['sequence'], area, files, assets)
+                photo, = [p for p in read(sequence)['result']['data'] if p['id'] == control['photoId']]
+                require(source == f"https://kartaview.org/details/{photo['sequenceId']}/{photo['sequenceIndex']}"
+                        and photo['imageProcUrl'] == image['url'] and photo['shotDate'][:10] == control['captured']
+                        and [float(photo['lng']), float(photo['lat'])] == point, 'Changed ground photo')
+            elif 'commons' in control:
+                index = checked(control['commons'], area, files, assets)
+                photos = [v['imageinfo'][0] for v in read(index)['query']['pages'].values() if 'imageinfo' in v]
+                photo, = [p for p in photos if p['url'] == image['url']]
+                meta = photo['extmetadata']
+                require(source == photo['descriptionurl'] and control['captured'] == meta['DateTimeOriginal']['value']
+                        and control['credit'] == meta['Artist']['value'] + ' · ' + meta['LicenseShortName']['value']
+                        and point == [float(meta[k]['value']) for k in ('GPSLongitude', 'GPSLatitude')],
+                        'Changed Commons photograph')
+            else:
+                # Reviewed EXIF values are archived with the original image hash.
+                require(source == image['url'] and control['metadata'] == 'EXIF GPS', 'Missing GPS photograph')
+        else:
+            document, = [r for r in case['guides'] if r['url'] == source]
+            content = checked(document, area, files, assets).read_text(encoding='utf-8', errors='replace')
+            check_coordinate_source(content, control, area)
+        yield dict(area=area, name=old['name'], kind=kind, source=source,
+                   captured=control.get('captured', ''), lon=x, lat=y,
+                   priorDistanceM=round(distance(old['point'], point), 1),
+                   distanceM=round(distance(end, point), 1), note=control['note'])
+
+
+def revise(data, case, files, assets, folder=FOLDER):
     area, old, method = case['area'], case['before'], case['method']
     pin, = [p for p in data['places'] if p['name'] == old['name'] and p['kind'] == 'Parking']
     require(pin == old and old['precision'] == 'site' and case['source'] == data['sources'][pin['sheet']],
@@ -187,10 +300,10 @@ def revise(data, case, files, assets):
                 'Missing corroborating image for parking outline')
     for item in [case['original'], view, *case['guides'], *case['otherViews']]:
         checked(item, area, files, assets)
-    for other in case['otherViews']:
-        check_extra(other, old['point'])
     check_reference(case, files, assets)
     end = sample(view, case['pixel']) if 'pixel' in case else old['point']
+    for other in case['otherViews']:
+        check_extra(other, end if folder in PHOTO_REVIEWS else old['point'])
     require(distance(end, old['point']) < 300 and
             all(distance(end, p['point']) >= 1 for p in data['places'] if p is not pin), 'Invalid winter pin')
     if method == 'mapped':
@@ -232,12 +345,12 @@ def revise(data, case, files, assets):
     return pin
 
 
-def result(case, pin, batch, resort):
+def result(case, pin, batch, resort, folder=FOLDER):
     old, new = case['before']['point'], pin['point']
     shell, holes = pin.get('outline'), pin.get('parkingHoles', [])
     control = case.get('reference', {})
     target = control.get('point')
-    return dict(batch=batch, area=case['area'], resort=resort['name'], acres=resort.get('acres', ''),
+    row = dict(batch=batch, area=case['area'], resort=resort['name'], acres=resort.get('acres', ''),
         sector=pin.get('sector', ''), name=pin['name'], checkedOn=case['checkedOn'],
         method=case['method'], after=pin['precision'], oldLon=old[0], oldLat=old[1], lon=new[0], lat=new[1],
         movedM=round(distance(old, new), 1), oldMarginM=clearance(old, shell, holes) if shell else '',
@@ -251,6 +364,15 @@ def result(case, pin, batch, resort):
         provider=case['view']['provider'], captured=case['view'].get('captured', ''), aerial=case['view']['url'],
         otherViews=' | '.join(t['url'] for t in case['otherViews']), originalAerial=case['original']['url'],
         osm=pin.get('osm', ''))
+    if folder == ONSITE:
+        row.update(onsite_summary(case))
+    elif folder == GROUND:
+        row.update(ground_summary(case))
+    elif folder == SNOW:
+        dates = {v['captured'] for v in case['otherViews'] if v['provider'] == 'Copernicus Sentinel-2'}
+        require(len(dates) >= 2 and case['winterEvidence'], 'Missing winter comparison')
+        row.update(winterDates=' | '.join(sorted(dates)), winterEvidence=case['winterEvidence'])
+    return row
 
 
 def batches(folder=FOLDER):
@@ -260,6 +382,13 @@ def batches(folder=FOLDER):
 def baseline(folder=FOLDER):
     """Original records for reproducing the earlier surveys with their original imagery."""
     return {(c['area'], c['before']['name']): c['before'] for group in batches(folder) for c in group['reviews']}
+
+
+def positions_after(folder):
+    """Each review starts with the unresolved sites from the preceding review."""
+    stages = (PRECISION, *REVIEWS)
+    require(folder in stages, 'Unknown parking review')
+    return {} if folder == stages[-1] else baseline(stages[stages.index(folder) + 1])
 
 
 def prior_places(area, data, originals):
@@ -291,7 +420,7 @@ def apply(outputs, assets, partial=False, folder=FOLDER):
     order = [(c['area'], c['before']['name']) for group in groups for c in group['reviews']
              if not partial or c['area'] in outputs]
     require(order == expected, 'Changed winter parking queue')
-    results, totals, covered = [], [], set()
+    results, totals, covered, controls, photos = [], [], set(), [], []
     remaining = len(expected)
     for n, group in enumerate(groups, 1):
         cases = group['reviews']
@@ -303,16 +432,15 @@ def apply(outputs, assets, partial=False, folder=FOLDER):
         for case in cases:
             area = case['area']
             if area in outputs:
-                pin = revise(outputs[area], case, files, assets)
-                row = result(case, pin, n, catalog[area])
-                if folder == SNOW:
-                    scenes = [v for v in case['otherViews'] if v['provider'] == 'Copernicus Sentinel-2']
-                    dates = sorted({v['captured'] for v in scenes})
-                    require(len(dates) >= 2 and case['winterEvidence'], 'Missing winter comparison')
+                pin = revise(outputs[area], case, files, assets, folder)
+                if folder == ONSITE:
+                    photos.extend(dict(batch=n, **photo) for photo in onsite_photos(case, pin['point'], files, assets))
+                elif folder == GROUND:
+                    controls.extend(dict(batch=n, **check) for check in ground_checks(case, pin['point'], files, assets))
+                elif folder == SNOW:
                     for other in case['otherViews']:
                         check_extra(other, pin['point'])
-                    row.update(winterDates=' | '.join(dates), winterEvidence=case['winterEvidence'])
-                block.append(row)
+                block.append(result(case, pin, n, catalog[area], folder))
         results.extend(block)
         counts = Counter(r['method'] for r in block)
         margins = [r['marginM'] for r in block if r['after'] == 'lot']
@@ -323,7 +451,12 @@ def apply(outputs, assets, partial=False, folder=FOLDER):
             reviewed=len(results), remainingApproximate=remaining))
     if partial:
         return []
-    return [(folder.name + '/' + key, values) for key, values in [
+    reports = [
         ('locations', results), ('batches', totals), ('current', list(inventory(outputs))),
         ('areas', list(parking_coverage(outputs, results))),
-        ('followups', [r for r in results if r['method'] == 'site'])]]
+        ('followups', [r for r in results if r['method'] == 'site'])]
+    if folder == GROUND:
+        reports.append(('checks', controls))
+    elif folder == ONSITE:
+        reports.append(('photos', photos))
+    return [(folder.name + '/' + key, values) for key, values in reports]

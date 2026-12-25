@@ -262,6 +262,10 @@ function reportOrderTime(report: ResortReport) {
 // prevents the operator from giving an exact count. A missing count alone cannot.
 export function withdrawsService(report: ResortReport) {
     if (report.lifts?.open === 0 || report.trails?.open === 0) return true;
+    // The 49° North parser rejects missing counts. It suppresses a valid operating list
+    // only when the operator's notes contradict it. Do not restore a previous open count.
+    if (report.areaId === '49-north-mountain-resort' && report.status === 'unknown' && report.reportedAt &&
+        report.trails?.open !== undefined && !report.lifts && reportOrigin(report.areaId, report.source.name).kind === 'operator') return true;
     return (['lift', 'trail'] as const).some(kind => {
         const counts = kind === 'lift' ? report.lifts : report.trails;
         if (!counts?.total || counts.open !== undefined) return false;
@@ -274,10 +278,36 @@ function sameSource(a: ResortReport['source'], b: ResortReport['source']) {
     return a.url === b.url && a.license === b.license && a.exportable === b.exportable;
 }
 
-function selectOperations(previous: ResortReport, next: ResortReport, now: number) {
+// A bulletin label establishes order within a day, but cannot establish a clock time.
+// The collector keeps these labels in its private journal, outside the public v1 snapshot.
+type BulletinPeriod = 'morning' | 'afternoon';
+type Bulletin = ResortReport & { nordic?: { period?: BulletinPeriod } };
+
+function reportedPeriod(report: ResortReport): BulletinPeriod | undefined {
+    const zone = areaTimeZones.get(report.areaId);
+    if (!zone || !report.reportedAt) return;
+    const time = Date.parse(report.reportedAt);
+    const clock = new Intl.DateTimeFormat('en-US', { timeZone: skiTimeZone(zone, time), hour: '2-digit', hourCycle: 'h23' });
+    return Number(clock.format(time)) < 12 ? 'morning' : 'afternoon';
+}
+
+export function laterNordicBulletin(previous: Bulletin, next: Bulletin,
+    first = previous.nordic?.period, second = next.nordic?.period) {
+    if (first === second || previous.areaId !== next.areaId || !nordicAreas.has(next.areaId) ||
+        !previous.reportedOn || previous.reportedOn !== next.reportedOn || !sameSource(previous.source, next.source)) return;
+    // A public snapshot can supply a clock even after the private journal expires.
+    const priorPeriod = first ?? reportedPeriod(previous);
+    const nextPeriod = second ?? reportedPeriod(next);
+    if (!priorPeriod || !nextPeriod || priorPeriod === nextPeriod) return;
+    return priorPeriod === 'afternoon' ? previous : next;
+}
+
+function selectOperations(previous: Bulletin, next: Bulletin, now: number) {
     const sameDay = previous.reportedOn && previous.reportedOn === next.reportedOn && previous.validThrough && next.validThrough;
     // Nordic bulletins can switch between a local date and an exact time during the day.
     const nordicDay = sameDay && nordicAreas.has(next.areaId);
+    const laterBulletin = nordicDay && laterNordicBulletin(previous, next);
+    if (laterBulletin) return laterBulletin;
     const compareReceipts = nordicDay && (!previous.reportedAt || !next.reportedAt);
     const previousTime = compareReceipts ? Date.parse(previous.retrievedAt) : reportOrderTime(previous) ?? -Infinity;
     const nextTime = compareReceipts ? Date.parse(next.retrievedAt) : reportOrderTime(next) ?? -Infinity;

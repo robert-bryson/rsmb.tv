@@ -1,0 +1,362 @@
+{
+  "manifest": "manifests/20261224T213051Z.json",
+  "reviews": [
+    {
+      "area": "asessippi-ski-area-resort",
+      "source": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+      "before": {
+        "name": "Day Lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -101.339976,
+          50.951816
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.339976,50.951816&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker moves south toward the short vehicle row northwest of the day lodge. Buses also use the apron. Check signs for the parking and unloading lanes.",
+          "result": "site"
+        },
+        "sector": "Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281313.128,6612638.869,-11280957.556,6612994.441&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fa06160b53a31c183478d0c771dc3a99bb8dd090f88a44151a478247201cc404"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://maps.app.goo.gl/UupXktkRpUSB3eLz9",
+          "sha256": "2955a651709953d4048b20956ff9a75eeabf8bb20de21ea4f2b770a72d1f9a84"
+        },
+        {
+          "url": "https://asessippi.com/wp-json/wp/v2/pages?slug=faqs",
+          "sha256": "b97fb1e5b6614e5a18f917cc1588d7e5c016002cd8e01de179ce66c818214539"
+        },
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2021/06/Bus-Info-Sheet.pdf",
+          "sha256": "142f17258c179d3cc9425c053b5e4fb345923300e1c2d488fd29d8e3bbb3a428"
+        },
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+          "sha256": "463e5e64e5b451fa7434dff8b4b5496da6b0129a64392b6548e92662b5893c58"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281333.764,6612618.233,-11280936.92,6613015.077&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8a36c705c34931bb63896ae8622dc3843a25628aa403ac2e7734a702959c43db"
+      },
+      "otherViews": [
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26120/17/43907/28639",
+          "sha256": "a7d7cb8ce7b772b6e7182666e81207ca20501602e235fa55b43a07dc978821d3",
+          "provider": "Esri Wayback",
+          "release": "2021-12-21"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/17/43907/28639",
+          "sha256": "4f1e8e3e5470613434e976efcc6699a5cf5c2a8eb023defccd74b5ad11634277",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "address",
+          "source": "https://maps.app.goo.gl/UupXktkRpUSB3eLz9",
+          "point": [
+            -101.339521,
+            50.951127
+          ],
+          "excerpt": "50.951127!4d-101.339521",
+          "note": "Place target from the Asessippi FAQ link. The map center is farther west."
+        }
+      ],
+      "observation": "Use the day lodge approach. The resort directions end at the building. Check the signs for the visitor rows south of the buses.",
+      "groundEvidence": "The operator links to the resort 83 m south of the marker. Historical aerial views show visitor cars near the lodge and buses farther north. The bus sheet does not divide the apron. No matching camera position was found.",
+      "nextCheck": "Seek an arrival photo showing a signed car row beside the bus lane or a day lodge parking waypoint."
+    },
+    {
+      "area": "alpe-cimbra",
+      "source": "https://maestridiscifolgaria.it/area-club/",
+      "before": {
+        "name": "Fondo Piccolo base parking",
+        "kind": "Parking",
+        "point": [
+          11.1980235,
+          45.882073
+        ],
+        "precision": "site",
+        "sheet": "large-parking-32-3",
+        "aerial": {
+          "provider": "Trentino 2015",
+          "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker moves away from the diagonal access lane into the open half of the apron on the building side. Cars and campers share the winter parking area. Follow signs for the current rows.",
+          "result": "site",
+          "support": "https://www.viaggiapiccoli.com/folgaria-in-camper/"
+        },
+        "sector": "Fondo Piccolo",
+        "aerialPoint": true
+      },
+      "original": {
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
+        "sha256": "db4a9ef98e334df2f8035d98319307845c0607b8b3c8492371208de305253d2d",
+        "provider": "Trentino 2015"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+          "sha256": "8e5182e0acfacfdc8ec3dba0ed57ce83f9fec5967a2f9f8d964219b98a721186"
+        },
+        {
+          "url": "https://www.visittrentino.info/it/guida/servizi/aree-sosta-camper/area-sosta-camper-fondo-piccolo_md_84754023",
+          "sha256": "a755a028fb04ee31d96133a7c5168b51989162ebf9a1129dbc00b4b9a8284a95"
+        },
+        {
+          "url": "https://www.campercontact.com/it/italia/trentino-alto-adige/folgaria/7080/parking",
+          "sha256": "38299a93e6246dcd60134fcfffda15c16464cc50e2b6af03fd0bfbdb33fc1beb"
+        },
+        {
+          "url": "https://images.campercontact.com/media/photos/4222124650733803.jpg?width=710",
+          "sha256": "41c9c9caccaad98b48e20291bf9719a820d06ca357abe6ff115911ce3673bc05"
+        },
+        {
+          "url": "https://images.campercontact.com/media/photos/4222124650733802.jpg?width=710",
+          "sha256": "67ac0ed8b87caa2ed4379a869a0b65b050140a26461277b0303c463660e8d0a6"
+        },
+        {
+          "url": "https://www.viaggiapiccoli.com/folgaria-in-camper/",
+          "sha256": "1d8866cd494b9724fb5412fc558cfb83847d5bc766f619bb57ef35cb1caf6957"
+        },
+        {
+          "url": "https://www.viaggiapiccoli.com/wp-content/uploads/2023/01/folgaria-camper.jpg",
+          "sha256": "b905174b88bd045962756daef55097a70aa813565506ee4193b74f914a5e2fa9"
+        },
+        {
+          "url": "https://www.alpecimbra.it/media/Mobilit%C3%A0/inverno%202026-2027/SKIBUS_04%20-18%20.12.2026.pdf?v=20261130124217",
+          "sha256": "28464f420604cdb11355e0c60de141a14cb07fc1e86068be0854873293c3ee8e"
+        },
+        {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        {
+          "url": "https://maestridiscifolgaria.it/area-club/",
+          "sha256": "b1d3aff3dc587cd97552cbc88697c2e286144a874b2592dba2b94478b49b83ed"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246398.405,5761238.334,1246757.527,5761597.456&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "c9cbfc40b648d3d93ab9897593a01d34b8c9c00944146f4c858faf5089bf722e"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246448.682,5761288.611,1246707.25,5761547.179&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "75961f3c27873d3394537781122351df251958d0fe67d2d75c1602477ae0f90b"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/16/23346/34806",
+          "sha256": "5316ebf9c70c9b140f5f5e7169c0e7eec6ced2377ffee917ede5d5b1772e32bc",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "facility",
+          "source": "https://www.visittrentino.info/it/guida/servizi/aree-sosta-camper/area-sosta-camper-fondo-piccolo_md_84754023",
+          "point": [
+            11.204198188818,
+            45.910899703058
+          ],
+          "excerpt": "45.910899703058,11.204198188818",
+          "note": "VisitTrentino camper listing. The destination falls outside Fondo Piccolo."
+        },
+        {
+          "kind": "community",
+          "source": "https://www.campercontact.com/it/italia/trentino-alto-adige/folgaria/7080/parking",
+          "point": [
+            11.19817,
+            45.88242
+          ],
+          "excerpt": "45.88242 11.19817",
+          "note": "Campercontact waypoint on the road above the apron."
+        }
+      ],
+      "observation": "Use the mixed apron near the lifts. The marker stays north of the diagonal aisle. Check the signs for car, camper and ski bus space.",
+      "groundEvidence": "The tourism directory’s directions end 3.24 km away. A camper listing points to the road bend. Its summer views and the winter car and camper photo show the open apron, but earthworks prevent matching the present rows to a fixed edge.",
+      "nextCheck": "Seek a geotagged winter view after the works or a signed plan separating the visitor rows from the ski bus and camper spaces."
+    },
+    {
+      "area": "brides-les-bains",
+      "source": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+      "before": {
+        "name": "Parking de l’Olympe",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          6.5660611,
+          45.4508174
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "IGN France",
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=19&TILEROW=187667&TILECOL=271706&FORMAT=image/jpeg",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker moves toward a car parked on the tree side of the terminal apron, clear of the long vehicle. The shuttle stops here. Check the signs before parking.",
+          "result": "site",
+          "support": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf"
+        },
+        "sector": "Olympe gondola"
+      },
+      "original": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=19&TILEROW=187667&TILECOL=271706&FORMAT=image/jpeg",
+        "sha256": "1ffc22ee7c4d74013c6dd33edf5d94028917e5e97d6b8ff9592c887f2059dbfa",
+        "code": "FR",
+        "zoom": 19
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+          "sha256": "f2fe60bec48ff2bcedd71dffd6fa4148ea189093872bd90599d6b67382a60e68"
+        },
+        {
+          "url": "https://park4night.com/fr/place/574230",
+          "sha256": "b1dddfbc8ca70547418f2e6844807d7a91c64242819d3305c87b8a54b5a7845b"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/hiver/guide-de-la-station/transport/?id=229238&nom=navette-ski-interne-brides-les-bains",
+          "sha256": "1a3833a2b1c4d0e58290b4060883619b48608baf88db9ea10bb588fb0c3c4343"
+        },
+        {
+          "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf",
+          "sha256": "5c9daedf53ccff1912916d9181fcd42d8335c63c2ad766673dca91b927a3ba8d"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+          "sha256": "cd7d8d628f7724ec3ce397d01ddd78f76c26e91dba11783b27a59902ae09eaee"
+        }
+      ],
+      "view": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93833&TILECOL=135853&FORMAT=image/jpeg",
+        "sha256": "7636c2e08c8a28d050603d3b01dbe62deb2c35ede6e4ccc2e6a56d9b95cc38c7",
+        "code": "FR",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=19&TILEROW=187666&TILECOL=271706&FORMAT=image/jpeg",
+          "sha256": "1b93e2c9b011a86d52ef0692403cfe3240cc59d25b31531aa0910f8ca406dc43",
+          "provider": "IGN France",
+          "code": "FR",
+          "zoom": 19
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730835.462,5692671.851,731020.774,5692857.162&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "799ffdbf1fc046793e04890dbd5b175336217a009e138df90ce08a1933b395b7"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "community",
+          "source": "https://park4night.com/fr/place/574230",
+          "point": [
+            6.566266,
+            45.451057
+          ],
+          "excerpt": "45.451057,6.566266",
+          "note": "Visitor waypoint near the riverside edge of the car row."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Vue_de_Brides-les-Bains_en_hiver_%28f%C3%A9vrier_2023%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "sha256": "1283e8b25ec439352833981456889be86033248fe075a8be93d7ce061fb7f09a"
+          },
+          "note": "The row is in the lower part of the frame beyond the wooden fence, between the trees and the road.",
+          "commons": {
+            "url": "https://commons.wikimedia.org/w/api.php?action=query&pageids=129093153%7C54439990%7C177159522%7C129093278%7C169647938&prop=imageinfo&iiprop=url%7Cextmetadata%7Ctimestamp&format=json",
+            "sha256": "17d1f6bfc139ba70192ded36b1f983f09f56869231ee52b0435b30ea0d8ca50f"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Vue_de_Brides-les-Bains_en_hiver_(f%C3%A9vrier_2023).JPG",
+          "point": [
+            6.56584,
+            45.450642
+          ],
+          "credit": "Florian Pépellin · CC BY-SA 4.0",
+          "captured": "2023-02-08",
+          "alt": "Trees separate the hotel blocks from a parking row below the gondola."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Doron_des_Allues_%C3%A0_Brides-les-Bains_en_hiver_%28f%C3%A9vrier_2023%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "sha256": "1b0fcf8d9112ad67f05bc28dbb36baa87a4a72a94254e577a83c9d227e56da80"
+          },
+          "note": "View from the Olympe bridge locates the river beside the parking row.",
+          "commons": {
+            "url": "https://commons.wikimedia.org/w/api.php?action=query&pageids=129093153%7C54439990%7C177159522%7C129093278%7C169647938&prop=imageinfo&iiprop=url%7Cextmetadata%7Ctimestamp&format=json",
+            "sha256": "17d1f6bfc139ba70192ded36b1f983f09f56869231ee52b0435b30ea0d8ca50f"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Doron_des_Allues_%C3%A0_Brides-les-Bains_en_hiver_(f%C3%A9vrier_2023).JPG",
+          "point": [
+            6.566465,
+            45.451335
+          ],
+          "credit": "Florian Pépellin · CC BY-SA 4.0",
+          "captured": "2023-02-08",
+          "alt": "The river runs between a wooden fence and a white building."
+        }
+      ],
+      "observation": "The outlined car row is just above the Olympe bridge beside the trees. The shuttle stops farther uphill at the terminal. Check posted restrictions on arrival.",
+      "groundEvidence": "The town plan marks parking above the bridge. A geotagged February 2023 view from the gondola shows this row of cars between the trees and the uphill road. The river, bridge and dividing fence distinguish it from the terminal apron. A March 2025 community waypoint and two scales of IGN imagery corroborate the row. Only the occupied middle section is traced.",
+      "pixel": [
+        119,
+        97
+      ],
+      "boundary": [
+        [
+          122,
+          88
+        ],
+        [
+          131,
+          89
+        ],
+        [
+          115,
+          110
+        ],
+        [
+          106,
+          109
+        ],
+        [
+          122,
+          88
+        ]
+      ]
+    }
+  ]
+}

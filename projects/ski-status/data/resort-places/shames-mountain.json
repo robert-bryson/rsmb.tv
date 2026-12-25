@@ -35,21 +35,43 @@
       "kind": "Parking",
       "aerialPoint": true,
       "point": [
-        -128.952461,
-        54.485449
+        -128.9529902,
+        54.4837105
       ],
-      "precision": "site",
+      "precision": "lot",
       "sheet": "large-area-parking-1",
       "aerial": {
-        "provider": "Esri World Imagery",
-        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-128.952461,54.485449&level=18",
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-128.9549283,54.4826169,-128.9513717,54.4846831",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker is east of the divider in the lower lot. The operator directs overnight guests to this lot and warns of early plowing. Check signs for the allocated spaces.",
-        "result": "site",
-        "support": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf"
+        "observation": "The lower lot is inside the lower switchback below the day lodge. The operator directs overnight guests here. Check the posted rules for overnight spaces and plowing.",
+        "result": "aligned",
+        "support": "https://mymountaincoop.ca/wp-content/uploads/2023/07/MMC-24x24-Backcountry-Access-MAP-2023.jpg"
       },
-      "sector": "Main lodge"
+      "sector": "Main lodge",
+      "outline": [
+        [
+          -128.9530389,
+          54.4838558
+        ],
+        [
+          -128.9528096,
+          54.4838437
+        ],
+        [
+          -128.9529138,
+          54.4835975
+        ],
+        [
+          -128.9531361,
+          54.4836258
+        ],
+        [
+          -128.9530389,
+          54.4838558
+        ]
+      ]
     }
   ]
 }

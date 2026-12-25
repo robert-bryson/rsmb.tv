@@ -26,6 +26,12 @@ type ReportTarget = {
 
 const catalog = new Map(skiAreas.map(area => [area.id, area]));
 
+// GitHub runners start with an empty HTTP journal. Preserve repeated hosted
+// denials across runs. Personal collectors have their own journal.
+export const hostedOperatorSuspensions: ReadonlyMap<string, string> = new Map([
+    ['garnet-hill-xc', 'HTTP 403'],
+]);
+
 function resort(areaId: string, name: string, fetch: ReportTarget['fetch']): ReportTarget {
     return { areaId, provider: { name, kind: 'resort' }, fetch };
 }
@@ -49,6 +55,8 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
     const rockies = skiBig3Areas.filter(area => rockiesPilot || area.areaId === 'banff-sunshine')
         .map(area => resort(area.areaId, 'SkiBig3', () => fetchSkiBig3Report(area)));
     const fetchSector = sharedSectorReports(inspect);
+    const operators = operatorSnowAreas.filter(area => included(area) && !('suspended' in area)
+        && (!hosted || !hostedOperatorSuspensions.has(area.areaId)));
     const areas = rockiesPilot ? [
         louise, ...rockies,
     ] : [
@@ -75,7 +83,7 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
             areaId: area.areaId, provider: { name: 'Report Pal', kind: area.clock === 'feed-only' ? 'observations' : 'resort' },
             fetch: () => fetchReportPalReport(area, ...operatorSettings(area.areaId)),
         })),
-        ...operatorSnowAreas.filter(area => included(area) && !('suspended' in area)).map((area): ReportTarget => 'sector' in area ? {
+        ...operators.map((area): ReportTarget => 'sector' in area ? {
             areaId: area.areaId, provider: { name: '4 Vallées', kind: 'resort', shared: true },
             fetch: () => fetchSector(area, ...operatorSettings(area.areaId)),
         } : {

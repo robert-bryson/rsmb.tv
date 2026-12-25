@@ -1,0 +1,312 @@
+{
+  "manifest": "manifests/20261224T213813Z.json",
+  "reviews": [
+    {
+      "area": "island-lake-cat-skiing",
+      "source": "https://www.islandlakelodge.com/directions",
+      "before": {
+        "name": "Island Lake winter snowcat pickup lot",
+        "kind": "Parking",
+        "point": [
+          -115.113842,
+          49.492093
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker is near the connection between two clearings below the lodge. Follow the lodge’s lower lot sign for snowcat pickup. Confirm the meeting point with the lodge.",
+          "result": "site",
+          "support": "https://www.islandlakelodge.com/winter"
+        },
+        "sector": "Island Lake lower gate",
+        "aerialPoint": true
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814600.557,6358589.259,-12814227.993,6358961.823&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0dd4d5d7a65f9558161f53d6bb636259994338e272413e9298284ecee69f6a9e"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.islandlakebc.com/catskiing/plan-your-trip/",
+          "sha256": "de79e741c7c6749ad67e917d750b375027f35f1ae8023af1d1fd791628d7ec29"
+        },
+        {
+          "url": "https://www.islandlakebc.com/directions/",
+          "sha256": "7fd81aeb2bf3942a120f9a52d2ab2f89c8a4ff37daff279e1a9ce18f71536cdd"
+        },
+        {
+          "url": "https://www.islandlakebc.com/biking/lazy-lizard/",
+          "sha256": "3d19c9ae7d5531855241ec7c49b88500a55a8959e6a3993fae92d66fb2d2b40f"
+        },
+        {
+          "url": "https://www.islandlakebc.com/3d-hiking-biking-map/",
+          "sha256": "9565d2cd91edc6ec31add973781317230914757d998eb91577ab266f8b4b34cf"
+        },
+        {
+          "url": "https://www.islandlakebc.com/assets/maps/summer-trail-features.json?v=681c6f7d7d9f",
+          "sha256": "681c6f7d7d9faca123df3f0ba6d0d820ed971661713642ed25047fda9d65e6a5"
+        },
+        {
+          "url": "https://www.islandlakebc.com/assets/maps/summer-hiking-map.pdf",
+          "sha256": "7c1ce1955f02cee05c7a4a6099593f4ed007cdf81250b4d69b4c59703d1e733b"
+        },
+        {
+          "url": "https://www.islandlakebc.com/3d-trail-map/",
+          "sha256": "f9e543ee70412bb512c56a8dfd28be3890c3660c91aea8403e245afb5c29cca6"
+        },
+        {
+          "url": "https://www.islandlakebc.com/assets/maps/trail-features.json?v=0564529d5a33",
+          "sha256": "0564529d5a336ff5e9a580ac4162d3fafce6e29ec975cb39196d4354a83b26ac"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/winter",
+          "sha256": "5617d178719aaded3f5bef1b2575ecf1e67ddf156974e02d50e344eadb56bc78"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/hiking-trails",
+          "sha256": "d6acb8ae4beaa7bdb9c9366e79bc4ea5ca8113452f61e05851b688f26c65af1b"
+        },
+        {
+          "url": "https://cdn.islandlakelodge.com/catskiing/faq",
+          "sha256": "83b2c08aa93063393ae1024e6f12c88a73fa3c78e7ead2b2a21306ac269e79f4"
+        },
+        {
+          "url": "https://ferniervresort.com/wp-content/uploads/pdfs/trails/fernie-winter-trails.pdf",
+          "sha256": "429b36310ddd110d432bf2ca784b0c661f6fb6f5c8f44ea0b2d58f00becc0a2a"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/directions",
+          "sha256": "9e24f20e16406564ff9d7dc06ed55ed226f868804c48d75fd01f94c799ba79d5"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814606.715,6358583.101,-12814221.835,6358967.981&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "088da9e12f804511b87fab854118224d755cb12a998dce9f872de5bdb80660d9"
+      },
+      "otherViews": [
+        {
+          "url": "https://datacube.services.geo.ca/wrapper/ogc/elevation-hrdem-mosaic?FORMAT=image/png&TRANSPARENT=TRUE&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=dtm-hillshade&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=-12814591.32,6358598.496,-12814237.23,6358952.586",
+          "sha256": "fa9db74a25d132e9a1a42a22cb636f55e69b37467e755c35bd2729598986a7fc",
+          "provider": "NRCan terrain"
+        },
+        {
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-115.1152941,49.4911498,-115.1123899,49.4930362",
+          "sha256": "1cbfe59628b28243f2e020795e89180b5135f9cbc39aaba73616c5894303e689",
+          "provider": "Province of British Columbia"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260115T184629_R070_T11UPQ_20260115T223427&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "e579e014afbeaec8fb07171b253539be76d79af1c28731085a14596f2f5c8775",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-15"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "route",
+          "source": "https://www.islandlakebc.com/assets/maps/summer-trail-features.json?v=681c6f7d7d9f",
+          "point": [
+            -115.1139347,
+            49.4920524
+          ],
+          "excerpt": "-115.1139347,49.4920524",
+          "longitudeFirst": true,
+          "note": "Shared Rail Trail and Lazy Lizard endpoint from the operator’s hand-traced summer map."
+        }
+      ],
+      "observation": "Meet at the signed lower lot near the gate. The trailhead and snowcat approach share this clearing. Check the lodge instructions for where to leave your vehicle.",
+      "groundEvidence": "The operator places the summer trail endpoints 8 m from the marker. Both derive from the same sketch. Winter KML pickup points refer to runs on the mountain, with the nearest over 2 km away. No ground view separates the guest row from the trailhead.",
+      "nextCheck": "Obtain a geotagged winter pickup sign or a guest parking waypoint showing which side of the fork serves arriving cars."
+    },
+    {
+      "area": "plain-valley-ski-trails",
+      "source": "https://www.skiplain.com/clinics-lessons",
+      "before": {
+        "name": "Meadow Loop Trailhead parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -120.6568561,
+          47.7589321
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6603696,47.7565438,-120.6543564,47.7605862/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-08-02",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker stays on the gravel immediately south of the roof, east of the highway. The drive continues toward storage. Check the grooming report for closures or directions to Plain Hardware.",
+          "result": "site",
+          "support": "https://skileavenworth.com/events/skirennen-nordic-race-1"
+        },
+        "sector": "Meadow Loop"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6603696,47.7565438,-120.6543564,47.7605862/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "522d2b73096ef468da8c3cbb65dcb2f63657a545e849d3d1b01ccff4dee2ab1b",
+        "captured": "2023-08-02"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.skiplain.com/post/opening-day-sunday-12-2-2023",
+          "sha256": "0c6051aba5a2f36e27ba7294ea693f9fee7ae7ca1cd4d9af6b776424a7f46053"
+        },
+        {
+          "url": "https://www.skiplain.com/post/opening-day-sunday-december-3-2023",
+          "sha256": "78f4af206c9ffb03720ad6eb3aa3aa5c387da6788bc5c549c63477801e35a28e"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/32fc60_d068e59e851d4811ba262b58cea4f47b~mv2.jpg",
+          "sha256": "b9f79cf7dfbbe9797b26b8e75c52b1c7a855ad4029798e2ad62d07081d6cea44"
+        },
+        {
+          "url": "https://www.skiplain.com/maps",
+          "sha256": "b81264ec18ad0ad95dcdb27c0ebba1eea250ee63b1b7d3cdab8c17729015cce3"
+        },
+        {
+          "url": "https://plainvalleyskitrails.regfox.com/pvst202526-kids-clinic",
+          "sha256": "a2c7c30261308e21d92752e87b76b5067fbedcf5d3d8ca5fbfe321d85d1dff0e"
+        },
+        {
+          "url": "https://www.skiplain.com/event-details/basics-of-classic-skiing-clinic",
+          "sha256": "981424eeab557a9441ecd953e684a28df8d89f9fc09f9c910ec097933c18c745"
+        },
+        {
+          "url": "https://www.skiplain.com/post/parking-lot-updates-2-6-2026",
+          "sha256": "f8574e8fae7675d41f99cf9fb11a88fbc0385e8e403d3350a687b1a37dae7175"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/8c1def_ffa3cd27c26342d7bf5887960bbfcab4~mv2.jpg",
+          "sha256": "fbd45279bc2d32dc9f0efab543da671061cf05ad20e15d8701fcff56b10cb3f4"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-1-26-2025",
+          "sha256": "9babedcd5e85d5ed5f54bcf77e9a42d66c16d930e413ce3b9ae97a55cbcf8deb"
+        },
+        {
+          "url": "https://www.skiplain.com/post/12-24-2026-grooming-report",
+          "sha256": "6f4c91cdaee9538aed923d9839edf0eb48d1b8e6f126073d381f7e2574668b70"
+        },
+        {
+          "url": "https://skileavenworth.com/events/skirennen-nordic-race-1",
+          "sha256": "b7a5684133f31f6d74f9f2d8a4740f13a3dd07c4742b9b6968f90995670c4b3e"
+        },
+        {
+          "url": "https://www.skiplain.com/post/grooming-report-12-24-2025",
+          "sha256": "ec36f7f1c914d5ff946911923df495d3ab14fb1f9821e11f86f0c6c67d0a77b6"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-sunday-2-25-24",
+          "sha256": "eb71e65ad888dc612d755243ecec94e37df3245c8031d74592770483d7b16a13"
+        },
+        {
+          "url": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf",
+          "sha256": "01b2b2b7b7e0e2a20472b2a3c7c06cb411f512d455e9575947bd40c1f36181e8"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-friday-2-23-24",
+          "sha256": "c31f281600747f4aaaaa37a57e6438d3437cb87ef9c4059720c99cefe52a7b74"
+        },
+        {
+          "url": "https://www.skiplain.com/clinics-lessons",
+          "sha256": "c1a660e7942d69872436199dde7980f854c13b6dfe779ebf7e543d7a13ff964c"
+        }
+      ],
+      "view": {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.75798,-120.6538495,47.7620224/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "94787b33592ffb54fbc1fbf058e1e07419370da30250419be93f3629858adcf1",
+        "provider": "USDA NAIP",
+        "captured": "2023-08-02"
+      },
+      "otherViews": [
+        {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13431820.924,6066845.299,-13431130.678,6067535.545&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "edce0bf31fc342dc4dad84752e6241bc7e6f27b92b7d6313e1c5e71e4ff44e82",
+          "provider": "Esri World Imagery"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20250126T190559_R013_T10TFT_20250126T230112&assets=B04&assets=B03&assets=B02&rescale=1800,12000",
+          "sha256": "a78f7af26317e1abfecafe13fe2d7e9b06d7ad7852f8c511dc6c8438d5f81a5d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-26"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20250111T190741_R013_T10TFT_20250111T221411&assets=B04&assets=B03&assets=B02&rescale=1800,12000",
+          "sha256": "5f0676a88d160f7247e9d18608e211b8cdd6f335cde871fae543ac4aae9dfc26",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-11"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260210T190419_R013_T10TFT_20260211T000515&assets=B04&assets=B03&assets=B02&rescale=250,4700",
+          "sha256": "b1ff4c196dd502851f7bc56cd4ade47396d1fe2563ef18286089252b9c09e41d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-10"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "address",
+          "source": "https://www.skiplain.com/event-details/basics-of-classic-skiing-clinic",
+          "point": [
+            -120.658371,
+            47.75867900000001
+          ],
+          "excerpt": "47.75867900000001,\"lng\":-120.658371",
+          "note": "Clinic address at Plain Hardware, across the road from walk-in access."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://static.wixstatic.com/media/32fc60_b81dad634f764a1cbb4401e1505e0cd0~mv2.jpg",
+            "sha256": "ced28fd9c2b0c1ce32f399b9f76d7390b4af3439269af3f739ee8abdb707216b"
+          },
+          "note": "Opening weekend view facing west along the trees from beside the welcome hut.",
+          "metadata": "EXIF GPS",
+          "point": [
+            -120.6554806,
+            47.7605361
+          ],
+          "source": "https://static.wixstatic.com/media/32fc60_b81dad634f764a1cbb4401e1505e0cd0~mv2.jpg",
+          "captured": "2023-12-02",
+          "alt": "A log hut with a red roof stands at the edge of the woods."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://static.wixstatic.com/media/8c1def_2c8225e7c9db427980f96330991caf8f~mv2.jpg",
+            "sha256": "c29f505c17df6d5df67f69e252094bd989413d4d3b75d8f05068a95f4993a7dd"
+          },
+          "note": "Winter aerial looking southwest. Cars line the north edge of the wooded block near the middle left of the image.",
+          "metadata": "EXIF GPS",
+          "point": [
+            -120.646288,
+            47.765495
+          ],
+          "source": "https://static.wixstatic.com/media/8c1def_2c8225e7c9db427980f96330991caf8f~mv2.jpg",
+          "captured": "2022-12-21",
+          "alt": "A snowy field with two short rows of vehicles borders a rectangular stand of trees."
+        }
+      ],
+      "observation": "Look for Meadow Loop parking in the field north of the trees, east of Beaver Valley Road. The trailhead hut is farther east. Check the grooming report for mud closures and follow the signs.",
+      "groundEvidence": "A December 2023 geotag locates the trailhead hut at the northeast corner of the woods. A December 2022 winter aerial shows two rows of vehicles along the north edge. This matches the operator map and the separate walk-in access by Plain Hardware. The clinic address is across the highway. Winter scenes and the 2026 closure sign do not fix the parking edges.",
+      "pixel": [
+        554,
+        306
+      ],
+      "nextCheck": "Get a plowing plan or a geotagged photo showing the visitor rows and the edge of the ski track in the field north of the trees."
+    }
+  ]
+}

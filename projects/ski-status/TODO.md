@@ -126,9 +126,11 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
 - [ ] Compare a representative [SnoCountry sample](readme.md#compare-a-snocountry-sample) with the saved snapshot from the same time.
   Check the additional coverage before considering a subscription.
 - [ ] Validate the [Mountain News candidates](readme.md#optional-mountain-news-reports) against the partner account. Check the 17 missing benchmark areas first.
-- [ ] Use `npm run ski:sources` to track the 500 personal and 450 hosted source goals. The default configuration covers 441 and 133 areas.
-  With all 307 partner candidates verified, hosted coverage could reach 440. Find at least 10 more hosted sources.
+- [ ] Run `npm run ski:sources` to check the default coverage. The personal collector covers 441 of the target 500 areas.
+  The hosted collector covers 132 of the target 450 areas.
+  If all 307 partner candidates qualify, hosted coverage can reach 439 areas. Find sources for at least 11 more areas.
   Prioritize direct operator reports. Mountain News and OnTheSnow have the same upstream dependency.
+- [ ] Review [Garnet Hill access](readme.md#release-sources-and-the-local-pilot) before you enable hosted requests again. Keep the official link available.
 - [ ] Verify the operating evidence for the 95 remaining downhill areas, 50 Nordic areas and 12 other services. Keep access and departure checks separate.
 - [ ] Compare current reports with the 85% midday goal for in-season downhill areas. Record how many season windows are unknown.
 - [ ] Check the four Aspen Snowmass operator feeds for reliable lift times. Check weekday closures and Nordic-only openings before adding a match.

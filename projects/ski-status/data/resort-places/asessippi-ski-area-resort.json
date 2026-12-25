@@ -59,8 +59,9 @@
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.339976,50.951816&level=18",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker moves south toward the short vehicle row northwest of the day lodge. Buses also use the apron. Check signs for the parking and unloading lanes.",
-        "result": "site"
+        "observation": "Use the day lodge approach and follow the parking signs. The marker is near the car row south of the bus area. Keep bus access clear.",
+        "result": "site",
+        "support": "https://asessippi.com/wp-content/uploads/2021/06/Bus-Info-Sheet.pdf"
       },
       "sector": "Day Lodge"
     }

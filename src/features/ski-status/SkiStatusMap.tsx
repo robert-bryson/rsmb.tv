@@ -8,7 +8,7 @@ import type { MapCamera } from '../../maps/mapCamera';
 import * as maplibre from '../../maps/maplibre';
 import { recoverBasemap, type BasemapState } from '../../maps/recoverBasemap';
 import { distanceSquared, type TooltipPoint } from '../../maps/screenGeometry';
-import { filterSkiAreasInMapArea, skiAreaBounds, type SkiPassSelection, type SkiUnits } from './browse';
+import { filterSkiAreasInMapArea, normalizeSkiSearch, skiAreaBounds, type SkiPassSelection, type SkiUnits } from './browse';
 import { skiAreaMapPoint, skiAreas, type SkiArea } from './catalog';
 import type { Conditions, ResortStatus } from './conditions';
 import { drivingHit, drivingMapData, mapDrivingLabel, syncDrivingMap, visibleDrivingZoom } from './drivingMapLayers';
@@ -1138,7 +1138,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             target = { name, landmark: { kind: kind === 'Peak' ? 'peak' : 'base', name, title: kind, point: location.point } };
         } else if (location?.segment !== undefined) {
             const line = (kind === 'Lift' ? mountain.lifts : [...mountain.runs, ...mountain.trails])[location.segment];
-            if (line && !line.name.trim()) target = { name, type: kind === 'Lift' ? 'lift' : 'trail', paths: [line.path] };
+            if (line && !normalizeSkiSearch(line.name)) target = { name, type: kind === 'Lift' ? 'lift' : 'trail', paths: [line.path] };
         } else {
             const type = kind === 'Lift' ? 'lift' : 'trail';
             target = mountainTargets(mountain, true, true).flatMap(group => group.items)

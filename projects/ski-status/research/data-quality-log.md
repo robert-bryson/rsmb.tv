@@ -9601,3 +9601,91 @@ We reviewed all 15 approximate locations at 14 ski areas in four batches. We sta
 Evidence replay, three individual batch replays, all 15 pin checks and search across 598 ski areas, 46,301 features and 2,185 visitor pins passed. Each batch passed 23 focused tests. The final runs passed 103 Python tests and 776 ski tests. The map passed 42 Chromium and WebKit checks, including the parking and search cases covered in a 14-test rerun. The three local comparison pages passed desktop and phone checks in both browsers. TypeScript, ESLint and whitespace checks passed. We checked 20 existing road approaches at 13 ski areas and three recorded passes. No road or pass changed.
 
 The combined local archive has 152 verified files. These comprise 103 georeferenced views, including 42 winter Sentinel-2 views, plus 15 PDFs, six images and 28 web pages. Eight trail maps are reused. The 598 runtime icon checks passed. New icon originals and variants both total zero. The four batch snapshots contain 50 verified file copies. Network storage was unavailable. Local copies remain under `.cache/ski-status-nas`. The manifest and supporting files await copying to the NAS. The destination manifest is `N:\projects\ski-status\assets\manifests\20261224T194950Z.json`. The final local snapshot is in `data-quality/parking-snow-summary-20261224T195345Z`.
+
+## Batch 367 · 2026-12-24 · Ground photos and coordinates, group 1 of 3
+
+We checked three locations. The Shames marker moved to the lower switchback and gained a partial outline. Seven sites remain approximate. We checked five driving approaches at three areas and three named passes. Evidence replay, 28 file checks, three icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Silverton Mountain | Silverton Mountain base parking · approximate | 0.0 m | Obtain a dated winter sign or operator pin for skier parking outside the bus turnaround. |
+| Whitecap Mountains Resort | Whitecap base parking · approximate | 0.0 m | Find a winter photo or parking waypoint near the curved rental building. Check the drive and grass rows. |
+| Shames Mountain | Lower parking lot · partial section | 196.3 m | — |
+
+The next batch starts with Asessippi Ski Area & Resort.
+
+## Batch 368 · 2026-12-24 · Ground photos and coordinates, group 2 of 3
+
+We checked three locations. At Brides-les-Bains the marker moved off the shuttle apron and gained a partial outline. Six sites remain approximate. The five driving approaches at these three areas list no named passes. Evidence replay, 34 file checks, three icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Asessippi Ski Area & Resort | Day Lodge parking · approximate | 0.0 m | Seek an arrival photo showing a signed car row beside the bus lane or a day lodge parking waypoint. |
+| Alpe Cimbra – Folgaria / Lavarone | Fondo Piccolo base parking · approximate | 0.0 m | Find a winter photo or signed plan after construction. Check the visitor rows, ski bus stops and camper spaces. |
+| Brides-les-Bains | Parking de l’Olympe · partial section | 38.0 m | — |
+
+The next batch starts with Island Lake Catskiing.
+
+## Batch 369 · 2026-12-24 · Ground photos and coordinates, group 3 of 3
+
+We checked two locations. Plain Valley moved north to the seasonal field. Both sites remain approximate, leaving six open across the inventory. The Island Lake approach lists no named passes. Plain Valley has no recorded approach. Evidence replay, 42 file checks, two icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot · approximate | 0.0 m | Find a geotagged photo of the winter pickup sign or a guest parking waypoint. Check which side serves arriving cars. |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking · approximate | 197.7 m | Get a plowing plan or geotagged photo of the field north of the trees. Check the visitor rows and the ski track. |
+
+## Parking photos and coordinates · Batches 367–369 · 2026-12-24
+
+We checked eight locations at eight areas in three groups. The [report](visitor-facilities/parking-ground/README.md) records 18 comparisons including nine geotagged photos. Shames moved 196.3 m and Brides-les-Bains moved 38.0 m. Each gained a partial outline. Plain Valley moved 197.7 m north to the seasonal field. No reviewed operator source gave an exact winter parking row coordinate. Movement and outline clearance do not establish GPS accuracy.
+
+Parking remains at 408 of 412 areas. Areas with an outline, garage or garage entrance increased from 401 to 403. The 628 pins include 534 mapped lots, 59 partial sections, 23 garages, six garage entrances and [six approximate sites](visitor-facilities/parking-ground/followups.csv), down from eight. Silverton, Whitecap, Asessippi, Fondo Piccolo, Island Lake and Plain Valley need dated signs, winter row plans or specific operator waypoints.
+
+The road check covered 11 existing approaches at seven areas and three named passes (Coal Bank, Molas and Red Mountain). All 598 catalog icon files passed checksum checks. The archive includes five existing trail maps, zero new icon originals and zero new variants. Search retained all 2,185 visitor pins and 2,676 destinations across the 598-area directory of 46,301 features.
+
+The full visitor replay and spot checks for groups 1, 9 and 35 passed. We ran 779 ski tests in Vitest, 105 Python tests and 46 Chromium and WebKit cases. All passed. Both browsers loaded the four local comparison reports, including 33 georeferenced views and nine tagged photos for this review. The archive audit re-read the four EXIF positions and dates. Type checking, targeted lint and whitespace checks passed.
+
+The three snapshots and [104 local evidence files](visitor-facilities/parking-ground/README.md#replay-and-inspect) passed verification. The NAS is unavailable. The pending manifest is `N:\projects\ski-status\assets\manifests\20261224T214231Z.json`. Its local copy is `.cache/ski-status-nas/assets/manifests/20261224T214231Z.json`. The final snapshot is `.cache/ski-status-nas/data-quality/parking-ground-summary-20261224T214604Z`.
+
+## Batch 370 · 2026-12-24 · Winter parking photographs, group 1 of 3
+
+We checked both areas against operator guidance and three winter photos. Neither marker moved. Whitecap gained a partial outline. Five markers remain approximate. We checked three driving approaches at two areas and three named passes. Evidence replay, 23 file checks, two icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Silverton Mountain | Silverton Mountain base parking · approximate | 0.0 m | Seek a dated winter traffic diagram or a marked operator photo separating skier vehicles and the bus turnaround. |
+| Whitecap Mountains Resort | Whitecap base parking · partial section | 0.0 m | — |
+
+The next batch starts with Asessippi Ski Area & Resort.
+
+## Batch 371 · 2026-12-24 · Winter parking photographs, group 2 of 3
+
+We checked both areas against operator guidance and four winter photos. One marker moved. We added no outlines. Five markers remain approximate. The four driving approaches at these two areas list no named passes. Evidence replay, 27 file checks, two icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Asessippi Ski Area & Resort | Day Lodge parking · approximate | 0.0 m | Find a winter photo of the signs on the road side of the lodge. Check the visitor row with the operator. |
+| Alpe Cimbra – Folgaria / Lavarone | Fondo Piccolo base parking · approximate | 30.2 m | Request the current signed layout from Seggiovie Fondo Piccolo. Compare it with the May 2024 TAV03 variant, PiTre 393216/2024 A06. |
+
+The next batch starts with Island Lake Catskiing.
+
+## Batch 372 · 2026-12-24 · Winter parking photographs, group 3 of 3
+
+We checked both areas against operator guidance and five winter photos. Neither marker moved. We added no outlines. Five markers remain approximate. One area has a recorded approach with no named passes. Evidence replay, 32 file checks, two icon checks, 25 tests and whitespace checks passed.
+
+| Area | Location | Moved | Next check |
+| --- | --- | ---: | --- |
+| Island Lake Catskiing | Island Lake winter snowcat pickup lot · approximate | 0.0 m | Find a marked lodge arrival diagram or a winter photo. Check the Island Lake sign, the fork and parked guest cars. |
+| Plain Valley Ski Trails | Meadow Loop Trailhead parking · approximate | 0.0 m | Find a marked plowing plan or a wide winter photo. Check the occupied rows, road entrance and track beside the hut. |
+
+## Winter parking photos and operator guidance · Batches 370–372 · 2026-12-24
+
+The [six-site review](visitor-facilities/parking-onsite/README.md) covered three batches, 33 map views and 12 winter photos. The Whitecap marker lies 5.9 m inside a new partial outline. Fondo Piccolo moved 30.2 m toward the photographed car rows and remains approximate. These distances measure clearance and movement. Absolute accuracy is unknown. We consulted published guidance and prepared [operator questions](visitor-facilities/parking-onsite/questions.md). We sent no messages and received no direct confirmations.
+
+Parking coverage stayed at 408 of 412 areas. Areas with an outline, garage or garage entrance increased from 403 to 404. The 628 markers include 534 complete lots, 60 partial sections, 23 garages, six garage entrances and [five approximate sites](visitor-facilities/parking-onsite/followups.csv), down from six. Silverton, Asessippi, Fondo Piccolo, Island Lake and Plain Valley need current signed plans, operator waypoints or winter views identifying the visitor rows. All 2,185 visitor pins and 2,676 destinations remain searchable in the directory of 598 areas and 46,301 features.
+
+The road check covered eight existing approaches at five areas and three named passes (Coal Bank, Molas and Red Mountain). Plain Valley has no route record. The archive includes three previously archived trail maps, zero new icon originals and zero new variants. All 598 runtime icons passed checksum checks.
+
+Full replay and groups 1, 9 and 35 passed. Results include 779 ski tests in Vitest, 106 Python tests and 48 Chromium and WebKit map checks. Both browsers loaded all five comparison reports. The archive check verified 2,102 catalog files and re-read GPS coordinates and dates for five distinct photographs across the last two parking reviews. Type checking, targeted lint, local report links and whitespace checks passed.
+
+All 82 evidence files and three batch snapshots passed verification. The NAS is unavailable. The pending manifest is `N:\projects\ski-status\assets\manifests\20261224T221428Z.json`. Its local copy is `.cache/ski-status-nas/assets/manifests/20261224T221428Z.json`. The final snapshot is `.cache/ski-status-nas/data-quality/parking-onsite-summary-20261224T221453Z`.

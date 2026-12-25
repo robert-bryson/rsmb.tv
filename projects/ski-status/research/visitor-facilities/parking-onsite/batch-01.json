@@ -1,0 +1,243 @@
+{
+  "manifest": "manifests/20261224T215338Z.json",
+  "reviews": [
+    {
+      "area": "silverton-mountain",
+      "source": "https://silvertonmountain.com/experience/unguided/",
+      "before": {
+        "name": "Silverton Mountain base parking",
+        "kind": "Parking",
+        "note": "Winter parking area along Highway 110. Follow the parking attendant. The check-in tent is separate.",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.6654981,
+          37.884882
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "deferred",
+          "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
+          "source": "https://silvertonmountain.com/town/directions/"
+        },
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_060_20190909_20191120&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2019-09-09",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The turnout is on the ski area side of Highway 110. The resort address points to the road. Follow the attendant and keep the bus area clear.",
+          "result": "site",
+          "support": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_060_20190909_20191120&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "04b0ecc3e8fe8ac975413385102e2380ce1a1fa2bf937e5751e8263b608157f4",
+        "captured": "2019-09-09"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+          "sha256": "93af0db27a563498033845ce661e3d1ebff0f7584d04dcc94d7d9000acd6ac5b"
+        },
+        {
+          "url": "https://silvertonmountain.com/experience/unguided/",
+          "sha256": "bb7219cb752375c2fe3a800ec54470aab10540bfd042a5df6497e69fd7095b86"
+        },
+        {
+          "url": "https://silvertonmountain.com/town/directions/",
+          "sha256": "a8a05208fcfc0050a5f12b3648e79d8df005b60a23f87efc62a09ebb83c775b0"
+        },
+        {
+          "url": "https://www.denvergazette.com/outtherecolorado/2018/02/27/what-happens-when-you-take-your-mom-to-the-highest-steepest-ski-area-in-north-america-8c48409a-fe99-51a9-b02a-90bb7ae90570/",
+          "sha256": "ab84cc00e2a66a3ce02f79e91787809fbc65aa052afac7a5f1efa199161f7c49"
+        },
+        {
+          "url": "https://silvertonmountain.com/experience/partner-mountains/",
+          "sha256": "ea52a487854ac241fcff0d4132a0cea9f67ccb1a79b4d2a9ffd46206725219b9"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "309bac340607f984d0c26dd8246cd8ec14de2c6a135f5ce87411c72632c1f2e0",
+        "captured": "2023-09-08"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985382.457,4563062.207,-11985154.392,4563290.273&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "0c56a1c4c8878bf9176b0bc732b6d4061ca6c0244fe624c833da7ab8be4b2950"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6682867,37.8826811,-107.6627095,37.8870829/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260204T175531_R141_T13SBB_20260204T204708&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "deb2c936380820ef6c55017b641588004cbd71b9797755eab9f40cf8eb84deca",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-04"
+        }
+      ],
+      "operatorSource": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+      "contact": "https://silvertonmountain.com/experience/partner-mountains/",
+      "question": "Could you mark the usual winter visitor parking row on Highway 110? Where are the bus and helicopter areas?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://www.datocms-assets.com/163516/1751609025-img_9010.jpg?auto=format&bg=FFFFFF&w=1600",
+            "sha256": "c71bb0e150584d17e958213a23bed74e4c669c550b97274825a7ff4910509cfa"
+          },
+          "page": "https://www.datocms-assets.com/163516/1751609025-img_9010.jpg?auto=format&bg=FFFFFF&w=1600",
+          "timing": "Winter scene published July 2017",
+          "credit": "FREESKIER",
+          "caption": "A line of vehicles is visible beyond the cones. The operational area can change.",
+          "alt": "A yellow helicopter hovers above cones and parked vehicles."
+        }
+      ],
+      "observation": "Follow the parking attendant at the Highway 110 turnout. Park only where directed and keep the bus turnaround and helicopter operations clear.",
+      "onsiteEvidence": "The operator assigns arriving cars to an attendant. A winter photograph shows parked vehicles behind cones at a helicopter landing. It lacks a fixed landmark tying that row to a particular stretch of the shoulder. Summer bus positions cannot establish a winter boundary.",
+      "nextCheck": "Seek a dated winter traffic diagram or a marked operator photo separating skier vehicles and the bus turnaround."
+    },
+    {
+      "area": "whitecap-mountains-resort",
+      "source": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+      "before": {
+        "name": "Whitecap base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -90.3945132,
+          46.4079981
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2024-09-09",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker stays on the apron by the curved rental building. The resort’s published GPS location is farther northeast. Check signs for which rows are open.",
+          "result": "site",
+          "support": "https://whitecapresort.com/about-us/contact-us"
+        },
+        "sector": "Base area"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b9968b879ae4bee6edb3b0fe7a6e0fe496435b3417bc087094abc9602b806458",
+        "captured": "2024-09-09"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.whitecapresort.com/winter/group",
+          "sha256": "50ef4c4cc8f1900a441f34a856e6426550b20756a67b842677303f31fbadc3d3"
+        },
+        {
+          "url": "https://snowjournal.com/d/3598-3598",
+          "sha256": "ed172a72ca6421eb3ef2f77d93111fbe93f8d6dc48c169cea58893fb975a18c6"
+        },
+        {
+          "url": "https://www.whitecapresort.com/winter/ski-snowboard-rentals",
+          "sha256": "db7e266c61ee1393dab6fbcb1fbd230f9037fcabb8bb3e1218493804434344d4"
+        },
+        {
+          "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+          "sha256": "58df198f15712b6920afc4e25b976f28c0529114eab9493e5670be578c9e32ae"
+        },
+        {
+          "url": "https://whitecapresort.com/about-us/contact-us",
+          "sha256": "9490d2a0378e4d09f066df814dbb67c463b636ab3d89052d3216666507b8930f"
+        }
+      ],
+      "view": {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3980813,46.4058788,-90.3922187,46.4099212/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "944e64ce659b39436c5c2c81d3880bca6ecbb9ffc3d4b08384359b409291b56d",
+        "provider": "USDA NAIP",
+        "captured": "2024-09-09"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20200801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "81cb41c6780284d83213c0a18cba49124b2de4ecc34a95e3359c6b5abdf34fbc",
+          "captured": "2020-08-01"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10062801.706,5845843.486,-10062540.654,5846104.538&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d85c9af48a3aa024f2c8bd9e7131922668cf8c490d8619621771240543192036"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3977051,46.4057972,-90.3913213,46.410199/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260216T165401_R026_T15TXM_20260216T201212&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "050c50273b6f8652fb5e39f692022ad30549594f5c24a607aa1b1d4625b5ae7b",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-16"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3977051,46.4057972,-90.3913213,46.410199/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260301T170231_R069_T15TXM_20260301T222512&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "a3825072e55eb21cdad2fc1d9f5963ce3c76d36239f76a3ba2815a17dc6c2b68",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-01"
+        }
+      ],
+      "operatorSource": "https://www.whitecapresort.com/winter/group",
+      "contact": "https://whitecapresort.com/about-us/contact-us",
+      "question": "Can winter visitors still park in front of the curved rental wing? Where is the bus entrance?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://www.snowjournal.com/uploads/editor/yr/qk5dsn5bh01q.jpeg",
+            "sha256": "9e6a73dd163625745ea17b9366bc9405cd5c7c0edf5822acd563f880b0e83e38"
+          },
+          "page": "https://snowjournal.com/d/3598-3598",
+          "timing": "Trip report dated March 16, 2022",
+          "credit": "ciscokid · Snow Journal",
+          "caption": "A parked car beside the snowbank, looking past the low building toward the slopes.",
+          "alt": "Cars sit between a curved roof and a snowbank beside the lake."
+        },
+        {
+          "image": {
+            "url": "https://www.snowjournal.com/uploads/editor/yb/ojclv4y2ka08.jpeg",
+            "sha256": "640fc431dd69dfe02e83aaa0c8e62dc21ecad210abb319c7395f1fcb7dc19f5d"
+          },
+          "page": "https://snowjournal.com/d/3598-3598",
+          "timing": "Trip report dated March 16, 2022",
+          "credit": "ciscokid · Snow Journal",
+          "caption": "Cars stand on the plowed apron between the rental wing and the distant green shed.",
+          "alt": "Parked cars face the cleared apron beside a long rental building."
+        }
+      ],
+      "observation": "The outlined section is in the front lot by the curved rental building. Use the posted visitor spaces. Leave the approach on the east side clear.",
+      "onsiteEvidence": "Whitecap directs rental customers to the front lot entrance. Two winter views match the low rental wing, slope, lakeside snowbank and the gable of the maintenance shed. Cars occupy the central apron. The section stops short of the drive, grass strips and building frontage.",
+      "boundary": [
+        [
+          524,
+          417
+        ],
+        [
+          563,
+          416
+        ],
+        [
+          573,
+          444
+        ],
+        [
+          535,
+          448
+        ],
+        [
+          524,
+          417
+        ]
+      ]
+    }
+  ]
+}

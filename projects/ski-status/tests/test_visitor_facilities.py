@@ -67,7 +67,7 @@ class VisitorFacilitiesTest(unittest.TestCase):
         self.assertEqual(sum('outline' in p for p in aerial), 2)
 
     def test_report_rejects_unsafe_guide_and_reference_links(self):
-        for field in ('source', 'additionalGuide', 'referenceSource', 'plan', 'guides'):
+        for field in ('source', 'additionalGuide', 'referenceSource', 'plan', 'guides', 'contact', 'operatorSource'):
             malicious = 'https://user:pass@example.org/secret'
             if field == 'guides':
                 malicious = 'https://example.org/ | ' + malicious
@@ -109,70 +109,170 @@ class VisitorFacilitiesTest(unittest.TestCase):
                 with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'Invalid archive path'):
                     load(record | dict(relativePath=path))
 
-    def test_winter_parking_revisits_every_approximate_site_in_order(self):
-        folder = winter_parking.FOLDER
+    def check_parking_review(self, folder, previous, sizes, remaining, *, methods, sections, covered):
         catalog = {r['id']: r for r in visitors.read(visitors.DATA / 'areas.json')}
-        original = winter_parking.baseline(winter_parking.SNOW)
+        original = winter_parking.positions_after(folder)
         data = {p.stem: winter_parking.prior_places(p.stem, visitors.read(p), original)
                 for p in visitors.PLACES.glob('*.json')}
-        prior = {k: winter_parking.prior_places(k, d, original_parking) for k, d in data.items()}
-        groups = winter_parking.batches()
-        cases = [(i, c) for i, group in enumerate(groups, 1) for c in group['reviews']]
-        self.assertEqual([len(group['reviews']) for group in groups], [9, 9, 10, 8, 8])
-        self.assertEqual(len({c['area'] for _, c in cases}), 37)
-        self.assertEqual(sum(len({c['area'] for c in g['reviews']}) for g in groups), 37)
-        self.assertEqual(winter_parking.queue(prior, catalog), [(c['area'], c['before']['name']) for _, c in cases])
-        self.assertEqual(Counter(c['method'] for _, c in cases), dict(mapped=4, section=25, site=15))
-        results = visitors.rows(folder / 'locations.csv')
-        pending = visitors.rows(folder / 'followups.csv')
-        self.assertEqual(pending, [r for r in results if r['after'] == 'site'])
-        self.assertEqual(winter_parking.queue(data, catalog), [(r['area'], r['name']) for r in pending])
-        self.assertEqual(sum(float(r['movedM']) > 0 for r in results), 12)
-        self.assertEqual(sum(bool(r['offsetM']) for r in results), 9)
-        self.assertEqual([int(r['remainingApproximate']) for r in visitors.rows(folder / 'batches.csv')],
-                         [37, 30, 24, 18, 15])
-        self.assertEqual(visitors.rows(folder / 'current.csv'),
-                         [{k: str(v) for k, v in row.items()} for row in large_areas.inventory(data)])
-        coverage = visitors.rows(folder / 'areas.csv')
-        self.assertEqual([r['area'] for r in coverage], sorted(data))
-        counts = ('mappedLots', 'aerialSections', 'garages', 'entrances', 'approximate')
-        self.assertEqual([sum(int(r[k]) for r in coverage) for k in counts], [534, 50, 23, 6, 15])
-        self.assertEqual(sum(int(r['parking']) > 0 for r in coverage), 408)
-        for r in coverage:
-            self.assertEqual(sum(int(r[k]) for k in counts), int(r['parking']))
-            self.assertEqual(int(r['reviewed']), int(r['newOutlines']) + int(r['approximate']))
-        self.check_parking_cases(cases, results, data, catalog)
-
-    def test_plowing_review_covers_the_previous_followups_in_order(self):
-        folder = winter_parking.SNOW
-        data = {p.stem: visitors.read(p) for p in visitors.PLACES.glob('*.json')}
-        catalog = {r['id']: r for r in visitors.read(visitors.DATA / 'areas.json')}
         groups = winter_parking.batches(folder)
         cases = [(i, c) for i, group in enumerate(groups, 1) for c in group['reviews']]
-        self.assertEqual([len(g['reviews']) for g in groups], [4, 4, 4, 3])
-        self.assertEqual(len({c['area'] for _, c in cases}), 14)
-        self.assertEqual(sum(len({c['area'] for c in g['reviews']}) for g in groups), 14)
-        last = visitors.rows(winter_parking.FOLDER / 'followups.csv')
-        self.assertEqual([(c['area'], c['before']['name'], *c['before']['point']) for _, c in cases],
-                         [(r['area'], r['name'], float(r['lon']), float(r['lat'])) for r in last])
+        self.assertEqual([len(group['reviews']) for group in groups], sizes)
+        self.assertEqual(sum(len({c['area'] for c in g['reviews']}) for g in groups), len({c['area'] for _, c in cases}))
+        if previous:
+            prior = visitors.rows(previous / 'followups.csv')
+            self.assertEqual([(c['area'], c['before']['name'], *c['before']['point']) for _, c in cases],
+                             [(r['area'], r['name'], float(r['lon']), float(r['lat'])) for r in prior])
+        else:
+            baseline = {k: winter_parking.prior_places(k, d, original_parking) for k, d in data.items()}
+            self.assertEqual(winter_parking.queue(baseline, catalog), [(c['area'], c['before']['name']) for _, c in cases])
+        self.assertEqual(Counter(c['method'] for _, c in cases), methods)
         results = visitors.rows(folder / 'locations.csv')
         pending = visitors.rows(folder / 'followups.csv')
-        self.assertEqual(Counter(c['method'] for _, c in cases), dict(section=7, site=8))
-        self.assertEqual([int(r['remainingApproximate']) for r in visitors.rows(folder / 'batches.csv')],
-                         [12, 11, 9, 8])
-        self.assertEqual(sum(float(r['movedM']) > 0 for r in results), 5)
         self.assertEqual(pending, [r for r in results if r['after'] == 'site'])
         self.assertEqual(winter_parking.queue(data, catalog), [(r['area'], r['name']) for r in pending])
+        self.assertEqual([int(r['remainingApproximate']) for r in visitors.rows(folder / 'batches.csv')], remaining)
+        self.assertEqual(visitors.rows(folder / 'current.csv'),
+                         [{k: str(v) for k, v in row.items()} for row in large_areas.inventory(data)])
         coverage = visitors.rows(folder / 'areas.csv')
         positions = [r | dict(movedM=float(r['movedM'])) for r in results]
         self.assertEqual(coverage, [{k: str(v) for k, v in r.items()}
                                     for r in winter_parking.parking_coverage(data, positions)])
-        self.assertEqual(visitors.rows(folder / 'current.csv'),
-                         [{k: str(v) for k, v in row.items()} for row in large_areas.inventory(data)])
+        self.assertEqual([r['area'] for r in coverage], sorted(data))
         counts = ('mappedLots', 'aerialSections', 'garages', 'entrances', 'approximate')
-        self.assertEqual([sum(int(r[k]) for r in coverage) for k in counts], [534, 57, 23, 6, 8])
+        self.assertEqual([sum(int(r[k]) for r in coverage) for k in counts], [534, sections, 23, 6, remaining[-1]])
         self.assertEqual(sum(int(r['parking']) > 0 for r in coverage), 408)
-        self.check_parking_cases(cases, results, data, catalog, snow=True)
+        self.assertEqual(sum(int(r['parking']) > int(r['approximate']) for r in coverage), covered)
+        for r in coverage:
+            self.assertEqual(sum(int(r[k]) for k in counts), int(r['parking']))
+            self.assertEqual(int(r['reviewed']), int(r['newOutlines']) + int(r['approximate']))
+        self.check_parking_cases(cases, results, data, catalog, folder)
+        return cases, results, data
+
+    def test_winter_parking_revisits_every_approximate_site_in_order(self):
+        cases, results, _ = self.check_parking_review(
+            winter_parking.FOLDER, None, [9, 9, 10, 8, 8], [37, 30, 24, 18, 15],
+            methods=dict(mapped=4, section=25, site=15), sections=50, covered=395)
+        self.assertEqual(len({c['area'] for _, c in cases}), 37)
+        self.assertEqual(sum(float(r['movedM']) > 0 for r in results), 12)
+        self.assertEqual(sum(bool(r['offsetM']) for r in results), 9)
+
+    def test_plowing_review_covers_the_previous_followups_in_order(self):
+        cases, results, _ = self.check_parking_review(
+            winter_parking.SNOW, winter_parking.FOLDER, [4, 4, 4, 3], [12, 11, 9, 8],
+            methods=dict(section=7, site=8), sections=57, covered=401)
+        self.assertEqual(len({c['area'] for _, c in cases}), 14)
+        self.assertEqual(sum(float(r['movedM']) > 0 for r in results), 5)
+
+    def test_ground_review_revisits_snow_followups_and_keeps_camera_offsets_separate(self):
+        folder = winter_parking.GROUND
+        cases, results, data = self.check_parking_review(
+            folder, winter_parking.SNOW, [3, 3, 2], [7, 6, 6], methods=dict(section=2, site=6), sections=59, covered=403)
+        self.assertEqual([r['area'] for r in results if float(r['movedM']) > 0],
+                         ['shames-mountain', 'brides-les-bains', 'plain-valley-ski-trails'])
+        controls = visitors.rows(folder / 'checks.csv')
+        self.assertEqual(Counter(r['kind'] for r in controls),
+                         dict(camera=9, address=4, route=2, community=2, facility=1))
+        expected = [(i, c, point) for i, c in cases for point in c['controls']]
+        for row, (batch, case, point) in zip(controls, expected, strict=True):
+            area, old = case['area'], case['before']
+            pin, = [p for p in data[area]['places'] if p['name'] == old['name']]
+            self.assertEqual((int(row['batch']), row['area'], row['source'], row['kind']),
+                             (batch, area, point['source'], point['kind']))
+            self.assertEqual([float(row['lon']), float(row['lat'])], point['point'])
+            for key, place in [('priorDistanceM', old), ('distanceM', pin)]:
+                self.assertEqual(float(row[key]), round(visitors.distance(place['point'], point['point']), 1))
+            if point['kind'] == 'camera':
+                self.assertEqual(row['captured'], point['captured'])
+                self.assertNotEqual(pin['point'], point['point'])
+
+    def test_onsite_review_replays_the_six_remaining_sites_and_tracks_winter_photos(self):
+        folder = winter_parking.ONSITE
+        cases, results, data = self.check_parking_review(
+            folder, winter_parking.GROUND, [2, 2, 2], [5, 5, 5], methods=dict(section=1, site=5), sections=60, covered=404)
+        self.assertEqual([(r['area'], r['movedM']) for r in results if float(r['movedM'])],
+                         [('alpe-cimbra', '30.2')])
+        self.assertEqual([(r['area'], r['marginM']) for r in results if r['method'] == 'section'],
+                         [('whitecap-mountains-resort', '5.9')])
+        photos = visitors.rows(folder / 'photos.csv')
+        drafts = (folder / 'questions.md').read_text(encoding='utf-8')
+        self.assertEqual(len(photos), 12)
+        self.assertEqual(sum(bool(r['cameraLon']) for r in photos), 3)
+        with patch.object(winter_parking, 'checked'):
+            for batch, case in cases:
+                area = case['area']
+                self.assertIn(case['question'], drafts)
+                pin, = [p for p in data[area]['places'] if p['name'] == case['before']['name']]
+                evidence = winter_parking.onsite_photos(case, pin['point'], {}, None)
+                self.assertEqual([r for r in photos if r['area'] == area],
+                                 [dict(batch=str(batch), **{k: str(v) for k, v in r.items()}) for r in evidence])
+                for photo in case['photos']:
+                    self.assertNotEqual(pin['point'], photo.get('point'))
+                    self.assertNotEqual(photo['alt'], photo['caption'])
+                with self.assertRaisesRegex(ValueError, 'duplicated winter photograph'):
+                    list(winter_parking.onsite_photos(case | dict(photos=case['photos'] * 2), pin['point'], {}, None))
+
+    def test_parking_report_rejects_stale_counts_or_inserted_contact_links(self):
+        folder = winter_parking.GROUND
+        case = winter_parking.batches(folder)[0]['reviews'][0]
+        row = visitors.rows(folder / 'locations.csv')[0]
+        area = case['area']
+        resort = next(r for r in visitors.read(visitors.DATA / 'areas.json') if r['id'] == area)
+        pin = winter_parking.positions_after(folder)[area, row['name']]
+        self.assertEqual(row['cameraPositions'], '3')
+        for change in [dict(cameraPositions='0'), dict(groundEvidence='wrong'),
+                       dict(question='Send?', contact='https://example.org/other')]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Stale parking review'):
+                parking_report.check_review_row(row | change, case, pin, 1, resort, folder)
+
+    def test_photo_review_snapshots_use_relative_paths(self):
+        entries = [json.loads(line) for line in (visitors.RESEARCH / 'data-quality-log.jsonl').read_text().splitlines()]
+        snapshots = [r['snapshot'] for r in entries if r.get('batch') in range(367, 373)]
+        self.assertEqual(len(snapshots), 6)
+        for record in snapshots:
+            path = Path(record['path'])
+            self.assertTrue(path.is_relative_to('.cache/ski-status-nas/data-quality'))
+            self.assertNotIn('..', path.parts)
+
+    def test_ground_check_rejects_wrong_hemisphere_or_changed_camera(self):
+        case = winter_parking.batches(winter_parking.GROUND)[0]['reviews'][1]
+        address, camera = case['controls']
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'operator'
+            path.write_text(address['excerpt'])
+            with patch.object(winter_parking, 'checked', return_value=path):
+                def check(control):
+                    return list(winter_parking.ground_checks(case | dict(controls=[control]),
+                                                             case['before']['point'], {}, None))
+                self.assertEqual(len(check(address)), 1)
+                with self.assertRaisesRegex(ValueError, 'coordinate source'):
+                    check(address | dict(point=list(map(abs, address['point']))))
+                with self.assertRaisesRegex(ValueError, 'coordinate source'):
+                    check(address | dict(longitudeFirst=True))
+                with self.assertRaisesRegex(ValueError, 'coordinate source'):
+                    check(address | dict(excerpt=address['excerpt'].split("' W")[0], point=list(map(abs, address['point']))))
+                path.write_text('37.123,-107.12345')
+                for excerpt, point in [('37.123,-107.12', [-107.12, 37.123]), ('7.123,-107.12345', [-107.12345, 7.123])]:
+                    with self.subTest(excerpt=excerpt), self.assertRaisesRegex(ValueError, 'coordinate source'):
+                        check(address | dict(excerpt=excerpt, point=point))
+                with self.assertRaisesRegex(ValueError, 'GPS photograph'):
+                    check(camera | dict(source=address['source']))
+
+    def test_photo_evidence_needs_a_source_location_and_review_date(self):
+        cases = winter_parking.batches(winter_parking.ONSITE)
+        whitecap = cases[0]['reviews'][1]
+        valley = cases[-1]['reviews'][-1]
+        with patch.object(winter_parking, 'checked'):
+            def verify(case, photos):
+                return list(winter_parking.onsite_photos(case | dict(photos=photos), case['before']['point'], {}, None))
+
+            with self.assertRaisesRegex(ValueError, 'photograph'):
+                verify(whitecap, [])
+            for update in [dict(page='https://example.org/wrong-page'), dict(credit='  '), dict(alt='')]:
+                with self.subTest(update=update), self.assertRaises(ValueError):
+                    verify(whitecap, [whitecap['photos'][0] | update])
+            for update in [dict(point=[0, 91]), dict(captured='2099-12-01')]:
+                with self.subTest(update=update), self.assertRaises(ValueError):
+                    verify(valley, [valley['photos'][0] | update])
 
     def test_rejects_wrong_winter_dates_and_misplaced_historical_tiles(self):
         case = winter_parking.batches(winter_parking.SNOW)[0]['reviews'][1]
@@ -186,7 +286,7 @@ class VisitorFacilitiesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Wayback'):
             winter_parking.check_extra(tile | dict(captured=tile['release']), point)
 
-    def check_parking_cases(self, cases, results, data, catalog, snow=False):
+    def check_parking_cases(self, cases, results, data, catalog, folder):
         for (batch, case), row in zip(cases, results, strict=True):
             area, old, view = case['area'], case['before'], case['view']
             pin, = [p for p in data[area]['places'] if p['name'] == old['name']]
@@ -197,16 +297,15 @@ class VisitorFacilitiesTest(unittest.TestCase):
             if view['provider'] == 'Kartverket':
                 photo, = (v for v in case['otherViews'] if v['provider'] == 'Esri World Imagery')
                 self.assertEqual(pin['aerial']['photo'], parking_precision.image_link(photo, pin['point']))
-            report = winter_parking.result(case, pin, batch, catalog[area])
-            if snow:
+            parking_report.check_review_row(row, case, pin, batch, catalog[area], folder)
+            if folder == winter_parking.SNOW:
                 dates = {v['captured'] for v in case['otherViews'] if v['provider'] == 'Copernicus Sentinel-2'}
                 self.assertGreaterEqual(len(dates), 2)
                 self.assertTrue(case['winterEvidence'])
-                report.update(winterDates=' | '.join(sorted(dates)), winterEvidence=case['winterEvidence'])
+                self.assertEqual(row['winterDates'], ' | '.join(sorted(dates)))
                 for frame in [view, *case['otherViews']]:
                     position = parking_report.projection(frame['url'])(pin['point'])
                     self.assertTrue(all(0 <= x <= 640 for x in position), area)
-            self.assertEqual(row, {k: str(v) for k, v in report.items()})
             self.assertTrue(case['guides'])
             if case['method'] != 'site':
                 self.assertTrue(case['otherViews'])
@@ -216,7 +315,7 @@ class VisitorFacilitiesTest(unittest.TestCase):
             for k, v in winter_parking.winter_link(view, expected).items():
                 self.assertEqual(pin['aerial'][k], v)
             for other in case['otherViews']:
-                winter_parking.check_extra(other, old['point'])
+                winter_parking.check_extra(other, pin['point'] if folder in winter_parking.PHOTO_REVIEWS else old['point'])
             if case['method'] == 'site':
                 self.assertTrue(row['nextCheck'])
                 self.assertNotIn('outline', pin)

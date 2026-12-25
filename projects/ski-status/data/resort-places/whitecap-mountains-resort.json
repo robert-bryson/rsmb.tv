@@ -39,18 +39,41 @@
         -90.3945132,
         46.4079981
       ],
-      "precision": "site",
+      "precision": "lot",
       "sheet": "large-area-parking-1",
       "aerial": {
-        "provider": "USGS",
-        "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-10062852.466,5845792.726,-10062489.894,5846155.298&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3980813,46.4058788,-90.3922187,46.4099212/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-09",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker is on the apron at the curved rental building. The winter map includes parking toward County E. Driveways and grass strips change across the apron.",
-        "result": "site",
-        "support": "https://www.whitecapresort.com/winter/ski-snowboard-rentals"
+        "observation": "The outlined section is in the front lot by the curved rental building. Use the posted visitor spaces. Leave the approach on the east side clear.",
+        "result": "aligned",
+        "support": "https://www.whitecapresort.com/winter/group"
       },
-      "sector": "Base area"
+      "sector": "Base area",
+      "outline": [
+        [
+          -90.394668,
+          46.4080482
+        ],
+        [
+          -90.3944139,
+          46.4080527
+        ],
+        [
+          -90.3943488,
+          46.4079269
+        ],
+        [
+          -90.3945963,
+          46.407909
+        ],
+        [
+          -90.394668,
+          46.4080482
+        ]
+      ]
     }
   ]
 }

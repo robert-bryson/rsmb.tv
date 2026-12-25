@@ -218,6 +218,86 @@ describe('operator-specific downhill evidence', () => {
 });
 
 describe('Nordic evidence', () => {
+    const update = (title: string, percent: number, km: number, clock = '') =>
+        glen(percent, km, 0).replace('December 16, 2026', title + ' Update: December 16th, 2026' + clock);
+
+    it('rejects conflicting periods, invalid ordinals and future afternoon bulletins', () => {
+        const time = '2026-12-16T21:00:00Z';
+        expect(() => operator(greatGlen, update('Afternoon', 75, 7, ' (9 am)'), time)).toThrow();
+        expect(() => operator(greatGlen, update('Morning', 75, 7, ' (1 pm)'), time)).toThrow();
+        expect(() => operator(greatGlen, update('Morning', 75, 7).replace('16th', '16st'), time)).toThrow();
+        expect(() => operator(greatGlen, update('Afternoon', 75, 7), retrievedAt)).toThrow();
+        expect(operator(greatGlen, update('Afternoon', 75, 7, ' (12 pm)'), time).reportedAt)
+            .toBe('2026-12-16T17:00:00.000Z');
+    });
+
+    it('can still order a timed public withdrawal when the private bulletin label is missing', () => {
+        const time = '2026-12-16T21:00:00Z';
+        const closed = operator(greatGlen, update('Afternoon', 0, 0, ' (2 pm)'), '2026-12-16T20:00:00Z');
+        const snapshot = { ...closed, nordic: undefined };
+        const delayed = operator(greatGlen, update('Morning', 75, 8), time);
+        expect(mergeResortReports(snapshot, delayed, Date.parse(time))).toBe(snapshot);
+    });
+
+    it.each([[0, ''], [0, ' (2 pm)'], [3, '']] as const)(
+        'preserves the afternoon decision and %d km after a delayed morning update (clock "%s")',
+        async (km, clock) => {
+            const { store, files } = memoryStore();
+            let state = collectorState.parse({});
+            const run = (at: string, body?: string) => publishConditions(store, {
+                areas: [{ areaId: greatGlen }], forecastAreas: [], refreshForecasts: false, catalogRevision: 'a'.repeat(64),
+                selection: { state, due: () => body !== undefined, forecast: () => false },
+                fetchReport: async () => operator(greatGlen, body!, at),
+                reportProvider: () => ({ kind: 'resort', name: 'Operator pages' }), fetchForecasts: async () => [],
+                now: () => Date.parse(at), warn: () => {},
+            });
+            const morning = update('Morning', 75, 8);
+            const afternoon = update('Afternoon', km ? 30 : 0, km, clock);
+            const time = '2026-12-16T20:00:00Z';
+            const late = '2026-12-16T20:15:00Z';
+            const prior = operator(greatGlen, afternoon, time);
+            const delayed = operator(greatGlen, morning, late);
+            expect(mergeResortReports(prior, delayed, Date.parse(late))).toBe(prior);
+            expect(mergeResortReports(delayed, prior, Date.parse(late))).toBe(prior);
+            await run(time, afternoon);
+            state = collectorState.parse(JSON.parse(JSON.stringify(state)));
+            for (const result of [await run(late, morning), await run('2026-12-16T20:20:00Z')]) {
+                expect(result.run.byArea[greatGlen].resort).toMatchObject({ retained: true, nordic: { trackedKm: km } });
+                const publicData = files.get(result.manifest.reports!)!.toString();
+                expect(publicData).not.toMatch(/trackedKm|period|morning|afternoon/i);
+                expect(reportSnapshotSchema.parse(JSON.parse(publicData)).reports[0].status).toBe(km ? 'limited' : 'unknown');
+            }
+            const tomorrow = await run('2026-12-17T15:00:00Z', morning.replace('16th', '17th'));
+            expect(tomorrow.run.byArea[greatGlen].resort?.nordic?.trackedKm).toBe(8);
+        });
+
+    it('reads the Great Glen afternoon update without treating the update label as a clock or a new ski day', () => {
+        const report = (percent: number) => glen(percent, percent ? 8 : 0, 0)
+            .replace('December 16, 2026', 'Afternoon Update: December 23rd, 2026')
+            .replace('Total Open ', 'Total Open: ');
+        const sameDay = '2026-12-23T20:00:00Z';
+        const nextDay = '2026-12-24T17:00:00Z';
+        const row = operator(greatGlen, report(50), sameDay);
+        expect(row).toMatchObject({ status: 'limited', reportedOn: '2026-12-23', validThrough: '2026-12-24T04:59:59.999Z' });
+        expect(row.reportedAt).toBeUndefined();
+        const timed = report(50).replace('2026</p>', '2026 (2:30 pm)</p>');
+        expect(operator(greatGlen, timed, sameDay).reportedAt).toBe('2026-12-23T19:30:00.000Z');
+        expect(() => operator(greatGlen, timed.replace('2:30 pm', '8:30 pm'), sameDay)).toThrow();
+        expect(skiDayStatus(operator(greatGlen, report(50), nextDay), Date.parse(nextDay))).toBe('unknown');
+        expect(operator(greatGlen, report(0), nextDay)).toMatchObject({ reportedOn: '2026-12-23', status: 'unknown' });
+        expect(() => operator(greatGlen, report(50).replace('</p>', '</p><p>December 23, 2026</p>'), sameDay)).toThrow();
+        expect(() => operator(greatGlen, report(50).replace('23rd', '24th'), sameDay)).toThrow();
+        expect(() => operator(greatGlen, report(50).replace('50%', '101%'), sameDay)).toThrow();
+    });
+
+    it('keeps Garnet Hill available locally and skips its denied page on every fresh hosted run', () => {
+        const configured = (scope: 'local' | 'hosted' | 'release') =>
+            conditionsReportSources(scope, undefined, {}).areas.some(area => area.areaId === garnet);
+        expect(configured('local')).toBe(true);
+        expect(configured('hosted')).toBe(false);
+        expect(configured('release')).toBe(false);
+    });
+
     it('accepts a Great Glen report with a valid local clock and keeps the daily deadline', () => {
         const page = (time: string) => glen().replace('2026</p>', '2026 (' + time + ')</p>');
         for (const [time, expected] of [['9 am', '14:00'], ['9:30 AM', '14:30']]) {

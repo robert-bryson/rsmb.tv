@@ -82,20 +82,20 @@
       "kind": "Parking",
       "aerialPoint": true,
       "point": [
-        -120.6568561,
-        47.7589321
+        -120.6561612,
+        47.760648
       ],
       "precision": "site",
       "sheet": "large-area-parking-1",
       "aerial": {
         "provider": "USDA NAIP",
-        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6603696,47.7565438,-120.6543564,47.7605862/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6591679,47.7586268,-120.6531545,47.7626692/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-08-02",
         "method": "winter",
         "checkedOn": "2026-12-24",
-        "observation": "The marker stays on the gravel immediately south of the roof, east of the highway. The drive continues toward storage. Check the grooming report for closures or directions to Plain Hardware.",
+        "observation": "Look for Meadow Loop parking in the field north of the trees, east of Beaver Valley Road. Keep the groomed track by the hut clear. Check the grooming report for mud closures before you drive in.",
         "result": "site",
-        "support": "https://skileavenworth.com/events/skirennen-nordic-race-1"
+        "support": "https://www.skiplain.com/maps"
       },
       "sector": "Meadow Loop"
     }
