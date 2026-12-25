@@ -131,7 +131,7 @@
     "lint-staged": "^17.7.1",
     "magic-string": "^1.5.3",
     "remark-frontmatter": "^5.0.0",
-    "rollup": "^4.71.1",
+    "rollup": "^5.2.1",
     "sharp": "^0.35.6",
     "simplify-js": "^1.2.4",
     "tailwindcss": "^4.3.5",
