@@ -76,11 +76,12 @@ async function serveReports(page: Page, generatedAt: string, reports: ResortRepo
     return base + file;
 }
 
+const mapModule = '/src/maps/maplibre.ts';
+
 async function captureNextMap(page: Page) {
     // Capture the renderer by its public method. Restore the method after one call.
-    await page.evaluate(async () => {
-        const mapModule = '/src/maps/maplibre.ts';
-        const { Map } = await import(mapModule) as typeof import('maplibre-gl');
+    await page.evaluate(async modulePath => {
+        const { Map } = await import(modulePath) as typeof import('maplibre-gl');
         const original = Map.prototype.addSource;
         Map.prototype.addSource = function (id, source) {
             if (id === 'ski-areas') {
@@ -89,7 +90,7 @@ async function captureNextMap(page: Page) {
             }
             return original.call(this, id, source);
         };
-    });
+    }, mapModule);
 }
 
 function expectMapReady(page: Page) {
@@ -3178,20 +3179,31 @@ test('previews motion and tilts in place on the All resorts map without selectin
     await renderer.evaluate(map => { map.easeTo({ zoom: 9, duration: 250 }); });
     await expect.poll(() => mapCamera(page)?.pitch).toBe(0);
     await expect.poll(() => renderer.evaluate(map => map.getTerrain())).toBeNull();
-    const tiltedDuringZoom = await renderer.evaluate(async map => {
-        let draped = false;
-        const sample = () => {
-            if (map.getPitch() > 0 && map.getZoom() < 12.5 && map.getTerrain()?.source === 'ski-surface-dem') draped = true;
-        };
-        map.on('zoom', sample);
-        const end = map.once('moveend');
-        map.easeTo({ zoom: 12.5, duration: 1200 });
-        await end;
-        map.off('zoom', sample);
-        return draped;
-    });
-    expect(tiltedDuringZoom).toBe(true);
-    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    // Software rendering can skip every intermediate frame. Hold MapLibre at
+    // the midpoint of a real zoom while React attaches the terrain source.
+    const clock = await page.evaluateHandle(async modulePath => {
+        const { now, setNow, restoreNow } = await import(modulePath) as typeof import('maplibre-gl');
+        return { now, setNow, restoreNow };
+    }, mapModule);
+    try {
+        await renderer.evaluate((map, time) => {
+            const midpoint = time.now();
+            const duration = 1200;
+            time.setNow(midpoint - duration / 2);
+            map.easeTo({ zoom: 12.5, duration, easing: t => t });
+            time.setNow(midpoint);
+        }, clock);
+        await expect.poll(() => renderer.evaluate(map => ({
+            zooming: map.isZooming(),
+            zoom: map.getZoom(),
+            tilting: map.getPitch() > 0 && map.getPitch() < 40,
+            terrain: map.getTerrain()?.source,
+        }))).toEqual({ zooming: true, zoom: 10.75, tilting: true, terrain: 'ski-surface-dem' });
+    } finally {
+        await clock.evaluate(time => time.restoreNow());
+        await clock.dispose();
+    }
+    await expect.poll(() => mapCamera(page)).toMatchObject({ zoom: 12.5, pitch: 40 });
     await expect(motion).toBeVisible();
     await modes.getByRole('button', { name: '2D' }).click();
     await expect.poll(() => mapCamera(page)?.pitch).toBe(0);

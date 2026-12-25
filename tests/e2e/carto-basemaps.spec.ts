@@ -42,8 +42,8 @@ async function expectCartoAttribution(page: Page, visible = true) {
     }
 }
 
-async function basemapPixels(page: Page) {
-    const pixels = await sharp(await page.locator('.flights-globe canvas').screenshot()).removeAlpha().raw().toBuffer();
+async function basemapPixels(image: Buffer) {
+    const pixels = await sharp(image).removeAlpha().raw().toBuffer();
     let red = 0;
     let green = 0;
     let magenta = 0;
@@ -116,9 +116,15 @@ for (const startup of ['normal', 'delayed module'] as const) {
                         // Exceed the default five-second pixel assertion to expose the startup race.
                         releaseTimer = setTimeout(releaseStartup, 6_000);
                     }
-                    // Lazy component loading uses the test budget before pixel polling starts.
-                    await page.locator('.flights-globe canvas').waitFor({ state: 'visible' });
-                    await expect.poll(async () => (await basemapPixels(page))[initialColor]).toBeGreaterThan(10_000);
+                    // Wait for textures and the renderer before starting the pixel assertion.
+                    const canvas = page.locator('[data-map-state="ready"] .flights-globe canvas');
+                    await canvas.waitFor({ state: 'visible' });
+                    // The viewport stays fixed. Clip to the canvas without repeating locator
+                    // stability checks and scrolls on every software-rendered frame.
+                    const clip = await canvas.boundingBox();
+                    if (!clip) throw new Error('The ready globe has no visible canvas');
+                    const readPixels = () => page.screenshot({ clip }).then(basemapPixels);
+                    await expect.poll(async () => (await readPixels())[initialColor]).toBeGreaterThan(10_000);
                     if (startup === 'delayed module') expect(moduleDelayed).toBe(true);
                     await page.getByRole('button', { name: 'Toggle layer options' }).click();
                     await page.getByRole('button', { name: `Basemap (${initialLabel})`, exact: true }).click();
@@ -132,9 +138,10 @@ for (const startup of ['normal', 'delayed module'] as const) {
                         await expectCartoAttribution(page, false);
                     }
                     await expect(page.getByText('Loading globe...', { exact: true })).toHaveCount(0);
+                    await canvas.waitFor({ state: 'visible' });
                     // Each style has its own color. Wrong styles and blank globes must fail too.
                     await expect.poll(async () => {
-                        const pixels = await basemapPixels(page);
+                        const pixels = await readPixels();
                         return {
                             oldTilesVisible: pixels[initialColor] >= 1_000,
                             selectedBasemapVisible: pixels[selectedColor] > 10_000,
