@@ -57,7 +57,10 @@ test('copying project and article links keeps only the relevant state on the pre
         ['/coastal-test/', 'Coastal test trip', '/coastal-test'],
     ]) {
         await page.goto(path);
-        await page.getByRole('button', { name: `Copy link for ${title}`, exact: true }).click();
+        const copy = page.getByRole('button', { name: `Copy link for ${title}`, exact: true });
+        // Mobile WebKit can adjust the scroll position after revealing a project card.
+        await copy.scrollIntoViewIfNeeded();
+        await copy.click();
         await expect(page.locator('html')).toHaveAttribute('data-copied', new URL(expected, page.url()).href);
         await expect(page.getByRole('button', { name: `Link copied for ${title}`, exact: true })).toBeVisible();
     }

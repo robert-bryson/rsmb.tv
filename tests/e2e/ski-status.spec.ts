@@ -516,8 +516,8 @@ test('keeps map controls within the phone viewport and gives the landscape map r
     await page.setViewportSize(sizes[0]);
     await prepare(page);
     await page.goto(`${path}?status=all&region=country%3AUS`);
+    await expectMapReady(page);
     const map = page.getByTestId('ski-status-map');
-    await expect(map).toHaveAttribute('data-map-state', 'ready');
     await page.getByRole('searchbox', { name: 'Search areas' }).focus();
     const nextControl = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.keyboard.press(nextControl);
@@ -2733,9 +2733,10 @@ test('keeps a resort camera photo visible around the crowded Jackson Hole base',
     const body = await sharp({ create: { width: 320, height: 180, channels: 3, background: '#abc' } }).jpeg().toBuffer();
     await page.route(image + '**', route => route.fulfill({ body, contentType: 'image/jpeg' }));
     await page.goto(path + '?area=jackson-hole-mountain-resort&mountain=3d&status=all');
+    // Allow the terrain project's startup time even when running in default Chromium.
+    await expect.poll(() => mapCamera(page)?.pitch, { timeout: 20_000 }).toBe(40);
     const pin = page.getByRole('button', { name: /^Mountain View .*Approximate area.*View snapshot/ });
     await expect(pin).toBeVisible({ timeout: 15000 });
-    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
     await pin.hover();
     const photo = page.locator('.ski-camera-preview img');
     await expect(photo).toBeVisible();
@@ -2835,8 +2836,7 @@ test('explores a resort in 3D with aerial detail, adjustable relief and manual o
     expect(mapCamera(page)).toEqual(original);
     await renderer.evaluate(map => { map.jumpTo({ bearing: 29, pitch: 42 }); });
     const features = page.getByLabel('Go to a mountain feature');
-    const lodge = await features.locator('option').filter({ hasText: 'California Lodge' }).getAttribute('value');
-    await features.selectOption(lodge!);
+    await features.selectOption({ label: 'Base · California Lodge' });
     await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
     expect(mapCamera(page)).toMatchObject({ bearing: 29, pitch: 42 });
     const detail = () => requests.find(url => url.href.startsWith(naipEndpoint));
