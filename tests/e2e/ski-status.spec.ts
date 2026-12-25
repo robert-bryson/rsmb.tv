@@ -2733,8 +2733,8 @@ test('keeps a resort camera photo visible around the crowded Jackson Hole base',
     const body = await sharp({ create: { width: 320, height: 180, channels: 3, background: '#abc' } }).jpeg().toBuffer();
     await page.route(image + '**', route => route.fulfill({ body, contentType: 'image/jpeg' }));
     await page.goto(path + '?area=jackson-hole-mountain-resort&mountain=3d&status=all');
-    // Wait for the 3D view to settle before checking which pins fit around the base.
-    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
+    // Allow the terrain project's startup time even when running in default Chromium.
+    await expect.poll(() => mapCamera(page)?.pitch, { timeout: 20_000 }).toBe(40);
     const pin = page.getByRole('button', { name: /^Mountain View .*Approximate area.*View snapshot/ });
     await expect(pin).toBeVisible({ timeout: 15000 });
     await pin.hover();
