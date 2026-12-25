@@ -538,6 +538,8 @@ describe('ski-status publication', () => {
                 return fetchOpenDataHubReport(area, previous, input.warn, record);
             },
         }));
+        // The real terrain reader stamps its receipt with the wall clock. Use the publication fixture's clock.
+        vi.useFakeTimers({ toFake: ['Date'], now: input.now() });
         vi.stubGlobal('fetch', vi.fn(async (url: URL) => {
             if (url.pathname.endsWith('/SnowReport')) return new Response(null, { status: 503 });
             const region = url.searchParams.get('rawfilter')!.includes(`,'${hub.dssRegionId}'`) ? hub.dssRegionId : inventory.dssRegionId;
@@ -560,6 +562,7 @@ describe('ski-status publication', () => {
             expect(retained.run.reports.Operator).toMatchObject({ attempted: 2, rejected: 2, accepted: 0, current: 1 });
             expect((await checkReportPolls(retained.run)).status).toBe(1);
         } finally {
+            vi.useRealTimers();
             vi.unstubAllGlobals();
         }
     });
