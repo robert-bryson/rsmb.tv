@@ -2916,8 +2916,7 @@ test('explores a resort in 3D with aerial detail, adjustable relief and manual o
     expect(mapCamera(page)).toEqual(original);
     await renderer.evaluate(map => { map.jumpTo({ bearing: 29, pitch: 42 }); });
     const features = page.getByLabel('Go to a mountain feature');
-    const lodge = await features.locator('option').filter({ hasText: 'California Lodge' }).getAttribute('value');
-    await features.selectOption(lodge!);
+    await features.selectOption({ label: 'Base · California Lodge' });
     await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
     expect(mapCamera(page)).toMatchObject({ bearing: 29, pitch: 42 });
     const detail = () => requests.find(url => url.href.startsWith(naipEndpoint));
