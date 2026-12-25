@@ -43,8 +43,8 @@ export function useGlobeCamera({
         if (!mounted.current || !ready || suppressSync.current) return;
         const current = view ?? globeRef.current?.pointOfView();
         if (!current || !Number.isFinite(current.lat) || !Number.isFinite(current.lng) || !Number.isFinite(current.altitude)) return;
-        // An overdue callback can run after navigation starts but before its
-        // URL update commits. It must not replace the newer camera target.
+        // A slow animation frame can outlast the debounce, even after the URL
+        // has committed. Only the destination can finish this navigation.
         const target = navigationViewRef.current;
         if (target && !globeViewsEqual(current, target)) return;
         navigationViewRef.current = null;
@@ -69,10 +69,10 @@ export function useGlobeCamera({
         const localUpdate = initialized.current && (
             globeViewsEqual(view, navigationViewRef.current) || globeViewsEqual(view, syncedView.current)
         );
-        navigationViewRef.current = null;
         syncedView.current = null;
         initialized.current = true;
         if (localUpdate) return;
+        navigationViewRef.current = null;
         suppressSync.current = true;
         globe.pointOfView(view, 0);
         const timer = setTimeout(() => { suppressSync.current = false; }, 0);
@@ -88,7 +88,9 @@ export function useGlobeCamera({
         const controls = globe.controls();
         controls.autoRotate = rotationEnabled && !reducedMotion;
         controls.autoRotateSpeed = AUTO_ROTATION_SPEED;
-    }, [globeRef, ready, rotationEnabled, reducedMotion]);
+        // Rotation takes over the camera without emitting a gesture start.
+        if (controls.autoRotate) navigationViewRef.current = null;
+    }, [globeRef, navigationViewRef, ready, rotationEnabled, reducedMotion]);
 
     useEffect(() => {
         const globe = globeRef.current;
