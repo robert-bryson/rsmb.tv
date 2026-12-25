@@ -1845,17 +1845,23 @@ test('searches all ski areas for facilities, parking and terrain from the header
     await search.fill('heavenly sky express');
     await list.getByRole('option', { name: /^Sky Express.*Lift.*Heavenly/ }).first().click();
     const report = page.getByRole('region', { name: 'Selected map feature' });
-    await expect(report.getByRole('heading', { name: 'Sky Express' })).toBeVisible();
-    await search.fill('ridge run heavenly');
+    async function searchAfterSelection(name: string, query: string) {
+        // Each selected feature takes focus. Wait for that handoff before starting the next search.
+        const heading = report.getByRole('heading', { name });
+        await expect(heading).toBeVisible();
+        await expect(heading).toBeFocused();
+        await search.click();
+        await expect(search).toBeFocused();
+        await search.fill(query);
+        await expect(search).toHaveValue(query);
+    }
+    await searchAfterSelection('Sky Express', 'ridge run heavenly');
     await list.getByRole('option', { name: /^Ridge Run.*Run.*Heavenly/ }).first().click();
-    await expect(report.getByRole('heading', { name: 'Ridge Run' })).toBeVisible();
-    await search.fill('heavenly unnamed magic carpet 2');
+    await searchAfterSelection('Ridge Run', 'heavenly unnamed magic carpet 2');
     await list.getByRole('option', { name: /^Unnamed magic carpet 2.*Heavenly/ }).click();
-    await expect(report.getByRole('heading', { name: 'Unnamed magic carpet 2' })).toBeVisible();
-    await search.fill('zao unnamed downhill run 1');
+    await searchAfterSelection('Unnamed magic carpet 2', 'zao unnamed downhill run 1');
     await list.getByRole('option', { name: /^Unnamed downhill run 1.*Zao/i }).click();
-    await expect(report.getByRole('heading', { name: 'Unnamed downhill run 1' })).toBeVisible();
-    await search.fill('upper powder bowl heavenly');
+    await searchAfterSelection('Unnamed downhill run 1', 'upper powder bowl heavenly');
     await list.getByRole('option', { name: /Upper Powder Bowl.*No mapped position/ }).click();
     await expect(page.locator('.ski-listed-feature')).toContainText('Upper Powder Bowl');
     await expect(report).toHaveCount(0);
