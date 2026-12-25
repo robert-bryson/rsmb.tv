@@ -48,6 +48,19 @@ function panel(name: string, kind: string, status = 'ouvert', time = '09:00') {
         <span class="facility-item__status-text">${status}</span></section></section>`;
 }
 
+function snowbowl(lift: string, run: string, name = 'Run') {
+    return `<div class="hero"><h4 class="updated">UPDATED: December 16, 2026 at 9:40 am</h4></div>
+        <table><thead><tr><th>Lift</th><th>Status / Hours</th></tr></thead>
+        <tbody><tr><td>GRIZZLY Double Chair</td><td>${lift}</td></tr></tbody></table>
+        <table><thead><tr><th>Run</th><th>Status</th><th>Condition</th><th>Comments</th></tr></thead>
+        <tbody><tr><td>${name}</td><td>${run}</td><td>-</td><td>-</td></tr></tbody></table>`;
+}
+
+function readSnowbowl(html: string) {
+    const area = operatorSnowAreas.find(row => row.areaId === 'montana-snowbowl')!;
+    return parseOperatorSnowReport(html, area, 'America/Denver', url, '2026-12-16T17:00:00Z');
+}
+
 function glen(percent = 50, tracked = 7.5, skate = 10) {
     return `<div><h1>SNOW REPORT</h1></div><div><p>December 16, 2026</p></div>
         <table><tr><td><h3>TRAILS STATUS</h3></td><td>Total Open ${percent}%</td>
@@ -156,17 +169,38 @@ describe('operator-specific downhill evidence', () => {
         }
     });
 
+    it('rejects a Chamonix page for a different sector through the configured report source', async () => {
+        const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(sectorPage()));
+        try {
+            const target = conditionsReportSources('hosted').areas.find(row => row.areaId === 'grands-montets')!;
+            await expect(target.fetch(undefined, vi.fn())).rejects.toThrow(/wrong resort/i);
+            expect(fetch).toHaveBeenCalledOnce();
+        } finally {
+            fetch.mockRestore();
+        }
+    });
+
+    it('rejects an incomplete or misidentified Snowbowl inventory', () => {
+        const page = snowbowl('Open', 'Open');
+        expect(() => readSnowbowl(page.replace('<th>Run</th>', '<th>Activity</th>'))).toThrow(/Missing Snowbowl inventory/);
+        expect(() => readSnowbowl(page.replace('GRIZZLY Double Chair', ' '))).toThrow(/Invalid Snowbowl lift/);
+        expect(() => readSnowbowl(page.replace('GRIZZLY Double Chair', 'Other Chair'))).toThrow(/Wrong Snowbowl lift inventory/);
+    });
+
+    it('reads the Snowbowl status column even when a row starts with a header cell', () => {
+        const page = snowbowl('Open', 'Closed').replace('<td>Run</td>', '<th scope="row">Run</th>');
+        const misleading = page.replace('<td>-</td>', '<td>Open</td>');
+        expect(readSnowbowl(misleading).status).toBe('unknown');
+        expect(readSnowbowl(page.replace('Closed', 'Open')).status).toBe('limited');
+    });
+
     it('requires explicit Montana lift and trail service and never treats all closed lifts as a closure', () => {
-        const area = operatorSnowAreas.find(row => row.areaId === 'montana-snowbowl')!;
-        const read = (status: string, run: string) => parseOperatorSnowReport(`<div class="hero">
-            <h4 class="updated">UPDATED: December 16, 2026 at 9:40 am</h4></div>
-            <table><thead><tr><th>Lift</th><th>Status / Hours</th></tr></thead>
-            <tbody><tr><td>GRIZZLY Double Chair</td><td>${status}</td></tr></tbody></table>
-            <table><thead><tr><th>Run</th><th>Status</th><th>Condition</th><th>Comments</th></tr></thead>
-            <tbody><tr><td>Run</td><td>${run}</td><td>-</td><td>-</td></tr></tbody></table>`, area, 'America/Denver', url, '2026-12-16T17:00:00Z');
+        const read = (...args: Parameters<typeof snowbowl>) => readSnowbowl(snowbowl(...args));
         expect(read('Open', 'Open').status).toBe('limited');
         expect(read('Closed', 'Closed').status).toBe('unknown');
         expect(read('Open', 'Closed').status).toBe('unknown');
+        expect(read('Open', 'Open', '  ').status).toBe('unknown');
+        expect(read('Inspecting', 'Open').terrain?.items[0].status).toBe('unknown');
         const scheduled = read('9:30 am - 4 pm', 'Open');
         expect(scheduled.terrain?.items[0].status).toBe('scheduled');
         expect(scheduled.status).toBe('unknown');
@@ -211,9 +245,17 @@ describe('operator-specific downhill evidence', () => {
         const runs = panel('Pistes Verbier', 'Piste');
         expect(operator('verbier', lifts + runs)).toMatchObject({ status: 'limited', reportedAt: '2026-12-16T08:00:00.000Z' });
         expect(operator('verbier', panel('Installations Verbier', 'Télécabine') + runs).status).toBe('unknown');
+        expect(operator('verbier', lifts + panel('Pistes Verbier', 'Piste de luge')).status).toBe('unknown');
+        expect(operator('verbier', lifts + panel('Pistes Verbier', 'Rouge')).status).toBe('limited');
+        expect(operator('verbier', lifts.normalize('NFD') + panel('Pistes Verbier', 'Piste bleue')).status).toBe('limited');
+        const ambiguous = runs.replace('>Piste</div>', '>Piste</div><div class="facility-item__subtitle">Luge</div>');
+        expect(operator('verbier', lifts + ambiguous).status).toBe('unknown');
         expect(operator('verbier', lifts + panel('Pistes Verbier', 'Piste', 'fermé') + panel('Pistes Val', 'Piste 2')).status).toBe('unknown');
         expect(() => operator('verbier', lifts + runs.replace('09:00', '10:00'))).toThrow(/Inconsistent/);
         expect(() => operator('verbier', lifts + runs + runs)).toThrow(/sector/);
+        expect(() => operator('verbier', lifts + runs.replace('09:00', '24:60'))).toThrow(/report time/);
+        expect(() => operator('verbier', lifts + runs.replace('ouvert', ''))).toThrow(/facility state/);
+        expect(() => operator('verbier', lifts + runs.replace('class="facility-item"', 'class="notice"'))).toThrow(/facilities/);
     });
 });
 
@@ -333,6 +375,15 @@ describe('Nordic evidence', () => {
         expect(skiDayStatus(row, Date.parse('2026-12-17T05:00:00Z'))).toBe('unknown');
         const next = operator(greatGlen, glen(0, 0, 0), '2026-12-16T16:00:00Z');
         expect(mergeResortReports(operator(greatGlen, glen()), next, Date.parse(next.retrievedAt)).status).toBe('unknown');
+    });
+
+    it('rejects Nordic pages with missing or ambiguous trail evidence', () => {
+        expect(() => operator(greatGlen, glen().replace('TRAILS STATUS', 'SNOWSHOE STATUS'))).toThrow(/trail table/);
+        expect(() => operator(garnet, hill(4, 2) + hill(0, 0))).toThrow(/Garnet Hill/);
+        expect(() => operator(garnet, hill(4, 2).replace('KM Skating Open', 'Snowshoe'))).toThrow(/distance/);
+        expect(operator(garnet, hill(4, 2).replace('4 KM Classic', '0 KM Classic')).status).toBe('limited');
+        expect(operator(garnet, hill(4, 2).replace('4 KM Classic', '0 KM Classic').replace('Skating Open 4', 'Skating Open 0')).status)
+            .toBe('unknown');
     });
 
     it('keeps the Nordic distances from the winning bulletin when an older time arrives late', async () => {

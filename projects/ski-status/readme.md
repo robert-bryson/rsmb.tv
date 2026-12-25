@@ -767,6 +767,16 @@ The test checks each JavaScript file against the 1,400 kB limit after minificati
 The ski page loads the catalog on entry. Resort details and the data panel load snow history on demand.
 Keep snow history out of modules that the map or results list imports at startup.
 
+Check the report sources, operator snow reports and source inventory after a collector change.
+
+```bash
+npm run test:ski-collectors
+```
+
+The [collector tests](vitest.collectors.config.ts) use local fixtures. They do not contact resort websites.
+Each of the three files must reach 80% coverage for statements, branches, functions and lines.
+See `coverage/ski-collectors/coverage-summary.json` for the results by file.
+
 Run the project tests with V8 coverage. Use the same test filters and source paths for each comparison.
 
 ```bash
@@ -1258,6 +1268,11 @@ Prefer a dated operator report. Keep the regional source as a fallback and measu
 npm run ski:sources -- --output .cache/ski-sources.json
 ```
 
+Use an existing output directory. The command replaces the file only after it writes the complete inventory.
+On POSIX systems, only the owner can read or write the new file.
+If the output path is a symbolic link, the command replaces the link and leaves its target intact.
+Add `--json` to print the inventory instead of the summary.
+
 | Service | Areas | Personal sources | Default hosted sources | No operating source |
 | --- | ---: | ---: | ---: | ---: |
 | Downhill | 534 | 439 | 131 | 95 |
@@ -1336,11 +1351,13 @@ Compare seven complete days before drawing conclusions about a new provider.
   Use each lift’s own update time. A page build time cannot date a lift.
 - The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
   Match the lift and trail panels and their update times for each sector. Exclude the Le Châble–Verbier village gondola.
+  Require an open ski lift and an open ski run. Ignore sledding runs in the same panel.
   Keep the lift panel time on each named lift. Neither Alpine reader uses a sector list to set a resort total.
 - The [Mt. Bachelor reader](scripts/bachelor-source.ts) requires matching bulletin times and an explicit statement about alpine service or a full-day closure.
   Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
 - [Montana Snowbowl](https://www.montanasnowbowl.com/trails-report/index.php) dates the lift and trail tables together.
-  Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
+  Require an open chair or T-bar and a named downhill run marked open.
+  Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
 - For [Great Glen](https://greatglentrails.com/snow-report/) and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
   Great Glen can label a morning or afternoon update and use an ordinal date. Keep the date on the bulletin.
   Use a local update time only if the operator gives a clock time. A new download cannot renew yesterday's report.

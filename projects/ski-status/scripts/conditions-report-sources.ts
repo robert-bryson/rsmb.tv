@@ -43,6 +43,23 @@ function operatorSettings(areaId: string): [timeZone: string, reportUrl: string]
     return [area.location.timeZone, area.reportUrl];
 }
 
+// Resolve provider metadata locally. Publication expects one result per requested ID, in request order.
+function regionalGroup<T extends { areaId: string }, R extends ResortReport>(
+    provider: string, areas: readonly T[], read: (batch: readonly T[]) => Promise<PromiseSettledResult<R>[]>,
+) {
+    const configured = new Map(areas.map(area => [area.areaId, area]));
+    async function collect(requested: readonly { areaId: string }[]) {
+        const targets = requested.map(({ areaId }) => configured.get(areaId));
+        const batch = targets.filter(area => area !== undefined);
+        const rows = await read(batch);
+        if (rows.length !== batch.length) throw Error(`Unexpected ${provider} result count`);
+        let index = 0;
+        return targets.map((area): PromiseSettledResult<R> => area ? rows[index++] :
+            { status: 'rejected', reason: Error(`Unconfigured ${provider} area`) });
+    }
+    return { provider, areas, collect };
+}
+
 export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' | 'hosted' = 'hosted',
     due: Selection['due'] = () => true,
     environment: NodeJS.ProcessEnv = process.env,
@@ -95,13 +112,10 @@ export function conditionsReportSources(scope: 'release' | 'local' | 'rockies' |
     const partnerIds = hosted && environment.SKI_MOUNTAIN_NEWS_AREAS?.trim();
     const primaryReports = new Set(areas.filter(({ provider }) => provider.kind === 'resort' || provider.kind === 'association').map(area => area.areaId));
     const regionalReports = rockiesPilot ? [] : [
-        ...regions.length ? [{ provider: regionalProvider, areas: regions, collect: (requested: readonly { areaId: string }[]) => {
-            const ids = new Set(requested.map(area => area.areaId));
-            return collectRegionalReports(regions.filter(area => ids.has(area.areaId)));
-        } }] : [],
+        ...regions.length ? [regionalGroup(regionalProvider, regions, collectRegionalReports)] : [],
         ...partnerIds ? [partnerGroup(regionalAreas.filter(area => included(area) && !primaryReports.has(area.areaId)),
             partnerIds, environment.SKI_MOUNTAIN_NEWS_API_KEY)] : [],
-        { provider: japanProvider, areas: japanAreas, collect: () => collectJapanReports(japanAreas) },
+        regionalGroup(japanProvider, japanAreas, collectJapanReports),
     ];
     const regionalIds = regionalReports.flatMap(group => group.areas.map(area => area.areaId));
     if (new Set(regionalIds).size !== regionalIds.length) throw Error('Overlapping regional ski report sources');

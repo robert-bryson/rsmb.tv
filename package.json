@@ -60,6 +60,7 @@
     "ski:trial": "node --import tsx/esm projects/ski-status/scripts/monitor-trial.ts",
     "ski:bundle": "node --import tsx/esm projects/ski-status/scripts/build-collector.ts",
     "ski:status": "node --import tsx/esm projects/ski-status/scripts/sync-conditions.ts --status",
+    "test:ski-collectors": "vitest run --config projects/ski-status/vitest.collectors.config.ts",
     "test:ski-terrain": "python3 -B -m unittest discover -s projects/ski-status/tests -v",
     "test:e2e": "node scripts/run-playwright.js",
     "test:page-recovery": "node scripts/run-page-recovery-tests.js",

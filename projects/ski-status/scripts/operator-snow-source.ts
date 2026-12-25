@@ -25,7 +25,7 @@ function selectAll(root: ParentNode, selector: string) {
 }
 
 function clean(node: Element | null | undefined) {
-    return node?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+    return node?.textContent?.normalize('NFC').trim().replace(/\s+/g, ' ') ?? '';
 }
 
 function only<T>(items: T[]) {
@@ -97,7 +97,8 @@ function snowbowl(document: Document, zone: string): DatedObservation {
     });
     if (!items.some(item => item.name === 'GRIZZLY Double Chair')) throw Error('Wrong Snowbowl lift inventory');
     const skiing = items.some(item => item.status === 'open' && /chair|t-bar/i.test(item.name)) &&
-        trails.some(table => selectAll(table, 'tbody tr').some(row => clean(row.children[1]).toLowerCase() === 'open'));
+        trails.some(table => selectAll(table, 'tbody tr').some(row =>
+            clean(row.children[0]) && clean(row.children[1]).toLowerCase() === 'open'));
     // A list of closed lifts is not a whole-day closure. There is no published
     // total against which to verify that this inventory is complete.
     return { reportedAt, observation: { status: skiing ? 'limited' : 'unknown', terrain: { items } } };
@@ -130,14 +131,14 @@ function lostTrail(document: Document, timeZone: string) {
 }
 
 function castleMountain(document: Document, timeZone: string) {
-    const table = document.querySelector('.cml-snow');
+    const table = only(selectAll(document, '.cml-snow'));
     const heading = clean(table?.querySelector('thead th'));
     const location = clean(table?.querySelector('thead th + th'));
     const clock = clean(table?.nextElementSibling?.matches('.cml-updated') ? table.nextElementSibling : undefined);
     const match = /^Last updated: (\d{4}-\d{2}-\d{2}) - (\d{2}:\d{2}) MT$/.exec(clock);
     const reportedAt = match && drivingLocalTime(`${match[1]}T${match[2]}`, timeZone);
     const rows = table && selectAll(table, 'tbody tr');
-    if (heading !== 'Snow Fall (cm)' || !location || !rows || !reportedAt) throw Error('Castle Mountain is missing its dated metric snow table');
+    if (heading !== 'Snow Fall (cm)' || !location || !rows || !reportedAt) throw Error('Expected one dated Castle Mountain metric snow table');
     const value = (label: string) => {
         const row = only(rows.filter(item => clean(item.firstElementChild) === label));
         const match = /^(\d+(?:\.\d+)?)$/.exec(clean(row?.children[1]));
@@ -153,8 +154,8 @@ function castleMountain(document: Document, timeZone: string) {
 }
 
 function bigWhite(document: Document, timeZone: string) {
-    const metric = document.querySelector('#metric');
-    if (!metric) throw Error('Big White is missing its metric report');
+    const metric = only(selectAll(document, '#metric'));
+    if (!metric) throw Error('Expected one Big White metric report');
     const clock = clean(only(selectAll(document, 'strong').filter(node => node.parentElement?.textContent?.trim().startsWith('Last Updated:'))));
     // The operator labels local UTC−07:00 time as MST. PCT and PDT share that offset.
     const match = /^(.*) (?:MST|PCT|PDT)$/.exec(clock);
@@ -227,7 +228,7 @@ function dispatchLifts(rows: Element[], counts: ResortReport['lifts'], updatedAt
     if (!updatedAt || !rows.length || rows.length !== counts?.total) return;
     const items: NonNullable<ResortReport['terrain']>['items'] = [];
     for (const row of rows) {
-        const name = clean(only(selectAll(row, selectors.name))).normalize('NFC');
+        const name = clean(only(selectAll(row, selectors.name)));
         const status = liftStates.get(clean(only(selectAll(row, selectors.status))).toLowerCase());
         const liftType = selectors.type && clean(row.querySelector(selectors.type));
         if (!name || !status) return;
@@ -368,13 +369,15 @@ function northOperatingLifts(text: string, notes: string) {
     if (open > northLifts.size || names.some(name => !northLifts.has(name)) || new Set(names).size !== names.length) {
         throw Error('Invalid 49° North lift count or list');
     }
+    if (!open) return { open };
     // A warning for a different chair or a tubing schedule does not cancel this list.
-    const restriction = /\b(?:(?:wind |weather |mechanical |on )hold|on standby|scheduled|closed|not (?:running|operating))\b/;
+    const restriction = /\b(?:(?:wind |weather |mechanical |on )hold|on standby|scheduled|closed|not (?:open|running|operating))\b/;
+    const holdLabel = /[:–—-]\s*hold\b|\bhold\s*$/;
     for (const clause of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
         const all = /(?:^\s*|\ball (?:the )?)(?:lifts|chairs)\b/.test(clause);
         const named = names.some(name => clause.includes(name));
-        if (open && (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(clause)
-            || ((all || named) && restriction.test(clause)))) return;
+        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(clause)) return;
+        if ((all || named) && (restriction.test(clause) || holdLabel.test(clause))) return;
     }
     return { open };
 }
@@ -434,6 +437,8 @@ function loveland(document: Document, timeZone: string): DatedObservation {
 // This page also lists facilities in other villages. A valley total cannot
 // establish service in any one of them. Exclude the village transport gondola.
 export function fourVallees(document: Document, zone: string, sector: string, pair?: { lift: string; trail: string }): DatedObservation {
+    // The Pistes panel also lists sledding runs. Named trial pairs require a difficulty rating.
+    const skiRun = pair ? /^(?:Bleue|Rouge|Noire)$/u : /^(?:piste|(?:piste )?(?:verte|bleue|rouge|noire))$/iu;
     function section(title: string, lift: boolean) {
         const header = only(selectAll(document, 'h2.facility-item__title').filter(el => clean(el) === title));
         const panel = header?.closest('button')?.nextElementSibling;
@@ -442,7 +447,7 @@ export function fourVallees(document: Document, zone: string, sector: string, pa
         const time = match && drivingLocalTime(`${match[3]}-${match[2]}-${match[1]}T${match[4]}`, zone);
         if (!time) throw Error('Invalid 4 Vallées report time');
         const rows = selectAll(panel, 'section.facility-item').filter(el => !pair ||
-            clean(only(selectAll(el, 'h3.facility-item__title'))).normalize('NFC') === (lift ? pair.lift : pair.trail));
+            clean(only(selectAll(el, 'h3.facility-item__title'))) === (lift ? pair.lift : pair.trail));
         if (pair && rows.length !== 1) throw Error('Missing or duplicate 4 Vallées facility');
         if (!rows.length) throw Error('Missing 4 Vallées facilities');
         const items: NonNullable<ResortReport['terrain']>['items'] = [];
@@ -450,11 +455,10 @@ export function fourVallees(document: Document, zone: string, sector: string, pa
         for (const el of rows) {
             const text = clean(only(selectAll(el, '.facility-item__status-text')));
             if (!text) throw Error('Missing 4 Vallées facility state');
-            const name = clean(only(selectAll(el, 'h3.facility-item__title'))).normalize('NFC');
+            const name = clean(only(selectAll(el, 'h3.facility-item__title')));
             if (lift && /^Le Châble\s*[-–]\s*Verbier$/iu.test(name)) continue;
-            const kind = clean(el.querySelector('.facility-item__subtitle'));
-            const skiFacility = lift ? /^(?:Télésiège|Téléski|Télémixte)\b/u.test(kind) :
-                !pair || /^(?:Bleue|Rouge|Noire)$/u.test(kind);
+            const kind = clean(only(selectAll(el, '.facility-item__subtitle')));
+            const skiFacility = lift ? /^(?:Télésiège|Téléski|Télémixte)\b/u.test(kind) : skiRun.test(kind);
             if (text === 'ouvert' && skiFacility) active = true;
             if (!lift || !name || !kind) continue;
             const status = text === 'ouvert' ? 'open' : text === 'fermé' ? 'closed' : 'unknown';

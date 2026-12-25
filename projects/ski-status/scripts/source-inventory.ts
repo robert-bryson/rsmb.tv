@@ -1,5 +1,5 @@
-import { writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
@@ -156,24 +156,46 @@ export function sourceInventory() {
     return { summary, goals, origins, trials, benchmarkGaps, pilot, operators, sharedSites: Object.fromEntries(sites), rows };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-    const { values } = parseArgs({ options: { output: { type: 'string' }, json: { type: 'boolean' } } });
-    const result = sourceInventory();
-    if (values.output) await writeFile(values.output, JSON.stringify(result, null, 2) + '\n', { mode: 0o600 });
-    if (values.json) console.log(JSON.stringify(result, null, 2));
-    else {
-        console.table(result.summary);
-        console.log('Operating sources by delivery', result.origins);
-        console.log('Private candidates excluded from configured totals');
-        console.table(result.trials);
-        console.log('Benchmark resorts without a hosted operating source');
-        console.table(result.benchmarkGaps);
-        const { personal, hosted, partnerCandidates } = result.summary.catalog;
-        console.log(`Configured sources against the expansion goals: ${personal}/${result.goals.personal} personal, ${hosted}/${result.goals.hosted} hosted.`);
-        console.log(`After verification, the partner candidates could bring hosted coverage to ${hosted + partnerCandidates} areas.`);
-        console.log('Shared sites to review for missing downhill reports');
-        console.table(Object.entries(result.sharedSites).map(([website, ids]) => ({ website, areas: ids.length })));
-        console.log('Priority operator reports to verify', result.operators.filter(id => result.rows.some(row => row.areaId === id && row.pass)).join(', '));
-        console.log('Optional Mountain News candidates in the benchmark', result.pilot.join(', '));
+async function writeInventory(path: string, json: string) {
+    // Replace the directory entry so a previous file's permissions or symlink target cannot leak into the export.
+    const staging = await mkdtemp(join(dirname(path), '.ski-sources-'));
+    const file = join(staging, 'inventory.json');
+    try {
+        await writeFile(file, json + '\n', { mode: 0o600 });
+        await rename(file, path);
+    } finally {
+        await rm(staging, { recursive: true, force: true });
     }
+}
+
+export async function runSourceInventory(args: string[]) {
+    const { values } = parseArgs({ args, options: { output: { type: 'string' }, json: { type: 'boolean' } } });
+    if (values.output === '') throw Error('Expected an output path');
+    const result = sourceInventory();
+    if (values.output || values.json) {
+        const json = JSON.stringify(result, null, 2);
+        if (values.output) await writeInventory(values.output, json);
+        if (values.json) {
+            console.log(json);
+            return;
+        }
+    }
+    console.table(result.summary);
+    console.log('Operating sources by delivery', result.origins);
+    console.log('Private candidates excluded from configured totals');
+    console.table(result.trials);
+    console.log('Benchmark resorts without a hosted operating source');
+    console.table(result.benchmarkGaps);
+    const { personal, hosted, partnerCandidates } = result.summary.catalog;
+    console.log(`Configured sources against the expansion goals: ${personal}/${result.goals.personal} personal, ${hosted}/${result.goals.hosted} hosted.`);
+    console.log(`After verification, the partner candidates could bring hosted coverage to ${hosted + partnerCandidates} areas.`);
+    console.log('Shared sites to review for missing downhill reports');
+    console.table(Object.entries(result.sharedSites).map(([website, ids]) => ({ website, areas: ids.length })));
+    const priority = new Set<string>(priorityIds);
+    console.log('Priority operator reports to verify', result.operators.filter(id => priority.has(id)).join(', '));
+    console.log('Optional Mountain News candidates in the benchmark', result.pilot.join(', '));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+    await runSourceInventory(process.argv.slice(2));
 }

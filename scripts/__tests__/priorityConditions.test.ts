@@ -96,6 +96,7 @@ describe('priority resort reports', () => {
     it.each([
         'Sunrise Quad is on wind hold.', 'All lifts are on wind hold.', 'No lifts operating today.',
         'Sunrise Quad scheduled to open at noon.', 'Sunrise Quad is closed.', 'Lifts are on standby.', 'Sunrise Quad: wind hold.',
+        'Sunrise Quad: HOLD', 'All chairs on mechanical hold.', 'Sunrise Quad is not open.',
     ])('withholds conflicting 49° North service while keeping snowfall for %s', notes => {
         const row = parse(bulletin('Sunrise Quad', notes));
         expect(row).toMatchObject({ status: 'unknown', snowfallCm: 5.08 });
@@ -107,6 +108,7 @@ describe('priority resort reports', () => {
         expect(parse(bulletin('Sunrise Quad', 'Dreamer Quad is on wind hold.')).status).toBe('limited');
         expect(parse(bulletin('Sunrise Quad', 'Tubing is scheduled to open at noon.')).status).toBe('limited');
         expect(parse(bulletin('Sunrise Quad', 'Sunrise Quad is open while other lifts are closed.')).status).toBe('limited');
+        expect(parse(bulletin('Sunrise Quad', 'Please hold on to your poles on Sunrise Quad.')).status).toBe('limited');
         const twoNotes = bulletin('Sunrise Quad').replace('</h5>', '</h5><h4>Special Notes</h4><h5>All lifts closed.</h5>');
         expect(parse(twoNotes).status).toBe('unknown');
         expect(parse(bulletin('1', 'All lifts are on hold.')).status).toBe('unknown');
@@ -132,6 +134,12 @@ describe('priority resort reports', () => {
         expect(row.snowByLocation).toBeUndefined();
         expect(row.snowReportedOn).toBeUndefined();
         expect(row.snowfallCm).toBeUndefined();
+    });
+
+    it('requires one identified 49° North panel and a single valid report time', () => {
+        expect(() => parse(html + html)).toThrow(/Missing 49° North report/);
+        expect(() => parse(html.replace('49 North', 'Other resort'))).toThrow(/Missing 49° North report/);
+        expect(() => parse(html.replace('7:33am', '7:63am'))).toThrow(/report time/);
     });
 
     it('uses dated closure notes at 49° North through local midnight only', () => {
