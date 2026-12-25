@@ -815,14 +815,15 @@ At phone width, they check that the snow chart scrolls behind the resort heading
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
 ```
 
-CI runs the 3D terrain and imagery tests on one Chromium worker.
-This prevents two large scenes from competing for the software renderer.
+CI runs the Chromium smoke tests on one worker.
+This keeps flight globes, maps, and terrain from competing for the software renderer.
+The terrain and imagery tests have a separate time limit.
 Add the `@ski-terrain` tag to new tests that render these scenes.
 To use the same settings locally, run the command below.
 Omit `--grep @ski-terrain` to run the full Chromium suite.
 
 ```bash
-PLAYWRIGHT_SPLIT_TERRAIN=1 npm run test:e2e -- --grep @ski-terrain
+PLAYWRIGHT_SPLIT_TERRAIN=1 npm run test:e2e -- --workers=1 --grep @ski-terrain
 ```
 
 Run the WebKit smoke tests. These tests cover map controls, sharing, downloads, and report failures.
